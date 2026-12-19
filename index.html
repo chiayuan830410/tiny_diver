@@ -20,7 +20,7 @@ body{display:flex;align-items:center;justify-content:center}
 #scores div{white-space:nowrap}
 #scores i{display:inline-block;width:.7em;height:.7em;margin-right:.35em;border:1px solid #000}
 #scores .me{font-weight:700}
-#air{position:absolute;right:1.5%;top:2%;text-align:right}
+#air{position:absolute;right:calc(1.2% + 2.7em);top:2%;text-align:right}
 #airbar{width:22vw;max-width:170px;height:.8em;border:2px solid #fff;background:#0008;margin-left:auto}
 #airbar b{display:block;height:100%;background:#4fe08a}
 #airbar.low b{background:#ff4b4b}
@@ -49,7 +49,9 @@ body{display:flex;align-items:center;justify-content:center}
 .msg{color:#ffd400!important;min-height:1.2em}
 .rules{margin:6px 0 0;padding-left:1.2em;font-size:13px;color:#cfe6ff;line-height:1.55}
 .rules li{margin:2px 0}
-#btnSnd{position:absolute;left:50%;top:1.5%;transform:translateX(-50%);z-index:3;width:2.2em;height:2.2em;padding:0;border:2px solid #fff8;border-radius:50%;background:#0006;color:#fff;font-size:clamp(13px,2.4vw,18px);line-height:1;font-family:inherit}
+#btnSnd{position:absolute;right:1.2%;top:2%;z-index:3;width:2.1em;height:2.1em;padding:.3em;border:2px solid #fff;border-radius:.45em;background:#0d2b4dcc;color:#fff;font-size:clamp(12px,2.2vw,17px);line-height:0;box-shadow:0 2px 0 #0008}
+#btnSnd svg{width:100%;height:100%;display:block}
+#btnSnd[data-on="0"]{color:#ff8a8a;border-color:#ff8a8a}
 #panel.res{background:transparent}
 #panel.res .card{background:#0d2b4dd9}
 .out{color:#ff8a8a}
@@ -99,6 +101,8 @@ body{display:flex;align-items:center;justify-content:center}
       <li>教練會不定時搖鈴，10 秒後開始集合。集合 3 秒，不在 3 公尺的圈內每秒罰 1萬。</li>
       <li>100 bar：教練打浮力袋，那一刻不在 3 公尺內罰 5萬。</li>
       <li>從打浮力袋、上升、5 米安全停留到出水，都要待在 3 公尺的圈內，離開每秒罰 1萬。</li>
+      <li>海底有大石頭、珊瑚礁、岩拱洞穴、沉船和二戰飛機殘骸，可以鑽進去。</li>
+      <li>安全停留時教練會灑飼料，魚會聚到他身邊。</li>
       <li>出水後還有 10 秒可以摸。船到時不在教練 1 公尺內，歸零出局。</li>
       <li>電腦：WASD／方向鍵移動，空白鍵蓄力。手機：左邊拖曳移動，右邊「摸」鍵蓄力。</li>
     </ul>
@@ -225,6 +229,7 @@ const NATIVE_LEFT = new Set([4, 13, 15, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 
 const HIDERS = new Set([1, 8, 9, 20, 25]);   // 會躲起來的：小丑魚、裸胸鯙、花園鰻、紅牙鱗魨、三斑圓雀鯛
 const BOTTOM = new Set([7, 13, 23]);     // 平靜下來後會回到海床上停著的：章魚、藍斑魟、白鰭礁鯊
 const CALM_SPEED = 22;                   // 平靜後游回去的速度 px/s
+const FEED_FISH = 14;                    // 安全停留時教練灑飼料，會聚過來幾隻魚
 // 會反擊的：先停住預警 tele 秒，再朝潛水員直線衝 dur 秒；p 是被摸後反擊的機率，bite 是被咬到的醫藥費（千元）
 const ATTACK = { 19: { tele: 0.6, speed: 100, dur: 0.8, bite: 30, code: 6, p: 0.7 }, 22: { tele: 0.8, speed: 130, dur: 1, bite: 100, code: 7, p: 0.6 }, 23: { tele: 0.8, speed: 130, dur: 1, bite: 100, code: 7, p: 0.6 }, 24: { tele: 0.8, speed: 130, dur: 1, bite: 100, code: 7, p: 0.6 } };
 const HURT_TXT = ['被小丑魚咬', '被海膽刺到', '被水母螫到', '被獅子魚刺到', '被海龜咬', '被裸胸鯙咬', '被砲彈魚咬', '被鯊魚咬'];
@@ -240,10 +245,25 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const hash = n => { n = (n ^ 61) ^ (n >>> 16); n = n + (n << 3); n ^= n >>> 4; n = Math.imul(n, 0x27d4eb2d); n ^= n >>> 15; return (n >>> 0) / 4294967296; };
 // 海床地形：由種子決定，主機和所有玩家算出來都一樣
+// 大地形：每 480px 一區，由種子決定是大石頭、珊瑚礁、岩拱洞穴、沉船或二戰飛機殘骸（主機和玩家算出來都一樣）
+const ZONE = 480, LM_W = { rocks: 126, reef: 120, cave: 130, wreck: 150, plane: 112 }, LM_H = { rocks: 56, reef: 30, cave: 0, wreck: 46, plane: 24 }, LM_TYPES = ['rocks', 'reef', 'cave', 'wreck', 'plane'];
+function landmark(seed, z) {
+  if (z < 0) return null;
+  const h = hash((seed * 5381 + z * 9973) | 0), h2 = hash((seed * 131 + z * 7127) | 0);
+  if (z > 0 && h < 0.1) return null;
+  const type = LM_TYPES[(Math.floor(hash((seed * 17 + 4421) | 0) * 5) + z * 2 + (hash((seed * 29 + z * 613) | 0) < 0.3 ? 1 : 0)) % 5], w = LM_W[type];
+  return { type, w, z, v: h2, x: z * ZONE + 150 + Math.floor(h2 * (ZONE - 190 - w)) };
+}
+function lmAt(seed, x) { const L = landmark(seed, Math.floor(x / ZONE)); return L && x >= L.x - 8 && x <= L.x + L.w + 8 ? L : null; }
+function coachTargetY(seed, x) {   // 教練遇到大石頭、沉船會從上面越過去；岩拱洞穴則從底下鑽過
+  const a = lmAt(seed, x - 14), b = lmAt(seed, x + 34), h = Math.max(a ? LM_H[a.type] : 0, b ? LM_H[b.type] : 0);
+  return h > 0 ? Math.min(coachY(x), SAND_Y - h - 14) : coachY(x);
+}
 function feature(seed, i) {
   const h = hash((seed * 7919 + i * 104729) | 0), h2 = hash((seed * 31 + i * 7907) | 0), h3 = hash((seed * 17 + i * 6133) | 0);
   const x = i * CELL + 6 + Math.floor(h2 * 14);
   let k = 'sand';
+  if (lmAt(seed, i * CELL + 4) || lmAt(seed, i * CELL + CELL - 4)) return { k: 'lm', x, hgt: 0, v: h3 };   // 大地形佔住的格子不放小東西
   if (i >= 1) { if (h < 0.16) k = 'rock'; else if (h < 0.27) k = 'anem'; else if (h < 0.37) k = 'grass'; else if (h < 0.47) k = 'flat'; else if (h < 0.62) k = 'coral'; else if (h < 0.70) k = 'fan'; else if (h < 0.78) k = 'eels'; }
   const hgt = k === 'rock' ? 5 + Math.floor(h3 * 8) : k === 'flat' ? 6 + Math.floor(h3 * 4) : k === 'coral' ? 8 + Math.floor(h3 * 10) : 0;
   return { k, x, hgt, v: h3 };
@@ -259,7 +279,7 @@ const r1 = v => Math.round(v * 10) / 10;
 /* ================= 主機端：遊戲規則 ================= */
 function newGame(players) {
   const g = { tl: GAME_T, air: AIR0, ph: 0, pt: 0, et: 0, time: 0, over: false, seed: 1 + Math.floor(Math.random() * 90000), coach: { x: 0, y: coachY(0), st: 0, timer: rand(3, 5), stop: 0, gap: 2 },
-    divers: new Map(), cr: [], spawned: new Set([-1, 0]), dp: 0, gt: rand(GATHER_GAP[0], GATHER_GAP[1]), gw: 0, ga: 0, cid: 1, sid: 1, ev: [] };
+    divers: new Map(), cr: [], spawned: new Set([-1, 0]), lmDone: new Set(), dp: 0, gt: rand(GATHER_GAP[0], GATHER_GAP[1]), gw: 0, ga: 0, cid: 1, sid: 1, ev: [] };
   players.forEach((p, i) => {
     g.divers.set(p.id, { id: p.id, x: -24 - (i % 3) * 15, y: coachY(0) - 4 - Math.floor(i / 3) * 11 - (i % 2) * 5,
       score: 0, ch: 0, rt: 0, rl: 0, hit: 0, far: 0, uns: 0, vw: 320, vh: 180, pk: 0, stun: 0, face: 1, inp: { dx: 0, dy: 0, k: 0 } });
@@ -272,7 +292,20 @@ function spawnCell(g, i) {  // 生物跟著棲地出現
   const hover = (ti, x, y, rad) => add(ti, x, y, 0, { hx: x, hy: y, r: rad });
   const school = (ti, n, x0, y0, sx, sy, vx, amp) => { const sc = g.sid++; for (let k = 0; k < n; k++) { const y = y0 + rand(-sy, sy); add(ti, x0 + rand(0, sx), y, 0, { vx, by: y, amp, wf: 1.6, sc }); } };
   const reefTop = SAND_Y - F.hgt;
-  if (F.k === 'rock') {
+  if (F.k === 'lm') {   // 大地形上的生物：每個地形只在它的第一格生成一次
+    const L = lmAt(g.seed, i * CELL + 4) || lmAt(g.seed, i * CELL + CELL - 4);
+    if (L && !g.lmDone.has(L.z)) { g.lmDone.add(L.z); const X = L.x, S = SAND_Y;
+      if (L.type === 'rocks') { add(7, X + 58, S - 59); add(8, X + 30, S - 3); add(6, X + 4, S - 3); add(6, X + 118, S - 3); hover(2, X + 100, S - 50, 3); add(0, X + 22, S - 40);
+        for (let k = 0; k < 6; k++) hover(20, X + rand(20, 100), S - rand(70, 100), 3); }
+      else if (L.type === 'reef') { hover(10, X + 30, S - 42, 4); hover(10, X + 36, S - 38, 4); hover(12, X + 70, S - 40, 3); hover(19, X + 96, S - 36, 5); hover(11, X + 54, S - 34, 2); hover(1, X + 16, S - 22, 4);
+        for (let k = 0; k < 4; k++) hover(25, X + rand(40, 90), S - rand(36, 48), 2); school(4, 7, X + 20, S - 75, 70, 8, -3, 2.5); add(16, X + 108, S - 22); }
+      else if (L.type === 'cave') { add(23, X + 64, S - 4); add(8, X + 24, S - 3); hover(11, X + 44, S - 28, 2); hover(11, X + 92, S - 26, 2); school(26, 9, X + 30, S - 16, 60, 6, -1.5, 1.5); add(7, X + 70, S - 75); }
+      else if (L.type === 'wreck') { school(26, 11, X + 30, S - 66, 80, 8, -2, 1.5); hover(11, X + 78, S - 16, 2); hover(11, X + 112, S - 58, 2); add(8, X + 27, S - 22); hover(2, X + 140, S - 30, 3); hover(28, X + 12, S - 8, 2);
+        if (r < 0.5) add(18, X + 170, S - 60, 0, { vx: -5, by: S - 60, amp: 3, wf: 0.5 }); }
+      else { hover(11, X + 62, S - 26, 2); hover(28, X + 20, S - 8, 2); hover(2, X + 96, S - 26, 3); add(0, X + 40, S - 18); school(4, 6, X + 30, S - 50, 50, 6, -2, 2.5); add(5, X + 84, S - 2); }
+    }
+  }
+  else if (F.k === 'rock') {
     if (r < 0.4) add(0, F.x + 6, reefTop - 2); else if (r < 0.6) add(7, F.x + 6, reefTop - 3);
     if (r2 < 0.25) add(6, F.x + 17, SAND_Y - 3);
     else if (r2 < 0.45) { const n = 5 + Math.floor(R3() * 4); for (let k = 0; k < n; k++) hover(20, F.x + rand(-8, 20), SAND_Y - rand(38, 70), 3); }   // 紅牙鱗魨群
@@ -358,6 +391,14 @@ function stepAttack(g, o, dt) {
     if (o.timer <= 0 || o.bit) { o.ag = 0; flee(o, o.cvx >= 0 ? 1 : -1, 45); }
   }
 }
+function feedFish(g) {   // 安全停留：教練灑飼料，魚從兩邊游過來，在教練周圍打轉
+  const c = g.coach;
+  for (let i = 0; i < FEED_FISH; i++) {
+    const ti = i < 8 ? 4 : i < 12 ? 26 : 10, side = i % 2 ? 1 : -1;   // 六線豆娘、黃雞魚、蝶魚
+    g.cr.push({ id: g.cid++, ti, x: c.x + side * rand(130, 200), y: clamp(c.y + rand(-30, 45), 8, SAND_Y - 10), m: 0, ph: Math.random() * 6.28,
+      ret: [c.x + rand(-34, 34), clamp(c.y + rand(-20, 26), 10, SAND_Y - 10), 3], rs: 55 });
+  }
+}
 function stepGame(g, dt) {
   if (g.over) return;
   g.time += dt;
@@ -377,7 +418,7 @@ function stepGame(g, dt) {
     g.et += dt; g.air = Math.max(AIR_END, AIR_MID - (AIR_MID - AIR_END) * g.et / g.t2);
 
     if (g.ph === 1) { if (g.dp < 1) g.dp = Math.min(1, g.dp + dt / DEPLOY_T);   // 先打浮力袋，袋子到水面後才上升
-      else { c.y -= ASCENT_SPEED * dt; if (c.y <= STOP_Y) { c.y = STOP_Y; g.ph = 2; g.pt = STOP_T; } } }
+      else { c.y -= ASCENT_SPEED * dt; if (c.y <= STOP_Y) { c.y = STOP_Y; g.ph = 2; g.pt = STOP_T; feedFish(g); } } }
     else if (g.ph === 2) {
       g.pt -= dt;
       if (g.pt <= 0) g.ph = 3;
@@ -399,7 +440,7 @@ function stepGame(g, dt) {
       const ahead = o.x - c.x; if (ahead > 8 && ahead < 22) { o.seen = 1; if (Math.random() < SHOW_P) { c.stop = rand(SHOW_T[0], SHOW_T[1]); c.gap = SHOW_GAP; break; } } }
   }
   if (c.st === 0) {
-    if (g.ph === 0 && c.stop <= 0 && g.gw <= 0 && g.ga <= 0) { c.x += COACH_SPEED * dt; c.y = coachY(c.x); }
+    if (g.ph === 0 && c.stop <= 0 && g.gw <= 0 && g.ga <= 0) { c.x += COACH_SPEED * dt; const ty = coachTargetY(g.seed, c.x); c.y += clamp(ty - c.y, -30 * dt, 30 * dt); }
     if (c.timer <= 0) { c.st = 1; c.timer = rand(LOOK_WARN[0], LOOK_WARN[1]); }
   } else if (c.st === 1) {
     if (c.timer <= 0) { c.st = 2; c.timer = rand(LOOK_HOLD[0], LOOK_HOLD[1]); }
@@ -421,8 +462,8 @@ function stepGame(g, dt) {
       o.y += 55 * dt; if (o.y > SAND_Y - 5) { o.y = SAND_Y - 5; o.fl = 0; o.m = 1; o.hid = rand(4, 7); } }   // 紅牙鱗魨往下鑽進礁洞，躲幾秒再出來
     else if (o.ret) {   // 平靜後游回原位或新位置
       const dx = o.ret[0] - o.x, dy = o.ret[1] - o.y, m = Math.hypot(dx, dy);
-      if (m < 1.5) { if (o.ret[2] > 0) { o.hx = o.ret[0]; o.hy = o.ret[1]; o.r = o.ret[2]; } else { o.x = o.ret[0]; o.y = o.ret[1]; } delete o.ret; }
-      else { o.x += dx / m * CALM_SPEED * dt; o.y += dy / m * CALM_SPEED * dt; }
+      if (m < 2.5) { if (o.ret[2] > 0) { o.hx = o.ret[0]; o.hy = o.ret[1]; o.r = o.ret[2]; } else { o.x = o.ret[0]; o.y = o.ret[1]; } delete o.ret; }
+      else { const sp = o.rs || CALM_SPEED; o.x += dx / m * sp * dt; o.y += dy / m * sp * dt; }
     }
     else if (o.hx !== undefined) { o.x = o.hx + Math.sin(g.time * 1.3 + o.ph) * o.r; o.y = o.hy + Math.sin(g.time * 2.1 + o.ph * 2) * o.r * 0.5; }
     else if (o.vx !== undefined) { o.x += o.vx * dt; if (o.vy) o.by = clamp(o.by + o.vy * dt, 6, SAND_Y - 3); o.y = o.by + Math.sin(g.time * o.wf + o.ph) * o.amp;
@@ -695,7 +736,8 @@ function stopBoat() { const b = SND.boat; if (!b) return; SND.boat = null; try {
 function setSound(on) {
   SND.on = on; try { localStorage.setItem('dtg-snd', on ? '1' : '0'); } catch (e) {}
   if (on) audio(); if (SND.master) SND.master.gain.value = on ? 0.6 : 0;
-  $('btnSnd').textContent = on ? '🔊' : '🔇'; $('btnSndMenu').textContent = on ? '音效：開' : '音效：關';
+  $('btnSnd').dataset.on = on ? '1' : '0'; $('btnSndMenu').textContent = on ? '音效：開' : '音效：關';
+  $('btnSnd').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/>' + (on ? '<path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6.3a8 8 0 0 1 0 11.4"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>') + '</svg>';
 }
 
 /* ================= 介面 ================= */
@@ -889,8 +931,12 @@ function draw(now) {
     else if (F.k === 'grass') { for (let j = 0; j < 7; j++) { const hh = 7 + Math.floor(hash(i * 13 + j) * 8), sw = Math.round(Math.sin(t * 1.4 + j + i) * 1.5); ctx.fillStyle = j % 2 ? '#2fbf71' : '#1f9d57'; ctx.fillRect(x + j * 3, sy - hh + 3, 1, hh - 3); ctx.fillRect(x + j * 3 + sw, sy - hh, 1, 3); } }
     else if (F.k === 'fan') { ctx.fillStyle = '#b5179e'; ctx.fillRect(x + 6, sy - 4, 2, 4); for (let j = 0; j < 5; j++) { ctx.fillRect(x + 1 + j * 3, sy - 16 + Math.abs(j - 2) * 3, 1, 13 - Math.abs(j - 2) * 3); } ctx.fillStyle = '#f72585'; for (let j = 0; j < 4; j++) ctx.fillRect(x + 1, sy - 6 - j * 3, 13, 1); }
     else if (F.k === 'eels') { ctx.fillStyle = '#b39a66'; for (let j = 0; j < 5; j++) ctx.fillRect(x - 2 + j * 6, sy + 2 + (j % 2), 4, 1); }
+    else if (F.k === 'lm') { /* 大地形另外畫 */ }
     else if (F.k === 'coral') { const hh = F.hgt; ctx.fillStyle = F.v < 0.5 ? '#ff6f91' : '#ffa64d'; ctx.fillRect(x + 4, sy - hh, 2, hh); ctx.fillRect(x + 1, sy - hh + 3, 2, hh - 5); ctx.fillRect(x + 7, sy - hh + 2, 2, hh - 4); ctx.fillRect(x + 1, sy - 4, 8, 2); }
   }
+  // 大地形（後層：在潛水員後面）
+  const lms = []; for (let z = Math.floor((cx - 200) / ZONE); z <= Math.floor((cx + W + 40) / ZONE); z++) { const L = landmark(R.seed, z); if (L && L.x - cx < W + 20 && L.x + L.w - cx > -20) lms.push(L); }
+  for (const L of lms) drawLandmark(L, false, cx, sy, t);
   // 生物
   for (const o of R.cr) { const s = CREATURES[o[1]], ti = o[1], m = o[4], dir = o[5] || 0; let img = s.r, oy = 0, ox = 0;
     if (o[2] - cx < -30 || o[2] - cx > W + 30 || o[3] - cy < -20 || o[3] - cy > H + 20) continue;   // 畫面外不畫
@@ -906,6 +952,10 @@ function draw(now) {
     else ctx.drawImage(img, px, py);
     if (m === 3 || m === 4) { ctx.fillStyle = '#ff3b3b'; ctx.fillRect(Math.round(o[2]) - cx, py - 8, 2, 4); ctx.fillRect(Math.round(o[2]) - cx, py - 3, 2, 2); }
     if (ti === 3 && m === 2 && Math.floor(t * 3) % 2) { ctx.fillStyle = '#9bd47a'; ctx.fillRect(Math.round(o[2]) - 6 - cx, Math.round(o[3]) + 5 - cy, 3, 1); ctx.fillRect(Math.round(o[2]) + 3 - cx, Math.round(o[3]) + 5 - cy, 3, 1); } }
+  // 安全停留：教練灑飼料，碎屑慢慢往下飄
+  if (R.ph === 2) { for (let j = 0; j < 26; j++) { const h = hash(j * 7919 + 13), life = (t * (0.25 + h * 0.2) + h * 9) % 1, fx = c.rx + (h - 0.5) * 70 + Math.sin(t * 2 + j) * 3, fy = c.ry - 8 + life * 44;
+      ctx.fillStyle = j % 3 ? '#e8c070' : '#c8915a'; ctx.globalAlpha = 1 - life; ctx.fillRect(Math.round(fx) - cx, Math.round(fy) - cy, 1, 1); } ctx.globalAlpha = 1;
+    if (Math.floor(t * 3) % 2) { ctx.fillStyle = '#f2c9a0'; ctx.fillRect(Math.round(c.rx) + 8 - cx, Math.round(c.ry) - 4 - cy, 3, 1); } }
   // 浮力袋：教練先拿出來充氣（袋子在手上變大、冒泡），放手後飛上水面，線留在教練手上
   if (R.ph >= 1) { const bx = Math.round(c.rx) + 9 - cx, hy = c.ry - cy, dp = R.ph === 1 ? (R.dp || 0) : 1;
     const up = dp <= 0.35 ? 0 : (dp - 0.35) / 0.65, e = 1 - (1 - up) * (1 - up);                 // 放手後先快後慢
@@ -944,6 +994,8 @@ function draw(now) {
       if (d.id === myId) { ctx.fillStyle = full ? '#ffffff' : '#ffffff70'; ctx.fillStyle = '#ffffff90'; for (let j = 0; j < gl; j += 2) ctx.fillRect(hx + f * j, hy, 1, 1); ctx.fillStyle = '#fff'; ctx.fillRect(hx + f * gl, hy - 2, 1, 5); } }
   }
 
+  // 大地形（前層：蓋在潛水員前面，游到後面就像鑽進去）
+  for (const L of lms) drawLandmark(L, true, cx, sy, t);
   // 接人的船：出水後從前方開過來，倒數結束時到教練旁邊
   if (R.ph === 4) { const bx = Math.round(c.rx + 26 + R.sl / SURF_T * 230) - cx, by = -cy, bob = Math.floor(t * 3) % 2;
     ctx.fillStyle = '#ffffff'; ctx.fillRect(bx + 14, by - 15 + bob, 18, 8); ctx.fillStyle = '#7fd0ff'; ctx.fillRect(bx + 16, by - 13 + bob, 5, 3); ctx.fillRect(bx + 23, by - 13 + bob, 5, 3);
@@ -986,7 +1038,7 @@ function draw(now) {
     else if (c.st === 2) { msg = '教練回頭了！'; red = true; }
     else if (warn0) msg = `快 ${AIR_MID} bar 了，回教練 ${MID_DIST_M} 公尺內`;
     else if (R.ph === 1) msg = ((R.dp || 0) < 1 ? '教練在打浮力袋' : '跟著上升到 5 米') + `，圈外每秒罰 ${fmt(STOP_FINE)}`;
-    else if (R.ph === 2) { const rs = Math.round(R.sl * 180 / STOP_T); msg = `安全停留 ${Math.floor(rs / 60)}:${String(rs % 60).padStart(2, '0')}，圈外每秒罰 ${fmt(STOP_FINE)}`; }
+    else if (R.ph === 2) { const rs = Math.round(R.sl * 180 / STOP_T); msg = `安全停留 ${Math.floor(rs / 60)}:${String(rs % 60).padStart(2, '0')}，教練在灑飼料，圈外每秒罰 ${fmt(STOP_FINE)}`; }
     else if (R.ph === 3) msg = `上升到水面，圈外每秒罰 ${fmt(STOP_FINE)}`;
     else if (R.ph === 4) msg = `船 ${Math.ceil(R.sl)} 秒後到，上船時要在教練 ${END_DIST_M} 公尺內`;
     b.textContent = msg; b.classList.toggle('hidden', !msg); b.classList.toggle('red', red);
@@ -1022,6 +1074,46 @@ function drawResult(now) {
   outs.forEach((r, j) => { const sw = DIVERS[r.ci][0], x = bx + L + 18 + j * 20, y = y0 + 4 + ((Math.floor(t * 2) + j) % 2); ctx.drawImage(sw.l, x - 8, y - 3); place(label('r' + r.id, r.name + ' ✕', '#ff8a8a'), x, y - 6); seen.add('r' + r.id); });
   for (const [k, el] of labelEls) if (!seen.has(k)) { el.remove(); labelEls.delete(k); }
 }
+function drawLandmark(L, front, cx, sy, t) {
+  const ox = L.x - cx, R_ = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(ox + x), Math.round(sy + y), w, h); };
+  const rock = (x, w, h, c1, c2) => { R_(x + 3, -h, w - 6, h, c1); R_(x, -h + 5, w, h - 5, c1); R_(x + 5, -h, w - 14, 2, c2); R_(x + 2, -h + 5, 2, 6, c2); R_(x + Math.floor(w * 0.6), -Math.floor(h * 0.6), 1, 7, '#39424f'); };
+  if (L.type === 'rocks') {
+    if (!front) { rock(0, 46, 38, '#4b5563', '#6b7280'); rock(36, 52, 56, '#525b6b', '#7a8496'); rock(80, 46, 44, '#4b5563', '#6b7280'); R_(52, -62, 3, 6, '#2fbf71'); R_(96, -49, 2, 5, '#ff6f91'); }
+    else { rock(22, 26, 15, '#3d4654', '#566072'); rock(96, 24, 12, '#3d4654', '#566072'); }
+  } else if (L.type === 'reef') {
+    if (!front) { R_(0, -10, 120, 10, '#8a7f72'); R_(10, -19, 100, 9, '#8a7f72'); R_(26, -27, 68, 8, '#978b7d'); R_(28, -27, 60, 1, '#b0a493');
+      for (let j = 0; j < 11; j++) { const h = hash(L.z * 131 + j * 17), x = 4 + j * 10.5, base = -(j < 1 || j > 9 ? 10 : j < 3 || j > 7 ? 19 : 27), col = ['#ff6f91', '#ffa64d', '#c77dff', '#ffd166', '#4ecdc4'][Math.floor(h * 5)], k = Math.floor(hash(L.z * 7 + j * 29) * 3);
+        if (k === 0) { const hh = 8 + Math.floor(h * 8); R_(x + 3, base - hh, 2, hh, col); R_(x, base - hh + 3, 2, hh - 5, col); R_(x + 6, base - hh + 2, 2, hh - 4, col); R_(x, base - 4, 8, 2, col); }
+        else if (k === 1) { R_(x + 4, base - 7, 2, 7, col); R_(x - 1, base - 9, 12, 2, col); R_(x + 1, base - 10, 8, 1, col); }
+        else { R_(x + 1, base - 6, 8, 6, col); R_(x, base - 4, 10, 4, col); R_(x + 3, base - 5, 1, 3, '#ffffff60'); R_(x + 6, base - 4, 1, 3, '#ffffff60'); } } }
+    else { for (let j = 0; j < 3; j++) { const x = 14 + j * 44, sw = Math.round(Math.sin(t * 1.5 + j) * 1); R_(x + sw, -13, 1, 5, '#2fbf71'); R_(x, -8, 1, 8, '#2fbf71'); R_(x + 4 - sw, -10, 1, 4, '#1f9d57'); R_(x + 4, -6, 1, 6, '#1f9d57'); } }
+  } else if (L.type === 'cave') {
+    if (!front) { R_(8, -36, 114, 36, 'rgba(4,10,22,.55)'); R_(20, -36, 16, 36, '#2f3742'); R_(94, -36, 16, 36, '#2f3742');
+      R_(6, -72, 118, 38, '#4b5563'); R_(0, -66, 130, 30, '#4b5563'); R_(14, -78, 96, 8, '#525b6b'); R_(16, -78, 80, 2, '#7a8496'); R_(2, -66, 3, 8, '#6b7280'); R_(40, -60, 1, 10, '#39424f'); R_(84, -64, 1, 12, '#39424f');
+      R_(30, -83, 2, 5, '#2fbf71'); R_(60, -84, 3, 6, '#ff6f91'); R_(88, -82, 2, 4, '#ffa64d'); }
+    else { R_(2, -38, 13, 38, '#4b5563'); R_(0, -10, 17, 10, '#4b5563'); R_(4, -38, 2, 30, '#6b7280'); R_(115, -38, 13, 38, '#4b5563'); R_(113, -10, 17, 10, '#4b5563'); R_(124, -38, 2, 30, '#39424f');
+      for (let j = 0; j < 7; j++) { const x = 22 + j * 13, hh = 3 + Math.floor(hash(L.z * 53 + j) * 6); R_(x, -36, 3, hh, '#4b5563'); R_(x + 1, -36 + hh, 1, 2, '#4b5563'); } }
+  } else if (L.type === 'wreck') {
+    const H1 = '#6b4a35', H2 = '#8a5a3c', H3 = '#4f3626';
+    if (!front) { R_(8, -34, 134, 30, '#10151e'); R_(98, -52, 32, 16, '#10151e'); R_(51, -76, 2, 40, H3); R_(44, -70, 16, 1, H3); R_(30, -4, 100, 4, H3); }
+    else { R_(-6, -40, 10, 6, H1); R_(-2, -34, 8, 10, H1); R_(0, -36, 150, 8, H1); R_(0, -36, 150, 1, H2);
+      for (const [a, b] of [[0, 20], [34, 58], [100, 118], [132, 150]]) R_(a, -28, b - a, 12, H1);
+      for (const [a, b] of [[4, 58], [100, 146]]) { R_(a, -16, b - a, 8, H1); R_(a + 4, -8, b - a - 8, 8, H3); }
+      R_(58, -28, 2, 4, H2); R_(98, -22, 2, 6, H2); R_(60, -8, 6, 2, H3); R_(90, -5, 9, 2, H3);                       // 破洞邊緣和散落的鐵板
+      R_(96, -54, 36, 4, H1); R_(96, -50, 4, 14, H1); R_(110, -50, 4, 14, H1); R_(128, -50, 4, 14, H1);               // 駕駛艙的框
+      for (let j = 0; j < 12; j++) R_(4 + j * 12, -40, 1, 4, H3); R_(4, -41, 136, 1, H3);                              // 欄杆
+      for (let j = 0; j < 14; j++) { const h = hash(L.z * 71 + j * 13); R_(6 + Math.floor(h * 138), -35 + Math.floor(hash(j * 7 + L.z) * 6), 2, 1, j % 3 ? '#a8693f' : '#2fbf71'); }
+      R_(140, -30, 3, 3, '#ff6f91'); R_(12, -39, 2, 3, '#ffa64d'); }
+  } else {   // 二戰飛機殘骸：機身、垂直尾翼、開著的座艙、三葉螺旋槳、斷掉的機翼
+    const G1 = '#5d6b3a', G2 = '#788a4a', G3 = '#3f4a28';
+    if (!front) { R_(12, -17, 82, 11, G1); R_(12, -17, 82, 2, G2); R_(2, -14, 12, 6, G1); R_(-2, -12, 6, 3, G1); R_(4, -30, 9, 15, G1); R_(6, -30, 5, 2, G2); R_(94, -16, 7, 9, G3); R_(12, -7, 78, 1, G3);
+      R_(54, -23, 20, 6, '#10151e'); R_(54, -24, 20, 1, G3); R_(54, -24, 1, 7, G3); R_(63, -24, 1, 7, G3); R_(73, -24, 1, 7, G3);
+      for (let j = 0; j < 9; j++) { const h = hash(L.z * 91 + j * 11); R_(14 + Math.floor(h * 76), -15 + Math.floor(hash(j * 5 + L.z) * 7), 2, 1, j % 2 ? '#8a5a3c' : '#2fbf71'); }
+      R_(30, -6, 3, 6, G3); }
+    else { R_(38, -11, 40, 4, G2); R_(34, -10, 6, 3, G2); R_(38, -7, 40, 1, G3); R_(24, -3, 30, 3, G1); R_(22, -2, 4, 2, G1);          // 機翼（朝向鏡頭）和掉在沙上的翼尖
+      R_(101, -13, 3, 3, '#9aa3ad'); R_(102, -24, 1, 11, '#9aa3ad'); R_(102, -10, 1, 9, '#9aa3ad'); R_(104, -12, 6, 1, '#9aa3ad'); }   // 螺旋槳
+  }
+}
 function drawIdle(now) {
   const t = now / 1000;
   for (let y = 0; y < H; y += 6) { const f = y / H * 0.7; ctx.fillStyle = `rgb(${mix(58, 6, f)},${mix(168, 36, f)},${mix(222, 88, f)})`; ctx.fillRect(0, y, W, 6); }
@@ -1031,7 +1123,7 @@ function drawIdle(now) {
 
 resize(); showScreen('scrMenu'); requestAnimationFrame(draw);
 addEventListener('resize', updateTouchUI);
-window.__dtg = { bonusMult, coachY, SND, fmt, TYPES, ATTACK, coachSees, feature, SAND_Y, R, NET, HOST, get roster() { return roster; }, get myId() { return myId; }, keys, rules: { PXM, GAME_T }, coachDist };
+window.__dtg = { landmark, lmAt, coachTargetY, LM_H, bonusMult, coachY, SND, fmt, TYPES, ATTACK, coachSees, feature, SAND_Y, R, NET, HOST, get roster() { return roster; }, get myId() { return myId; }, keys, rules: { PXM, GAME_T }, coachDist };
 })();
 </script>
 </body>
