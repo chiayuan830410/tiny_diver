@@ -1,7 +1,7 @@
 // 生物的行為：每隻同一時間只在一個狀態（見 types.ts 的 CState），所有移動都經過 tryMove，所以不會穿牆。
 import { SPECIES, SP, Species } from '../species.js';
 import { SAND_Y, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from '../rules.js';
-import { solidAt, groundY } from '../terrain.js';
+import { solidAt, groundY, roofGap } from '../terrain.js';
 import { rand, randIn, clamp, r1 } from '../util.js';
 import { Game, Creature, Diver, CState } from './types.js';
 import { stepSchools } from './boids.js';
@@ -54,6 +54,7 @@ export function startFlee(g: Game, c: Creature, dir: number, speed: number, vy =
     c.panic = Math.max(c.panic, 1.6); c.vx = dir * speed; c.vy = vy; c.st = 'school';
     return;
   }
+  if (vy < 0 && roofGap(g.seed, c.x, c.y - Math.min(SPECIES[c.sp].hh, 8), 16) < 16) vy = 2;   // 頭上有岩頂就不往上逃
   c.st = 'flee'; c.vx = dir * speed; c.vy = vy; c.t = randIn(FLEE_T);
 }
 /** 平靜下來：群游的回去群游、巡游的恢復巡游；有固定位置的，原位沒人就游回去，有人就在現在的地方找新位置 */

@@ -1,12 +1,14 @@
 import { SPECIES, SP } from "../species.js";
-import { SAND_Y, CELL, SPAWN_R, SCREEN_TARGET, SCREEN_HALF, ZONE_SCHOOLS, FEED_FISH, FEED_SHARK_P } from "../rules.js";
-import { feature, lmAt, groundY, ZONE } from "../terrain.js";
+import { ROOF_GAP, SAND_Y, CELL, SPAWN_R, SCREEN_TARGET, SCREEN_HALF, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js";
 import { hash } from "../util.js";
 import { rand, clamp } from "../util.js";
 import { addCreature, freeY } from "./creatures.js";
 const still = (g, key, x, y, init = {}) => addCreature(g, key, x, freeY(g, key, x, y), init);
 function hover(g, key, x, y, r) {
   y = freeY(g, key, x, y);
+  const s = SPECIES[SP[key]], hh = Math.min(s.hh, 8);
+  for (let k = 0; k < 8 && roofGap(g.seed, x, y - hh - r, ROOF_GAP) < ROOF_GAP && !solidAt(g.seed, x, y + 2, Math.min(s.hw, 5), hh); k++) y += 2;
   return addCreature(g, key, x, y, { home: { x, y, r } });
 }
 function cruise(g, key, x, y, vx, amp, wf, init = {}) {
@@ -19,7 +21,9 @@ function school(g, key, x, y, n, tight) {
   if (!g.noSpawn && nearby(g, x) + n > SCREEN_TARGET * 1.25) return;
   const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band = [Math.max(8, y - spread - 6), Math.min(SAND_Y - 8, y + spread + 6)];
   for (let k = 0; k < n; k++) {
-    const fx = x + rand(-spread, spread) * 1.4, fy = freeY(g, key, fx, clamp(y + rand(-spread, spread), 10, groundY(g.seed, fx) - 4));
+    const fx = x + rand(-spread, spread) * 1.4;
+    let fy = freeY(g, key, fx, clamp(y + rand(-spread, spread), 10, groundY(g.seed, fx) - 4));
+    for (let k2 = 0; k2 < 5 && roofGap(g.seed, fx, fy - 2, ROOF_GAP) < ROOF_GAP && !solidAt(g.seed, fx, fy + 2, Math.min(SPECIES[SP[key]].hw, 5), Math.min(SPECIES[SP[key]].hh, 8)); k2++) fy += 2;
     const a = Math.random() * 6.28;
     addCreature(g, key, fx, fy, { vx: Math.cos(a) * P.speed, vy: Math.sin(a) * P.speed * 0.5, band, home: { x, y, r: 0 } });
   }
@@ -50,7 +54,10 @@ const SCHOOL_AT = {
 const SCHOOL_KEYS = Object.keys(SCHOOL_AT), TIGHT = { flying: 5, needle: 4, catfish: 6 };
 function zoneSchools(seed, x) {
   const z = Math.floor(x / ZONE), pool = SCHOOL_KEYS.slice(), out = [];
-  for (let k = 0; k < ZONE_SCHOOLS; k++) out.push(pool.splice(Math.floor(hash(seed * 7477 + z * 911 + k * 53 | 0) * pool.length), 1)[0]);
+  const u1 = Math.max(1e-9, hash(seed * 3319 + z * 127 | 0)), u2 = hash(seed * 9173 + z * 419 | 0);
+  const normal = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+  const count = clamp(Math.round(ZONE_SCHOOLS_MEAN + ZONE_SCHOOLS_SD * normal), 1, pool.length);
+  for (let k = 0; k < count; k++) out.push(pool.splice(Math.floor(hash(seed * 7477 + z * 911 + k * 53 | 0) * pool.length), 1)[0]);
   return out;
 }
 function spawnLandmark(g, type, X, r) {
@@ -66,7 +73,7 @@ function spawnLandmark(g, type, X, r) {
     still(g, "lobster", X + 92, S - 19);
     hover(g, "grouper", X + 60, S - 23, 1);
     for (let k = 0; k < 6; k++) hover(g, "rtooth", X + rand(20, 100), S - rand(72, 100), 3);
-    school(g, "glass", X + 62, S - 23, 18, 4);
+    school(g, "glass", X + 62, S - 23, 10, 3);
     still(g, "shrimp", X + 50, S - 19);
     hover(g, "emperor", X + 112, S - 40, 4);
     still(g, "crinoid", X + 60, S - 65);

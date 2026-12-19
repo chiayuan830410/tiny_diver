@@ -3,15 +3,15 @@ import { hash } from "./util.js";
 const ZONE = 480;
 const LM_TYPES = ["rocks", "reef", "cave", "wreck", "plane"];
 const LM_W = { rocks: 126, reef: 120, cave: 130, wreck: 150, plane: 112 };
-const LM_H = { rocks: 58, reef: 40, cave: 0, wreck: 58, plane: 40 };
+const LM_H = { rocks: 62, reef: 40, cave: 0, wreck: 58, plane: 40 };
 const LM_SOLID = {
-  rocks: [[6, -16, 120, 0], [22, -58, 104, -30]],
+  rocks: [[6, -16, 120, 0], [2, -10, 124, 0], [22, -58, 104, -30], [28, -62, 94, -58], [18, -52, 108, -34]],
   // 上下兩層石頭，中間夾一條橫向的洞
-  reef: [[6, -22, 52, 0], [36, -40, 114, -22]],
+  reef: [[6, -22, 52, 0], [2, -10, 52, 0], [36, -40, 114, -22], [30, -34, 40, -22]],
   // 珊瑚礁：左邊是礁體，右邊伸出一大片礁棚，底下是可以鑽進去的凹洞
-  cave: [[0, -72, 130, -36]],
+  cave: [[0, -72, 130, -36], [12, -78, 116, -72]],
   // 岩拱：頂是實心的，底下是通道
-  wreck: [[0, -36, 66, -30], [84, -36, 150, -30], [4, -6, 146, 0], [0, -30, 6, -6]],
+  wreck: [[0, -36, 66, -30], [84, -36, 150, -30], [4, -6, 146, 0], [0, -30, 6, -6], [-6, -40, 4, -30]],
   // 沉船：甲板（中間有艙口）、船底、船頭；船尾破了
   plane: [[12, -24, 94, -13], [4, -38, 13, -24], [2, -21, 12, -15]]
   // 飛機：機身架高，底下可以鑽
@@ -60,7 +60,15 @@ function gh(seed, x) {
   gcache.set(key, v);
   return v;
 }
-const groundY = (seed, x) => SAND_Y - gh(seed, x);
+function rockAt(seed, x) {
+  const i = Math.floor(x / CELL);
+  for (const j of [i, i - 1]) {
+    const F = feature(seed, j);
+    if (F.k === "rock" && x >= F.x - 1 && x <= F.x + 13 || F.k === "flat" && x >= F.x - 2 && x <= F.x + 28) return SAND_Y - gh(seed, x) - (F.gy - F.hgt) > 0 ? SAND_Y - gh(seed, x) - (F.gy - F.hgt) : 0;
+  }
+  return 0;
+}
+const groundY = (seed, x) => SAND_Y - gh(seed, x) - rockAt(seed, x);
 function solidAt(seed, x, y, hw, hh) {
   for (let px = x - hw + 1; ; px += GCOL) {
     const q = Math.min(px, x + hw - 1);
@@ -74,6 +82,17 @@ function solidAt(seed, x, y, hw, hh) {
   }
   return false;
 }
+function roofGap(seed, x, top, max) {
+  if (!lmAt(seed, x)) return max;
+  for (let k = 0; k < max; k += 2) if (solidAt(seed, x, top - k - 1, 1, 1)) return k;
+  return max;
+}
+function floorGap(seed, x, bottom, max) {
+  if (lmAt(seed, x)) {
+    for (let k = 0; k < max; k += 2) if (solidAt(seed, x, bottom + k + 1, 1, 1)) return k;
+  }
+  return groundY(seed, x) - bottom;
+}
 function lineBlocked(seed, x0, y0, x1, y1) {
   const d = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(d / 3));
   for (let i = 1; i < n; i++) {
@@ -82,7 +101,16 @@ function lineBlocked(seed, x0, y0, x1, y1) {
   }
   return false;
 }
+const fcache = /* @__PURE__ */ new Map();
 function feature(seed, i) {
+  const key = seed * 100003 + i, hit = fcache.get(key);
+  if (hit) return hit;
+  if (fcache.size > 4e3) fcache.clear();
+  const F = makeFeature(seed, i);
+  fcache.set(key, F);
+  return F;
+}
+function makeFeature(seed, i) {
   const h = hash(seed * 7919 + i * 104729 | 0), h2 = hash(seed * 31 + i * 7907 | 0), h3 = hash(seed * 17 + i * 6133 | 0);
   const x = i * CELL + 6 + Math.floor(h2 * 14);
   if (lmAt(seed, i * CELL + 4) || lmAt(seed, i * CELL + CELL - 4)) return { k: "lm", x, hgt: 0, v: h3, gy: SAND_Y };
@@ -133,11 +161,13 @@ export {
   coachY,
   coralAt,
   feature,
+  floorGap,
   gh,
   groundY,
   landmark,
   lineBlocked,
   lmAt,
+  roofGap,
   solidAt
 };
 //# sourceMappingURL=terrain.js.map

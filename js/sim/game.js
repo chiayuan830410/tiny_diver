@@ -45,7 +45,7 @@ function newGame(players, seed = 1 + Math.floor(Math.random() * 9e4)) {
     gw: 0,
     ga: 0,
     over: false,
-    coach: { x: 0, y: 12, st: 0, timer: rand(3, 5), stop: 0, gap: 2 },
+    coach: { x: 0, y: 12, st: 0, timer: rand(3, 5), stop: 0, gap: 2, tgt: 0, tt: 0 },
     divers: /* @__PURE__ */ new Map(),
     cr: [],
     spawned: /* @__PURE__ */ new Set([-1, 0]),

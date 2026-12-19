@@ -11,7 +11,8 @@
 //   6. 不想移動的魚會記得自己停下來的位置，繞著它游（很多隻一起繞就是魚球、梭魚風暴）
 //   7. 待在自己喜歡的深度
 import { SPECIES } from '../species.js';
-import { groundY } from '../terrain.js';
+import { floorGap, roofGap } from '../terrain.js';
+import { ROOF_GAP } from '../rules.js';
 import { clamp } from '../util.js';
 import { Game, Creature, Diver, PH } from './types.js';
 import { tryMove } from './creatures.js';
@@ -62,8 +63,9 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
       fear *= 0.45;
     }
     // 5. 躲人、躲掠食者（10. 靠近海床時往旁邊躲，不往下躲）
-    const alt = P.alt ?? 8, gap = groundY(g.seed, c.x) - (c.y + Math.min(s.hh, 8)), low = gap < alt + 8;
-    const flee = (dx: number, dy: number, k: number) => { let kx = dx * k, ky = dy * k; if (low && ky > 0) { kx += (dx !== 0 ? Math.sign(dx) : c.ph > 3.14 ? 1 : -1) * ky; ky = 0; } fx += kx; fy += ky; };
+    const alt = P.alt ?? 8, hh = Math.min(s.hh, 8), gap = floorGap(g.seed, c.x, c.y + hh, alt + 10), low = gap < alt + 8;
+    const roof = roofGap(g.seed, c.x, c.y - hh, ROOF_GAP + 8), high = roof < ROOF_GAP + 8;
+    const flee = (dx: number, dy: number, k: number) => { let kx = dx * k, ky = dy * k; if ((low && ky > 0) || (high && ky < 0)) { kx += (dx !== 0 ? Math.sign(dx) : c.ph > 3.14 ? 1 : -1) * Math.abs(ky); ky = 0; } fx += kx; fy += ky; };
     for (const d of divers) {
       const dx = c.x - d.x, dy = c.y - d.y, dd = Math.hypot(dx, dy);
       if (dd < fear && dd > 0.01) { flee(dx / dd, dy / dd, (1 - dd / fear) * 240); c.panic = Math.max(c.panic, 0.6); }
@@ -84,7 +86,8 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     // 7. 喜歡的深度
     if (c.band) { if (c.y < c.band[0]) fy += (c.band[0] - c.y) * 2; else if (c.y > c.band[1]) fy -= (c.y - c.band[1]) * 2; }
     // 9. 離腳下的海床太近就往上游
-    if (gap < alt) fy -= (alt - gap) * 8;
+    if (high && gap + roof < alt + ROOF_GAP + 2) fy += (gap - roof) * 9;   // 上下都很窄：游在正中間
+    else { if (gap < alt) fy -= (alt - gap) * 8; if (roof < ROOF_GAP) fy += (ROOF_GAP - roof) * 8; }   // 頭上有岩頂：往下讓開
     ax[i] = fx; ay[i] = fy;
   }
 

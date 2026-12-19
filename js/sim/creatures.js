@@ -1,6 +1,6 @@
 import { SPECIES, SP } from "../species.js";
 import { SAND_Y, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from "../rules.js";
-import { solidAt, groundY } from "../terrain.js";
+import { solidAt, groundY, roofGap } from "../terrain.js";
 import { rand, randIn, clamp, r1 } from "../util.js";
 import { stepSchools } from "./boids.js";
 function addCreature(g, key, x, y, init = {}) {
@@ -82,6 +82,7 @@ function startFlee(g, c, dir, speed, vy = 0) {
     c.st = "school";
     return;
   }
+  if (vy < 0 && roofGap(g.seed, c.x, c.y - Math.min(SPECIES[c.sp].hh, 8), 16) < 16) vy = 2;
   c.st = "flee";
   c.vx = dir * speed;
   c.vy = vy;

@@ -34,6 +34,10 @@ const LOOK_HOLD = [1.2, 2.2];
 const SHOW_P = 0.55;
 const SHOW_T = [2.5, 4.5];
 const SHOW_GAP = 3;
+const RARE_FINE = 100;
+const RARE_AHEAD = 14 * PXM, RARE_UP = 10 * PXM;
+const RARE_NEAR = 3 * PXM;
+const RARE_GIVEUP = 10;
 const GATHER_GAP = [25, 45];
 const GATHER_WARN = 10;
 const GATHER_T = 3;
@@ -53,8 +57,10 @@ const FREE_R = 330;
 const ACTIVE_R = 270;
 const VIEW_X = 210, VIEW_Y = 135;
 const SCREEN_TARGET = 40;
+const ROOF_GAP = 10;
 const SCREEN_HALF = 160;
-const ZONE_SCHOOLS = 3;
+const ZONE_SCHOOLS_MEAN = 2.5;
+const ZONE_SCHOOLS_SD = 1;
 const CALM_SPEED = 22;
 const FLEE_T = [1.6, 2.4];
 const INK_T = 5;
@@ -117,12 +123,18 @@ export {
   PHONE_VIEW_H,
   PHONE_VIEW_W,
   PXM,
+  RARE_AHEAD,
+  RARE_FINE,
+  RARE_GIVEUP,
+  RARE_NEAR,
+  RARE_UP,
   REACH_MAX,
   REACH_MIN,
   REACH_T,
   RETOUCH_T,
   RING_FINE,
   RING_M,
+  ROOF_GAP,
   SAND_Y,
   SCREEN_HALF,
   SCREEN_TARGET,
@@ -144,6 +156,7 @@ export {
   VIS_R,
   WARN_AIR,
   WORLD_H,
-  ZONE_SCHOOLS
+  ZONE_SCHOOLS_MEAN,
+  ZONE_SCHOOLS_SD
 };
 //# sourceMappingURL=rules.js.map

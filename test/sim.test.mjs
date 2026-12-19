@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { newGame, stepGame } from '../js/sim/game.js';
 import { addCreature } from '../js/sim/creatures.js';
-import { school, spawnCell } from '../js/sim/spawn.js';
+import { school, spawnCell, zoneSchools } from '../js/sim/spawn.js';
 import { coachSees, coachDist } from '../js/sim/coach.js';
 import { results } from '../js/sim/dive.js';
 import { makeSnap, snapFor } from '../js/sim/snapshot.js';
@@ -355,6 +355,42 @@ test('牛港鰺會游過來繞著人；鰕虎和槍蝦人靠近就躲', () => {
   const g2 = mk(); const d2 = me(g2); d2.x = -200; g2.coach.x = -120; d2.y = S - 5;
   const goby = addCreature(g2, 'goby', -40, S - 1), ps = addCreature(g2, 'pshrimp', -35, S - 1);
   d2.x = -75; run(g2, 0.5); assert.equal(goby.st, 'idle'); d2.x = -60; run(g2, 0.3); assert.equal(goby.st, 'hide'); assert.equal(ps.st, 'hide');
+});
+
+test('洞裡的魚不會被擠到洞頂：人從下面游過，魚往兩邊散開', () => {
+  let L = null; for (let z = 0; z < 40 && !L; z++) { const q = landmark(7, z); if (q && q.type === 'cave') L = q; }
+  const g = mk(1, 7), d = me(g); g.coach.x = L.x - 90; const roofY = S - 36;
+  school(g, 'soldier', L.x + 40, S - 26, 7, 6); school(g, 'glass', L.x + 64, S - 20, 24, 9);
+  let top = 0, n = 0, t = 0; run(g, 20, () => { t += DT; d.x = L.x + 65 + Math.sin(t * 0.9) * 55; d.y = S - 7 - Math.abs(Math.sin(t * 0.5)) * 8; d.inp = { dx: 0, dy: 0, k: 0 };
+    for (const c of g.cr) { n++; if (c.x > L.x && c.x < L.x + 130 && c.y - SPECIES[c.sp].hh - roofY < 4) top++; } });
+  assert.ok(top / n < 0.03, '貼著洞頂的比例 ' + (top / n * 100).toFixed(1) + '%');
+  // 石頭中間的橫洞只有 14px 高：魚要游在中間，不貼天花板也不貼地板
+  let K = null; for (let z = 0; z < 40 && !K; z++) { const q = landmark(7, z); if (q && q.type === 'rocks') K = q; }
+  const g2 = mk(1, 7), d2 = me(g2); g2.coach.x = K.x - 90; school(g2, 'glass', K.x + 62, S - 23, 10, 3);
+  let edge = 0, m = 0, t2 = 0; run(g2, 20, () => { t2 += DT; d2.x = K.x - 10 + Math.sin(t2 * 0.7) * 20; d2.y = S - 23; d2.inp = { dx: 0, dy: 0, k: 0 };
+    for (const c of g2.cr) { if (c.x < K.x + 24 || c.x > K.x + 102) continue; m++; if (c.y - 1 - (S - 30) < 2 || (S - 16) - (c.y + 1) < 1.5) edge++; } });
+  assert.ok(m > 1000 && edge / m < 0.12, '橫洞裡貼著上下的比例 ' + (edge / m * 100).toFixed(1) + '%（樣本 ' + m + '）');
+});
+
+test('每段海域的魚群種類數：2～3 種最常見，很多種很少見但會發生', () => {
+  const hist = {}; let n = 0;
+  for (let seed = 1; seed <= 40; seed++) for (let z = 0; z < 100; z++) { const ks = zoneSchools(seed, z * 480 + 5); assert.equal(new Set(ks).size, ks.length, '同一段不重複'); hist[ks.length] = (hist[ks.length] || 0) + 1; n++; }
+  const p = k => (hist[k] || 0) / n;
+  assert.ok(!hist[0], '至少 1 種'); assert.ok(p(2) > 0.28 && p(3) > 0.28, `2 種 ${(p(2) * 100).toFixed(0)}%、3 種 ${(p(3) * 100).toFixed(0)}%`);
+  assert.ok(p(2) > p(1) && p(3) > p(4) && p(4) > p(5), '越多越少見'); assert.ok(p(5) > 0 && p(5) < 0.05, '5 種：' + (p(5) * 100).toFixed(1) + '%');
+  assert.deepEqual(zoneSchools(7, 1000), zoneSchools(7, 1100), '同一段、同一個種子結果一樣');
+});
+
+test('教練會帶去看稀有生物：游向牠、靠近停下來介紹，然後回到原本的路線；普通的魚不追', () => {
+  const g = mk(); const c = g.coach; c.stop = 0; c.gap = 99; c.x = -90; c.y = S - 20; const d = me(g);
+  const ws = addCreature(g, 'whale', 20, S - 80, { cruise: { vx: 0, amp: 0, wf: 0.4, by: S - 80 }, vx: 0 });
+  addCreature(g, 'bfly', -40, S - 70, { home: { x: -40, y: S - 70, r: 0 } });
+  let top = 999, stopped = 0; run(g, 12, () => { d.x = c.x - 14; d.y = c.y; top = Math.min(top, c.y); if (c.stop > 0) stopped++; });
+  assert.ok(top < S - 60, '教練游上去看鯨鯊 最高 ' + (S - top).toFixed(0) + 'px'); assert.ok(stopped > 60, '停下來介紹'); assert.equal(ws.shown, true);
+  const x1 = c.x; let low = 0; run(g, 14, () => { d.x = c.x - 14; d.y = c.y; if (c.x < 80) low = Math.max(low, c.y); }); assert.ok(low > S - 32, '回到貼著海床的路線 ' + (S - low).toFixed(0)); assert.ok(c.x > x1 + 40, '繼續往前');
+  const g2 = mk(); const c2 = g2.coach; c2.stop = 0; c2.gap = 99; c2.x = -90; c2.y = S - 20;
+  addCreature(g2, 'bfly', -20, S - 70, { home: { x: -20, y: S - 70, r: 0 } });
+  let top2 = 999; run(g2, 6, () => { me(g2).x = c2.x - 14; me(g2).y = c2.y; top2 = Math.min(top2, c2.y); }); assert.ok(top2 > S - 30, '普通的魚不特地去看');
 });
 
 test('魚不會游進石頭和地形裡（多個種子、自動生成、跑 40 秒）', () => {

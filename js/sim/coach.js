@@ -1,6 +1,6 @@
-import { COACH_SPEED, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R } from "../rules.js";
+import { RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R } from "../rules.js";
 import { SPECIES } from "../species.js";
-import { coachTargetY, groundY, lineBlocked } from "../terrain.js";
+import { coachTargetY, groundY, lineBlocked, solidAt } from "../terrain.js";
 import { randIn, clamp } from "../util.js";
 import { PH } from "./types.js";
 function coachDist(c, d) {
@@ -38,8 +38,36 @@ function stepCoach(g, dt) {
   }
   if (c.st === 0) {
     if (g.ph === PH.BOTTOM && c.stop <= 0 && !waiting) {
-      c.x += COACH_SPEED * dt;
-      c.y += clamp(coachTargetY(g.seed, c.x) - c.y, -40 * dt, 40 * dt);
+      let rare = c.tgt ? g.cr.find((o) => o.id === c.tgt && !o.dead) : void 0;
+      if (!rare) {
+        c.tgt = 0;
+        c.tt = 0;
+        rare = g.cr.find((o) => {
+          const s = SPECIES[o.sp], dx = o.x - c.x;
+          return !o.shown && (s.isProtected || s.fine >= RARE_FINE) && o.st !== "hide" && dx > -10 && dx < RARE_AHEAD && Math.abs(o.y - c.y) < RARE_UP;
+        });
+        if (rare) c.tgt = rare.id;
+      }
+      const path = coachTargetY(g.seed, c.x + COACH_SPEED * dt);
+      let wantY = path;
+      if (rare) {
+        c.tt += dt;
+        const dx = rare.x - c.x, dist = Math.hypot(dx, rare.y - c.y);
+        wantY = clamp(rare.y + 6, SURFACE_Y + 12, path);
+        if (dist < RARE_NEAR + SPECIES[rare.sp].hw || dx < -10 || c.tt > RARE_GIVEUP) {
+          if (dist < RARE_NEAR + SPECIES[rare.sp].hw + 10) {
+            c.stop = randIn(SHOW_T);
+            c.gap = SHOW_GAP;
+          }
+          rare.shown = true;
+          c.tgt = 0;
+          c.tt = 0;
+        }
+      }
+      if (rare && rare.x - c.x < 6) {
+      } else c.x += COACH_SPEED * dt;
+      const ny = c.y + clamp(wantY - c.y, -40 * dt, 40 * dt);
+      if (!solidAt(g.seed, c.x, ny, 8, 3) || ny < c.y) c.y = ny;
     }
     if (c.timer <= 0) {
       c.st = 1;

@@ -73,6 +73,8 @@ export interface Coach {
   timer: number;           // 回頭狀態機的計時
   stop: number;            // 停下來介紹生物還剩幾秒
   gap: number;             // 還要游幾秒才會再停
+  tgt: number;             // 正要帶去看的稀有生物 id（0 = 沒有）
+  tt: number;              // 已經追了幾秒
 }
 
 /** 潛水流程的階段 */

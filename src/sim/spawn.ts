@@ -1,8 +1,8 @@
 // 生物在哪裡出現：跟著棲地（海床每 40px 一格的小地形、每 480px 一處的大地形）生成，每格只生成一次。
 // 魚群不是一個東西：school() 只是在同一個地方放下很多隻單獨的魚，之後怎麼游由每隻自己決定（見 boids.ts）。
 import { SPECIES, SP } from '../species.js';
-import { SAND_Y, CELL, SPAWN_R, SCREEN_TARGET, SCREEN_HALF, ZONE_SCHOOLS, FEED_FISH, FEED_SHARK_P } from '../rules.js';
-import { feature, lmAt, groundY, ZONE } from '../terrain.js';
+import { ROOF_GAP, SAND_Y, CELL, SPAWN_R, SCREEN_TARGET, SCREEN_HALF, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from '../rules.js';
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from '../terrain.js';
 import { hash } from '../util.js';
 import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
@@ -13,6 +13,8 @@ const still = (g: Game, key: string, x: number, y: number, init: Partial<Creatur
 /** 在原地小範圍晃的 */
 function hover(g: Game, key: string, x: number, y: number, r: number): Creature {
   y = freeY(g, key, x, y);
+  const s = SPECIES[SP[key]], hh = Math.min(s.hh, 8);
+  for (let k = 0; k < 8 && roofGap(g.seed, x, y - hh - r, ROOF_GAP) < ROOF_GAP && !solidAt(g.seed, x, y + 2, Math.min(s.hw, 5), hh); k++) y += 2;   // 離岩頂遠一點
   return addCreature(g, key, x, y, { home: { x, y, r } });
 }
 /** 朝一個方向巡游的 */
@@ -27,7 +29,9 @@ export function school(g: Game, key: string, x: number, y: number, n?: number, t
   if (!g.noSpawn && nearby(g, x) + n > SCREEN_TARGET * 1.25) return;   // 加進去會太擠就不生成
   const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band: [number, number] = [Math.max(8, y - spread - 6), Math.min(SAND_Y - 8, y + spread + 6)];
   for (let k = 0; k < n; k++) {
-    const fx = x + rand(-spread, spread) * 1.4, fy = freeY(g, key, fx, clamp(y + rand(-spread, spread), 10, groundY(g.seed, fx) - 4));
+    const fx = x + rand(-spread, spread) * 1.4;
+    let fy = freeY(g, key, fx, clamp(y + rand(-spread, spread), 10, groundY(g.seed, fx) - 4));
+    for (let k = 0; k < 5 && roofGap(g.seed, fx, fy - 2, ROOF_GAP) < ROOF_GAP && !solidAt(g.seed, fx, fy + 2, Math.min(SPECIES[SP[key]].hw, 5), Math.min(SPECIES[SP[key]].hh, 8)); k++) fy += 2;   // 離岩頂遠一點（底下有空間才往下）
     const a = Math.random() * 6.28;
     addCreature(g, key, fx, fy, { vx: Math.cos(a) * P.speed, vy: Math.sin(a) * P.speed * 0.5, band, home: { x, y, r: 0 } });
   }
@@ -52,7 +56,10 @@ const SCHOOL_KEYS = Object.keys(SCHOOL_AT), TIGHT: Record<string, number> = { fl
 /** 這一段海域會出現哪幾種魚群：由種子決定 */
 export function zoneSchools(seed: number, x: number): string[] {
   const z = Math.floor(x / ZONE), pool = SCHOOL_KEYS.slice(), out: string[] = [];
-  for (let k = 0; k < ZONE_SCHOOLS; k++) out.push(pool.splice(Math.floor(hash((seed * 7477 + z * 911 + k * 53) | 0) * pool.length), 1)[0]);
+  const u1 = Math.max(1e-9, hash((seed * 3319 + z * 127) | 0)), u2 = hash((seed * 9173 + z * 419) | 0);
+  const normal = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);   // 標準常態分布的亂數（由種子決定）
+  const count = clamp(Math.round(ZONE_SCHOOLS_MEAN + ZONE_SCHOOLS_SD * normal), 1, pool.length);
+  for (let k = 0; k < count; k++) out.push(pool.splice(Math.floor(hash((seed * 7477 + z * 911 + k * 53) | 0) * pool.length), 1)[0]);
   return out;
 }
 
@@ -62,7 +69,7 @@ function spawnLandmark(g: Game, type: string, X: number, r: number): void {
     still(g, 'octopus', X + 58, S - 61); still(g, 'slug', X + 34, S - 60); still(g, 'moray', X + 44, S - 19); hover(g, 'puffer', X + 76, S - 23, 2);
     still(g, 'urchin', X + 2, S - 3); still(g, 'urchin', X + 124, S - 3); still(g, 'star', X + 64, S - 18); still(g, 'lobster', X + 92, S - 19); hover(g, 'grouper', X + 60, S - 23, 1);
     for (let k = 0; k < 6; k++) hover(g, 'rtooth', X + rand(20, 100), S - rand(72, 100), 3);
-    school(g, 'glass', X + 62, S - 23, 18, 4);   // 擠在石頭中間的洞裡
+    school(g, 'glass', X + 62, S - 23, 10, 3);   // 擠在石頭中間的洞裡（洞只有 1.5 公尺高，放少一點）
     still(g, 'shrimp', X + 50, S - 19); hover(g, 'emperor', X + 112, S - 40, 4); still(g, 'crinoid', X + 60, S - 65); still(g, 'scorp', X + 90, S - 61);
   } else if (type === 'reef') {
     hover(g, 'bfly', X + 20, S - 31, 4); hover(g, 'bfly', X + 60, S - 49, 4); hover(g, 'parrot', X + 82, S - 48, 3); hover(g, 'ctrig', X + 102, S - 50, 5);

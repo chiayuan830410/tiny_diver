@@ -11,14 +11,14 @@ export const ZONE = 480;   // 每 480px 一處大地形
 const LM_TYPES: LandmarkType[] = ['rocks', 'reef', 'cave', 'wreck', 'plane'];
 export const LM_W: Record<LandmarkType, number> = { rocks: 126, reef: 120, cave: 130, wreck: 150, plane: 112 };
 /** 教練要從多高的地方越過去；0 代表從底下鑽過 */
-export const LM_H: Record<LandmarkType, number> = { rocks: 58, reef: 40, cave: 0, wreck: 58, plane: 40 };
+export const LM_H: Record<LandmarkType, number> = { rocks: 62, reef: 40, cave: 0, wreck: 58, plane: 40 };
 
 /** 實心的部分。每一塊是 [左, 上, 右, 下]，以地形左邊和沙地為原點（上方是負的）。沒被蓋住的地方就是洞 */
 export const LM_SOLID: Record<LandmarkType, number[][]> = {
-  rocks: [[6, -16, 120, 0], [22, -58, 104, -30]],                                   // 上下兩層石頭，中間夾一條橫向的洞
-  reef: [[6, -22, 52, 0], [36, -40, 114, -22]],                                      // 珊瑚礁：左邊是礁體，右邊伸出一大片礁棚，底下是可以鑽進去的凹洞
-  cave: [[0, -72, 130, -36]],                                                        // 岩拱：頂是實心的，底下是通道
-  wreck: [[0, -36, 66, -30], [84, -36, 150, -30], [4, -6, 146, 0], [0, -30, 6, -6]], // 沉船：甲板（中間有艙口）、船底、船頭；船尾破了
+  rocks: [[6, -16, 120, 0], [2, -10, 124, 0], [22, -58, 104, -30], [28, -62, 94, -58], [18, -52, 108, -34]],                                   // 上下兩層石頭，中間夾一條橫向的洞
+  reef: [[6, -22, 52, 0], [2, -10, 52, 0], [36, -40, 114, -22], [30, -34, 40, -22]],                                      // 珊瑚礁：左邊是礁體，右邊伸出一大片礁棚，底下是可以鑽進去的凹洞
+  cave: [[0, -72, 130, -36], [12, -78, 116, -72]],                                                        // 岩拱：頂是實心的，底下是通道
+  wreck: [[0, -36, 66, -30], [84, -36, 150, -30], [4, -6, 146, 0], [0, -30, 6, -6], [-6, -40, 4, -30]], // 沉船：甲板（中間有艙口）、船底、船頭；船尾破了
   plane: [[12, -24, 94, -13], [4, -38, 13, -24], [2, -21, 12, -15]],                 // 飛機：機身架高，底下可以鑽
 };
 
@@ -69,7 +69,17 @@ export function gh(seed: number, x: number): number {
   gcache.set(key, v);
   return v;
 }
-export const groundY = (seed: number, x: number) => SAND_Y - gh(seed, x);
+/** 海床上的小石頭（礁石、平石）在這個位置有多高；不在石頭上就是 0 */
+function rockAt(seed: number, x: number): number {
+  const i = Math.floor(x / CELL);
+  for (const j of [i, i - 1]) {
+    const F = feature(seed, j);
+    if ((F.k === 'rock' && x >= F.x - 1 && x <= F.x + 13) || (F.k === 'flat' && x >= F.x - 2 && x <= F.x + 28)) return SAND_Y - gh(seed, x) - (F.gy - F.hgt) > 0 ? SAND_Y - gh(seed, x) - (F.gy - F.hgt) : 0;
+  }
+  return 0;
+}
+/** 這個位置實心的表面在哪個高度（礁石加上上面的小石頭） */
+export const groundY = (seed: number, x: number) => SAND_Y - gh(seed, x) - rockAt(seed, x);
 
 /** 這個大小的東西在這個位置會不會卡進礁石或大地形 */
 export function solidAt(seed: number, x: number, y: number, hw: number, hh: number): boolean {
@@ -85,6 +95,17 @@ export function solidAt(seed: number, x: number, y: number, hw: number, hh: numb
   }
   return false;
 }
+/** 頭頂往上 max 像素內有沒有岩頂；有的話回傳離它多遠，沒有回傳 max（只有大地形才有岩頂） */
+export function roofGap(seed: number, x: number, top: number, max: number): number {
+  if (!lmAt(seed, x)) return max;
+  for (let k = 0; k < max; k += 2) if (solidAt(seed, x, top - k - 1, 1, 1)) return k;
+  return max;
+}
+/** 腳下離實心的地面多遠（在大地形裡，地面可能是石頭或甲板，不只是海床）；超過 max 就回傳實際到海床的距離 */
+export function floorGap(seed: number, x: number, bottom: number, max: number): number {
+  if (lmAt(seed, x)) for (let k = 0; k < max; k += 2) if (solidAt(seed, x, bottom + k + 1, 1, 1)) return k;
+  return groundY(seed, x) - bottom;
+}
 /** 兩點之間有沒有被地形擋住（教練視線、伸手都用這個） */
 export function lineBlocked(seed: number, x0: number, y0: number, x1: number, y1: number): boolean {
   const d = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(d / 3));
@@ -96,7 +117,16 @@ export function lineBlocked(seed: number, x0: number, y0: number, x1: number, y1
 }
 
 /* ---------- 小地形：每 40px 一格 ---------- */
+const fcache = new Map<number, Feature>();
 export function feature(seed: number, i: number): Feature {
+  const key = seed * 100003 + i, hit = fcache.get(key);
+  if (hit) return hit;
+  if (fcache.size > 4000) fcache.clear();
+  const F = makeFeature(seed, i);
+  fcache.set(key, F);
+  return F;
+}
+function makeFeature(seed: number, i: number): Feature {
   const h = hash((seed * 7919 + i * 104729) | 0), h2 = hash((seed * 31 + i * 7907) | 0), h3 = hash((seed * 17 + i * 6133) | 0);
   const x = i * CELL + 6 + Math.floor(h2 * 14);
   if (lmAt(seed, i * CELL + 4) || lmAt(seed, i * CELL + CELL - 4)) return { k: 'lm', x, hgt: 0, v: h3, gy: SAND_Y };

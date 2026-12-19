@@ -1,5 +1,6 @@
 import { SPECIES } from "../species.js";
-import { groundY } from "../terrain.js";
+import { floorGap, roofGap } from "../terrain.js";
+import { ROOF_GAP } from "../rules.js";
 import { clamp } from "../util.js";
 import { PH } from "./types.js";
 import { tryMove } from "./creatures.js";
@@ -61,11 +62,12 @@ function stepSchools(g, active, divers, dt) {
       fy += clamp((ty - c.y) * 1.6, -60, 60);
       fear *= 0.45;
     }
-    const alt = P.alt ?? 8, gap = groundY(g.seed, c.x) - (c.y + Math.min(s.hh, 8)), low = gap < alt + 8;
+    const alt = P.alt ?? 8, hh = Math.min(s.hh, 8), gap = floorGap(g.seed, c.x, c.y + hh, alt + 10), low = gap < alt + 8;
+    const roof = roofGap(g.seed, c.x, c.y - hh, ROOF_GAP + 8), high = roof < ROOF_GAP + 8;
     const flee = (dx, dy, k) => {
       let kx = dx * k, ky = dy * k;
-      if (low && ky > 0) {
-        kx += (dx !== 0 ? Math.sign(dx) : c.ph > 3.14 ? 1 : -1) * ky;
+      if (low && ky > 0 || high && ky < 0) {
+        kx += (dx !== 0 ? Math.sign(dx) : c.ph > 3.14 ? 1 : -1) * Math.abs(ky);
         ky = 0;
       }
       fx += kx;
@@ -101,7 +103,11 @@ function stepSchools(g, active, divers, dt) {
       if (c.y < c.band[0]) fy += (c.band[0] - c.y) * 2;
       else if (c.y > c.band[1]) fy -= (c.y - c.band[1]) * 2;
     }
-    if (gap < alt) fy -= (alt - gap) * 8;
+    if (high && gap + roof < alt + ROOF_GAP + 2) fy += (gap - roof) * 9;
+    else {
+      if (gap < alt) fy -= (alt - gap) * 8;
+      if (roof < ROOF_GAP) fy += (ROOF_GAP - roof) * 8;
+    }
     ax[i] = fx;
     ay[i] = fy;
   }

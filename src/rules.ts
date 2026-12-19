@@ -43,6 +43,10 @@ export const LOOK_HOLD: [number, number] = [1.2, 2.2];  // 回頭持續
 export const SHOW_P = 0.55;                   // 經過海床生物時停下來介紹的機率
 export const SHOW_T: [number, number] = [2.5, 4.5];
 export const SHOW_GAP = 3;
+export const RARE_FINE = 100;                 // 金額多少以上算稀有（教練會特地帶去看）；保育類一律算
+export const RARE_AHEAD = 14 * PXM, RARE_UP = 10 * PXM;   // 前方多遠、上下多遠內的稀有生物會去看
+export const RARE_NEAR = 3 * PXM;             // 靠到多近停下來介紹
+export const RARE_GIVEUP = 10;                // 追幾秒還沒靠近就放棄
 export const GATHER_GAP: [number, number] = [25, 45];   // 兩次集合之間隔幾秒
 export const GATHER_WARN = 10;                // 搖鈴後幾秒開始集合
 export const GATHER_T = 3;                    // 集合持續幾秒
@@ -68,8 +72,10 @@ export const FREE_R = 330;                    // 離所有人都超過這個距�
 export const ACTIVE_R = 270;                  // 只計算潛水員周圍這個範圍內的生物
 export const VIEW_X = 210, VIEW_Y = 135;      // 只傳送玩家周圍這個範圍內的生物
 export const SCREEN_TARGET = 40;              // 一個畫面大約要有幾隻生物；到了就不再生成魚群和零散的生物
+export const ROOF_GAP = 10;                   // 魚離頭上的岩頂至少要多遠（像素，約 1 公尺）
 export const SCREEN_HALF = 160;               // 算「一個畫面」時，往左右各看多遠
-export const ZONE_SCHOOLS = 3;                // 每一段海域（一處大地形的間距）只會出現幾種魚群
+export const ZONE_SCHOOLS_MEAN = 2.5;         // 每一段海域會出現幾種魚群：常態分布的平均
+export const ZONE_SCHOOLS_SD = 1;             // 標準差（調大，出現很多種的機會就變高）
 export const CALM_SPEED = 22;                 // 平靜後游回去的速度
 export const FLEE_T: [number, number] = [1.6, 2.4];     // 受驚後逃多久
 export const INK_T = 5;                       // 墨汁擋視線幾秒
