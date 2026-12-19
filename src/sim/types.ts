@@ -1,0 +1,101 @@
+// 主機端的遊戲狀態。這個資料夾裡的程式不碰瀏覽器，可以直接在 Node 裡跑測試。
+
+/** 生物同一時間只會在一個狀態 */
+export type CState =
+  | 'idle'      // 待在自己的位置（不動，或在原地小範圍晃）
+  | 'cruise'    // 巡游：朝一個方向慢慢游過去
+  | 'school'    // 群游：照 boids 規則跟同伴一起游
+  | 'flee'      // 受驚逃開
+  | 'return'    // 平靜下來，游回原位或新位置
+  | 'hide'      // 躲起來（縮進洞、沙、殼）
+  | 'dive'      // 往下鑽進礁洞（紅牙鱗魨）
+  | 'hunt'      // 追獵物
+  | 'warn'      // 被摸後停住發抖，準備反擊
+  | 'charge'    // 朝潛水員衝過去
+  | 'surface';  // 游上水面換氣再下來（海龜、海蛇）
+
+export interface Creature {
+  id: number;
+  sp: number;              // species.ts 裡 SPECIES 的索引
+  x: number; y: number;
+  vx: number; vy: number;
+  st: CState;
+  t: number;               // 目前狀態的計時器
+  ph: number;              // 每隻不同的相位，讓擺動不同步
+  home?: { x: number; y: number; r: number };                    // 有固定位置的生物
+  cruise?: { vx: number; amp: number; wf: number; by: number };  // 巡游的生物
+  band?: [number, number]; // 群游的魚喜歡待的深度範圍
+  urge: number;            // 群游：現在多想移動（0～1）
+  panic: number;           // 群游：還要驚慌幾秒
+  pose: number;            // 1 = 正在吃海草
+  puff: number;            // 河豚還要鼓幾秒
+  up: number; ux: number; uy: number;      // 上水面換氣：0 上升、1 換氣、2 下降
+  target: number;          // 追的獵物 id
+  who: string;             // 要衝撞的潛水員 id
+  tx: number; ty: number;  // 衝撞或游回去的目標點
+  rs: number;              // 游回去的速度
+  bit: boolean;            // 這次衝撞已經咬到了
+  pcd: number;             // 還要幾秒才會再餓；-1 = 還沒設定
+  feed: number;            // 吃飼料：幾秒後衝向下一口；0 = 不是來吃飼料的
+  tb: Record<string, number>;   // 每個潛水員上次摸牠的時間
+  shown: boolean;          // 教練已經介紹過
+  dead: boolean;
+}
+
+export interface Diver {
+  id: string;
+  x: number; y: number;
+  face: number;            // 1 朝右、-1 朝左
+  score: number;
+  ch: number;              // 蓄力 0～1
+  rt: number;              // 伸手剩餘時間
+  rl: number;              // 這次伸手的長度
+  hit: boolean;            // 這次伸手已經摸到了
+  pk: number;              // 上一拍有沒有按著
+  stun: number;
+  lock: number;            // 入水動畫還剩幾秒（這段時間不能操作）
+  far: number; uns: number;   // 圈外、太遠的累計秒數
+  dpv: number; dpvN: number;  // 水推剩餘秒數、已經領過幾次
+  dex: Set<string>;        // 這一局摸到過的物種
+  inp: { dx: number; dy: number; k: number };
+}
+
+export interface Coach {
+  x: number; y: number;
+  st: number;              // 0 往前游、1 回頭前的預警、2 回頭
+  timer: number;           // 回頭狀態機的計時
+  stop: number;            // 停下來介紹生物還剩幾秒
+  gap: number;             // 還要游幾秒才會再停
+}
+
+/** 潛水流程的階段 */
+export const PH = { ENTRY: -1, BOTTOM: 0, DEPLOY: 1, STOP: 2, ASCEND: 3, BOAT: 4 } as const;
+
+export type GEvent = (string | number)[];
+export interface Ink { x: number; y: number; born: number }
+
+export interface Game {
+  seed: number;
+  time: number;
+  ph: number;
+  tl: number;              // 海底時間還剩幾秒
+  air: number;
+  pt: number;              // 目前階段的計時（安全停留、等船、入水）
+  et: number; t2: number;  // 100 bar 之後經過的秒數、預計總秒數（算殘壓用）
+  dp: number;              // 打浮力袋的進度 0～1
+  gt: number; gw: number; ga: number;   // 下次集合倒數、搖鈴後倒數、集合剩餘
+  over: boolean;
+  coach: Coach;
+  divers: Map<string, Diver>;
+  cr: Creature[];
+  spawned: Set<number>;    // 已經生成過生物的海床格子
+  lmDone: Set<number>;     // 已經生成過生物的大地形
+  cid: number;
+  ev: GEvent[];
+  inks: Ink[];
+  huntAcc: number;
+  noSpawn: boolean;        // 測試用：不自動生成生物
+}
+
+export interface Player { id: string; name: string; ci: number }
+export interface Result { id: string; name: string; ci: number; score: number; final: number; out: boolean; dist: number; dex: string[] }

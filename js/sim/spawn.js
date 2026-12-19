@@ -1,0 +1,210 @@
+import { SPECIES, SP } from "../species.js";
+import { SAND_Y, CELL, SPAWN_R, CROWD_MAX, FEED_FISH, FEED_SHARK_P } from "../rules.js";
+import { feature, lmAt, groundY } from "../terrain.js";
+import { rand, clamp } from "../util.js";
+import { addCreature, freeY } from "./creatures.js";
+const still = (g, key, x, y, init = {}) => addCreature(g, key, x, y, init);
+function hover(g, key, x, y, r) {
+  y = freeY(g, key, x, y);
+  return addCreature(g, key, x, y, { home: { x, y, r } });
+}
+function cruise(g, key, x, y, vx, amp, wf, init = {}) {
+  y = freeY(g, key, x, y);
+  return addCreature(g, key, x, y, { cruise: { vx, amp, wf, by: y }, vx, ...init });
+}
+function school(g, key, x, y, n) {
+  const P = SPECIES[SP[key]].school;
+  n = n ?? Math.round(rand(P.n[0], P.n[1]));
+  const spread = Math.sqrt(n) * P.sepR * 0.7, band = [Math.max(12, y - spread - 6), Math.min(SAND_Y - 8, y + spread + 6)];
+  for (let k = 0; k < n; k++) {
+    const fx = x + rand(-spread, spread) * 1.4, fy = freeY(g, key, fx, clamp(y + rand(-spread, spread), 10, groundY(g.seed, fx) - 4));
+    const a = Math.random() * 6.28;
+    addCreature(g, key, fx, fy, { vx: Math.cos(a) * P.speed, vy: Math.sin(a) * P.speed * 0.5, band, home: { x, y, r: 0 } });
+  }
+}
+function crowded(g, x) {
+  let n = 0;
+  for (const c of g.cr) if (Math.abs(c.x - x) < SPAWN_R) n++;
+  return n > CROWD_MAX;
+}
+function spawnLandmark(g, type, X, r) {
+  const S = SAND_Y;
+  if (type === "rocks") {
+    still(g, "octopus", X + 58, S - 61);
+    still(g, "slug", X + 34, S - 60);
+    still(g, "moray", X + 44, S - 19);
+    hover(g, "puffer", X + 76, S - 23, 2);
+    still(g, "urchin", X + 2, S - 3);
+    still(g, "urchin", X + 124, S - 3);
+    still(g, "star", X + 64, S - 18);
+    still(g, "lobster", X + 92, S - 19);
+    hover(g, "grouper", X + 60, S - 23, 1);
+    for (let k = 0; k < 6; k++) hover(g, "rtooth", X + rand(20, 100), S - rand(72, 100), 3);
+  } else if (type === "reef") {
+    hover(g, "bfly", X + 20, S - 31, 4);
+    hover(g, "bfly", X + 60, S - 49, 4);
+    hover(g, "parrot", X + 82, S - 48, 3);
+    hover(g, "ctrig", X + 102, S - 50, 5);
+    hover(g, "lion", X + 84, S - 10, 2);
+    still(g, "moray", X + 58, S - 3);
+    still(g, "lobster", X + 70, S - 3);
+    for (let k = 0; k < 4; k++) hover(g, "domino", X + rand(42, 104), S - rand(45, 55), 2);
+    school(g, "sgt", X + 60, S - 70, 7);
+    still(g, "shorse", X + 118, S - 8);
+    still(g, "clam", X + 24, S - 25);
+    still(g, "clam", X + 92, S - 43);
+    school(g, "bait", X + 70, S - 66, 14);
+  } else if (type === "cave") {
+    still(g, "wtip", X + 64, S - 4);
+    still(g, "moray", X + 24, S - 3);
+    hover(g, "lion", X + 44, S - 28, 2);
+    hover(g, "lion", X + 92, S - 26, 2);
+    school(g, "grunt", X + 60, S - 16, 9);
+    still(g, "octopus", X + 70, S - 75);
+    hover(g, "grouper", X + 104, S - 10, 2);
+    still(g, "lobster", X + 40, S - 3);
+  } else if (type === "wreck") {
+    school(g, "grunt", X + 70, S - 66, 11);
+    hover(g, "lion", X + 78, S - 16, 2);
+    hover(g, "lion", X + 112, S - 44, 2);
+    still(g, "moray", X + 27, S - 9);
+    hover(g, "grouper", X + 120, S - 16, 2);
+    hover(g, "cuttle", X - 12, S - 8, 2);
+    still(g, "octopus", X + 40, S - 9);
+    hover(g, "bat", X + 20, S - 52, 3);
+    hover(g, "bat", X + 34, S - 58, 3);
+    hover(g, "bat", X + 74, S - 50, 3);
+    school(g, "bait", X + 70, S - 80, 14);
+    if (r < 0.5) cruise(g, "napo", X + 170, S - 70, -5, 3, 0.5);
+  } else {
+    hover(g, "lion", X + 62, S - 34, 2);
+    hover(g, "cuttle", X + 36, S - 6, 2);
+    hover(g, "puffer", X + 108, S - 22, 3);
+    still(g, "slug", X + 40, S - 26);
+    school(g, "sgt", X + 55, S - 58, 6);
+    still(g, "star", X + 70, S - 2);
+    still(g, "ray", X + 86, S - 2);
+  }
+}
+function spawnCell(g, i) {
+  const F = feature(g.seed, i), r = Math.random(), r2 = Math.random(), R = Math.random;
+  const S0 = F.gy, top = S0 - F.hgt, cx = i * CELL;
+  if (F.k === "lm") {
+    const L = lmAt(g.seed, cx + 4) || lmAt(g.seed, cx + CELL - 4);
+    if (L && !g.lmDone.has(L.z)) {
+      g.lmDone.add(L.z);
+      spawnLandmark(g, L.type, L.x, r);
+    }
+  } else if (F.k === "rock") {
+    if (r < 0.4) still(g, "slug", F.x + 6, top - 2);
+    else if (r < 0.6) still(g, "octopus", F.x + 6, top - 3);
+    if (r2 < 0.25) still(g, "urchin", F.x + 17, S0 - 3);
+    else if (r2 < 0.45) {
+      const n = 5 + Math.floor(R() * 4);
+      for (let k = 0; k < n; k++) hover(g, "rtooth", F.x + rand(-8, 20), S0 - rand(38, 70), 3);
+    } else if (r2 < 0.55) hover(g, "ctrig", F.x + 20, top - 6, 5);
+    else if (r2 < 0.7) still(g, "lobster", F.x + 16, S0 - 3);
+    else if (r2 < 0.78) hover(g, "snake", F.x + 18, S0 - 8, 3);
+  } else if (F.k === "anem") {
+    hover(g, "clown", F.x + 6, S0 - 13, 5);
+    if (r < 0.4) hover(g, "clown", F.x + 8, S0 - 17, 4);
+    if (r2 < 0.5) {
+      hover(g, "domino", F.x + 1, S0 - 11, 2);
+      hover(g, "domino", F.x + 11, S0 - 12, 2);
+    }
+  } else if (F.k === "grass") {
+    if (r < 0.4) still(g, "turtle", F.x + 12, S0 - 4, { pose: 1 });
+  } else if (F.k === "flat") {
+    if (r < 0.35) still(g, "turtle", F.x + 13, top - 4);
+    else if (r < 0.55) hover(g, "puffer", F.x + 33, S0 - 9, 3);
+    if (r2 < 0.3) still(g, "moray", F.x + 29, S0 - 3);
+    else if (r2 < 0.4) still(g, "wtip", F.x + 42, S0 - 4);
+  } else if (F.k === "coral") {
+    if (r < 0.15) hover(g, "puffer", F.x + 17, top - 3, 3);
+    else if (r < 0.3) hover(g, "lion", F.x + 18, top + 1, 2);
+    else if (r < 0.48) {
+      hover(g, "bfly", F.x + 16, top - 5, 4);
+      hover(g, "bfly", F.x + 22, top - 1, 4);
+    } else if (r < 0.63) hover(g, "parrot", F.x + 15, top - 2, 3);
+    else if (r < 0.75) hover(g, "ctrig", F.x + 18, top - 6, 5);
+    if (r2 < 0.35) {
+      const n = 2 + Math.floor(R() * 3);
+      for (let k = 0; k < n; k++) hover(g, "domino", F.x + rand(-2, 12), top - rand(6, 14), 2);
+    } else if (r2 < 0.45) still(g, "clam", F.x + 20, S0 - 3);
+    else if (r2 < 0.53) still(g, "crab", F.x + 20, S0 - 3);
+  } else if (F.k === "fan") {
+    if (r < 0.7) still(g, "shorse", F.x + 4 + Math.floor(r2 * 6), S0 - 8 - Math.floor(r2 * 6));
+  } else if (F.k === "eels") {
+    const n = 3 + Math.floor(r * 2);
+    for (let k = 0; k < n; k++) still(g, "geel", F.x + k * 6, S0 - 4);
+  } else {
+    if (r < 0.22) still(g, "star", F.x + 8, S0 - 2);
+    else if (r < 0.4) still(g, "cuke", F.x + 8, S0 - 2);
+    else if (r < 0.5) still(g, "ray", F.x + 8, S0 - 2);
+    else if (r < 0.62) {
+      const n = 2 + Math.floor(R() * 2);
+      for (let k = 0; k < n; k++) cruise(g, "goat", F.x + k * 11, S0 - 3, -4, 0.4, 1.6);
+    } else if (r < 0.7) hover(g, "cuttle", F.x + 10, S0 - 8, 2);
+    else if (r < 0.82) still(g, "crab", F.x + 8, S0 - 3);
+  }
+  const room = !crowded(g, cx);
+  if (room) {
+    if (R() < 0.07) school(g, "bait", cx, S0 - rand(25, 85));
+    if (R() < 0.1) school(g, "sgt", cx, clamp(S0 - rand(14, 34), 20, S0 - 8));
+    if (R() < 0.07) school(g, "grunt", cx, clamp(S0 - rand(12, 28), 20, S0 - 8));
+    if (R() < 0.045) school(g, "cuda", cx + 20, SAND_Y - rand(70, 110));
+    if (R() < 0.04) school(g, "jack", cx + 20, SAND_Y - rand(70, 105));
+  }
+  if (R() < 0.035) school(g, "dolphin", cx + 40, rand(16, 30));
+  if (R() < 0.03) {
+    const y = rand(22, 44);
+    cruise(g, "whale", cx + 60, y, -9, 2, 0.4);
+  }
+  if (R() < 0.012) {
+    const y = rand(34, 52);
+    cruise(g, "bluewhale", cx + 160, y, -11, 2, 0.25);
+  }
+  if (R() < 0.02) still(g, "snake", cx + 10, freeY(g, "snake", cx + 10, S0 - 8), { st: "surface", up: 0 });
+  if (R() < 0.05) still(g, "turtle", cx + 20, freeY(g, "turtle", cx + 20, S0 - 8), { st: "surface", up: 0 });
+  if (R() < 0.07) cruise(g, "jelly", cx + 20, SAND_Y - rand(35, 100), -2, 6, 0.8);
+  if (R() < 0.025) cruise(g, "manta", cx + 40, SAND_Y - rand(75, 110), -16, 3, 0.8);
+  if (R() < 0.03) {
+    const n = 2 + Math.floor(R() * 2);
+    for (let k = 0; k < n; k++) cruise(g, "bump", cx + k * 24, S0 - 13 - k * 3, -5, 0.5, 1.6);
+  }
+  if (R() < 0.03) cruise(g, "napo", cx + 30, SAND_Y - rand(30, 60), -7, 3, 0.5);
+  if (R() < 0.03) cruise(g, "btip", cx + 40, rand(18, 45), -18, 2, 0.7, { pcd: rand(2, 6) });
+  if (R() < 0.03) cruise(g, "grey", cx + 40, SAND_Y - rand(80, 120), -22, 2, 0.7, { pcd: rand(2, 6) });
+}
+function spawnAround(g) {
+  if (g.noSpawn) return;
+  const around = (x) => {
+    for (let i = Math.floor((x - SPAWN_R) / CELL), e = Math.floor((x + SPAWN_R) / CELL); i <= e; i++) {
+      if (!g.spawned.has(i)) {
+        g.spawned.add(i);
+        spawnCell(g, i);
+      }
+    }
+  };
+  around(g.coach.x);
+  for (const d of g.divers.values()) around(d.x);
+}
+function feedArrivals(g) {
+  const c = g.coach;
+  for (let i = 0; i < FEED_FISH; i++) {
+    const side = i % 2 ? 1 : -1, x = c.x + side * rand(130, 200), y = clamp(c.y + rand(-30, 45), 8, SAND_Y - 10);
+    if (i < 10) addCreature(g, i < 6 ? "sgt" : "grunt", x, freeY(g, "sgt", x, y), { vx: -side * 12, home: { x: c.x, y: c.y + 10, r: 0 } });
+    else addCreature(g, "bfly", x, freeY(g, "bfly", x, y), { st: "return", tx: c.x + rand(-30, 30), ty: c.y + rand(-8, 26), rs: 55, feed: rand(0.6, 2), home: { x, y, r: 2 } });
+  }
+  if (Math.random() < FEED_SHARK_P) {
+    const side = Math.random() < 0.5 ? 1 : -1;
+    cruise(g, Math.random() < 0.5 ? "btip" : "grey", c.x + side * rand(230, 290), clamp(c.y + rand(10, 40), 14, SAND_Y - 20), -side * 16, 2, 0.7, { pcd: rand(3, 6) });
+  }
+}
+export {
+  feedArrivals,
+  school,
+  spawnAround,
+  spawnCell
+};
+//# sourceMappingURL=spawn.js.map

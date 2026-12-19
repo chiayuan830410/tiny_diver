@@ -1,0 +1,87 @@
+import { $, qs, store } from "./client/dom.js";
+import { S } from "./client/state.js";
+import { initInput } from "./client/input.js";
+import { unlockAudio, setSound, soundOn } from "./client/audio.js";
+import { resize } from "./client/view.js";
+import { drawGame } from "./client/render.js";
+import { drawIdle, drawResult, RES } from "./client/scenes.js";
+import { updateHud } from "./client/hud.js";
+import { showScreen, menuMsg, updateTouchUI } from "./client/ui.js";
+import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet } from "./client/net.js";
+import * as terrain from "./terrain.js";
+import * as rules from "./rules.js";
+import { SPECIES, SP } from "./species.js";
+import { addCreature } from "./sim/creatures.js";
+import { school } from "./sim/spawn.js";
+const inName = $("inName"), inCode = $("inCode");
+$("btnCopy").onclick = async () => {
+  const b = $("btnCopy"), url = b.dataset.url || "";
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(url);
+    ok = true;
+  } catch (e) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand("copy");
+      ta.remove();
+    } catch (e2) {
+      ok = false;
+    }
+  }
+  b.textContent = ok ? "\u5DF2\u8907\u88FD\uFF0C\u8CBC\u7D66\u670B\u53CB\u5C31\u80FD\u52A0\u5165" : "\u8907\u88FD\u5931\u6557\uFF0C\u8ACB\u9577\u6309\u4E0B\u9762\u7684\u9023\u7D50";
+  setTimeout(() => {
+    b.textContent = "\u8907\u88FD\u9080\u8ACB\u9023\u7D50";
+  }, 2e3);
+};
+$("btnSnd").onclick = $("btnSndMenu").onclick = () => setSound(!soundOn());
+for (const id of ["btnHost", "btnJoin", "btnSolo", "btnStart", "btnAgain"]) $(id).addEventListener("click", unlockAudio);
+$("btnHost").onclick = () => hostRoom();
+$("btnJoin").onclick = () => {
+  const c = inCode.value.trim().toUpperCase();
+  if (c.length !== 4) return menuMsg("\u623F\u9593\u78BC\u662F 4 \u500B\u5B57");
+  joinRoom(c);
+};
+$("btnSolo").onclick = soloRoom;
+$("btnStart").onclick = hostStart;
+$("btnAgain").onclick = () => {
+  if (NET.solo) soloRoom();
+  else hostStart();
+};
+$("btnLeave").onclick = $("btnLeave2").onclick = () => {
+  closeNet();
+  showScreen("scrMenu");
+  menuMsg("");
+};
+inName.value = store("dtg-name") || "";
+inName.onchange = () => store("dtg-name", inName.value);
+if (qs.get("room")) inCode.value = qs.get("room").toUpperCase().slice(0, 4);
+let lastT = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min((now - lastT) / 1e3, 0.1);
+  lastT = now;
+  if (S.on) {
+    drawGame(now, dt);
+    updateHud(now);
+  } else if (RES.on) drawResult(now);
+  else drawIdle(now);
+}
+setSound(soundOn());
+initInput(updateTouchUI);
+initNet();
+addEventListener("resize", () => {
+  resize();
+  updateTouchUI();
+});
+addEventListener("orientationchange", () => setTimeout(resize, 200));
+resize();
+showScreen("scrMenu");
+requestAnimationFrame(frame);
+window.__dtg = { S, NET, HOST, RES, terrain, rules, SPECIES, SP, addCreature, school };
+//# sourceMappingURL=main.js.map

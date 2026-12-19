@@ -1,0 +1,65 @@
+import { VIEW_X, VIEW_Y } from "../rules.js";
+import { SPECIES } from "../species.js";
+import { r1 } from "../util.js";
+import { PH } from "./types.js";
+import { reachExt } from "./touch.js";
+const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6 };
+function look(c) {
+  if (c.st === "hide" || c.st === "dive") return LOOK.HIDE;
+  if (c.st === "warn") return LOOK.WARN;
+  if (c.st === "charge") return LOOK.CHARGE;
+  if (c.st === "surface") return LOOK.UP;
+  if (c.puff > 0) return LOOK.PUFF;
+  return c.pose ? LOOK.GRAZE : LOOK.NORMAL;
+}
+function dir(c) {
+  if (c.st === "surface") return Math.sign(c.ux || 1);
+  if (c.st === "idle" || c.st === "hide" || c.st === "warn") return 0;
+  return Math.abs(c.vx) < 0.5 ? 0 : Math.sign(c.vx);
+}
+function makeSnap(g) {
+  const c = g.coach;
+  const s = {
+    t: "s",
+    sd: g.seed,
+    a: r1(g.air),
+    ph: g.ph,
+    gw: r1(g.gw),
+    ga: r1(g.ga),
+    dp: Math.round(g.dp * 100) / 100,
+    sl: g.ph === PH.STOP ? Math.ceil(g.pt) : g.ph === PH.BOAT ? r1(g.pt) : 0,
+    c: [r1(c.x), r1(c.y), c.st === 0 && c.stop > 0 && g.ph === PH.BOTTOM ? 3 : c.st],
+    d: [...g.divers.values()].map((d) => [
+      d.id,
+      r1(d.x),
+      r1(d.y),
+      d.score,
+      Math.round(d.ch * 100) / 100,
+      d.lock > 0 ? 2 : d.stun > 0 ? 1 : 0,
+      d.face,
+      d.rt > 0 ? r1(reachExt(d.rt) * d.rl) : 0,
+      d.dpv > 0 ? Math.ceil(d.dpv) : 0
+    ]),
+    ev: g.ev,
+    cr: []
+  };
+  g.ev = [];
+  return s;
+}
+function snapFor(g, base, id) {
+  const d = g.divers.get(id), cr = [];
+  if (d) {
+    for (const o of g.cr) {
+      if (Math.abs(o.x - d.x) < VIEW_X + SPECIES[o.sp].hw && Math.abs(o.y - d.y) < VIEW_Y) {
+        cr.push([o.id, o.sp, Math.round(o.x * 2) / 2, Math.round(o.y * 2) / 2, look(o), dir(o)]);
+      }
+    }
+  }
+  return { ...base, cr };
+}
+export {
+  LOOK,
+  makeSnap,
+  snapFor
+};
+//# sourceMappingURL=snapshot.js.map

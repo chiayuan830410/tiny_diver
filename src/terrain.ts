@@ -1,0 +1,124 @@
+// 地形：全部由種子決定，主機和每個玩家算出來都一樣，所以不用透過網路傳。
+import { SAND_Y, CELL, COACH_ALT, COACH_RISE } from './rules.js';
+import { hash } from './util.js';
+
+export type LandmarkType = 'rocks' | 'reef' | 'cave' | 'wreck' | 'plane';
+export interface Landmark { type: LandmarkType; x: number; w: number; z: number; v: number }
+export type FeatureKind = 'sand' | 'rock' | 'anem' | 'grass' | 'flat' | 'coral' | 'fan' | 'eels' | 'lm';
+export interface Feature { k: FeatureKind; x: number; hgt: number; v: number; gy: number }
+
+export const ZONE = 480;   // 每 480px 一處大地形
+const LM_TYPES: LandmarkType[] = ['rocks', 'reef', 'cave', 'wreck', 'plane'];
+export const LM_W: Record<LandmarkType, number> = { rocks: 126, reef: 120, cave: 130, wreck: 150, plane: 112 };
+/** 教練要從多高的地方越過去；0 代表從底下鑽過 */
+export const LM_H: Record<LandmarkType, number> = { rocks: 58, reef: 40, cave: 0, wreck: 58, plane: 40 };
+
+/** 實心的部分。每一塊是 [左, 上, 右, 下]，以地形左邊和沙地為原點（上方是負的）。沒被蓋住的地方就是洞 */
+export const LM_SOLID: Record<LandmarkType, number[][]> = {
+  rocks: [[6, -16, 120, 0], [22, -58, 104, -30]],                                   // 上下兩層石頭，中間夾一條橫向的洞
+  reef: [[6, -22, 52, 0], [36, -40, 114, -22]],                                      // 珊瑚礁：左邊是礁體，右邊伸出一大片礁棚，底下是可以鑽進去的凹洞
+  cave: [[0, -72, 130, -36]],                                                        // 岩拱：頂是實心的，底下是通道
+  wreck: [[0, -36, 66, -30], [84, -36, 150, -30], [4, -6, 146, 0], [0, -30, 6, -6]], // 沉船：甲板（中間有艙口）、船底、船頭；船尾破了
+  plane: [[12, -24, 94, -13], [4, -38, 13, -24], [2, -21, 12, -15]],                 // 飛機：機身架高，底下可以鑽
+};
+
+export function landmark(seed: number, z: number): Landmark | null {
+  if (z < 0) return null;
+  const h = hash((seed * 5381 + z * 9973) | 0), h2 = hash((seed * 131 + z * 7127) | 0);
+  if (z > 0 && h < 0.1) return null;
+  const pick = (Math.floor(hash((seed * 17 + 4421) | 0) * 5) + z * 2 + (hash((seed * 29 + z * 613) | 0) < 0.3 ? 1 : 0)) % 5;
+  const type = LM_TYPES[pick], w = LM_W[type];
+  return { type, w, z, v: h2, x: z * ZONE + 150 + Math.floor(h2 * (ZONE - 190 - w)) };
+}
+export function lmAt(seed: number, x: number): Landmark | null {
+  const L = landmark(seed, Math.floor(x / ZONE));
+  return L && x >= L.x - 8 && x <= L.x + L.w + 8 ? L : null;
+}
+
+/* ---------- 礁石海床：每 6px 一根，高度由種子決定 ---------- */
+export const GCOL = 6;
+const gcache = new Map<number, number>();
+/** 這個位置的礁石比沙地高出多少像素（0 = 沙地） */
+export function gh(seed: number, x: number): number {
+  const col = Math.floor(x / GCOL), key = seed * 100003 + col;
+  const hit = gcache.get(key);
+  if (hit !== undefined) return hit;
+  const cxm = col * GCOL + 3;
+  let v = 0;
+  if (cxm > 70) {
+    let fade = 1;   // 大地形周圍留一圈沙地
+    const z0 = Math.floor(cxm / ZONE);
+    for (const z of [z0 - 1, z0, z0 + 1]) {
+      const L = landmark(seed, z);
+      if (!L) continue;
+      const d = cxm < L.x ? L.x - cxm : cxm > L.x + L.w ? cxm - L.x - L.w : 0;
+      fade = Math.min(fade, Math.max(0, (d - 14) / 46));
+    }
+    const u = cxm / 84, i = Math.floor(u), f = u - i, sm = f * f * (3 - 2 * f);
+    const a = hash((seed * 911 + i * 3571) | 0), b = hash((seed * 911 + (i + 1) * 3571) | 0);
+    const n = Math.max(0, a + (b - a) * sm - 0.16) / 0.84;   // 大部分是礁石，中間夾著沙地水道
+    const u2 = cxm / 23, i2 = Math.floor(u2), f2 = u2 - i2;
+    const r2 = hash((seed * 577 + i2 * 811) | 0), r3 = hash((seed * 577 + (i2 + 1) * 811) | 0);
+    if (n > 0 && fade > 0) {
+      const rough = (r2 + (r3 - r2) * f2) * 9 + (hash((seed * 13 + col * 7) | 0) - 0.5) * 3;
+      v = Math.round((n * 34 + 5 + rough) * Math.min(1, fade * 1.4) * Math.min(1, (cxm - 70) / 60));
+    }
+    if (v < 3) v = 0;
+  }
+  if (gcache.size > 6000) gcache.clear();
+  gcache.set(key, v);
+  return v;
+}
+export const groundY = (seed: number, x: number) => SAND_Y - gh(seed, x);
+
+/** 這個大小的東西在這個位置會不會卡進礁石或大地形 */
+export function solidAt(seed: number, x: number, y: number, hw: number, hh: number): boolean {
+  if (y + hh > Math.min(groundY(seed, x - hw + 1), groundY(seed, x), groundY(seed, x + hw - 1))) return true;
+  const L = lmAt(seed, x);
+  if (!L) return false;
+  for (const b of LM_SOLID[L.type]) {
+    if (x + hw > L.x + b[0] && x - hw < L.x + b[2] && y + hh > SAND_Y + b[1] && y - hh < SAND_Y + b[3]) return true;
+  }
+  return false;
+}
+/** 兩點之間有沒有被地形擋住（教練視線、伸手都用這個） */
+export function lineBlocked(seed: number, x0: number, y0: number, x1: number, y1: number): boolean {
+  const d = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(d / 3));
+  for (let i = 1; i < n; i++) {
+    const t = i / n;
+    if (solidAt(seed, x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, 0.5, 0.5)) return true;
+  }
+  return false;
+}
+
+/* ---------- 小地形：每 40px 一格 ---------- */
+export function feature(seed: number, i: number): Feature {
+  const h = hash((seed * 7919 + i * 104729) | 0), h2 = hash((seed * 31 + i * 7907) | 0), h3 = hash((seed * 17 + i * 6133) | 0);
+  const x = i * CELL + 6 + Math.floor(h2 * 14);
+  if (lmAt(seed, i * CELL + 4) || lmAt(seed, i * CELL + CELL - 4)) return { k: 'lm', x, hgt: 0, v: h3, gy: SAND_Y };
+  const g0 = Math.min(gh(seed, x), gh(seed, x + 6), gh(seed, x + 12)), gy = SAND_Y - g0;
+  let k: FeatureKind = 'sand';
+  if (i >= 1) {
+    if (h < 0.16) k = 'rock'; else if (h < 0.27) k = 'anem'; else if (h < 0.37) k = 'grass'; else if (h < 0.47) k = 'flat';
+    else if (h < 0.62) k = 'coral'; else if (h < 0.70) k = 'fan'; else if (h < 0.78) k = 'eels';
+  }
+  if (g0 > 0) {   // 礁石上長的是珊瑚、海扇、海葵；海草和花園鰻只在沙地
+    if (k === 'grass' || k === 'eels') k = h3 < 0.55 ? 'coral' : 'fan';
+    else if (k === 'sand') k = h < 0.88 ? 'coral' : 'anem';
+  }
+  const hgt = k === 'rock' ? 5 + Math.floor(h3 * 8) : k === 'flat' ? 6 + Math.floor(h3 * 4) : k === 'coral' ? 8 + Math.floor(h3 * 10) : 0;
+  return { k, x, hgt, v: h3, gy };
+}
+
+/* ---------- 教練的路線高度 ---------- */
+/** 不考慮地形時教練的高度：大多貼著海床，偶爾往上游一段 */
+export const coachY = (x: number) => SAND_Y - COACH_ALT + Math.sin(x * 0.03) * 3 - Math.pow(Math.max(0, Math.sin(x * 0.008 - 1.5)), 8) * COACH_RISE;
+export function coachTargetY(seed: number, x: number): number {
+  const a = lmAt(seed, x - 14), b = lmAt(seed, x + 60);
+  if ((a && a.type === 'cave') || (b && b.type === 'cave')) return Math.max(coachY(x), SAND_Y - 26);   // 岩拱：從底下鑽過
+  const h = Math.max(a ? LM_H[a.type] : 0, b ? LM_H[b.type] : 0);
+  if (h > 0) return Math.min(coachY(x), SAND_Y - h - 14);
+  let top = 0;
+  for (let k = -18; k <= 54; k += 6) top = Math.max(top, gh(seed, x + k));   // 貼著礁石的起伏
+  return coachY(x) - top;
+}

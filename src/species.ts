@@ -1,0 +1,192 @@
+// 每種生物一筆資料。要加新生物或調整習性，只改這個檔。
+// 這裡只定義「單隻」的樣子和習性；魚群、魚球、風暴都不是另外定義的，是很多隻照 school 參數各自游出來的結果（見 sim/boids.ts）。
+
+export interface Hurt { cost: number; text: string }
+
+/** 單隻魚的群游習性（見 sim/boids.ts） */
+export interface School {
+  n: [number, number];   // 一次生成幾隻
+  sense: number;         // 看得到多遠的同伴
+  sepR: number;          // 跟同伴保持的最小距離
+  speed: number;         // 平常的游速
+  sep: number;           // 「不要撞在一起」的強度
+  ali: number;           // 「跟同伴同方向」的強度
+  coh: number;           // 「靠近同伴」的強度
+  fear: number;          // 人或掠食者多近會躲
+  travel: number;        // 想往前游的強度（配合 urge）
+  urge: number;          // 平常多想移動：低的會原地繞成球，高的會排成一群往前游
+  stay: number;          // 不想移動時，守著自己停下來的位置的強度
+  anchor?: number;       // 有的魚永遠守著一個地方（礁石上方），這是拉回去的強度
+}
+
+export interface Species {
+  key: string;
+  name: string;
+  fine: number;                 // 罰金（千元）；0 代表摸了沒有分
+  hw: number; hh: number;       // 半寬、半高
+  left?: boolean;               // 圖案本來朝左
+  isProtected?: boolean;        // 保育類
+  rows: string[]; pal: Record<string, string>;
+  move: 'still' | 'hover' | 'cruise' | 'school';
+  react: 'stay' | 'hide' | 'flee' | 'ink' | 'puff' | 'surface' | 'dive' | 'attack';
+  hideT?: number;               // 躲多久
+  fleeSpeed?: number;
+  bottom?: boolean;             // 平靜下來後回到海床上
+  venom?: Hurt;                 // 有毒：摸了一定受傷
+  bite?: Hurt & { p: number; only?: boolean };   // 可能咬人；only 代表咬了就不做別的反應
+  attack?: { p: number; tele: number; speed: number; dur: number; cost: number; text: string };   // 可能衝過來
+  shy?: { r: number; into: 'hide' | 'dive' };    // 人靠近就躲
+  prey?: { keys: string[]; range: number; speed: number; cd: [number, number]; seek?: number };   // 吃誰；seek 是會被多遠的魚群吸引
+  school?: School;
+}
+
+/* ---------- 大型生物的圖是算出來的 ---------- */
+function whaleSharkRows(W = 70, H = 20): string[] {
+  const rows: string[] = [];
+  for (let y = 0; y < H; y++) {
+    let r = '';
+    for (let x = 0; x < W; x++) {
+      const u = x / (W - 1), cy = 10; let ch = '.';
+      const th = u < 0.86 ? 8.2 * Math.pow(Math.sin(Math.PI * Math.pow(Math.min(1, u / 0.86), 0.62)), 0.75) : 1.6;
+      if (Math.abs(y - cy) <= th) ch = y - cy > th * 0.45 ? 'w' : ((x * 5 + y * 9) % 13 === 0 && y < cy + 1 && u < 0.8 ? 'o' : 'b');
+      if (u >= 0.86) { const k = (u - 0.86) / 0.14; if (Math.abs(y - cy) <= 1.6 + k * 8 && (Math.abs(y - cy) >= k * 5 - 1 || k < 0.25)) ch = 'b'; }
+      if (u > 0.42 && u < 0.52 && y >= cy - th - 3 && y < cy - th + 1 && x - W * 0.42 >= (cy - th - y) * 1.2) ch = 'b';
+      if (x === 5 && y === cy) ch = 'e';
+      if (x <= 1 && Math.abs(y - cy) <= 2) ch = 'w';
+      r += ch;
+    }
+    rows.push(r);
+  }
+  return rows;
+}
+function blueWhaleRows(W = 200, H = 30): string[] {
+  const rows: string[] = [];
+  for (let y = 0; y < H; y++) {
+    let r = '';
+    for (let x = 0; x < W; x++) {
+      const u = x / (W - 1), cy = 15; let ch = '.';
+      const th = u < 0.88 ? 11.5 * Math.pow(Math.sin(Math.PI * Math.pow(Math.min(1, u / 0.9), 0.5)), 0.7) : 2.2;
+      if (Math.abs(y - cy) <= th) {
+        ch = 'b';
+        if (y - cy > th * 0.25) ch = u < 0.55 && y % 2 === 0 ? 'g' : 'w';
+        if ((x * 3 + y * 7) % 29 === 0 && y < cy) ch = 'm';
+      }
+      if (u >= 0.9) { const k = (u - 0.9) / 0.1; if (Math.abs(y - cy) <= 2.2 + k * 11 && Math.abs(y - cy) >= k * 7 - 1.5) ch = 'b'; }
+      if (u > 0.72 && u < 0.76 && y >= cy - th - 2 && y < cy - th + 1 && x - W * 0.72 >= (cy - th - y) * 1.5) ch = 'b';
+      if (u > 0.24 && u < 0.33 && y >= cy + th * 0.6 && y <= cy + th * 0.6 + 5 && x - W * 0.24 >= (y - (cy + th * 0.6)) * 1.6) ch = 'b';
+      if (x === 22 && y === cy + 3) ch = 'e';
+      r += ch;
+    }
+    rows.push(r);
+  }
+  return rows;
+}
+const SHARK = ['..........x...........', '.........xs..........x', '........sss.........xs', '..ssssssssssssss...ss.', '.sesssssssssssssssss..', 'sssswwwwwwwwwssssss...', '..wwwwwwwwwww....ss...', '......xs..........xs..', '.......x............x.'];
+const SHARK_ATTACK = { p: 0.6, tele: 0.8, speed: 130, dur: 1, cost: 100, text: '被鯊魚咬' };
+const SHARK_PREY = { keys: ['bait', 'sgt', 'grunt', 'goat', 'jack'], range: 95, speed: 135, cd: [9, 16] as [number, number], seek: 130 };
+
+export const SPECIES: Species[] = [
+  { key: 'slug', name: '海蛞蝓', fine: 5, hw: 4, hh: 2, move: 'still', react: 'stay',
+    rows: ['.o....o.', '..pppp..', '.pwppwpp', 'pppppppp'], pal: { p: '#ff5fd0', w: '#fff', o: '#ffa000' } },
+  { key: 'clown', name: '小丑魚', fine: 10, hw: 5, hh: 3, move: 'hover', react: 'hide', hideT: 3, bite: { p: 0.5, cost: 5, text: '被小丑魚咬' },
+    rows: ['...oooo...', 'k.owoowoo.', 'kkowoowoeo', 'kkowoowooo', 'k.owoowoo.', '...oooo...'], pal: { o: '#ff7a1a', w: '#fff', k: '#ff9a3a', e: '#000' } },
+  { key: 'puffer', name: '河豚', fine: 20, hw: 4, hh: 4, move: 'hover', react: 'puff', fleeSpeed: 10,
+    rows: ['...yyy...', '.yyyyyyy.', 'yyyyyeyyy', 'yyyyyyyyy', 'ywwwwwwyy', '.wwwwwww.', '..wwwww..', '...www...'], pal: { y: '#e8d44a', w: '#fff6d0', e: '#000' } },
+  { key: 'turtle', name: '海龜', fine: 300, hw: 8, hh: 4, isProtected: true, move: 'still', react: 'surface', bite: { p: 0.35, cost: 30, text: '被海龜咬', only: true },
+    prey: { keys: ['jelly'], range: 45, speed: 34, cd: [12, 20] },
+    rows: ['.....gggggg.....', '...ggdggggdgg...', '..gggggdggggg.ll', '.ggdgggggggdglle', '..ggggggggggglll', '...ggggggggg....', '..ll......ll....', '.ll......ll.....'], pal: { g: '#2e9e4f', d: '#1c6b34', l: '#9bd47a', e: '#000' } },
+  { key: 'sgt', name: '六線豆娘魚', fine: 10, hw: 3, hh: 2, left: true, move: 'school', react: 'flee',
+    school: { n: [6, 9], sense: 24, sepR: 6, speed: 9, sep: 50, ali: 0.8, coh: 0.9, fear: 22, travel: 3, urge: 0.2, anchor: 0.25, stay: 0 },
+    rows: ['.ykyk.', 'eykykt', 'yykykt', '.ykyk.'], pal: { y: '#e8f0a0', k: '#20242c', e: '#000', t: '#cfd98a' } },
+  { key: 'star', name: '海星', fine: 5, hw: 3, hh: 3, move: 'still', react: 'stay',
+    rows: ['...o...', '..ooo..', 'ooyoyoo', '.ooooo.', '.oo.oo.', 'o.....o'], pal: { o: '#ff7043', y: '#ffd180' } },
+  { key: 'urchin', name: '海膽', fine: 0, hw: 3, hh: 3, move: 'still', react: 'stay', venom: { cost: 5, text: '被海膽刺到' },
+    rows: ['k..k..k', '.kpppk.', 'kpppppk', '.kpppk.', 'k.kkk.k'], pal: { k: '#1c1030', p: '#5b3a8a' } },
+  { key: 'octopus', name: '章魚', fine: 30, hw: 4, hh: 3, move: 'still', react: 'ink', fleeSpeed: 60, bottom: true,
+    prey: { keys: ['crab'], range: 32, speed: 60, cd: [10, 16] },
+    rows: ['..rrrrr..', '.rrrrrrr.', '.rwkrwkr.', '.rrrrrrr.', '..rrrrr..', '.r.r.r.r.', 'r..r.r..r'], pal: { r: '#c8553d', w: '#fff', k: '#000' } },
+  { key: 'moray', name: '裸胸鯙', fine: 20, hw: 4, hh: 2, move: 'still', react: 'hide', hideT: 4, bite: { p: 0.5, cost: 50, text: '被裸胸鯙咬' },
+    prey: { keys: ['domino', 'bait', 'sgt', 'grunt', 'goat', 'crab'], range: 18, speed: 95, cd: [8, 14] },
+    rows: ['....yyyy..', '..ydyyeyy.', 'yyyydyyyyy', '..yyydyww.', '....yyy...'], pal: { y: '#b89b3c', d: '#5e4a1a', e: '#000', w: '#fff' } },
+  { key: 'geel', name: '花園鰻', fine: 20, hw: 1, hh: 4, move: 'still', react: 'hide', hideT: 3, shy: { r: 20, into: 'hide' },
+    rows: ['.h.', 'hek', '.h.', '.b.', '.h.', '.b.', '.h.', '.b.', '.h.'], pal: { h: '#f3ecd2', b: '#3b3b3b', e: '#000', k: '#f3ecd2' } },
+  { key: 'bfly', name: '蝶魚', fine: 10, hw: 3, hh: 3, move: 'hover', react: 'flee',
+    rows: ['.yyyy..', 'ywwkwy.', 'ywwkwyy', 'ywwkwyy', 'ywwwwy.', '.yyyy..'], pal: { y: '#ffd400', w: '#fff', k: '#111' } },
+  { key: 'lion', name: '獅子魚', fine: 0, hw: 5, hh: 3, move: 'hover', react: 'stay', venom: { cost: 30, text: '被獅子魚刺到' },
+    prey: { keys: ['domino', 'bait'], range: 18, speed: 70, cd: [10, 16] },
+    rows: ['r.r.r.r....', '.rwrwrwr...', 'rwrwrwrwrr.', 'wrwrwrwrer.', 'rwrwrwrwrr.', '.rwrwrwr...', 'r.r.r.r....'], pal: { r: '#b3261e', w: '#fff3e0', e: '#000' } },
+  { key: 'parrot', name: '鸚哥魚', fine: 20, hw: 5, hh: 3, move: 'hover', react: 'flee',
+    rows: ['..tttttt..', '.ttttttet.', 'pttttttttb', 'pttttttttb', '.tttttpt..', '..tttt....'], pal: { t: '#2fc4b2', p: '#ff7fbf', b: '#ffd27a', e: '#000' } },
+  { key: 'ray', name: '藍斑魟', fine: 30, hw: 7, hh: 2, left: true, move: 'still', react: 'flee', bottom: true,
+    rows: ['.....ssssss.......', '..ssbsessbsss.....', 'ssssssssssssssstttt'], pal: { s: '#a08a5c', b: '#3d8bff', e: '#000', t: '#7a6843' } },
+  { key: 'jelly', name: '水母', fine: 0, hw: 3, hh: 4, move: 'cruise', react: 'stay', venom: { cost: 10, text: '被水母螫到' },
+    rows: ['.jjjjj.', 'jjwjwjj', 'jjjjjjj', '.j.j.j.', '.j.j.j.', '..j.j..', '..j....', '....j..'], pal: { j: '#e6ccff', w: '#fff' } },
+  { key: 'manta', name: '鬼蝠魟', fine: 300, hw: 12, hh: 3, left: true, isProtected: true, move: 'cruise', react: 'flee',
+    rows: ['...........dd.............', '.........dddddd...........', '.w....dddddddddddd........', '.wdddddddddddddddddddd....', 'dddddddddddddddddddddddttt', '..ddddddwwwwwwdddddd......', '......dddd....dddd........'], pal: { d: '#2b3a55', w: '#e8eef5', t: '#2b3a55' } },
+  { key: 'shorse', name: '豆丁海馬', fine: 50, hw: 1.5, hh: 2.5, move: 'still', react: 'stay',
+    rows: ['.p.', 'pk.', '.p.', '.pp', '..p'], pal: { p: '#ffb3d9', k: '#000' } },
+  { key: 'bump', name: '隆頭鸚哥魚', fine: 300, hw: 9, hh: 5, left: true, isProtected: true, move: 'cruise', react: 'flee',
+    rows: ['..gggg............', '.ggggggggggggg....', '.ggggggggggggggg..', 'pggeggggggggggggt.', 'ppgggggggggggggttt', 'ppgggggggggggggttt', '.gggggggggggggggt.', '..ggggggggggggg...', '....ggggggggg.....'], pal: { g: '#3f8f8a', p: '#f2d7c9', e: '#000', t: '#2f6f6b' } },
+  { key: 'napo', name: '蘇眉魚', fine: 300, hw: 10, hh: 5, left: true, isProtected: true, move: 'cruise', react: 'flee',
+    prey: { keys: ['urchin', 'star'], range: 45, speed: 45, cd: [12, 20] },
+    rows: ['......bbbbbbb.......', '...bbbbbbbbbbbbb....', '..bbbbbbbbbbbbbbbb..', '.lbebbbbbbbbbbbbbbt.', 'llbbbwbbbwbbbwbbbttt', 'llbbbbbbbbbbbbbbbttt', '.lbbbbbbbbbbbbbbbbt.', '..bbbbbbbbbbbbbbb...', '....bbbbbbbbbbb.....'], pal: { b: '#3b7fb0', l: '#8fd0c0', t: '#2d5f8a', e: '#000', w: '#6fb0d8' } },
+  { key: 'ctrig', name: '小丑砲彈', fine: 30, hw: 6, hh: 4, left: true, move: 'hover', react: 'attack', attack: { p: 0.7, tele: 0.6, speed: 100, dur: 0.8, cost: 30, text: '被砲彈魚咬' },
+    prey: { keys: ['urchin'], range: 42, speed: 60, cd: [12, 20] },
+    rows: ['....kkkkkk..', '..kkkkykkkk.', '.kkekkkkkkkk', 'okkkkkkkkkkt', 'okwkkwkkwkkt', '.wkwwkwwkwk.', '..wwkwwkww..', '....wwww....'], pal: { k: '#111', w: '#fff', o: '#ffb300', y: '#ffd400', e: '#ddd', t: '#ffd400' } },
+  { key: 'rtooth', name: '紅牙鱗魨', fine: 20, hw: 4, hh: 3, left: true, move: 'hover', react: 'dive', hideT: 5, shy: { r: 16, into: 'dive' },
+    rows: ['..nnnnn.t', '.nnnnnntt', 'rnennnnt.', 'rnnnnnnt.', '.nnnnnntt', '..nnnnn.t'], pal: { n: '#27408b', r: '#e03a3a', e: '#9cf', t: '#1b2d66' } },
+  { key: 'cuke', name: '海參', fine: 5, hw: 5, hh: 2, move: 'still', react: 'stay',
+    rows: ['.kkkkkkkk.', 'kkskkskkkk', 'kkkkkkkkkk', '.kkkkkkkk.'], pal: { k: '#3a2a20', s: '#7a5a42' } },
+  { key: 'btip', name: '黑鰭礁鯊', fine: 100, hw: 11, hh: 4, left: true, move: 'cruise', react: 'attack', attack: SHARK_ATTACK, prey: SHARK_PREY,
+    rows: SHARK, pal: { s: '#7d8794', w: '#e9edf1', e: '#000', x: '#111' } },
+  { key: 'wtip', name: '白鰭礁鯊', fine: 100, hw: 11, hh: 4, left: true, move: 'still', react: 'attack', attack: SHARK_ATTACK, bottom: true,
+    rows: SHARK, pal: { s: '#8a8f86', w: '#e9edf1', e: '#000', x: '#fff' } },
+  { key: 'grey', name: '灰礁鯊', fine: 100, hw: 11, hh: 4, left: true, move: 'cruise', react: 'attack', attack: SHARK_ATTACK, prey: SHARK_PREY,
+    rows: SHARK, pal: { s: '#6f7a88', w: '#e9edf1', e: '#000', x: '#5a6470' } },
+  { key: 'domino', name: '三斑圓雀鯛', fine: 10, hw: 2.5, hh: 2.5, left: true, move: 'hover', react: 'hide', hideT: 3,
+    rows: ['.kkk.', 'kwkkk', 'kkkwk', 'kkkkk', '.kkk.'], pal: { k: '#151515', w: '#fff' } },
+  { key: 'grunt', name: '黃雞魚', fine: 10, hw: 3, hh: 2, left: true, move: 'school', react: 'flee',
+    school: { n: [9, 13], sense: 24, sepR: 6, speed: 8, sep: 50, ali: 1.0, coh: 1.2, fear: 22, travel: 2, urge: 0.15, anchor: 0.3, stay: 0 },
+    rows: ['.bbbb..', 'ebbbbbt', 'sssssst', '.bbbb..'], pal: { b: '#d9c95a', s: '#7a6a2a', e: '#000', t: '#e8d84a' } },
+  { key: 'goat', name: '擬羊魚', fine: 10, hw: 4, hh: 2, left: true, move: 'cruise', react: 'flee',
+    rows: ['.wwwww..t', 'ewwwwwwtt', 'yyyyyyyt.', '.b.......'], pal: { w: '#f5f0e6', y: '#ffd400', b: '#fff', e: '#000', t: '#ffd400' } },
+  { key: 'cuttle', name: '墨魚', fine: 30, hw: 5, hh: 3, left: true, move: 'hover', react: 'ink', fleeSpeed: 60,
+    rows: ['...cccccc.', 't.cccdcccf', 'ttceccccdc', 'ttccccdccc', 't.cccccccf', '...cccccc.'], pal: { c: '#c9a27a', d: '#8a6a4a', e: '#000', t: '#a8835e', f: '#e6cfae' } },
+  // 梭魚：細長。平常想移動（urge 高）、重視跟同伴同方向，所以會排成一群往前游；偶爾大家都不想動，就會原地繞圈
+  { key: 'cuda', name: '梭魚', fine: 30, hw: 7, hh: 1, left: true, move: 'school', react: 'flee',
+    school: { n: [18, 28], sense: 42, sepR: 8, speed: 13, sep: 40, ali: 1.6, coh: 0.15, fear: 30, travel: 7, urge: 0.6, stay: 0.5},
+    prey: { keys: ['bait', 'sgt', 'grunt'], range: 60, speed: 125, cd: [10, 18] },
+    rows: ['essdssdssdsssk', '.sssssssss....'], pal: { s: '#cfd8e0', d: '#8792a0', e: '#000', k: '#5f6a76' } },
+  // 傑克魚：很黏同伴（coh 高）、不太想移動（urge 低），所以一大群會自己繞成一顆球
+  { key: 'jack', name: '傑克魚', fine: 20, hw: 3, hh: 1.5, left: true, move: 'school', react: 'flee',
+    school: { n: [30, 42], sense: 36, sepR: 6, speed: 20, sep: 45, ali: 0.9, coh: 0.5, fear: 30, travel: 5, urge: 0.12, stay: 0.4 },
+    rows: ['.sss.k', 'essskk', '.sss.k'], pal: { s: '#d5dde5', e: '#000', k: '#e8c84a' } },
+  { key: 'grouper', name: '石斑', fine: 50, hw: 7, hh: 4, left: true, move: 'hover', react: 'flee',
+    prey: { keys: ['domino', 'bait', 'sgt', 'grunt', 'crab', 'lobster'], range: 24, speed: 105, cd: [8, 14] },
+    rows: ['....bbbbbb....', '..bbbdbbbdbb..', '.bebbbbdbbbbb.t', 'lbbbdbbbbbdbbtt', 'lbbbbbdbbbbbbtt', '.bbdbbbbbdbbb.t', '..bbbbbdbbbb..', '....bbbbbb....'], pal: { b: '#8a6a4a', d: '#5e4530', e: '#000', l: '#c9a27a', t: '#6e543a' } },
+  { key: 'lobster', name: '龍蝦', fine: 30, hw: 5, hh: 3, left: true, move: 'still', react: 'hide', hideT: 5,
+    rows: ['a.a.......', '.arrrrrr..', 'akrrrrrrrt', '.rrrrrrrtt', '..l.l.l...'], pal: { r: '#c0392b', a: '#e67e5a', k: '#000', l: '#8e2a1f', t: '#e67e5a' } },
+  { key: 'snake', name: '海蛇', fine: 0, hw: 7, hh: 2, left: true, move: 'hover', react: 'stay', venom: { cost: 100, text: '被海蛇咬' },
+    prey: { keys: ['geel'], range: 40, speed: 60, cd: [12, 20] },
+    rows: ['..kwkw....kwkw', 'hkw..kwkwkw..k'], pal: { h: '#e8d870', k: '#111', w: '#9fc5e8' } },
+  { key: 'whale', name: '鯨鯊', fine: 300, hw: 34, hh: 8, left: true, isProtected: true, move: 'cruise', react: 'stay',
+    rows: whaleSharkRows(), pal: { b: '#3a5068', w: '#dfe7ee', o: '#eaf2f8', e: '#000' } },
+  { key: 'bat', name: '燕魚', fine: 20, hw: 4, hh: 5, left: true, move: 'hover', react: 'flee',
+    rows: ['...kk....', '..kssk...', '.ksssk...', 'kssksssk.', 'ksskssskt', 'esskssktt', 'ksskssskt', 'kssksssk.', '.ksssk...', '..kssk...', '...kk....'], pal: { s: '#d9d2c0', k: '#3a3a3a', e: '#000', t: '#3a3a3a' } },
+  { key: 'clam', name: '硨磲貝', fine: 50, hw: 5, hh: 3, move: 'still', react: 'hide', hideT: 4,
+    rows: ['.b.b.b.b..', 'bmbmbmbmb.', 'mmmmmmmmm.', 'sssssssss.', '.sssssss..', '..sssss...'], pal: { m: '#3d6fd6', b: '#62d6c8', s: '#cfc8b8' } },
+  { key: 'crab', name: '螃蟹', fine: 5, hw: 4, hh: 3, move: 'still', react: 'hide', hideT: 5,
+    rows: ['r......r', 'rr.rr.rr', '.rrkrkr.', '.rrrrrr.', 'r.r..r.r'], pal: { r: '#d35400', k: '#000' } },
+  { key: 'bait', name: '小魚', fine: 5, hw: 2, hh: 1, left: true, move: 'school', react: 'flee',
+    school: { n: [16, 26], sense: 26, sepR: 5, speed: 14, sep: 60, ali: 1.2, coh: 0.6, fear: 26, travel: 6, urge: 0.35, stay: 0.5 },
+    rows: ['ess.', '.sst'], pal: { s: '#e6eef5', e: '#000', t: '#b8c4d0' } },
+  { key: 'dolphin', name: '海豚', fine: 300, hw: 10, hh: 4, left: true, isProtected: true, move: 'school', react: 'flee',
+    school: { n: [3, 5], sense: 70, sepR: 16, speed: 22, sep: 30, ali: 1.5, coh: 0.8, fear: 24, travel: 12, urge: 0.9, stay: 0 },
+    prey: { keys: ['bait', 'sgt', 'grunt'], range: 85, speed: 145, cd: [8, 14] },
+    rows: ['........dd..........', '.......dddd.........', '...ddddddddddd......', '.dddeddddddddddd...t', 'bbddddddddddddddd.tt', '..wwwwwwwwwwddddddt.', '....wwwwww...ddd....', '......d.............'], pal: { d: '#6f8aa3', w: '#dfe7ee', b: '#8fa5b8', e: '#000', t: '#5d778f' } },
+  { key: 'bluewhale', name: '藍鯨', fine: 300, hw: 95, hh: 11, left: true, isProtected: true, move: 'cruise', react: 'stay',
+    rows: blueWhaleRows(), pal: { b: '#4f6f8f', w: '#c9d6e2', g: '#a9bccd', m: '#6f8dab', e: '#000' } },
+];
+
+export const SP: Record<string, number> = {};
+SPECIES.forEach((s, i) => { SP[s.key] = i; });

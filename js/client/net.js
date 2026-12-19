@@ -1,0 +1,275 @@
+import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS } from "../rules.js";
+import { clamp, r1 } from "../util.js";
+import { newGame, stepGame } from "../sim/game.js";
+import { results } from "../sim/dive.js";
+import { makeSnap, snapFor } from "../sim/snapshot.js";
+import { $, qs } from "./dom.js";
+import { S, applySnap } from "./state.js";
+import { getInput } from "./input.js";
+import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js";
+const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const NET = { peer: null, isHost: false, solo: false, conns: /* @__PURE__ */ new Map(), conn: null, code: "" };
+const HOST = { g: null, timer: 0, last: 0, tick: 0, evq: [] };
+function peerOpts() {
+  const o = { debug: 1 }, ps = qs.get("ps");
+  if (ps) {
+    const [h, p] = ps.split(":");
+    o.host = h;
+    o.port = +(p || 443);
+    o.path = "/";
+    o.secure = location.protocol === "https:";
+  }
+  return o;
+}
+const genCode = () => Array.from({ length: 4 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join("");
+const myName = () => ($("inName").value.trim() || "\u6F5B\u6C34\u54E1").slice(0, 8);
+const freeColor = () => {
+  for (let i = 0; i < COLORS.length; i++) if (!S.roster.some((p) => p.ci === i)) return i;
+  return 0;
+};
+function closeNet() {
+  clearInterval(HOST.timer);
+  HOST.timer = 0;
+  HOST.g = null;
+  S.on = false;
+  try {
+    NET.peer?.destroy();
+  } catch (e) {
+  }
+  NET.peer = null;
+  NET.conn = null;
+  NET.conns.clear();
+  NET.isHost = false;
+  NET.solo = false;
+  NET.code = "";
+}
+function broadcast(msg) {
+  for (const c of NET.conns.values()) if (c.open) {
+    try {
+      c.send(msg);
+    } catch (e) {
+    }
+  }
+}
+function sendLobby() {
+  for (const [id, c] of NET.conns) if (c.open) c.send({ t: "lobby", code: NET.code, players: S.roster, you: id, busy: !!HOST.g });
+  if (!S.on) showLobby(NET.code, true);
+}
+function hostRoom(tries = 0) {
+  closeNet();
+  NET.isHost = true;
+  S.myId = "H";
+  S.roster = [{ id: "H", name: myName(), ci: 0 }];
+  NET.code = genCode();
+  menuMsg("\u5EFA\u7ACB\u623F\u9593\u4E2D\u2026");
+  if (typeof Peer === "undefined") {
+    menuMsg("\u9023\u7DDA\u5143\u4EF6\u8F09\u5165\u5931\u6557");
+    return;
+  }
+  const peer = NET.peer = new Peer(PEER_PREFIX + NET.code, peerOpts());
+  peer.on("open", () => {
+    menuMsg("");
+    showLobby(NET.code, true);
+  });
+  peer.on("connection", (conn) => {
+    conn.on("data", (m) => {
+      if (!m || typeof m !== "object") return;
+      conn._seen = performance.now();
+      if (m.t === "hello") {
+        if (NET.conns.has(conn.peer)) return;
+        if (S.roster.length >= MAX_PLAYERS) {
+          conn.send({ t: "full" });
+          setTimeout(() => conn.close(), 500);
+          return;
+        }
+        NET.conns.set(conn.peer, conn);
+        S.roster.push({ id: conn.peer, name: String(m.name || "\u6F5B\u6C34\u54E1").slice(0, 8), ci: freeColor() });
+        sendLobby();
+      } else if (m.t === "in" && HOST.g) {
+        const d = HOST.g.divers.get(conn.peer);
+        if (d) d.inp = { dx: clamp(+m.dx || 0, -1, 1), dy: clamp(+m.dy || 0, -1, 1), k: m.k ? 1 : 0 };
+      }
+    });
+    const drop = () => {
+      if (!NET.conns.has(conn.peer)) return;
+      NET.conns.delete(conn.peer);
+      S.roster = S.roster.filter((p) => p.id !== conn.peer);
+      HOST.g?.divers.delete(conn.peer);
+      sendLobby();
+    };
+    conn._drop = drop;
+    conn.on("close", drop);
+    conn.on("error", drop);
+  });
+  peer.on("disconnected", () => {
+    try {
+      peer.reconnect();
+    } catch (e) {
+    }
+  });
+  peer.on("error", (err) => {
+    if (err.type === "unavailable-id" && tries < 5) return hostRoom(tries + 1);
+    if (!NET.code || !S.roster.length) return;
+    if (inMenu()) {
+      menuMsg(`\u7121\u6CD5\u5EFA\u7ACB\u623F\u9593\uFF08${err.type}\uFF09`);
+      closeNet();
+    } else lobbyMsg(`\u914D\u5C0D\u4F3A\u670D\u5668\u9023\u7DDA\u7570\u5E38\uFF08${err.type}\uFF09`);
+  });
+}
+function soloRoom() {
+  closeNet();
+  NET.isHost = true;
+  NET.solo = true;
+  S.myId = "H";
+  S.roster = [{ id: "H", name: myName(), ci: 0 }];
+  hostStart();
+}
+function hostStart() {
+  HOST.g = newGame(S.roster);
+  HOST.last = performance.now();
+  HOST.tick = 0;
+  HOST.evq = [];
+  broadcast({ t: "start", players: S.roster });
+  startRender();
+  applySnap(snapFor(HOST.g, makeSnap(HOST.g), "H"));
+  clearInterval(HOST.timer);
+  HOST.timer = window.setInterval(hostTick, TICK_MS);
+}
+function hostTick() {
+  const g = HOST.g;
+  if (!g) return;
+  const now = performance.now(), dt = Math.min((now - HOST.last) / 1e3, 0.1);
+  HOST.last = now;
+  const me = g.divers.get("H");
+  if (me) me.inp = getInput();
+  stepGame(g, dt);
+  const base = makeSnap(g);
+  HOST.evq.push(...base.ev);
+  applySnap(snapFor(g, base, "H"));
+  if (++HOST.tick % NET_EVERY === 0 || g.over) {
+    base.ev = HOST.evq;
+    HOST.evq = [];
+    for (const [id, cn] of NET.conns) if (cn.open) {
+      try {
+        cn.send(snapFor(g, base, id));
+      } catch (e) {
+      }
+    }
+  }
+  if (g.over) {
+    clearInterval(HOST.timer);
+    HOST.timer = 0;
+    const res = results(g, S.roster);
+    HOST.g = null;
+    broadcast({ t: "end", res });
+    showResults(res, true);
+  }
+}
+function joinRoom(code) {
+  closeNet();
+  NET.code = code;
+  menuMsg("\u9023\u7DDA\u4E2D\u2026");
+  if (typeof Peer === "undefined") {
+    menuMsg("\u9023\u7DDA\u5143\u4EF6\u8F09\u5165\u5931\u6557");
+    return;
+  }
+  const peer = NET.peer = new Peer(peerOpts());
+  let ok = false;
+  const fail = (txt) => {
+    if (NET.peer !== peer) return;
+    closeNet();
+    showScreen("scrMenu");
+    menuMsg(txt);
+  };
+  const timeout = setTimeout(() => {
+    if (!ok) fail("\u9023\u4E0D\u4E0A\u623F\u9593\uFF0C\u8ACB\u78BA\u8A8D\u623F\u9593\u78BC\uFF0C\u6216\u63DB\u500B\u7DB2\u8DEF\u518D\u8A66");
+  }, 15e3);
+  peer.on("open", (id) => {
+    S.myId = id;
+    const conn = NET.conn = peer.connect(PEER_PREFIX + code, { reliable: true, serialization: "json" });
+    conn.on("open", () => conn.send({ t: "hello", name: myName() }));
+    conn.on("data", (m) => {
+      if (!m || typeof m !== "object") return;
+      if (m.t === "lobby") {
+        ok = true;
+        clearTimeout(timeout);
+        S.roster = m.players;
+        S.myId = m.you;
+        NET.code = m.code;
+        if (!S.on) {
+          showLobby(NET.code, false);
+          lobbyMsg(m.busy ? "\u904A\u6232\u9032\u884C\u4E2D\uFF0C\u4E0B\u4E00\u5C40\u52A0\u5165" : "\u7B49\u623F\u4E3B\u958B\u59CB");
+        }
+      } else if (m.t === "start") {
+        S.roster = m.players;
+        startRender();
+      } else if (m.t === "s") {
+        if (S.on) applySnap(m);
+      } else if (m.t === "end") {
+        if (S.on) showResults(m.res, false);
+      } else if (m.t === "full") {
+        clearTimeout(timeout);
+        fail("\u623F\u9593\u6EFF\u4E86");
+      }
+    });
+    conn.on("close", () => fail("\u8207\u623F\u4E3B\u7684\u9023\u7DDA\u4E2D\u65B7"));
+  });
+  peer.on("disconnected", () => {
+    try {
+      peer.reconnect();
+    } catch (e) {
+    }
+  });
+  peer.on("error", (err) => {
+    if (err.type === "peer-unavailable") {
+      clearTimeout(timeout);
+      fail("\u627E\u4E0D\u5230\u9019\u500B\u623F\u9593");
+    } else if (!ok) {
+      clearTimeout(timeout);
+      fail(`\u9023\u7DDA\u5931\u6557\uFF08${err.type}\uFF09`);
+    }
+  });
+}
+function initNet() {
+  setInterval(() => {
+    if (S.on && !NET.isHost && NET.conn?.open) {
+      const i = getInput();
+      NET.conn.send({ t: "in", dx: r1(i.dx), dy: r1(i.dy), k: i.k });
+    }
+  }, 50);
+  setInterval(() => {
+    if (!NET.isHost && NET.conn?.open) {
+      try {
+        NET.conn.send({ t: "hb" });
+      } catch (e) {
+      }
+    }
+    if (NET.isHost) {
+      const now = performance.now();
+      for (const c of [...NET.conns.values()]) if (now - (c._seen || now) > 8e3) {
+        try {
+          c.close();
+        } catch (e) {
+        }
+        c._drop?.();
+      }
+    }
+  }, 2e3);
+  addEventListener("pagehide", () => {
+    try {
+      NET.peer?.destroy();
+    } catch (e) {
+    }
+  });
+}
+export {
+  HOST,
+  NET,
+  closeNet,
+  hostRoom,
+  hostStart,
+  initNet,
+  joinRoom,
+  soloRoom
+};
+//# sourceMappingURL=net.js.map

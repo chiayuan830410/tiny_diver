@@ -1,0 +1,139 @@
+const VIEW_W = 320, VIEW_H = 180;
+const PHONE_VIEW_W = 240, PHONE_VIEW_H = 135;
+const PHONE_MAX = 500;
+const PXM = 16 / 1.7;
+const WORLD_H = 230;
+const SAND_Y = WORLD_H - 16;
+const SURFACE_Y = 7;
+const BOTTOM_T = 180;
+const AIR_START = 200, AIR_MID = 100, AIR_END = 50;
+const WARN_AIR = 115;
+const ENTRY_T = 1.6;
+const DEPLOY_T = 2.5;
+const STOP_DEPTH = 5 * PXM;
+const STOP_T = 15;
+const SURF_T = 10;
+const ASCENT_SPEED = 16;
+const DIVER_SPEED = 46;
+const DIVER_HW = 6, DIVER_HH = 3;
+const CHARGE_T = 1;
+const REACH_MIN = 4, REACH_MAX = 26;
+const REACH_T = 0.4;
+const RETOUCH_T = 5;
+const STUN_T = 1.2;
+const DPV_SCORE = 5e3;
+const DPV_T = 10, DPV_MULT = 2.2;
+const COACH_SPEED = 24;
+const COACH_ALT = 20;
+const COACH_RISE = 60;
+const VIS_R = 12 * PXM;
+const VIS_ANG = 40 * Math.PI / 180;
+const LOOK_GAP = [3, 8];
+const LOOK_WARN = [0.35, 0.8];
+const LOOK_HOLD = [1.2, 2.2];
+const SHOW_P = 0.55;
+const SHOW_T = [2.5, 4.5];
+const SHOW_GAP = 3;
+const GATHER_GAP = [25, 45];
+const GATHER_WARN = 10;
+const GATHER_T = 3;
+const RING_M = 3;
+const RING_FINE = 10;
+const MID_FINE = 50;
+const FAR_M = 20;
+const FAR_FINE = 1;
+const BOARD_M = 1;
+const BONUS_PTS = [[1, 5], [5, 3], [10, 1]];
+const CELL = 40;
+const SPAWN_R = 270;
+const FREE_R = 330;
+const ACTIVE_R = 270;
+const VIEW_X = 210, VIEW_Y = 135;
+const CROWD_MAX = 150;
+const CALM_SPEED = 22;
+const FLEE_T = [1.6, 2.4];
+const INK_T = 5;
+const INK_R = 22;
+const FEED_FISH = 12;
+const FEED_SHARK_P = 0.7;
+const MAX_PLAYERS = 6;
+const TICK_MS = 33;
+const NET_EVERY = 2;
+const PEER_PREFIX = "dtg-sneak-touch-";
+const COLORS = ["#ff5b5b", "#4fc3ff", "#7be36b", "#ffb347", "#d78bff", "#ffffff"];
+const FINE_TXT = ["100 bar \u6C92\u8DDF\u4E0A\u6559\u7DF4", "\u4E0D\u5728\u6559\u7DF4\u7684\u5708\u5708\u5167", "\u96E2\u6559\u7DF4\u592A\u9060"];
+export {
+  ACTIVE_R,
+  AIR_END,
+  AIR_MID,
+  AIR_START,
+  ASCENT_SPEED,
+  BOARD_M,
+  BONUS_PTS,
+  BOTTOM_T,
+  CALM_SPEED,
+  CELL,
+  CHARGE_T,
+  COACH_ALT,
+  COACH_RISE,
+  COACH_SPEED,
+  COLORS,
+  CROWD_MAX,
+  DEPLOY_T,
+  DIVER_HH,
+  DIVER_HW,
+  DIVER_SPEED,
+  DPV_MULT,
+  DPV_SCORE,
+  DPV_T,
+  ENTRY_T,
+  FAR_FINE,
+  FAR_M,
+  FEED_FISH,
+  FEED_SHARK_P,
+  FINE_TXT,
+  FLEE_T,
+  FREE_R,
+  GATHER_GAP,
+  GATHER_T,
+  GATHER_WARN,
+  INK_R,
+  INK_T,
+  LOOK_GAP,
+  LOOK_HOLD,
+  LOOK_WARN,
+  MAX_PLAYERS,
+  MID_FINE,
+  NET_EVERY,
+  PEER_PREFIX,
+  PHONE_MAX,
+  PHONE_VIEW_H,
+  PHONE_VIEW_W,
+  PXM,
+  REACH_MAX,
+  REACH_MIN,
+  REACH_T,
+  RETOUCH_T,
+  RING_FINE,
+  RING_M,
+  SAND_Y,
+  SHOW_GAP,
+  SHOW_P,
+  SHOW_T,
+  SPAWN_R,
+  STOP_DEPTH,
+  STOP_T,
+  STUN_T,
+  SURFACE_Y,
+  SURF_T,
+  TICK_MS,
+  VIEW_H,
+  VIEW_W,
+  VIEW_X,
+  VIEW_Y,
+  VIS_ANG,
+  VIS_R,
+  WARN_AIR,
+  WORLD_H
+};
+//# sourceMappingURL=rules.js.map

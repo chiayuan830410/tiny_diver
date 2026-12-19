@@ -1,0 +1,80 @@
+// 潛水流程：船上入水 → 海底 → 打浮力袋上升 → 5 米安全停留 → 上升出水 → 水面等船。以及跟隨教練的罰則、結算。
+import {
+  BOTTOM_T, AIR_START, AIR_MID, AIR_END, DEPLOY_T, STOP_DEPTH, STOP_T, SURF_T, ASCENT_SPEED, SURFACE_Y, ENTRY_T,
+  GATHER_GAP, GATHER_WARN, GATHER_T, RING_M, RING_FINE, MID_FINE, FAR_M, FAR_FINE, BOARD_M, PXM,
+} from '../rules.js';
+import { coachY } from '../terrain.js';
+import { randIn, r1 } from '../util.js';
+import { Game, Diver, PH, Player, Result } from './types.js';
+import { coachDist } from './coach.js';
+import { feedArrivals } from './spawn.js';
+
+export const BOAT_X = -30, DECK_Y = -9;        // 船的位置、甲板高度
+export const COACH_DESCENT = 34;               // 教練入水後下潛的速度
+export const ENTRY_GAP = 0.45;                 // 一個接一個跳，間隔幾秒
+
+function fine(g: Game, d: Diver, amount: number, why: number): void {
+  d.score -= amount;
+  g.ev.push(['f', d.id, r1(d.x), r1(d.y), amount, why]);
+}
+
+/** 入水：站在甲板上輪到自己才跨步，落水後才能操作 */
+export function stepEntry(g: Game, d: Diver, i: number, dt: number): void {
+  if (d.lock <= 0) return;
+  d.lock -= dt;
+  const deckX = BOAT_X - 26 + i * 9, t = ENTRY_T - d.lock;   // t < 0：還在甲板上等
+  if (t <= 0) { d.x = deckX; d.y = DECK_Y; return; }
+  const u = Math.min(1, t / ENTRY_T), land = BOAT_X + 34 + i * 4;
+  d.x = deckX + (land - deckX) * u;
+  d.y = DECK_Y + (SURFACE_Y + 9 - DECK_Y) * u * u - Math.sin(u * Math.PI) * 7;   // 往前跨一步，落進水裡
+  if (d.lock <= 0) g.ev.push(['s', d.id, r1(d.x), r1(d.y)]);
+}
+
+export function stepDive(g: Game, dt: number): void {
+  const c = g.coach;
+  if (g.ph === PH.ENTRY) {   // 教練先入水、下到海底；到了海底才開始算海底時間
+    g.pt += dt;
+    if (g.pt > ENTRY_T) { c.y = Math.min(coachY(0), c.y + COACH_DESCENT * dt); if (c.y >= coachY(0)) g.ph = PH.BOTTOM; }
+  } else if (g.ph === PH.BOTTOM) {
+    // 不定時集合：搖鈴 → 10 秒後開始 → 集合 3 秒
+    if (g.gw > 0) { g.gw -= dt; if (g.gw <= 0) { g.gw = 0; g.ga = GATHER_T; } }
+    else if (g.ga > 0) { g.ga -= dt; if (g.ga <= 0) { g.ga = 0; g.gt = randIn(GATHER_GAP); } }
+    else if (g.air > AIR_MID + 14) { g.gt -= dt; if (g.gt <= 0) g.gw = GATHER_WARN; }
+    g.tl -= dt;
+    g.air = AIR_MID + (AIR_START - AIR_MID) * Math.max(g.tl, 0) / BOTTOM_T;
+    if (g.tl <= 0) {   // 100 bar：不在圈內的罰一次，然後教練打浮力袋
+      g.tl = 0; g.ph = PH.DEPLOY; g.et = 0; g.dp = 0;
+      g.t2 = DEPLOY_T + (c.y - STOP_DEPTH) / ASCENT_SPEED + STOP_T + (STOP_DEPTH - SURFACE_Y) / ASCENT_SPEED;
+      for (const d of g.divers.values()) if (coachDist(c, d) / PXM > RING_M) fine(g, d, MID_FINE, 0);
+    }
+  } else {
+    g.et += dt;
+    g.air = Math.max(AIR_END, AIR_MID - (AIR_MID - AIR_END) * g.et / g.t2);
+    if (g.ph === PH.DEPLOY) {
+      if (g.dp < 1) g.dp = Math.min(1, g.dp + dt / DEPLOY_T);   // 先打浮力袋，袋子到水面後才上升
+      else { c.y -= ASCENT_SPEED * dt; if (c.y <= STOP_DEPTH) { c.y = STOP_DEPTH; g.ph = PH.STOP; g.pt = STOP_T; feedArrivals(g); } }
+    } else if (g.ph === PH.STOP) { if ((g.pt -= dt) <= 0) g.ph = PH.ASCEND; }
+    else if (g.ph === PH.ASCEND) { c.y -= ASCENT_SPEED * dt; if (c.y <= SURFACE_Y) { c.y = SURFACE_Y; g.ph = PH.BOAT; g.pt = SURF_T; } }
+    else if ((g.pt -= dt) <= 0) { g.pt = 0; g.over = true; }   // 船到了
+  }
+
+  if (g.ph === PH.ENTRY) return;   // 入水下潛時不罰
+  // 要待在教練圈圈內的時段：集合、打浮力袋、上升、安全停留
+  const ringOn = g.ga > 0 || (g.ph >= PH.DEPLOY && g.ph <= PH.ASCEND);
+  for (const d of g.divers.values()) {
+    const m = coachDist(c, d) / PXM;
+    if (ringOn && m > RING_M) { d.far += dt; if (d.far >= 1) { d.far -= 1; fine(g, d, RING_FINE, 1); } } else d.far = 0;
+    if (m > FAR_M) { d.uns += dt; if (d.uns >= 1) { d.uns -= 1; fine(g, d, FAR_FINE, 2); } } else d.uns = 0;
+  }
+}
+
+export function results(g: Game, roster: Player[]): Result[] {
+  const res: Result[] = [];
+  for (const d of g.divers.values()) {
+    const p = roster.find(q => q.id === d.id) ?? { name: '?', ci: 0 };
+    const dist = coachDist(g.coach, d) / PXM, out = dist > BOARD_M;   // 船到的時候不在教練旁邊：沒上船，0 分
+    res.push({ id: d.id, name: p.name, ci: p.ci, score: d.score, final: out ? 0 : d.score, out, dist: r1(dist), dex: [...d.dex] });
+  }
+  res.sort((a, b) => (Number(a.out) - Number(b.out)) || (b.final - a.final));
+  return res;
+}

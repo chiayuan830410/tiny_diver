@@ -1,0 +1,43 @@
+// 畫布、鏡頭、跟著世界座標移動的文字標籤。
+import { VIEW_W, VIEW_H, PHONE_VIEW_W, PHONE_VIEW_H, PHONE_MAX } from '../rules.js';
+import { $ } from './dom.js';
+import { isTouch } from './input.js';
+import { S } from './state.js';
+
+export const cv = $<HTMLCanvasElement>('cv');
+export const ctx = cv.getContext('2d')!;
+/** W、H：邏輯畫面大小（小螢幕會縮小，等於把畫面放大）；scale：一個邏輯像素等於幾個螢幕像素 */
+export const view = { W: VIEW_W, H: VIEW_H, scale: 1, camX: 0, camY: 0 };
+
+const labelsEl = $('labels');
+type LabelEl = HTMLDivElement & { _t?: string; _c?: string; _o?: string };
+const labels = new Map<string, LabelEl>();
+
+export function resize(): void {
+  const vw = innerWidth, vh = innerHeight, small = Math.min(vw, vh) < PHONE_MAX;
+  const nw = small ? PHONE_VIEW_W : VIEW_W, nh = small ? PHONE_VIEW_H : VIEW_H;
+  if (nw !== view.W || cv.width !== nw) { view.W = nw; view.H = nh; cv.width = nw; cv.height = nh; }
+  ctx.imageSmoothingEnabled = false;
+  view.scale = Math.min(vw / view.W, vh / view.H);
+  $('stage').style.width = Math.floor(view.W * view.scale) + 'px';
+  $('stage').style.height = Math.floor(view.H * view.scale) + 'px';
+  labelsEl.style.fontSize = Math.max(10, Math.round(5 * view.scale)) + 'px';
+  $('rotate').style.display = isTouch && vh > vw && S.on ? 'flex' : 'none';
+}
+
+// 名字和加減分的浮字用網頁文字元素（比每格重畫一張高解析度畫布省很多）
+export function label(key: string, text: string, color: string, cls = 'lb'): LabelEl {
+  let el = labels.get(key);
+  if (!el) { el = document.createElement('div'); el.className = cls; labelsEl.appendChild(el); labels.set(key, el); }
+  if (el._t !== text) { el.textContent = text; el._t = text; }
+  if (el._c !== color) { el.style.color = color; el._c = color; }
+  return el;
+}
+export function place(el: HTMLElement, wx: number, wy: number): void {
+  el.style.transform = `translate3d(${((wx - view.camX) * view.scale).toFixed(1)}px,${((wy - view.camY) * view.scale).toFixed(1)}px,0) translate(-50%,-100%)`;
+}
+export function fade(el: LabelEl, opacity: string): void { if (el._o !== opacity) { el.style.opacity = opacity; el._o = opacity; } }
+/** 這一格沒用到的標籤拿掉 */
+export function pruneLabels(used: Set<string>): void { for (const [k, el] of labels) if (!used.has(k)) { el.remove(); labels.delete(k); } }
+export function clearLabels(): void { labelsEl.textContent = ''; labels.clear(); }
+export const mix = (a: number, b: number, t: number) => Math.round(a + (b - a) * t);

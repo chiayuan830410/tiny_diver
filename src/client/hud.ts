@@ -1,0 +1,49 @@
+// 畫面上的資訊：分數、殘壓、離教練多遠、上方的提示橫幅。
+import { AIR_START, AIR_MID, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from '../rules.js';
+import { fmt } from '../util.js';
+import { PH } from '../sim/types.js';
+import { coachDist } from '../sim/coach.js';
+import { $, esc } from './dom.js';
+import { S } from './state.js';
+import { view } from './view.js';
+
+let last = 0;
+
+function bannerText(now: number): [string, boolean] {
+  const me = S.divers.get(S.myId), calling = S.gw > 0 || S.ga > 0, fine = `圈外每秒罰 ${fmt(RING_FINE)}`;
+  if (now - S.caughtAt < 1500) return [`被教練抓到！罰 ${fmt(S.caughtAmt)}`, true];
+  if (now - S.hurtAt < 1500) return [S.hurtMsg, true];
+  if (S.ph === PH.ENTRY) return [me && me.state === 2 ? '跨步入水' : '跟著教練下潛到海底', false];
+  if (me && me.dpv > 0 && S.ph === PH.BOTTOM && !calling) return [`水推中，還有 ${me.dpv} 秒`, false];
+  if (S.gw > 0) return [`教練搖鈴了！${Math.ceil(S.gw)} 秒後集合，回到圈圈內`, false];
+  if (S.ga > 0) return [`集合中，還有 ${Math.ceil(S.ga)} 秒，${fine}`, true];
+  if (S.coach.st === 2) return ['教練回頭了！', true];
+  if (S.ph === PH.BOTTOM && S.air <= WARN_AIR) return [`快 ${AIR_MID} bar 了，回教練 ${RING_M} 公尺內`, false];
+  if (S.ph === PH.DEPLOY) return [(S.dp < 1 ? '教練在打浮力袋' : '跟著上升到 5 米') + `，${fine}`, false];
+  if (S.ph === PH.STOP) { const rs = Math.round(S.sl * 180 / STOP_T); return [`安全停留 ${Math.floor(rs / 60)}:${String(rs % 60).padStart(2, '0')}，教練在灑飼料，${fine}`, false]; }
+  if (S.ph === PH.ASCEND) return [`上升到水面，${fine}`, false];
+  if (S.ph === PH.BOAT) return [`船 ${Math.ceil(S.sl)} 秒後到，上船時要在教練 ${BOARD_M} 公尺內`, false];
+  return ['', false];
+}
+
+export function updateHud(now: number): void {
+  if (now - last < 120) return;
+  last = now;
+  const c = S.coach, t = now / 1000, warn = S.ph === PH.BOTTOM && S.air <= WARN_AIR;
+  const list = [...S.divers.values()].sort((a, b) => b.score - a.score);
+  $('scores').innerHTML = list.map(d => {
+    const p = S.roster.find(q => q.id === d.id) ?? { name: '?', ci: 0 };
+    return `<div class="${d.id === S.myId ? 'me' : ''}"><i style="background:${COLORS[p.ci]}"></i>${esc(p.name)} ${fmt(d.score)}</div>`;
+  }).join('');
+  ($('airbar').firstElementChild as HTMLElement).style.width = S.air / AIR_START * 100 + '%';
+  $('airbar').classList.toggle('low', S.air <= WARN_AIR);
+  $('airtxt').textContent = `殘壓 ${Math.ceil(S.air)} bar`;
+  const me = S.divers.get(S.myId), dm = me ? coachDist({ x: c.rx, y: c.ry }, { x: me.rx, y: me.ry }) / PXM : 0;
+  const sx = c.rx - view.camX, sy = c.ry - view.camY, visible = sx >= 0 && sx <= view.W && sy >= 0 && sy <= view.H;
+  const need = S.ph === PH.BOAT ? BOARD_M : warn || S.ph >= PH.DEPLOY || S.ga > 0 || S.gw > 0 ? RING_M : 1e9;
+  $('dist').textContent = visible ? `離教練 ${dm.toFixed(1)} m` : '看不到教練';
+  $('dist').style.color = !visible || dm > need ? '#ff6b6b' : '#fff';
+  const [msg, red] = bannerText(now), b = $('banner');
+  b.textContent = msg; b.classList.toggle('hidden', !msg); b.classList.toggle('red', red);
+  $('flash').style.opacity = (warn || (S.ph === PH.BOAT && S.sl <= 4)) && Math.floor(t * 2) % 2 ? '0.8' : '0';
+}

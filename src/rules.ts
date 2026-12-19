@@ -1,0 +1,80 @@
+// 所有可以調的規則數值都在這裡。距離單位是像素（1 公尺 = PXM 像素），金額單位是千元（300 = 30 萬）。
+
+export const VIEW_W = 320, VIEW_H = 180;      // 電腦看到的範圍
+export const PHONE_VIEW_W = 240, PHONE_VIEW_H = 135;   // 手機看到的範圍（放大 1.33 倍）
+export const PHONE_MAX = 500;                 // 螢幕短邊小於這個寬度就當成手機
+
+export const PXM = 16 / 1.7;                  // 1 公尺 = 幾像素（潛水員身長 16px = 1.7m）
+export const WORLD_H = 230;                   // 海水深度（約 24 公尺）
+export const SAND_Y = WORLD_H - 16;           // 沙地的高度
+export const SURFACE_Y = 7;                   // 浮在水面時的高度
+
+// ---- 潛水流程
+export const BOTTOM_T = 180;                  // 海底時間：200 bar 用到 100 bar 的秒數
+export const AIR_START = 200, AIR_MID = 100, AIR_END = 50;
+export const WARN_AIR = 115;                  // 低於多少開始提醒回教練身邊
+export const ENTRY_T = 1.6;                   // 從船上跨步入水的動畫秒數
+export const DEPLOY_T = 2.5;                  // 教練打浮力袋的動作秒數
+export const STOP_DEPTH = 5 * PXM;            // 安全停留深度（5 米）
+export const STOP_T = 15;                     // 安全停留秒數（代表真實 3 分鐘）
+export const SURF_T = 10;                     // 出水後等船的秒數
+export const ASCENT_SPEED = 16;               // 教練上升速度
+
+// ---- 潛水員
+export const DIVER_SPEED = 46;
+export const DIVER_HW = 6, DIVER_HH = 3;      // 碰撞用的半寬、半高
+export const CHARGE_T = 1.0;                  // 蓄滿要按住幾秒
+export const REACH_MIN = 4, REACH_MAX = 26;   // 輕按和蓄滿時手伸多長
+export const REACH_T = 0.4;                   // 伸手到收手的秒數
+export const RETOUCH_T = 5;                   // 同一隻生物隔幾秒可以再摸
+export const STUN_T = 1.2;                    // 被抓、被咬後僵住幾秒
+export const DPV_SCORE = 5000;                // 每賺到 500 萬送一次水推
+export const DPV_T = 10, DPV_MULT = 2.2;
+
+// ---- 教練
+export const COACH_SPEED = 24;
+export const COACH_ALT = 20;                  // 教練離海床多高（約 2 公尺）
+export const COACH_RISE = 60;                 // 偶爾往上游，最多多高
+export const VIS_R = 12 * PXM;                // 視線距離（12 公尺）
+export const VIS_ANG = 40 * Math.PI / 180;    // 視線扇形的半角
+export const LOOK_GAP: [number, number] = [3, 8];      // 兩次回頭的間隔
+export const LOOK_WARN: [number, number] = [0.35, 0.8]; // 回頭前的預警
+export const LOOK_HOLD: [number, number] = [1.2, 2.2];  // 回頭持續
+export const SHOW_P = 0.55;                   // 經過海床生物時停下來介紹的機率
+export const SHOW_T: [number, number] = [2.5, 4.5];
+export const SHOW_GAP = 3;
+export const GATHER_GAP: [number, number] = [25, 45];   // 兩次集合之間隔幾秒
+export const GATHER_WARN = 10;                // 搖鈴後幾秒開始集合
+export const GATHER_T = 3;                    // 集合持續幾秒
+
+// ---- 跟隨教練的罰則
+export const RING_M = 3;                      // 集合、上升、安全停留時要在教練幾公尺內
+export const RING_FINE = 10;                  // 不在圈內每秒罰多少（1 萬）
+export const MID_FINE = 50;                   // 100 bar 那一刻不在圈內，一次罰多少（5 萬）
+export const FAR_M = 20;                      // 離教練超過幾公尺開始罰
+export const FAR_FINE = 1;                    // 每秒罰多少（1 千）
+export const BOARD_M = 1;                     // 船到時要在教練幾公尺內才算上船
+export const BONUS_PTS: [number, number][] = [[1, 5], [5, 3], [10, 1]];   // 距離加成：[公尺, 倍數]，中間照比例
+
+// ---- 生物
+export const CELL = 40;                       // 海床每 40px 一格小地形
+export const SPAWN_R = 270;                   // 每個潛水員和教練周圍多遠內生成生物
+export const FREE_R = 330;                    // 離所有人都超過這個距離就釋放
+export const ACTIVE_R = 270;                  // 只計算潛水員周圍這個範圍內的生物
+export const VIEW_X = 210, VIEW_Y = 135;      // 只傳送玩家周圍這個範圍內的生物
+export const CROWD_MAX = 150;                 // 同一個區域的生物上限，超過就不再生成魚群
+export const CALM_SPEED = 22;                 // 平靜後游回去的速度
+export const FLEE_T: [number, number] = [1.6, 2.4];     // 受驚後逃多久
+export const INK_T = 5;                       // 墨汁擋視線幾秒
+export const INK_R = 22;                      // 墨汁的半徑
+export const FEED_FISH = 12;                  // 灑飼料時從遠處游過來的魚
+export const FEED_SHARK_P = 0.7;              // 灑飼料引來礁鯊的機率
+
+// ---- 連線
+export const MAX_PLAYERS = 6;
+export const TICK_MS = 33;                    // 主機每秒算 30 次
+export const NET_EVERY = 2;                   // 每幾拍送一次給其他人（每秒 15 次）
+export const PEER_PREFIX = 'dtg-sneak-touch-';
+export const COLORS = ['#ff5b5b', '#4fc3ff', '#7be36b', '#ffb347', '#d78bff', '#ffffff'];
+
+export const FINE_TXT = ['100 bar 沒跟上教練', '不在教練的圈圈內', '離教練太遠'];

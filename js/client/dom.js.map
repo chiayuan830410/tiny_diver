@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/client/dom.ts"],
+  "sourcesContent": ["// \u7DB2\u9801\u5143\u7D20\u7684\u5C0F\u5DE5\u5177\nexport const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;\nexport const qs = new URLSearchParams(location.search);\nconst ESC: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' };\nexport const esc = (s: unknown) => String(s).replace(/[&<>\"]/g, c => ESC[c]);\nexport function store(key: string, value?: string): string | null {\n  try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch (e) { /* \u7121\u75D5\u6A21\u5F0F\u53EF\u80FD\u4E0D\u80FD\u5B58 */ }\n  return null;\n}\n"],
+  "mappings": "AACO,MAAM,IAAI,CAAsC,OAAe,SAAS,eAAe,EAAE;AACzF,MAAM,KAAK,IAAI,gBAAgB,SAAS,MAAM;AACrD,MAAM,MAA8B,EAAE,KAAK,SAAS,KAAK,QAAQ,KAAK,QAAQ,KAAK,SAAS;AACrF,MAAM,MAAM,CAAC,MAAe,OAAO,CAAC,EAAE,QAAQ,WAAW,OAAK,IAAI,CAAC,CAAC;AACpE,SAAS,MAAM,KAAa,OAA+B;AAChE,MAAI;AAAE,QAAI,UAAU,OAAW,QAAO,aAAa,QAAQ,GAAG;AAAG,iBAAa,QAAQ,KAAK,KAAK;AAAA,EAAG,SAAS,GAAG;AAAA,EAAkB;AACjI,SAAO;AACT;",
+  "names": []
+}

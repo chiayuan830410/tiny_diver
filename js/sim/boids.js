@@ -1,0 +1,119 @@
+import { SPECIES } from "../species.js";
+import { clamp } from "../util.js";
+import { PH } from "./types.js";
+import { tryMove } from "./creatures.js";
+const TRAVEL_DIR = -1;
+const flow = (g, x) => 0.5 + 0.5 * Math.sin(g.time * 0.07 + x * 2e-3 + g.seed);
+function stepSchools(g, active, divers, dt) {
+  const fish = active.filter((c) => c.st === "school");
+  if (!fish.length) return;
+  const predators = active.filter((c) => SPECIES[c.sp].prey && c.st !== "hide");
+  const feeding = g.ph === PH.STOP, kin = /* @__PURE__ */ new Map();
+  for (const c of fish) {
+    const l = kin.get(c.sp);
+    if (l) l.push(c);
+    else kin.set(c.sp, [c]);
+  }
+  const n = fish.length, ax = new Float32Array(n), ay = new Float32Array(n), du = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const c = fish[i], s = SPECIES[c.sp], P = s.school;
+    let cnt = 0, sumX = 0, sumY = 0, sumVx = 0, sumVy = 0, sumU = 0, fx = 0, fy = 0, near = 0;
+    const aliR = P.sepR * 2 + (P.sense - P.sepR * 2) * c.urge;
+    for (const q of kin.get(c.sp)) {
+      if (q === c) continue;
+      const dx = q.x - c.x, dy = q.y - c.y;
+      if (dx > P.sense || dx < -P.sense || dy > P.sense || dy < -P.sense) continue;
+      const d = Math.hypot(dx, dy);
+      if (d > P.sense) continue;
+      cnt++;
+      sumX += q.x;
+      sumY += q.y;
+      sumU += q.urge;
+      if (d < aliR) {
+        near++;
+        sumVx += q.vx;
+        sumVy += q.vy;
+      }
+      if (d < P.sepR && d > 0.01) {
+        const k = (P.sepR - d) / P.sepR * P.sep;
+        fx -= dx / d * k;
+        fy -= dy / d * k;
+      }
+      if (q.panic > 0.3 && c.panic < q.panic - 0.2) c.panic = q.panic - 0.2;
+    }
+    if (cnt) {
+      if (near) {
+        const w = P.ali * (0.3 + 0.7 * c.urge);
+        fx += (sumVx / near - c.vx) * w;
+        fy += (sumVy / near - c.vy) * w;
+      }
+      fx += (sumX / cnt - c.x) * P.coh;
+      fy += (sumY / cnt - c.y) * P.coh;
+    }
+    const want = clamp(P.urge + (flow(g, c.x) - 0.5) * 0.8, 0, 1);
+    du[i] = ((cnt ? sumU / cnt - c.urge : 0) * 1.5 + (want - c.urge) * 0.5 + (Math.random() - 0.5) * 0.7) * dt;
+    fx += TRAVEL_DIR * P.travel * c.urge;
+    let fear = P.fear;
+    if (feeding && !s.prey && Math.abs(c.x - g.coach.x) < 220) {
+      const tx = g.coach.x + Math.sin(c.ph * 7 + g.time * 0.9) * 30, ty = g.coach.y + 10 + Math.cos(c.ph * 5 + g.time * 1.3) * 18;
+      fx += clamp((tx - c.x) * 1.6, -60, 60);
+      fy += clamp((ty - c.y) * 1.6, -60, 60);
+      fear *= 0.45;
+    }
+    for (const d of divers) {
+      const dx = c.x - d.x, dy = c.y - d.y, dd = Math.hypot(dx, dy);
+      if (dd < fear && dd > 0.01) {
+        const k = (1 - dd / fear) * 240;
+        fx += dx / dd * k;
+        fy += dy / dd * k;
+        c.panic = Math.max(c.panic, 0.6);
+      }
+    }
+    for (const p of predators) {
+      if (p === c || !SPECIES[p.sp].prey.keys.includes(s.key)) continue;
+      const hunting = p.st === "hunt" || p.st === "charge", rad = P.fear * (hunting ? 1.7 : 0.7);
+      const dx = c.x - p.x, dy = c.y - p.y, dd = Math.hypot(dx, dy);
+      if (dd < rad && dd > 0.01) {
+        const k = (1 - dd / rad) * 300;
+        fx += dx / dd * k;
+        fy += dy / dd * k;
+        c.panic = Math.max(c.panic, hunting ? 1.2 : 0.4);
+      }
+    }
+    if (c.home) {
+      const stay = P.anchor ?? P.stay * (1 - c.urge) * (1 - c.urge);
+      fx += (c.home.x - c.x) * stay;
+      fy += (c.home.y - c.y) * stay;
+      if (!P.anchor && c.urge > 0.45) {
+        const k = Math.min(1, (c.urge - 0.45) * 4 * dt);
+        c.home.x += (c.x - c.home.x) * k;
+        c.home.y += (c.y - c.home.y) * k;
+      }
+    }
+    if (c.band) {
+      if (c.y < c.band[0]) fy += (c.band[0] - c.y) * 2;
+      else if (c.y > c.band[1]) fy -= (c.y - c.band[1]) * 2;
+    }
+    ax[i] = fx;
+    ay[i] = fy;
+  }
+  for (let i = 0; i < n; i++) {
+    const c = fish[i], P = SPECIES[c.sp].school;
+    c.urge = clamp(c.urge + du[i], 0, 1);
+    c.vx += ax[i] * dt;
+    c.vy += ay[i] * dt;
+    const sp = Math.hypot(c.vx, c.vy) || 0.01, want = P.speed * (c.panic > 0 ? 2.6 : 1), next = sp + (want - sp) * Math.min(1, 4 * dt);
+    c.vx *= next / sp;
+    c.vy *= next / sp;
+    if (c.panic > 0) c.panic -= dt;
+    if (!tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) {
+      c.vx = -c.vx;
+      c.vy = -c.vy * 0.5;
+    }
+  }
+}
+export {
+  flow,
+  stepSchools
+};
+//# sourceMappingURL=boids.js.map
