@@ -47,9 +47,11 @@ body{display:flex;align-items:center;justify-content:center}
 .list li{padding:5px 8px;margin:3px 0;background:#05182d;display:flex;justify-content:space-between;font-size:15px}
 .list i{display:inline-block;width:.8em;height:.8em;margin-right:.4em;border:1px solid #000}
 .msg{color:#ffd400!important;min-height:1.2em}
-#panel.res{background:transparent;justify-content:flex-end}
-#panel.res .card{width:min(44%,420px);background:#0d2b4dee}
-@media (max-width:600px){#panel.res{align-items:flex-end;justify-content:center}#panel.res .card{width:100%;max-height:52%}}
+.rules{margin:6px 0 0;padding-left:1.2em;font-size:13px;color:#cfe6ff;line-height:1.55}
+.rules li{margin:2px 0}
+#btnSnd{position:absolute;left:50%;top:1.5%;transform:translateX(-50%);z-index:3;width:2.2em;height:2.2em;padding:0;border:2px solid #fff8;border-radius:50%;background:#0006;color:#fff;font-size:clamp(13px,2.4vw,18px);line-height:1;font-family:inherit}
+#panel.res{background:transparent}
+#panel.res .card{background:#0d2b4dd9}
 .out{color:#ff8a8a}
 #rotate{position:fixed;inset:0;background:#03101f;display:none;align-items:center;justify-content:center;font-size:22px;z-index:9;text-align:center;padding:20px}
 </style>
@@ -64,6 +66,7 @@ body{display:flex;align-items:center;justify-content:center}
     <div id="air"><div id="airbar"><b></b></div><div id="airtxt"></div><div id="dist"></div></div>
     <div id="banner" class="hidden"></div>
   </div>
+  <button id="btnSnd" class="hidden" aria-label="音效開關">🔊</button>
   <div id="touch" class="hidden">
     <div id="joyzone"><div id="joybase"><div id="joyknob"></div></div></div>
     <button id="btnTouch">摸</button>
@@ -73,16 +76,32 @@ body{display:flex;align-items:center;justify-content:center}
 <div id="panel">
   <div class="card" id="scrMenu">
     <h1>偷摸海洋生物</h1>
-    <p>跟著教練潛水，偷摸海洋生物，分數是罰金：摸到海龜這種保育類 +30萬。黃色扇形是教練的視線，在視線內摸到會被抓，倒扣同樣的金額；在教練 3 公尺內、視線外摸到，分數加倍。每隻生物每人只算一次。海膽、水母、獅子魚有毒，摸了要付醫藥費；有些生物會咬人，礁鯊和砲彈魚被摸可能衝過來，要閃開。教練會不定時集合，時間內沒回到他 3 公尺內要罰錢。100 bar 時教練會打浮力袋，沒在他 3 公尺內要罰錢；從打浮力袋、上升到 5 米安全停留、一直到出水，都要待在教練 3 公尺的圈圈內，離開每秒罰錢；50 bar 出水後還有 10 秒可以摸，船到的時候要在教練 1 公尺內，否則歸零出局。</p>
     <input id="inName" maxlength="8" placeholder="你的名字" autocomplete="off">
     <button id="btnHost">開房間</button>
     <div class="row">
       <input id="inCode" maxlength="4" placeholder="房間碼" autocomplete="off" autocapitalize="characters">
       <button id="btnJoin" class="alt">加入房間</button>
     </div>
-    <button id="btnSolo" class="alt">單機練習</button>
+    <div class="row">
+      <button id="btnSolo" class="alt">單機練習</button>
+      <button id="btnSndMenu" class="alt">音效：開</button>
+    </div>
     <p class="msg" id="menuMsg"></p>
-    <p>摸法：按住蓄力，放開時手會往頭朝的方向伸出去，蓄越久伸越遠，伸到的生物就算摸到。<br>電腦：WASD／方向鍵移動，空白鍵蓄力。手機：左邊拖曳移動，右邊「摸」鍵蓄力。</p>
+    <ul class="rules">
+      <li>跟著教練潛水，偷摸海洋生物。分數是罰金：保育類（海龜、蘇眉魚、隆頭鸚哥魚、鬼蝠魟）30萬。</li>
+      <li>摸法：按住蓄力，放開時手往頭朝的方向伸出去，蓄越久伸越遠。</li>
+      <li>黃色扇形是教練的視線，在裡面摸到會被抓，倒扣同樣的金額。教練會不定時回頭。</li>
+      <li>離教練越近偷摸成功，加成越高：1 公尺內 ×5、2 公尺內 ×4、3 公尺內 ×3、4 公尺內 ×2，5 公尺外不加成。</li>
+      <li>畫面上看不到教練，每秒罰 1萬。</li>
+      <li>每隻生物每人只算一次。</li>
+      <li>海膽、水母、獅子魚有毒，摸了要付醫藥費。小丑魚、海龜、裸胸鯙可能咬人。</li>
+      <li>礁鯊、小丑砲彈被摸可能衝過來，看到紅色驚嘆號要往旁邊閃。</li>
+      <li>教練會不定時搖鈴，10 秒後開始集合。集合 10 秒，不在 3 公尺的圈內每秒罰 10萬。</li>
+      <li>100 bar：教練打浮力袋，那一刻不在 3 公尺內罰 5萬。</li>
+      <li>從打浮力袋、上升、5 米安全停留到出水，都要待在 3 公尺的圈內，離開每秒罰 10萬。</li>
+      <li>出水後還有 10 秒可以摸。船到時不在教練 1 公尺內，歸零出局。</li>
+      <li>電腦：WASD／方向鍵移動，空白鍵蓄力。手機：左邊拖曳移動，右邊「摸」鍵蓄力。</li>
+    </ul>
   </div>
   <div class="card hidden" id="scrLobby">
     <h1>房間</h1>
@@ -138,16 +157,16 @@ const SURF_T = 10;                // 出水後浮在水面等船的秒數，這�
 const DEPLOY_T = 2.5;            // 教練打浮力袋的動作秒數（充氣、放手、浮力袋升到水面）
 const SPAWN_R = 270;             // 每個潛水員和教練周圍多遠內會生成生物（像素）
 const FREE_R = 330;              // 離所有潛水員和教練都超過這個距離的生物直接釋放（比生成範圍大一點，避免剛生出來就被釋放）
-const STOP_FINE = 10;            // 打浮力袋、上升、安全停留時離教練超過 3 公尺，每秒罰多少（千元）
+const STOP_FINE = 100;           // 集合、打浮力袋、上升、安全停留、出水時不在教練的圈圈內，每秒罰多少（千元）＝10萬
+const UNSEEN_FINE = 10;          // 畫面上看不到教練，每秒罰多少（千元）＝1萬
 const STOP_Y = 5 * (16 / 1.7);   // 5 米深的位置（像素）
 const ASCENT_SPEED = 16;         // 教練上升速度 px/s
 const VIEW_X = 210, VIEW_Y = 135; // 只傳送、只計算潛水員周圍這個範圍內的生物（像素）
-const NEAR_BONUS_M = 3;           // 在教練幾公尺內摸到算「教練旁邊」
-const NEAR_BONUS = 2;             // 在教練旁邊摸到的加成倍數
-const GATHER_GAP = [25, 45];      // 教練兩次集合之間隔幾秒（隨機）
-const GATHER_T = 6;              // 喊集合後幾秒內要到
-const GATHER_FINE = 30;          // 集合沒到的罰金（千元）
-const FINE_TXT = ['100 bar 沒跟上教練', '沒跟在教練旁邊', '集合沒到'];
+const BONUS_M = 5;               // 離教練幾公尺內摸到有距離加成：1 公尺內 ×5、2 公尺內 ×4、3 公尺內 ×3、4 公尺內 ×2，再遠不加成
+const GATHER_GAP = [25, 45];      // 一次集合結束後，隔幾秒再搖下一次鈴（隨機）
+const GATHER_WARN = 10;          // 搖鈴後幾秒開始集合
+const GATHER_T = 10;             // 集合持續幾秒，這段時間不在圈圈內每秒罰 STOP_FINE
+const FINE_TXT = ['100 bar 沒跟上教練', '不在教練的圈圈內', '', '看不到教練'];
 const AIR0 = 200;                // 起始殘壓 bar
 const WARN_AIR = 115;            // 殘壓低於多少開始提醒回教練身邊
 const END_DIST_M = 1;            // 結束時要在教練幾公尺內
@@ -200,7 +219,9 @@ const TYPES = [                  // 生物：罰金（千元）、半寬、半�
   { k: 'cuttle',  pts: 30,  hw: 5, hh: 3 },    // 28 墨魚：貼著海床懸停，被摸會噴墨逃走
 ];
 const NATIVE_LEFT = new Set([4, 13, 15, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28]);   // 圖案本來就朝左的生物
-const HIDERS = new Set([1, 8, 9, 25]);   // 會躲起來的：小丑魚、裸胸鯙、花園鰻、三斑圓雀鯛
+const HIDERS = new Set([1, 8, 9, 20, 25]);   // 會躲起來的：小丑魚、裸胸鯙、花園鰻、紅牙鱗魨、三斑圓雀鯛
+const BOTTOM = new Set([7, 13, 23]);     // 平靜下來後會回到海床上停著的：章魚、藍斑魟、白鰭礁鯊
+const CALM_SPEED = 22;                   // 平靜後游回去的速度 px/s
 // 會反擊的：先停住預警 tele 秒，再朝潛水員直線衝 dur 秒；p 是被摸後反擊的機率，bite 是被咬到的醫藥費（千元）
 const ATTACK = { 19: { tele: 0.6, speed: 100, dur: 0.8, bite: 30, code: 6, p: 0.7 }, 22: { tele: 0.8, speed: 130, dur: 1, bite: 100, code: 7, p: 0.6 }, 23: { tele: 0.8, speed: 130, dur: 1, bite: 100, code: 7, p: 0.6 }, 24: { tele: 0.8, speed: 130, dur: 1, bite: 100, code: 7, p: 0.6 } };
 const HURT_TXT = ['被小丑魚咬', '被海膽刺到', '被水母螫到', '被獅子魚刺到', '被海龜咬', '被裸胸鯙咬', '被砲彈魚咬', '被鯊魚咬'];
@@ -235,10 +256,10 @@ const r1 = v => Math.round(v * 10) / 10;
 /* ================= 主機端：遊戲規則 ================= */
 function newGame(players) {
   const g = { tl: GAME_T, air: AIR0, ph: 0, pt: 0, et: 0, time: 0, over: false, seed: 1 + Math.floor(Math.random() * 90000), coach: { x: 0, y: coachY(0), st: 0, timer: rand(3, 5), stop: 0, gap: 2 },
-    divers: new Map(), cr: [], spawned: new Set([-1, 0]), dp: 0, gt: rand(GATHER_GAP[0], GATHER_GAP[1]), ga: 0, cid: 1, sid: 1, ev: [] };
+    divers: new Map(), cr: [], spawned: new Set([-1, 0]), dp: 0, gt: rand(GATHER_GAP[0], GATHER_GAP[1]), gw: 0, ga: 0, cid: 1, sid: 1, ev: [] };
   players.forEach((p, i) => {
     g.divers.set(p.id, { id: p.id, x: -24 - (i % 3) * 15, y: coachY(0) - 4 - Math.floor(i / 3) * 11 - (i % 2) * 5,
-      score: 0, ch: 0, rt: 0, rl: 0, hit: 0, far: 0, pk: 0, stun: 0, face: 1, inp: { dx: 0, dy: 0, k: 0 } });
+      score: 0, ch: 0, rt: 0, rl: 0, hit: 0, far: 0, uns: 0, vw: 320, vh: 180, pk: 0, stun: 0, face: 1, inp: { dx: 0, dy: 0, k: 0 } });
   });
   return g;
 }
@@ -285,7 +306,20 @@ function spawnCell(g, i) {  // 生物跟著棲地出現
   if (R3() < 0.02) { const y = rand(18, 45); add(22, cx0 + 40, y, 0, { vx: -18, by: y, amp: 2, wf: 0.7 }); }               // 黑鰭礁鯊
   if (R3() < 0.02) { const y = SAND_Y - rand(80, 120); add(24, cx0 + 40, y, 0, { vx: -22, by: y, amp: 2, wf: 0.7 }); }     // 灰礁鯊
 }
-function flee(o, dir, speed, vy) { delete o.hx; o.vx = dir * speed; o.vy = vy || 0; o.by = o.y; o.amp = 0; o.wf = 1; o.gone = 1; }   // gone：逃走的，一離開所有人的畫面就釋放
+function flee(o, dir, speed, vy) {   // 受驚逃開：記住原本的位置或巡游方式，過幾秒離人遠了就平靜下來
+  if (o.ret) { if (!o.home) o.home = o.ret; delete o.ret; }
+  if (o.hx !== undefined) { o.home = [o.hx, o.hy, o.r]; delete o.hx; }
+  else if (o.vx !== undefined) { if (!o.cruise && !o.home) o.cruise = [o.vx, o.amp, o.wf]; }
+  else if (!o.home) o.home = [o.x, o.y, 0];
+  o.vx = dir * speed; o.vy = vy || 0; o.by = o.y; o.amp = 0; o.wf = 1; o.fleeT = rand(1.6, 2.4);
+}
+function calm(g, o) {   // 平靜下來：巡游的魚恢復巡游；有固定位置的，原位沒人就游回去，有人就在現在的地方找新位置停下
+  if (o.cruise) { o.vx = o.cruise[0]; o.amp = o.cruise[1]; o.wf = o.cruise[2]; o.vy = 0; o.by = o.y; delete o.cruise; return; }
+  const h = o.home || [o.x, o.y, 0]; let busy = false;
+  for (const d of g.divers.values()) if (Math.hypot(d.x - h[0], d.y - h[1]) < 55) { busy = true; break; }
+  o.ret = !busy ? h : BOTTOM.has(o.ti) ? [o.x, SAND_Y - TYPES[o.ti].hh - 1, 0] : [o.x, clamp(o.y, 20, SAND_Y - 8), h[2]];
+  delete o.vx; delete o.vy; delete o.home;
+}
 // 被摸之後的反應：生物不會消失，依習性留在原地、躲起來、逃走、噴墨、或反擊
 function react(g, o, d) {
   const dir = o.x >= d.x ? 1 : -1, r = Math.random();
@@ -298,7 +332,7 @@ function react(g, o, d) {
     case 1: if (r < 0.5) hurt(5, 0); o.m = 1; o.hid = 3; break;           // 小丑魚：可能咬人，然後躲進海葵
     case 25: o.m = 1; o.hid = 3; break;                                   // 三斑圓雀鯛：躲進海葵或珊瑚
     case 2: o.m = 1; o.hid = 6; flee(o, dir, 10); break;                  // 河豚：鼓起來慢慢漂走
-    case 3: if (r < 0.35) hurt(30, 4); else { o.m = 2; flee(o, dir, 40, o.y > 60 ? -6 : 0); } break;   // 海龜：可能咬人，否則往旁邊游走（不再衝上水面）
+    case 3: if (r < 0.35) hurt(30, 4); else { o.m = 2; o.up = 0; o.ux = dir * 18; o.uy = 30; } break;   // 海龜：可能咬人，否則受驚游上水面換口氣，再下來找地方趴著
     case 7: case 28: g.ev.push(['k', 0, r1(o.x), r1(o.y), 0]); flee(o, dir, 60, -6); break;   // 章魚、墨魚：噴墨後逃走
     case 8: if (r < 0.5) hurt(50, 5); o.m = 1; o.hid = 4; break;          // 裸胸鯙：可能咬人，然後縮回洞裡
     case 9: o.m = 1; o.timer = 3; break;                                  // 花園鰻：縮進沙裡
@@ -307,7 +341,7 @@ function react(g, o, d) {
       const A = ATTACK[o.ti]; if (r < A.p) { delete o.hx; o.ag = 1; o.timer = A.tele; o.tg = d.id; o.bit = 0; o.ax = d.x; o.ay = d.y; } else flee(o, dir, o.ti === 19 ? 40 : 50); break; }
     default: flee(o, dir, 45, o.y > SAND_Y - 10 ? 0 : -4);                // 其他魚：游走
   }
-  if (o.sc !== undefined) for (const q of g.cr) if (q.sc === o.sc && q !== o) { q.vx = (q.x >= d.x ? 1 : -1) * 45 * (0.7 + Math.random() * 0.6); q.vy = rand(-10, 10); }   // 同群的散開
+  if (o.sc !== undefined) for (const q of g.cr) if (q.sc === o.sc && q !== o) flee(q, q.x >= d.x ? 1 : -1, 45 * (0.7 + Math.random() * 0.6), rand(-10, 10));   // 同群的散開，之後會恢復巡游
 }
 function stepAttack(g, o, dt) {
   const A = ATTACK[o.ti], d = g.divers.get(o.tg);
@@ -327,10 +361,10 @@ function stepGame(g, dt) {
   const c = g.coach;
   // 潛水流程：0 海底 → 1 打浮力袋上升到 5 米 → 2 安全停留 → 3 上升出水 → 4 浮在水面等船
   if (g.ph === 0) {
-    // 不定時集合：教練停下來敲氣瓶，倒數結束時不在 3 公尺內的罰錢
-    if (g.ga > 0) { g.ga -= dt; if (g.ga <= 0) { g.ga = 0; g.gt = rand(GATHER_GAP[0], GATHER_GAP[1]);
-        for (const d of g.divers.values()) if (coachDist(c, d) / PXM > MID_DIST_M) { d.score -= GATHER_FINE; g.ev.push(['f', d.id, r1(d.x), r1(d.y), GATHER_FINE, 2]); } } }
-    else if (g.air > WARN_AIR + 8) { g.gt -= dt; if (g.gt <= 0) g.ga = GATHER_T; }
+    // 不定時集合：搖鈴 → 10 秒後開始集合 → 集合 10 秒（這段時間不在圈圈內每秒罰錢）。教練從搖鈴到集合結束都停著等
+    if (g.gw > 0) { g.gw -= dt; if (g.gw <= 0) { g.gw = 0; g.ga = GATHER_T; } }
+    else if (g.ga > 0) { g.ga -= dt; if (g.ga <= 0) { g.ga = 0; g.gt = rand(GATHER_GAP[0], GATHER_GAP[1]); } }
+    else if (g.air > AIR_MID + 14) { g.gt -= dt; if (g.gt <= 0) g.gw = GATHER_WARN; }
     g.tl -= dt; g.air = AIR_MID + (AIR0 - AIR_MID) * Math.max(g.tl, 0) / GAME_T;
     if (g.tl <= 0) {   // 100 bar：沒在教練 3 公尺內的罰錢，然後教練打浮力袋
       g.tl = 0; g.ph = 1; g.et = 0; g.dp = 0; g.t2 = DEPLOY_T + (c.y - STOP_Y) / ASCENT_SPEED + STOP_T + (STOP_Y - 7) / ASCENT_SPEED;
@@ -338,9 +372,7 @@ function stepGame(g, dt) {
     }
   } else {
     g.et += dt; g.air = Math.max(AIR_END, AIR_MID - (AIR_MID - AIR_END) * g.et / g.t2);
-    if (g.ph <= 3) for (const d of g.divers.values()) {   // 從打浮力袋到出水前都要跟在教練的圈圈裡：離超過 3 公尺，每秒罰一次
-      if (coachDist(c, d) / PXM > MID_DIST_M) { d.far += dt; if (d.far >= 1) { d.far -= 1; d.score -= STOP_FINE; g.ev.push(['f', d.id, r1(d.x), r1(d.y), STOP_FINE, 1]); } } else d.far = 0;
-    }
+
     if (g.ph === 1) { if (g.dp < 1) g.dp = Math.min(1, g.dp + dt / DEPLOY_T);   // 先打浮力袋，袋子到水面後才上升
       else { c.y -= ASCENT_SPEED * dt; if (c.y <= STOP_Y) { c.y = STOP_Y; g.ph = 2; g.pt = STOP_T; } } }
     else if (g.ph === 2) {
@@ -352,12 +384,20 @@ function stepGame(g, dt) {
   c.timer -= dt;
   // 走走停停：前方 1 公尺左右有海床生物時，停下來讓學生看
   if (c.stop > 0) c.stop -= dt; else c.gap -= dt;
-  if (g.ph === 0 && c.st === 0 && c.stop <= 0 && c.gap <= 0) {
+  // 要待在教練圈圈內的時段：集合、打浮力袋、上升、安全停留、出水。不在圈內每秒罰一次
+  const ringOn = g.ga > 0 || (g.ph >= 1 && g.ph <= 3);
+  for (const d of g.divers.values()) {
+    if (ringOn && coachDist(c, d) / PXM > MID_DIST_M) { d.far += dt; if (d.far >= 1) { d.far -= 1; d.score -= STOP_FINE; g.ev.push(['f', d.id, r1(d.x), r1(d.y), STOP_FINE, 1]); } } else d.far = 0;
+    // 畫面上看不到教練（依每個玩家自己的畫面大小算），每秒罰一次
+    const sx = c.x - (d.x - d.vw / 2 + 20), sy = c.y - clamp(d.y - d.vh * 0.62, -34, WORLD_H - d.vh);
+    if (sx < 0 || sx > d.vw || sy < 0 || sy > d.vh) { d.uns += dt; if (d.uns >= 1) { d.uns -= 1; d.score -= UNSEEN_FINE; g.ev.push(['f', d.id, r1(d.x), r1(d.y), UNSEEN_FINE, 3]); } } else d.uns = 0;
+  }
+  if (g.ph === 0 && c.st === 0 && c.stop <= 0 && c.gap <= 0 && g.gw <= 0 && g.ga <= 0) {
     for (const o of g.cr) { if (o.seen || o.vx !== undefined || o.m === 2 || o.y < SAND_Y - 40) continue;
       const ahead = o.x - c.x; if (ahead > 8 && ahead < 22) { o.seen = 1; if (Math.random() < SHOW_P) { c.stop = rand(SHOW_T[0], SHOW_T[1]); c.gap = SHOW_GAP; break; } } }
   }
   if (c.st === 0) {
-    if (g.ph === 0 && c.stop <= 0 && g.ga <= 0) { c.x += COACH_SPEED * dt; c.y = coachY(c.x); }
+    if (g.ph === 0 && c.stop <= 0 && g.gw <= 0 && g.ga <= 0) { c.x += COACH_SPEED * dt; c.y = coachY(c.x); }
     if (c.timer <= 0) { c.st = 1; c.timer = rand(LOOK_WARN[0], LOOK_WARN[1]); }
   } else if (c.st === 1) {
     if (c.timer <= 0) { c.st = 2; c.timer = rand(LOOK_HOLD[0], LOOK_HOLD[1]); }
@@ -368,24 +408,32 @@ function stepGame(g, dt) {
     around(c.x); for (const d of g.divers.values()) around(d.x); }
   const dvs = [...g.divers.values()];
   for (const o of g.cr) {
-    let near = false, keep = !o.gone && Math.abs(o.x - c.x) < FREE_R;   // 教練周圍生出來的先留著
-    for (const d of dvs) { const ax = Math.abs(o.x - d.x); if (ax < VIEW_X + 60) near = true; if (ax < (o.gone ? VIEW_X + 20 : FREE_R)) keep = true; }
+    let near = false, keep = Math.abs(o.x - c.x) < FREE_R;   // 教練周圍生出來的先留著
+    for (const d of dvs) { const ax = Math.abs(o.x - d.x); if (ax < VIEW_X + 60) near = true; if (ax < FREE_R) keep = true; }
     if (!keep) { o.dead = 1; continue; }     // 離所有人都太遠：釋放
     if (!near && !o.ag) continue;            // 沒人在附近：不計算
-    if (o.hid > 0) { o.hid -= dt; if (o.hid <= 0 && o.ti !== 9) o.m = 0; }
+    if (o.hid > 0) { o.hid -= dt; if (o.hid <= 0 && o.ti !== 9) { o.m = 0; if (o.ti === 20 && o.hx !== undefined) { o.ret = [o.hx, o.hy, o.r]; delete o.hx; } } }   // 紅牙鱗魨從洞裡出來，游回原本的位置
     if (o.ag) { stepAttack(g, o, dt); continue; }
-    if (o.ti === 20 && !o.fl) { for (const d of g.divers.values()) if (Math.hypot(d.x - o.x, d.y - o.y) < TRIG_FLEE) { o.fl = 1; break; } }
-    if (o.fl) { o.y += 55 * dt; if (o.y > SAND_Y - 5) o.dead = 1; }      // 紅牙鱗魨往下鑽進礁洞
+    if (o.ti === 20 && !o.fl && o.m !== 1) { for (const d of g.divers.values()) if (Math.hypot(d.x - o.x, d.y - o.y) < TRIG_FLEE) { o.fl = 1; break; } }
+    if (o.fl) { if (o.ret) { o.hx = o.ret[0]; o.hy = o.ret[1]; o.r = o.ret[2]; delete o.ret; }
+      o.y += 55 * dt; if (o.y > SAND_Y - 5) { o.y = SAND_Y - 5; o.fl = 0; o.m = 1; o.hid = rand(4, 7); } }   // 紅牙鱗魨往下鑽進礁洞，躲幾秒再出來
+    else if (o.ret) {   // 平靜後游回原位或新位置
+      const dx = o.ret[0] - o.x, dy = o.ret[1] - o.y, m = Math.hypot(dx, dy);
+      if (m < 1.5) { if (o.ret[2] > 0) { o.hx = o.ret[0]; o.hy = o.ret[1]; o.r = o.ret[2]; } else { o.x = o.ret[0]; o.y = o.ret[1]; } delete o.ret; }
+      else { o.x += dx / m * CALM_SPEED * dt; o.y += dy / m * CALM_SPEED * dt; }
+    }
     else if (o.hx !== undefined) { o.x = o.hx + Math.sin(g.time * 1.3 + o.ph) * o.r; o.y = o.hy + Math.sin(g.time * 2.1 + o.ph * 2) * o.r * 0.5; }
-    else if (o.vx !== undefined) { o.x += o.vx * dt; if (o.vy) o.by = clamp(o.by + o.vy * dt, 6, SAND_Y - 3); o.y = o.by + Math.sin(g.time * o.wf + o.ph) * o.amp; }
+    else if (o.vx !== undefined) { o.x += o.vx * dt; if (o.vy) o.by = clamp(o.by + o.vy * dt, 6, SAND_Y - 3); o.y = o.by + Math.sin(g.time * o.wf + o.ph) * o.amp;
+      if (o.fleeT > 0) { o.fleeT -= dt; if (o.fleeT <= 0) calm(g, o); } }
     else if (o.ti === 9) {   // 花園鰻：有人靠近就縮進沙裡，離開 2 秒後再出來
       let near = false; for (const d of g.divers.values()) if (Math.hypot(d.x - o.x, d.y - o.y) < EEL_HIDE) { near = true; break; }
       if (near) { o.m = 1; o.timer = 2; } else if (o.m === 1) { o.timer -= dt; if (o.timer <= 0) o.m = 0; }
     }
     else if (o.ti === 3 && o.m === 2) {
-      if (o.up === 0) { o.y -= 12 * dt; o.x += 4 * dt; if (o.y <= 7) { o.y = 7; o.up = 1; o.timer = 2.5; } }
+      const ux = o.ux || 4;   // 海龜：游上水面（受驚時比較快）→ 換氣 2.5 秒 → 慢慢游回海床趴著
+      if (o.up === 0) { o.y -= (o.uy || 12) * dt; o.x += ux * dt; if (o.y <= 7) { o.y = 7; o.up = 1; o.timer = 2.5; } }
       else if (o.up === 1) { o.timer -= dt; if (o.timer <= 0) o.up = 2; }
-      else { o.y += 12 * dt; o.x += 4 * dt; if (o.y >= SAND_Y - 4) { o.y = SAND_Y - 4; o.m = 0; } }
+      else { o.y += 14 * dt; o.x += Math.sign(ux) * 5 * dt; if (o.y >= SAND_Y - 4) { o.y = SAND_Y - 4; o.m = 0; delete o.ux; delete o.uy; } }
     }
   }
   g.cr = g.cr.filter(o => !o.dead);
@@ -414,7 +462,7 @@ function stepGame(g, dt) {
             if (coachSees(c, d)) {   // 摸到的那一下在教練視線內：被抓，罰這隻生物的金額
               d.score -= pts; d.stun = STUN; d.rt = 0; d.ch = 0;
               g.ev.push(['c', d.id, r1(target.x), r1(target.y), pts]);
-            } else { const mult = coachDist(c, d) / PXM <= NEAR_BONUS_M ? NEAR_BONUS : 1;   // 在教練旁邊偷摸成功：加成
+            } else { const dm = coachDist(c, d) / PXM, mult = dm <= BONUS_M ? BONUS_M + 1 - Math.max(1, Math.ceil(dm)) : 1;   // 離教練越近偷摸成功，加成越高
               d.score += pts * mult; g.ev.push(['t', d.id, r1(target.x), r1(target.y), pts * mult, mult]); }
           }
           react(g, target, d);
@@ -444,7 +492,7 @@ function gameResults(g, roster) {
 }
 function makeSnap(g) {   // 共用的部分
   const c = g.coach;
-  const s = { t: 's', sd: g.seed, a: r1(g.air), ph: g.ph, ga: r1(g.ga), dp: Math.round(g.dp * 100) / 100, sl: g.ph === 2 ? Math.ceil(g.pt) : g.ph === 4 ? r1(g.pt) : 0, c: [r1(c.x), r1(c.y), (c.st === 0 && c.stop > 0 && g.ph === 0) ? 3 : c.st],
+  const s = { t: 's', sd: g.seed, a: r1(g.air), ph: g.ph, gw: r1(g.gw), ga: r1(g.ga), dp: Math.round(g.dp * 100) / 100, sl: g.ph === 2 ? Math.ceil(g.pt) : g.ph === 4 ? r1(g.pt) : 0, c: [r1(c.x), r1(c.y), (c.st === 0 && c.stop > 0 && g.ph === 0) ? 3 : c.st],
     d: [...g.divers.values()].map(d => [d.id, r1(d.x), r1(d.y), d.score, Math.round(d.ch * 100) / 100, d.stun > 0 ? 1 : 0, d.face, d.rt > 0 ? r1(reachExt(d.rt) * d.rl) : 0]), ev: g.ev };
   g.ev = [];
   return s;
@@ -452,7 +500,7 @@ function makeSnap(g) {   // 共用的部分
 function snapFor(g, base, id) {   // 每個玩家只收自己周圍的生物
   const d = g.divers.get(id), cr = [];
   if (d) for (const o of g.cr) if (Math.abs(o.x - d.x) < VIEW_X && Math.abs(o.y - d.y) < VIEW_Y)
-    cr.push([o.id, o.ti, Math.round(o.x), Math.round(o.y), o.ag === 1 ? 3 : o.ag === 2 ? 4 : o.m, o.ag === 2 ? Math.sign(o.cvx) : o.fl ? 0 : Math.sign(o.vx || 0)]);
+    cr.push([o.id, o.ti, Math.round(o.x), Math.round(o.y), o.ag === 1 ? 3 : o.ag === 2 ? 4 : o.m, o.ag === 2 ? Math.sign(o.cvx) : o.fl ? 0 : o.ret ? Math.sign(Math.round(o.ret[0] - o.x)) : o.ux ? Math.sign(o.ux) : Math.sign(o.vx || 0)]);
   return Object.assign({}, base, { cr });
 }
 
@@ -460,9 +508,11 @@ function snapFor(g, base, id) {   // 每個玩家只收自己周圍的生物
 const R = { on: false, seed: 1, air: AIR0, ph: 0, sl: 0, coach: { x: 0, y: coachY(0), st: 0, rx: 0, ry: coachY(0) }, divers: new Map(), cr: [], pops: [], inks: [], caughtAt: -9, hurtAt: -9 };
 let roster = [];   // [{id,name,ci}]
 let myId = '';
-function resetR() { clearLabels(); R.divers.clear(); R.cr = []; R.pops = []; R.inks = []; R.air = AIR0; R.ph = 0; R.sl = 0; R.dp = 0; R.ga = 0; R.caughtAt = -9; R.hurtAt = -9; R.coach = { x: 0, y: coachY(0), st: 0, rx: 0, ry: coachY(0) }; R.fresh = true; }
+function resetR() { clearLabels(); R.divers.clear(); R.cr = []; R.pops = []; R.inks = []; R.air = AIR0; R.ph = 0; R.sl = 0; R.dp = 0; R.ga = 0; R.gw = 0; R.caughtAt = -9; R.hurtAt = -9; R.coach = { x: 0, y: coachY(0), st: 0, rx: 0, ry: coachY(0) }; R.fresh = true; }
 function applySnap(s) {
-  R.seed = s.sd; R.air = s.a; R.ph = s.ph; R.sl = s.sl; R.dp = s.dp; R.ga = s.ga || 0; R.coach.x = s.c[0]; R.coach.y = s.c[1]; R.coach.st = s.c[2];
+  if (!R.fresh) { if ((s.gw || 0) > 0 && !(R.gw > 0)) sfx.bell(); if (s.ph === 1 && R.ph === 0) sfx.smb(); if (s.ph === 4 && R.ph !== 4) startBoat(); }
+  R.seed = s.sd; R.air = s.a; R.ph = s.ph; R.sl = s.sl; R.dp = s.dp; R.ga = s.ga || 0; R.gw = s.gw || 0;
+  if (R.ph === 4) boatVolume(0.03 + 0.22 * (1 - R.sl / SURF_T)); R.coach.x = s.c[0]; R.coach.y = s.c[1]; R.coach.st = s.c[2];
   if (R.fresh) { R.coach.rx = s.c[0]; R.coach.ry = s.c[1]; }
   const seen = new Set();
   for (const a of s.d) {
@@ -475,9 +525,10 @@ function applySnap(s) {
   R.cr = s.cr;
   for (const e of s.ev) {
     if (e[0] === 'k') { R.inks.push({ x: e[2], y: e[3], age: 0 }); continue; }
+    if (e[1] === myId) { if (e[0] === 't') sfx.coin(e[5] > 1 || e[4] >= 100); else if (e[0] === 'c') sfx.caught(); else if (e[0] === 'h') sfx.hurt(); else if (e[0] === 'f') sfx.fine(); }
     if (e[0] === 'f') { R.pops.push({ x: e[2], y: e[3], txt: FINE_TXT[e[5]] + ' −' + fmt(e[4]), col: '#ff5b5b', age: 0 }); if (e[1] === myId) { R.hurtAt = performance.now(); R.hurtMsg = FINE_TXT[e[5]] + '，罰 ' + fmt(e[4]); } continue; }
     if (e[0] === 'h') { R.pops.push({ x: e[2], y: e[3], txt: HURT_TXT[e[5]] + ' −' + fmt(e[4]), col: '#ff9a3c', age: 0 }); if (e[1] === myId) { R.hurtAt = performance.now(); R.hurtMsg = HURT_TXT[e[5]] + '，醫藥費 ' + fmt(e[4]); } continue; }
-    if (e[0] === 't') R.pops.push({ x: e[2], y: e[3], txt: '+' + fmt(e[4]) + (e[5] > 1 ? '（教練旁邊 ×' + e[5] + '）' : ''), col: e[5] > 1 ? '#7dff7d' : '#ffe14d', age: 0 });
+    if (e[0] === 't') R.pops.push({ x: e[2], y: e[3], txt: '+' + fmt(e[4]) + (e[5] > 1 ? '（×' + e[5] + '）' : ''), col: e[5] > 1 ? '#7dff7d' : '#ffe14d', age: 0 });
     else { R.pops.push({ x: e[2], y: e[3], txt: '罰 ' + fmt(e[4]), col: '#ff5b5b', age: 0 }); if (e[1] === myId) { R.caughtAt = performance.now(); R.caughtAmt = e[4]; } }
   }
   R.fresh = false;
@@ -526,7 +577,7 @@ function hostRoom(tries) {
         sendLobby();
       } else if (m.t === 'in' && HOST.g) {
         const d = HOST.g.divers.get(conn.peer);
-        if (d) d.inp = { dx: clamp(+m.dx || 0, -1, 1), dy: clamp(+m.dy || 0, -1, 1), k: m.k ? 1 : 0 };
+        if (d) { d.inp = { dx: clamp(+m.dx || 0, -1, 1), dy: clamp(+m.dy || 0, -1, 1), k: m.k ? 1 : 0 }; d.vw = clamp(+m.w || 320, 200, 320); d.vh = clamp(+m.h || 180, 110, 180); }
       }
     });
     const drop = () => {
@@ -584,7 +635,7 @@ function hostStart() {
 function hostTick() {
   const g = HOST.g; if (!g) return;
   const now = performance.now(), dt = Math.min((now - HOST.last) / 1000, 0.1); HOST.last = now;
-  const me = g.divers.get('H'); if (me) me.inp = getInput();
+  const me = g.divers.get('H'); if (me) { me.inp = getInput(); me.vw = W; me.vh = H; }
   stepGame(g, dt);
   if (++HOST.tick % 2 === 0 || g.over) {
     const base = makeSnap(g); applySnap(snapFor(g, base, 'H'));
@@ -602,13 +653,54 @@ setInterval(() => {
   if (NET.isHost) { const now = performance.now(); for (const c of [...NET.conns.values()]) if (now - (c._seen || now) > 8000) { try { c.close(); } catch (e) {} if (c._drop) c._drop(); } }
 }, 2000);
 addEventListener('pagehide', () => { try { if (NET.peer) NET.peer.destroy(); } catch (e) {} });
-setInterval(() => { if (R.on && !NET.isHost && NET.conn && NET.conn.open) { const i = getInput(); NET.conn.send({ t: 'in', dx: r1(i.dx), dy: r1(i.dy), k: i.k }); } }, 50);
+setInterval(() => { if (R.on && !NET.isHost && NET.conn && NET.conn.open) { const i = getInput(); NET.conn.send({ t: 'in', dx: r1(i.dx), dy: r1(i.dy), k: i.k, w: W, h: H }); } }, 50);
+
+/* ================= 音效（用 Web Audio 合成，不需要音檔） ================= */
+const SND = { on: true, ctx: null, master: null, boat: null, n: 0, nextBubble: 0 };
+try { SND.on = localStorage.getItem('dtg-snd') !== '0'; } catch (e) {}
+function audio() {   // 要在使用者按下按鈕時呼叫，瀏覽器才允許出聲
+  if (!SND.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    try { SND.ctx = new C(); SND.master = SND.ctx.createGain(); SND.master.gain.value = SND.on ? 0.6 : 0; SND.master.connect(SND.ctx.destination); } catch (e) { return null; } }
+  if (SND.ctx.state === 'suspended') SND.ctx.resume().catch(() => {});
+  return SND.ctx;
+}
+function tone(freq, dur, type, vol, slideTo, delay) {
+  const a = SND.ctx; if (!a || !SND.on) return; SND.n++;
+  const t = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain();
+  o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t); if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(SND.master); o.start(t); o.stop(t + dur + 0.03);
+}
+const sfx = {
+  bubbles() { const n = 3 + Math.floor(Math.random() * 3); for (let i = 0; i < n; i++) tone(350 + Math.random() * 500, 0.1, 'sine', 0.07, 1100 + Math.random() * 600, i * 0.09 + Math.random() * 0.03); },   // 吐氣的泡泡
+  bell() { for (let i = 0; i < 4; i++) { tone(1975, 0.45, 'triangle', 0.22, null, i * 0.2); tone(3950, 0.25, 'sine', 0.07, null, i * 0.2); } },                                                     // 教練集合的鈴鐺
+  coin(big) { tone(880, 0.08, 'square', 0.1); tone(1320, 0.16, 'square', 0.1, null, 0.08); if (big) tone(1760, 0.22, 'square', 0.1, null, 0.18); },                                                  // 摸到
+  caught() { tone(240, 0.4, 'sawtooth', 0.18, 90); },                                                                                                                                              // 被教練抓到
+  hurt() { tone(520, 0.08, 'square', 0.14, 200); tone(180, 0.2, 'square', 0.12, 120, 0.08); },                                                                                                    // 被咬、被刺
+  fine() { tone(330, 0.12, 'square', 0.1); tone(247, 0.2, 'square', 0.1, null, 0.12); },                                                                                                          // 沒跟上被罰
+  smb() { tone(160, 0.5, 'sawtooth', 0.05, 320); tone(300, 1.3, 'sine', 0.12, 1300, 0.85); },                                                                                                     // 浮力袋充氣、飛上去
+  horn() { tone(196, 0.7, 'sawtooth', 0.14); tone(247, 0.7, 'sawtooth', 0.1); },                                                                                                                  // 船到了
+};
+function startBoat() {   // 船的引擎聲：越靠近越大聲
+  const a = SND.ctx; if (!a || SND.boat) return;
+  const o = a.createOscillator(), o2 = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
+  o.type = 'sawtooth'; o.frequency.value = 52; o2.type = 'square'; o2.frequency.value = 78; f.type = 'lowpass'; f.frequency.value = 320; g.gain.value = 0.0001;
+  lfo.frequency.value = 11; lg.gain.value = 6; lfo.connect(lg); lg.connect(o.frequency);
+  o.connect(f); o2.connect(f); f.connect(g); g.connect(SND.master); o.start(); o2.start(); lfo.start(); SND.boat = { o, o2, lfo, g };
+}
+function boatVolume(v) { if (SND.boat && SND.ctx) SND.boat.g.gain.setTargetAtTime(Math.max(0.0001, v), SND.ctx.currentTime, 0.2); }
+function stopBoat() { const b = SND.boat; if (!b) return; SND.boat = null; try { b.g.gain.setTargetAtTime(0.0001, SND.ctx.currentTime, 0.15); for (const n of [b.o, b.o2, b.lfo]) n.stop(SND.ctx.currentTime + 0.6); } catch (e) {} }
+function setSound(on) {
+  SND.on = on; try { localStorage.setItem('dtg-snd', on ? '1' : '0'); } catch (e) {}
+  if (on) audio(); if (SND.master) SND.master.gain.value = on ? 0.6 : 0;
+  $('btnSnd').textContent = on ? '🔊' : '🔇'; $('btnSndMenu').textContent = on ? '音效：開' : '音效：關';
+}
 
 /* ================= 介面 ================= */
 function showScreen(id) {
   $('panel').classList.toggle('hidden', !id); $('panel').classList.toggle('res', id === 'scrResult'); if (id !== 'scrResult') RES.on = false;
   for (const s of ['scrMenu', 'scrLobby', 'scrResult']) $(s).classList.toggle('hidden', s !== id);
-  $('hud').classList.toggle('hidden', !!id); updateTouchUI();
+  $('hud').classList.toggle('hidden', !!id); $('btnSnd').classList.toggle('hidden', !!id); updateTouchUI(); if (id) stopBoat();
 }
 const RES = { on: false, res: [], t0: 0 };   // 結算畫面的上船動畫
 function menuMsg(t) { $('menuMsg').textContent = t; }
@@ -623,6 +715,7 @@ function showLobby() {
   $('lobbyMsg').textContent = NET.isHost ? `${roster.length} 人，最多 ${MAXP} 人。一個人也可以開始。` : '等房主開始';
 }
 function showResults(res) {
+  if (R.on) sfx.horn();
   R.on = false; showScreen('scrResult'); RES.on = true; RES.res = res; RES.t0 = performance.now(); clearLabels();
   $('resList').innerHTML = res.map((r, i) => `<li class="${r.out ? 'out' : ''}"><span>${r.out ? '✕' : i === 0 ? '👑' : i + 1 + '.'} <i style="background:${COLORS[r.ci]}"></i>${esc(r.name)}${r.id === myId ? '（你）' : ''}</span><span>${r.out ? `出局 0（離教練 ${r.dist} m，原本 ${fmt(r.score)}）` : fmt(r.final)}</span></li>`).join('');
   $('btnAgain').classList.toggle('hidden', !NET.isHost);
@@ -636,6 +729,8 @@ $('btnCopy').onclick = async () => {   // 一鍵複製邀請連結
   b.textContent = ok ? '已複製，貼給朋友就能加入' : '複製失敗，請長按下面的連結';
   setTimeout(() => { b.textContent = '複製邀請連結'; }, 2000);
 };
+$('btnSnd').onclick = $('btnSndMenu').onclick = () => setSound(!SND.on); setSound(SND.on);
+for (const id of ['btnHost', 'btnJoin', 'btnSolo', 'btnStart', 'btnAgain']) $(id).addEventListener('click', audio);
 $('btnHost').onclick = () => hostRoom(0);
 $('btnJoin').onclick = () => { const c = $('inCode').value.trim().toUpperCase(); if (c.length !== 4) return menuMsg('房間碼是 4 個字'); joinRoom(c); };
 $('btnSolo').onclick = soloRoom;
@@ -824,7 +919,7 @@ function draw(now) {
     ctx.moveTo(x0, y0 - rr); ctx.lineTo(x1, y0 - rr); ctx.arc(x1, y0, rr, -Math.PI / 2, 0); ctx.lineTo(x1 + rr, y1); ctx.arc(x1, y1, rr, 0, Math.PI / 2);
     ctx.lineTo(x0, y1 + rr); ctx.arc(x0, y1, rr, Math.PI / 2, Math.PI); ctx.lineTo(x0 - rr, y0); ctx.arc(x0, y0, rr, Math.PI, Math.PI * 1.5); ctx.stroke(); };
   const blink = Math.floor(t * 4) % 2 === 0;
-  if ((R.ph === 0 && (R.air <= WARN_AIR || R.ga > 0) && blink) || (R.ph >= 1 && R.ph <= 3)) ring(MID_DIST_M, '#ffe14d');
+  if ((R.ph === 0 && (R.air <= WARN_AIR || R.gw > 0) && blink) || R.ga > 0 || (R.ph >= 1 && R.ph <= 3)) ring(MID_DIST_M, R.ga > 0 ? '#ff6b6b' : '#ffe14d');
   if (R.ph === 4 && (R.sl > 4 || blink)) ring(END_DIST_M, '#ff6b6b');
   // 教練
   const fr = Math.floor(t * 4) % 2;
@@ -832,7 +927,7 @@ function draw(now) {
     ctx.drawImage(c.st === 2 ? s.l : s.r, x, y);
     if (c.st === 1) { ctx.fillStyle = '#fff'; for (let i = 0; i < 3; i++) ctx.fillRect(x + 5 + i * 3, y - 5, 1, 1); }
     if (c.st === 2) { ctx.fillStyle = '#ff3b3b'; ctx.fillRect(x + 7, y - 10, 2, 5); ctx.fillRect(x + 7, y - 4, 2, 2); }
-    if (R.ga > 0) { const k = Math.floor(t * 8) % 2; ctx.fillStyle = '#fff'; ctx.fillRect(x + 2 - k, y - 4, 1, 2); ctx.fillRect(x + 5, y - 5 - k, 1, 2); ctx.fillRect(x + 8 + k, y - 4, 1, 2); ctx.fillStyle = '#f2c9a0'; ctx.fillRect(x + 9, y - 1 - k, 2, 1); }   // 敲氣瓶
+    if (R.ga > 0 || R.gw > 0) { const k = Math.floor(t * 8) % 2; ctx.fillStyle = '#fff'; ctx.fillRect(x + 2 - k, y - 4, 1, 2); ctx.fillRect(x + 5, y - 5 - k, 1, 2); ctx.fillRect(x + 8 + k, y - 4, 1, 2); ctx.fillStyle = '#f2c9a0'; ctx.fillRect(x + 9, y - 1 - k, 2, 1); }   // 敲氣瓶
     if (c.st === 3) { ctx.fillStyle = '#f2c9a0'; ctx.fillRect(x + 13, y + 4, 2, 1); ctx.fillRect(x + 15, y + 5, 2, 1); ctx.fillRect(x + 17, y + 6, 1, 1); }
     if (c.st === 0 && fr) { ctx.fillStyle = '#ffffff90'; ctx.fillRect(x + 14, y - 3 - Math.floor(t * 8) % 4, 1, 1); } }
   // 潛水員
@@ -860,9 +955,10 @@ function draw(now) {
     for (let j = 0; j < 9; j++) { const an = j * 0.7 + k.x, rr = rad * (0.45 + hash(j * 97 + Math.floor(k.x)) * 0.5); ctx.fillStyle = `rgba(12,10,22,${a})`; ctx.beginPath(); ctx.arc(k.x - cx + Math.cos(an) * rad * 0.5, k.y - cy - k.age * 2 + Math.sin(an) * rad * 0.4, rr, 0, 7); ctx.fill(); } }
 
   // 文字層（高解析度）
+  if (R.ph < 4 && now > SND.nextBubble) { SND.nextBubble = now + 2200 + Math.random() * 1800; sfx.bubbles(); }   // 呼吸的泡泡聲
   const seenLb = new Set();
   for (const d of R.divers.values()) { const p = roster.find(q => q.id === d.id); if (p) { place(label('d' + d.id, p.name, COLORS[p.ci]), d.rx, d.ry - 5); seenLb.add('d' + d.id); } }
-  place(label('coach', R.ga > 0 ? '教練：集合！' : '教練', '#ffd400'), c.rx, c.ry - (c.st === 2 || R.ga > 0 ? 10 : 5)); seenLb.add('coach');
+  place(label('coach', (R.ga > 0 || R.gw > 0) ? '教練：集合！' : '教練', '#ffd400'), c.rx, c.ry - (c.st === 2 || R.ga > 0 || R.gw > 0 ? 10 : 5)); seenLb.add('coach');
   for (const p of R.pops) { p.age += dt; if (p.age >= 1.6) continue; if (!p.k) p.k = 'p' + (++popSeq);
     const el = label(p.k, p.txt, p.col, 'lb pop'); place(el, p.x, p.y - 6 - p.age * 14); const op = p.age > 1.2 ? ((1.6 - p.age) / 0.4).toFixed(2) : '1'; if (el._o !== op) { el.style.opacity = op; el._o = op; } seenLb.add(p.k); }
   R.pops = R.pops.filter(p => p.age < 1.6);
@@ -878,17 +974,18 @@ function draw(now) {
     $('airtxt').textContent = `殘壓 ${Math.ceil(R.air)} bar`;
     const md = R.divers.get(myId), dm = md ? coachDist({ x: c.rx, y: c.ry }, { x: md.rx, y: md.ry }) / PXM : 0;
     const csx = c.rx - camX, csy = c.ry - camY, vis = csx >= 0 && csx <= W && csy >= 0 && csy <= H;
-    $('dist').textContent = vis ? `離教練 ${dm.toFixed(1)} m` : '看不到教練'; const need = R.ph === 4 ? END_DIST_M : (warn0 || R.ph >= 1 || R.ga > 0) ? MID_DIST_M : 1e9;
+    $('dist').textContent = vis ? `離教練 ${dm.toFixed(1)} m` : '看不到教練'; const need = R.ph === 4 ? END_DIST_M : (warn0 || R.ph >= 1 || R.ga > 0 || R.gw > 0) ? MID_DIST_M : 1e9;
     $('dist').style.color = (!vis || dm > need) ? '#ff6b6b' : '#fff';
     const b = $('banner'); let msg = '', red = false;
     if (now - R.caughtAt < 1500) { msg = `被教練抓到！罰 ${fmt(R.caughtAmt || 0)}`; red = true; }
     else if (now - R.hurtAt < 1500) { msg = R.hurtMsg; red = true; }
-    else if (R.ga > 0) { msg = `教練集合！${Math.ceil(R.ga)} 秒內回到 ${MID_DIST_M} 公尺內`; red = true; }
+    else if (R.gw > 0) { msg = `教練搖鈴了！${Math.ceil(R.gw)} 秒後集合，回到圈圈內`; }
+    else if (R.ga > 0) { msg = `集合中，還有 ${Math.ceil(R.ga)} 秒，圈外每秒罰 ${fmt(STOP_FINE)}`; red = true; }
     else if (c.st === 2) { msg = '教練回頭了！'; red = true; }
     else if (warn0) msg = `快 ${AIR_MID} bar 了，回教練 ${MID_DIST_M} 公尺內`;
-    else if (R.ph === 1) msg = ((R.dp || 0) < 1 ? '教練在打浮力袋' : '跟著上升到 5 米') + `，待在 ${MID_DIST_M} 公尺內`;
-    else if (R.ph === 2) { const rs = Math.round(R.sl * 180 / STOP_T); msg = `安全停留 ${Math.floor(rs / 60)}:${String(rs % 60).padStart(2, '0')}，待在教練 ${MID_DIST_M} 公尺內`; }
-    else if (R.ph === 3) msg = `上升到水面，待在 ${MID_DIST_M} 公尺內`;
+    else if (R.ph === 1) msg = ((R.dp || 0) < 1 ? '教練在打浮力袋' : '跟著上升到 5 米') + `，圈外每秒罰 ${fmt(STOP_FINE)}`;
+    else if (R.ph === 2) { const rs = Math.round(R.sl * 180 / STOP_T); msg = `安全停留 ${Math.floor(rs / 60)}:${String(rs % 60).padStart(2, '0')}，圈外每秒罰 ${fmt(STOP_FINE)}`; }
+    else if (R.ph === 3) msg = `上升到水面，圈外每秒罰 ${fmt(STOP_FINE)}`;
     else if (R.ph === 4) msg = `船 ${Math.ceil(R.sl)} 秒後到，上船時要在教練 ${END_DIST_M} 公尺內`;
     b.textContent = msg; b.classList.toggle('hidden', !msg); b.classList.toggle('red', red);
     $('flash').style.opacity = ((warn0 || (R.ph === 4 && R.sl <= 4)) && Math.floor(t * 2) % 2) ? 0.8 : 0;
@@ -908,9 +1005,9 @@ function drawResult(now) {
   ctx.fillStyle = '#f5f5f5'; ctx.fillRect(bx, dk, L, 4); ctx.fillStyle = '#1f5c99'; ctx.fillRect(bx + 2, dk + 4, L - 4, 6); ctx.fillRect(bx + 5, dk + 10, L - 12, 3);
   ctx.fillStyle = '#c9ced6'; ctx.fillRect(bx - 3, dk - 2, 1, 16); ctx.fillRect(bx, dk - 2, 1, 16); for (let j = 0; j < 4; j++) ctx.fillRect(bx - 3, dk + 1 + j * 4, 4, 1);   // 船尾的梯子
   const seen = new Set(), alive = RES.res.filter(r => !r.out), outs = RES.res.filter(r => r.out);
-  const cs = STAND_COACH, cxp = bx + L - 54; ctx.drawImage(cs.r, cxp, dk - cs.h); place(label('rc', '教練', '#ffd400'), cxp + 3, dk - cs.h - 2); seen.add('rc');
+  const cs = STAND_COACH, cxp = bx + 12 + alive.length * 13 + 4; ctx.drawImage(cs.r, cxp, dk - cs.h); place(label('rc', '教練', '#ffd400'), cxp + 3, dk - cs.h - 2); seen.add('rc');
   alive.forEach((r, i) => {
-    const a = ts - 0.4 - i * 0.7, slot = bx + 12 + i * Math.min(13, (L - 80) / Math.max(1, alive.length - 1 || 1)), st = STAND[r.ci], sw = DIVERS[r.ci][Math.floor(t * 4) % 2];
+    const a = ts - 0.4 - i * 0.7, slot = bx + 12 + i * 13, st = STAND[r.ci], sw = DIVERS[r.ci][Math.floor(t * 4) % 2];
     let x, y, standing = true;
     if (a < 1) { standing = false; x = bx - 34 + Math.max(0, a) * 22; y = y0 + 3; }
     else if (a < 1.6) { x = bx - 4; y = dk + 6 - (a - 1) / 0.6 * (6 + st.h) + st.h; }
@@ -932,7 +1029,7 @@ function drawIdle(now) {
 
 resize(); showScreen('scrMenu'); requestAnimationFrame(draw);
 addEventListener('resize', updateTouchUI);
-window.__dtg = { fmt, TYPES, ATTACK, coachSees, feature, SAND_Y, R, NET, HOST, get roster() { return roster; }, get myId() { return myId; }, keys, rules: { PXM, GAME_T }, coachDist };
+window.__dtg = { SND, fmt, TYPES, ATTACK, coachSees, feature, SAND_Y, R, NET, HOST, get roster() { return roster; }, get myId() { return myId; }, keys, rules: { PXM, GAME_T }, coachDist };
 })();
 </script>
 </body>
