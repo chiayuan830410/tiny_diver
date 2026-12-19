@@ -385,9 +385,10 @@ test('教練會帶去看稀有生物：游向牠、靠近停下來介紹，然�
   const g = mk(); const c = g.coach; c.stop = 0; c.gap = 99; c.x = -90; c.y = S - 20; const d = me(g);
   const ws = addCreature(g, 'whale', 20, S - 80, { cruise: { vx: 0, amp: 0, wf: 0.4, by: S - 80 }, vx: 0 });
   addCreature(g, 'bfly', -40, S - 70, { home: { x: -40, y: S - 70, r: 0 } });
-  let top = 999, stopped = 0; run(g, 12, () => { d.x = c.x - 14; d.y = c.y; top = Math.min(top, c.y); if (c.stop > 0) stopped++; });
+  let top = 999, stopped = 0, low = 0; const x0 = c.x;
+  run(g, 20, () => { d.x = c.x - 14; d.y = c.y; top = Math.min(top, c.y); if (c.stop > 0) stopped++; if (ws.shown && c.stop <= 0 && c.x < 80) low = Math.max(low, c.y); });
   assert.ok(top < S - 60, '教練游上去看鯨鯊 最高 ' + (S - top).toFixed(0) + 'px'); assert.ok(stopped > 60, '停下來介紹'); assert.equal(ws.shown, true);
-  const x1 = c.x; let low = 0; run(g, 14, () => { d.x = c.x - 14; d.y = c.y; if (c.x < 80) low = Math.max(low, c.y); }); assert.ok(low > S - 32, '回到貼著海床的路線 ' + (S - low).toFixed(0)); assert.ok(c.x > x1 + 40, '繼續往前');
+  assert.ok(low > S - 32, '介紹完回到貼著海床的路線 ' + (S - low).toFixed(0)); assert.ok(c.x > x0 + 150, '繼續往前');
   const g2 = mk(); const c2 = g2.coach; c2.stop = 0; c2.gap = 99; c2.x = -90; c2.y = S - 20;
   addCreature(g2, 'bfly', -20, S - 70, { home: { x: -20, y: S - 70, r: 0 } });
   let top2 = 999; run(g2, 6, () => { me(g2).x = c2.x - 14; me(g2).y = c2.y; top2 = Math.min(top2, c2.y); }); assert.ok(top2 > S - 30, '普通的魚不特地去看');
