@@ -31,6 +31,7 @@ function addCreature(g, key, x, y, init = {}) {
     bit: false,
     pcd: -1,
     ccd: 0,
+    air: s.breath ? rand(0.3, 1) * s.breath[1] : 0,
     feed: 0,
     tb: {},
     cb: {},
@@ -414,13 +415,30 @@ function stepOne(g, c, s, dt, divers, tick) {
         } else if (!solidAt(g.seed, nx, c.y, hw, hh)) c.x = nx;
         else if (!solidAt(g.seed, c.x, ny, hw, hh)) c.y = ny;
         else c.ux = -ux;
-        if (c.y <= 7) {
-          c.y = 7;
+        const topY = Math.max(7, Math.min(s.hh, 12) - 2);
+        if (c.y <= topY) {
+          c.y = topY;
           c.up = 1;
           c.t = 2.5;
+          if (s.breath) g.ev.push(["b", 0, r1(c.x), 0]);
         }
       } else if (c.up === 1) {
-        if ((c.t -= dt) <= 0) c.up = 2;
+        if ((c.t -= dt) <= 0) {
+          if (s.breath) c.air = randIn(s.breath);
+          if (s.school) {
+            c.st = "school";
+            c.vy = 12;
+            c.vx = Math.sign(ux) * s.school.speed;
+          } else c.up = 2;
+        }
+      } else if (c.cruise) {
+        c.y += 14 * dt;
+        c.x += c.cruise.vx * 0.6 * dt;
+        if (c.y >= c.cruise.by) {
+          c.y = c.cruise.by;
+          c.st = "cruise";
+          c.vx = c.cruise.vx;
+        }
       } else {
         const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8), nx = c.x + Math.sign(ux) * 5 * dt;
         c.y += 14 * dt;
@@ -506,6 +524,14 @@ function stepCreatures(g, dt) {
   stepSchools(g, active, divers, dt);
   for (const c of active) {
     const s = SPECIES[c.sp];
+    if (s.breath && (c.air -= dt) <= 0 && (c.st === "idle" || c.st === "cruise" || c.st === "school")) {
+      c.air = s.breath[1];
+      c.st = "surface";
+      c.up = 0;
+      c.uy = 14;
+      c.pose = 0;
+      c.ux = c.cruise ? c.cruise.vx * 0.6 : c.vx < 0 ? -6 : 6;
+    }
     if (c.st === "school") {
       if (tick && s.prey && c.panic <= 0) tryHunt(g, c, s);
     } else stepOne(g, c, s, dt, divers, tick);

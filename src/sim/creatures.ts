@@ -13,7 +13,7 @@ export function addCreature(g: Game, key: string, x: number, y: number, init: Pa
   const c: Creature = {
     id: g.cid++, sp, x, y, vx: 0, vy: 0, st, t: 0, ph: Math.random() * 6.28,
     urge: s.school ? s.school.urge : 0, panic: 0, pose: 0, puff: 0, up: 0, ux: 0, uy: 0,
-    target: 0, who: '', tx: 0, ty: 0, rs: 0, bit: false, pcd: -1, ccd: 0, feed: 0, tb: {}, cb: {}, shown: false, dead: false,
+    target: 0, who: '', tx: 0, ty: 0, rs: 0, bit: false, pcd: -1, ccd: 0, air: s.breath ? rand(0.3, 1) * s.breath[1] : 0, feed: 0, tb: {}, cb: {}, shown: false, dead: false,
   };
   if (s.move !== 'cruise' && s.move !== 'school') c.home = { x, y, r: 0 };
   Object.assign(c, init);
@@ -246,9 +246,20 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
         else if (!solidAt(g.seed, nx, c.y, hw, hh)) c.x = nx;        // 頭上有東西：先往旁邊游出去
         else if (!solidAt(g.seed, c.x, ny, hw, hh)) c.y = ny;
         else c.ux = -ux;
-        if (c.y <= 7) { c.y = 7; c.up = 1; c.t = 2.5; }
+        const topY = Math.max(7, Math.min(s.hh, 12) - 2);   // 大型的只有背部露出水面
+        if (c.y <= topY) { c.y = topY; c.up = 1; c.t = 2.5; if (s.breath) g.ev.push(['b', 0, r1(c.x), 0]); }
       }
-      else if (c.up === 1) { if ((c.t -= dt) <= 0) c.up = 2; }
+      else if (c.up === 1) {
+        if ((c.t -= dt) <= 0) {
+          if (s.breath) c.air = randIn(s.breath);
+          if (s.school) { c.st = 'school'; c.vy = 12; c.vx = Math.sign(ux) * s.school.speed; }   // 海豚、虎鯨：換完氣回到群裡
+          else c.up = 2;
+        }
+      }
+      else if (c.cruise) {   // 鯨：回到原本巡游的深度繼續游
+        c.y += 14 * dt; c.x += c.cruise.vx * 0.6 * dt;
+        if (c.y >= c.cruise.by) { c.y = c.cruise.by; c.st = 'cruise'; c.vx = c.cruise.vx; }
+      }
       else {
         const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8), nx = c.x + Math.sign(ux) * 5 * dt;
         c.y += 14 * dt;
@@ -303,6 +314,10 @@ export function stepCreatures(g: Game, dt: number): void {
   stepSchools(g, active, divers, dt);
   for (const c of active) {
     const s = SPECIES[c.sp];
+    if (s.breath && (c.air -= dt) <= 0 && (c.st === 'idle' || c.st === 'cruise' || c.st === 'school')) {   // 憋不住了：上水面換氣
+      c.air = s.breath[1]; c.st = 'surface'; c.up = 0; c.uy = 14; c.pose = 0;
+      c.ux = c.cruise ? c.cruise.vx * 0.6 : c.vx < 0 ? -6 : 6;
+    }
     if (c.st === 'school') { if (tick && s.prey && c.panic <= 0) tryHunt(g, c, s); }
     else stepOne(g, c, s, dt, divers, tick);
   }

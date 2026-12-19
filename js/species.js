@@ -89,6 +89,7 @@ const SPECIES = [
   },
   {
     key: "turtle",
+    breath: [50, 80],
     name: "\u6D77\u9F9C",
     fine: 300,
     hw: 8,
@@ -493,6 +494,7 @@ const SPECIES = [
   },
   {
     key: "snake",
+    breath: [70, 110],
     name: "\u6D77\u86C7",
     fine: 0,
     hw: 7,
@@ -570,6 +572,7 @@ const SPECIES = [
   },
   {
     key: "dolphin",
+    breath: [14, 22],
     rare: "B",
     name: "\u6D77\u8C5A",
     fine: 300,
@@ -586,6 +589,7 @@ const SPECIES = [
   },
   {
     key: "bluewhale",
+    breath: [30, 45],
     rare: "S",
     name: "\u85CD\u9BE8",
     fine: 300,
@@ -1225,6 +1229,7 @@ const SPECIES = [
   },
   {
     key: "hawksbill",
+    breath: [50, 80],
     rare: "B",
     name: "\u73B3\u7441",
     fine: 300,
@@ -1269,6 +1274,7 @@ const SPECIES = [
   },
   {
     key: "humpback",
+    breath: [30, 45],
     rare: "S",
     name: "\u5927\u7FC5\u9BE8",
     fine: 300,
@@ -1283,6 +1289,7 @@ const SPECIES = [
   },
   {
     key: "sperm",
+    breath: [60, 90],
     rare: "S",
     name: "\u62B9\u9999\u9BE8",
     fine: 300,
@@ -1297,6 +1304,7 @@ const SPECIES = [
   },
   {
     key: "orca",
+    breath: [20, 30],
     rare: "S",
     name: "\u864E\u9BE8",
     fine: 300,

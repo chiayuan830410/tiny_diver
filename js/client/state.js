@@ -123,6 +123,10 @@ function applySnap(s) {
       sfx.splash();
       continue;
     }
+    if (kind === "b") {
+      S.splashes.push({ x, y, age: 0 });
+      continue;
+    }
     if (kind === "v") {
       S.pops.push({ x, y, txt: `\u8CFA\u5230 ${fmt(+e[4] * DPV_SCORE)}\uFF01\u6C34\u63A8 ${DPV_T} \u79D2`, col: "#7dff7d", age: 0 });
       if (mine) sfx.dpv();

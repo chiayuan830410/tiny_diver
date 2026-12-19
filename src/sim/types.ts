@@ -40,6 +40,7 @@ export interface Creature {
   bit: boolean;            // 這次衝撞已經咬到了
   pcd: number;             // 還要幾秒才會再餓；-1 = 還沒設定
   ccd: number;             // 還要幾秒才會再去清潔站／再找宿主
+  air: number;             // 還能憋幾秒（用肺呼吸的才用得到）
   feed: number;            // 吃飼料：幾秒後衝向下一口；0 = 不是來吃飼料的
   tb: Record<string, number>;   // 每個潛水員上次摸牠的時間
   cb: Record<string, number>;   // 每個潛水員上次身體碰到牠的時間

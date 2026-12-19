@@ -408,6 +408,21 @@ test('教練會帶去看稀有生物：游向牠、靠近停下來介紹，然�
   let top2 = 999; run(g2, 6, () => { me(g2).x = c2.x - 14; me(g2).y = c2.y; top2 = Math.min(top2, c2.y); }); assert.ok(top2 > S - 30, '普通的魚不特地去看');
 });
 
+test('用肺呼吸的要上水面換氣再下來：海龜回海床、鯨回原本的深度、海豚回到群裡', () => {
+  const g = mk(); const d = me(g); d.x = -40; d.y = S - 30; g.coach.x = -60;
+  const tur = addCreature(g, 'turtle', -20, S - 5); tur.air = 3;
+  let top = 999, breathed = 0; run(g, 40, () => { top = Math.min(top, tur.y); if (tur.st === 'surface' && tur.up === 1) breathed++; });
+  assert.ok(top <= 7.5, '海龜游到水面'); assert.ok(breathed > 60, '在水面換氣約 2.5 秒'); assert.equal(tur.st, 'idle'); assert.ok(groundY(7, tur.x) - tur.y < 14, '回到海床');
+  assert.ok(tur.air > 20, '重新計時'); assert.ok(evs(g, 'b').length >= 1, '有噴氣事件');
+  const g2 = mk(); const d2 = me(g2); d2.x = 0; d2.y = 120; g2.coach.x = -60;
+  const bw = addCreature(g2, 'bluewhale', 60, 50, { cruise: { vx: -11, amp: 0, wf: 0.25, by: 50 }, vx: -11 }); bw.air = 2;
+  let top2 = 999; run(g2, 12, () => { d2.x = bw.x; top2 = Math.min(top2, bw.y); }); assert.ok(top2 <= 10.5, '藍鯨背部露出水面 y=' + top2.toFixed(0)); assert.equal(bw.st, 'cruise'); assert.ok(Math.abs(bw.y - 50) < 4, '回到原本的深度');
+  const g3 = mk(); const d3 = me(g3); d3.x = 0; d3.y = 110; g3.coach.x = -60; g3.seed = 0; g3.time = 0;
+  school(g3, 'dolphin', 0, 24, 4); const tops = new Map(); run(g3, 26, () => { d3.x = g3.cr.reduce((a, c) => a + c.x, 0) / 4; g3.coach.x = d3.x; for (const c of g3.cr) tops.set(c.id, Math.min(tops.get(c.id) ?? 999, c.y)); });
+  assert.ok([...tops.values()].every(y => y <= 7.5), '每隻海豚都上去換過氣 ' + [...tops.values()].map(y => y.toFixed(0))); assert.equal(g3.cr.length, 4);
+  assert.ok(g3.cr.filter(c => c.st === 'school').length >= 3, '換完氣回到群裡');
+});
+
 test('魚不會游進石頭和地形裡（多個種子、自動生成、跑 40 秒）', () => {
   let inside = 0, total = 0; const bad = {};
   for (const seed of [3, 7, 21, 77, 123]) {
