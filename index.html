@@ -91,14 +91,14 @@ body{display:flex;align-items:center;justify-content:center}
       <li>跟著教練潛水，偷摸海洋生物。分數是罰金：保育類（海龜、蘇眉魚、隆頭鸚哥魚、鬼蝠魟）30萬。</li>
       <li>摸法：按住蓄力，放開時手往頭朝的方向伸出去，蓄越久伸越遠。</li>
       <li>黃色扇形是教練的視線，在裡面摸到會被抓，倒扣同樣的金額。教練會不定時回頭。</li>
-      <li>離教練越近偷摸成功，加成越高：1 公尺內 ×5、2 公尺內 ×4、3 公尺內 ×3、4 公尺內 ×2，5 公尺外不加成。</li>
-      <li>畫面上看不到教練，每秒罰 1萬。</li>
+      <li>離教練越近偷摸成功，加成越高：1 公尺內 ×5、5 公尺 ×3、10 公尺 ×1，中間照比例，10 公尺外不加成。</li>
+      <li>畫面上看不到教練，每秒罰 1千。</li>
       <li>每隻生物每人只算一次。</li>
       <li>海膽、水母、獅子魚有毒，摸了要付醫藥費。小丑魚、海龜、裸胸鯙可能咬人。</li>
       <li>礁鯊、小丑砲彈被摸可能衝過來，看到紅色驚嘆號要往旁邊閃。</li>
-      <li>教練會不定時搖鈴，10 秒後開始集合。集合 3 秒，不在 3 公尺的圈內每秒罰 10萬。</li>
+      <li>教練會不定時搖鈴，10 秒後開始集合。集合 3 秒，不在 3 公尺的圈內每秒罰 1萬。</li>
       <li>100 bar：教練打浮力袋，那一刻不在 3 公尺內罰 5萬。</li>
-      <li>從打浮力袋、上升、5 米安全停留到出水，都要待在 3 公尺的圈內，離開每秒罰 10萬。</li>
+      <li>從打浮力袋、上升、5 米安全停留到出水，都要待在 3 公尺的圈內，離開每秒罰 1萬。</li>
       <li>出水後還有 10 秒可以摸。船到時不在教練 1 公尺內，歸零出局。</li>
       <li>電腦：WASD／方向鍵移動，空白鍵蓄力。手機：左邊拖曳移動，右邊「摸」鍵蓄力。</li>
     </ul>
@@ -157,12 +157,14 @@ const SURF_T = 10;                // 出水後浮在水面等船的秒數，這�
 const DEPLOY_T = 2.5;            // 教練打浮力袋的動作秒數（充氣、放手、浮力袋升到水面）
 const SPAWN_R = 270;             // 每個潛水員和教練周圍多遠內會生成生物（像素）
 const FREE_R = 330;              // 離所有潛水員和教練都超過這個距離的生物直接釋放（比生成範圍大一點，避免剛生出來就被釋放）
-const STOP_FINE = 100;           // 集合、打浮力袋、上升、安全停留、出水時不在教練的圈圈內，每秒罰多少（千元）＝10萬
-const UNSEEN_FINE = 10;          // 畫面上看不到教練，每秒罰多少（千元）＝1萬
+const STOP_FINE = 10;            // 集合、打浮力袋、上升、安全停留、出水時不在教練的圈圈內，每秒罰多少（千元）＝1萬
+const UNSEEN_FINE = 1;           // 畫面上看不到教練，每秒罰多少（千元）＝1千
 const STOP_Y = 5 * (16 / 1.7);   // 5 米深的位置（像素）
 const ASCENT_SPEED = 16;         // 教練上升速度 px/s
 const VIEW_X = 210, VIEW_Y = 135; // 只傳送、只計算潛水員周圍這個範圍內的生物（像素）
-const BONUS_M = 5;               // 離教練幾公尺內摸到有距離加成：1 公尺內 ×5、2 公尺內 ×4、3 公尺內 ×3、4 公尺內 ×2，再遠不加成
+const BONUS_PTS = [[1, 5], [5, 3], [10, 1]];   // 距離加成：離教練 1 公尺內 ×5、5 公尺 ×3、10 公尺 ×1，中間照比例，10 公尺外不加成
+function bonusMult(dm) { const B = BONUS_PTS; if (dm <= B[0][0]) return B[0][1]; for (let i = 1; i < B.length; i++) if (dm <= B[i][0]) { const f = (dm - B[i - 1][0]) / (B[i][0] - B[i - 1][0]); return Math.round((B[i - 1][1] + (B[i][1] - B[i - 1][1]) * f) * 10) / 10; } return 1; }
+const COACH_RISE = 60;           // 教練偶爾離開海床往上游，最高多游高幾像素（約 6 公尺）
 const GATHER_GAP = [25, 45];      // 一次集合結束後，隔幾秒再搖下一次鈴（隨機）
 const GATHER_WARN = 10;          // 搖鈴後幾秒開始集合
 const GATHER_T = 3;              // 集合持續幾秒，這段時間不在圈圈內每秒罰 STOP_FINE
@@ -225,7 +227,7 @@ const CALM_SPEED = 22;                   // 平靜後游回去的速度 px/s
 // 會反擊的：先停住預警 tele 秒，再朝潛水員直線衝 dur 秒；p 是被摸後反擊的機率，bite 是被咬到的醫藥費（千元）
 const ATTACK = { 19: { tele: 0.6, speed: 100, dur: 0.8, bite: 30, code: 6, p: 0.7 }, 22: { tele: 0.8, speed: 130, dur: 1, bite: 100, code: 7, p: 0.6 }, 23: { tele: 0.8, speed: 130, dur: 1, bite: 100, code: 7, p: 0.6 }, 24: { tele: 0.8, speed: 130, dur: 1, bite: 100, code: 7, p: 0.6 } };
 const HURT_TXT = ['被小丑魚咬', '被海膽刺到', '被水母螫到', '被獅子魚刺到', '被海龜咬', '被裸胸鯙咬', '被砲彈魚咬', '被鯊魚咬'];
-const fmt = v => { const a = Math.abs(v), sg = v < 0 ? '−' : ''; return a === 0 ? '0' : a >= 10 ? sg + (a / 10) + '萬' : sg + a + '千'; };
+const fmt = v => { const a = Math.abs(Math.round(v)), sg = v < 0 ? '−' : ''; return a === 0 ? '0' : a >= 10 ? sg + (a / 10) + '萬' : sg + a + '千'; };
 const EEL_HIDE = 20;             // 潛水員離花園鰻多近牠會縮進沙裡 px（約 2 公尺）
 const TRIG_FLEE = 16;            // 潛水員離紅牙鱗魨多近牠會鑽進礁洞 px
 const CELL = 40;                 // 海床每 40px 一格地形
@@ -245,7 +247,7 @@ function feature(seed, i) {
   const hgt = k === 'rock' ? 5 + Math.floor(h3 * 8) : k === 'flat' ? 6 + Math.floor(h3 * 4) : k === 'coral' ? 8 + Math.floor(h3 * 10) : 0;
   return { k, x, hgt, v: h3 };
 }
-const coachY = x => SAND_Y - COACH_ALT + Math.sin(x * 0.03) * 3;
+const coachY = x => SAND_Y - COACH_ALT + Math.sin(x * 0.03) * 3 - Math.pow(Math.max(0, Math.sin(x * 0.008 - 1.5)), 8) * COACH_RISE;   // 大多貼著海床，偶爾往上游一段再下來
 const reachExt = rt => { const t = REACH_T - rt; return t < 0.18 ? t / 0.18 : t < 0.28 ? 1 : Math.max(0, 1 - (t - 0.28) / 0.12); };
 function coachSees(c, d) {  // 教練面朝方向的扇形視線
   const f = c.st === 2 ? -1 : 1, dx = (d.x - (c.x + f * 7)) * f, dy = d.y - c.y;
@@ -462,8 +464,8 @@ function stepGame(g, dt) {
             if (coachSees(c, d)) {   // 摸到的那一下在教練視線內：被抓，罰這隻生物的金額
               d.score -= pts; d.stun = STUN; d.rt = 0; d.ch = 0;
               g.ev.push(['c', d.id, r1(target.x), r1(target.y), pts]);
-            } else { const dm = coachDist(c, d) / PXM, mult = dm <= BONUS_M ? BONUS_M + 1 - Math.max(1, Math.ceil(dm)) : 1;   // 離教練越近偷摸成功，加成越高
-              d.score += pts * mult; g.ev.push(['t', d.id, r1(target.x), r1(target.y), pts * mult, mult]); }
+            } else { const mult = bonusMult(coachDist(c, d) / PXM), got = Math.round(pts * mult);   // 離教練越近偷摸成功，加成越高
+              d.score += got; g.ev.push(['t', d.id, r1(target.x), r1(target.y), got, mult]); }
           }
           react(g, target, d);
         }
@@ -1029,7 +1031,7 @@ function drawIdle(now) {
 
 resize(); showScreen('scrMenu'); requestAnimationFrame(draw);
 addEventListener('resize', updateTouchUI);
-window.__dtg = { SND, fmt, TYPES, ATTACK, coachSees, feature, SAND_Y, R, NET, HOST, get roster() { return roster; }, get myId() { return myId; }, keys, rules: { PXM, GAME_T }, coachDist };
+window.__dtg = { bonusMult, coachY, SND, fmt, TYPES, ATTACK, coachSees, feature, SAND_Y, R, NET, HOST, get roster() { return roster; }, get myId() { return myId; }, keys, rules: { PXM, GAME_T }, coachDist };
 })();
 </script>
 </body>
