@@ -87,7 +87,7 @@ try {
   check('結算：客人第一名，房主沒上船', rows.length === 2 && rows[0].includes('yy') && rows[1].includes('沒上船'), JSON.stringify(rows));
   check('結算標題是上船結算', (await guest.textContent('#scrResult h1')) === '上船結算');
   const dex1 = await guest.textContent('#dexTitle');
-  check('圖鑑解鎖了海星', /圖鑑 1／69/.test(dex1), dex1);
+  check('圖鑑解鎖了海星', /圖鑑 1／103/.test(dex1), dex1);
   check('圖鑑存在瀏覽器裡（跨局累積）', await guest.evaluate(() => JSON.parse(localStorage.getItem('dtg-dex')).includes('star')));
   await guest.screenshot({ path: '/tmp/e2e_result.png' });
 

@@ -13,7 +13,7 @@ export function addCreature(g: Game, key: string, x: number, y: number, init: Pa
   const c: Creature = {
     id: g.cid++, sp, x, y, vx: 0, vy: 0, st, t: 0, ph: Math.random() * 6.28,
     urge: s.school ? s.school.urge : 0, panic: 0, pose: 0, puff: 0, up: 0, ux: 0, uy: 0,
-    target: 0, who: '', tx: 0, ty: 0, rs: 0, bit: false, pcd: -1, ccd: 0, feed: 0, tb: {}, shown: false, dead: false,
+    target: 0, who: '', tx: 0, ty: 0, rs: 0, bit: false, pcd: -1, ccd: 0, feed: 0, tb: {}, cb: {}, shown: false, dead: false,
   };
   if (s.move !== 'cruise' && s.move !== 'school') c.home = { x, y, r: 0 };
   Object.assign(c, init);
@@ -63,7 +63,7 @@ export function calm(g: Game, c: Creature): void {
   if (c.cruise) { c.st = 'cruise'; c.cruise.by = c.y; c.vx = c.cruise.vx; c.vy = 0; return; }
   const h = c.home ?? { x: c.x, y: c.y, r: 0 };
   let busy = false;
-  for (const d of g.divers.values()) if (Math.hypot(d.x - h.x, d.y - h.y) < 55) { busy = true; break; }
+  if (!s.guard) for (const d of g.divers.values()) if (Math.hypot(d.x - h.x, d.y - h.y) < 55) { busy = true; break; }   // 護地盤的一定回自己的位置
   if (!busy) { c.tx = h.x; c.ty = h.y; }
   else if (s.bottom || s.move === 'still') { c.tx = c.x; c.ty = restY(g, s.key, c.x); }
   else { c.tx = c.x; c.ty = clamp(c.y, 20, groundY(g.seed, c.x) - 8); }
@@ -75,7 +75,7 @@ function settle(g: Game, c: Creature, x: number, y: number): void {
 }
 
 /* ---------- 被摸的反應 ---------- */
-function hurt(g: Game, d: Diver, cost: number, text: string, stun: number): void {
+export function hurt(g: Game, d: Diver, cost: number, text: string, stun: number): void {
   d.score -= cost; d.stun = Math.max(d.stun, stun); d.ch = 0;
   g.ev.push(['h', d.id, r1(d.x), r1(d.y), cost, text]);
 }
@@ -159,6 +159,12 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
   switch (c.st) {
     case 'idle': {
       if (s.shy && diverNear(divers, c.x, c.y, s.shy.r)) { if (s.shy.into === 'dive') c.st = 'dive'; else { c.st = 'hide'; c.t = 2; } break; }
+      if (c.ccd > 0) c.ccd -= dt;
+      else if (s.guard && s.attack) {   // 護地盤：人進到範圍內就先預警再衝過去
+        const G = s.guard, hx = c.home ? c.home.x : c.x, hy = c.home ? c.home.y : c.y;
+        const d = divers.find(q => { const dx = q.x - hx, dy = q.y - hy; return Math.hypot(dx, dy) < G.r && (!G.cone || (dy < 6 && Math.abs(dx) < -dy * 0.9 + 14)); });
+        if (d) { c.who = d.id; c.tx = d.x; c.ty = d.y; c.bit = false; c.ccd = 6; c.t = s.attack.tele; c.st = 'warn'; break; }
+      }
       if (c.home && c.home.r > 0) {
         if (c.feed > 0 && g.ph === 2 && (c.feed -= dt) <= 0) {   // 吃飼料：一下一下衝向新的碎屑
           c.feed = rand(0.7, 1.8); c.tx = g.coach.x + rand(-34, 34); c.ty = clamp(g.coach.y + rand(-10, 32), 10, SAND_Y - 10); c.st = 'return'; c.rs = 55;
@@ -176,6 +182,10 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       if (tryMove(g, c, c.x + cr.vx * dt, cr.by + wob, dt)) { if (Math.abs(c.y - (cr.by + wob)) > 0.01) cr.by += c.y - y0; }
       else cr.vx = -cr.vx;   // 繞不過去就掉頭
       if (tick && s.prey) { seekPrey(g, c, s); tryHunt(g, c, s); }
+      if (tick && s.curious) {   // 好奇：附近有人就游過去繞
+        const d = divers.find(q => Math.abs(q.x - c.x) < 95 && Math.abs(q.y - c.y) < 70);
+        if (d) { if (Math.abs(d.x - c.x) > 22) cr.vx = Math.sign(d.x - c.x) * Math.abs(cr.vx); cr.by += clamp(d.y - 8 - cr.by, -2.5, 2.5); }
+      }
       if (tick && (s.client || s.ride)) {
         if (c.ccd > 0) c.ccd -= 0.25;
         else if (s.client) {   // 經過清潔站：游過去讓清潔魚清一下

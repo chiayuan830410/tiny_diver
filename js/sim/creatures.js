@@ -33,6 +33,7 @@ function addCreature(g, key, x, y, init = {}) {
     ccd: 0,
     feed: 0,
     tb: {},
+    cb: {},
     shown: false,
     dead: false
   };
@@ -101,9 +102,11 @@ function calm(g, c) {
   }
   const h = c.home ?? { x: c.x, y: c.y, r: 0 };
   let busy = false;
-  for (const d of g.divers.values()) if (Math.hypot(d.x - h.x, d.y - h.y) < 55) {
-    busy = true;
-    break;
+  if (!s.guard) {
+    for (const d of g.divers.values()) if (Math.hypot(d.x - h.x, d.y - h.y) < 55) {
+      busy = true;
+      break;
+    }
   }
   if (!busy) {
     c.tx = h.x;
@@ -265,6 +268,24 @@ function stepOne(g, c, s, dt, divers, tick) {
         }
         break;
       }
+      if (c.ccd > 0) c.ccd -= dt;
+      else if (s.guard && s.attack) {
+        const G = s.guard, hx = c.home ? c.home.x : c.x, hy = c.home ? c.home.y : c.y;
+        const d = divers.find((q) => {
+          const dx = q.x - hx, dy = q.y - hy;
+          return Math.hypot(dx, dy) < G.r && (!G.cone || dy < 6 && Math.abs(dx) < -dy * 0.9 + 14);
+        });
+        if (d) {
+          c.who = d.id;
+          c.tx = d.x;
+          c.ty = d.y;
+          c.bit = false;
+          c.ccd = 6;
+          c.t = s.attack.tele;
+          c.st = "warn";
+          break;
+        }
+      }
       if (c.home && c.home.r > 0) {
         if (c.feed > 0 && g.ph === 2 && (c.feed -= dt) <= 0) {
           c.feed = rand(0.7, 1.8);
@@ -292,6 +313,13 @@ function stepOne(g, c, s, dt, divers, tick) {
       if (tick && s.prey) {
         seekPrey(g, c, s);
         tryHunt(g, c, s);
+      }
+      if (tick && s.curious) {
+        const d = divers.find((q) => Math.abs(q.x - c.x) < 95 && Math.abs(q.y - c.y) < 70);
+        if (d) {
+          if (Math.abs(d.x - c.x) > 22) cr.vx = Math.sign(d.x - c.x) * Math.abs(cr.vx);
+          cr.by += clamp(d.y - 8 - cr.by, -2.5, 2.5);
+        }
       }
       if (tick && (s.client || s.ride)) {
         if (c.ccd > 0) c.ccd -= 0.25;
@@ -488,6 +516,7 @@ export {
   addCreature,
   calm,
   freeY,
+  hurt,
   onTouched,
   restY,
   startFlee,

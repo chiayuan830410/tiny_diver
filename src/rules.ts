@@ -56,6 +56,11 @@ export const FAR_FINE = 1;                    // 每秒罰多少（1 千）
 export const BOARD_M = 1;                     // 船到時要在教練幾公尺內才算上船
 export const BONUS_PTS: [number, number][] = [[1, 5], [5, 3], [10, 1]];   // 距離加成：[公尺, 倍數]，中間照比例
 
+// ---- 碰到就罰
+export const CORAL_FINE = 10;                 // 身體或手碰到珊瑚、海扇，罰多少（1 萬）
+export const CORAL_CD = 2;                    // 幾秒內只罰一次
+export const CONTACT_CD = 3;                  // 身體碰到同一隻有毒生物，幾秒內只算一次
+
 // ---- 生物
 export const CELL = 40;                       // 海床每 40px 一格小地形
 export const SPAWN_R = 270;                   // 每個潛水員和教練周圍多遠內生成生物
@@ -77,4 +82,4 @@ export const NET_EVERY = 2;                   // 每幾拍送一次給其他人�
 export const PEER_PREFIX = 'dtg-sneak-touch-';
 export const COLORS = ['#ff5b5b', '#4fc3ff', '#7be36b', '#ffb347', '#d78bff', '#ffffff'];
 
-export const FINE_TXT = ['100 bar 沒跟上教練', '不在教練的圈圈內', '離教練太遠'];
+export const FINE_TXT = ['100 bar 沒跟上教練', '不在教練的圈圈內', '離教練太遠', '碰到珊瑚'];

@@ -50,6 +50,7 @@ function spawnLandmark(g: Game, type: string, X: number, r: number): void {
     for (let k = 0; k < 4; k++) hover(g, 'domino', X + rand(42, 104), S - rand(45, 55), 2);
     school(g, 'sgt', X + 60, S - 70, 7); still(g, 'shorse', X + 118, S - 8); still(g, 'clam', X + 24, S - 25); still(g, 'clam', X + 92, S - 43); school(g, 'bait', X + 70, S - 66, 14);
     school(g, 'glass', X + 88, S - 11, 22, 6);   // 擠在礁棚底下
+    hover(g, 'sweetlips', X + 96, S - 9, 1); hover(g, 'sweetlips', X + 104, S - 14, 1); still(g, 'nurse', X + 78, S - 3);
     hover(g, 'cleaner', X + 40, S - 48, 4); hover(g, 'bigeye', X + 66, S - 8, 1); hover(g, 'bigeye', X + 100, S - 12, 1); school(g, 'soldier', X + 76, S - 15, 6, 5);
     hover(g, 'idol', X + 16, S - 34, 4); hover(g, 'idol', X + 24, S - 37, 4); still(g, 'tubeworm', X + 50, S - 43); still(g, 'tubeworm', X + 56, S - 43); still(g, 'crinoid', X + 108, S - 43); still(g, 'leaf', X + 72, S - 43);
   } else if (type === 'cave') {
@@ -62,6 +63,7 @@ function spawnLandmark(g: Game, type: string, X: number, r: number): void {
     hover(g, 'cuttle', X - 12, S - 8, 2); still(g, 'octopus', X + 40, S - 9); hover(g, 'bat', X + 20, S - 52, 3); hover(g, 'bat', X + 34, S - 58, 3); hover(g, 'bat', X + 74, S - 50, 3); school(g, 'bait', X + 70, S - 80, 14);
     if (r < 0.5) cruise(g, 'napo', X + 170, S - 70, -5, 3, 0.5);
     school(g, 'glass', X + 60, S - 18, 26, 7);   // 擠在船艙裡
+    hover(g, 'sweetlips', X + 124, S - 20, 1); school(g, 'snapper', X + 75, S - 60, 12);
     school(g, 'soldier', X + 110, S - 18, 6, 5); hover(g, 'porc', X + 160, S - 14, 3); hover(g, 'emperor', X + 60, S - 50, 4); hover(g, 'cleaner', X + 140, S - 46, 4); still(g, 'squirt', X + 30, S - 39);
   } else {
     hover(g, 'lion', X + 62, S - 34, 2); hover(g, 'cuttle', X + 36, S - 6, 2); hover(g, 'puffer', X + 108, S - 22, 3); still(g, 'slug', X + 40, S - 26);
@@ -126,8 +128,47 @@ export function spawnCell(g: Game, i: number): void {
     else if (r < 0.965) still(g, 'zebra', F.x + 14, S0 - 4);
   }
 
+  // 第三批：照棲地各自擲骰子
+  if (F.k === 'coral') {
+    if (R() < 0.06) still(g, 'cots', F.x + 5, top - 3);
+    if (R() < 0.12) hover(g, 'farmer', F.x + 12, top - 4, 2);
+    if (R() < 0.08) school(g, 'cardinal', F.x + 6, top - 5, undefined, 4);
+    if (R() < 0.04) hover(g, 'regal', F.x + 20, top - 9, 4);
+    if (R() < 0.04) hover(g, 'threespot', F.x + 16, top - 12, 4);
+  } else if (F.k === 'rock' || F.k === 'flat') {
+    if (R() < 0.07) hover(g, 'titan', F.x + 26, top - 12, 4);
+    if (R() < 0.05) still(g, 'mantis', F.x + 16, S0 - 2);
+    if (R() < 0.04) still(g, 'bluering', F.x + 4, top - 2);
+    if (R() < 0.05) still(g, 'seahare', F.x + 7, top - 2);
+    if (R() < 0.05) still(g, 'flatworm', F.x + 3, top - 1);
+    if (R() < 0.03) still(g, 'dancer', F.x + 6, top - 2);
+    if (R() < 0.05) still(g, 'cowrie', F.x + 14, S0 - 2);
+    if (R() < 0.05) still(g, 'seaapple', F.x + 9, top - 3);
+    if (R() < 0.03) still(g, 'hawksbill', F.x + 6, top - 4);
+  } else if (F.k === 'sand' && S0 === SAND_Y) {
+    if (R() < 0.07) { still(g, 'goby', F.x + 20, S0 - 1); still(g, 'pshrimp', F.x + 25, S0 - 1); }
+    if (R() < 0.04) still(g, 'cone', F.x + 30, S0 - 2);
+    if (R() < 0.05) still(g, 'seapen', F.x + 34, S0 - 4);
+    if (R() < 0.015) still(g, 'nurse', F.x + 14, S0 - 3);
+    if (R() < 0.04) cruise(g, 'cornet', F.x, S0 - 8, -5, 1, 0.8);
+  }
   // 水層裡的：跟海床格子無關，照機率出現
   const room = !crowded(g, cx);
+  if (room) {
+    if (R() < 0.09 && S0 < SAND_Y - 8) school(g, 'anthias', cx + 20, S0 - rand(10, 18));
+    if (R() < 0.04) school(g, 'fusilier', cx + 20, SAND_Y - rand(60, 110));
+    if (R() < 0.04 && S0 < SAND_Y - 8) school(g, 'snapper', cx + 20, S0 - rand(10, 16));
+    if (R() < 0.04) school(g, 'banner', cx + 20, clamp(S0 - rand(20, 40), 20, S0 - 10));
+    if (R() < 0.03) school(g, 'unicorn', cx + 20, clamp(S0 - rand(25, 50), 20, S0 - 10));
+    if (R() < 0.04) school(g, 'needle', cx + 20, 11, undefined, 4);
+    if (R() < 0.03) school(g, 'squid', cx + 20, SAND_Y - rand(40, 80));
+  }
+  if (R() < 0.03) cruise(g, 'trumpet', cx + 10, clamp(S0 - rand(8, 20), 20, S0 - 6), -4, 1, 0.8);
+  if (R() < 0.02) cruise(g, 'gt', cx + 60, SAND_Y - rand(40, 100), -15, 2, 0.6, { pcd: rand(2, 6) });
+  if (R() < 0.008) cruise(g, 'thresher', cx + 60, SAND_Y - rand(50, 100), -16, 2, 0.6, { pcd: rand(2, 6) });
+  if (R() < 0.006) cruise(g, 'humpback', cx + 140, rand(34, 50), -10, 2, 0.25);
+  if (R() < 0.005) cruise(g, 'sperm', cx + 140, rand(40, 60), -8, 2, 0.25);
+  if (R() < 0.006) school(g, 'orca', cx + 80, rand(22, 40));
   if (room) {
     if (R() < 0.07) school(g, 'bait', cx, S0 - rand(25, 85));
     if (R() < 0.10) school(g, 'sgt', cx, clamp(S0 - rand(14, 34), 20, S0 - 8));         // 六線豆娘：守在礁石上方

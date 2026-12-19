@@ -19,6 +19,8 @@ function newDiver(id, i) {
     hit: false,
     pk: 0,
     stun: 0,
+    cc: 0,
+    ck: false,
     lock: ENTRY_T + 0.8 + i * ENTRY_GAP,
     far: 0,
     uns: 0,

@@ -9,7 +9,7 @@ import { results } from '../js/sim/dive.js';
 import { makeSnap, snapFor } from '../js/sim/snapshot.js';
 import { PH } from '../js/sim/types.js';
 import { SPECIES, SP } from '../js/species.js';
-import { solidAt, landmark, LM_SOLID, groundY, lineBlocked, gh } from '../js/terrain.js';
+import { solidAt, landmark, LM_SOLID, groundY, lineBlocked, gh, feature, coralAt } from '../js/terrain.js';
 import * as R from '../js/rules.js';
 import { bonusMult, fmt } from '../js/util.js';
 
@@ -33,8 +33,8 @@ function reach(g, hold = 1.05, id = 'P0') {
 const withRandom = (v, fn) => { const o = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = o; } };
 const evs = (g, kind) => g.ev.filter(e => e[0] === kind);
 
-test('物種資料：69 種，食物鏈裡的名字都存在', () => {
-  assert.equal(SPECIES.length, 69); assert.equal(new Set(SPECIES.map(s => s.key)).size, 69);
+test('物種資料：103 種，食物鏈裡的名字都存在', () => {
+  assert.equal(SPECIES.length, 103); assert.equal(new Set(SPECIES.map(s => s.key)).size, 103);
   for (const s of SPECIES) { for (const k of s.ride ?? []) assert.ok(k in SP, k); const w = Math.max(...s.rows.map(r => r.length)); assert.ok(Math.abs(w / 2 - s.hw) <= 2.5 || s.hw > 20, s.key + ' 的圖和碰撞寬度差太多'); for (const r of s.rows) for (const ch of r) assert.ok(ch === '.' || s.pal[ch], s.key + ' 的圖用了沒有定義的顏色 ' + ch); }
   for (const s of SPECIES) for (const k of s.prey?.keys ?? []) assert.ok(k in SP, `${s.key} 吃的 ${k} 不存在`);
   assert.equal(SPECIES.filter(s => s.isProtected).every(s => s.fine === 300), true);
@@ -306,6 +306,45 @@ test('管蟲要從遠處蓄滿才摸得到；刺河豚鼓著時再摸會被刺�
   addCreature(g3, 'catfish', d3.x + 20, d3.y, { st: 'idle' }); reach(g3); assert.equal(d3.score, -30); assert.equal(evs(g3, 'h')[0][5], '被鰻鯰刺到');
   const g4 = mk(); g4.coach.stop = 0; g4.coach.gap = 0; g4.coach.x = -40; me(g4).x = -60; addCreature(g4, 'scorp', -24, S - 3);
   withRandom(0.01, () => run(g4, 0.5)); assert.ok(g4.coach.stop <= 0, '教練沒有停下來介紹石狗公');
+});
+
+test('碰到就罰：珊瑚（身體和手）、有刺有毒的；海蛇經過不罰', () => {
+  let ci = -1; for (let i = 2; i < 400 && ci < 0; i++) { const F = feature(7, i); if (F.k === 'coral' && F.hgt >= 10) ci = i; }
+  const F = feature(7, ci), g = mk(1, 7), d = me(g); g.coach.x = F.x - 100; g.coach.y = F.gy - 60;
+  d.x = F.x + 5; d.y = F.gy - F.hgt - 12; run(g, 1); assert.equal(d.score, 0, '在珊瑚上方不罰');
+  d.y = F.gy - F.hgt + 3; run(g, 0.2); assert.equal(d.score, -R.CORAL_FINE, '身體碰到珊瑚罰 1 萬');
+  run(g, 1); assert.equal(d.score, -R.CORAL_FINE, '2 秒內不重複罰'); run(g, 1.2); assert.equal(d.score, -2 * R.CORAL_FINE, '還貼著就再罰');
+  assert.equal(evs(g, 'f')[0][5], 3); assert.equal(R.FINE_TXT[3], '碰到珊瑚');
+  d.x = F.x - 22; d.y = F.gy - F.hgt + 4; d.face = 1; run(g, 2.5); const s0 = d.score; reach(g); assert.equal(d.score, s0 - R.CORAL_FINE, '手伸進珊瑚也罰');
+  const g2 = mk(); const d2 = me(g2); d2.x = -200; g2.coach.x = -80;
+  addCreature(g2, 'lion', d2.x + 30, d2.y, { home: { x: d2.x + 30, y: d2.y, r: 0 } }); addCreature(g2, 'snake', d2.x - 30, d2.y, { home: { x: d2.x - 30, y: d2.y, r: 0 } });
+  run(g2, 1); assert.equal(d2.score, 0, '沒碰到不罰');
+  d2.x += 26; run(g2, 0.2); assert.equal(d2.score, -30, '身體碰到獅子魚'); run(g2, 2); assert.equal(d2.score, -30, '3 秒內只算一次');
+  d2.x -= 56; run(g2, 4); assert.equal(d2.score, -30, '身體碰到海蛇不罰');
+  d2.x -= 20; d2.face = 1; run(g2, 0.1); reach(g2, 0.3); assert.equal(d2.score, -130, '用手摸海蛇才罰');
+});
+
+test('褐擬鱗魨護巢：游進巢上方的圓錐會被衝；水平游開就沒事。雀鯛靠太近會啄人', () => {
+  const g = mk(); const d = me(g); d.x = -200; g.coach.x = -120;
+  const t = addCreature(g, 'titan', -40, S - 14, { home: { x: -40, y: S - 14, r: 3 } });
+  d.x = -90; d.y = S - 14; run(g, 1.5); assert.equal(t.st, 'idle', '在旁邊同一個高度（圓錐外）沒事'); assert.equal(d.score, 0);
+  d.x = -40; d.y = S - 44; run(g, 0.2); assert.equal(t.st, 'warn', '游到巢正上方：預警');
+  run(g, 2); assert.equal(d.score, -30, '不動就被咬');
+  run(g, 8); assert.equal(t.st, 'idle'); assert.ok(Math.hypot(t.x + 40, t.y - (S - 14)) < 8, '咬完回到巢');
+  const g2 = mk(); const d2 = me(g2); d2.x = -200; g2.coach.x = -120;
+  const t2 = addCreature(g2, 'titan', -40, S - 14, { home: { x: -40, y: S - 14, r: 3 } });
+  d2.x = -40; d2.y = S - 44; run(g2, 0.2); assert.equal(t2.st, 'warn'); d2.inp = { dx: 1, dy: 0.3, k: 0 }; run(g2, 2.5); assert.equal(d2.score, 0, '水平游開躲掉了');
+  const g3 = mk(); const d3 = me(g3); d3.x = -200; g3.coach.x = -120;
+  addCreature(g3, 'farmer', -40, S - 30, { home: { x: -40, y: S - 30, r: 2 } }); d3.x = -50; d3.y = S - 30; run(g3, 1.5); assert.equal(d3.score, -2, '被雀鯛啄');
+});
+
+test('牛港鰺會游過來繞著人；鰕虎和槍蝦人靠近就躲', () => {
+  const g = mk(); const d = me(g); d.x = 0; d.y = 120; g.coach.x = -60;
+  const gt = addCreature(g, 'gt', 80, 90, { cruise: { vx: -15, amp: 2, wf: 0.6, by: 90 }, vx: -15 });
+  let near = 0; run(g, 20, () => { if (Math.hypot(gt.x - d.x, gt.y - d.y) < 45) near++; }); assert.ok(near > 200, '在人身邊待了 ' + (near / 30).toFixed(1) + ' 秒');
+  const g2 = mk(); const d2 = me(g2); d2.x = -200; g2.coach.x = -120; d2.y = S - 5;
+  const goby = addCreature(g2, 'goby', -40, S - 1), ps = addCreature(g2, 'pshrimp', -35, S - 1);
+  d2.x = -75; run(g2, 0.5); assert.equal(goby.st, 'idle'); d2.x = -60; run(g2, 0.3); assert.equal(goby.st, 'hide'); assert.equal(ps.st, 'hide');
 });
 
 test('魚不會游進石頭和地形裡（多個種子、自動生成、跑 40 秒）', () => {

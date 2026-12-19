@@ -44,6 +44,9 @@ const FAR_M = 20;
 const FAR_FINE = 1;
 const BOARD_M = 1;
 const BONUS_PTS = [[1, 5], [5, 3], [10, 1]];
+const CORAL_FINE = 10;
+const CORAL_CD = 2;
+const CONTACT_CD = 3;
 const CELL = 40;
 const SPAWN_R = 270;
 const FREE_R = 330;
@@ -61,7 +64,7 @@ const TICK_MS = 33;
 const NET_EVERY = 2;
 const PEER_PREFIX = "dtg-sneak-touch-";
 const COLORS = ["#ff5b5b", "#4fc3ff", "#7be36b", "#ffb347", "#d78bff", "#ffffff"];
-const FINE_TXT = ["100 bar \u6C92\u8DDF\u4E0A\u6559\u7DF4", "\u4E0D\u5728\u6559\u7DF4\u7684\u5708\u5708\u5167", "\u96E2\u6559\u7DF4\u592A\u9060"];
+const FINE_TXT = ["100 bar \u6C92\u8DDF\u4E0A\u6559\u7DF4", "\u4E0D\u5728\u6559\u7DF4\u7684\u5708\u5708\u5167", "\u96E2\u6559\u7DF4\u592A\u9060", "\u78B0\u5230\u73CA\u745A"];
 export {
   ACTIVE_R,
   AIR_END,
@@ -78,6 +81,9 @@ export {
   COACH_RISE,
   COACH_SPEED,
   COLORS,
+  CONTACT_CD,
+  CORAL_CD,
+  CORAL_FINE,
   CROWD_MAX,
   DEPLOY_T,
   DIVER_HH,

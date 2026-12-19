@@ -10,7 +10,7 @@ import { stepDiver } from './touch.js';
 
 export function newDiver(id: string, i: number): Diver {
   return {
-    id, x: BOAT_X - 26 + i * 9, y: DECK_Y, face: 1, score: 0, ch: 0, rt: 0, rl: 0, hit: false, pk: 0, stun: 0,
+    id, x: BOAT_X - 26 + i * 9, y: DECK_Y, face: 1, score: 0, ch: 0, rt: 0, rl: 0, hit: false, pk: 0, stun: 0, cc: 0, ck: false,
     lock: ENTRY_T + 0.8 + i * ENTRY_GAP, far: 0, uns: 0, dpv: 0, dpvN: 0, dex: new Set(), inp: { dx: 0, dy: 0, k: 0 },
   };
 }

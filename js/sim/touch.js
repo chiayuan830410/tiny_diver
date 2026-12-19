@@ -13,13 +13,16 @@ import {
   DPV_T,
   DPV_MULT,
   BONUS_PTS,
-  PXM
+  PXM,
+  CORAL_FINE,
+  CORAL_CD,
+  CONTACT_CD
 } from "../rules.js";
 import { SPECIES } from "../species.js";
-import { solidAt, lineBlocked } from "../terrain.js";
+import { solidAt, lineBlocked, coralAt } from "../terrain.js";
 import { clamp, r1, bonusMult } from "../util.js";
 import { coachSees, coachDist } from "./coach.js";
-import { onTouched } from "./creatures.js";
+import { onTouched, hurt } from "./creatures.js";
 function reachExt(rt) {
   const t = REACH_T - rt;
   return t < 0.18 ? t / 0.18 : t < 0.28 ? 1 : Math.max(0, 1 - (t - 0.28) / 0.12);
@@ -61,6 +64,23 @@ function touch(g, d, o) {
   }
   onTouched(g, o, d);
 }
+function bump(g, d, dt) {
+  if (d.cc > 0) d.cc -= dt;
+  else if (coralAt(g.seed, d.x - DIVER_HW + 1, d.x + DIVER_HW - 1, d.y - DIVER_HH + 1, d.y + DIVER_HH - 1)) coralFine(g, d, d.x, d.y);
+  for (const o of g.cr) {
+    const s = SPECIES[o.sp];
+    if (!s.contact || !s.venom || o.st === "hide" || g.time - (o.cb[d.id] ?? -99) < CONTACT_CD) continue;
+    if (Math.abs(o.x - d.x) < s.hw + DIVER_HW - 1 && Math.abs(o.y - d.y) < s.hh + DIVER_HH - 1) {
+      o.cb[d.id] = g.time;
+      hurt(g, d, s.venom.cost, s.venom.text, 0.5);
+    }
+  }
+}
+function coralFine(g, d, x, y) {
+  d.cc = CORAL_CD;
+  d.score -= CORAL_FINE;
+  g.ev.push(["f", d.id, r1(x), r1(y), CORAL_FINE, 3]);
+}
 function stepDiver(g, d, dt) {
   const k = d.inp.k ? 1 : 0, pk = d.pk;
   d.pk = k;
@@ -91,6 +111,8 @@ function stepDiver(g, d, dt) {
   if (!blocked(g, d.x, ny)) d.y = ny;
   if (blocked(g, d.x, d.y)) d.y = Math.max(6, d.y - 40 * dt);
   if (d.rt <= 0 && Math.abs(dx) > 0.15) d.face = dx > 0 ? 1 : -1;
+  bump(g, d, dt);
+  if (d.stun > 0) return;
   if (d.rt > 0) {
     d.rt -= dt;
     const ext = reachExt(Math.max(d.rt, 0));
@@ -98,12 +120,20 @@ function stepDiver(g, d, dt) {
       const o = findTarget(g, d, ext);
       if (o) touch(g, d, o);
     }
+    if (!d.hit && !d.ck && ext > 0) {
+      const tip = d.x + d.face * (DIVER_HW + d.rl * ext);
+      if (coralAt(g.seed, tip - 1, tip + 1, d.y - 1, d.y + 1)) {
+        d.ck = true;
+        if (d.cc <= 0) coralFine(g, d, tip, d.y);
+      }
+    }
   } else if (k) {
     d.ch = Math.min(1, d.ch + dt / CHARGE_T);
   } else {
     if (pk && d.ch > 0) {
       d.rt = REACH_T;
       d.hit = false;
+      d.ck = false;
       d.rl = REACH_MIN + (REACH_MAX - REACH_MIN) * d.ch;
     }
     d.ch = 0;

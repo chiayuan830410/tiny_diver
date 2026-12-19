@@ -42,6 +42,7 @@ export interface Creature {
   ccd: number;             // 還要幾秒才會再去清潔站／再找宿主
   feed: number;            // 吃飼料：幾秒後衝向下一口；0 = 不是來吃飼料的
   tb: Record<string, number>;   // 每個潛水員上次摸牠的時間
+  cb: Record<string, number>;   // 每個潛水員上次身體碰到牠的時間
   shown: boolean;          // 教練已經介紹過
   dead: boolean;
 }
@@ -57,6 +58,8 @@ export interface Diver {
   hit: boolean;            // 這次伸手已經摸到了
   pk: number;              // 上一拍有沒有按著
   stun: number;
+  cc: number;              // 碰到珊瑚後還要幾秒才會再罰
+  ck: boolean;             // 這次伸手已經碰到珊瑚了
   lock: number;            // 入水動畫還剩幾秒（這段時間不能操作）
   far: number; uns: number;   // 圈外、太遠的累計秒數
   dpv: number; dpvN: number;  // 水推剩餘秒數、已經領過幾次

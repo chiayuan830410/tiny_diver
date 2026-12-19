@@ -110,6 +110,17 @@ export function feature(seed: number, i: number): Feature {
   return { k, x, hgt, v: h3, gy };
 }
 
+/** 這個範圍有沒有碰到海床上的珊瑚或海扇（碰到要罰錢） */
+export function coralAt(seed: number, x0: number, x1: number, y0: number, y1: number): boolean {
+  for (let i = Math.floor((x0 - 16) / CELL), e = Math.floor(x1 / CELL); i <= e; i++) {
+    const F = feature(seed, i);
+    if (F.k !== 'coral' && F.k !== 'fan') continue;
+    const w = F.k === 'coral' ? 9 : 14, h = F.k === 'coral' ? F.hgt : 16;
+    if (x1 > F.x + 1 && x0 < F.x + w && y1 > F.gy - h && y0 < F.gy) return true;
+  }
+  return false;
+}
+
 /* ---------- 教練的路線高度 ---------- */
 /** 不考慮地形時教練的高度：大多貼著海床，偶爾往上游一段 */
 export const coachY = (x: number) => SAND_Y - COACH_ALT + Math.sin(x * 0.03) * 3 - Math.pow(Math.max(0, Math.sin(x * 0.008 - 1.5)), 8) * COACH_RISE;

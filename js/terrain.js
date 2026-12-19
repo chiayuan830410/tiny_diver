@@ -100,6 +100,15 @@ function feature(seed, i) {
   const hgt = k === "rock" ? 5 + Math.floor(h3 * 8) : k === "flat" ? 6 + Math.floor(h3 * 4) : k === "coral" ? 8 + Math.floor(h3 * 10) : 0;
   return { k, x, hgt, v: h3, gy };
 }
+function coralAt(seed, x0, x1, y0, y1) {
+  for (let i = Math.floor((x0 - 16) / CELL), e = Math.floor(x1 / CELL); i <= e; i++) {
+    const F = feature(seed, i);
+    if (F.k !== "coral" && F.k !== "fan") continue;
+    const w = F.k === "coral" ? 9 : 14, h = F.k === "coral" ? F.hgt : 16;
+    if (x1 > F.x + 1 && x0 < F.x + w && y1 > F.gy - h && y0 < F.gy) return true;
+  }
+  return false;
+}
 const coachY = (x) => SAND_Y - COACH_ALT + Math.sin(x * 0.03) * 3 - Math.pow(Math.max(0, Math.sin(x * 8e-3 - 1.5)), 8) * COACH_RISE;
 function coachTargetY(seed, x) {
   const a = lmAt(seed, x - 14), b = lmAt(seed, x + 60);
@@ -118,6 +127,7 @@ export {
   ZONE,
   coachTargetY,
   coachY,
+  coralAt,
   feature,
   gh,
   groundY,
