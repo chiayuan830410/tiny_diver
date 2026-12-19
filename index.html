@@ -68,7 +68,7 @@ body{display:flex;align-items:center;justify-content:center}
 <div id="panel">
   <div class="card" id="scrMenu">
     <h1>偷摸海洋生物</h1>
-    <p>跟著教練潛水，偷摸海洋生物，分數是罰金：摸到海龜這種保育類 +30萬。黃色扇形是教練的視線，在視線內摸到會被抓，倒扣同樣的金額。每隻生物每人只算一次。海膽、水母、獅子魚有毒，摸了要付醫藥費；有些生物會咬人，礁鯊和砲彈魚被摸可能衝過來，要閃開。100 bar 時教練會打浮力袋，沒在他 3 公尺內要罰錢；接著上升到 5 米做安全停留，要乖乖待在 3 公尺內；50 bar 出水時要在教練 1 公尺內，否則歸零出局。</p>
+    <p>跟著教練潛水，偷摸海洋生物，分數是罰金：摸到海龜這種保育類 +30萬。黃色扇形是教練的視線，在視線內摸到會被抓，倒扣同樣的金額。每隻生物每人只算一次。海膽、水母、獅子魚有毒，摸了要付醫藥費；有些生物會咬人，礁鯊和砲彈魚被摸可能衝過來，要閃開。100 bar 時教練會打浮力袋，沒在他 3 公尺內要罰錢；接著上升到 5 米做安全停留，要乖乖待在 3 公尺內；50 bar 出水後還有 10 秒可以摸，船到的時候要在教練 1 公尺內，否則歸零出局。</p>
     <input id="inName" maxlength="8" placeholder="你的名字" autocomplete="off">
     <button id="btnHost">開房間</button>
     <div class="row">
@@ -82,7 +82,8 @@ body{display:flex;align-items:center;justify-content:center}
   <div class="card hidden" id="scrLobby">
     <h1>房間</h1>
     <div class="code" id="lobbyCode"></div>
-    <p id="lobbyLink"></p>
+    <button id="btnCopy" class="alt">複製邀請連結</button>
+    <p id="lobbyLink" style="word-break:break-all;-webkit-user-select:text;user-select:text"></p>
     <ul class="list" id="lobbyList"></ul>
     <button id="btnStart">開始下潛</button>
     <p class="msg" id="lobbyMsg"></p>
@@ -128,6 +129,7 @@ const AIR_END = 50;              // 出水時的殘壓
 const MID_DIST_M = 3;            // 100 bar 和安全停留時要在教練幾公尺內
 const MID_FINE = 50;             // 100 bar 沒跟上的罰金（千元）
 const STOP_T = 15;               // 5 米安全停留的遊戲秒數（代表真實 3 分鐘）
+const SURF_T = 10;                // 出水後浮在水面等船的秒數，這段時間還可以摸
 const DEPLOY_T = 2.5;            // 教練打浮力袋的動作秒數（充氣、放手、浮力袋升到水面）
 const SPAWN_R = 270;             // 每個潛水員和教練周圍多遠內會生成生物（像素）
 const STOP_FINE = 10;            // 安全停留時離教練太遠，每秒罰多少（千元）
@@ -312,7 +314,7 @@ function stepGame(g, dt) {
   if (g.over) return;
   g.time += dt;
   const c = g.coach;
-  // 潛水流程：0 海底 → 1 打浮力袋上升到 5 米 → 2 安全停留 → 3 上升出水
+  // 潛水流程：0 海底 → 1 打浮力袋上升到 5 米 → 2 安全停留 → 3 上升出水 → 4 浮在水面等船
   if (g.ph === 0) {
     g.tl -= dt; g.air = AIR_MID + (AIR0 - AIR_MID) * Math.max(g.tl, 0) / GAME_T;
     if (g.tl <= 0) {   // 100 bar：沒在教練 3 公尺內的罰錢，然後教練打浮力袋
@@ -329,7 +331,8 @@ function stepGame(g, dt) {
         if (coachDist(c, d) / PXM > MID_DIST_M) { d.far += dt; if (d.far >= 1) { d.far -= 1; d.score -= STOP_FINE; g.ev.push(['f', d.id, r1(d.x), r1(d.y), STOP_FINE, 1]); } } else d.far = 0;
       }
       if (g.pt <= 0) g.ph = 3;
-    } else { c.y -= ASCENT_SPEED * dt; if (c.y <= 7) { c.y = 7; g.over = true; } }
+    } else if (g.ph === 3) { c.y -= ASCENT_SPEED * dt; if (c.y <= 7) { c.y = 7; g.ph = 4; g.pt = SURF_T; } }   // 到水面，等船
+    else { g.pt -= dt; if (g.pt <= 0) { g.pt = 0; g.over = true; } }                                          // 船到了，結束
   }
   c.timer -= dt;
   // 走走停停：前方 1 公尺左右有海床生物時，停下來讓學生看
@@ -425,7 +428,7 @@ function gameResults(g, roster) {
 }
 function makeSnap(g) {   // 共用的部分
   const c = g.coach;
-  const s = { t: 's', sd: g.seed, a: r1(g.air), ph: g.ph, dp: Math.round(g.dp * 100) / 100, sl: g.ph === 2 ? Math.ceil(g.pt) : 0, c: [r1(c.x), r1(c.y), (c.st === 0 && c.stop > 0 && g.ph === 0) ? 3 : c.st],
+  const s = { t: 's', sd: g.seed, a: r1(g.air), ph: g.ph, dp: Math.round(g.dp * 100) / 100, sl: g.ph === 2 ? Math.ceil(g.pt) : g.ph === 4 ? r1(g.pt) : 0, c: [r1(c.x), r1(c.y), (c.st === 0 && c.stop > 0 && g.ph === 0) ? 3 : c.st],
     d: [...g.divers.values()].map(d => [d.id, r1(d.x), r1(d.y), d.score, Math.round(d.ch * 100) / 100, d.stun > 0 ? 1 : 0, d.face, d.rt > 0 ? r1(reachExt(d.rt) * d.rl) : 0]), ev: g.ev };
   g.ev = [];
   return s;
@@ -597,7 +600,7 @@ function showLobby() {
   R.on = false; showScreen('scrLobby');
   $('lobbyCode').textContent = NET.code;
   const url = location.origin + location.pathname + '?room=' + NET.code;
-  $('lobbyLink').textContent = '朋友輸入房間碼，或開這個連結：' + url;
+  $('lobbyLink').textContent = url; $('btnCopy').dataset.url = url; $('btnCopy').textContent = '複製邀請連結';
   $('lobbyList').innerHTML = roster.map(p => `<li><span><i style="background:${COLORS[p.ci]}"></i>${esc(p.name)}${p.id === myId ? '（你）' : ''}</span><span>${p.id === 'H' ? '房主' : ''}</span></li>`).join('');
   $('btnStart').classList.toggle('hidden', !NET.isHost);
   $('lobbyMsg').textContent = NET.isHost ? `${roster.length} 人，最多 ${MAXP} 人。一個人也可以開始。` : '等房主開始';
@@ -609,6 +612,13 @@ function showResults(res) {
   $('resMsg').textContent = NET.isHost ? '' : '等房主開下一局';
 }
 function startRender() { resetR(); R.on = true; showScreen(null); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+$('btnCopy').onclick = async () => {   // 一鍵複製邀請連結
+  const b = $('btnCopy'), url = b.dataset.url || ''; let ok = false;
+  try { await navigator.clipboard.writeText(url); ok = true; } catch (e) {
+    try { const ta = document.createElement('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e2) {} }
+  b.textContent = ok ? '已複製，貼給朋友就能加入' : '複製失敗，請長按下面的連結';
+  setTimeout(() => { b.textContent = '複製邀請連結'; }, 2000);
+};
 $('btnHost').onclick = () => hostRoom(0);
 $('btnJoin').onclick = () => { const c = $('inCode').value.trim().toUpperCase(); if (c.length !== 4) return menuMsg('房間碼是 4 個字'); joinRoom(c); };
 $('btnSolo').onclick = soloRoom;
@@ -725,11 +735,12 @@ function draw(now) {
   const c = R.coach; c.rx += (c.x - c.rx) * k; c.ry += (c.y - c.ry) * k;
   for (const d of R.divers.values()) { if (Math.hypot(d.x - d.rx, d.y - d.ry) > 60) { d.rx = d.x; d.ry = d.y; } d.rx += (d.x - d.rx) * k; d.ry += (d.y - d.ry) * k; }
   const me = R.divers.get(myId) || { rx: c.rx, ry: c.ry };
-  camX = me.rx - W / 2 + 20; camY = clamp(me.ry - H * 0.62, 0, WORLD_H - H);
+  camX = me.rx - W / 2 + 20; camY = clamp(me.ry - H * 0.62, -34, WORLD_H - H);
   const cx = Math.round(camX), cy = Math.round(camY), t = now / 1000;
 
   // 海水與水面
-  for (let y = 0; y < H; y += 6) { const f = (cy + y) / WORLD_H; ctx.fillStyle = `rgb(${mix(70, 8, f)},${mix(180, 44, f)},${mix(228, 98, f)})`; ctx.fillRect(0, y, W, 6); }
+  for (let y = 0; y < H; y += 6) { const f = Math.max(0, (cy + y) / WORLD_H); ctx.fillStyle = `rgb(${mix(70, 8, f)},${mix(180, 44, f)},${mix(228, 98, f)})`; ctx.fillRect(0, y, W, 6); }
+  if (cy < 0) { ctx.fillStyle = '#bfe6ff'; ctx.fillRect(0, 0, W, -cy); ctx.fillStyle = '#ffffff'; for (let gx = Math.floor(cx / 90) - 1; gx <= Math.floor((cx + W) / 90) + 1; gx++) { const h = hash(gx * 37); ctx.fillRect(gx * 90 + Math.floor(h * 50) - cx, -28 - cy + Math.floor(h * 8), 22, 3); ctx.fillRect(gx * 90 + Math.floor(h * 50) + 5 - cx, -31 - cy + Math.floor(h * 8), 12, 3); } }
   if (cy < 3) { ctx.fillStyle = '#d8f3ff'; for (let x = 0; x < W; x += 4) ctx.fillRect(x, -cy + (Math.floor((x + cx) / 4 + t * 3) % 2), 4, 2); }
   // 浮游生物
   ctx.fillStyle = '#ffffff40';
@@ -788,7 +799,7 @@ function draw(now) {
     ctx.lineTo(x0, y1 + rr); ctx.arc(x0, y1, rr, Math.PI / 2, Math.PI); ctx.lineTo(x0 - rr, y0); ctx.arc(x0, y0, rr, Math.PI, Math.PI * 1.5); ctx.stroke(); };
   const blink = Math.floor(t * 4) % 2 === 0;
   if ((R.ph === 0 && R.air <= WARN_AIR && blink) || R.ph === 1 || R.ph === 2) ring(MID_DIST_M, '#ffe14d');
-  if (R.ph === 3 || (R.ph === 2 && R.sl <= 10 && blink)) ring(END_DIST_M, '#ff6b6b');
+  if (R.ph === 3 || (R.ph === 4 && (R.sl > 4 || blink))) ring(END_DIST_M, '#ff6b6b');
   // 教練
   const fr = Math.floor(t * 4) % 2;
   { const s = COACH[c.st === 0 ? fr : 0], x = Math.round(c.rx - s.w / 2) - cx, y = Math.round(c.ry - s.h / 2) - cy;
@@ -808,6 +819,13 @@ function draw(now) {
     if (d.ch > 0) { const full = d.ch >= 1, gl = Math.round(REACH_MIN + (REACH_MAX - REACH_MIN) * d.ch); ctx.fillStyle = '#000'; ctx.fillRect(x + 1, y - 5, 14, 3); ctx.fillStyle = full ? (Math.floor(t * 10) % 2 ? '#fff' : '#7dff7d') : '#ffe14d'; ctx.fillRect(x + 2, y - 4, Math.round(12 * d.ch), 1);
       if (d.id === myId) { ctx.fillStyle = full ? '#ffffff' : '#ffffff70'; ctx.fillStyle = '#ffffff90'; for (let j = 0; j < gl; j += 2) ctx.fillRect(hx + f * j, hy, 1, 1); ctx.fillStyle = '#fff'; ctx.fillRect(hx + f * gl, hy - 2, 1, 5); } }
   }
+
+  // 接人的船：出水後從前方開過來，倒數結束時到教練旁邊
+  if (R.ph === 4) { const bx = Math.round(c.rx + 26 + R.sl / SURF_T * 230) - cx, by = -cy, bob = Math.floor(t * 3) % 2;
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(bx + 14, by - 15 + bob, 18, 8); ctx.fillStyle = '#7fd0ff'; ctx.fillRect(bx + 16, by - 13 + bob, 5, 3); ctx.fillRect(bx + 23, by - 13 + bob, 5, 3);
+    ctx.fillStyle = '#e23b3b'; ctx.fillRect(bx + 33, by - 19 + bob, 1, 12); ctx.fillRect(bx + 34, by - 19 + bob, 5, 3);
+    ctx.fillStyle = '#f5f5f5'; ctx.fillRect(bx, by - 7 + bob, 46, 4); ctx.fillStyle = '#1f5c99'; ctx.fillRect(bx + 2, by - 3 + bob, 42, 4); ctx.fillRect(bx + 4, by + 1 + bob, 38, 2);
+    if (R.sl > 0.2) { ctx.fillStyle = '#ffffffc0'; for (let j = 0; j < 5; j++) ctx.fillRect(bx + 46 + j * 5, by - 1 + ((Math.floor(t * 8) + j) % 2), 3, 1); } }
 
   // 墨汁：擋住視線幾秒
   R.inks = R.inks.filter(k => (k.age += dt) < 5);
@@ -831,7 +849,7 @@ function draw(now) {
     $('airtxt').textContent = `殘壓 ${Math.ceil(R.air)} bar`;
     const md = R.divers.get(myId), dm = md ? coachDist({ x: c.rx, y: c.ry }, { x: md.rx, y: md.ry }) / PXM : 0;
     const csx = c.rx - camX, csy = c.ry - camY, vis = csx >= 0 && csx <= W && csy >= 0 && csy <= H;
-    $('dist').textContent = vis ? `離教練 ${dm.toFixed(1)} m` : '看不到教練'; const need = R.ph === 3 ? END_DIST_M : (warn0 || R.ph >= 1) ? MID_DIST_M : 1e9;
+    $('dist').textContent = vis ? `離教練 ${dm.toFixed(1)} m` : '看不到教練'; const need = R.ph >= 3 ? END_DIST_M : (warn0 || R.ph >= 1) ? MID_DIST_M : 1e9;
     $('dist').style.color = (!vis || dm > need) ? '#ff6b6b' : '#fff';
     const b = $('banner'); let msg = '', red = false;
     if (now - R.caughtAt < 1500) { msg = `被教練抓到！罰 ${fmt(R.caughtAmt || 0)}`; red = true; }
@@ -840,9 +858,10 @@ function draw(now) {
     else if (warn0) msg = `快 ${AIR_MID} bar 了，回教練 ${MID_DIST_M} 公尺內`;
     else if (R.ph === 1) msg = (R.dp || 0) < 1 ? '教練在打浮力袋' : '浮力袋到水面了，跟著上升到 5 米';
     else if (R.ph === 2) { const rs = Math.round(R.sl * 180 / STOP_T); msg = `安全停留 ${Math.floor(rs / 60)}:${String(rs % 60).padStart(2, '0')}，待在教練 ${MID_DIST_M} 公尺內`; }
-    else if (R.ph === 3) msg = `上升出水，貼近教練 ${END_DIST_M} 公尺內！`;
+    else if (R.ph === 3) msg = '上升到水面';
+    else if (R.ph === 4) msg = `船 ${Math.ceil(R.sl)} 秒後到，上船時要在教練 ${END_DIST_M} 公尺內`;
     b.textContent = msg; b.classList.toggle('hidden', !msg); b.classList.toggle('red', red);
-    $('flash').style.opacity = ((warn0 || R.ph === 3) && Math.floor(t * 2) % 2) ? 0.8 : 0;
+    $('flash').style.opacity = ((warn0 || (R.ph === 4 && R.sl <= 4)) && Math.floor(t * 2) % 2) ? 0.8 : 0;
   }
 }
 function drawIdle(now) {
