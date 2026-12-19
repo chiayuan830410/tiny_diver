@@ -252,7 +252,10 @@ test('會躲人的：花園鰻縮進沙裡、紅牙鱗魨鑽進礁洞', () => {
   const eel = addCreature(g, 'geel', 0, S - 4), trig = addCreature(g, 'rtooth', 30, S - 50, { home: { x: 30, y: S - 50, r: 3 } });
   d.x = -60; d.y = S - 30; run(g, 1); assert.equal(eel.st, 'idle'); assert.equal(trig.st, 'idle');
   d.x = 5; d.y = S - 12; run(g, 0.3); assert.equal(eel.st, 'hide');
-  d.x = 30; d.y = S - 44; run(g, 1.5); assert.equal(trig.st, 'hide'); assert.ok(trig.y > S - 12, '鑽到底');
+  d.x = 30; d.y = S - 44; run(g, 0.2); assert.equal(trig.st, 'dive');
+  assert.equal(snapFor(g, makeSnap(g), 'P0').cr.find(q => q[0] === trig.id)[4], 0, '往下鑽的過程看得到');
+  run(g, 1.3); assert.equal(trig.st, 'hide'); assert.ok(trig.y > S - 12, '鑽到底');
+  assert.equal(snapFor(g, makeSnap(g), 'P0').cr.find(q => q[0] === trig.id)[4], 1, '鑽進洞才看不到');
   d.x = -200; run(g, 12); assert.equal(eel.st, 'idle'); assert.equal(trig.st, 'idle'); assert.ok(Math.abs(trig.y - (S - 50)) < 6, '回到原位');
 });
 

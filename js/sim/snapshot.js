@@ -5,7 +5,7 @@ import { PH } from "./types.js";
 import { reachExt } from "./touch.js";
 const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7 };
 function look(c) {
-  if (c.st === "hide" || c.st === "dive") return LOOK.HIDE;
+  if (c.st === "hide") return LOOK.HIDE;
   if (c.st === "warn") return LOOK.WARN;
   if (c.st === "charge") return LOOK.CHARGE;
   if (c.st === "surface") return LOOK.UP;
@@ -15,7 +15,7 @@ function look(c) {
 }
 function dir(c) {
   if (c.st === "surface") return Math.sign(c.ux || 1);
-  if (c.st === "idle" || c.st === "hide" || c.st === "warn") return 0;
+  if (c.st === "idle" || c.st === "hide" || c.st === "warn" || c.st === "dive") return 0;
   return Math.abs(c.vx) < 0.5 ? 0 : Math.sign(c.vx);
 }
 function makeSnap(g) {

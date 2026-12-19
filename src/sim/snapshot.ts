@@ -17,7 +17,7 @@ export interface Snap {
 }
 
 function look(c: Creature): number {
-  if (c.st === 'hide' || c.st === 'dive') return LOOK.HIDE;
+  if (c.st === 'hide') return LOOK.HIDE;   // 'dive'（正在往下鑽）要看得到，鑽到底變成 'hide' 才消失
   if (c.st === 'warn') return LOOK.WARN;
   if (c.st === 'charge') return LOOK.CHARGE;
   if (c.st === 'surface') return LOOK.UP;
@@ -27,7 +27,7 @@ function look(c: Creature): number {
 }
 function dir(c: Creature): number {
   if (c.st === 'surface') return Math.sign(c.ux || 1);
-  if (c.st === 'idle' || c.st === 'hide' || c.st === 'warn') return 0;
+  if (c.st === 'idle' || c.st === 'hide' || c.st === 'warn' || c.st === 'dive') return 0;
   return Math.abs(c.vx) < 0.5 ? 0 : Math.sign(c.vx);
 }
 
