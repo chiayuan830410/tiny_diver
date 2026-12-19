@@ -81,7 +81,7 @@ function drawSeabed(cx: number, cy: number, t: number): number {
 }
 
 function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
-  const { W, H } = view;
+  const { W, H } = view, mine = S.divers.get(S.myId) ?? { rx: 1e9, ry: 1e9 };
   for (const v of S.cr) {
     const q = v.s, id = q[0], sp = q[1], look = q[4], dir = q[5], s = CREATURES[sp];
     const x = v.px + (q[2] - v.px) * ia, y = v.py + (q[3] - v.py) * ia, mg = s.w / 2 + 24;
@@ -91,6 +91,7 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
       else if (sp === CLAM) ctx.drawImage(CLAM_SHUT.r, Math.round(x - 5) - cx, Math.round(y - 3) - cy);              // 硨磲貝闔起來
       continue;
     }
+    const camo = SPECIES[sp].camo && look === LOOK.NORMAL && Math.hypot(x - mine.rx, y - mine.ry) > 19;   // 偽裝：靠近才看得清楚
     let img = s.r, ox = 0, oy = 0;
     if (dir) img = (dir < 0) === !!SPECIES[sp].left ? s.r : s.l;   // 朝游動的方向
     else if (sp === CLOWN || sp === BFLY) img = Math.cos(t * 1.3 + id) > 0 ? s.r : s.l;
@@ -98,7 +99,9 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
     if (look === LOOK.WARN) ox = Math.floor(t * 20) % 2 ? 1 : -1;               // 要反擊前發抖
     const px = Math.round(x - s.w / 2) - cx + ox, py = Math.round(y - s.h / 2) - cy + oy;
     if (sp === PUFFER && look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));   // 河豚鼓起來
+    else if (camo) { ctx.globalAlpha = 0.22; ctx.drawImage(img, px, py); ctx.globalAlpha = 1; }
     else ctx.drawImage(img, px, py);
+    if (look === LOOK.CLEAN && Math.floor(t * 4 + id) % 2) { ctx.fillStyle = '#ffffffd0'; ctx.fillRect(px + (id % s.w), py - 2, 1, 1); ctx.fillRect(px + ((id * 7) % s.w), py + s.h + 1, 1, 1); }   // 正在被清潔：身邊閃小亮點
     if (look === LOOK.LEAP) { ctx.fillStyle = '#dcecff'; ctx.fillRect(px + 1, py - 1, 5, 1); ctx.fillRect(px + 2, py + 3, 4, 1); }   // 飛魚滑翔：張開胸鰭
     if (look === LOOK.WARN || look === LOOK.CHARGE) { ctx.fillStyle = '#ff3b3b'; ctx.fillRect(Math.round(x) - cx, py - 8, 2, 4); ctx.fillRect(Math.round(x) - cx, py - 3, 2, 2); }   // 紅色驚嘆號
     if (sp === TURTLE && look === LOOK.UP && Math.floor(t * 3) % 2) { ctx.fillStyle = '#9bd47a'; ctx.fillRect(Math.round(x) - 6 - cx, Math.round(y) + 5 - cy, 3, 1); ctx.fillRect(Math.round(x) + 3 - cx, Math.round(y) + 5 - cy, 3, 1); }   // 划水

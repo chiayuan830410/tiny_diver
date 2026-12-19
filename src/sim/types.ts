@@ -13,7 +13,9 @@ export type CState =
   | 'warn'      // 被摸後停住發抖，準備反擊
   | 'charge'    // 朝潛水員衝過去
   | 'surface'   // 游上水面換氣再下來（海龜、海蛇）
-  | 'leap';     // 跳出水面滑翔（飛魚）
+  | 'leap'      // 跳出水面滑翔（飛魚）
+  | 'clean'     // 停在清潔站讓清潔魚清
+  | 'ride';     // 吸附在宿主身上跟著走（䲟魚）
 
 export interface Creature {
   id: number;
@@ -37,6 +39,7 @@ export interface Creature {
   rs: number;              // 游回去的速度
   bit: boolean;            // 這次衝撞已經咬到了
   pcd: number;             // 還要幾秒才會再餓；-1 = 還沒設定
+  ccd: number;             // 還要幾秒才會再去清潔站／再找宿主
   feed: number;            // 吃飼料：幾秒後衝向下一口；0 = 不是來吃飼料的
   tb: Record<string, number>;   // 每個潛水員上次摸牠的時間
   shown: boolean;          // 教練已經介紹過

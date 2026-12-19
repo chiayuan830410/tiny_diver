@@ -24,7 +24,7 @@ function stepCoach(g, dt) {
   else c.gap -= dt;
   if (g.ph === PH.BOTTOM && c.st === 0 && c.stop <= 0 && c.gap <= 0 && !waiting) {
     for (const o of g.cr) {
-      if (o.shown || o.cruise || SPECIES[o.sp].school || o.st === "surface" || o.y < groundY(g.seed, o.x) - 40) continue;
+      if (o.shown || o.cruise || SPECIES[o.sp].school || SPECIES[o.sp].camo || o.st === "surface" || o.y < groundY(g.seed, o.x) - 40) continue;
       const ahead = o.x - c.x;
       if (ahead > 8 && ahead < 22) {
         o.shown = true;

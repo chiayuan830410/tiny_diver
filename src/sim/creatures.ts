@@ -13,7 +13,7 @@ export function addCreature(g: Game, key: string, x: number, y: number, init: Pa
   const c: Creature = {
     id: g.cid++, sp, x, y, vx: 0, vy: 0, st, t: 0, ph: Math.random() * 6.28,
     urge: s.school ? s.school.urge : 0, panic: 0, pose: 0, puff: 0, up: 0, ux: 0, uy: 0,
-    target: 0, who: '', tx: 0, ty: 0, rs: 0, bit: false, pcd: -1, feed: 0, tb: {}, shown: false, dead: false,
+    target: 0, who: '', tx: 0, ty: 0, rs: 0, bit: false, pcd: -1, ccd: 0, feed: 0, tb: {}, shown: false, dead: false,
   };
   if (s.move !== 'cruise' && s.move !== 'school') c.home = { x, y, r: 0 };
   Object.assign(c, init);
@@ -23,9 +23,16 @@ export function addCreature(g: Game, key: string, x: number, y: number, init: Pa
 }
 /** 生成位置如果在石頭裡，往上移到水裡 */
 export function freeY(g: Game, key: string, x: number, y: number): number {
-  const s = SPECIES[SP[key]], hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 3);
-  for (let k = 0; k < 40 && solidAt(g.seed, x, y, hw, hh); k++) y -= 3;
+  const s = SPECIES[SP[key]], hw = Math.min(s.hw, 13), hh = Math.min(s.hh, 8);   // 用整個身體去量，寬的生物才不會半身卡在旁邊比較高的礁石裡
+  for (let k = 0; k < 60 && solidAt(g.seed, x, y, hw, hh); k++) y -= 2;
   return y;
+}
+/** 趴在海床上的位置：身體底下最高的那一點再往上一點（寬的生物不會陷進高低不平的礁石） */
+export function restY(g: Game, key: string, x: number): number {
+  const s = SPECIES[SP[key]];
+  let top = groundY(g.seed, x);
+  for (let dx = -s.hw; dx <= s.hw; dx += 3) top = Math.min(top, groundY(g.seed, x + dx));
+  return freeY(g, key, x, top - s.hh - 1);
 }
 
 /* ---------- 移動：唯一會改生物位置的地方 ---------- */
@@ -58,11 +65,12 @@ export function calm(g: Game, c: Creature): void {
   let busy = false;
   for (const d of g.divers.values()) if (Math.hypot(d.x - h.x, d.y - h.y) < 55) { busy = true; break; }
   if (!busy) { c.tx = h.x; c.ty = h.y; }
-  else if (s.bottom || s.move === 'still') { c.tx = c.x; c.ty = groundY(g.seed, c.x) - s.hh - 1; }
+  else if (s.bottom || s.move === 'still') { c.tx = c.x; c.ty = restY(g, s.key, c.x); }
   else { c.tx = c.x; c.ty = clamp(c.y, 20, groundY(g.seed, c.x) - 8); }
   c.st = 'return'; c.rs = CALM_SPEED;
 }
-function settle(c: Creature, x: number, y: number): void {
+function settle(g: Game, c: Creature, x: number, y: number): void {
+  if (SPECIES[c.sp].move === 'still') y = freeY(g, SPECIES[c.sp].key, x, y);   // 趴著的生物：整個身體都要在石頭外面
   c.x = x; c.y = y; c.home = { x, y, r: c.home ? c.home.r : 0 }; c.st = 'idle'; c.vx = 0; c.vy = 0;
 }
 
@@ -81,6 +89,8 @@ function scare(g: Game, c: Creature, fromX: number): void {
 }
 export function onTouched(g: Game, c: Creature, d: Diver): void {
   const s = SPECIES[c.sp], dir = c.x >= d.x ? 1 : -1;
+  if (s.spiky && c.puff > 0) hurt(g, d, s.spiky.cost, s.spiky.text, 0.7);   // 鼓著的時候摸會被刺
+  if (s.ride) c.ccd = 5;                                                  // 䲟魚被摸會鬆開，過幾秒才再找宿主
   if (s.venom) hurt(g, d, s.venom.cost, s.venom.text, 0.7);
   if (s.bite && Math.random() < s.bite.p) { hurt(g, d, s.bite.cost, s.bite.text, 0.7); if (s.bite.only) return; }
   switch (s.react) {
@@ -166,6 +176,16 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       if (tryMove(g, c, c.x + cr.vx * dt, cr.by + wob, dt)) { if (Math.abs(c.y - (cr.by + wob)) > 0.01) cr.by += c.y - y0; }
       else cr.vx = -cr.vx;   // 繞不過去就掉頭
       if (tick && s.prey) { seekPrey(g, c, s); tryHunt(g, c, s); }
+      if (tick && (s.client || s.ride)) {
+        if (c.ccd > 0) c.ccd -= 0.25;
+        else if (s.client) {   // 經過清潔站：游過去讓清潔魚清一下
+          const k = g.cr.find(q => SPECIES[q.sp].cleaner && !q.dead && q.st !== 'hide' && Math.hypot(q.x - c.x, q.y - c.y) < 56);
+          if (k) { c.st = 'clean'; c.t = -1; c.tx = k.x + (c.x < k.x ? -1 : 1) * (s.hw + 3); c.ty = k.y - Math.min(s.hh, 5); }
+        } else {               // 䲟魚：附近有宿主就貼上去
+          const h = g.cr.find(q => s.ride!.includes(SPECIES[q.sp].key) && !q.dead && Math.hypot(q.x - c.x, q.y - c.y) < 170);
+          if (h) { c.st = 'ride'; c.target = h.id; }
+        }
+      }
       break;
     }
     case 'flee':
@@ -174,9 +194,9 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       break;
     case 'return': {
       const dx = c.tx - c.x, dy = c.ty - c.y, m = Math.hypot(dx, dy);
-      if (m < 2.5) { settle(c, c.tx, c.ty); break; }
+      if (m < 2.5) { settle(g, c, c.tx, c.ty); break; }
       c.vx = dx / m * c.rs; c.vy = dy / m * c.rs;
-      if (!tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) settle(c, c.x, c.y);   // 被擋住回不去，就在這裡停下
+      if (!tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) settle(g, c, c.x, c.y);   // 被擋住回不去，就在這裡停下
       break;
     }
     case 'hide':
@@ -222,8 +242,8 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
         const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 3), nx = c.x + Math.sign(ux) * 5 * dt;
         c.y += 14 * dt;
         if (!solidAt(g.seed, nx, c.y, hw, hh)) c.x = nx;
-        const floor = groundY(g.seed, c.x) - s.hh;
-        if (c.y >= floor || solidAt(g.seed, c.x, c.y, hw, hh)) settle(c, c.x, Math.min(c.y, floor));
+        const floor = restY(g, s.key, c.x);
+        if (c.y >= floor || solidAt(g.seed, c.x, c.y, hw, hh)) settle(g, c, c.x, Math.min(c.y, floor));
       }
       break;
     }
@@ -232,6 +252,24 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       c.x += c.vx * dt;
       if (u >= 1) { c.y = 9; c.st = 'school'; c.t = 3; c.panic = 0.3; c.vx = Math.sign(c.vx) * 16; c.vy = 2; g.ev.push(['s', 0, r1(c.x), 0]); break; }
       c.y = c.ty + (9 - c.ty) * u - Math.sin(Math.PI * u) * (c.ty * 0.5 + 16);
+      break;
+    }
+    case 'clean': {   // t < 0：正在游向清潔站；t > 0：停著讓牠清
+      if (c.t < 0) {
+        const dx = c.tx - c.x, dy = c.ty - c.y, m = Math.hypot(dx, dy);
+        c.vx = dx / (m || 1) * 20; c.vy = dy / (m || 1) * 20;
+        if (m < 3 || !tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) c.t = rand(6, 10);
+      } else if ((c.t -= dt) <= 0) { c.ccd = 40; calm(g, c); }
+      break;
+    }
+    case 'ride': {    // 貼在宿主肚子下
+      const h = g.cr.find(q => q.id === c.target);
+      if (!h || h.dead || h.st === 'hide') { c.ccd = 2; calm(g, c); break; }
+      const hs = SPECIES[h.sp];
+      const tx = h.x + Math.sin(c.ph) * hs.hw * 0.4, ty = Math.min(h.y + Math.min(hs.hh, 9) + 1, SAND_Y - 2), m = Math.hypot(tx - c.x, ty - c.y);
+      c.vx = h.vx || (h.cruise ? h.cruise.vx : 0);
+      if (m > 4) { c.vx = (tx - c.x) / m * 70; if (!tryMove(g, c, c.x + c.vx * dt, c.y + (ty - c.y) / m * 70 * dt, dt)) { c.ccd = 3; calm(g, c); } }   // 還沒貼上：快速游過去
+      else { c.x = tx; c.y = ty; }
       break;
     }
     case 'school': break;   // 由 boids.ts 處理

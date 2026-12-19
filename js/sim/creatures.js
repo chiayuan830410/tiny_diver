@@ -30,6 +30,7 @@ function addCreature(g, key, x, y, init = {}) {
     rs: 0,
     bit: false,
     pcd: -1,
+    ccd: 0,
     feed: 0,
     tb: {},
     shown: false,
@@ -42,9 +43,15 @@ function addCreature(g, key, x, y, init = {}) {
   return c;
 }
 function freeY(g, key, x, y) {
-  const s = SPECIES[SP[key]], hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 3);
-  for (let k = 0; k < 40 && solidAt(g.seed, x, y, hw, hh); k++) y -= 3;
+  const s = SPECIES[SP[key]], hw = Math.min(s.hw, 13), hh = Math.min(s.hh, 8);
+  for (let k = 0; k < 60 && solidAt(g.seed, x, y, hw, hh); k++) y -= 2;
   return y;
+}
+function restY(g, key, x) {
+  const s = SPECIES[SP[key]];
+  let top = groundY(g.seed, x);
+  for (let dx = -s.hw; dx <= s.hw; dx += 3) top = Math.min(top, groundY(g.seed, x + dx));
+  return freeY(g, key, x, top - s.hh - 1);
 }
 function tryMove(g, c, nx, ny, dt) {
   const s = SPECIES[c.sp], hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 3);
@@ -103,7 +110,7 @@ function calm(g, c) {
     c.ty = h.y;
   } else if (s.bottom || s.move === "still") {
     c.tx = c.x;
-    c.ty = groundY(g.seed, c.x) - s.hh - 1;
+    c.ty = restY(g, s.key, c.x);
   } else {
     c.tx = c.x;
     c.ty = clamp(c.y, 20, groundY(g.seed, c.x) - 8);
@@ -111,7 +118,8 @@ function calm(g, c) {
   c.st = "return";
   c.rs = CALM_SPEED;
 }
-function settle(c, x, y) {
+function settle(g, c, x, y) {
+  if (SPECIES[c.sp].move === "still") y = freeY(g, SPECIES[c.sp].key, x, y);
   c.x = x;
   c.y = y;
   c.home = { x, y, r: c.home ? c.home.r : 0 };
@@ -134,6 +142,8 @@ function scare(g, c, fromX) {
 }
 function onTouched(g, c, d) {
   const s = SPECIES[c.sp], dir = c.x >= d.x ? 1 : -1;
+  if (s.spiky && c.puff > 0) hurt(g, d, s.spiky.cost, s.spiky.text, 0.7);
+  if (s.ride) c.ccd = 5;
   if (s.venom) hurt(g, d, s.venom.cost, s.venom.text, 0.7);
   if (s.bite && Math.random() < s.bite.p) {
     hurt(g, d, s.bite.cost, s.bite.text, 0.7);
@@ -283,6 +293,24 @@ function stepOne(g, c, s, dt, divers, tick) {
         seekPrey(g, c, s);
         tryHunt(g, c, s);
       }
+      if (tick && (s.client || s.ride)) {
+        if (c.ccd > 0) c.ccd -= 0.25;
+        else if (s.client) {
+          const k = g.cr.find((q) => SPECIES[q.sp].cleaner && !q.dead && q.st !== "hide" && Math.hypot(q.x - c.x, q.y - c.y) < 56);
+          if (k) {
+            c.st = "clean";
+            c.t = -1;
+            c.tx = k.x + (c.x < k.x ? -1 : 1) * (s.hw + 3);
+            c.ty = k.y - Math.min(s.hh, 5);
+          }
+        } else {
+          const h = g.cr.find((q) => s.ride.includes(SPECIES[q.sp].key) && !q.dead && Math.hypot(q.x - c.x, q.y - c.y) < 170);
+          if (h) {
+            c.st = "ride";
+            c.target = h.id;
+          }
+        }
+      }
       break;
     }
     case "flee":
@@ -292,12 +320,12 @@ function stepOne(g, c, s, dt, divers, tick) {
     case "return": {
       const dx = c.tx - c.x, dy = c.ty - c.y, m = Math.hypot(dx, dy);
       if (m < 2.5) {
-        settle(c, c.tx, c.ty);
+        settle(g, c, c.tx, c.ty);
         break;
       }
       c.vx = dx / m * c.rs;
       c.vy = dy / m * c.rs;
-      if (!tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) settle(c, c.x, c.y);
+      if (!tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) settle(g, c, c.x, c.y);
       break;
     }
     case "hide":
@@ -368,8 +396,8 @@ function stepOne(g, c, s, dt, divers, tick) {
         const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 3), nx = c.x + Math.sign(ux) * 5 * dt;
         c.y += 14 * dt;
         if (!solidAt(g.seed, nx, c.y, hw, hh)) c.x = nx;
-        const floor = groundY(g.seed, c.x) - s.hh;
-        if (c.y >= floor || solidAt(g.seed, c.x, c.y, hw, hh)) settle(c, c.x, Math.min(c.y, floor));
+        const floor = restY(g, s.key, c.x);
+        if (c.y >= floor || solidAt(g.seed, c.x, c.y, hw, hh)) settle(g, c, c.x, Math.min(c.y, floor));
       }
       break;
     }
@@ -387,6 +415,40 @@ function stepOne(g, c, s, dt, divers, tick) {
         break;
       }
       c.y = c.ty + (9 - c.ty) * u - Math.sin(Math.PI * u) * (c.ty * 0.5 + 16);
+      break;
+    }
+    case "clean": {
+      if (c.t < 0) {
+        const dx = c.tx - c.x, dy = c.ty - c.y, m = Math.hypot(dx, dy);
+        c.vx = dx / (m || 1) * 20;
+        c.vy = dy / (m || 1) * 20;
+        if (m < 3 || !tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) c.t = rand(6, 10);
+      } else if ((c.t -= dt) <= 0) {
+        c.ccd = 40;
+        calm(g, c);
+      }
+      break;
+    }
+    case "ride": {
+      const h = g.cr.find((q) => q.id === c.target);
+      if (!h || h.dead || h.st === "hide") {
+        c.ccd = 2;
+        calm(g, c);
+        break;
+      }
+      const hs = SPECIES[h.sp];
+      const tx = h.x + Math.sin(c.ph) * hs.hw * 0.4, ty = Math.min(h.y + Math.min(hs.hh, 9) + 1, SAND_Y - 2), m = Math.hypot(tx - c.x, ty - c.y);
+      c.vx = h.vx || (h.cruise ? h.cruise.vx : 0);
+      if (m > 4) {
+        c.vx = (tx - c.x) / m * 70;
+        if (!tryMove(g, c, c.x + c.vx * dt, c.y + (ty - c.y) / m * 70 * dt, dt)) {
+          c.ccd = 3;
+          calm(g, c);
+        }
+      } else {
+        c.x = tx;
+        c.y = ty;
+      }
       break;
     }
     case "school":
@@ -427,6 +489,7 @@ export {
   calm,
   freeY,
   onTouched,
+  restY,
   startFlee,
   stepCreatures,
   tryMove

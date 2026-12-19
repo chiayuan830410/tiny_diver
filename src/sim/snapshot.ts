@@ -6,7 +6,7 @@ import { Game, Creature, GEvent, PH } from './types.js';
 import { reachExt } from './touch.js';
 
 /** 生物在畫面上的樣子 */
-export const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7 } as const;
+export const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8 } as const;
 
 export type DiverSnap = [id: string, x: number, y: number, score: number, charge: number, state: number, face: number, reach: number, dpv: number];
 export type CreatureSnap = [id: number, sp: number, x: number, y: number, look: number, dir: number];
@@ -22,12 +22,13 @@ function look(c: Creature): number {
   if (c.st === 'charge') return LOOK.CHARGE;
   if (c.st === 'surface') return LOOK.UP;
   if (c.st === 'leap') return LOOK.LEAP;
+  if (c.st === 'clean' && c.t > 0) return LOOK.CLEAN;
   if (c.puff > 0) return LOOK.PUFF;
   return c.pose ? LOOK.GRAZE : LOOK.NORMAL;
 }
 function dir(c: Creature): number {
   if (c.st === 'surface') return Math.sign(c.ux || 1);
-  if (c.st === 'idle' || c.st === 'hide' || c.st === 'warn' || c.st === 'dive') return 0;
+  if (c.st === 'idle' || c.st === 'hide' || c.st === 'warn' || c.st === 'dive' || (c.st === 'clean' && c.t > 0)) return 0;
   return Math.abs(c.vx) < 0.5 ? 0 : Math.sign(c.vx);
 }
 

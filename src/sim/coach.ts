@@ -30,7 +30,7 @@ export function stepCoach(g: Game, dt: number): void {
   // 走走停停：前方 1 公尺左右有海床生物時，停下來讓學生看
   if (g.ph === PH.BOTTOM && c.st === 0 && c.stop <= 0 && c.gap <= 0 && !waiting) {
     for (const o of g.cr) {
-      if (o.shown || o.cruise || SPECIES[o.sp].school || o.st === 'surface' || o.y < groundY(g.seed, o.x) - 40) continue;
+      if (o.shown || o.cruise || SPECIES[o.sp].school || SPECIES[o.sp].camo || o.st === 'surface' || o.y < groundY(g.seed, o.x) - 40) continue;
       const ahead = o.x - c.x;
       if (ahead > 8 && ahead < 22) { o.shown = true; if (Math.random() < SHOW_P) { c.stop = randIn(SHOW_T); c.gap = SHOW_GAP; break; } }
     }

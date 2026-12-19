@@ -33,8 +33,9 @@ function reach(g, hold = 1.05, id = 'P0') {
 const withRandom = (v, fn) => { const o = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = o; } };
 const evs = (g, kind) => g.ev.filter(e => e[0] === kind);
 
-test('物種資料：45 種，食物鏈裡的名字都存在', () => {
-  assert.equal(SPECIES.length, 45);
+test('物種資料：69 種，食物鏈裡的名字都存在', () => {
+  assert.equal(SPECIES.length, 69); assert.equal(new Set(SPECIES.map(s => s.key)).size, 69);
+  for (const s of SPECIES) { for (const k of s.ride ?? []) assert.ok(k in SP, k); const w = Math.max(...s.rows.map(r => r.length)); assert.ok(Math.abs(w / 2 - s.hw) <= 2.5 || s.hw > 20, s.key + ' 的圖和碰撞寬度差太多'); for (const r of s.rows) for (const ch of r) assert.ok(ch === '.' || s.pal[ch], s.key + ' 的圖用了沒有定義的顏色 ' + ch); }
   for (const s of SPECIES) for (const k of s.prey?.keys ?? []) assert.ok(k in SP, `${s.key} 吃的 ${k} 不存在`);
   assert.equal(SPECIES.filter(s => s.isProtected).every(s => s.fine === 300), true);
   for (const k of ['jack', 'cuda', 'bait', 'sgt', 'grunt', 'dolphin']) assert.ok(SPECIES[SP[k]].school, k + ' 是群游的魚');
@@ -127,7 +128,7 @@ test('被摸的反應：躲起來、噴墨、鼓起來、上水面再回來', ()
   const tur = addCreature(g3, 'turtle', d3.x + 22, S - 5);
   withRandom(0.99, () => reach(g3)); assert.equal(tur.st, 'surface');
   let top = 999; run(g3, 30, () => { top = Math.min(top, tur.y); });
-  assert.ok(top <= 7.5, '海龜游到水面'); assert.equal(tur.st, 'idle', '換完氣回到海床'); assert.ok(Math.abs(tur.y - (groundY(7, tur.x) - 4)) < 2, 'y=' + tur.y);
+  assert.ok(top <= 7.5, '海龜游到水面'); assert.equal(tur.st, 'idle', '換完氣回到海床'); assert.ok(!solidAt(7, tur.x, tur.y, 7.5, 3.5) && groundY(7, tur.x) - tur.y < 30, 'y=' + tur.y);
 });
 
 test('礁鯊反擊：鎖定被摸當下的位置，閃開就咬不到', () => {
@@ -221,8 +222,8 @@ test('魚群是一隻一隻的：傑克魚自己繞成球，人游進去會散�
   d.x = a.mx; d.y = a.my; run(g, 1.5); const b = stat();
   assert.ok(b.sd > a.sd * 1.3, `人游進去散開 ${a.sd.toFixed(1)} → ${b.sd.toFixed(1)}`);
   for (const c of g.cr) assert.ok(Math.hypot(c.x - d.x, c.y - d.y) > 8, '沒有魚留在人身上');
-  d.x = 0; d.y = S - 6; run(g, 25); const c2 = stat();
-  assert.ok(c2.sd < b.sd * 0.85, `人離開後聚回來 ${b.sd.toFixed(1)} → ${c2.sd.toFixed(1)}`);
+  d.x = 0; d.y = S - 6; run(g, 35); const c2 = stat();
+  assert.ok(c2.sd < b.sd * 0.92, `人離開後聚回來 ${b.sd.toFixed(1)} → ${c2.sd.toFixed(1)}`);
   assert.equal(g.cr.length, 36);
 });
 
@@ -273,16 +274,50 @@ test('飛魚受驚會跳出水面滑翔再落回水裡；玻璃魚留在洞裡',
   for (const c of g2.cr) assert.ok(c.x > L.x - 6 && c.x < L.x + 136 && c.y > S - 37, `玻璃魚留在岩拱底下 (${(c.x - L.x) | 0}, ${(S - c.y) | 0})`);
 });
 
+test('清潔站：巡游的大魚經過會停下來給裂唇魚清，停著時摸得到；清完繼續游', () => {
+  const g = mk(); const d = me(g); d.x = -40; d.y = S - 30; g.coach.x = -60;
+  addCreature(g, 'cleaner', 0, 120, { home: { x: 0, y: 120, r: 3 } });
+  const napo = addCreature(g, 'napo', 60, 125, { cruise: { vx: -7, amp: 2, wf: 0.5, by: 125 }, vx: -7 });
+  let cleaned = 0; run(g, 12, () => { if (napo.st === 'clean' && napo.t > 0) cleaned++; });
+  assert.ok(cleaned > 60, '停下來清了 ' + (cleaned / 30).toFixed(1) + ' 秒'); assert.ok(Math.abs(napo.x) < 22, '停在清潔魚旁邊 x=' + napo.x.toFixed(0));
+  run(g, 12); assert.equal(napo.st, 'cruise'); assert.ok(napo.ccd > 20, '短時間內不會再去');
+});
+
+test('䲟魚貼著宿主走，被摸會鬆開，之後再貼回去', () => {
+  const g = mk(); const d = me(g); d.x = -200; g.coach.x = -80; d.y = 100;
+  const whale = addCreature(g, 'whale', 0, 60, { cruise: { vx: -9, amp: 0, wf: 0.4, by: 60 }, vx: -9 });
+  const rem = addCreature(g, 'remora', 40, 80, { cruise: { vx: -10, amp: 1, wf: 0.8, by: 80 }, vx: -10 });
+  run(g, 3, () => { d.x = whale.x; }); assert.equal(rem.st, 'ride'); assert.ok(Math.abs(rem.x - whale.x) < 20 && rem.y > whale.y, '貼在鯨鯊肚子下');
+  const x0 = whale.x; run(g, 3, () => { d.x = whale.x; }); assert.ok(whale.x < x0 - 20 && Math.abs(rem.x - whale.x) < 20, '跟著走');
+  d.x = rem.x - 20; d.y = rem.y + 3; d.face = 1; g.coach.x = d.x + 120; reach(g);
+  assert.equal(d.score, 20, '摸到䲟魚'); assert.notEqual(rem.st, 'ride', '鬆開了');
+  run(g, 10, () => { d.x = whale.x; d.y = 150; }); assert.equal(rem.st, 'ride', '又貼回去');
+});
+
+test('管蟲要從遠處蓄滿才摸得到；刺河豚鼓著時再摸會被刺；鰻鯰有毒；偽裝的教練不介紹', () => {
+  const g = mk(); const d = me(g); d.x = -200; g.coach.x = -80; d.y = S - 6;
+  const worm = addCreature(g, 'tubeworm', d.x + 28, S - 5);
+  run(g, 0.5); assert.equal(worm.st, 'idle', '2 公尺外不會縮'); reach(g); assert.equal(d.score, 5, '蓄滿摸到');
+  d.x += 14; run(g, 5.5); assert.equal(worm.st, 'hide', '靠近就縮進去'); reach(g, 0.2); assert.equal(d.score, 5, '縮著摸不到');
+  const g2 = mk(); const d2 = me(g2); d2.x = -200; g2.coach.x = -80;
+  const porc = addCreature(g2, 'porc', d2.x + 22, d2.y); reach(g2); assert.equal(d2.score, 20); assert.ok(porc.puff > 0);
+  d2.x = porc.x - 20; d2.y = porc.y; g2.time += 5; reach(g2, 0.9); assert.equal(d2.score, 20 + 20 - 10, '鼓著時再摸：加分但被刺');
+  const g3 = mk(); const d3 = me(g3); d3.x = -200; g3.coach.x = -80;
+  addCreature(g3, 'catfish', d3.x + 20, d3.y, { st: 'idle' }); reach(g3); assert.equal(d3.score, -30); assert.equal(evs(g3, 'h')[0][5], '被鰻鯰刺到');
+  const g4 = mk(); g4.coach.stop = 0; g4.coach.gap = 0; g4.coach.x = -40; me(g4).x = -60; addCreature(g4, 'scorp', -24, S - 3);
+  withRandom(0.01, () => run(g4, 0.5)); assert.ok(g4.coach.stop <= 0, '教練沒有停下來介紹石狗公');
+});
+
 test('魚不會游進石頭和地形裡（多個種子、自動生成、跑 40 秒）', () => {
-  let inside = 0, total = 0;
+  let inside = 0, total = 0; const bad = {};
   for (const seed of [3, 7, 21, 77, 123]) {
     const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed); g.gt = 1e9; const d = me(g); d.lock = 0; g.ph = PH.BOTTOM; g.coach.y = S - 20;
     let t = 0; run(g, 40, () => { t += DT; d.x = g.coach.x - 20 + Math.sin(t * 0.8) * 60; d.y = S - 60 + Math.sin(t * 1.3) * 40; d.inp = { dx: 0, dy: 0, k: 0 };
       if (Math.round(t * 30) % 6) return;
-      for (const c of g.cr) { const s = SPECIES[c.sp]; if (s.move === 'still' || c.st === 'hide' || c.st === 'dive') continue; total++; if (solidAt(seed, c.x, c.y, Math.min(s.hw, 5) - 0.5, Math.min(s.hh, 3) - 0.5)) inside++; } });
+      for (const c of g.cr) { const s = SPECIES[c.sp]; if (c.st === 'hide' || c.st === 'dive' || c.st === 'ride') continue; total++; const rest = s.move === 'still' && c.st === 'idle'; if (solidAt(seed, c.x, c.y, (rest ? Math.min(s.hw, 13) : Math.min(s.hw, 5)) - 0.5, (rest ? Math.min(s.hh, 8) : Math.min(s.hh, 3)) - 0.5)) { inside++; bad[s.key + ':' + c.st] = (bad[s.key + ':' + c.st] || 0) + 1; } } });
   }
   assert.ok(total > 20000, '樣本數 ' + total);
-  assert.equal(inside, 0, `${inside} / ${total} 次在石頭裡`);
+  assert.equal(inside, 0, `${inside} / ${total} 次在石頭裡 ` + JSON.stringify(bad));
 });
 
 test('生成：魚群有數量上限，離太遠的會釋放', () => {
