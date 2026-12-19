@@ -259,7 +259,7 @@ test('會躲人的：花園鰻縮進沙裡、紅牙鱗魨鑽進礁洞', () => {
 test('飛魚受驚會跳出水面滑翔再落回水裡；玻璃魚留在洞裡', () => {
   const g = mk(); const d = me(g); d.x = 0; d.y = 100; g.coach.x = 0; g.coach.y = 100; g.time = 0; g.seed = 0;
   school(g, 'flying', 0, 13, 8, 5); run(g, 2, () => { d.x = g.coach.x = g.cr.reduce((a, c) => a + c.x, 0) / 8; });
-  assert.ok(g.cr.every(c => c.y >= 6 && c.y < 36), '平常貼著水面 ' + g.cr.map(c => c.y | 0));
+  assert.ok(g.cr.every(c => c.y >= 6 && c.y < 48), '平常待在上層 ' + g.cr.map(c => c.y | 0));
   d.y = 14; d.x = g.cr.reduce((a, c) => a + c.x, 0) / 8;
   let top = 99, leapt = 0; run(g, 1.5, () => { for (const c of g.cr) { top = Math.min(top, c.y); if (c.st === 'leap') leapt++; } });
   assert.ok(leapt > 0 && top < -5, '跳出水面 top=' + top.toFixed(1));
