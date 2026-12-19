@@ -28,7 +28,7 @@ function school(g, key, x, y, n, tight) {
     addCreature(g, key, fx, fy, { vx: Math.cos(a) * P.speed, vy: Math.sin(a) * P.speed * 0.5, band, home: { x, y, r: 0 } });
   }
 }
-const meet = (key) => Math.random() < 1 - Math.pow(1 - RARITY[SPECIES[SP[key]].rare], 1 / CELLS_PER_DIVE);
+const meet = (key) => Math.random() < RARITY[SPECIES[SP[key]].rare] / CELLS_PER_DIVE;
 function nearby(g, x) {
   let n = 0;
   for (const c of g.cr) if (Math.abs(c.x - x) < SCREEN_HALF) n++;
@@ -307,8 +307,8 @@ function spawnCell(g, i) {
     if (R() < 0.6) cruise(g, "remora", cx + 44, y + 5, -16, 1, 0.8);
   }
   if (meet("bump")) {
-    const n = 2 + Math.floor(R() * 2);
-    for (let k = 0; k < n; k++) cruise(g, "bump", cx + k * 24, S0 - 13 - k * 3, -5, 0.5, 1.6);
+    const n = 5 + Math.floor(R() * 5);
+    for (let k = 0; k < n; k++) cruise(g, "bump", cx + k * 20, S0 - 13 - k % 3 * 7, -5, 0.5, 1.6);
   }
   if (meet("napo")) cruise(g, "napo", cx + 30, SAND_Y - rand(30, 60), -7, 3, 0.5);
   if (meet("btip")) cruise(g, "btip", cx + 40, rand(18, 45), -18, 2, 0.7, { pcd: rand(2, 6) });

@@ -45,8 +45,9 @@ export function stepCoach(g: Game, dt: number): void {
       let best: typeof rare, bestRank = rare ? rank(rare) : -1, bestDx = 1e9;   // 找前方最值得看的：先比級別（S > A > B > C），同級挑最近的
       for (const o of g.cr) {
         const s = SPECIES[o.sp], dx = o.x - c.x, r = rank(o);
-        if (o.shown || o.dead || o.st === 'hide' || !(r > 0 || s.isProtected || s.fine >= RARE_FINE)) continue;
-        if (dx < -10 || dx > (r > 0 ? RARE_AHEAD_S : RARE_AHEAD) || (r === 0 && Math.abs(o.y - c.y) > RARE_UP)) continue;
+        if (o.shown || o.dead || o.st === 'hide' || r === 1 || !(r > 0 || s.isProtected || s.fine >= RARE_FINE)) continue;   // C 級（常客）不特地去看
+        const wide = r >= 2;   // S、A、B：看得遠、不管多淺都去；C（常客）和其他：只看附近的
+        if (dx < -10 || dx > (wide ? RARE_AHEAD_S : RARE_AHEAD) || (!wide && Math.abs(o.y - c.y) > RARE_UP)) continue;
         if (r > bestRank || (!rare && r === bestRank && Math.abs(dx) < bestDx)) { best = o; bestRank = r; bestDx = Math.abs(dx); }
       }
       if (best && best !== rare) { rare = best; c.tgt = best.id; c.tt = 0; }   // 出現更高一級的就改去看牠

@@ -244,7 +244,7 @@ const SPECIES = [
   },
   {
     key: "manta",
-    rare: "A",
+    rare: "B",
     client: true,
     name: "\u9B3C\u8760\u9B5F",
     fine: 300,
@@ -270,7 +270,7 @@ const SPECIES = [
   },
   {
     key: "bump",
-    rare: "B",
+    rare: "C",
     client: true,
     name: "\u9686\u982D\u9E1A\u54E5\u9B5A",
     fine: 300,
@@ -285,7 +285,7 @@ const SPECIES = [
   },
   {
     key: "napo",
-    rare: "B",
+    rare: "C",
     client: true,
     name: "\u8607\u7709\u9B5A",
     fine: 300,
@@ -340,7 +340,7 @@ const SPECIES = [
   },
   {
     key: "btip",
-    rare: "B",
+    rare: "C",
     client: true,
     name: "\u9ED1\u9C2D\u7901\u9BCA",
     fine: 100,
@@ -371,7 +371,7 @@ const SPECIES = [
   },
   {
     key: "grey",
-    rare: "B",
+    rare: "C",
     client: true,
     name: "\u7070\u7901\u9BCA",
     fine: 100,
@@ -1230,7 +1230,7 @@ const SPECIES = [
   {
     key: "hawksbill",
     breath: [50, 80],
-    rare: "B",
+    rare: "C",
     name: "\u73B3\u7441",
     fine: 300,
     hw: 8,

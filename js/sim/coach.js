@@ -44,8 +44,9 @@ function stepCoach(g, dt) {
       let best, bestRank = rare ? rank(rare) : -1, bestDx = 1e9;
       for (const o of g.cr) {
         const s = SPECIES[o.sp], dx = o.x - c.x, r = rank(o);
-        if (o.shown || o.dead || o.st === "hide" || !(r > 0 || s.isProtected || s.fine >= RARE_FINE)) continue;
-        if (dx < -10 || dx > (r > 0 ? RARE_AHEAD_S : RARE_AHEAD) || r === 0 && Math.abs(o.y - c.y) > RARE_UP) continue;
+        if (o.shown || o.dead || o.st === "hide" || r === 1 || !(r > 0 || s.isProtected || s.fine >= RARE_FINE)) continue;
+        const wide = r >= 2;
+        if (dx < -10 || dx > (wide ? RARE_AHEAD_S : RARE_AHEAD) || !wide && Math.abs(o.y - c.y) > RARE_UP) continue;
         if (r > bestRank || !rare && r === bestRank && Math.abs(dx) < bestDx) {
           best = o;
           bestRank = r;

@@ -36,8 +36,8 @@ export function school(g: Game, key: string, x: number, y: number, n?: number, t
     addCreature(g, key, fx, fy, { vx: Math.cos(a) * P.speed, vy: Math.sin(a) * P.speed * 0.5, band, home: { x, y, r: 0 } });
   }
 }
-/** 稀有生物這一格要不要出現：把「一局遇到的機率」換算成每一格的機率 */
-const meet = (key: string) => Math.random() < 1 - Math.pow(1 - RARITY[SPECIES[SP[key]].rare!], 1 / CELLS_PER_DIVE);
+/** 稀有生物這一格要不要出現：把「一局平均出現幾次」換算成每一格的機率 */
+const meet = (key: string) => Math.random() < RARITY[SPECIES[SP[key]].rare!] / CELLS_PER_DIVE;
 /** 這個位置周圍一個畫面的範圍內現在有幾隻 */
 function nearby(g: Game, x: number): number {
   let n = 0;
@@ -211,7 +211,7 @@ export function spawnCell(g: Game, i: number): void {
   if (!full && R() < 0.05) still(g, 'turtle', cx + 20, freeY(g, 'turtle', cx + 20, S0 - 8), { st: 'surface', up: 0 });     // 上水面換氣的海龜
   if (!full && R() < 0.07) cruise(g, 'jelly', cx + 20, SAND_Y - rand(35, 100), -2, 6, 0.8);
   if (meet('manta')) { const y = SAND_Y - rand(75, 110); cruise(g, 'manta', cx + 40, y, -16, 3, 0.8); if (R() < 0.6) cruise(g, 'remora', cx + 44, y + 5, -16, 1, 0.8); }
-  if (meet('bump')) { const n = 2 + Math.floor(R() * 2); for (let k = 0; k < n; k++) cruise(g, 'bump', cx + k * 24, S0 - 13 - k * 3, -5, 0.5, 1.6); }
+  if (meet('bump')) { const n = 5 + Math.floor(R() * 5); for (let k = 0; k < n; k++) cruise(g, 'bump', cx + k * 20, S0 - 13 - (k % 3) * 7, -5, 0.5, 1.6); }   // 隆頭鸚哥成群出現
   if (meet('napo')) cruise(g, 'napo', cx + 30, SAND_Y - rand(30, 60), -7, 3, 0.5);
   if (meet('btip')) cruise(g, 'btip', cx + 40, rand(18, 45), -18, 2, 0.7, { pcd: rand(2, 6) });
   if (meet('grey')) cruise(g, 'grey', cx + 40, SAND_Y - rand(80, 120), -22, 2, 0.7, { pcd: rand(2, 6) });

@@ -21,8 +21,8 @@ for (let k = 0; k < N; k++) {
   per.forEach((n, sp) => { if (n) met[sp]++; total[sp] += n; });
 }
 const pct = v => (v >= 0.995 ? '100%' : v >= 0.1 ? (v * 100).toFixed(0) + '%' : v >= 0.01 ? (v * 100).toFixed(1) + '%' : (v * 100).toFixed(2) + '%');
-const tier = { S: 'S 傳說', A: 'A 極稀有', B: 'B 稀有', C: 'C 偶爾' };
-const rows = SPECIES.map((s, i) => `| ${i} | ${s.name} | ${s.rare ? tier[s.rare] + '（設定 ' + Math.round(RARITY[s.rare] * 100) + '%）' : s.school ? '成群' : '常見'} | ${pct(met[i] / N)} | ${(total[i] / N).toFixed(total[i] / N < 0.1 ? 3 : 1)} |`);
+const tier = { S: 'S 傳說', A: 'A 稀有', B: 'B 常見的驚喜', C: 'C 常客' };
+const rows = SPECIES.map((s, i) => `| ${i} | ${s.name} | ${s.rare ? tier[s.rare] + '（設定平均 ' + RARITY[s.rare] + ' 次）' : s.school ? '成群' : '常見'} | ${pct(met[i] / N)} | ${(total[i] / N).toFixed(total[i] / N < 0.1 ? 3 : 1)} |`);
 const table = `<!-- spawn-stats:start -->\n模擬 ${N} 局量出來的（\`npm run stats\` 重新產生）。「一局出現的機率」是這種生物有生成在教練經過的範圍內的機率，不代表一定會游進畫面。\n\n| # | 生物 | 類別 | 一局出現的機率 | 平均每局幾隻 |\n|---|---|---|---|---|\n${rows.join('\n')}\n<!-- spawn-stats:end -->`;
 const spec = readFileSync('SPEC.md', 'utf8');
 if (!spec.includes('<!-- spawn-stats:start -->')) throw new Error('SPEC.md 裡找不到 spawn-stats 標記');
