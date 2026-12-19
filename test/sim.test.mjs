@@ -394,9 +394,15 @@ test('教練會帶去看稀有生物：游向牠、靠近停下來介紹，然�
   const bw = addCreature(g3, 'bluewhale', 70, 45, { cruise: { vx: -11, amp: 0, wf: 0.25, by: 45 }, vx: -11 });
   let top3 = 999, stop3 = 0; run(g3, 14, () => { me(g3).x = c3.x - 14; me(g3).y = c3.y; top3 = Math.min(top3, c3.y); if (c3.stop > 0) stop3++; });
   assert.ok(top3 < 45 + 11 + 30 && top3 > 45 + 11, '游到藍鯨肚子下方 y=' + top3.toFixed(0)); assert.ok(stop3 > 60, '停下來看'); assert.equal(bw.shown, true);
+  // A、B、C 級也一樣會帶上去；同時有兩種時先看級別高的
   const g4 = mk(); const c4 = g4.coach; c4.stop = 0; c4.gap = 99; c4.x = -90; c4.y = S - 20;
-  addCreature(g4, 'whale', 70, 40, { cruise: { vx: -9, amp: 0, wf: 0.4, by: 40 }, vx: -9 });
-  let top4 = 999; run(g4, 5, () => { me(g4).x = c4.x - 14; me(g4).y = c4.y; top4 = Math.min(top4, c4.y); }); assert.ok(top4 > S - 30, '鯨鯊不是 S 級，太淺的不會特地上去');
+  const shark = addCreature(g4, 'whale', 40, 40, { cruise: { vx: -9, amp: 0, wf: 0.4, by: 40 }, vx: -9 });
+  const orca = addCreature(g4, 'orca', 70, 120, { st: 'idle', home: { x: 70, y: 120, r: 0 } });
+  run(g4, 0.2); assert.equal(c4.tgt, orca.id, '虎鯨（S）比鯨鯊（A）優先');
+  orca.shown = true; c4.tgt = 0; let top4 = 999; run(g4, 8, () => { me(g4).x = c4.x - 14; me(g4).y = c4.y; top4 = Math.min(top4, c4.y); });
+  assert.ok(top4 < 40 + 8 + 30, '鯨鯊（A）在很淺的地方，教練也帶上去 y=' + top4.toFixed(0)); assert.equal(shark.shown, true);
+  const g5 = mk(); const c5 = g5.coach; c5.stop = 0; c5.gap = 99; c5.x = -90; c5.y = S - 20;
+  addCreature(g5, 'turtle', -20, 40, { st: 'idle' }); run(g5, 1); assert.equal(c5.tgt, 0, '沒有分級的（海龜）離太遠不特地去');
   const g2 = mk(); const c2 = g2.coach; c2.stop = 0; c2.gap = 99; c2.x = -90; c2.y = S - 20;
   addCreature(g2, 'bfly', -20, S - 70, { home: { x: -20, y: S - 70, r: 0 } });
   let top2 = 999; run(g2, 6, () => { me(g2).x = c2.x - 14; me(g2).y = c2.y; top2 = Math.min(top2, c2.y); }); assert.ok(top2 > S - 30, '普通的魚不特地去看');

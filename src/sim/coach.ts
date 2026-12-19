@@ -39,13 +39,18 @@ export function stepCoach(g: Game, dt: number): void {
   if (c.st === 0) {
     if (g.ph === PH.BOTTOM && c.stop <= 0 && !waiting) {
       // 帶去看稀有生物：前方有保育類或高價的、還沒介紹過的，就游向牠的深度，靠近了停下來指給學生看
+      const RANK: Record<string, number> = { S: 4, A: 3, B: 2, C: 1 };
+      const rank = (o: { sp: number }) => RANK[SPECIES[o.sp].rare ?? ''] ?? 0;
       let rare = c.tgt ? g.cr.find(o => o.id === c.tgt && !o.dead) : undefined;
-      if (!rare) {
-        c.tgt = 0; c.tt = 0;
-        rare = g.cr.find(o => { const s = SPECIES[o.sp], dx = o.x - c.x; const whale = s.rare === 'S';   // 鯨類：看得比較遠，而且不管多淺都去
-          return !o.shown && (s.isProtected || s.fine >= RARE_FINE) && o.st !== 'hide' && dx > -10 && dx < (whale ? RARE_AHEAD_S : RARE_AHEAD) && (whale || Math.abs(o.y - c.y) < RARE_UP); });
-        if (rare) c.tgt = rare.id;
+      let best: typeof rare, bestRank = rare ? rank(rare) : -1, bestDx = 1e9;   // 找前方最值得看的：先比級別（S > A > B > C），同級挑最近的
+      for (const o of g.cr) {
+        const s = SPECIES[o.sp], dx = o.x - c.x, r = rank(o);
+        if (o.shown || o.dead || o.st === 'hide' || !(r > 0 || s.isProtected || s.fine >= RARE_FINE)) continue;
+        if (dx < -10 || dx > (r > 0 ? RARE_AHEAD_S : RARE_AHEAD) || (r === 0 && Math.abs(o.y - c.y) > RARE_UP)) continue;
+        if (r > bestRank || (!rare && r === bestRank && Math.abs(dx) < bestDx)) { best = o; bestRank = r; bestDx = Math.abs(dx); }
       }
+      if (best && best !== rare) { rare = best; c.tgt = best.id; c.tt = 0; }   // 出現更高一級的就改去看牠
+      if (!rare) { c.tgt = 0; c.tt = 0; }
       const path = coachTargetY(g.seed, c.x + COACH_SPEED * dt);
       let wantY = path;
       if (rare) {
@@ -55,6 +60,7 @@ export function stepCoach(g: Game, dt: number): void {
         const arrived = Math.max(Math.abs(dx) - rs.hw, 0) < RARE_NEAR && Math.abs(c.y - wantY) < 6;   // 水平靠近到 3 公尺內，而且游到牠下方那個深度了
         if (arrived || dx < -10 - rs.hw || c.tt > RARE_GIVEUP) {
           if (arrived) { c.stop = randIn(SHOW_T); c.gap = SHOW_GAP; }
+          for (const o of g.cr) if (o.sp === rare.sp && Math.abs(o.x - rare.x) < 120) o.shown = true;   // 成群的看過一隻就算整群看過
           rare.shown = true; c.tgt = 0; c.tt = 0;
         }
       }

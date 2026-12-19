@@ -35,7 +35,7 @@ const SHOW_P = 0.55;
 const SHOW_T = [2.5, 4.5];
 const SHOW_GAP = 3;
 const CELLS_PER_DIVE = 44;
-const RARITY = { S: 0.02, A: 0.07, B: 0.18, C: 0.4 };
+const RARITY = { S: 0.1, A: 0.2, B: 1 / 3, C: 0.97 };
 const RARE_FINE = 100;
 const RARE_AHEAD = 14 * PXM, RARE_UP = 10 * PXM;
 const RARE_AHEAD_S = 20 * PXM;
