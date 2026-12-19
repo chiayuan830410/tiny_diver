@@ -1,4 +1,4 @@
-import { RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R } from "../rules.js";
+import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R } from "../rules.js";
 import { SPECIES } from "../species.js";
 import { coachTargetY, groundY, lineBlocked, solidAt } from "../terrain.js";
 import { randIn, clamp } from "../util.js";
@@ -44,7 +44,8 @@ function stepCoach(g, dt) {
         c.tt = 0;
         rare = g.cr.find((o) => {
           const s = SPECIES[o.sp], dx = o.x - c.x;
-          return !o.shown && (s.isProtected || s.fine >= RARE_FINE) && o.st !== "hide" && dx > -10 && dx < RARE_AHEAD && Math.abs(o.y - c.y) < RARE_UP;
+          const whale = s.rare === "S";
+          return !o.shown && (s.isProtected || s.fine >= RARE_FINE) && o.st !== "hide" && dx > -10 && dx < (whale ? RARE_AHEAD_S : RARE_AHEAD) && (whale || Math.abs(o.y - c.y) < RARE_UP);
         });
         if (rare) c.tgt = rare.id;
       }
@@ -52,10 +53,11 @@ function stepCoach(g, dt) {
       let wantY = path;
       if (rare) {
         c.tt += dt;
-        const dx = rare.x - c.x, dist = Math.hypot(dx, rare.y - c.y);
-        wantY = clamp(rare.y + 6, SURFACE_Y + 12, path);
-        if (dist < RARE_NEAR + SPECIES[rare.sp].hw || dx < -10 || c.tt > RARE_GIVEUP) {
-          if (dist < RARE_NEAR + SPECIES[rare.sp].hw + 10) {
+        const rs = SPECIES[rare.sp], dx = rare.x - c.x, belly = rare.y + Math.min(rs.hh, 12) + 8;
+        wantY = clamp(belly, SURFACE_Y + 12, path);
+        const arrived = Math.max(Math.abs(dx) - rs.hw, 0) < RARE_NEAR && Math.abs(c.y - wantY) < 6;
+        if (arrived || dx < -10 - rs.hw || c.tt > RARE_GIVEUP) {
+          if (arrived) {
             c.stop = randIn(SHOW_T);
             c.gap = SHOW_GAP;
           }
@@ -64,7 +66,7 @@ function stepCoach(g, dt) {
           c.tt = 0;
         }
       }
-      if (rare && rare.x - c.x < 6) {
+      if (rare && rare.x - SPECIES[rare.sp].hw - c.x < 6) {
       } else c.x += COACH_SPEED * dt;
       const ny = c.y + clamp(wantY - c.y, -40 * dt, 40 * dt);
       if (!solidAt(g.seed, c.x, ny, 8, 3) || ny < c.y) c.y = ny;

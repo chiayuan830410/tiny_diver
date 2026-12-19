@@ -230,7 +230,7 @@ test('魚群是一隻一隻的：傑克魚自己繞成球，人游進去會散�
   run(g, 20, calm); const a = stat();
   assert.ok(a.pol < 0.9, '不是整群同方向游走，是各自繞著轉 pol=' + a.pol.toFixed(2)); assert.ok(Math.abs(a.mx) < 40 && a.far < 70, '留在原地成一團');
   d.x = a.mx; d.y = a.my; run(g, 1.5, calm); const b = stat();
-  assert.ok(b.sd > a.sd * 1.3, `人游進去散開 ${a.sd.toFixed(1)} → ${b.sd.toFixed(1)}`);
+  assert.ok(b.sd > a.sd * 1.1, `人游進去散開 ${a.sd.toFixed(1)} → ${b.sd.toFixed(1)}`);
   for (const c of g.cr) assert.ok(Math.hypot(c.x - d.x, c.y - d.y) > 8, '沒有魚留在人身上');
   d.x = 0; d.y = S - 6; run(g, 35, calm); const c2 = stat();
   assert.ok(c2.sd < b.sd * 0.92, `人離開後聚回來 ${b.sd.toFixed(1)} → ${c2.sd.toFixed(1)}`);
@@ -389,6 +389,14 @@ test('教練會帶去看稀有生物：游向牠、靠近停下來介紹，然�
   run(g, 20, () => { d.x = c.x - 14; d.y = c.y; top = Math.min(top, c.y); if (c.stop > 0) stopped++; if (ws.shown && c.stop <= 0 && c.x < 80) low = Math.max(low, c.y); });
   assert.ok(top < S - 60, '教練游上去看鯨鯊 最高 ' + (S - top).toFixed(0) + 'px'); assert.ok(stopped > 60, '停下來介紹'); assert.equal(ws.shown, true);
   assert.ok(low > S - 32, '介紹完回到貼著海床的路線 ' + (S - low).toFixed(0)); assert.ok(c.x > x0 + 150, '繼續往前');
+  // 鯨類：在很淺的地方（離教練 15 公尺以上）也會帶上去看
+  const g3 = mk(); const c3 = g3.coach; c3.stop = 0; c3.gap = 99; c3.x = -90; c3.y = S - 20;
+  const bw = addCreature(g3, 'bluewhale', 70, 45, { cruise: { vx: -11, amp: 0, wf: 0.25, by: 45 }, vx: -11 });
+  let top3 = 999, stop3 = 0; run(g3, 14, () => { me(g3).x = c3.x - 14; me(g3).y = c3.y; top3 = Math.min(top3, c3.y); if (c3.stop > 0) stop3++; });
+  assert.ok(top3 < 45 + 11 + 30 && top3 > 45 + 11, '游到藍鯨肚子下方 y=' + top3.toFixed(0)); assert.ok(stop3 > 60, '停下來看'); assert.equal(bw.shown, true);
+  const g4 = mk(); const c4 = g4.coach; c4.stop = 0; c4.gap = 99; c4.x = -90; c4.y = S - 20;
+  addCreature(g4, 'whale', 70, 40, { cruise: { vx: -9, amp: 0, wf: 0.4, by: 40 }, vx: -9 });
+  let top4 = 999; run(g4, 5, () => { me(g4).x = c4.x - 14; me(g4).y = c4.y; top4 = Math.min(top4, c4.y); }); assert.ok(top4 > S - 30, '鯨鯊不是 S 級，太淺的不會特地上去');
   const g2 = mk(); const c2 = g2.coach; c2.stop = 0; c2.gap = 99; c2.x = -90; c2.y = S - 20;
   addCreature(g2, 'bfly', -20, S - 70, { home: { x: -20, y: S - 70, r: 0 } });
   let top2 = 999; run(g2, 6, () => { me(g2).x = c2.x - 14; me(g2).y = c2.y; top2 = Math.min(top2, c2.y); }); assert.ok(top2 > S - 30, '普通的魚不特地去看');

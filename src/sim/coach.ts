@@ -1,5 +1,5 @@
 // 教練：走走停停、不定時回頭、視線判定。
-import { RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R } from '../rules.js';
+import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R } from '../rules.js';
 import { SPECIES } from '../species.js';
 import { coachTargetY, groundY, lineBlocked, solidAt } from '../terrain.js';
 import { randIn, clamp } from '../util.js';
@@ -42,21 +42,23 @@ export function stepCoach(g: Game, dt: number): void {
       let rare = c.tgt ? g.cr.find(o => o.id === c.tgt && !o.dead) : undefined;
       if (!rare) {
         c.tgt = 0; c.tt = 0;
-        rare = g.cr.find(o => { const s = SPECIES[o.sp], dx = o.x - c.x; return !o.shown && (s.isProtected || s.fine >= RARE_FINE) && o.st !== 'hide' && dx > -10 && dx < RARE_AHEAD && Math.abs(o.y - c.y) < RARE_UP; });
+        rare = g.cr.find(o => { const s = SPECIES[o.sp], dx = o.x - c.x; const whale = s.rare === 'S';   // 鯨類：看得比較遠，而且不管多淺都去
+          return !o.shown && (s.isProtected || s.fine >= RARE_FINE) && o.st !== 'hide' && dx > -10 && dx < (whale ? RARE_AHEAD_S : RARE_AHEAD) && (whale || Math.abs(o.y - c.y) < RARE_UP); });
         if (rare) c.tgt = rare.id;
       }
       const path = coachTargetY(g.seed, c.x + COACH_SPEED * dt);
       let wantY = path;
       if (rare) {
         c.tt += dt;
-        const dx = rare.x - c.x, dist = Math.hypot(dx, rare.y - c.y);
-        wantY = clamp(rare.y + 6, SURFACE_Y + 12, path);   // 不會比原本的路線更低（不撞礁石）
-        if (dist < RARE_NEAR + SPECIES[rare.sp].hw || dx < -10 || c.tt > RARE_GIVEUP) {
-          if (dist < RARE_NEAR + SPECIES[rare.sp].hw + 10) { c.stop = randIn(SHOW_T); c.gap = SHOW_GAP; }
+        const rs = SPECIES[rare.sp], dx = rare.x - c.x, belly = rare.y + Math.min(rs.hh, 12) + 8;
+        wantY = clamp(belly, SURFACE_Y + 12, path);   // 停在牠下方一點；不會比原本的路線更低（不撞礁石）
+        const arrived = Math.max(Math.abs(dx) - rs.hw, 0) < RARE_NEAR && Math.abs(c.y - wantY) < 6;   // 水平靠近到 3 公尺內，而且游到牠下方那個深度了
+        if (arrived || dx < -10 - rs.hw || c.tt > RARE_GIVEUP) {
+          if (arrived) { c.stop = randIn(SHOW_T); c.gap = SHOW_GAP; }
           rare.shown = true; c.tgt = 0; c.tt = 0;
         }
       }
-      if (rare && rare.x - c.x < 6) { /* 牠在正上方或後面：原地等牠過來，不往前衝過頭 */ } else c.x += COACH_SPEED * dt;
+      if (rare && rare.x - SPECIES[rare.sp].hw - c.x < 6) { /* 牠在正上方或後面：原地等牠過來，不往前衝過頭 */ } else c.x += COACH_SPEED * dt;
       const ny = c.y + clamp(wantY - c.y, -40 * dt, 40 * dt);
       if (!solidAt(g.seed, c.x, ny, 8, 3) || ny < c.y) c.y = ny;
     }

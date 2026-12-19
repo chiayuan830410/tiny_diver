@@ -47,6 +47,7 @@ export const CELLS_PER_DIVE = 44;              // 一局大約會經過幾格海
 export const RARITY: Record<string, number> = { S: 0.02, A: 0.07, B: 0.18, C: 0.4 };   // 各級稀有度：一局裡至少遇到一次的機率
 export const RARE_FINE = 100;                 // 金額多少以上算稀有（教練會特地帶去看）；保育類一律算
 export const RARE_AHEAD = 14 * PXM, RARE_UP = 10 * PXM;   // 前方多遠、上下多遠內的稀有生物會去看
+export const RARE_AHEAD_S = 20 * PXM;         // S 級（鯨類）：前方多遠內會去看；上下不限，教練會帶大家游上去
 export const RARE_NEAR = 3 * PXM;             // 靠到多近停下來介紹
 export const RARE_GIVEUP = 10;                // 追幾秒還沒靠近就放棄
 export const GATHER_GAP: [number, number] = [25, 45];   // 兩次集合之間隔幾秒

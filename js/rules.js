@@ -38,6 +38,7 @@ const CELLS_PER_DIVE = 44;
 const RARITY = { S: 0.02, A: 0.07, B: 0.18, C: 0.4 };
 const RARE_FINE = 100;
 const RARE_AHEAD = 14 * PXM, RARE_UP = 10 * PXM;
+const RARE_AHEAD_S = 20 * PXM;
 const RARE_NEAR = 3 * PXM;
 const RARE_GIVEUP = 10;
 const GATHER_GAP = [25, 45];
@@ -127,6 +128,7 @@ export {
   PHONE_VIEW_W,
   PXM,
   RARE_AHEAD,
+  RARE_AHEAD_S,
   RARE_FINE,
   RARE_GIVEUP,
   RARE_NEAR,
