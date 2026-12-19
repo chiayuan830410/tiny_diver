@@ -52,7 +52,9 @@ const SPAWN_R = 270;
 const FREE_R = 330;
 const ACTIVE_R = 270;
 const VIEW_X = 210, VIEW_Y = 135;
-const CROWD_MAX = 150;
+const SCREEN_TARGET = 40;
+const SCREEN_HALF = 160;
+const ZONE_SCHOOLS = 3;
 const CALM_SPEED = 22;
 const FLEE_T = [1.6, 2.4];
 const INK_T = 5;
@@ -84,7 +86,6 @@ export {
   CONTACT_CD,
   CORAL_CD,
   CORAL_FINE,
-  CROWD_MAX,
   DEPLOY_T,
   DIVER_HH,
   DIVER_HW,
@@ -123,6 +124,8 @@ export {
   RING_FINE,
   RING_M,
   SAND_Y,
+  SCREEN_HALF,
+  SCREEN_TARGET,
   SHOW_GAP,
   SHOW_P,
   SHOW_T,
@@ -140,6 +143,7 @@ export {
   VIS_ANG,
   VIS_R,
   WARN_AIR,
-  WORLD_H
+  WORLD_H,
+  ZONE_SCHOOLS
 };
 //# sourceMappingURL=rules.js.map

@@ -11,6 +11,7 @@
 //   6. 不想移動的魚會記得自己停下來的位置，繞著它游（很多隻一起繞就是魚球、梭魚風暴）
 //   7. 待在自己喜歡的深度
 import { SPECIES } from '../species.js';
+import { groundY } from '../terrain.js';
 import { clamp } from '../util.js';
 import { Game, Creature, Diver, PH } from './types.js';
 import { tryMove } from './creatures.js';
@@ -60,16 +61,18 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
       fx += clamp((tx - c.x) * 1.6, -60, 60); fy += clamp((ty - c.y) * 1.6, -60, 60);
       fear *= 0.45;
     }
-    // 5. 躲人、躲掠食者
+    // 5. 躲人、躲掠食者（10. 靠近海床時往旁邊躲，不往下躲）
+    const alt = P.alt ?? 8, gap = groundY(g.seed, c.x) - (c.y + Math.min(s.hh, 8)), low = gap < alt + 8;
+    const flee = (dx: number, dy: number, k: number) => { let kx = dx * k, ky = dy * k; if (low && ky > 0) { kx += (dx !== 0 ? Math.sign(dx) : c.ph > 3.14 ? 1 : -1) * ky; ky = 0; } fx += kx; fy += ky; };
     for (const d of divers) {
       const dx = c.x - d.x, dy = c.y - d.y, dd = Math.hypot(dx, dy);
-      if (dd < fear && dd > 0.01) { const k = (1 - dd / fear) * 240; fx += dx / dd * k; fy += dy / dd * k; c.panic = Math.max(c.panic, 0.6); }
+      if (dd < fear && dd > 0.01) { flee(dx / dd, dy / dd, (1 - dd / fear) * 240); c.panic = Math.max(c.panic, 0.6); }
     }
     for (const p of predators) {
       if (p === c || !SPECIES[p.sp].prey!.keys.includes(s.key)) continue;
       const hunting = p.st === 'hunt' || p.st === 'charge', rad = P.fear * (hunting ? 1.7 : 0.7);
       const dx = c.x - p.x, dy = c.y - p.y, dd = Math.hypot(dx, dy);
-      if (dd < rad && dd > 0.01) { const k = (1 - dd / rad) * 300; fx += dx / dd * k; fy += dy / dd * k; c.panic = Math.max(c.panic, hunting ? 1.2 : 0.4); }
+      if (dd < rad && dd > 0.01) { flee(dx / dd, dy / dd, (1 - dd / rad) * 300); c.panic = Math.max(c.panic, hunting ? 1.2 : 0.4); }
     }
     // 6. 守著一個地方：不想移動的魚會記得自己停下來的位置，繞著它游；想移動時就放掉，邊游邊更新
     //    （anchor 是不管想不想動都守著的魚，例如守礁石的六線豆娘、黃雞魚）
@@ -80,6 +83,8 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     }
     // 7. 喜歡的深度
     if (c.band) { if (c.y < c.band[0]) fy += (c.band[0] - c.y) * 2; else if (c.y > c.band[1]) fy -= (c.y - c.band[1]) * 2; }
+    // 9. 離腳下的海床太近就往上游
+    if (gap < alt) fy -= (alt - gap) * 8;
     ax[i] = fx; ay[i] = fy;
   }
 

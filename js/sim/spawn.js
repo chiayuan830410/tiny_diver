@@ -1,6 +1,7 @@
 import { SPECIES, SP } from "../species.js";
-import { SAND_Y, CELL, SPAWN_R, CROWD_MAX, FEED_FISH, FEED_SHARK_P } from "../rules.js";
-import { feature, lmAt, groundY } from "../terrain.js";
+import { SAND_Y, CELL, SPAWN_R, SCREEN_TARGET, SCREEN_HALF, ZONE_SCHOOLS, FEED_FISH, FEED_SHARK_P } from "../rules.js";
+import { feature, lmAt, groundY, ZONE } from "../terrain.js";
+import { hash } from "../util.js";
 import { rand, clamp } from "../util.js";
 import { addCreature, freeY } from "./creatures.js";
 const still = (g, key, x, y, init = {}) => addCreature(g, key, x, freeY(g, key, x, y), init);
@@ -15,6 +16,7 @@ function cruise(g, key, x, y, vx, amp, wf, init = {}) {
 function school(g, key, x, y, n, tight) {
   const P = SPECIES[SP[key]].school;
   n = n ?? Math.round(rand(P.n[0], P.n[1]));
+  if (!g.noSpawn && nearby(g, x) + n > SCREEN_TARGET * 1.25) return;
   const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band = [Math.max(8, y - spread - 6), Math.min(SAND_Y - 8, y + spread + 6)];
   for (let k = 0; k < n; k++) {
     const fx = x + rand(-spread, spread) * 1.4, fy = freeY(g, key, fx, clamp(y + rand(-spread, spread), 10, groundY(g.seed, fx) - 4));
@@ -22,10 +24,34 @@ function school(g, key, x, y, n, tight) {
     addCreature(g, key, fx, fy, { vx: Math.cos(a) * P.speed, vy: Math.sin(a) * P.speed * 0.5, band, home: { x, y, r: 0 } });
   }
 }
-function crowded(g, x) {
+function nearby(g, x) {
   let n = 0;
-  for (const c of g.cr) if (Math.abs(c.x - x) < SPAWN_R) n++;
-  return n > CROWD_MAX;
+  for (const c of g.cr) if (Math.abs(c.x - x) < SCREEN_HALF) n++;
+  return n;
+}
+const crowded = (g, x) => nearby(g, x) >= SCREEN_TARGET;
+const SCHOOL_AT = {
+  bait: (S0) => S0 - rand(25, 85),
+  cuda: () => SAND_Y - rand(70, 110),
+  jack: () => SAND_Y - rand(70, 105),
+  fusilier: () => SAND_Y - rand(60, 110),
+  squid: () => SAND_Y - rand(40, 80),
+  flying: () => 13,
+  needle: () => 11,
+  sgt: (S0) => clamp(S0 - rand(14, 34), 20, S0 - 8),
+  grunt: (S0) => clamp(S0 - rand(12, 28), 20, S0 - 8),
+  tang: (S0) => clamp(S0 - rand(12, 22), 20, S0 - 8),
+  banner: (S0) => clamp(S0 - rand(22, 40), 20, S0 - 12),
+  unicorn: (S0) => clamp(S0 - rand(25, 50), 20, S0 - 10),
+  anthias: (S0) => S0 < SAND_Y - 8 ? S0 - rand(12, 20) : null,
+  snapper: (S0) => S0 < SAND_Y - 8 ? S0 - rand(12, 18) : null,
+  catfish: (S0) => S0 === SAND_Y ? S0 - 5 : null
+};
+const SCHOOL_KEYS = Object.keys(SCHOOL_AT), TIGHT = { flying: 5, needle: 4, catfish: 6 };
+function zoneSchools(seed, x) {
+  const z = Math.floor(x / ZONE), pool = SCHOOL_KEYS.slice(), out = [];
+  for (let k = 0; k < ZONE_SCHOOLS; k++) out.push(pool.splice(Math.floor(hash(seed * 7477 + z * 911 + k * 53 | 0) * pool.length), 1)[0]);
+  return out;
 }
 function spawnLandmark(g, type, X, r) {
   const S = SAND_Y;
@@ -202,7 +228,9 @@ function spawnCell(g, i) {
     else if (r < 0.94) still(g, "hermit", F.x + 8, S0 - 2);
     else if (r < 0.965) still(g, "zebra", F.x + 14, S0 - 4);
   }
-  if (F.k === "coral") {
+  const full = crowded(g, cx);
+  if (full) {
+  } else if (F.k === "coral") {
     if (R() < 0.06) still(g, "cots", F.x + 5, top - 3);
     if (R() < 0.12) hover(g, "farmer", F.x + 12, top - 4, 2);
     if (R() < 0.08) school(g, "cardinal", F.x + 6, top - 5, void 0, 4);
@@ -230,13 +258,6 @@ function spawnCell(g, i) {
   }
   const room = !crowded(g, cx);
   if (room) {
-    if (R() < 0.09 && S0 < SAND_Y - 8) school(g, "anthias", cx + 20, S0 - rand(10, 18));
-    if (R() < 0.04) school(g, "fusilier", cx + 20, SAND_Y - rand(60, 110));
-    if (R() < 0.04 && S0 < SAND_Y - 8) school(g, "snapper", cx + 20, S0 - rand(10, 16));
-    if (R() < 0.04) school(g, "banner", cx + 20, clamp(S0 - rand(20, 40), 20, S0 - 10));
-    if (R() < 0.03) school(g, "unicorn", cx + 20, clamp(S0 - rand(25, 50), 20, S0 - 10));
-    if (R() < 0.04) school(g, "needle", cx + 20, 11, void 0, 4);
-    if (R() < 0.03) school(g, "squid", cx + 20, SAND_Y - rand(40, 80));
   }
   if (R() < 0.03) cruise(g, "trumpet", cx + 10, clamp(S0 - rand(8, 20), 20, S0 - 6), -4, 1, 0.8);
   if (R() < 0.02) cruise(g, "gt", cx + 60, SAND_Y - rand(40, 100), -15, 2, 0.6, { pcd: rand(2, 6) });
@@ -245,15 +266,13 @@ function spawnCell(g, i) {
   if (R() < 5e-3) cruise(g, "sperm", cx + 140, rand(40, 60), -8, 2, 0.25);
   if (R() < 6e-3) school(g, "orca", cx + 80, rand(22, 40));
   if (room) {
-    if (R() < 0.07) school(g, "bait", cx, S0 - rand(25, 85));
-    if (R() < 0.1) school(g, "sgt", cx, clamp(S0 - rand(14, 34), 20, S0 - 8));
-    if (R() < 0.07) school(g, "grunt", cx, clamp(S0 - rand(12, 28), 20, S0 - 8));
-    if (R() < 0.045) school(g, "cuda", cx + 20, SAND_Y - rand(70, 110));
-    if (R() < 0.04) school(g, "jack", cx + 20, SAND_Y - rand(70, 105));
-    if (R() < 0.05) school(g, "flying", cx + 20, 13, void 0, 5);
-    if (R() < 0.05) school(g, "tang", cx + 20, clamp(S0 - rand(10, 20), 20, S0 - 8));
-    if (R() < 0.03 && S0 === SAND_Y) school(g, "catfish", cx + 20, S0 - 5, void 0, 6);
   }
+  if (!full) for (const key of zoneSchools(g.seed, cx)) {
+    if (R() >= 0.08) continue;
+    const y = SCHOOL_AT[key](S0);
+    if (y !== null) school(g, key, cx + 20, y, void 0, TIGHT[key]);
+  }
+  if (full) return;
   if (R() < 0.035) school(g, "dolphin", cx + 40, rand(16, 30));
   if (R() < 0.025) school(g, "tuna", cx + 40, rand(30, 75));
   if (R() < 0.012) school(g, "hammer", cx + 60, rand(35, 80));
@@ -319,6 +338,7 @@ export {
   feedArrivals,
   school,
   spawnAround,
-  spawnCell
+  spawnCell,
+  zoneSchools
 };
 //# sourceMappingURL=spawn.js.map

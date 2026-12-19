@@ -400,7 +400,7 @@ const SPECIES = [
     left: true,
     move: "school",
     react: "flee",
-    school: { n: [9, 13], sense: 24, sepR: 6, speed: 8, sep: 50, ali: 1, coh: 1.2, fear: 22, travel: 2, urge: 0.15, anchor: 0.3, stay: 0 },
+    school: { alt: 5, n: [9, 13], sense: 24, sepR: 6, speed: 8, sep: 50, ali: 1, coh: 1.2, fear: 22, travel: 2, urge: 0.15, anchor: 0.3, stay: 0 },
     rows: [".bbbb..", "ebbbbbt", "sssssst", ".bbbb.."],
     pal: { b: "#d9c95a", s: "#7a6a2a", e: "#000", t: "#e8d84a" }
   },
@@ -629,7 +629,7 @@ const SPECIES = [
     left: true,
     move: "school",
     react: "flee",
-    school: { n: [22, 30], sense: 20, sepR: 4, speed: 7, sep: 60, ali: 0.8, coh: 1.2, fear: 18, travel: 1, urge: 0.05, stay: 0, anchor: 0.5 },
+    school: { alt: 3, n: [22, 30], sense: 20, sepR: 4, speed: 7, sep: 60, ali: 0.8, coh: 1.2, fear: 18, travel: 1, urge: 0.05, stay: 0, anchor: 0.5 },
     rows: ["egg.", ".ggt"],
     pal: { g: "#f3c98b", e: "#000", t: "#ffe9c4" }
   },
@@ -729,7 +729,7 @@ const SPECIES = [
     move: "school",
     react: "flee",
     venom: { cost: 30, text: "\u88AB\u9C3B\u9BF0\u523A\u5230" },
-    school: { n: [20, 30], sense: 22, sepR: 3.5, speed: 9, sep: 60, ali: 0.8, coh: 2.2, fear: 14, travel: 3, urge: 0.4, stay: 0.3 },
+    school: { alt: 2, n: [20, 30], sense: 22, sepR: 3.5, speed: 9, sep: 60, ali: 0.8, coh: 2.2, fear: 14, travel: 3, urge: 0.4, stay: 0.3 },
     rows: ["ekykykt", ".wwww.."],
     pal: { k: "#2a2a2a", y: "#ffe14d", w: "#eee", e: "#fff", t: "#2a2a2a" }
   },
@@ -830,7 +830,7 @@ const SPECIES = [
     left: true,
     move: "school",
     react: "flee",
-    school: { n: [5, 8], sense: 20, sepR: 6, speed: 5, sep: 50, ali: 0.6, coh: 1, fear: 16, travel: 1, urge: 0.05, stay: 0, anchor: 0.6 },
+    school: { alt: 3, n: [5, 8], sense: 20, sepR: 6, speed: 5, sep: 50, ali: 0.6, coh: 1, fear: 16, travel: 1, urge: 0.05, stay: 0, anchor: 0.6 },
     rows: [".rrrr.", "ekrrrt", "rrrrrt", ".rrr.."],
     pal: { r: "#e03a3a", k: "#111", e: "#fff", t: "#ff8a8a" }
   },
@@ -1124,7 +1124,7 @@ const SPECIES = [
     left: true,
     move: "school",
     react: "flee",
-    school: { n: [18, 26], sense: 22, sepR: 5, speed: 6, sep: 60, ali: 0.6, coh: 0.8, fear: 24, travel: 1, urge: 0.05, stay: 0, anchor: 0.4 },
+    school: { alt: 5, n: [18, 26], sense: 22, sepR: 5, speed: 6, sep: 60, ali: 0.6, coh: 0.8, fear: 24, travel: 1, urge: 0.05, stay: 0, anchor: 0.4 },
     rows: ["eoo.", ".oop"],
     pal: { o: "#ff8a3c", p: "#ff5fd0", e: "#000" }
   },
@@ -1175,7 +1175,7 @@ const SPECIES = [
     left: true,
     move: "school",
     react: "flee",
-    school: { n: [6, 10], sense: 16, sepR: 4, speed: 4, sep: 60, ali: 0.5, coh: 1.2, fear: 14, travel: 1, urge: 0.05, stay: 0, anchor: 0.7 },
+    school: { alt: 3, n: [6, 10], sense: 16, sepR: 4, speed: 4, sep: 60, ali: 0.5, coh: 1.2, fear: 14, travel: 1, urge: 0.05, stay: 0, anchor: 0.7 },
     rows: [".oo.", "eoot", ".oo."],
     pal: { o: "#f2b38a", e: "#000", t: "#d99a70" }
   },
@@ -1385,7 +1385,7 @@ const SPECIES = [
     left: true,
     move: "school",
     react: "flee",
-    school: { n: [8, 14], sense: 30, sepR: 9, speed: 7, sep: 50, ali: 1, coh: 0.8, fear: 22, travel: 2, urge: 0.15, stay: 0, anchor: 0.2 },
+    school: { alt: 10, n: [8, 14], sense: 30, sepR: 9, speed: 7, sep: 50, ali: 1, coh: 0.8, fear: 22, travel: 2, urge: 0.15, stay: 0, anchor: 0.2 },
     rows: ["....w..", "...ww..", ".kwwkw.", "ekwwkwy", "wkwwkwy", ".kwwkw.", "..ww...", "..yy..."],
     pal: { k: "#111", w: "#fff", y: "#ffd400", e: "#000" }
   },

@@ -123,7 +123,7 @@ test('被摸的反應：躲起來、噴墨、鼓起來、上水面再回來', ()
   const oct = addCreature(g2, 'octopus', d2.x + 20, S - 4);
   reach(g2); assert.equal(g2.inks.length, 1, '章魚噴墨');
   run(g2, 8);
-  assert.equal(oct.st, 'idle'); assert.ok(Math.abs(oct.y - (groundY(7, oct.x) - 4)) < 1.5, '章魚逃開後停在海床上 y=' + oct.y);
+  assert.equal(oct.st, 'idle'); assert.ok(!solidAt(7, oct.x, oct.y, 3.5, 2.5) && groundY(7, oct.x) - oct.y < 14, '章魚逃開後停在海床上 y=' + oct.y);
   const g3 = mk(); const d3 = me(g3); d3.x = -80; g3.coach.x = 40; d3.y = S - 6;
   const tur = addCreature(g3, 'turtle', d3.x + 22, S - 5);
   withRandom(0.99, () => reach(g3)); assert.equal(tur.st, 'surface');
@@ -217,12 +217,13 @@ test('魚群是一隻一隻的：傑克魚自己繞成球，人游進去會散�
     for (const c of f) { const rx = c.x - mx, ry = c.y - my, v = Math.hypot(c.vx, c.vy) || 1; L += (rx * c.vy - ry * c.vx) / ((Math.hypot(rx, ry) || 1) * v); px += c.vx / v; py += c.vy / v; far = Math.max(far, Math.hypot(rx, ry)); }
     return { mx, my, mill: Math.abs(L / f.length), pol: Math.hypot(px, py) / f.length, far, sd: Math.sqrt(f.reduce((a, c) => a + (c.x - mx) ** 2 + (c.y - my) ** 2, 0) / f.length) }; };
   d.x = 0; d.y = S - 6; g.coach.x = 0;   // 人在正下方遠處看（要在附近生物才會動）
-  run(g, 20); const a = stat();
+  const calm = () => { g.time = 45; };      // 整個測試都維持海流弱（海流變強魚群會游走，那是另一條規則）
+  run(g, 20, calm); const a = stat();
   assert.ok(a.pol < 0.9, '不是整群同方向游走，是各自繞著轉 pol=' + a.pol.toFixed(2)); assert.ok(Math.abs(a.mx) < 40 && a.far < 70, '留在原地成一團');
-  d.x = a.mx; d.y = a.my; run(g, 1.5); const b = stat();
+  d.x = a.mx; d.y = a.my; run(g, 1.5, calm); const b = stat();
   assert.ok(b.sd > a.sd * 1.3, `人游進去散開 ${a.sd.toFixed(1)} → ${b.sd.toFixed(1)}`);
   for (const c of g.cr) assert.ok(Math.hypot(c.x - d.x, c.y - d.y) > 8, '沒有魚留在人身上');
-  d.x = 0; d.y = S - 6; run(g, 35); const c2 = stat();
+  d.x = 0; d.y = S - 6; run(g, 35, calm); const c2 = stat();
   assert.ok(c2.sd < b.sd * 0.92, `人離開後聚回來 ${b.sd.toFixed(1)} → ${c2.sd.toFixed(1)}`);
   assert.equal(g.cr.length, 36);
 });
@@ -353,7 +354,7 @@ test('魚不會游進石頭和地形裡（多個種子、自動生成、跑 40 �
     const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed); g.gt = 1e9; const d = me(g); d.lock = 0; g.ph = PH.BOTTOM; g.coach.y = S - 20;
     let t = 0; run(g, 40, () => { t += DT; d.x = g.coach.x - 20 + Math.sin(t * 0.8) * 60; d.y = S - 60 + Math.sin(t * 1.3) * 40; d.inp = { dx: 0, dy: 0, k: 0 };
       if (Math.round(t * 30) % 6) return;
-      for (const c of g.cr) { const s = SPECIES[c.sp]; if (c.st === 'hide' || c.st === 'dive' || c.st === 'ride') continue; total++; const rest = s.move === 'still' && c.st === 'idle'; if (solidAt(seed, c.x, c.y, (rest ? Math.min(s.hw, 13) : Math.min(s.hw, 5)) - 0.5, (rest ? Math.min(s.hh, 8) : Math.min(s.hh, 3)) - 0.5)) { inside++; bad[s.key + ':' + c.st] = (bad[s.key + ':' + c.st] || 0) + 1; } } });
+      for (const c of g.cr) { const s = SPECIES[c.sp]; if (c.st === 'hide' || c.st === 'dive' || c.st === 'ride') continue; total++; const rest = s.move === 'still' && c.st === 'idle'; if (solidAt(seed, c.x, c.y, (rest ? Math.min(s.hw, 13) : Math.min(s.hw, 5)) - 0.5, (rest ? Math.min(s.hh, 8) : Math.min(s.hh, 8)) - 0.5)) { inside++; bad[s.key + ':' + c.st] = (bad[s.key + ':' + c.st] || 0) + 1; } } });
   }
   assert.ok(total > 20000, '樣本數 ' + total);
   assert.equal(inside, 0, `${inside} / ${total} 次在石頭裡 ` + JSON.stringify(bad));

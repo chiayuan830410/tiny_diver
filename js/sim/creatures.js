@@ -55,7 +55,7 @@ function restY(g, key, x) {
   return freeY(g, key, x, top - s.hh - 1);
 }
 function tryMove(g, c, nx, ny, dt) {
-  const s = SPECIES[c.sp], hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 3);
+  const s = SPECIES[c.sp], hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8);
   ny = clamp(ny, 6, SAND_Y - 1);
   if (!solidAt(g.seed, nx, ny, hw, hh)) {
     c.x = nx;
@@ -296,7 +296,7 @@ function stepOne(g, c, s, dt, divers, tick) {
           break;
         }
         const nx = c.home.x + Math.sin(g.time * 1.3 + c.ph) * c.home.r, ny = c.home.y + Math.sin(g.time * 2.1 + c.ph * 2) * c.home.r * 0.5;
-        if (!solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 3))) {
+        if (!solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) {
           c.x = nx;
           c.y = ny;
         }
@@ -369,7 +369,7 @@ function stepOne(g, c, s, dt, divers, tick) {
       break;
     case "dive": {
       const ny = c.y + 55 * dt;
-      if (ny >= groundY(g.seed, c.x) - 5 || solidAt(g.seed, c.x, ny, Math.min(s.hw, 5), Math.min(s.hh, 3))) {
+      if (ny >= groundY(g.seed, c.x) - 5 || solidAt(g.seed, c.x, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) {
         c.st = "hide";
         c.t = s.hideT ?? 5;
       } else c.y = ny;
@@ -390,7 +390,7 @@ function stepOne(g, c, s, dt, divers, tick) {
     case "charge": {
       const A = s.attack, d = g.divers.get(c.who), nx = c.x + c.vx * dt, ny = clamp(c.y + c.vy * dt, 6, SAND_Y - 3);
       c.t -= dt;
-      if (solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 3))) c.t = 0;
+      if (solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) c.t = 0;
       else {
         c.x = nx;
         c.y = ny;
@@ -406,7 +406,7 @@ function stepOne(g, c, s, dt, divers, tick) {
     case "surface": {
       const ux = c.ux || 4;
       if (c.up === 0) {
-        const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 3), nx = c.x + ux * dt, ny = c.y - (c.uy || 12) * dt;
+        const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8), nx = c.x + ux * dt, ny = c.y - (c.uy || 12) * dt;
         if (!solidAt(g.seed, nx, ny, hw, hh)) {
           c.x = nx;
           c.y = ny;
@@ -421,7 +421,7 @@ function stepOne(g, c, s, dt, divers, tick) {
       } else if (c.up === 1) {
         if ((c.t -= dt) <= 0) c.up = 2;
       } else {
-        const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 3), nx = c.x + Math.sign(ux) * 5 * dt;
+        const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8), nx = c.x + Math.sign(ux) * 5 * dt;
         c.y += 14 * dt;
         if (!solidAt(g.seed, nx, c.y, hw, hh)) c.x = nx;
         const floor = restY(g, s.key, c.x);

@@ -16,6 +16,7 @@ export interface School {
   travel: number;        // 想往前游的強度（配合 urge）
   urge: number;          // 平常多想移動：低的會原地繞成球，高的會排成一群往前游
   stay: number;          // 不想移動時，守著自己停下來的位置的強度
+  alt?: number;          // 最低離地高度（像素），沒寫就是 8
   anchor?: number;       // 有的魚永遠守著一個地方（礁石上方），這是拉回去的強度
 }
 
@@ -156,7 +157,7 @@ export const SPECIES: Species[] = [
   { key: 'domino', name: '三斑圓雀鯛', fine: 10, hw: 2.5, hh: 2.5, left: true, move: 'hover', react: 'hide', hideT: 3,
     rows: ['.kkk.', 'kwkkk', 'kkkwk', 'kkkkk', '.kkk.'], pal: { k: '#151515', w: '#fff' } },
   { key: 'grunt', name: '黃雞魚', fine: 10, hw: 3, hh: 2, left: true, move: 'school', react: 'flee',
-    school: { n: [9, 13], sense: 24, sepR: 6, speed: 8, sep: 50, ali: 1.0, coh: 1.2, fear: 22, travel: 2, urge: 0.15, anchor: 0.3, stay: 0 },
+    school: { alt: 5, n: [9, 13], sense: 24, sepR: 6, speed: 8, sep: 50, ali: 1.0, coh: 1.2, fear: 22, travel: 2, urge: 0.15, anchor: 0.3, stay: 0 },
     rows: ['.bbbb..', 'ebbbbbt', 'sssssst', '.bbbb..'], pal: { b: '#d9c95a', s: '#7a6a2a', e: '#000', t: '#e8d84a' } },
   { key: 'goat', client: true, name: '擬羊魚', fine: 10, hw: 4, hh: 2, left: true, move: 'cruise', react: 'flee',
     rows: ['.wwwww..t', 'ewwwwwwtt', 'yyyyyyyt.', '.b.......'], pal: { w: '#f5f0e6', y: '#ffd400', b: '#fff', e: '#000', t: '#ffd400' } },
@@ -209,7 +210,7 @@ export const SPECIES: Species[] = [
     pal: { b: '#27406b', s: '#d5dde5', y: '#ffd400', e: '#000', k: '#1b2d4f' } },
   // 玻璃魚：半透明的小魚，白天密密地擠在洞穴、沉船、礁棚底下的暗處
   { key: 'glass', name: '玻璃魚', fine: 5, hw: 2, hh: 1, left: true, move: 'school', react: 'flee',
-    school: { n: [22, 30], sense: 20, sepR: 4, speed: 7, sep: 60, ali: 0.8, coh: 1.2, fear: 18, travel: 1, urge: 0.05, stay: 0, anchor: 0.5 },
+    school: { alt: 3, n: [22, 30], sense: 20, sepR: 4, speed: 7, sep: 60, ali: 0.8, coh: 1.2, fear: 18, travel: 1, urge: 0.05, stay: 0, anchor: 0.5 },
     rows: ['egg.', '.ggt'], pal: { g: '#f3c98b', e: '#000', t: '#ffe9c4' } },
   // 飛魚：貼著水面成群游，受驚就跳出水面滑翔一段
   { key: 'flying', name: '飛魚', fine: 10, hw: 3.5, hh: 1.5, left: true, move: 'school', react: 'flee', leap: true,
@@ -228,7 +229,7 @@ export const SPECIES: Species[] = [
     rows: ['.r.b.', 'rrrbb', '.r.b.', '.k.k.', '.k.k.'], pal: { r: '#ff5b5b', b: '#4fc3ff', k: '#8a7f72' } },
   // 鰻鯰：幼魚很黏、貼著沙地一起滾動前進，就是「鯰球」
   { key: 'catfish', contact: true, name: '鰻鯰', fine: 0, hw: 3.5, hh: 1, left: true, move: 'school', react: 'flee', venom: { cost: 30, text: '被鰻鯰刺到' },
-    school: { n: [20, 30], sense: 22, sepR: 3.5, speed: 9, sep: 60, ali: 0.8, coh: 2.2, fear: 14, travel: 3, urge: 0.4, stay: 0.3 },
+    school: { alt: 2, n: [20, 30], sense: 22, sepR: 3.5, speed: 9, sep: 60, ali: 0.8, coh: 2.2, fear: 14, travel: 3, urge: 0.4, stay: 0.3 },
     rows: ['ekykykt', '.wwww..'], pal: { k: '#2a2a2a', y: '#ffe14d', w: '#eee', e: '#fff', t: '#2a2a2a' } },
   { key: 'angelb', name: '藍環神仙', fine: 20, hw: 4, hh: 3, left: true, move: 'hover', react: 'flee',
     rows: ['..bbbb..', '.bybyby.', 'ebybybyb', 'bbybybyt', '.bybyby.', '..bbbb..'], pal: { b: '#2b5fd9', y: '#ffd400', e: '#000', t: '#fff' } },
@@ -246,7 +247,7 @@ export const SPECIES: Species[] = [
   { key: 'squirt', name: '海鞘', fine: 5, hw: 2, hh: 2.5, move: 'still', react: 'stay',
     rows: ['.yy.', 'ykky', 'yyyy', 'ywwy', '.yy.'], pal: { y: '#ffd400', k: '#333', w: '#fff' } },
   { key: 'soldier', name: '金鱗魚', fine: 10, hw: 3, hh: 2, left: true, move: 'school', react: 'flee',
-    school: { n: [5, 8], sense: 20, sepR: 6, speed: 5, sep: 50, ali: 0.6, coh: 1.0, fear: 16, travel: 1, urge: 0.05, stay: 0, anchor: 0.6 },
+    school: { alt: 3, n: [5, 8], sense: 20, sepR: 6, speed: 5, sep: 50, ali: 0.6, coh: 1.0, fear: 16, travel: 1, urge: 0.05, stay: 0, anchor: 0.6 },
     rows: ['.rrrr.', 'ekrrrt', 'rrrrrt', '.rrr..'], pal: { r: '#e03a3a', k: '#111', e: '#fff', t: '#ff8a8a' } },
   { key: 'bigeye', name: '大眼鯛', fine: 10, hw: 3.5, hh: 2.5, left: true, move: 'hover', react: 'flee',
     rows: ['..rrrr.', '.rrrrrt', 'ekkrrrt', '.rrrrrt', '..rrrr.'], pal: { r: '#c8322a', k: '#111', e: '#fff', t: '#e86a5a' } },
@@ -303,7 +304,7 @@ export const SPECIES: Species[] = [
   { key: 'cots', name: '棘冠海星', fine: 0, hw: 4.5, hh: 2.5, move: 'still', react: 'stay', contact: true, venom: { cost: 30, text: '被棘冠海星刺到' },
     rows: ['r.r.r.r.r', '.rpppppr.', 'rppppppr.', '.rpppppr.', 'r.r.r.r.r'], pal: { r: '#c0392b', p: '#6a4c93' } },
   { key: 'anthias', name: '金花鱸', fine: 5, hw: 2, hh: 1, left: true, move: 'school', react: 'flee',
-    school: { n: [18, 26], sense: 22, sepR: 5, speed: 6, sep: 60, ali: 0.6, coh: 0.8, fear: 24, travel: 1, urge: 0.05, stay: 0, anchor: 0.4 },
+    school: { alt: 5, n: [18, 26], sense: 22, sepR: 5, speed: 6, sep: 60, ali: 0.6, coh: 0.8, fear: 24, travel: 1, urge: 0.05, stay: 0, anchor: 0.4 },
     rows: ['eoo.', '.oop'], pal: { o: '#ff8a3c', p: '#ff5fd0', e: '#000' } },
   { key: 'fusilier', name: '烏尾鮗', fine: 10, hw: 3, hh: 1, left: true, move: 'school', react: 'flee',
     school: { n: [14, 22], sense: 36, sepR: 6, speed: 24, sep: 50, ali: 1.6, coh: 0.7, fear: 28, travel: 12, urge: 0.9, stay: 0 },
@@ -314,7 +315,7 @@ export const SPECIES: Species[] = [
   { key: 'sweetlips', name: '胡椒鯛', fine: 20, hw: 4.5, hh: 2.5, left: true, move: 'hover', react: 'flee',
     rows: ['..yyyyy..', '.ykykykyt', 'eykykykyt', 'yykykykyt', '..wwwww..'], pal: { y: '#ffe14d', k: '#111', w: '#fff', e: '#000', t: '#e8b800' } },
   { key: 'cardinal', name: '天竺鯛', fine: 5, hw: 2, hh: 1.5, left: true, move: 'school', react: 'flee',
-    school: { n: [6, 10], sense: 16, sepR: 4, speed: 4, sep: 60, ali: 0.5, coh: 1.2, fear: 14, travel: 1, urge: 0.05, stay: 0, anchor: 0.7 },
+    school: { alt: 3, n: [6, 10], sense: 16, sepR: 4, speed: 4, sep: 60, ali: 0.5, coh: 1.2, fear: 14, travel: 1, urge: 0.05, stay: 0, anchor: 0.7 },
     rows: ['.oo.', 'eoot', '.oo.'], pal: { o: '#f2b38a', e: '#000', t: '#d99a70' } },
   { key: 'needle', name: '鶴鱵', fine: 10, hw: 5, hh: 1, left: true, move: 'school', react: 'flee',
     school: { n: [4, 7], sense: 50, sepR: 10, speed: 14, sep: 40, ali: 1.4, coh: 0.6, fear: 30, travel: 6, urge: 0.6, stay: 0 },
@@ -355,7 +356,7 @@ export const SPECIES: Species[] = [
   { key: 'seapen', name: '海筆', fine: 5, hw: 1.5, hh: 3.5, move: 'still', react: 'hide', hideT: 4, shy: { r: 12, into: 'hide' },
     rows: ['.o.', 'ooo', 'ooo', 'ooo', '.o.', '.k.', '.k.'], pal: { o: '#ff9a3c', k: '#c9b07a' } },
   { key: 'banner', name: '關刀', fine: 10, hw: 3.5, hh: 4, left: true, move: 'school', react: 'flee',
-    school: { n: [8, 14], sense: 30, sepR: 9, speed: 7, sep: 50, ali: 1.0, coh: 0.8, fear: 22, travel: 2, urge: 0.15, stay: 0, anchor: 0.2 },
+    school: { alt: 10, n: [8, 14], sense: 30, sepR: 9, speed: 7, sep: 50, ali: 1.0, coh: 0.8, fear: 22, travel: 2, urge: 0.15, stay: 0, anchor: 0.2 },
     rows: ['....w..', '...ww..', '.kwwkw.', 'ekwwkwy', 'wkwwkwy', '.kwwkw.', '..ww...', '..yy...'], pal: { k: '#111', w: '#fff', y: '#ffd400', e: '#000' } },
   { key: 'regal', name: '帝王神仙', fine: 30, hw: 4, hh: 3, left: true, move: 'hover', react: 'flee',
     rows: ['..yyyy..', '.ybwbwy.', 'eybwbwyy', 'yybwbwyt', '.ybwbwy.', '..bbbb..'], pal: { y: '#ffb300', b: '#1f3fb5', w: '#fff', e: '#000', t: '#ffd400' } },

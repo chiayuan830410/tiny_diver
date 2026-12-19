@@ -38,7 +38,7 @@ export function restY(g: Game, key: string, x: number): number {
 /* ---------- 移動：唯一會改生物位置的地方 ---------- */
 /** 往 (nx, ny) 移動；撞到礁石或地形就試著從上面或下面繞。完全動不了才回傳 false */
 export function tryMove(g: Game, c: Creature, nx: number, ny: number, dt: number): boolean {
-  const s = SPECIES[c.sp], hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 3);
+  const s = SPECIES[c.sp], hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8);
   ny = clamp(ny, 6, SAND_Y - 1);
   if (!solidAt(g.seed, nx, ny, hw, hh)) { c.x = nx; c.y = ny; return true; }
   const up = c.y - 36 * dt;
@@ -171,7 +171,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
           break;
         }
         const nx = c.home.x + Math.sin(g.time * 1.3 + c.ph) * c.home.r, ny = c.home.y + Math.sin(g.time * 2.1 + c.ph * 2) * c.home.r * 0.5;
-        if (!solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 3))) { c.x = nx; c.y = ny; }
+        if (!solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) { c.x = nx; c.y = ny; }
       }
       if (tick && s.prey) tryHunt(g, c, s);
       break;
@@ -218,7 +218,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       break;
     case 'dive': {
       const ny = c.y + 55 * dt;   // 往下鑽，碰到礁石或海床就躲在那裡（停在石頭表面，不會進到石頭裡）
-      if (ny >= groundY(g.seed, c.x) - 5 || solidAt(g.seed, c.x, ny, Math.min(s.hw, 5), Math.min(s.hh, 3))) { c.st = 'hide'; c.t = s.hideT ?? 5; }
+      if (ny >= groundY(g.seed, c.x) - 5 || solidAt(g.seed, c.x, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) { c.st = 'hide'; c.t = s.hideT ?? 5; }
       else c.y = ny;
       break;
     }
@@ -232,7 +232,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
     case 'charge': {
       const A = s.attack!, d = g.divers.get(c.who), nx = c.x + c.vx * dt, ny = clamp(c.y + c.vy * dt, 6, SAND_Y - 3);
       c.t -= dt;
-      if (solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 3))) c.t = 0; else { c.x = nx; c.y = ny; }   // 撞到地形就停
+      if (solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) c.t = 0; else { c.x = nx; c.y = ny; }   // 撞到地形就停
       if (d && !c.bit && Math.abs(d.x - c.x) < s.hw + 3 && Math.abs(d.y - c.y) < s.hh + 3) { c.bit = true; d.rt = 0; hurt(g, d, A.cost, A.text, STUN_T); }
       if (c.t <= 0 || c.bit) startFlee(g, c, c.vx >= 0 ? 1 : -1, 45);
       break;
@@ -240,7 +240,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
     case 'surface': {   // 游上水面（受驚時比較快）→ 換氣 2.5 秒 → 慢慢游回海床
       const ux = c.ux || 4;
       if (c.up === 0) {
-        const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 3), nx = c.x + ux * dt, ny = c.y - (c.uy || 12) * dt;
+        const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8), nx = c.x + ux * dt, ny = c.y - (c.uy || 12) * dt;
         if (!solidAt(g.seed, nx, ny, hw, hh)) { c.x = nx; c.y = ny; }
         else if (!solidAt(g.seed, nx, c.y, hw, hh)) c.x = nx;        // 頭上有東西：先往旁邊游出去
         else if (!solidAt(g.seed, c.x, ny, hw, hh)) c.y = ny;
@@ -249,7 +249,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       }
       else if (c.up === 1) { if ((c.t -= dt) <= 0) c.up = 2; }
       else {
-        const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 3), nx = c.x + Math.sign(ux) * 5 * dt;
+        const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8), nx = c.x + Math.sign(ux) * 5 * dt;
         c.y += 14 * dt;
         if (!solidAt(g.seed, nx, c.y, hw, hh)) c.x = nx;
         const floor = restY(g, s.key, c.x);

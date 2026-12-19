@@ -67,7 +67,9 @@ export const SPAWN_R = 270;                   // 每個潛水員和教練周圍�
 export const FREE_R = 330;                    // 離所有人都超過這個距離就釋放
 export const ACTIVE_R = 270;                  // 只計算潛水員周圍這個範圍內的生物
 export const VIEW_X = 210, VIEW_Y = 135;      // 只傳送玩家周圍這個範圍內的生物
-export const CROWD_MAX = 150;                 // 同一個區域的生物上限，超過就不再生成魚群
+export const SCREEN_TARGET = 40;              // 一個畫面大約要有幾隻生物；到了就不再生成魚群和零散的生物
+export const SCREEN_HALF = 160;               // 算「一個畫面」時，往左右各看多遠
+export const ZONE_SCHOOLS = 3;                // 每一段海域（一處大地形的間距）只會出現幾種魚群
 export const CALM_SPEED = 22;                 // 平靜後游回去的速度
 export const FLEE_T: [number, number] = [1.6, 2.4];     // 受驚後逃多久
 export const INK_T = 5;                       // 墨汁擋視線幾秒

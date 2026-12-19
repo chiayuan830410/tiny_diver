@@ -1,8 +1,9 @@
 // 生物在哪裡出現：跟著棲地（海床每 40px 一格的小地形、每 480px 一處的大地形）生成，每格只生成一次。
 // 魚群不是一個東西：school() 只是在同一個地方放下很多隻單獨的魚，之後怎麼游由每隻自己決定（見 boids.ts）。
 import { SPECIES, SP } from '../species.js';
-import { SAND_Y, CELL, SPAWN_R, CROWD_MAX, FEED_FISH, FEED_SHARK_P } from '../rules.js';
-import { feature, lmAt, groundY } from '../terrain.js';
+import { SAND_Y, CELL, SPAWN_R, SCREEN_TARGET, SCREEN_HALF, ZONE_SCHOOLS, FEED_FISH, FEED_SHARK_P } from '../rules.js';
+import { feature, lmAt, groundY, ZONE } from '../terrain.js';
+import { hash } from '../util.js';
 import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
 import { addCreature, freeY } from './creatures.js';
@@ -23,6 +24,7 @@ function cruise(g: Game, key: string, x: number, y: number, vx: number, amp: num
 export function school(g: Game, key: string, x: number, y: number, n?: number, tight?: number): void {
   const P = SPECIES[SP[key]].school!;
   n = n ?? Math.round(rand(P.n[0], P.n[1]));
+  if (!g.noSpawn && nearby(g, x) + n > SCREEN_TARGET * 1.25) return;   // 加進去會太擠就不生成
   const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band: [number, number] = [Math.max(8, y - spread - 6), Math.min(SAND_Y - 8, y + spread + 6)];
   for (let k = 0; k < n; k++) {
     const fx = x + rand(-spread, spread) * 1.4, fy = freeY(g, key, fx, clamp(y + rand(-spread, spread), 10, groundY(g.seed, fx) - 4));
@@ -30,10 +32,28 @@ export function school(g: Game, key: string, x: number, y: number, n?: number, t
     addCreature(g, key, fx, fy, { vx: Math.cos(a) * P.speed, vy: Math.sin(a) * P.speed * 0.5, band, home: { x, y, r: 0 } });
   }
 }
-function crowded(g: Game, x: number): boolean {
+/** 這個位置周圍一個畫面的範圍內現在有幾隻 */
+function nearby(g: Game, x: number): number {
   let n = 0;
-  for (const c of g.cr) if (Math.abs(c.x - x) < SPAWN_R) n++;
-  return n > CROWD_MAX;
+  for (const c of g.cr) if (Math.abs(c.x - x) < SCREEN_HALF) n++;
+  return n;
+}
+const crowded = (g: Game, x: number) => nearby(g, x) >= SCREEN_TARGET;
+
+/** 會成群的魚各自喜歡待在哪裡（回傳深度；null = 這一格不適合） */
+const SCHOOL_AT: Record<string, (S0: number) => number | null> = {
+  bait: S0 => S0 - rand(25, 85), cuda: () => SAND_Y - rand(70, 110), jack: () => SAND_Y - rand(70, 105), fusilier: () => SAND_Y - rand(60, 110), squid: () => SAND_Y - rand(40, 80),
+  flying: () => 13, needle: () => 11,
+  sgt: S0 => clamp(S0 - rand(14, 34), 20, S0 - 8), grunt: S0 => clamp(S0 - rand(12, 28), 20, S0 - 8), tang: S0 => clamp(S0 - rand(12, 22), 20, S0 - 8),
+  banner: S0 => clamp(S0 - rand(22, 40), 20, S0 - 12), unicorn: S0 => clamp(S0 - rand(25, 50), 20, S0 - 10),
+  anthias: S0 => (S0 < SAND_Y - 8 ? S0 - rand(12, 20) : null), snapper: S0 => (S0 < SAND_Y - 8 ? S0 - rand(12, 18) : null), catfish: S0 => (S0 === SAND_Y ? S0 - 5 : null),
+};
+const SCHOOL_KEYS = Object.keys(SCHOOL_AT), TIGHT: Record<string, number> = { flying: 5, needle: 4, catfish: 6 };
+/** 這一段海域會出現哪幾種魚群：由種子決定 */
+export function zoneSchools(seed: number, x: number): string[] {
+  const z = Math.floor(x / ZONE), pool = SCHOOL_KEYS.slice(), out: string[] = [];
+  for (let k = 0; k < ZONE_SCHOOLS; k++) out.push(pool.splice(Math.floor(hash((seed * 7477 + z * 911 + k * 53) | 0) * pool.length), 1)[0]);
+  return out;
 }
 
 function spawnLandmark(g: Game, type: string, X: number, r: number): void {
@@ -128,8 +148,10 @@ export function spawnCell(g: Game, i: number): void {
     else if (r < 0.965) still(g, 'zebra', F.x + 14, S0 - 4);
   }
 
-  // 第三批：照棲地各自擲骰子
-  if (F.k === 'coral') {
+  // 第三批：照棲地各自擲骰子（這一帶已經夠多就不再加）
+  const full = crowded(g, cx);
+  if (full) { /* 夠多了 */ }
+  else if (F.k === 'coral') {
     if (R() < 0.06) still(g, 'cots', F.x + 5, top - 3);
     if (R() < 0.12) hover(g, 'farmer', F.x + 12, top - 4, 2);
     if (R() < 0.08) school(g, 'cardinal', F.x + 6, top - 5, undefined, 4);
@@ -155,13 +177,6 @@ export function spawnCell(g: Game, i: number): void {
   // 水層裡的：跟海床格子無關，照機率出現
   const room = !crowded(g, cx);
   if (room) {
-    if (R() < 0.09 && S0 < SAND_Y - 8) school(g, 'anthias', cx + 20, S0 - rand(10, 18));
-    if (R() < 0.04) school(g, 'fusilier', cx + 20, SAND_Y - rand(60, 110));
-    if (R() < 0.04 && S0 < SAND_Y - 8) school(g, 'snapper', cx + 20, S0 - rand(10, 16));
-    if (R() < 0.04) school(g, 'banner', cx + 20, clamp(S0 - rand(20, 40), 20, S0 - 10));
-    if (R() < 0.03) school(g, 'unicorn', cx + 20, clamp(S0 - rand(25, 50), 20, S0 - 10));
-    if (R() < 0.04) school(g, 'needle', cx + 20, 11, undefined, 4);
-    if (R() < 0.03) school(g, 'squid', cx + 20, SAND_Y - rand(40, 80));
   }
   if (R() < 0.03) cruise(g, 'trumpet', cx + 10, clamp(S0 - rand(8, 20), 20, S0 - 6), -4, 1, 0.8);
   if (R() < 0.02) cruise(g, 'gt', cx + 60, SAND_Y - rand(40, 100), -15, 2, 0.6, { pcd: rand(2, 6) });
@@ -170,15 +185,13 @@ export function spawnCell(g: Game, i: number): void {
   if (R() < 0.005) cruise(g, 'sperm', cx + 140, rand(40, 60), -8, 2, 0.25);
   if (R() < 0.006) school(g, 'orca', cx + 80, rand(22, 40));
   if (room) {
-    if (R() < 0.07) school(g, 'bait', cx, S0 - rand(25, 85));
-    if (R() < 0.10) school(g, 'sgt', cx, clamp(S0 - rand(14, 34), 20, S0 - 8));         // 六線豆娘：守在礁石上方
-    if (R() < 0.07) school(g, 'grunt', cx, clamp(S0 - rand(12, 28), 20, S0 - 8));       // 黃雞魚：白天密密地停在礁石邊
-    if (R() < 0.045) school(g, 'cuda', cx + 20, SAND_Y - rand(70, 110));
-    if (R() < 0.04) school(g, 'jack', cx + 20, SAND_Y - rand(70, 105));
-    if (R() < 0.05) school(g, 'flying', cx + 20, 13, undefined, 5);
-    if (R() < 0.05) school(g, 'tang', cx + 20, clamp(S0 - rand(10, 20), 20, S0 - 8));       // 粗皮鯛在礁石上方啃藻類
-    if (R() < 0.03 && S0 === SAND_Y) school(g, 'catfish', cx + 20, S0 - 5, undefined, 6);  // 鯰球貼著沙地                                  // 飛魚貼著水面
   }
+  if (!full) for (const key of zoneSchools(g.seed, cx)) {   // 這一段海域的魚群
+    if (R() >= 0.08) continue;
+    const y = SCHOOL_AT[key](S0);
+    if (y !== null) school(g, key, cx + 20, y, undefined, TIGHT[key]);
+  }
+  if (full) return;   // 以下是路過的、零散的
   if (R() < 0.035) school(g, 'dolphin', cx + 40, rand(16, 30));
   if (R() < 0.025) school(g, 'tuna', cx + 40, rand(30, 75));
   if (R() < 0.012) school(g, 'hammer', cx + 60, rand(35, 80));

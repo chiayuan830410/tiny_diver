@@ -1,4 +1,5 @@
 import { SPECIES } from "../species.js";
+import { groundY } from "../terrain.js";
 import { clamp } from "../util.js";
 import { PH } from "./types.js";
 import { tryMove } from "./creatures.js";
@@ -60,12 +61,20 @@ function stepSchools(g, active, divers, dt) {
       fy += clamp((ty - c.y) * 1.6, -60, 60);
       fear *= 0.45;
     }
+    const alt = P.alt ?? 8, gap = groundY(g.seed, c.x) - (c.y + Math.min(s.hh, 8)), low = gap < alt + 8;
+    const flee = (dx, dy, k) => {
+      let kx = dx * k, ky = dy * k;
+      if (low && ky > 0) {
+        kx += (dx !== 0 ? Math.sign(dx) : c.ph > 3.14 ? 1 : -1) * ky;
+        ky = 0;
+      }
+      fx += kx;
+      fy += ky;
+    };
     for (const d of divers) {
       const dx = c.x - d.x, dy = c.y - d.y, dd = Math.hypot(dx, dy);
       if (dd < fear && dd > 0.01) {
-        const k = (1 - dd / fear) * 240;
-        fx += dx / dd * k;
-        fy += dy / dd * k;
+        flee(dx / dd, dy / dd, (1 - dd / fear) * 240);
         c.panic = Math.max(c.panic, 0.6);
       }
     }
@@ -74,9 +83,7 @@ function stepSchools(g, active, divers, dt) {
       const hunting = p.st === "hunt" || p.st === "charge", rad = P.fear * (hunting ? 1.7 : 0.7);
       const dx = c.x - p.x, dy = c.y - p.y, dd = Math.hypot(dx, dy);
       if (dd < rad && dd > 0.01) {
-        const k = (1 - dd / rad) * 300;
-        fx += dx / dd * k;
-        fy += dy / dd * k;
+        flee(dx / dd, dy / dd, (1 - dd / rad) * 300);
         c.panic = Math.max(c.panic, hunting ? 1.2 : 0.4);
       }
     }
@@ -94,6 +101,7 @@ function stepSchools(g, active, divers, dt) {
       if (c.y < c.band[0]) fy += (c.band[0] - c.y) * 2;
       else if (c.y > c.band[1]) fy -= (c.y - c.band[1]) * 2;
     }
+    if (gap < alt) fy -= (alt - gap) * 8;
     ax[i] = fx;
     ay[i] = fy;
   }
