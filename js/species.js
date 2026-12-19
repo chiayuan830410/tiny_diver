@@ -243,6 +243,7 @@ const SPECIES = [
   },
   {
     key: "manta",
+    rare: "A",
     client: true,
     name: "\u9B3C\u8760\u9B5F",
     fine: 300,
@@ -268,6 +269,7 @@ const SPECIES = [
   },
   {
     key: "bump",
+    rare: "B",
     client: true,
     name: "\u9686\u982D\u9E1A\u54E5\u9B5A",
     fine: 300,
@@ -282,6 +284,7 @@ const SPECIES = [
   },
   {
     key: "napo",
+    rare: "B",
     client: true,
     name: "\u8607\u7709\u9B5A",
     fine: 300,
@@ -336,6 +339,7 @@ const SPECIES = [
   },
   {
     key: "btip",
+    rare: "B",
     client: true,
     name: "\u9ED1\u9C2D\u7901\u9BCA",
     fine: 100,
@@ -351,6 +355,7 @@ const SPECIES = [
   },
   {
     key: "wtip",
+    rare: "C",
     name: "\u767D\u9C2D\u7901\u9BCA",
     fine: 100,
     hw: 11,
@@ -365,6 +370,7 @@ const SPECIES = [
   },
   {
     key: "grey",
+    rare: "B",
     client: true,
     name: "\u7070\u7901\u9BCA",
     fine: 100,
@@ -501,6 +507,7 @@ const SPECIES = [
   },
   {
     key: "whale",
+    rare: "A",
     name: "\u9BE8\u9BCA",
     fine: 300,
     hw: 34,
@@ -563,6 +570,7 @@ const SPECIES = [
   },
   {
     key: "dolphin",
+    rare: "B",
     name: "\u6D77\u8C5A",
     fine: 300,
     hw: 10,
@@ -578,6 +586,7 @@ const SPECIES = [
   },
   {
     key: "bluewhale",
+    rare: "S",
     name: "\u85CD\u9BE8",
     fine: 300,
     hw: 95,
@@ -592,6 +601,7 @@ const SPECIES = [
   // 旗魚：大洋性，單獨在上層快速巡游，會繞著小魚群打轉再衝進去
   {
     key: "sail",
+    rare: "A",
     name: "\u65D7\u9B5A",
     fine: 100,
     hw: 13,
@@ -607,6 +617,7 @@ const SPECIES = [
   // 金槍魚：幾隻一群在中上層一直往前游，停不下來（urge 很高）
   {
     key: "tuna",
+    rare: "B",
     name: "\u91D1\u69CD\u9B5A",
     fine: 50,
     hw: 7,
@@ -861,6 +872,7 @@ const SPECIES = [
   },
   {
     key: "zebra",
+    rare: "B",
     name: "\u8C79\u7D0B\u9BCA",
     fine: 100,
     hw: 12,
@@ -876,6 +888,7 @@ const SPECIES = [
   // 雙髻鯊：成群在中上層，很怕人（fear 很大），要很有技巧才摸得到
   {
     key: "hammer",
+    rare: "A",
     name: "\u96D9\u9AFB\u9BCA",
     fine: 200,
     hw: 10,
@@ -889,6 +902,7 @@ const SPECIES = [
   },
   {
     key: "mola",
+    rare: "A",
     name: "\u7FFB\u8ECA\u9B5A",
     fine: 150,
     hw: 7,
@@ -903,6 +917,7 @@ const SPECIES = [
   },
   {
     key: "mobula",
+    rare: "B",
     name: "\u8760\u9C5D",
     fine: 50,
     hw: 8,
@@ -1194,6 +1209,7 @@ const SPECIES = [
   },
   {
     key: "gt",
+    rare: "C",
     name: "\u725B\u6E2F\u9C3A",
     fine: 50,
     hw: 8,
@@ -1209,6 +1225,7 @@ const SPECIES = [
   },
   {
     key: "hawksbill",
+    rare: "B",
     name: "\u73B3\u7441",
     fine: 300,
     hw: 8,
@@ -1221,6 +1238,7 @@ const SPECIES = [
   },
   {
     key: "thresher",
+    rare: "A",
     name: "\u9577\u5C3E\u9BCA",
     fine: 150,
     hw: 15,
@@ -1236,6 +1254,7 @@ const SPECIES = [
   },
   {
     key: "nurse",
+    rare: "B",
     name: "\u8B77\u58EB\u9BCA",
     fine: 100,
     hw: 11,
@@ -1250,6 +1269,7 @@ const SPECIES = [
   },
   {
     key: "humpback",
+    rare: "S",
     name: "\u5927\u7FC5\u9BE8",
     fine: 300,
     hw: 70,
@@ -1263,6 +1283,7 @@ const SPECIES = [
   },
   {
     key: "sperm",
+    rare: "S",
     name: "\u62B9\u9999\u9BE8",
     fine: 300,
     hw: 70,
@@ -1276,6 +1297,7 @@ const SPECIES = [
   },
   {
     key: "orca",
+    rare: "S",
     name: "\u864E\u9BE8",
     fine: 300,
     hw: 15,

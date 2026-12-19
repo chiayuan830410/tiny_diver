@@ -34,6 +34,8 @@ const LOOK_HOLD = [1.2, 2.2];
 const SHOW_P = 0.55;
 const SHOW_T = [2.5, 4.5];
 const SHOW_GAP = 3;
+const CELLS_PER_DIVE = 44;
+const RARITY = { S: 0.02, A: 0.07, B: 0.18, C: 0.4 };
 const RARE_FINE = 100;
 const RARE_AHEAD = 14 * PXM, RARE_UP = 10 * PXM;
 const RARE_NEAR = 3 * PXM;
@@ -84,6 +86,7 @@ export {
   BOTTOM_T,
   CALM_SPEED,
   CELL,
+  CELLS_PER_DIVE,
   CHARGE_T,
   COACH_ALT,
   COACH_RISE,
@@ -128,6 +131,7 @@ export {
   RARE_GIVEUP,
   RARE_NEAR,
   RARE_UP,
+  RARITY,
   REACH_MAX,
   REACH_MIN,
   REACH_T,

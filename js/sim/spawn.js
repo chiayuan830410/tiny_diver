@@ -1,9 +1,9 @@
 import { SPECIES, SP } from "../species.js";
-import { ROOF_GAP, SAND_Y, CELL, SPAWN_R, SCREEN_TARGET, SCREEN_HALF, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, SCREEN_TARGET, SCREEN_HALF, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js";
 import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js";
 import { hash } from "../util.js";
 import { rand, clamp } from "../util.js";
-import { addCreature, freeY } from "./creatures.js";
+import { addCreature, freeY, restY } from "./creatures.js";
 const still = (g, key, x, y, init = {}) => addCreature(g, key, x, freeY(g, key, x, y), init);
 function hover(g, key, x, y, r) {
   y = freeY(g, key, x, y);
@@ -28,6 +28,7 @@ function school(g, key, x, y, n, tight) {
     addCreature(g, key, fx, fy, { vx: Math.cos(a) * P.speed, vy: Math.sin(a) * P.speed * 0.5, band, home: { x, y, r: 0 } });
   }
 }
+const meet = (key) => Math.random() < 1 - Math.pow(1 - RARITY[SPECIES[SP[key]].rare], 1 / CELLS_PER_DIVE);
 function nearby(g, x) {
   let n = 0;
   for (const c of g.cr) if (Math.abs(c.x - x) < SCREEN_HALF) n++;
@@ -95,7 +96,7 @@ function spawnLandmark(g, type, X, r) {
     school(g, "glass", X + 88, S - 11, 22, 6);
     hover(g, "sweetlips", X + 96, S - 9, 1);
     hover(g, "sweetlips", X + 104, S - 14, 1);
-    still(g, "nurse", X + 78, S - 3);
+    if (meet("nurse")) still(g, "nurse", X + 78, S - 3);
     hover(g, "cleaner", X + 40, S - 48, 4);
     hover(g, "bigeye", X + 66, S - 8, 1);
     hover(g, "bigeye", X + 100, S - 12, 1);
@@ -107,7 +108,7 @@ function spawnLandmark(g, type, X, r) {
     still(g, "crinoid", X + 108, S - 43);
     still(g, "leaf", X + 72, S - 43);
   } else if (type === "cave") {
-    still(g, "wtip", X + 64, S - 4);
+    if (meet("wtip")) still(g, "wtip", X + 64, S - 4);
     still(g, "moray", X + 24, S - 3);
     hover(g, "lion", X + 44, S - 28, 2);
     hover(g, "lion", X + 92, S - 26, 2);
@@ -132,7 +133,7 @@ function spawnLandmark(g, type, X, r) {
     hover(g, "bat", X + 34, S - 58, 3);
     hover(g, "bat", X + 74, S - 50, 3);
     school(g, "bait", X + 70, S - 80, 14);
-    if (r < 0.5) cruise(g, "napo", X + 170, S - 70, -5, 3, 0.5);
+    if (meet("napo")) cruise(g, "napo", X + 170, S - 70, -5, 3, 0.5);
     school(g, "glass", X + 60, S - 18, 26, 7);
     hover(g, "sweetlips", X + 124, S - 20, 1);
     school(g, "snapper", X + 75, S - 60, 12);
@@ -189,7 +190,7 @@ function spawnCell(g, i) {
     if (r < 0.35) still(g, "turtle", F.x + 13, top - 4);
     else if (r < 0.55) hover(g, "puffer", F.x + 33, S0 - 9, 3);
     if (r2 < 0.3) still(g, "moray", F.x + 29, S0 - 3);
-    else if (r2 < 0.4) still(g, "wtip", F.x + 42, S0 - 4);
+    else if (r2 < 0.4 && meet("wtip")) still(g, "wtip", F.x + 42, S0 - 4);
     else if (r2 < 0.5) hover(g, "porc", F.x + 34, S0 - 10, 3);
     else if (r2 < 0.58) still(g, "shrimp", F.x + 28, S0 - 2);
   } else if (F.k === "coral") {
@@ -233,7 +234,6 @@ function spawnCell(g, i) {
     else if (r < 0.82) still(g, "crab", F.x + 8, S0 - 3);
     else if (r < 0.88) still(g, "flounder", F.x + 10, S0 - 2);
     else if (r < 0.94) still(g, "hermit", F.x + 8, S0 - 2);
-    else if (r < 0.965) still(g, "zebra", F.x + 14, S0 - 4);
   }
   const full = crowded(g, cx);
   if (full) {
@@ -252,7 +252,6 @@ function spawnCell(g, i) {
     if (R() < 0.03) still(g, "dancer", F.x + 6, top - 2);
     if (R() < 0.05) still(g, "cowrie", F.x + 14, S0 - 2);
     if (R() < 0.05) still(g, "seaapple", F.x + 9, top - 3);
-    if (R() < 0.03) still(g, "hawksbill", F.x + 6, top - 4);
   } else if (F.k === "sand" && S0 === SAND_Y) {
     if (R() < 0.07) {
       still(g, "goby", F.x + 20, S0 - 1);
@@ -260,18 +259,17 @@ function spawnCell(g, i) {
     }
     if (R() < 0.04) still(g, "cone", F.x + 30, S0 - 2);
     if (R() < 0.05) still(g, "seapen", F.x + 34, S0 - 4);
-    if (R() < 0.015) still(g, "nurse", F.x + 14, S0 - 3);
     if (R() < 0.04) cruise(g, "cornet", F.x, S0 - 8, -5, 1, 0.8);
   }
   const room = !crowded(g, cx);
   if (room) {
   }
   if (R() < 0.03) cruise(g, "trumpet", cx + 10, clamp(S0 - rand(8, 20), 20, S0 - 6), -4, 1, 0.8);
-  if (R() < 0.02) cruise(g, "gt", cx + 60, SAND_Y - rand(40, 100), -15, 2, 0.6, { pcd: rand(2, 6) });
-  if (R() < 8e-3) cruise(g, "thresher", cx + 60, SAND_Y - rand(50, 100), -16, 2, 0.6, { pcd: rand(2, 6) });
-  if (R() < 6e-3) cruise(g, "humpback", cx + 140, rand(34, 50), -10, 2, 0.25);
-  if (R() < 5e-3) cruise(g, "sperm", cx + 140, rand(40, 60), -8, 2, 0.25);
-  if (R() < 6e-3) school(g, "orca", cx + 80, rand(22, 40));
+  if (meet("gt")) cruise(g, "gt", cx + 60, SAND_Y - rand(40, 100), -15, 2, 0.6, { pcd: rand(2, 6) });
+  if (meet("thresher")) cruise(g, "thresher", cx + 60, SAND_Y - rand(50, 100), -16, 2, 0.6, { pcd: rand(2, 6) });
+  if (meet("humpback")) cruise(g, "humpback", cx + 140, rand(34, 50), -10, 2, 0.25);
+  if (meet("sperm")) cruise(g, "sperm", cx + 140, rand(40, 60), -8, 2, 0.25);
+  if (meet("orca")) school(g, "orca", cx + 80, rand(22, 40));
   if (room) {
   }
   if (!full) for (const key of zoneSchools(g.seed, cx)) {
@@ -279,42 +277,42 @@ function spawnCell(g, i) {
     const y = SCHOOL_AT[key](S0);
     if (y !== null) school(g, key, cx + 20, y, void 0, TIGHT[key]);
   }
-  if (full) return;
-  if (R() < 0.035) school(g, "dolphin", cx + 40, rand(16, 30));
-  if (R() < 0.025) school(g, "tuna", cx + 40, rand(30, 75));
-  if (R() < 0.012) school(g, "hammer", cx + 60, rand(35, 80));
-  if (R() < 0.02) school(g, "mobula", cx + 40, rand(20, 50));
-  if (R() < 0.012) {
+  for (const key of ["wtip", "nurse", "zebra", "hawksbill"]) if (meet(key) && (key !== "hawksbill" || S0 < SAND_Y)) still(g, key, cx + 20, restY(g, key, cx + 20));
+  if (meet("dolphin")) school(g, "dolphin", cx + 40, rand(16, 30));
+  if (meet("tuna")) school(g, "tuna", cx + 40, rand(30, 75));
+  if (meet("hammer")) school(g, "hammer", cx + 60, rand(35, 80));
+  if (meet("mobula")) school(g, "mobula", cx + 40, rand(20, 50));
+  if (meet("mola")) {
     const y = SAND_Y - rand(60, 110);
     cruise(g, "mola", cx + 50, y, -6, 2, 0.4);
     if (R() < 0.5) cruise(g, "remora", cx + 56, y + 8, -8, 1, 0.8);
   }
-  if (R() < 0.015) cruise(g, "sail", cx + 60, rand(18, 50), -26, 2, 0.6, { pcd: rand(2, 6) });
-  if (R() < 0.03) {
+  if (meet("sail")) cruise(g, "sail", cx + 60, rand(18, 50), -26, 2, 0.6, { pcd: rand(2, 6) });
+  if (meet("whale")) {
     const y = rand(22, 44);
     cruise(g, "whale", cx + 60, y, -9, 2, 0.4);
     cruise(g, "remora", cx + 50, y + 10, -10, 1, 0.8);
     if (R() < 0.5) cruise(g, "remora", cx + 70, y + 10, -10, 1, 0.8);
   }
-  if (R() < 0.012) {
+  if (meet("bluewhale")) {
     const y = rand(34, 52);
     cruise(g, "bluewhale", cx + 160, y, -11, 2, 0.25);
   }
-  if (R() < 0.02) still(g, "snake", cx + 10, freeY(g, "snake", cx + 10, S0 - 8), { st: "surface", up: 0 });
-  if (R() < 0.05) still(g, "turtle", cx + 20, freeY(g, "turtle", cx + 20, S0 - 8), { st: "surface", up: 0 });
-  if (R() < 0.07) cruise(g, "jelly", cx + 20, SAND_Y - rand(35, 100), -2, 6, 0.8);
-  if (R() < 0.025) {
+  if (!full && R() < 0.02) still(g, "snake", cx + 10, freeY(g, "snake", cx + 10, S0 - 8), { st: "surface", up: 0 });
+  if (!full && R() < 0.05) still(g, "turtle", cx + 20, freeY(g, "turtle", cx + 20, S0 - 8), { st: "surface", up: 0 });
+  if (!full && R() < 0.07) cruise(g, "jelly", cx + 20, SAND_Y - rand(35, 100), -2, 6, 0.8);
+  if (meet("manta")) {
     const y = SAND_Y - rand(75, 110);
     cruise(g, "manta", cx + 40, y, -16, 3, 0.8);
     if (R() < 0.6) cruise(g, "remora", cx + 44, y + 5, -16, 1, 0.8);
   }
-  if (R() < 0.03) {
+  if (meet("bump")) {
     const n = 2 + Math.floor(R() * 2);
     for (let k = 0; k < n; k++) cruise(g, "bump", cx + k * 24, S0 - 13 - k * 3, -5, 0.5, 1.6);
   }
-  if (R() < 0.03) cruise(g, "napo", cx + 30, SAND_Y - rand(30, 60), -7, 3, 0.5);
-  if (R() < 0.03) cruise(g, "btip", cx + 40, rand(18, 45), -18, 2, 0.7, { pcd: rand(2, 6) });
-  if (R() < 0.03) cruise(g, "grey", cx + 40, SAND_Y - rand(80, 120), -22, 2, 0.7, { pcd: rand(2, 6) });
+  if (meet("napo")) cruise(g, "napo", cx + 30, SAND_Y - rand(30, 60), -7, 3, 0.5);
+  if (meet("btip")) cruise(g, "btip", cx + 40, rand(18, 45), -18, 2, 0.7, { pcd: rand(2, 6) });
+  if (meet("grey")) cruise(g, "grey", cx + 40, SAND_Y - rand(80, 120), -22, 2, 0.7, { pcd: rand(2, 6) });
 }
 function spawnAround(g) {
   if (g.noSpawn) return;
