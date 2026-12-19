@@ -17,28 +17,26 @@ export function reachExt(rt: number): number {
 }
 const blocked = (g: Game, x: number, y: number) => solidAt(g.seed, x, y, DIVER_HW, DIVER_HH);
 
-/** 這次伸手摸到哪一隻：手的範圍內（重疊也算）、沒躲起來、5 秒內沒摸過、中間沒有隔著地形，取最近的 */
-function findTarget(g: Game, d: Diver, ext: number): Creature | null {
+/** 這次伸手現在摸得到哪些：手的範圍內（重疊也算）、沒躲起來、5 秒內沒摸過、中間沒有隔著地形。全部都算 */
+function findTargets(g: Game, d: Diver, ext: number): Creature[] {
   const xa = d.x - d.face * DIVER_HW, xb = d.x + d.face * (DIVER_HW + d.rl * ext), lo = Math.min(xa, xb), hi = Math.max(xa, xb);
-  let target: Creature | null = null, best = 1e9;
+  const out: Creature[] = [];
   for (const o of g.cr) {
     const s = SPECIES[o.sp];
     if (o.st === 'hide' || o.st === 'dive' || o.st === 'charge' || o.st === 'leap' || g.time - (o.tb[d.id] ?? -99) < RETOUCH_T) continue;
     if (o.x + s.hw + 1 < lo || o.x - s.hw - 1 > hi || Math.abs(o.y - d.y) > s.hh + 3) continue;
-    const q = Math.abs(o.x - d.x);
-    if (q >= best) continue;
     const px = clamp(d.x, o.x - s.hw, o.x + s.hw);   // 生物身上離潛水員最近的那一點
     if (lineBlocked(g.seed, d.x, d.y, px, o.y)) continue;   // 不能隔牆摸
-    best = q; target = o;
+    out.push(o);
   }
-  return target;
+  return out;
 }
 
-function touch(g: Game, d: Diver, o: Creature): void {
+function touch(g: Game, d: Diver, o: Creature, seen: boolean): void {
   const s = SPECIES[o.sp], c = g.coach;
   d.hit = true; o.tb[d.id] = g.time; d.dex.add(s.key);
   if (s.fine > 0) {
-    if (coachSees(g, d)) {   // 摸到的那一下在教練視線內：被抓，罰這隻生物的金額
+    if (seen) {   // 摸到的那一下在教練視線內：被抓，罰這隻生物的金額
       d.score -= s.fine; d.stun = STUN_T; d.rt = 0; d.ch = 0;
       g.ev.push(['c', d.id, r1(o.x), r1(o.y), s.fine]);
     } else {                 // 偷摸成功：離教練越近加成越高
@@ -89,7 +87,7 @@ export function stepDiver(g: Game, d: Diver, dt: number): void {
   if (d.rt > 0) {            // 手正在伸出去
     d.rt -= dt;
     const ext = reachExt(Math.max(d.rt, 0));
-    if (!d.hit && ext > 0) { const o = findTarget(g, d, ext); if (o) touch(g, d, o); }
+    if (ext > 0) { const seen = coachSees(g, d); for (const o of findTargets(g, d, ext)) touch(g, d, o, seen); }   // 手掃過的每一隻都算
     if (!d.hit && !d.ck && ext > 0) {   // 手沒摸到生物、卻伸進珊瑚裡
       const tip = d.x + d.face * (DIVER_HW + d.rl * ext);
       if (coralAt(g.seed, tip - 1, tip + 1, d.y - 1, d.y + 1)) { d.ck = true; if (d.cc <= 0) coralFine(g, d, tip, d.y); }

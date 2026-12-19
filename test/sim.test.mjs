@@ -62,6 +62,15 @@ test('伸手：蓄滿摸得到 26px 外的，輕按摸不到；重疊也算；5 
   reach(g); assert.equal(me(g).score, 0, '頭朝左時摸不到右邊的');
 });
 
+test('伸手掃過的每一隻都算分；被看到時那一下摸到的每一隻都罰', () => {
+  const g = mk(); const d = me(g); d.x = -200; g.coach.x = -80;
+  addCreature(g, 'star', d.x + 12, d.y); addCreature(g, 'cuke', d.x + 20, d.y); addCreature(g, 'slug', d.x + 29, d.y); addCreature(g, 'star', d.x + 60, d.y);
+  reach(g); assert.equal(d.score, 15, '手範圍內三隻各 5 千，太遠的那隻不算'); assert.equal(evs(g, 't').length, 3);
+  const g2 = mk(); const d2 = me(g2); d2.x = 40; d2.y = g2.coach.y;
+  addCreature(g2, 'star', d2.x + 8, d2.y); addCreature(g2, 'cuke', d2.x + 9, d2.y); addCreature(g2, 'slug', d2.x + 30, d2.y);
+  reach(g2); assert.equal(d2.score, -10, '被看到：同時摸到的兩隻都罰，後面那隻還沒摸到不算');
+});
+
 test('教練視線：在視線內摸到才罰；空摸不罰；背後不罰', () => {
   let g = mk(); me(g).x = 40; me(g).y = g.coach.y;   // 教練面朝右，潛水員在前方
   assert.equal(coachSees(g, me(g)), true);
@@ -354,7 +363,7 @@ test('魚不會游進石頭和地形裡（多個種子、自動生成、跑 40 �
     const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed); g.gt = 1e9; const d = me(g); d.lock = 0; g.ph = PH.BOTTOM; g.coach.y = S - 20;
     let t = 0; run(g, 40, () => { t += DT; d.x = g.coach.x - 20 + Math.sin(t * 0.8) * 60; d.y = S - 60 + Math.sin(t * 1.3) * 40; d.inp = { dx: 0, dy: 0, k: 0 };
       if (Math.round(t * 30) % 6) return;
-      for (const c of g.cr) { const s = SPECIES[c.sp]; if (c.st === 'hide' || c.st === 'dive' || c.st === 'ride') continue; total++; const rest = s.move === 'still' && c.st === 'idle'; if (solidAt(seed, c.x, c.y, (rest ? Math.min(s.hw, 13) : Math.min(s.hw, 5)) - 0.5, (rest ? Math.min(s.hh, 8) : Math.min(s.hh, 8)) - 0.5)) { inside++; bad[s.key + ':' + c.st] = (bad[s.key + ':' + c.st] || 0) + 1; } } });
+      for (const c of g.cr) { const s = SPECIES[c.sp]; if (c.st === 'hide' || c.st === 'dive') continue; total++; const rest = s.move === 'still' && c.st === 'idle'; if (solidAt(seed, c.x, c.y, (rest ? Math.min(s.hw, 13) : Math.min(s.hw, 5)) - 0.5, (rest ? Math.min(s.hh, 8) : Math.min(s.hh, 8)) - 0.5)) { inside++; bad[s.key + ':' + c.st] = (bad[s.key + ':' + c.st] || 0) + 1; } } });
   }
   assert.ok(total > 20000, '樣本數 ' + total);
   assert.equal(inside, 0, `${inside} / ${total} 次在石頭裡 ` + JSON.stringify(bad));

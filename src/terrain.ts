@@ -73,7 +73,11 @@ export const groundY = (seed: number, x: number) => SAND_Y - gh(seed, x);
 
 /** 這個大小的東西在這個位置會不會卡進礁石或大地形 */
 export function solidAt(seed: number, x: number, y: number, hw: number, hh: number): boolean {
-  if (y + hh > Math.min(groundY(seed, x - hw + 1), groundY(seed, x), groundY(seed, x + hw - 1))) return true;
+  for (let px = x - hw + 1; ; px += GCOL) {   // 身體底下每一根礁石都要看（寬的生物會跨好幾根）
+    const q = Math.min(px, x + hw - 1);
+    if (y + hh > groundY(seed, q)) return true;
+    if (q >= x + hw - 1) break;
+  }
   const L = lmAt(seed, x);
   if (!L) return false;
   for (const b of LM_SOLID[L.type]) {

@@ -279,7 +279,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       const tx = h.x + Math.sin(c.ph) * hs.hw * 0.4, ty = Math.min(h.y + Math.min(hs.hh, 9) + 1, SAND_Y - 2), m = Math.hypot(tx - c.x, ty - c.y);
       c.vx = h.vx || (h.cruise ? h.cruise.vx : 0);
       if (m > 4) { c.vx = (tx - c.x) / m * 70; if (!tryMove(g, c, c.x + c.vx * dt, c.y + (ty - c.y) / m * 70 * dt, dt)) { c.ccd = 3; calm(g, c); } }   // 還沒貼上：快速游過去
-      else { c.x = tx; c.y = ty; }
+      else if (!solidAt(g.seed, tx, ty, Math.min(s.hw, 5), Math.min(s.hh, 8))) { c.x = tx; c.y = ty; }   // 宿主貼著礁石時不跟進石頭裡
       break;
     }
     case 'school': break;   // 由 boids.ts 處理

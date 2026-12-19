@@ -62,7 +62,11 @@ function gh(seed, x) {
 }
 const groundY = (seed, x) => SAND_Y - gh(seed, x);
 function solidAt(seed, x, y, hw, hh) {
-  if (y + hh > Math.min(groundY(seed, x - hw + 1), groundY(seed, x), groundY(seed, x + hw - 1))) return true;
+  for (let px = x - hw + 1; ; px += GCOL) {
+    const q = Math.min(px, x + hw - 1);
+    if (y + hh > groundY(seed, q)) return true;
+    if (q >= x + hw - 1) break;
+  }
   const L = lmAt(seed, x);
   if (!L) return false;
   for (const b of LM_SOLID[L.type]) {

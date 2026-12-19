@@ -28,29 +28,26 @@ function reachExt(rt) {
   return t < 0.18 ? t / 0.18 : t < 0.28 ? 1 : Math.max(0, 1 - (t - 0.28) / 0.12);
 }
 const blocked = (g, x, y) => solidAt(g.seed, x, y, DIVER_HW, DIVER_HH);
-function findTarget(g, d, ext) {
+function findTargets(g, d, ext) {
   const xa = d.x - d.face * DIVER_HW, xb = d.x + d.face * (DIVER_HW + d.rl * ext), lo = Math.min(xa, xb), hi = Math.max(xa, xb);
-  let target = null, best = 1e9;
+  const out = [];
   for (const o of g.cr) {
     const s = SPECIES[o.sp];
     if (o.st === "hide" || o.st === "dive" || o.st === "charge" || o.st === "leap" || g.time - (o.tb[d.id] ?? -99) < RETOUCH_T) continue;
     if (o.x + s.hw + 1 < lo || o.x - s.hw - 1 > hi || Math.abs(o.y - d.y) > s.hh + 3) continue;
-    const q = Math.abs(o.x - d.x);
-    if (q >= best) continue;
     const px = clamp(d.x, o.x - s.hw, o.x + s.hw);
     if (lineBlocked(g.seed, d.x, d.y, px, o.y)) continue;
-    best = q;
-    target = o;
+    out.push(o);
   }
-  return target;
+  return out;
 }
-function touch(g, d, o) {
+function touch(g, d, o, seen) {
   const s = SPECIES[o.sp], c = g.coach;
   d.hit = true;
   o.tb[d.id] = g.time;
   d.dex.add(s.key);
   if (s.fine > 0) {
-    if (coachSees(g, d)) {
+    if (seen) {
       d.score -= s.fine;
       d.stun = STUN_T;
       d.rt = 0;
@@ -116,9 +113,9 @@ function stepDiver(g, d, dt) {
   if (d.rt > 0) {
     d.rt -= dt;
     const ext = reachExt(Math.max(d.rt, 0));
-    if (!d.hit && ext > 0) {
-      const o = findTarget(g, d, ext);
-      if (o) touch(g, d, o);
+    if (ext > 0) {
+      const seen = coachSees(g, d);
+      for (const o of findTargets(g, d, ext)) touch(g, d, o, seen);
     }
     if (!d.hit && !d.ck && ext > 0) {
       const tip = d.x + d.face * (DIVER_HW + d.rl * ext);

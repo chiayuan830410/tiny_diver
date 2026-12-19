@@ -473,7 +473,7 @@ function stepOne(g, c, s, dt, divers, tick) {
           c.ccd = 3;
           calm(g, c);
         }
-      } else {
+      } else if (!solidAt(g.seed, tx, ty, Math.min(s.hw, 5), Math.min(s.hh, 8))) {
         c.x = tx;
         c.y = ty;
       }
