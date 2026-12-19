@@ -92,7 +92,7 @@ body{display:flex;align-items:center;justify-content:center}
       <li>摸法：按住蓄力，放開時手往頭朝的方向伸出去，蓄越久伸越遠。</li>
       <li>黃色扇形是教練的視線，在裡面摸到會被抓，倒扣同樣的金額。教練會不定時回頭。</li>
       <li>離教練越近偷摸成功，加成越高：1 公尺內 ×5、5 公尺 ×3、10 公尺 ×1，中間照比例，10 公尺外不加成。</li>
-      <li>畫面上看不到教練，每秒罰 1千。</li>
+      <li>離教練超過 20 公尺，每秒罰 1千。</li>
       <li>每隻生物每人只算一次。</li>
       <li>海膽、水母、獅子魚有毒，摸了要付醫藥費。小丑魚、海龜、裸胸鯙可能咬人。</li>
       <li>礁鯊、小丑砲彈被摸可能衝過來，看到紅色驚嘆號要往旁邊閃。</li>
@@ -158,7 +158,8 @@ const DEPLOY_T = 2.5;            // 教練打浮力袋的動作秒數（充氣�
 const SPAWN_R = 270;             // 每個潛水員和教練周圍多遠內會生成生物（像素）
 const FREE_R = 330;              // 離所有潛水員和教練都超過這個距離的生物直接釋放（比生成範圍大一點，避免剛生出來就被釋放）
 const STOP_FINE = 10;            // 集合、打浮力袋、上升、安全停留、出水時不在教練的圈圈內，每秒罰多少（千元）＝1萬
-const UNSEEN_FINE = 1;           // 畫面上看不到教練，每秒罰多少（千元）＝1千
+const UNSEEN_FINE = 1;           // 離教練太遠，每秒罰多少（千元）＝1千
+const UNSEEN_M = 20;             // 離教練超過幾公尺開始罰
 const STOP_Y = 5 * (16 / 1.7);   // 5 米深的位置（像素）
 const ASCENT_SPEED = 16;         // 教練上升速度 px/s
 const VIEW_X = 210, VIEW_Y = 135; // 只傳送、只計算潛水員周圍這個範圍內的生物（像素）
@@ -168,7 +169,7 @@ const COACH_RISE = 60;           // 教練偶爾離開海床往上游，最高�
 const GATHER_GAP = [25, 45];      // 一次集合結束後，隔幾秒再搖下一次鈴（隨機）
 const GATHER_WARN = 10;          // 搖鈴後幾秒開始集合
 const GATHER_T = 3;              // 集合持續幾秒，這段時間不在圈圈內每秒罰 STOP_FINE
-const FINE_TXT = ['100 bar 沒跟上教練', '不在教練的圈圈內', '', '看不到教練'];
+const FINE_TXT = ['100 bar 沒跟上教練', '不在教練的圈圈內', '', '離教練太遠'];
 const AIR0 = 200;                // 起始殘壓 bar
 const WARN_AIR = 115;            // 殘壓低於多少開始提醒回教練身邊
 const END_DIST_M = 1;            // 結束時要在教練幾公尺內
@@ -390,9 +391,8 @@ function stepGame(g, dt) {
   const ringOn = g.ga > 0 || (g.ph >= 1 && g.ph <= 3);
   for (const d of g.divers.values()) {
     if (ringOn && coachDist(c, d) / PXM > MID_DIST_M) { d.far += dt; if (d.far >= 1) { d.far -= 1; d.score -= STOP_FINE; g.ev.push(['f', d.id, r1(d.x), r1(d.y), STOP_FINE, 1]); } } else d.far = 0;
-    // 畫面上看不到教練（依每個玩家自己的畫面大小算），每秒罰一次
-    const sx = c.x - (d.x - d.vw / 2 + 20), sy = c.y - clamp(d.y - d.vh * 0.62, -34, WORLD_H - d.vh);
-    if (sx < 0 || sx > d.vw || sy < 0 || sy > d.vh) { d.uns += dt; if (d.uns >= 1) { d.uns -= 1; d.score -= UNSEEN_FINE; g.ev.push(['f', d.id, r1(d.x), r1(d.y), UNSEEN_FINE, 3]); } } else d.uns = 0;
+    // 離教練超過 20 公尺，每秒罰一次
+    if (coachDist(c, d) / PXM > UNSEEN_M) { d.uns += dt; if (d.uns >= 1) { d.uns -= 1; d.score -= UNSEEN_FINE; g.ev.push(['f', d.id, r1(d.x), r1(d.y), UNSEEN_FINE, 3]); } } else d.uns = 0;
   }
   if (g.ph === 0 && c.st === 0 && c.stop <= 0 && c.gap <= 0 && g.gw <= 0 && g.ga <= 0) {
     for (const o of g.cr) { if (o.seen || o.vx !== undefined || o.m === 2 || o.y < SAND_Y - 40) continue;
