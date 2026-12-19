@@ -105,7 +105,7 @@ function tryHunt(g: Game, c: Creature, s: Species): void {
   if ((c.pcd -= 0.25) > 0) return;
   let best = P.range, prey: Creature | null = null;
   for (const q of g.cr) {
-    if (q.dead || q.st === 'hide' || q.st === 'dive' || !P.keys.includes(SPECIES[q.sp].key)) continue;
+    if (q.dead || q.st === 'hide' || q.st === 'dive' || q.st === 'leap' || !P.keys.includes(SPECIES[q.sp].key)) continue;
     const dd = Math.hypot(q.x - c.x, q.y - c.y);
     if (dd < best) { best = dd; prey = q; }
   }
@@ -115,7 +115,7 @@ function tryHunt(g: Game, c: Creature, s: Species): void {
 function stepHunt(g: Game, c: Creature, s: Species, dt: number): void {
   const P = s.prey!, q = g.cr.find(k => k.id === c.target);
   c.t -= dt;
-  let done = !q || q.dead || c.t <= 0;
+  let done = !q || q.dead || q.st === 'leap' || c.t <= 0;   // 飛魚跳出水面就追不到了
   if (q && !done) {
     const dx = q.x - c.x, dy = q.y - c.y, m = Math.hypot(dx, dy) || 1;
     c.vx = dx / m * P.speed; c.vy = dy / m * P.speed;
@@ -225,6 +225,13 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
         const floor = groundY(g.seed, c.x) - s.hh;
         if (c.y >= floor || solidAt(g.seed, c.x, c.y, hw, hh)) settle(c, c.x, Math.min(c.y, floor));
       }
+      break;
+    }
+    case 'leap': {   // 飛魚：衝出水面，張開胸鰭滑翔一段，再落回水裡
+      const T = 1.1, u = 1 - (c.t -= dt) / T;
+      c.x += c.vx * dt;
+      if (u >= 1) { c.y = 9; c.st = 'school'; c.t = 3; c.panic = 0.3; c.vx = Math.sign(c.vx) * 16; c.vy = 2; g.ev.push(['s', 0, r1(c.x), 0]); break; }
+      c.y = c.ty + (9 - c.ty) * u - Math.sin(Math.PI * u) * (c.ty * 0.5 + 16);
       break;
     }
     case 'school': break;   // 由 boids.ts 處理

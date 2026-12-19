@@ -91,6 +91,8 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     const sp = Math.hypot(c.vx, c.vy) || 0.01, want = P.speed * (c.panic > 0 ? 2.6 : 1), next = sp + (want - sp) * Math.min(1, 4 * dt);
     c.vx *= next / sp; c.vy *= next / sp;
     if (c.panic > 0) c.panic -= dt;
+    if (c.t > 0) c.t -= dt;   // 飛魚：剛跳過，要隔一下才會再跳
+    else if (SPECIES[c.sp].leap && c.panic > 0.5 && c.y < 36) { c.st = 'leap'; c.t = 1.1; c.ty = c.y; c.vx = (c.vx < 0 ? -1 : 1) * 75; continue; }
     if (!tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) { c.vx = -c.vx; c.vy = -c.vy * 0.5; }   // 撞到地形繞不過去就掉頭
   }
 }

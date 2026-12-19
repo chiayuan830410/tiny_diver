@@ -38,6 +38,7 @@ export interface Species {
   shy?: { r: number; into: 'hide' | 'dive' };    // 人靠近就躲
   prey?: { keys: string[]; range: number; speed: number; cd: [number, number]; seek?: number };   // 吃誰；seek 是會被多遠的魚群吸引
   school?: School;
+  leap?: boolean;               // 受驚時會跳出水面滑翔（飛魚）
 }
 
 /* ---------- 大型生物的圖是算出來的 ---------- */
@@ -106,14 +107,14 @@ export const SPECIES: Species[] = [
     prey: { keys: ['crab'], range: 32, speed: 60, cd: [10, 16] },
     rows: ['..rrrrr..', '.rrrrrrr.', '.rwkrwkr.', '.rrrrrrr.', '..rrrrr..', '.r.r.r.r.', 'r..r.r..r'], pal: { r: '#c8553d', w: '#fff', k: '#000' } },
   { key: 'moray', name: '裸胸鯙', fine: 20, hw: 4, hh: 2, move: 'still', react: 'hide', hideT: 4, bite: { p: 0.5, cost: 50, text: '被裸胸鯙咬' },
-    prey: { keys: ['domino', 'bait', 'sgt', 'grunt', 'goat', 'crab'], range: 18, speed: 95, cd: [8, 14] },
+    prey: { keys: ['domino', 'bait', 'glass', 'sgt', 'grunt', 'goat', 'crab'], range: 18, speed: 95, cd: [8, 14] },
     rows: ['....yyyy..', '..ydyyeyy.', 'yyyydyyyyy', '..yyydyww.', '....yyy...'], pal: { y: '#b89b3c', d: '#5e4a1a', e: '#000', w: '#fff' } },
   { key: 'geel', name: '花園鰻', fine: 20, hw: 1, hh: 4, move: 'still', react: 'hide', hideT: 3, shy: { r: 20, into: 'hide' },
     rows: ['.h.', 'hek', '.h.', '.b.', '.h.', '.b.', '.h.', '.b.', '.h.'], pal: { h: '#f3ecd2', b: '#3b3b3b', e: '#000', k: '#f3ecd2' } },
   { key: 'bfly', name: '蝶魚', fine: 10, hw: 3, hh: 3, move: 'hover', react: 'flee',
     rows: ['.yyyy..', 'ywwkwy.', 'ywwkwyy', 'ywwkwyy', 'ywwwwy.', '.yyyy..'], pal: { y: '#ffd400', w: '#fff', k: '#111' } },
   { key: 'lion', name: '獅子魚', fine: 0, hw: 5, hh: 3, move: 'hover', react: 'stay', venom: { cost: 30, text: '被獅子魚刺到' },
-    prey: { keys: ['domino', 'bait'], range: 18, speed: 70, cd: [10, 16] },
+    prey: { keys: ['domino', 'bait', 'glass'], range: 18, speed: 70, cd: [10, 16] },
     rows: ['r.r.r.r....', '.rwrwrwr...', 'rwrwrwrwrr.', 'wrwrwrwrer.', 'rwrwrwrwrr.', '.rwrwrwr...', 'r.r.r.r....'], pal: { r: '#b3261e', w: '#fff3e0', e: '#000' } },
   { key: 'parrot', name: '鸚哥魚', fine: 20, hw: 5, hh: 3, move: 'hover', react: 'flee',
     rows: ['..tttttt..', '.ttttttet.', 'pttttttttb', 'pttttttttb', '.tttttpt..', '..tttt....'], pal: { t: '#2fc4b2', p: '#ff7fbf', b: '#ffd27a', e: '#000' } },
@@ -162,7 +163,7 @@ export const SPECIES: Species[] = [
     school: { n: [30, 42], sense: 36, sepR: 6, speed: 20, sep: 45, ali: 0.9, coh: 0.5, fear: 30, travel: 5, urge: 0.12, stay: 0.4 },
     rows: ['.sss.k', 'essskk', '.sss.k'], pal: { s: '#d5dde5', e: '#000', k: '#e8c84a' } },
   { key: 'grouper', name: '石斑', fine: 50, hw: 7, hh: 4, left: true, move: 'hover', react: 'flee',
-    prey: { keys: ['domino', 'bait', 'sgt', 'grunt', 'crab', 'lobster'], range: 24, speed: 105, cd: [8, 14] },
+    prey: { keys: ['domino', 'bait', 'glass', 'sgt', 'grunt', 'crab', 'lobster'], range: 24, speed: 105, cd: [8, 14] },
     rows: ['....bbbbbb....', '..bbbdbbbdbb..', '.bebbbbdbbbbb.t', 'lbbbdbbbbbdbbtt', 'lbbbbbdbbbbbbtt', '.bbdbbbbbdbbb.t', '..bbbbbdbbbb..', '....bbbbbb....'], pal: { b: '#8a6a4a', d: '#5e4530', e: '#000', l: '#c9a27a', t: '#6e543a' } },
   { key: 'lobster', name: '龍蝦', fine: 30, hw: 5, hh: 3, left: true, move: 'still', react: 'hide', hideT: 5,
     rows: ['a.a.......', '.arrrrrr..', 'akrrrrrrrt', '.rrrrrrrtt', '..l.l.l...'], pal: { r: '#c0392b', a: '#e67e5a', k: '#000', l: '#8e2a1f', t: '#e67e5a' } },
@@ -182,10 +183,29 @@ export const SPECIES: Species[] = [
     rows: ['ess.', '.sst'], pal: { s: '#e6eef5', e: '#000', t: '#b8c4d0' } },
   { key: 'dolphin', name: '海豚', fine: 300, hw: 10, hh: 4, left: true, isProtected: true, move: 'school', react: 'flee',
     school: { n: [3, 5], sense: 70, sepR: 16, speed: 22, sep: 30, ali: 1.5, coh: 0.8, fear: 24, travel: 12, urge: 0.9, stay: 0 },
-    prey: { keys: ['bait', 'sgt', 'grunt'], range: 85, speed: 145, cd: [8, 14] },
+    prey: { keys: ['bait', 'flying', 'sgt', 'grunt'], range: 85, speed: 145, cd: [8, 14] },
     rows: ['........dd..........', '.......dddd.........', '...ddddddddddd......', '.dddeddddddddddd...t', 'bbddddddddddddddd.tt', '..wwwwwwwwwwddddddt.', '....wwwwww...ddd....', '......d.............'], pal: { d: '#6f8aa3', w: '#dfe7ee', b: '#8fa5b8', e: '#000', t: '#5d778f' } },
   { key: 'bluewhale', name: '藍鯨', fine: 300, hw: 95, hh: 11, left: true, isProtected: true, move: 'cruise', react: 'stay',
     rows: blueWhaleRows(), pal: { b: '#4f6f8f', w: '#c9d6e2', g: '#a9bccd', m: '#6f8dab', e: '#000' } },
+  // 旗魚：大洋性，單獨在上層快速巡游，會繞著小魚群打轉再衝進去
+  { key: 'sail', name: '旗魚', fine: 100, hw: 13, hh: 4, left: true, move: 'cruise', react: 'flee', fleeSpeed: 90,
+    prey: { keys: ['bait', 'flying'], range: 110, speed: 170, cd: [8, 14], seek: 150 },
+    rows: ['......ddddddddd...........', '.....dddddddddddd.........', '.....dddddddddddddd......k', '......bbbbbbbbbbbbbbb...kk', 'wwwwwbebbbbbbbbbbbbbbbbkk.', '......sssssssssssssss...kk', '........ssssssssss.......k', '.........k................'],
+    pal: { d: '#2b3f8a', b: '#35507a', s: '#cfd8e0', w: '#aab4c0', e: '#000', k: '#22304f' } },
+  // 金槍魚：幾隻一群在中上層一直往前游，停不下來（urge 很高）
+  { key: 'tuna', name: '金槍魚', fine: 50, hw: 7, hh: 3, left: true, move: 'school', react: 'flee',
+    school: { n: [3, 6], sense: 70, sepR: 14, speed: 26, sep: 30, ali: 1.6, coh: 0.6, fear: 28, travel: 14, urge: 0.95, stay: 0 },
+    prey: { keys: ['bait', 'flying'], range: 90, speed: 150, cd: [8, 14] },
+    rows: ['....k.......k.', '..bbbbbbb..kk.', '.bebbbbbbbbk..', 'ssssssssssyk..', '..sssssss..kk.', '....y.......k.'],
+    pal: { b: '#27406b', s: '#d5dde5', y: '#ffd400', e: '#000', k: '#1b2d4f' } },
+  // 玻璃魚：半透明的小魚，白天密密地擠在洞穴、沉船、礁棚底下的暗處
+  { key: 'glass', name: '玻璃魚', fine: 5, hw: 2, hh: 1, left: true, move: 'school', react: 'flee',
+    school: { n: [22, 30], sense: 20, sepR: 4, speed: 7, sep: 60, ali: 0.8, coh: 1.2, fear: 18, travel: 1, urge: 0.05, stay: 0, anchor: 0.5 },
+    rows: ['egg.', '.ggt'], pal: { g: '#f3c98b', e: '#000', t: '#ffe9c4' } },
+  // 飛魚：貼著水面成群游，受驚就跳出水面滑翔一段
+  { key: 'flying', name: '飛魚', fine: 10, hw: 3.5, hh: 1.5, left: true, move: 'school', react: 'flee', leap: true,
+    school: { n: [6, 10], sense: 40, sepR: 7, speed: 16, sep: 40, ali: 1.4, coh: 0.7, fear: 34, travel: 8, urge: 0.7, stay: 0 },
+    rows: ['..ww...', 'ebbbbbt', '.sss..t'], pal: { b: '#3f6fb5', s: '#e6eef5', w: '#bfd6f0', e: '#000', t: '#2d4f85' } },
 ];
 
 export const SP: Record<string, number> = {};

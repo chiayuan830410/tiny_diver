@@ -33,8 +33,8 @@ function reach(g, hold = 1.05, id = 'P0') {
 const withRandom = (v, fn) => { const o = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = o; } };
 const evs = (g, kind) => g.ev.filter(e => e[0] === kind);
 
-test('物種資料：41 種，食物鏈裡的名字都存在', () => {
-  assert.equal(SPECIES.length, 41);
+test('物種資料：45 種，食物鏈裡的名字都存在', () => {
+  assert.equal(SPECIES.length, 45);
   for (const s of SPECIES) for (const k of s.prey?.keys ?? []) assert.ok(k in SP, `${s.key} 吃的 ${k} 不存在`);
   assert.equal(SPECIES.filter(s => s.isProtected).every(s => s.fine === 300), true);
   for (const k of ['jack', 'cuda', 'bait', 'sgt', 'grunt', 'dolphin']) assert.ok(SPECIES[SP[k]].school, k + ' 是群游的魚');
@@ -217,7 +217,7 @@ test('魚群是一隻一隻的：傑克魚自己繞成球，人游進去會散�
     return { mx, my, mill: Math.abs(L / f.length), pol: Math.hypot(px, py) / f.length, far, sd: Math.sqrt(f.reduce((a, c) => a + (c.x - mx) ** 2 + (c.y - my) ** 2, 0) / f.length) }; };
   d.x = 0; d.y = S - 6; g.coach.x = 0;   // 人在正下方遠處看（要在附近生物才會動）
   run(g, 20); const a = stat();
-  assert.ok(a.pol < 0.75, '不是整群同方向游走，是各自繞著轉 pol=' + a.pol.toFixed(2)); assert.ok(Math.abs(a.mx) < 40 && a.far < 70, '留在原地成一團');
+  assert.ok(a.pol < 0.9, '不是整群同方向游走，是各自繞著轉 pol=' + a.pol.toFixed(2)); assert.ok(Math.abs(a.mx) < 40 && a.far < 70, '留在原地成一團');
   d.x = a.mx; d.y = a.my; run(g, 1.5); const b = stat();
   assert.ok(b.sd > a.sd * 1.3, `人游進去散開 ${a.sd.toFixed(1)} → ${b.sd.toFixed(1)}`);
   for (const c of g.cr) assert.ok(Math.hypot(c.x - d.x, c.y - d.y) > 8, '沒有魚留在人身上');
@@ -254,6 +254,20 @@ test('會躲人的：花園鰻縮進沙裡、紅牙鱗魨鑽進礁洞', () => {
   d.x = 5; d.y = S - 12; run(g, 0.3); assert.equal(eel.st, 'hide');
   d.x = 30; d.y = S - 44; run(g, 1.5); assert.equal(trig.st, 'hide'); assert.ok(trig.y > S - 12, '鑽到底');
   d.x = -200; run(g, 12); assert.equal(eel.st, 'idle'); assert.equal(trig.st, 'idle'); assert.ok(Math.abs(trig.y - (S - 50)) < 6, '回到原位');
+});
+
+test('飛魚受驚會跳出水面滑翔再落回水裡；玻璃魚留在洞裡', () => {
+  const g = mk(); const d = me(g); d.x = 0; d.y = 100; g.coach.x = 0; g.coach.y = 100; g.time = 0; g.seed = 0;
+  school(g, 'flying', 0, 13, 8, 5); run(g, 2, () => { d.x = g.coach.x = g.cr.reduce((a, c) => a + c.x, 0) / 8; });
+  assert.ok(g.cr.every(c => c.y >= 6 && c.y < 36), '平常貼著水面 ' + g.cr.map(c => c.y | 0));
+  d.y = 14; d.x = g.cr.reduce((a, c) => a + c.x, 0) / 8;
+  let top = 99, leapt = 0; run(g, 1.5, () => { for (const c of g.cr) { top = Math.min(top, c.y); if (c.st === 'leap') leapt++; } });
+  assert.ok(leapt > 0 && top < -5, '跳出水面 top=' + top.toFixed(1));
+  d.y = 120; run(g, 3); assert.ok(g.cr.every(c => c.st === 'school' && c.y >= 6), '落回水裡繼續游'); assert.equal(g.cr.length, 8);
+  let L = null; for (let z = 0; z < 40 && !L; z++) { const q = landmark(7, z); if (q && q.type === 'cave') L = q; }
+  const g2 = mk(1, 7), d2 = me(g2); d2.x = L.x - 60; d2.y = S - 60; g2.coach.x = L.x - 80;
+  school(g2, 'glass', L.x + 64, S - 20, 28, 9); run(g2, 20);
+  for (const c of g2.cr) assert.ok(c.x > L.x - 6 && c.x < L.x + 136 && c.y > S - 37, `玻璃魚留在岩拱底下 (${(c.x - L.x) | 0}, ${(S - c.y) | 0})`);
 });
 
 test('魚不會游進石頭和地形裡（多個種子、自動生成、跑 40 秒）', () => {

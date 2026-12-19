@@ -162,6 +162,11 @@ function drawCreatures(cx, cy, t, ia) {
     const px = Math.round(x - s.w / 2) - cx + ox, py = Math.round(y - s.h / 2) - cy + oy;
     if (sp === PUFFER && look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));
     else ctx.drawImage(img, px, py);
+    if (look === LOOK.LEAP) {
+      ctx.fillStyle = "#dcecff";
+      ctx.fillRect(px + 1, py - 1, 5, 1);
+      ctx.fillRect(px + 2, py + 3, 4, 1);
+    }
     if (look === LOOK.WARN || look === LOOK.CHARGE) {
       ctx.fillStyle = "#ff3b3b";
       ctx.fillRect(Math.round(x) - cx, py - 8, 2, 4);

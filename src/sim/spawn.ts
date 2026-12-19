@@ -20,10 +20,10 @@ function cruise(g: Game, key: string, x: number, y: number, vx: number, amp: num
   return addCreature(g, key, x, y, { cruise: { vx, amp, wf, by: y }, vx, ...init });
 }
 /** 在 (x, y) 附近放下一群同種的魚。每隻都是獨立的個體 */
-export function school(g: Game, key: string, x: number, y: number, n?: number): void {
+export function school(g: Game, key: string, x: number, y: number, n?: number, tight?: number): void {
   const P = SPECIES[SP[key]].school!;
   n = n ?? Math.round(rand(P.n[0], P.n[1]));
-  const spread = Math.sqrt(n) * P.sepR * 0.7, band: [number, number] = [Math.max(12, y - spread - 6), Math.min(SAND_Y - 8, y + spread + 6)];
+  const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band: [number, number] = [Math.max(8, y - spread - 6), Math.min(SAND_Y - 8, y + spread + 6)];
   for (let k = 0; k < n; k++) {
     const fx = x + rand(-spread, spread) * 1.4, fy = freeY(g, key, fx, clamp(y + rand(-spread, spread), 10, groundY(g.seed, fx) - 4));
     const a = Math.random() * 6.28;
@@ -42,18 +42,22 @@ function spawnLandmark(g: Game, type: string, X: number, r: number): void {
     still(g, 'octopus', X + 58, S - 61); still(g, 'slug', X + 34, S - 60); still(g, 'moray', X + 44, S - 19); hover(g, 'puffer', X + 76, S - 23, 2);
     still(g, 'urchin', X + 2, S - 3); still(g, 'urchin', X + 124, S - 3); still(g, 'star', X + 64, S - 18); still(g, 'lobster', X + 92, S - 19); hover(g, 'grouper', X + 60, S - 23, 1);
     for (let k = 0; k < 6; k++) hover(g, 'rtooth', X + rand(20, 100), S - rand(72, 100), 3);
+    school(g, 'glass', X + 62, S - 23, 18, 4);   // 擠在石頭中間的洞裡
   } else if (type === 'reef') {
     hover(g, 'bfly', X + 20, S - 31, 4); hover(g, 'bfly', X + 60, S - 49, 4); hover(g, 'parrot', X + 82, S - 48, 3); hover(g, 'ctrig', X + 102, S - 50, 5);
     hover(g, 'lion', X + 84, S - 10, 2); still(g, 'moray', X + 58, S - 3); still(g, 'lobster', X + 70, S - 3);   // 躲在礁棚底下的
     for (let k = 0; k < 4; k++) hover(g, 'domino', X + rand(42, 104), S - rand(45, 55), 2);
     school(g, 'sgt', X + 60, S - 70, 7); still(g, 'shorse', X + 118, S - 8); still(g, 'clam', X + 24, S - 25); still(g, 'clam', X + 92, S - 43); school(g, 'bait', X + 70, S - 66, 14);
+    school(g, 'glass', X + 88, S - 11, 22, 6);   // 擠在礁棚底下
   } else if (type === 'cave') {
     still(g, 'wtip', X + 64, S - 4); still(g, 'moray', X + 24, S - 3); hover(g, 'lion', X + 44, S - 28, 2); hover(g, 'lion', X + 92, S - 26, 2);
     school(g, 'grunt', X + 60, S - 16, 9); still(g, 'octopus', X + 70, S - 75); hover(g, 'grouper', X + 104, S - 10, 2); still(g, 'lobster', X + 40, S - 3);
+    school(g, 'glass', X + 64, S - 20, 28, 9);   // 擠在岩拱底下
   } else if (type === 'wreck') {
     school(g, 'grunt', X + 70, S - 66, 11); hover(g, 'lion', X + 78, S - 16, 2); hover(g, 'lion', X + 112, S - 44, 2); still(g, 'moray', X + 27, S - 9); hover(g, 'grouper', X + 120, S - 16, 2);
     hover(g, 'cuttle', X - 12, S - 8, 2); still(g, 'octopus', X + 40, S - 9); hover(g, 'bat', X + 20, S - 52, 3); hover(g, 'bat', X + 34, S - 58, 3); hover(g, 'bat', X + 74, S - 50, 3); school(g, 'bait', X + 70, S - 80, 14);
     if (r < 0.5) cruise(g, 'napo', X + 170, S - 70, -5, 3, 0.5);
+    school(g, 'glass', X + 60, S - 18, 26, 7);   // 擠在船艙裡
   } else {
     hover(g, 'lion', X + 62, S - 34, 2); hover(g, 'cuttle', X + 36, S - 6, 2); hover(g, 'puffer', X + 108, S - 22, 3); still(g, 'slug', X + 40, S - 26);
     school(g, 'sgt', X + 55, S - 58, 6); still(g, 'star', X + 70, S - 2); still(g, 'ray', X + 86, S - 2);
@@ -109,8 +113,11 @@ export function spawnCell(g: Game, i: number): void {
     if (R() < 0.07) school(g, 'grunt', cx, clamp(S0 - rand(12, 28), 20, S0 - 8));       // 黃雞魚：白天密密地停在礁石邊
     if (R() < 0.045) school(g, 'cuda', cx + 20, SAND_Y - rand(70, 110));
     if (R() < 0.04) school(g, 'jack', cx + 20, SAND_Y - rand(70, 105));
+    if (R() < 0.05) school(g, 'flying', cx + 20, 13, undefined, 5);                                  // 飛魚貼著水面
   }
   if (R() < 0.035) school(g, 'dolphin', cx + 40, rand(16, 30));
+  if (R() < 0.025) school(g, 'tuna', cx + 40, rand(30, 75));
+  if (R() < 0.015) cruise(g, 'sail', cx + 60, rand(18, 50), -26, 2, 0.6, { pcd: rand(2, 6) });
   if (R() < 0.03) { const y = rand(22, 44); cruise(g, 'whale', cx + 60, y, -9, 2, 0.4); }
   if (R() < 0.012) { const y = rand(34, 52); cruise(g, 'bluewhale', cx + 160, y, -11, 2, 0.25); }
   if (R() < 0.02) still(g, 'snake', cx + 10, freeY(g, 'snake', cx + 10, S0 - 8), { st: 'surface', up: 0 });       // 上水面換氣的海蛇

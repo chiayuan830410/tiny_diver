@@ -23,7 +23,7 @@ function findTarget(g: Game, d: Diver, ext: number): Creature | null {
   let target: Creature | null = null, best = 1e9;
   for (const o of g.cr) {
     const s = SPECIES[o.sp];
-    if (o.st === 'hide' || o.st === 'dive' || o.st === 'charge' || g.time - (o.tb[d.id] ?? -99) < RETOUCH_T) continue;
+    if (o.st === 'hide' || o.st === 'dive' || o.st === 'charge' || o.st === 'leap' || g.time - (o.tb[d.id] ?? -99) < RETOUCH_T) continue;
     if (o.x + s.hw + 1 < lo || o.x - s.hw - 1 > hi || Math.abs(o.y - d.y) > s.hh + 3) continue;
     const q = Math.abs(o.x - d.x);
     if (q >= best) continue;

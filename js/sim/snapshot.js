@@ -3,12 +3,13 @@ import { SPECIES } from "../species.js";
 import { r1 } from "../util.js";
 import { PH } from "./types.js";
 import { reachExt } from "./touch.js";
-const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6 };
+const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7 };
 function look(c) {
   if (c.st === "hide" || c.st === "dive") return LOOK.HIDE;
   if (c.st === "warn") return LOOK.WARN;
   if (c.st === "charge") return LOOK.CHARGE;
   if (c.st === "surface") return LOOK.UP;
+  if (c.st === "leap") return LOOK.LEAP;
   if (c.puff > 0) return LOOK.PUFF;
   return c.pose ? LOOK.GRAZE : LOOK.NORMAL;
 }

@@ -99,6 +99,7 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
     const px = Math.round(x - s.w / 2) - cx + ox, py = Math.round(y - s.h / 2) - cy + oy;
     if (sp === PUFFER && look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));   // 河豚鼓起來
     else ctx.drawImage(img, px, py);
+    if (look === LOOK.LEAP) { ctx.fillStyle = '#dcecff'; ctx.fillRect(px + 1, py - 1, 5, 1); ctx.fillRect(px + 2, py + 3, 4, 1); }   // 飛魚滑翔：張開胸鰭
     if (look === LOOK.WARN || look === LOOK.CHARGE) { ctx.fillStyle = '#ff3b3b'; ctx.fillRect(Math.round(x) - cx, py - 8, 2, 4); ctx.fillRect(Math.round(x) - cx, py - 3, 2, 2); }   // 紅色驚嘆號
     if (sp === TURTLE && look === LOOK.UP && Math.floor(t * 3) % 2) { ctx.fillStyle = '#9bd47a'; ctx.fillRect(Math.round(x) - 6 - cx, Math.round(y) + 5 - cy, 3, 1); ctx.fillRect(Math.round(x) + 3 - cx, Math.round(y) + 5 - cy, 3, 1); }   // 划水
   }

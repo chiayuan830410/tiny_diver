@@ -12,7 +12,8 @@ export type CState =
   | 'hunt'      // 追獵物
   | 'warn'      // 被摸後停住發抖，準備反擊
   | 'charge'    // 朝潛水員衝過去
-  | 'surface';  // 游上水面換氣再下來（海龜、海蛇）
+  | 'surface'   // 游上水面換氣再下來（海龜、海蛇）
+  | 'leap';     // 跳出水面滑翔（飛魚）
 
 export interface Creature {
   id: number;

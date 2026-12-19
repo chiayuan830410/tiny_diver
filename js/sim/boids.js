@@ -106,6 +106,14 @@ function stepSchools(g, active, divers, dt) {
     c.vx *= next / sp;
     c.vy *= next / sp;
     if (c.panic > 0) c.panic -= dt;
+    if (c.t > 0) c.t -= dt;
+    else if (SPECIES[c.sp].leap && c.panic > 0.5 && c.y < 36) {
+      c.st = "leap";
+      c.t = 1.1;
+      c.ty = c.y;
+      c.vx = (c.vx < 0 ? -1 : 1) * 75;
+      continue;
+    }
     if (!tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) {
       c.vx = -c.vx;
       c.vy = -c.vy * 0.5;
