@@ -1,15 +1,15 @@
-import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=7b65e4912b";
-import { SPECIES, SP } from "../species.js?v=7b65e4912b";
-import { gh, GCOL, feature, landmark, ZONE, solidAt } from "../terrain.js?v=7b65e4912b";
-import { clamp, hash } from "../util.js?v=7b65e4912b";
-import { PH } from "../sim/types.js?v=7b65e4912b";
-import { LOOK } from "../sim/snapshot.js?v=7b65e4912b";
-import { BOAT_X } from "../sim/dive.js?v=7b65e4912b";
-import { S } from "./state.js?v=7b65e4912b";
-import { ctx, view, label, place, fade, pruneLabels, mix } from "./view.js?v=7b65e4912b";
-import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=7b65e4912b";
-import { drawLandmark } from "./landmarks.js?v=7b65e4912b";
-import { sfx } from "./audio.js?v=7b65e4912b";
+import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=70cb8ceaf2";
+import { SPECIES, SP } from "../species.js?v=70cb8ceaf2";
+import { gh, GCOL, feature, landmark, ZONE, solidAt } from "../terrain.js?v=70cb8ceaf2";
+import { clamp, hash } from "../util.js?v=70cb8ceaf2";
+import { PH } from "../sim/types.js?v=70cb8ceaf2";
+import { LOOK } from "../sim/snapshot.js?v=70cb8ceaf2";
+import { BOAT_X } from "../sim/dive.js?v=70cb8ceaf2";
+import { S } from "./state.js?v=70cb8ceaf2";
+import { ctx, view, label, place, fade, pruneLabels, mix } from "./view.js?v=70cb8ceaf2";
+import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=70cb8ceaf2";
+import { drawLandmark } from "./landmarks.js?v=70cb8ceaf2";
+import { sfx } from "./audio.js?v=70cb8ceaf2";
 const GEEL = SP.geel, CLAM = SP.clam, PUFFER = SP.puffer, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 function drawSea(cx, cy, t) {

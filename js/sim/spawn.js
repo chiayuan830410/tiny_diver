@@ -1,9 +1,9 @@
-import { SPECIES, SP } from "../species.js?v=7b65e4912b";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, SCREEN_TARGET, SCREEN_HALF, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=7b65e4912b";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js?v=7b65e4912b";
-import { hash } from "../util.js?v=7b65e4912b";
-import { rand, clamp } from "../util.js?v=7b65e4912b";
-import { addCreature, freeY, restY } from "./creatures.js?v=7b65e4912b";
+import { SPECIES, SP } from "../species.js?v=70cb8ceaf2";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=70cb8ceaf2";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js?v=70cb8ceaf2";
+import { hash } from "../util.js?v=70cb8ceaf2";
+import { rand, clamp } from "../util.js?v=70cb8ceaf2";
+import { addCreature, freeY, restY } from "./creatures.js?v=70cb8ceaf2";
 const still = (g, key, x, y, init = {}) => addCreature(g, key, x, freeY(g, key, x, y), init);
 function hover(g, key, x, y, r) {
   y = freeY(g, key, x, y);
@@ -18,7 +18,6 @@ function cruise(g, key, x, y, vx, amp, wf, init = {}) {
 function school(g, key, x, y, n, tight) {
   const P = SPECIES[SP[key]].school;
   n = n ?? Math.round(rand(P.n[0], P.n[1]));
-  if (!g.noSpawn && nearby(g, x) + n > SCREEN_TARGET * 1.25) return;
   const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band = [Math.max(8, y - spread - 6), Math.min(SAND_Y - 8, y + spread + 6)];
   for (let k = 0; k < n; k++) {
     const fx = x + rand(-spread, spread) * 1.4;
@@ -29,12 +28,7 @@ function school(g, key, x, y, n, tight) {
   }
 }
 const meet = (key) => Math.random() < RARITY[SPECIES[SP[key]].rare] / CELLS_PER_DIVE;
-function nearby(g, x) {
-  let n = 0;
-  for (const c of g.cr) if (Math.abs(c.x - x) < SCREEN_HALF) n++;
-  return n;
-}
-const crowded = (g, x) => nearby(g, x) >= SCREEN_TARGET;
+const crowded = (_g, _x) => false;
 const SCHOOL_AT = {
   bait: (S0) => S0 - rand(25, 85),
   cuda: () => SAND_Y - rand(70, 110),

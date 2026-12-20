@@ -75,9 +75,7 @@ export const SPAWN_R = 270;                   // 每個潛水員和教練周圍�
 export const FREE_R = 480;                    // 離所有人都超過這個距離就釋放
 export const ACTIVE_R = 270;                  // 只計算潛水員周圍這個範圍內的生物
 export const VIEW_X = 210, VIEW_Y = 270;      // 只傳送玩家周圍這個範圍內的生物
-export const SCREEN_TARGET = 40;              // 一個畫面大約要有幾隻生物；到了就不再生成魚群和零散的生物
 export const ROOF_GAP = 10;                   // 魚離頭上的岩頂至少要多遠（像素，約 1 公尺）
-export const SCREEN_HALF = 160;               // 算「一個畫面」時，往左右各看多遠
 export const ZONE_SCHOOLS_MEAN = 2.5;         // 每一段海域會出現幾種魚群：常態分布的平均
 export const ZONE_SCHOOLS_SD = 1;             // 標準差（調大，出現很多種的機會就變高）
 export const CALM_SPEED = 22;                 // 平靜後游回去的速度

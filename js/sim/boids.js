@@ -1,9 +1,9 @@
-import { SPECIES } from "../species.js?v=7b65e4912b";
-import { floorGap, roofGap } from "../terrain.js?v=7b65e4912b";
-import { ROOF_GAP } from "../rules.js?v=7b65e4912b";
-import { clamp } from "../util.js?v=7b65e4912b";
-import { PH } from "./types.js?v=7b65e4912b";
-import { tryMove } from "./creatures.js?v=7b65e4912b";
+import { SPECIES } from "../species.js?v=70cb8ceaf2";
+import { floorGap, roofGap } from "../terrain.js?v=70cb8ceaf2";
+import { ROOF_GAP } from "../rules.js?v=70cb8ceaf2";
+import { clamp } from "../util.js?v=70cb8ceaf2";
+import { PH } from "./types.js?v=70cb8ceaf2";
+import { tryMove } from "./creatures.js?v=70cb8ceaf2";
 const TRAVEL_DIR = -1;
 const flow = (g, x) => 0.5 + 0.5 * Math.sin(g.time * 0.07 + x * 2e-3 + g.seed);
 function stepSchools(g, active, divers, dt) {

@@ -1,7 +1,7 @@
 // 生物在哪裡出現：跟著棲地（海床每 40px 一格的小地形、每 480px 一處的大地形）生成，每格只生成一次。
 // 魚群不是一個東西：school() 只是在同一個地方放下很多隻單獨的魚，之後怎麼游由每隻自己決定（見 boids.ts）。
 import { SPECIES, SP } from '../species.js';
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, SCREEN_TARGET, SCREEN_HALF, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from '../rules.js';
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from '../rules.js';
 import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from '../terrain.js';
 import { hash } from '../util.js';
 import { rand, clamp } from '../util.js';
@@ -26,7 +26,6 @@ function cruise(g: Game, key: string, x: number, y: number, vx: number, amp: num
 export function school(g: Game, key: string, x: number, y: number, n?: number, tight?: number): void {
   const P = SPECIES[SP[key]].school!;
   n = n ?? Math.round(rand(P.n[0], P.n[1]));
-  if (!g.noSpawn && nearby(g, x) + n > SCREEN_TARGET * 1.25) return;   // 加進去會太擠就不生成
   const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band: [number, number] = [Math.max(8, y - spread - 6), Math.min(SAND_Y - 8, y + spread + 6)];
   for (let k = 0; k < n; k++) {
     const fx = x + rand(-spread, spread) * 1.4;
@@ -38,13 +37,7 @@ export function school(g: Game, key: string, x: number, y: number, n?: number, t
 }
 /** 稀有生物這一格要不要出現：把「一局平均出現幾次」換算成每一格的機率 */
 const meet = (key: string) => Math.random() < RARITY[SPECIES[SP[key]].rare!] / CELLS_PER_DIVE;
-/** 這個位置周圍一個畫面的範圍內現在有幾隻 */
-function nearby(g: Game, x: number): number {
-  let n = 0;
-  for (const c of g.cr) if (Math.abs(c.x - x) < SCREEN_HALF) n++;
-  return n;
-}
-const crowded = (g: Game, x: number) => nearby(g, x) >= SCREEN_TARGET;
+const crowded = (_g: Game, _x: number) => false;   // 不限制一個畫面有幾隻（Ken 2026-12-21）
 
 /** 會成群的魚各自喜歡待在哪裡（回傳深度；null = 這一格不適合） */
 const SCHOOL_AT: Record<string, (S0: number) => number | null> = {

@@ -60,9 +60,7 @@ const SPAWN_R = 270;
 const FREE_R = 480;
 const ACTIVE_R = 270;
 const VIEW_X = 210, VIEW_Y = 270;
-const SCREEN_TARGET = 40;
 const ROOF_GAP = 10;
-const SCREEN_HALF = 160;
 const ZONE_SCHOOLS_MEAN = 2.5;
 const ZONE_SCHOOLS_SD = 1;
 const CALM_SPEED = 22;
@@ -144,8 +142,6 @@ export {
   RING_M,
   ROOF_GAP,
   SAND_Y,
-  SCREEN_HALF,
-  SCREEN_TARGET,
   SHOW_GAP,
   SHOW_P,
   SHOW_T,
