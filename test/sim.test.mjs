@@ -73,6 +73,21 @@ test('伸手掃過的每一隻都算分；被看到時那一下摸到的每一�
   reach(g2); assert.equal(d2.score, -10, '被看到：同時摸到的兩隻都罰，後面那隻還沒摸到不算');
 });
 
+test('彈弓：可以指定朝向和最多用幾成力，但蓄力時間不變', () => {
+  const g = mk(); const d = me(g); d.x = -200; g.coach.x = -80; d.face = 1;
+  addCreature(g, 'star', d.x - 20, d.y);                       // 在左邊
+  d.inp = { dx: 0, dy: 0, k: 1, f: -1, c: 1 }; run(g, 1.05); assert.equal(d.face, -1, '拉的方向決定朝左');
+  d.inp = { dx: 0, dy: 0, k: 0, f: -1, c: 1 }; run(g, 0.5); assert.equal(d.score, 5, '往左伸手摸到');
+  const g2 = mk(); const d2 = me(g2); d2.x = -200; g2.coach.x = -80;
+  addCreature(g2, 'star', d2.x + 6 + 22, d2.y);
+  d2.inp = { dx: 0, dy: 0, k: 1, f: 1, c: 0.2 }; run(g2, 1.05); d2.inp = { dx: 0, dy: 0, k: 0, f: 1, c: 0.2 }; run(g2, 0.5);
+  assert.equal(d2.score, 0, '只拉兩成力，摸不到遠的');
+  const g3 = mk(); const d3 = me(g3); d3.x = -200; g3.coach.x = -80;
+  addCreature(g3, 'star', d3.x + 6 + 22, d3.y);
+  d3.inp = { dx: 0, dy: 0, k: 1, f: 1, c: 1 }; run(g3, 0.15); d3.inp = { dx: 0, dy: 0, k: 0, f: 1, c: 1 }; run(g3, 0.5);
+  assert.equal(d3.score, 0, '拉滿但只按了 0.15 秒：力道還是照蓄力時間，摸不到遠的');
+});
+
 test('教練視線：在視線內摸到才罰；空摸不罰；背後不罰', () => {
   let g = mk(); me(g).x = 40; me(g).y = g.coach.y;   // 教練面朝右，潛水員在前方
   assert.equal(coachSees(g, me(g)), true);

@@ -33,6 +33,11 @@ body{display:flex;align-items:center;justify-content:center}
 #joyknob{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fffb}
 #btnTouch{position:absolute;right:5%;bottom:9%;width:22vmin;height:22vmin;max-width:120px;max-height:120px;border-radius:50%;border:4px solid #fff;background:#ff7a1acc;color:#fff;font-size:clamp(20px,6vmin,34px);font-weight:700;font-family:inherit}
 #btnTouch.on{background:#ffd400;color:#000}
+#slingzone{position:absolute;right:0;top:0;width:45%;height:100%}
+#slingzone.full{width:100%}
+#slingline{position:fixed;display:none;height:3px;background:#ffe14d;transform-origin:0 50%;pointer-events:none;z-index:8;box-shadow:0 0 0 1px #0008}
+#btnRecenter{position:absolute;left:1.5%;top:16%;padding:.3em .7em;font-size:12px;border:2px solid #fff;background:#0d2b4dcc;color:#fff;font-family:inherit}
+#ctlRow button{font-size:13px;padding:8px 2px}
 #panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#03101fcc;padding:10px;overflow:auto;touch-action:pan-y;z-index:5}
 .card{width:min(440px,100%);background:#0d2b4d;border:3px solid #fff;padding:14px 16px;max-height:100%;overflow:auto}
 .card h1{margin:0 0 4px;font-size:22px}
@@ -88,7 +93,9 @@ body{display:flex;align-items:center;justify-content:center}
   <button id="btnSnd" class="hidden" aria-label="音效開關">🔊</button>
   <div id="touch" class="hidden">
     <div id="joyzone"><div id="joybase"><div id="joyknob"></div></div></div>
+    <div id="slingzone" class="hidden"></div>
     <button id="btnTouch">摸</button>
+    <button id="btnRecenter" class="hidden">校正</button>
   </div>
 </div>
 
@@ -104,6 +111,11 @@ body{display:flex;align-items:center;justify-content:center}
     <div class="row">
       <button id="btnSolo" class="alt">單機練習</button>
       <button id="btnSndMenu" class="alt">音效：開</button>
+    </div>
+    <div class="row" id="ctlRow">
+      <button id="btnCtlMove" class="alt">游：搖桿</button>
+      <button id="btnCtlTouch" class="alt">摸：按鈕</button>
+      <button id="btnCtlAssist" class="alt">自動跟教練：關</button>
     </div>
     <p class="msg" id="menuMsg"></p>
     <ul class="rules">
@@ -130,6 +142,7 @@ body{display:flex;align-items:center;justify-content:center}
       <li>每賺到 500萬，送 10 秒水推，游得更快。</li>
       <li>圖鑑會累積：摸到過的生物變彩色，下一局還在。</li>
       <li>電腦：WASD／方向鍵移動，空白鍵蓄力。手機：左邊拖曳移動，右邊「摸」鍵蓄力。</li>
+      <li>操作方式可以選：傾斜手機來游；彈弓式的摸（按住往後拉，往左拉＝往右伸手，放開出手）；自動跟教練（沒操作時自己游向教練）。</li>
     </ul>
   </div>
   <div class="card hidden" id="scrLobby">
@@ -152,6 +165,7 @@ body{display:flex;align-items:center;justify-content:center}
     <button id="btnLeave2" class="alt">離開</button>
   </div>
 </div>
+<div id="slingline"></div>
 <div id="rotate">請把手機橫放</div>
 
 <script src="js/peerjs.min.js"></script>

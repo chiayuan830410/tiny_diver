@@ -66,7 +66,7 @@ export interface Diver {
   dpv: number; dpvN: number;  // 水推剩餘秒數、已經領過幾次
   dex: Set<string>;        // 這一局摸到過的物種
   log: DiveLog;            // 潛水日誌用的記錄
-  inp: { dx: number; dy: number; k: number };
+  inp: { dx: number; dy: number; k: number; f?: number; c?: number };   // f：指定朝向（彈弓）；c：放開時最多用幾成力
 }
 
 export interface DiveLog {

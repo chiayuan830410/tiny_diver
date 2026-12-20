@@ -3,13 +3,21 @@ import { SPECIES } from "../species.js";
 import { fmt } from "../util.js";
 import { $, esc, store } from "./dom.js";
 import { S, resetState } from "./state.js";
-import { isTouch } from "./input.js";
+import { isTouch, CTL } from "./input.js";
 import { sfx, stopBoat, stopDpvMusic } from "./audio.js";
 import { clearLabels, resize } from "./view.js";
 import { CREATURES } from "./sprites.js";
 import { RES } from "./scenes.js";
 function updateTouchUI() {
   $("touch").classList.toggle("hidden", !(isTouch && S.on));
+  $("joyzone").classList.toggle("hidden", CTL.tilt);
+  $("btnTouch").classList.toggle("hidden", CTL.sling);
+  $("slingzone").classList.toggle("hidden", !CTL.sling);
+  $("slingzone").classList.toggle("full", CTL.tilt);
+  $("btnRecenter").classList.toggle("hidden", !CTL.tilt);
+  $("btnCtlMove").textContent = CTL.tilt ? "\u6E38\uFF1A\u50BE\u659C\u624B\u6A5F" : "\u6E38\uFF1A\u6416\u687F";
+  $("btnCtlTouch").textContent = CTL.sling ? "\u6478\uFF1A\u5F48\u5F13" : "\u6478\uFF1A\u6309\u9215";
+  $("btnCtlAssist").textContent = CTL.assist ? "\u81EA\u52D5\u8DDF\u6559\u7DF4\uFF1A\u958B" : "\u81EA\u52D5\u8DDF\u6559\u7DF4\uFF1A\u95DC";
 }
 function showScreen(id) {
   $("panel").classList.toggle("hidden", !id);

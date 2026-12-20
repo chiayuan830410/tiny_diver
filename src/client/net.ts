@@ -58,7 +58,7 @@ export function hostRoom(tries = 0): void {
         sendLobby();
       } else if (m.t === 'in' && HOST.g) {
         const d = HOST.g.divers.get(conn.peer);
-        if (d) d.inp = { dx: clamp(+m.dx || 0, -1, 1), dy: clamp(+m.dy || 0, -1, 1), k: m.k ? 1 : 0 };
+        if (d) d.inp = { dx: clamp(+m.dx || 0, -1, 1), dy: clamp(+m.dy || 0, -1, 1), k: m.k ? 1 : 0, f: Math.sign(+m.f || 0), c: clamp(m.c === undefined ? 1 : +m.c || 0, 0, 1) };
       }
     });
     const drop = () => {
@@ -149,7 +149,7 @@ export function joinRoom(code: string): void {
 /** 定時工作：送出自己的操作、心跳、清掉斷線的人 */
 export function initNet(): void {
   setInterval(() => {   // 每 50ms 把自己的操作送給房主
-    if (S.on && !NET.isHost && NET.conn?.open) { const i = getInput(); NET.conn.send({ t: 'in', dx: r1(i.dx), dy: r1(i.dy), k: i.k }); }
+    if (S.on && !NET.isHost && NET.conn?.open) { const i = getInput(); NET.conn.send({ t: 'in', dx: r1(i.dx), dy: r1(i.dy), k: i.k, f: i.f, c: Math.round(i.c * 100) / 100 }); }
   }, 50);
   setInterval(() => {   // 心跳：每 2 秒報到，房主把 8 秒沒消息的人移除（例如直接關掉分頁）
     if (!NET.isHost && NET.conn?.open) { try { NET.conn.send({ t: 'hb' }); } catch (e) { /* 已斷線 */ } }

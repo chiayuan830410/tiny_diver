@@ -5,7 +5,7 @@ import { fmt } from '../util.js';
 import { Result, LogOut } from '../sim/types.js';
 import { $, esc, store } from './dom.js';
 import { S, resetState } from './state.js';
-import { isTouch } from './input.js';
+import { isTouch, CTL } from './input.js';
 import { sfx, stopBoat, stopDpvMusic } from './audio.js';
 import { clearLabels, resize } from './view.js';
 import { CREATURES } from './sprites.js';
@@ -13,7 +13,16 @@ import { RES } from './scenes.js';
 
 type Screen = 'scrMenu' | 'scrLobby' | 'scrResult' | null;
 
-export function updateTouchUI(): void { $('touch').classList.toggle('hidden', !(isTouch && S.on)); }
+export function updateTouchUI(): void {
+  $('touch').classList.toggle('hidden', !(isTouch && S.on));
+  $('joyzone').classList.toggle('hidden', CTL.tilt);                      // 傾斜：不需要搖桿
+  $('btnTouch').classList.toggle('hidden', CTL.sling);                    // 彈弓：不需要「摸」鍵
+  $('slingzone').classList.toggle('hidden', !CTL.sling); $('slingzone').classList.toggle('full', CTL.tilt);
+  $('btnRecenter').classList.toggle('hidden', !CTL.tilt);
+  $('btnCtlMove').textContent = CTL.tilt ? '游：傾斜手機' : '游：搖桿';
+  $('btnCtlTouch').textContent = CTL.sling ? '摸：彈弓' : '摸：按鈕';
+  $('btnCtlAssist').textContent = CTL.assist ? '自動跟教練：開' : '自動跟教練：關';
+}
 export function showScreen(id: Screen): void {
   $('panel').classList.toggle('hidden', !id); $('panel').classList.toggle('res', id === 'scrResult');
   if (id !== 'scrResult') RES.on = false;

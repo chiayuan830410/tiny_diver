@@ -83,6 +83,7 @@ export function stepDiver(g: Game, d: Diver, dt: number): void {
   if (!blocked(g, d.x, ny)) d.y = ny;
   if (blocked(g, d.x, d.y)) d.y = Math.max(6, d.y - 40 * dt);      // 萬一卡在裡面，往上擠出來
   if (d.rt <= 0 && Math.abs(dx) > 0.15) d.face = dx > 0 ? 1 : -1;
+  if (d.rt <= 0 && d.inp.f) d.face = d.inp.f > 0 ? 1 : -1;   // 彈弓：拉的方向決定朝哪邊
   bump(g, d, dt);
   if (d.stun > 0) return;
 
@@ -97,7 +98,7 @@ export function stepDiver(g: Game, d: Diver, dt: number): void {
   } else if (k) {
     d.ch = Math.min(1, d.ch + dt / CHARGE_T);                      // 按住蓄力，蓄越久手伸越遠
   } else {
-    if (pk && d.ch > 0) { d.rt = REACH_T; d.hit = false; d.ck = false; d.rl = REACH_MIN + (REACH_MAX - REACH_MIN) * d.ch; }   // 放開就出手
+    if (pk && d.ch > 0) { d.rt = REACH_T; d.hit = false; d.ck = false; d.rl = REACH_MIN + (REACH_MAX - REACH_MIN) * Math.min(d.ch, clamp(d.inp.c ?? 1, 0, 1)); }   // 放開就出手
     d.ch = 0;
   }
 }
