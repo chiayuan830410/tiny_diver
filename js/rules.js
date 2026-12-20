@@ -1,5 +1,6 @@
 const VIEW_W = 320, VIEW_H = 180;
 const PHONE_VIEW_W = 240, PHONE_VIEW_H = 135;
+const PHONE_TALL_H = 200;
 const PHONE_MIN_H = 110;
 const PHONE_MAX = 500;
 const PXM = 16 / 1.7;
@@ -126,6 +127,7 @@ export {
   PEER_PREFIX,
   PHONE_MAX,
   PHONE_MIN_H,
+  PHONE_TALL_H,
   PHONE_VIEW_H,
   PHONE_VIEW_W,
   PXM,

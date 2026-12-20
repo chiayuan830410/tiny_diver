@@ -1,5 +1,5 @@
 // 畫布、鏡頭、跟著世界座標移動的文字標籤。
-import { VIEW_W, VIEW_H, PHONE_VIEW_W, PHONE_VIEW_H, PHONE_MIN_H, PHONE_MAX } from '../rules.js';
+import { VIEW_W, VIEW_H, PHONE_VIEW_W, PHONE_VIEW_H, PHONE_MIN_H, PHONE_TALL_H, PHONE_MAX } from '../rules.js';
 import { $ } from './dom.js';
 import { isTouch } from './input.js';
 import { S } from './state.js';
@@ -18,6 +18,7 @@ export function resize(): void {
   let nw = VIEW_W, nh = VIEW_H;
   if (small) {   // 手機：高度固定，寬度照螢幕比例延伸，把螢幕鋪滿；最寬跟電腦一樣
     nh = PHONE_VIEW_H; nw = Math.max(PHONE_VIEW_W, Math.round(nh * vw / vh));
+    if (vh > vw) { nw = PHONE_VIEW_W; nh = PHONE_TALL_H; }
     if (nw > VIEW_W) { nw = VIEW_W; nh = Math.max(PHONE_MIN_H, Math.round(VIEW_W * vh / vw)); }
   }
   document.body.classList.toggle('phone', small);
@@ -27,7 +28,7 @@ export function resize(): void {
   $('stage').style.width = Math.round(view.W * view.scale) + 'px';
   $('stage').style.height = Math.round(view.H * view.scale) + 'px';
   labelsEl.style.fontSize = Math.max(10, Math.round(5 * view.scale)) + 'px';
-  $('rotate').style.display = isTouch && vh > vw && S.on ? 'flex' : 'none';
+  document.body.classList.toggle('portrait', small && vh > vw);   // 直放：畫面貼在上方，下面空著的地方留給搖桿和「摸」鍵
 }
 
 // 名字和加減分的浮字用網頁文字元素（比每格重畫一張高解析度畫布省很多）

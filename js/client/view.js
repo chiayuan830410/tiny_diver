@@ -1,7 +1,5 @@
-import { VIEW_W, VIEW_H, PHONE_VIEW_W, PHONE_VIEW_H, PHONE_MIN_H, PHONE_MAX } from "../rules.js";
+import { VIEW_W, VIEW_H, PHONE_VIEW_W, PHONE_VIEW_H, PHONE_MIN_H, PHONE_TALL_H, PHONE_MAX } from "../rules.js";
 import { $ } from "./dom.js";
-import { isTouch } from "./input.js";
-import { S } from "./state.js";
 const cv = $("cv");
 const ctx = cv.getContext("2d");
 const view = { W: VIEW_W, H: VIEW_H, scale: 1, camX: 0, camY: 0 };
@@ -13,6 +11,10 @@ function resize() {
   if (small) {
     nh = PHONE_VIEW_H;
     nw = Math.max(PHONE_VIEW_W, Math.round(nh * vw / vh));
+    if (vh > vw) {
+      nw = PHONE_VIEW_W;
+      nh = PHONE_TALL_H;
+    }
     if (nw > VIEW_W) {
       nw = VIEW_W;
       nh = Math.max(PHONE_MIN_H, Math.round(VIEW_W * vh / vw));
@@ -30,7 +32,7 @@ function resize() {
   $("stage").style.width = Math.round(view.W * view.scale) + "px";
   $("stage").style.height = Math.round(view.H * view.scale) + "px";
   labelsEl.style.fontSize = Math.max(10, Math.round(5 * view.scale)) + "px";
-  $("rotate").style.display = isTouch && vh > vw && S.on ? "flex" : "none";
+  document.body.classList.toggle("portrait", small && vh > vw);
 }
 function label(key, text, color, cls = "lb") {
   let el = labels.get(key);

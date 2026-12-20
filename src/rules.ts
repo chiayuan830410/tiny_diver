@@ -2,6 +2,7 @@
 
 export const VIEW_W = 320, VIEW_H = 180;      // 電腦看到的範圍
 export const PHONE_VIEW_W = 240, PHONE_VIEW_H = 135;   // 手機看到的範圍（放大 1.33 倍）
+export const PHONE_TALL_H = 200;               // 手機直放時看到的高度
 export const PHONE_MIN_H = 110;                // 很長的手機螢幕：寬度到 320 後改縮高度，最低到這裡
 export const PHONE_MAX = 500;                 // 螢幕短邊小於這個寬度就當成手機
 

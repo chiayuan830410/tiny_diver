@@ -136,7 +136,15 @@ try {
   const jx = await m.evaluate(() => __dtg.HOST.g.divers.get('H').x);
   await touch('touchStart', 150, 200); await touch('touchMove', 200, 200); await m.waitForTimeout(700);
   check('手機：左邊拖曳搖桿，潛水員會游', await m.evaluate(() => __dtg.HOST.g.divers.get('H').x) - jx > 15);
-  await touch('touchEnd', 200, 200); await mctx.close();
+  await touch('touchEnd', 200, 200);
+  await m.setViewportSize({ width: 390, height: 844 }); await m.waitForTimeout(400);
+  const pt = await m.evaluate(() => { const r = document.getElementById('stage').getBoundingClientRect(), b = document.getElementById('btnTouch').getBoundingClientRect(); return { rot: !!document.getElementById('rotate'), top: r.top, w: r.width, h: r.height, by: b.y, cover: document.elementFromPoint(195, 300)?.id }; });
+  check('手機直放：沒有「請橫放」的黑幕，畫面貼上方、整個寬度', !pt.rot && pt.top === 0 && pt.w >= 388 && pt.cover !== 'rotate', JSON.stringify(pt));
+  check('手機直放：「摸」鍵在畫面下方的空白處', pt.by > pt.h, JSON.stringify(pt));
+  const px = await m.evaluate(() => __dtg.HOST.g.divers.get('H').x);
+  await touch('touchStart', 100, 600); await touch('touchMove', 150, 600); await m.waitForTimeout(700);
+  check('手機直放：在畫面下方拖曳也能游', await m.evaluate(() => __dtg.HOST.g.divers.get('H').x) - px > 15);
+  await touch('touchEnd', 150, 600); await m.screenshot({ path: '/tmp/e2e_portrait.png' }); await mctx.close();
   check('沒有網頁錯誤、沒有載入失敗的檔案', errors.length === 0, errors.join(' | '));
 } catch (e) { fail++; console.log('FAIL 測試中斷：' + e.message); }
 console.log(`\n${pass} pass, ${fail} fail`);
