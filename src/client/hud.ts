@@ -1,5 +1,5 @@
 // 畫面上的資訊：分數、殘壓、離教練多遠、上方的提示橫幅。
-import { AIR_START, AIR_MID, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from '../rules.js';
+import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from '../rules.js';
 import { fmt } from '../util.js';
 import { PH } from '../sim/types.js';
 import { coachDist } from '../sim/coach.js';
@@ -43,6 +43,14 @@ export function updateHud(now: number): void {
   const need = S.ph === PH.BOAT ? BOARD_M : warn || S.ph >= PH.DEPLOY || S.ga > 0 || S.gw > 0 ? RING_M : 1e9;
   $('dist').textContent = visible ? `離教練 ${dm.toFixed(1)} m` : '看不到教練';
   $('dist').style.color = !visible || dm > need ? '#ff6b6b' : '#fff';
+  // 手機的資訊列：分數、殘壓、深度、剩餘時間
+  const mine = S.roster.find(q => q.id === S.myId), left = Math.max(0, Math.round((S.air - AIR_MID) / (AIR_START - AIR_MID) * BOTTOM_T));
+  $('barScore').innerHTML = `<i style="background:${COLORS[mine?.ci ?? 0]}"></i>${fmt(me?.score ?? 0)}`;
+  ($('barAir').firstElementChild!.firstElementChild as HTMLElement).style.width = S.air / AIR_START * 100 + '%';
+  $('barAir').classList.toggle('low', S.air <= WARN_AIR);
+  $('barAirN').textContent = String(Math.ceil(S.air));
+  $('barDepth').textContent = (Math.max(0, me?.ry ?? 0) / PXM).toFixed(1) + ' m';
+  $('barTime').textContent = S.ph === PH.BOTTOM ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : '';
   const [msg, red] = bannerText(now), b = $('banner');
   b.textContent = msg; b.classList.toggle('hidden', !msg); b.classList.toggle('red', red);
   $('flash').style.opacity = (warn || (S.ph === PH.BOAT && S.sl <= 4)) && Math.floor(t * 2) % 2 ? '0.8' : '0';

@@ -26,6 +26,19 @@ body{display:flex;align-items:center;justify-content:center}
 #airbar.low b{background:#ff4b4b}
 #banner{position:absolute;left:50%;top:13%;transform:translateX(-50%);padding:.15em .7em;background:#000a;border:2px solid #fff;font-weight:700;white-space:nowrap}
 #banner.red{background:#c0182acc}
+#bar{display:none}
+body.phone #scores,body.phone #air{display:none}
+body.phone #bar{display:flex;position:absolute;left:50%;top:max(4px,env(safe-area-inset-top));transform:translateX(-50%);gap:1.1em;align-items:center;padding:.25em .9em;border-radius:1em;background:#061627c8;border:1px solid #fff5;font-weight:700;white-space:nowrap}
+#bar i{display:inline-block;width:.7em;height:.7em;margin-right:.35em;border:1px solid #000}
+#barAir u{display:inline-block;vertical-align:middle;width:16vw;max-width:110px;height:.6em;border:1px solid #fff;background:#0008;margin-right:.4em}
+#barAir b{display:block;height:100%;background:#4fe08a}
+#barAir.low b{background:#ff4b4b}#barAir.low{color:#ff8a8a}
+#barTime:empty{display:none}
+body.phone #banner{top:calc(max(4px,env(safe-area-inset-top)) + 2.7em)}
+body.phone #btnSnd{opacity:.7;right:max(1.2%,env(safe-area-inset-right))}
+body.phone #btnTouch{background:#ff7a1a99;right:max(5%,calc(env(safe-area-inset-right) + 8px))}
+body.phone #btnTouch.on{background:#ffd400cc}
+body.phone #btnRecenter{left:max(1.5%,env(safe-area-inset-left))}
 #flash{position:absolute;inset:0;box-shadow:inset 0 0 0 6px #ff3b3b;opacity:0}
 #touch{position:absolute;inset:0}
 #joyzone{position:absolute;left:0;top:0;width:55%;height:100%}
@@ -88,6 +101,7 @@ body{display:flex;align-items:center;justify-content:center}
     <div id="flash"></div>
     <div id="scores"></div>
     <div id="air"><div id="airbar"><b></b></div><div id="airtxt"></div><div id="dist"></div></div>
+    <div id="bar"><span id="barScore"></span><span id="barAir"><u><b></b></u><span id="barAirN"></span></span><span id="barDepth"></span><span id="barTime"></span></div>
     <div id="banner" class="hidden"></div>
   </div>
   <button id="btnSnd" class="hidden" aria-label="音效開關">🔊</button>

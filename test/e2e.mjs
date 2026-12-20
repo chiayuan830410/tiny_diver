@@ -52,7 +52,7 @@ try {
 
   await host.click('#btnStart');
   await guest.waitForFunction(() => window.__dtg.S.on && window.__dtg.S.divers.size === 2, null, { timeout: 5000 });
-  check('手機大小的螢幕畫面放大（240×135）', await guest.evaluate(() => document.querySelector('#cv').width) === 240);
+  check('手機大小的螢幕畫面放大並鋪滿（740×360 → 278×135）', await guest.evaluate(() => { const c = document.querySelector('#cv'); return c.width === 278 && c.height === 135; }));
   check('一開始在船上（入水階段）', await host.evaluate(() => __dtg.HOST.g.ph === -1 && [...__dtg.HOST.g.divers.values()].every(d => d.y < 0)));
   await host.waitForFunction(() => [...__dtg.HOST.g.divers.values()].every(d => d.lock <= 0), null, { timeout: 8000 });
   await host.screenshot({ path: '/tmp/e2e_entry.png' });
@@ -121,8 +121,14 @@ try {
   check('操作方式的設定會記住', await m.evaluate(() => __dtg.CTL.tilt && __dtg.CTL.sling && __dtg.CTL.assist) && (await m.textContent('#btnCtlTouch')) === '摸：彈弓');
   await m.tap('#btnSolo'); await m.waitForFunction(() => __dtg.HOST.g && [...__dtg.HOST.g.divers.values()][0].lock <= 0, null, { timeout: 8000 });
   check('傾斜＋彈弓：不顯示搖桿和「摸」鍵，有校正鍵', !(await m.isVisible('#btnTouch')) && !(await m.isVisible('#joyzone')) && await m.isVisible('#btnRecenter') && await m.isVisible('#slingzone'));
+  const lay = await m.evaluate(() => { const r = document.getElementById('stage').getBoundingClientRect(), v = id => { const e = document.getElementById(id); return !!e && getComputedStyle(e).display !== 'none'; }; return { w: r.width, h: r.height, cw: document.getElementById('cv').width, ch: document.getElementById('cv').height, bar: v('bar'), scores: v('scores'), air: v('air') }; });
+  check('手機全螢幕：遊戲畫面鋪滿螢幕（780×360）', lay.w >= 778 && lay.h >= 358 && lay.ch === 135 && lay.cw > 240 && lay.cw <= 320, JSON.stringify(lay));
+  check('手機資訊列：只有一條，排名和右上的殘壓區收起來', lay.bar && !lay.scores && !lay.air, JSON.stringify(lay));
   const prep = () => m.evaluate(() => { const g = __dtg.HOST.g, d = g.divers.get('H'); g.ph = 0; g.noSpawn = true; g.cr.length = 0; g.coach.stop = 1e9; g.coach.timer = 1e9; g.coach.st = 0; g.gt = 1e9; g.coach.x = 0; g.coach.y = 150; d.x = -130; d.y = 100; d.face = -1; d.score = 0; });
   await prep(); await m.waitForTimeout(3500);
+  const bar = await m.evaluate(() => ['barScore', 'barAirN', 'barDepth', 'barTime'].map(id => document.getElementById(id).textContent));
+  check('手機資訊列：有分數、殘壓、深度、剩餘時間', bar[0] !== '' && +bar[1] > 0 && / m$/.test(bar[2]) && /^\d:\d\d$/.test(bar[3]), JSON.stringify(bar));
+  await m.screenshot({ path: '/tmp/e2e_phone_hud.png' });
   const near = await m.evaluate(() => { const g = __dtg.HOST.g, d = g.divers.get('H'); return Math.hypot(d.x - g.coach.x, d.y - g.coach.y); });
   check('自動跟教練：沒操作時自己游到教練旁邊', near < 40, 'dist=' + near.toFixed(0));
   await m.evaluate(() => { __dtg.CTL.assist = false; });

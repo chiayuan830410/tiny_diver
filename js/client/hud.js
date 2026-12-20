@@ -1,4 +1,4 @@
-import { AIR_START, AIR_MID, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js";
+import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js";
 import { fmt } from "../util.js";
 import { PH } from "../sim/types.js";
 import { coachDist } from "../sim/coach.js";
@@ -42,6 +42,13 @@ function updateHud(now) {
   const need = S.ph === PH.BOAT ? BOARD_M : warn || S.ph >= PH.DEPLOY || S.ga > 0 || S.gw > 0 ? RING_M : 1e9;
   $("dist").textContent = visible ? `\u96E2\u6559\u7DF4 ${dm.toFixed(1)} m` : "\u770B\u4E0D\u5230\u6559\u7DF4";
   $("dist").style.color = !visible || dm > need ? "#ff6b6b" : "#fff";
+  const mine = S.roster.find((q) => q.id === S.myId), left = Math.max(0, Math.round((S.air - AIR_MID) / (AIR_START - AIR_MID) * BOTTOM_T));
+  $("barScore").innerHTML = `<i style="background:${COLORS[mine?.ci ?? 0]}"></i>${fmt(me?.score ?? 0)}`;
+  $("barAir").firstElementChild.firstElementChild.style.width = S.air / AIR_START * 100 + "%";
+  $("barAir").classList.toggle("low", S.air <= WARN_AIR);
+  $("barAirN").textContent = String(Math.ceil(S.air));
+  $("barDepth").textContent = (Math.max(0, me?.ry ?? 0) / PXM).toFixed(1) + " m";
+  $("barTime").textContent = S.ph === PH.BOTTOM ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}` : "";
   const [msg, red] = bannerText(now), b = $("banner");
   b.textContent = msg;
   b.classList.toggle("hidden", !msg);

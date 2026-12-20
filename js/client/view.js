@@ -1,4 +1,4 @@
-import { VIEW_W, VIEW_H, PHONE_VIEW_W, PHONE_VIEW_H, PHONE_MAX } from "../rules.js";
+import { VIEW_W, VIEW_H, PHONE_VIEW_W, PHONE_VIEW_H, PHONE_MIN_H, PHONE_MAX } from "../rules.js";
 import { $ } from "./dom.js";
 import { isTouch } from "./input.js";
 import { S } from "./state.js";
@@ -9,8 +9,17 @@ const labelsEl = $("labels");
 const labels = /* @__PURE__ */ new Map();
 function resize() {
   const vw = innerWidth, vh = innerHeight, small = Math.min(vw, vh) < PHONE_MAX;
-  const nw = small ? PHONE_VIEW_W : VIEW_W, nh = small ? PHONE_VIEW_H : VIEW_H;
-  if (nw !== view.W || cv.width !== nw) {
+  let nw = VIEW_W, nh = VIEW_H;
+  if (small) {
+    nh = PHONE_VIEW_H;
+    nw = Math.max(PHONE_VIEW_W, Math.round(nh * vw / vh));
+    if (nw > VIEW_W) {
+      nw = VIEW_W;
+      nh = Math.max(PHONE_MIN_H, Math.round(VIEW_W * vh / vw));
+    }
+  }
+  document.body.classList.toggle("phone", small);
+  if (nw !== view.W || nh !== view.H || cv.width !== nw || cv.height !== nh) {
     view.W = nw;
     view.H = nh;
     cv.width = nw;
@@ -18,8 +27,8 @@ function resize() {
   }
   ctx.imageSmoothingEnabled = false;
   view.scale = Math.min(vw / view.W, vh / view.H);
-  $("stage").style.width = Math.floor(view.W * view.scale) + "px";
-  $("stage").style.height = Math.floor(view.H * view.scale) + "px";
+  $("stage").style.width = Math.round(view.W * view.scale) + "px";
+  $("stage").style.height = Math.round(view.H * view.scale) + "px";
   labelsEl.style.fontSize = Math.max(10, Math.round(5 * view.scale)) + "px";
   $("rotate").style.display = isTouch && vh > vw && S.on ? "flex" : "none";
 }
