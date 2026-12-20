@@ -2,7 +2,6 @@
 
 export const VIEW_W = 320, VIEW_H = 180;      // 電腦看到的範圍
 export const PHONE_VIEW_W = 240, PHONE_VIEW_H = 135;   // 手機看到的範圍（放大 1.33 倍）
-export const PHONE_TALL_H = 200;               // 手機直放時看到的高度
 export const PHONE_MIN_H = 110;                // 很長的手機螢幕：寬度到 320 後改縮高度，最低到這裡
 export const PHONE_MAX = 500;                 // 螢幕短邊小於這個寬度就當成手機
 
@@ -75,7 +74,7 @@ export const CELL = 40;                       // 海床每 40px 一格小地形
 export const SPAWN_R = 270;                   // 每個潛水員和教練周圍多遠內生成生物
 export const FREE_R = 480;                    // 離所有人都超過這個距離就釋放
 export const ACTIVE_R = 270;                  // 只計算潛水員周圍這個範圍內的生物
-export const VIEW_X = 210, VIEW_Y = 135;      // 只傳送玩家周圍這個範圍內的生物
+export const VIEW_X = 210, VIEW_Y = 270;      // 只傳送玩家周圍這個範圍內的生物
 export const SCREEN_TARGET = 40;              // 一個畫面大約要有幾隻生物；到了就不再生成魚群和零散的生物
 export const ROOF_GAP = 10;                   // 魚離頭上的岩頂至少要多遠（像素，約 1 公尺）
 export const SCREEN_HALF = 160;               // 算「一個畫面」時，往左右各看多遠

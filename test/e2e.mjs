@@ -140,9 +140,9 @@ try {
   check('手機：左邊拖曳搖桿，潛水員會游', await m.evaluate(() => __dtg.HOST.g.divers.get('H').x) - jx > 15);
   await touch('touchEnd', 200, 200);
   await m.setViewportSize({ width: 390, height: 844 }); await m.waitForTimeout(400);
-  const pt = await m.evaluate(() => { const r = document.getElementById('stage').getBoundingClientRect(), b = document.getElementById('btnTouch').getBoundingClientRect(); return { rot: !!document.getElementById('rotate'), top: r.top, w: r.width, h: r.height, by: b.y, cover: document.elementFromPoint(195, 300)?.id }; });
-  check('手機直放：沒有「請橫放」的黑幕，畫面貼上方、整個寬度', !pt.rot && pt.top === 0 && pt.w >= 388 && pt.cover !== 'rotate', JSON.stringify(pt));
-  check('手機直放：「摸」鍵在畫面下方的空白處', pt.by > pt.h, JSON.stringify(pt));
+  const pt = await m.evaluate(() => { const r = document.getElementById('stage').getBoundingClientRect(), b = document.getElementById('btnTouch').getBoundingClientRect(), c = document.getElementById('cv'); return { rot: !!document.getElementById('rotate'), top: r.top, w: r.width, h: r.height, cw: c.width, ch: c.height, by: b.bottom }; });
+  check('手機直放：沒有黑幕，畫面鋪滿、看深度（390×844 → 135×292）', !pt.rot && pt.top === 0 && pt.w >= 388 && pt.h >= 840 && pt.cw === 135 && pt.ch === 292, JSON.stringify(pt));
+  check('手機直放：「摸」鍵在螢幕裡', pt.by < 844 && pt.by > 500, JSON.stringify(pt));
   const px = await m.evaluate(() => __dtg.HOST.g.divers.get('H').x);
   await touch('touchStart', 100, 600); await touch('touchMove', 150, 600); await m.waitForTimeout(700);
   check('手機直放：在畫面下方拖曳也能游', await m.evaluate(() => __dtg.HOST.g.divers.get('H').x) - px > 15);

@@ -1,5 +1,5 @@
-import { VIEW_W, VIEW_H, PHONE_VIEW_W, PHONE_VIEW_H, PHONE_MIN_H, PHONE_TALL_H, PHONE_MAX } from "../rules.js?v=360c288f7c";
-import { $ } from "./dom.js?v=360c288f7c";
+import { VIEW_W, VIEW_H, PHONE_VIEW_W, PHONE_VIEW_H, PHONE_MIN_H, PHONE_MAX } from "../rules.js?v=7b65e4912b";
+import { $ } from "./dom.js?v=7b65e4912b";
 const cv = $("cv");
 const ctx = cv.getContext("2d");
 const view = { W: VIEW_W, H: VIEW_H, scale: 1, camX: 0, camY: 0 };
@@ -12,10 +12,9 @@ function resize() {
     nh = PHONE_VIEW_H;
     nw = Math.max(PHONE_VIEW_W, Math.round(nh * vw / vh));
     if (vh > vw) {
-      nw = PHONE_VIEW_W;
-      nh = PHONE_TALL_H;
-    }
-    if (nw > VIEW_W) {
+      nw = PHONE_VIEW_H;
+      nh = Math.min(VIEW_W, Math.max(PHONE_VIEW_W, Math.round(nw * vh / vw)));
+    } else if (nw > VIEW_W) {
       nw = VIEW_W;
       nh = Math.max(PHONE_MIN_H, Math.round(VIEW_W * vh / vw));
     }

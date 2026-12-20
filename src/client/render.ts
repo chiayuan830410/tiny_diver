@@ -214,7 +214,7 @@ export function drawGame(now: number, dt: number): void {
   c.rx = c.px + (c.x - c.px) * ia; c.ry = c.py + (c.y - c.py) * ia;
   for (const d of S.divers.values()) { d.rx = d.px + (d.x - d.px) * ia; d.ry = d.py + (d.y - d.py) * ia; }
   const me = S.divers.get(S.myId) ?? { rx: c.rx, ry: c.ry };
-  view.camX = me.rx - W / 2 + 20; view.camY = clamp(me.ry - H * 0.62, -34, WORLD_H - H);
+  view.camX = me.rx - W / 2 + 20; view.camY = H >= WORLD_H + 34 ? -34 : clamp(me.ry - H * 0.62, -34, WORLD_H - H);   // 直放的手機看得到整段水深：鏡頭固定，多的高度是沙地
   const cx = Math.round(view.camX), cy = Math.round(view.camY), fr = Math.floor(t * 4) % 2, blink = Math.floor(t * 4) % 2 === 0;
 
   drawSea(cx, cy, t);

@@ -1,15 +1,15 @@
-import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=360c288f7c";
-import { SPECIES, SP } from "../species.js?v=360c288f7c";
-import { gh, GCOL, feature, landmark, ZONE, solidAt } from "../terrain.js?v=360c288f7c";
-import { clamp, hash } from "../util.js?v=360c288f7c";
-import { PH } from "../sim/types.js?v=360c288f7c";
-import { LOOK } from "../sim/snapshot.js?v=360c288f7c";
-import { BOAT_X } from "../sim/dive.js?v=360c288f7c";
-import { S } from "./state.js?v=360c288f7c";
-import { ctx, view, label, place, fade, pruneLabels, mix } from "./view.js?v=360c288f7c";
-import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=360c288f7c";
-import { drawLandmark } from "./landmarks.js?v=360c288f7c";
-import { sfx } from "./audio.js?v=360c288f7c";
+import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=7b65e4912b";
+import { SPECIES, SP } from "../species.js?v=7b65e4912b";
+import { gh, GCOL, feature, landmark, ZONE, solidAt } from "../terrain.js?v=7b65e4912b";
+import { clamp, hash } from "../util.js?v=7b65e4912b";
+import { PH } from "../sim/types.js?v=7b65e4912b";
+import { LOOK } from "../sim/snapshot.js?v=7b65e4912b";
+import { BOAT_X } from "../sim/dive.js?v=7b65e4912b";
+import { S } from "./state.js?v=7b65e4912b";
+import { ctx, view, label, place, fade, pruneLabels, mix } from "./view.js?v=7b65e4912b";
+import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=7b65e4912b";
+import { drawLandmark } from "./landmarks.js?v=7b65e4912b";
+import { sfx } from "./audio.js?v=7b65e4912b";
 const GEEL = SP.geel, CLAM = SP.clam, PUFFER = SP.puffer, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 function drawSea(cx, cy, t) {
@@ -403,7 +403,7 @@ function drawGame(now, dt) {
   }
   const me = S.divers.get(S.myId) ?? { rx: c.rx, ry: c.ry };
   view.camX = me.rx - W / 2 + 20;
-  view.camY = clamp(me.ry - H * 0.62, -34, WORLD_H - H);
+  view.camY = H >= WORLD_H + 34 ? -34 : clamp(me.ry - H * 0.62, -34, WORLD_H - H);
   const cx = Math.round(view.camX), cy = Math.round(view.camY), fr = Math.floor(t * 4) % 2, blink = Math.floor(t * 4) % 2 === 0;
   drawSea(cx, cy, t);
   drawVision(cx, cy);
