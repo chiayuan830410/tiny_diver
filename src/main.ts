@@ -28,6 +28,14 @@ $('btnCopy').onclick = async () => {
   setTimeout(() => { b.textContent = '複製邀請連結'; }, 2000);
 };
 $('resTabs').querySelectorAll('button').forEach((b, i) => { (b as HTMLElement).onclick = () => showResultPage(i); });
+// 全螢幕：Android 等觸控裝置在按開始的那一下自動進；iPhone 不讓網頁自己進，只能提示「加入主畫面」
+const standalone = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || (navigator as any).standalone === true;
+const root = document.documentElement as any, canFs = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+if (/iPhone|iPod/.test(navigator.userAgent) && !standalone) $('a2hs').classList.remove('hidden');
+for (const id of ['btnHost', 'btnJoin', 'btnSolo']) $(id).addEventListener('click', () => {
+  if (!matchMedia('(pointer:coarse)').matches || standalone || !canFs || document.fullscreenElement) return;
+  try { const p = (root.requestFullscreen || root.webkitRequestFullscreen).call(root, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => { /* 不給進就算了 */ }); } catch (e) { /* 同上 */ }
+});
 $('btnSnd').onclick = $('btnSndMenu').onclick = () => setSound(!soundOn());
 for (const id of ['btnHost', 'btnJoin', 'btnSolo', 'btnStart', 'btnAgain']) $(id).addEventListener('click', unlockAudio);
 $('btnHost').onclick = () => hostRoom();

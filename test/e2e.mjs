@@ -116,6 +116,8 @@ try {
   const mctx = await browser.newContext({ viewport: { width: 780, height: 360 }, hasTouch: true, isMobile: true });
   const m = await mctx.newPage(); m.on('pageerror', e => errors.push('mobile: ' + e));
   await m.goto(URL0);
+  check('可以加入主畫面：有設定檔和圖示', await m.evaluate(async () => { const mf = await (await fetch(document.querySelector('link[rel=manifest]').href)).json(); const ic = await fetch(document.querySelector('link[rel=apple-touch-icon]').href); return mf.display === 'fullscreen' && ic.ok && document.querySelector('meta[name=apple-mobile-web-app-capable]').content === 'yes'; }));
+  check('不是 iPhone 就不顯示「加入主畫面」的提示', !(await m.isVisible('#a2hs')));
   check('主選單沒有操作方式的開關', await m.evaluate(() => !document.getElementById('ctlRow') && !document.getElementById('btnCtlMove')));
   await m.tap('#btnSolo'); await m.waitForFunction(() => __dtg.HOST.g && [...__dtg.HOST.g.divers.values()][0].lock <= 0, null, { timeout: 8000 });
   const lay = await m.evaluate(() => { const r = document.getElementById('stage').getBoundingClientRect(), v = id => { const e = document.getElementById(id); return !!e && getComputedStyle(e).display !== 'none'; }; return { w: r.width, h: r.height, cw: document.getElementById('cv').width, ch: document.getElementById('cv').height, bar: v('bar'), scores: v('scores'), air: v('air') }; });
@@ -145,6 +147,10 @@ try {
   await touch('touchStart', 100, 600); await touch('touchMove', 150, 600); await m.waitForTimeout(700);
   check('手機直放：在畫面下方拖曳也能游', await m.evaluate(() => __dtg.HOST.g.divers.get('H').x) - px > 15);
   await touch('touchEnd', 150, 600); await m.screenshot({ path: '/tmp/e2e_portrait.png' }); await mctx.close();
+  const ictx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
+  const ip = await ictx.newPage(); ip.on('pageerror', e => errors.push('iphone: ' + e)); await ip.goto(URL0);
+  check('iPhone 的瀏覽器：主選單有「加入主畫面」的提示', await ip.isVisible('#a2hs'));
+  await ip.screenshot({ path: '/tmp/e2e_iphone_menu.png' }); await ictx.close();
   check('沒有網頁錯誤、沒有載入失敗的檔案', errors.length === 0, errors.join(' | '));
 } catch (e) { fail++; console.log('FAIL 測試中斷：' + e.message); }
 console.log(`\n${pass} pass, ${fail} fail`);

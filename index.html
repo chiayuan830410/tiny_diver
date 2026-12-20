@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>偷摸海洋生物</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#03101f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="偷摸海洋生物">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#03101f;color:#fff;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
@@ -118,6 +126,7 @@ body.portrait{align-items:flex-start}
       <button id="btnSndMenu" class="alt">音效：開</button>
     </div>
     <p class="msg" id="menuMsg"></p>
+    <p id="a2hs" class="hidden">想要沒有網址列的全螢幕：按瀏覽器的「分享」→「加入主畫面」，再從主畫面的圖示打開。</p>
     <ul class="rules">
       <li>從船上跨步入水，跟著教練下潛，偷摸海洋生物。分數是罰金：保育類（海龜、蘇眉魚、隆頭鸚哥魚、鬼蝠魟、鯨鯊、海豚、藍鯨）30萬。</li>
       <li>摸法：按住蓄力，放開時手往頭朝的方向伸出去，蓄越久伸越遠。手掃過的每一隻都算分，全部加起來。貼在身上的也摸得到，但不能隔著石頭摸。</li>
@@ -166,6 +175,6 @@ body.portrait{align-items:flex-start}
 </div>
 
 <script src="js/peerjs.min.js"></script>
-<script type="module" src="js/main.js?v=af70754653"></script>
+<script type="module" src="js/main.js?v=360c288f7c"></script>
 </body>
 </html>

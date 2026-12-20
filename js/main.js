@@ -1,18 +1,18 @@
-import { $, qs, store } from "./client/dom.js?v=af70754653";
-import { S } from "./client/state.js?v=af70754653";
-import { initInput } from "./client/input.js?v=af70754653";
-import { unlockAudio, setSound, soundOn, dpvMusicOn } from "./client/audio.js?v=af70754653";
-import { resize } from "./client/view.js?v=af70754653";
-import { drawGame } from "./client/render.js?v=af70754653";
-import { drawIdle, drawResult, RES } from "./client/scenes.js?v=af70754653";
-import { updateHud } from "./client/hud.js?v=af70754653";
-import { showScreen, menuMsg, updateTouchUI, showResultPage } from "./client/ui.js?v=af70754653";
-import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet } from "./client/net.js?v=af70754653";
-import * as terrain from "./terrain.js?v=af70754653";
-import * as rules from "./rules.js?v=af70754653";
-import { SPECIES, SP } from "./species.js?v=af70754653";
-import { addCreature } from "./sim/creatures.js?v=af70754653";
-import { school } from "./sim/spawn.js?v=af70754653";
+import { $, qs, store } from "./client/dom.js?v=360c288f7c";
+import { S } from "./client/state.js?v=360c288f7c";
+import { initInput } from "./client/input.js?v=360c288f7c";
+import { unlockAudio, setSound, soundOn, dpvMusicOn } from "./client/audio.js?v=360c288f7c";
+import { resize } from "./client/view.js?v=360c288f7c";
+import { drawGame } from "./client/render.js?v=360c288f7c";
+import { drawIdle, drawResult, RES } from "./client/scenes.js?v=360c288f7c";
+import { updateHud } from "./client/hud.js?v=360c288f7c";
+import { showScreen, menuMsg, updateTouchUI, showResultPage } from "./client/ui.js?v=360c288f7c";
+import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet } from "./client/net.js?v=360c288f7c";
+import * as terrain from "./terrain.js?v=360c288f7c";
+import * as rules from "./rules.js?v=360c288f7c";
+import { SPECIES, SP } from "./species.js?v=360c288f7c";
+import { addCreature } from "./sim/creatures.js?v=360c288f7c";
+import { school } from "./sim/spawn.js?v=360c288f7c";
 const inName = $("inName"), inCode = $("inCode");
 $("btnCopy").onclick = async () => {
   const b = $("btnCopy"), url = b.dataset.url || "";
@@ -41,6 +41,18 @@ $("btnCopy").onclick = async () => {
 };
 $("resTabs").querySelectorAll("button").forEach((b, i) => {
   b.onclick = () => showResultPage(i);
+});
+const standalone = matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches || navigator.standalone === true;
+const root = document.documentElement, canFs = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+if (/iPhone|iPod/.test(navigator.userAgent) && !standalone) $("a2hs").classList.remove("hidden");
+for (const id of ["btnHost", "btnJoin", "btnSolo"]) $(id).addEventListener("click", () => {
+  if (!matchMedia("(pointer:coarse)").matches || standalone || !canFs || document.fullscreenElement) return;
+  try {
+    const p = (root.requestFullscreen || root.webkitRequestFullscreen).call(root, { navigationUI: "hide" });
+    if (p && p.catch) p.catch(() => {
+    });
+  } catch (e) {
+  }
 });
 $("btnSnd").onclick = $("btnSndMenu").onclick = () => setSound(!soundOn());
 for (const id of ["btnHost", "btnJoin", "btnSolo", "btnStart", "btnAgain"]) $(id).addEventListener("click", unlockAudio);
