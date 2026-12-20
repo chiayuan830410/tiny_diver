@@ -1,7 +1,6 @@
 import { $, qs, store } from "./client/dom.js";
 import { S } from "./client/state.js";
-import { initInput, CTL, saveCtl, enableTilt, recenterTilt, setAssist } from "./client/input.js";
-import { PXM } from "./rules.js";
+import { initInput } from "./client/input.js";
 import { unlockAudio, setSound, soundOn, dpvMusicOn } from "./client/audio.js";
 import { resize } from "./client/view.js";
 import { drawGame } from "./client/render.js";
@@ -42,40 +41,6 @@ $("btnCopy").onclick = async () => {
 };
 $("resTabs").querySelectorAll("button").forEach((b, i) => {
   b.onclick = () => showResultPage(i);
-});
-$("btnCtlMove").onclick = async () => {
-  CTL.tilt = !CTL.tilt;
-  if (CTL.tilt && !await enableTilt()) {
-    CTL.tilt = false;
-    menuMsg("\u9019\u53F0\u88DD\u7F6E\u4E0D\u80FD\u7528\u50BE\u659C\uFF08\u6C92\u6709\u611F\u6E2C\u5668\uFF0C\u6216\u6C92\u6709\u5141\u8A31\u300C\u52D5\u4F5C\u8207\u65B9\u5411\u300D\uFF09");
-  }
-  saveCtl();
-  updateTouchUI();
-};
-$("btnCtlTouch").onclick = () => {
-  CTL.sling = !CTL.sling;
-  saveCtl();
-  updateTouchUI();
-};
-$("btnCtlAssist").onclick = () => {
-  CTL.assist = !CTL.assist;
-  saveCtl();
-  updateTouchUI();
-};
-$("btnRecenter").onclick = recenterTilt;
-for (const id of ["btnHost", "btnJoin", "btnSolo", "btnStart", "btnAgain"]) $(id).addEventListener("click", () => {
-  if (CTL.tilt) enableTilt().then((ok) => {
-    if (!ok) {
-      CTL.tilt = false;
-      updateTouchUI();
-    }
-  });
-});
-setAssist(() => {
-  const me = S.divers.get(S.myId), c = S.coach;
-  if (!S.on || !me || me.state === 2) return null;
-  const tx = c.x - (c.st === 2 ? -1 : 1) * (8 + 1.5 * PXM), dx = tx - me.x, dy = c.y - me.y, m = Math.hypot(dx, dy);
-  return m < 5 ? { dx: 0, dy: 0 } : { dx: dx / m * Math.min(1, m / 20), dy: dy / m * Math.min(1, m / 20) };
 });
 $("btnSnd").onclick = $("btnSndMenu").onclick = () => setSound(!soundOn());
 for (const id of ["btnHost", "btnJoin", "btnSolo", "btnStart", "btnAgain"]) $(id).addEventListener("click", unlockAudio);
@@ -121,5 +86,5 @@ addEventListener("orientationchange", () => setTimeout(resize, 200));
 resize();
 showScreen("scrMenu");
 requestAnimationFrame(frame);
-window.__dtg = { CTL, dpvMusicOn, S, NET, HOST, RES, terrain, rules, SPECIES, SP, addCreature, school };
+window.__dtg = { dpvMusicOn, S, NET, HOST, RES, terrain, rules, SPECIES, SP, addCreature, school };
 //# sourceMappingURL=main.js.map

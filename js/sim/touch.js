@@ -119,7 +119,6 @@ function stepDiver(g, d, dt) {
   if (!blocked(g, d.x, ny)) d.y = ny;
   if (blocked(g, d.x, d.y)) d.y = Math.max(6, d.y - 40 * dt);
   if (d.rt <= 0 && Math.abs(dx) > 0.15) d.face = dx > 0 ? 1 : -1;
-  if (d.rt <= 0 && d.inp.f) d.face = d.inp.f > 0 ? 1 : -1;
   bump(g, d, dt);
   if (d.stun > 0) return;
   if (d.rt > 0) {
@@ -143,7 +142,7 @@ function stepDiver(g, d, dt) {
       d.rt = REACH_T;
       d.hit = false;
       d.ck = false;
-      d.rl = REACH_MIN + (REACH_MAX - REACH_MIN) * Math.min(d.ch, clamp(d.inp.c ?? 1, 0, 1));
+      d.rl = REACH_MIN + (REACH_MAX - REACH_MIN) * d.ch;
     }
     d.ch = 0;
   }

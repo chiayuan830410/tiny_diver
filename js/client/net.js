@@ -87,7 +87,7 @@ function hostRoom(tries = 0) {
         sendLobby();
       } else if (m.t === "in" && HOST.g) {
         const d = HOST.g.divers.get(conn.peer);
-        if (d) d.inp = { dx: clamp(+m.dx || 0, -1, 1), dy: clamp(+m.dy || 0, -1, 1), k: m.k ? 1 : 0, f: Math.sign(+m.f || 0), c: clamp(m.c === void 0 ? 1 : +m.c || 0, 0, 1) };
+        if (d) d.inp = { dx: clamp(+m.dx || 0, -1, 1), dy: clamp(+m.dy || 0, -1, 1), k: m.k ? 1 : 0 };
       }
     });
     const drop = () => {
@@ -234,7 +234,7 @@ function initNet() {
   setInterval(() => {
     if (S.on && !NET.isHost && NET.conn?.open) {
       const i = getInput();
-      NET.conn.send({ t: "in", dx: r1(i.dx), dy: r1(i.dy), k: i.k, f: i.f, c: Math.round(i.c * 100) / 100 });
+      NET.conn.send({ t: "in", dx: r1(i.dx), dy: r1(i.dy), k: i.k });
     }
   }, 50);
   setInterval(() => {
