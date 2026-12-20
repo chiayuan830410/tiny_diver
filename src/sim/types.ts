@@ -71,6 +71,7 @@ export interface Diver {
 
 export interface DiveLog {
   maxY: number; sumY: number; t: number;          // 最深、深度累計、在水裡的秒數
+  prof: number[];                                 // 每秒一個深度（公尺），畫潛水側面圖用
   seen: Set<string>;                              // 出現在自己畫面範圍內的物種
   touched: Record<string, number>;                // 每一種摸了幾次
   nTouch: number; earn: number;                   // 偷摸成功幾次、賺多少
@@ -82,7 +83,7 @@ export interface DiveLog {
 /** 結算時送給玩家的日誌 */
 export interface LogOut {
   seed: number; time: number; maxDepth: number; avgDepth: number; tempTop: number; tempBottom: number; airIn: number; airOut: number;
-  touched: Record<string, number>; seen: string[];
+  touched: Record<string, number>; seen: string[]; profile: number[];
   nTouch: number; earn: number; nCaught: number; caught: number; nHurt: number; hurt: number; follow: number; nCoral: number; coral: number;
 }
 export interface Coach {

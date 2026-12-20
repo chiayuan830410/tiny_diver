@@ -148,6 +148,7 @@ function results(g, roster) {
       airOut: Math.round(g.air),
       touched: L.touched,
       seen: [...L.seen].filter((k) => !L.touched[k]),
+      profile: L.prof,
       nTouch: L.nTouch,
       earn: L.earn,
       nCaught: L.nCaught,

@@ -27,7 +27,7 @@ function newDiver(id, i) {
     dpv: 0,
     dpvN: 0,
     dex: /* @__PURE__ */ new Set(),
-    log: { maxY: 0, sumY: 0, t: 0, seen: /* @__PURE__ */ new Set(), touched: {}, nTouch: 0, earn: 0, nCaught: 0, caught: 0, nHurt: 0, hurt: 0, follow: 0, nCoral: 0, coral: 0 },
+    log: { maxY: 0, sumY: 0, t: 0, prof: [], seen: /* @__PURE__ */ new Set(), touched: {}, nTouch: 0, earn: 0, nCaught: 0, caught: 0, nHurt: 0, hurt: 0, follow: 0, nCoral: 0, coral: 0 },
     inp: { dx: 0, dy: 0, k: 0 }
   };
 }

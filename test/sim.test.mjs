@@ -177,7 +177,8 @@ test('潛水流程：入水 → 海底 → 浮力袋 → 安全停留 → 出水
   assert.equal(g.over, true); assert.equal(Math.round(g.air), 50);
   const res = results(g, [{ id: 'P0', name: 'a', ci: 0 }, { id: 'P1', name: 'b', ci: 1 }]);
   const L = res[0].log; assert.equal(L.airIn, 200); assert.equal(L.airOut, 50); assert.ok(L.maxDepth > 15 && L.maxDepth < 26, '最大深度 ' + L.maxDepth); assert.ok(L.avgDepth > 3 && L.avgDepth <= L.maxDepth, '平均深度 ' + L.avgDepth);
-  assert.ok(L.tempTop >= 27 && L.tempTop <= 29 && L.tempBottom < L.tempTop - 1.9, '水溫 ' + L.tempTop + '/' + L.tempBottom); assert.ok(L.time > 40, '時間 ' + L.time); assert.equal(res[1].log.follow, -res[1].score, '沒跟上的罰款記在日誌裡');
+  assert.ok(L.tempTop >= 27 && L.tempTop <= 29 && L.tempBottom < L.tempTop - 1.9, '水溫 ' + L.tempTop + '/' + L.tempBottom); assert.ok(L.time > 40, '時間 ' + L.time);
+  assert.ok(Math.abs(L.profile.length - L.time) <= 2, '側面圖每秒一點 ' + L.profile.length); assert.equal(L.profile[0], 0, '從船上開始'); assert.ok(Math.abs(Math.max(...L.profile) - L.maxDepth) < 1.5); assert.ok(L.profile[L.profile.length - 1] < 2, '最後回到水面'); assert.equal(res[1].log.follow, -res[1].score, '沒跟上的罰款記在日誌裡');
   assert.equal(res[0].id, 'P0'); assert.equal(res[0].out, false); assert.equal(res[1].out, true); assert.equal(res[1].final, 0);
 });
 

@@ -77,7 +77,7 @@ export function results(g: Game, roster: Player[]): Result[] {
     res.push({ id: d.id, name: p.name, ci: p.ci, score: d.score, final: out ? 0 : d.score, out, dist: r1(dist), dex: [...d.dex], log: {
       seed: g.seed, time: Math.round(g.time), maxDepth: m(L.maxY), avgDepth: m(L.t > 0 ? L.sumY / L.t : 0),
       tempTop: r1(top), tempBottom: r1(top - 2 - hash((g.seed * 211 + 3) | 0) * 2), airIn: AIR_START, airOut: Math.round(g.air),
-      touched: L.touched, seen: [...L.seen].filter(k => !L.touched[k]),
+      touched: L.touched, seen: [...L.seen].filter(k => !L.touched[k]), profile: L.prof,
       nTouch: L.nTouch, earn: L.earn, nCaught: L.nCaught, caught: L.caught, nHurt: L.nHurt, hurt: L.hurt, follow: L.follow, nCoral: L.nCoral, coral: L.coral,
     } });
   }

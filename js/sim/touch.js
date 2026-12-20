@@ -88,6 +88,7 @@ function coralFine(g, d, x, y) {
 function stepDiver(g, d, dt) {
   const k = d.inp.k ? 1 : 0, pk = d.pk;
   d.pk = k;
+  if (g.time >= d.log.prof.length) d.log.prof.push(r1(Math.max(0, d.y) / PXM));
   if (d.lock > 0) return;
   d.log.t += dt;
   d.log.sumY += d.y * dt;

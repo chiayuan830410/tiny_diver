@@ -66,10 +66,25 @@ function renderDex(thisGame: string[]): void {
   });
 }
 
-/** 結算的三頁：0 名次、1 潛水日誌、2 圖鑑 */
+/** 結算的兩頁：0 名次＋圖鑑、1 潛水日誌 */
 export function showResultPage(n: number): void {
-  ['pgRank', 'pgLog', 'pgDex'].forEach((id, i) => $(id).classList.toggle('hidden', i !== n));
+  ['pgRank', 'pgLog'].forEach((id, i) => $(id).classList.toggle('hidden', i !== n));
   $('resTabs').querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === n));
+}
+/** 潛水側面圖：橫軸時間、縱軸深度（越下面越深），像潛水電腦表的深度圖 */
+function profileSvg(prof: number[], maxDepth: number): string {
+  const W = 300, H = 112, L = 26, R = 6, T = 8, B = 16, n = Math.max(prof.length - 1, 1), top = Math.max(Math.ceil(maxDepth / 5) * 5, 10);
+  const X = (i: number) => L + (W - L - R) * i / n, Y = (m: number) => T + (H - T - B) * Math.min(m, top) / top;
+  const pts = prof.map((m, i) => `${X(i).toFixed(1)},${Y(m).toFixed(1)}`).join(' ');
+  let g = '';
+  for (let m = 0; m <= top; m += 5) g += `<line x1="${L}" x2="${W - R}" y1="${Y(m)}" y2="${Y(m)}" stroke="#17385e" stroke-width="0.5"/><text x="${L - 3}" y="${Y(m) + 3}" text-anchor="end" font-size="7" fill="#9fc2e6">${m}</text>`;
+  for (let s = 0; s <= n; s += 60) g += `<line x1="${X(s)}" x2="${X(s)}" y1="${H - B}" y2="${H - B + 3}" stroke="#9fc2e6" stroke-width="0.5"/><text x="${X(s)}" y="${H - 5}" text-anchor="middle" font-size="7" fill="#9fc2e6">${s / 60}分</text>`;
+  const iMax = prof.indexOf(Math.max(...prof));
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="潛水側面圖">${g}` +
+    `<line x1="${L}" x2="${W - R}" y1="${Y(5)}" y2="${Y(5)}" stroke="#ffd400" stroke-width="0.6" stroke-dasharray="3 2"/><text x="${W - R - 1}" y="${Y(5) - 2}" text-anchor="end" font-size="6.5" fill="#ffd400">5 米安全停留</text>` +
+    `<polygon points="${L},${Y(0)} ${pts} ${X(n).toFixed(1)},${Y(0)}" fill="#1f6fd655"/><polyline points="${pts}" fill="none" stroke="#7fd0ff" stroke-width="1.2" stroke-linejoin="round"/>` +
+    `<circle cx="${X(iMax)}" cy="${Y(prof[iMax])}" r="2" fill="#ff8a8a"/><text x="${Math.min(X(iMax) + 4, W - 40)}" y="${Y(prof[iMax]) - 3}" font-size="7" fill="#ff8a8a">最深 ${maxDepth.toFixed(1)} m</text>` +
+    `<text x="3" y="${T + 2}" font-size="6.5" fill="#9fc2e6">m</text></svg>`;
 }
 const nameOf = (key: string) => SPECIES.find(s => s.key === key)?.name ?? key;
 function renderLog(me: Result | undefined, res: Result[]): void {
@@ -80,6 +95,7 @@ function renderLog(me: Result | undefined, res: Result[]): void {
   const buddies = ['教練', ...res.filter(r => r.id !== me.id).map(r => esc(r.name))].join('、');
   const touched = Object.entries(L.touched).sort((a, b) => b[1] - a[1]);
   box.innerHTML =
+    '<h3>潛水側面圖</h3>' + (L.profile.length > 1 ? profileSvg(L.profile, L.maxDepth) : '') +
     '<h3>這一潛</h3>' +
     row('日期', `${now.getFullYear()}/${p2(now.getMonth() + 1)}/${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())}`) +
     row('潛點', `第 ${L.seed} 號潛點`) +
