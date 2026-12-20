@@ -4,7 +4,7 @@ import { coachY } from '../terrain.js';
 import { clamp, fmt } from '../util.js';
 import { Player, PH } from '../sim/types.js';
 import { Snap, CreatureSnap } from '../sim/snapshot.js';
-import { sfx, startBoat, boatVolume } from './audio.js';
+import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from './audio.js';
 
 export interface ViewDiver { id: string; x: number; y: number; px: number; py: number; rx: number; ry: number; score: number; ch: number; state: number; face: number; ext: number; dpv: number }
 export interface ViewCreature { s: CreatureSnap; px: number; py: number }
@@ -53,6 +53,8 @@ export function applySnap(s: Snap): void {
     d.x = a[1]; d.y = a[2]; d.score = a[3]; d.ch = a[4]; d.state = a[5]; d.face = a[6]; d.ext = a[7]; d.dpv = a[8];
   }
   for (const id of [...S.divers.keys()]) if (!seen.has(id)) S.divers.delete(id);
+  const riding = (S.divers.get(S.myId)?.dpv ?? 0) > 0;   // 自己在水推上：播音樂；結束就停
+  if (riding && !dpvMusicOn()) startDpvMusic(); else if (!riding && dpvMusicOn()) stopDpvMusic();
 
   // 生物：記住上一個位置，畫面在兩次更新之間補間，動起來才順
   const old = S.crMap;

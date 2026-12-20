@@ -2,7 +2,7 @@ import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js";
 import { coachY } from "../terrain.js";
 import { clamp, fmt } from "../util.js";
 import { PH } from "../sim/types.js";
-import { sfx, startBoat, boatVolume } from "./audio.js";
+import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js";
 const S = {
   on: false,
   // 正在潛水（畫遊戲畫面）
@@ -93,6 +93,9 @@ function applySnap(s) {
     d.dpv = a[8];
   }
   for (const id of [...S.divers.keys()]) if (!seen.has(id)) S.divers.delete(id);
+  const riding = (S.divers.get(S.myId)?.dpv ?? 0) > 0;
+  if (riding && !dpvMusicOn()) startDpvMusic();
+  else if (!riding && dpvMusicOn()) stopDpvMusic();
   const old = S.crMap;
   S.crMap = /* @__PURE__ */ new Map();
   S.cr = [];

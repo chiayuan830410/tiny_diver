@@ -36,6 +36,30 @@ export const sfx = {
   horn() { tone(196, 0.7, 'sawtooth', 0.14); tone(247, 0.7, 'sawtooth', 0.1); },                         // 船到了
   splash() { for (let i = 0; i < 5; i++) tone(900 - i * 120 + Math.random() * 200, 0.12, 'triangle', 0.08, 200, i * 0.03); },   // 入水
 };
+/* ---------- 水推音樂：自己寫的一段快節奏 8-bit 循環 ---------- */
+const N = (semi: number) => 261.63 * Math.pow(2, semi / 12);   // 從中央 C 算起的半音數 → 頻率
+// 兩小節、每小節 16 個十六分音符。和弦 C → F → G → C，主旋律是上下跑的分解和弦，最後一拍往上衝
+const LEAD = [12, 16, 19, 24, 19, 16, 19, 24, 17, 21, 24, 29, 24, 21, 24, 29, 19, 23, 26, 31, 26, 23, 26, 31, 24, 28, 31, 36, 31, 28, 33, 36];
+const BASS = [0, 0, 12, 0, 0, 12, 0, 12, 5, 5, 17, 5, 5, 17, 5, 17, 7, 7, 19, 7, 7, 19, 7, 19, 0, 0, 12, 0, 7, 7, 11, 11];
+const STEP = 60 / 200 / 4 * 2;   // 一個音多長（秒）：每分鐘 200 拍、每拍兩個音
+const MUSIC = { timer: 0, next: 0, i: 0 };
+export const dpvMusicOn = () => MUSIC.timer !== 0;
+export function startDpvMusic(): void {
+  const a = SND.ctx;
+  if (!a || MUSIC.timer) return;
+  MUSIC.next = a.currentTime + 0.05; MUSIC.i = 0;
+  const pump = () => {   // 每 80ms 把接下來 0.25 秒的音排進去，節拍才準
+    while (MUSIC.next < a.currentTime + 0.25) {
+      const k = MUSIC.i++ % LEAD.length, d = MUSIC.next - a.currentTime;
+      tone(N(LEAD[k]), STEP * 0.9, 'square', 0.07, null, d);
+      if (k % 2 === 0) tone(N(BASS[k] - 12), STEP * 1.8, 'triangle', 0.16, null, d);
+      MUSIC.next += STEP;
+    }
+  };
+  pump(); MUSIC.timer = window.setInterval(pump, 80);
+}
+export function stopDpvMusic(): void { if (MUSIC.timer) { clearInterval(MUSIC.timer); MUSIC.timer = 0; } }
+
 /** 船的引擎聲：越靠近越大聲 */
 export function startBoat(): void {
   const a = SND.ctx;

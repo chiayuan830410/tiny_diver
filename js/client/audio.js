@@ -87,6 +87,34 @@ const sfx = {
   }
   // 入水
 };
+const N = (semi) => 261.63 * Math.pow(2, semi / 12);
+const LEAD = [12, 16, 19, 24, 19, 16, 19, 24, 17, 21, 24, 29, 24, 21, 24, 29, 19, 23, 26, 31, 26, 23, 26, 31, 24, 28, 31, 36, 31, 28, 33, 36];
+const BASS = [0, 0, 12, 0, 0, 12, 0, 12, 5, 5, 17, 5, 5, 17, 5, 17, 7, 7, 19, 7, 7, 19, 7, 19, 0, 0, 12, 0, 7, 7, 11, 11];
+const STEP = 60 / 200 / 4 * 2;
+const MUSIC = { timer: 0, next: 0, i: 0 };
+const dpvMusicOn = () => MUSIC.timer !== 0;
+function startDpvMusic() {
+  const a = SND.ctx;
+  if (!a || MUSIC.timer) return;
+  MUSIC.next = a.currentTime + 0.05;
+  MUSIC.i = 0;
+  const pump = () => {
+    while (MUSIC.next < a.currentTime + 0.25) {
+      const k = MUSIC.i++ % LEAD.length, d = MUSIC.next - a.currentTime;
+      tone(N(LEAD[k]), STEP * 0.9, "square", 0.07, null, d);
+      if (k % 2 === 0) tone(N(BASS[k] - 12), STEP * 1.8, "triangle", 0.16, null, d);
+      MUSIC.next += STEP;
+    }
+  };
+  pump();
+  MUSIC.timer = window.setInterval(pump, 80);
+}
+function stopDpvMusic() {
+  if (MUSIC.timer) {
+    clearInterval(MUSIC.timer);
+    MUSIC.timer = 0;
+  }
+}
 function startBoat() {
   const a = SND.ctx;
   if (!a || SND.boat || !SND.master) return;
@@ -136,11 +164,14 @@ function setSound(on) {
 }
 export {
   boatVolume,
+  dpvMusicOn,
   setSound,
   sfx,
   soundOn,
   startBoat,
+  startDpvMusic,
   stopBoat,
+  stopDpvMusic,
   unlockAudio
 };
 //# sourceMappingURL=audio.js.map

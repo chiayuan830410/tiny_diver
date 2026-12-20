@@ -4,7 +4,7 @@ import { fmt } from "../util.js";
 import { $, esc, store } from "./dom.js";
 import { S, resetState } from "./state.js";
 import { isTouch } from "./input.js";
-import { sfx, stopBoat } from "./audio.js";
+import { sfx, stopBoat, stopDpvMusic } from "./audio.js";
 import { clearLabels, resize } from "./view.js";
 import { CREATURES } from "./sprites.js";
 import { RES } from "./scenes.js";
@@ -20,7 +20,10 @@ function showScreen(id) {
   $("btnSnd").classList.toggle("hidden", !!id);
   updateTouchUI();
   resize();
-  if (id) stopBoat();
+  if (id) {
+    stopBoat();
+    stopDpvMusic();
+  }
 }
 const menuMsg = (t) => {
   $("menuMsg").textContent = t;
@@ -113,6 +116,7 @@ function showResults(res, isHost) {
   if (S.on) sfx.horn();
   S.on = false;
   stopBoat();
+  stopDpvMusic();
   clearLabels();
   RES.res = res;
   RES.t0 = performance.now();

@@ -74,6 +74,13 @@ try {
   check('客人畫面上的分數一樣', await guest.evaluate(id => __dtg.S.divers.get(id).score, gid) === sc);
   check('客人只收到附近的生物', await guest.evaluate(() => __dtg.S.cr.length) === 1);
 
+  // 水推音樂：拿到水推時開始，結束就停
+  check('平常沒有水推音樂', await guest.evaluate(() => __dtg.dpvMusicOn()) === false);
+  await host.evaluate(id => { __dtg.HOST.g.divers.get(id).dpv = 1.5; }, gid);
+  await guest.waitForTimeout(500);
+  check('拿到水推，自己聽得到音樂；別人不會', await guest.evaluate(() => __dtg.dpvMusicOn()) === true && await host.evaluate(() => __dtg.dpvMusicOn()) === false);
+  await guest.waitForTimeout(1800);
+  check('水推結束音樂就停', await guest.evaluate(() => __dtg.dpvMusicOn()) === false);
   // 魚群：每一隻都是獨立的生物，傳到客人那邊也是一隻一隻
   await host.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id); __dtg.school(g, 'jack', d.x + 30, 120, 30); }, gid);
   await guest.waitForTimeout(600);

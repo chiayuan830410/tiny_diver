@@ -6,7 +6,7 @@ import { Result, LogOut } from '../sim/types.js';
 import { $, esc, store } from './dom.js';
 import { S, resetState } from './state.js';
 import { isTouch } from './input.js';
-import { sfx, stopBoat } from './audio.js';
+import { sfx, stopBoat, stopDpvMusic } from './audio.js';
 import { clearLabels, resize } from './view.js';
 import { CREATURES } from './sprites.js';
 import { RES } from './scenes.js';
@@ -20,7 +20,7 @@ export function showScreen(id: Screen): void {
   for (const s of ['scrMenu', 'scrLobby', 'scrResult']) $(s).classList.toggle('hidden', s !== id);
   $('hud').classList.toggle('hidden', !!id); $('btnSnd').classList.toggle('hidden', !!id);
   updateTouchUI(); resize();
-  if (id) stopBoat();
+  if (id) { stopBoat(); stopDpvMusic(); }
 }
 export const menuMsg = (t: string) => { $('menuMsg').textContent = t; };
 export const lobbyMsg = (t: string) => { $('lobbyMsg').textContent = t; };
@@ -118,7 +118,7 @@ function renderLog(me: Result | undefined, res: Result[]): void {
 
 export function showResults(res: Result[], isHost: boolean): void {
   if (S.on) sfx.horn();
-  S.on = false; stopBoat(); clearLabels();
+  S.on = false; stopBoat(); stopDpvMusic(); clearLabels();
   RES.res = res; RES.t0 = performance.now(); RES.on = true;
   // 先播上船動畫，大家都上船了才跳出結算
   $('panel').classList.add('hidden'); $('hud').classList.add('hidden'); $('btnSnd').classList.add('hidden'); updateTouchUI();
