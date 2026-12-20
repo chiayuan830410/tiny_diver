@@ -6,7 +6,7 @@ import { resize } from "./client/view.js";
 import { drawGame } from "./client/render.js";
 import { drawIdle, drawResult, RES } from "./client/scenes.js";
 import { updateHud } from "./client/hud.js";
-import { showScreen, menuMsg, updateTouchUI } from "./client/ui.js";
+import { showScreen, menuMsg, updateTouchUI, showResultPage } from "./client/ui.js";
 import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet } from "./client/net.js";
 import * as terrain from "./terrain.js";
 import * as rules from "./rules.js";
@@ -39,6 +39,9 @@ $("btnCopy").onclick = async () => {
     b.textContent = "\u8907\u88FD\u9080\u8ACB\u9023\u7D50";
   }, 2e3);
 };
+$("resTabs").querySelectorAll("button").forEach((b, i) => {
+  b.onclick = () => showResultPage(i);
+});
 $("btnSnd").onclick = $("btnSndMenu").onclick = () => setSound(!soundOn());
 for (const id of ["btnHost", "btnJoin", "btnSolo", "btnStart", "btnAgain"]) $(id).addEventListener("click", unlockAudio);
 $("btnHost").onclick = () => hostRoom();

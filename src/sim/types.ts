@@ -65,9 +65,26 @@ export interface Diver {
   far: number; uns: number;   // 圈外、太遠的累計秒數
   dpv: number; dpvN: number;  // 水推剩餘秒數、已經領過幾次
   dex: Set<string>;        // 這一局摸到過的物種
+  log: DiveLog;            // 潛水日誌用的記錄
   inp: { dx: number; dy: number; k: number };
 }
 
+export interface DiveLog {
+  maxY: number; sumY: number; t: number;          // 最深、深度累計、在水裡的秒數
+  seen: Set<string>;                              // 出現在自己畫面範圍內的物種
+  touched: Record<string, number>;                // 每一種摸了幾次
+  nTouch: number; earn: number;                   // 偷摸成功幾次、賺多少
+  nCaught: number; caught: number;                // 被教練抓到幾次、罰多少
+  nHurt: number; hurt: number;                    // 被咬被刺幾次、醫藥費
+  follow: number;                                 // 沒跟上教練罰多少
+  nCoral: number; coral: number;                  // 碰到珊瑚幾次、罰多少
+}
+/** 結算時送給玩家的日誌 */
+export interface LogOut {
+  seed: number; time: number; maxDepth: number; avgDepth: number; tempTop: number; tempBottom: number; airIn: number; airOut: number;
+  touched: Record<string, number>; seen: string[];
+  nTouch: number; earn: number; nCaught: number; caught: number; nHurt: number; hurt: number; follow: number; nCoral: number; coral: number;
+}
 export interface Coach {
   x: number; y: number;
   st: number;              // 0 往前游、1 回頭前的預警、2 回頭
@@ -108,4 +125,4 @@ export interface Game {
 }
 
 export interface Player { id: string; name: string; ci: number }
-export interface Result { id: string; name: string; ci: number; score: number; final: number; out: boolean; dist: number; dex: string[] }
+export interface Result { id: string; name: string; ci: number; score: number; final: number; out: boolean; dist: number; dex: string[]; log: LogOut }

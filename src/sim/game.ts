@@ -11,7 +11,9 @@ import { stepDiver } from './touch.js';
 export function newDiver(id: string, i: number): Diver {
   return {
     id, x: BOAT_X - 26 + i * 9, y: DECK_Y, face: 1, score: 0, ch: 0, rt: 0, rl: 0, hit: false, pk: 0, stun: 0, cc: 0, ck: false,
-    lock: ENTRY_T + 0.8 + i * ENTRY_GAP, far: 0, uns: 0, dpv: 0, dpvN: 0, dex: new Set(), inp: { dx: 0, dy: 0, k: 0 },
+    lock: ENTRY_T + 0.8 + i * ENTRY_GAP, far: 0, uns: 0, dpv: 0, dpvN: 0, dex: new Set(),
+    log: { maxY: 0, sumY: 0, t: 0, seen: new Set(), touched: {}, nTouch: 0, earn: 0, nCaught: 0, caught: 0, nHurt: 0, hurt: 0, follow: 0, nCoral: 0, coral: 0 },
+    inp: { dx: 0, dy: 0, k: 0 },
   };
 }
 

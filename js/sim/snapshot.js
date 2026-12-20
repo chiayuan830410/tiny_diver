@@ -53,6 +53,7 @@ function snapFor(g, base, id) {
   if (d) {
     for (const o of g.cr) {
       if (Math.abs(o.x - d.x) < VIEW_X + SPECIES[o.sp].hw && Math.abs(o.y - d.y) < VIEW_Y) {
+        d.log.seen.add(SPECIES[o.sp].key);
         cr.push([o.id, o.sp, Math.round(o.x * 2) / 2, Math.round(o.y * 2) / 2, look(o), dir(o)]);
       }
     }

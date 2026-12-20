@@ -22,7 +22,7 @@ import {
   PXM
 } from "../rules.js";
 import { coachY } from "../terrain.js";
-import { randIn, r1 } from "../util.js";
+import { randIn, r1, hash } from "../util.js";
 import { PH } from "./types.js";
 import { coachDist } from "./coach.js";
 import { feedArrivals } from "./spawn.js";
@@ -31,6 +31,7 @@ const COACH_DESCENT = 34;
 const ENTRY_GAP = 0.45;
 function fine(g, d, amount, why) {
   d.score -= amount;
+  d.log.follow += amount;
   g.ev.push(["f", d.id, r1(d.x), r1(d.y), amount, why]);
 }
 function stepEntry(g, d, i, dt) {
@@ -135,7 +136,28 @@ function results(g, roster) {
   for (const d of g.divers.values()) {
     const p = roster.find((q) => q.id === d.id) ?? { name: "?", ci: 0 };
     const dist = coachDist(g.coach, d) / PXM, out = dist > BOARD_M;
-    res.push({ id: d.id, name: p.name, ci: p.ci, score: d.score, final: out ? 0 : d.score, out, dist: r1(dist), dex: [...d.dex] });
+    const L = d.log, top = 27 + hash(g.seed * 101 + 7 | 0) * 2, m = (y) => r1(Math.max(0, y) / PXM);
+    res.push({ id: d.id, name: p.name, ci: p.ci, score: d.score, final: out ? 0 : d.score, out, dist: r1(dist), dex: [...d.dex], log: {
+      seed: g.seed,
+      time: Math.round(g.time),
+      maxDepth: m(L.maxY),
+      avgDepth: m(L.t > 0 ? L.sumY / L.t : 0),
+      tempTop: r1(top),
+      tempBottom: r1(top - 2 - hash(g.seed * 211 + 3 | 0) * 2),
+      airIn: AIR_START,
+      airOut: Math.round(g.air),
+      touched: L.touched,
+      seen: [...L.seen].filter((k) => !L.touched[k]),
+      nTouch: L.nTouch,
+      earn: L.earn,
+      nCaught: L.nCaught,
+      caught: L.caught,
+      nHurt: L.nHurt,
+      hurt: L.hurt,
+      follow: L.follow,
+      nCoral: L.nCoral,
+      coral: L.coral
+    } });
   }
   res.sort((a, b) => Number(a.out) - Number(b.out) || b.final - a.final);
   return res;

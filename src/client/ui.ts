@@ -2,7 +2,7 @@
 import { COLORS, MAX_PLAYERS } from '../rules.js';
 import { SPECIES } from '../species.js';
 import { fmt } from '../util.js';
-import { Result } from '../sim/types.js';
+import { Result, LogOut } from '../sim/types.js';
 import { $, esc, store } from './dom.js';
 import { S, resetState } from './state.js';
 import { isTouch } from './input.js';
@@ -66,6 +66,40 @@ function renderDex(thisGame: string[]): void {
   });
 }
 
+/** 結算的三頁：0 名次、1 潛水日誌、2 圖鑑 */
+export function showResultPage(n: number): void {
+  ['pgRank', 'pgLog', 'pgDex'].forEach((id, i) => $(id).classList.toggle('hidden', i !== n));
+  $('resTabs').querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === n));
+}
+const nameOf = (key: string) => SPECIES.find(s => s.key === key)?.name ?? key;
+function renderLog(me: Result | undefined, res: Result[]): void {
+  const box = $('diveLog');
+  if (!me) { box.textContent = '這一局沒有你的日誌'; return; }
+  const L: LogOut = me.log, now = new Date(), p2 = (n: number) => String(n).padStart(2, '0');
+  const row = (a: string, b: string, cls = '') => `<div class="row"><span>${a}</span><span class="${cls}">${b}</span></div>`;
+  const buddies = ['教練', ...res.filter(r => r.id !== me.id).map(r => esc(r.name))].join('、');
+  const touched = Object.entries(L.touched).sort((a, b) => b[1] - a[1]);
+  box.innerHTML =
+    '<h3>這一潛</h3>' +
+    row('日期', `${now.getFullYear()}/${p2(now.getMonth() + 1)}/${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())}`) +
+    row('潛點', `第 ${L.seed} 號潛點`) +
+    row('潛水時間', `${Math.floor(L.time / 60)}:${p2(L.time % 60)}`) +
+    row('最大深度／平均深度', `${L.maxDepth.toFixed(1)} m／${L.avgDepth.toFixed(1)} m`) +
+    row('水溫（水面／海底）', `${L.tempTop.toFixed(1)}°C／${L.tempBottom.toFixed(1)}°C`) +
+    row('氣瓶', `${L.airIn} → ${L.airOut} bar（用了 ${L.airIn - L.airOut} bar）`) +
+    row('潛伴', buddies) +
+    row('結果', me.out ? `沒上船（離教練 ${me.dist} m）` : '有上船', me.out ? 'neg' : 'pos') +
+    `<h3>摸到的生物（${touched.length} 種）</h3><div class="chips">${touched.map(([k, n]) => `<i>${nameOf(k)} ×${n}</i>`).join('') || '<i class="dim">沒有</i>'}</div>` +
+    `<h3>看到沒摸的（${L.seen.length} 種）</h3><div class="chips">${L.seen.map(k => `<i class="dim">${nameOf(k)}</i>`).join('') || '<i class="dim">沒有</i>'}</div>` +
+    '<h3>收支</h3>' +
+    row(`偷摸成功 ${L.nTouch} 次`, '+' + fmt(L.earn), 'pos') +
+    row(`被教練抓到 ${L.nCaught} 次`, L.caught ? '−' + fmt(L.caught) : '0', L.caught ? 'neg' : '') +
+    row(`被咬、被刺 ${L.nHurt} 次`, L.hurt ? '−' + fmt(L.hurt) : '0', L.hurt ? 'neg' : '') +
+    row('沒跟上教練', L.follow ? '−' + fmt(L.follow) : '0', L.follow ? 'neg' : '') +
+    row(`碰到珊瑚 ${L.nCoral} 次`, L.coral ? '−' + fmt(L.coral) : '0', L.coral ? 'neg' : '') +
+    row('這一潛的金額', fmt(me.score) + (me.out ? '（沒上船，歸零）' : ''));
+}
+
 export function showResults(res: Result[], isHost: boolean): void {
   if (S.on) sfx.horn();
   S.on = false; stopBoat(); clearLabels();
@@ -77,7 +111,8 @@ export function showResults(res: Result[], isHost: boolean): void {
   $('resList').innerHTML = res.map((r, i) =>
     `<li class="${r.out ? 'out' : ''}"><span>${r.out ? '✕' : i === 0 ? '👑' : i + 1 + '.'} <i style="background:${COLORS[r.ci]}"></i>${esc(r.name)}${r.id === S.myId ? '（你）' : ''}</span>` +
     `<span>${r.out ? `沒上船 0（離教練 ${r.dist} m，原本 ${fmt(r.score)}）` : fmt(r.final)}</span></li>`).join('');
-  renderDex(res.find(r => r.id === S.myId)?.dex ?? []);
+  const mine = res.find(r => r.id === S.myId);
+  renderDex(mine?.dex ?? []); renderLog(mine, res); showResultPage(0);
   $('btnAgain').classList.toggle('hidden', !isHost);
   $('resMsg').textContent = isHost ? '' : '等房主開下一局';
 }

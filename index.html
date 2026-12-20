@@ -57,6 +57,17 @@ body{display:flex;align-items:center;justify-content:center}
 #btnSnd{position:absolute;right:1.2%;top:2%;z-index:3;width:2.1em;height:2.1em;padding:.3em;border:2px solid #fff;border-radius:.45em;background:#0d2b4dcc;color:#fff;font-size:clamp(12px,2.2vw,17px);line-height:0;box-shadow:0 2px 0 #0008}
 #btnSnd svg{width:100%;height:100%;display:block}
 #btnSnd[data-on="0"]{color:#ff8a8a;border-color:#ff8a8a}
+#resTabs{display:flex;gap:4px;margin:2px 0 8px}
+#resTabs button{flex:1;margin:0;padding:6px 2px;font-size:13px;background:#05182d;color:#9fc2e6;border:1px solid #1f4a7a}
+#resTabs button.on{background:#1f6fd6;color:#fff;border-color:#1f6fd6}
+#diveLog{font-size:13px;line-height:1.5;color:#dbeaff}
+#diveLog h3{margin:8px 0 2px;font-size:13px;color:#ffd400;border-bottom:1px solid #1f4a7a}
+#diveLog .row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #17385e;padding:1px 0}
+#diveLog .row span:last-child{text-align:right;color:#fff}
+#diveLog .chips{display:flex;flex-wrap:wrap;gap:3px;margin:3px 0}
+#diveLog .chips i{font-style:normal;background:#05182d;padding:1px 5px;font-size:12px}
+#diveLog .chips i.dim{color:#7f9dbd}
+#diveLog .neg{color:#ff8a8a}#diveLog .pos{color:#7dff7d}
 #panel.res{background:transparent}
 #panel.res .card{background:#0d2b4dd9}
 .out{color:#ff8a8a}
@@ -132,9 +143,10 @@ body{display:flex;align-items:center;justify-content:center}
   </div>
   <div class="card hidden" id="scrResult">
     <h1>上船結算</h1>
-    <ul class="list" id="resList"></ul>
-    <p id="dexTitle" style="margin-top:8px;font-weight:700;color:#fff"></p>
-    <div id="dex"></div>
+    <div id="resTabs"><button data-pg="0" class="on">名次</button><button data-pg="1">潛水日誌</button><button data-pg="2">圖鑑</button></div>
+    <div class="pg" id="pgRank"><ul class="list" id="resList"></ul></div>
+    <div class="pg hidden" id="pgLog"><div id="diveLog"></div></div>
+    <div class="pg hidden" id="pgDex"><p id="dexTitle" style="font-weight:700;color:#fff"></p><div id="dex"></div></div>
     <button id="btnAgain">再潛一支</button>
     <p class="msg" id="resMsg"></p>
     <button id="btnLeave2" class="alt">離開</button>

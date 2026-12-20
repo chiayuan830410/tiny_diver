@@ -7,7 +7,7 @@ import { resize } from './client/view.js';
 import { drawGame } from './client/render.js';
 import { drawIdle, drawResult, RES } from './client/scenes.js';
 import { updateHud } from './client/hud.js';
-import { showScreen, menuMsg, updateTouchUI } from './client/ui.js';
+import { showScreen, menuMsg, updateTouchUI, showResultPage } from './client/ui.js';
 import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet } from './client/net.js';
 import * as terrain from './terrain.js';
 import * as rules from './rules.js';
@@ -27,6 +27,7 @@ $('btnCopy').onclick = async () => {
   b.textContent = ok ? '已複製，貼給朋友就能加入' : '複製失敗，請長按下面的連結';
   setTimeout(() => { b.textContent = '複製邀請連結'; }, 2000);
 };
+$('resTabs').querySelectorAll('button').forEach((b, i) => { (b as HTMLElement).onclick = () => showResultPage(i); });
 $('btnSnd').onclick = $('btnSndMenu').onclick = () => setSound(!soundOn());
 for (const id of ['btnHost', 'btnJoin', 'btnSolo', 'btnStart', 'btnAgain']) $(id).addEventListener('click', unlockAudio);
 $('btnHost').onclick = () => hostRoom();

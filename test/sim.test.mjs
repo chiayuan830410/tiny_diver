@@ -66,6 +66,8 @@ test('伸手掃過的每一隻都算分；被看到時那一下摸到的每一�
   const g = mk(); const d = me(g); d.x = -200; g.coach.x = -80;
   addCreature(g, 'star', d.x + 12, d.y); addCreature(g, 'cuke', d.x + 20, d.y); addCreature(g, 'slug', d.x + 29, d.y); addCreature(g, 'star', d.x + 60, d.y);
   reach(g); assert.equal(d.score, 15, '手範圍內三隻各 5 千，太遠的那隻不算'); assert.equal(evs(g, 't').length, 3);
+  snapFor(g, makeSnap(g), 'P0'); const out = results(g, [{ id: 'P0', name: 'a', ci: 0 }])[0].log;
+  assert.deepEqual(out.touched, { star: 1, cuke: 1, slug: 1 }); assert.equal(out.nTouch, 3); assert.equal(out.earn, 15); assert.deepEqual(out.seen, [], '摸過的不列在「看到沒摸的」');
   const g2 = mk(); const d2 = me(g2); d2.x = 40; d2.y = g2.coach.y;
   addCreature(g2, 'star', d2.x + 8, d2.y); addCreature(g2, 'cuke', d2.x + 9, d2.y); addCreature(g2, 'slug', d2.x + 30, d2.y);
   reach(g2); assert.equal(d2.score, -10, '被看到：同時摸到的兩隻都罰，後面那隻還沒摸到不算');
@@ -174,6 +176,8 @@ test('潛水流程：入水 → 海底 → 浮力袋 → 安全停留 → 出水
   run(g, R.SURF_T + 0.2, () => { a.x = g.coach.x - 14; a.y = g.coach.y; b.x = g.coach.x - 60; b.y = g.coach.y; });
   assert.equal(g.over, true); assert.equal(Math.round(g.air), 50);
   const res = results(g, [{ id: 'P0', name: 'a', ci: 0 }, { id: 'P1', name: 'b', ci: 1 }]);
+  const L = res[0].log; assert.equal(L.airIn, 200); assert.equal(L.airOut, 50); assert.ok(L.maxDepth > 15 && L.maxDepth < 26, '最大深度 ' + L.maxDepth); assert.ok(L.avgDepth > 3 && L.avgDepth <= L.maxDepth, '平均深度 ' + L.avgDepth);
+  assert.ok(L.tempTop >= 27 && L.tempTop <= 29 && L.tempBottom < L.tempTop - 1.9, '水溫 ' + L.tempTop + '/' + L.tempBottom); assert.ok(L.time > 40, '時間 ' + L.time); assert.equal(res[1].log.follow, -res[1].score, '沒跟上的罰款記在日誌裡');
   assert.equal(res[0].id, 'P0'); assert.equal(res[0].out, false); assert.equal(res[1].out, true); assert.equal(res[1].final, 0);
 });
 

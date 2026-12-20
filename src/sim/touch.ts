@@ -34,14 +34,14 @@ function findTargets(g: Game, d: Diver, ext: number): Creature[] {
 
 function touch(g: Game, d: Diver, o: Creature, seen: boolean): void {
   const s = SPECIES[o.sp], c = g.coach;
-  d.hit = true; o.tb[d.id] = g.time; d.dex.add(s.key);
+  d.hit = true; o.tb[d.id] = g.time; d.dex.add(s.key); d.log.touched[s.key] = (d.log.touched[s.key] || 0) + 1;
   if (s.fine > 0) {
     if (seen) {   // 摸到的那一下在教練視線內：被抓，罰這隻生物的金額
-      d.score -= s.fine; d.stun = STUN_T; d.rt = 0; d.ch = 0;
+      d.score -= s.fine; d.stun = STUN_T; d.rt = 0; d.ch = 0; d.log.nCaught++; d.log.caught += s.fine;
       g.ev.push(['c', d.id, r1(o.x), r1(o.y), s.fine]);
     } else {                 // 偷摸成功：離教練越近加成越高
       const mult = bonusMult(coachDist(c, d) / PXM, BONUS_PTS), got = Math.round(s.fine * mult);
-      d.score += got;
+      d.score += got; d.log.nTouch++; d.log.earn += got;
       g.ev.push(['t', d.id, r1(o.x), r1(o.y), got, mult]);
     }
   }
@@ -59,7 +59,7 @@ function bump(g: Game, d: Diver, dt: number): void {
   }
 }
 function coralFine(g: Game, d: Diver, x: number, y: number): void {
-  d.cc = CORAL_CD; d.score -= CORAL_FINE;
+  d.cc = CORAL_CD; d.score -= CORAL_FINE; d.log.nCoral++; d.log.coral += CORAL_FINE;
   g.ev.push(['f', d.id, r1(x), r1(y), CORAL_FINE, 3]);
 }
 
@@ -67,6 +67,7 @@ export function stepDiver(g: Game, d: Diver, dt: number): void {
   const k = d.inp.k ? 1 : 0, pk = d.pk;
   d.pk = k;
   if (d.lock > 0) return;   // 還在入水
+  d.log.t += dt; d.log.sumY += d.y * dt; if (d.y > d.log.maxY) d.log.maxY = d.y;
   if (d.stun > 0) { d.stun -= dt; d.ch = 0; d.rt = 0; return; }
   let dx = +d.inp.dx || 0, dy = +d.inp.dy || 0;
   const m = Math.hypot(dx, dy);

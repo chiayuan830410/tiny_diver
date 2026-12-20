@@ -136,6 +136,8 @@ function hurt(g, d, cost, text, stun) {
   d.score -= cost;
   d.stun = Math.max(d.stun, stun);
   d.ch = 0;
+  d.log.nHurt++;
+  d.log.hurt += cost;
   g.ev.push(["h", d.id, r1(d.x), r1(d.y), cost, text]);
 }
 function scare(g, c, fromX) {

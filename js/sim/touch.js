@@ -46,16 +46,21 @@ function touch(g, d, o, seen) {
   d.hit = true;
   o.tb[d.id] = g.time;
   d.dex.add(s.key);
+  d.log.touched[s.key] = (d.log.touched[s.key] || 0) + 1;
   if (s.fine > 0) {
     if (seen) {
       d.score -= s.fine;
       d.stun = STUN_T;
       d.rt = 0;
       d.ch = 0;
+      d.log.nCaught++;
+      d.log.caught += s.fine;
       g.ev.push(["c", d.id, r1(o.x), r1(o.y), s.fine]);
     } else {
       const mult = bonusMult(coachDist(c, d) / PXM, BONUS_PTS), got = Math.round(s.fine * mult);
       d.score += got;
+      d.log.nTouch++;
+      d.log.earn += got;
       g.ev.push(["t", d.id, r1(o.x), r1(o.y), got, mult]);
     }
   }
@@ -76,12 +81,17 @@ function bump(g, d, dt) {
 function coralFine(g, d, x, y) {
   d.cc = CORAL_CD;
   d.score -= CORAL_FINE;
+  d.log.nCoral++;
+  d.log.coral += CORAL_FINE;
   g.ev.push(["f", d.id, r1(x), r1(y), CORAL_FINE, 3]);
 }
 function stepDiver(g, d, dt) {
   const k = d.inp.k ? 1 : 0, pk = d.pk;
   d.pk = k;
   if (d.lock > 0) return;
+  d.log.t += dt;
+  d.log.sumY += d.y * dt;
+  if (d.y > d.log.maxY) d.log.maxY = d.y;
   if (d.stun > 0) {
     d.stun -= dt;
     d.ch = 0;
