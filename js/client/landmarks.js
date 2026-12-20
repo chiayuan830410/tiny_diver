@@ -1,5 +1,5 @@
-import { hash } from "../util.js";
-import { ctx } from "./view.js";
+import { hash } from "../util.js?v=af70754653";
+import { ctx } from "./view.js?v=af70754653";
 function drawLandmark(L, front, cx, sy, t) {
   const ox = L.x - cx;
   const R = (x, y, w, h, c) => {
