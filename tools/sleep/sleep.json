@@ -42,10 +42,10 @@
  "coris": {
   "mode": "bury",
   "time": "night",
-  "where": "夜裡看不到，推測鑽進沙裡或躲進礁縫",
+  "where": "鑽進沙裡睡",
   "level": "species",
-  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "Hobson 1974：本種夜裡看不到，作者「推測」埋在沙裡或在縫隙——來源本身就是推測。"
+  "source": "https://reefs.com/fish/red-coris-wrasse",
+  "note": "水族網站 reefs.com：會鑽進沙裡睡覺或躲避（水族箱觀察）；Hobson 1974 野外夜裡找不到，推測埋沙或在縫裡。沒有野外直接證據。"
  },
  "checkerboard": {
   "mode": "bury",
@@ -7429,7 +7429,7 @@
   "where": "夜裡窩在珊瑚之間（按同屬）",
   "level": "genus",
   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/703/hobson.pdf",
-  "note": "只查到同屬：Hobson 1972 的照片說明寫 Zebrasoma flavescens 夜裡窩在珊瑚間。"
+  "note": "只查到同屬：Hobson 1972 夜間看到一隻黃高鰭刺尾鯛（Zebrasoma flavescens）窩在珊瑚間，只有一筆觀察。"
  },
  "bluetang": {
   "mode": "crevice",
@@ -7461,7 +7461,7 @@
   "where": "夜裡窩在珊瑚之間（按同屬）",
   "level": "genus",
   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/703/hobson.pdf",
-  "note": "只查到同屬：Hobson 1972 的照片說明寫 Zebrasoma flavescens 夜裡窩在珊瑚間。"
+  "note": "只查到同屬：Hobson 1972 夜間看到一隻黃高鰭刺尾鯛（Zebrasoma flavescens）窩在珊瑚間，只有一筆觀察。"
  },
  "bignose": {
   "mode": "crevice",
@@ -7818,66 +7818,66 @@
  "firegoby": {
   "mode": "unknown",
   "time": "unknown",
-  "where": "查不到夜裡在哪；平常會躲進沙底的洞",
-  "level": "species",
-  "source": "https://www.fishbase.de/summary/Nemateleotris-magnifica.html",
-  "note": "FishBase 只寫洞穴和成對，沒寫晝夜或夜間行為（Ptereleotris evides 甚至說遇險是游走而不是進洞）。"
+  "where": "查不到夜裡在哪；平時住在礁坡上的沙洞，受驚就躲進洞",
+  "level": "unknown",
+  "source": "https://fishesofaustralia.net.au/home/species/2943",
+  "note": "維基和 Fishes of Australia 只寫住洞、單獨或成對，沒寫夜間；不能確定夜裡是否進洞睡。"
  },
  "dartfish": {
   "mode": "unknown",
   "time": "unknown",
-  "where": "查不到夜裡在哪；平常會躲進沙底的洞",
-  "level": "species",
-  "source": "https://www.fishbase.de/summary/Ptereleotris-evides.html",
-  "note": "FishBase 只寫洞穴和成對，沒寫晝夜或夜間行為（Ptereleotris evides 甚至說遇險是游走而不是進洞）。"
+  "where": "查不到",
+  "level": "unknown",
+  "source": "https://www.fishbase.org/summary/4375",
+  "note": "FishBase：成魚成對，遇險是游開而不是躲回洞；沒有夜間資料。"
  },
  "sleepergoby": {
-  "mode": "unknown",
-  "time": "unknown",
-  "where": "查不到夜裡在哪；住在碎石下挖的洞",
+  "mode": "crevice",
+  "time": "night",
+  "where": "成對住在石塊下的沙洞，夜裡把洞口蓋起來待在洞裡",
   "level": "species",
-  "source": "https://en.wikipedia.org/wiki/Valenciennea_strigata",
-  "note": "維基：洞穴是產卵處兼避難所，有兩個口、一個堵住；沒寫夜裡是否回洞。"
+  "source": "https://www.whatsthatfish.com/fish/blueband-goby/459",
+  "note": "What's That Fish：洞口很小、晚上會蓋住；維基也說洞有兩個口、一個被碎石沙蓋住。"
  },
  "bicolorblenny": {
   "mode": "crevice",
   "time": "night",
-  "where": "夜裡躲進礁石縫隙或空的蟲管、貝殼管（按鳚科）",
+  "where": "天黑後躲進礁縫、空蟲管或小洞裡（按鳚科）",
   "level": "family",
   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "只查到科：Hobson 1974 的 Exallias brevis、Cirripectus variolosus 夜裡躲縫隙，Plagiotremus goslinei 用空的貝類、蟲管過夜；本種沒有直接資料。"
+  "note": "只查到科：Hobson 1974 的 Exallias、Cirripectus 夜裡躲礁縫，Plagiotremus 用空的螺管、蟲管當夜間休息處；潛水圖鑑說本類平時也躲在空蟲管或小洞。"
  },
  "fangblenny": {
   "mode": "crevice",
   "time": "night",
-  "where": "夜裡躲進礁石縫隙或空的蟲管、貝殼管（按鳚科）",
+  "where": "天黑後躲進礁縫、空蟲管或小洞裡（按鳚科）",
   "level": "family",
   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "只查到科：Hobson 1974 的 Exallias brevis、Cirripectus variolosus 夜裡躲縫隙，Plagiotremus goslinei 用空的貝類、蟲管過夜；本種沒有直接資料。"
+  "note": "只查到科：Hobson 1974 的 Exallias、Cirripectus 夜裡躲礁縫，Plagiotremus 用空的螺管、蟲管當夜間休息處；潛水圖鑑說本類平時也躲在空蟲管或小洞。"
  },
  "falsecleaner": {
   "mode": "crevice",
   "time": "night",
-  "where": "夜裡躲進礁石縫隙或空的蟲管、貝殼管（按鳚科）",
+  "where": "天黑後躲進礁縫、空蟲管或小洞裡（按鳚科）",
   "level": "family",
   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "只查到科：Hobson 1974 的 Exallias brevis、Cirripectus variolosus 夜裡躲縫隙，Plagiotremus goslinei 用空的貝類、蟲管過夜；本種沒有直接資料。"
+  "note": "只查到科：Hobson 1974 的 Exallias、Cirripectus 夜裡躲礁縫，Plagiotremus 用空的螺管、蟲管當夜間休息處；潛水圖鑑說本類平時也躲在空蟲管或小洞。"
  },
  "jewelledblenny": {
   "mode": "crevice",
   "time": "night",
-  "where": "夜裡躲進礁石縫隙或空的蟲管、貝殼管（按鳚科）",
+  "where": "天黑後躲進礁縫、空蟲管或小洞裡（按鳚科）",
   "level": "family",
   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "只查到科：Hobson 1974 的 Exallias brevis、Cirripectus variolosus 夜裡躲縫隙，Plagiotremus goslinei 用空的貝類、蟲管過夜；本種沒有直接資料。"
+  "note": "只查到科：Hobson 1974 的 Exallias、Cirripectus 夜裡躲礁縫，Plagiotremus 用空的螺管、蟲管當夜間休息處；潛水圖鑑說本類平時也躲在空蟲管或小洞。"
  },
  "royaldotty": {
   "mode": "unknown",
   "time": "unknown",
-  "where": null,
+  "where": "查不到",
   "level": "unknown",
   "source": null,
-  "note": "沒查到擬雀鯛科的夜間資料。"
+  "note": "沒找到擬雀鯛科的夜間資料。"
  },
  "purpleanthias": {
   "mode": "crevice",
@@ -7898,18 +7898,18 @@
  "fivelinecard": {
   "mode": "crevice",
   "time": "day",
-  "where": "白天躲在礁縫深處或陰影裡，夜裡出來（按天竺鯛科）",
-  "level": "family",
-  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "只查到科：Hobson 1974 多種天竺鯛白天躲縫隙、夜裡在礁上方活動。輸入寫只在白天活動，跟科的習性相反，請確認。"
+  "where": "白天躲在暗縫、枝狀珊瑚間、岩棚下或刺冠海膽的刺之間",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/5482",
+  "note": "FishBase：夜行性，白天在上述地方躲藏，單獨或成群。輸入寫只在白天，跟來源相反。"
  },
  "banggai": {
   "mode": "unknown",
   "time": "night",
-  "where": "白天躲在長刺海膽刺間或枝狀珊瑚間（夜裡位置不明）",
+  "where": "查不到夜裡在哪；白天躲在長刺海膽的刺之間、海葵或枝狀珊瑚裡",
   "level": "species",
   "source": "https://en.wikipedia.org/wiki/Banggai_cardinalfish",
-  "note": "維基：本種是天竺鯛科唯一白天活動的，受威脅時躲進海膽刺間；沒寫夜裡在哪睡。"
+  "note": "維基：本種是天竺鯛科裡唯一日行性的，所以晚上休息；但沒寫夜裡睡在哪。"
  },
  "sabre": {
   "mode": "crevice",
@@ -7928,44 +7928,44 @@
   "note": "Hobson 1974：夜間一般在礁縫中。"
  },
  "pixyhawk": {
-  "mode": "crevice",
-  "time": "night",
-  "where": "夜裡停在珊瑚枝間或躲進礁縫（按䱵科）",
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "查不到",
   "level": "family",
   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "只查到科：Hobson 1974 的 Paracirrhites arcatus 夜裡深藏珊瑚枝間、P. forsteri 躲礁縫。"
+  "note": "同科習性不一致：Hobson 1974 的 Paracirrhites forsteri 夜裡在縫隙、P. arcatus 在珊瑚枝間，Cirrhitops 夜裡卻停在空曠處；本屬沒有資料。"
  },
  "longnosehawk": {
-  "mode": "crevice",
-  "time": "night",
-  "where": "夜裡停在柳珊瑚、黑珊瑚枝間或礁縫（按䱵科，推定）",
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "查不到",
   "level": "family",
   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "只查到科：Hobson 1974 的 Paracirrhites 夜裡在珊瑚枝間或礁縫；維基說本種住在大型柳珊瑚和黑珊瑚間，沒寫晝夜。輸入寫夜行性，跟科的習性不符。"
+  "note": "同科習性不一致（同上）；本種沒有資料。輸入寫夜行性也沒有來源支持。"
  },
  "mandarin": {
   "mode": "unknown",
   "time": "night",
-  "where": "查不到夜裡在哪",
+  "where": "查不到夜裡在哪；白天在珊瑚枝間活動或躲在自己的縫裡",
   "level": "species",
-  "source": "https://en.wikipedia.org/wiki/Synchiropus_splendidus",
-  "note": "維基：野外白天持續覓食；FishBase 說常小群散在小範圍。沒查到夜裡躲在哪。輸入寫夜行性，跟維基不符。"
+  "source": "https://animaldiversity.org/accounts/Synchiropus_splendidus",
+  "note": "ADW：日行性，白天在珊瑚枝間移動或躲縫；夜裡會成小群在礁上產卵。睡眠位置沒寫；sleep_time 按日行性填 night。輸入寫夜行性跟此來源不符。"
  },
  "spotfinlion": {
   "mode": "crevice",
   "time": "day",
-  "where": "白天躲在岩縫或洞穴裡，毒棘朝後",
+  "where": "白天躲在礁縫或洞裡，頭朝內、毒棘朝外",
   "level": "species",
   "source": "https://en.wikipedia.org/wiki/Pterois_antennata",
-  "note": "維基：夜行，天黑後獵食，白天躲在縫隙和洞穴裡。"
+  "note": "維基：夜行性，天黑後最活躍，白天躲縫隙和洞穴。"
  },
  "zebralion": {
   "mode": "crevice",
   "time": "day",
-  "where": "白天躲在石頭或珊瑚下的暗處，有時幾隻一起在洞裡",
+  "where": "躲在石頭或珊瑚下面光照不到的地方休息",
   "level": "species",
-  "source": "https://en.wikipedia.org/wiki/Dendrochirus_zebra",
-  "note": "維基：習慣在不見光的地方休息，如石塊或珊瑚下、洞穴裡；沒明寫晝夜，白天休息是照輸入的夜行性填。"
+  "source": "https://en.wikipedia.org/wiki/Zebra_lionfish",
+  "note": "維基只說休息在石頭或珊瑚下，沒寫時段；「白天」是按同屬 Dendrochirus brachypterus 夜間活動（Hobson 1972）推的。"
  },
  "bicolorcleaner": {
   "mode": "cocoon",
@@ -7994,9 +7994,9 @@
  "honeycomb": {
   "mode": "crevice",
   "time": "day",
-  "where": "白天躲在外礁坡的岩縫裡，夜裡出洞獵食",
+  "where": "白天躲在礁縫裡，常和清潔魚、清潔蝦同一個洞",
   "level": "species",
-  "source": "https://en.wikipedia.org/wiki/Gymnothorax_favagineus",
-  "note": "維基：夜行，白天在縫隙裡，晚上離巢沿礁獵食；FishBase 說常和清潔蝦、清潔魚同洞。"
+  "source": "https://en.wikipedia.org/wiki/Laced_moray",
+  "note": "維基：夜行性，夜間沿礁覓食，白天在縫隙裡休息；FishBase 說常和清潔隆頭魚或清潔蝦同洞。"
  }
 }

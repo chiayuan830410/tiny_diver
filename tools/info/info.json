@@ -2388,11 +2388,12 @@
   "depth_usual": "15 公尺以深",
   "habitat": "島嶼和外海的礁",
   "diet": "魚、螃蟹、蝦、蝦蛄",
-  "social": null,
+  "social": "單獨或小群",
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "單獨在礁石旁，只出現在 15 公尺以深（單獨是 Claude 訂的 ※）；紅色、黃邊的新月形尾巴"
+  "rules": "單獨在礁石旁，只出現在 15 公尺以深（單獨是 Claude 訂的 ※）；紅色、黃邊的新月形尾巴",
+  "social_source": "https://fishbase.mnhn.fr/summary/6478"
  },
  "peacock": {
   "sci": "Cephalopholis argus",
@@ -2947,11 +2948,12 @@
   "depth_usual": null,
   "habitat": "大陸型礁區的礁台和外礁坡；洞",
   "diet": "頭足類、小魚",
-  "social": null,
+  "social": "單獨",
   "human": "大的成魚可能有攻擊性",
   "iucn": null,
   "other": "常和清潔魚、清潔蝦待在同一個洞",
-  "rules": "單獨從礁石的洞裡探出頭（單獨是 Claude 訂的 ※）；摸牠六成機率被咬，罰 8 萬；白底黑色蜂巢斑"
+  "rules": "單獨從礁石的洞裡探出頭（單獨是 Claude 訂的 ※）；摸牠六成機率被咬，罰 8 萬；白底黑色蜂巢斑",
+  "social_source": "https://www.aquarium.co.za/animals/honeycomb-moray-eel"
  },
  "ribbon": {
   "sci": "Rhinomuraena quaesita",
