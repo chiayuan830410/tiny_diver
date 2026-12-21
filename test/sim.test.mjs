@@ -33,8 +33,8 @@ function reach(g, hold = 1.05, id = 'P0') {
 const withRandom = (v, fn) => { const o = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = o; } };
 const evs = (g, kind) => g.ev.filter(e => e[0] === kind);
 
-test('物種資料：414 種，食物鏈裡的名字都存在', () => {
-  assert.equal(SPECIES.length, 414); assert.equal(new Set(SPECIES.map(s => s.key)).size, 414);
+test('物種資料：443 種，食物鏈裡的名字都存在', () => {
+  assert.equal(SPECIES.length, 443); assert.equal(new Set(SPECIES.map(s => s.key)).size, 443);
   for (const s of SPECIES) { for (const k of s.ride ?? []) assert.ok(k in SP, k); const w = Math.max(...s.rows.map(r => r.length)); assert.ok(Math.abs(w / 2 - s.hw) <= 2.5 || s.hw > 20, s.key + ' 的圖和碰撞寬度差太多'); for (const r of s.rows) for (const ch of r) assert.ok(ch === '.' || s.pal[ch], s.key + ' 的圖用了沒有定義的顏色 ' + ch); }
   for (const s of SPECIES) for (const k of s.prey?.keys ?? []) assert.ok(k in SP, `${s.key} 吃的 ${k} 不存在`);
   assert.equal(SPECIES.filter(s => s.isProtected).every(s => s.fine === 300), true);
