@@ -53,8 +53,10 @@ function renderDex(thisGame: string[]): void {
   const live = SPECIES.filter(s => !s.parked), total = live.length, box = $('dex'), have = live.filter(s => all.has(s.key)).length;   // 暫時不出現的生物不算進圖鑑
   $('dexTitle').textContent = `圖鑑 ${have}／${total}` + (fresh.size ? `（這一局新解鎖 ${fresh.size} 種）` : '');
   box.textContent = '';
+  let no = 0;
   SPECIES.forEach((s, i) => {
     if (s.parked) return;
+    no++;
     const sp = CREATURES[i], cvs = document.createElement('canvas'), sc = Math.min(2, 22 / sp.h, 50 / sp.w), got = all.has(s.key);
     cvs.width = sp.w; cvs.height = sp.h; cvs.style.width = Math.round(sp.w * sc) + 'px'; cvs.style.height = Math.round(sp.h * sc) + 'px';
     const x = cvs.getContext('2d')!;
@@ -62,7 +64,8 @@ function renderDex(thisGame: string[]): void {
     if (!got) { x.globalCompositeOperation = 'source-in'; x.fillStyle = '#000'; x.fillRect(0, 0, sp.w, sp.h); }   // 沒摸過的是黑色剪影
     const cell = document.createElement('div');
     cell.className = fresh.has(s.key) ? 'new' : got ? 'ok' : 'no';
-    cell.appendChild(cvs); cell.appendChild(document.createTextNode(got ? s.name : '？？？'));
+    const num = document.createElement('b'); num.textContent = 'No.' + String(no).padStart(3, '0');
+    cell.appendChild(num); cell.appendChild(cvs); cell.appendChild(document.createTextNode(got ? s.name : '？？？'));
     box.appendChild(cell);
   });
 }

@@ -1,13 +1,13 @@
-import { COLORS, MAX_PLAYERS } from "../rules.js?v=ec72990bd6";
-import { SPECIES } from "../species.js?v=ec72990bd6";
-import { fmt } from "../util.js?v=ec72990bd6";
-import { $, esc, store } from "./dom.js?v=ec72990bd6";
-import { S, resetState } from "./state.js?v=ec72990bd6";
-import { isTouch } from "./input.js?v=ec72990bd6";
-import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=ec72990bd6";
-import { clearLabels, resize } from "./view.js?v=ec72990bd6";
-import { CREATURES } from "./sprites.js?v=ec72990bd6";
-import { RES } from "./scenes.js?v=ec72990bd6";
+import { COLORS, MAX_PLAYERS } from "../rules.js?v=cd60f003d5";
+import { SPECIES } from "../species.js?v=cd60f003d5";
+import { fmt } from "../util.js?v=cd60f003d5";
+import { $, esc, store } from "./dom.js?v=cd60f003d5";
+import { S, resetState } from "./state.js?v=cd60f003d5";
+import { isTouch } from "./input.js?v=cd60f003d5";
+import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=cd60f003d5";
+import { clearLabels, resize } from "./view.js?v=cd60f003d5";
+import { CREATURES } from "./sprites.js?v=cd60f003d5";
+import { RES } from "./scenes.js?v=cd60f003d5";
 function updateTouchUI() {
   $("touch").classList.toggle("hidden", !(isTouch && S.on));
 }
@@ -65,8 +65,10 @@ function renderDex(thisGame) {
   const live = SPECIES.filter((s) => !s.parked), total = live.length, box = $("dex"), have = live.filter((s) => all.has(s.key)).length;
   $("dexTitle").textContent = `\u5716\u9451 ${have}\uFF0F${total}` + (fresh.size ? `\uFF08\u9019\u4E00\u5C40\u65B0\u89E3\u9396 ${fresh.size} \u7A2E\uFF09` : "");
   box.textContent = "";
+  let no = 0;
   SPECIES.forEach((s, i) => {
     if (s.parked) return;
+    no++;
     const sp = CREATURES[i], cvs = document.createElement("canvas"), sc = Math.min(2, 22 / sp.h, 50 / sp.w), got = all.has(s.key);
     cvs.width = sp.w;
     cvs.height = sp.h;
@@ -81,6 +83,9 @@ function renderDex(thisGame) {
     }
     const cell = document.createElement("div");
     cell.className = fresh.has(s.key) ? "new" : got ? "ok" : "no";
+    const num = document.createElement("b");
+    num.textContent = "No." + String(no).padStart(3, "0");
+    cell.appendChild(num);
     cell.appendChild(cvs);
     cell.appendChild(document.createTextNode(got ? s.name : "\uFF1F\uFF1F\uFF1F"));
     box.appendChild(cell);

@@ -1,5 +1,5 @@
-import { DEPTHS } from "./depths.js?v=ec72990bd6";
-import { PARKED } from "./parked.js?v=ec72990bd6";
+import { DEPTHS } from "./depths.js?v=cd60f003d5";
+import { PARKED } from "./parked.js?v=cd60f003d5";
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
   for (let y = 0; y < H; y++) {
@@ -4916,15 +4916,16 @@ const SPECIES = [
     key: "tailspot",
     name: "\u9ED1\u5C3E\u6D77\u8C6C\u9B5A",
     fine: 10,
-    hw: 4,
-    hh: 1.5,
+    hw: 5.5,
+    hh: 2.5,
     left: true,
     move: "hover",
     react: "flee",
     spawn: { at: "reef", p: 0.02, n: [1, 3], r: 6, dy: [2, 6], maxY: 141 },
-    rows: [".cococo.", "ecococok", ".cococo."],
-    pal: { c: "#30a8b8", o: "#f08a40", k: "#111", e: "#000" }
+    rows: ["...ggggg...", ".pgooooogbk", "gepykggggbk", ".pgooooogbk", "...ggggg..."],
+    pal: { g: "#2fb8b0", o: "#f08a40", p: "#f07aa0", y: "#ffd820", k: "#111", b: "#3a8ae0", e: "#000" }
   },
+  // 雄魚：藍綠和橘色縱線、粉紅的頭、胸鰭基部黃斑和黑斑、藍尾巴末端黑斑
   {
     key: "stareye",
     name: "\u5361\u7F85\u9E1A\u9BC9",

@@ -914,8 +914,8 @@ export const SPECIES: Species[] = [
     rows: ['..kwkwkw..k', '.wkwkwkwkk.', 'ewkwkwkwk..', '.wkwkwkwkk.', '..kwkwkw..k'], pal: { w: '#d8e8f0', k: '#1a1a1a', e: '#000' } },
   { key: 'orangebanded', name: '金斑少女魚', fine: 20, hw: 4, hh: 2.5, left: true, move: 'hover', react: 'flee', spawn: { at: 'rock', p: 0.02, n: [2, 2], r: 5, dy: [3, 8], minY: 29 },
     rows: ['..owoko.', '.oowowo.', 'eowowowo', '.oowowo.', '..owowo.'], pal: { o: '#c87830', w: '#f0f0ec', k: '#111', e: '#000' } },
-  { key: 'tailspot', name: '黑尾海豬魚', fine: 10, hw: 4, hh: 1.5, left: true, move: 'hover', react: 'flee', spawn: { at: 'reef', p: 0.02, n: [1, 3], r: 6, dy: [2, 6], maxY: 141 },
-    rows: ['.cococo.', 'ecococok', '.cococo.'], pal: { c: '#30a8b8', o: '#f08a40', k: '#111', e: '#000' } },
+  { key: 'tailspot', name: '黑尾海豬魚', fine: 10, hw: 5.5, hh: 2.5, left: true, move: 'hover', react: 'flee', spawn: { at: 'reef', p: 0.02, n: [1, 3], r: 6, dy: [2, 6], maxY: 141 },
+    rows: ['...ggggg...', '.pgooooogbk', 'gepykggggbk', '.pgooooogbk', '...ggggg...'], pal: { g: '#2fb8b0', o: '#f08a40', p: '#f07aa0', y: '#ffd820', k: '#111', b: '#3a8ae0', e: '#000' } },   // 雄魚：藍綠和橘色縱線、粉紅的頭、胸鰭基部黃斑和黑斑、藍尾巴末端黑斑
   { key: 'stareye', name: '卡羅鸚鯉', fine: 20, hw: 5.5, hh: 2.5, left: true, move: 'hover', react: 'flee', spawn: { at: 'reef', p: 0.02, n: [1, 3], r: 8, dy: [3, 8] },
     rows: ['..gggggg...', '.pgggnnnn.g', 'epgggnnnngg', '.pgggnnnn.g', '..gggggg...'], pal: { g: '#3a9a90', n: '#7a5a70', p: '#f080a0', e: '#000' } },
   { key: 'stripedpuffer', name: '菲律賓叉鼻魨', fine: 20, hw: 5, hh: 2.5, left: true, move: 'hover', react: 'puff', fleeSpeed: 10, spawn: { at: 'sand', p: 0.06, n: [1, 1], r: 5, dy: [3, 8], maxY: 188 },

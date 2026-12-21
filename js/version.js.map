@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../src/version.ts"],
+  "sourcesContent": ["// \u7531 build.mjs \u7522\u751F\uFF0C\u4E0D\u8981\u624B\u6539\uFF08\u8981\u6539\u7248\u672C\u53BB\u6539 version.json\uFF09\nexport const VERSION = '1.0.0';\n"],
+  "mappings": "AACO,MAAM,UAAU;",
+  "names": []
+}
