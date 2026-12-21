@@ -3110,7 +3110,7 @@ const SPECIES = [
     left: true,
     move: "still",
     react: "flee",
-    spawn: { at: "rock", p: 0.06, n: [2, 2], dy: [1, 3], minY: 170 },
+    spawn: { at: "rock", p: 0.06, n: [2, 2], dy: [1, 3], minY: 235 },
     rows: ["...rwrwr", "eeewrwrt", "...rwrw."],
     pal: { r: "#d8282a", w: "#f4f4f0", t: "#f4f4f0", e: "#d8282a" }
   },
@@ -4339,7 +4339,7 @@ const SPECIES = [
     move: "cruise",
     react: "flee",
     fleeSpeed: 75,
-    spawn: { at: "water", p: 0.02, n: [1, 1], dy: [20, 60], minY: 170 },
+    spawn: { at: "water", p: 0.02, n: [1, 1], dy: [20, 60], minY: 226 },
     rows: ["....kkkkkkk....k", "..kkkkkkkkkkk.kk", "ekkkkkkkkkkkkkk.", ".kkkkkkkkkkkk.kk", "...kkkkkkk.....k"],
     pal: { k: "#3a3c40", e: "#c8c8c8" }
   },
@@ -5272,6 +5272,46 @@ const SPECIES = [
     spawn: { at: "rock", p: 0.02, n: [1, 1], r: 1, dy: [2, 5], minY: 29, maxY: 188 },
     rows: ["..nonon.k.", ".nononokkn", "eonononnnn", ".nonono..."],
     pal: { n: "#a85a3a", o: "#f08a50", k: "#3a1a12", e: "#000" }
+  },
+  // ---- 第二十批生物：海加深到 30 公尺後補上的三種（習性查證見 SPEC） ----
+  {
+    key: "crosshatch",
+    name: "\u9EC3\u5C3E\u8774\u8776\u9B5A",
+    fine: 20,
+    hw: 4.5,
+    hh: 3,
+    left: true,
+    move: "hover",
+    react: "flee",
+    spawn: { at: "coral", p: 0.02, n: [1, 2], r: 5, minY: 57 },
+    rows: ["..wkwko..", ".kwkwkoo.", "kkkwkwoow", "ekwkwkoow", ".kwkwkoo.", "..wkwko.."],
+    pal: { w: "#f4f4ec", k: "#4a4a4a", o: "#f0a020", e: "#fff" }
+  },
+  {
+    key: "goldtrigger",
+    name: "\u91D1\u908A\u9EC3\u9C57\u9B68",
+    fine: 30,
+    hw: 5.5,
+    hh: 2.5,
+    left: true,
+    move: "hover",
+    react: "flee",
+    spawn: { at: "rock", p: 0.02, n: [3, 6], r: 12, dy: [14, 30], minY: 226 },
+    rows: ["..yyyyyy..y", ".gwgwgwgg.y", "ebgwgwgwggg", ".bgwgwgwg.y", "..yyyyyy..y"],
+    pal: { g: "#7a7468", w: "#d8d4c8", y: "#f0c020", b: "#4080d0", e: "#000" }
+  },
+  {
+    key: "longlongnose",
+    name: "\u9577\u543B\u9477\u53E3\u9B5A",
+    fine: 50,
+    hw: 5.5,
+    hh: 2.5,
+    left: true,
+    move: "hover",
+    react: "flee",
+    spawn: { at: "reef", p: 0.02, n: [2, 2], r: 5, dy: [3, 8], minY: 254 },
+    rows: [".....yyyy..", "....kyyyyy.", "eeeekyyyyyy", "....wyyyyy.", ".....yyyk.."],
+    pal: { y: "#ffd820", k: "#1a1a1a", w: "#f0f0ec", e: "#1a1a1a" }
   }
 ];
 const SP = {};

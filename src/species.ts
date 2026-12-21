@@ -646,7 +646,7 @@ export const SPECIES: Species[] = [
     rows: ['.rrrkkk.', 'ebrrkkyt', 'brryyyy.'], pal: { r: '#c8483a', k: '#2a1a1a', y: '#f0d870', b: '#6a2a2a', t: '#f0d870', e: '#000' } },
   { key: 'pixyhawk', name: '尖頭金䱵', fine: 10, hw: 3.5, hh: 1.5, left: true, move: 'still', react: 'flee', spawn: { at: 'coral', p: 0.05, n: [1, 3], dy: [1, 2], minY: 94 },
     rows: ['.wrwrw.', 'erwrwrt', '.wrwr..'], pal: { w: '#f4ece0', r: '#d8402a', t: '#f4ece0', e: '#000' } },
-  { key: 'longnosehawk', name: '尖嘴䱵', fine: 20, hw: 4, hh: 1.5, left: true, move: 'still', react: 'flee', spawn: { at: 'rock', p: 0.06, n: [2, 2], dy: [1, 3], minY: 170 },
+  { key: 'longnosehawk', name: '尖嘴䱵', fine: 20, hw: 4, hh: 1.5, left: true, move: 'still', react: 'flee', spawn: { at: 'rock', p: 0.06, n: [2, 2], dy: [1, 3], minY: 235 },
     rows: ['...rwrwr', 'eeewrwrt', '...rwrw.'], pal: { r: '#d8282a', w: '#f4f4f0', t: '#f4f4f0', e: '#d8282a' } },
   { key: 'mandarin', name: '花斑連鰭䲗', fine: 30, hw: 3, hh: 1.5, left: true, move: 'hover', react: 'hide', hideT: 5, shy: { r: 16, into: 'hide' }, spawn: { at: 'coral', p: 0.03, n: [2, 4], r: 2, dy: [1, 3], maxY: 170 },
     rows: ['.bobo.', 'eobobt', '.gogo.'], pal: { b: '#2a5fe0', o: '#ff8a1e', g: '#2fa870', t: '#2a5fe0', e: '#c02020' } },
@@ -825,7 +825,7 @@ export const SPECIES: Species[] = [
     rows: ['....ggggggg....', 'gggggggggggg..g', '..eggggggggggg.', '...ggggggggg..g', '.....ggggg.....'], pal: { g: '#7a8a98', e: '#000' } },
   { key: 'forktailrabbit', name: '銀色籃子魚', fine: 10, hw: 4.5, hh: 1.5, left: true, move: 'school', react: 'flee', bite: { p: 0.3, cost: 20, text: '被籃子魚的毒棘刺到' }, school: { n: [10, 50], sense: 36, sepR: 8, speed: 12, sep: 40, ali: 1.6, coh: 0.25, fear: 28, travel: 6, urge: 0.6, stay: 0.2 }, spawn: { at: 'reef', p: 0, dy: [10, 24] },
     rows: ['.ssssss.s', 'esysysss.', '.ssssss.s'], pal: { s: '#9ab0c0', y: '#e8d040', e: '#000' } },
-  { key: 'blackjack', name: '闊步鰺', fine: 100, hw: 8, hh: 2.5, left: true, rare: 'C', move: 'cruise', react: 'flee', fleeSpeed: 75, spawn: { at: 'water', p: 0.02, n: [1, 1], dy: [20, 60], minY: 170 },
+  { key: 'blackjack', name: '闊步鰺', fine: 100, hw: 8, hh: 2.5, left: true, rare: 'C', move: 'cruise', react: 'flee', fleeSpeed: 75, spawn: { at: 'water', p: 0.02, n: [1, 1], dy: [20, 60], minY: 226 },
     rows: ['....kkkkkkk....k', '..kkkkkkkkkkk.kk', 'ekkkkkkkkkkkkkk.', '.kkkkkkkkkkkk.kk', '...kkkkkkk.....k'], pal: { k: '#3a3c40', e: '#c8c8c8' } },
   { key: 'queenfish', name: '逆鉤鰺', fine: 50, hw: 8, hh: 2, left: true, move: 'cruise', react: 'flee', fleeSpeed: 90, prey: { keys: ['bait', 'sprat', 'glass'], range: 80, speed: 160, cd: [9, 16] }, spawn: { at: 'surface', p: 0.02, n: [1, 1], dy: [16, 50] },
     rows: ['...gggggggggg..k', '.sskskskskssss.k', 'esssssssssssssk.', '.sssssssssss..kk'], pal: { g: '#6a8a7a', s: '#dce0e4', k: '#3a4a44', e: '#000' } },
@@ -963,6 +963,13 @@ export const SPECIES: Species[] = [
     rows: ['..yykkyy.', '.kyykkyyy', 'ekyykkyyy', '.kyykkyy.', '..yykky..'], pal: { y: '#f0d830', k: '#1a1a1a', e: '#fff' } },
   { key: 'leopardhind', name: '豹紋九刺鮨', fine: 20, hw: 5, hh: 2, left: true, move: 'hover', react: 'hide', hideT: 5, spawn: { at: 'rock', p: 0.02, n: [1, 1], r: 1, dy: [2, 5], minY: 29, maxY: 188 },
     rows: ['..nonon.k.', '.nononokkn', 'eonononnnn', '.nonono...'], pal: { n: '#a85a3a', o: '#f08a50', k: '#3a1a12', e: '#000' } },
+  // ---- 第二十批生物：海加深到 30 公尺後補上的三種（習性查證見 SPEC） ----
+  { key: 'crosshatch', name: '黃尾蝴蝶魚', fine: 20, hw: 4.5, hh: 3, left: true, move: 'hover', react: 'flee', spawn: { at: 'coral', p: 0.02, n: [1, 2], r: 5, minY: 57 },
+    rows: ['..wkwko..', '.kwkwkoo.', 'kkkwkwoow', 'ekwkwkoow', '.kwkwkoo.', '..wkwko..'], pal: { w: '#f4f4ec', k: '#4a4a4a', o: '#f0a020', e: '#fff' } },
+  { key: 'goldtrigger', name: '金邊黃鱗魨', fine: 30, hw: 5.5, hh: 2.5, left: true, move: 'hover', react: 'flee', spawn: { at: 'rock', p: 0.02, n: [3, 6], r: 12, dy: [14, 30], minY: 226 },
+    rows: ['..yyyyyy..y', '.gwgwgwgg.y', 'ebgwgwgwggg', '.bgwgwgwg.y', '..yyyyyy..y'], pal: { g: '#7a7468', w: '#d8d4c8', y: '#f0c020', b: '#4080d0', e: '#000' } },
+  { key: 'longlongnose', name: '長吻鑷口魚', fine: 50, hw: 5.5, hh: 2.5, left: true, move: 'hover', react: 'flee', spawn: { at: 'reef', p: 0.02, n: [2, 2], r: 5, dy: [3, 8], minY: 254 },
+    rows: ['.....yyyy..', '....kyyyyy.', 'eeeekyyyyyy', '....wyyyyy.', '.....yyyk..'], pal: { y: '#ffd820', k: '#1a1a1a', w: '#f0f0ec', e: '#1a1a1a' } },
 ];
 
 export const SP: Record<string, number> = {};

@@ -6,8 +6,9 @@ export const PHONE_MIN_H = 110;                // 很長的手機螢幕：寬度
 export const PHONE_MAX = 500;                 // 螢幕短邊小於這個寬度就當成手機
 
 export const PXM = 16 / 1.7;                  // 1 公尺 = 幾像素（潛水員身長 16px = 1.7m）
-export const WORLD_H = 230;                   // 海水深度（約 24 公尺）
+export const WORLD_H = 298;                   // 海水深度（沙地在 30 公尺）
 export const SAND_Y = WORLD_H - 16;           // 沙地的高度
+export const REEF_EXTRA = 68;                 // 海從 24 加深到 30 公尺後，最高的礁石多長這麼多像素（約 7 公尺），礁頂才會留在原本的深度
 export const SURFACE_Y = 7;                   // 浮在水面時的高度
 
 // ---- 潛水流程
