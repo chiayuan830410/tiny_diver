@@ -1,13 +1,13 @@
-import { COLORS, MAX_PLAYERS } from "../rules.js?v=b349d6ef69";
-import { SPECIES } from "../species.js?v=b349d6ef69";
-import { fmt } from "../util.js?v=b349d6ef69";
-import { $, esc, store } from "./dom.js?v=b349d6ef69";
-import { S, resetState } from "./state.js?v=b349d6ef69";
-import { isTouch } from "./input.js?v=b349d6ef69";
-import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=b349d6ef69";
-import { clearLabels, resize } from "./view.js?v=b349d6ef69";
-import { CREATURES } from "./sprites.js?v=b349d6ef69";
-import { RES } from "./scenes.js?v=b349d6ef69";
+import { COLORS, MAX_PLAYERS } from "../rules.js?v=aafe4e442b";
+import { SPECIES } from "../species.js?v=aafe4e442b";
+import { fmt } from "../util.js?v=aafe4e442b";
+import { $, esc, store } from "./dom.js?v=aafe4e442b";
+import { S, resetState } from "./state.js?v=aafe4e442b";
+import { isTouch } from "./input.js?v=aafe4e442b";
+import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=aafe4e442b";
+import { clearLabels, resize } from "./view.js?v=aafe4e442b";
+import { CREATURES } from "./sprites.js?v=aafe4e442b";
+import { RES } from "./scenes.js?v=aafe4e442b";
 function updateTouchUI() {
   $("touch").classList.toggle("hidden", !(isTouch && S.on));
 }

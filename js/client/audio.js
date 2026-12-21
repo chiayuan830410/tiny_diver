@@ -1,4 +1,4 @@
-import { $, store } from "./dom.js?v=b349d6ef69";
+import { $, store } from "./dom.js?v=aafe4e442b";
 const SND = { on: store("dtg-snd") !== "0", ctx: null, master: null, boat: null };
 const soundOn = () => SND.on;
 function unlockAudio() {

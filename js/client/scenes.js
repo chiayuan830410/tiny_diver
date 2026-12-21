@@ -1,6 +1,6 @@
-import { COLORS } from "../rules.js?v=b349d6ef69";
-import { ctx, view, label, place, pruneLabels, clearLabels, mix } from "./view.js?v=b349d6ef69";
-import { COACH, DIVERS, STAND, STAND_COACH, CROWN } from "./sprites.js?v=b349d6ef69";
+import { COLORS } from "../rules.js?v=aafe4e442b";
+import { ctx, view, label, place, pruneLabels, clearLabels, mix } from "./view.js?v=aafe4e442b";
+import { COACH, DIVERS, STAND, STAND_COACH, CROWN } from "./sprites.js?v=aafe4e442b";
 const RES = { on: false, res: [], t0: 0 };
 function drawIdle(now) {
   const { W, H } = view, t = now / 1e3;
