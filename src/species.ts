@@ -970,6 +970,15 @@ export const SPECIES: Species[] = [
     rows: ['..yyyyyy..y', '.gwgwgwgg.y', 'ebgwgwgwggg', '.bgwgwgwg.y', '..yyyyyy..y'], pal: { g: '#7a7468', w: '#d8d4c8', y: '#f0c020', b: '#4080d0', e: '#000' } },
   { key: 'longlongnose', name: '長吻鑷口魚', fine: 50, hw: 5.5, hh: 2.5, left: true, move: 'hover', react: 'flee', spawn: { at: 'reef', p: 0.02, n: [2, 2], r: 5, dy: [3, 8], minY: 254 },
     rows: ['.....yyyy..', '....kyyyyy.', 'eeeekyyyyyy', '....wyyyyy.', '.....yyyk..'], pal: { y: '#ffd820', k: '#1a1a1a', w: '#f0f0ec', e: '#1a1a1a' } },
+  // ---- 第二十一批生物：裂唇魚、帆鰭鮋、蛇鯙、石斑（這一輪只查到 4 種）（習性查證見 SPEC） ----
+  { key: 'pectoralcleaner', name: '胸斑裂唇魚', fine: 10, hw: 3.5, hh: 1.5, left: true, move: 'hover', react: 'flee', cleaner: true, spawn: { at: 'coral', p: 0.02, n: [1, 2], r: 5 },
+    rows: ['.yyykkk', 'eykykkw', '.yyykk.'], pal: { y: '#f0d030', k: '#111', w: '#e8f0f8', e: '#000' } },
+  { key: 'waspfish', name: '背帶帆鰭鮋', fine: 30, hw: 4.5, hh: 2, left: true, move: 'still', react: 'flee', fleeSpeed: 8, camo: true, bottom: true, spawn: { at: 'sand', p: 0.06, n: [1, 2], dy: [1, 2] },
+    rows: ['nnnnnnn..', 'nnnnnnnn.', 'ewnnnnnnt', '.nnnnnn..'], pal: { n: '#7a5030', w: '#f0e8d8', t: '#5a3818', e: '#000' } },
+  { key: 'barredmoray', name: '多帶蛇鯙', fine: 30, hw: 4.5, hh: 1.5, left: true, move: 'still', react: 'hide', hideT: 5, spawn: { at: 'rock', p: 0.02, n: [1, 1], dy: [2, 4], maxY: 188 },
+    rows: ['.wnwnwnwn', 'ewnwnwnwn', '.wnwnwnwn'], pal: { w: '#f0e8d8', n: '#4a3020', e: '#000' } },
+  { key: 'highfin', name: '花點石斑魚', fine: 30, hw: 6, hh: 2.5, left: true, move: 'still', react: 'flee', fleeSpeed: 20, prey: { keys: ['goby', 'goat'], range: 14, speed: 140, cd: [12, 20] }, spawn: { at: 'rock', p: 0.02, n: [1, 1], dy: [1, 2], minY: 29 },
+    rows: ['..nwnnwnn...', '.nknknknkn..', 'enknknknknkt', '.nknknknkn..', '..wwwwww....'], pal: { n: '#b89868', k: '#4a3020', w: '#f4f0e8', t: '#8a7048', e: '#000' } },
 ];
 
 export const SP: Record<string, number> = {};
