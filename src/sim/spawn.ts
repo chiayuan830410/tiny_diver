@@ -160,6 +160,15 @@ export function spawnCell(g: Game, i: number): void {
     if (R() < 0.08) school(g, 'cardinal', F.x + 6, top - 5, undefined, 4);
     if (R() < 0.04) hover(g, 'regal', F.x + 20, top - 9, 4);
     if (R() < 0.04) hover(g, 'threespot', F.x + 16, top - 12, 4);
+    // 第五批：珊瑚旁的
+    if (R() < 0.05) { hover(g, 'raccoon', F.x + 8, top - 6, 2); hover(g, 'raccoon', F.x + 13, top - 8, 2); }
+    if (R() < 0.05) { hover(g, 'threadfin', F.x + 6, top - 10, 9); hover(g, 'threadfin', F.x + 12, top - 12, 9); }
+    if (R() < 0.04) { hover(g, 'longnose', F.x + 10, top - 5, 3); hover(g, 'longnose', F.x + 15, top - 7, 3); }
+    if (R() < 0.03) hover(g, 'koran', F.x + 18, top - 10, 4);
+    if (R() < 0.05) { const n = 3 + Math.floor(R() * 3); for (let k = 0; k < n; k++) hover(g, 'coralbeauty', F.x + 4 + k * 5, top - 3 - (k % 2) * 2, 2); }
+    if (R() < 0.03) for (let k = 0; k < 3; k++) hover(g, 'bicolor', F.x + 6 + k * 12, top - 8 - k * 3, 5);
+    if (R() < 0.05) { const n = 1 + Math.floor(R() * 3); for (let k = 0; k < n; k++) hover(g, 'moonwrasse', F.x + 8 + k * 7, top - 6 - k * 2, 8); }
+    if (R() < 0.04) school(g, 'bullethead', F.x + 10, top - rand(8, 14));
   } else if (F.k === 'rock' || F.k === 'flat') {
     if (R() < 0.07) hover(g, 'titan', F.x + 26, top - 12, 4);
     if (R() < 0.05) still(g, 'mantis', F.x + 16, S0 - 2);
@@ -169,11 +178,20 @@ export function spawnCell(g: Game, i: number): void {
     if (R() < 0.03) still(g, 'dancer', F.x + 6, top - 2);
     if (R() < 0.05) still(g, 'cowrie', F.x + 14, S0 - 2);
     if (R() < 0.05) still(g, 'seaapple', F.x + 9, top - 3);
+    // 第五批：礁石旁的
+    if (R() < 0.025) hover(g, 'coraltrout', F.x + 22, top - 8, 4);
+    if (R() < 0.025) hover(g, 'mousegr', F.x + 14, top - 6, 3);
+    if (R() < 0.04) { const n = 3 + Math.floor(R() * 3); for (let k = 0; k < n; k++) hover(g, 'hind', F.x + 4 + k * 8, top - 4 - (k % 2) * 4, 3); }
+    if (R() < 0.04) hover(g, 'coris', F.x + 28, S0 - 5, 6);
+    if (meet('wobbe')) still(g, 'wobbe', F.x + 12, top - 3);
+    if (R() < 0.03 && S0 < SAND_Y - 8) school(g, 'macolor', F.x + 10, S0 - rand(25, 45));
   } else if (F.k === 'sand' && S0 === SAND_Y) {
     if (R() < 0.07) { still(g, 'goby', F.x + 20, S0 - 1); still(g, 'pshrimp', F.x + 25, S0 - 1); }
     if (R() < 0.04) still(g, 'cone', F.x + 30, S0 - 2);
     if (R() < 0.05) still(g, 'seapen', F.x + 34, S0 - 4);
     if (R() < 0.04) cruise(g, 'cornet', F.x, S0 - 8, -5, 1, 0.8);
+    if (R() < 0.03) school(g, 'golden', F.x + 10, S0 - 8);
+    if (meet('wedge')) still(g, 'wedge', F.x + 20, restY(g, 'wedge', F.x + 20));
   }
   // 水層裡的：跟海床格子無關，照機率出現
   const room = !crowded(g, cx);
@@ -181,6 +199,14 @@ export function spawnCell(g: Game, i: number): void {
   }
   if (R() < 0.03) cruise(g, 'trumpet', cx + 10, clamp(S0 - rand(8, 20), 20, S0 - 6), -4, 1, 0.8);
   if (Math.random() < 0.025) cruise(g, 'bcuda', cx + 60, rand(24, 56), -8, 2, 0.6, { pcd: rand(2, 6) });   // 巴拉金梭魚：單獨在上層水巡游
+  // 第五批：水層裡的
+  if (R() < 0.03) cruise(g, 'bluefin', cx + 60, clamp(S0 - rand(20, 60), 24, S0 - 8), -12, 2, 0.6, { pcd: rand(2, 6) });
+  if (R() < 0.025) cruise(g, 'bohar', cx + 50, clamp(S0 - rand(15, 40), 24, S0 - 8), -7, 2, 0.5, { pcd: rand(2, 6) });
+  if (R() < 0.025) school(g, 'runner', cx + 40, rand(20, 40));
+  if (meet('silvertip')) cruise(g, 'silvertip', cx + 60, SAND_Y - rand(25, 55), -14, 2, 0.6, { pcd: rand(2, 6) });
+  if (meet('lemon')) cruise(g, 'lemon', cx + 60, SAND_Y - rand(10, 20), -7, 1, 0.5, { pcd: rand(2, 6) });
+  if (meet('tiger')) cruise(g, 'tiger', cx + 80, SAND_Y - rand(30, 80), -11, 2, 0.4, { pcd: rand(2, 6) });
+  if (meet('eagle')) cruise(g, 'eagle', cx + 60, SAND_Y - rand(40, 90), -12, 3, 0.5);
   if (meet('gt')) cruise(g, 'gt', cx + 60, SAND_Y - rand(40, 100), -15, 2, 0.6, { pcd: rand(2, 6) });
   if (meet('thresher')) cruise(g, 'thresher', cx + 60, SAND_Y - rand(50, 100), -16, 2, 0.6, { pcd: rand(2, 6) });
   if (meet('humpback')) cruise(g, 'humpback', cx + 140, rand(34, 50), -10, 2, 0.25);

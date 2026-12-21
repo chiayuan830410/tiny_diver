@@ -50,6 +50,36 @@ const TURTLE_ROWS = [".....gggggg.....", "...ggdggggdgg...", "..gggggdggggg.ll",
 const SHARK = ["..........x...........", ".........xs..........x", "........sss.........xs", "..ssssssssssssss...ss.", ".sesssssssssssssssss..", "sssswwwwwwwwwssssss...", "..wwwwwwwwwww....ss...", "......xs..........xs..", ".......x............x."];
 const SHARK_ATTACK = { p: 0.6, tele: 0.8, speed: 130, dur: 1, cost: 100, text: "\u88AB\u9BCA\u9B5A\u54AC" };
 const SHARK_PREY = { keys: ["bait", "sgt", "grunt", "goat", "jack"], range: 95, speed: 135, cd: [9, 16], seek: 130 };
+function scaleRows(rows, k) {
+  const w = Math.max(...rows.map((r) => r.length)), W = Math.round(w * k), H = Math.round(rows.length * k), out = [];
+  for (let y = 0; y < H; y++) {
+    const src = rows[Math.min(rows.length - 1, Math.floor(y / k))].padEnd(w, ".");
+    let r = "";
+    for (let x = 0; x < W; x++) r += src[Math.min(w - 1, Math.floor(x / k))];
+    out.push(r);
+  }
+  return out;
+}
+const barRows = (rows, from, to, every) => rows.map((r, y) => y < rows.length * 0.6 ? [...r].map((ch, x) => ch === from && x % every === 0 && x > 4 ? to : ch).join("") : r);
+const T = {
+  bfly: ["..fff..", ".aabaa.", "eaabaat", "kaabaat", ".aabaa.", "..fff.."],
+  longnose: ["...fff..", "..aaaaa.", "eekaaaat", "..kaaaat", "..aaaaa.", "...fff.."],
+  angel: ["..aaaaa..", ".abababa.", "eaabababt", "aabababat", ".abababa.", "..aaaaa.."],
+  angelS: [".aaa.", "eaabt", "aabbt", ".aaa."],
+  grouper: ["....bbbbbb....", "..bbbdbbbdbb..", ".bebbbbdbbbbb.t", "lbbbdbbbbbdbbtt", "lbbbbbdbbbbbbtt", ".bbdbbbbbdbbb.t", "..bbbbbdbbbb..", "....bbbbbb...."],
+  hind: ["..aaaaa..", ".abaabaa.", "eaabaabat", ".abaabaat", "..aaaaa.."],
+  snapL: ["...aaaaaa...", ".aaaaaaaaa.t", "eaaabaaabaatt", "aaaaaaaaaaatt", ".acccccccc.t", "...cccc....."],
+  snapS: [".aaaaa.", "eabaaat", "aaabaat", ".cccc.."],
+  parrot: ["..aaaaaa..", ".aaaaaaaa.", "paeaaaaaat", "paaaccaatt", "..aaaaaa.."],
+  parrotL: ["...aaaaaaa....", ".aaaaaaaaaaa..", "paaeaaaaaaaaat", "ppaaaccccaaatt", ".aaaccccccaat.", "..aaaaaaaaa...", "....aaaaa....."],
+  wrasse: [".aaaaaaa.", "eabababat", ".ccccccc."],
+  trevally: ["......ss........", "....ssssss....k.", "..sssssssssss.kk", ".sesssssssssskk.", "sssssssssssssk..", ".swwwwwwwwwss.kk", "...wwwwwww....k.", ".....s.........."],
+  jackM: ["...aaaa....", ".aabaabaa.t", "eaabaabaatt", ".aabaabaa.t", "...ffff...."],
+  runner: [".aaaaaaaaa.t", "ebbbbbbbbbtt", ".cccccccc..t"],
+  carpet: ["....aaaa....aa......", "ffaaabaaabaaaaaaa...", "eaabaaabaaabaaaaaaat", "ffaaaaaaaaaaa..aaatt", "....f...f..........."],
+  eagle: [".......aa.............", "...aaaaaaaa...........", "caabaabaabaaatttttttt.", "...aacccaa............", ".......aa............."],
+  wedge: ["..........aa......a...", "....aaaaaaaaaa...aa...", "caaaeaaaaaaaaaaaaaaaat", "..aaaaaaaaaccc...att..", "....c................."]
+};
 const SPECIES = [
   {
     key: "slug",
@@ -1498,6 +1528,315 @@ const SPECIES = [
     school: { n: [20, 600], nLog: [80, 0.5], sense: 34, sepR: 6, speed: 9, sep: 40, ali: 1.6, coh: 0.2, fear: 30, travel: 4, urge: 0.25, stay: 0.6 },
     rows: ["eesssssssk", ".sbssss..k"],
     pal: { s: "#c9d3dc", b: "#1c2026", k: "#5f6a76", e: "#000" }
+  },
+  // ---- 第五批（習性查證見 SPEC「第五批生物」） ----
+  {
+    key: "bluefin",
+    name: "\u85CD\u9C2D\u9C3A",
+    fine: 30,
+    hw: 8,
+    hh: 4,
+    left: true,
+    move: "cruise",
+    react: "flee",
+    fleeSpeed: 70,
+    prey: { keys: ["bait", "anthias", "sgt"], range: 70, speed: 145, cd: [9, 16] },
+    rows: T.trevally,
+    pal: { s: "#a8c0d0", w: "#e9edf1", k: "#2f6fd0", e: "#000" }
+  },
+  {
+    key: "golden",
+    name: "\u9EC3\u91D1\u9C3A",
+    fine: 30,
+    hw: 5.5,
+    hh: 2.5,
+    left: true,
+    move: "school",
+    react: "flee",
+    school: { n: [4, 10], sense: 50, sepR: 9, speed: 12, sep: 40, ali: 1.6, coh: 0.3, fear: 28, travel: 8, urge: 0.7, stay: 0.2, alt: 4 },
+    rows: T.jackM,
+    pal: { a: "#f0d040", b: "#3a3020", f: "#f0d040", t: "#c8a820", e: "#000" }
+  },
+  {
+    key: "runner",
+    name: "\u96D9\u5E36\u9C3A",
+    fine: 20,
+    hw: 6,
+    hh: 1.5,
+    left: true,
+    move: "school",
+    react: "flee",
+    school: { n: [12, 30], sense: 44, sepR: 8, speed: 24, sep: 40, ali: 1.8, coh: 0.2, fear: 32, travel: 14, urge: 0.95, stay: 0 },
+    rows: T.runner,
+    pal: { a: "#3f6f9f", b: "#f0d040", c: "#e9edf1", t: "#d8c040", e: "#000" }
+  },
+  {
+    key: "silvertip",
+    rare: "B",
+    name: "\u9280\u9C2D\u9BCA",
+    fine: 150,
+    hw: 11,
+    hh: 4,
+    left: true,
+    move: "cruise",
+    react: "attack",
+    attack: SHARK_ATTACK,
+    prey: SHARK_PREY,
+    rows: SHARK,
+    pal: { s: "#7a8490", w: "#e9edf1", e: "#000", x: "#fff" }
+  },
+  {
+    key: "lemon",
+    rare: "B",
+    name: "\u6AB8\u6AAC\u9BCA",
+    fine: 150,
+    hw: 11,
+    hh: 4,
+    left: true,
+    move: "cruise",
+    react: "flee",
+    fleeSpeed: 40,
+    bite: { p: 0.6, cost: 150, text: "\u88AB\u6AB8\u6AAC\u9BCA\u54AC" },
+    prey: { keys: ["ray", "goat", "flounder"], range: 50, speed: 110, cd: [12, 20] },
+    rows: SHARK,
+    pal: { s: "#b8a868", w: "#efe8c8", e: "#000", x: "#a89858" }
+  },
+  {
+    key: "tiger",
+    rare: "A",
+    name: "\u864E\u9BCA",
+    fine: 300,
+    hw: 15,
+    hh: 6,
+    left: true,
+    move: "cruise",
+    react: "attack",
+    attack: { ...SHARK_ATTACK, cost: 300, text: "\u88AB\u864E\u9BCA\u54AC" },
+    prey: { keys: ["turtle", "hawksbill", "ray"], range: 90, speed: 120, cd: [14, 24] },
+    rows: barRows(scaleRows(SHARK, 1.4), "s", "k", 4),
+    pal: { s: "#7f8a80", w: "#eef0e8", k: "#4a544c", x: "#6a746c", e: "#000" }
+  },
+  {
+    key: "wobbe",
+    rare: "C",
+    name: "\u8449\u9B1A\u9BCA",
+    fine: 100,
+    hw: 10,
+    hh: 2.5,
+    left: true,
+    move: "still",
+    react: "stay",
+    camo: true,
+    bite: { p: 0.7, cost: 100, text: "\u88AB\u8449\u9B1A\u9BCA\u54AC" },
+    prey: { keys: ["soldier", "glass"], range: 14, speed: 150, cd: [10, 18] },
+    rows: T.carpet,
+    pal: { a: "#b89a6a", b: "#6a4a2a", f: "#d8c8a0", t: "#9a7a4a", e: "#000" }
+  },
+  {
+    key: "eagle",
+    rare: "C",
+    name: "\u773C\u6591\u9DF9\u9B5F",
+    fine: 80,
+    hw: 10,
+    hh: 2.5,
+    left: true,
+    move: "cruise",
+    react: "flee",
+    fleeSpeed: 60,
+    rows: T.eagle,
+    pal: { a: "#3f5a5a", b: "#e8f0f0", c: "#f4f8f8", t: "#2a3a3a" }
+  },
+  {
+    key: "wedge",
+    rare: "B",
+    name: "\u7435\u7436\u9C5D",
+    fine: 150,
+    hw: 11,
+    hh: 2.5,
+    left: true,
+    move: "still",
+    react: "flee",
+    fleeSpeed: 35,
+    bottom: true,
+    rows: T.wedge,
+    pal: { a: "#a89878", c: "#e8e0c8", t: "#8a7a5a", e: "#000" }
+  },
+  {
+    key: "raccoon",
+    name: "\u6708\u6591\u8774\u8776\u9B5A",
+    fine: 10,
+    hw: 3.5,
+    hh: 3,
+    left: true,
+    move: "hover",
+    react: "flee",
+    rows: T.bfly,
+    pal: { a: "#e8a020", b: "#5a3a10", k: "#111", e: "#fff", f: "#c98010", t: "#ffd400" }
+  },
+  {
+    key: "threadfin",
+    name: "\u63DA\u65DB\u8774\u8776\u9B5A",
+    fine: 10,
+    hw: 3.5,
+    hh: 3,
+    left: true,
+    move: "hover",
+    react: "flee",
+    rows: T.bfly,
+    pal: { a: "#f4f4f4", b: "#b0b0b0", k: "#111", e: "#000", f: "#ffd400", t: "#ffd400" }
+  },
+  {
+    key: "longnose",
+    name: "\u9EC3\u9477\u53E3\u9B5A",
+    fine: 10,
+    hw: 4,
+    hh: 3,
+    left: true,
+    move: "hover",
+    react: "flee",
+    rows: T.longnose,
+    pal: { a: "#ffd400", k: "#111", e: "#d8d8d8", f: "#ffd400", t: "#fff" }
+  },
+  {
+    key: "koran",
+    name: "\u85CD\u7D0B\u795E\u4ED9",
+    fine: 30,
+    hw: 4.5,
+    hh: 3,
+    left: true,
+    move: "hover",
+    react: "flee",
+    rows: T.angel,
+    pal: { a: "#2f5f6a", b: "#3f9fd0", t: "#3f9fd0", e: "#000" }
+  },
+  {
+    key: "coralbeauty",
+    name: "\u4E8C\u523A\u523A\u5C3B\u9B5A",
+    fine: 10,
+    hw: 2.5,
+    hh: 2,
+    left: true,
+    move: "hover",
+    react: "hide",
+    hideT: 4,
+    shy: { r: 18, into: "hide" },
+    rows: T.angelS,
+    pal: { a: "#3a2fa0", b: "#ff8a3a", t: "#3a2fa0", e: "#000" }
+  },
+  {
+    key: "mousegr",
+    name: "\u8001\u9F20\u6591",
+    fine: 80,
+    hw: 7,
+    hh: 4,
+    left: true,
+    move: "hover",
+    react: "flee",
+    prey: { keys: ["domino", "bait", "crab"], range: 22, speed: 100, cd: [9, 16] },
+    rows: T.grouper,
+    pal: { b: "#e8e4dc", d: "#111", e: "#000", l: "#e8e4dc", t: "#d0ccc4" }
+  },
+  {
+    key: "coraltrout",
+    name: "\u6771\u661F\u6591",
+    fine: 80,
+    hw: 7,
+    hh: 4,
+    left: true,
+    move: "hover",
+    react: "flee",
+    prey: { keys: ["anthias", "sgt", "cardinal"], range: 26, speed: 110, cd: [8, 14] },
+    rows: T.grouper,
+    pal: { b: "#d8452a", d: "#3aa0ff", e: "#000", l: "#e07050", t: "#b83a22" }
+  },
+  {
+    key: "hind",
+    name: "\u9752\u661F\u4E5D\u523A\u9BA8",
+    fine: 30,
+    hw: 4.5,
+    hh: 2.5,
+    left: true,
+    move: "hover",
+    react: "flee",
+    prey: { keys: ["anthias"], range: 22, speed: 105, cd: [8, 14] },
+    rows: T.hind,
+    pal: { a: "#e0402a", b: "#3aa0ff", t: "#c0301e", e: "#000" }
+  },
+  {
+    key: "bohar",
+    name: "\u767D\u6591\u7B1B\u9BDB",
+    fine: 30,
+    hw: 6,
+    hh: 3,
+    left: true,
+    move: "cruise",
+    react: "flee",
+    fleeSpeed: 60,
+    prey: { keys: ["fusilier", "anthias"], range: 50, speed: 125, cd: [9, 16] },
+    rows: T.snapL,
+    pal: { a: "#8a3a2a", b: "#f0e0d0", c: "#b06050", t: "#5a2218", e: "#000" }
+  },
+  {
+    key: "macolor",
+    name: "\u9ED1\u80CC\u7B1B\u9BDB",
+    fine: 20,
+    hw: 3.5,
+    hh: 2,
+    left: true,
+    move: "school",
+    react: "flee",
+    school: { n: [10, 25], sense: 34, sepR: 7, speed: 8, sep: 40, ali: 1.4, coh: 0.25, fear: 26, travel: 3, urge: 0.2, stay: 0.6 },
+    rows: T.snapS,
+    pal: { a: "#22262c", b: "#e8e8e8", c: "#8a9098", t: "#22262c", e: "#fff" }
+  },
+  {
+    key: "bullethead",
+    name: "\u85CD\u982D\u7DA0\u9E1A\u54E5\u9B5A",
+    fine: 10,
+    hw: 5,
+    hh: 2.5,
+    left: true,
+    move: "school",
+    react: "flee",
+    school: { n: [6, 14], sense: 36, sepR: 9, speed: 10, sep: 40, ali: 1.4, coh: 0.25, fear: 26, travel: 5, urge: 0.5, stay: 0.3, alt: 5 },
+    rows: T.parrot,
+    pal: { a: "#2f9f8f", c: "#e8d070", p: "#f2d7c9", t: "#1f7f70", e: "#000" }
+  },
+  {
+    key: "bicolor",
+    name: "\u96D9\u8272\u9E1A\u54E5\u9B5A",
+    fine: 30,
+    hw: 7,
+    hh: 3.5,
+    left: true,
+    move: "hover",
+    react: "flee",
+    rows: T.parrotL,
+    pal: { a: "#2f8fa8", c: "#e87aa0", p: "#f2d7c9", t: "#1f6f88", e: "#000" }
+  },
+  {
+    key: "moonwrasse",
+    name: "\u65B0\u6708\u9326\u9B5A",
+    fine: 10,
+    hw: 4.5,
+    hh: 1.5,
+    left: true,
+    move: "hover",
+    react: "flee",
+    rows: T.wrasse,
+    pal: { a: "#2fa870", b: "#3f7fd0", c: "#2fa870", t: "#ffd400", e: "#d04a8a" }
+  },
+  {
+    key: "coris",
+    name: "\u84CB\u99AC\u6C0F\u76D4\u9B5A",
+    fine: 10,
+    hw: 4.5,
+    hh: 1.5,
+    left: true,
+    move: "hover",
+    react: "flee",
+    rows: T.wrasse,
+    pal: { a: "#c8502a", b: "#3aa0ff", c: "#a83a20", t: "#ffd400", e: "#000" }
   }
 ];
 const SP = {};
