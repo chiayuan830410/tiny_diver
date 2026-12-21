@@ -1913,7 +1913,7 @@ const SPECIES = [
     move: "hover",
     react: "hide",
     hideT: 3,
-    spawn: { at: "sand", p: 0.03, n: [2, 2], r: 2, dy: [3, 6] },
+    spawn: { at: "sand", p: 0.12, n: [2, 2], r: 2, dy: [3, 6] },
     rows: ["..kkww..", ".kwkwwk.", "ekwkkwkw", ".owkkkkw", "..okkk.."],
     pal: { k: "#1c1c1c", w: "#fff", o: "#f08a20", e: "#000" }
   },
@@ -2305,7 +2305,7 @@ const SPECIES = [
     react: "attack",
     guard: { r: 36, cone: true },
     attack: { p: 0.8, tele: 0.5, speed: 105, dur: 0.8, cost: 30, text: "\u88AB\u7832\u5F48\u9B5A\u54AC" },
-    spawn: { at: "sand", p: 0.03, n: [1, 1], r: 4, dy: [6, 10] },
+    spawn: { at: "sand", p: 0.12, n: [1, 1], r: 4, dy: [6, 10] },
     rows: ["...gggggg..", ".gggggggggy", "ppeggggggyy", "ppggggggggy", ".gggggggggy", "..gggggg...", "....gg....."],
     pal: { g: "#b8b08a", p: "#f0c8a0", y: "#e8c020", e: "#000" }
   },
@@ -2346,7 +2346,7 @@ const SPECIES = [
     move: "hover",
     react: "puff",
     fleeSpeed: 10,
-    spawn: { at: "sand", p: 0.03, n: [1, 1], r: 4, dy: [5, 9] },
+    spawn: { at: "sand", p: 0.12, n: [1, 1], r: 4, dy: [5, 9] },
     rows: ["..nnnnnn..", ".nwnnwnnn.", "ennnnnwnnt", "nnwnnnnnnt", ".yyyyyyyy.", "..yyyyyy.."],
     pal: { n: "#6a6a52", w: "#f4f4f4", y: "#e8e0b0", t: "#5a5a44", e: "#000" }
   },
@@ -2634,7 +2634,7 @@ const SPECIES = [
     left: true,
     move: "hover",
     react: "flee",
-    spawn: { at: "sand", p: 0.03, n: [1, 4], r: 7, dy: [5, 10], minY: 94 },
+    spawn: { at: "sand", p: 0.1, n: [1, 4], r: 7, dy: [5, 10], minY: 94 },
     rows: ["...gggggg...", ".ggbggbggg.t", "eggggbggggtt", ".gbggggbgg.t", "..wwwwwww..."],
     pal: { g: "#b0b490", b: "#5fb0e0", w: "#e8e8dc", t: "#8a8e6c", e: "#000" }
   },
@@ -2661,7 +2661,7 @@ const SPECIES = [
     left: true,
     move: "hover",
     react: "flee",
-    spawn: { at: "sand", p: 0.04, n: [1, 3], r: 6, dy: [2, 4] },
+    spawn: { at: "sand", p: 0.15, n: [1, 3], r: 6, dy: [2, 4] },
     rows: [".rrkrrkrr", "erkrrkrrt", ".wwwkwww.", ".y......."],
     pal: { r: "#c86a6a", k: "#2a1a1a", w: "#f0e0e0", y: "#ffd400", t: "#c86a6a", e: "#000" }
   }

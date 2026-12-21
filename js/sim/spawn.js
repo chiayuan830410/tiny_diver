@@ -1,9 +1,9 @@
-import { SPECIES, SP } from "../species.js?v=6c7de448df";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=6c7de448df";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js?v=6c7de448df";
-import { hash } from "../util.js?v=6c7de448df";
-import { rand, clamp } from "../util.js?v=6c7de448df";
-import { addCreature, freeY, restY } from "./creatures.js?v=6c7de448df";
+import { SPECIES, SP } from "../species.js?v=1dfc9aeab5";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=1dfc9aeab5";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js?v=1dfc9aeab5";
+import { hash } from "../util.js?v=1dfc9aeab5";
+import { rand, clamp } from "../util.js?v=1dfc9aeab5";
+import { addCreature, freeY, restY } from "./creatures.js?v=1dfc9aeab5";
 const still = (g, key, x, y, init = {}) => addCreature(g, key, x, freeY(g, key, x, y), init);
 function hover(g, key, x, y, r) {
   y = freeY(g, key, x, y);
@@ -302,7 +302,7 @@ function spawnCell(g, i) {
     if (R() < 0.04) still(g, "cone", F.x + 30, S0 - 2);
     if (R() < 0.05) still(g, "seapen", F.x + 34, S0 - 4);
     if (R() < 0.04) cruise(g, "cornet", F.x, S0 - 8, -5, 1, 0.8);
-    if (R() < 0.04) still(g, "maskray", F.x + 12, restY(g, "maskray", F.x + 12));
+    if (R() < 0.12) still(g, "maskray", F.x + 12, restY(g, "maskray", F.x + 12));
     if (meet("wedge")) still(g, "wedge", F.x + 20, restY(g, "wedge", F.x + 20));
   }
   for (const s of DATA_SPAWN) {

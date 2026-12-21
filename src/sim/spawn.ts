@@ -198,7 +198,7 @@ export function spawnCell(g: Game, i: number): void {
     if (R() < 0.04) still(g, 'cone', F.x + 30, S0 - 2);
     if (R() < 0.05) still(g, 'seapen', F.x + 34, S0 - 4);
     if (R() < 0.04) cruise(g, 'cornet', F.x, S0 - 8, -5, 1, 0.8);
-    if (R() < 0.04) still(g, 'maskray', F.x + 12, restY(g, 'maskray', F.x + 12));
+    if (R() < 0.12) still(g, 'maskray', F.x + 12, restY(g, 'maskray', F.x + 12));
     if (meet('wedge')) still(g, 'wedge', F.x + 20, restY(g, 'wedge', F.x + 20));
   }
   // 物種資料裡寫了 spawn 的（第六批開始）：地點對、深度對、擲骰子過了就出現
