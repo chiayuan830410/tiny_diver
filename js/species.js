@@ -1,6 +1,6 @@
-import { DEPTHS } from "./depths.js?v=1.0.13";
-import { DIEL } from "./diel.js?v=1.0.13";
-import { PARKED } from "./parked.js?v=1.0.13";
+import { DEPTHS } from "./depths.js?v=1.0.14";
+import { DIEL } from "./diel.js?v=1.0.14";
+import { PARKED } from "./parked.js?v=1.0.14";
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
   for (let y = 0; y < H; y++) {

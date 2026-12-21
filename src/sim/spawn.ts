@@ -334,5 +334,5 @@ export function feedArrivals(g: Game): void {
     const side = Math.random() < 0.5 ? 1 : -1;
     cruise(g, Math.random() < 0.5 ? 'btip' : 'grey', c.x + side * rand(230, 290), clamp(c.y + rand(10, 40), 14, Math.min(SAND_Y - 20, groundY(g.seed, c.x) - 10)), -side * 16, 2, 0.7, { pcd: rand(3, 6) });
   }
-  inSchool = false;
+  inSchool = false; feeding = false;
 }

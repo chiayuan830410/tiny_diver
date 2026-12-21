@@ -618,6 +618,7 @@ test('夜潛：newGame 第三個參數；夜行性的白天不出現、夜潛出
   };
   /** 放 20 次魚群，回傳每一次放下幾隻和全部的魚 */
   const schoolList = (isNight, key, n = 6) => { const g = newGame(P, 7, isNight); g.noSpawn = true; const per = []; for (let k = 0; k < 20; k++) { const n0 = g.cr.length; school0(g, key, 0, 120, n); per.push(g.cr.length - n0); } return { per, cr: g.cr }; };
+  school(mk(), 'cuda', 0, 100, 4);   // 前面的測試灑過飼料：spawn.js 的 feeding 旗標會留著（見下面「夜潛灑過飼料之後」那條，程式的問題），先放一次完整的魚群把它清掉，這條測試只看日夜規則
   const s1 = SPECIES[SP.star], s2 = SPECIES[SP.dolphin], o1 = s1.act, o2 = s2.act, z1 = s1.sleep, z2 = s2.sleep, p2 = s2.spawn;   // 海星：沙地常見；海豚：深度不限，群一定放得下
   try {
     s1.act = s2.act = 'night';
@@ -652,9 +653,9 @@ test('夜潛：newGame 第三個參數；夜行性的白天不出現、夜潛出
 
 test('夜潛：睡著的魚不動、人靠近也不躲；被摸照原本的反應，之後游回原本睡的地方繼續睡（規格 8.3「睡覺」）', () => {
   const g = mk(); const d = me(g); g.night = true; g.coach.x = -900; d.x = -150; d.y = S - 40;
-  const sp = SPECIES[SP.tang]; assert.equal(sp.act, 'day'); assert.ok(sp.school); assert.equal(sp.react, 'flee');   // 粗皮鯛：白天成群的
+  const sp = SPECIES[SP.banner]; assert.equal(sp.act, 'day'); assert.ok(sp.school); assert.equal(sp.react, 'flee'); assert.equal(sp.sleep, 'rest');   // 關刀：白天成群的，深度 15～75 公尺（mk 的沙地在範圍內）
   let fish = [];
-  for (let k = 0; k < 500 && !fish.length; k++) { school0(g, 'tang', 0, S - 60, 40); fish = g.cr.slice(); }
+  for (let k = 0; k < 500 && !fish.length; k++) { school0(g, 'banner', 0, S - 60, 40); fish = g.cr.slice(); }
   assert.ok(fish.length > 0 && fish.length <= 16, '成群的白天魚種夜潛最多 16 隻 ' + fish.length);
   assert.ok(fish.every(c => c.st === 'sleep' && c.asleep), '都在睡覺');
   const f = fish[0], x0 = f.x, y0 = f.y;
