@@ -1,6 +1,6 @@
-import { DEPTHS } from "./depths.js?v=1.0.18";
-import { DIEL } from "./diel.js?v=1.0.18";
-import { PARKED } from "./parked.js?v=1.0.18";
+import { DEPTHS } from "./depths.js?v=1.0.19";
+import { DIEL } from "./diel.js?v=1.0.19";
+import { PARKED } from "./parked.js?v=1.0.19";
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
   for (let y = 0; y < H; y++) {
@@ -104,7 +104,7 @@ const SPECIES = [
   {
     key: "turtle",
     breath: [50, 80],
-    name: "\u6D77\u9F9C",
+    name: "\u7DA0\u8835\u9F9C",
     fine: 300,
     hw: 8,
     hh: 4,
@@ -183,7 +183,7 @@ const SPECIES = [
   },
   {
     key: "geel",
-    name: "\u82B1\u5712\u9C3B",
+    name: "\u54C8\u6C0F\u7570\u7CEF\u9C3B",
     fine: 20,
     hw: 1,
     hh: 4,
@@ -414,7 +414,7 @@ const SPECIES = [
   },
   {
     key: "grunt",
-    name: "\u9EC3\u96DE\u9B5A",
+    name: "\u4E09\u7DDA\u78EF\u9C78",
     fine: 10,
     hw: 3,
     hh: 2,
@@ -509,7 +509,7 @@ const SPECIES = [
   {
     key: "snake",
     breath: [70, 110],
-    name: "\u6D77\u86C7",
+    name: "\u9EC3\u5507\u9752\u6591\u6D77\u86C7",
     fine: 0,
     hw: 7,
     hh: 2,
@@ -588,7 +588,7 @@ const SPECIES = [
     key: "dolphin",
     breath: [14, 22],
     rare: "B",
-    name: "\u6D77\u8C5A",
+    name: "\u9577\u543B\u98DB\u65CB\u6D77\u8C5A",
     fine: 300,
     hw: 10,
     hh: 4,
@@ -620,7 +620,7 @@ const SPECIES = [
   {
     key: "sail",
     rare: "A",
-    name: "\u65D7\u9B5A",
+    name: "\u96E8\u5098\u65D7\u9B5A",
     fine: 100,
     hw: 13,
     hh: 4,
@@ -636,7 +636,7 @@ const SPECIES = [
   {
     key: "tuna",
     rare: "B",
-    name: "\u91D1\u69CD\u9B5A",
+    name: "\u9EC3\u9C2D\u9BAA",
     fine: 50,
     hw: 7,
     hh: 3,
@@ -651,7 +651,7 @@ const SPECIES = [
   // 玻璃魚：半透明的小魚，白天密密地擠在洞穴、沉船、礁棚底下的暗處
   {
     key: "glass",
-    name: "\u73BB\u7483\u9B5A",
+    name: "\u96F7\u6C0F\u5145\u91D1\u773C\u9BDB",
     fine: 5,
     hw: 2,
     hh: 1,
@@ -665,7 +665,7 @@ const SPECIES = [
   // 飛魚：貼著水面成群游，受驚就跳出水面滑翔一段
   {
     key: "flying",
-    name: "\u98DB\u9B5A",
+    name: "\u5927\u982D\u98DB\u9B5A",
     fine: 10,
     hw: 3.5,
     hh: 1.5,
@@ -693,7 +693,7 @@ const SPECIES = [
   },
   {
     key: "remora",
-    name: "\u4C9F\u9B5A",
+    name: "\u9577\u5370\u9B5A",
     fine: 20,
     hw: 4,
     hh: 1,
@@ -750,7 +750,7 @@ const SPECIES = [
   {
     key: "catfish",
     contact: true,
-    name: "\u9C3B\u9BF0",
+    name: "\u7DDA\u7D0B\u9C3B\u9BF0",
     fine: 0,
     hw: 3.5,
     hh: 1,
@@ -800,7 +800,7 @@ const SPECIES = [
   },
   {
     key: "tang",
-    name: "\u7C97\u76AE\u9BDB",
+    name: "\u92F8\u5C3E\u9BDB",
     fine: 10,
     hw: 3.5,
     hh: 2,
@@ -827,7 +827,7 @@ const SPECIES = [
   },
   {
     key: "porc",
-    name: "\u523A\u6CB3\u8C5A",
+    name: "\u5BC6\u6591\u4E8C\u9F52\u9B68",
     fine: 20,
     hw: 4.5,
     hh: 3,
@@ -865,7 +865,7 @@ const SPECIES = [
   },
   {
     key: "bigeye",
-    name: "\u5927\u773C\u9BDB",
+    name: "\u5BF6\u77F3\u5927\u773C\u9BDB",
     fine: 10,
     hw: 3.5,
     hh: 2.5,
@@ -907,7 +907,7 @@ const SPECIES = [
   {
     key: "hammer",
     rare: "A",
-    name: "\u96D9\u9AFB\u9BCA",
+    name: "\u8DEF\u6613\u6C0F\u96D9\u9AFB\u9BCA",
     fine: 200,
     hw: 10,
     hh: 4,
@@ -1001,7 +1001,7 @@ const SPECIES = [
   /* ---------- 第三批（規則見 SPEC.md 第 8 節） ---------- */
   {
     key: "titan",
-    name: "\u8910\u64EC\u9C57\u9B68",
+    name: "\u7DA0\u64EC\u9C57\u9B68",
     fine: 30,
     hw: 5.5,
     hh: 3.5,
@@ -1016,7 +1016,7 @@ const SPECIES = [
   },
   {
     key: "trumpet",
-    name: "\u7BA1\u53E3\u9B5A",
+    name: "\u4E2D\u570B\u7BA1\u53E3\u9B5A",
     fine: 20,
     hw: 8,
     hh: 1,
@@ -1030,7 +1030,7 @@ const SPECIES = [
   },
   {
     key: "cornet",
-    name: "\u99AC\u97AD\u9B5A",
+    name: "\u5EB7\u6C0F\u99AC\u97AD\u9B5A",
     fine: 20,
     hw: 10,
     hh: 1,
@@ -1112,7 +1112,7 @@ const SPECIES = [
   },
   {
     key: "bluering",
-    name: "\u85CD\u74B0\u7AE0\u9B5A",
+    name: "\u5927\u85CD\u74B0\u7AE0\u9B5A",
     fine: 0,
     hw: 2.5,
     hh: 2,
@@ -1150,7 +1150,7 @@ const SPECIES = [
   },
   {
     key: "anthias",
-    name: "\u91D1\u82B1\u9C78",
+    name: "\u7D72\u9C2D\u64EC\u82B1\u9BA8",
     fine: 5,
     hw: 2,
     hh: 1,
@@ -1335,7 +1335,7 @@ const SPECIES = [
   },
   {
     key: "unicorn",
-    name: "\u9F3B\u9B5A",
+    name: "\u55AE\u89D2\u9F3B\u9B5A",
     fine: 10,
     hw: 4.5,
     hh: 2.5,
@@ -1409,7 +1409,7 @@ const SPECIES = [
   },
   {
     key: "seapen",
-    name: "\u6D77\u7B46",
+    name: "\u5F37\u58EF\u4ED9\u4EBA\u638C\u6D77\u9C13",
     fine: 5,
     hw: 1.5,
     hh: 3.5,
@@ -1422,7 +1422,7 @@ const SPECIES = [
   },
   {
     key: "banner",
-    name: "\u95DC\u5200",
+    name: "\u767D\u543B\u96D9\u5E36\u7ACB\u65D7\u9BDB",
     fine: 10,
     hw: 3.5,
     hh: 4,
@@ -1572,7 +1572,7 @@ const SPECIES = [
   {
     key: "lemon",
     rare: "B",
-    name: "\u6AB8\u6AAC\u9BCA",
+    name: "\u5C16\u9F52\u6AB8\u6AAC\u9BCA",
     fine: 150,
     hw: 11,
     hh: 4,
@@ -1812,7 +1812,7 @@ const SPECIES = [
   },
   {
     key: "coris",
-    name: "\u84CB\u99AC\u6C0F\u76D4\u9B5A",
+    name: "\u84CB\u6C0F\u76D4\u9B5A",
     fine: 10,
     hw: 4.5,
     hh: 1.5,
