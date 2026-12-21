@@ -10,7 +10,7 @@ const SHORE_SLOPE = 900;
 const SHORE_TURN_AIR = 130, SHORE_GO_T = 126, SHORE_BACK_T = 144;
 const TIME_SCALE = 12;
 const ASCENT_MAX = 10;
-const NIGHT_TILT = 5 * Math.PI / 180;
+const NIGHT_TILT = 10 * Math.PI / 180;
 const NIGHT_BEAM = 78, NIGHT_HALF = 0.36;
 const SHORE_MIN = 20;
 const SHORE_ENTRY_T = 5, SHORE_OUT_T = 3;
