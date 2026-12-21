@@ -13,12 +13,16 @@ function bannerText(now: number): [string, boolean] {
   const me = S.divers.get(S.myId), calling = S.gw > 0 || S.ga > 0, fine = `圈外每秒罰 ${fmt(RING_FINE)}`;
   if (now - S.caughtAt < 1500) return [`被教練抓到！罰 ${fmt(S.caughtAmt)}`, true];
   if (now - S.hurtAt < 1500) return [S.hurtMsg, true];
-  if (S.ph === PH.ENTRY) return [me && me.state === 2 ? '跨步入水' : '跟著教練下潛到海底', false];
+  const shore = S.seed < 0;
+  if (S.ph === PH.ENTRY) return shore ? ['岸潛：從沙灘走進水裡', false] : [me && me.state === 2 ? '船潛：跨步入水' : '跟著教練下潛到海底', false];
   if (me && me.dpv > 0 && S.ph === PH.BOTTOM && !calling) return [`水推中，還有 ${me.dpv} 秒`, false];
   if (S.gw > 0) return [`教練搖鈴了！${Math.ceil(S.gw)} 秒後集合，回到圈圈內`, false];
   if (S.ga > 0) return [`集合中，還有 ${Math.ceil(S.ga)} 秒，${fine}`, true];
   if (S.coach.st === 2) return ['教練回頭了！', true];
   if (S.ph === PH.BOTTOM && S.air <= WARN_AIR) return [`快 ${AIR_MID} bar 了，回教練 ${RING_M} 公尺內`, false];
+  if (shore && S.ph === PH.DEPLOY) return ['100 bar 了，跟著教練游到 5 米安全停留', false];
+  if (shore && S.ph === PH.ASCEND) return [`游回岸邊，${fine}`, false];
+  if (shore && S.ph === PH.BOAT) return [`上岸了，要在教練 ${BOARD_M} 公尺內`, false];
   if (S.ph === PH.DEPLOY) return [(S.dp < 1 ? '教練在打浮力袋' : '跟著上升到 5 米') + `，${fine}`, false];
   if (S.ph === PH.STOP) { const rs = Math.round(S.sl * 180 / STOP_T); return [`安全停留 ${Math.floor(rs / 60)}:${String(rs % 60).padStart(2, '0')}，教練在灑飼料，${fine}`, false]; }
   if (S.ph === PH.ASCEND) return [`上升到水面，${fine}`, false];
@@ -40,7 +44,7 @@ export function updateHud(now: number): void {
   $('airtxt').textContent = `殘壓 ${Math.ceil(S.air)} bar`;
   const me = S.divers.get(S.myId), dm = me ? coachDist({ x: c.rx, y: c.ry }, { x: me.rx, y: me.ry }) / PXM : 0;
   const sx = c.rx - view.camX, sy = c.ry - view.camY, visible = sx >= 0 && sx <= view.W && sy >= 0 && sy <= view.H;
-  const need = S.ph === PH.BOAT ? BOARD_M : warn || S.ph >= PH.DEPLOY || S.ga > 0 || S.gw > 0 ? RING_M : 1e9;
+  const need = S.ph === PH.BOAT ? BOARD_M : warn || S.ph >= (S.seed < 0 ? PH.STOP : PH.DEPLOY) || S.ga > 0 || S.gw > 0 ? RING_M : 1e9;
   $('dist').textContent = visible ? `離教練 ${dm.toFixed(1)} m` : '看不到教練';
   $('dist').style.color = !visible || dm > need ? '#ff6b6b' : '#fff';
   // 手機的資訊列：分數、殘壓、深度、剩餘時間

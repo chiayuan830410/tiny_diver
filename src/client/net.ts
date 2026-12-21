@@ -83,7 +83,8 @@ export function soloRoom(): void {
   hostStart();
 }
 export function hostStart(): void {
-  HOST.g = newGame(S.roster); HOST.last = performance.now(); HOST.tick = 0; HOST.evq = [];
+  const want = new URLSearchParams(location.search).get('dive'), base = 1 + Math.floor(Math.random() * 90000);   // 網址加 ?dive=shore 或 ?dive=boat 可以指定（試玩用）；沒寫就各一半
+  HOST.g = want === 'shore' ? newGame(S.roster, -base) : want === 'boat' ? newGame(S.roster, base) : newGame(S.roster); HOST.last = performance.now(); HOST.tick = 0; HOST.evq = [];
   broadcast({ t: 'start', players: S.roster });
   startRender();
   applySnap(snapFor(HOST.g, makeSnap(HOST.g), 'H'));

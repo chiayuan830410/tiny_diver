@@ -8,7 +8,13 @@ export const PHONE_MAX = 500;                 // 螢幕短邊小於這個寬度�
 export const PXM = 16 / 1.7;                  // 1 公尺 = 幾像素（潛水員身長 16px = 1.7m）
 export const WORLD_H = 298;                   // 海水深度（沙地在 30 公尺）
 export const SAND_Y = WORLD_H - 16;           // 沙地的高度
-export const SURFACE_Y = 7;                   // 浮在水面時的高度
+export const SURFACE_Y = 7;
+// ---- 岸潛（種子是負數的那一局）：岸邊 → 斜坡下到 30 公尺 → 平底 → 斜坡回到另一處岸邊
+export const SHORE_SLOPE = 700, SHORE_FLAT = 100;         // 斜坡、平底的水平長度（像素）
+export const SHORE_END = SHORE_SLOPE * 2 + SHORE_FLAT;    // 另一處岸邊（水深 0）的位置
+export const SHORE_MIN = 20;                              // 水深不到這麼多像素（約 2 公尺）的地方沒有礁石和生物
+export const SHORE_ENTRY_T = 5, SHORE_OUT_T = 3;          // 走進水裡、走上岸的秒數
+export const BEACH_Y = -10;                               // 沙灘（陸地）的高度                   // 浮在水面時的高度
 
 // ---- 潛水流程
 export const BOTTOM_T = 180;                  // 海底時間：200 bar 用到 100 bar 的秒數

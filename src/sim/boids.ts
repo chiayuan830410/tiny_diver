@@ -15,7 +15,7 @@ import { floorGap, roofGap } from '../terrain.js';
 import { ROOF_GAP } from '../rules.js';
 import { clamp } from '../util.js';
 import { Game, Creature, Diver, PH } from './types.js';
-import { tryMove } from './creatures.js';
+import { tryMove, depthBand } from './creatures.js';
 
 let phase = 0;            // 魚很多時輪流算：這一拍輪到哪一批
 const TRAVEL_DIR = -1;   // 想移動時朝哪邊（迎著教練前進的方向游過來）
@@ -100,11 +100,16 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     //    （anchor 是不管想不想動都守著的魚，例如守礁石的六線豆娘、黃雞魚）
     if (c.home) {
       const stay = P.anchor ?? P.stay * (1 - c.urge) * (1 - c.urge);
-      fx += (c.home.x - c.x) * stay; fy += (c.home.y - c.y) * stay;
+      fx += (c.home.x - c.x) * stay; fy += (Math.min(c.home.y, c.y + gap - alt - 4) - c.y) * stay;   // 家的深度在海床裡的話，改成海床上方
       if (!P.anchor && c.urge > 0.45) { const k = Math.min(1, (c.urge - 0.45) * 4 * dt); c.home.x += (c.x - c.home.x) * k; c.home.y += (c.y - c.home.y) * k; }
     }
+    // 7a. 牠常出現的深度：快到邊界就先轉回來（不然整群會擠在邊界上排成一條線，看起來像卡住）
+    { const [dl, dh] = depthBand(s); if (c.y < dl + 12) fy += (dl + 12 - c.y) * 6; else if (c.y > dh - 12) fy -= (c.y - (dh - 12)) * 6; }
     // 7. 喜歡的深度
-    if (c.band) { if (c.y < c.band[0]) fy += (c.band[0] - c.y) * 2; else if (c.y > c.band[1]) fy -= (c.y - c.band[1]) * 2; }
+    if (c.band) {   // 海床比牠喜歡的深度淺的地方（岸潛的斜坡）：整個範圍往上移到海床上方
+      const lift = Math.min(0, c.y + gap - alt - 6 - c.band[1]), b0 = Math.max(14, c.band[0] + lift), b1 = Math.max(b0 + 4, c.band[1] + lift);
+      if (c.y < b0) fy += (b0 - c.y) * 2; else if (c.y > b1) fy -= (c.y - b1) * 2;
+    }
     // 9. 離腳下的海床太近就往上游
     if (high && gap + roof < alt + ROOF_GAP + 2) fy += (gap - roof) * 9;   // 上下都很窄：游在正中間
     else { if (gap < alt) fy -= (alt - gap) * 8; if (roof < ROOF_GAP) fy += (ROOF_GAP - roof) * 8; }   // 頭上有岩頂：往下讓開

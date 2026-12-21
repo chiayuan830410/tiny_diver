@@ -99,13 +99,13 @@ function renderLog(me: Result | undefined, res: Result[]): void {
     '<h3>潛水側面圖</h3>' + (L.profile.length > 1 ? profileSvg(L.profile, L.maxDepth) : '') +
     '<h3>這一潛</h3>' +
     row('日期', `${now.getFullYear()}/${p2(now.getMonth() + 1)}/${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())}`) +
-    row('潛點', `第 ${L.seed} 號潛點`) +
+    row('潛點', `第 ${Math.abs(L.seed)} 號潛點（${L.seed < 0 ? '岸潛' : '船潛'}）`) +
     row('潛水時間', `${Math.floor(L.time / 60)}:${p2(L.time % 60)}`) +
     row('最大深度／平均深度', `${L.maxDepth.toFixed(1)} m／${L.avgDepth.toFixed(1)} m`) +
     row('水溫（水面／海底）', `${L.tempTop.toFixed(1)}°C／${L.tempBottom.toFixed(1)}°C`) +
     row('氣瓶', `${L.airIn} → ${L.airOut} bar（用了 ${L.airIn - L.airOut} bar）`) +
     row('潛伴', buddies) +
-    row('結果', me.out ? `沒上船（離教練 ${me.dist} m）` : '有上船', me.out ? 'neg' : 'pos') +
+    row('結果', me.out ? `沒上${L.seed < 0 ? '岸' : '船'}（離教練 ${me.dist} m）` : L.seed < 0 ? '有上岸' : '有上船', me.out ? 'neg' : 'pos') +
     `<h3>摸到的生物（${touched.length} 種）</h3><div class="chips">${touched.map(([k, n]) => `<i>${nameOf(k)} ×${n}</i>`).join('') || '<i class="dim">沒有</i>'}</div>` +
     `<h3>看到沒摸的（${L.seen.length} 種）</h3><div class="chips">${L.seen.map(k => `<i class="dim">${nameOf(k)}</i>`).join('') || '<i class="dim">沒有</i>'}</div>` +
     '<h3>收支</h3>' +
@@ -114,7 +114,7 @@ function renderLog(me: Result | undefined, res: Result[]): void {
     row(`被咬、被刺 ${L.nHurt} 次`, L.hurt ? '−' + fmt(L.hurt) : '0', L.hurt ? 'neg' : '') +
     row('沒跟上教練', L.follow ? '−' + fmt(L.follow) : '0', L.follow ? 'neg' : '') +
     row(`碰到珊瑚 ${L.nCoral} 次`, L.coral ? '−' + fmt(L.coral) : '0', L.coral ? 'neg' : '') +
-    row('這一潛的金額', fmt(me.score) + (me.out ? '（沒上船，歸零）' : ''));
+    row('這一潛的金額', fmt(me.score) + (me.out ? `（沒上${L.seed < 0 ? '岸' : '船'}，歸零）` : ''));
 }
 
 export function showResults(res: Result[], isHost: boolean): void {
@@ -127,7 +127,7 @@ export function showResults(res: Result[], isHost: boolean): void {
   setTimeout(() => { if (RES.on && RES.t0 === t0) { showScreen('scrResult'); RES.on = true; } }, wait);
   $('resList').innerHTML = res.map((r, i) =>
     `<li class="${r.out ? 'out' : ''}"><span>${r.out ? '✕' : i === 0 ? '👑' : i + 1 + '.'} <i style="background:${COLORS[r.ci]}"></i>${esc(r.name)}${r.id === S.myId ? '（你）' : ''}</span>` +
-    `<span>${r.out ? `沒上船 0（離教練 ${r.dist} m，原本 ${fmt(r.score)}）` : fmt(r.final)}</span></li>`).join('');
+    `<span>${r.out ? `沒上${r.log.seed < 0 ? '岸' : '船'} 0（離教練 ${r.dist} m，原本 ${fmt(r.score)}）` : fmt(r.final)}</span></li>`).join('');
   const mine = res.find(r => r.id === S.myId);
   renderDex(mine?.dex ?? []); renderLog(mine, res); showResultPage(0);
   $('btnAgain').classList.toggle('hidden', !isHost);

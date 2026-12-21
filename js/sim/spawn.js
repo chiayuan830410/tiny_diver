@@ -1,12 +1,13 @@
-import { SPECIES, SP } from "../species.js?v=48ae63ed01";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=48ae63ed01";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js?v=48ae63ed01";
-import { hash } from "../util.js?v=48ae63ed01";
-import { rand, clamp } from "../util.js?v=48ae63ed01";
-import { addCreature, freeY, restY, depthBand } from "./creatures.js?v=48ae63ed01";
+import { SPECIES, SP } from "../species.js?v=6ec12cd92e";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=6ec12cd92e";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=6ec12cd92e";
+import { hash } from "../util.js?v=6ec12cd92e";
+import { rand, clamp } from "../util.js?v=6ec12cd92e";
+import { addCreature, freeY, restY, depthBand } from "./creatures.js?v=6ec12cd92e";
 function place(g, key, x, y, init = {}) {
   const s = SPECIES[SP[key]], [lo, hi] = depthBand(s);
-  if (!s.parked && y >= lo && y <= hi) return addCreature(g, key, x, y, init);
+  const roomy = g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= s.hh * 2 + 8;
+  if (!s.parked && roomy && y >= lo && y <= hi) return addCreature(g, key, x, y, init);
   const n = g.cr.length, c = addCreature(g, key, x, y, init);
   g.cr.length = n;
   c.dead = true;
@@ -27,10 +28,12 @@ function school(g, key, x, y, n, tight) {
   const P = SPECIES[SP[key]].school;
   n = n ?? (P.nLog ? Math.round(clamp(P.nLog[0] * Math.exp(P.nLog[1] * Math.sqrt(-2 * Math.log(Math.max(1e-9, Math.random()))) * Math.cos(6.2832 * Math.random())), P.n[0], P.n[1])) : Math.round(rand(P.n[0], P.n[1])));
   const [dlo, dhi] = depthBand(SPECIES[SP[key]]);
+  if (g.seed < 0 && (y > groundY(g.seed, x) - 6 || groundY(g.seed, x) - SURFACE_Y < 30)) return;
   if (SPECIES[SP[key]].parked || y < dlo || y > dhi) return;
   const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band = [Math.max(8, dlo, y - spread - 6), Math.min(SAND_Y - 8, dhi, y + spread + 6)];
   for (let k = 0; k < n; k++) {
     const fx = x + rand(-spread, spread) * 1.4;
+    if (g.seed < 0 && groundY(g.seed, fx) - SURFACE_Y < 30) continue;
     let fy = freeY(g, key, fx, clamp(y + rand(-spread, spread), Math.max(10, dlo), Math.min(dhi, groundY(g.seed, fx) - 4)));
     for (let k2 = 0; k2 < 5 && roofGap(g.seed, fx, fy - 2, ROOF_GAP) < ROOF_GAP && !solidAt(g.seed, fx, fy + 2, Math.min(SPECIES[SP[key]].hw, 5), Math.min(SPECIES[SP[key]].hh, 8)); k2++) fy += 2;
     const a = Math.random() * 6.28;
@@ -40,35 +43,35 @@ function school(g, key, x, y, n, tight) {
 const meet = (key) => Math.random() < RARITY[SPECIES[SP[key]].rare] / CELLS_PER_DIVE;
 const crowded = (_g, _x) => false;
 const SCHOOL_AT = {
-  bait: (S0) => S0 - rand(25, 85),
-  cuda: () => SAND_Y - rand(70, 110),
-  jack: () => SAND_Y - rand(70, 105),
-  fusilier: () => SAND_Y - rand(60, 110),
-  squid: () => SAND_Y - rand(40, 80),
+  bait: (S0, SY, g0) => S0 - rand(25, 85),
+  cuda: (_s, SY) => SY - rand(70, 110),
+  jack: (_s, SY) => SY - rand(70, 105),
+  fusilier: (_s, SY) => SY - rand(60, 110),
+  squid: (_s, SY) => SY - rand(40, 80),
   flying: () => 13,
   needle: () => 11,
-  golden: (S0) => clamp(S0 - 8, 20, S0 - 4),
+  golden: (S0, SY, g0) => clamp(S0 - 8, 20, S0 - 4),
   runner: () => rand(20, 40),
-  macolor: (S0) => S0 < SAND_Y - 8 ? S0 - rand(25, 45) : null,
-  bullethead: (S0) => S0 < SAND_Y - 8 ? S0 - rand(8, 14) : null,
-  fiveline: (S0) => S0 < SAND_Y - 8 ? S0 - rand(12, 22) : null,
-  pcuda: (S0) => clamp(S0 - rand(20, 45), 20, S0 - 10),
-  ycuda: (S0) => clamp(S0 - rand(18, 40), 20, S0 - 8),
-  ecuda: (S0) => clamp(S0 - rand(30, 60), 20, S0 - 10),
-  sgt: (S0) => clamp(S0 - rand(14, 34), 20, S0 - 8),
-  grunt: (S0) => clamp(S0 - rand(12, 28), 20, S0 - 8),
-  tang: (S0) => clamp(S0 - rand(12, 22), 20, S0 - 8),
-  banner: (S0) => clamp(S0 - rand(22, 40), 20, S0 - 12),
-  unicorn: (S0) => clamp(S0 - rand(25, 50), 20, S0 - 10),
-  anthias: (S0) => S0 < SAND_Y - 8 ? S0 - rand(12, 20) : null,
-  snapper: (S0) => S0 < SAND_Y - 8 ? S0 - rand(12, 18) : null,
-  catfish: (S0) => S0 === SAND_Y ? S0 - 5 : null
+  macolor: (S0, SY, g0) => g0 > 8 ? S0 - rand(25, 45) : null,
+  bullethead: (S0, SY, g0) => g0 > 8 ? S0 - rand(8, 14) : null,
+  fiveline: (S0, SY, g0) => g0 > 8 ? S0 - rand(12, 22) : null,
+  pcuda: (S0, SY, g0) => clamp(S0 - rand(20, 45), 20, S0 - 10),
+  ycuda: (S0, SY, g0) => clamp(S0 - rand(18, 40), 20, S0 - 8),
+  ecuda: (S0, SY, g0) => clamp(S0 - rand(30, 60), 20, S0 - 10),
+  sgt: (S0, SY, g0) => clamp(S0 - rand(14, 34), 20, S0 - 8),
+  grunt: (S0, SY, g0) => clamp(S0 - rand(12, 28), 20, S0 - 8),
+  tang: (S0, SY, g0) => clamp(S0 - rand(12, 22), 20, S0 - 8),
+  banner: (S0, SY, g0) => clamp(S0 - rand(22, 40), 20, S0 - 12),
+  unicorn: (S0, SY, g0) => clamp(S0 - rand(25, 50), 20, S0 - 10),
+  anthias: (S0, SY, g0) => g0 > 8 ? S0 - rand(12, 20) : null,
+  snapper: (S0, SY, g0) => g0 > 8 ? S0 - rand(12, 18) : null,
+  catfish: (S0, SY, g0) => g0 === 0 ? S0 - 5 : null
 };
 const DATA_SPAWN = SPECIES.filter((s) => s.spawn && !s.parked);
 for (const s of DATA_SPAWN) if (s.school) {
   const W = s.spawn, dy = W.dy ?? [8, 16];
-  SCHOOL_AT[s.key] = (S0) => {
-    const y = W.at === "surface" ? rand(dy[0], dy[1]) : W.at === "water" ? SAND_Y - rand(dy[0], dy[1]) : W.at === "sand" ? S0 === SAND_Y ? S0 - rand(dy[0], dy[1]) : null : S0 < SAND_Y - 8 ? S0 - rand(dy[0], dy[1]) : null;
+  SCHOOL_AT[s.key] = (S0, SY, g0) => {
+    const y = W.at === "surface" ? rand(dy[0], dy[1]) : W.at === "water" ? SY - rand(dy[0], dy[1]) : W.at === "sand" ? g0 === 0 ? S0 - rand(dy[0], dy[1]) : null : g0 > 8 ? S0 - rand(dy[0], dy[1]) : null;
     return y !== null && (W.minY && y < W.minY || W.maxY && y > W.maxY) ? null : y;
   };
 }
@@ -179,6 +182,8 @@ function spawnLandmark(g, type, X, r) {
 function spawnCell(g, i) {
   const F = feature(g.seed, i), r = Math.random(), r2 = Math.random(), R = Math.random;
   const S0 = F.gy, top = S0 - F.hgt, cx = i * CELL;
+  const SY = sandY(g.seed, cx + CELL / 2);
+  if (SY < SHORE_MIN) return;
   if (F.k === "lm") {
     const L = lmAt(g.seed, cx + 4) || lmAt(g.seed, cx + CELL - 4);
     if (L && !g.lmDone.has(L.z)) {
@@ -304,7 +309,7 @@ function spawnCell(g, i) {
     if (R() < 0.04) hover(g, "coris", F.x + 28, S0 - 5, 6);
     if (meet("wobbe")) still(g, "wobbe", F.x + 12, top - 3);
     if (R() < 0.025) hover(g, "yface", F.x + 18, top - 10, 4);
-  } else if (F.k === "sand" && S0 === SAND_Y) {
+  } else if (F.k === "sand" && F.g0 === 0) {
     if (R() < 0.07) {
       still(g, "goby", F.x + 20, S0 - 1);
       still(g, "pshrimp", F.x + 25, S0 - 1);
@@ -318,9 +323,9 @@ function spawnCell(g, i) {
   for (const s of DATA_SPAWN) {
     const W = s.spawn;
     if (s.school || R() >= W.p) continue;
-    const here = W.at === "coral" ? F.k === "coral" : W.at === "rock" ? F.k === "rock" || F.k === "flat" : W.at === "reef" ? F.k === "coral" || F.k === "rock" : W.at === "sand" ? F.k === "sand" && S0 === SAND_Y : W.at === "anem" ? F.k === "anem" : true;
+    const here = W.at === "coral" ? F.k === "coral" : W.at === "rock" ? F.k === "rock" || F.k === "flat" : W.at === "reef" ? F.k === "coral" || F.k === "rock" : W.at === "sand" ? F.k === "sand" && F.g0 === 0 : W.at === "anem" ? F.k === "anem" : true;
     if (!here) continue;
-    const dy = W.dy ?? [3, 10], base = W.at === "surface" ? 0 : W.at === "water" ? SAND_Y : W.at === "sand" || W.at === "anem" ? S0 : top;
+    const dy = W.dy ?? [3, 10], base = W.at === "surface" ? 0 : W.at === "water" ? SY : W.at === "sand" || W.at === "anem" ? S0 : top;
     const y0 = W.at === "surface" ? rand(dy[0], dy[1]) : base - rand(dy[0], dy[1]);
     if (W.minY && y0 < W.minY || W.maxY && y0 > W.maxY) continue;
     const n = W.n ? W.n[0] + Math.floor(R() * (W.n[1] - W.n[0] + 1)) : 1;
@@ -338,15 +343,15 @@ function spawnCell(g, i) {
   if (Math.random() < 0.025) cruise(g, "bcuda", cx + 60, rand(24, 56), -8, 2, 0.6, { pcd: rand(2, 6) });
   if (R() < 0.03) cruise(g, "bluefin", cx + 60, clamp(S0 - rand(20, 60), 24, S0 - 8), -12, 2, 0.6, { pcd: rand(2, 6) });
   if (R() < 0.025) cruise(g, "bohar", cx + 50, clamp(S0 - rand(15, 40), 24, S0 - 8), -7, 2, 0.5, { pcd: rand(2, 6) });
-  if (meet("silvertip")) cruise(g, "silvertip", cx + 60, SAND_Y - rand(25, 55), -14, 2, 0.6, { pcd: rand(2, 6) });
-  if (meet("lemon")) cruise(g, "lemon", cx + 60, SAND_Y - rand(10, 20), -7, 1, 0.5, { pcd: rand(2, 6) });
-  if (meet("tiger")) cruise(g, "tiger", cx + 80, SAND_Y - rand(30, 80), -11, 2, 0.4, { pcd: rand(2, 6) });
+  if (meet("silvertip")) cruise(g, "silvertip", cx + 60, SY - rand(25, 55), -14, 2, 0.6, { pcd: rand(2, 6) });
+  if (meet("lemon")) cruise(g, "lemon", cx + 60, SY - rand(10, 20), -7, 1, 0.5, { pcd: rand(2, 6) });
+  if (meet("tiger")) cruise(g, "tiger", cx + 80, SY - rand(30, 80), -11, 2, 0.4, { pcd: rand(2, 6) });
   if (meet("eagle")) {
-    const n = R() < 0.3 ? 3 + Math.floor(R() * 4) : 1, y0 = SAND_Y - rand(40, 90);
+    const n = R() < 0.3 ? 3 + Math.floor(R() * 4) : 1, y0 = SY - rand(40, 90);
     for (let k = 0; k < n; k++) cruise(g, "eagle", cx + 60 + k * 20, y0 + k % 2 * 9, -12, 3, 0.5);
   }
-  if (meet("gt")) cruise(g, "gt", cx + 60, SAND_Y - rand(40, 100), -15, 2, 0.6, { pcd: rand(2, 6) });
-  if (meet("thresher")) cruise(g, "thresher", cx + 60, SAND_Y - rand(50, 100), -16, 2, 0.6, { pcd: rand(2, 6) });
+  if (meet("gt")) cruise(g, "gt", cx + 60, SY - rand(40, 100), -15, 2, 0.6, { pcd: rand(2, 6) });
+  if (meet("thresher")) cruise(g, "thresher", cx + 60, SY - rand(50, 100), -16, 2, 0.6, { pcd: rand(2, 6) });
   if (meet("humpback")) cruise(g, "humpback", cx + 140, rand(34, 50), -10, 2, 0.25);
   if (meet("sperm")) cruise(g, "sperm", cx + 140, rand(40, 60), -8, 2, 0.25);
   if (meet("orca")) school(g, "orca", cx + 80, rand(22, 40));
@@ -354,16 +359,16 @@ function spawnCell(g, i) {
   }
   if (!full) for (const key of zoneSchools(g.seed, cx)) {
     if (R() >= 0.08) continue;
-    const y = SCHOOL_AT[key](S0);
+    const y = SCHOOL_AT[key](S0, SY, F.g0);
     if (y !== null) school(g, key, cx + 20, y, void 0, TIGHT[key]);
   }
-  for (const key of ["wtip", "nurse", "zebra", "hawksbill"]) if (meet(key) && (key !== "hawksbill" || S0 < SAND_Y)) still(g, key, cx + 20, restY(g, key, cx + 20));
+  for (const key of ["wtip", "nurse", "zebra", "hawksbill"]) if (meet(key) && (key !== "hawksbill" || F.g0 > 0)) still(g, key, cx + 20, restY(g, key, cx + 20));
   if (meet("dolphin")) school(g, "dolphin", cx + 40, rand(16, 30));
   if (meet("tuna")) school(g, "tuna", cx + 40, rand(30, 75));
   if (meet("hammer")) school(g, "hammer", cx + 60, rand(35, 80));
   if (meet("mobula")) school(g, "mobula", cx + 40, rand(20, 50));
   if (meet("mola")) {
-    const y = SAND_Y - rand(14, 28);
+    const y = SY - rand(14, 28);
     cruise(g, "mola", cx + 50, y, -6, 2, 0.4);
     if (R() < 0.5) cruise(g, "remora", cx + 56, y + 8, -8, 1, 0.8);
   }
@@ -380,9 +385,9 @@ function spawnCell(g, i) {
   }
   if (!full && R() < 0.02) still(g, "snake", cx + 10, freeY(g, "snake", cx + 10, S0 - 8), { st: "surface", up: 0 });
   if (!full && R() < 0.05) still(g, "turtle", cx + 20, freeY(g, "turtle", cx + 20, S0 - 8), { st: "surface", up: 0 });
-  if (!full && R() < 0.07) cruise(g, "jelly", cx + 20, SAND_Y - rand(35, 100), -2, 6, 0.8);
+  if (!full && R() < 0.07) cruise(g, "jelly", cx + 20, SY - rand(35, 100), -2, 6, 0.8);
   if (meet("manta")) {
-    const y = SAND_Y - rand(75, 110);
+    const y = SY - rand(75, 110);
     cruise(g, "manta", cx + 40, y, -16, 3, 0.8);
     if (R() < 0.6) cruise(g, "remora", cx + 44, y + 5, -16, 1, 0.8);
   }
@@ -390,9 +395,9 @@ function spawnCell(g, i) {
     const n = 5 + Math.floor(R() * 5);
     for (let k = 0; k < n; k++) cruise(g, "bump", cx + k * 20, S0 - 13 - k % 3 * 7, -5, 0.5, 1.6);
   }
-  if (meet("napo")) cruise(g, "napo", cx + 30, SAND_Y - rand(30, 60), -7, 3, 0.5);
+  if (meet("napo")) cruise(g, "napo", cx + 30, SY - rand(30, 60), -7, 3, 0.5);
   if (meet("btip")) cruise(g, "btip", cx + 40, rand(18, 45), -18, 2, 0.7, { pcd: rand(2, 6) });
-  if (meet("grey")) cruise(g, "grey", cx + 40, SAND_Y - rand(80, 120), -22, 2, 0.7, { pcd: rand(2, 6) });
+  if (meet("grey")) cruise(g, "grey", cx + 40, SY - rand(80, 120), -22, 2, 0.7, { pcd: rand(2, 6) });
 }
 function spawnAround(g) {
   if (g.noSpawn) return;
@@ -410,13 +415,13 @@ function spawnAround(g) {
 function feedArrivals(g) {
   const c = g.coach;
   for (let i = 0; i < FEED_FISH; i++) {
-    const side = i % 2 ? 1 : -1, x = c.x + side * rand(130, 200), y = clamp(c.y + rand(-30, 45), 8, SAND_Y - 10);
+    const side = i % 2 ? 1 : -1, x = c.x + side * rand(130, 200), y = clamp(c.y + rand(-30, 45), 8, Math.min(SAND_Y - 10, groundY(g.seed, x) - 6));
     if (i < 10) place(g, i < 6 ? "sgt" : "grunt", x, freeY(g, "sgt", x, y), { vx: -side * 12, home: { x: c.x, y: c.y + 10, r: 0 } });
     else place(g, "bfly", x, freeY(g, "bfly", x, y), { st: "return", tx: c.x + rand(-30, 30), ty: c.y + rand(-8, 26), rs: 55, feed: rand(0.6, 2), home: { x, y, r: 2 } });
   }
   if (Math.random() < FEED_SHARK_P) {
     const side = Math.random() < 0.5 ? 1 : -1;
-    cruise(g, Math.random() < 0.5 ? "btip" : "grey", c.x + side * rand(230, 290), clamp(c.y + rand(10, 40), 14, SAND_Y - 20), -side * 16, 2, 0.7, { pcd: rand(3, 6) });
+    cruise(g, Math.random() < 0.5 ? "btip" : "grey", c.x + side * rand(230, 290), clamp(c.y + rand(10, 40), 14, Math.min(SAND_Y - 20, groundY(g.seed, c.x) - 10)), -side * 16, 2, 0.7, { pcd: rand(3, 6) });
   }
 }
 export {

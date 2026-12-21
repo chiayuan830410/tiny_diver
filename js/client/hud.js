@@ -1,21 +1,25 @@
-import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=48ae63ed01";
-import { fmt } from "../util.js?v=48ae63ed01";
-import { PH } from "../sim/types.js?v=48ae63ed01";
-import { coachDist } from "../sim/coach.js?v=48ae63ed01";
-import { $, esc } from "./dom.js?v=48ae63ed01";
-import { S } from "./state.js?v=48ae63ed01";
-import { view } from "./view.js?v=48ae63ed01";
+import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=6ec12cd92e";
+import { fmt } from "../util.js?v=6ec12cd92e";
+import { PH } from "../sim/types.js?v=6ec12cd92e";
+import { coachDist } from "../sim/coach.js?v=6ec12cd92e";
+import { $, esc } from "./dom.js?v=6ec12cd92e";
+import { S } from "./state.js?v=6ec12cd92e";
+import { view } from "./view.js?v=6ec12cd92e";
 let last = 0;
 function bannerText(now) {
   const me = S.divers.get(S.myId), calling = S.gw > 0 || S.ga > 0, fine = `\u5708\u5916\u6BCF\u79D2\u7F70 ${fmt(RING_FINE)}`;
   if (now - S.caughtAt < 1500) return [`\u88AB\u6559\u7DF4\u6293\u5230\uFF01\u7F70 ${fmt(S.caughtAmt)}`, true];
   if (now - S.hurtAt < 1500) return [S.hurtMsg, true];
-  if (S.ph === PH.ENTRY) return [me && me.state === 2 ? "\u8DE8\u6B65\u5165\u6C34" : "\u8DDF\u8457\u6559\u7DF4\u4E0B\u6F5B\u5230\u6D77\u5E95", false];
+  const shore = S.seed < 0;
+  if (S.ph === PH.ENTRY) return shore ? ["\u5CB8\u6F5B\uFF1A\u5F9E\u6C99\u7058\u8D70\u9032\u6C34\u88E1", false] : [me && me.state === 2 ? "\u8239\u6F5B\uFF1A\u8DE8\u6B65\u5165\u6C34" : "\u8DDF\u8457\u6559\u7DF4\u4E0B\u6F5B\u5230\u6D77\u5E95", false];
   if (me && me.dpv > 0 && S.ph === PH.BOTTOM && !calling) return [`\u6C34\u63A8\u4E2D\uFF0C\u9084\u6709 ${me.dpv} \u79D2`, false];
   if (S.gw > 0) return [`\u6559\u7DF4\u6416\u9234\u4E86\uFF01${Math.ceil(S.gw)} \u79D2\u5F8C\u96C6\u5408\uFF0C\u56DE\u5230\u5708\u5708\u5167`, false];
   if (S.ga > 0) return [`\u96C6\u5408\u4E2D\uFF0C\u9084\u6709 ${Math.ceil(S.ga)} \u79D2\uFF0C${fine}`, true];
   if (S.coach.st === 2) return ["\u6559\u7DF4\u56DE\u982D\u4E86\uFF01", true];
   if (S.ph === PH.BOTTOM && S.air <= WARN_AIR) return [`\u5FEB ${AIR_MID} bar \u4E86\uFF0C\u56DE\u6559\u7DF4 ${RING_M} \u516C\u5C3A\u5167`, false];
+  if (shore && S.ph === PH.DEPLOY) return ["100 bar \u4E86\uFF0C\u8DDF\u8457\u6559\u7DF4\u6E38\u5230 5 \u7C73\u5B89\u5168\u505C\u7559", false];
+  if (shore && S.ph === PH.ASCEND) return [`\u6E38\u56DE\u5CB8\u908A\uFF0C${fine}`, false];
+  if (shore && S.ph === PH.BOAT) return [`\u4E0A\u5CB8\u4E86\uFF0C\u8981\u5728\u6559\u7DF4 ${BOARD_M} \u516C\u5C3A\u5167`, false];
   if (S.ph === PH.DEPLOY) return [(S.dp < 1 ? "\u6559\u7DF4\u5728\u6253\u6D6E\u529B\u888B" : "\u8DDF\u8457\u4E0A\u5347\u5230 5 \u7C73") + `\uFF0C${fine}`, false];
   if (S.ph === PH.STOP) {
     const rs = Math.round(S.sl * 180 / STOP_T);
@@ -39,7 +43,7 @@ function updateHud(now) {
   $("airtxt").textContent = `\u6B98\u58D3 ${Math.ceil(S.air)} bar`;
   const me = S.divers.get(S.myId), dm = me ? coachDist({ x: c.rx, y: c.ry }, { x: me.rx, y: me.ry }) / PXM : 0;
   const sx = c.rx - view.camX, sy = c.ry - view.camY, visible = sx >= 0 && sx <= view.W && sy >= 0 && sy <= view.H;
-  const need = S.ph === PH.BOAT ? BOARD_M : warn || S.ph >= PH.DEPLOY || S.ga > 0 || S.gw > 0 ? RING_M : 1e9;
+  const need = S.ph === PH.BOAT ? BOARD_M : warn || S.ph >= (S.seed < 0 ? PH.STOP : PH.DEPLOY) || S.ga > 0 || S.gw > 0 ? RING_M : 1e9;
   $("dist").textContent = visible ? `\u96E2\u6559\u7DF4 ${dm.toFixed(1)} m` : "\u770B\u4E0D\u5230\u6559\u7DF4";
   $("dist").style.color = !visible || dm > need ? "#ff6b6b" : "#fff";
   const mine = S.roster.find((q) => q.id === S.myId), left = Math.max(0, Math.round((S.air - AIR_MID) / (AIR_START - AIR_MID) * BOTTOM_T));

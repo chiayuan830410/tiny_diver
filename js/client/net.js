@@ -1,12 +1,12 @@
-import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS } from "../rules.js?v=48ae63ed01";
-import { clamp, r1 } from "../util.js?v=48ae63ed01";
-import { newGame, stepGame } from "../sim/game.js?v=48ae63ed01";
-import { results } from "../sim/dive.js?v=48ae63ed01";
-import { makeSnap, snapFor } from "../sim/snapshot.js?v=48ae63ed01";
-import { $, qs } from "./dom.js?v=48ae63ed01";
-import { S, applySnap } from "./state.js?v=48ae63ed01";
-import { getInput } from "./input.js?v=48ae63ed01";
-import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=48ae63ed01";
+import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS } from "../rules.js?v=6ec12cd92e";
+import { clamp, r1 } from "../util.js?v=6ec12cd92e";
+import { newGame, stepGame } from "../sim/game.js?v=6ec12cd92e";
+import { results } from "../sim/dive.js?v=6ec12cd92e";
+import { makeSnap, snapFor } from "../sim/snapshot.js?v=6ec12cd92e";
+import { $, qs } from "./dom.js?v=6ec12cd92e";
+import { S, applySnap } from "./state.js?v=6ec12cd92e";
+import { getInput } from "./input.js?v=6ec12cd92e";
+import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=6ec12cd92e";
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const NET = { peer: null, isHost: false, solo: false, conns: /* @__PURE__ */ new Map(), conn: null, code: "" };
 const HOST = { g: null, timer: 0, last: 0, tick: 0, evq: [] };
@@ -125,7 +125,8 @@ function soloRoom() {
   hostStart();
 }
 function hostStart() {
-  HOST.g = newGame(S.roster);
+  const want = new URLSearchParams(location.search).get("dive"), base = 1 + Math.floor(Math.random() * 9e4);
+  HOST.g = want === "shore" ? newGame(S.roster, -base) : want === "boat" ? newGame(S.roster, base) : newGame(S.roster);
   HOST.last = performance.now();
   HOST.tick = 0;
   HOST.evq = [];

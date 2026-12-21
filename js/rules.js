@@ -6,6 +6,11 @@ const PXM = 16 / 1.7;
 const WORLD_H = 298;
 const SAND_Y = WORLD_H - 16;
 const SURFACE_Y = 7;
+const SHORE_SLOPE = 700, SHORE_FLAT = 100;
+const SHORE_END = SHORE_SLOPE * 2 + SHORE_FLAT;
+const SHORE_MIN = 20;
+const SHORE_ENTRY_T = 5, SHORE_OUT_T = 3;
+const BEACH_Y = -10;
 const BOTTOM_T = 180;
 const AIR_START = 200, AIR_MID = 100, AIR_END = 50;
 const WARN_AIR = 115;
@@ -82,6 +87,7 @@ export {
   AIR_MID,
   AIR_START,
   ASCENT_SPEED,
+  BEACH_Y,
   BOARD_M,
   BONUS_PTS,
   BOTTOM_T,
@@ -143,6 +149,12 @@ export {
   RING_M,
   ROOF_GAP,
   SAND_Y,
+  SHORE_END,
+  SHORE_ENTRY_T,
+  SHORE_FLAT,
+  SHORE_MIN,
+  SHORE_OUT_T,
+  SHORE_SLOPE,
   SHOW_GAP,
   SHOW_P,
   SHOW_T,

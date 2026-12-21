@@ -1,8 +1,8 @@
-import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=48ae63ed01";
-import { coachY } from "../terrain.js?v=48ae63ed01";
-import { clamp, fmt } from "../util.js?v=48ae63ed01";
-import { PH } from "../sim/types.js?v=48ae63ed01";
-import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=48ae63ed01";
+import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=6ec12cd92e";
+import { coachY } from "../terrain.js?v=6ec12cd92e";
+import { clamp, fmt } from "../util.js?v=6ec12cd92e";
+import { PH } from "../sim/types.js?v=6ec12cd92e";
+import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=6ec12cd92e";
 const S = {
   on: false,
   // 正在潛水（畫遊戲畫面）
@@ -14,7 +14,7 @@ const S = {
   dp: 0,
   ga: 0,
   gw: 0,
-  coach: { x: 0, y: coachY(0), st: 0, px: 0, py: 0, rx: 0, ry: 0, dpv: 0 },
+  coach: { x: 0, y: coachY(1, 0), st: 0, px: 0, py: 0, rx: 0, ry: 0, dpv: 0 },
   divers: /* @__PURE__ */ new Map(),
   cr: [],
   crMap: /* @__PURE__ */ new Map(),
@@ -53,8 +53,8 @@ function applySnap(s) {
   const now = performance.now(), c = S.coach;
   if (!S.fresh) {
     if (s.gw > 0 && !(S.gw > 0)) sfx.bell();
-    if (s.ph === PH.DEPLOY && S.ph === PH.BOTTOM) sfx.smb();
-    if (s.ph === PH.BOAT && S.ph !== PH.BOAT) startBoat();
+    if (s.ph === PH.DEPLOY && S.ph === PH.BOTTOM && s.sd >= 0) sfx.smb();
+    if (s.ph === PH.BOAT && S.ph !== PH.BOAT && s.sd >= 0) startBoat();
   }
   S.seed = s.sd;
   S.air = s.a;
@@ -63,7 +63,7 @@ function applySnap(s) {
   S.dp = s.dp;
   S.ga = s.ga;
   S.gw = s.gw;
-  if (S.ph === PH.BOAT) boatVolume(0.03 + 0.22 * (1 - S.sl / SURF_T));
+  if (S.ph === PH.BOAT && S.seed >= 0) boatVolume(0.03 + 0.22 * (1 - S.sl / SURF_T));
   c.px = S.fresh ? s.c[0] : c.x;
   c.py = S.fresh ? s.c[1] : c.y;
   c.x = s.c[0];
@@ -125,6 +125,11 @@ function applySnap(s) {
     if (kind === "s") {
       S.splashes.push({ x, y, age: 0 });
       sfx.splash();
+      continue;
+    }
+    if (kind === "n") {
+      S.pops.push({ x, y, txt: "150 bar\uFF0C\u6298\u8FD4\uFF01", col: "#ffe14d", age: 0 });
+      sfx.bell();
       continue;
     }
     if (kind === "b") {

@@ -1,7 +1,7 @@
 // 遊戲畫面：只看 state.ts 的 S 來畫，不改遊戲狀態。由後往前一層一層畫。
 import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from '../rules.js';
 import { SPECIES, SP } from '../species.js';
-import { gh, GCOL, feature, landmark, ZONE, solidAt, Landmark } from '../terrain.js';
+import { gh, GCOL, feature, landmark, ZONE, solidAt, Landmark, sandY } from '../terrain.js';
 import { clamp, hash } from '../util.js';
 import { PH } from '../sim/types.js';
 import { LOOK } from '../sim/snapshot.js';
@@ -52,10 +52,14 @@ function drawVision(cx: number, cy: number): void {
 }
 
 function drawSeabed(cx: number, cy: number, t: number): number {
-  const { W, H } = view, sy = SAND_Y - cy;
-  ctx.fillStyle = '#c9b07a'; ctx.fillRect(0, sy, W, H - sy); ctx.fillStyle = '#a8905e'; ctx.fillRect(0, sy, W, 1);
+  const { W, H } = view, shore = S.seed < 0, flatY = SAND_Y - cy;
+  if (!shore) { ctx.fillStyle = '#c9b07a'; ctx.fillRect(0, flatY, W, H - flatY); ctx.fillStyle = '#a8905e'; ctx.fillRect(0, flatY, W, 1); }
   for (let col = Math.floor(cx / GCOL) - 1; col <= Math.floor((cx + W) / GCOL) + 1; col++) {   // 礁石：一根一根畫
-    const hgt = gh(S.seed, col * GCOL);
+    const hgt = gh(S.seed, col * GCOL), sy = shore ? Math.round(sandY(S.seed, col * GCOL + GCOL / 2)) - cy : flatY;
+    if (shore) {   // 岸潛：沙地是斜的，一根一根畫；比水面高的是沙灘
+      ctx.fillStyle = sy < -cy ? '#ecdcae' : '#c9b07a'; ctx.fillRect(col * GCOL - cx, sy, GCOL, H - sy);
+      ctx.fillStyle = '#a8905e'; ctx.fillRect(col * GCOL - cx, sy, GCOL, 1);
+    }
     if (!hgt) continue;
     const x = col * GCOL - cx, hh = hash((S.seed * 31 + col * 131) | 0);
     ctx.fillStyle = '#5d564c'; ctx.fillRect(x, sy - hgt, GCOL, hgt); ctx.fillStyle = '#7b7163'; ctx.fillRect(x, sy - hgt, GCOL, 2);
@@ -64,7 +68,7 @@ function drawSeabed(cx: number, cy: number, t: number): number {
     else if (hh > 0.9) { ctx.fillStyle = '#39342e'; ctx.fillRect(x + 2, sy - hgt + 2, 1, Math.min(6, hgt - 2)); }
   }
   for (let i = Math.floor(cx / CELL) - 1; i <= Math.floor((cx + W) / CELL) + 1; i++) {   // 小地形長在礁石頂上
-    const F = feature(S.seed, i), x = F.x - cx, y = F.gy - cy;
+    const F = feature(S.seed, i), x = F.x - cx, y = F.gy - cy, sy = Math.round(sandY(S.seed, i * CELL + 20)) - cy;
     ctx.fillStyle = '#b39a66'; ctx.fillRect(i * CELL + Math.floor(F.v * 40) - cx, sy + 5 + Math.floor(F.v * 7), 2, 1);
     if (F.k === 'rock') { ctx.fillStyle = '#4b5563'; ctx.fillRect(x, y - F.hgt, 12, F.hgt + 2); ctx.fillRect(x - 2, y - 3, 16, 4); ctx.fillStyle = '#6b7280'; ctx.fillRect(x + 1, y - F.hgt, 9, 2); }
     else if (F.k === 'flat') { ctx.fillStyle = '#525b6b'; ctx.fillRect(x, y - F.hgt, 26, F.hgt + 2); ctx.fillRect(x - 3, y - 3, 32, 4); ctx.fillStyle = '#7a8496'; ctx.fillRect(x + 1, y - F.hgt, 24, 2); }
@@ -77,7 +81,7 @@ function drawSeabed(cx: number, cy: number, t: number): number {
     else if (F.k === 'eels') { ctx.fillStyle = '#b39a66'; for (let j = 0; j < 5; j++) ctx.fillRect(x - 2 + j * 6, y + 2 + (j % 2), 4, 1); }
     else if (F.k === 'coral') { const hh = F.hgt; ctx.fillStyle = F.v < 0.5 ? '#ff6f91' : '#ffa64d'; ctx.fillRect(x + 4, y - hh, 2, hh); ctx.fillRect(x + 1, y - hh + 3, 2, hh - 5); ctx.fillRect(x + 7, y - hh + 2, 2, hh - 4); ctx.fillRect(x + 1, y - 4, 8, 2); }
   }
-  return sy;
+  return flatY;
 }
 
 function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
@@ -230,14 +234,15 @@ export function drawGame(now: number, dt: number): void {
   for (const L of lms) drawLandmark(L, false, cx, sy, t);
   drawCreatures(cx, cy, t, ia);
   if (S.ph === PH.STOP) drawFood(cx, cy, t);
-  if (S.ph >= PH.DEPLOY) drawSmb(cx, cy, t);
-  if ((S.ph === PH.BOTTOM && (S.air <= WARN_AIR || S.gw > 0) && blink) || S.ga > 0 || (S.ph >= PH.DEPLOY && S.ph <= PH.ASCEND)) drawRing(cx, cy, RING_M, S.ga > 0 ? '#ff6b6b' : '#ffe14d');
+  const shore = S.seed < 0;
+  if (S.ph >= PH.DEPLOY && !shore) drawSmb(cx, cy, t);   // 岸潛不打浮力袋
+  if ((S.ph === PH.BOTTOM && (S.air <= WARN_AIR || S.gw > 0) && blink) || S.ga > 0 || (S.ph >= (shore ? PH.STOP : PH.DEPLOY) && S.ph <= PH.ASCEND)) drawRing(cx, cy, RING_M, S.ga > 0 ? '#ff6b6b' : '#ffe14d');
   if (S.ph === PH.BOAT && (S.sl > 4 || blink)) drawRing(cx, cy, BOARD_M, '#ff6b6b');
   drawCoach(cx, cy, t, fr);
   drawDivers(cx, cy, t, fr);
   for (const L of lms) drawLandmark(L, true, cx, sy, t);
-  if (BOAT_X + 40 - cx > -10 && BOAT_X - 40 - cx < W && S.ph <= PH.BOTTOM) drawBoatAt(BOAT_X - 34 - cx, -cy, Math.floor(t * 2) % 2, false, t);        // 出發的船
-  if (S.ph === PH.BOAT) drawBoatAt(Math.round(c.rx + 26 + S.sl / SURF_T * 230) - cx, -cy, Math.floor(t * 3) % 2, S.sl > 0.2, t);                      // 來接人的船
+  if (!shore && BOAT_X + 40 - cx > -10 && BOAT_X - 40 - cx < W && S.ph <= PH.BOTTOM) drawBoatAt(BOAT_X - 34 - cx, -cy, Math.floor(t * 2) % 2, false, t);        // 出發的船
+  if (S.ph === PH.BOAT && !shore) drawBoatAt(Math.round(c.rx + 26 + S.sl / SURF_T * 230) - cx, -cy, Math.floor(t * 3) % 2, S.sl > 0.2, t);                      // 來接人的船
   drawEffects(cx, cy, dt);
   if (S.ph < PH.BOAT && S.ph >= PH.BOTTOM && now > nextBubble) { nextBubble = now + 2200 + Math.random() * 1800; sfx.bubbles(); }   // 呼吸的泡泡聲
   drawLabels(dt);

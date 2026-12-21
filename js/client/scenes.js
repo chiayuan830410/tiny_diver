@@ -1,6 +1,6 @@
-import { COLORS } from "../rules.js?v=48ae63ed01";
-import { ctx, view, label, place, pruneLabels, clearLabels, mix } from "./view.js?v=48ae63ed01";
-import { COACH, DIVERS, STAND, STAND_COACH, CROWN } from "./sprites.js?v=48ae63ed01";
+import { COLORS } from "../rules.js?v=6ec12cd92e";
+import { ctx, view, label, place, pruneLabels, clearLabels, mix } from "./view.js?v=6ec12cd92e";
+import { COACH, DIVERS, STAND, STAND_COACH, CROWN } from "./sprites.js?v=6ec12cd92e";
 const RES = { on: false, res: [], t0: 0 };
 function drawIdle(now) {
   const { W, H } = view, t = now / 1e3;
@@ -33,6 +33,10 @@ function drawResult(now) {
   }
   ctx.fillStyle = "#d8f3ff";
   for (let x = 0; x < W; x += 4) ctx.fillRect(x, y0 + Math.floor(x / 4 + t * 3) % 2, 4, 2);
+  if ((RES.res[0]?.log.seed ?? 1) < 0) {
+    drawShoreResult(W, H, t, ts, y0);
+    return;
+  }
   const L = Math.min(150, Math.round(W * 0.5)), bx = Math.round(W * 0.07), dk = y0 - 8 + bob;
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(bx + L - 40, dk - 16, 30, 16);
@@ -88,6 +92,38 @@ function drawResult(now) {
     const x = bx + L + 18 + j * 20, y = y0 + 4 + (Math.floor(t * 2) + j) % 2;
     ctx.drawImage(DIVERS[r.ci][0].l, x - 8, y - 3);
     place(label("r" + r.id, r.name + "\uFF08\u6C92\u4E0A\u8239\uFF09", "#ff8a8a"), x, y - 6);
+    used.add("r" + r.id);
+  });
+  pruneLabels(used);
+}
+function drawShoreResult(W, H, t, ts, y0) {
+  const edge = Math.round(W * 0.55), used = /* @__PURE__ */ new Set(), ashore = RES.res.filter((r) => !r.out), left = RES.res.filter((r) => r.out);
+  const landY = (x) => y0 - Math.min(14, Math.max(0, (edge - x) * 0.25)) + (x > edge ? Math.min(30, (x - edge) * 0.3) : 0);
+  for (let x = 0; x < W; x += 2) {
+    const y = Math.round(landY(x));
+    ctx.fillStyle = y <= y0 ? "#ecdcae" : "#c9b07a";
+    ctx.fillRect(x, y, 2, H - y);
+  }
+  ctx.fillStyle = "#d8f3ff";
+  for (let x = edge; x < W; x += 4) ctx.fillRect(x, y0 + Math.floor(x / 4 + t * 3) % 2, 4, 2);
+  const cxp = Math.round(W * 0.07);
+  ctx.drawImage(STAND_COACH.r, cxp, Math.round(landY(cxp)) - STAND_COACH.h);
+  place(label("rc", "\u6559\u7DF4", "#ffd400"), cxp + 3, Math.round(landY(cxp)) - STAND_COACH.h - 2);
+  used.add("rc");
+  ashore.forEach((r, i) => {
+    const a = ts - 0.4 - i * 0.7, slot = cxp + 16 + i * 13, st = STAND[r.ci], w = Math.min(1, Math.max(0, a) / 1.6);
+    const x = Math.round(edge + 20 + (slot - edge - 20) * w);
+    let y = Math.round(landY(x));
+    if (w >= 1 && i === 0) y -= Math.round(Math.abs(Math.sin(t * 5)) * 3);
+    ctx.drawImage(st.r, x, y - st.h);
+    if (i === 0 && w >= 1) ctx.drawImage(CROWN.r, x, y - st.h - 4);
+    place(label("r" + r.id, r.name, COLORS[r.ci]), x + 3, y - st.h - (i === 0 ? 6 : 2));
+    used.add("r" + r.id);
+  });
+  left.forEach((r, j) => {
+    const x = edge + 60 + j * 20, y = y0 + 4 + (Math.floor(t * 2) + j) % 2;
+    ctx.drawImage(DIVERS[r.ci][0].l, x - 8, y - 3);
+    place(label("r" + r.id, r.name + "\uFF08\u6C92\u4E0A\u5CB8\uFF09", "#ff8a8a"), x, y - 6);
     used.add("r" + r.id);
   });
   pruneLabels(used);

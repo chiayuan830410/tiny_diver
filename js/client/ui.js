@@ -1,13 +1,13 @@
-import { COLORS, MAX_PLAYERS } from "../rules.js?v=48ae63ed01";
-import { SPECIES } from "../species.js?v=48ae63ed01";
-import { fmt } from "../util.js?v=48ae63ed01";
-import { $, esc, store } from "./dom.js?v=48ae63ed01";
-import { S, resetState } from "./state.js?v=48ae63ed01";
-import { isTouch } from "./input.js?v=48ae63ed01";
-import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=48ae63ed01";
-import { clearLabels, resize } from "./view.js?v=48ae63ed01";
-import { CREATURES } from "./sprites.js?v=48ae63ed01";
-import { RES } from "./scenes.js?v=48ae63ed01";
+import { COLORS, MAX_PLAYERS } from "../rules.js?v=6ec12cd92e";
+import { SPECIES } from "../species.js?v=6ec12cd92e";
+import { fmt } from "../util.js?v=6ec12cd92e";
+import { $, esc, store } from "./dom.js?v=6ec12cd92e";
+import { S, resetState } from "./state.js?v=6ec12cd92e";
+import { isTouch } from "./input.js?v=6ec12cd92e";
+import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=6ec12cd92e";
+import { clearLabels, resize } from "./view.js?v=6ec12cd92e";
+import { CREATURES } from "./sprites.js?v=6ec12cd92e";
+import { RES } from "./scenes.js?v=6ec12cd92e";
 function updateTouchUI() {
   $("touch").classList.toggle("hidden", !(isTouch && S.on));
 }
@@ -111,7 +111,7 @@ function renderLog(me, res) {
   const row = (a, b, cls = "") => `<div class="row"><span>${a}</span><span class="${cls}">${b}</span></div>`;
   const buddies = ["\u6559\u7DF4", ...res.filter((r) => r.id !== me.id).map((r) => esc(r.name))].join("\u3001");
   const touched = Object.entries(L.touched).sort((a, b) => b[1] - a[1]);
-  box.innerHTML = "<h3>\u6F5B\u6C34\u5074\u9762\u5716</h3>" + (L.profile.length > 1 ? profileSvg(L.profile, L.maxDepth) : "") + "<h3>\u9019\u4E00\u6F5B</h3>" + row("\u65E5\u671F", `${now.getFullYear()}/${p2(now.getMonth() + 1)}/${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())}`) + row("\u6F5B\u9EDE", `\u7B2C ${L.seed} \u865F\u6F5B\u9EDE`) + row("\u6F5B\u6C34\u6642\u9593", `${Math.floor(L.time / 60)}:${p2(L.time % 60)}`) + row("\u6700\u5927\u6DF1\u5EA6\uFF0F\u5E73\u5747\u6DF1\u5EA6", `${L.maxDepth.toFixed(1)} m\uFF0F${L.avgDepth.toFixed(1)} m`) + row("\u6C34\u6EAB\uFF08\u6C34\u9762\uFF0F\u6D77\u5E95\uFF09", `${L.tempTop.toFixed(1)}\xB0C\uFF0F${L.tempBottom.toFixed(1)}\xB0C`) + row("\u6C23\u74F6", `${L.airIn} \u2192 ${L.airOut} bar\uFF08\u7528\u4E86 ${L.airIn - L.airOut} bar\uFF09`) + row("\u6F5B\u4F34", buddies) + row("\u7D50\u679C", me.out ? `\u6C92\u4E0A\u8239\uFF08\u96E2\u6559\u7DF4 ${me.dist} m\uFF09` : "\u6709\u4E0A\u8239", me.out ? "neg" : "pos") + `<h3>\u6478\u5230\u7684\u751F\u7269\uFF08${touched.length} \u7A2E\uFF09</h3><div class="chips">${touched.map(([k, n]) => `<i>${nameOf(k)} \xD7${n}</i>`).join("") || '<i class="dim">\u6C92\u6709</i>'}</div><h3>\u770B\u5230\u6C92\u6478\u7684\uFF08${L.seen.length} \u7A2E\uFF09</h3><div class="chips">${L.seen.map((k) => `<i class="dim">${nameOf(k)}</i>`).join("") || '<i class="dim">\u6C92\u6709</i>'}</div><h3>\u6536\u652F</h3>` + row(`\u5077\u6478\u6210\u529F ${L.nTouch} \u6B21`, "+" + fmt(L.earn), "pos") + row(`\u88AB\u6559\u7DF4\u6293\u5230 ${L.nCaught} \u6B21`, L.caught ? "\u2212" + fmt(L.caught) : "0", L.caught ? "neg" : "") + row(`\u88AB\u54AC\u3001\u88AB\u523A ${L.nHurt} \u6B21`, L.hurt ? "\u2212" + fmt(L.hurt) : "0", L.hurt ? "neg" : "") + row("\u6C92\u8DDF\u4E0A\u6559\u7DF4", L.follow ? "\u2212" + fmt(L.follow) : "0", L.follow ? "neg" : "") + row(`\u78B0\u5230\u73CA\u745A ${L.nCoral} \u6B21`, L.coral ? "\u2212" + fmt(L.coral) : "0", L.coral ? "neg" : "") + row("\u9019\u4E00\u6F5B\u7684\u91D1\u984D", fmt(me.score) + (me.out ? "\uFF08\u6C92\u4E0A\u8239\uFF0C\u6B78\u96F6\uFF09" : ""));
+  box.innerHTML = "<h3>\u6F5B\u6C34\u5074\u9762\u5716</h3>" + (L.profile.length > 1 ? profileSvg(L.profile, L.maxDepth) : "") + "<h3>\u9019\u4E00\u6F5B</h3>" + row("\u65E5\u671F", `${now.getFullYear()}/${p2(now.getMonth() + 1)}/${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())}`) + row("\u6F5B\u9EDE", `\u7B2C ${Math.abs(L.seed)} \u865F\u6F5B\u9EDE\uFF08${L.seed < 0 ? "\u5CB8\u6F5B" : "\u8239\u6F5B"}\uFF09`) + row("\u6F5B\u6C34\u6642\u9593", `${Math.floor(L.time / 60)}:${p2(L.time % 60)}`) + row("\u6700\u5927\u6DF1\u5EA6\uFF0F\u5E73\u5747\u6DF1\u5EA6", `${L.maxDepth.toFixed(1)} m\uFF0F${L.avgDepth.toFixed(1)} m`) + row("\u6C34\u6EAB\uFF08\u6C34\u9762\uFF0F\u6D77\u5E95\uFF09", `${L.tempTop.toFixed(1)}\xB0C\uFF0F${L.tempBottom.toFixed(1)}\xB0C`) + row("\u6C23\u74F6", `${L.airIn} \u2192 ${L.airOut} bar\uFF08\u7528\u4E86 ${L.airIn - L.airOut} bar\uFF09`) + row("\u6F5B\u4F34", buddies) + row("\u7D50\u679C", me.out ? `\u6C92\u4E0A${L.seed < 0 ? "\u5CB8" : "\u8239"}\uFF08\u96E2\u6559\u7DF4 ${me.dist} m\uFF09` : L.seed < 0 ? "\u6709\u4E0A\u5CB8" : "\u6709\u4E0A\u8239", me.out ? "neg" : "pos") + `<h3>\u6478\u5230\u7684\u751F\u7269\uFF08${touched.length} \u7A2E\uFF09</h3><div class="chips">${touched.map(([k, n]) => `<i>${nameOf(k)} \xD7${n}</i>`).join("") || '<i class="dim">\u6C92\u6709</i>'}</div><h3>\u770B\u5230\u6C92\u6478\u7684\uFF08${L.seen.length} \u7A2E\uFF09</h3><div class="chips">${L.seen.map((k) => `<i class="dim">${nameOf(k)}</i>`).join("") || '<i class="dim">\u6C92\u6709</i>'}</div><h3>\u6536\u652F</h3>` + row(`\u5077\u6478\u6210\u529F ${L.nTouch} \u6B21`, "+" + fmt(L.earn), "pos") + row(`\u88AB\u6559\u7DF4\u6293\u5230 ${L.nCaught} \u6B21`, L.caught ? "\u2212" + fmt(L.caught) : "0", L.caught ? "neg" : "") + row(`\u88AB\u54AC\u3001\u88AB\u523A ${L.nHurt} \u6B21`, L.hurt ? "\u2212" + fmt(L.hurt) : "0", L.hurt ? "neg" : "") + row("\u6C92\u8DDF\u4E0A\u6559\u7DF4", L.follow ? "\u2212" + fmt(L.follow) : "0", L.follow ? "neg" : "") + row(`\u78B0\u5230\u73CA\u745A ${L.nCoral} \u6B21`, L.coral ? "\u2212" + fmt(L.coral) : "0", L.coral ? "neg" : "") + row("\u9019\u4E00\u6F5B\u7684\u91D1\u984D", fmt(me.score) + (me.out ? `\uFF08\u6C92\u4E0A${L.seed < 0 ? "\u5CB8" : "\u8239"}\uFF0C\u6B78\u96F6\uFF09` : ""));
 }
 function showResults(res, isHost) {
   if (S.on) sfx.horn();
@@ -133,7 +133,7 @@ function showResults(res, isHost) {
       RES.on = true;
     }
   }, wait);
-  $("resList").innerHTML = res.map((r, i) => `<li class="${r.out ? "out" : ""}"><span>${r.out ? "\u2715" : i === 0 ? "\u{1F451}" : i + 1 + "."} <i style="background:${COLORS[r.ci]}"></i>${esc(r.name)}${r.id === S.myId ? "\uFF08\u4F60\uFF09" : ""}</span><span>${r.out ? `\u6C92\u4E0A\u8239 0\uFF08\u96E2\u6559\u7DF4 ${r.dist} m\uFF0C\u539F\u672C ${fmt(r.score)}\uFF09` : fmt(r.final)}</span></li>`).join("");
+  $("resList").innerHTML = res.map((r, i) => `<li class="${r.out ? "out" : ""}"><span>${r.out ? "\u2715" : i === 0 ? "\u{1F451}" : i + 1 + "."} <i style="background:${COLORS[r.ci]}"></i>${esc(r.name)}${r.id === S.myId ? "\uFF08\u4F60\uFF09" : ""}</span><span>${r.out ? `\u6C92\u4E0A${r.log.seed < 0 ? "\u5CB8" : "\u8239"} 0\uFF08\u96E2\u6559\u7DF4 ${r.dist} m\uFF0C\u539F\u672C ${fmt(r.score)}\uFF09` : fmt(r.final)}</span></li>`).join("");
   const mine = res.find((r) => r.id === S.myId);
   renderDex(mine?.dex ?? []);
   renderLog(mine, res);

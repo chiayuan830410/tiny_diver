@@ -1,9 +1,9 @@
-import { SPECIES } from "../species.js?v=48ae63ed01";
-import { floorGap, roofGap } from "../terrain.js?v=48ae63ed01";
-import { ROOF_GAP } from "../rules.js?v=48ae63ed01";
-import { clamp } from "../util.js?v=48ae63ed01";
-import { PH } from "./types.js?v=48ae63ed01";
-import { tryMove } from "./creatures.js?v=48ae63ed01";
+import { SPECIES } from "../species.js?v=6ec12cd92e";
+import { floorGap, roofGap } from "../terrain.js?v=6ec12cd92e";
+import { ROOF_GAP } from "../rules.js?v=6ec12cd92e";
+import { clamp } from "../util.js?v=6ec12cd92e";
+import { PH } from "./types.js?v=6ec12cd92e";
+import { tryMove, depthBand } from "./creatures.js?v=6ec12cd92e";
 let phase = 0;
 const TRAVEL_DIR = -1;
 const flow = (g, x) => 0.5 + 0.5 * Math.sin(g.time * 0.07 + x * 2e-3 + g.seed);
@@ -143,16 +143,22 @@ function stepSchools(g, active, divers, dt) {
     if (c.home) {
       const stay = P.anchor ?? P.stay * (1 - c.urge) * (1 - c.urge);
       fx += (c.home.x - c.x) * stay;
-      fy += (c.home.y - c.y) * stay;
+      fy += (Math.min(c.home.y, c.y + gap - alt - 4) - c.y) * stay;
       if (!P.anchor && c.urge > 0.45) {
         const k = Math.min(1, (c.urge - 0.45) * 4 * dt);
         c.home.x += (c.x - c.home.x) * k;
         c.home.y += (c.y - c.home.y) * k;
       }
     }
+    {
+      const [dl, dh] = depthBand(s);
+      if (c.y < dl + 12) fy += (dl + 12 - c.y) * 6;
+      else if (c.y > dh - 12) fy -= (c.y - (dh - 12)) * 6;
+    }
     if (c.band) {
-      if (c.y < c.band[0]) fy += (c.band[0] - c.y) * 2;
-      else if (c.y > c.band[1]) fy -= (c.y - c.band[1]) * 2;
+      const lift = Math.min(0, c.y + gap - alt - 6 - c.band[1]), b0 = Math.max(14, c.band[0] + lift), b1 = Math.max(b0 + 4, c.band[1] + lift);
+      if (c.y < b0) fy += (b0 - c.y) * 2;
+      else if (c.y > b1) fy -= (c.y - b1) * 2;
     }
     if (high && gap + roof < alt + ROOF_GAP + 2) fy += (gap - roof) * 9;
     else {

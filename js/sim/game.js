@@ -1,16 +1,18 @@
-import { BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP } from "../rules.js?v=48ae63ed01";
-import { rand, randIn } from "../util.js?v=48ae63ed01";
-import { PH } from "./types.js?v=48ae63ed01";
-import { stepDive, stepEntry, BOAT_X, DECK_Y, ENTRY_GAP } from "./dive.js?v=48ae63ed01";
-import { stepCoach } from "./coach.js?v=48ae63ed01";
-import { spawnAround } from "./spawn.js?v=48ae63ed01";
-import { stepCreatures } from "./creatures.js?v=48ae63ed01";
-import { stepDiver } from "./touch.js?v=48ae63ed01";
-function newDiver(id, i) {
+import { BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP, SHORE_ENTRY_T, SURFACE_Y } from "../rules.js?v=6ec12cd92e";
+import { sandY, SHORE_START_X } from "../terrain.js?v=6ec12cd92e";
+import { rand, randIn } from "../util.js?v=6ec12cd92e";
+import { PH } from "./types.js?v=6ec12cd92e";
+import { stepDive, stepEntry, BOAT_X, DECK_Y, ENTRY_GAP } from "./dive.js?v=6ec12cd92e";
+import { stepCoach } from "./coach.js?v=6ec12cd92e";
+import { spawnAround } from "./spawn.js?v=6ec12cd92e";
+import { stepCreatures } from "./creatures.js?v=6ec12cd92e";
+import { stepDiver } from "./touch.js?v=6ec12cd92e";
+function newDiver(id, i, seed = 1) {
+  const shore = seed < 0, sx = -34 - i * 9;
   return {
     id,
-    x: BOAT_X - 26 + i * 9,
-    y: DECK_Y,
+    x: shore ? sx : BOAT_X - 26 + i * 9,
+    y: shore ? sandY(seed, sx) - 5 : DECK_Y,
     face: 1,
     score: 0,
     ch: 0,
@@ -21,7 +23,7 @@ function newDiver(id, i) {
     stun: 0,
     cc: 0,
     ck: false,
-    lock: ENTRY_T + 0.8 + i * ENTRY_GAP,
+    lock: (shore ? SHORE_ENTRY_T : ENTRY_T) + 0.8 + i * ENTRY_GAP,
     far: 0,
     uns: 0,
     dpv: 0,
@@ -31,7 +33,8 @@ function newDiver(id, i) {
     inp: { dx: 0, dy: 0, k: 0 }
   };
 }
-function newGame(players, seed = 1 + Math.floor(Math.random() * 9e4)) {
+function newGame(players, seed = (1 + Math.floor(Math.random() * 9e4)) * (Math.random() < 0.5 ? -1 : 1)) {
+  const shore = seed < 0;
   const g = {
     seed,
     time: 0,
@@ -46,7 +49,7 @@ function newGame(players, seed = 1 + Math.floor(Math.random() * 9e4)) {
     gw: 0,
     ga: 0,
     over: false,
-    coach: { x: 0, y: 12, st: 0, timer: rand(3, 5), stop: 0, gap: 2, tgt: 0, tt: 0, dpv: 0 },
+    coach: { x: shore ? SHORE_START_X + 20 : 0, y: shore ? SURFACE_Y + 2 : 12, st: 0, timer: rand(3, 5), stop: 0, gap: 2, tgt: 0, tt: 0, dpv: 0 },
     divers: /* @__PURE__ */ new Map(),
     cr: [],
     spawned: /* @__PURE__ */ new Set([-1, 0]),
@@ -58,7 +61,7 @@ function newGame(players, seed = 1 + Math.floor(Math.random() * 9e4)) {
     dpvN: 0,
     noSpawn: false
   };
-  players.forEach((p, i) => g.divers.set(p.id, newDiver(p.id, i)));
+  players.forEach((p, i) => g.divers.set(p.id, newDiver(p.id, i, seed)));
   return g;
 }
 function stepGame(g, dt) {

@@ -1,5 +1,13 @@
-import { SAND_Y, CELL, COACH_ALT, COACH_RISE } from "./rules.js?v=48ae63ed01";
-import { hash } from "./util.js?v=48ae63ed01";
+import { SAND_Y, CELL, COACH_ALT, COACH_RISE, SURFACE_Y, PXM, STOP_DEPTH, SHORE_SLOPE, SHORE_FLAT, SHORE_END, SHORE_MIN, BEACH_Y } from "./rules.js?v=6ec12cd92e";
+import { hash } from "./util.js?v=6ec12cd92e";
+const isShore = (seed) => seed < 0;
+function sandY(seed, x) {
+  if (seed >= 0) return SAND_Y;
+  const d = x < SHORE_SLOPE ? x / SHORE_SLOPE : x > SHORE_SLOPE + SHORE_FLAT ? (SHORE_END - x) / SHORE_SLOPE : 1;
+  return Math.max(BEACH_Y, d * SAND_Y);
+}
+const SHORE_STOP_X = SHORE_END - (STOP_DEPTH + 14) / SAND_Y * SHORE_SLOPE, SHORE_EXIT_X = SHORE_END - 14 / SAND_Y * SHORE_SLOPE;
+const SHORE_START_X = (2 * PXM + 4) / SAND_Y * SHORE_SLOPE;
 const ZONE = 480;
 const LM_TYPES = ["rocks", "reef", "cave", "wreck", "plane"];
 const LM_W = { rocks: 126, reef: 120, cave: 130, wreck: 150, plane: 112 };
@@ -22,7 +30,9 @@ function landmark(seed, z) {
   if (z > 0 && h < 0.1) return null;
   const pick = (Math.floor(hash(seed * 17 + 4421 | 0) * 5) + z * 2 + (hash(seed * 29 + z * 613 | 0) < 0.3 ? 1 : 0)) % 5;
   const type = LM_TYPES[pick], w = LM_W[type];
-  return { type, w, z, v: h2, x: z * ZONE + 150 + Math.floor(h2 * (ZONE - 190 - w)) };
+  const lx = z * ZONE + 150 + Math.floor(h2 * (ZONE - 190 - w));
+  if (seed < 0 && (lx - 70 < SHORE_SLOPE || lx + w + 70 > SHORE_SLOPE + SHORE_FLAT)) return null;
+  return { type, w, z, v: h2, x: lx };
 }
 function lmAt(seed, x) {
   const L = landmark(seed, Math.floor(x / ZONE));
@@ -36,7 +46,8 @@ function gh(seed, x) {
   if (hit !== void 0) return hit;
   const cxm = col * GCOL + 3;
   let v = 0;
-  if (cxm > 70) {
+  const sand = sandY(seed, cxm);
+  if (seed < 0 ? sand >= SHORE_MIN + 8 : cxm > 70) {
     let fade = 1;
     const z0 = Math.floor(cxm / ZONE);
     for (const z of [z0 - 1, z0, z0 + 1]) {
@@ -52,7 +63,8 @@ function gh(seed, x) {
     const r2 = hash(seed * 577 + i2 * 811 | 0), r3 = hash(seed * 577 + (i2 + 1) * 811 | 0);
     if (n > 0 && fade > 0) {
       const rough = (r2 + (r3 - r2) * f2) * 9 + (hash(seed * 13 + col * 7 | 0) - 0.5) * 3;
-      v = Math.round((n * 34 + 5 + rough) * Math.min(1, fade * 1.4) * Math.min(1, (cxm - 70) / 60));
+      v = Math.round((n * 34 + 5 + rough) * Math.min(1, fade * 1.4) * (seed < 0 ? 1 : Math.min(1, (cxm - 70) / 60)));
+      if (seed < 0) v = Math.min(v, Math.round(sand - SHORE_MIN));
     }
     if (v < 3) v = 0;
   }
@@ -64,11 +76,11 @@ function rockAt(seed, x) {
   const i = Math.floor(x / CELL);
   for (const j of [i, i - 1]) {
     const F = feature(seed, j);
-    if (F.k === "rock" && x >= F.x - 1 && x <= F.x + 13 || F.k === "flat" && x >= F.x - 2 && x <= F.x + 28) return SAND_Y - gh(seed, x) - (F.gy - F.hgt) > 0 ? SAND_Y - gh(seed, x) - (F.gy - F.hgt) : 0;
+    if (F.k === "rock" && x >= F.x - 1 && x <= F.x + 13 || F.k === "flat" && x >= F.x - 2 && x <= F.x + 28) return Math.max(0, sandY(seed, x) - gh(seed, x) - (F.gy - F.hgt));
   }
   return 0;
 }
-const groundY = (seed, x) => SAND_Y - gh(seed, x) - rockAt(seed, x);
+const groundY = (seed, x) => sandY(seed, x) - gh(seed, x) - rockAt(seed, x);
 function solidAt(seed, x, y, hw, hh) {
   for (let px = x - hw + 1; ; px += GCOL) {
     const q = Math.min(px, x + hw - 1);
@@ -113,10 +125,11 @@ function feature(seed, i) {
 function makeFeature(seed, i) {
   const h = hash(seed * 7919 + i * 104729 | 0), h2 = hash(seed * 31 + i * 7907 | 0), h3 = hash(seed * 17 + i * 6133 | 0);
   const x = i * CELL + 6 + Math.floor(h2 * 14);
-  if (lmAt(seed, i * CELL + 4) || lmAt(seed, i * CELL + CELL - 4)) return { k: "lm", x, hgt: 0, v: h3, gy: SAND_Y };
-  const g0 = Math.min(gh(seed, x), gh(seed, x + 6), gh(seed, x + 12)), gy = SAND_Y - g0;
+  if (lmAt(seed, i * CELL + 4) || lmAt(seed, i * CELL + CELL - 4)) return { k: "lm", x, hgt: 0, v: h3, gy: SAND_Y, g0: 0 };
+  const sand = Math.min(sandY(seed, x), sandY(seed, x + 12));
+  const g0 = Math.min(gh(seed, x), gh(seed, x + 6), gh(seed, x + 12)), gy = sand - g0;
   let k = "sand";
-  if (i >= 1) {
+  if (seed < 0 ? sand >= SHORE_MIN + 14 : i >= 1) {
     if (h < 0.16) k = "rock";
     else if (h < 0.27) k = "anem";
     else if (h < 0.37) k = "grass";
@@ -130,7 +143,7 @@ function makeFeature(seed, i) {
     else if (k === "sand") k = h < 0.88 ? "coral" : "anem";
   }
   const hgt = k === "rock" ? 5 + Math.floor(h3 * 8) : k === "flat" ? 6 + Math.floor(h3 * 4) : k === "coral" ? 8 + Math.floor(h3 * 10) : 0;
-  return { k, x, hgt, v: h3, gy };
+  return { k, x, hgt, v: h3, gy, g0 };
 }
 function coralAt(seed, x0, x1, y0, y1) {
   for (let i = Math.floor((x0 - 16) / CELL), e = Math.floor(x1 / CELL); i <= e; i++) {
@@ -141,21 +154,33 @@ function coralAt(seed, x0, x1, y0, y1) {
   }
   return false;
 }
-const coachY = (x) => SAND_Y - COACH_ALT + Math.sin(x * 0.03) * 3 - Math.pow(Math.max(0, Math.sin(x * 8e-3 - 1.5)), 8) * COACH_RISE;
+function coachY(seed, x) {
+  const sand = sandY(seed, x), deep = Math.min(1, Math.max(0, (sand - 120) / 120));
+  const y = sand - COACH_ALT + Math.sin(x * 0.03) * 3 - Math.pow(Math.max(0, Math.sin(x * 8e-3 - 1.5)), 8) * COACH_RISE * deep;
+  return seed < 0 ? Math.max(SURFACE_Y, Math.min(y, sand - 6)) : y;
+}
 function coachTargetY(seed, x) {
-  const a = lmAt(seed, x - 14), b = lmAt(seed, x + 60);
-  if (a && a.type === "cave" || b && b.type === "cave") return Math.max(coachY(x), SAND_Y - 26);
+  const a = lmAt(seed, x - 14), b = lmAt(seed, x + 60), base = coachY(seed, x);
+  if (a && a.type === "cave" || b && b.type === "cave") return Math.max(base, SAND_Y - 26);
   const h = Math.max(a ? LM_H[a.type] : 0, b ? LM_H[b.type] : 0);
-  if (h > 0) return Math.min(coachY(x), SAND_Y - h - 14);
-  let top = 0;
-  for (let k = -18; k <= 54; k += 6) top = Math.max(top, gh(seed, x + k));
-  return coachY(x) - top;
+  if (h > 0) return Math.min(base, SAND_Y - h - 14);
+  if (seed >= 0) {
+    let top2 = 0;
+    for (let k = -18; k <= 54; k += 6) top2 = Math.max(top2, gh(seed, x + k));
+    return base - top2;
+  }
+  let top = 1e9;
+  for (let k = -18; k <= 54; k += 6) top = Math.min(top, sandY(seed, x + k) - gh(seed, x + k));
+  return Math.max(SURFACE_Y, Math.min(base, top - COACH_ALT, top - 6));
 }
 export {
   GCOL,
   LM_H,
   LM_SOLID,
   LM_W,
+  SHORE_EXIT_X,
+  SHORE_START_X,
+  SHORE_STOP_X,
   ZONE,
   coachTargetY,
   coachY,
@@ -164,10 +189,12 @@ export {
   floorGap,
   gh,
   groundY,
+  isShore,
   landmark,
   lineBlocked,
   lmAt,
   roofGap,
+  sandY,
   solidAt
 };
 //# sourceMappingURL=terrain.js.map

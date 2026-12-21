@@ -486,3 +486,39 @@ test('深度和水面：沒有生物露出水面、沒有生物在牠常出現�
   assert.deepEqual(out, {}, '在常出現的深度以外');
   assert.ok(pinned / schoolN < 0.02, `魚群貼在地板上的比例 ${(pinned / schoolN * 100).toFixed(1)}%（${pinned}／${schoolN}）`);
 });
+
+test('岸潛：走進水裡 → 沿斜坡下去 → 折返提示 → 5 米安全停留 → 走上岸；生物不在海床裡、不露出水面、不在深度以外、魚群不貼地', () => {
+  let n = 0, sky = {}, out = {}, rock = {}, pinned = 0, schoolN = 0, coachRock = 0;
+  for (const seed of [-3, -21, -77]) {
+    const g = newGame([{ id: 'P0', name: 'a', ci: 0 }, { id: 'P1', name: 'b', ci: 1 }], seed);
+    assert.ok(g.coach.x > 0 && groundY(seed, g.coach.x) > g.coach.y, '教練一開始在水裡');
+    let t = 0, turn = 0, maxY = 0; const ph = [];
+    while (!g.over && t < 400) {
+      for (const d of g.divers.values()) if (d.lock <= 0) { d.x = g.coach.x - 14; d.y = Math.min(g.coach.y + 2, groundY(seed, d.x) - 4); }
+      stepGame(g, DT); t += DT;
+      if (ph[ph.length - 1] !== g.ph) ph.push(g.ph);
+      turn += evs(g, 'n').length; g.ev.length = 0;
+      const c = g.coach; maxY = Math.max(maxY, c.y); if (solidAt(seed, c.x, c.y, 6, 2)) coachRock++;
+      if (Math.round(t * 30) % 30) continue;
+      for (const q of g.cr) {
+        const s = SPECIES[q.sp], hh = Math.min(s.hh, 8), free = q.st === 'surface' || q.st === 'leap'; n++;
+        if (!free && !s.breath && q.y - hh < R.SURFACE_Y - 1) sky[s.name] = (sky[s.name] || 0) + 1;
+        if (!free && s.depth && !s.breath && (q.y < (s.depth[0] - 2) * R.PXM - hh || q.y > (s.depth[1] + 2) * R.PXM)) out[s.name] = (out[s.name] || 0) + 1;
+        if (q.y - 1 > groundY(seed, q.x) + 3 && q.st !== 'hide' && q.st !== 'dive') rock[s.name] = (rock[s.name] || 0) + 1;
+        if (s.school && q.st === 'school') { schoolN++; if (groundY(seed, q.x) - (q.y + Math.min(s.hh, 3)) < 1.5) pinned++; }
+      }
+    }
+    assert.ok(g.over, '岸潛有走完 ' + seed);
+    assert.deepEqual(ph, [PH.ENTRY, PH.BOTTOM, PH.DEPLOY, PH.STOP, PH.ASCEND, PH.BOAT], '階段順序');
+    assert.equal(turn, 1, '折返提示一次');
+    assert.ok(maxY / R.PXM > 20 && maxY / R.PXM < 30, '最深 ' + (maxY / R.PXM).toFixed(1));
+    assert.ok(g.coach.y <= R.SURFACE_Y + 8, '教練最後在岸邊的水面 ' + g.coach.y);
+    assert.equal(results(g, [{ id: 'P0', name: 'a', ci: 0 }, { id: 'P1', name: 'b', ci: 1 }])[0].out, false, '跟著教練的人有上岸');
+  }
+  assert.ok(n > 20000, '樣本數 ' + n);
+  assert.equal(coachRock, 0, '教練沒有進到礁石裡');
+  assert.deepEqual(sky, {}, '露出水面');
+  assert.deepEqual(out, {}, '在常出現的深度以外');
+  assert.deepEqual(rock, {}, '在海床裡');
+  assert.ok(pinned / schoolN < 0.02, `魚群貼在地板上的比例 ${(pinned / schoolN * 100).toFixed(1)}%`);
+});

@@ -22,6 +22,7 @@ export function drawResult(now: number): void {
   for (let j = 0; j < 3; j++) { const x = (j * 110 + Math.floor(t * 3)) % (W + 40) - 30; ctx.fillRect(x, 16 + j * 9, 24, 3); ctx.fillRect(x + 6, 13 + j * 9, 12, 3); }
   for (let y = y0; y < H; y += 6) { const f = (y - y0) / (H - y0) * 0.5; ctx.fillStyle = `rgb(${mix(70, 8, f)},${mix(180, 44, f)},${mix(228, 98, f)})`; ctx.fillRect(0, y, W, 6); }
   ctx.fillStyle = '#d8f3ff'; for (let x = 0; x < W; x += 4) ctx.fillRect(x, y0 + (Math.floor(x / 4 + t * 3) % 2), 4, 2);
+  if ((RES.res[0]?.log.seed ?? 1) < 0) { drawShoreResult(W, H, t, ts, y0); return; }   // 岸潛：大家走上沙灘
   const L = Math.min(150, Math.round(W * 0.5)), bx = Math.round(W * 0.07), dk = y0 - 8 + bob;   // dk：甲板高度
   ctx.fillStyle = '#ffffff'; ctx.fillRect(bx + L - 40, dk - 16, 30, 16); ctx.fillStyle = '#7fd0ff'; ctx.fillRect(bx + L - 36, dk - 12, 8, 5); ctx.fillRect(bx + L - 24, dk - 12, 8, 5);
   ctx.fillStyle = '#e23b3b'; ctx.fillRect(bx + L - 12, dk - 28, 1, 12); ctx.fillRect(bx + L - 11, dk - 28, 7, 4);
@@ -44,6 +45,28 @@ export function drawResult(now: number): void {
   left.forEach((r, j) => {
     const x = bx + L + 18 + j * 20, y = y0 + 4 + ((Math.floor(t * 2) + j) % 2);
     ctx.drawImage(DIVERS[r.ci][0].l, x - 8, y - 3); place(label('r' + r.id, r.name + '（沒上船）', '#ff8a8a'), x, y - 6); used.add('r' + r.id);
+  });
+  pruneLabels(used);
+}
+
+/** 岸潛的結算：有上岸的一個一個從水裡走上沙灘站好；第一名戴皇冠；沒上岸的留在海裡漂 */
+function drawShoreResult(W: number, H: number, t: number, ts: number, y0: number): void {
+  const edge = Math.round(W * 0.55), used = new Set<string>(), ashore = RES.res.filter(r => !r.out), left = RES.res.filter(r => r.out);
+  const landY = (x: number) => y0 - Math.min(14, Math.max(0, (edge - x) * 0.25)) + (x > edge ? Math.min(30, (x - edge) * 0.3) : 0);   // 沙灘往左變高、往右沒入水裡
+  for (let x = 0; x < W; x += 2) { const y = Math.round(landY(x)); ctx.fillStyle = y <= y0 ? '#ecdcae' : '#c9b07a'; ctx.fillRect(x, y, 2, H - y); }
+  ctx.fillStyle = '#d8f3ff'; for (let x = edge; x < W; x += 4) ctx.fillRect(x, y0 + (Math.floor(x / 4 + t * 3) % 2), 4, 2);
+  const cxp = Math.round(W * 0.07);
+  ctx.drawImage(STAND_COACH.r, cxp, Math.round(landY(cxp)) - STAND_COACH.h); place(label('rc', '教練', '#ffd400'), cxp + 3, Math.round(landY(cxp)) - STAND_COACH.h - 2); used.add('rc');
+  ashore.forEach((r, i) => {
+    const a = ts - 0.4 - i * 0.7, slot = cxp + 16 + i * 13, st = STAND[r.ci], w = Math.min(1, Math.max(0, a) / 1.6);
+    const x = Math.round(edge + 20 + (slot - edge - 20) * w); let y = Math.round(landY(x));
+    if (w >= 1 && i === 0) y -= Math.round(Math.abs(Math.sin(t * 5)) * 3);   // 第一名開心地跳
+    ctx.drawImage(st.r, x, y - st.h); if (i === 0 && w >= 1) ctx.drawImage(CROWN.r, x, y - st.h - 4);
+    place(label('r' + r.id, r.name, COLORS[r.ci]), x + 3, y - st.h - (i === 0 ? 6 : 2)); used.add('r' + r.id);
+  });
+  left.forEach((r, j) => {
+    const x = edge + 60 + j * 20, y = y0 + 4 + ((Math.floor(t * 2) + j) % 2);
+    ctx.drawImage(DIVERS[r.ci][0].l, x - 8, y - 3); place(label('r' + r.id, r.name + '（沒上岸）', '#ff8a8a'), x, y - 6); used.add('r' + r.id);
   });
   pruneLabels(used);
 }

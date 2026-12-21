@@ -1,15 +1,15 @@
-import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=48ae63ed01";
-import { SPECIES, SP } from "../species.js?v=48ae63ed01";
-import { gh, GCOL, feature, landmark, ZONE, solidAt } from "../terrain.js?v=48ae63ed01";
-import { clamp, hash } from "../util.js?v=48ae63ed01";
-import { PH } from "../sim/types.js?v=48ae63ed01";
-import { LOOK } from "../sim/snapshot.js?v=48ae63ed01";
-import { BOAT_X } from "../sim/dive.js?v=48ae63ed01";
-import { S } from "./state.js?v=48ae63ed01";
-import { ctx, view, label, place, fade, pruneLabels, mix } from "./view.js?v=48ae63ed01";
-import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=48ae63ed01";
-import { drawLandmark } from "./landmarks.js?v=48ae63ed01";
-import { sfx } from "./audio.js?v=48ae63ed01";
+import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=6ec12cd92e";
+import { SPECIES, SP } from "../species.js?v=6ec12cd92e";
+import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=6ec12cd92e";
+import { clamp, hash } from "../util.js?v=6ec12cd92e";
+import { PH } from "../sim/types.js?v=6ec12cd92e";
+import { LOOK } from "../sim/snapshot.js?v=6ec12cd92e";
+import { BOAT_X } from "../sim/dive.js?v=6ec12cd92e";
+import { S } from "./state.js?v=6ec12cd92e";
+import { ctx, view, label, place, fade, pruneLabels, mix } from "./view.js?v=6ec12cd92e";
+import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=6ec12cd92e";
+import { drawLandmark } from "./landmarks.js?v=6ec12cd92e";
+import { sfx } from "./audio.js?v=6ec12cd92e";
 const GEEL = SP.geel, CLAM = SP.clam, PUFFER = SP.puffer, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 function drawSea(cx, cy, t) {
@@ -64,13 +64,21 @@ function drawVision(cx, cy) {
   ctx.fill();
 }
 function drawSeabed(cx, cy, t) {
-  const { W, H } = view, sy = SAND_Y - cy;
-  ctx.fillStyle = "#c9b07a";
-  ctx.fillRect(0, sy, W, H - sy);
-  ctx.fillStyle = "#a8905e";
-  ctx.fillRect(0, sy, W, 1);
+  const { W, H } = view, shore = S.seed < 0, flatY = SAND_Y - cy;
+  if (!shore) {
+    ctx.fillStyle = "#c9b07a";
+    ctx.fillRect(0, flatY, W, H - flatY);
+    ctx.fillStyle = "#a8905e";
+    ctx.fillRect(0, flatY, W, 1);
+  }
   for (let col = Math.floor(cx / GCOL) - 1; col <= Math.floor((cx + W) / GCOL) + 1; col++) {
-    const hgt = gh(S.seed, col * GCOL);
+    const hgt = gh(S.seed, col * GCOL), sy = shore ? Math.round(sandY(S.seed, col * GCOL + GCOL / 2)) - cy : flatY;
+    if (shore) {
+      ctx.fillStyle = sy < -cy ? "#ecdcae" : "#c9b07a";
+      ctx.fillRect(col * GCOL - cx, sy, GCOL, H - sy);
+      ctx.fillStyle = "#a8905e";
+      ctx.fillRect(col * GCOL - cx, sy, GCOL, 1);
+    }
     if (!hgt) continue;
     const x = col * GCOL - cx, hh = hash(S.seed * 31 + col * 131 | 0);
     ctx.fillStyle = "#5d564c";
@@ -89,7 +97,7 @@ function drawSeabed(cx, cy, t) {
     }
   }
   for (let i = Math.floor(cx / CELL) - 1; i <= Math.floor((cx + W) / CELL) + 1; i++) {
-    const F = feature(S.seed, i), x = F.x - cx, y = F.gy - cy;
+    const F = feature(S.seed, i), x = F.x - cx, y = F.gy - cy, sy = Math.round(sandY(S.seed, i * CELL + 20)) - cy;
     ctx.fillStyle = "#b39a66";
     ctx.fillRect(i * CELL + Math.floor(F.v * 40) - cx, sy + 5 + Math.floor(F.v * 7), 2, 1);
     if (F.k === "rock") {
@@ -139,7 +147,7 @@ function drawSeabed(cx, cy, t) {
       ctx.fillRect(x + 1, y - 4, 8, 2);
     }
   }
-  return sy;
+  return flatY;
 }
 function drawCreatures(cx, cy, t, ia) {
   const { W, H } = view, mine = S.divers.get(S.myId) ?? { rx: 1e9, ry: 1e9 };
@@ -426,14 +434,15 @@ function drawGame(now, dt) {
   for (const L of lms) drawLandmark(L, false, cx, sy, t);
   drawCreatures(cx, cy, t, ia);
   if (S.ph === PH.STOP) drawFood(cx, cy, t);
-  if (S.ph >= PH.DEPLOY) drawSmb(cx, cy, t);
-  if (S.ph === PH.BOTTOM && (S.air <= WARN_AIR || S.gw > 0) && blink || S.ga > 0 || S.ph >= PH.DEPLOY && S.ph <= PH.ASCEND) drawRing(cx, cy, RING_M, S.ga > 0 ? "#ff6b6b" : "#ffe14d");
+  const shore = S.seed < 0;
+  if (S.ph >= PH.DEPLOY && !shore) drawSmb(cx, cy, t);
+  if (S.ph === PH.BOTTOM && (S.air <= WARN_AIR || S.gw > 0) && blink || S.ga > 0 || S.ph >= (shore ? PH.STOP : PH.DEPLOY) && S.ph <= PH.ASCEND) drawRing(cx, cy, RING_M, S.ga > 0 ? "#ff6b6b" : "#ffe14d");
   if (S.ph === PH.BOAT && (S.sl > 4 || blink)) drawRing(cx, cy, BOARD_M, "#ff6b6b");
   drawCoach(cx, cy, t, fr);
   drawDivers(cx, cy, t, fr);
   for (const L of lms) drawLandmark(L, true, cx, sy, t);
-  if (BOAT_X + 40 - cx > -10 && BOAT_X - 40 - cx < W && S.ph <= PH.BOTTOM) drawBoatAt(BOAT_X - 34 - cx, -cy, Math.floor(t * 2) % 2, false, t);
-  if (S.ph === PH.BOAT) drawBoatAt(Math.round(c.rx + 26 + S.sl / SURF_T * 230) - cx, -cy, Math.floor(t * 3) % 2, S.sl > 0.2, t);
+  if (!shore && BOAT_X + 40 - cx > -10 && BOAT_X - 40 - cx < W && S.ph <= PH.BOTTOM) drawBoatAt(BOAT_X - 34 - cx, -cy, Math.floor(t * 2) % 2, false, t);
+  if (S.ph === PH.BOAT && !shore) drawBoatAt(Math.round(c.rx + 26 + S.sl / SURF_T * 230) - cx, -cy, Math.floor(t * 3) % 2, S.sl > 0.2, t);
   drawEffects(cx, cy, dt);
   if (S.ph < PH.BOAT && S.ph >= PH.BOTTOM && now > nextBubble) {
     nextBubble = now + 2200 + Math.random() * 1800;

@@ -1,7 +1,7 @@
 // 教練：走走停停、不定時回頭、視線判定。
 import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R } from '../rules.js';
 import { SPECIES } from '../species.js';
-import { coachTargetY, groundY, lineBlocked, solidAt } from '../terrain.js';
+import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_STOP_X } from '../terrain.js';
 import { randIn, clamp } from '../util.js';
 import { Game, Coach, Diver, PH } from './types.js';
 
@@ -72,6 +72,7 @@ export function stepCoach(g: Game, dt: number): void {
         }
       }
       if (rare && rare.x - SPECIES[rare.sp].hw - c.x < 6) { /* 牠在正上方或後面：原地等牠過來，不往前衝過頭 */ } else c.x += COACH_SPEED * dt;
+      if (g.seed < 0 && c.x > SHORE_STOP_X) c.x = SHORE_STOP_X;   // 岸潛：提早游到安全停留點就在那裡等殘壓 100
       const ny = c.y + clamp(wantY - c.y, -40 * dt, 40 * dt);
       if (!solidAt(g.seed, c.x, ny, 8, 3) || ny < c.y) c.y = ny;
     }

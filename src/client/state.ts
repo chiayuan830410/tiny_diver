@@ -14,7 +14,7 @@ export const S = {
   on: false,                 // 正在潛水（畫遊戲畫面）
   fresh: true,
   seed: 1, air: AIR_START, ph: PH.ENTRY as number, sl: 0, dp: 0, ga: 0, gw: 0,
-  coach: { x: 0, y: coachY(0), st: 0, px: 0, py: 0, rx: 0, ry: 0, dpv: 0 },
+  coach: { x: 0, y: coachY(1, 0), st: 0, px: 0, py: 0, rx: 0, ry: 0, dpv: 0 },
   divers: new Map<string, ViewDiver>(),
   cr: [] as ViewCreature[], crMap: new Map<number, ViewCreature>(),
   pops: [] as Pop[], inks: [] as { x: number; y: number; age: number }[], bites: [] as { x: number; y: number; age: number }[],
@@ -35,11 +35,11 @@ export function applySnap(s: Snap): void {
   const now = performance.now(), c = S.coach;
   if (!S.fresh) {
     if (s.gw > 0 && !(S.gw > 0)) sfx.bell();
-    if (s.ph === PH.DEPLOY && S.ph === PH.BOTTOM) sfx.smb();
-    if (s.ph === PH.BOAT && S.ph !== PH.BOAT) startBoat();
+    if (s.ph === PH.DEPLOY && S.ph === PH.BOTTOM && s.sd >= 0) sfx.smb();
+    if (s.ph === PH.BOAT && S.ph !== PH.BOAT && s.sd >= 0) startBoat();   // 岸潛沒有浮力袋和船
   }
   S.seed = s.sd; S.air = s.a; S.ph = s.ph; S.sl = s.sl; S.dp = s.dp; S.ga = s.ga; S.gw = s.gw;
-  if (S.ph === PH.BOAT) boatVolume(0.03 + 0.22 * (1 - S.sl / SURF_T));
+  if (S.ph === PH.BOAT && S.seed >= 0) boatVolume(0.03 + 0.22 * (1 - S.sl / SURF_T));
   c.px = S.fresh ? s.c[0] : c.x; c.py = S.fresh ? s.c[1] : c.y;
   c.x = s.c[0]; c.y = s.c[1]; c.st = s.c[2]; c.dpv = s.c[3] ?? 0;
 
@@ -73,6 +73,7 @@ export function applySnap(s: Snap): void {
     if (kind === 'k') { S.inks.push({ x, y, age: 0 }); continue; }
     if (kind === 'e') { S.bites.push({ x, y, age: 0 }); continue; }
     if (kind === 's') { S.splashes.push({ x, y, age: 0 }); sfx.splash(); continue; }
+    if (kind === 'n') { S.pops.push({ x, y, txt: '150 bar，折返！', col: '#ffe14d', age: 0 }); sfx.bell(); continue; }   // 岸潛：折返的提示
     if (kind === 'b') { S.splashes.push({ x, y, age: 0 }); continue; }   // 換氣噴出的水氣（沒有聲音）
     if (kind === 'v') { S.pops.push({ x, y, txt: `${e[5] ? '全隊' : ''}賺到 ${fmt(+e[4] * DPV_SCORE)}！水推 ${DPV_T} 秒`, col: '#7dff7d', age: 0 }); if (mine) sfx.dpv(); continue; }
     if (kind === 'f') {
