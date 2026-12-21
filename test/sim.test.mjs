@@ -56,8 +56,8 @@ function depthZ(s, y) {
   return Math.abs(y / R.PXM - m) / sd;
 }
 
-test('物種資料：564 種，食物鏈裡的名字都存在', () => {
-  assert.equal(SPECIES.length, 564); assert.equal(new Set(SPECIES.map(s => s.key)).size, 564);
+test('物種資料：683 種，食物鏈裡的名字都存在', () => {
+  assert.equal(SPECIES.length, 683); assert.equal(new Set(SPECIES.map(s => s.key)).size, 683);
   for (const s of SPECIES) { for (const k of s.ride ?? []) assert.ok(k in SP, k); const w = Math.max(...s.rows.map(r => r.length)); assert.ok(Math.abs(w / 2 - s.hw) <= 2.5 || s.hw > 20, s.key + ' 的圖和碰撞寬度差太多'); for (const r of s.rows) for (const ch of r) assert.ok(ch === '.' || s.pal[ch], s.key + ' 的圖用了沒有定義的顏色 ' + ch); }
   for (const s of SPECIES) for (const k of s.prey?.keys ?? []) assert.ok(k in SP, `${s.key} 吃的 ${k} 不存在`);
   assert.equal(SPECIES.filter(s => s.isProtected).every(s => s.fine === 300), true);
@@ -644,11 +644,10 @@ test('夜潛：newGame 第三個參數；夜行性的白天不出現、夜潛出
     assert.ok(cellList(false, 'star').length > 0 && cellList(true, 'star').length > 0, '日夜都活動的兩邊都有');
     assert.ok(bs.every(c => c.st !== 'sleep') && bd.length > 0 && bd.every(c => c.st === 'school'), '日夜都活動的兩邊都醒著');
   } finally { s1.act = o1; s2.act = o2; s1.sleep = z1; s2.sleep = z2; s2.spawn = p2; }
-  // 真實資料：鑽沙睡的隆頭魚、鸚哥魚的黏液繭
-  for (const s of SPECIES) if (/海豬魚|錦魚|盔魚|擬唇魚|豬齒魚|項鰭魚/.test(s.name) && !/鸚哥|鸚嘴/.test(s.name)) assert.equal(s.sleep, 'bury', s.name);
-  assert.equal(SPECIES[SP.parrot].sleep, 'cocoon');
-  const bw = SPECIES[SP.bluntwrasse]; assert.equal(bw.act, 'day'); assert.equal(bw.sleep, 'bury');
-  assert.equal(schoolList(true, 'bluntwrasse', 20).cr.length, 0, bw.name + '（鑽沙睡）夜潛不出現');
+  // 睡法是逐種的資料（不看名字）：每一種都是列舉裡的值
+  const MODES = ['rest', 'crevice', 'cocoon', 'bury', 'swim', 'attached', 'unknown']; for (const s of SPECIES) assert.ok(MODES.includes(s.sleep), s.name + ' ' + s.sleep);
+  const bw = SPECIES[SP.bluntwrasse], was = [bw.act, bw.sleep]; bw.act = 'day'; bw.sleep = 'bury';   // 測規則，不測牠的資料
+  assert.equal(schoolList(true, 'bluntwrasse', 20).cr.length, 0, '鑽沙睡的夜潛不出現'); [bw.act, bw.sleep] = was;
 });
 
 test('夜潛：睡著的魚不動、人靠近也不躲；被摸照原本的反應，之後游回原本睡的地方繼續睡（規格 8.3「睡覺」）', () => {

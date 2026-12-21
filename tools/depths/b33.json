@@ -1,0 +1,226 @@
+[
+ {
+  "key": "n33_ocellata",
+  "depth": [
+   15,
+   35
+  ],
+  "basis": "\"depth range 15 - 35 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_brevicarpalis",
+  "depth": [
+   1,
+   15
+  ],
+  "basis": "\"depth range 1 - 15 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_zosimus",
+  "depth": [
+   0,
+   10
+  ],
+  "basis": "\"depth range 0 - 10 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_tripneustes",
+  "depth": [
+   0,
+   75
+  ],
+  "basis": "\"depth range 0 - 75 m\" SeaLifeBase（沒有 usually；另寫 \"shallow seagrass beds at depths of 1 to 30 m\"）"
+ },
+ {
+  "key": "n33_atromarginata",
+  "depth": [
+   3,
+   200
+  ],
+  "basis": "\"depth range 3 - 200 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_atergatis",
+  "depth": [
+   0,
+   6
+  ],
+  "basis": "\"depth range 0 - 6 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_calcinus",
+  "depth": [
+   0,
+   10
+  ],
+  "basis": "\"depth range 0 - 10 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_lissocarcinus",
+  "depth": [
+   9,
+   82
+  ],
+  "basis": "\"depth range 9 - 82 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_gnathophyllum",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "\"depth range 0 - 50 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_ciliopagurus",
+  "depth": [
+   0,
+   90
+  ],
+  "basis": "\"depth range 0 - 90 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_archaster",
+  "depth": [
+   0,
+   60
+  ],
+  "basis": "\"usually 0 - 60 m\"（整個 0 - 91 m）SeaLifeBase"
+ },
+ {
+  "key": "n33_echinaster",
+  "depth": [
+   0,
+   73
+  ],
+  "basis": "\"depth range 0 - 73 m\" SeaLifeBase（沒有 usually；生物學段另寫礁區 \"at depths of 2 to 15 m\"）"
+ },
+ {
+  "key": "n33_echinometra",
+  "depth": [
+   0,
+   139
+  ],
+  "basis": "\"depth range 0 - 139 m\" SeaLifeBase（另寫 \"boring on rocks in shallow waters\"）"
+ },
+ {
+  "key": "n33_leucospilota",
+  "depth": [
+   6,
+   13
+  ],
+  "basis": "\"depth range 6 - 13 m\" SeaLifeBase（另寫 \"Found in waters less than 30m\"）"
+ },
+ {
+  "key": "n33_chiragra",
+  "depth": [
+   0,
+   25
+  ],
+  "basis": "\"depth range 0 - 25 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_pinctada",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "\"usually 0 - 20 m\"（整個 0 - 40 m）SeaLifeBase"
+ },
+ {
+  "key": "n33_spondylus",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "\"Benthic, usually 0 - 20 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_pharaonis",
+  "depth": [
+   0,
+   40
+  ],
+  "basis": "\"usually ? - 40 m\"（整個 0 - 130 m）SeaLifeBase；最淺取整個範圍的 0"
+ },
+ {
+  "key": "n33_ornatus",
+  "depth": [
+   0,
+   10
+  ],
+  "basis": "\"depth range 0 - 10 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_arabica",
+  "depth": [
+   0,
+   10
+  ],
+  "basis": "\"depth range ? - 10 m\" SeaLifeBase；最淺沒寫、填 0"
+ },
+ {
+  "key": "n33_ramosus",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "\"depth range 0 - 50 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_trapezia",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "\"depth range 0 - 30 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_mauritiana",
+  "depth": [
+   1,
+   3
+  ],
+  "basis": "\"usually 1 - 3 m\"（整個 0 - 35 m）SeaLifeBase"
+ },
+ {
+  "key": "n33_nilotica",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "\"depth range 0-20 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_lagopodes",
+  "depth": [
+   0,
+   120
+  ],
+  "basis": "\"depth range 0 - 120 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_multifora",
+  "depth": [
+   0,
+   69
+  ],
+  "basis": "\"depth range 0 - 69 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_holthuisi",
+  "depth": [
+   6,
+   30
+  ],
+  "basis": "\"depth range 6 - 30 m\" SeaLifeBase"
+ },
+ {
+  "key": "n33_astropecten",
+  "depth": [
+   0,
+   222
+  ],
+  "basis": "\"depth range 0 - 222 m\" SeaLifeBase"
+ }
+]

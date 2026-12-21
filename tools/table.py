@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""產生 SPEC.md 8.5 的物種清單表（<!-- species:start --> 到 <!-- species:end --> 之間）。用法：python3 tools/table.py
+每一欄只有一個來源，要改就改來源再重跑，不要手改表：
+  順序、中文名、金額、暫時不出現  ← src/species.ts、src/parked.ts
+  學名、體型、深度、棲地、食物、群性、對人、其他習性、遊戲裡的規則  ← tools/info/info.json
+  日夜  ← tools/diel/diel.json      睡覺方式、睡覺時間  ← tools/sleep/sleep.json"""
+import json, re
+INFO = json.load(open('tools/info/info.json'))
+DIEL = {x['key']: x for x in json.load(open('tools/diel/diel.json'))}
+SLEEP = json.load(open('tools/sleep/sleep.json'))
+PARKED = set(re.findall(r'"(\w+)"', open('src/parked.ts').read().split('new Set')[1]))
+SP = re.findall(r"^\s*\{ key: '([^']+)',[^\n]*?name: '([^']+)',[^\n]*?fine: ([\d.]+)", open('src/species.ts').read(), re.M)
+
+CONF = {'high': '資料有寫', 'family': '照科的習性', 'low': '沒有資料'}
+MODE = {'rest': '貼著礁石或海床', 'crevice': '鑽進洞或縫隙', 'cocoon': '包黏液繭', 'bury': '鑽進沙裡', 'swim': '不停下來，一直游', 'attached': '固著不動', 'unknown': '沒查到'}
+TIME = {'night': '晚上', 'day': '白天', 'none': '不睡', 'unknown': '沒查到'}
+LEVEL = {'species': '這一種', 'genus': '同屬', 'family': '同科'}
+
+def diel(k):
+    x = DIEL.get(k)
+    if not x: return '沒有資料'
+    a = x['act']
+    t = '日夜都有（夜行性，白天看得到在休息）' if a == 'night' and x.get('day_visible') is True else '只在夜潛（夜行性）' if a == 'night' else '只在白天' if a == 'day' else '日夜都有'
+    return t + '｜' + CONF.get(x.get('conf'), '')
+
+def sleep(k):
+    x = SLEEP.get(k)
+    if not x: return '沒查到', '沒查到'
+    how = MODE[x['mode']] + (f"：{x['where']}" if x.get('where') else '') + (f"（依據：{LEVEL[x['level']]}）" if x.get('level') in LEVEL else '（還沒逐種查證）' if x['mode'] != 'unknown' else '')
+    return how, TIME.get(x.get('time'), '沒查到')
+
+def cell(v): return (v or '—').replace('|', '／').replace('\n', ' ')
+
+head = ['編號', '生物', '學名', '體型', '深度', '棲地', '食物', '群性', '對人', '日夜', '睡覺方式', '睡覺時間', '其他習性', '遊戲裡的規則', '金額（萬）']
+rows = ['| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)]
+for n, (k, name, fine) in enumerate(SP, 1):
+    i = INFO.get(k, {}); how, when = sleep(k)
+    depth = cell(i.get('depth')) if not i.get('depth_usual') else (i['depth'] + '；' if i.get('depth') else '') + '通常 ' + i['depth_usual']
+    other = '；'.join(x for x in [i.get('other') or i.get('raw'), 'IUCN：' + i['iucn'] if i.get('iucn') else None] if x)
+    rows.append('| ' + ' | '.join([f'{n:03d}', name + ('（暫時不出現）' if k in PARKED else ''), cell(i.get('sci')), cell(i.get('size')), depth, cell(i.get('habitat')), cell(i.get('diet')), cell(i.get('social')), cell(i.get('human')), diel(k), how, when, cell(other), cell(i.get('rules')), f'{float(fine) / 10:g}']) + ' |')
+s = open('SPEC.md').read()
+a, b = s.index('<!-- species:start -->'), s.index('<!-- species:end -->')
+open('SPEC.md', 'w').write(s[:a] + '<!-- species:start -->\n' + '\n'.join(rows) + '\n' + s[b:])
+print('table', len(SP), 'no info', [k for k, _, _ in SP if k not in INFO][:10])

@@ -1,0 +1,242 @@
+[
+ {
+  "key": "n32_blackspotpurple",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "Depth range 0 - 30 m（FishBase，沒有 usually）"
+ },
+ {
+  "key": "n32_axilhog",
+  "depth": [
+   2,
+   40
+  ],
+  "basis": "Depth range 2 - 100 m, usually 2 - 40 m（FishBase）"
+ },
+ {
+  "key": "n32_pencilwrasse",
+  "depth": [
+   5,
+   30
+  ],
+  "basis": "Depth range 1 - 35 m, usually 5 - 30 m（FishBase）"
+ },
+ {
+  "key": "n32_bluespotanampses",
+  "depth": [
+   3,
+   30
+  ],
+  "basis": "Depth range 3 - 30 m（FishBase，沒有 usually）"
+ },
+ {
+  "key": "n32_sunsetwrasse",
+  "depth": [
+   1,
+   30
+  ],
+  "basis": "Depth range 0 - 30 m, usually 1 - 30 m（FishBase）"
+ },
+ {
+  "key": "n32_ringtailmaori",
+  "depth": [
+   0,
+   160
+  ],
+  "basis": "Depth range 0 - 160 m（FishBase，沒有 usually）"
+ },
+ {
+  "key": "n32_tubelipwrasse",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "Depth range 0 - 20 m（FishBase，沒有 usually）"
+ },
+ {
+  "key": "n32_threespotwrasse",
+  "depth": [
+   2,
+   18
+  ],
+  "basis": "Depth range 2 - 30 m, usually 2 - 18 m（FishBase）"
+ },
+ {
+  "key": "n32_palenoseparrot",
+  "depth": [
+   2,
+   25
+  ],
+  "basis": "Depth range 2 - 25 m（FishBase，沒有 usually）"
+ },
+ {
+  "key": "n32_yellowbarparrot",
+  "depth": [
+   1,
+   25
+  ],
+  "basis": "Depth range 1 - 25 m（FishBase，沒有 usually）"
+ },
+ {
+  "key": "n32_marbledparrot",
+  "depth": [
+   1,
+   15
+  ],
+  "basis": "Depth range 1 - 15 m（FishBase，沒有 usually）"
+ },
+ {
+  "key": "n32_wheelergoby",
+  "depth": [
+   5,
+   15
+  ],
+  "basis": "Depth range 5 - 40 m, usually 5 - 15 m（FishBase）"
+ },
+ {
+  "key": "n32_spotshrimpgoby2",
+  "depth": [
+   0,
+   15
+  ],
+  "basis": "Depth range 0 - 15 m（FishBase，沒有 usually；文字另寫 to a depth over 20 m）"
+ },
+ {
+  "key": "n32_railwaygoby",
+  "depth": [
+   3,
+   30
+  ],
+  "basis": "Depth range 2 - 30 m, usually 3 - 30 m（FishBase）"
+ },
+ {
+  "key": "n32_citrongoby",
+  "depth": [
+   2,
+   20
+  ],
+  "basis": "Depth range 0 - 20 m, usually 2 - 20 m（FishBase）"
+ },
+ {
+  "key": "n32_twostripegoby",
+  "depth": [
+   1,
+   30
+  ],
+  "basis": "Depth range 1 - 45 m, usually 1 - 30 m（FishBase）"
+ },
+ {
+  "key": "n32_bandedcoris",
+  "depth": [
+   2,
+   15
+  ],
+  "basis": "Depth range 2 - 30 m, usually 2 - 15 m（FishBase）"
+ },
+ {
+  "key": "n32_bluestripedfang",
+  "depth": [
+   1,
+   40
+  ],
+  "basis": "Depth range 1 - 40 m（FishBase，沒有 usually）"
+ },
+ {
+  "key": "n32_blackcombtooth",
+  "depth": [
+   1,
+   20
+  ],
+  "basis": "Depth range 1 - 20 m（FishBase，沒有 usually）"
+ },
+ {
+  "key": "n32_yaeyamablenny",
+  "depth": [
+   0,
+   15
+  ],
+  "basis": "Depth range 0 - 15 m（FishBase，沒有 usually）"
+ },
+ {
+  "key": "n32_latticedsandperch",
+  "depth": [
+   0,
+   100
+  ],
+  "basis": "Depth range 0 - 100 m（FishBase，沒有 usually）"
+ },
+ {
+  "key": "n32_cylsandperch",
+  "depth": [
+   1,
+   20
+  ],
+  "basis": "Depth range 1 - 20 m（FishBase，沒有 usually）"
+ },
+ {
+  "key": "n32_blackdotsandperch",
+  "depth": [
+   3,
+   50
+  ],
+  "basis": "Depth range 3 - 50 m（FishBase，沒有 usually）"
+ },
+ {
+  "key": "n32_redbaranthias",
+  "depth": [
+   10,
+   60
+  ],
+  "basis": "Depth range 10 - 91 m, usually 10 - 60 m（FishBase）"
+ },
+ {
+  "key": "n32_amethystanthias",
+  "depth": [
+   0,
+   70
+  ],
+  "basis": "Depth range 0 - 70 m（FishBase，沒有 usually）"
+ },
+ {
+  "key": "n32_redbeltanthias",
+  "depth": [
+   10,
+   58
+  ],
+  "basis": "Depth range 10 - 133 m, usually 10 - 58 m（FishBase）"
+ },
+ {
+  "key": "n32_orangelinedcard",
+  "depth": [
+   2,
+   60
+  ],
+  "basis": "Depth range 2 - 60 m（FishBase，沒有 usually）"
+ },
+ {
+  "key": "n32_orbiccard",
+  "depth": [
+   0,
+   5
+  ],
+  "basis": "Depth range 0 - 5 m（FishBase，沒有 usually）"
+ },
+ {
+  "key": "n32_sawcheekcard",
+  "depth": [
+   3,
+   50
+  ],
+  "basis": "Depth range 3 - 50 m（FishBase，沒有 usually）"
+ },
+ {
+  "key": "n32_sevenstripecard",
+  "depth": [
+   1,
+   4
+  ],
+  "basis": "Depth range 1 - 4 m（FishBase）"
+ }
+]

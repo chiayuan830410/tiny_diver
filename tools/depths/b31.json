@@ -1,0 +1,242 @@
+[
+ {
+  "key": "n31_lunulatus",
+  "depth": [
+   0,
+   60
+  ],
+  "basis": "\"depth range 0 - 60 m\"（沒寫 usually）FishBase"
+ },
+ {
+  "key": "n31_semeion",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "\"depth range 0 - 50 m\"（沒寫 usually）FishBase"
+ },
+ {
+  "key": "n31_wiebeli",
+  "depth": [
+   4,
+   25
+  ],
+  "basis": "\"depth range 4 - 25 m\"（沒寫 usually）FishBase"
+ },
+ {
+  "key": "n31_quadrimac",
+  "depth": [
+   2,
+   15
+  ],
+  "basis": "\"usually 2 - 15 m\"（全範圍 0 - 43 m）FishBase"
+ },
+ {
+  "key": "n31_singularius",
+  "depth": [
+   15,
+   40
+  ],
+  "basis": "\"usually 15 - 40 m\"（全範圍 2 - 250 m）FishBase"
+ },
+ {
+  "key": "n31_monoceros",
+  "depth": [
+   2,
+   30
+  ],
+  "basis": "\"depth range 2 - 30 m\"（沒寫 usually）FishBase"
+ },
+ {
+  "key": "n31_coradion",
+  "depth": [
+   3,
+   30
+  ],
+  "basis": "\"depth range 3 - 30 m\"（沒寫 usually）FishBase"
+ },
+ {
+  "key": "n31_argentatus",
+  "depth": [
+   5,
+   20
+  ],
+  "basis": "\"depth range 5 - 20 m\"（沒寫 usually）FishBase.de"
+ },
+ {
+  "key": "n31_ferrugata",
+  "depth": [
+   6,
+   30
+  ],
+  "basis": "\"depth range 6 - 30 m\"（沒寫 usually）FishBase"
+ },
+ {
+  "key": "n31_septentrionalis",
+  "depth": [
+   5,
+   15
+  ],
+  "basis": "\"depth range 5 - 15 m\"（沒寫 usually）FishBase.de"
+ },
+ {
+  "key": "n31_semifasciatus",
+  "depth": [
+   15,
+   100
+  ],
+  "basis": "\"depth range 15 - 100 m\"（沒寫 usually）FishBase"
+ },
+ {
+  "key": "n31_weberi",
+  "depth": [
+   3,
+   40
+  ],
+  "basis": "\"depth range 3 - 40 m\"（沒寫 usually）FishBase"
+ },
+ {
+  "key": "n31_bengalensis",
+  "depth": [
+   1,
+   6
+  ],
+  "basis": "\"depth range 1 - 6 m\"（沒寫 usually）FishBase.de"
+ },
+ {
+  "key": "n31_dickii",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "\"depth range 0 - 20 m\"（沒寫 usually）FishBase.de"
+ },
+ {
+  "key": "n31_hemiglyph",
+  "depth": [
+   1,
+   20
+  ],
+  "basis": "\"depth range 1 - 20 m\"（沒寫 usually）FishBase"
+ },
+ {
+  "key": "n31_watanabei",
+  "depth": [
+   21,
+   81
+  ],
+  "basis": "\"depth range 21 - 81 m\"（沒寫 usually）FishBase.de"
+ },
+ {
+  "key": "n31_philippinus",
+  "depth": [
+   1,
+   20
+  ],
+  "basis": "\"depth range 1 - 20 m\"（沒寫 usually；生物學段寫 adults \"from 2 to over 12 m\"）FishBase.de"
+ },
+ {
+  "key": "n31_nigroris",
+  "depth": [
+   2,
+   23
+  ],
+  "basis": "\"depth range 2 - 23 m\"（沒寫 usually）FishBase"
+ },
+ {
+  "key": "n31_unimaculata",
+  "depth": [
+   0,
+   3
+  ],
+  "basis": "\"depth range 0 - 3 m\"（沒寫 usually）FishBase.de"
+ },
+ {
+  "key": "n31_rex",
+  "depth": [
+   1,
+   6
+  ],
+  "basis": "生物學段 adults \"found in 1-6 m\"（全範圍 1 - 20 m）FishBase.de"
+ },
+ {
+  "key": "n31_richardsoni",
+  "depth": [
+   5,
+   25
+  ],
+  "basis": "\"depth range 5 - 25 m\"（沒寫 usually）FishBase"
+ },
+ {
+  "key": "n31_johnstonianus",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "\"depth range 0 - 30 m\"（沒寫 usually）FishBase.de"
+ },
+ {
+  "key": "n31_notatus",
+  "depth": [
+   1,
+   12
+  ],
+  "basis": "\"depth range 1 - 12 m\"（沒寫 usually）FishBase.de"
+ },
+ {
+  "key": "n31_japonicus",
+  "depth": [
+   5,
+   15
+  ],
+  "basis": "\"usually 5 - 15 m\"（全範圍 1 - 20 m）FishBase"
+ },
+ {
+  "key": "n31_nigricauda",
+  "depth": [
+   2,
+   15
+  ],
+  "basis": "\"usually 2 - 15 m\"（全範圍 0 - 30 m）FishBase.de"
+ },
+ {
+  "key": "n31_lopezi",
+  "depth": [
+   20,
+   50
+  ],
+  "basis": "\"depth range 20 - 50 m\"（另寫 \"Usually found in waters deeper than 6 m\"）FishBase"
+ },
+ {
+  "key": "n31_leucopareius",
+  "depth": [
+   1,
+   85
+  ],
+  "basis": "\"depth range 1 - 85 m\", \"usually 1 - 85 m\" FishBase"
+ },
+ {
+  "key": "n31_fuscescens",
+  "depth": [
+   1,
+   50
+  ],
+  "basis": "\"depth range 1 - 50 m\"（沒寫 usually）FishBase.de"
+ },
+ {
+  "key": "n31_spinus",
+  "depth": [
+   1,
+   20
+  ],
+  "basis": "\"usually 1 - 20 m\"（全範圍 1 - 50 m）FishBase"
+ },
+ {
+  "key": "n31_javus",
+  "depth": [
+   2,
+   20
+  ],
+  "basis": "\"usually 2 - 20 m\"（全範圍 0 - 20 m）FishBase"
+ }
+]

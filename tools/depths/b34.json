@@ -1,0 +1,242 @@
+[
+ {
+  "key": "n34_zebrahorn",
+  "depth": [
+   0,
+   200
+  ],
+  "basis": "\"depth range 0 - 200 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n34_japwobbe",
+  "depth": [
+   0,
+   200
+  ],
+  "basis": "\"depth range 0 - 200 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n34_whitespotbamboo",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "\"depth range 0 - 50 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n34_javacownose",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "頁面沒寫深度（只寫海灣、河口、珊瑚礁附近），先用遊戲的整個深度 0～30 公尺 FishBase"
+ },
+ {
+  "key": "n34_bandedhound",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "頁面沒寫深度（只寫 \"shallow water close inshore\"），先用遊戲的整個深度 0～30 公尺 FishBase"
+ },
+ {
+  "key": "n34_almaco",
+  "depth": [
+   30,
+   35
+  ],
+  "basis": "\"usually 30 - 35 m\"（全範圍 5～245 公尺）FishBase"
+ },
+ {
+  "key": "n34_yellowspotjack",
+  "depth": [
+   0,
+   100
+  ],
+  "basis": "\"depth range ? - 100 m\"（最淺沒寫，用 0）FishBase"
+ },
+ {
+  "key": "n34_orangespotjack",
+  "depth": [
+   2,
+   70
+  ],
+  "basis": "\"depth range 2 - 70 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n34_kawakawa",
+  "depth": [
+   0,
+   200
+  ],
+  "basis": "\"depth range 0 - 200 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n34_wahoo",
+  "depth": [
+   0,
+   12
+  ],
+  "basis": "\"usually 0 - 12 m\"（全範圍 0～20 公尺）FishBase"
+ },
+ {
+  "key": "n34_whitespeckgr",
+  "depth": [
+   20,
+   60
+  ],
+  "basis": "\"depth range 20 - 60 m\"、\"Adults usually found deeper than 20 m\" FishBase"
+ },
+ {
+  "key": "n34_longfingr",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "\"depth range ? - 50 m\"（最淺沒寫，用 0）FishBase"
+ },
+ {
+  "key": "n34_squaretailgr",
+  "depth": [
+   1,
+   20
+  ],
+  "basis": "\"depth range 1 - 20 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n34_midnightsnap",
+  "depth": [
+   0,
+   90
+  ],
+  "basis": "\"depth range 0 - 90 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n34_dorysnap",
+  "depth": [
+   3,
+   35
+  ],
+  "basis": "\"depth range 3 - 35 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n34_orangefinemp",
+  "depth": [
+   15,
+   120
+  ],
+  "basis": "\"depth range 15 - 120 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n34_yellowlipemp",
+  "depth": [
+   0,
+   150
+  ],
+  "basis": "\"Usually found in shallow water to depths of 150 m\"（全範圍 0～150 公尺；\"usually\" 沒給數字，用全範圍）FishBase"
+ },
+ {
+  "key": "n34_goldspotsweet",
+  "depth": [
+   2,
+   80
+  ],
+  "basis": "\"depth range 2 - 80 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n34_zebramoray",
+  "depth": [
+   0,
+   4
+  ],
+  "basis": "\"Benthic from 1-39 m, usually at <4 m\"（另寫 depth range 3 - 50 m）FishBase"
+ },
+ {
+  "key": "n34_leopardmoray",
+  "depth": [
+   1,
+   35
+  ],
+  "basis": "\"Benthic at 1-35 m\"（另寫 depth range 5 - 60 m）FishBase"
+ },
+ {
+  "key": "n34_yellowspotscorp",
+  "depth": [
+   2,
+   15
+  ],
+  "basis": "\"usually 2 - 15 m\"（全範圍 2～30 公尺）FishBase"
+ },
+ {
+  "key": "n34_plaintaillion",
+  "depth": [
+   20,
+   60
+  ],
+  "basis": "\"usually 20 - ? m\"（全範圍 15～60 公尺，最深用全範圍的 60）FishBase"
+ },
+ {
+  "key": "n34_wartyfrog",
+  "depth": [
+   1,
+   15
+  ],
+  "basis": "\"depth range 1 - 15 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n34_robustghost",
+  "depth": [
+   0,
+   25
+  ],
+  "basis": "\"usually 0 - 25 m\"（全範圍也是 0～25 公尺）FishBase"
+ },
+ {
+  "key": "n34_schultzpipe",
+  "depth": [
+   2,
+   30
+  ],
+  "basis": "\"depth range 2 - 30 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n34_bridledtrigger",
+  "depth": [
+   18,
+   186
+  ],
+  "basis": "\"usually 18 - ? m\"（全範圍 8～186 公尺，最深用全範圍的 186）FishBase"
+ },
+ {
+  "key": "n34_spottedtoby",
+  "depth": [
+   10,
+   36
+  ],
+  "basis": "\"depth range 10 - 36 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n34_guineafowlpuffer",
+  "depth": [
+   1,
+   73
+  ],
+  "basis": "\"depth range 1 - 73 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n34_longspineporc",
+  "depth": [
+   2,
+   35
+  ],
+  "basis": "\"usually 2 - 35 m\"（全範圍 2～200 公尺）FishBase"
+ },
+ {
+  "key": "n34_broomfile",
+  "depth": [
+   0,
+   18
+  ],
+  "basis": "\"depth range 0 - 18 m\"（沒有 usually）FishBase"
+ }
+]

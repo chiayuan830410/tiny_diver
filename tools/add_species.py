@@ -1,34 +1,26 @@
 #!/usr/bin/env python3
-"""把一批查證過的生物加進遊戲：先寫 SPEC.md 的表，再寫 src/species.ts，最後更新測試裡的種數。
-用法：python3 tools/add_species.py tools/batches/bN.py
-批次檔是一個 Python 字典：title、intro、notes（清單）、species（每筆：key, 中文名, 學名, 罰金萬, 野外特性, 遊戲規則, TS 欄位, rows, pal）。"""
-import sys, re, ast, json
-B = ast.literal_eval(open(sys.argv[1], encoding='utf8').read())
-sp = open('src/species.ts', encoding='utf8').read()
-n0 = len(re.findall(r"\n  \{ key: '", sp)); D = B['species']; n1 = n0 + len(D)
-keys = set(re.findall(r"key: '(\w+)'", sp))
-for d in D:
-    assert d[0] not in keys, 'duplicate key ' + d[0]; keys.add(d[0])
-    W = max(len(r) for r in d[7]); d[7][:] = [r.ljust(W, '.') for r in d[7]]   # 每一列補到一樣寬
-    for r in d[7]:
-        for ch in r: assert ch == '.' or ch in d[8], ('no colour', d[0], ch)
-# 1. SPEC
-s = open('SPEC.md', encoding='utf8').read()
-s = re.sub(r"## 8\. 生物（\d+ 種）", f"## 8. 生物（{n1} 種）", s, count=1)
-tbl = "\n".join(f"| {n0+i} | {d[1]} {d[2]} | {d[4]} | {d[5]} | {d[3]:g} |" for i, d in enumerate(D))
-notes = "\n".join("- " + x for x in B.get('notes', []))
-sec = f"### {B['title']}（{n0}～{n1-1}）\n\n{B['intro']}\n\n| 編號 | 生物 | 查到的野外特性 | 遊戲裡的規則 | 萬 |\n|---|---|---|---|---|\n{tbl}\n\n{notes}\n\n"
-a = s.index("### 第三批生物（69～102）"); s = s[:a] + sec + s[a:]
-open('SPEC.md', 'w', encoding='utf8').write(s)
-# 2. species.ts
-add = f"  // ---- {B['title']}（習性查證見 SPEC） ----\n"
-for d in D:
-    pal = "{ " + ", ".join(f"{k}: '{v}'" for k, v in d[8].items()) + " }"
-    rows = "[" + ", ".join("'" + r + "'" for r in d[7]) + "]"
-    add += f"  {{ key: '{d[0]}', name: '{d[1]}', fine: {d[3]*10:g}, hw: {len(d[7][0])/2:g}, hh: {len(d[7])/2:g}, left: true, {d[6]},\n    rows: {rows}, pal: {pal} }},\n"
-i = sp.rindex("];"); open('src/species.ts', 'w', encoding='utf8').write(sp[:i] + add + sp[i:])
-# 3. 測試裡的種數
-for f in ['test/sim.test.mjs', 'test/e2e.mjs']:
-    t = open(f, encoding='utf8').read(); t = t.replace(f"{n0} 種", f"{n1} 種").replace(f"length, {n0})", f"length, {n1})").replace(f"size, {n0})", f"size, {n1})").replace(f"1／{n0}", f"1／{n1}")
-    open(f, 'w', encoding='utf8').write(t)
-print(n0, '->', n1)
+"""把一批查證過的生物加進遊戲的資料。用法：python3 tools/add_species.py 批次.py extras.json [要跳過的 key ...]
+批次檔：Python 字典，species 每筆是 (key, 中文名, 學名, 罰金萬, 野外的習性, 遊戲裡的規則, TS 欄位, rows, pal)。
+extras：JSON 陣列，每筆 key、depth、depth_basis、act、act_conf、act_basis、day_visible、source。
+寫進：src/species.ts（圖和行為）、tools/info/info.json（學名、規則；習性先放 raw，等拆欄）、tools/depths/、tools/diel/diel.json。
+之後要跑：tools/depths.py、tools/diel.py、tools/sleep.py、tools/table.py。"""
+import sys, re, ast, json, os
+batch, extras, skip = sys.argv[1], sys.argv[2], set(sys.argv[3:])
+B = ast.literal_eval(open(batch, encoding='utf8').read()); X = {x['key']: x for x in json.load(open(extras))}
+lit = lambda v: ast.literal_eval(v) if isinstance(v, str) else v
+sp = open('src/species.ts', encoding='utf8').read(); keys = set(re.findall(r"key: '(\w+)'", sp))
+info = json.load(open('tools/info/info.json')); diel = json.load(open('tools/diel/diel.json')); depths, add = [], ''
+for key, name, sci, fine, habits, rules, ts, rows, pal in B['species']:
+    if key in skip: continue
+    assert key not in keys, 'duplicate key ' + key; keys.add(key)
+    rows, pal, x = lit(rows), lit(pal), X[key]; W = max(map(len, rows)); rows = [r.ljust(W, '.') for r in rows]
+    assert all(ch == '.' or ch in pal for r in rows for ch in r), ('no colour', key)
+    ts = re.sub(r",?\s*(minY|maxY): \d+", '', ts)   # 深度一律用深度表
+    add += f"  {{ key: '{key}', name: '{name}', fine: {float(fine) * 10:g}, hw: {W / 2:g}, hh: {len(rows) / 2:g}, left: true, {ts},\n    rows: {json.dumps(rows).replace(chr(34), chr(39))}, pal: {{ " + ', '.join(f"{k}: '{v}'" for k, v in pal.items()) + " } },\n"
+    info[key] = {'sci': sci, 'raw': habits, 'rules': rules, 'source': x.get('source')}
+    if x.get('depth'): depths.append({'key': key, 'depth': x['depth'], 'basis': x.get('depth_basis')})
+    diel.append({'key': key, 'name': name, 'sci': sci, 'act': x.get('act', 'both'), 'conf': x.get('act_conf', 'low'), 'basis': x.get('act_basis'), 'source': x.get('source'), 'day_visible': x.get('day_visible')})
+i = sp.rindex('];\n\nexport const SP'); open('src/species.ts', 'w', encoding='utf8').write(sp[:i] + add + sp[i:])
+dump = lambda o, p: json.dump(o, open(p, 'w'), ensure_ascii=False, indent=1)
+dump(info, 'tools/info/info.json'); dump(diel, 'tools/diel/diel.json'); dump(depths, 'tools/depths/' + os.path.basename(batch).replace('.py', '.json'))
+print('added', add.count("{ key: '"), 'total', len(keys))
