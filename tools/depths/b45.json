@@ -1,0 +1,138 @@
+[
+ {
+  "key": "n45_tubastraea",
+  "depth": [
+   1,
+   37
+  ],
+  "basis": "\"depth range 1 - 37 m\" SeaLifeBase"
+ },
+ {
+  "key": "n45_fungia",
+  "depth": [
+   3,
+   20
+  ],
+  "basis": "\"depth range 3 - 20 m\" SeaLifeBase"
+ },
+ {
+  "key": "n45_galaxea",
+  "depth": [
+   3,
+   25
+  ],
+  "basis": "\"depth range 3 - 25 m\" SeaLifeBase"
+ },
+ {
+  "key": "n45_plerogyra",
+  "depth": [
+   0,
+   40
+  ],
+  "basis": "\"depth range 0 - 40 m\" SeaLifeBase"
+ },
+ {
+  "key": "n45_pocillopora",
+  "depth": [
+   1,
+   15
+  ],
+  "basis": "\"usually 1 - 15 m\" SeaLifeBase（範圍 0～26 公尺）"
+ },
+ {
+  "key": "n45_diploastrea",
+  "depth": [
+   3,
+   56
+  ],
+  "basis": "\"depth range 3 - 56 m\" SeaLifeBase（維基 \"down to 30 m\"）"
+ },
+ {
+  "key": "n45_lobophyllia",
+  "depth": [
+   6,
+   30
+  ],
+  "basis": "\"depth range 6 - 30 m\" SeaLifeBase"
+ },
+ {
+  "key": "n45_turbinaria",
+  "depth": [
+   0,
+   40
+  ],
+  "basis": "\"depth range 0 - 40 m\" SeaLifeBase"
+ },
+ {
+  "key": "n45_acropora",
+  "depth": [
+   0,
+   52
+  ],
+  "basis": "\"depth range 0 - 52 m\" SeaLifeBase（\"Common at shallow to intermediate depths\"）"
+ },
+ {
+  "key": "n45_heliopora",
+  "depth": [
+   0,
+   3
+  ],
+  "basis": "\"depth range 0 - 3 m\"、\"typically less than 2 m\" SeaLifeBase"
+ },
+ {
+  "key": "n45_tubipora",
+  "depth": [
+   2,
+   20
+  ],
+  "basis": "\"usually found in habitats ranging from 2 to 20 m\"（維基）；SeaLifeBase 3～15 公尺"
+ },
+ {
+  "key": "n45_cinachyrella",
+  "depth": [
+   5,
+   84
+  ],
+  "basis": "\"depth range 5 - 84 m\" SeaLifeBase"
+ },
+ {
+  "key": "n45_ophiocoma",
+  "depth": [
+   0,
+   1
+  ],
+  "basis": "\"strictly in the intertidal\"（維基）——只住潮間帶"
+ },
+ {
+  "key": "n45_ophiarachnella",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "\"depth range 0 - 50 m\" SeaLifeBase"
+ },
+ {
+  "key": "n45_anneissia",
+  "depth": [
+   5,
+   25
+  ],
+  "basis": "\"Most common at 5–25 m\"（維基）；SeaLifeBase 0～50 公尺"
+ },
+ {
+  "key": "n45_lamprometra",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "\"depth range 0 - 50 m\" SeaLifeBase"
+ },
+ {
+  "key": "n45_protula",
+  "depth": [
+   0,
+   25
+  ],
+  "basis": "\"Subtidal\" \"to at least 25m\"（維基）"
+ }
+]

@@ -1,0 +1,242 @@
+[
+ {
+  "key": "n42_blacktip",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "\"usually 0 - 30 m\" FishBase（depth range 0 - 140 m）"
+ },
+ {
+  "key": "n42_spottail",
+  "depth": [
+   1,
+   73
+  ],
+  "basis": "\"usually 1 - 73 m\" FishBase（depth range 0 - 140 m）"
+ },
+ {
+  "key": "n42_spinner",
+  "depth": [
+   0,
+   100
+  ],
+  "basis": "\"depth range 0 - 100 m, usually 0 - ? m\" FishBase（usually 沒寫最深，用整個範圍）"
+ },
+ {
+  "key": "n42_pinkray",
+  "depth": [
+   0,
+   200
+  ],
+  "basis": "\"lagoon and seaward sand flats from the intertidal to at least 200 m\"、\"depth range 0 - 200 m\" FishBase"
+ },
+ {
+  "key": "n42_redray",
+  "depth": [
+   10,
+   50
+  ],
+  "basis": "\"depth range 10 - 50 m\" FishBase"
+ },
+ {
+  "key": "n42_oceanicmanta",
+  "depth": [
+   0,
+   1000
+  ],
+  "basis": "\"depth range 0 - 1000 m\" FishBase（沒有 usually）"
+ },
+ {
+  "key": "n42_smallspotdart",
+  "depth": [
+   0,
+   3
+  ],
+  "basis": "\"depth range 0 - 3 m\" FishBase"
+ },
+ {
+  "key": "n42_talang",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "\"depth range ? - 50 m\" FishBase（最淺沒寫，填 0）"
+ },
+ {
+  "key": "n42_needlescaly",
+  "depth": [
+   20,
+   50
+  ],
+  "basis": "\"depth range 20 - 50 m\" FishBase"
+ },
+ {
+  "key": "n42_pilot",
+  "depth": [
+   0,
+   300
+  ],
+  "basis": "\"depth range 0 - 300 m\" FishBase（沒有 usually）"
+ },
+ {
+  "key": "n42_torpedoscad",
+  "depth": [
+   20,
+   100
+  ],
+  "basis": "\"depth range 20 - 100 m\" FishBase"
+ },
+ {
+  "key": "n42_barcheekjack",
+  "depth": [
+   0,
+   200
+  ],
+  "basis": "\"depth range 0 - 200 m\" FishBase（沒有 usually；成魚 \"in shallow water along edges of steep outer reef and lagoon slopes\"）"
+ },
+ {
+  "key": "n42_yellowstripescad",
+  "depth": [
+   1,
+   50
+  ],
+  "basis": "\"depth range 1 - 50 m\" FishBase"
+ },
+ {
+  "key": "n42_amberjack",
+  "depth": [
+   18,
+   72
+  ],
+  "basis": "\"usually 18 - 72 m\" FishBase（depth range 1 - 385 m）"
+ },
+ {
+  "key": "n42_skipjack",
+  "depth": [
+   0,
+   260
+  ],
+  "basis": "\"depth range 0 - 260 m, usually 0 - ? m\" FishBase（usually 沒寫最深，用整個範圍）"
+ },
+ {
+  "key": "n42_doublelinemack",
+  "depth": [
+   15,
+   50
+  ],
+  "basis": "\"depth range 15 - 50 m\" FishBase"
+ },
+ {
+  "key": "n42_stripedbonito",
+  "depth": [
+   1,
+   167
+  ],
+  "basis": "\"depth range 1 - 167 m\" FishBase（沒有 usually）"
+ },
+ {
+  "key": "n42_sawtoothcuda",
+  "depth": [
+   3,
+   20
+  ],
+  "basis": "\"depth range 3 - 20 m\" FishBase"
+ },
+ {
+  "key": "n42_obtusecuda",
+  "depth": [
+   5,
+   15
+  ],
+  "basis": "\"depth range 5 - 200 m, usually ? - 15 m\" FishBase（usually 沒寫最淺，用整個範圍的 5）"
+ },
+ {
+  "key": "n42_flatneedle",
+  "depth": [
+   0,
+   3
+  ],
+  "basis": "\"depth range 0 - 3 m\" FishBase"
+ },
+ {
+  "key": "n42_keeltailneedle",
+  "depth": [
+   0,
+   2
+  ],
+  "basis": "\"usually 0 - 2 m\" FishBase（depth range 0 - ? m）"
+ },
+ {
+  "key": "n42_dussumierhb",
+  "depth": [
+   0,
+   6
+  ],
+  "basis": "\"depth range 0 - 6 m\" FishBase"
+ },
+ {
+  "key": "n42_viridishb",
+  "depth": [
+   0,
+   1
+  ],
+  "basis": "\"depth range 0 - 1 m\" FishBase"
+ },
+ {
+  "key": "n42_bluespotmullet",
+  "depth": [
+   0,
+   3
+  ],
+  "basis": "\"depth range 0 - 3 m\" FishBase"
+ },
+ {
+  "key": "n42_fringelipmullet",
+  "depth": [
+   0,
+   3
+  ],
+  "basis": "\"depth range 0 - 3 m\" FishBase"
+ },
+ {
+  "key": "n42_squaretailmullet",
+  "depth": [
+   0,
+   5
+  ],
+  "basis": "\"depth range 0 - 5 m\" FishBase"
+ },
+ {
+  "key": "n42_flatheadmullet",
+  "depth": [
+   0,
+   10
+  ],
+  "basis": "\"usually 0 - 10 m\" FishBase（depth range 0 - 120 m）"
+ },
+ {
+  "key": "n42_hardyhead",
+  "depth": [
+   1,
+   39
+  ],
+  "basis": "\"depth range 1 - 39 m\" FishBase"
+ },
+ {
+  "key": "n42_fourspotherring",
+  "depth": [
+   0,
+   13
+  ],
+  "basis": "\"depth range 0 - 13 m\" FishBase"
+ },
+ {
+  "key": "n42_silverstripe",
+  "depth": [
+   0,
+   40
+  ],
+  "basis": "\"depth range ? - 40 m\" FishBase（最淺沒寫，填 0）"
+ }
+]

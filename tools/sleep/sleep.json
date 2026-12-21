@@ -6286,5 +6286,861 @@
   "level": "species",
   "source": "https://saveourseas.com/worldofsharks/do-sharks-sleep",
   "note": "Save Our Seas：鼬鯊可依速度切換兩種呼吸方式；Elasmo Research 提到墨西哥有鼬鯊進洞靜止，屬零星觀察"
+ },
+ "n42_blacktip": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_spottail": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_spinner": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_pinkray": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_redray": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_oceanicmanta": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_smallspotdart": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_talang": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_needlescaly": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_pilot": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_torpedoscad": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_barcheekjack": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_yellowstripescad": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_amberjack": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_skipjack": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_doublelinemack": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_stripedbonito": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_sawtoothcuda": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_obtusecuda": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_flatneedle": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_keeltailneedle": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_dussumierhb": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_viridishb": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_bluespotmullet": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_fringelipmullet": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_squaretailmullet": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_flatheadmullet": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_hardyhead": {
+  "mode": "swim",
+  "time": "day",
+  "where": "白天在岸邊成群、不太活動，天黑後散開到礁上方表層吃浮游生物",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n42_fourspotherring": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n42_silverstripe": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n43_brownriggii": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石縫隙、石塊下或珊瑚之間不動",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_glauca": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石縫隙、石塊下或珊瑚之間不動",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_biocellata": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石縫隙、石塊下或珊瑚之間不動",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_prosopotaenia": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石縫隙、石塊下或珊瑚之間不動",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_labiatus": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石縫隙、石塊下或珊瑚之間不動",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_amboinensis": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石縫隙、石塊下或珊瑚之間不動",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_chrysurus": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石縫隙、石塊下或珊瑚之間不動",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_fasciolatus": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石縫隙、石塊下或珊瑚之間不動（Hobson 1974 的 Pomacentrus jenkinsi 可能就是本種的舊名，沒核對）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_sordidus": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲在岩石遮蔽下",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_notata": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "黃昏從水層降下，夜裡各自鑽進珊瑚縫或洞裡",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_cyanomos": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石縫隙、石塊下或珊瑚之間不動",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_adiergastos": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡貼在礁石或珊瑚遮蔽處不動",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_octofasciatus": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡貼在礁石或珊瑚遮蔽處不動",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_selene": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡貼在礁石或珊瑚遮蔽處不動",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_diphreutes": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡貼在礁石或珊瑚遮蔽處不動",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_nippon": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡貼在礁石或珊瑚遮蔽處不動",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_melanosoma": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石或珊瑚遮蔽處",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_interrupta": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡深藏在珊瑚之間不動",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_nox": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡深藏在珊瑚之間不動",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_multifasciata": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石或珊瑚遮蔽處",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n43_guttatus": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "黃昏降到礁上，夜裡躲在礁石遮蔽處或窄縫",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf ; https://seafriends.org.nz/indepth/sleeping_fish.htm",
+  "note": null
+ },
+ "n43_xanthopterus": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "黃昏降到礁上，夜裡躲在礁石遮蔽處或窄縫",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf ; https://seafriends.org.nz/indepth/sleeping_fish.htm",
+  "note": null
+ },
+ "n43_maculiceps": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "黃昏降到礁上，夜裡躲在礁石遮蔽處或窄縫",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf ; https://seafriends.org.nz/indepth/sleeping_fish.htm",
+  "note": null
+ },
+ "n43_flavescens": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "黃昏降到礁上，夜裡塞在珊瑚之間",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/703/hobson.pdf",
+  "note": null
+ },
+ "n43_thynnoides": {
+  "mode": "rest",
+  "time": "night",
+  "where": "晚上睡在礁上，身上變成斑駁的花紋",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Naso-thynnoides.html",
+  "note": null
+ },
+ "n43_punctatus": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡睡在礁石縫隙",
+  "level": "family",
+  "source": "https://en.wikipedia.org/wiki/Rabbitfish",
+  "note": null
+ },
+ "n43_punctatissimus": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡睡在礁石縫隙",
+  "level": "family",
+  "source": "https://en.wikipedia.org/wiki/Rabbitfish",
+  "note": null
+ },
+ "n43_canaliculatus": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡睡在礁石縫隙",
+  "level": "family",
+  "source": "https://en.wikipedia.org/wiki/Rabbitfish",
+  "note": null
+ },
+ "n43_unimaculatus": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡睡在礁石縫隙",
+  "level": "family",
+  "source": "https://en.wikipedia.org/wiki/Rabbitfish",
+  "note": null
+ },
+ "n43_maculata": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "查不到（表層洋游魚，Hobson 1974 和 Seafriends 都沒寫）",
+  "level": "unknown",
+  "source": null,
+  "note": null
+ },
+ "n44_adusta": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "白天躲在洞裡或岩棚下",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Myripristis-adusta.html",
+  "note": null
+ },
+ "n44_vittata": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "白天成群待在斷崖的洞穴和岩棚裡（頁面寫在洞穴和岩棚聚群、夜行性）",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Myripristis-vittata.html",
+  "note": null
+ },
+ "n44_kuntee": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "白天躲在礁旁的洞穴、小縫隙和珊瑚間隙",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Myripristis_kuntee ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n44_pralinia": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "白天待在洞穴或岩棚（頁面寫住洞穴岩棚、夜行性）",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Myripristis-pralinia.html",
+  "note": null
+ },
+ "n44_tailspotsq": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "同屬（Hobson 1974 的 Holocentrus＝Sargocentron）白天躲在礁的縫隙和洞穴",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n44_redcoat": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "同屬（Hobson 1974 的 Holocentrus）白天躲在礁的縫隙和洞穴",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n44_tiere": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "白天躲在湧浪水道的洞和縫隙",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Sargocentron-tiere.html ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n44_lima": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "白天躲在礁縫深處",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Plectrypops-lima.html ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n44_spothawk": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "沒查到（同科習性不一致：副䱵屬晚上躲進珊瑚枝間或縫隙，Cirrhitops 晚上仍停在開闊處）",
+  "level": "unknown",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n44_goldhawk": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "沒查到",
+  "level": "unknown",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n44_whitespothawk": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "同屬晚上躲進珊瑚枝間（P. arcatus）或礁縫（P. forsteri）",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n44_twinspothawk": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "沒查到",
+  "level": "unknown",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n44_snydersand": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "沒查到",
+  "level": "unknown",
+  "source": "https://www.fishbase.se/summary/Parapercis-snyderi.html",
+  "note": null
+ },
+ "n44_yellowbarsand": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "沒查到",
+  "level": "unknown",
+  "source": "https://www.fishbase.se/summary/Parapercis-xanthozona.html",
+  "note": null
+ },
+ "n44_luzonanthias": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "沒查到",
+  "level": "unknown",
+  "source": "https://www.fishbase.se/summary/Pseudanthias-luzonensis.html",
+  "note": null
+ },
+ "n44_onestripeanthias": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "沒查到",
+  "level": "unknown",
+  "source": "https://www.fishbase.se/summary/Pseudanthias-fasciatus.html",
+  "note": null
+ },
+ "n44_goldribbonsoap": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "沒查到",
+  "level": "unknown",
+  "source": "https://www.fishbase.de/summary/Aulacocephalus-temminckii.html",
+  "note": null
+ },
+ "n44_bluelinelongfin": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "白天躲在珊瑚和石頭下",
+  "level": "species",
+  "source": "https://www.fishbase.de/summary/Plesiops-coeruleolineatus.html ; https://en.wikipedia.org/wiki/Plesiops_coeruleolineatus",
+  "note": null
+ },
+ "n44_solorjaw": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "沒查到",
+  "level": "unknown",
+  "source": "https://www.fishbase.se/summary/Opistognathus-solorensis.html",
+  "note": null
+ },
+ "n44_glasseye": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "白天躲在岩石或珊瑚下、岩棚下，常成群、有固定的洞",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Heteropriacanthus-cruentatus.html ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n44_schwenkii": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "白天躲在洞裡",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Pempheris-schwenkii.html",
+  "note": null
+ },
+ "n44_vanicolensis": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "同屬白天躲在洞裡",
+  "level": "genus",
+  "source": "https://www.fishbase.se/summary/Pempheris-schwenkii.html ; https://seafriends.org.nz/indepth/sleeping_fish.htm",
+  "note": null
+ },
+ "n44_brassychub": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "沒查到（Hobson 1974：同屬晚上有單獨個體在海床上方游，沒寫在哪裡休息）",
+  "level": "unknown",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": null
+ },
+ "n44_stripey": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "沒查到（頁面只寫白天聚在岩棚下和洞穴，沒寫日夜）",
+  "level": "unknown",
+  "source": "https://www.fishbase.se/summary/Microcanthus-strigatus.html",
+  "note": null
+ },
+ "n44_hexagona": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "白天躲在洞裡或岩棚下",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Myripristis-hexagona.html",
+  "note": null
+ },
+ "n44_tripletail": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "沒查到（側躺漂浮頁面沒說是睡覺）",
+  "level": "unknown",
+  "source": "https://www.fishbase.se/summary/Lobotes-surinamensis.html",
+  "note": null
+ },
+ "n44_mojarra": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "沒查到",
+  "level": "unknown",
+  "source": "https://www.fishbase.se/summary/Gerres-oyena.html",
+  "note": null
+ },
+ "n44_shrimpfish": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "沒查到",
+  "level": "unknown",
+  "source": "https://www.fishbase.se/summary/Centriscus-scutatus.html",
+  "note": null
+ },
+ "n44_jarbua": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "沒查到",
+  "level": "unknown",
+  "source": "https://www.fishbase.se/summary/Terapon-jarbua.html",
+  "note": null
+ },
+ "n44_ponyfish": {
+  "mode": "unknown",
+  "time": "night",
+  "where": "沒查到睡在哪裡（頁面寫白天活動）",
+  "level": "unknown",
+  "source": "https://www.fishbase.se/summary/Leiognathus-equula.html",
+  "note": null
+ },
+ "n45_tubastraea": {
+  "mode": "attached",
+  "time": "none",
+  "where": "一直固著在原地",
+  "level": "species",
+  "source": "https://www.sealifebase.se/summary/Tubastraea-coccinea.html",
+  "note": null
+ },
+ "n45_fungia": {
+  "mode": "attached",
+  "time": "none",
+  "where": "成體躺在底上不動（不固著但不會移動）",
+  "level": "species",
+  "source": "https://www.sealifebase.se/summary/Fungia-fungites.html",
+  "note": null
+ },
+ "n45_galaxea": {
+  "mode": "attached",
+  "time": "none",
+  "where": "一直固著在原地",
+  "level": "species",
+  "source": "https://www.sealifebase.se/summary/Galaxea-fascicularis.html",
+  "note": null
+ },
+ "n45_plerogyra": {
+  "mode": "attached",
+  "time": "none",
+  "where": "一直固著在原地",
+  "level": "species",
+  "source": "https://www.sealifebase.se/summary/Plerogyra-sinuosa.html",
+  "note": null
+ },
+ "n45_pocillopora": {
+  "mode": "attached",
+  "time": "none",
+  "where": "一直固著在原地",
+  "level": "species",
+  "source": "https://www.sealifebase.se/summary/Pocillopora-damicornis.html",
+  "note": null
+ },
+ "n45_diploastrea": {
+  "mode": "attached",
+  "time": "none",
+  "where": "一直固著在原地",
+  "level": "species",
+  "source": "https://www.sealifebase.se/summary/Diploastrea-heliopora.html",
+  "note": null
+ },
+ "n45_lobophyllia": {
+  "mode": "attached",
+  "time": "none",
+  "where": "一直固著在原地",
+  "level": "species",
+  "source": "https://www.sealifebase.se/summary/Lobophyllia-hemprichii.html",
+  "note": null
+ },
+ "n45_turbinaria": {
+  "mode": "attached",
+  "time": "none",
+  "where": "一直固著在原地",
+  "level": "species",
+  "source": "https://www.sealifebase.se/summary/Turbinaria-reniformis.html",
+  "note": null
+ },
+ "n45_acropora": {
+  "mode": "attached",
+  "time": "none",
+  "where": "一直固著在原地",
+  "level": "species",
+  "source": "https://www.sealifebase.se/summary/Acropora-hyacinthus.html",
+  "note": null
+ },
+ "n45_heliopora": {
+  "mode": "attached",
+  "time": "none",
+  "where": "一直固著在原地",
+  "level": "species",
+  "source": "https://www.sealifebase.se/summary/Heliopora-coerulea.html",
+  "note": null
+ },
+ "n45_tubipora": {
+  "mode": "attached",
+  "time": "none",
+  "where": "一直固著在原地",
+  "level": "species",
+  "source": "https://www.sealifebase.se/summary/Tubipora-musica.html",
+  "note": null
+ },
+ "n45_cinachyrella": {
+  "mode": "attached",
+  "time": "none",
+  "where": "一直固著在原地",
+  "level": "species",
+  "source": "https://www.sealifebase.se/summary/Cinachyrella-australiensis.html",
+  "note": null
+ },
+ "n45_ophiocoma": {
+  "mode": "crevice",
+  "time": "unknown",
+  "where": "躲在礁台的縫隙、大石頭或碎石下（什麼時候躲沒寫）",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Ophiocoma_scolopendrina",
+  "note": null
+ },
+ "n45_ophiarachnella": {
+  "mode": "crevice",
+  "time": "unknown",
+  "where": "在縫隙裡（\"In crevices\"，什麼時候沒寫）",
+  "level": "species",
+  "source": "https://www.sealifebase.se/summary/Ophiarachnella-gorgonia.html",
+  "note": null
+ },
+ "n45_anneissia": {
+  "mode": "unknown",
+  "time": "night",
+  "where": "白天活動；晚上在哪裡、什麼姿勢沒寫",
+  "level": "species",
+  "source": "https://www.sealifebase.se/summary/Comanthus-bennetti.html",
+  "note": null
+ },
+ "n45_lamprometra": {
+  "mode": "unknown",
+  "time": "day",
+  "where": "白天通常躲起來（cryptic），躲在哪裡沒寫",
+  "level": "species",
+  "source": "https://www.sealifebase.se/summary/Lamprometra-palmata.html",
+  "note": null
+ },
+ "n45_protula": {
+  "mode": "attached",
+  "time": "none",
+  "where": "一直固著在原地",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Protula_bispiralis",
+  "note": null
  }
 }

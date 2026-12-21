@@ -1,0 +1,242 @@
+[
+ {
+  "key": "n43_brownriggii",
+  "depth": [
+   0,
+   12
+  ],
+  "basis": "\"depth range 0 - 12 m\" FishBase"
+ },
+ {
+  "key": "n43_glauca",
+  "depth": [
+   0,
+   3
+  ],
+  "basis": "\"depth range 0 - 3 m\" FishBase"
+ },
+ {
+  "key": "n43_biocellata",
+  "depth": [
+   0,
+   5
+  ],
+  "basis": "\"depth range 0 - 5 m\" FishBase"
+ },
+ {
+  "key": "n43_prosopotaenia",
+  "depth": [
+   1,
+   12
+  ],
+  "basis": "\"depth range 1 - 12 m\" FishBase"
+ },
+ {
+  "key": "n43_labiatus",
+  "depth": [
+   1,
+   3
+  ],
+  "basis": "\"depth range 1 - 3 m\" FishBase"
+ },
+ {
+  "key": "n43_amboinensis",
+  "depth": [
+   2,
+   40
+  ],
+  "basis": "\"depth range 2 - 40 m\" FishBase"
+ },
+ {
+  "key": "n43_chrysurus",
+  "depth": [
+   0,
+   5
+  ],
+  "basis": "\"depth range 0 - 5 m\" FishBase"
+ },
+ {
+  "key": "n43_fasciolatus",
+  "depth": [
+   1,
+   5
+  ],
+  "basis": "\"usually 1 - 5 m\"（全範圍 0 - 30 m）FishBase"
+ },
+ {
+  "key": "n43_sordidus",
+  "depth": [
+   0,
+   3
+  ],
+  "basis": "\"depth range 0 - 3 m\" FishBase"
+ },
+ {
+  "key": "n43_notata",
+  "depth": [
+   2,
+   15
+  ],
+  "basis": "\"depth range 2 - 15 m\" FishBase"
+ },
+ {
+  "key": "n43_cyanomos",
+  "depth": [
+   5,
+   30
+  ],
+  "basis": "\"depth range 5 - 30 m\" FishBase"
+ },
+ {
+  "key": "n43_adiergastos",
+  "depth": [
+   1,
+   30
+  ],
+  "basis": "\"depth range 1 - 30 m\" FishBase"
+ },
+ {
+  "key": "n43_octofasciatus",
+  "depth": [
+   3,
+   20
+  ],
+  "basis": "\"depth range 3 - 20 m\" FishBase"
+ },
+ {
+  "key": "n43_selene",
+  "depth": [
+   20,
+   50
+  ],
+  "basis": "\"usually 20 - 50 m\"（全範圍 8 - 50 m）FishBase"
+ },
+ {
+  "key": "n43_diphreutes",
+  "depth": [
+   5,
+   30
+  ],
+  "basis": "\"usually 5 - 30 m\"（全範圍 5 - 210 m）FishBase"
+ },
+ {
+  "key": "n43_nippon",
+  "depth": [
+   5,
+   30
+  ],
+  "basis": "\"depth range 5 - 30 m\" FishBase"
+ },
+ {
+  "key": "n43_melanosoma",
+  "depth": [
+   5,
+   30
+  ],
+  "basis": "\"depth range 5 - 30 m\" FishBase"
+ },
+ {
+  "key": "n43_interrupta",
+  "depth": [
+   12,
+   60
+  ],
+  "basis": "\"depth range 12 - 60 m\" FishBase"
+ },
+ {
+  "key": "n43_nox",
+  "depth": [
+   3,
+   70
+  ],
+  "basis": "\"depth range 3 - 70 m\" FishBase"
+ },
+ {
+  "key": "n43_multifasciata",
+  "depth": [
+   20,
+   70
+  ],
+  "basis": "\"usually 20 - 70 m\"（全範圍 7 - 100 m）FishBase"
+ },
+ {
+  "key": "n43_guttatus",
+  "depth": [
+   0,
+   10
+  ],
+  "basis": "\"depth range 0 - 10 m\" FishBase"
+ },
+ {
+  "key": "n43_xanthopterus",
+  "depth": [
+   5,
+   90
+  ],
+  "basis": "\"usually 5 - 90 m\"（全範圍 1 - 100 m）FishBase"
+ },
+ {
+  "key": "n43_maculiceps",
+  "depth": [
+   3,
+   15
+  ],
+  "basis": "\"usually 3 - 15 m\"（全範圍 1 - 15 m）FishBase"
+ },
+ {
+  "key": "n43_flavescens",
+  "depth": [
+   3,
+   46
+  ],
+  "basis": "\"usually 3 - 46 m\"（全範圍 2 - 46 m）FishBase"
+ },
+ {
+  "key": "n43_thynnoides",
+  "depth": [
+   10,
+   40
+  ],
+  "basis": "\"usually 10 - ? m\"（全範圍 2 - 40 m）FishBase"
+ },
+ {
+  "key": "n43_punctatus",
+  "depth": [
+   1,
+   40
+  ],
+  "basis": "\"depth range 1 - 40 m\" FishBase"
+ },
+ {
+  "key": "n43_punctatissimus",
+  "depth": [
+   12,
+   30
+  ],
+  "basis": "\"depth range 12 - 30 m\" FishBase"
+ },
+ {
+  "key": "n43_canaliculatus",
+  "depth": [
+   1,
+   50
+  ],
+  "basis": "\"depth range 1 - 50 m\" FishBase"
+ },
+ {
+  "key": "n43_unimaculatus",
+  "depth": [
+   1,
+   30
+  ],
+  "basis": "\"usually 1 - 30 m\"（全範圍 ? - 30 m）FishBase"
+ },
+ {
+  "key": "n43_maculata",
+  "depth": [
+   1,
+   110
+  ],
+  "basis": "\"depth range 1 - 110 m\" FishBase"
+ }
+]

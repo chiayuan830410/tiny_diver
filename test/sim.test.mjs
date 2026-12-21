@@ -626,13 +626,15 @@ test('夜潛：newGame 第三個參數；夜行性的白天不出現、夜潛出
     const ns = cellList(true, 'star'); assert.ok(ns.length > 0, '夜行性的夜潛會生成'); assert.ok(ns.every(c => c.st !== 'sleep' && !c.asleep), '夜行性的夜潛是醒著的');
     assert.equal(schoolList(false, 'dolphin').cr.length, 0, '夜行性的魚群白天不生成');
     const nd = schoolList(true, 'dolphin').cr; assert.ok(nd.length > 0); assert.ok(nd.every(c => c.st === 'school'), '夜行性的魚群夜潛照常成群');
-    s1.act = s2.act = 'day';
+    s1.act = s2.act = 'day'; s1.sleep = s2.sleep = 'rest';   // 測規則：先當成睡在底上的（牠們真正的睡法在資料裡）
     const ds = cellList(false, 'star'); assert.ok(ds.length > 0 && ds.every(c => c.st !== 'sleep' && !c.asleep), '白天活動的白天醒著');
     const zs = cellList(true, 'star'); assert.ok(zs.length > 0, '白天活動的夜潛還是會出現（在睡覺）');
     assert.ok(zs.every(c => c.st === 'sleep' && c.asleep), '夜潛在睡覺 ' + [...new Set(zs.map(c => c.st))]);
     const dd = schoolList(false, 'dolphin').cr; assert.ok(dd.length > 0 && dd.every(c => c.st === 'school'));
     const zd = schoolList(true, 'dolphin', 40); assert.ok(zd.cr.length > 0, '成群的白天魚種夜潛也會出現');
     assert.ok(zd.per.every(k => k <= 16), '一次最多 16 隻 ' + zd.per); assert.ok(zd.cr.every(c => c.st === 'sleep' && c.asleep), '不成群、都在睡覺');
+    s1.sleep = s2.sleep = 'swim';
+    assert.ok(schoolList(true, 'dolphin').cr.every(c => c.st === 'school'), '一直游的夜潛照常成群'); assert.ok(cellList(true, 'star').every(c => !c.asleep), '不睡的夜潛醒著');
     s1.sleep = s2.sleep = 'bury';
     assert.equal(cellList(true, 'star').length, 0, '鑽沙睡的夜潛不出現'); assert.equal(schoolList(true, 'dolphin', 40).cr.length, 0, '鑽沙睡的魚群夜潛不出現');
     assert.ok(cellList(false, 'star').length > 0, '鑽沙睡的白天照常出現');

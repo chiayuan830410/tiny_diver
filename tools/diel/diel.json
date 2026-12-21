@@ -9954,5 +9954,1075 @@
   "basis": "頁面沒寫日夜",
   "source": "https://www.sealifebase.se/summary/Virgularia-juncea.html ; https://api.taicol.tw/v2/taxon?taxon_group=Pennatulacea",
   "day_visible": null
+ },
+ {
+  "key": "n42_blacktip",
+  "name": "黑邊鰭真鯊",
+  "sci": "Carcharhinus limbatus",
+  "act": "both",
+  "conf": "high",
+  "basis": "\"Hunting peaks at dawn and dusk\"、幼魚\"form aggregations during the day and disperse at night\" 英文維基百科",
+  "source": "https://www.fishbase.se/summary/Carcharhinus-limbatus.html ; https://en.wikipedia.org/wiki/Blacktip_shark ; https://api.taicol.tw/v2/taxon?taxon_group=Carcharhinidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_spottail",
+  "name": "沙拉真鯊",
+  "sci": "Carcharhinus sorrah",
+  "act": "both",
+  "conf": "low",
+  "basis": "FishBase：\"Live near the seabed during the day and near the surface at night.\"（只寫位置，沒寫哪時候活動）",
+  "source": "https://www.fishbase.se/summary/Carcharhinus-sorrah.html ; https://en.wikipedia.org/wiki/Spot-tail_shark ; https://api.taicol.tw/v2/taxon?taxon_group=Carcharhinidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_spinner",
+  "name": "直齒真鯊",
+  "sci": "Carcharhinus brevipinna",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.se/summary/Carcharhinus-brevipinna.html ; https://api.taicol.tw/v2/taxon?taxon_group=Carcharhinidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_pinkray",
+  "name": "費氏窄尾魟",
+  "sci": "Pateobatis fai",
+  "act": "night",
+  "conf": "family",
+  "basis": "FishBase 沒寫；\"Stingrays are active at night.\" seafriends（魟類普遍）",
+  "source": "https://www.fishbase.se/summary/Pateobatis-fai.html ; https://seafriends.org.nz/indepth/sleeping_fish.htm ; https://api.taicol.tw/v2/taxon?taxon_group=Dasyatidae&rank=Species",
+  "day_visible": true
+ },
+ {
+  "key": "n42_redray",
+  "name": "赤魟",
+  "sci": "Hemitrygon akajei",
+  "act": "night",
+  "conf": "family",
+  "basis": "FishBase 沒寫；\"Stingrays are active at night.\" seafriends（魟類普遍）",
+  "source": "https://www.fishbase.se/summary/Hemitrygon-akajei.html ; https://en.wikipedia.org/wiki/Red_stingray ; https://api.taicol.tw/v2/taxon?taxon_group=Dasyatidae&rank=Species",
+  "day_visible": true
+ },
+ {
+  "key": "n42_oceanicmanta",
+  "name": "雙吻前口蝠鱝",
+  "sci": "Mobula birostris",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.se/summary/Mobula-birostris.html ; https://api.taicol.tw/v2/taxon?scientific_name=Mobula%20birostris",
+  "day_visible": null
+ },
+ {
+  "key": "n42_smallspotdart",
+  "name": "斐氏鯧鰺",
+  "sci": "Trachinotus baillonii",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.se/summary/Trachinotus-baillonii.html ; https://api.taicol.tw/v2/taxon?taxon_group=Carangidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_talang",
+  "name": "大口逆鈎鰺",
+  "sci": "Scomberoides commersonnianus",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.se/summary/Scomberoides-commersonnianus.html ; https://api.taicol.tw/v2/taxon?taxon_group=Carangidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_needlescaly",
+  "name": "托爾逆鈎鰺",
+  "sci": "Scomberoides tol",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.se/summary/Scomberoides-tol.html ; https://api.taicol.tw/v2/taxon?taxon_group=Carangidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_pilot",
+  "name": "黑帶鰺",
+  "sci": "Naucrates ductor",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.se/summary/Naucrates-ductor.html ; https://en.wikipedia.org/wiki/Pilot_fish ; https://api.taicol.tw/v2/taxon?taxon_group=Carangidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_torpedoscad",
+  "name": "大甲鰺",
+  "sci": "Megalaspis cordyla",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.de/summary/Megalaspis-cordyla.html ; https://en.wikipedia.org/wiki/Torpedo_scad ; https://api.taicol.tw/v2/taxon?taxon_group=Carangidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_barcheekjack",
+  "name": "橫帶若鰺",
+  "sci": "Carangoides plagiotaenia",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.de/summary/Carangoides-plagiotaenia.html ; https://api.taicol.tw/v2/taxon?taxon_group=Carangidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_yellowstripescad",
+  "name": "金帶細鰺",
+  "sci": "Selaroides leptolepis",
+  "act": "both",
+  "conf": "high",
+  "basis": "\"Feeding occurs at different times of the day and night throughout its range.\" 英文維基百科",
+  "source": "https://www.fishbase.se/summary/Selaroides-leptolepis.html ; https://en.wikipedia.org/wiki/Yellowstripe_scad ; https://api.taicol.tw/v2/taxon?taxon_group=Carangidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_amberjack",
+  "name": "杜氏鰤",
+  "sci": "Seriola dumerili",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.se/summary/Seriola-dumerili.html ; https://en.wikipedia.org/wiki/Greater_amberjack ; https://api.taicol.tw/v2/taxon?taxon_group=Carangidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_skipjack",
+  "name": "正鰹",
+  "sci": "Katsuwonus pelamis",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.se/summary/Katsuwonus-pelamis.html ; https://api.taicol.tw/v2/taxon?taxon_group=Scombridae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_doublelinemack",
+  "name": "大眼雙線鯖",
+  "sci": "Grammatorcynus bilineatus",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.de/summary/Grammatorcynus-bilineatus.html ; https://en.wikipedia.org/wiki/Double-lined_mackerel ; https://api.taicol.tw/v2/taxon?taxon_group=Scombridae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_stripedbonito",
+  "name": "東方齒鰆",
+  "sci": "Sarda orientalis",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.se/summary/Sarda-orientalis.html ; https://api.taicol.tw/v2/taxon?taxon_group=Scombridae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_sawtoothcuda",
+  "name": "布氏金梭魚",
+  "sci": "Sphyraena putnamae",
+  "act": "night",
+  "conf": "high",
+  "basis": "\"Nocturnally active, but occurring in relatively large schools during the day.\" FishBase",
+  "source": "https://www.fishbase.de/summary/Sphyraena-putnamae.html ; https://api.taicol.tw/v2/taxon?taxon_group=Sphyraenidae&rank=Species",
+  "day_visible": true
+ },
+ {
+  "key": "n42_obtusecuda",
+  "name": "短金梭魚",
+  "sci": "Sphyraena obtusata",
+  "act": "day",
+  "conf": "high",
+  "basis": "\"Exhibits diurnal behavior.\" FishBase",
+  "source": "https://www.fishbase.de/summary/Sphyraena-obtusata.html ; https://api.taicol.tw/v2/taxon?taxon_group=Sphyraenidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_flatneedle",
+  "name": "扁鶴鱵",
+  "sci": "Ablennes hians",
+  "act": "day",
+  "conf": "family",
+  "basis": "FishBase 沒寫；Hobson 1974：\"diurnal stalkers include ... belonids\"（鶴鱵科）",
+  "source": "https://www.fishbase.de/summary/Ablennes-hians.html ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf ; https://api.taicol.tw/v2/taxon?taxon_group=Belonidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_keeltailneedle",
+  "name": "寬尾鶴鱵",
+  "sci": "Platybelone argalus",
+  "act": "day",
+  "conf": "family",
+  "basis": "FishBase 沒寫；Hobson 1974：\"diurnal stalkers include ... belonids\"（鶴鱵科）",
+  "source": "https://www.fishbase.se/summary/Platybelone-argalus.html ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf ; https://api.taicol.tw/v2/taxon?taxon_group=Belonidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_dussumierhb",
+  "name": "杜氏下鱵",
+  "sci": "Hyporhamphus dussumieri",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.de/summary/Hyporhamphus-dussumieri.html ; https://api.taicol.tw/v2/taxon?taxon_group=Hemiramphidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_viridishb",
+  "name": "長吻鱵",
+  "sci": "Euleptorhamphus viridis",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.se/summary/Euleptorhamphus-viridis.html ; https://api.taicol.tw/v2/taxon?taxon_group=Hemiramphidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_bluespotmullet",
+  "name": "薛氏莫鯔",
+  "sci": "Moolgarda seheli",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.se/summary/Moolgarda-seheli.html ; https://api.taicol.tw/v2/taxon?taxon_group=Mugilidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_fringelipmullet",
+  "name": "角瘤唇鯔",
+  "sci": "Oedalechilus labiosus",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.de/summary/Oedalechilus-labiosus.html ; https://api.taicol.tw/v2/taxon?taxon_group=Mugilidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_squaretailmullet",
+  "name": "黃鯔",
+  "sci": "Ellochelon vaigiensis",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.se/summary/Ellochelon-vaigiensis.html ; https://api.taicol.tw/v2/taxon?taxon_group=Mugilidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_flatheadmullet",
+  "name": "鯔",
+  "sci": "Mugil cephalus",
+  "act": "day",
+  "conf": "high",
+  "basis": "\"They are mainly diurnal.\" FishBase",
+  "source": "https://www.fishbase.se/summary/Mugil-cephalus.html ; https://api.taicol.tw/v2/taxon?taxon_group=Mugilidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n42_hardyhead",
+  "name": "南洋美銀漢魚",
+  "sci": "Atherinomorus lacunosus",
+  "act": "night",
+  "conf": "high",
+  "basis": "\"Mainly a nocturnal species.\" \"Feeds mostly at night when the school disperse.\" FishBase",
+  "source": "https://www.fishbase.se/summary/Atherinomorus-lacunosus.html ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf（同屬 Pranesus insularum） ; https://api.taicol.tw/v2/taxon?taxon_group=Atherinidae&rank=Species",
+  "day_visible": true
+ },
+ {
+  "key": "n42_fourspotherring",
+  "name": "四點似青鱗魚",
+  "sci": "Herklotsichthys quadrimaculatus",
+  "act": "night",
+  "conf": "high",
+  "basis": "\"Adults feed on zooplankton, mainly at night\" FishBase；白天近岸、晚上移往外面較深處",
+  "source": "https://www.fishbase.se/summary/Herklotsichthys-quadrimaculatus.html ; https://api.taicol.tw/v2/taxon?taxon_group=Clupeidae&rank=Species",
+  "day_visible": true
+ },
+ {
+  "key": "n42_silverstripe",
+  "name": "日本銀帶鯡",
+  "sci": "Spratelloides gracilis",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜（FishBase 物種頁）",
+  "source": "https://www.fishbase.se/summary/Spratelloides-gracilis.html ; https://api.taicol.tw/v2/taxon?taxon_group=Clupeidae&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n43_brownriggii",
+  "name": "勃氏刻齒雀鯛",
+  "sci": "Chrysiptera brownriggii",
+  "act": "day",
+  "conf": "high",
+  "basis": "FishBase：\"Diurnal species\"",
+  "source": "https://www.fishbase.se/summary/Chrysiptera-brownriggii.html ; https://api.taicol.tw/v2/taxon?scientific_name=Chrysiptera%20brownriggii",
+  "day_visible": null
+ },
+ {
+  "key": "n43_glauca",
+  "name": "灰刻齒雀鯛",
+  "sci": "Chrysiptera glauca",
+  "act": "day",
+  "conf": "high",
+  "basis": "FishBase：\"Diurnal species\"",
+  "source": "https://www.fishbase.de/summary/Chrysiptera-glauca.html ; https://api.taicol.tw/v2/taxon?scientific_name=Chrysiptera%20glauca",
+  "day_visible": null
+ },
+ {
+  "key": "n43_biocellata",
+  "name": "雙斑刻齒雀鯛",
+  "sci": "Chrysiptera biocellata",
+  "act": "day",
+  "conf": "high",
+  "basis": "FishBase：\"Diurnal species\"",
+  "source": "https://www.fishbase.se/summary/Chrysiptera-biocellata.html ; https://api.taicol.tw/v2/taxon?scientific_name=Chrysiptera%20biocellata",
+  "day_visible": null
+ },
+ {
+  "key": "n43_prosopotaenia",
+  "name": "黑背盤雀鯛",
+  "sci": "Dischistodus prosopotaenia",
+  "act": "day",
+  "conf": "high",
+  "basis": "FishBase：\"Diurnal species\"",
+  "source": "https://www.fishbase.se/summary/Dischistodus-prosopotaenia.html ; https://api.taicol.tw/v2/taxon?scientific_name=Dischistodus%20prosopotaenia",
+  "day_visible": null
+ },
+ {
+  "key": "n43_labiatus",
+  "name": "厚唇雀鯛",
+  "sci": "Cheiloprion labiatus",
+  "act": "day",
+  "conf": "high",
+  "basis": "FishBase：\"Diurnal species\"",
+  "source": "https://www.fishbase.se/summary/Cheiloprion-labiatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Cheiloprion%20labiatus",
+  "day_visible": null
+ },
+ {
+  "key": "n43_amboinensis",
+  "name": "安邦雀鯛",
+  "sci": "Pomacentrus amboinensis",
+  "act": "day",
+  "conf": "family",
+  "basis": "雀鯛科大多白天活動、夜裡躲縫隙（科的普遍習性，Hobson 1974；FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.se/summary/Pomacentrus-amboinensis.html ; https://en.wikipedia.org/wiki/Pomacentrus_amboinensis ; https://api.taicol.tw/v2/taxon?scientific_name=Pomacentrus%20amboinensis",
+  "day_visible": null
+ },
+ {
+  "key": "n43_chrysurus",
+  "name": "白尾雀鯛",
+  "sci": "Pomacentrus chrysurus",
+  "act": "day",
+  "conf": "family",
+  "basis": "雀鯛科大多白天活動、夜裡躲縫隙（科的普遍習性，Hobson 1974；FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.se/summary/Pomacentrus-chrysurus.html ; https://en.wikipedia.org/wiki/Pomacentrus_chrysurus ; https://api.taicol.tw/v2/taxon?scientific_name=Pomacentrus%20chrysurus",
+  "day_visible": null
+ },
+ {
+  "key": "n43_fasciolatus",
+  "name": "藍紋高身雀鯛",
+  "sci": "Stegastes fasciolatus",
+  "act": "day",
+  "conf": "family",
+  "basis": "雀鯛科大多白天活動、夜裡躲縫隙（科的普遍習性，Hobson 1974；FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.se/summary/Stegastes-fasciolatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Stegastes%20fasciolatus",
+  "day_visible": null
+ },
+ {
+  "key": "n43_sordidus",
+  "name": "梭地豆娘魚",
+  "sci": "Abudefduf sordidus",
+  "act": "day",
+  "conf": "high",
+  "basis": "FishBase：\"Feeds during the day\"",
+  "source": "https://www.fishbase.de/summary/Abudefduf-sordidus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Abudefduf%20sordidus",
+  "day_visible": null
+ },
+ {
+  "key": "n43_notata",
+  "name": "尾斑光鰓雀鯛",
+  "sci": "Chromis notata",
+  "act": "day",
+  "conf": "high",
+  "basis": "FishBase：\"Diurnal species\"",
+  "source": "https://www.fishbase.se/summary/Chromis-notata.html ; https://en.wikipedia.org/wiki/Chromis_notata ; https://api.taicol.tw/v2/taxon?scientific_name=Chromis%20notata",
+  "day_visible": null
+ },
+ {
+  "key": "n43_cyanomos",
+  "name": "藍黑新雀鯛",
+  "sci": "Neopomacentrus cyanomos",
+  "act": "day",
+  "conf": "high",
+  "basis": "FishBase：\"Diurnal species\"",
+  "source": "https://www.fishbase.de/summary/Neopomacentrus-cyanomos.html ; https://api.taicol.tw/v2/taxon?scientific_name=Neopomacentrus%20cyanomos",
+  "day_visible": null
+ },
+ {
+  "key": "n43_adiergastos",
+  "name": "烏頂蝴蝶魚",
+  "sci": "Chaetodon adiergastos",
+  "act": "day",
+  "conf": "family",
+  "basis": "蝴蝶魚科是白天活動、晚上貼著礁石遮蔽處休息的魚（科的普遍習性，Hobson 1974；FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.se/summary/Chaetodon-adiergastos.html ; https://api.taicol.tw/v2/taxon?scientific_name=Chaetodon%20adiergastos",
+  "day_visible": null
+ },
+ {
+  "key": "n43_octofasciatus",
+  "name": "八帶蝴蝶魚",
+  "sci": "Chaetodon octofasciatus",
+  "act": "day",
+  "conf": "family",
+  "basis": "蝴蝶魚科是白天活動、晚上貼著礁石遮蔽處休息的魚（科的普遍習性，Hobson 1974；FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.de/summary/Chaetodon-octofasciatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Chaetodon%20octofasciatus",
+  "day_visible": null
+ },
+ {
+  "key": "n43_selene",
+  "name": "彎月蝴蝶魚",
+  "sci": "Chaetodon selene",
+  "act": "day",
+  "conf": "family",
+  "basis": "蝴蝶魚科是白天活動、晚上貼著礁石遮蔽處休息的魚（科的普遍習性，Hobson 1974；FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.se/summary/Chaetodon-selene.html ; https://api.taicol.tw/v2/taxon?scientific_name=Chaetodon%20selene",
+  "day_visible": null
+ },
+ {
+  "key": "n43_diphreutes",
+  "name": "多棘立旗鯛",
+  "sci": "Heniochus diphreutes",
+  "act": "day",
+  "conf": "family",
+  "basis": "蝴蝶魚科是白天活動、晚上貼著礁石遮蔽處休息的魚（科的普遍習性，Hobson 1974；FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.de/summary/Heniochus-diphreutes.html ; https://api.taicol.tw/v2/taxon?scientific_name=Heniochus%20diphreutes",
+  "day_visible": null
+ },
+ {
+  "key": "n43_nippon",
+  "name": "日本蝴蝶魚",
+  "sci": "Chaetodon nippon",
+  "act": "day",
+  "conf": "family",
+  "basis": "蝴蝶魚科是白天活動、晚上貼著礁石遮蔽處休息的魚（科的普遍習性，Hobson 1974；FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.se/summary/Chaetodon-nippon.html ; https://en.wikipedia.org/wiki/Chaetodon_nippon ; https://api.taicol.tw/v2/taxon?scientific_name=Chaetodon%20nippon",
+  "day_visible": null
+ },
+ {
+  "key": "n43_melanosoma",
+  "name": "黑身荷包魚",
+  "sci": "Chaetodontoplus melanosoma",
+  "act": "day",
+  "conf": "family",
+  "basis": "蓋刺魚科是白天活動的魚（科的普遍習性，Hobson 1974；FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.de/summary/Chaetodontoplus-melanosoma.html ; https://api.taicol.tw/v2/taxon?scientific_name=Chaetodontoplus%20melanosoma",
+  "day_visible": null
+ },
+ {
+  "key": "n43_interrupta",
+  "name": "斷線刺尻魚",
+  "sci": "Centropyge interrupta",
+  "act": "day",
+  "conf": "family",
+  "basis": "蓋刺魚科是白天活動的魚（科的普遍習性，Hobson 1974；FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.se/summary/Centropyge-interrupta.html ; https://api.taicol.tw/v2/taxon?taxon_group=Pomacanthidae&rank=Species&limit=50",
+  "day_visible": null
+ },
+ {
+  "key": "n43_nox",
+  "name": "黑刺尻魚",
+  "sci": "Centropyge nox",
+  "act": "day",
+  "conf": "family",
+  "basis": "蓋刺魚科是白天活動的魚（科的普遍習性，Hobson 1974；FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.de/summary/Centropyge-nox.html ; https://api.taicol.tw/v2/taxon?taxon_group=Pomacanthidae&rank=Species&limit=50",
+  "day_visible": null
+ },
+ {
+  "key": "n43_multifasciata",
+  "name": "多帶副鋸刺蓋魚",
+  "sci": "Paracentropyge multifasciata",
+  "act": "day",
+  "conf": "family",
+  "basis": "蓋刺魚科是白天活動的魚（科的普遍習性，Hobson 1974；FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.se/summary/Paracentropyge-multifasciata.html ; https://api.taicol.tw/v2/taxon?taxon_group=Pomacanthidae&rank=Species&limit=50",
+  "day_visible": null
+ },
+ {
+  "key": "n43_guttatus",
+  "name": "斑點刺尾鯛",
+  "sci": "Acanthurus guttatus",
+  "act": "day",
+  "conf": "family",
+  "basis": "刺尾鯛科是白天活動、黃昏降到礁上過夜的魚（科的普遍習性，Hobson 1972/1974；FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.se/summary/Acanthurus-guttatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Acanthurus%20guttatus",
+  "day_visible": null
+ },
+ {
+  "key": "n43_xanthopterus",
+  "name": "黃鰭刺尾鯛",
+  "sci": "Acanthurus xanthopterus",
+  "act": "day",
+  "conf": "family",
+  "basis": "刺尾鯛科是白天活動、黃昏降到礁上過夜的魚（科的普遍習性，Hobson 1972/1974；FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.de/summary/Acanthurus-xanthopterus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Acanthurus%20xanthopterus",
+  "day_visible": null
+ },
+ {
+  "key": "n43_maculiceps",
+  "name": "頭斑刺尾鯛",
+  "sci": "Acanthurus maculiceps",
+  "act": "day",
+  "conf": "family",
+  "basis": "刺尾鯛科是白天活動、黃昏降到礁上過夜的魚（科的普遍習性，Hobson 1972/1974；FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.se/summary/Acanthurus-maculiceps.html ; https://api.taicol.tw/v2/taxon?scientific_name=Acanthurus%20maculiceps",
+  "day_visible": null
+ },
+ {
+  "key": "n43_flavescens",
+  "name": "黃高鰭刺尾鯛",
+  "sci": "Zebrasoma flavescens",
+  "act": "day",
+  "conf": "family",
+  "basis": "刺尾鯛科是白天活動、黃昏降到礁上過夜的魚（科的普遍習性，Hobson 1972/1974；FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.de/summary/Zebrasoma-flavescens.html ; https://api.taicol.tw/v2/taxon?scientific_name=Zebrasoma%20flavescens",
+  "day_visible": null
+ },
+ {
+  "key": "n43_thynnoides",
+  "name": "擬鮪鼻魚",
+  "sci": "Naso thynnoides",
+  "act": "day",
+  "conf": "high",
+  "basis": "FishBase：白天在陡坡上緣追浮游生物，\"sleeps on reefs at night\"",
+  "source": "https://www.fishbase.se/summary/Naso-thynnoides.html ; https://api.taicol.tw/v2/taxon?scientific_name=Naso%20thynnoides",
+  "day_visible": null
+ },
+ {
+  "key": "n43_punctatus",
+  "name": "斑臭肚魚",
+  "sci": "Siganus punctatus",
+  "act": "day",
+  "conf": "family",
+  "basis": "英文維基百科籃子魚科：全部白天活動、晚上睡在礁縫（FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.de/summary/Siganus-punctatus.html ; https://en.wikipedia.org/wiki/Rabbitfish ; https://api.taicol.tw/v2/taxon?scientific_name=Siganus%20punctatus",
+  "day_visible": null
+ },
+ {
+  "key": "n43_punctatissimus",
+  "name": "暗體臭肚魚",
+  "sci": "Siganus punctatissimus",
+  "act": "day",
+  "conf": "family",
+  "basis": "英文維基百科籃子魚科：全部白天活動、晚上睡在礁縫（FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.se/summary/Siganus-punctatissimus.html ; https://en.wikipedia.org/wiki/Rabbitfish ; https://api.taicol.tw/v2/taxon?scientific_name=Siganus%20punctatissimus",
+  "day_visible": null
+ },
+ {
+  "key": "n43_canaliculatus",
+  "name": "長鰭臭肚魚",
+  "sci": "Siganus canaliculatus",
+  "act": "day",
+  "conf": "family",
+  "basis": "英文維基百科籃子魚科：全部白天活動、晚上睡在礁縫（FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.de/summary/Siganus-canaliculatus.html ; https://en.wikipedia.org/wiki/Rabbitfish ; https://api.taicol.tw/v2/taxon?taxon_group=Siganus&rank=Species&limit=40",
+  "day_visible": null
+ },
+ {
+  "key": "n43_unimaculatus",
+  "name": "單斑臭肚魚",
+  "sci": "Siganus unimaculatus",
+  "act": "day",
+  "conf": "family",
+  "basis": "英文維基百科籃子魚科：全部白天活動、晚上睡在礁縫（FishBase 這一頁沒寫）",
+  "source": "https://www.fishbase.se/summary/Siganus-unimaculatus.html ; https://en.wikipedia.org/wiki/Rabbitfish ; https://api.taicol.tw/v2/taxon?taxon_group=Siganus&rank=Species&limit=40",
+  "day_visible": null
+ },
+ {
+  "key": "n43_maculata",
+  "name": "疣鱗魨",
+  "sci": "Canthidermis maculata",
+  "act": "both",
+  "conf": "low",
+  "basis": "頁面沒寫日夜，填 both",
+  "source": "https://www.fishbase.de/summary/Canthidermis-maculata.html ; https://api.taicol.tw/v2/taxon?taxon_group=Balistidae&rank=Species&limit=50",
+  "day_visible": null
+ },
+ {
+  "key": "n44_adusta",
+  "name": "焦黑鋸鱗魚",
+  "sci": "Myripristis adusta",
+  "act": "night",
+  "conf": "high",
+  "basis": "\"Nocturnal\"；\"hides in caves or under ledges by day\" FishBase",
+  "source": "https://www.fishbase.se/summary/Myripristis-adusta.html ; https://api.taicol.tw/v2/taxon?taxon_group=Holocentridae&rank=Species&limit=100",
+  "day_visible": false
+ },
+ {
+  "key": "n44_vittata",
+  "name": "赤鰓鋸鱗魚",
+  "sci": "Myripristis vittata",
+  "act": "night",
+  "conf": "high",
+  "basis": "\"Nocturnal and feeds on plankton\" FishBase",
+  "source": "https://www.fishbase.se/summary/Myripristis-vittata.html ; https://api.taicol.tw/v2/taxon?taxon_group=Holocentridae&rank=Species&limit=100",
+  "day_visible": true
+ },
+ {
+  "key": "n44_kuntee",
+  "name": "康德鋸鱗魚",
+  "sci": "Myripristis kuntee",
+  "act": "night",
+  "conf": "high",
+  "basis": "\"finds refuge in caves and crevices around reefs during the day. At night, it comes out of hiding\" 英文維基百科；Hobson 1974 p.939",
+  "source": "https://www.fishbase.se/summary/Myripristis-kuntee.html ; https://en.wikipedia.org/wiki/Myripristis_kuntee ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf ; https://api.taicol.tw/v2/taxon?taxon_group=Holocentridae&rank=Species&limit=100",
+  "day_visible": false
+ },
+ {
+  "key": "n44_pralinia",
+  "name": "堅鋸鱗魚",
+  "sci": "Myripristis pralinia",
+  "act": "night",
+  "conf": "high",
+  "basis": "\"Nocturnal\" FishBase",
+  "source": "https://www.fishbase.se/summary/Myripristis-pralinia.html ; https://api.taicol.tw/v2/taxon?taxon_group=Holocentridae&rank=Species&limit=100",
+  "day_visible": null
+ },
+ {
+  "key": "n44_tailspotsq",
+  "name": "尾斑棘鱗魚",
+  "sci": "Sargocentron caudimaculatum",
+  "act": "night",
+  "conf": "high",
+  "basis": "\"Nocturnal, feeds mainly on benthic crabs and shrimps\" FishBase",
+  "source": "https://www.fishbase.se/summary/Sargocentron-caudimaculatum.html ; https://en.wikipedia.org/wiki/Sargocentron_caudimaculatum ; https://api.taicol.tw/v2/taxon?taxon_group=Holocentridae&rank=Species&limit=100",
+  "day_visible": null
+ },
+ {
+  "key": "n44_redcoat",
+  "name": "黑帶棘鰭魚",
+  "sci": "Sargocentron rubrum",
+  "act": "night",
+  "conf": "family",
+  "basis": "\"Squirrelfish in general are large, active, nocturnal fish\" 英文維基百科（科的描述）",
+  "source": "https://www.fishbase.se/summary/Sargocentron-rubrum.html ; https://en.wikipedia.org/wiki/Sargocentron_rubrum ; https://api.taicol.tw/v2/taxon?scientific_name=Sargocentron%20rubrum",
+  "day_visible": null
+ },
+ {
+  "key": "n44_tiere",
+  "name": "赤鰭棘鱗魚",
+  "sci": "Sargocentron tiere",
+  "act": "night",
+  "conf": "high",
+  "basis": "\"Secretive during the day and hides in holes and crevices of surge channels\" FishBase；Hobson 1974 p.934",
+  "source": "https://www.fishbase.se/summary/Sargocentron-tiere.html ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf ; https://api.taicol.tw/v2/taxon?taxon_group=Holocentridae&rank=Species&limit=100",
+  "day_visible": false
+ },
+ {
+  "key": "n44_lima",
+  "name": "灘塗多鱗魚",
+  "sci": "Plectrypops lima",
+  "act": "night",
+  "conf": "high",
+  "basis": "\"hides in deep crevices during the day and roams the reef at night\" FishBase；Hobson 1974 p.938",
+  "source": "https://www.fishbase.se/summary/Plectrypops-lima.html ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf ; https://api.taicol.tw/v2/taxon?taxon_group=Holocentridae&rank=Species&limit=100",
+  "day_visible": false
+ },
+ {
+  "key": "n44_spothawk",
+  "name": "斑金䱵",
+  "sci": "Cirrhitichthys aprinus",
+  "act": "both",
+  "conf": "low",
+  "basis": "FishBase 沒寫",
+  "source": "https://www.fishbase.se/summary/Cirrhitichthys-aprinus.html ; https://api.taicol.tw/v2/taxon?taxon_group=Cirrhitidae&rank=Species&limit=100",
+  "day_visible": null
+ },
+ {
+  "key": "n44_goldhawk",
+  "name": "金䱵",
+  "sci": "Cirrhitichthys aureus",
+  "act": "both",
+  "conf": "low",
+  "basis": "FishBase 沒寫",
+  "source": "https://www.fishbase.se/summary/Cirrhitichthys-aureus.html ; https://api.taicol.tw/v2/taxon?taxon_group=Cirrhitidae&rank=Species&limit=100",
+  "day_visible": null
+ },
+ {
+  "key": "n44_whitespothawk",
+  "name": "雜色副䱵",
+  "sci": "Paracirrhites hemistictus",
+  "act": "day",
+  "conf": "family",
+  "basis": "同屬副䱵 Paracirrhites arcatus \"a diurnal predator\" Hobson 1974 p.986",
+  "source": "https://www.fishbase.se/summary/Paracirrhites-hemistictus.html ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf ; https://api.taicol.tw/v2/taxon?taxon_group=Cirrhitidae&rank=Species&limit=100",
+  "day_visible": null
+ },
+ {
+  "key": "n44_twinspothawk",
+  "name": "雙斑鈍䱵",
+  "sci": "Amblycirrhitus bimacula",
+  "act": "both",
+  "conf": "low",
+  "basis": "FishBase、維基百科沒寫",
+  "source": "https://www.fishbase.se/summary/Amblycirrhitus-bimacula.html ; https://en.wikipedia.org/wiki/Amblycirrhitus_bimacula ; https://api.taicol.tw/v2/taxon?taxon_group=Cirrhitidae&rank=Species&limit=100",
+  "day_visible": null
+ },
+ {
+  "key": "n44_snydersand",
+  "name": "史氏擬鱸",
+  "sci": "Parapercis snyderi",
+  "act": "both",
+  "conf": "low",
+  "basis": "FishBase 沒寫",
+  "source": "https://www.fishbase.se/summary/Parapercis-snyderi.html ; https://api.taicol.tw/v2/taxon?taxon_group=Pinguipedidae&rank=Species&limit=100",
+  "day_visible": null
+ },
+ {
+  "key": "n44_yellowbarsand",
+  "name": "黃紋擬鱸",
+  "sci": "Parapercis xanthozona",
+  "act": "both",
+  "conf": "low",
+  "basis": "FishBase 沒寫",
+  "source": "https://www.fishbase.se/summary/Parapercis-xanthozona.html ; https://api.taicol.tw/v2/taxon?taxon_group=Pinguipedidae&rank=Species&limit=100",
+  "day_visible": null
+ },
+ {
+  "key": "n44_luzonanthias",
+  "name": "呂宋擬花鱸",
+  "sci": "Pseudanthias luzonensis",
+  "act": "both",
+  "conf": "low",
+  "basis": "FishBase 沒寫",
+  "source": "https://www.fishbase.se/summary/Pseudanthias-luzonensis.html ; https://api.taicol.tw/v2/taxon?taxon_group=Pseudanthias&rank=Species&limit=100",
+  "day_visible": null
+ },
+ {
+  "key": "n44_onestripeanthias",
+  "name": "條紋擬花鱸",
+  "sci": "Pseudanthias fasciatus",
+  "act": "both",
+  "conf": "low",
+  "basis": "FishBase 沒寫",
+  "source": "https://www.fishbase.se/summary/Pseudanthias-fasciatus.html ; https://api.taicol.tw/v2/taxon?taxon_group=Pseudanthias&rank=Species&limit=100",
+  "day_visible": null
+ },
+ {
+  "key": "n44_goldribbonsoap",
+  "name": "紫鱸",
+  "sci": "Aulacocephalus temminckii",
+  "act": "both",
+  "conf": "low",
+  "basis": "FishBase、維基百科沒寫",
+  "source": "https://www.fishbase.de/summary/Aulacocephalus-temminckii.html ; https://en.wikipedia.org/wiki/Aulacocephalus_temminckii ; https://api.taicol.tw/v2/taxon?scientific_name=Aulacocephalus%20temminckii",
+  "day_visible": null
+ },
+ {
+  "key": "n44_bluelinelongfin",
+  "name": "藍線七夕魚",
+  "sci": "Plesiops coeruleolineatus",
+  "act": "night",
+  "conf": "high",
+  "basis": "\"come out in the open at night to feed\" FishBase；\"During the day, it usually remains under coral and stones\" 英文維基百科",
+  "source": "https://www.fishbase.de/summary/Plesiops-coeruleolineatus.html ; https://en.wikipedia.org/wiki/Plesiops_coeruleolineatus ; https://api.taicol.tw/v2/taxon?scientific_name=Plesiops%20coeruleolineatus",
+  "day_visible": false
+ },
+ {
+  "key": "n44_solorjaw",
+  "name": "索洛後頷鱚",
+  "sci": "Opistognathus solorensis",
+  "act": "both",
+  "conf": "low",
+  "basis": "FishBase 沒寫",
+  "source": "https://www.fishbase.se/summary/Opistognathus-solorensis.html ; https://api.taicol.tw/v2/taxon?taxon_group=Opistognathus&rank=Species&limit=50",
+  "day_visible": null
+ },
+ {
+  "key": "n44_glasseye",
+  "name": "灰鰭異大眼鯛",
+  "sci": "Heteropriacanthus cruentatus",
+  "act": "night",
+  "conf": "high",
+  "basis": "\"Nocturnal\"；\"By day it sits under or near ledges\" FishBase；Hobson 1974 p.948",
+  "source": "https://www.fishbase.se/summary/Heteropriacanthus-cruentatus.html ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf ; https://api.taicol.tw/v2/taxon?scientific_name=Heteropriacanthus%20cruentatus",
+  "day_visible": true
+ },
+ {
+  "key": "n44_schwenkii",
+  "name": "史氏擬金眼鯛",
+  "sci": "Pempheris schwenkii",
+  "act": "night",
+  "conf": "high",
+  "basis": "\"hides in caves by day and feeds on zooplankton at night\" FishBase",
+  "source": "https://www.fishbase.se/summary/Pempheris-schwenkii.html ; https://api.taicol.tw/v2/taxon?taxon_group=Pempheridae&rank=Species&limit=100",
+  "day_visible": false
+ },
+ {
+  "key": "n44_vanicolensis",
+  "name": "黑緣擬金眼鯛",
+  "sci": "Pempheris vanicolensis",
+  "act": "night",
+  "conf": "family",
+  "basis": "同屬史氏擬金眼鯛 FishBase \"hides in caves by day and feeds on zooplankton at night\"；seafriends：Pempheris adspersa \"truly nocturnal\"",
+  "source": "https://www.fishbase.de/summary/Pempheris-vanicolensis.html ; https://api.taicol.tw/v2/taxon?taxon_group=Pempheridae&rank=Species&limit=100",
+  "day_visible": null
+ },
+ {
+  "key": "n44_brassychub",
+  "name": "低鰭舵魚",
+  "sci": "Kyphosus vaigiensis",
+  "act": "both",
+  "conf": "family",
+  "basis": "同屬天竺舵魚 Hobson 1974 p.963：白天活動，晚上也遇到單獨個體，夜間習性不確定",
+  "source": "https://www.fishbase.se/summary/Kyphosus-vaigiensis.html ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf ; https://api.taicol.tw/v2/taxon?scientific_name=Kyphosus%20vaigiensis",
+  "day_visible": null
+ },
+ {
+  "key": "n44_stripey",
+  "name": "柴魚",
+  "sci": "Microcanthus strigatus",
+  "act": "both",
+  "conf": "low",
+  "basis": "FishBase 沒寫（只寫白天聚在岩棚下和洞穴）",
+  "source": "https://www.fishbase.se/summary/Microcanthus-strigatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Microcanthus%20strigatus",
+  "day_visible": null
+ },
+ {
+  "key": "n44_hexagona",
+  "name": "六角鋸鱗魚",
+  "sci": "Myripristis hexagona",
+  "act": "night",
+  "conf": "high",
+  "basis": "\"A nocturnal fish hiding in caves or beneath ledges by day\" FishBase",
+  "source": "https://www.fishbase.se/summary/Myripristis-hexagona.html ; https://api.taicol.tw/v2/taxon?taxon_group=Holocentridae&rank=Species&limit=100",
+  "day_visible": false
+ },
+ {
+  "key": "n44_tripletail",
+  "name": "松鯛",
+  "sci": "Lobotes surinamensis",
+  "act": "both",
+  "conf": "low",
+  "basis": "FishBase、維基百科沒寫",
+  "source": "https://www.fishbase.se/summary/Lobotes-surinamensis.html ; https://en.wikipedia.org/wiki/Lobotes_surinamensis ; https://api.taicol.tw/v2/taxon?scientific_name=Lobotes%20surinamensis",
+  "day_visible": null
+ },
+ {
+  "key": "n44_mojarra",
+  "name": "奧奈鑽嘴魚",
+  "sci": "Gerres oyena",
+  "act": "both",
+  "conf": "low",
+  "basis": "FishBase 沒寫",
+  "source": "https://www.fishbase.se/summary/Gerres-oyena.html ; https://api.taicol.tw/v2/taxon?scientific_name=Gerres%20oyena",
+  "day_visible": null
+ },
+ {
+  "key": "n44_shrimpfish",
+  "name": "蝦魚",
+  "sci": "Centriscus scutatus",
+  "act": "both",
+  "conf": "low",
+  "basis": "FishBase 沒寫",
+  "source": "https://www.fishbase.se/summary/Centriscus-scutatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Centriscus%20scutatus",
+  "day_visible": null
+ },
+ {
+  "key": "n44_jarbua",
+  "name": "花身鯻",
+  "sci": "Terapon jarbua",
+  "act": "both",
+  "conf": "low",
+  "basis": "FishBase 沒寫",
+  "source": "https://www.fishbase.se/summary/Terapon-jarbua.html ; https://api.taicol.tw/v2/taxon?scientific_name=Terapon%20jarbua",
+  "day_visible": null
+ },
+ {
+  "key": "n44_ponyfish",
+  "name": "短棘鰏",
+  "sci": "Leiognathus equula",
+  "act": "day",
+  "conf": "high",
+  "basis": "\"Active by day\" FishBase",
+  "source": "https://www.fishbase.se/summary/Leiognathus-equula.html ; https://api.taicol.tw/v2/taxon?taxon_group=Leiognathidae&rank=Species&limit=100",
+  "day_visible": null
+ },
+ {
+  "key": "n45_tubastraea",
+  "name": "短管星珊瑚",
+  "sci": "Tubastraea coccinea",
+  "act": "both",
+  "conf": "high",
+  "basis": "固著不動、日夜都在；觸手 \"extend ... at night\"（維基）",
+  "source": "https://www.sealifebase.se/summary/Tubastraea-coccinea.html ; https://en.wikipedia.org/wiki/Tubastraea_coccinea ; https://api.taicol.tw/v2/taxon?scientific_name=Tubastraea%20coccinea",
+  "day_visible": true
+ },
+ {
+  "key": "n45_fungia",
+  "name": "真蕈珊瑚",
+  "sci": "Fungia fungites",
+  "act": "both",
+  "conf": "high",
+  "basis": "不會移動、日夜都在；\"Feeding tentacles are usually visible at night\"（維基）",
+  "source": "https://www.sealifebase.se/summary/Fungia-fungites.html ; https://en.wikipedia.org/wiki/Fungia_fungites ; https://api.taicol.tw/v2/taxon?scientific_name=Fungia%20fungites",
+  "day_visible": true
+ },
+ {
+  "key": "n45_galaxea",
+  "name": "叢生棘杯珊瑚",
+  "sci": "Galaxea fascicularis",
+  "act": "both",
+  "conf": "high",
+  "basis": "固著、日夜都在；\"Tentacles are extended during the day\"（SeaLifeBase）",
+  "source": "https://www.sealifebase.se/summary/Galaxea-fascicularis.html ; https://api.taicol.tw/v2/taxon?scientific_name=Galaxea%20fascicularis",
+  "day_visible": true
+ },
+ {
+  "key": "n45_plerogyra",
+  "name": "卷曲氣泡珊瑚",
+  "sci": "Plerogyra sinuosa",
+  "act": "both",
+  "conf": "high",
+  "basis": "固著、日夜都在；氣泡 \"enlarge during the day but retract ... during the night\"（維基）",
+  "source": "https://www.sealifebase.se/summary/Plerogyra-sinuosa.html ; https://en.wikipedia.org/wiki/Plerogyra_sinuosa ; https://api.taicol.tw/v2/taxon?scientific_name=Plerogyra%20sinuosa",
+  "day_visible": true
+ },
+ {
+  "key": "n45_pocillopora",
+  "name": "細枝鹿角珊瑚",
+  "sci": "Pocillopora damicornis",
+  "act": "both",
+  "conf": "high",
+  "basis": "固著、日夜都在；\"polyps extend their tentacles at night\"（維基）",
+  "source": "https://www.sealifebase.se/summary/Pocillopora-damicornis.html ; https://en.wikipedia.org/wiki/Pocillopora_damicornis ; https://api.taicol.tw/v2/taxon?scientific_name=Pocillopora%20damicornis",
+  "day_visible": true
+ },
+ {
+  "key": "n45_diploastrea",
+  "name": "同雙星珊瑚",
+  "sci": "Diploastrea heliopora",
+  "act": "both",
+  "conf": "high",
+  "basis": "固著、日夜都在；\"extend their tentacles to feed only at night\"（維基）",
+  "source": "https://www.sealifebase.se/summary/Diploastrea-heliopora.html ; https://en.wikipedia.org/wiki/Diploastrea_heliopora ; https://api.taicol.tw/v2/taxon?scientific_name=Diploastrea%20heliopora",
+  "day_visible": true
+ },
+ {
+  "key": "n45_lobophyllia",
+  "name": "聯合瓣葉珊瑚",
+  "sci": "Lobophyllia hemprichii",
+  "act": "both",
+  "conf": "high",
+  "basis": "固著、日夜都在；SeaLifeBase 沒寫觸手何時伸出",
+  "source": "https://www.sealifebase.se/summary/Lobophyllia-hemprichii.html ; https://api.taicol.tw/v2/taxon?scientific_name=Lobophyllia%20hemprichii",
+  "day_visible": true
+ },
+ {
+  "key": "n45_turbinaria",
+  "name": "腎形盤珊瑚",
+  "sci": "Turbinaria reniformis",
+  "act": "both",
+  "conf": "high",
+  "basis": "固著、日夜都在；頁面沒寫觸手何時伸出",
+  "source": "https://www.sealifebase.se/summary/Turbinaria-reniformis.html ; https://en.wikipedia.org/wiki/Turbinaria_reniformis ; https://api.taicol.tw/v2/taxon?scientific_name=Turbinaria%20reniformis",
+  "day_visible": true
+ },
+ {
+  "key": "n45_acropora",
+  "name": "桌形軸孔珊瑚",
+  "sci": "Acropora hyacinthus",
+  "act": "both",
+  "conf": "high",
+  "basis": "固著、日夜都在；頁面沒寫觸手何時伸出",
+  "source": "https://www.sealifebase.se/summary/Acropora-hyacinthus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Acropora%20hyacinthus",
+  "day_visible": true
+ },
+ {
+  "key": "n45_heliopora",
+  "name": "藍珊瑚",
+  "sci": "Heliopora coerulea",
+  "act": "both",
+  "conf": "high",
+  "basis": "固著、日夜都在；頁面沒寫觸手何時伸出",
+  "source": "https://www.sealifebase.se/summary/Heliopora-coerulea.html ; https://api.taicol.tw/v2/taxon?scientific_name=Heliopora%20coerulea",
+  "day_visible": true
+ },
+ {
+  "key": "n45_tubipora",
+  "name": "管笙珊瑚",
+  "sci": "Tubipora musica",
+  "act": "both",
+  "conf": "high",
+  "basis": "固著、日夜都在；\"usually extended during the day\"（維基）",
+  "source": "https://www.sealifebase.se/summary/Tubipora-musica.html ; https://en.wikipedia.org/wiki/Tubipora_musica ; https://api.taicol.tw/v2/taxon?scientific_name=Tubipora%20musica",
+  "day_visible": true
+ },
+ {
+  "key": "n45_cinachyrella",
+  "name": "澳洲球形海綿",
+  "sci": "Cinachyrella australiensis",
+  "act": "both",
+  "conf": "high",
+  "basis": "固著不動、日夜都在",
+  "source": "https://www.sealifebase.se/summary/Cinachyrella-australiensis.html ; https://api.taicol.tw/v2/taxon?taxon_group=Porifera&rank=Species",
+  "day_visible": true
+ },
+ {
+  "key": "n45_ophiocoma",
+  "name": "蜈蚣櫛蛇尾",
+  "sci": "Ophiocoma scolopendrina",
+  "act": "both",
+  "conf": "low",
+  "basis": "維基沒寫日夜",
+  "source": "https://en.wikipedia.org/wiki/Ophiocoma_scolopendrina ; https://api.taicol.tw/v2/taxon?taxon_group=Ophiuroidea&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n45_ophiarachnella",
+  "name": "綠蛛蛇尾",
+  "sci": "Ophiarachnella gorgonia",
+  "act": "both",
+  "conf": "low",
+  "basis": "SeaLifeBase 沒寫日夜",
+  "source": "https://www.sealifebase.se/summary/Ophiarachnella-gorgonia.html ; https://api.taicol.tw/v2/taxon?taxon_group=Ophiuroidea&rank=Species",
+  "day_visible": null
+ },
+ {
+  "key": "n45_anneissia",
+  "name": "本氏海齒花",
+  "sci": "Anneissia bennetti",
+  "act": "day",
+  "conf": "high",
+  "basis": "\"Diurnal\"（維基）",
+  "source": "https://www.sealifebase.se/summary/Comanthus-bennetti.html ; https://en.wikipedia.org/wiki/Anneissia_bennetti ; https://api.taicol.tw/v2/taxon?taxon_group=Crinoidea&rank=Species",
+  "day_visible": true
+ },
+ {
+  "key": "n45_lamprometra",
+  "name": "掌麗羽枝",
+  "sci": "Lamprometra palmata",
+  "act": "night",
+  "conf": "high",
+  "basis": "\"Typically cryptic during the day ... Perches on a small peak at night\" SeaLifeBase",
+  "source": "https://www.sealifebase.se/summary/Lamprometra-palmata.html ; https://api.taicol.tw/v2/taxon?taxon_group=Crinoidea&rank=Species",
+  "day_visible": false
+ },
+ {
+  "key": "n45_protula",
+  "name": "雙旋原管蟲",
+  "sci": "Protula bispiralis",
+  "act": "both",
+  "conf": "high",
+  "basis": "固著、日夜都在；維基沒寫日夜",
+  "source": "https://en.wikipedia.org/wiki/Protula_bispiralis ; https://api.taicol.tw/v2/taxon?scientific_name=Protula%20bispiralis",
+  "day_visible": true
  }
 ]

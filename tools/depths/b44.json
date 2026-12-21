@@ -1,0 +1,242 @@
+[
+ {
+  "key": "n44_adusta",
+  "depth": [
+   1,
+   30
+  ],
+  "basis": "\"depth range 1 - 30 m\"；biology \"usually from just below surge effects to over 25 m\"（太含糊，用整個範圍）FishBase"
+ },
+ {
+  "key": "n44_vittata",
+  "depth": [
+   15,
+   80
+  ],
+  "basis": "\"usually 15 - 80 m\"（範圍 3 - 100 m）FishBase"
+ },
+ {
+  "key": "n44_kuntee",
+  "depth": [
+   0,
+   100
+  ],
+  "basis": "\"depth range 0 - 100 m\" FishBase（biology：至少到 26 m）"
+ },
+ {
+  "key": "n44_pralinia",
+  "depth": [
+   8,
+   50
+  ],
+  "basis": "\"depth range 8 - 50 m\" FishBase"
+ },
+ {
+  "key": "n44_tailspotsq",
+  "depth": [
+   2,
+   40
+  ],
+  "basis": "\"depth range 2 - 40 m\" FishBase"
+ },
+ {
+  "key": "n44_redcoat",
+  "depth": [
+   1,
+   84
+  ],
+  "basis": "\"depth range 1 - 84 m\" FishBase"
+ },
+ {
+  "key": "n44_tiere",
+  "depth": [
+   1,
+   20
+  ],
+  "basis": "\"usually 1 - 20 m\"（範圍 0 - 183 m）FishBase"
+ },
+ {
+  "key": "n44_lima",
+  "depth": [
+   5,
+   40
+  ],
+  "basis": "\"depth range 5 - 40 m\" FishBase"
+ },
+ {
+  "key": "n44_spothawk",
+  "depth": [
+   12,
+   20
+  ],
+  "basis": "\"usually 12 - 20 m\"（範圍 5 - 40 m）FishBase"
+ },
+ {
+  "key": "n44_goldhawk",
+  "depth": [
+   5,
+   20
+  ],
+  "basis": "\"depth range 5 - 20 m\" FishBase"
+ },
+ {
+  "key": "n44_whitespothawk",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "\"depth range 0 - 20 m\" FishBase"
+ },
+ {
+  "key": "n44_twinspothawk",
+  "depth": [
+   2,
+   15
+  ],
+  "basis": "\"usually 2 - 15 m\"（範圍 0 - 20 m）FishBase"
+ },
+ {
+  "key": "n44_snydersand",
+  "depth": [
+   10,
+   40
+  ],
+  "basis": "\"depth range 10 - 40 m\" FishBase"
+ },
+ {
+  "key": "n44_yellowbarsand",
+  "depth": [
+   10,
+   28
+  ],
+  "basis": "\"to at least 28 m\"、最淺 10 m FishBase"
+ },
+ {
+  "key": "n44_luzonanthias",
+  "depth": [
+   25,
+   45
+  ],
+  "basis": "\"usually 25 - 45 m\"（範圍 10 - 60 m）FishBase"
+ },
+ {
+  "key": "n44_onestripeanthias",
+  "depth": [
+   20,
+   150
+  ],
+  "basis": "\"depth range 20 - 150 m\" FishBase"
+ },
+ {
+  "key": "n44_goldribbonsoap",
+  "depth": [
+   20,
+   350
+  ],
+  "basis": "\"depth range 20 - 350 m\" FishBase（維基百科 20 - 604 m）"
+ },
+ {
+  "key": "n44_bluelinelongfin",
+  "depth": [
+   3,
+   23
+  ],
+  "basis": "\"usually 3 - 23 m\"（範圍 1 - 23 m）FishBase"
+ },
+ {
+  "key": "n44_solorjaw",
+  "depth": [
+   0,
+   35
+  ],
+  "basis": "\"0-35 m\" FishBase"
+ },
+ {
+  "key": "n44_glasseye",
+  "depth": [
+   3,
+   35
+  ],
+  "basis": "\"usually 3 - 35 m\"（範圍 3 - 300 m）FishBase"
+ },
+ {
+  "key": "n44_schwenkii",
+  "depth": [
+   5,
+   40
+  ],
+  "basis": "\"depth range 5 - 40 m\" FishBase"
+ },
+ {
+  "key": "n44_vanicolensis",
+  "depth": [
+   1,
+   25
+  ],
+  "basis": "\"depth range 1 - 25 m\" FishBase"
+ },
+ {
+  "key": "n44_brassychub",
+  "depth": [
+   0,
+   40
+  ],
+  "basis": "\"depth range 0 - 40 m\" FishBase"
+ },
+ {
+  "key": "n44_stripey",
+  "depth": [
+   1,
+   140
+  ],
+  "basis": "\"depth range 1 - 140 m\" FishBase（biology \"ranges between 10 and 30 m depth\"，不是 usually 片語，沒用）"
+ },
+ {
+  "key": "n44_hexagona",
+  "depth": [
+   3,
+   40
+  ],
+  "basis": "\"depth range 3 - 40 m\" FishBase"
+ },
+ {
+  "key": "n44_tripletail",
+  "depth": [
+   0,
+   70
+  ],
+  "basis": "\"depth range 0 - 70 m\" FishBase"
+ },
+ {
+  "key": "n44_mojarra",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "\"depth range 0 - 20 m\" FishBase"
+ },
+ {
+  "key": "n44_shrimpfish",
+  "depth": [
+   2,
+   15
+  ],
+  "basis": "\"usually 2 - 15 m\"（範圍 2 - 100 m）FishBase"
+ },
+ {
+  "key": "n44_jarbua",
+  "depth": [
+   20,
+   350
+  ],
+  "basis": "\"depth range 20 - 350 m\" FishBase"
+ },
+ {
+  "key": "n44_ponyfish",
+  "depth": [
+   10,
+   70
+  ],
+  "basis": "\"Adults usually found between 10-70 m\"（範圍 10 - 110 m）FishBase"
+ }
+]
