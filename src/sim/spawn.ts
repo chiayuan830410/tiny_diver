@@ -6,13 +6,14 @@ import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from '../terrai
 import { hash } from '../util.js';
 import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
-import { addCreature, freeY, restY, depthBand } from './creatures.js';
+import { addCreature, freeY, restY, depthFit, topY } from './creatures.js';
 
+let inSchool = false;   // 魚群：整群的中心已經擲過深度的骰子，每一隻不再各擲一次
 /** 生成一隻生物；位置不在牠常出現的深度（或會露出水面）就不放（回傳的那隻不會進到海裡） */
 function place(g: Game, key: string, x: number, y: number, init: Partial<Creature> = {}): Creature {
-  const s = SPECIES[SP[key]], [lo, hi] = depthBand(s);
+  const s = SPECIES[SP[key]], fit = inSchool || Math.random() < depthFit(s, y);   // 深度不是絕對：範圍外照常態分布的機率出現
   const roomy = g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= Math.max(s.hh * 2 + 8, s.hw * 3);   // 岸潛的淺處：水深要放得下牠（至少身長的 1.5 倍）
-  if (!s.parked && roomy && y >= lo && y <= hi) return addCreature(g, key, x, y, init);
+  if (!s.parked && roomy && fit && y >= topY(s) && y <= SAND_Y) return addCreature(g, key, x, y, init);
   const n = g.cr.length, c = addCreature(g, key, x, y, init);
   g.cr.length = n; c.dead = true;
   return c;
@@ -36,10 +37,11 @@ export function school(g: Game, key: string, x: number, y: number, n?: number, t
   const P = SPECIES[SP[key]].school!;
   // 一群幾隻：一般是範圍內平均抽；有 nLog 的（梭魚、傑克魚）是對數常態分布，最常出現的是中位數附近，很大的群機率很低
   n = n ?? (P.nLog ? Math.round(clamp(P.nLog[0] * Math.exp(P.nLog[1] * Math.sqrt(-2 * Math.log(Math.max(1e-9, Math.random()))) * Math.cos(6.2832 * Math.random())), P.n[0], P.n[1])) : Math.round(rand(P.n[0], P.n[1])));
-  const [dlo, dhi] = depthBand(SPECIES[SP[key]]);
+  const dlo = topY(SPECIES[SP[key]]), dhi = SAND_Y;
   if (g.seed < 0 && (y > groundY(g.seed, x) - 6 || groundY(g.seed, x) - SURFACE_Y < 30)) return;   // 岸潛：中心在海床裡，或水深不到 3 公尺：不放魚群
-  if (SPECIES[SP[key]].parked || y < dlo || y > dhi) return;   // 暫時不出現的，或整群的中心不在牠常出現的深度：不放
+  if (SPECIES[SP[key]].parked || y < dlo || y > dhi || Math.random() >= depthFit(SPECIES[SP[key]], y)) return;   // 暫時不出現的，或整群的中心不在牠常出現的深度：不放
   const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band: [number, number] = [Math.max(8, dlo, y - spread - 6), Math.min(SAND_Y - 8, dhi, y + spread + 6)];
+  inSchool = true;
   for (let k = 0; k < n; k++) {
     const fx = x + rand(-spread, spread) * 1.4;
     if (g.seed < 0 && groundY(g.seed, fx) - SURFACE_Y < 30) continue;   // 岸潛：這一隻的位置水深不到 3 公尺
@@ -48,6 +50,7 @@ export function school(g: Game, key: string, x: number, y: number, n?: number, t
     const a = Math.random() * 6.28;
     place(g, key, fx, fy, { vx: Math.cos(a) * P.speed, vy: Math.sin(a) * P.speed * 0.5, band, home: { x, y, r: 0 } });
   }
+  inSchool = false;
 }
 /** 稀有生物這一格要不要出現：把「一局平均出現幾次」換算成每一格的機率 */
 const meet = (key: string) => Math.random() < RARITY[SPECIES[SP[key]].rare!] / CELLS_PER_DIVE;
@@ -265,8 +268,7 @@ export function spawnCell(g: Game, i: number): void {
       for (let t = 0; t < keys.length; t++) {   // 抽到的魚種不適合這一格（棲地或深度不對）就換下一種
         const key = keys[(j + t) % keys.length], y = SCHOOL_AT[key](S0, SY, F.g0);
         if (y === null) continue;
-        const [lo, hi] = depthBand(SPECIES[SP[key]]);
-        if (y < lo || y > hi) continue;
+        if (depthFit(SPECIES[SP[key]], y) < 0.05) continue;
         school(g, key, cx + 20, y, undefined, TIGHT[key]); break;
       }
     }

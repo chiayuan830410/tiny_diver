@@ -103,8 +103,8 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
       fx += (c.home.x - c.x) * stay; fy += (Math.min(c.home.y, c.y + gap - alt - 4) - c.y) * stay;   // 家的深度在海床裡的話，改成海床上方
       if (!P.anchor && c.urge > 0.45) { const k = Math.min(1, (c.urge - 0.45) * 4 * dt); c.home.x += (c.x - c.home.x) * k; c.home.y += (c.y - c.home.y) * k; }
     }
-    // 7a. 牠常出現的深度：快到邊界就先轉回來（不然整群會擠在邊界上排成一條線，看起來像卡住）
-    { const [dl, dh] = depthBand(s); if (c.y < dl + 12) fy += (dl + 12 - c.y) * 6; else if (c.y > dh - 12) fy -= (c.y - (dh - 12)) * 6; }
+    // 7a. 牠常出現的深度：不是界線
+    { const [dl, dh] = depthBand(s); if (c.y < dl) fy += (dl - c.y) * 1.5; else if (c.y > dh) fy -= (c.y - dh) * 1.5; }   // 範圍內不管；游出去了才有一股往回的力，越遠越強
     // 7. 喜歡的深度
     if (c.band) {   // 海床比牠喜歡的深度淺的地方（岸潛的斜坡）：整個範圍往上移到海床上方
       const lift = Math.min(0, c.y + gap - alt - 6 - c.band[1]), b0 = Math.max(14, c.band[0] + lift), b1 = Math.max(b0 + 4, c.band[1] + lift);

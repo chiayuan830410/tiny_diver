@@ -27,6 +27,16 @@ export function depthBand(s: Species): [number, number] {
   if (!s.depth || s.breath) return [top, SAND_Y];   // 要上水面換氣的（海龜、鯨豚、海蛇）不限深度
   return [Math.max(top, (s.depth[0] - 1) * PXM), Math.min(SAND_Y, (s.depth[1] + 1) * PXM)];
 }
+/** 這個深度有多適合牠：常出現的範圍內是 1，範圍外照常態分布的尾巴往下降（標準差 = 範圍寬度的 1/6，最少 1.5 公尺）。不是絕對的界線 */
+export function depthFit(s: Species, y: number): number {
+  if (!s.depth || s.breath) return 1;
+  const [lo, hi] = depthBand(s), out = y < lo ? lo - y : y > hi ? y - hi : 0;
+  if (!out) return 1;
+  const z = out / (Math.max(1.5, (s.depth[1] - s.depth[0]) / 6) * PXM);
+  return Math.exp(-0.5 * z * z);
+}
+/** 身體不超出水面的最淺位置 */
+export const topY = (s: Species): number => SURFACE_Y + Math.min(s.hh, 8) + 2;
 /** 生成位置如果在石頭裡，往上移到水裡 */
 export function freeY(g: Game, key: string, x: number, y: number): number {
   const s = SPECIES[SP[key]], hw = Math.min(s.hw, 13), hh = Math.min(s.hh, 8);   // 用整個身體去量，寬的生物才不會半身卡在旁邊比較高的礁石裡
@@ -45,8 +55,9 @@ export function restY(g: Game, key: string, x: number): number {
 /** 往 (nx, ny) 移動；撞到礁石或地形就試著從上面或下面繞。完全動不了才回傳 false */
 export function tryMove(g: Game, c: Creature, nx: number, ny: number, dt: number): boolean {
   const s = SPECIES[c.sp], hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8);
-  const free = c.st === 'surface' || c.st === 'leap', [lo, hi] = free ? [6, SAND_Y - 1] : depthBand(s);   // 換氣、跳出水面時才可以到水面
-  ny = clamp(ny, Math.min(lo, c.y), Math.max(Math.min(hi, SAND_Y - 1), c.y));   // 不游出牠常出現的深度
+  const free = c.st === 'surface' || c.st === 'leap', [lo, hi] = free ? [6, SAND_Y - 1] : [topY(s), SAND_Y - 1];   // 換氣、跳出水面時才可以到水面
+  ny = clamp(ny, Math.min(lo, c.y), Math.max(hi, c.y));
+  if (!free) { const f0 = depthFit(s, c.y), f1 = depthFit(s, ny); if (f1 < f0) ny = c.y + (ny - c.y) * f1; }   // 離常出現的深度越遠，再往外游越慢（沒有擋住的界線）
   if (!solidAt(g.seed, nx, ny, hw, hh)) { c.x = nx; c.y = ny; return true; }
   const up = c.y - 36 * dt;
   if (up >= lo && !solidAt(g.seed, c.x, up, hw, hh)) { c.y = up; return true; }
@@ -249,7 +260,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       }
       break;
     case 'charge': {
-      const A = s.attack!, d = g.divers.get(c.who), nx = c.x + c.vx * dt, ny = clamp(c.y + c.vy * dt, depthBand(s)[0], SAND_Y - 3);
+      const A = s.attack!, d = g.divers.get(c.who), nx = c.x + c.vx * dt, ny = clamp(c.y + c.vy * dt, topY(s), SAND_Y - 3);
       c.t -= dt;
       if (solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) c.t = 0; else { c.x = nx; c.y = ny; }   // 撞到地形就停
       if (d && !c.bit && Math.abs(d.x - c.x) < s.hw + 3 && Math.abs(d.y - c.y) < s.hh + 3) { c.bit = true; d.rt = 0; hurt(g, d, A.cost, A.text, STUN_T); }
