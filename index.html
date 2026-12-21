@@ -34,6 +34,13 @@ body{display:flex;align-items:center;justify-content:center}
 #airbar.low b{background:#ff4b4b}
 #banner{position:absolute;left:50%;top:13%;transform:translateX(-50%);padding:.15em .7em;background:#000a;border:2px solid #fff;font-weight:700;white-space:nowrap}
 #banner.red{background:#c0182acc}
+#dc{position:absolute;left:max(1.2%,env(safe-area-inset-left));bottom:max(1.6%,env(safe-area-inset-bottom));width:13.5em;padding:.4em .6em;border-radius:.9em;background:#06131fd9;border:2px solid #9fb3c8;box-shadow:inset 0 0 0 2px #0a2233;color:#b9f5c9;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82em;line-height:1.3;text-shadow:none}
+#dc small{color:#7fa3b8;font-size:.72em;margin-right:.3em}#dc b{color:#e9fff0}
+#dc .r1,#dc .r2{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;white-space:nowrap}
+#dc .r1 b{font-size:1.7em}#dc .r1 span:last-child{text-align:right}
+#dc u{flex:1;height:.55em;border:1px solid #9fb3c8;background:#0008;text-decoration:none;align-self:center}#dc u i{display:block;height:100%;background:#4fe08a}
+#dc.low u i{background:#ff4b4b}#dc.low #dcAirRow b{color:#ff8a8a}
+#dc .r3{margin-top:.15em;padding-top:.15em;border-top:1px solid #9fb3c855;color:#ffe14d;white-space:nowrap}#dc .warn{color:#ff6b6b;font-weight:700}
 #bar{display:none}
 body.phone #scores,body.phone #air{display:none}
 body.phone #bar{display:flex;position:absolute;left:50%;top:max(4px,env(safe-area-inset-top));transform:translateX(-50%);gap:1.1em;align-items:center;padding:.25em .9em;border-radius:1em;background:#061627c8;border:1px solid #fff5;font-weight:700;white-space:nowrap}
@@ -104,6 +111,7 @@ body.portrait{align-items:flex-start}
     <div id="air"><div id="airbar"><b></b></div><div id="airtxt"></div><div id="dist"></div></div>
     <div id="bar"><span id="barScore"></span><span id="barAir"><u><b></b></u><span id="barAirN"></span></span><span id="barDepth"></span><span id="barTime"></span></div>
     <div id="banner" class="hidden"></div>
+    <div id="dc"><div class="r1"><span><small>深度</small><b id="dcDepth">0.0</b><small>m</small></span><span><small>潛水時間</small><b id="dcTime">0:00</b></span></div><div class="r2"><span>最深 <b id="dcMax">0.0</b> m</span><span>水溫 <b id="dcTemp">--</b>°C</span></div><div class="r2" id="dcAirRow"><u><i id="dcAirBar"></i></u><span><b id="dcAir">200</b> bar</span></div><div class="r2"><span id="dcLeft"></span><span id="dcRate"></span></div><div class="r3" id="dcStat"></div></div>
   </div>
   <button id="btnSnd" class="hidden" aria-label="音效開關">🔊</button>
   <div id="touch" class="hidden">
@@ -175,6 +183,6 @@ body.portrait{align-items:flex-start}
 </div>
 
 <script src="js/peerjs.min.js"></script>
-<script type="module" src="js/main.js?v=f2c125d43a"></script>
+<script type="module" src="js/main.js?v=af2e57a3cb"></script>
 </body>
 </html>

@@ -1,11 +1,13 @@
-import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=f2c125d43a";
-import { fmt } from "../util.js?v=f2c125d43a";
-import { PH } from "../sim/types.js?v=f2c125d43a";
-import { coachDist } from "../sim/coach.js?v=f2c125d43a";
-import { $, esc } from "./dom.js?v=f2c125d43a";
-import { S } from "./state.js?v=f2c125d43a";
-import { view } from "./view.js?v=f2c125d43a";
+import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=af2e57a3cb";
+import { fmt, hash } from "../util.js?v=af2e57a3cb";
+import { ASCENT_SPEED } from "../rules.js?v=af2e57a3cb";
+import { PH } from "../sim/types.js?v=af2e57a3cb";
+import { coachDist } from "../sim/coach.js?v=af2e57a3cb";
+import { $, esc } from "./dom.js?v=af2e57a3cb";
+import { S } from "./state.js?v=af2e57a3cb";
+import { view } from "./view.js?v=af2e57a3cb";
 let last = 0;
+const DC = { ph: -99, t0: 0, max: 0, y: 0, at: 0, rate: 0 };
 function bannerText(now) {
   const me = S.divers.get(S.myId), calling = S.gw > 0 || S.ga > 0, fine = `\u5708\u5916\u6BCF\u79D2\u7F70 ${fmt(RING_FINE)}`;
   if (now - S.caughtAt < 1500) return [`\u88AB\u6559\u7DF4\u6293\u5230\uFF01\u7F70 ${fmt(S.caughtAmt)}`, true];
@@ -53,6 +55,33 @@ function updateHud(now) {
   $("barAirN").textContent = String(Math.ceil(S.air));
   $("barDepth").textContent = (Math.max(0, me?.ry ?? 0) / PXM).toFixed(1) + " m";
   $("barTime").textContent = S.ph === PH.BOTTOM ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}` : "";
+  if (S.ph === PH.ENTRY && DC.ph !== PH.ENTRY) {
+    DC.t0 = 0;
+    DC.max = 0;
+    DC.rate = 0;
+  }
+  DC.ph = S.ph;
+  const dep = Math.max(0, me?.ry ?? 0) / PXM, inWater = !!me && me.state !== 2;
+  if (inWater && !DC.t0) DC.t0 = now;
+  if (inWater) DC.max = Math.max(DC.max, dep);
+  if (DC.at) DC.rate += ((DC.y - dep) / Math.max(0.05, (now - DC.at) / 1e3) - DC.rate) * 0.4;
+  DC.y = dep;
+  DC.at = now;
+  const el = DC.t0 ? Math.floor((now - DC.t0) / 1e3) : 0, mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  const tTop = 27 + hash(S.seed * 101 + 7 | 0) * 2, tDrop = 2 + hash(S.seed * 211 + 3 | 0) * 2, shoreDive = S.seed < 0;
+  $("dcDepth").textContent = dep.toFixed(1);
+  $("dcTime").textContent = mmss(el);
+  $("dcMax").textContent = DC.max.toFixed(1);
+  $("dcTemp").textContent = (tTop - tDrop * Math.min(1, dep / 30)).toFixed(1);
+  $("dcAir").textContent = String(Math.ceil(S.air));
+  $("dcAirBar").style.width = S.air / AIR_START * 100 + "%";
+  $("dc").classList.toggle("low", S.air <= WARN_AIR);
+  $("dcLeft").textContent = S.ph === PH.BOTTOM ? `\u5230100bar ${mmss(left)}` : "";
+  const fast = DC.rate > ASCENT_SPEED / PXM * 1.5, rt = $("dcRate");
+  rt.textContent = !inWater ? "" : fast ? "\u25B2 \u4E0A\u5347\u592A\u5FEB" : DC.rate > 0.15 ? `\u25B2 ${DC.rate.toFixed(1)} m/s` : DC.rate < -0.15 ? `\u25BC ${(-DC.rate).toFixed(1)} m/s` : "\u2014 \u6301\u5E73";
+  rt.classList.toggle("warn", fast);
+  const rs = Math.round(S.sl * 180 / STOP_T);
+  $("dcStat").textContent = (shoreDive ? "\u5CB8\u6F5B" : "\u8239\u6F5B") + "\uFF5C" + (S.ph === PH.ENTRY ? "\u5165\u6C34" : S.ph === PH.BOTTOM ? "\u6D77\u5E95" : S.ph === PH.DEPLOY ? shoreDive ? "\u56DE 5 \u7C73" : "\u6E96\u5099\u4E0A\u5347" : S.ph === PH.STOP ? `\u5B89\u5168\u505C\u7559 5m ${mmss(rs)}` : S.ph === PH.ASCEND ? "\u4E0A\u5347" : shoreDive ? "\u4E0A\u5CB8" : "\u6C34\u9762");
   const [msg, red] = bannerText(now), b = $("banner");
   b.textContent = msg;
   b.classList.toggle("hidden", !msg);

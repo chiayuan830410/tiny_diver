@@ -1,6 +1,7 @@
 // 畫面上的資訊：分數、殘壓、離教練多遠、上方的提示橫幅。
 import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from '../rules.js';
-import { fmt } from '../util.js';
+import { fmt, hash } from '../util.js';
+import { ASCENT_SPEED } from '../rules.js';
 import { PH } from '../sim/types.js';
 import { coachDist } from '../sim/coach.js';
 import { $, esc } from './dom.js';
@@ -8,6 +9,7 @@ import { S } from './state.js';
 import { view } from './view.js';
 
 let last = 0;
+const DC = { ph: -99, t0: 0, max: 0, y: 0, at: 0, rate: 0 };   // 潛水儀表板自己記的：入水時間、最大深度、上一次的深度（算升降速度）
 
 function bannerText(now: number): [string, boolean] {
   const me = S.divers.get(S.myId), calling = S.gw > 0 || S.ga > 0, fine = `圈外每秒罰 ${fmt(RING_FINE)}`;
@@ -55,6 +57,26 @@ export function updateHud(now: number): void {
   $('barAirN').textContent = String(Math.ceil(S.air));
   $('barDepth').textContent = (Math.max(0, me?.ry ?? 0) / PXM).toFixed(1) + ' m';
   $('barTime').textContent = S.ph === PH.BOTTOM ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : '';
+  // 潛水儀表板（左下角）
+  if (S.ph === PH.ENTRY && DC.ph !== PH.ENTRY) { DC.t0 = 0; DC.max = 0; DC.rate = 0; }
+  DC.ph = S.ph;
+  const dep = Math.max(0, me?.ry ?? 0) / PXM, inWater = !!me && me.state !== 2;
+  if (inWater && !DC.t0) DC.t0 = now;
+  if (inWater) DC.max = Math.max(DC.max, dep);
+  if (DC.at) DC.rate += ((DC.y - dep) / Math.max(0.05, (now - DC.at) / 1000) - DC.rate) * 0.4;   // 正的是上升（公尺／秒），稍微平滑
+  DC.y = dep; DC.at = now;
+  const el = DC.t0 ? Math.floor((now - DC.t0) / 1000) : 0, mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const tTop = 27 + hash((S.seed * 101 + 7) | 0) * 2, tDrop = 2 + hash((S.seed * 211 + 3) | 0) * 2, shoreDive = S.seed < 0;
+  $('dcDepth').textContent = dep.toFixed(1); $('dcTime').textContent = mmss(el); $('dcMax').textContent = DC.max.toFixed(1);
+  $('dcTemp').textContent = (tTop - tDrop * Math.min(1, dep / 30)).toFixed(1);
+  $('dcAir').textContent = String(Math.ceil(S.air)); ($('dcAirBar') as HTMLElement).style.width = S.air / AIR_START * 100 + '%';
+  $('dc').classList.toggle('low', S.air <= WARN_AIR);
+  $('dcLeft').textContent = S.ph === PH.BOTTOM ? `到100bar ${mmss(left)}` : '';
+  const fast = DC.rate > ASCENT_SPEED / PXM * 1.5, rt = $('dcRate');
+  rt.textContent = !inWater ? '' : fast ? '▲ 上升太快' : DC.rate > 0.15 ? `▲ ${DC.rate.toFixed(1)} m/s` : DC.rate < -0.15 ? `▼ ${(-DC.rate).toFixed(1)} m/s` : '— 持平';
+  rt.classList.toggle('warn', fast);
+  const rs = Math.round(S.sl * 180 / STOP_T);
+  $('dcStat').textContent = (shoreDive ? '岸潛' : '船潛') + '｜' + (S.ph === PH.ENTRY ? '入水' : S.ph === PH.BOTTOM ? '海底' : S.ph === PH.DEPLOY ? (shoreDive ? '回 5 米' : '準備上升') : S.ph === PH.STOP ? `安全停留 5m ${mmss(rs)}` : S.ph === PH.ASCEND ? '上升' : shoreDive ? '上岸' : '水面');
   const [msg, red] = bannerText(now), b = $('banner');
   b.textContent = msg; b.classList.toggle('hidden', !msg); b.classList.toggle('red', red);
   $('flash').style.opacity = (warn || (S.ph === PH.BOAT && S.sl <= 4)) && Math.floor(t * 2) % 2 ? '0.8' : '0';
