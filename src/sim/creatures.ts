@@ -1,6 +1,6 @@
 // 生物的行為：每隻同一時間只在一個狀態（見 types.ts 的 CState），所有移動都經過 tryMove，所以不會穿牆。
 import { SPECIES, SP, Species, NIGHT_OF } from '../species.js';
-import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH } from '../rules.js';
+import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T } from '../rules.js';
 import { solidAt, groundY, roofGap, sandY, feature } from '../terrain.js';
 import { rand, randIn, clamp, r1 } from '../util.js';
 import { Game, Creature, Diver, CState, PH } from './types.js';
@@ -339,9 +339,10 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
         else if (!solidAt(g.seed, c.x, ny, hw, hh)) c.y = ny;
         else c.ux = -ux;
         const topY = Math.max(7, Math.min(s.hh, 12) - 2);   // 大型的只有背部露出水面
-        if (c.y <= topY) { c.y = topY; c.up = 1; c.t = 2.5; if (s.breath) g.ev.push(['b', 0, r1(c.x), 0]); }
+        if (c.y <= topY) { c.y = topY; c.up = 1; c.t = s.skim ? SKIM_T : 2.5; if (s.blow) g.ev.push(['b', 0, r1(c.x), 0]); }
       }
       else if (c.up === 1) {
+        if (s.skim && c.cruise) c.x += c.cruise.vx * 0.6 * dt;   // 鯨鯊：在水面邊游邊濾食
         if ((c.t -= dt) <= 0) {
           if (s.breath) c.air = randIn(s.breath);
           if (s.school) { c.st = 'school'; c.vy = 12; c.vx = Math.sign(ux) * s.school.speed; }   // 海豚、虎鯨：換完氣回到群裡

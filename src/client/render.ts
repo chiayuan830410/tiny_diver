@@ -14,7 +14,7 @@ import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from './sprites.js';
 import { drawLandmark } from './landmarks.js';
 import { sfx } from './audio.js';
 
-const GEEL = SP.geel, CLAM = SP.clam, PUFFER = SP.puffer, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
+const GEEL = SP.geel, CLAM = SP.clam, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 
 function drawSea(cx: number, cy: number, t: number): void {
@@ -160,7 +160,7 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
     if (look === LOOK.GRAZE || sp === JELLY) oy = Math.floor(t * 2 + id) % 2;   // 吃海草點頭、水母一縮一放
     if (look === LOOK.WARN) ox = Math.floor(t * 20) % 2 ? 1 : -1;               // 要反擊前發抖
     const px = Math.round(x - s.w / 2) - cx + ox, py = Math.round(y - s.h / 2) - cy + oy;
-    if (sp === PUFFER && look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));   // 河豚鼓起來
+    if (look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));   // 河豚鼓起來
     else if (camo) { ctx.globalAlpha = 0.22; ctx.drawImage(img, px, py); ctx.globalAlpha = 1; }
     else ctx.drawImage(img, px, py);
     if (look === LOOK.SLEEP) {   // 睡覺：鸚哥魚包在黏液繭裡；每隻偶爾冒一個小小的 z
@@ -168,7 +168,7 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
       if (Math.floor(t * 0.7 + id * 0.37) % 4 === 0) { ctx.fillStyle = '#ffffffb0'; ctx.fillRect(px + s.w, py - 4, 3, 1); ctx.fillRect(px + s.w + 1, py - 3, 1, 1); ctx.fillRect(px + s.w, py - 2, 3, 1); }
     }
     if (look === LOOK.CLEAN && Math.floor(t * 4 + id) % 2) { ctx.fillStyle = '#ffffffd0'; ctx.fillRect(px + (id % s.w), py - 2, 1, 1); ctx.fillRect(px + ((id * 7) % s.w), py + s.h + 1, 1, 1); }   // 正在被清潔：身邊閃小亮點
-    if (look === LOOK.LEAP) { ctx.fillStyle = '#dcecff'; ctx.fillRect(px + 1, py - 1, 5, 1); ctx.fillRect(px + 2, py + 3, 4, 1); }   // 飛魚滑翔：張開胸鰭
+    if (look === LOOK.LEAP && SPECIES[sp].leap === 'glide') { ctx.fillStyle = '#dcecff'; ctx.fillRect(px + 1, py - 1, 5, 1); ctx.fillRect(px + 2, py + 3, 4, 1); }   // 飛魚滑翔：張開胸鰭
     if (look === LOOK.WARN || look === LOOK.CHARGE) { ctx.fillStyle = '#ff3b3b'; ctx.fillRect(Math.round(x) - cx, py - 8, 2, 4); ctx.fillRect(Math.round(x) - cx, py - 3, 2, 2); }   // 紅色驚嘆號
     if (sp === TURTLE && look === LOOK.UP && Math.floor(t * 3) % 2) { ctx.fillStyle = '#9bd47a'; ctx.fillRect(Math.round(x) - 6 - cx, Math.round(y) + 5 - cy, 3, 1); ctx.fillRect(Math.round(x) + 3 - cx, Math.round(y) + 5 - cy, 3, 1); }   // 划水
   }

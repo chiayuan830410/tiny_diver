@@ -1,7 +1,7 @@
-import { DEPTHS } from "./depths.js?v=1.0.23";
-import { DIEL } from "./diel.js?v=1.0.23";
-import { PARKED } from "./parked.js?v=1.0.23";
-import { SLEEP } from "./sleep.js?v=1.0.23";
+import { DEPTHS } from "./depths.js?v=1.0.24";
+import { DIEL } from "./diel.js?v=1.0.24";
+import { PARKED } from "./parked.js?v=1.0.24";
+import { SLEEP } from "./sleep.js?v=1.0.24";
 const NIGHT_OF = { rest: "asleep", crevice: "asleep", cocoon: "asleep", unknown: "asleep", bury: "absent", swim: "active", attached: "active" };
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
@@ -525,6 +525,8 @@ const SPECIES = [
   },
   {
     key: "whale",
+    breath: [40, 70],
+    skim: true,
     rare: "A",
     name: "\u9BE8\u9BCA",
     fine: 300,
@@ -588,6 +590,7 @@ const SPECIES = [
   },
   {
     key: "dolphin",
+    blow: true,
     breath: [14, 22],
     rare: "B",
     name: "\u9577\u543B\u98DB\u65CB\u6D77\u8C5A",
@@ -605,6 +608,7 @@ const SPECIES = [
   },
   {
     key: "bluewhale",
+    blow: true,
     breath: [30, 45],
     rare: "S",
     name: "\u85CD\u9BE8",
@@ -674,7 +678,7 @@ const SPECIES = [
     left: true,
     move: "school",
     react: "flee",
-    leap: true,
+    leap: "glide",
     school: { n: [6, 10], sense: 40, sepR: 7, speed: 16, sep: 40, ali: 1.4, coh: 0.7, fear: 34, travel: 8, urge: 0.7, stay: 0 },
     rows: ["..ww...", "ebbbbbt", ".sss..t"],
     pal: { b: "#3f6fb5", s: "#e6eef5", w: "#bfd6f0", e: "#000", t: "#2d4f85" }
@@ -1216,6 +1220,7 @@ const SPECIES = [
   },
   {
     key: "needle",
+    leap: "jump",
     name: "\u9C77\u5F62\u53C9\u5C3E\u9DB4\u9C75",
     fine: 10,
     hw: 5,
@@ -1290,6 +1295,7 @@ const SPECIES = [
   },
   {
     key: "humpback",
+    blow: true,
     breath: [30, 45],
     rare: "S",
     name: "\u5927\u7FC5\u9BE8",
@@ -1305,6 +1311,7 @@ const SPECIES = [
   },
   {
     key: "sperm",
+    blow: true,
     breath: [60, 90],
     rare: "S",
     name: "\u62B9\u9999\u9BE8",
@@ -1320,6 +1327,7 @@ const SPECIES = [
   },
   {
     key: "orca",
+    blow: true,
     breath: [20, 30],
     rare: "S",
     name: "\u864E\u9BE8",

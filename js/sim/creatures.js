@@ -1,9 +1,9 @@
-import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.23";
-import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH } from "../rules.js?v=1.0.23";
-import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.23";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.23";
-import { PH } from "./types.js?v=1.0.23";
-import { stepSchools } from "./boids.js?v=1.0.23";
+import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.24";
+import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T } from "../rules.js?v=1.0.24";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.24";
+import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.24";
+import { PH } from "./types.js?v=1.0.24";
+import { stepSchools } from "./boids.js?v=1.0.24";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -525,10 +525,11 @@ function stepOne(g, c, s, dt, divers, tick) {
         if (c.y <= topY2) {
           c.y = topY2;
           c.up = 1;
-          c.t = 2.5;
-          if (s.breath) g.ev.push(["b", 0, r1(c.x), 0]);
+          c.t = s.skim ? SKIM_T : 2.5;
+          if (s.blow) g.ev.push(["b", 0, r1(c.x), 0]);
         }
       } else if (c.up === 1) {
+        if (s.skim && c.cruise) c.x += c.cruise.vx * 0.6 * dt;
         if ((c.t -= dt) <= 0) {
           if (s.breath) c.air = randIn(s.breath);
           if (s.school) {
