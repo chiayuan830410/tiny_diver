@@ -1,5 +1,5 @@
-import { $ } from "./dom.js?v=64fcf6289b";
-import { clamp } from "../util.js?v=64fcf6289b";
+import { $ } from "./dom.js?v=13d8bf8f12";
+import { clamp } from "../util.js?v=13d8bf8f12";
 const keys = /* @__PURE__ */ new Set();
 const joy = { id: null, ox: 0, oy: 0, dx: 0, dy: 0 };
 let touchHeld = false;
