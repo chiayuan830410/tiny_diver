@@ -1,3 +1,4 @@
+import { DEPTHS } from "./depths.js?v=8d1d1967bf";
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
   for (let y = 0; y < H; y++) {
@@ -8491,6 +8492,7 @@ const SPECIES = [
 const SP = {};
 SPECIES.forEach((s, i) => {
   SP[s.key] = i;
+  if (DEPTHS[s.key]) s.depth = DEPTHS[s.key];
 });
 export {
   SP,

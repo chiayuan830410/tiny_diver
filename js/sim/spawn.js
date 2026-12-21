@@ -1,9 +1,9 @@
-import { SPECIES, SP } from "../species.js?v=cb38a71205";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=cb38a71205";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt, isLagoon } from "../terrain.js?v=cb38a71205";
-import { hash } from "../util.js?v=cb38a71205";
-import { rand, clamp } from "../util.js?v=cb38a71205";
-import { addCreature, freeY, restY } from "./creatures.js?v=cb38a71205";
+import { SPECIES, SP } from "../species.js?v=8d1d1967bf";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=8d1d1967bf";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt, isLagoon } from "../terrain.js?v=8d1d1967bf";
+import { hash } from "../util.js?v=8d1d1967bf";
+import { rand, clamp } from "../util.js?v=8d1d1967bf";
+import { addCreature, freeY, restY, depthBand } from "./creatures.js?v=8d1d1967bf";
 const still = (g, key, x, y, init = {}) => addCreature(g, key, x, freeY(g, key, x, y), init);
 function hover(g, key, x, y, r) {
   y = freeY(g, key, x, y);
@@ -18,10 +18,12 @@ function cruise(g, key, x, y, vx, amp, wf, init = {}) {
 function school(g, key, x, y, n, tight) {
   const P = SPECIES[SP[key]].school;
   n = n ?? (P.nLog ? Math.round(clamp(P.nLog[0] * Math.exp(P.nLog[1] * Math.sqrt(-2 * Math.log(Math.max(1e-9, Math.random()))) * Math.cos(6.2832 * Math.random())), P.n[0], P.n[1])) : Math.round(rand(P.n[0], P.n[1])));
-  const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band = [Math.max(8, y - spread - 6), Math.min(SAND_Y - 8, y + spread + 6)];
+  const [dlo, dhi] = depthBand(SPECIES[SP[key]]);
+  if (y < dlo || y > dhi) return;
+  const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band = [Math.max(8, dlo, y - spread - 6), Math.min(SAND_Y - 8, dhi, y + spread + 6)];
   for (let k = 0; k < n; k++) {
     const fx = x + rand(-spread, spread) * 1.4;
-    let fy = freeY(g, key, fx, clamp(y + rand(-spread, spread), 10, groundY(g.seed, fx) - 4));
+    let fy = freeY(g, key, fx, clamp(y + rand(-spread, spread), Math.max(10, dlo), Math.min(dhi, groundY(g.seed, fx) - 4)));
     for (let k2 = 0; k2 < 5 && roofGap(g.seed, fx, fy - 2, ROOF_GAP) < ROOF_GAP && !solidAt(g.seed, fx, fy + 2, Math.min(SPECIES[SP[key]].hw, 5), Math.min(SPECIES[SP[key]].hh, 8)); k2++) fy += 2;
     const a = Math.random() * 6.28;
     addCreature(g, key, fx, fy, { vx: Math.cos(a) * P.speed, vy: Math.sin(a) * P.speed * 0.5, band, home: { x, y, r: 0 } });

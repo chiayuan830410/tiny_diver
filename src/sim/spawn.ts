@@ -6,7 +6,7 @@ import { feature, lmAt, groundY, ZONE, roofGap, solidAt, isLagoon } from '../ter
 import { hash } from '../util.js';
 import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
-import { addCreature, freeY, restY } from './creatures.js';
+import { addCreature, freeY, restY, depthBand } from './creatures.js';
 
 /** 不動的：放在指定位置 */
 const still = (g: Game, key: string, x: number, y: number, init: Partial<Creature> = {}) => addCreature(g, key, x, freeY(g, key, x, y), init);
@@ -27,10 +27,12 @@ export function school(g: Game, key: string, x: number, y: number, n?: number, t
   const P = SPECIES[SP[key]].school!;
   // 一群幾隻：一般是範圍內平均抽；有 nLog 的（梭魚、傑克魚）是對數常態分布，最常出現的是中位數附近，很大的群機率很低
   n = n ?? (P.nLog ? Math.round(clamp(P.nLog[0] * Math.exp(P.nLog[1] * Math.sqrt(-2 * Math.log(Math.max(1e-9, Math.random()))) * Math.cos(6.2832 * Math.random())), P.n[0], P.n[1])) : Math.round(rand(P.n[0], P.n[1])));
-  const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band: [number, number] = [Math.max(8, y - spread - 6), Math.min(SAND_Y - 8, y + spread + 6)];
+  const [dlo, dhi] = depthBand(SPECIES[SP[key]]);
+  if (y < dlo || y > dhi) return;   // 整群的中心不在牠常出現的深度：不放
+  const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band: [number, number] = [Math.max(8, dlo, y - spread - 6), Math.min(SAND_Y - 8, dhi, y + spread + 6)];
   for (let k = 0; k < n; k++) {
     const fx = x + rand(-spread, spread) * 1.4;
-    let fy = freeY(g, key, fx, clamp(y + rand(-spread, spread), 10, groundY(g.seed, fx) - 4));
+    let fy = freeY(g, key, fx, clamp(y + rand(-spread, spread), Math.max(10, dlo), Math.min(dhi, groundY(g.seed, fx) - 4)));
     for (let k = 0; k < 5 && roofGap(g.seed, fx, fy - 2, ROOF_GAP) < ROOF_GAP && !solidAt(g.seed, fx, fy + 2, Math.min(SPECIES[SP[key]].hw, 5), Math.min(SPECIES[SP[key]].hh, 8)); k++) fy += 2;   // 離岩頂遠一點（底下有空間才往下）
     const a = Math.random() * 6.28;
     addCreature(g, key, fx, fy, { vx: Math.cos(a) * P.speed, vy: Math.sin(a) * P.speed * 0.5, band, home: { x, y, r: 0 } });

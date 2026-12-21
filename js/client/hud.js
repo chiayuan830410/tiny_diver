@@ -1,10 +1,10 @@
-import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=cb38a71205";
-import { fmt } from "../util.js?v=cb38a71205";
-import { PH } from "../sim/types.js?v=cb38a71205";
-import { coachDist } from "../sim/coach.js?v=cb38a71205";
-import { $, esc } from "./dom.js?v=cb38a71205";
-import { S } from "./state.js?v=cb38a71205";
-import { view } from "./view.js?v=cb38a71205";
+import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=8d1d1967bf";
+import { fmt } from "../util.js?v=8d1d1967bf";
+import { PH } from "../sim/types.js?v=8d1d1967bf";
+import { coachDist } from "../sim/coach.js?v=8d1d1967bf";
+import { $, esc } from "./dom.js?v=8d1d1967bf";
+import { S } from "./state.js?v=8d1d1967bf";
+import { view } from "./view.js?v=8d1d1967bf";
 let last = 0;
 function bannerText(now) {
   const me = S.divers.get(S.myId), calling = S.gw > 0 || S.ga > 0, fine = `\u5708\u5916\u6BCF\u79D2\u7F70 ${fmt(RING_FINE)}`;

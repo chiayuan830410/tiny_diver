@@ -1,11 +1,11 @@
-import { BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP } from "../rules.js?v=cb38a71205";
-import { rand, randIn } from "../util.js?v=cb38a71205";
-import { PH } from "./types.js?v=cb38a71205";
-import { stepDive, stepEntry, BOAT_X, DECK_Y, ENTRY_GAP } from "./dive.js?v=cb38a71205";
-import { stepCoach } from "./coach.js?v=cb38a71205";
-import { spawnAround } from "./spawn.js?v=cb38a71205";
-import { stepCreatures } from "./creatures.js?v=cb38a71205";
-import { stepDiver } from "./touch.js?v=cb38a71205";
+import { BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP } from "../rules.js?v=8d1d1967bf";
+import { rand, randIn } from "../util.js?v=8d1d1967bf";
+import { PH } from "./types.js?v=8d1d1967bf";
+import { stepDive, stepEntry, BOAT_X, DECK_Y, ENTRY_GAP } from "./dive.js?v=8d1d1967bf";
+import { stepCoach } from "./coach.js?v=8d1d1967bf";
+import { spawnAround } from "./spawn.js?v=8d1d1967bf";
+import { stepCreatures } from "./creatures.js?v=8d1d1967bf";
+import { stepDiver } from "./touch.js?v=8d1d1967bf";
 function newDiver(id, i) {
   return {
     id,

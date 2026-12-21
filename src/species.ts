@@ -1,3 +1,4 @@
+import { DEPTHS } from './depths.js';
 // 每種生物一筆資料。要加新生物或調整習性，只改這個檔。
 // 這裡只定義「單隻」的樣子和習性；魚群、魚球、風暴都不是另外定義的，是很多隻照 school 參數各自游出來的結果（見 sim/boids.ts）。
 
@@ -52,6 +53,7 @@ export interface Species {
   curious?: boolean;            // 好奇：會游過來繞著人
   breath?: [number, number];    // 用肺呼吸：每隔幾秒要上水面換氣一次
   rare?: 'S' | 'A' | 'B' | 'C'; // 稀有度（見 rules.ts 的 RARITY）；沒寫就是常見
+  depth?: [number, number];     // 常出現的深度（公尺，最淺～最深）；由 depths.ts 填入，沒有就是不限
   /** 出現在哪裡：at 地點、p 每格機率（成群的魚填 0，走「每段海域的魚群」名單）、n 幾隻、r 活動範圍、dy 離地多高、minY/maxY 深度限制（像素） */
   spawn?: { at: 'coral' | 'rock' | 'reef' | 'sand' | 'anem' | 'water' | 'surface'; p: number; n?: [number, number]; r?: number; dy?: [number, number]; minY?: number; maxY?: number };
 }
@@ -1433,4 +1435,4 @@ export const SPECIES: Species[] = [
 ];
 
 export const SP: Record<string, number> = {};
-SPECIES.forEach((s, i) => { SP[s.key] = i; });
+SPECIES.forEach((s, i) => { SP[s.key] = i; if (DEPTHS[s.key]) s.depth = DEPTHS[s.key]; });

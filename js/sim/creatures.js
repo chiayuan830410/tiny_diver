@@ -1,8 +1,8 @@
-import { SPECIES, SP } from "../species.js?v=cb38a71205";
-import { SAND_Y, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from "../rules.js?v=cb38a71205";
-import { solidAt, groundY, roofGap } from "../terrain.js?v=cb38a71205";
-import { rand, randIn, clamp, r1 } from "../util.js?v=cb38a71205";
-import { stepSchools } from "./boids.js?v=cb38a71205";
+import { SPECIES, SP } from "../species.js?v=8d1d1967bf";
+import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from "../rules.js?v=8d1d1967bf";
+import { solidAt, groundY, roofGap } from "../terrain.js?v=8d1d1967bf";
+import { rand, randIn, clamp, r1 } from "../util.js?v=8d1d1967bf";
+import { stepSchools } from "./boids.js?v=8d1d1967bf";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -41,8 +41,18 @@ function addCreature(g, key, x, y, init = {}) {
   if (s.move !== "cruise" && s.move !== "school") c.home = { x, y, r: 0 };
   Object.assign(c, init);
   if (st === "cruise" && !c.cruise) c.cruise = { vx: -10, amp: 2, wf: 0.7, by: y };
+  const [lo, hi] = depthBand(s);
+  if (c.y < lo || c.y > hi) {
+    c.dead = true;
+    return c;
+  }
   g.cr.push(c);
   return c;
+}
+function depthBand(s) {
+  const top = SURFACE_Y + Math.min(s.hh, 8) + 2;
+  if (!s.depth) return [top, SAND_Y];
+  return [Math.max(top, (s.depth[0] - 1) * PXM), Math.min(SAND_Y, (s.depth[1] + 1) * PXM)];
 }
 function freeY(g, key, x, y) {
   const s = SPECIES[SP[key]], hw = Math.min(s.hw, 13), hh = Math.min(s.hh, 8);
@@ -57,19 +67,20 @@ function restY(g, key, x) {
 }
 function tryMove(g, c, nx, ny, dt) {
   const s = SPECIES[c.sp], hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8);
-  ny = clamp(ny, 6, SAND_Y - 1);
+  const free = c.st === "surface" || c.st === "leap", [lo, hi] = free ? [6, SAND_Y - 1] : depthBand(s);
+  ny = clamp(ny, Math.min(lo, c.y), Math.max(Math.min(hi, SAND_Y - 1), c.y));
   if (!solidAt(g.seed, nx, ny, hw, hh)) {
     c.x = nx;
     c.y = ny;
     return true;
   }
   const up = c.y - 36 * dt;
-  if (up > 6 && !solidAt(g.seed, c.x, up, hw, hh)) {
+  if (up >= lo && !solidAt(g.seed, c.x, up, hw, hh)) {
     c.y = up;
     return true;
   }
   const dn = c.y + 36 * dt;
-  if (!solidAt(g.seed, c.x, dn, hw, hh) && !solidAt(g.seed, nx, dn, hw, hh)) {
+  if (dn <= hi && !solidAt(g.seed, c.x, dn, hw, hh) && !solidAt(g.seed, nx, dn, hw, hh)) {
     c.y = dn;
     return true;
   }
@@ -565,6 +576,7 @@ function stepCreatures(g, dt) {
 export {
   addCreature,
   calm,
+  depthBand,
   freeY,
   hurt,
   onTouched,

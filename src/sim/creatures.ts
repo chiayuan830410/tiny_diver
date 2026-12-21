@@ -1,6 +1,6 @@
 // 生物的行為：每隻同一時間只在一個狀態（見 types.ts 的 CState），所有移動都經過 tryMove，所以不會穿牆。
 import { SPECIES, SP, Species } from '../species.js';
-import { SAND_Y, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from '../rules.js';
+import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from '../rules.js';
 import { solidAt, groundY, roofGap } from '../terrain.js';
 import { rand, randIn, clamp, r1 } from '../util.js';
 import { Game, Creature, Diver, CState } from './types.js';
@@ -18,8 +18,16 @@ export function addCreature(g: Game, key: string, x: number, y: number, init: Pa
   if (s.move !== 'cruise' && s.move !== 'school') c.home = { x, y, r: 0 };
   Object.assign(c, init);
   if (st === 'cruise' && !c.cruise) c.cruise = { vx: -10, amp: 2, wf: 0.7, by: y };
+  const [lo, hi] = depthBand(s);
+  if (c.y < lo || c.y > hi) { c.dead = true; return c; }   // 不在牠常出現的深度（或會露出水面）：不放
   g.cr.push(c);
   return c;
+}
+/** 這種生物可以待的深度範圍（像素）：常出現的深度上下各放寬 1 公尺；身體不超出水面（要換氣、會跳的除外） */
+export function depthBand(s: Species): [number, number] {
+  const top = SURFACE_Y + Math.min(s.hh, 8) + 2;
+  if (!s.depth) return [top, SAND_Y];
+  return [Math.max(top, (s.depth[0] - 1) * PXM), Math.min(SAND_Y, (s.depth[1] + 1) * PXM)];
 }
 /** 生成位置如果在石頭裡，往上移到水裡 */
 export function freeY(g: Game, key: string, x: number, y: number): number {
@@ -39,12 +47,13 @@ export function restY(g: Game, key: string, x: number): number {
 /** 往 (nx, ny) 移動；撞到礁石或地形就試著從上面或下面繞。完全動不了才回傳 false */
 export function tryMove(g: Game, c: Creature, nx: number, ny: number, dt: number): boolean {
   const s = SPECIES[c.sp], hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8);
-  ny = clamp(ny, 6, SAND_Y - 1);
+  const free = c.st === 'surface' || c.st === 'leap', [lo, hi] = free ? [6, SAND_Y - 1] : depthBand(s);   // 換氣、跳出水面時才可以到水面
+  ny = clamp(ny, Math.min(lo, c.y), Math.max(Math.min(hi, SAND_Y - 1), c.y));   // 不游出牠常出現的深度
   if (!solidAt(g.seed, nx, ny, hw, hh)) { c.x = nx; c.y = ny; return true; }
   const up = c.y - 36 * dt;
-  if (up > 6 && !solidAt(g.seed, c.x, up, hw, hh)) { c.y = up; return true; }
+  if (up >= lo && !solidAt(g.seed, c.x, up, hw, hh)) { c.y = up; return true; }
   const dn = c.y + 36 * dt;
-  if (!solidAt(g.seed, c.x, dn, hw, hh) && !solidAt(g.seed, nx, dn, hw, hh)) { c.y = dn; return true; }
+  if (dn <= hi && !solidAt(g.seed, c.x, dn, hw, hh) && !solidAt(g.seed, nx, dn, hw, hh)) { c.y = dn; return true; }
   return false;
 }
 

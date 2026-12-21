@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""把 tools/depths/*.json（每種生物常出現的深度）寫成 src/depths.ts，並更新 SPEC.md 的深度表。
+用法：python3 tools/depths.py"""
+import json, glob, re, subprocess
+D = {}
+for f in sorted(glob.glob('tools/depths/*.json')):
+    for x in json.load(open(f)):
+        if x.get('key'): D[x['key']] = x
+names = dict(l.split('\t') for l in subprocess.check_output(['node', '-e', "import('./js/species.js').then(m=>console.log(m.SPECIES.map(s=>s.key+'\\t'+s.name).join('\\n')))"]).decode().strip().split('\n'))
+DEEP = 27   # 野外比遊戲的海（30 公尺）還深的：放在最深的這一段
+out, rows, none, deep = {}, [], [], []
+for k, n in names.items():
+    x = D.get(k)
+    if not x or not x.get('depth') or x['depth'][0] is None:
+        none.append(n); continue
+    lo, hi = x['depth'][0], x['depth'][1] if x['depth'][1] is not None else 999
+    game_lo = lo
+    if lo > DEEP: game_lo = DEEP; deep.append(n)
+    out[k] = [game_lo, hi]
+    rows.append('| %s | %s～%s | %s | %s |' % (n, lo, '更深' if hi == 999 else hi, ('%s～30' % game_lo) if (game_lo != lo or hi > 30) else '%s～%s' % (game_lo, hi), (x.get('basis') or '').replace('|', '／').replace('\n', ' ')[:60]))
+open('src/depths.ts', 'w').write('// 由 tools/depths.py 產生，不要手改。每種生物常出現的深度（公尺）。\nexport const DEPTHS: Record<string, [number, number]> = ' + json.dumps(out, ensure_ascii=False) + ';\n')
+s = open('SPEC.md').read()
+tab = '<!-- depths:start -->\n有深度資料 %d 種；沒有資料、不設限制 %d 種。野外通常比 30 公尺深的 %d 種放在遊戲最深的 %d～30 公尺（不符合野外）：%s。\n\n沒有深度資料的：%s。\n\n| 生物 | 野外常出現的深度（公尺） | 遊戲裡（公尺） | 依據 |\n|---|---|---|---|\n%s\n<!-- depths:end -->' % (len(out), len(none), len(deep), DEEP, '、'.join(deep) or '無', '、'.join(none) or '無', '\n'.join(rows))
+if '<!-- depths:start -->' in s: s = re.sub(r'<!-- depths:start -->.*?<!-- depths:end -->', lambda m: tab, s, flags=re.S)
+else: s = s.replace('（深度表在資料整理好之後補上。）', tab)
+open('SPEC.md', 'w').write(s)
+print('depths', len(out), 'none', len(none), 'deep', len(deep))
