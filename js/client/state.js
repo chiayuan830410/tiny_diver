@@ -1,8 +1,8 @@
-import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.28";
-import { coachY } from "../terrain.js?v=1.0.28";
-import { clamp, fmt } from "../util.js?v=1.0.28";
-import { PH } from "../sim/types.js?v=1.0.28";
-import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.28";
+import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.29";
+import { coachY } from "../terrain.js?v=1.0.29";
+import { clamp, fmt } from "../util.js?v=1.0.29";
+import { PH } from "../sim/types.js?v=1.0.29";
+import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.29";
 const S = {
   on: false,
   // 正在潛水（畫遊戲畫面）
@@ -23,6 +23,8 @@ const S = {
   inks: [],
   bites: [],
   splashes: [],
+  blows: [],
+  // 鯨豚換氣的噴氣
   snapT: 0,
   snapDt: 66,
   turnAt: -9e9,
@@ -42,6 +44,7 @@ function resetState() {
   S.inks = [];
   S.bites = [];
   S.splashes = [];
+  S.blows = [];
   S.air = AIR_START;
   S.ph = PH.ENTRY;
   S.sl = 0;
@@ -143,7 +146,7 @@ function applySnap(s) {
       continue;
     }
     if (kind === "b") {
-      S.splashes.push({ x, y, age: 0 });
+      S.blows.push({ x, sp: +e[4], dir: +e[5] || 1, age: 0 });
       continue;
     }
     if (kind === "v") {

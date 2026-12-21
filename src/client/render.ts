@@ -1,8 +1,8 @@
 // 遊戲畫面：只看 state.ts 的 S 來畫，不改遊戲狀態。由後往前一層一層畫。
 import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from '../rules.js';
-import { SPECIES, SP } from '../species.js';
+import { SPECIES, SP, LeapKind } from '../species.js';
 import { gh, GCOL, feature, landmark, ZONE, solidAt, Landmark, sandY } from '../terrain.js';
-import { BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from '../rules.js';
+import { SURFACE_Y, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from '../rules.js';
 const NIGHT_FIRES: [number, number][] = [[-146, 70], [-30, 34], [-118, 34]];   // 夜潛岸上的光源：營火、兩支火把（位置、亮的半徑）
 import { clamp, hash } from '../util.js';
 import { PH } from '../sim/types.js';
@@ -142,6 +142,34 @@ function drawSeabed(cx: number, cy: number, t: number): number {
   return flatY;
 }
 
+/** 跳出水面時的身體：旋轉跳一直翻、躍身照飛的方向斜著。其他跳法照平常畫（回傳 false） */
+function drawLeap(img: CanvasImageSource, kind: LeapKind | undefined, x: number, y: number, w: number, h: number, dir: number, dx: number, dy: number, t: number): boolean {
+  if (kind !== 'spin' && kind !== 'breach') return false;
+  ctx.save(); ctx.translate(x, y);
+  ctx.rotate(Math.atan2(dy, Math.abs(dx) + (kind === 'breach' ? 0.6 : 0.01)) * dir * (kind === 'breach' ? 0.75 : 1));   // 頭朝飛的方向
+  if (kind === 'spin') ctx.scale(1, Math.cos(t * 21));   // 沿身體長軸翻轉：上下壓扁再翻面，一圈約 0.3 秒
+  ctx.drawImage(img, -w / 2, -h / 2); ctx.restore();
+  return true;
+}
+/** 下潛時舉在水面上的尾鰭（x 是尾柄的位置，y 是水面） */
+function drawFluke(x: number, y: number, col: string): void {
+  ctx.fillStyle = col;
+  ctx.fillRect(x - 1, y - 7, 3, 8);                                  // 尾柄
+  ctx.fillRect(x - 7, y - 9, 15, 2);                                 // 左右兩葉
+  ctx.fillRect(x - 8, y - 11, 3, 2); ctx.fillRect(x + 6, y - 11, 3, 2);   // 葉尖往上翹
+  ctx.fillStyle = '#ffffffb0'; ctx.fillRect(x - 5, y, 11, 1);        // 水面的水痕
+}
+/** 鯨豚的噴氣：從頭那一端噴出來，0.2 秒長到最高，之後往上飄並淡掉 */
+function drawBlows(cx: number, cy: number, dt: number): void {
+  S.blows = S.blows.filter(k => (k.age += dt) < 1.5);
+  for (const k of S.blows) {
+    const s = SPECIES[k.sp], B = s.blow; if (!B) continue;
+    const grow = Math.min(1, k.age / 0.2), top = Math.round(B.h * grow), x0 = Math.round(k.x + k.dir * s.hw * 0.6) - cx, y0 = SURFACE_Y - cy - Math.round(k.age * 4);
+    ctx.fillStyle = `rgba(255,255,255,${(0.75 * (1 - k.age / 1.5)).toFixed(2)})`;
+    for (let i = 0; i < top; i += 2) { const wd = Math.max(1, Math.round(B.w * (0.35 + 0.65 * i / B.h))); ctx.fillRect(x0 + Math.round(k.dir * (B.lean ?? 0) * i) - (wd >> 1), y0 - i - 2, wd, 2); }
+  }
+}
+
 function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
   const { W, H } = view, mine = S.divers.get(S.myId) ?? { rx: 1e9, ry: 1e9 };
   for (const v of S.cr) {
@@ -161,6 +189,7 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
     if (look === LOOK.WARN) ox = Math.floor(t * 20) % 2 ? 1 : -1;               // 要反擊前發抖
     const px = Math.round(x - s.w / 2) - cx + ox, py = Math.round(y - s.h / 2) - cy + oy;
     if (look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));   // 河豚鼓起來
+    else if (look === LOOK.LEAP && drawLeap(img, SPECIES[sp].leap, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, q[2] - v.px, q[3] - v.py, t + id)) { /* 畫好了 */ }
     else if (camo) { ctx.globalAlpha = 0.22; ctx.drawImage(img, px, py); ctx.globalAlpha = 1; }
     else ctx.drawImage(img, px, py);
     if (look === LOOK.SLEEP) {   // 睡覺：鸚哥魚包在黏液繭裡；每隻偶爾冒一個小小的 z
@@ -168,6 +197,7 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
       if (Math.floor(t * 0.7 + id * 0.37) % 4 === 0) { ctx.fillStyle = '#ffffffb0'; ctx.fillRect(px + s.w, py - 4, 3, 1); ctx.fillRect(px + s.w + 1, py - 3, 1, 1); ctx.fillRect(px + s.w, py - 2, 3, 1); }
     }
     if (look === LOOK.CLEAN && Math.floor(t * 4 + id) % 2) { ctx.fillStyle = '#ffffffd0'; ctx.fillRect(px + (id % s.w), py - 2, 1, 1); ctx.fillRect(px + ((id * 7) % s.w), py + s.h + 1, 1, 1); }   // 正在被清潔：身邊閃小亮點
+    if (look === LOOK.FLUKE) drawFluke(Math.round(x) - cx - (dir || 1) * Math.round(s.w * 0.4), SURFACE_Y - cy, SPECIES[sp].pal.b ?? '#334');
     if (look === LOOK.LEAP && SPECIES[sp].leap === 'glide') { ctx.fillStyle = '#dcecff'; ctx.fillRect(px + 1, py - 1, 5, 1); ctx.fillRect(px + 2, py + 3, 4, 1); }   // 飛魚滑翔：張開胸鰭
     if (look === LOOK.WARN || look === LOOK.CHARGE) { ctx.fillStyle = '#ff3b3b'; ctx.fillRect(Math.round(x) - cx, py - 8, 2, 4); ctx.fillRect(Math.round(x) - cx, py - 3, 2, 2); }   // 紅色驚嘆號
     if (sp === TURTLE && look === LOOK.UP && Math.floor(t * 3) % 2) { ctx.fillStyle = '#9bd47a'; ctx.fillRect(Math.round(x) - 6 - cx, Math.round(y) + 5 - cy, 3, 1); ctx.fillRect(Math.round(x) + 3 - cx, Math.round(y) + 5 - cy, 3, 1); }   // 划水
@@ -255,6 +285,7 @@ function drawBoatAt(bx: number, by: number, bob: number, wake: boolean, t: numbe
 function drawEffects(cx: number, cy: number, dt: number): void {
   S.bites = S.bites.filter(k => (k.age += dt) < 0.7);   // 捕食：被吃掉的地方噴出幾片鱗片
   for (const k of S.bites) { ctx.fillStyle = k.age < 0.15 ? '#fff' : '#e6eef5'; for (let j = 0; j < 7; j++) { const an = j * 0.9 + k.x, rr = 2 + k.age * 16; ctx.fillRect(Math.round(k.x + Math.cos(an) * rr) - cx, Math.round(k.y + Math.sin(an) * rr * 0.7 + k.age * 6) - cy, 1, 1); } }
+  drawBlows(cx, cy, dt);
   S.splashes = S.splashes.filter(k => (k.age += dt) < 0.6);   // 入水的水花
   for (const k of S.splashes) { ctx.fillStyle = '#ffffffd0'; for (let j = 0; j < 8; j++) { const vx = (j - 3.5) * 9, a = k.age; ctx.fillRect(Math.round(k.x + vx * a) - cx, Math.round(2 - 26 * a + 60 * a * a + (j % 2) * 2) - cy, 1, 2); } }
   S.inks = S.inks.filter(k => (k.age += dt) < INK_T);   // 墨汁：擋住視線幾秒

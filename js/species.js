@@ -1,7 +1,7 @@
-import { DEPTHS } from "./depths.js?v=1.0.28";
-import { DIEL } from "./diel.js?v=1.0.28";
-import { PARKED } from "./parked.js?v=1.0.28";
-import { SLEEP } from "./sleep.js?v=1.0.28";
+import { DEPTHS } from "./depths.js?v=1.0.29";
+import { DIEL } from "./diel.js?v=1.0.29";
+import { PARKED } from "./parked.js?v=1.0.29";
+import { SLEEP } from "./sleep.js?v=1.0.29";
 const NIGHT_OF = { rest: "asleep", crevice: "asleep", cocoon: "asleep", unknown: "asleep", bury: "absent", swim: "active", attached: "active" };
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
@@ -590,7 +590,9 @@ const SPECIES = [
   },
   {
     key: "dolphin",
-    blow: true,
+    blow: { h: 4, w: 2 },
+    leap: "spin",
+    leapEvery: [20, 40],
     breath: [14, 22],
     rare: "B",
     name: "\u9577\u543B\u98DB\u65CB\u6D77\u8C5A",
@@ -608,7 +610,8 @@ const SPECIES = [
   },
   {
     key: "bluewhale",
-    blow: true,
+    blow: { h: 38, w: 3 },
+    fluke: 0.2,
     breath: [30, 45],
     rare: "S",
     name: "\u85CD\u9BE8",
@@ -941,6 +944,8 @@ const SPECIES = [
   },
   {
     key: "mobula",
+    leap: "flop",
+    leapEvery: [15, 30],
     rare: "B",
     name: "\u5EAB\u6C0F\u8760\u9C5D",
     fine: 50,
@@ -1295,7 +1300,9 @@ const SPECIES = [
   },
   {
     key: "humpback",
-    blow: true,
+    blow: { h: 30, w: 9 },
+    fluke: 0.7,
+    leap: "breach",
     breath: [30, 45],
     rare: "S",
     name: "\u5927\u7FC5\u9BE8",
@@ -1311,7 +1318,8 @@ const SPECIES = [
   },
   {
     key: "sperm",
-    blow: true,
+    blow: { h: 34, w: 5, lean: 0.7 },
+    fluke: 1,
     breath: [60, 90],
     rare: "S",
     name: "\u62B9\u9999\u9BE8",
@@ -1327,7 +1335,7 @@ const SPECIES = [
   },
   {
     key: "orca",
-    blow: true,
+    blow: { h: 10, w: 4 },
     breath: [20, 30],
     rare: "S",
     name: "\u864E\u9BE8",

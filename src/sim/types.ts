@@ -46,6 +46,7 @@ export interface Creature {
   feed: number;            // 吃飼料：幾秒後衝向下一口；0 = 不是來吃飼料的
   tb: Record<string, number>;   // 每個潛水員上次摸牠的時間
   cb: Record<string, number>;   // 每個潛水員上次身體碰到牠的時間
+  lcd?: number;            // 多久之後自己去跳一次（有 leapEvery 的）
   asleep?: boolean;        // 夜潛：這一隻是在睡覺的（被摸醒之後會回去繼續睡）
   org?: { x: number; y: number };   // 牠原本待的地方（生成時的位置）：被趕開之後不會離這裡太遠
   cell?: number; lmz?: number;   // 生成牠的那一格海床、大地形的編號（釋放後讓那一格可以再生成）

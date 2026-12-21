@@ -12,10 +12,10 @@
 //   7. 待在自己喜歡的深度
 import { SPECIES } from '../species.js';
 import { floorGap, roofGap, sandY } from '../terrain.js';
-import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y } from '../rules.js';
-import { clamp } from '../util.js';
+import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y } from '../rules.js';
+import { clamp, randIn } from '../util.js';
 import { Game, Creature, Diver, PH } from './types.js';
-import { tryMove, depthBand, bodyRoom } from './creatures.js';
+import { tryMove, depthBand, bodyRoom, startLeap } from './creatures.js';
 
 let phase = 0;            // 魚很多時輪流算：這一拍輪到哪一批
 const TRAVEL_DIR = -1;   // 想移動時朝哪邊（迎著教練前進的方向游過來）
@@ -133,8 +133,13 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     const sp = Math.hypot(c.vx, c.vy) || 0.01, want = P.speed * (c.panic > 0 ? 2.6 : 1), next = sp + (want - sp) * Math.min(1, 4 * dt);
     c.vx *= next / sp; c.vy *= next / sp;
     if (c.panic > 0) c.panic -= dt;
-    if (c.t > 0) c.t -= dt;   // 飛魚：剛跳過，要隔一下才會再跳
-    else if (SPECIES[c.sp].leap && c.panic > 0.5 && c.y < 36) { c.st = 'leap'; c.t = 1.1; c.ty = c.y; c.vx = (c.vx < 0 ? -1 : 1) * 75; continue; }
+    const S0 = SPECIES[c.sp];
+    if (S0.leapEvery) {   // 會自己跳的：時間到就往水面游
+      c.lcd = (c.lcd ?? randIn(S0.leapEvery)) - dt;
+      if (c.lcd <= 0 && c.y >= LEAP_Y) c.vy -= 60 * dt;
+    }
+    if (c.t > 0) c.t -= dt;   // 剛跳過，要隔一下才會再跳
+    else if (S0.leap && c.y < LEAP_Y && (c.panic > 0.5 || (c.lcd ?? 1) <= 0)) { if (S0.leapEvery) c.lcd = randIn(S0.leapEvery); startLeap(c); continue; }
     if (!tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) { c.vx = -c.vx; c.vy = -c.vy * 0.5; }   // 撞到地形繞不過去就掉頭
   }
 }

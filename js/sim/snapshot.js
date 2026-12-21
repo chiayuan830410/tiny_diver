@@ -1,15 +1,15 @@
-import { VIEW_X, VIEW_Y } from "../rules.js?v=1.0.28";
-import { SPECIES } from "../species.js?v=1.0.28";
-import { r1 } from "../util.js?v=1.0.28";
-import { PH } from "./types.js?v=1.0.28";
-import { reachExt } from "./touch.js?v=1.0.28";
-const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8, SLEEP: 9 };
+import { VIEW_X, VIEW_Y } from "../rules.js?v=1.0.29";
+import { SPECIES } from "../species.js?v=1.0.29";
+import { r1 } from "../util.js?v=1.0.29";
+import { PH } from "./types.js?v=1.0.29";
+import { reachExt } from "./touch.js?v=1.0.29";
+const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8, SLEEP: 9, FLUKE: 10 };
 function look(c) {
   if (c.st === "hide") return LOOK.HIDE;
   if (c.st === "sleep") return LOOK.SLEEP;
   if (c.st === "warn") return LOOK.WARN;
   if (c.st === "charge") return LOOK.CHARGE;
-  if (c.st === "surface") return LOOK.UP;
+  if (c.st === "surface") return c.up === 2 && c.t > 0 ? LOOK.FLUKE : LOOK.UP;
   if (c.st === "leap") return LOOK.LEAP;
   if (c.st === "clean" && c.t > 0) return LOOK.CLEAN;
   if (c.puff > 0) return LOOK.PUFF;

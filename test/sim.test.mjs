@@ -502,7 +502,7 @@ test('用肺呼吸的要上水面換氣再下來：海龜回海床、鯨回原�
   const g3 = mk(); const d3 = me(g3); d3.x = 0; d3.y = 110; g3.coach.x = -60; g3.seed = 0; g3.time = 0;
   school(g3, 'dolphin', 0, 24, 4); const tops = new Map(); run(g3, 26, () => { d3.x = g3.cr.reduce((a, c) => a + c.x, 0) / 4; g3.coach.x = d3.x; for (const c of g3.cr) tops.set(c.id, Math.min(tops.get(c.id) ?? 999, c.y)); });
   assert.ok([...tops.values()].every(y => y <= 7.5), '每隻海豚都上去換過氣 ' + [...tops.values()].map(y => y.toFixed(0))); assert.equal(g3.cr.length, 4);
-  assert.ok(g3.cr.filter(c => c.st === 'school').length >= 3, '換完氣回到群裡');
+  assert.ok(g3.cr.filter(c => c.st === 'school' || c.st === 'leap').length >= 3, '換完氣回到群裡（或正在旋轉跳）');
 });
 
 test('魚不會游進石頭和地形裡（多個種子、自動生成、跑 40 秒）', () => {

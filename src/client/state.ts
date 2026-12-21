@@ -19,6 +19,7 @@ export const S = {
   cr: [] as ViewCreature[], crMap: new Map<number, ViewCreature>(),
   pops: [] as Pop[], inks: [] as { x: number; y: number; age: number }[], bites: [] as { x: number; y: number; age: number }[],
   splashes: [] as { x: number; y: number; age: number }[],
+  blows: [] as { x: number; sp: number; dir: number; age: number }[],   // 鯨豚換氣的噴氣
   snapT: 0, snapDt: 66,
   turnAt: -9e9,   // 岸潛：教練回頭的那一刻（跳 5 秒的大提示）
   caughtAt: -9e9, caughtAmt: 0, hurtAt: -9e9, hurtMsg: '',
@@ -27,7 +28,7 @@ export const S = {
 };
 
 export function resetState(): void {
-  S.divers.clear(); S.crMap = new Map(); S.cr = []; S.pops = []; S.inks = []; S.bites = []; S.splashes = [];
+  S.divers.clear(); S.crMap = new Map(); S.cr = []; S.pops = []; S.inks = []; S.bites = []; S.splashes = []; S.blows = [];
   S.air = AIR_START; S.ph = PH.ENTRY; S.sl = 0; S.dp = 0; S.ga = 0; S.gw = 0; S.snapT = 0;
   S.caughtAt = S.hurtAt = -9e9; S.fresh = true;
 }
@@ -76,7 +77,7 @@ export function applySnap(s: Snap): void {
     if (kind === 'e') { S.bites.push({ x, y, age: 0 }); continue; }
     if (kind === 's') { S.splashes.push({ x, y, age: 0 }); sfx.splash(); continue; }
     if (kind === 'n') { S.pops.push({ x, y, txt: '130 bar，回頭！', col: '#ffe14d', age: 0 }); S.turnAt = now; sfx.bell(); continue; }   // 岸潛：折返的提示
-    if (kind === 'b') { S.splashes.push({ x, y, age: 0 }); continue; }   // 換氣噴出的水氣（沒有聲音）
+    if (kind === 'b') { S.blows.push({ x, sp: +e[4], dir: +e[5] || 1, age: 0 }); continue; }   // 鯨豚換氣噴出的水氣（沒有聲音）
     if (kind === 'v') { S.pops.push({ x, y, txt: `${e[5] ? '全隊' : ''}賺到 ${fmt(+e[4] * DPV_SCORE)}！水推 ${DPV_T} 秒`, col: '#7dff7d', age: 0 }); if (mine) sfx.dpv(); continue; }
     if (kind === 'f') {
       const why = FINE_TXT[+e[5]];

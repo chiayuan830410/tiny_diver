@@ -1,17 +1,17 @@
-import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.28";
-import { SPECIES, SP } from "../species.js?v=1.0.28";
-import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.28";
-import { BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.28";
+import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.29";
+import { SPECIES, SP } from "../species.js?v=1.0.29";
+import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.29";
+import { SURFACE_Y, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.29";
 const NIGHT_FIRES = [[-146, 70], [-30, 34], [-118, 34]];
-import { clamp, hash } from "../util.js?v=1.0.28";
-import { PH } from "../sim/types.js?v=1.0.28";
-import { LOOK } from "../sim/snapshot.js?v=1.0.28";
-import { BOAT_X } from "../sim/dive.js?v=1.0.28";
-import { S } from "./state.js?v=1.0.28";
-import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.28";
-import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.28";
-import { drawLandmark } from "./landmarks.js?v=1.0.28";
-import { sfx } from "./audio.js?v=1.0.28";
+import { clamp, hash } from "../util.js?v=1.0.29";
+import { PH } from "../sim/types.js?v=1.0.29";
+import { LOOK } from "../sim/snapshot.js?v=1.0.29";
+import { BOAT_X } from "../sim/dive.js?v=1.0.29";
+import { S } from "./state.js?v=1.0.29";
+import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.29";
+import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.29";
+import { drawLandmark } from "./landmarks.js?v=1.0.29";
+import { sfx } from "./audio.js?v=1.0.29";
 const GEEL = SP.geel, CLAM = SP.clam, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 function drawSea(cx, cy, t) {
@@ -284,6 +284,38 @@ function drawSeabed(cx, cy, t) {
   }
   return flatY;
 }
+function drawLeap(img, kind, x, y, w, h, dir, dx, dy, t) {
+  if (kind !== "spin" && kind !== "breach") return false;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(Math.atan2(dy, Math.abs(dx) + (kind === "breach" ? 0.6 : 0.01)) * dir * (kind === "breach" ? 0.75 : 1));
+  if (kind === "spin") ctx.scale(1, Math.cos(t * 21));
+  ctx.drawImage(img, -w / 2, -h / 2);
+  ctx.restore();
+  return true;
+}
+function drawFluke(x, y, col) {
+  ctx.fillStyle = col;
+  ctx.fillRect(x - 1, y - 7, 3, 8);
+  ctx.fillRect(x - 7, y - 9, 15, 2);
+  ctx.fillRect(x - 8, y - 11, 3, 2);
+  ctx.fillRect(x + 6, y - 11, 3, 2);
+  ctx.fillStyle = "#ffffffb0";
+  ctx.fillRect(x - 5, y, 11, 1);
+}
+function drawBlows(cx, cy, dt) {
+  S.blows = S.blows.filter((k) => (k.age += dt) < 1.5);
+  for (const k of S.blows) {
+    const s = SPECIES[k.sp], B = s.blow;
+    if (!B) continue;
+    const grow = Math.min(1, k.age / 0.2), top = Math.round(B.h * grow), x0 = Math.round(k.x + k.dir * s.hw * 0.6) - cx, y0 = SURFACE_Y - cy - Math.round(k.age * 4);
+    ctx.fillStyle = `rgba(255,255,255,${(0.75 * (1 - k.age / 1.5)).toFixed(2)})`;
+    for (let i = 0; i < top; i += 2) {
+      const wd = Math.max(1, Math.round(B.w * (0.35 + 0.65 * i / B.h)));
+      ctx.fillRect(x0 + Math.round(k.dir * (B.lean ?? 0) * i) - (wd >> 1), y0 - i - 2, wd, 2);
+    }
+  }
+}
 function drawCreatures(cx, cy, t, ia) {
   const { W, H } = view, mine = S.divers.get(S.myId) ?? { rx: 1e9, ry: 1e9 };
   for (const v of S.cr) {
@@ -305,7 +337,8 @@ function drawCreatures(cx, cy, t, ia) {
     if (look === LOOK.WARN) ox = Math.floor(t * 20) % 2 ? 1 : -1;
     const px = Math.round(x - s.w / 2) - cx + ox, py = Math.round(y - s.h / 2) - cy + oy;
     if (look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));
-    else if (camo) {
+    else if (look === LOOK.LEAP && drawLeap(img, SPECIES[sp].leap, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, q[2] - v.px, q[3] - v.py, t + id)) {
+    } else if (camo) {
       ctx.globalAlpha = 0.22;
       ctx.drawImage(img, px, py);
       ctx.globalAlpha = 1;
@@ -330,6 +363,7 @@ function drawCreatures(cx, cy, t, ia) {
       ctx.fillRect(px + id % s.w, py - 2, 1, 1);
       ctx.fillRect(px + id * 7 % s.w, py + s.h + 1, 1, 1);
     }
+    if (look === LOOK.FLUKE) drawFluke(Math.round(x) - cx - (dir || 1) * Math.round(s.w * 0.4), SURFACE_Y - cy, SPECIES[sp].pal.b ?? "#334");
     if (look === LOOK.LEAP && SPECIES[sp].leap === "glide") {
       ctx.fillStyle = "#dcecff";
       ctx.fillRect(px + 1, py - 1, 5, 1);
@@ -518,6 +552,7 @@ function drawEffects(cx, cy, dt) {
       ctx.fillRect(Math.round(k.x + Math.cos(an) * rr) - cx, Math.round(k.y + Math.sin(an) * rr * 0.7 + k.age * 6) - cy, 1, 1);
     }
   }
+  drawBlows(cx, cy, dt);
   S.splashes = S.splashes.filter((k) => (k.age += dt) < 0.6);
   for (const k of S.splashes) {
     ctx.fillStyle = "#ffffffd0";
