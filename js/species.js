@@ -1,5 +1,5 @@
-import { DEPTHS } from "./depths.js?v=1.0.4";
-import { PARKED } from "./parked.js?v=1.0.4";
+import { DEPTHS } from "./depths.js?v=1.0.5";
+import { PARKED } from "./parked.js?v=1.0.5";
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
   for (let y = 0; y < H; y++) {
