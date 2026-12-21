@@ -43,7 +43,7 @@ export const DPV_SCORE = 5000;                // 每賺到 500 萬送一次水�
 export const DPV_T = 10, DPV_MULT = 2.2;
 
 // ---- 教練
-export const COACH_SPEED = 32;   // 教練往前游的速度（Ken 2026-12-21：太慢，從 24 加到 32）
+export const COACH_SPEED = 40;   // 教練往前游的速度（Ken：太慢，24 → 32 → 40）
 export const COACH_ALT = 20;                  // 教練離海床多高（約 2 公尺）
 export const COACH_RISE = 60;                 // 偶爾往上游，最多多高
 export const VIS_R = 12 * PXM;                // 視線距離（12 公尺）

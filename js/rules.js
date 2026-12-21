@@ -33,7 +33,7 @@ const RETOUCH_T = 5;
 const STUN_T = 1.2;
 const DPV_SCORE = 5e3;
 const DPV_T = 10, DPV_MULT = 2.2;
-const COACH_SPEED = 32;
+const COACH_SPEED = 40;
 const COACH_ALT = 20;
 const COACH_RISE = 60;
 const VIS_R = 12 * PXM;

@@ -602,7 +602,7 @@ test('一個畫面寬的魚群數：screenSchools 常態分布，平均 3、標�
   assert.ok(Math.abs(mean - R.SCREEN_SCHOOLS_MEAN) < 0.1 && R.SCREEN_SCHOOLS_MEAN === 3, '平均 ' + mean.toFixed(2));
   assert.ok(Math.abs(sd - R.SCREEN_SCHOOLS_SD) < 0.12 && R.SCREEN_SCHOOLS_SD === 1, '標準差 ' + sd.toFixed(2));
   assert.equal(screenSchools(7, 12), screenSchools(7, 12), '由種子決定');
-  assert.equal(R.COACH_SPEED, 32);
+  assert.equal(R.COACH_SPEED, 40);
 });
 
 test('夜潛：newGame 第三個參數；夜行性的白天不出現、夜潛出現並活動；白天活動的夜潛在睡覺（鑽沙的、水面的不出現）；兩者都有的兩邊都正常（規格 8.3）', () => {
