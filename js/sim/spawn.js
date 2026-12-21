@@ -1,9 +1,9 @@
-import { SPECIES, SP } from "../species.js?v=9032c8c961";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=9032c8c961";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js?v=9032c8c961";
-import { hash } from "../util.js?v=9032c8c961";
-import { rand, clamp } from "../util.js?v=9032c8c961";
-import { addCreature, freeY, restY } from "./creatures.js?v=9032c8c961";
+import { SPECIES, SP } from "../species.js?v=9ba21534d6";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=9ba21534d6";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js?v=9ba21534d6";
+import { hash } from "../util.js?v=9ba21534d6";
+import { rand, clamp } from "../util.js?v=9ba21534d6";
+import { addCreature, freeY, restY } from "./creatures.js?v=9ba21534d6";
 const still = (g, key, x, y, init = {}) => addCreature(g, key, x, freeY(g, key, x, y), init);
 function hover(g, key, x, y, r) {
   y = freeY(g, key, x, y);
@@ -308,9 +308,9 @@ function spawnCell(g, i) {
   for (const s of DATA_SPAWN) {
     const W = s.spawn;
     if (s.school || R() >= W.p) continue;
-    const here = W.at === "coral" ? F.k === "coral" : W.at === "rock" ? F.k === "rock" || F.k === "flat" : W.at === "reef" ? F.k === "coral" || F.k === "rock" : W.at === "sand" ? F.k === "sand" && S0 === SAND_Y : true;
+    const here = W.at === "coral" ? F.k === "coral" : W.at === "rock" ? F.k === "rock" || F.k === "flat" : W.at === "reef" ? F.k === "coral" || F.k === "rock" : W.at === "sand" ? F.k === "sand" && S0 === SAND_Y : W.at === "anem" ? F.k === "anem" : true;
     if (!here) continue;
-    const dy = W.dy ?? [3, 10], base = W.at === "surface" ? 0 : W.at === "water" ? SAND_Y : W.at === "sand" ? S0 : top;
+    const dy = W.dy ?? [3, 10], base = W.at === "surface" ? 0 : W.at === "water" ? SAND_Y : W.at === "sand" || W.at === "anem" ? S0 : top;
     const y0 = W.at === "surface" ? rand(dy[0], dy[1]) : base - rand(dy[0], dy[1]);
     if (W.minY && y0 < W.minY || W.maxY && y0 > W.maxY) continue;
     const n = W.n ? W.n[0] + Math.floor(R() * (W.n[1] - W.n[0] + 1)) : 1;

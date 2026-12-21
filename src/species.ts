@@ -53,7 +53,7 @@ export interface Species {
   breath?: [number, number];    // 用肺呼吸：每隔幾秒要上水面換氣一次
   rare?: 'S' | 'A' | 'B' | 'C'; // 稀有度（見 rules.ts 的 RARITY）；沒寫就是常見
   /** 出現在哪裡：at 地點、p 每格機率（成群的魚填 0，走「每段海域的魚群」名單）、n 幾隻、r 活動範圍、dy 離地多高、minY/maxY 深度限制（像素） */
-  spawn?: { at: 'coral' | 'rock' | 'reef' | 'sand' | 'water' | 'surface'; p: number; n?: [number, number]; r?: number; dy?: [number, number]; minY?: number; maxY?: number };
+  spawn?: { at: 'coral' | 'rock' | 'reef' | 'sand' | 'anem' | 'water' | 'surface'; p: number; n?: [number, number]; r?: number; dy?: [number, number]; minY?: number; maxY?: number };
 }
 
 /* ---------- 大型生物的圖是算出來的 ---------- */
@@ -460,17 +460,17 @@ export const SPECIES: Species[] = [
   { key: 'yface', name: '黃顏神仙', fine: 30, hw: 4.5, hh: 3, left: true, move: 'hover', react: 'flee',
     rows: ['..bbbbb..', '.bbbybyb.', 'yybybybyt', 'eyyybybyt', '.bbbybyb.', '..bbbbb..'], pal: { b: '#2f5fc0', y: '#ffd400', t: '#ffd400', e: '#000' } },
   // ---- 第六批：海葵魚、雀鯛、刺尾鯛（習性查證見 SPEC「第六批生物」） ----
-  { key: 'clarkii', name: '克氏海葵魚', fine: 10, hw: 4, hh: 2.5, left: true, move: 'hover', react: 'hide', hideT: 3, spawn: { at: 'coral', p: 0.04, n: [2, 2], r: 2 },
+  { key: 'clarkii', name: '克氏海葵魚', fine: 10, hw: 4, hh: 2.5, left: true, move: 'hover', react: 'hide', hideT: 3, spawn: { at: 'anem', p: 0.3, n: [2, 2], r: 3, dy: [11, 16] },
     rows: ['..kkkk..', '.kwkkwky', 'ekwkkwyy', '.owkkwky', '..oooo..'], pal: { k: '#2a1a10', w: '#fff', o: '#f08a20', y: '#ffd400', e: '#000' } },
-  { key: 'tomato', name: '白條海葵魚', fine: 10, hw: 3.5, hh: 2.5, left: true, move: 'hover', react: 'hide', hideT: 3, spawn: { at: 'coral', p: 0.03, n: [2, 2], r: 2, maxY: 113 },
+  { key: 'tomato', name: '白條海葵魚', fine: 10, hw: 3.5, hh: 2.5, left: true, move: 'hover', react: 'hide', hideT: 3, spawn: { at: 'anem', p: 0.25, n: [2, 2], r: 3, dy: [11, 16], maxY: 113 },
     rows: ['..rrrr.', '.rwrrrr', 'erwrrrr', '.rwrrrr', '..rrrr.'], pal: { r: '#d8401e', w: '#fff', e: '#000' } },
-  { key: 'pinkskunk', name: '粉紅海葵魚', fine: 10, hw: 3.5, hh: 2, left: true, move: 'hover', react: 'hide', hideT: 3, spawn: { at: 'coral', p: 0.03, n: [2, 2], r: 2 },
+  { key: 'pinkskunk', name: '粉紅海葵魚', fine: 10, hw: 3.5, hh: 2, left: true, move: 'hover', react: 'hide', hideT: 3, spawn: { at: 'anem', p: 0.25, n: [2, 2], r: 3, dy: [11, 16] },
     rows: ['.wwwww.', 'epwpppp', '.pwpppp', '..pppp.'], pal: { p: '#f4a890', w: '#fff', e: '#000' } },
   { key: 'saddle', name: '鞍斑海葵魚', fine: 10, hw: 4, hh: 2.5, left: true, move: 'hover', react: 'hide', hideT: 3, spawn: { at: 'sand', p: 0.03, n: [2, 2], r: 2, dy: [3, 6] },
     rows: ['..kkww..', '.kwkwwk.', 'ekwkkwkw', '.owkkkkw', '..okkk..'], pal: { k: '#1c1c1c', w: '#fff', o: '#f08a20', e: '#000' } },
-  { key: 'maroon', name: '棘頰海葵魚', fine: 20, hw: 4.5, hh: 2.5, left: true, move: 'hover', react: 'hide', hideT: 3, spawn: { at: 'coral', p: 0.03, n: [2, 2], r: 2, maxY: 150 },
+  { key: 'maroon', name: '棘頰海葵魚', fine: 20, hw: 4.5, hh: 2.5, left: true, move: 'hover', react: 'hide', hideT: 3, spawn: { at: 'anem', p: 0.25, n: [2, 2], r: 3, dy: [11, 16], maxY: 150 },
     rows: ['..mmmmm..', '.mwmwmwm.', 'emwmwmwmm', '.mwmwmwm.', '..mmmmm..'], pal: { m: '#8a1e28', w: '#fff', e: '#000' } },
-  { key: 'orangeskunk', name: '白背海葵魚', fine: 10, hw: 3.5, hh: 2, left: true, move: 'hover', react: 'hide', hideT: 3, spawn: { at: 'coral', p: 0.03, n: [2, 4], r: 2 },
+  { key: 'orangeskunk', name: '白背海葵魚', fine: 10, hw: 3.5, hh: 2, left: true, move: 'hover', react: 'hide', hideT: 3, spawn: { at: 'anem', p: 0.25, n: [2, 4], r: 3, dy: [11, 16] },
     rows: ['wwwwww.', 'eoooooo', '.oooooo', '..oooo.'], pal: { o: '#f08a20', w: '#fff', e: '#000' } },
   { key: 'greenchromis', name: '藍綠光鰓雀鯛', fine: 5, hw: 2, hh: 1.5, left: true, move: 'school', react: 'flee', school: { alt: 4, n: [15, 40], sense: 22, sepR: 4, speed: 6, sep: 60, ali: 0.6, coh: 0.8, fear: 24, travel: 1, urge: 0.05, stay: 0, anchor: 0.4 }, spawn: { at: 'reef', p: 0, dy: [8, 16] },
     rows: ['.gg.', 'eggt', '.gg.'], pal: { g: '#7fe0c0', t: '#5fc0a0', e: '#000' } },

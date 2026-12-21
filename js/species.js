@@ -1871,7 +1871,7 @@ const SPECIES = [
     move: "hover",
     react: "hide",
     hideT: 3,
-    spawn: { at: "coral", p: 0.04, n: [2, 2], r: 2 },
+    spawn: { at: "anem", p: 0.3, n: [2, 2], r: 3, dy: [11, 16] },
     rows: ["..kkkk..", ".kwkkwky", "ekwkkwyy", ".owkkwky", "..oooo.."],
     pal: { k: "#2a1a10", w: "#fff", o: "#f08a20", y: "#ffd400", e: "#000" }
   },
@@ -1885,7 +1885,7 @@ const SPECIES = [
     move: "hover",
     react: "hide",
     hideT: 3,
-    spawn: { at: "coral", p: 0.03, n: [2, 2], r: 2, maxY: 113 },
+    spawn: { at: "anem", p: 0.25, n: [2, 2], r: 3, dy: [11, 16], maxY: 113 },
     rows: ["..rrrr.", ".rwrrrr", "erwrrrr", ".rwrrrr", "..rrrr."],
     pal: { r: "#d8401e", w: "#fff", e: "#000" }
   },
@@ -1899,7 +1899,7 @@ const SPECIES = [
     move: "hover",
     react: "hide",
     hideT: 3,
-    spawn: { at: "coral", p: 0.03, n: [2, 2], r: 2 },
+    spawn: { at: "anem", p: 0.25, n: [2, 2], r: 3, dy: [11, 16] },
     rows: [".wwwww.", "epwpppp", ".pwpppp", "..pppp."],
     pal: { p: "#f4a890", w: "#fff", e: "#000" }
   },
@@ -1927,7 +1927,7 @@ const SPECIES = [
     move: "hover",
     react: "hide",
     hideT: 3,
-    spawn: { at: "coral", p: 0.03, n: [2, 2], r: 2, maxY: 150 },
+    spawn: { at: "anem", p: 0.25, n: [2, 2], r: 3, dy: [11, 16], maxY: 150 },
     rows: ["..mmmmm..", ".mwmwmwm.", "emwmwmwmm", ".mwmwmwm.", "..mmmmm.."],
     pal: { m: "#8a1e28", w: "#fff", e: "#000" }
   },
@@ -1941,7 +1941,7 @@ const SPECIES = [
     move: "hover",
     react: "hide",
     hideT: 3,
-    spawn: { at: "coral", p: 0.03, n: [2, 4], r: 2 },
+    spawn: { at: "anem", p: 0.25, n: [2, 4], r: 3, dy: [11, 16] },
     rows: ["wwwwww.", "eoooooo", ".oooooo", "..oooo."],
     pal: { o: "#f08a20", w: "#fff", e: "#000" }
   },
