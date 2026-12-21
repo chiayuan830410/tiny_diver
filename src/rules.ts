@@ -14,6 +14,7 @@ export const SHORE_SLOPE = 900;                           // 岸邊下到 30 公
 export const SHORE_TURN_AIR = 130, SHORE_GO_T = 126, SHORE_BACK_T = 144;   // 岸潛：幾 bar 回頭、去程秒數（200→130）、回程秒數（130→50），耗氣速度跟船潛的海底一樣
 export const TIME_SCALE = 12;                              // 遊戲 1 秒代表真實幾秒（安全停留 15 秒 = 3 分鐘）
 export const ASCENT_MAX = 10;                              // 潛水電腦表：上升超過每分鐘幾公尺算太快
+export const NIGHT_TILT = 5 * Math.PI / 180;                 // 夜潛：手電筒（和教練的視線）往下斜幾度
 export const NIGHT_BEAM = 78, NIGHT_HALF = 0.36;          // 夜潛：潛水員手電筒照多遠（像素）、扇形的半角（弧度）
 export const SHORE_MIN = 20;                              // 水深不到這麼多像素（約 2 公尺）的地方沒有礁石和生物
 export const SHORE_ENTRY_T = 5, SHORE_OUT_T = 3;          // 走進水裡、走上岸的秒數

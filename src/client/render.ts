@@ -2,7 +2,7 @@
 import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from '../rules.js';
 import { SPECIES, SP } from '../species.js';
 import { gh, GCOL, feature, landmark, ZONE, solidAt, Landmark, sandY } from '../terrain.js';
-import { BEACH_Y, NIGHT_BEAM, NIGHT_HALF } from '../rules.js';
+import { BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from '../rules.js';
 const NIGHT_FIRES: [number, number][] = [[-146, 70], [-30, 34], [-118, 34]];   // 夜潛岸上的光源：營火、兩支火把（位置、亮的半徑）
 import { clamp, hash } from '../util.js';
 import { PH } from '../sim/types.js';
@@ -45,7 +45,8 @@ function drawNight(cx: number, cy: number, t: number): void {
   const glow = (x: number, y: number, r: number, a = 1) => { const g = n.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(0.55, `rgba(0,0,0,${a * 0.75})`); g.addColorStop(1, 'rgba(0,0,0,0)'); n.fillStyle = g; n.fillRect(x - r, y - r, r * 2, r * 2); };
   const beam = (x: number, y: number, f: number, len: number, half: number) => {   // 手電筒的光：從身體往面朝的方向一個扇形，越遠越暗
     const g = n.createLinearGradient(x, y, x + f * len, y); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.65, 'rgba(0,0,0,0.85)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-    n.fillStyle = g; n.beginPath(); n.moveTo(x, y - 2); n.lineTo(x + f * len, y - len * Math.tan(half)); n.lineTo(x + f * len, y + len * Math.tan(half)); n.lineTo(x, y + 2); n.closePath(); n.fill();
+    const dn = len * Math.tan(NIGHT_TILT);   // 往下斜 5 度
+    n.fillStyle = g; n.beginPath(); n.moveTo(x, y - 2); n.lineTo(x + f * len, y + dn - len * Math.tan(half)); n.lineTo(x + f * len, y + dn + len * Math.tan(half)); n.lineTo(x, y + 2); n.closePath(); n.fill();
   };
   const cf = (c.st === 2 ? -1 : 1) * c.dir;
   beam(c.rx - cx + cf * 7, c.ry - cy, cf, VIS_R, VIS_ANG); glow(c.rx - cx, c.ry - cy, 18);   // 教練的手電筒就是他看得到的範圍
@@ -69,7 +70,7 @@ function drawVision(cx: number, cy: number): void {
   ctx.fillStyle = c.st === 2 ? 'rgba(255,80,80,.24)' : 'rgba(255,235,90,.2)';
   ctx.beginPath(); ctx.moveTo(ex - cx, ey - cy);
   for (let i = 0; i <= RAYS; i++) {
-    const a = -VIS_ANG + 2 * VIS_ANG * i / RAYS, ux = Math.cos(a) * f, uy = Math.sin(a);
+    const a = -VIS_ANG + 2 * VIS_ANG * i / RAYS + (S.night ? NIGHT_TILT : 0), ux = Math.cos(a) * f, uy = Math.sin(a);
     let r = 4;
     for (; r < VIS_R; r += 4) {
       const x = ex + ux * r, y = ey + uy * r;

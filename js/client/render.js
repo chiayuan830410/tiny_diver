@@ -1,17 +1,17 @@
-import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.12";
-import { SPECIES, SP } from "../species.js?v=1.0.12";
-import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.12";
-import { BEACH_Y, NIGHT_BEAM, NIGHT_HALF } from "../rules.js?v=1.0.12";
+import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.13";
+import { SPECIES, SP } from "../species.js?v=1.0.13";
+import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.13";
+import { BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.13";
 const NIGHT_FIRES = [[-146, 70], [-30, 34], [-118, 34]];
-import { clamp, hash } from "../util.js?v=1.0.12";
-import { PH } from "../sim/types.js?v=1.0.12";
-import { LOOK } from "../sim/snapshot.js?v=1.0.12";
-import { BOAT_X } from "../sim/dive.js?v=1.0.12";
-import { S } from "./state.js?v=1.0.12";
-import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.12";
-import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.12";
-import { drawLandmark } from "./landmarks.js?v=1.0.12";
-import { sfx } from "./audio.js?v=1.0.12";
+import { clamp, hash } from "../util.js?v=1.0.13";
+import { PH } from "../sim/types.js?v=1.0.13";
+import { LOOK } from "../sim/snapshot.js?v=1.0.13";
+import { BOAT_X } from "../sim/dive.js?v=1.0.13";
+import { S } from "./state.js?v=1.0.13";
+import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.13";
+import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.13";
+import { drawLandmark } from "./landmarks.js?v=1.0.13";
+import { sfx } from "./audio.js?v=1.0.13";
 const GEEL = SP.geel, CLAM = SP.clam, PUFFER = SP.puffer, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 function drawSea(cx, cy, t) {
@@ -72,11 +72,12 @@ function drawNight(cx, cy, t) {
     g.addColorStop(0, "rgba(0,0,0,1)");
     g.addColorStop(0.65, "rgba(0,0,0,0.85)");
     g.addColorStop(1, "rgba(0,0,0,0)");
+    const dn = len * Math.tan(NIGHT_TILT);
     n.fillStyle = g;
     n.beginPath();
     n.moveTo(x, y - 2);
-    n.lineTo(x + f * len, y - len * Math.tan(half));
-    n.lineTo(x + f * len, y + len * Math.tan(half));
+    n.lineTo(x + f * len, y + dn - len * Math.tan(half));
+    n.lineTo(x + f * len, y + dn + len * Math.tan(half));
     n.lineTo(x, y + 2);
     n.closePath();
     n.fill();
@@ -122,7 +123,7 @@ function drawVision(cx, cy) {
   ctx.beginPath();
   ctx.moveTo(ex - cx, ey - cy);
   for (let i = 0; i <= RAYS; i++) {
-    const a = -VIS_ANG + 2 * VIS_ANG * i / RAYS, ux = Math.cos(a) * f, uy = Math.sin(a);
+    const a = -VIS_ANG + 2 * VIS_ANG * i / RAYS + (S.night ? NIGHT_TILT : 0), ux = Math.cos(a) * f, uy = Math.sin(a);
     let r = 4;
     for (; r < VIS_R; r += 4) {
       const x = ex + ux * r, y = ey + uy * r;

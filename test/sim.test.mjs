@@ -6,10 +6,10 @@ import { readFileSync } from 'node:fs';
 const V = '?v=' + JSON.parse(readFileSync(new URL('../version.json', import.meta.url), 'utf8')).version;
 const { newGame, stepGame } = await import('../js/sim/game.js' + V);
 const { addCreature, onTouched } = await import('../js/sim/creatures.js' + V);
-const { school: school0, spawnCell, zoneSchools, screenSchools } = await import('../js/sim/spawn.js' + V);
+const { school: school0, spawnCell, zoneSchools, screenSchools, feedArrivals } = await import('../js/sim/spawn.js' + V);
 const { coachSees, coachDist } = await import('../js/sim/coach.js' + V);
 const { results } = await import('../js/sim/dive.js' + V);
-const { makeSnap, snapFor } = await import('../js/sim/snapshot.js' + V);
+const { makeSnap, snapFor, LOOK } = await import('../js/sim/snapshot.js' + V);
 const { PH } = await import('../js/sim/types.js' + V);
 const { SPECIES, SP } = await import('../js/species.js' + V);
 const { solidAt, landmark, LM_SOLID, groundY, lineBlocked, gh, feature, coralAt } = await import('../js/terrain.js' + V);
@@ -290,15 +290,37 @@ test('魚群是一隻一隻的：傑克魚自己繞成球，人游進去會散�
   assert.equal(g.cr.length, 36);
 });
 
-test('梭魚：海流強時排成一群同方向前進；但整群不會離原本的地方超過 SCHOOL_HOME_R', () => {
+test('梭魚：海流強時排成一群同方向前進；魚群自己想移動時不受 SCHOOL_HOME_R 限制（規格 8.4）', () => {
   const g = mk(); const d = me(g); g.time = 0; g.seed = 0;   // flow 從 0.5 往上升
   school(g, 'cuda', 0, 100, 24); g.time = 12;
   const mean = () => g.cr.reduce((a, c) => a + c.x, 0) / 24, x0 = mean();
   const pol = () => { let px = 0, py = 0; for (const c of g.cr) { const v = Math.hypot(c.vx, c.vy) || 1; px += c.vx / v; py += c.vy / v; } return Math.hypot(px, py) / 24; };
-  // 游到離原處 100px（還沒碰到戀地的範圍）時看隊形：碰到範圍邊緣之後會被往回拉，隊形會亂，那是另一條規則
+  // 人跟在整群正下方遠處（要在附近生物才會動），不去趕牠們
   let t = 0, p = 0, far = 0; while (t < 20) { const mx = mean(); d.x = mx; d.y = S - 6; g.coach.x = mx; run(g, DT); t += DT; if (!p && mean() < x0 - 100) p = pol(); far = Math.max(far, x0 - mean()); }
-  assert.ok(p > 0.85, '同方向 ' + p.toFixed(2)); assert.ok(far > 100, '整群往前游 ' + far.toFixed(0));
-  assert.ok(far < R.SCHOOL_HOME_R + 30, `不會離原處超過 SCHOOL_HOME_R：最遠 ${far.toFixed(0)}px`);
+  assert.ok(p > 0.85, '同方向 ' + p.toFixed(2));
+  assert.ok(far > R.SCHOOL_HOME_R + 30, `沒人趕：頂流前進不會被拉回，整群往前游 ${far.toFixed(0)}px（SCHOOL_HOME_R ${R.SCHOOL_HOME_R}）`);
+});
+
+test('魚群被人或掠食者趕：活動中心不跟著移動，人離開後整群回到原本的地方附近（不超過 SCHOOL_HOME_R 多一點，規格 8.4）', () => {
+  const g = mk(); const d = me(g); g.coach.x = -900;
+  const calmFlow = () => { g.time = 45; };   // 海流弱：魚群自己不想移動，只看被趕的效果
+  school(g, 'cuda', 0, 110, 30);
+  const n = g.cr.length, x0 = 0, med = () => { const xs = g.cr.map(c => c.x).sort((a, b) => a - b); return xs[xs.length >> 1]; };
+  const homeX = () => g.cr.reduce((a, c) => a + c.home.x, 0) / g.cr.length, my = () => g.cr.reduce((a, c) => a + c.y, 0) / g.cr.length;
+  // 1. 人一直從右邊貼著整群往左趕 25 秒
+  let far = 0, homeFar = 0;
+  run(g, 25, () => { calmFlow(); const m = med(); d.x = m + 14; d.y = my(); far = Math.max(far, Math.abs(m - x0)); homeFar = Math.max(homeFar, Math.abs(homeX() - x0)); });
+  assert.ok(far > 30, '確實有被趕開 ' + far.toFixed(0));
+  assert.ok(homeFar < 2, '被趕的時候活動中心不跟著移動 ' + homeFar.toFixed(1));
+  run(g, 30, () => { calmFlow(); d.x = med(); d.y = 20; });   // 人離開（在上方遠一點，仍在 ACTIVE_R 內）
+  let back = Math.abs(med() - x0);
+  assert.ok(back <= R.SCHOOL_HOME_R + 30, `人離開後整群中位數離原本 ${back.toFixed(0)}px`);
+  // 2. 被趕到離原本的地方超過 SCHOOL_HOME_R（例如被掠食者一路追）：整群放到左邊 300px、正在驚慌
+  for (const c of g.cr) { c.x -= 300; c.panic = 1.6; }
+  run(g, 40, () => { calmFlow(); d.x = med(); d.y = 20; });
+  back = Math.abs(med() - x0);
+  assert.ok(back <= R.SCHOOL_HOME_R + 30, `被趕到 300px 外，之後整群中位數回到離原本 ${back.toFixed(0)}px（SCHOOL_HOME_R ${R.SCHOOL_HOME_R}）`);
+  assert.equal(g.cr.length, n);
 });
 
 test('鯊魚被魚多的地方吸引，衝進去吃掉一隻，魚群炸開', () => {
@@ -583,30 +605,96 @@ test('一個畫面寬的魚群數：screenSchools 常態分布，平均 3、標�
   assert.equal(R.COACH_SPEED, 32);
 });
 
-test('夜潛：newGame 第三個參數；夜行性的只在夜潛出現、白天活動的只在白天、兩者都有的都會出現', () => {
+test('夜潛：newGame 第三個參數；夜行性的白天不出現、夜潛出現並活動；白天活動的夜潛在睡覺（鑽沙的、水面的不出現）；兩者都有的兩邊都正常（規格 8.3）', () => {
   const P = [{ id: 'P0', name: 'a', ci: 0 }];
   const night = newGame(P, 7, true), day = newGame(P, 7);
   assert.equal(night.night, true); assert.equal(makeSnap(night).nt, 1);
   assert.equal(day.night, false); assert.equal(makeSnap(day).nt, 0, '指定種子沒指定日夜：白天');
-  /** 在很多格海床上生成，數這一種出現幾隻 */
-  const cellCount = (isNight, key) => {
-    let cnt = 0;
-    for (let seed = 7; seed < 12; seed++) { const g = newGame(P, seed, isNight); g.noSpawn = true; for (let i = 2; i < 300; i++) spawnCell(g, i); cnt += g.cr.filter(c => SPECIES[c.sp].key === key).length; }
-    return cnt;
+  /** 在很多格海床上生成，回傳這一種的每一隻 */
+  const cellList = (isNight, key) => {
+    const out = [];
+    for (let seed = 7; seed < 12; seed++) { const g = newGame(P, seed, isNight); g.noSpawn = true; for (let i = 2; i < 300; i++) spawnCell(g, i); out.push(...g.cr.filter(c => SPECIES[c.sp].key === key)); }
+    return out;
   };
-  const schoolCount = (isNight, key) => { const g = newGame(P, 7, isNight); g.noSpawn = true; for (let k = 0; k < 20; k++) school0(g, key, 0, 120, 6); return g.cr.length; };
-  const s1 = SPECIES[SP.star], s2 = SPECIES[SP.dolphin], o1 = s1.act, o2 = s2.act;   // 海星：沙地常見；海豚：深度不限，群一定放得下
+  /** 放 20 次魚群，回傳每一次放下幾隻和全部的魚 */
+  const schoolList = (isNight, key, n = 6) => { const g = newGame(P, 7, isNight); g.noSpawn = true; const per = []; for (let k = 0; k < 20; k++) { const n0 = g.cr.length; school0(g, key, 0, 120, n); per.push(g.cr.length - n0); } return { per, cr: g.cr }; };
+  const s1 = SPECIES[SP.star], s2 = SPECIES[SP.dolphin], o1 = s1.act, o2 = s2.act, z1 = s1.sleep, z2 = s2.sleep, p2 = s2.spawn;   // 海星：沙地常見；海豚：深度不限，群一定放得下
   try {
     s1.act = s2.act = 'night';
-    assert.equal(cellCount(false, 'star'), 0, '夜行性的白天不生成'); assert.ok(cellCount(true, 'star') > 0, '夜行性的夜潛會生成');
-    assert.equal(schoolCount(false, 'dolphin'), 0, '夜行性的魚群白天不生成'); assert.ok(schoolCount(true, 'dolphin') > 0);
+    assert.equal(cellList(false, 'star').length, 0, '夜行性的白天不生成');
+    const ns = cellList(true, 'star'); assert.ok(ns.length > 0, '夜行性的夜潛會生成'); assert.ok(ns.every(c => c.st !== 'sleep' && !c.asleep), '夜行性的夜潛是醒著的');
+    assert.equal(schoolList(false, 'dolphin').cr.length, 0, '夜行性的魚群白天不生成');
+    const nd = schoolList(true, 'dolphin').cr; assert.ok(nd.length > 0); assert.ok(nd.every(c => c.st === 'school'), '夜行性的魚群夜潛照常成群');
     s1.act = s2.act = 'day';
-    assert.ok(cellCount(false, 'star') > 0); assert.equal(cellCount(true, 'star'), 0, '白天活動的夜潛不生成');
-    assert.ok(schoolCount(false, 'dolphin') > 0); assert.equal(schoolCount(true, 'dolphin'), 0);
+    const ds = cellList(false, 'star'); assert.ok(ds.length > 0 && ds.every(c => c.st !== 'sleep' && !c.asleep), '白天活動的白天醒著');
+    const zs = cellList(true, 'star'); assert.ok(zs.length > 0, '白天活動的夜潛還是會出現（在睡覺）');
+    assert.ok(zs.every(c => c.st === 'sleep' && c.asleep), '夜潛在睡覺 ' + [...new Set(zs.map(c => c.st))]);
+    const dd = schoolList(false, 'dolphin').cr; assert.ok(dd.length > 0 && dd.every(c => c.st === 'school'));
+    const zd = schoolList(true, 'dolphin', 40); assert.ok(zd.cr.length > 0, '成群的白天魚種夜潛也會出現');
+    assert.ok(zd.per.every(k => k <= 16), '一次最多 16 隻 ' + zd.per); assert.ok(zd.cr.every(c => c.st === 'sleep' && c.asleep), '不成群、都在睡覺');
+    s1.sleep = s2.sleep = 'bury';
+    assert.equal(cellList(true, 'star').length, 0, '鑽沙睡的夜潛不出現'); assert.equal(schoolList(true, 'dolphin', 40).cr.length, 0, '鑽沙睡的魚群夜潛不出現');
+    assert.ok(cellList(false, 'star').length > 0, '鑽沙睡的白天照常出現');
+    s1.sleep = s2.sleep = 'rest'; s2.spawn = { ...(p2 ?? {}), at: 'surface' };
+    assert.equal(schoolList(true, 'dolphin', 40).cr.length, 0, '水面的夜潛不出現');
+    s2.spawn = p2;
     s1.act = s2.act = 'both';
-    assert.ok(cellCount(false, 'star') > 0 && cellCount(true, 'star') > 0, '日夜都活動的兩邊都有');
-    assert.ok(schoolCount(false, 'dolphin') > 0 && schoolCount(true, 'dolphin') > 0);
-  } finally { s1.act = o1; s2.act = o2; }
+    const bs = [...cellList(false, 'star'), ...cellList(true, 'star')], bd = [...schoolList(false, 'dolphin').cr, ...schoolList(true, 'dolphin').cr];
+    assert.ok(cellList(false, 'star').length > 0 && cellList(true, 'star').length > 0, '日夜都活動的兩邊都有');
+    assert.ok(bs.every(c => c.st !== 'sleep') && bd.length > 0 && bd.every(c => c.st === 'school'), '日夜都活動的兩邊都醒著');
+  } finally { s1.act = o1; s2.act = o2; s1.sleep = z1; s2.sleep = z2; s2.spawn = p2; }
+  // 真實資料：鑽沙睡的隆頭魚、鸚哥魚的黏液繭
+  for (const s of SPECIES) if (/海豬魚|錦魚|盔魚|擬唇魚|豬齒魚|項鰭魚/.test(s.name) && !/鸚哥|鸚嘴/.test(s.name)) assert.equal(s.sleep, 'bury', s.name);
+  assert.equal(SPECIES[SP.parrot].sleep, 'cocoon');
+  const bw = SPECIES[SP.bluntwrasse]; assert.equal(bw.act, 'day'); assert.equal(bw.sleep, 'bury');
+  assert.equal(schoolList(true, 'bluntwrasse', 20).cr.length, 0, bw.name + '（鑽沙睡）夜潛不出現');
+});
+
+test('夜潛：睡著的魚不動、人靠近也不躲；被摸照原本的反應，之後游回原本睡的地方繼續睡（規格 8.3「睡覺」）', () => {
+  const g = mk(); const d = me(g); g.night = true; g.coach.x = -900; d.x = -150; d.y = S - 40;
+  const sp = SPECIES[SP.tang]; assert.equal(sp.act, 'day'); assert.ok(sp.school); assert.equal(sp.react, 'flee');   // 粗皮鯛：白天成群的
+  let fish = [];
+  for (let k = 0; k < 500 && !fish.length; k++) { school0(g, 'tang', 0, S - 60, 40); fish = g.cr.slice(); }
+  assert.ok(fish.length > 0 && fish.length <= 16, '成群的白天魚種夜潛最多 16 隻 ' + fish.length);
+  assert.ok(fish.every(c => c.st === 'sleep' && c.asleep), '都在睡覺');
+  const f = fish[0], x0 = f.x, y0 = f.y;
+  const look = () => snapFor(g, makeSnap(g), 'P0').cr.find(q => q[0] === f.id)[4];
+  assert.equal(look(), LOOK.SLEEP);
+  d.x = f.x - 70; d.y = f.y - 20; run(g, 4);
+  assert.ok(fish.every(c => c.st === 'sleep'), '幾秒後還在睡'); assert.ok(f.x === x0 && f.y === y0, '位置不變');
+  d.x = f.x + 6; d.y = f.y - 4; run(g, 2);
+  assert.equal(f.st, 'sleep', '人游到旁邊還是在睡'); assert.ok(f.x === x0 && f.y === y0, '人在旁邊也不躲');
+  assert.equal(look(), LOOK.SLEEP);
+  withRandom(0.99, () => onTouched(g, f, d));
+  assert.equal(f.st, 'flee', '被摸照原本的反應（逃開）');
+  run(g, 0.5); assert.ok(Math.hypot(f.x - x0, f.y - y0) > 2, '真的游開了');
+  let t = 0; while (f.st !== 'sleep' && t < 20) { run(g, DT); t += DT; }
+  assert.equal(f.st, 'sleep', '最後回去睡'); assert.ok(f.asleep);
+  assert.ok(Math.hypot(f.x - x0, f.y - y0) < 3, `回到原本睡的地方 (${(f.x - x0).toFixed(1)}, ${(f.y - y0).toFixed(1)})`);
+});
+
+test('安全停留灑飼料：白天引來六線豆娘魚、黃雞魚、蝴蝶魚；夜潛換成夜行性的天竺鯛、金鱗魚、大眼鯛；都是 12 隻', () => {
+  for (const night of [false, true]) {
+    const g = mk(); g.night = night; g.coach.x = 0; g.coach.y = R.STOP_DEPTH ?? 50;
+    const n0 = g.cr.length; withRandom(0.99, () => feedArrivals(g));   // 0.99：不會有鯊魚跟來
+    const keys = g.cr.slice(n0).map(c => SPECIES[c.sp].key);
+    assert.equal(keys.length, R.FEED_FISH); assert.equal(R.FEED_FISH, 12);
+    const want = night ? ['cardinal', 'soldier', 'bigeye'] : ['sgt', 'grunt', 'bfly'];
+    assert.deepEqual([...new Set(keys)].sort(), [...want].sort(), (night ? '夜潛' : '白天') + ' ' + keys);
+    assert.ok(g.cr.slice(n0).every(c => c.st !== 'sleep'), '被引來的是醒著的');
+  }
+});
+
+test('夜潛灑過飼料之後，新生成的白天魚種還是在睡覺（灑飼料的設定不會留到之後的生成）', () => {
+  const P = [{ id: 'P0', name: 'a', ci: 0 }];
+  const g = newGame(P, 7, true); g.noSpawn = true; g.coach.x = 0; g.coach.y = 50;
+  withRandom(0.99, () => feedArrivals(g));
+  const n0 = g.cr.length;
+  for (let i = 2; i < 300; i++) spawnCell(g, i);
+  const day = g.cr.slice(n0).filter(c => SPECIES[c.sp].act === 'day');
+  assert.ok(day.length > 0);
+  const awake = day.filter(c => c.st !== 'sleep');
+  assert.equal(awake.length, 0, `灑飼料之後生成的白天魚種有 ${awake.length}/${day.length} 隻是醒著的`);
 });
 
 test('躲起來：會游的先游到最近的遮蔽物（看得到、摸不到）才消失，時間到回到原位；不會游的原地縮回去', () => {
