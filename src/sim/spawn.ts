@@ -51,6 +51,12 @@ const SCHOOL_AT: Record<string, (S0: number) => number | null> = {
   banner: S0 => clamp(S0 - rand(22, 40), 20, S0 - 12), unicorn: S0 => clamp(S0 - rand(25, 50), 20, S0 - 10),
   anthias: S0 => (S0 < SAND_Y - 8 ? S0 - rand(12, 20) : null), snapper: S0 => (S0 < SAND_Y - 8 ? S0 - rand(12, 18) : null), catfish: S0 => (S0 === SAND_Y ? S0 - 5 : null),
 };
+// 物種資料裡寫了 spawn 的：成群的進名單，其他的在 spawnCell 裡照機率出現
+const DATA_SPAWN = SPECIES.filter(s => s.spawn);
+for (const s of DATA_SPAWN) if (s.school) {
+  const W = s.spawn!, dy = W.dy ?? [8, 16];
+  SCHOOL_AT[s.key] = S0 => { const y = W.at === 'surface' ? rand(dy[0], dy[1]) : W.at === 'water' ? SAND_Y - rand(dy[0], dy[1]) : W.at === 'sand' ? (S0 === SAND_Y ? S0 - rand(dy[0], dy[1]) : null) : (S0 < SAND_Y - 8 ? S0 - rand(dy[0], dy[1]) : null); return y !== null && ((W.minY && y < W.minY) || (W.maxY && y > W.maxY)) ? null : y; };
+}
 const SCHOOL_KEYS = Object.keys(SCHOOL_AT), TIGHT: Record<string, number> = { flying: 5, needle: 4, catfish: 6 };
 /** 這一段海域會出現哪幾種魚群：由種子決定 */
 export function zoneSchools(seed: number, x: number): string[] {
@@ -194,6 +200,20 @@ export function spawnCell(g: Game, i: number): void {
     if (R() < 0.04) cruise(g, 'cornet', F.x, S0 - 8, -5, 1, 0.8);
     if (R() < 0.04) still(g, 'maskray', F.x + 12, restY(g, 'maskray', F.x + 12));
     if (meet('wedge')) still(g, 'wedge', F.x + 20, restY(g, 'wedge', F.x + 20));
+  }
+  // 物種資料裡寫了 spawn 的（第六批開始）：地點對、深度對、擲骰子過了就出現
+  for (const s of DATA_SPAWN) {
+    const W = s.spawn!; if (s.school || R() >= W.p) continue;
+    const here = W.at === 'coral' ? F.k === 'coral' : W.at === 'rock' ? F.k === 'rock' || F.k === 'flat' : W.at === 'reef' ? F.k === 'coral' || F.k === 'rock' : W.at === 'sand' ? F.k === 'sand' && S0 === SAND_Y : true;
+    if (!here) continue;
+    const dy = W.dy ?? [3, 10], base = W.at === 'surface' ? 0 : W.at === 'water' ? SAND_Y : W.at === 'sand' ? S0 : top;
+    const y0 = W.at === 'surface' ? rand(dy[0], dy[1]) : base - rand(dy[0], dy[1]);
+    if ((W.minY && y0 < W.minY) || (W.maxY && y0 > W.maxY)) continue;
+    const n = W.n ? W.n[0] + Math.floor(R() * (W.n[1] - W.n[0] + 1)) : 1;
+    for (let k = 0; k < n; k++) {
+      const x = F.x + 6 + k * (s.hw * 2 + 2) + rand(-2, 2), y = y0 - (k % 2) * (s.hh * 2 + 1);
+      if (s.move === 'still') still(g, s.key, x, y); else if (s.move === 'cruise') cruise(g, s.key, x + 40, y, -8, 2, 0.6); else hover(g, s.key, x, y, W.r ?? 3);
+    }
   }
   // 水層裡的：跟海床格子無關，照機率出現
   const room = !crowded(g, cx);
