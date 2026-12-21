@@ -1,5 +1,5 @@
-import { VIEW_W, VIEW_H, PHONE_VIEW_W, PHONE_VIEW_H, PHONE_MIN_H, PHONE_MAX } from "../rules.js?v=1c61f303d5";
-import { $ } from "./dom.js?v=1c61f303d5";
+import { VIEW_W, VIEW_H, PHONE_VIEW_W, PHONE_VIEW_H, PHONE_MIN_H, PHONE_MAX } from "../rules.js?v=29f53174dc";
+import { $ } from "./dom.js?v=29f53174dc";
 const cv = $("cv");
 const ctx = cv.getContext("2d");
 const view = { W: VIEW_W, H: VIEW_H, scale: 1, camX: 0, camY: 0 };
@@ -71,10 +71,45 @@ function clearLabels() {
   labels.clear();
 }
 const mix = (a, b, t) => Math.round(a + (b - a) * t);
+function drawPalm(sx, gy, h, lean, t) {
+  for (let j = 0; j < h; j += 2) {
+    ctx.fillStyle = j % 4 ? "#8a5a2b" : "#a06a35";
+    ctx.fillRect(Math.round(sx + lean * (j / h) ** 2), gy - j - 2, 3, 2);
+  }
+  const tx = Math.round(sx + lean) + 1, ty = gy - h, sway = Math.round(Math.sin(t * 1.2 + sx * 0.1));
+  for (const [side, droop] of [[-1, 0.12], [-1, 0.5], [-1, 1.1], [1, 0.12], [1, 0.5], [1, 1.1]]) for (let k = 1; k <= 11; k++) {
+    ctx.fillStyle = k % 2 ? "#2fbf71" : "#1f9d57";
+    ctx.fillRect(tx + side * k + (k > 5 ? sway : 0), ty - 3 + Math.round(droop * k * k / 9 - k * (0.55 - droop * 0.3)), 2, 2);
+  }
+  ctx.fillStyle = "#1f9d57";
+  ctx.fillRect(tx - 1, ty - 4, 4, 3);
+  ctx.fillStyle = "#5b3a1a";
+  ctx.fillRect(tx - 1, ty, 2, 2);
+  ctx.fillRect(tx + 2, ty + 1, 2, 2);
+}
+function drawParasol(sx, gy) {
+  ctx.fillStyle = "#f5f5f5";
+  ctx.fillRect(sx, gy - 18, 1, 18);
+  ctx.fillStyle = "#ff5d5d";
+  ctx.fillRect(sx - 8, gy - 19, 17, 2);
+  ctx.fillRect(sx - 6, gy - 21, 13, 2);
+  ctx.fillRect(sx - 3, gy - 22, 7, 1);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(sx - 5, gy - 21, 2, 4);
+  ctx.fillRect(sx + 4, gy - 21, 2, 4);
+  ctx.fillRect(sx - 1, gy - 22, 3, 5);
+  ctx.fillStyle = "#4ecdc4";
+  ctx.fillRect(sx - 12, gy - 1, 10, 1);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(sx - 9, gy - 1, 1, 1);
+  ctx.fillRect(sx - 6, gy - 1, 1, 1);
+}
 export {
   clearLabels,
   ctx,
   cv,
+  drawPalm,
+  drawParasol,
   fade,
   label,
   mix,

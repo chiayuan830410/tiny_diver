@@ -16,7 +16,7 @@ function segDist(px: number, py: number, x0: number, y0: number, x1: number, y1:
 }
 /** 教練看不看得到這個潛水員：要在面朝方向的扇形裡，而且中間沒有地形、沒有墨汁擋住 */
 export function coachSees(g: Game, d: Diver): boolean {
-  const c = g.coach, f = c.st === 2 ? -1 : 1, ex = c.x + f * 7, dx = (d.x - ex) * f, dy = d.y - c.y;
+  const c = g.coach, f = (c.st === 2 ? -1 : 1) * c.dir, ex = c.x + f * 7, dx = (d.x - ex) * f, dy = d.y - c.y;
   if (!(dx > 0 && Math.hypot(dx, dy) <= VIS_R && Math.abs(dy) <= dx * Math.tan(VIS_ANG))) return false;
   if (lineBlocked(g.seed, ex, c.y, d.x, d.y)) return false;
   for (const k of g.inks) if (g.time - k.born < INK_T && segDist(k.x, k.y, ex, c.y, d.x, d.y) < INK_R) return false;
@@ -37,7 +37,7 @@ export function stepCoach(g: Game, dt: number): void {
   if (g.ph === PH.BOTTOM && c.st === 0 && c.stop <= 0 && c.gap <= 0 && !waiting) {
     for (const o of g.cr) {
       if (o.shown || o.cruise || SPECIES[o.sp].school || SPECIES[o.sp].camo || o.st === 'surface' || o.y < groundY(g.seed, o.x) - 40) continue;
-      const ahead = o.x - c.x;
+      const ahead = (o.x - c.x) * c.dir;
       if (ahead > 8 && ahead < 22) { o.shown = true; if (Math.random() < SHOW_P) { c.stop = randIn(SHOW_T); c.gap = SHOW_GAP; break; } }
     }
   }
@@ -50,7 +50,7 @@ export function stepCoach(g: Game, dt: number): void {
       let rare = c.tgt ? g.cr.find(o => o.id === c.tgt && !o.dead) : undefined;
       let best: typeof rare, bestRank = rare ? rank(rare) : -1, bestDx = 1e9;   // 找前方最值得看的：先比級別（S > A > B > C），同級挑最近的
       for (const o of g.cr) {
-        const s = SPECIES[o.sp], dx = o.x - c.x, r = rank(o);
+        const s = SPECIES[o.sp], dx = (o.x - c.x) * c.dir, r = rank(o);
         if (o.shown || o.dead || o.st === 'hide' || r === 1 || !(r > 0 || s.isProtected || s.fine >= RARE_FINE)) continue;   // C 級（常客）不特地去看
         const wide = r >= 2;   // S、A、B：看得遠、不管多淺都去；C（常客）和其他：只看附近的
         if (dx < -10 || dx > (wide ? RARE_AHEAD_S : RARE_AHEAD) || (!wide && Math.abs(o.y - c.y) > RARE_UP)) continue;
@@ -58,11 +58,11 @@ export function stepCoach(g: Game, dt: number): void {
       }
       if (best && best !== rare) { rare = best; c.tgt = best.id; c.tt = 0; }   // 出現更高一級的就改去看牠
       if (!rare) { c.tgt = 0; c.tt = 0; }
-      const path = coachTargetY(g.seed, c.x + COACH_SPEED * dt);
+      const path = coachTargetY(g.seed, c.x + c.dir * COACH_SPEED * dt, c.dir);
       let wantY = path;
       if (rare) {
         c.tt += dt;
-        const rs = SPECIES[rare.sp], dx = rare.x - c.x, belly = rare.y + Math.min(rs.hh, 12) + 8;
+        const rs = SPECIES[rare.sp], dx = (rare.x - c.x) * c.dir, belly = rare.y + Math.min(rs.hh, 12) + 8;
         wantY = clamp(belly, SURFACE_Y + 12, path);   // 停在牠下方一點；不會比原本的路線更低（不撞礁石）
         const arrived = Math.max(Math.abs(dx) - rs.hw, 0) < RARE_NEAR && Math.abs(c.y - wantY) < 6;   // 水平靠近到 3 公尺內，而且游到牠下方那個深度了
         if (arrived || dx < -10 - rs.hw || c.tt > RARE_GIVEUP) {
@@ -71,8 +71,8 @@ export function stepCoach(g: Game, dt: number): void {
           rare.shown = true; c.tgt = 0; c.tt = 0;
         }
       }
-      if (rare && rare.x - SPECIES[rare.sp].hw - c.x < 6) { /* 牠在正上方或後面：原地等牠過來，不往前衝過頭 */ } else c.x += COACH_SPEED * dt;
-      if (g.seed < 0 && c.x > SHORE_STOP_X) c.x = SHORE_STOP_X;   // 岸潛：提早游到安全停留點就在那裡等殘壓 100
+      if (rare && (rare.x - c.x) * c.dir - SPECIES[rare.sp].hw < 6) { /* 牠在正上方或後面：原地等牠過來，不往前衝過頭 */ } else c.x += c.dir * COACH_SPEED * dt;
+      if (g.seed < 0 && c.dir < 0 && c.x < SHORE_STOP_X) c.x = SHORE_STOP_X;   // 岸潛回程：提早游到安全停留點就在那裡等殘壓 100
       const ny = c.y + clamp(wantY - c.y, -40 * dt, 40 * dt);
       if (!solidAt(g.seed, c.x, ny, 8, 3) || ny < c.y) c.y = ny;
     }

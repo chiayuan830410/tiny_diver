@@ -23,12 +23,12 @@ import {
   SHORE_ENTRY_T,
   SHORE_OUT_T,
   COACH_SPEED
-} from "../rules.js?v=1c61f303d5";
-import { coachY, coachTargetY, sandY, solidAt, SHORE_START_X, SHORE_STOP_X, SHORE_EXIT_X } from "../terrain.js?v=1c61f303d5";
-import { randIn, r1, hash } from "../util.js?v=1c61f303d5";
-import { PH } from "./types.js?v=1c61f303d5";
-import { coachDist } from "./coach.js?v=1c61f303d5";
-import { feedArrivals } from "./spawn.js?v=1c61f303d5";
+} from "../rules.js?v=29f53174dc";
+import { coachY, coachTargetY, sandY, solidAt, SHORE_START_X, SHORE_STOP_X, SHORE_EXIT_X } from "../terrain.js?v=29f53174dc";
+import { randIn, r1, hash } from "../util.js?v=29f53174dc";
+import { PH } from "./types.js?v=29f53174dc";
+import { coachDist } from "./coach.js?v=29f53174dc";
+import { feedArrivals } from "./spawn.js?v=29f53174dc";
 const BOAT_X = -30, DECK_Y = -9;
 const COACH_DESCENT = 34;
 const ENTRY_GAP = 0.45;
@@ -96,6 +96,8 @@ function stepDive(g, dt) {
     g.air = AIR_MID + (AIR_START - AIR_MID) * Math.max(g.tl, 0) / BOTTOM_T;
     if (g.seed < 0 && !g.turned && g.air <= (AIR_START + AIR_MID) / 2) {
       g.turned = true;
+      c.dir = -1;
+      c.tgt = 0;
       g.ev.push(["n", 0, r1(c.x), r1(c.y)]);
     }
     if (g.tl <= 0 && g.seed < 0) {
@@ -103,7 +105,8 @@ function stepDive(g, dt) {
       g.ph = PH.DEPLOY;
       g.et = 0;
       g.dp = 1;
-      g.t2 = Math.max(0, SHORE_STOP_X - c.x) / COACH_SPEED + STOP_T + (SHORE_EXIT_X - SHORE_STOP_X) / COACH_SPEED;
+      c.dir = -1;
+      g.t2 = Math.abs(c.x - SHORE_STOP_X) / COACH_SPEED + STOP_T + (SHORE_STOP_X - SHORE_EXIT_X) / COACH_SPEED;
     } else if (g.tl <= 0) {
       g.tl = 0;
       g.ph = PH.DEPLOY;
@@ -117,10 +120,11 @@ function stepDive(g, dt) {
     g.air = Math.max(AIR_END, AIR_MID - (AIR_MID - AIR_END) * g.et / g.t2);
     if (g.seed < 0) {
       const swim = (toX) => {
-        c.x = Math.min(toX, c.x + COACH_SPEED * dt);
-        const want = coachTargetY(g.seed, c.x), ny = c.y + Math.max(-40 * dt, Math.min(40 * dt, want - c.y));
+        const step = COACH_SPEED * dt;
+        c.x = Math.abs(toX - c.x) <= step ? toX : c.x + Math.sign(toX - c.x) * step;
+        const want = coachTargetY(g.seed, c.x, -1), ny = c.y + Math.max(-40 * dt, Math.min(40 * dt, want - c.y));
         if (!solidAt(g.seed, c.x, ny, 8, 3) || ny < c.y) c.y = ny;
-        return c.x >= toX;
+        return c.x === toX;
       };
       if (g.ph === PH.DEPLOY) {
         if (swim(SHORE_STOP_X)) {

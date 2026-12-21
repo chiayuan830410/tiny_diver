@@ -1,7 +1,7 @@
 // 不在潛水時的背景：選單（教練游來游去）和結算（大家爬上船）。
 import { COLORS } from '../rules.js';
 import { Result } from '../sim/types.js';
-import { ctx, view, label, place, pruneLabels, clearLabels, mix } from './view.js';
+import { ctx, view, label, place, pruneLabels, clearLabels, mix, drawPalm, drawParasol } from './view.js';
 import { COACH, DIVERS, STAND, STAND_COACH, CROWN } from './sprites.js';
 
 export const RES = { on: false, res: [] as Result[], t0: 0 };
@@ -55,6 +55,7 @@ function drawShoreResult(W: number, H: number, t: number, ts: number, y0: number
   const landY = (x: number) => y0 - Math.min(14, Math.max(0, (edge - x) * 0.25)) + (x > edge ? Math.min(30, (x - edge) * 0.3) : 0);   // 沙灘往左變高、往右沒入水裡
   for (let x = 0; x < W; x += 2) { const y = Math.round(landY(x)); ctx.fillStyle = y <= y0 ? '#ecdcae' : '#c9b07a'; ctx.fillRect(x, y, 2, H - y); }
   ctx.fillStyle = '#d8f3ff'; for (let x = edge; x < W; x += 4) ctx.fillRect(x, y0 + (Math.floor(x / 4 + t * 3) % 2), 4, 2);
+  drawPalm(Math.round(W * 0.03), Math.round(landY(W * 0.03)), 44, 6, t); drawPalm(Math.round(W * 0.4), Math.round(landY(W * 0.4)), 36, -5, t); drawParasol(Math.round(W * 0.3), Math.round(landY(W * 0.3)));   // 熱帶沙灘
   const cxp = Math.round(W * 0.07);
   ctx.drawImage(STAND_COACH.r, cxp, Math.round(landY(cxp)) - STAND_COACH.h); place(label('rc', '教練', '#ffd400'), cxp + 3, Math.round(landY(cxp)) - STAND_COACH.h - 2); used.add('rc');
   ashore.forEach((r, i) => {

@@ -1,5 +1,5 @@
 // 地形：全部由種子決定，主機和每個玩家算出來都一樣，所以不用透過網路傳。
-import { SAND_Y, CELL, COACH_ALT, COACH_RISE, SURFACE_Y, PXM, STOP_DEPTH, SHORE_SLOPE, SHORE_FLAT, SHORE_END, SHORE_MIN, BEACH_Y } from './rules.js';
+import { SAND_Y, CELL, COACH_ALT, COACH_RISE, SURFACE_Y, PXM, STOP_DEPTH, SHORE_SLOPE, SHORE_MIN, BEACH_Y } from './rules.js';
 import { hash } from './util.js';
 
 export type LandmarkType = 'rocks' | 'reef' | 'cave' | 'wreck' | 'plane';
@@ -12,11 +12,10 @@ export const isShore = (seed: number) => seed < 0;
 /** 沙地（沒有礁石時的海床）在這個位置的高度。船潛是平的；岸潛從岸邊斜下去、平底、再斜上來。比水面高的是陸地（沙灘） */
 export function sandY(seed: number, x: number): number {
   if (seed >= 0) return SAND_Y;
-  const d = x < SHORE_SLOPE ? x / SHORE_SLOPE : x > SHORE_SLOPE + SHORE_FLAT ? (SHORE_END - x) / SHORE_SLOPE : 1;
-  return Math.max(BEACH_Y, d * SAND_Y);
+  return Math.max(BEACH_Y, Math.min(1, x / SHORE_SLOPE) * SAND_Y);   // 只有一個岸邊：斜下去之後一直是平底
 }
 /** 岸潛：安全停留的位置（回程斜坡上水深 5 公尺的地方）、上岸的位置（水深約 1.5 公尺） */
-export const SHORE_STOP_X = SHORE_END - (STOP_DEPTH + 14) / SAND_Y * SHORE_SLOPE, SHORE_EXIT_X = SHORE_END - 14 / SAND_Y * SHORE_SLOPE;
+export const SHORE_STOP_X = (STOP_DEPTH + 14) / SAND_Y * SHORE_SLOPE, SHORE_EXIT_X = 14 / SAND_Y * SHORE_SLOPE;
 /** 岸潛：入水後開始可以操作的位置（水深約 2 公尺） */
 export const SHORE_START_X = (2 * PXM + 4) / SAND_Y * SHORE_SLOPE;
 
@@ -42,7 +41,7 @@ export function landmark(seed: number, z: number): Landmark | null {
   const pick = (Math.floor(hash((seed * 17 + 4421) | 0) * 5) + z * 2 + (hash((seed * 29 + z * 613) | 0) < 0.3 ? 1 : 0)) % 5;
   const type = LM_TYPES[pick], w = LM_W[type];
   const lx = z * ZONE + 150 + Math.floor(h2 * (ZONE - 190 - w));
-  if (seed < 0 && (lx - 70 < SHORE_SLOPE || lx + w + 70 > SHORE_SLOPE + SHORE_FLAT)) return null;   // 岸潛：大地形只放在 30 公尺的平底
+  if (seed < 0 && lx - 70 < SHORE_SLOPE) return null;   // 岸潛：大地形只放在 30 公尺的平底
   return { type, w, z, v: h2, x: lx };
 }
 export function lmAt(seed: number, x: number): Landmark | null {
@@ -180,17 +179,17 @@ export function coachY(seed: number, x: number): number {
   const y = sand - COACH_ALT + Math.sin(x * 0.03) * 3 - Math.pow(Math.max(0, Math.sin(x * 0.008 - 1.5)), 8) * COACH_RISE * deep;
   return seed < 0 ? Math.max(SURFACE_Y, Math.min(y, sand - 6)) : y;   // 岸潛的淺處：貼著海床，最淺到水面
 }
-export function coachTargetY(seed: number, x: number): number {
-  const a = lmAt(seed, x - 14), b = lmAt(seed, x + 60), base = coachY(seed, x);
+export function coachTargetY(seed: number, x: number, dir = 1): number {   // dir：教練往哪邊游（岸潛回程是 -1）
+  const a = lmAt(seed, x - 14 * dir), b = lmAt(seed, x + 60 * dir), base = coachY(seed, x);
   if ((a && a.type === 'cave') || (b && b.type === 'cave')) return Math.max(base, SAND_Y - 26);   // 岩拱：從底下鑽過
   const h = Math.max(a ? LM_H[a.type] : 0, b ? LM_H[b.type] : 0);
   if (h > 0) return Math.min(base, SAND_Y - h - 14);
   if (seed >= 0) {
     let top = 0;
-    for (let k = -18; k <= 54; k += 6) top = Math.max(top, gh(seed, x + k));   // 貼著礁石的起伏
+    for (let k = -18; k <= 54; k += 6) top = Math.max(top, gh(seed, x + k * dir));   // 貼著礁石的起伏
     return base - top;
   }
   let reef = 0;   // 岸潛：斜坡的深度看教練所在的位置，前後一小段只看礁石有多高
-  for (let k = -18; k <= 54; k += 6) reef = Math.max(reef, gh(seed, x + k));
+  for (let k = -18; k <= 54; k += 6) reef = Math.max(reef, gh(seed, x + k * dir));
   return Math.max(SURFACE_Y, Math.min(base - reef, sandY(seed, x) - reef - 6));
 }

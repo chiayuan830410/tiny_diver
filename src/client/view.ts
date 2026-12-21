@@ -47,3 +47,22 @@ export function fade(el: LabelEl, opacity: string): void { if (el._o !== opacity
 export function pruneLabels(used: Set<string>): void { for (const [k, el] of labels) if (!used.has(k)) { el.remove(); labels.delete(k); } }
 export function clearLabels(): void { labelsEl.textContent = ''; labels.clear(); }
 export const mix = (a: number, b: number, t: number) => Math.round(a + (b - a) * t);
+
+/** 椰子樹：(sx, gy) 是樹根在畫面上的位置，h 高度，lean 樹頂往哪邊歪幾格。葉子隨風擺 */
+export function drawPalm(sx: number, gy: number, h: number, lean: number, t: number): void {
+  for (let j = 0; j < h; j += 2) { ctx.fillStyle = j % 4 ? '#8a5a2b' : '#a06a35'; ctx.fillRect(Math.round(sx + lean * (j / h) ** 2), gy - j - 2, 3, 2); }
+  const tx = Math.round(sx + lean) + 1, ty = gy - h, sway = Math.round(Math.sin(t * 1.2 + sx * 0.1));
+  for (const [side, droop] of [[-1, 0.12], [-1, 0.5], [-1, 1.1], [1, 0.12], [1, 0.5], [1, 1.1]]) for (let k = 1; k <= 11; k++) {
+    ctx.fillStyle = k % 2 ? '#2fbf71' : '#1f9d57';
+    ctx.fillRect(tx + side * k + (k > 5 ? sway : 0), ty - 3 + Math.round(droop * k * k / 9 - k * (0.55 - droop * 0.3)), 2, 2);
+  }
+  ctx.fillStyle = '#1f9d57'; ctx.fillRect(tx - 1, ty - 4, 4, 3);
+  ctx.fillStyle = '#5b3a1a'; ctx.fillRect(tx - 1, ty, 2, 2); ctx.fillRect(tx + 2, ty + 1, 2, 2);
+}
+/** 海灘傘和毛巾 */
+export function drawParasol(sx: number, gy: number): void {
+  ctx.fillStyle = '#f5f5f5'; ctx.fillRect(sx, gy - 18, 1, 18);
+  ctx.fillStyle = '#ff5d5d'; ctx.fillRect(sx - 8, gy - 19, 17, 2); ctx.fillRect(sx - 6, gy - 21, 13, 2); ctx.fillRect(sx - 3, gy - 22, 7, 1);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(sx - 5, gy - 21, 2, 4); ctx.fillRect(sx + 4, gy - 21, 2, 4); ctx.fillRect(sx - 1, gy - 22, 3, 5);
+  ctx.fillStyle = '#4ecdc4'; ctx.fillRect(sx - 12, gy - 1, 10, 1); ctx.fillStyle = '#ffffff'; ctx.fillRect(sx - 9, gy - 1, 1, 1); ctx.fillRect(sx - 6, gy - 1, 1, 1);
+}

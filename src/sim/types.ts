@@ -90,6 +90,7 @@ export interface LogOut {
 export interface Coach {
   x: number; y: number;
   st: number;              // 0 往前游、1 回頭前的預警、2 回頭
+  dir: number;             // 往哪邊游：1 = 往前（離岸），-1 = 岸潛的回程（往岸邊）
   timer: number;           // 回頭狀態機的計時
   stop: number;            // 停下來介紹生物還剩幾秒
   gap: number;             // 還要游幾秒才會再停

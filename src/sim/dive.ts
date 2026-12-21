@@ -52,10 +52,10 @@ export function stepDive(g: Game, dt: number): void {
     else if (g.air > AIR_MID + 14) { g.gt -= dt; if (g.gt <= 0) g.gw = GATHER_WARN; }
     g.tl -= dt;
     g.air = AIR_MID + (AIR_START - AIR_MID) * Math.max(g.tl, 0) / BOTTOM_T;
-    if (g.seed < 0 && !g.turned && g.air <= (AIR_START + AIR_MID) / 2) { g.turned = true; g.ev.push(['n', 0, r1(c.x), r1(c.y)]); }   // 岸潛：殘壓 150 提示折返（不罰）
+    if (g.seed < 0 && !g.turned && g.air <= (AIR_START + AIR_MID) / 2) { g.turned = true; c.dir = -1; c.tgt = 0; g.ev.push(['n', 0, r1(c.x), r1(c.y)]); }   // 岸潛：海底時間過一半（殘壓 150）教練掉頭往岸邊游（不罰）
     if (g.tl <= 0 && g.seed < 0) {   // 岸潛 100 bar：游到回程斜坡 5 公尺的地方安全停留，再游上岸。不打浮力袋
-      g.tl = 0; g.ph = PH.DEPLOY; g.et = 0; g.dp = 1;
-      g.t2 = Math.max(0, SHORE_STOP_X - c.x) / COACH_SPEED + STOP_T + (SHORE_EXIT_X - SHORE_STOP_X) / COACH_SPEED;
+      g.tl = 0; g.ph = PH.DEPLOY; g.et = 0; g.dp = 1; c.dir = -1;
+      g.t2 = Math.abs(c.x - SHORE_STOP_X) / COACH_SPEED + STOP_T + (SHORE_STOP_X - SHORE_EXIT_X) / COACH_SPEED;
     } else if (g.tl <= 0) {   // 100 bar：不在圈內的罰一次，然後教練打浮力袋
       g.tl = 0; g.ph = PH.DEPLOY; g.et = 0; g.dp = 0;
       g.t2 = DEPLOY_T + (c.y - STOP_DEPTH) / ASCENT_SPEED + STOP_T + (STOP_DEPTH - SURFACE_Y) / ASCENT_SPEED;
@@ -66,10 +66,11 @@ export function stepDive(g: Game, dt: number): void {
     g.air = Math.max(AIR_END, AIR_MID - (AIR_MID - AIR_END) * g.et / g.t2);
     if (g.seed < 0) {   // 岸潛的回岸：游到 5 公尺處 → 安全停留 → 游到岸邊 → 走上岸
       const swim = (toX: number) => {
-        c.x = Math.min(toX, c.x + COACH_SPEED * dt);
-        const want = coachTargetY(g.seed, c.x), ny = c.y + Math.max(-40 * dt, Math.min(40 * dt, want - c.y));
+        const step = COACH_SPEED * dt;
+        c.x = Math.abs(toX - c.x) <= step ? toX : c.x + Math.sign(toX - c.x) * step;
+        const want = coachTargetY(g.seed, c.x, -1), ny = c.y + Math.max(-40 * dt, Math.min(40 * dt, want - c.y));
         if (!solidAt(g.seed, c.x, ny, 8, 3) || ny < c.y) c.y = ny;
-        return c.x >= toX;
+        return c.x === toX;
       };
       if (g.ph === PH.DEPLOY) { if (swim(SHORE_STOP_X)) { g.ph = PH.STOP; g.pt = STOP_T; feedArrivals(g); } }
       else if (g.ph === PH.STOP) { c.y += Math.max(-16 * dt, Math.min(16 * dt, STOP_DEPTH - c.y)); if ((g.pt -= dt) <= 0) g.ph = PH.ASCEND; }   // 安全停留固定在 5 公尺

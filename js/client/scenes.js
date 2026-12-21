@@ -1,6 +1,6 @@
-import { COLORS } from "../rules.js?v=1c61f303d5";
-import { ctx, view, label, place, pruneLabels, clearLabels, mix } from "./view.js?v=1c61f303d5";
-import { COACH, DIVERS, STAND, STAND_COACH, CROWN } from "./sprites.js?v=1c61f303d5";
+import { COLORS } from "../rules.js?v=29f53174dc";
+import { ctx, view, label, place, pruneLabels, clearLabels, mix, drawPalm, drawParasol } from "./view.js?v=29f53174dc";
+import { COACH, DIVERS, STAND, STAND_COACH, CROWN } from "./sprites.js?v=29f53174dc";
 const RES = { on: false, res: [], t0: 0 };
 function drawIdle(now) {
   const { W, H } = view, t = now / 1e3;
@@ -106,6 +106,9 @@ function drawShoreResult(W, H, t, ts, y0) {
   }
   ctx.fillStyle = "#d8f3ff";
   for (let x = edge; x < W; x += 4) ctx.fillRect(x, y0 + Math.floor(x / 4 + t * 3) % 2, 4, 2);
+  drawPalm(Math.round(W * 0.03), Math.round(landY(W * 0.03)), 44, 6, t);
+  drawPalm(Math.round(W * 0.4), Math.round(landY(W * 0.4)), 36, -5, t);
+  drawParasol(Math.round(W * 0.3), Math.round(landY(W * 0.3)));
   const cxp = Math.round(W * 0.07);
   ctx.drawImage(STAND_COACH.r, cxp, Math.round(landY(cxp)) - STAND_COACH.h);
   place(label("rc", "\u6559\u7DF4", "#ffd400"), cxp + 3, Math.round(landY(cxp)) - STAND_COACH.h - 2);

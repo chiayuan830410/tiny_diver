@@ -1,15 +1,16 @@
-import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1c61f303d5";
-import { SPECIES, SP } from "../species.js?v=1c61f303d5";
-import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1c61f303d5";
-import { clamp, hash } from "../util.js?v=1c61f303d5";
-import { PH } from "../sim/types.js?v=1c61f303d5";
-import { LOOK } from "../sim/snapshot.js?v=1c61f303d5";
-import { BOAT_X } from "../sim/dive.js?v=1c61f303d5";
-import { S } from "./state.js?v=1c61f303d5";
-import { ctx, view, label, place, fade, pruneLabels, mix } from "./view.js?v=1c61f303d5";
-import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1c61f303d5";
-import { drawLandmark } from "./landmarks.js?v=1c61f303d5";
-import { sfx } from "./audio.js?v=1c61f303d5";
+import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=29f53174dc";
+import { SPECIES, SP } from "../species.js?v=29f53174dc";
+import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=29f53174dc";
+import { BEACH_Y } from "../rules.js?v=29f53174dc";
+import { clamp, hash } from "../util.js?v=29f53174dc";
+import { PH } from "../sim/types.js?v=29f53174dc";
+import { LOOK } from "../sim/snapshot.js?v=29f53174dc";
+import { BOAT_X } from "../sim/dive.js?v=29f53174dc";
+import { S } from "./state.js?v=29f53174dc";
+import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=29f53174dc";
+import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=29f53174dc";
+import { drawLandmark } from "./landmarks.js?v=29f53174dc";
+import { sfx } from "./audio.js?v=29f53174dc";
 const GEEL = SP.geel, CLAM = SP.clam, PUFFER = SP.puffer, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 function drawSea(cx, cy, t) {
@@ -40,7 +41,7 @@ function drawSea(cx, cy, t) {
   }
 }
 function drawVision(cx, cy) {
-  const c = S.coach, f = c.st === 2 ? -1 : 1, ex = c.rx + f * 7, ey = c.ry, RAYS = 22;
+  const c = S.coach, f = (c.st === 2 ? -1 : 1) * c.dir, ex = c.rx + f * 7, ey = c.ry, RAYS = 22;
   ctx.fillStyle = c.st === 2 ? "rgba(255,80,80,.24)" : "rgba(255,235,90,.2)";
   ctx.beginPath();
   ctx.moveTo(ex - cx, ey - cy);
@@ -62,6 +63,49 @@ function drawVision(cx, cy) {
   }
   ctx.closePath();
   ctx.fill();
+}
+function drawBeach(cx, cy, t) {
+  if (cx > 20) return;
+  const g = BEACH_Y - cy;
+  const R = (x, y, w, h, col) => {
+    ctx.fillStyle = col;
+    ctx.fillRect(Math.round(x - cx), g + y, w, h);
+  };
+  drawPalm(-290 - cx, g, 44, -4, t);
+  drawPalm(-205 - cx, g, 40, 6, t);
+  drawPalm(-132 - cx, g, 46, -5, t);
+  for (const bx of [-250, -160, -14]) {
+    R(bx, -4, 9, 4, "#1f9d57");
+    R(bx + 1, -6, 7, 2, "#2fbf71");
+    R(bx + 2, -5, 1, 1, "#ff6f91");
+    R(bx + 6, -4, 1, 1, "#ffd400");
+    R(bx + 4, -6, 1, 1, "#ff6f91");
+  }
+  R(-102, -14, 34, 14, "#c58b4e");
+  R(-102, -14, 34, 1, "#a8733b");
+  R(-102, -7, 34, 1, "#b57c40");
+  R(-91, -10, 7, 10, "#6b4423");
+  R(-79, -11, 7, 5, "#7fd0ff");
+  R(-79, -9, 7, 1, "#c58b4e");
+  for (let j = 0; j < 7; j++) R(-107 + j * 3, -16 - j * 2, 44 - j * 6, 2, j % 2 ? "#d9b45a" : "#c9a044");
+  R(-64, -24, 1, 24, "#8a5a2b");
+  R(-63, -24, 9, 6, "#e23b3b");
+  for (let k = 0; k < 6; k++) R(-63 + Math.round(k * 1.4), -24 + k, 2, 1, "#ffffff");
+  for (let k = 0; k < 3; k++) {
+    R(-58 + k * 4, -8, 3, 8, k === 1 ? "#c9ced6" : "#ffd400");
+    R(-57 + k * 4, -10, 1, 2, "#555c66");
+  }
+  R(-116, -17, 3, 17, "#ffa64d");
+  R(-115, -19, 1, 2, "#ffa64d");
+  R(-115, -13, 1, 9, "#ffffff");
+  drawParasol(-178 - cx, g);
+  drawParasol(-46 - cx, g);
+  drawPalm(-24 - cx, g, 38, 9, t);
+  R(-10, 1, 3, 1, "#ff8a5c");
+  R(-9, 0, 1, 3, "#ff8a5c");
+  R(-35, 1, 2, 1, "#ffffff");
+  R(-72, 2, 2, 1, "#f7c8d8");
+  R(-140, 1, 2, 1, "#ffffff");
 }
 function drawSeabed(cx, cy, t) {
   const { W, H } = view, shore = S.seed < 0, flatY = SAND_Y - cy;
@@ -255,7 +299,7 @@ function drawRing(cx, cy, meters, col) {
 function drawCoach(cx, cy, t, fr) {
   const c = S.coach, s = COACH[c.st === 0 ? fr : 0], x = Math.round(c.rx - s.w / 2) - cx, y = Math.round(c.ry - s.h / 2) - cy, calling = S.ga > 0 || S.gw > 0;
   if (c.dpv > 0) {
-    const f = c.st === 2 ? -1 : 1, hx = Math.round(c.rx) + f * 8 - cx, hy = Math.round(c.ry) - cy, sx = f > 0 ? hx + 1 : hx - 10;
+    const f = (c.st === 2 ? -1 : 1) * c.dir, hx = Math.round(c.rx) + f * 8 - cx, hy = Math.round(c.ry) - cy, sx = f > 0 ? hx + 1 : hx - 10;
     ctx.fillStyle = "#ffd400";
     ctx.fillRect(sx + 1, hy + 2, 8, 3);
     ctx.fillStyle = "#20242c";
@@ -264,7 +308,8 @@ function drawCoach(cx, cy, t, fr) {
     ctx.fillStyle = "#ffffffb0";
     for (let j = 0; j < 4; j++) ctx.fillRect(Math.round(c.rx) - cx - f * (10 + j * 4 + Math.floor(t * 14) % 4), hy + 2 + j % 3, 1, 1);
   }
-  ctx.drawImage(c.st === 2 ? s.l : s.r, x, y);
+  ctx.drawImage(c.st === 2 !== c.dir < 0 ? s.l : s.r, x, y);
+  const mx = (px, w) => c.dir < 0 ? x + s.w - px - w : x + px;
   if (c.st === 1) {
     ctx.fillStyle = "#fff";
     for (let i = 0; i < 3; i++) ctx.fillRect(x + 5 + i * 3, y - 5, 1, 1);
@@ -285,13 +330,13 @@ function drawCoach(cx, cy, t, fr) {
   }
   if (c.st === 3) {
     ctx.fillStyle = "#f2c9a0";
-    ctx.fillRect(x + 13, y + 4, 2, 1);
-    ctx.fillRect(x + 15, y + 5, 2, 1);
-    ctx.fillRect(x + 17, y + 6, 1, 1);
+    ctx.fillRect(mx(13, 2), y + 4, 2, 1);
+    ctx.fillRect(mx(15, 2), y + 5, 2, 1);
+    ctx.fillRect(mx(17, 1), y + 6, 1, 1);
   }
   if (c.st === 0 && fr) {
     ctx.fillStyle = "#ffffff90";
-    ctx.fillRect(x + 14, y - 3 - Math.floor(t * 8) % 4, 1, 1);
+    ctx.fillRect(mx(14, 1), y - 3 - Math.floor(t * 8) % 4, 1, 1);
   }
 }
 function drawDivers(cx, cy, t, fr) {
@@ -426,6 +471,7 @@ function drawGame(now, dt) {
   drawSea(cx, cy, t);
   drawVision(cx, cy);
   const sy = drawSeabed(cx, cy, t);
+  if (S.seed < 0) drawBeach(cx, cy, t);
   const lms = [];
   for (let z = Math.floor((cx - 200) / ZONE); z <= Math.floor((cx + W + 40) / ZONE); z++) {
     const L = landmark(S.seed, z);

@@ -1,12 +1,12 @@
-import { BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP, SHORE_ENTRY_T, SURFACE_Y } from "../rules.js?v=1c61f303d5";
-import { sandY, SHORE_START_X } from "../terrain.js?v=1c61f303d5";
-import { rand, randIn } from "../util.js?v=1c61f303d5";
-import { PH } from "./types.js?v=1c61f303d5";
-import { stepDive, stepEntry, BOAT_X, DECK_Y, ENTRY_GAP } from "./dive.js?v=1c61f303d5";
-import { stepCoach } from "./coach.js?v=1c61f303d5";
-import { spawnAround } from "./spawn.js?v=1c61f303d5";
-import { stepCreatures } from "./creatures.js?v=1c61f303d5";
-import { stepDiver } from "./touch.js?v=1c61f303d5";
+import { BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP, SHORE_ENTRY_T, SURFACE_Y } from "../rules.js?v=29f53174dc";
+import { sandY, SHORE_START_X } from "../terrain.js?v=29f53174dc";
+import { rand, randIn } from "../util.js?v=29f53174dc";
+import { PH } from "./types.js?v=29f53174dc";
+import { stepDive, stepEntry, BOAT_X, DECK_Y, ENTRY_GAP } from "./dive.js?v=29f53174dc";
+import { stepCoach } from "./coach.js?v=29f53174dc";
+import { spawnAround } from "./spawn.js?v=29f53174dc";
+import { stepCreatures } from "./creatures.js?v=29f53174dc";
+import { stepDiver } from "./touch.js?v=29f53174dc";
 function newDiver(id, i, seed = 1) {
   const shore = seed < 0, sx = -34 - i * 9;
   return {
@@ -49,7 +49,7 @@ function newGame(players, seed = (1 + Math.floor(Math.random() * 9e4)) * (Math.r
     gw: 0,
     ga: 0,
     over: false,
-    coach: { x: shore ? SHORE_START_X + 20 : 0, y: shore ? SURFACE_Y + 2 : 12, st: 0, timer: rand(3, 5), stop: 0, gap: 2, tgt: 0, tt: 0, dpv: 0 },
+    coach: { x: shore ? SHORE_START_X + 20 : 0, y: shore ? SURFACE_Y + 2 : 12, st: 0, dir: 1, timer: rand(3, 5), stop: 0, gap: 2, tgt: 0, tt: 0, dpv: 0 },
     divers: /* @__PURE__ */ new Map(),
     cr: [],
     spawned: /* @__PURE__ */ new Set([-1, 0]),

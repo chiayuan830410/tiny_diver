@@ -1,8 +1,8 @@
-import { VIEW_X, VIEW_Y } from "../rules.js?v=1c61f303d5";
-import { SPECIES } from "../species.js?v=1c61f303d5";
-import { r1 } from "../util.js?v=1c61f303d5";
-import { PH } from "./types.js?v=1c61f303d5";
-import { reachExt } from "./touch.js?v=1c61f303d5";
+import { VIEW_X, VIEW_Y } from "../rules.js?v=29f53174dc";
+import { SPECIES } from "../species.js?v=29f53174dc";
+import { r1 } from "../util.js?v=29f53174dc";
+import { PH } from "./types.js?v=29f53174dc";
+import { reachExt } from "./touch.js?v=29f53174dc";
 const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8 };
 function look(c) {
   if (c.st === "hide") return LOOK.HIDE;
@@ -30,7 +30,7 @@ function makeSnap(g) {
     ga: r1(g.ga),
     dp: Math.round(g.dp * 100) / 100,
     sl: g.ph === PH.STOP ? Math.ceil(g.pt) : g.ph === PH.BOAT ? r1(g.pt) : 0,
-    c: [r1(c.x), r1(c.y), c.st === 0 && c.stop > 0 && g.ph === PH.BOTTOM ? 3 : c.st, c.dpv > 0 ? 1 : 0],
+    c: [r1(c.x), r1(c.y), c.st === 0 && c.stop > 0 && g.ph === PH.BOTTOM ? 3 : c.st, c.dpv > 0 ? 1 : 0, c.dir],
     d: [...g.divers.values()].map((d) => [
       d.id,
       r1(d.x),
