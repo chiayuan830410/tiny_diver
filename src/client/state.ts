@@ -13,7 +13,7 @@ export interface Pop { x: number; y: number; txt: string; col: string; age: numb
 export const S = {
   on: false,                 // 正在潛水（畫遊戲畫面）
   fresh: true,
-  seed: 1, air: AIR_START, ph: PH.ENTRY as number, sl: 0, dp: 0, ga: 0, gw: 0,
+  seed: 1, night: false, air: AIR_START, ph: PH.ENTRY as number, sl: 0, dp: 0, ga: 0, gw: 0,
   coach: { x: 0, y: coachY(1, 0), st: 0, px: 0, py: 0, rx: 0, ry: 0, dpv: 0, dir: 1 },
   divers: new Map<string, ViewDiver>(),
   cr: [] as ViewCreature[], crMap: new Map<number, ViewCreature>(),
@@ -38,7 +38,7 @@ export function applySnap(s: Snap): void {
     if (s.ph === PH.DEPLOY && S.ph === PH.BOTTOM && s.sd >= 0) sfx.smb();
     if (s.ph === PH.BOAT && S.ph !== PH.BOAT && s.sd >= 0) startBoat();   // 岸潛沒有浮力袋和船
   }
-  S.seed = s.sd; S.air = s.a; S.ph = s.ph; S.sl = s.sl; S.dp = s.dp; S.ga = s.ga; S.gw = s.gw;
+  S.seed = s.sd; S.night = !!s.nt; S.air = s.a; S.ph = s.ph; S.sl = s.sl; S.dp = s.dp; S.ga = s.ga; S.gw = s.gw;
   if (S.ph === PH.BOAT && S.seed >= 0) boatVolume(0.03 + 0.22 * (1 - S.sl / SURF_T));
   c.px = S.fresh ? s.c[0] : c.x; c.py = S.fresh ? s.c[1] : c.y;
   c.x = s.c[0]; c.y = s.c[1]; c.st = s.c[2]; c.dpv = s.c[3] ?? 0; c.dir = s.c[4] ?? 1;

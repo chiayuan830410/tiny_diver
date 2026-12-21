@@ -20,10 +20,12 @@ export function newDiver(id: string, i: number, seed = 1): Diver {
 }
 
 /** seed 是正數 = 船潛、負數 = 岸潛；沒指定就各一半機率 */
-export function newGame(players: Player[], seed = (1 + Math.floor(Math.random() * 90000)) * (Math.random() < 0.5 ? -1 : 1)): Game {
+export function newGame(players: Player[], seed0?: number, night0?: boolean): Game {
+  // 沒指定就隨機：船潛／岸潛各一半，白天／夜潛各一半。指定了種子但沒指定日夜的當白天（測試用）
+  const seed = seed0 ?? (1 + Math.floor(Math.random() * 90000)) * (Math.random() < 0.5 ? -1 : 1), night = night0 ?? (seed0 === undefined && Math.random() < 0.5);
   const shore = seed < 0;
   const g: Game = {
-    seed, time: 0, ph: PH.ENTRY, tl: seed < 0 ? SHORE_GO_T : BOTTOM_T, air: AIR_START, pt: 0, et: 0, t2: 1, dp: 0,
+    seed, night, time: 0, ph: PH.ENTRY, tl: seed < 0 ? SHORE_GO_T : BOTTOM_T, air: AIR_START, pt: 0, et: 0, t2: 1, dp: 0,
     gt: randIn(GATHER_GAP), gw: 0, ga: 0, over: false,
     coach: { x: shore ? SHORE_START_X + 20 : 0, y: shore ? SURFACE_Y + 2 : 12, st: 0, dir: 1, timer: rand(3, 5), stop: 0, gap: 2, tgt: 0, tt: 0, dpv: 0 },
     divers: new Map(), cr: [], spawned: new Set([-1, 0]), lmDone: new Set(), cid: 1, ev: [], inks: [], huntAcc: 0, dpvN: 0, noSpawn: false,

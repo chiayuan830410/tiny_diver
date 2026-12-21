@@ -45,6 +45,7 @@ export interface Creature {
   feed: number;            // 吃飼料：幾秒後衝向下一口；0 = 不是來吃飼料的
   tb: Record<string, number>;   // 每個潛水員上次摸牠的時間
   cb: Record<string, number>;   // 每個潛水員上次身體碰到牠的時間
+  org?: { x: number; y: number };   // 牠原本待的地方（生成時的位置）：被趕開之後不會離這裡太遠
   cell?: number; lmz?: number;   // 生成牠的那一格海床、大地形的編號（釋放後讓那一格可以再生成）
   shown: boolean;          // 教練已經介紹過
   dead: boolean;
@@ -84,7 +85,7 @@ export interface DiveLog {
 }
 /** 結算時送給玩家的日誌 */
 export interface LogOut {
-  seed: number; time: number; maxDepth: number; avgDepth: number; tempTop: number; tempBottom: number; airIn: number; airOut: number;
+  seed: number; night: boolean; time: number; maxDepth: number; avgDepth: number; tempTop: number; tempBottom: number; airIn: number; airOut: number;
   touched: Record<string, number>; seen: string[]; profile: number[];
   nTouch: number; earn: number; nCaught: number; caught: number; nHurt: number; hurt: number; follow: number; nCoral: number; coral: number;
 }
@@ -107,6 +108,7 @@ export type GEvent = (string | number)[];
 export interface Ink { x: number; y: number; born: number }
 
 export interface Game {
+  night: boolean;          // 夜潛
   tx0?: number;            // 岸潛：教練回頭的位置（算回程進度用）
   turned?: boolean;        // 岸潛：已經提示過折返
   seed: number;

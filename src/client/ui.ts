@@ -102,7 +102,7 @@ function renderLog(me: Result | undefined, res: Result[]): void {
     '<h3>潛水側面圖</h3>' + (L.profile.length > 1 ? profileSvg(L.profile, L.maxDepth) : '') +
     '<h3>這一潛</h3>' +
     row('日期', `${now.getFullYear()}/${p2(now.getMonth() + 1)}/${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())}`) +
-    row('潛點', `第 ${Math.abs(L.seed)} 號潛點（${L.seed < 0 ? '岸潛' : '船潛'}）`) +
+    row('潛點', `第 ${Math.abs(L.seed)} 號潛點（${L.seed < 0 ? '岸潛' : '船潛'}${L.night ? '・夜潛' : ''}）`) +
     row('潛水時間', `${Math.floor(L.time / 60)}:${p2(L.time % 60)}`) +
     row('最大深度／平均深度', `${L.maxDepth.toFixed(1)} m／${L.avgDepth.toFixed(1)} m`) +
     row('水溫（水面／海底）', `${L.tempTop.toFixed(1)}°C／${L.tempBottom.toFixed(1)}°C`) +

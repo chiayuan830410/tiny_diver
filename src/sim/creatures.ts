@@ -1,6 +1,6 @@
 // 生物的行為：每隻同一時間只在一個狀態（見 types.ts 的 CState），所有移動都經過 tryMove，所以不會穿牆。
 import { SPECIES, SP, Species } from '../species.js';
-import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL } from '../rules.js';
+import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R } from '../rules.js';
 import { solidAt, groundY, roofGap, sandY, feature } from '../terrain.js';
 import { rand, randIn, clamp, r1 } from '../util.js';
 import { Game, Creature, Diver, CState, PH } from './types.js';
@@ -19,6 +19,7 @@ export function addCreature(g: Game, key: string, x: number, y: number, init: Pa
   Object.assign(c, init);
   if (st === 'cruise' && !c.cruise) c.cruise = { vx: -10, amp: 2, wf: 0.7, by: y };
   g.cr.push(c);
+  c.org = c.home ? { x: c.home.x, y: c.home.y } : { x: c.x, y: c.y };
   return c;
 }
 /** 這種生物可以待的深度範圍（像素）：常出現的深度上下各放寬 1 公尺；身體不超出水面（要換氣、會跳的除外） */
@@ -44,6 +45,8 @@ export function depthFit(s: Species, y: number): number {
 }
 /** 往這個深度游有多容易：常出現的範圍內是 1，範圍外越遠越難（沒有擋住的界線） */
 export const moveFit = (s: Species, y: number): number => Math.min(1, depthFit(s, y) / 0.135);
+/** 這一局的時段牠出不出來：白天活動的夜潛不出現，夜行性的只在夜潛出現 */
+export const activeNow = (g: Game, s: Species): boolean => s.act === 'both' || !s.act || (s.act === 'night') === g.night;
 /** 身體不超出水面的最淺位置 */
 export const topY = (s: Species): number => SURFACE_Y + Math.min(s.hh, 8) + 2;
 /** 生成位置如果在石頭裡，往上移到水裡 */
@@ -109,8 +112,10 @@ export function calm(g: Game, c: Creature): void {
   let busy = false;
   if (!s.guard) for (const d of g.divers.values()) if (Math.hypot(d.x - h.x, d.y - h.y) < 55) { busy = true; break; }   // 護地盤的一定回自己的位置
   if (!busy) { c.tx = h.x; c.ty = h.y; }
-  else if (s.bottom || s.move === 'still') { c.tx = c.x; c.ty = restY(g, s.key, c.x); }
-  else { c.tx = c.x; c.ty = clamp(c.y, 20, groundY(g.seed, c.x) - 8); }
+  else {   // 原位有人：在附近找新位置，但不會離原本待的地方超過 HOME_R（被人一路趕也不會越趕越遠）
+    const nx = c.org ? clamp(c.x, c.org.x - HOME_R, c.org.x + HOME_R) : c.x;
+    c.tx = nx; c.ty = s.bottom || s.move === 'still' ? restY(g, s.key, nx) : clamp(c.y, 20, groundY(g.seed, nx) - 8);
+  }
   c.st = 'return'; c.rs = CALM_SPEED;
 }
 function settle(g: Game, c: Creature, x: number, y: number): void {
@@ -225,7 +230,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
           c.feed = rand(0.7, 1.8); c.tx = g.coach.x + rand(-34, 34); c.ty = clamp(g.coach.y + rand(-10, 32), 10, SAND_Y - 10); c.st = 'return'; c.rs = 55;
           break;
         }
-        const nx = c.home.x + Math.sin(g.time * 1.3 + c.ph) * c.home.r, ny = c.home.y + Math.sin(g.time * 2.1 + c.ph * 2) * c.home.r * 0.5;
+        const nx = c.home.x + Math.sin(g.time * 1.3 + c.ph) * c.home.r, ny = Math.max(topY(s), c.home.y + Math.sin(g.time * 2.1 + c.ph * 2) * c.home.r * 0.5);   // 晃動時身體也不超出水面
         if (!solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) { c.x = nx; c.y = ny; }
       }
       if (tick && s.prey) tryHunt(g, c, s);

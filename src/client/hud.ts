@@ -1,7 +1,7 @@
 // 畫面上的資訊：分數、殘壓、離教練多遠、上方的提示橫幅。
 import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from '../rules.js';
 import { fmt, hash } from '../util.js';
-import { ASCENT_SPEED, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from '../rules.js';
+import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from '../rules.js';
 import { PH } from '../sim/types.js';
 import { coachDist } from '../sim/coach.js';
 import { $, esc } from './dom.js';
@@ -16,7 +16,8 @@ function bannerText(now: number): [string, boolean] {
   if (now - S.caughtAt < 1500) return [`被教練抓到！罰 ${fmt(S.caughtAmt)}`, true];
   if (now - S.hurtAt < 1500) return [S.hurtMsg, true];
   const shore = S.seed < 0;
-  if (S.ph === PH.ENTRY) return shore ? ['岸潛：從沙灘走進水裡', false] : [me && me.state === 2 ? '船潛：跨步入水' : '跟著教練下潛到海底', false];
+  const nt = S.night ? '夜潛・' : '';
+  if (S.ph === PH.ENTRY) return shore ? [`${nt}岸潛：從沙灘走進水裡`, false] : [me && me.state === 2 ? `${nt}船潛：跨步入水` : '跟著教練下潛到海底', false];
   if (me && me.dpv > 0 && S.ph === PH.BOTTOM && !calling) return [`水推中，還有 ${me.dpv} 秒`, false];
   if (S.gw > 0) return [`教練搖鈴了！${Math.ceil(S.gw)} 秒後集合，回到圈圈內`, false];
   if (S.ga > 0) return [`集合中，還有 ${Math.ceil(S.ga)} 秒，${fine}`, true];
@@ -73,11 +74,11 @@ export function updateHud(now: number): void {
   $('dcAir').textContent = String(Math.ceil(S.air)); ($('dcAirBar') as HTMLElement).style.width = S.air / AIR_START * 100 + '%';
   $('dc').classList.toggle('low', S.air <= WARN_AIR);
   $('dcLeft').textContent = S.ph === PH.BOTTOM ? `${shoreDive ? '回頭' : '到100bar'} ${mmss(left)}` : shoreDive && S.ph === PH.DEPLOY ? `到岸 ${mmss(left)}` : '';
-  const fast = DC.rate > ASCENT_SPEED / PXM * 1.5, rt = $('dcRate');
-  rt.textContent = !inWater ? '' : fast ? '▲ 上升太快' : DC.rate > 0.15 ? `▲ ${DC.rate.toFixed(1)} m/s` : DC.rate < -0.15 ? `▼ ${(-DC.rate).toFixed(1)} m/s` : '— 持平';
+  const mpm = DC.rate * 60 / TIME_SCALE, fast = mpm > ASCENT_MAX, rt = $('dcRate');   // 公尺／分鐘（遊戲 1 秒 = 真實 12 秒，跟安全停留的換算一樣）
+  rt.textContent = !inWater ? '' : fast ? `▲ ${Math.round(mpm)} m/分 太快` : mpm > 1 ? `▲ ${Math.round(mpm)} m/分` : mpm < -1 ? `▼ ${Math.round(-mpm)} m/分` : '— 持平';
   rt.classList.toggle('warn', fast);
   const rs = Math.round(S.sl * 180 / STOP_T);
-  $('dcStat').textContent = (shoreDive ? '岸潛' : '船潛') + '｜' + (S.ph === PH.ENTRY ? '入水' : S.ph === PH.BOTTOM ? (shoreDive ? '下潛' : '海底') : S.ph === PH.DEPLOY ? (shoreDive ? '回程' : '準備上升') : S.ph === PH.STOP ? `安全停留 5m ${mmss(rs)}` : S.ph === PH.ASCEND ? '上升' : shoreDive ? '岸邊集合' : '水面');
+  $('dcStat').textContent = (shoreDive ? '岸潛' : '船潛') + (S.night ? '・夜' : '') + '｜' + (S.ph === PH.ENTRY ? '入水' : S.ph === PH.BOTTOM ? (shoreDive ? '下潛' : '海底') : S.ph === PH.DEPLOY ? (shoreDive ? '回程' : '準備上升') : S.ph === PH.STOP ? `安全停留 5m ${mmss(rs)}` : S.ph === PH.ASCEND ? '上升' : shoreDive ? '岸邊集合' : '水面');
   const [msg, red] = bannerText(now), b = $('banner');
   b.textContent = msg; b.classList.toggle('hidden', !msg); b.classList.toggle('red', red);
   $('flash').style.opacity = (warn || (S.ph === PH.BOAT && S.sl <= 4)) && Math.floor(t * 2) % 2 ? '0.8' : '0';

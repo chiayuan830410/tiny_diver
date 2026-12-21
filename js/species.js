@@ -1,5 +1,6 @@
-import { DEPTHS } from "./depths.js?v=1.0.6";
-import { PARKED } from "./parked.js?v=1.0.6";
+import { DEPTHS } from "./depths.js?v=1.0.11";
+import { DIEL } from "./diel.js?v=1.0.11";
+import { PARKED } from "./parked.js?v=1.0.11";
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
   for (let y = 0; y < H; y++) {
@@ -8495,6 +8496,7 @@ const SP = {};
 SPECIES.forEach((s, i) => {
   SP[s.key] = i;
   if (PARKED.has(s.key)) s.parked = true;
+  s.act = DIEL[s.key] ?? "both";
   if (DEPTHS[s.key]) {
     s.depth = DEPTHS[s.key];
     if (s.spawn) {

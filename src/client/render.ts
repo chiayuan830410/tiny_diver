@@ -2,7 +2,8 @@
 import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from '../rules.js';
 import { SPECIES, SP } from '../species.js';
 import { gh, GCOL, feature, landmark, ZONE, solidAt, Landmark, sandY } from '../terrain.js';
-import { BEACH_Y } from '../rules.js';
+import { BEACH_Y, NIGHT_BEAM, NIGHT_HALF } from '../rules.js';
+const NIGHT_FIRES: [number, number][] = [[-146, 70], [-30, 34], [-118, 34]];   // 夜潛岸上的光源：營火、兩支火把（位置、亮的半徑）
 import { clamp, hash } from '../util.js';
 import { PH } from '../sim/types.js';
 import { LOOK } from '../sim/snapshot.js';
@@ -18,8 +19,10 @@ let popSeq = 0, nextBubble = 0;
 
 function drawSea(cx: number, cy: number, t: number): void {
   const { W, H } = view;
-  for (let y = 0; y < H; y += 6) { const f = Math.max(0, (cy + y) / WORLD_H); ctx.fillStyle = `rgb(${mix(70, 8, f)},${mix(180, 44, f)},${mix(228, 98, f)})`; ctx.fillRect(0, y, W, 6); }
-  if (cy < 0) {   // 天空和雲
+  const nk = S.night ? 0.62 : 1;   // 夜潛：海水的顏色暗一點（被燈照到的地方才不會像白天）
+  for (let y = 0; y < H; y += 6) { const f = Math.max(0, (cy + y) / WORLD_H); ctx.fillStyle = `rgb(${Math.round(mix(70, 8, f) * nk)},${Math.round(mix(180, 44, f) * nk)},${Math.round(mix(228, 98, f) * nk)})`; ctx.fillRect(0, y, W, 6); }
+  if (cy < 0 && S.night) { ctx.fillStyle = '#0b1233'; ctx.fillRect(0, 0, W, -cy); }   // 夜空（月亮和星星在 drawNight 畫）
+  else if (cy < 0) {   // 天空和雲
     ctx.fillStyle = '#bfe6ff'; ctx.fillRect(0, 0, W, -cy); ctx.fillStyle = '#ffffff';
     for (let gx = Math.floor(cx / 90) - 1; gx <= Math.floor((cx + W) / 90) + 1; gx++) { const h = hash(gx * 37); ctx.fillRect(gx * 90 + Math.floor(h * 50) - cx, -28 - cy + Math.floor(h * 8), 22, 3); ctx.fillRect(gx * 90 + Math.floor(h * 50) + 5 - cx, -31 - cy + Math.floor(h * 8), 12, 3); }
   }
@@ -28,6 +31,35 @@ function drawSea(cx: number, cy: number, t: number): void {
   for (let gx = Math.floor(cx / 40) - 1; gx <= Math.floor((cx + W) / 40) + 1; gx++) for (let gy = 0; gy < 6; gy++) {
     const h = hash(gx * 131 + gy * 7919);
     ctx.fillRect(Math.round(gx * 40 + h * 40 - cx), Math.round(gy * 40 + hash(gx * 17 + gy * 311) * 40 + Math.sin(t + h * 6) * 2 - cy), 1, 1);
+  }
+}
+
+/** 夜潛：整個畫面蓋一層黑，手電筒、船燈、岸上的火把把它照亮（在黑的那一層上挖洞） */
+let nightCv: HTMLCanvasElement | null = null;
+function drawNight(cx: number, cy: number, t: number): void {
+  const { W, H } = view, c = S.coach, shore = S.seed < 0;
+  if (!nightCv || nightCv.width !== W || nightCv.height !== H) { nightCv = document.createElement('canvas'); nightCv.width = W; nightCv.height = H; }
+  const n = nightCv.getContext('2d')!;
+  n.globalCompositeOperation = 'source-over'; n.clearRect(0, 0, W, H); n.fillStyle = 'rgba(3,7,22,0.9)'; n.fillRect(0, 0, W, H);
+  n.globalCompositeOperation = 'destination-out';
+  const glow = (x: number, y: number, r: number, a = 1) => { const g = n.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(0.55, `rgba(0,0,0,${a * 0.75})`); g.addColorStop(1, 'rgba(0,0,0,0)'); n.fillStyle = g; n.fillRect(x - r, y - r, r * 2, r * 2); };
+  const beam = (x: number, y: number, f: number, len: number, half: number) => {   // 手電筒的光：從身體往面朝的方向一個扇形，越遠越暗
+    const g = n.createLinearGradient(x, y, x + f * len, y); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.65, 'rgba(0,0,0,0.85)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    n.fillStyle = g; n.beginPath(); n.moveTo(x, y - 2); n.lineTo(x + f * len, y - len * Math.tan(half)); n.lineTo(x + f * len, y + len * Math.tan(half)); n.lineTo(x, y + 2); n.closePath(); n.fill();
+  };
+  const cf = (c.st === 2 ? -1 : 1) * c.dir;
+  beam(c.rx - cx + cf * 7, c.ry - cy, cf, VIS_R, VIS_ANG); glow(c.rx - cx, c.ry - cy, 18);   // 教練的手電筒就是他看得到的範圍
+  for (const d of S.divers.values()) { if (d.state === 2 && d.ry < 2) { glow(d.rx - cx, d.ry - cy, 12, 0.8); continue; } beam(d.rx - cx + d.face * 6, d.ry - cy, d.face, NIGHT_BEAM, NIGHT_HALF); glow(d.rx - cx, d.ry - cy, 15); }
+  const flick = 1 + Math.sin(t * 9) * 0.06 + Math.sin(t * 23) * 0.04;
+  if (shore) { for (const [fx, r] of NIGHT_FIRES) glow(fx - cx, BEACH_Y - 6 - cy, r * flick); glow(-76 - cx, BEACH_Y - 9 - cy, 18, 0.8); }   // 營火、火把、小屋的窗
+  else {
+    if (S.ph <= PH.BOTTOM) glow(BOAT_X - cx, -cy - 4, 54);                                              // 出發的船上的燈
+    if (S.ph === PH.BOAT) glow(Math.round(c.rx + 26 + S.sl / SURF_T * 230) + 34 - cx, -cy - 4, 54);   // 來接人的船
+  }
+  ctx.drawImage(nightCv, 0, 0);
+  if (cy < 0) {   // 夜空：月亮和星星（畫在黑的那一層上面）
+    ctx.fillStyle = '#fff6c8'; const mx = Math.round(W * 0.78), my = Math.max(6, -cy - 26); ctx.fillRect(mx, my, 7, 7); ctx.fillStyle = 'rgba(3,7,22,0.9)'; ctx.fillRect(mx + 3, my - 1, 5, 5);
+    for (let k = 0; k < 26; k++) { const sx = Math.floor(hash(k * 53 + 9) * W), sy = Math.floor(hash(k * 97 + 5) * Math.max(1, -cy - 6)); if (Math.floor(t * 2 + k) % 7) { ctx.fillStyle = k % 3 ? '#cfd8ff' : '#ffffff'; ctx.fillRect(sx, sy, 1, 1); } }
   }
 }
 
@@ -67,6 +99,12 @@ function drawBeach(cx: number, cy: number, t: number): void {
   R(-116, -17, 3, 17, '#ffa64d'); R(-115, -19, 1, 2, '#ffa64d'); R(-115, -13, 1, 9, '#ffffff');   // 插在沙上的衝浪板
   drawParasol(-178 - cx, g); drawParasol(-46 - cx, g);
   drawPalm(-24 - cx, g, 38, 9, t);   // 最靠海的一棵，往海的方向歪
+  if (S.night) {   // 夜潛：沙灘上的營火和火把
+    const fl = Math.floor(t * 8) % 3;
+    R(-152, -2, 12, 2, '#5b3a1a'); R(-150, -3, 8, 1, '#3a2410'); R(-150 + fl, -8 - fl, 4, 5 + fl, '#ff9a2e'); R(-149, -6, 3, 3, '#ffe14d'); R(-147 + (fl & 1), -10, 2, 2, '#ff5d2e');
+    for (const tx of [-30, -118]) { R(tx, -14, 1, 14, '#8a5a2b'); R(tx - 1, -17 - (fl & 1), 3, 3, '#ff9a2e'); R(tx, -16, 1, 1, '#ffe14d'); }
+    R(-79, -11, 7, 5, '#ffe9a0');   // 小屋的窗亮著
+  }
   R(-10, 1, 3, 1, '#ff8a5c'); R(-9, 0, 1, 3, '#ff8a5c'); R(-35, 1, 2, 1, '#ffffff'); R(-72, 2, 2, 1, '#f7c8d8'); R(-140, 1, 2, 1, '#ffffff');   // 海星和貝殼
 }
 
@@ -264,6 +302,7 @@ export function drawGame(now: number, dt: number): void {
   for (const L of lms) drawLandmark(L, true, cx, sy, t);
   if (!shore && BOAT_X + 40 - cx > -10 && BOAT_X - 40 - cx < W && S.ph <= PH.BOTTOM) drawBoatAt(BOAT_X - 34 - cx, -cy, Math.floor(t * 2) % 2, false, t);        // 出發的船
   if (S.ph === PH.BOAT && !shore) drawBoatAt(Math.round(c.rx + 26 + S.sl / SURF_T * 230) - cx, -cy, Math.floor(t * 3) % 2, S.sl > 0.2, t);                      // 來接人的船
+  if (S.night) drawNight(cx, cy, t);
   drawEffects(cx, cy, dt);
   if (S.ph < PH.BOAT && S.ph >= PH.BOTTOM && now > nextBubble) { nextBubble = now + 2200 + Math.random() * 1800; sfx.bubbles(); }   // 呼吸的泡泡聲
   drawLabels(dt);

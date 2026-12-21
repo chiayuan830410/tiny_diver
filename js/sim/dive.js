@@ -25,12 +25,12 @@ import {
   SHORE_GO_T,
   SHORE_BACK_T,
   COACH_SPEED
-} from "../rules.js?v=1.0.6";
-import { coachY, coachTargetY, sandY, solidAt, SHORE_START_X, SHORE_EXIT_X } from "../terrain.js?v=1.0.6";
-import { randIn, r1, hash } from "../util.js?v=1.0.6";
-import { PH } from "./types.js?v=1.0.6";
-import { coachDist } from "./coach.js?v=1.0.6";
-import { feedArrivals } from "./spawn.js?v=1.0.6";
+} from "../rules.js?v=1.0.11";
+import { coachY, coachTargetY, sandY, solidAt, SHORE_START_X, SHORE_EXIT_X } from "../terrain.js?v=1.0.11";
+import { randIn, r1, hash } from "../util.js?v=1.0.11";
+import { PH } from "./types.js?v=1.0.11";
+import { coachDist } from "./coach.js?v=1.0.11";
+import { feedArrivals } from "./spawn.js?v=1.0.11";
 const BOAT_X = -30, DECK_Y = -9;
 const COACH_DESCENT = 34;
 const ENTRY_GAP = 0.45;
@@ -194,6 +194,7 @@ function results(g, roster) {
     const L = d.log, top = 27 + hash(g.seed * 101 + 7 | 0) * 2, m = (y) => r1(Math.max(0, y) / PXM);
     res.push({ id: d.id, name: p.name, ci: p.ci, score: d.score, final: out ? 0 : d.score, out, dist: r1(dist), dex: [...d.dex], log: {
       seed: g.seed,
+      night: g.night,
       time: Math.round(g.time),
       maxDepth: m(L.maxY),
       avgDepth: m(L.t > 0 ? L.sumY / L.t : 0),

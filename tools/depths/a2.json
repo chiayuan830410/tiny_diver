@@ -1,1762 +1,1762 @@
 [
- {
-  "key": "barredmoray",
-  "depth": [
-   0,
-   20
-  ],
-  "basis": "礁台、清澈的淺潟湖和外礁，0～20 公尺"
- },
- {
-  "key": "highfin",
-  "depth": [
-   2,
-   100
-  ],
-  "basis": "成魚在潟湖和外礁孤立的珊瑚丘，2～100 公尺"
- },
- {
-  "key": "steephead",
-  "depth": [
-   1,
-   15
-  ],
-  "basis": "潟湖和外礁，通常 1～15 公尺"
- },
- {
-  "key": "i3_triton",
-  "depth": [
-   1,
-   40
-  ],
-  "basis": "1～40 公尺"
- },
- {
-  "key": "i3_annaslug",
-  "depth": [
-   15,
-   30
-  ],
-  "basis": "15～30 公尺"
- },
- {
-  "key": "i3_willani",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "i3_kubaryana",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "i3_cristata",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "i3_varicosa",
-  "depth": [
-   10,
-   20
-  ],
-  "basis": "10～20 公尺"
- },
- {
-  "key": "i3_pustulosa",
-  "depth": [
-   6,
-   38
-  ],
-  "basis": "6～38 公尺"
- },
- {
-  "key": "i3_bullockii",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "i3_cincta",
-  "depth": [
-   5,
-   10
-  ],
-  "basis": "5～10 公尺"
- },
- {
-  "key": "i3_tryoni",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "i3_funebris",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "i3_trilobatum",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "i3_ianthina",
-  "depth": [
-   0,
-   5
-  ],
-  "basis": "5 公尺以淺"
- },
- {
-  "key": "i3_longicirrum",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "i3_ornata",
-  "depth": [
-   0,
-   18
-  ],
-  "basis": "0～18 公尺"
- },
- {
-  "key": "i3_varians",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "i3_dactylomela",
-  "depth": [
-   0,
-   20
-  ],
-  "basis": "0～20 公尺"
- },
- {
-  "key": "i3_magnifica",
-  "depth": [
-   1,
-   50
-  ],
-  "basis": "1～50 公尺"
- },
- {
-  "key": "i3_quadricolor",
-  "depth": [
-   0,
-   200
-  ],
-  "basis": "0～200 公尺"
- },
- {
-  "key": "i3_cassiopea",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "i3_aurelia",
-  "depth": [
-   0,
-   1250
-  ],
-  "basis": "0～1250 公尺"
- },
- {
-  "key": "i3_mastigias",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "i3_physalia",
-  "depth": null,
-  "basis": "資料沒寫（只寫「漂浮在水面」，沒有公尺數）"
- },
- {
-  "key": "i3_chironex",
-  "depth": [
-   0,
-   5
-  ],
-  "basis": "靠岸 5 公尺以淺"
- },
- {
-  "key": "i3_xmastree",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "i3_sabellastarte",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "i3_polycarpa",
-  "depth": [
-   3,
-   20
-  ],
-  "basis": "3～20 公尺"
- },
- {
-  "key": "i3_didemnum",
-  "depth": [
-   0,
-   15
-  ],
-  "basis": "0～15 公尺"
- },
- {
-  "key": "i1_dayoctopus",
-  "depth": [
-   0,
-   150
-  ],
-  "basis": "0～150 公尺"
- },
- {
-  "key": "i1_mimicoctopus",
-  "depth": [
-   0,
-   37
-  ],
-  "basis": "0～37 公尺"
- },
- {
-  "key": "i1_wunderpus",
-  "depth": [
-   0,
-   20
-  ],
-  "basis": "0～20 公尺"
- },
- {
-  "key": "i1_coconutoctopus",
-  "depth": [
-   0,
-   190
-  ],
-  "basis": "0～190 公尺"
- },
- {
-  "key": "i1_broadclub",
-  "depth": [
-   8,
-   55
-  ],
-  "basis": "8～55 公尺"
- },
- {
-  "key": "i1_flamboyant",
-  "depth": [
-   3,
-   86
-  ],
-  "basis": "3～86 公尺"
- },
- {
-  "key": "i1_bobtail",
-  "depth": [
-   0,
-   107
-  ],
-  "basis": "最深 107 公尺"
- },
- {
-  "key": "i1_nautilus",
-  "depth": [
-   60,
-   240
-  ],
-  "basis": "0～750 公尺，通常 60～240 公尺"
- },
- {
-  "key": "i1_painted",
-  "depth": [
-   0,
-   15
-  ],
-  "basis": "0～900 公尺，但通常 15 公尺以淺"
- },
- {
-  "key": "i1_ornate",
-  "depth": [
-   1,
-   8
-  ],
-  "basis": "1～50 公尺，通常 1～8 公尺"
- },
- {
-  "key": "i1_slipper",
-  "depth": [
-   0,
-   20
-  ],
-  "basis": "0～20 公尺"
- },
- {
-  "key": "i1_reeflobster",
-  "depth": [
-   10,
-   100
-  ],
-  "basis": "10～100 公尺"
- },
- {
-  "key": "i1_bandedcoral",
-  "depth": [
-   1,
-   200
-  ],
-  "basis": "1～200 公尺"
- },
- {
-  "key": "i1_scarletcleaner",
-  "depth": [
-   1,
-   120
-  ],
-  "basis": "1～120 公尺"
- },
- {
-  "key": "i1_dancing",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "i1_emperorshrimp",
-  "depth": [
-   1,
-   45
-  ],
-  "basis": "1～45 公尺"
- },
- {
-  "key": "i1_harlequin",
-  "depth": [
-   1,
-   20
-  ],
-  "basis": "1～20 公尺"
- },
- {
-  "key": "i1_peacockmantis",
-  "depth": [
-   0,
-   100
-  ],
-  "basis": "0～100 公尺"
- },
- {
-  "key": "i1_zebramantis",
-  "depth": [
-   6,
-   145
-  ],
-  "basis": "6～145 公尺"
- },
- {
-  "key": "i1_whitespothermit",
-  "depth": [
-   0,
-   50
-  ],
-  "basis": "0～50 公尺"
- },
- {
-  "key": "i1_anemonehermit",
-  "depth": [
-   1,
-   95
-  ],
-  "basis": "1～95 公尺"
- },
- {
-  "key": "i1_boxcrab",
-  "depth": [
-   10,
-   50
-  ],
-  "basis": "0～80 公尺，常見 10～50 公尺"
- },
- {
-  "key": "i1_spotreefcrab",
-  "depth": [
-   0,
-   35
-  ],
-  "basis": "0～35 公尺"
- },
- {
-  "key": "i1_boxer",
-  "depth": [
-   1,
-   20
-  ],
-  "basis": "1～20 公尺"
- },
- {
-  "key": "i1_porcelain",
-  "depth": [
-   1,
-   10
-  ],
-  "basis": "1～10 公尺"
- },
- {
-  "key": "i1_whipcrab",
-  "depth": [
-   1,
-   150
-  ],
-  "basis": "1～150 公尺"
- },
- {
-  "key": "i1_softcoralcrab",
-  "depth": [
-   1,
-   90
-  ],
-  "basis": "1～90 公尺"
- },
- {
-  "key": "i1_marbled",
-  "depth": [
-   1,
-   17
-  ],
-  "basis": "1～17 公尺"
- },
- {
-  "key": "i1_sexyshrimp",
-  "depth": [
-   0,
-   60
-  ],
-  "basis": "0～60 公尺"
- },
- {
-  "key": "i2_bellshrimp",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "i2_bluestar",
-  "depth": [
-   0,
-   60
-  ],
-  "basis": "0～60 公尺"
- },
- {
-  "key": "i2_cushion",
-  "depth": [
-   1,
-   20
-  ],
-  "basis": "通常 1～20 公尺（記錄範圍 0～90 公尺）"
- },
- {
-  "key": "i2_chocchip",
-  "depth": [
-   0,
-   37
-  ],
-  "basis": "0～37 公尺"
- },
- {
-  "key": "i2_necklacestar",
-  "depth": [
-   0,
-   51
-  ],
-  "basis": "0～51 公尺（生物學那一段寫 1～35 公尺）；另段寫1～35，取主範圍"
- },
- {
-  "key": "i2_granulstar",
-  "depth": [
-   0,
-   40
-  ],
-  "basis": "0～40 公尺"
- },
- {
-  "key": "i2_diadema",
-  "depth": [
-   0,
-   70
-  ],
-  "basis": "0～70 公尺"
- },
- {
-  "key": "i2_bandurchin",
-  "depth": [
-   1,
-   40
-  ],
-  "basis": "通常 1～40 公尺（記錄範圍 0～90 公尺）"
- },
- {
-  "key": "i2_slatepencil",
-  "depth": [
-   0,
-   25
-  ],
-  "basis": "0～25 公尺（其他段落寫 0～30 公尺）；另段寫0～30，取主範圍"
- },
- {
-  "key": "i2_fireurchin",
-  "depth": [
-   0,
-   167
-  ],
-  "basis": "0～167 公尺（生物學那一段寫 0～45 公尺）；另段寫0～45，取主範圍"
- },
- {
-  "key": "i2_flowerurchin",
-  "depth": [
-   0,
-   90
-  ],
-  "basis": "0～90 公尺"
- },
- {
-  "key": "i2_lollyfish",
-  "depth": [
-   0,
-   20
-  ],
-  "basis": "0～30 公尺（很少在 20 公尺以深）；「很少在20以深」當作通常20以淺"
- },
- {
-  "key": "i2_pinkfish",
-  "depth": [
-   0,
-   45
-  ],
-  "basis": "0～45 公尺"
- },
- {
-  "key": "i2_prickly",
-  "depth": [
-   0,
-   25
-  ],
-  "basis": "0～50 公尺（常見是水面附近到 25 公尺）"
- },
- {
-  "key": "i2_argus",
-  "depth": [
-   2,
-   10
-  ],
-  "basis": "0～30 公尺（通常 2～10 公尺）"
- },
- {
-  "key": "i2_greenfish",
-  "depth": [
-   0,
-   15
-  ],
-  "basis": "0～15 公尺"
- },
- {
-  "key": "i2_graeffei",
-  "depth": [
-   0,
-   25
-  ],
-  "basis": "0～30 公尺（很少在 25 公尺以深）；「很少在25以深」當作通常25以淺"
- },
- {
-  "key": "i2_synapta",
-  "depth": [
-   0,
-   25
-  ],
-  "basis": "0～25 公尺"
- },
- {
-  "key": "i2_purplebrittle",
-  "depth": [
-   0,
-   1046
-  ],
-  "basis": "0～1046 公尺"
- },
- {
-  "key": "i2_schlegel",
-  "depth": [
-   0,
-   278
-  ],
-  "basis": "0～278 公尺"
- },
- {
-  "key": "i2_giantclam",
-  "depth": [
-   0,
-   35
-  ],
-  "basis": "0～35 公尺"
- },
- {
-  "key": "i2_maxima",
-  "depth": [
-   0,
-   35
-  ],
-  "basis": "0～35 公尺"
- },
- {
-  "key": "i2_squamosa",
-  "depth": [
-   0,
-   42
-  ],
-  "basis": "0～42 公尺"
- },
- {
-  "key": "i2_tigercowrie",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "0～30 公尺"
- },
- {
-  "key": "i2_eggcowrie",
-  "depth": [
-   0,
-   20
-  ],
-  "basis": "0～20 公尺"
- },
- {
-  "key": "i2_geocone",
-  "depth": [
-   6,
-   17
-  ],
-  "basis": "6～17 公尺"
- },
- {
-  "key": "i2_textcone",
-  "depth": [
-   0,
-   10
-  ],
-  "basis": "0～10 公尺"
- },
- {
-  "key": "i2_spider",
-  "depth": [
-   0,
-   24
-  ],
-  "basis": "0～24 公尺"
- },
- {
-  "key": "i2_helmet",
-  "depth": [
-   2,
-   30
-  ],
-  "basis": "2～30 公尺"
- },
- {
-  "key": "f1_peacocksole",
-  "depth": [
-   2,
-   40
-  ],
-  "basis": "潟湖和外礁的沙底和泥底，2～40 公尺"
- },
- {
-  "key": "f1_spotshrimpgoby",
-  "depth": [
-   10,
-   40
-  ],
-  "basis": "外潟湖和外礁坡上粗的碳酸鈣沙地，10～40 公尺。單獨或成群、吃什麼、特別習性：FishBase 沒寫"
- },
- {
-  "key": "f1_schlegelparrot",
-  "depth": [
-   1,
-   50
-  ],
-  "basis": "潟湖和外礁，珊瑚茂盛、高低起伏大的地方常見，1～50 公尺"
- },
- {
-  "key": "f1_birdbeakburr",
-  "depth": [
-   9,
-   170
-  ],
-  "basis": "靠近礁的沙底和泥底，偶爾在礁上，9～170 公尺"
- },
- {
-  "key": "f1_sandlizard",
-  "depth": [
-   1,
-   91
-  ],
-  "basis": "潟湖和外礁的沙地或沙和碎石區，1～91 公尺"
- },
- {
-  "key": "f1_yellowprawngoby",
-  "depth": [
-   10,
-   25
-  ],
-  "basis": "淺的沙質潟湖和有遮蔽的沿岸海灣，1～25 公尺、通常 10～25 公尺"
- },
- {
-  "key": "f1_greyfacemoray",
-  "depth": [
-   0,
-   4
-  ],
-  "basis": "礁台、淺的潮池、沉船和有遮蔽的礁，0～30 公尺、通常 0～4 公尺"
- },
- {
-  "key": "f1_fimbriatedmoray",
-  "depth": [
-   0,
-   50
-  ],
-  "basis": "潟湖、礁台、外礁、有遮蔽的近岸死珊瑚間、港口和小洞穴，0～50 公尺"
- },
- {
-  "key": "f1_crownsquirrel",
-  "depth": [
-   2,
-   30
-  ],
-  "basis": "淺珊瑚礁、潟湖和外礁，1～60 公尺、通常 2～30 公尺"
- },
- {
-  "key": "f1_blackfinsquirrel",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "潮下帶礁台、潟湖和外礁珊瑚茂盛的地方，0～30 公尺（礁台到至少 20 公尺）"
- },
- {
-  "key": "f1_paeonybulleye",
-  "depth": [
-   15,
-   30
-  ],
-  "basis": "潟湖和外礁，常是泥沙多的地方，15～30 公尺"
- },
- {
-  "key": "f1_largetoothcard",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "外礁坡和潟湖、外礁的洞穴和岩棚，0～100 公尺、通常 30 公尺以淺"
- },
- {
-  "key": "f1_arrowheadsoap",
-  "depth": [
-   4,
-   50
-  ],
-  "basis": "陡峭的珊瑚坡、在洞穴裡的中層水，4～50 公尺"
- },
- {
-  "key": "f1_pogonoperca",
-  "depth": [
-   10,
-   150
-  ],
-  "basis": "喜歡中等水流的斜坡上的大珊瑚頭，10～216 公尺、通常 10～150 公尺；成魚通常在 20 公尺以深，幼魚在淺潟湖或有遮蔽的海灣。單獨或成群、吃什麼、特別習性：FishBase 沒寫；另寫成魚通常20公尺以深，照「通常」取10～150"
- },
- {
-  "key": "f1_orangespotgr",
-  "depth": [
-   1,
-   100
-  ],
-  "basis": "混濁的沿岸礁，常在半淡鹹水、泥和碎石上，1～100 公尺"
- },
- {
-  "key": "f1_malabargr",
-  "depth": [
-   0,
-   150
-  ],
-  "basis": "珊瑚礁和岩礁、潮池、河口、紅樹林、沙底或泥底，0～150 公尺"
- },
- {
-  "key": "f1_greasygr",
-  "depth": [
-   1,
-   300
-  ],
-  "basis": "成魚在清澈的珊瑚礁，幼魚在礁台和潮池，1～300 公尺"
- },
- {
-  "key": "f1_chocolatehind",
-  "depth": [
-   4,
-   30
-  ],
-  "basis": "有遮蔽水域的泥沙多的死礁，也在活珊瑚，1～64 公尺、通常 4～30 公尺"
- },
- {
-  "key": "f1_bluespothind",
-  "depth": [
-   1,
-   50
-  ],
-  "basis": "淺的有遮蔽的沿岸礁、海草床、珊瑚茂盛的地方，1～50 公尺"
- },
- {
-  "key": "f1_strawberryhind",
-  "depth": [
-   30,
-   108
-  ],
-  "basis": "礁區、不遷移，0～110 公尺、通常 30～108 公尺"
- },
- {
-  "key": "f1_neondamsel",
-  "depth": [
-   1,
-   20
-  ],
-  "basis": "潟湖和外礁靠近海底的碎石間，1～20 公尺"
- },
- {
-  "key": "f1_speckleddamsel",
-  "depth": [
-   0,
-   32
-  ],
-  "basis": "潟湖、礁台、外礁坡的粗碎石或岩石上，0～32 公尺"
- },
- {
-  "key": "f1_princessdamsel",
-  "depth": [
-   0,
-   45
-  ],
-  "basis": "潟湖和外礁珊瑚和碎石混雜的地方，0～45 公尺（成魚到 40 公尺）"
- },
- {
-  "key": "f1_bicolorchromis",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "沿岸礁和受浪的外礁，潟湖較少，0～30 公尺"
- },
- {
-  "key": "f1_ternatechromis",
-  "depth": [
-   0,
-   80
-  ],
-  "basis": "清澈潟湖和外礁坡的分枝珊瑚上方，0～80 公尺"
- },
- {
-  "key": "f1_paletailchromis",
-  "depth": [
-   0,
-   40
-  ],
-  "basis": "陡的外礁坡和淺礁台，0～40 公尺"
- },
- {
-  "key": "f1_blacktailhumbug",
-  "depth": [
-   1,
-   68
-  ],
-  "basis": "有遮蔽的潟湖、港口、海灣，常在小珊瑚頭附近，1～68 公尺"
- },
- {
-  "key": "f2_curacao",
-  "depth": [
-   1,
-   15
-  ],
-  "basis": "礁區的潟湖、沿岸海灣、礁間水道、外礁，1～40 公尺、通常 1～15 公尺"
- },
- {
-  "key": "f2_whitebelly",
-  "depth": [
-   2,
-   45
-  ],
-  "basis": "礁區的潟湖、礁間水道、外礁坡，2～45 公尺"
- },
- {
-  "key": "f2_yellowtaildamsel",
-  "depth": [
-   1,
-   12
-  ],
-  "basis": "礁區、外礁坡和浪湧水道，1～12 公尺"
- },
- {
-  "key": "f2_sevenbar",
-  "depth": [
-   0,
-   20
-  ],
-  "basis": "礁區的潟湖和外礁、淺而有輕微浪湧的地方，0～20 公尺"
- },
- {
-  "key": "f2_talbot",
-  "depth": [
-   3,
-   35
-  ],
-  "basis": "珊瑚茂盛的外礁坡和深潟湖，3～35 公尺"
- },
- {
-  "key": "f2_ocellaris",
-  "depth": [
-   3,
-   15
-  ],
-  "basis": "1～15 公尺、通常 3～15 公尺"
- },
- {
-  "key": "f2_ringtailcard",
-  "depth": [
-   1,
-   40
-  ],
-  "basis": "1～40 公尺"
- },
- {
-  "key": "f2_ochrecard",
-  "depth": [
-   2,
-   20
-  ],
-  "basis": "礁區，2～20 公尺"
- },
- {
-  "key": "f2_yellowstripecard",
-  "depth": [
-   1,
-   15
-  ],
-  "basis": "1～50 公尺、通常 1～15 公尺"
- },
- {
-  "key": "f2_threadfincard",
-  "depth": [
-   1,
-   12
-  ],
-  "basis": "1～12 公尺"
- },
- {
-  "key": "f2_blotcheye",
-  "depth": [
-   1,
-   50
-  ],
-  "basis": "1～50 公尺"
- },
- {
-  "key": "f2_violetsoldier",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "0～30 公尺"
- },
- {
-  "key": "f2_scissortailfus",
-  "depth": [
-   1,
-   60
-  ],
-  "basis": "1～60 公尺"
- },
- {
-  "key": "f2_redbellyfus",
-  "depth": [
-   1,
-   30
-  ],
-  "basis": "1～60 公尺、常在 1～30 公尺"
- },
- {
-  "key": "f2_marrfus",
-  "depth": [
-   1,
-   10
-  ],
-  "basis": "1～30 公尺、通常 10 公尺以淺"
- },
- {
-  "key": "f2_pisangfus",
-  "depth": [
-   1,
-   100
-  ],
-  "basis": "1～100 公尺"
- },
- {
-  "key": "f2_twospotsnap",
-  "depth": [
-   3,
-   36
-  ],
-  "basis": "3～36 公尺"
- },
- {
-  "key": "f2_blackspotsnap",
-  "depth": [
-   5,
-   20
-  ],
-  "basis": "5～20 公尺"
- },
- {
-  "key": "f2_mangrovejack",
-  "depth": [
-   1,
-   120
-  ],
-  "basis": "1～120 公尺；成魚會往外海較深的礁移動，有時超過 100 公尺"
- },
- {
-  "key": "f2_bluelinesnap",
-  "depth": [
-   3,
-   150
-  ],
-  "basis": "3～150 公尺"
- },
- {
-  "key": "f2_emperorsnap",
-  "depth": [
-   5,
-   180
-  ],
-  "basis": "5～180 公尺"
- },
- {
-  "key": "f2_thumbprint",
-  "depth": [
-   0,
-   20
-  ],
-  "basis": "0～20 公尺"
- },
- {
-  "key": "f2_orangestripeemp",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "最深 30 公尺"
- },
- {
-  "key": "f2_redfinemp",
-  "depth": [
-   2,
-   25
-  ],
-  "basis": "2～25 公尺"
- },
- {
-  "key": "f2_stripedmonocle",
-  "depth": [
-   1,
-   20
-  ],
-  "basis": "1～20 公尺"
- },
- {
-  "key": "f2_pearlymonocle",
-  "depth": [
-   2,
-   25
-  ],
-  "basis": "2～25 公尺"
- },
- {
-  "key": "f2_whitestreakmonocle",
-  "depth": [
-   2,
-   25
-  ],
-  "basis": "2～25 公尺"
- },
- {
-  "key": "f2_bluespotbfly",
-  "depth": [
-   0,
-   10
-  ],
-  "basis": "最深 10 公尺"
- },
- {
-  "key": "f2_undulatedmoray",
-  "depth": [
-   0,
-   26
-  ],
-  "basis": "0～110 公尺，通常在礁台和外礁、26 公尺以上"
- },
- {
-  "key": "f5_orangedashgoby",
-  "depth": [
-   10,
-   30
-  ],
-  "basis": "2～84 公尺、通常 10～30 公尺"
- },
- {
-  "key": "f5_sixspotgoby",
-  "depth": [
-   3,
-   25
-  ],
-  "basis": "3～25 公尺"
- },
- {
-  "key": "f5_bluestreakgoby",
-  "depth": [
-   2,
-   20
-  ],
-  "basis": "通常 2～20 公尺（最深 52 公尺）"
- },
- {
-  "key": "f5_decoratedgoby",
-  "depth": [
-   1,
-   18
-  ],
-  "basis": "1～25 公尺、通常 1～18 公尺"
- },
- {
-  "key": "f5_crabeyegoby",
-  "depth": [
-   2,
-   30
-  ],
-  "basis": "1～30 公尺、通常 2～30 公尺"
- },
- {
-  "key": "f5_blacktaildart",
-  "depth": [
-   5,
-   15
-  ],
-  "basis": "5～80 公尺、通常 5～15 公尺；一夫一妻，成對一起吃、彼此不離開 1～2 公尺"
- },
- {
-  "key": "f5_purplefirefish",
-  "depth": [
-   25,
-   70
-  ],
-  "basis": "25～100 公尺、通常 25～70 公尺"
- },
- {
-  "key": "f5_forktailblenny",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "0～30 公尺"
- },
- {
-  "key": "f5_chestnutblenny",
-  "depth": [
-   0,
-   10
-  ],
-  "basis": "0～32 公尺、通常 0～10 公尺"
- },
- {
-  "key": "f5_leopardblenny",
-  "depth": [
-   3,
-   8
-  ],
-  "basis": "3～20 公尺、通常 3～8 公尺"
- },
- {
-  "key": "f5_picturedragonet",
-  "depth": [
-   0,
-   20
-  ],
-  "basis": "通常 0～20 公尺"
- },
- {
-  "key": "f5_royaldottyback",
-  "depth": [
-   0,
-   15
-  ],
-  "basis": "0～50 公尺、通常 0～15 公尺"
- },
- {
-  "key": "f5_diademdottyback",
-  "depth": [
-   5,
-   25
-  ],
-  "basis": "5～30 公尺、通常 5～25 公尺"
- },
- {
-  "key": "f5_bicoloranthias",
-  "depth": [
-   5,
-   50
-  ],
-  "basis": "5～68 公尺、通常 5～50 公尺"
- },
- {
-  "key": "f5_stocky_anthias",
-  "depth": [
-   6,
-   50
-  ],
-  "basis": "6～50 公尺"
- },
- {
-  "key": "f5_sunsetbasslet",
-  "depth": [
-   15,
-   70
-  ],
-  "basis": "15～70 公尺"
- },
- {
-  "key": "f5_humpbatfish",
-  "depth": [
-   5,
-   40
-  ],
-  "basis": "5～40 公尺"
- },
- {
-  "key": "f5_yellowboxfish",
-  "depth": [
-   1,
-   50
-  ],
-  "basis": "1～280 公尺、通常 1～50 公尺"
- },
- {
-  "key": "f5_humpcowfish",
-  "depth": [
-   37,
-   110
-  ],
-  "basis": "37～110 公尺"
- },
- {
-  "key": "f5_bennettstoby",
-  "depth": [
-   1,
-   15
-  ],
-  "basis": "1～15 公尺"
- },
- {
-  "key": "f5_spotfintoby",
-  "depth": [
-   1,
-   30
-  ],
-  "basis": "1～30 公尺"
- },
- {
-  "key": "f5_bluespotpuffer",
-  "depth": [
-   2,
-   50
-  ],
-  "basis": "2～50 公尺"
- },
- {
-  "key": "f5_spotburrfish",
-  "depth": [
-   20,
-   100
-  ],
-  "basis": "20～100 公尺"
- },
- {
-  "key": "f5_unicornleatherjacket",
-  "depth": [
-   1,
-   80
-  ],
-  "basis": "1～80 公尺"
- },
- {
-  "key": "f5_honeycombfilefish",
-  "depth": [
-   0,
-   20
-  ],
-  "basis": "0～20 公尺"
- },
- {
-  "key": "f5_yellowmargintrigger",
-  "depth": [
-   30,
-   50
-  ],
-  "basis": "30～50 公尺"
- },
- {
-  "key": "f5_indiantrigger",
-  "depth": [
-   1,
-   30
-  ],
-  "basis": "1～30 公尺"
- },
- {
-  "key": "f5_starrytrigger",
-  "depth": [
-   7,
-   350
-  ],
-  "basis": "7～350 公尺"
- },
- {
-  "key": "f3_twostripesweetlips",
-  "depth": [
-   2,
-   50
-  ],
-  "basis": "清澈的潟湖和外礁，2～50 公尺"
- },
- {
-  "key": "f3_harryhotlips",
-  "depth": [
-   8,
-   25
-  ],
-  "basis": "沿岸礁、沙洲、河口和較深的離岸礁，8～25 公尺"
- },
- {
-  "key": "f3_paintedsweetlips",
-  "depth": [
-   3,
-   50
-  ],
-  "basis": "3～50 公尺"
- },
- {
-  "key": "f3_slatey",
-  "depth": [
-   1,
-   50
-  ],
-  "basis": "珊瑚礁、沙或泥底的海灣、沉船旁，1～170 公尺、通常 1～50 公尺"
- },
- {
-  "key": "f3_ringtailsurgeon",
-  "depth": [
-   2,
-   15
-  ],
-  "basis": "外潟湖和外礁，2～15 公尺"
- },
- {
-  "key": "f3_eyestripesurgeon",
-  "depth": [
-   9,
-   130
-  ],
-  "basis": "外礁和外礁壁，4～131 公尺、通常 9～130 公尺"
- },
- {
-  "key": "f3_elongatesurgeon",
-  "depth": [
-   5,
-   45
-  ],
-  "basis": "常在陡坡或岩底附近，5～100 公尺、通常 5～45 公尺"
- },
- {
-  "key": "f3_brownsurgeon",
-  "depth": [
-   2,
-   25
-  ],
-  "basis": "潟湖和外礁的硬底上，0～25 公尺、通常 2～25 公尺"
- },
- {
-  "key": "f3_chocolatesurgeon",
-  "depth": [
-   5,
-   70
-  ],
-  "basis": "陡峭的外礁坡和斷崖，在珊瑚和沙地上方的水層，0～119 公尺、通常 5～70 公尺"
- },
- {
-  "key": "f3_twospotbristle",
-  "depth": [
-   10,
-   50
-  ],
-  "basis": "潟湖和外礁的珊瑚與碎石區，0～60 公尺、通常 10～50 公尺"
- },
- {
-  "key": "f3_whitemarginunicorn",
-  "depth": [
-   25,
-   60
-  ],
-  "basis": "珊瑚礁的底層水域，1～60 公尺、通常 25～60 公尺"
- },
- {
-  "key": "f3_bulbnoseunicorn",
-  "depth": [
-   2,
-   40
-  ],
-  "basis": "熱帶珊瑚礁，2～40 公尺"
- },
- {
-  "key": "f3_barredrabbit",
-  "depth": [
-   0,
-   15
-  ],
-  "basis": "珊瑚茂盛的潟湖和外礁，0～15 公尺"
- },
- {
-  "key": "f3_doublebarrabbit",
-  "depth": [
-   1,
-   20
-  ],
-  "basis": "淺的沿岸礁、礁台、礁坡、河口，通常 1～20 公尺"
- },
- {
-  "key": "f3_duskywrasse",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "潟湖和外礁珊瑚茂盛區的上緣，0～30 公尺"
- },
- {
-  "key": "f3_twotonewrasse",
-  "depth": [
-   2,
-   40
-  ],
-  "basis": "潟湖和外礁珊瑚茂盛區，也在斷崖的大洞穴旁，2～40 公尺"
- },
- {
-  "key": "f3_richmondwrasse",
-  "depth": [
-   1,
-   15
-  ],
-  "basis": "淺潟湖和水道的礁，軟珊瑚茂盛的地方，1～15 公尺"
- },
- {
-  "key": "f3_jansenwrasse",
-  "depth": [
-   1,
-   12
-  ],
-  "basis": "浪打的礁脊，1～15 公尺、通常 1～12 公尺"
- },
- {
-  "key": "f3_fivestripewrasse",
-  "depth": [
-   1,
-   5
-  ],
-  "basis": "清澈的外潟湖礁和浪打的外礁，0～40 公尺、通常 1～5 公尺"
- },
- {
-  "key": "f3_exquisitefairy",
-  "depth": [
-   6,
-   40
-  ],
-  "basis": "有水流的碎石區或低矮的小礁上方、礁緣、礁柱，6～40 公尺（FishBase 寫「通常到 10 公尺」，上限不明）；「通常到10公尺」上限不明，用整個範圍"
- },
- {
-  "key": "f3_filamentflasher",
-  "depth": [
-   10,
-   25
-  ],
-  "basis": "水道和外礁坡的碎石區，也在潟湖，5～35 公尺、通常 10～25 公尺"
- },
- {
-  "key": "f3_striatedwrasse",
-  "depth": [
-   0,
-   20
-  ],
-  "basis": "礁坡上的碎石或分枝珊瑚之間，0～61 公尺、通常 20 公尺以淺"
- },
- {
-  "key": "f3_yellowbackwrasse",
-  "depth": [
-   7,
-   55
-  ],
-  "basis": "珊瑚茂盛的清澈潟湖和外礁，0～55 公尺、通常 7～55 公尺"
- },
- {
-  "key": "f3_peacockrazor",
-  "depth": [
-   20,
-   100
-  ],
-  "basis": "潟湖和外礁的沙底，1～100 公尺、通常 20 公尺以深"
- },
- {
-  "key": "f3_forstenparrot",
-  "depth": [
-   3,
-   30
-  ],
-  "basis": "常在浪打的外潟湖和外礁、珊瑚茂盛處，3～30 公尺"
- },
- {
-  "key": "f3_darkcapparrot",
-  "depth": [
-   0,
-   20
-  ],
-  "basis": "潟湖和外礁，0～20 公尺"
- },
- {
-  "key": "f3_greenthroatparrot",
-  "depth": [
-   1,
-   25
-  ],
-  "basis": "外礁坡和礁台，通常在外礁，1～25 公尺"
- },
- {
-  "key": "f3_bleekerparrot",
-  "depth": [
-   5,
-   25
-  ],
-  "basis": "清澈的沿岸和內側礁、潟湖、水道礁，0～35 公尺、通常 5～25 公尺"
- },
- {
-  "key": "f4_ferdau",
-  "depth": [
-   0,
-   60
-  ],
-  "basis": "靠近沙灘和礁區的沿岸水域，海水和半淡鹹水，0～60 公尺"
- },
- {
-  "key": "f4_orthogrammus",
-  "depth": [
-   0,
-   168
-  ],
-  "basis": "0～168 公尺"
- },
- {
-  "key": "f4_papuensis",
-  "depth": [
-   1,
-   50
-  ],
-  "basis": "1～50 公尺"
- },
- {
-  "key": "f4_macarellus",
-  "depth": [
-   40,
-   200
-  ],
-  "basis": "0～400 公尺、通常 40～200 公尺"
- },
- {
-  "key": "f4_selar",
-  "depth": [
-   2,
-   10
-  ],
-  "basis": "0～170 公尺、通常 2～10 公尺"
- },
- {
-  "key": "f4_silky",
-  "depth": [
-   0,
-   500
-  ],
-  "basis": "0～4,000 公尺、通常 0～500 公尺"
- },
- {
-  "key": "f4_sandbar",
-  "depth": [
-   20,
-   65
-  ],
-  "basis": "0～500 公尺、通常 20～65 公尺"
- },
- {
-  "key": "f4_bowmouth",
-  "depth": [
-   3,
-   90
-  ],
-  "basis": "3～90 公尺"
- },
- {
-  "key": "f4_giantguitar",
-  "depth": [
-   0,
-   100
-  ],
-  "basis": "0～100 公尺"
- },
- {
-  "key": "f4_porcupineray",
-  "depth": [
-   15,
-   217
-  ],
-  "basis": "15～217 公尺"
- },
- {
-  "key": "f4_kuhlmobula",
-  "depth": [
-   0,
-   50
-  ],
-  "basis": "0～50 公尺"
- },
- {
-  "key": "f4_crocneedle",
-  "depth": [
-   0,
-   13
-  ],
-  "basis": "0～13 公尺"
- },
- {
-  "key": "f4_halfbeak",
-  "depth": [
-   0,
-   6
-  ],
-  "basis": "0～6 公尺"
- },
- {
-  "key": "f4_shrimpfish",
-  "depth": [
-   2,
-   42
-  ],
-  "basis": "2～42 公尺"
- },
- {
-  "key": "f4_bluepipe",
-  "depth": [
-   2,
-   50
-  ],
-  "basis": "2～50 公尺（有 45 公尺以深的紀錄）"
- },
- {
-  "key": "f4_thornyhorse",
-  "depth": [
-   15,
-   40
-  ],
-  "basis": "0～82 公尺、通常 15～40 公尺"
- },
- {
-  "key": "f4_seamoth",
-  "depth": [
-   35,
-   90
-  ],
-  "basis": "3～91 公尺、通常 35～90 公尺"
- },
- {
-  "key": "f4_stripedfrog",
-  "depth": [
-   10,
-   40
-  ],
-  "basis": "10～219 公尺（通常 40 公尺以淺）"
- },
- {
-  "key": "f4_sargassumfish",
-  "depth": [
-   0,
-   2
-  ],
-  "basis": "0～50 公尺、通常 0～2 公尺"
- },
- {
-  "key": "f4_eschmeyer",
-  "depth": [
-   18,
-   55
-  ],
-  "basis": "18～55 公尺"
- },
- {
-  "key": "f4_volitans",
-  "depth": [
-   2,
-   55
-  ],
-  "basis": "2～55 公尺"
- },
- {
-  "key": "f4_sanddiver",
-  "depth": [
-   5,
-   10
-  ],
-  "basis": "10～80 公尺、通常 5～10 公尺；資料自相矛盾（範圍10～80但通常5～10），照「通常」"
- },
- {
-  "key": "f4_randalljaw",
-  "depth": [
-   5,
-   32
-  ],
-  "basis": "5～32 公尺"
- },
- {
-  "key": "f4_okinawagoby",
-  "depth": [
-   2,
-   15
-  ],
-  "basis": "通常 2～15 公尺"
- },
- {
-  "key": "f4_whipgoby",
-  "depth": [
-   3,
-   45
-  ],
-  "basis": "3～45 公尺"
- }
+{
+"key": "barredmoray",
+"depth": [
+0,
+20
+],
+"basis": "礁台、清澈的淺潟湖和外礁，0～20 公尺"
+},
+{
+"key": "highfin",
+"depth": [
+2,
+100
+],
+"basis": "成魚在潟湖和外礁孤立的珊瑚丘，2～100 公尺"
+},
+{
+"key": "steephead",
+"depth": [
+1,
+15
+],
+"basis": "潟湖和外礁，通常 1～15 公尺"
+},
+{
+"key": "i3_triton",
+"depth": [
+1,
+40
+],
+"basis": "1～40 公尺"
+},
+{
+"key": "i3_annaslug",
+"depth": [
+15,
+30
+],
+"basis": "15～30 公尺"
+},
+{
+"key": "i3_willani",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "i3_kubaryana",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "i3_cristata",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "i3_varicosa",
+"depth": [
+10,
+20
+],
+"basis": "通常 10～20 公尺（SeaLifeBase Biology：\"Found on subtidal coral reefs at depths of 10 to ）；整個範圍 10～20"
+},
+{
+"key": "i3_pustulosa",
+"depth": [
+6,
+38
+],
+"basis": "6～38 公尺"
+},
+{
+"key": "i3_bullockii",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "i3_cincta",
+"depth": [
+5,
+10
+],
+"basis": "5～10 公尺"
+},
+{
+"key": "i3_tryoni",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "i3_funebris",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "i3_trilobatum",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "i3_ianthina",
+"depth": [
+0,
+5
+],
+"basis": "5 公尺以淺"
+},
+{
+"key": "i3_longicirrum",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "i3_ornata",
+"depth": [
+0,
+18
+],
+"basis": "0～18 公尺"
+},
+{
+"key": "i3_varians",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "i3_dactylomela",
+"depth": [
+0,
+20
+],
+"basis": "0～20 公尺"
+},
+{
+"key": "i3_magnifica",
+"depth": [
+1,
+50
+],
+"basis": "1～50 公尺"
+},
+{
+"key": "i3_quadricolor",
+"depth": [
+0,
+200
+],
+"basis": "0～200 公尺"
+},
+{
+"key": "i3_cassiopea",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "i3_aurelia",
+"depth": [
+0,
+1250
+],
+"basis": "0～1250 公尺"
+},
+{
+"key": "i3_mastigias",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "i3_physalia",
+"depth": null,
+"basis": "資料沒寫（只寫「漂浮在水面」，沒有公尺數）"
+},
+{
+"key": "i3_chironex",
+"depth": [
+0,
+5
+],
+"basis": "通常 0～5 公尺（SeaLifeBase Biology：\"sexually mature highly mobile adult forms are in ）；整個範圍 0～5"
+},
+{
+"key": "i3_xmastree",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "i3_sabellastarte",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "i3_polycarpa",
+"depth": [
+3,
+20
+],
+"basis": "3～20 公尺"
+},
+{
+"key": "i3_didemnum",
+"depth": [
+0,
+15
+],
+"basis": "0～15 公尺"
+},
+{
+"key": "i1_dayoctopus",
+"depth": [
+0,
+150
+],
+"basis": "0～150 公尺"
+},
+{
+"key": "i1_mimicoctopus",
+"depth": [
+0,
+37
+],
+"basis": "0～37 公尺"
+},
+{
+"key": "i1_wunderpus",
+"depth": [
+0,
+20
+],
+"basis": "0～20 公尺"
+},
+{
+"key": "i1_coconutoctopus",
+"depth": [
+0,
+190
+],
+"basis": "0～190 公尺"
+},
+{
+"key": "i1_broadclub",
+"depth": [
+10,
+30
+],
+"basis": "通常 10～30 公尺（SeaLifeBase 只寫整個範圍 8～55 公尺；Animal Diversity Web 棲地段寫住在相對淺的水域「relativel）；整個範圍 8～55"
+},
+{
+"key": "i1_flamboyant",
+"depth": [
+3,
+86
+],
+"basis": "3～86 公尺"
+},
+{
+"key": "i1_bobtail",
+"depth": [
+0,
+107
+],
+"basis": "最深 107 公尺"
+},
+{
+"key": "i1_nautilus",
+"depth": [
+60,
+240
+],
+"basis": "0～750 公尺，通常 60～240 公尺"
+},
+{
+"key": "i1_painted",
+"depth": [
+0,
+15
+],
+"basis": "0～900 公尺，但通常 15 公尺以淺"
+},
+{
+"key": "i1_ornate",
+"depth": [
+1,
+8
+],
+"basis": "1～50 公尺，通常 1～8 公尺"
+},
+{
+"key": "i1_slipper",
+"depth": [
+0,
+20
+],
+"basis": "0～20 公尺"
+},
+{
+"key": "i1_reeflobster",
+"depth": [
+10,
+100
+],
+"basis": "10～100 公尺"
+},
+{
+"key": "i1_bandedcoral",
+"depth": [
+1,
+200
+],
+"basis": "1～200 公尺"
+},
+{
+"key": "i1_scarletcleaner",
+"depth": [
+1,
+120
+],
+"basis": "1～120 公尺"
+},
+{
+"key": "i1_dancing",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "i1_emperorshrimp",
+"depth": [
+1,
+45
+],
+"basis": "1～45 公尺"
+},
+{
+"key": "i1_harlequin",
+"depth": [
+1,
+20
+],
+"basis": "1～20 公尺"
+},
+{
+"key": "i1_peacockmantis",
+"depth": [
+0,
+100
+],
+"basis": "0～100 公尺"
+},
+{
+"key": "i1_zebramantis",
+"depth": [
+6,
+145
+],
+"basis": "6～145 公尺"
+},
+{
+"key": "i1_whitespothermit",
+"depth": [
+0,
+50
+],
+"basis": "0～50 公尺"
+},
+{
+"key": "i1_anemonehermit",
+"depth": [
+1,
+95
+],
+"basis": "1～95 公尺"
+},
+{
+"key": "i1_boxcrab",
+"depth": [
+10,
+50
+],
+"basis": "通常 10～50 公尺（SeaLifeBase 範圍「depth range 0 - 80 m」，生物學段另寫「Occurs at depths from 10 t）；整個範圍 0～80"
+},
+{
+"key": "i1_spotreefcrab",
+"depth": [
+0,
+35
+],
+"basis": "0～35 公尺"
+},
+{
+"key": "i1_boxer",
+"depth": [
+1,
+20
+],
+"basis": "1～20 公尺"
+},
+{
+"key": "i1_porcelain",
+"depth": [
+1,
+10
+],
+"basis": "1～10 公尺"
+},
+{
+"key": "i1_whipcrab",
+"depth": [
+1,
+150
+],
+"basis": "1～150 公尺"
+},
+{
+"key": "i1_softcoralcrab",
+"depth": [
+1,
+90
+],
+"basis": "1～90 公尺"
+},
+{
+"key": "i1_marbled",
+"depth": [
+1,
+17
+],
+"basis": "1～17 公尺"
+},
+{
+"key": "i1_sexyshrimp",
+"depth": [
+0,
+60
+],
+"basis": "0～60 公尺"
+},
+{
+"key": "i2_bellshrimp",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "i2_bluestar",
+"depth": [
+0,
+60
+],
+"basis": "0～60 公尺"
+},
+{
+"key": "i2_cushion",
+"depth": [
+1,
+20
+],
+"basis": "通常 1～20 公尺（記錄範圍 0～90 公尺）"
+},
+{
+"key": "i2_chocchip",
+"depth": [
+0,
+37
+],
+"basis": "0～37 公尺"
+},
+{
+"key": "i2_necklacestar",
+"depth": [
+1,
+35
+],
+"basis": "通常 1～35 公尺（SeaLifeBase 生物學段「Occurs in shallow reef areas at depths of 1 to 35 m, ）；整個範圍 0～51"
+},
+{
+"key": "i2_granulstar",
+"depth": [
+0,
+40
+],
+"basis": "0～40 公尺"
+},
+{
+"key": "i2_diadema",
+"depth": [
+0,
+70
+],
+"basis": "0～70 公尺"
+},
+{
+"key": "i2_bandurchin",
+"depth": [
+1,
+40
+],
+"basis": "通常 1～40 公尺（記錄範圍 0～90 公尺）"
+},
+{
+"key": "i2_slatepencil",
+"depth": [
+0,
+25
+],
+"basis": "通常 0～25 公尺（SeaLifeBase 生物學段「Occurs in shallow water reef areas at depths of 0 to ）；整個範圍 0～30"
+},
+{
+"key": "i2_fireurchin",
+"depth": [
+0,
+45
+],
+"basis": "通常 0～45 公尺（SeaLifeBase 生物學段「Inhabits sandy and rubble areas at depths of 0 to 45 ）；整個範圍 0～167"
+},
+{
+"key": "i2_flowerurchin",
+"depth": [
+0,
+30
+],
+"basis": "通常 0～30 公尺（SeaLifeBase 生物學段「Inhabits coral rubble and rocky reef areas, seagrass ）；整個範圍 0～90"
+},
+{
+"key": "i2_lollyfish",
+"depth": [
+0,
+20
+],
+"basis": "0～30 公尺（很少在 20 公尺以深）；「很少在20以深」當作通常20以淺"
+},
+{
+"key": "i2_pinkfish",
+"depth": [
+0,
+45
+],
+"basis": "0～45 公尺"
+},
+{
+"key": "i2_prickly",
+"depth": [
+0,
+25
+],
+"basis": "通常 0～25 公尺（SeaLifeBase「A common reef species mostly found from near the surface t）；整個範圍 0～50"
+},
+{
+"key": "i2_argus",
+"depth": [
+2,
+10
+],
+"basis": "0～30 公尺（通常 2～10 公尺）"
+},
+{
+"key": "i2_greenfish",
+"depth": [
+0,
+15
+],
+"basis": "通常 0～15 公尺（SeaLifeBase「A reef species mostly found in shallow areas from near the）；整個範圍 0～15"
+},
+{
+"key": "i2_graeffei",
+"depth": [
+0,
+25
+],
+"basis": "0～30 公尺（很少在 25 公尺以深）；「很少在25以深」當作通常25以淺"
+},
+{
+"key": "i2_synapta",
+"depth": [
+0,
+25
+],
+"basis": "0～25 公尺"
+},
+{
+"key": "i2_purplebrittle",
+"depth": [
+0,
+1046
+],
+"basis": "0～1046 公尺"
+},
+{
+"key": "i2_schlegel",
+"depth": [
+0,
+278
+],
+"basis": "0～278 公尺"
+},
+{
+"key": "i2_giantclam",
+"depth": [
+0,
+35
+],
+"basis": "0～35 公尺"
+},
+{
+"key": "i2_maxima",
+"depth": [
+0,
+35
+],
+"basis": "0～35 公尺"
+},
+{
+"key": "i2_squamosa",
+"depth": [
+0,
+42
+],
+"basis": "0～42 公尺"
+},
+{
+"key": "i2_tigercowrie",
+"depth": [
+0,
+30
+],
+"basis": "0～30 公尺"
+},
+{
+"key": "i2_eggcowrie",
+"depth": [
+0,
+20
+],
+"basis": "0～20 公尺"
+},
+{
+"key": "i2_geocone",
+"depth": [
+6,
+17
+],
+"basis": "6～17 公尺"
+},
+{
+"key": "i2_textcone",
+"depth": [
+0,
+10
+],
+"basis": "0～10 公尺"
+},
+{
+"key": "i2_spider",
+"depth": [
+0,
+24
+],
+"basis": "0～24 公尺"
+},
+{
+"key": "i2_helmet",
+"depth": [
+2,
+30
+],
+"basis": "2～30 公尺"
+},
+{
+"key": "f1_peacocksole",
+"depth": [
+2,
+40
+],
+"basis": "潟湖和外礁的沙底和泥底，2～40 公尺"
+},
+{
+"key": "f1_spotshrimpgoby",
+"depth": [
+10,
+40
+],
+"basis": "通常 10～40 公尺（FishBase「depth range 10 - 40 m, usually 10 - 40 m」；生物學段另寫「Inhabits coa）；整個範圍 10～40"
+},
+{
+"key": "f1_schlegelparrot",
+"depth": [
+1,
+50
+],
+"basis": "潟湖和外礁，珊瑚茂盛、高低起伏大的地方常見，1～50 公尺"
+},
+{
+"key": "f1_birdbeakburr",
+"depth": [
+9,
+170
+],
+"basis": "靠近礁的沙底和泥底，偶爾在礁上，9～170 公尺"
+},
+{
+"key": "f1_sandlizard",
+"depth": [
+1,
+20
+],
+"basis": "通常 1～20 公尺（FishBase「Common on sand or sand-rubble areas of lagoon and seaward ree）；整個範圍 1～91"
+},
+{
+"key": "f1_yellowprawngoby",
+"depth": [
+10,
+25
+],
+"basis": "淺的沙質潟湖和有遮蔽的沿岸海灣，1～25 公尺、通常 10～25 公尺"
+},
+{
+"key": "f1_greyfacemoray",
+"depth": [
+0,
+4
+],
+"basis": "礁台、淺的潮池、沉船和有遮蔽的礁，0～30 公尺、通常 0～4 公尺"
+},
+{
+"key": "f1_fimbriatedmoray",
+"depth": [
+0,
+50
+],
+"basis": "潟湖、礁台、外礁、有遮蔽的近岸死珊瑚間、港口和小洞穴，0～50 公尺"
+},
+{
+"key": "f1_crownsquirrel",
+"depth": [
+2,
+30
+],
+"basis": "淺珊瑚礁、潟湖和外礁，1～60 公尺、通常 2～30 公尺"
+},
+{
+"key": "f1_blackfinsquirrel",
+"depth": [
+0,
+20
+],
+"basis": "通常 0～20 公尺（FishBase「Inhabits subtidal reef flats and lagoon and seaward reefs to ）；整個範圍 0～30"
+},
+{
+"key": "f1_paeonybulleye",
+"depth": [
+25,
+30
+],
+"basis": "通常 25～30 公尺（FishBase「depth range 15 - 30 m, usually 25 - ? m」）；整個範圍 15～30"
+},
+{
+"key": "f1_largetoothcard",
+"depth": [
+0,
+30
+],
+"basis": "外礁坡和潟湖、外礁的洞穴和岩棚，0～100 公尺、通常 30 公尺以淺"
+},
+{
+"key": "f1_arrowheadsoap",
+"depth": [
+4,
+50
+],
+"basis": "陡峭的珊瑚坡、在洞穴裡的中層水，4～50 公尺"
+},
+{
+"key": "f1_pogonoperca",
+"depth": [
+10,
+150
+],
+"basis": "喜歡中等水流的斜坡上的大珊瑚頭，10～216 公尺、通常 10～150 公尺；成魚通常在 20 公尺以深，幼魚在淺潟湖或有遮蔽的海灣。單獨或成群、吃什麼、特別習性：FishBase 沒寫；另寫成魚通常20公尺以深，照「通常」取10～150"
+},
+{
+"key": "f1_orangespotgr",
+"depth": [
+1,
+100
+],
+"basis": "混濁的沿岸礁，常在半淡鹹水、泥和碎石上，1～100 公尺"
+},
+{
+"key": "f1_malabargr",
+"depth": [
+0,
+150
+],
+"basis": "珊瑚礁和岩礁、潮池、河口、紅樹林、沙底或泥底，0～150 公尺"
+},
+{
+"key": "f1_greasygr",
+"depth": [
+1,
+300
+],
+"basis": "成魚在清澈的珊瑚礁，幼魚在礁台和潮池，1～300 公尺"
+},
+{
+"key": "f1_chocolatehind",
+"depth": [
+4,
+30
+],
+"basis": "有遮蔽水域的泥沙多的死礁，也在活珊瑚，1～64 公尺、通常 4～30 公尺"
+},
+{
+"key": "f1_bluespothind",
+"depth": [
+1,
+50
+],
+"basis": "淺的有遮蔽的沿岸礁、海草床、珊瑚茂盛的地方，1～50 公尺"
+},
+{
+"key": "f1_strawberryhind",
+"depth": [
+30,
+108
+],
+"basis": "礁區、不遷移，0～110 公尺、通常 30～108 公尺"
+},
+{
+"key": "f1_neondamsel",
+"depth": [
+1,
+20
+],
+"basis": "潟湖和外礁靠近海底的碎石間，1～20 公尺"
+},
+{
+"key": "f1_speckleddamsel",
+"depth": [
+0,
+32
+],
+"basis": "潟湖、礁台、外礁坡的粗碎石或岩石上，0～32 公尺"
+},
+{
+"key": "f1_princessdamsel",
+"depth": [
+0,
+45
+],
+"basis": "潟湖和外礁珊瑚和碎石混雜的地方，0～45 公尺（成魚到 40 公尺）"
+},
+{
+"key": "f1_bicolorchromis",
+"depth": [
+0,
+30
+],
+"basis": "沿岸礁和受浪的外礁，潟湖較少，0～30 公尺"
+},
+{
+"key": "f1_ternatechromis",
+"depth": [
+0,
+80
+],
+"basis": "清澈潟湖和外礁坡的分枝珊瑚上方，0～80 公尺"
+},
+{
+"key": "f1_paletailchromis",
+"depth": [
+0,
+40
+],
+"basis": "陡的外礁坡和淺礁台，0～40 公尺"
+},
+{
+"key": "f1_blacktailhumbug",
+"depth": [
+1,
+68
+],
+"basis": "有遮蔽的潟湖、港口、海灣，常在小珊瑚頭附近，1～68 公尺"
+},
+{
+"key": "f2_curacao",
+"depth": [
+1,
+15
+],
+"basis": "礁區的潟湖、沿岸海灣、礁間水道、外礁，1～40 公尺、通常 1～15 公尺"
+},
+{
+"key": "f2_whitebelly",
+"depth": [
+2,
+45
+],
+"basis": "礁區的潟湖、礁間水道、外礁坡，2～45 公尺"
+},
+{
+"key": "f2_yellowtaildamsel",
+"depth": [
+1,
+12
+],
+"basis": "礁區、外礁坡和浪湧水道，1～12 公尺"
+},
+{
+"key": "f2_sevenbar",
+"depth": [
+0,
+20
+],
+"basis": "礁區的潟湖和外礁、淺而有輕微浪湧的地方，0～20 公尺"
+},
+{
+"key": "f2_talbot",
+"depth": [
+3,
+35
+],
+"basis": "珊瑚茂盛的外礁坡和深潟湖，3～35 公尺"
+},
+{
+"key": "f2_ocellaris",
+"depth": [
+3,
+15
+],
+"basis": "1～15 公尺、通常 3～15 公尺"
+},
+{
+"key": "f2_ringtailcard",
+"depth": [
+1,
+40
+],
+"basis": "1～40 公尺"
+},
+{
+"key": "f2_ochrecard",
+"depth": [
+2,
+20
+],
+"basis": "礁區，2～20 公尺"
+},
+{
+"key": "f2_yellowstripecard",
+"depth": [
+1,
+15
+],
+"basis": "1～50 公尺、通常 1～15 公尺"
+},
+{
+"key": "f2_threadfincard",
+"depth": [
+1,
+12
+],
+"basis": "1～12 公尺"
+},
+{
+"key": "f2_blotcheye",
+"depth": [
+1,
+50
+],
+"basis": "1～50 公尺"
+},
+{
+"key": "f2_violetsoldier",
+"depth": [
+0,
+30
+],
+"basis": "0～30 公尺"
+},
+{
+"key": "f2_scissortailfus",
+"depth": [
+1,
+60
+],
+"basis": "1～60 公尺"
+},
+{
+"key": "f2_redbellyfus",
+"depth": [
+1,
+30
+],
+"basis": "通常 1～30 公尺（FishBase「Often in silty areas with low visibility at 1-30 m depth」，範圍 ）；整個範圍 1～60"
+},
+{
+"key": "f2_marrfus",
+"depth": [
+1,
+10
+],
+"basis": "1～30 公尺、通常 10 公尺以淺"
+},
+{
+"key": "f2_pisangfus",
+"depth": [
+1,
+100
+],
+"basis": "1～100 公尺"
+},
+{
+"key": "f2_twospotsnap",
+"depth": [
+3,
+36
+],
+"basis": "3～36 公尺"
+},
+{
+"key": "f2_blackspotsnap",
+"depth": [
+5,
+20
+],
+"basis": "5～20 公尺"
+},
+{
+"key": "f2_mangrovejack",
+"depth": [
+1,
+120
+],
+"basis": "1～120 公尺；成魚會往外海較深的礁移動，有時超過 100 公尺"
+},
+{
+"key": "f2_bluelinesnap",
+"depth": [
+3,
+150
+],
+"basis": "3～150 公尺"
+},
+{
+"key": "f2_emperorsnap",
+"depth": [
+5,
+180
+],
+"basis": "5～180 公尺"
+},
+{
+"key": "f2_thumbprint",
+"depth": [
+0,
+20
+],
+"basis": "0～20 公尺"
+},
+{
+"key": "f2_orangestripeemp",
+"depth": [
+0,
+30
+],
+"basis": "最深 30 公尺"
+},
+{
+"key": "f2_redfinemp",
+"depth": [
+2,
+25
+],
+"basis": "2～25 公尺"
+},
+{
+"key": "f2_stripedmonocle",
+"depth": [
+1,
+20
+],
+"basis": "1～20 公尺"
+},
+{
+"key": "f2_pearlymonocle",
+"depth": [
+2,
+25
+],
+"basis": "2～25 公尺"
+},
+{
+"key": "f2_whitestreakmonocle",
+"depth": [
+2,
+25
+],
+"basis": "2～25 公尺"
+},
+{
+"key": "f2_bluespotbfly",
+"depth": [
+0,
+10
+],
+"basis": "最深 10 公尺"
+},
+{
+"key": "f2_undulatedmoray",
+"depth": [
+0,
+26
+],
+"basis": "0～110 公尺，通常在礁台和外礁、26 公尺以上"
+},
+{
+"key": "f5_orangedashgoby",
+"depth": [
+10,
+30
+],
+"basis": "2～84 公尺、通常 10～30 公尺"
+},
+{
+"key": "f5_sixspotgoby",
+"depth": [
+3,
+25
+],
+"basis": "3～25 公尺"
+},
+{
+"key": "f5_bluestreakgoby",
+"depth": [
+2,
+20
+],
+"basis": "通常 2～20 公尺（最深 52 公尺）"
+},
+{
+"key": "f5_decoratedgoby",
+"depth": [
+1,
+18
+],
+"basis": "1～25 公尺、通常 1～18 公尺"
+},
+{
+"key": "f5_crabeyegoby",
+"depth": [
+2,
+30
+],
+"basis": "1～30 公尺、通常 2～30 公尺"
+},
+{
+"key": "f5_blacktaildart",
+"depth": [
+5,
+15
+],
+"basis": "5～80 公尺、通常 5～15 公尺；一夫一妻，成對一起吃、彼此不離開 1～2 公尺"
+},
+{
+"key": "f5_purplefirefish",
+"depth": [
+25,
+70
+],
+"basis": "25～100 公尺、通常 25～70 公尺"
+},
+{
+"key": "f5_forktailblenny",
+"depth": [
+0,
+30
+],
+"basis": "0～30 公尺"
+},
+{
+"key": "f5_chestnutblenny",
+"depth": [
+0,
+10
+],
+"basis": "0～32 公尺、通常 0～10 公尺"
+},
+{
+"key": "f5_leopardblenny",
+"depth": [
+3,
+8
+],
+"basis": "3～20 公尺、通常 3～8 公尺"
+},
+{
+"key": "f5_picturedragonet",
+"depth": [
+0,
+20
+],
+"basis": "通常 0～20 公尺"
+},
+{
+"key": "f5_royaldottyback",
+"depth": [
+0,
+15
+],
+"basis": "0～50 公尺、通常 0～15 公尺"
+},
+{
+"key": "f5_diademdottyback",
+"depth": [
+5,
+25
+],
+"basis": "5～30 公尺、通常 5～25 公尺"
+},
+{
+"key": "f5_bicoloranthias",
+"depth": [
+5,
+50
+],
+"basis": "5～68 公尺、通常 5～50 公尺"
+},
+{
+"key": "f5_stocky_anthias",
+"depth": [
+6,
+50
+],
+"basis": "6～50 公尺"
+},
+{
+"key": "f5_sunsetbasslet",
+"depth": [
+15,
+70
+],
+"basis": "通常 15～70 公尺（FishBase「depth range 15 - 70 m, usually 15 - 70 m」「Also occurs in smal）；整個範圍 15～70"
+},
+{
+"key": "f5_humpbatfish",
+"depth": [
+5,
+40
+],
+"basis": "5～40 公尺"
+},
+{
+"key": "f5_yellowboxfish",
+"depth": [
+1,
+50
+],
+"basis": "1～280 公尺、通常 1～50 公尺"
+},
+{
+"key": "f5_humpcowfish",
+"depth": [
+37,
+110
+],
+"basis": "37～110 公尺"
+},
+{
+"key": "f5_bennettstoby",
+"depth": [
+1,
+15
+],
+"basis": "1～15 公尺"
+},
+{
+"key": "f5_spotfintoby",
+"depth": [
+1,
+30
+],
+"basis": "1～30 公尺"
+},
+{
+"key": "f5_bluespotpuffer",
+"depth": [
+2,
+50
+],
+"basis": "2～50 公尺"
+},
+{
+"key": "f5_spotburrfish",
+"depth": [
+20,
+100
+],
+"basis": "20～100 公尺"
+},
+{
+"key": "f5_unicornleatherjacket",
+"depth": [
+1,
+80
+],
+"basis": "1～80 公尺"
+},
+{
+"key": "f5_honeycombfilefish",
+"depth": [
+2,
+20
+],
+"basis": "通常 2～20 公尺（FishBase「Occurs on outer reef slopes to depths of 2 to more than 20 m,）；整個範圍 0～20"
+},
+{
+"key": "f5_yellowmargintrigger",
+"depth": [
+30,
+50
+],
+"basis": "30～50 公尺"
+},
+{
+"key": "f5_indiantrigger",
+"depth": [
+1,
+30
+],
+"basis": "1～30 公尺"
+},
+{
+"key": "f5_starrytrigger",
+"depth": [
+7,
+350
+],
+"basis": "7～350 公尺"
+},
+{
+"key": "f3_twostripesweetlips",
+"depth": [
+2,
+50
+],
+"basis": "清澈的潟湖和外礁，2～50 公尺"
+},
+{
+"key": "f3_harryhotlips",
+"depth": [
+8,
+25
+],
+"basis": "沿岸礁、沙洲、河口和較深的離岸礁，8～25 公尺"
+},
+{
+"key": "f3_paintedsweetlips",
+"depth": [
+3,
+50
+],
+"basis": "3～50 公尺"
+},
+{
+"key": "f3_slatey",
+"depth": [
+1,
+50
+],
+"basis": "珊瑚礁、沙或泥底的海灣、沉船旁，1～170 公尺、通常 1～50 公尺"
+},
+{
+"key": "f3_ringtailsurgeon",
+"depth": [
+2,
+15
+],
+"basis": "外潟湖和外礁，2～15 公尺"
+},
+{
+"key": "f3_eyestripesurgeon",
+"depth": [
+9,
+130
+],
+"basis": "外礁和外礁壁，4～131 公尺、通常 9～130 公尺"
+},
+{
+"key": "f3_elongatesurgeon",
+"depth": [
+5,
+45
+],
+"basis": "常在陡坡或岩底附近，5～100 公尺、通常 5～45 公尺"
+},
+{
+"key": "f3_brownsurgeon",
+"depth": [
+2,
+25
+],
+"basis": "潟湖和外礁的硬底上，0～25 公尺、通常 2～25 公尺"
+},
+{
+"key": "f3_chocolatesurgeon",
+"depth": [
+5,
+70
+],
+"basis": "陡峭的外礁坡和斷崖，在珊瑚和沙地上方的水層，0～119 公尺、通常 5～70 公尺"
+},
+{
+"key": "f3_twospotbristle",
+"depth": [
+10,
+50
+],
+"basis": "潟湖和外礁的珊瑚與碎石區，0～60 公尺、通常 10～50 公尺"
+},
+{
+"key": "f3_whitemarginunicorn",
+"depth": [
+25,
+60
+],
+"basis": "珊瑚礁的底層水域，1～60 公尺、通常 25～60 公尺"
+},
+{
+"key": "f3_bulbnoseunicorn",
+"depth": [
+2,
+40
+],
+"basis": "熱帶珊瑚礁，2～40 公尺"
+},
+{
+"key": "f3_barredrabbit",
+"depth": [
+0,
+15
+],
+"basis": "珊瑚茂盛的潟湖和外礁，0～15 公尺"
+},
+{
+"key": "f3_doublebarrabbit",
+"depth": [
+1,
+20
+],
+"basis": "淺的沿岸礁、礁台、礁坡、河口，通常 1～20 公尺"
+},
+{
+"key": "f3_duskywrasse",
+"depth": [
+0,
+30
+],
+"basis": "潟湖和外礁珊瑚茂盛區的上緣，0～30 公尺"
+},
+{
+"key": "f3_twotonewrasse",
+"depth": [
+2,
+40
+],
+"basis": "潟湖和外礁珊瑚茂盛區，也在斷崖的大洞穴旁，2～40 公尺"
+},
+{
+"key": "f3_richmondwrasse",
+"depth": [
+1,
+12
+],
+"basis": "通常 1～12 公尺（FishBase「Occurs in shallow lagoon and channel reefs, up to a depth of ）；整個範圍 1～15"
+},
+{
+"key": "f3_jansenwrasse",
+"depth": [
+1,
+12
+],
+"basis": "浪打的礁脊，1～15 公尺、通常 1～12 公尺"
+},
+{
+"key": "f3_fivestripewrasse",
+"depth": [
+1,
+5
+],
+"basis": "清澈的外潟湖礁和浪打的外礁，0～40 公尺、通常 1～5 公尺"
+},
+{
+"key": "f3_exquisitefairy",
+"depth": [
+6,
+40
+],
+"basis": "有水流的碎石區或低矮的小礁上方、礁緣、礁柱，6～40 公尺（FishBase 寫「通常到 10 公尺」，上限不明）；「通常到10公尺」上限不明，用整個範圍"
+},
+{
+"key": "f3_filamentflasher",
+"depth": [
+10,
+25
+],
+"basis": "水道和外礁坡的碎石區，也在潟湖，5～35 公尺、通常 10～25 公尺"
+},
+{
+"key": "f3_striatedwrasse",
+"depth": [
+0,
+20
+],
+"basis": "礁坡上的碎石或分枝珊瑚之間，0～61 公尺、通常 20 公尺以淺"
+},
+{
+"key": "f3_yellowbackwrasse",
+"depth": [
+7,
+55
+],
+"basis": "珊瑚茂盛的清澈潟湖和外礁，0～55 公尺、通常 7～55 公尺"
+},
+{
+"key": "f3_peacockrazor",
+"depth": [
+20,
+100
+],
+"basis": "潟湖和外礁的沙底，1～100 公尺、通常 20 公尺以深"
+},
+{
+"key": "f3_forstenparrot",
+"depth": [
+3,
+30
+],
+"basis": "常在浪打的外潟湖和外礁、珊瑚茂盛處，3～30 公尺"
+},
+{
+"key": "f3_darkcapparrot",
+"depth": [
+0,
+20
+],
+"basis": "潟湖和外礁，0～20 公尺"
+},
+{
+"key": "f3_greenthroatparrot",
+"depth": [
+1,
+25
+],
+"basis": "外礁坡和礁台，通常在外礁，1～25 公尺"
+},
+{
+"key": "f3_bleekerparrot",
+"depth": [
+5,
+25
+],
+"basis": "清澈的沿岸和內側礁、潟湖、水道礁，0～35 公尺、通常 5～25 公尺"
+},
+{
+"key": "f4_ferdau",
+"depth": [
+0,
+60
+],
+"basis": "靠近沙灘和礁區的沿岸水域，海水和半淡鹹水，0～60 公尺"
+},
+{
+"key": "f4_orthogrammus",
+"depth": [
+0,
+168
+],
+"basis": "0～168 公尺"
+},
+{
+"key": "f4_papuensis",
+"depth": [
+1,
+50
+],
+"basis": "1～50 公尺"
+},
+{
+"key": "f4_macarellus",
+"depth": [
+40,
+200
+],
+"basis": "0～400 公尺、通常 40～200 公尺"
+},
+{
+"key": "f4_selar",
+"depth": [
+2,
+10
+],
+"basis": "0～170 公尺、通常 2～10 公尺"
+},
+{
+"key": "f4_silky",
+"depth": [
+0,
+500
+],
+"basis": "0～4,000 公尺、通常 0～500 公尺"
+},
+{
+"key": "f4_sandbar",
+"depth": [
+20,
+65
+],
+"basis": "0～500 公尺、通常 20～65 公尺"
+},
+{
+"key": "f4_bowmouth",
+"depth": [
+3,
+90
+],
+"basis": "3～90 公尺"
+},
+{
+"key": "f4_giantguitar",
+"depth": [
+0,
+100
+],
+"basis": "0～100 公尺"
+},
+{
+"key": "f4_porcupineray",
+"depth": [
+15,
+217
+],
+"basis": "15～217 公尺"
+},
+{
+"key": "f4_kuhlmobula",
+"depth": [
+0,
+50
+],
+"basis": "0～50 公尺"
+},
+{
+"key": "f4_crocneedle",
+"depth": [
+0,
+13
+],
+"basis": "0～13 公尺"
+},
+{
+"key": "f4_halfbeak",
+"depth": [
+0,
+6
+],
+"basis": "0～6 公尺"
+},
+{
+"key": "f4_shrimpfish",
+"depth": [
+2,
+42
+],
+"basis": "2～42 公尺"
+},
+{
+"key": "f4_bluepipe",
+"depth": [
+2,
+50
+],
+"basis": "2～50 公尺（有 45 公尺以深的紀錄）"
+},
+{
+"key": "f4_thornyhorse",
+"depth": [
+15,
+40
+],
+"basis": "0～82 公尺、通常 15～40 公尺"
+},
+{
+"key": "f4_seamoth",
+"depth": [
+35,
+90
+],
+"basis": "3～91 公尺、通常 35～90 公尺"
+},
+{
+"key": "f4_stripedfrog",
+"depth": [
+10,
+40
+],
+"basis": "10～219 公尺（通常 40 公尺以淺）"
+},
+{
+"key": "f4_sargassumfish",
+"depth": [
+0,
+2
+],
+"basis": "0～50 公尺、通常 0～2 公尺"
+},
+{
+"key": "f4_eschmeyer",
+"depth": [
+18,
+55
+],
+"basis": "18～55 公尺"
+},
+{
+"key": "f4_volitans",
+"depth": [
+2,
+55
+],
+"basis": "2～55 公尺"
+},
+{
+"key": "f4_sanddiver",
+"depth": [
+5,
+10
+],
+"basis": "10～80 公尺、通常 5～10 公尺；資料自相矛盾（範圍10～80但通常5～10），照「通常」"
+},
+{
+"key": "f4_randalljaw",
+"depth": [
+5,
+32
+],
+"basis": "5～32 公尺"
+},
+{
+"key": "f4_okinawagoby",
+"depth": [
+2,
+15
+],
+"basis": "通常 2～15 公尺"
+},
+{
+"key": "f4_whipgoby",
+"depth": [
+3,
+45
+],
+"basis": "3～45 公尺"
+}
 ]

@@ -12,6 +12,9 @@ export const SURFACE_Y = 7;
 // ---- 岸潛（種子是負數的那一局）：岸邊 → 斜坡下到 30 公尺 → 平底 → 斜坡回到另一處岸邊
 export const SHORE_SLOPE = 900;                           // 岸邊下到 30 公尺的斜坡水平長度（像素）；之後是一直延伸的平底
 export const SHORE_TURN_AIR = 130, SHORE_GO_T = 126, SHORE_BACK_T = 144;   // 岸潛：幾 bar 回頭、去程秒數（200→130）、回程秒數（130→50），耗氣速度跟船潛的海底一樣
+export const TIME_SCALE = 12;                              // 遊戲 1 秒代表真實幾秒（安全停留 15 秒 = 3 分鐘）
+export const ASCENT_MAX = 10;                              // 潛水電腦表：上升超過每分鐘幾公尺算太快
+export const NIGHT_BEAM = 78, NIGHT_HALF = 0.36;          // 夜潛：潛水員手電筒照多遠（像素）、扇形的半角（弧度）
 export const SHORE_MIN = 20;                              // 水深不到這麼多像素（約 2 公尺）的地方沒有礁石和生物
 export const SHORE_ENTRY_T = 5, SHORE_OUT_T = 3;          // 走進水裡、走上岸的秒數
 export const BEACH_Y = -10;                               // 沙灘（陸地）的高度                   // 浮在水面時的高度
@@ -88,6 +91,7 @@ export const SCREEN_CELLS = 8;                 // 一個畫面寬（320px）是�
 export const SCREEN_SCHOOLS_MEAN = 3;         // 一個畫面寬的海底有幾群魚：常態分布的平均
 export const SCREEN_SCHOOLS_SD = 1;           // 標準差
 export const ZONE_SCHOOLS_SD = 1;             // 標準差（調大，出現很多種的機會就變高）
+export const HOME_R = 75, SCHOOL_HOME_R = 150;   // 被趕開後最遠離原本的地方多遠（像素）：定點的生物約 8 公尺、魚群約 16 公尺
 export const CALM_SPEED = 22;                 // 平靜後游回去的速度
 export const FLEE_T: [number, number] = [1.6, 2.4];     // 受驚後逃多久
 export const INK_T = 5;                       // 墨汁擋視線幾秒

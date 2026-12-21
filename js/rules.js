@@ -8,6 +8,9 @@ const SAND_Y = WORLD_H - 16;
 const SURFACE_Y = 7;
 const SHORE_SLOPE = 900;
 const SHORE_TURN_AIR = 130, SHORE_GO_T = 126, SHORE_BACK_T = 144;
+const TIME_SCALE = 12;
+const ASCENT_MAX = 10;
+const NIGHT_BEAM = 78, NIGHT_HALF = 0.36;
 const SHORE_MIN = 20;
 const SHORE_ENTRY_T = 5, SHORE_OUT_T = 3;
 const BEACH_Y = -10;
@@ -72,6 +75,7 @@ const SCREEN_CELLS = 8;
 const SCREEN_SCHOOLS_MEAN = 3;
 const SCREEN_SCHOOLS_SD = 1;
 const ZONE_SCHOOLS_SD = 1;
+const HOME_R = 75, SCHOOL_HOME_R = 150;
 const CALM_SPEED = 22;
 const FLEE_T = [1.6, 2.4];
 const INK_T = 5;
@@ -89,6 +93,7 @@ export {
   AIR_END,
   AIR_MID,
   AIR_START,
+  ASCENT_MAX,
   ASCENT_SPEED,
   BEACH_Y,
   BOARD_M,
@@ -123,6 +128,7 @@ export {
   GATHER_GAP,
   GATHER_T,
   GATHER_WARN,
+  HOME_R,
   INK_R,
   INK_T,
   LOOK_GAP,
@@ -131,6 +137,8 @@ export {
   MAX_PLAYERS,
   MID_FINE,
   NET_EVERY,
+  NIGHT_BEAM,
+  NIGHT_HALF,
   PEER_PREFIX,
   PHONE_MAX,
   PHONE_MIN_H,
@@ -152,6 +160,7 @@ export {
   RING_M,
   ROOF_GAP,
   SAND_Y,
+  SCHOOL_HOME_R,
   SCREEN_CELLS,
   SCREEN_SCHOOLS_MEAN,
   SCREEN_SCHOOLS_SD,
@@ -172,6 +181,7 @@ export {
   SURFACE_Y,
   SURF_T,
   TICK_MS,
+  TIME_SCALE,
   VIEW_H,
   VIEW_W,
   VIEW_X,

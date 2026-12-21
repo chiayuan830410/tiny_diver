@@ -6,7 +6,7 @@ import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from '../terrai
 import { hash } from '../util.js';
 import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
-import { addCreature, freeY, restY, depthFit, topY } from './creatures.js';
+import { addCreature, freeY, restY, depthFit, topY, activeNow } from './creatures.js';
 
 let curCell: number | undefined, curLm: number | undefined;   // 現在正在生成的是哪一格、哪一個大地形（記在生物身上）
 let inSchool = false;   // 魚群：整群的中心已經擲過深度的骰子，每一隻不再各擲一次
@@ -14,7 +14,7 @@ let inSchool = false;   // 魚群：整群的中心已經擲過深度的骰子�
 function place(g: Game, key: string, x: number, y: number, init: Partial<Creature> = {}): Creature {
   const s = SPECIES[SP[key]], fit = inSchool || Math.random() < depthFit(s, y);   // 深度不是絕對：範圍外照常態分布的機率出現
   const roomy = g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= Math.max(s.hh * 2 + 8, s.hw * 3);   // 岸潛的淺處：水深要放得下牠（至少身長的 1.5 倍）
-  if (!s.parked && roomy && fit && y >= topY(s) && y <= SAND_Y) { const c = addCreature(g, key, x, y, init); c.cell = curCell; c.lmz = curLm; return c; }
+  if (!s.parked && activeNow(g, s) && roomy && fit && y >= topY(s) && y <= SAND_Y) { const c = addCreature(g, key, x, y, init); c.cell = curCell; c.lmz = curLm; return c; }
   const n = g.cr.length, c = addCreature(g, key, x, y, init);
   g.cr.length = n; c.dead = true;
   return c;
@@ -40,6 +40,7 @@ export function school(g: Game, key: string, x: number, y: number, n?: number, t
   n = n ?? (P.nLog ? Math.round(clamp(P.nLog[0] * Math.exp(P.nLog[1] * Math.sqrt(-2 * Math.log(Math.max(1e-9, Math.random()))) * Math.cos(6.2832 * Math.random())), P.n[0], P.n[1])) : Math.round(rand(P.n[0], P.n[1])));
   const dlo = topY(SPECIES[SP[key]]), dhi = SAND_Y;
   if (g.seed < 0 && (y > groundY(g.seed, x) - 6 || groundY(g.seed, x) - SURFACE_Y < 30)) return;   // 岸潛：中心在海床裡，或水深不到 3 公尺：不放魚群
+  if (!activeNow(g, SPECIES[SP[key]])) return;   // 這個時段不出來
   if (SPECIES[SP[key]].parked || y < dlo || y > dhi || Math.random() >= depthFit(SPECIES[SP[key]], y)) return;   // 暫時不出現的，或整群的中心不在牠常出現的深度：不放
   const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band: [number, number] = [Math.max(8, dlo, y - spread - 6), Math.min(SAND_Y - 8, dhi, y + spread + 6)];
   inSchool = true;
@@ -269,7 +270,7 @@ export function spawnCell(g: Game, i: number): void {
       const j = Math.floor(hash((g.seed * 2749 + seg * 389 + k * 61) | 0) * keys.length);
       for (let t = 0; t < keys.length; t++) {   // 抽到的魚種不適合這一格（棲地或深度不對）就換下一種
         const key = keys[(j + t) % keys.length], y = SCHOOL_AT[key](S0, SY, F.g0);
-        if (y === null) continue;
+        if (y === null || !activeNow(g, SPECIES[SP[key]])) continue;
         if (depthFit(SPECIES[SP[key]], y) < 0.05) continue;
         school(g, key, cx + 20, y, undefined, TIGHT[key]); break;
       }
@@ -310,6 +311,7 @@ export function spawnAround(g: Game): void {
 /** 安全停留：教練灑飼料。飼料的味道把遠處的魚引過來；魚聚多了，礁鯊也可能跟來獵食 */
 export function feedArrivals(g: Game): void {
   const c = g.coach; curCell = undefined; curLm = undefined;
+  inSchool = true;   // 被飼料引來的魚是從別的地方游過來的，不擲深度的骰子
   for (let i = 0; i < FEED_FISH; i++) {
     const side = i % 2 ? 1 : -1, x = c.x + side * rand(130, 200), y = clamp(c.y + rand(-30, 45), 8, Math.min(SAND_Y - 10, groundY(g.seed, x) - 6));
     if (i < 10) place(g, i < 6 ? 'sgt' : 'grunt', x, freeY(g, 'sgt', x, y), { vx: -side * 12, home: { x: c.x, y: c.y + 10, r: 0 } });
@@ -319,4 +321,5 @@ export function feedArrivals(g: Game): void {
     const side = Math.random() < 0.5 ? 1 : -1;
     cruise(g, Math.random() < 0.5 ? 'btip' : 'grey', c.x + side * rand(230, 290), clamp(c.y + rand(10, 40), 14, Math.min(SAND_Y - 20, groundY(g.seed, c.x) - 10)), -side * 16, 2, 0.7, { pcd: rand(3, 6) });
   }
+  inSchool = false;
 }

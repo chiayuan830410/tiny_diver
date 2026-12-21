@@ -1,11 +1,11 @@
-import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.6";
-import { fmt, hash } from "../util.js?v=1.0.6";
-import { ASCENT_SPEED, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.6";
-import { PH } from "../sim/types.js?v=1.0.6";
-import { coachDist } from "../sim/coach.js?v=1.0.6";
-import { $, esc } from "./dom.js?v=1.0.6";
-import { S } from "./state.js?v=1.0.6";
-import { view } from "./view.js?v=1.0.6";
+import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.11";
+import { fmt, hash } from "../util.js?v=1.0.11";
+import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.11";
+import { PH } from "../sim/types.js?v=1.0.11";
+import { coachDist } from "../sim/coach.js?v=1.0.11";
+import { $, esc } from "./dom.js?v=1.0.11";
+import { S } from "./state.js?v=1.0.11";
+import { view } from "./view.js?v=1.0.11";
 let last = 0;
 const DC = { ph: -99, t0: 0, max: 0, y: 0, at: 0, rate: 0 };
 function bannerText(now) {
@@ -13,7 +13,8 @@ function bannerText(now) {
   if (now - S.caughtAt < 1500) return [`\u88AB\u6559\u7DF4\u6293\u5230\uFF01\u7F70 ${fmt(S.caughtAmt)}`, true];
   if (now - S.hurtAt < 1500) return [S.hurtMsg, true];
   const shore = S.seed < 0;
-  if (S.ph === PH.ENTRY) return shore ? ["\u5CB8\u6F5B\uFF1A\u5F9E\u6C99\u7058\u8D70\u9032\u6C34\u88E1", false] : [me && me.state === 2 ? "\u8239\u6F5B\uFF1A\u8DE8\u6B65\u5165\u6C34" : "\u8DDF\u8457\u6559\u7DF4\u4E0B\u6F5B\u5230\u6D77\u5E95", false];
+  const nt = S.night ? "\u591C\u6F5B\u30FB" : "";
+  if (S.ph === PH.ENTRY) return shore ? [`${nt}\u5CB8\u6F5B\uFF1A\u5F9E\u6C99\u7058\u8D70\u9032\u6C34\u88E1`, false] : [me && me.state === 2 ? `${nt}\u8239\u6F5B\uFF1A\u8DE8\u6B65\u5165\u6C34` : "\u8DDF\u8457\u6559\u7DF4\u4E0B\u6F5B\u5230\u6D77\u5E95", false];
   if (me && me.dpv > 0 && S.ph === PH.BOTTOM && !calling) return [`\u6C34\u63A8\u4E2D\uFF0C\u9084\u6709 ${me.dpv} \u79D2`, false];
   if (S.gw > 0) return [`\u6559\u7DF4\u6416\u9234\u4E86\uFF01${Math.ceil(S.gw)} \u79D2\u5F8C\u96C6\u5408\uFF0C\u56DE\u5230\u5708\u5708\u5167`, false];
   if (S.ga > 0) return [`\u96C6\u5408\u4E2D\uFF0C\u9084\u6709 ${Math.ceil(S.ga)} \u79D2\uFF0C${fine}`, true];
@@ -78,11 +79,11 @@ function updateHud(now) {
   $("dcAirBar").style.width = S.air / AIR_START * 100 + "%";
   $("dc").classList.toggle("low", S.air <= WARN_AIR);
   $("dcLeft").textContent = S.ph === PH.BOTTOM ? `${shoreDive ? "\u56DE\u982D" : "\u5230100bar"} ${mmss(left)}` : shoreDive && S.ph === PH.DEPLOY ? `\u5230\u5CB8 ${mmss(left)}` : "";
-  const fast = DC.rate > ASCENT_SPEED / PXM * 1.5, rt = $("dcRate");
-  rt.textContent = !inWater ? "" : fast ? "\u25B2 \u4E0A\u5347\u592A\u5FEB" : DC.rate > 0.15 ? `\u25B2 ${DC.rate.toFixed(1)} m/s` : DC.rate < -0.15 ? `\u25BC ${(-DC.rate).toFixed(1)} m/s` : "\u2014 \u6301\u5E73";
+  const mpm = DC.rate * 60 / TIME_SCALE, fast = mpm > ASCENT_MAX, rt = $("dcRate");
+  rt.textContent = !inWater ? "" : fast ? `\u25B2 ${Math.round(mpm)} m/\u5206 \u592A\u5FEB` : mpm > 1 ? `\u25B2 ${Math.round(mpm)} m/\u5206` : mpm < -1 ? `\u25BC ${Math.round(-mpm)} m/\u5206` : "\u2014 \u6301\u5E73";
   rt.classList.toggle("warn", fast);
   const rs = Math.round(S.sl * 180 / STOP_T);
-  $("dcStat").textContent = (shoreDive ? "\u5CB8\u6F5B" : "\u8239\u6F5B") + "\uFF5C" + (S.ph === PH.ENTRY ? "\u5165\u6C34" : S.ph === PH.BOTTOM ? shoreDive ? "\u4E0B\u6F5B" : "\u6D77\u5E95" : S.ph === PH.DEPLOY ? shoreDive ? "\u56DE\u7A0B" : "\u6E96\u5099\u4E0A\u5347" : S.ph === PH.STOP ? `\u5B89\u5168\u505C\u7559 5m ${mmss(rs)}` : S.ph === PH.ASCEND ? "\u4E0A\u5347" : shoreDive ? "\u5CB8\u908A\u96C6\u5408" : "\u6C34\u9762");
+  $("dcStat").textContent = (shoreDive ? "\u5CB8\u6F5B" : "\u8239\u6F5B") + (S.night ? "\u30FB\u591C" : "") + "\uFF5C" + (S.ph === PH.ENTRY ? "\u5165\u6C34" : S.ph === PH.BOTTOM ? shoreDive ? "\u4E0B\u6F5B" : "\u6D77\u5E95" : S.ph === PH.DEPLOY ? shoreDive ? "\u56DE\u7A0B" : "\u6E96\u5099\u4E0A\u5347" : S.ph === PH.STOP ? `\u5B89\u5168\u505C\u7559 5m ${mmss(rs)}` : S.ph === PH.ASCEND ? "\u4E0A\u5347" : shoreDive ? "\u5CB8\u908A\u96C6\u5408" : "\u6C34\u9762");
   const [msg, red] = bannerText(now), b = $("banner");
   b.textContent = msg;
   b.classList.toggle("hidden", !msg);

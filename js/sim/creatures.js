@@ -1,9 +1,9 @@
-import { SPECIES, SP } from "../species.js?v=1.0.6";
-import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL } from "../rules.js?v=1.0.6";
-import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.6";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.6";
-import { PH } from "./types.js?v=1.0.6";
-import { stepSchools } from "./boids.js?v=1.0.6";
+import { SPECIES, SP } from "../species.js?v=1.0.11";
+import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R } from "../rules.js?v=1.0.11";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.11";
+import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.11";
+import { PH } from "./types.js?v=1.0.11";
+import { stepSchools } from "./boids.js?v=1.0.11";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -43,6 +43,7 @@ function addCreature(g, key, x, y, init = {}) {
   Object.assign(c, init);
   if (st === "cruise" && !c.cruise) c.cruise = { vx: -10, amp: 2, wf: 0.7, by: y };
   g.cr.push(c);
+  c.org = c.home ? { x: c.home.x, y: c.home.y } : { x: c.x, y: c.y };
   return c;
 }
 function depthNorm(s) {
@@ -62,6 +63,7 @@ function depthFit(s, y) {
   return Math.min(1, Math.exp(-0.5 * (z * z - z0 * z0)));
 }
 const moveFit = (s, y) => Math.min(1, depthFit(s, y) / 0.135);
+const activeNow = (g, s) => s.act === "both" || !s.act || s.act === "night" === g.night;
 const topY = (s) => SURFACE_Y + Math.min(s.hh, 8) + 2;
 function freeY(g, key, x, y) {
   const s = SPECIES[SP[key]], hw = Math.min(s.hw, 13), hh = Math.min(s.hh, 8);
@@ -162,12 +164,10 @@ function calm(g, c) {
   if (!busy) {
     c.tx = h.x;
     c.ty = h.y;
-  } else if (s.bottom || s.move === "still") {
-    c.tx = c.x;
-    c.ty = restY(g, s.key, c.x);
   } else {
-    c.tx = c.x;
-    c.ty = clamp(c.y, 20, groundY(g.seed, c.x) - 8);
+    const nx = c.org ? clamp(c.x, c.org.x - HOME_R, c.org.x + HOME_R) : c.x;
+    c.tx = nx;
+    c.ty = s.bottom || s.move === "still" ? restY(g, s.key, nx) : clamp(c.y, 20, groundY(g.seed, nx) - 8);
   }
   c.st = "return";
   c.rs = CALM_SPEED;
@@ -364,7 +364,7 @@ function stepOne(g, c, s, dt, divers, tick) {
           c.rs = 55;
           break;
         }
-        const nx = c.home.x + Math.sin(g.time * 1.3 + c.ph) * c.home.r, ny = c.home.y + Math.sin(g.time * 2.1 + c.ph * 2) * c.home.r * 0.5;
+        const nx = c.home.x + Math.sin(g.time * 1.3 + c.ph) * c.home.r, ny = Math.max(topY(s), c.home.y + Math.sin(g.time * 2.1 + c.ph * 2) * c.home.r * 0.5);
         if (!solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) {
           c.x = nx;
           c.y = ny;
@@ -626,6 +626,7 @@ function stepCreatures(g, dt) {
   g.cr = g.cr.filter((c) => !c.dead);
 }
 export {
+  activeNow,
   addCreature,
   calm,
   depthBand,

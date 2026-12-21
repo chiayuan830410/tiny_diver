@@ -11,7 +11,7 @@ export const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, P
 export type DiverSnap = [id: string, x: number, y: number, score: number, charge: number, state: number, face: number, reach: number, dpv: number];
 export type CreatureSnap = [id: number, sp: number, x: number, y: number, look: number, dir: number];
 export interface Snap {
-  t: 's'; sd: number; a: number; ph: number; gw: number; ga: number; dp: number; sl: number;
+  t: 's'; sd: number; nt: number; a: number; ph: number; gw: number; ga: number; dp: number; sl: number;
   c: [number, number, number, number, number];   // 教練：x、y、狀態、有沒有水推、往哪邊游
   d: DiverSnap[]; ev: GEvent[]; cr: CreatureSnap[];
 }
@@ -36,7 +36,7 @@ function dir(c: Creature): number {
 export function makeSnap(g: Game): Snap {
   const c = g.coach;
   const s: Snap = {
-    t: 's', sd: g.seed, a: r1(g.air), ph: g.ph, gw: r1(g.gw), ga: r1(g.ga), dp: Math.round(g.dp * 100) / 100,
+    t: 's', sd: g.seed, nt: g.night ? 1 : 0, a: r1(g.air), ph: g.ph, gw: r1(g.gw), ga: r1(g.ga), dp: Math.round(g.dp * 100) / 100,
     sl: g.ph === PH.STOP ? Math.ceil(g.pt) : g.ph === PH.BOAT ? r1(g.pt) : 0,
     c: [r1(c.x), r1(c.y), c.st === 0 && c.stop > 0 && g.ph === PH.BOTTOM ? 3 : c.st, c.dpv > 0 ? 1 : 0, c.dir],
     d: [...g.divers.values()].map(d => [

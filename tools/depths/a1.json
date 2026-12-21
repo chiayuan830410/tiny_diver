@@ -1,1766 +1,1766 @@
 [
- {
-  "key": "mimicsurgeon",
-  "depth": [
-   5,
-   40
-  ],
-  "basis": "潟湖和外礁，珊瑚、岩石、沙混合的地方，通常 5～40 公尺"
- },
- {
-  "key": "sailfin",
-  "depth": [
-   2,
-   30
-  ],
-  "basis": "潟湖和外礁，常在淺的、有遮蔽或混濁的礁區，通常 2～30 公尺"
- },
- {
-  "key": "bignose",
-  "depth": [
-   1,
-   50
-  ],
-  "basis": "深潟湖和外礁，1～50 公尺"
- },
- {
-  "key": "sleekunicorn",
-  "depth": [
-   10,
-   137
-  ],
-  "basis": "清澈的潟湖和外礁坡，通常 10～137 公尺"
- },
- {
-  "key": "picasso",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "wedgetail",
-  "depth": [
-   0,
-   20
-  ],
-  "basis": "有湧浪的淺外礁，常在裸岩或溝槽地形，0～20 公尺"
- },
- {
-  "key": "scythe",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "halfmoon",
-  "depth": [
-   0,
-   80
-  ],
-  "basis": "0～80 公尺"
- },
- {
-  "key": "pinktail",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "blackdurgon",
-  "depth": [
-   0,
-   20
-  ],
-  "basis": "清澈的外礁、靠近陡坡的礁脊，通常 0～20 公尺"
- },
- {
-  "key": "yellowmargin",
-  "depth": [
-   2,
-   80
-  ],
-  "basis": "沿岸到內礁、潟湖坡，常在多泥的地方，2～80 公尺"
- },
- {
-  "key": "orangelined",
-  "depth": [
-   0,
-   60
-  ],
-  "basis": "珊瑚茂盛的深潟湖和外礁，0～60 公尺"
- },
- {
-  "key": "blackspotted",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "whitespotted",
-  "depth": [
-   1,
-   50
-  ],
-  "basis": "外礁坡、內礁台、潟湖、河口，1～50 公尺"
- },
- {
-  "key": "starry",
-  "depth": [
-   3,
-   58
-  ],
-  "basis": "成魚在清澈的潟湖和外礁，3～58 公尺"
- },
- {
-  "key": "mappuffer",
-  "depth": [
-   4,
-   30
-  ],
-  "basis": "清澈的潟湖和有遮蔽的外礁，通常靠近深的陡坡，4～30 公尺"
- },
- {
-  "key": "valentini",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "blotchedporc",
-  "depth": [
-   15,
-   30
-  ],
-  "basis": "礁緣和礁坡，通常 15～30 公尺"
- },
- {
-  "key": "spottedbox",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "清澈的潟湖和外礁，成魚在礁脊和礁坡，0～30 公尺"
- },
- {
-  "key": "redbreast",
-  "depth": [
-   4,
-   40
-  ],
-  "basis": "潟湖和外礁，珊瑚、沙、碎石混合的地方，通常 4～40 公尺"
- },
- {
-  "key": "checkerboard",
-  "depth": [
-   1,
-   30
-  ],
-  "basis": "潟湖和外礁的沙地、陡坡，通常 1～30 公尺"
- },
- {
-  "key": "birdwrasse",
-  "depth": [
-   2,
-   30
-  ],
-  "basis": "珊瑚茂盛的潟湖和外礁，通常 2～30 公尺"
- },
- {
-  "key": "axilspot",
-  "depth": [
-   5,
-   20
-  ],
-  "basis": "珊瑚茂盛的外礁坡，常在洞穴附近，通常 5～20 公尺"
- },
- {
-  "key": "spottedwrasse",
-  "depth": [
-   5,
-   50
-  ],
-  "basis": "外礁有珊瑚、碎石、沙、軟珊瑚或海綿的地方，通常 5～50 公尺"
- },
- {
-  "key": "thicklip",
-  "depth": [
-   5,
-   30
-  ],
-  "basis": "礁台、潟湖和外礁，通常 5～30 公尺"
- },
- {
-  "key": "slingjaw",
-  "depth": [
-   0,
-   50
-  ],
-  "basis": "珊瑚茂盛的潟湖和外礁，成魚沿著深坡或陡坡，0～50 公尺"
- },
- {
-  "key": "bluebarred",
-  "depth": [
-   1,
-   90
-  ],
-  "basis": "潟湖和外礁、礁坡和陡坡，1～90 公尺"
- },
- {
-  "key": "ember",
-  "depth": [
-   1,
-   36
-  ],
-  "basis": "外礁的岩石或珊瑚底質、多巨石的斜坡，1～36 公尺"
- },
- {
-  "key": "tigergr",
-  "depth": [
-   1,
-   60
-  ],
-  "basis": "清澈的潟湖礁柱、水道和外礁坡，1～60 公尺"
- },
- {
-  "key": "giantgr",
-  "depth": [
-   0,
-   50
-  ],
-  "basis": "洞穴、沉船、河口都有，通常 50 公尺以淺"
- },
- {
-  "key": "lyretail",
-  "depth": [
-   15,
-   null
-  ],
-  "basis": "島嶼和外海的礁，通常在 15 公尺以深（資料沒寫最深，最深填 null）"
- },
- {
-  "key": "peacock",
-  "depth": [
-   1,
-   15
-  ],
-  "basis": "珊瑚區，通常 1～15 公尺"
- },
- {
-  "key": "orientalsweet",
-  "depth": [
-   2,
-   25
-  ],
-  "basis": "珊瑚礁和近岸岩礁，2～25 公尺"
- },
- {
-  "key": "linedsweet",
-  "depth": [
-   1,
-   50
-  ],
-  "basis": "潟湖和外礁的珊瑚坡，1～50 公尺"
- },
- {
-  "key": "spangled",
-  "depth": [
-   10,
-   75
-  ],
-  "basis": "珊瑚礁、潟湖、海草床、沙地，10～75 公尺"
- },
- {
-  "key": "bigeyebream",
-  "depth": [
-   5,
-   30
-  ],
-  "basis": "珊瑚礁旁的沙地和碎石，通常 5～30 公尺"
- },
- {
-  "key": "manybar",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "sergeant",
-  "depth": [
-   0,
-   15
-  ],
-  "basis": "外礁坡上緣和近岸岩礁，0～15 公尺"
- },
- {
-  "key": "saddlebfly",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "ornate",
-  "depth": [
-   0,
-   36
-  ],
-  "basis": "水清、珊瑚茂盛的潟湖和外礁，0～36 公尺"
- },
- {
-  "key": "blackback",
-  "depth": [
-   2,
-   20
-  ],
-  "basis": "珊瑚茂盛的礁台、潟湖和外礁，2～20 公尺"
- },
- {
-  "key": "kleinii",
-  "depth": [
-   10,
-   null
-  ],
-  "basis": "珊瑚礁，常在 10 公尺以深（資料沒寫最深，最深填 null）"
- },
- {
-  "key": "chevron",
-  "depth": [
-   0,
-   10
-  ],
-  "basis": "淺潟湖和半遮蔽的外礁，通常 10 公尺以淺"
- },
- {
-  "key": "vagabond",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "礁台、潟湖和外礁，0～30 公尺"
- },
- {
-  "key": "latticed",
-  "depth": [
-   0,
-   15
-  ],
-  "basis": "潟湖和外礁，0～15 公尺"
- },
- {
-  "key": "baroness",
-  "depth": [
-   5,
-   20
-  ],
-  "basis": "潟湖和外礁，5～20 公尺"
- },
- {
-  "key": "pennant",
-  "depth": [
-   2,
-   60
-  ],
-  "basis": "珊瑚茂盛的礁台、潟湖和外礁，2～60 公尺"
- },
- {
-  "key": "horned",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "深潟湖和陡峭的外礁坡，0～30 公尺"
- },
- {
-  "key": "bicolorangel",
-  "depth": [
-   1,
-   25
-  ],
-  "basis": "潟湖、水道、有遮蔽的外礁坡，珊瑚和碎石區，1～25 公尺"
- },
- {
-  "key": "pearlscale",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "潟湖和外礁，主要在珊瑚茂盛的地方，0～30 公尺"
- },
- {
-  "key": "sixbar",
-  "depth": [
-   3,
-   60
-  ],
-  "basis": "珊瑚茂盛的潟湖和外礁，3～60 公尺"
- },
- {
-  "key": "lamarck",
-  "depth": [
-   10,
-   50
-  ],
-  "basis": "淺的礁脊和靠近陡坡的深礁，10～50 公尺"
- },
- {
-  "key": "vermiculated",
-  "depth": [
-   1,
-   20
-  ],
-  "basis": "大陸棚的礁區，1～20 公尺"
- },
- {
-  "key": "firegoby",
-  "depth": [
-   6,
-   28
-  ],
-  "basis": "外礁坡上緣，通常 6～28 公尺"
- },
- {
-  "key": "dartfish",
-  "depth": [
-   2,
-   15
-  ],
-  "basis": "外礁坡、潟湖和海灣，通常 2～15 公尺"
- },
- {
-  "key": "sleepergoby",
-  "depth": [
-   1,
-   6
-  ],
-  "basis": "清澈的外潟湖和外礁的硬底、沙和碎石上，通常 1～6 公尺"
- },
- {
-  "key": "bicolorblenny",
-  "depth": [
-   1,
-   25
-  ],
-  "basis": "清澈的潟湖和外礁，珊瑚和長藻的岩石混合處，1～25 公尺"
- },
- {
-  "key": "fangblenny",
-  "depth": [
-   1,
-   20
-  ],
-  "basis": "有遮蔽的潟湖和外礁，1～20 公尺"
- },
- {
-  "key": "falsecleaner",
-  "depth": [
-   1,
-   25
-  ],
-  "basis": "潟湖、礁台和外礁坡，1～25 公尺"
- },
- {
-  "key": "jewelledblenny",
-  "depth": [
-   0,
-   8
-  ],
-  "basis": "礁台、潟湖、外礁，0～8 公尺"
- },
- {
-  "key": "royaldotty",
-  "depth": [
-   0,
-   15
-  ],
-  "basis": "從淺的沿岸到外礁陡坡，通常 0～15 公尺"
- },
- {
-  "key": "purpleanthias",
-  "depth": [
-   10,
-   35
-  ],
-  "basis": "外礁坡，通常 10～35 公尺"
- },
- {
-  "key": "squarespot",
-  "depth": [
-   0,
-   25
-  ],
-  "basis": "通常 0～25 公尺"
- },
- {
-  "key": "fivelinecard",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "banggai",
-  "depth": [
-   1,
-   2
-  ],
-  "basis": "多泥沙、有海草的地方，0～16 公尺，通常 1～2 公尺"
- },
- {
-  "key": "pajama",
-  "depth": [
-   1,
-   14
-  ],
-  "basis": "1～14 公尺"
- },
- {
-  "key": "sabre",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "frecklehawk",
-  "depth": [
-   5,
-   35
-  ],
-  "basis": "潟湖和外礁，通常 5～35 公尺"
- },
- {
-  "key": "pixyhawk",
-  "depth": [
-   10,
-   25
-  ],
-  "basis": "珊瑚茂盛的潟湖、水道和外礁，通常 10～25 公尺"
- },
- {
-  "key": "longnosehawk",
-  "depth": [
-   25,
-   null
-  ],
-  "basis": "陡峭的外礁坡，住在大型海扇和黑珊瑚上，通常 25 公尺以深（資料沒寫最深，最深填 null）"
- },
- {
-  "key": "mandarin",
-  "depth": [
-   1,
-   18
-  ],
-  "basis": "有遮蔽的淺潟湖和近岸礁，多泥、有珊瑚和碎石的底質，1～18 公尺"
- },
- {
-  "key": "spotfinlion",
-  "depth": [
-   2,
-   86
-  ],
-  "basis": "潟湖和外礁，2～86 公尺"
- },
- {
-  "key": "zebralion",
-  "depth": [
-   3,
-   60
-  ],
-  "basis": "礁台、潟湖、洞穴，通常 3～60 公尺"
- },
- {
-  "key": "bicolorcleaner",
-  "depth": [
-   2,
-   20
-  ],
-  "basis": "潟湖和外礁，通常 2～20 公尺"
- },
- {
-  "key": "rockmover",
-  "depth": [
-   3,
-   14
-  ],
-  "basis": "礁台、潟湖和外礁的沙和碎石區，通常 3～14 公尺"
- },
- {
-  "key": "meyeri",
-  "depth": [
-   2,
-   25
-  ],
-  "basis": "珊瑚茂盛的潟湖和外礁，2～25 公尺"
- },
- {
-  "key": "giantmoray",
-  "depth": [
-   0,
-   50
-  ],
-  "basis": "潟湖和外礁、深的陡坡，0～50 公尺"
- },
- {
-  "key": "honeycomb",
-  "depth": [
-   1,
-   50
-  ],
-  "basis": "大陸型礁區的礁台和外礁坡，1～50 公尺"
- },
- {
-  "key": "ribbon",
-  "depth": [
-   1,
-   67
-  ],
-  "basis": "潟湖和外礁，躲在沙或碎石裡，1～67 公尺"
- },
- {
-  "key": "snowflake",
-  "depth": [
-   0,
-   10
-  ],
-  "basis": "潮間帶礁台和淺的潟湖、外礁的岩石和珊瑚間，通常 10 公尺以淺"
- },
- {
-  "key": "snakeeel",
-  "depth": [
-   0,
-   35
-  ],
-  "basis": "淺沙地和海草床，0～35 公尺"
- },
- {
-  "key": "kuda",
-  "depth": [
-   0,
-   8
-  ],
-  "basis": "礁區、海草、藻類、河口，通常 0～8 公尺"
- },
- {
-  "key": "redfinpipe",
-  "depth": [
-   0,
-   3
-  ],
-  "basis": "淺的碎石和沙地、通常半泥質，多在 0～3 公尺"
- },
- {
-  "key": "ringedpipe",
-  "depth": [
-   5,
-   56
-  ],
-  "basis": "潮池、潟湖、外礁坡的洞穴和縫隙，5～56 公尺"
- },
- {
-  "key": "stonefish",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "礁台和淺潟湖的沙或碎石區，0～30 公尺"
- },
- {
-  "key": "tasseled",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "giantfrog",
-  "depth": [
-   0,
-   20
-  ],
-  "basis": "常在海綿之間和碼頭樁上，通常 20 公尺以淺"
- },
- {
-  "key": "weedy",
-  "depth": [
-   10,
-   null
-  ],
-  "basis": "岩礁或珊瑚區靠近藻類的地方、軟底的水道，10 公尺以深（資料沒寫最深，最深填 null）"
- },
- {
-  "key": "harlequinfile",
-  "depth": [
-   1,
-   35
-  ],
-  "basis": "潟湖和外礁，1～35 公尺"
- },
- {
-  "key": "pyramid",
-  "depth": [
-   0,
-   60
-  ],
-  "basis": "0～60 公尺"
- },
- {
-  "key": "whitemouth",
-  "depth": [
-   1,
-   36
-  ],
-  "basis": "珊瑚茂盛的潟湖和外礁，1～36 公尺以上"
- },
- {
-  "key": "ghostpipe",
-  "depth": [
-   4,
-   35
-  ],
-  "basis": "有流的礁緣，4～35 公尺"
- },
- {
-  "key": "scrawled",
-  "depth": [
-   3,
-   20
-  ],
-  "basis": "潟湖和外礁、深的沿岸斜坡，通常 3～20 公尺"
- },
- {
-  "key": "spanish",
-  "depth": [
-   10,
-   70
-  ],
-  "basis": "大陸棚邊緣到淺的沿岸，10～70 公尺"
- },
- {
-  "key": "dogtooth",
-  "depth": [
-   0,
-   250
-  ],
-  "basis": "外海的珊瑚礁周圍，0～250 公尺"
- },
- {
-  "key": "mackerel",
-  "depth": [
-   20,
-   90
-  ],
-  "basis": "沿岸海灣、港口和深潟湖，20～90 公尺"
- },
- {
-  "key": "yellowback",
-  "depth": [
-   5,
-   60
-  ],
-  "basis": "珊瑚礁和潟湖，5～60 公尺"
- },
- {
-  "key": "lunar",
-  "depth": [
-   0,
-   50
-  ],
-  "basis": "沿岸珊瑚礁，主要在陡峭的外礁，0～50 公尺"
- },
- {
-  "key": "tile",
-  "depth": [
-   0,
-   60
-  ],
-  "basis": "0～60 公尺"
- },
- {
-  "key": "paddletail",
-  "depth": [
-   1,
-   150
-  ],
-  "basis": "珊瑚礁，1～150 公尺"
- },
- {
-  "key": "blacktail",
-  "depth": [
-   1,
-   80
-  ],
-  "basis": "潟湖和半遮蔽的外礁，1～80 公尺"
- },
- {
-  "key": "jobfish",
-  "depth": [
-   0,
-   180
-  ],
-  "basis": "深潟湖、水道和外礁的開闊水域，0～180 公尺"
- },
- {
-  "key": "sailfinsnap",
-  "depth": [
-   5,
-   60
-  ],
-  "basis": "珊瑚礁附近的沙地上，5～60 公尺"
- },
- {
-  "key": "bigscale",
-  "depth": [
-   3,
-   15
-  ],
-  "basis": "礁台、水道和外礁坡的洞穴和岩棚，通常 3～15 公尺"
- },
- {
-  "key": "sammara",
-  "depth": [
-   0,
-   46
-  ],
-  "basis": "海草床和硬底，常在分枝狀軸孔珊瑚附近，0～46 公尺"
- },
- {
-  "key": "greathammer",
-  "depth": [
-   1,
-   100
-  ],
-  "basis": "沿岸到半大洋，常靠近礁和底層，通常 1～100 公尺"
- },
- {
-  "key": "blotchedray",
-  "depth": [
-   20,
-   60
-  ],
-  "basis": "從淺潟湖到外礁坡，通常 20～60 公尺"
- },
- {
-  "key": "devilfish",
-  "depth": [
-   5,
-   80
-  ],
-  "basis": "潟湖和外礁的開闊沙地或泥地，5～80 公尺"
- },
- {
-  "key": "mullet",
-  "depth": [
-   0,
-   20
-  ],
-  "basis": "潟湖、礁台、港口，0～20 公尺"
- },
- {
-  "key": "teira",
-  "depth": [
-   3,
-   25
-  ],
-  "basis": "有遮蔽的海灣、潟湖和外礁，3～25 公尺"
- },
- {
-  "key": "pinnatus",
-  "depth": [
-   15,
-   30
-  ],
-  "basis": "成魚在陡峭外礁坡的岩棚下，15～30 公尺"
- },
- {
-  "key": "mono",
-  "depth": [
-   0,
-   12
-  ],
-  "basis": "海灣、紅樹林河口、多泥的沿岸礁，0～12 公尺"
- },
- {
-  "key": "chub",
-  "depth": [
-   0,
-   45
-  ],
-  "basis": "外礁台、潟湖和外礁，0～45 公尺"
- },
- {
-  "key": "mahi",
-  "depth": [
-   5,
-   10
-  ],
-  "basis": "大洋和近海的表層，通常 5～10 公尺"
- },
- {
-  "key": "cobia",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "sprat",
-  "depth": [
-   0,
-   50
-  ],
-  "basis": "近岸、潟湖和礁緣，0～50 公尺"
- },
- {
-  "key": "lizardfish",
-  "depth": [
-   5,
-   60
-  ],
-  "basis": "通常 5～60 公尺"
- },
- {
-  "key": "sandperch",
-  "depth": [
-   2,
-   22
-  ],
-  "basis": "淺潟湖和有遮蔽的外礁的沙和碎石底，2～22 公尺"
- },
- {
-  "key": "crocodile",
-  "depth": [
-   2,
-   3
-  ],
-  "basis": "有遮蔽或半開放礁區的沙或碎石底，也在珊瑚礁和紅樹林，通常 2～3 公尺"
- },
- {
-  "key": "cowfish",
-  "depth": [
-   1,
-   50
-  ],
-  "basis": "近岸的泥或沙地、海灣、河口、靠近礁石的藻場，通常 1～50 公尺"
- },
- {
-  "key": "sweeper",
-  "depth": [
-   0,
-   36
-  ],
-  "basis": "清澈的淺潟湖和外礁、礁緣，0～36 公尺"
- },
- {
-  "key": "foxface",
-  "depth": [
-   1,
-   30
-  ],
-  "basis": "珊瑚茂盛的潟湖和外礁，常在鹿角珊瑚之間，通常 1～30 公尺"
- },
- {
-  "key": "goldspotted",
-  "depth": [
-   0,
-   25
-  ],
-  "basis": "混濁的近岸礁和紅樹林，0～25 公尺"
- },
- {
-  "key": "masked",
-  "depth": [
-   2,
-   30
-  ],
-  "basis": "珊瑚茂盛的淺潟湖和外礁，通常 2～30 公尺"
- },
- {
-  "key": "harlequinsweet",
-  "depth": [
-   1,
-   30
-  ],
-  "basis": "珊瑚茂盛、水清的潟湖和外礁，1～30 公尺"
- },
- {
-  "key": "honeyfile",
-  "depth": [
-   6,
-   35
-  ],
-  "basis": "外海的珊瑚礁，通常 6～35 公尺"
- },
- {
-  "key": "hardwicke",
-  "depth": [
-   0,
-   15
-  ],
-  "basis": "淺潟湖、外礁和斷崖，0～15 公尺"
- },
- {
-  "key": "bluntwrasse",
-  "depth": [
-   1,
-   15
-  ],
-  "basis": "淺潟湖、外礁和礁台，通常 1～15 公尺"
- },
- {
-  "key": "canarywrasse",
-  "depth": [
-   15,
-   60
-  ],
-  "basis": "礁緣和沙、碎石區，2～70 公尺、通常 15～60 公尺"
- },
- {
-  "key": "fairywrasse",
-  "depth": [
-   5,
-   20
-  ],
-  "basis": "潟湖、水道和外礁坡，通常 5～20 公尺"
- },
- {
-  "key": "sixline",
-  "depth": [
-   4,
-   35
-  ],
-  "basis": "外礁的分枝珊瑚之間，通常 4～35 公尺"
- },
- {
-  "key": "clowncoris",
-  "depth": [
-   2,
-   30
-  ],
-  "basis": "外礁台、潟湖和外礁靠近沙或碎石的地方，常在浪湧區，2～30 公尺"
- },
- {
-  "key": "duskyparrot",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "珊瑚茂盛的潟湖、水道和外礁坡，0～30 公尺"
- },
- {
-  "key": "bridled",
-  "depth": [
-   0,
-   25
-  ],
-  "basis": "通常在開放的外礁，有時在很淺的水裡，0～25 公尺"
- },
- {
-  "key": "longnoseparrot",
-  "depth": [
-   0,
-   40
-  ],
-  "basis": "比起外礁更常在混濁的潟湖，0～40 公尺"
- },
- {
-  "key": "merra",
-  "depth": [
-   0,
-   20
-  ],
-  "basis": "沿岸和外海的礁、淺潟湖，通常 20 公尺以淺"
- },
- {
-  "key": "camogr",
-  "depth": [
-   0,
-   50
-  ],
-  "basis": "珊瑚茂盛的潟湖和外礁，常在洞穴和礁縫，0～50 公尺"
- },
- {
-  "key": "slendergr",
-  "depth": [
-   5,
-   50
-  ],
-  "basis": "珊瑚茂盛的清澈潟湖和外礁，通常 5～50 公尺"
- },
- {
-  "key": "redmouth",
-  "depth": [
-   3,
-   60
-  ],
-  "basis": "沿岸礁和潟湖，常在多泥的地方，在洞穴和洞口附近，3～60 公尺"
- },
- {
-  "key": "redfinanthias",
-  "depth": [
-   1,
-   15
-  ],
-  "basis": "陡峭外礁坡的上緣、有中等水流的地方，通常 1～15 公尺"
- },
- {
-  "key": "onespot",
-  "depth": [
-   1,
-   60
-  ],
-  "basis": "珊瑚礁，在洞穴、大型珊瑚和沉船附近，1～60 公尺"
- },
- {
-  "key": "twoline",
-  "depth": [
-   1,
-   25
-  ],
-  "basis": "珊瑚礁，1～25 公尺"
- },
- {
-  "key": "goldsaddle",
-  "depth": null,
-  "basis": "資料沒寫"
- },
- {
-  "key": "orbicular",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "有遮蔽的沿岸淺水到深的泥地，常在深的沉船旁，0～30 公尺"
- },
- {
-  "key": "leopardwrasse",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "潮下帶礁台、外潟湖和外礁，常在沙、碎石和珊瑚混雜的地方，通常 0～30 公尺"
- },
- {
-  "key": "maskedgr",
-  "depth": [
-   15,
-   120
-  ],
-  "basis": "外礁坡和靠近深水的水道，通常 15～120 公尺"
- },
- {
-  "key": "huchtii",
-  "depth": [
-   5,
-   30
-  ],
-  "basis": "清澈外礁坡的珊瑚叢周圍，通常 5～30 公尺"
- },
- {
-  "key": "checkered",
-  "depth": [
-   0,
-   50
-  ],
-  "basis": "近岸和外海的珊瑚礁，0～50 公尺"
- },
- {
-  "key": "longface",
-  "depth": [
-   1,
-   185
-  ],
-  "basis": "沿岸沙地、潟湖和礁坡，1～185 公尺"
- },
- {
-  "key": "goldspotbream",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "潮下帶礁台、潟湖和外礁，0～30 公尺"
- },
- {
-  "key": "doublewhip",
-  "depth": [
-   2,
-   35
-  ],
-  "basis": "清澈的沿岸礁坡，2～35 公尺"
- },
- {
-  "key": "dashdot",
-  "depth": [
-   0,
-   100
-  ],
-  "basis": "從礁台到外礁的沙和碎石底，0～100 公尺"
- },
- {
-  "key": "yellowfingoat",
-  "depth": [
-   1,
-   113
-  ],
-  "basis": "礁台、潟湖、沿岸和外礁的沙底，1～113 公尺"
- },
- {
-  "key": "blackaxil",
-  "depth": [
-   1,
-   29
-  ],
-  "basis": "清澈的潟湖、水道和外礁坡，在活的或死的珊瑚之間，1～29 公尺"
- },
- {
-  "key": "spottedunicorn",
-  "depth": [
-   4,
-   46
-  ],
-  "basis": "潟湖外緣和外礁斷崖旁的中層水，通常 4～46 公尺"
- },
- {
-  "key": "forktailrabbit",
-  "depth": [
-   1,
-   30
-  ],
-  "basis": "沿岸礁坡和潟湖，通常 1～30 公尺"
- },
- {
-  "key": "blackjack",
-  "depth": [
-   24,
-   65
-  ],
-  "basis": "大洋中島嶼的清澈外海、外礁邊緣的斷崖，12～354 公尺、通常 24～65 公尺"
- },
- {
-  "key": "queenfish",
-  "depth": [
-   0,
-   100
-  ],
-  "basis": "清澈的潟湖和外礁，0～100 公尺"
- },
- {
-  "key": "pompano",
-  "depth": [
-   1,
-   7
-  ],
-  "basis": "礁區，1～7 公尺"
- },
- {
-  "key": "bull",
-  "depth": [
-   1,
-   30
-  ],
-  "basis": "沿岸、河口、河流、湖泊和礁區，通常 1～30 公尺"
- },
- {
-  "key": "leopardray",
-  "depth": [
-   20,
-   50
-  ],
-  "basis": "沙灘、河口、潟湖、珊瑚礁旁的沙地，20～50 公尺"
- },
- {
-  "key": "teardrop",
-  "depth": [
-   20,
-   60
-  ],
-  "basis": "1～60 公尺（成魚主要 20～60 公尺）→ 取成魚主要範圍"
- },
- {
-  "key": "speckled",
-  "depth": [
-   1,
-   5
-  ],
-  "basis": "開放的淺礁台、潟湖、外礁和珊瑚零散的開闊處，通常 1～5 公尺"
- },
- {
-  "key": "majestic",
-  "depth": [
-   3,
-   40
-  ],
-  "basis": "珊瑚茂盛的潟湖、水道和有遮蔽的外礁坡，3～40 公尺"
- },
- {
-  "key": "mirror",
-  "depth": [
-   3,
-   30
-  ],
-  "basis": "水螅和海葵多的沿岸礁坡，3～30 公尺"
- },
- {
-  "key": "spotband",
-  "depth": [
-   0,
-   45
-  ],
-  "basis": "潟湖和外礁珊瑚茂盛的地方，0～45 公尺"
- },
- {
-  "key": "reticbfly",
-  "depth": [
-   0,
-   40
-  ],
-  "basis": "成魚在開放的外礁，0～40 公尺"
- },
- {
-  "key": "heraldi",
-  "depth": [
-   5,
-   90
-  ],
-  "basis": "陡峭的外礁坡，偶爾在潟湖礁，5～90 公尺"
- },
- {
-  "key": "keyhole",
-  "depth": [
-   4,
-   55
-  ],
-  "basis": "潟湖和外礁珊瑚與碎石混雜的地方，4～55 公尺"
- },
- {
-  "key": "flagtail",
-  "depth": [
-   3,
-   15
-  ],
-  "basis": "清澈的淺外礁、潟湖、礁頂，通常 3～15 公尺"
- },
- {
-  "key": "sixblotch",
-  "depth": [
-   0,
-   150
-  ],
-  "basis": "有洞穴、長滿無脊椎動物的深處峭壁，0～150 公尺"
- },
- {
-  "key": "blacktipgr",
-  "depth": [
-   20,
-   45
-  ],
-  "basis": "外礁坡和有遮蔽的海灣、潟湖，4～160 公尺、通常 20～45 公尺"
- },
- {
-  "key": "whiteedge",
-  "depth": [
-   12,
-   90
-  ],
-  "basis": "外礁，4～200 公尺、通常 12～90 公尺"
- },
- {
-  "key": "saddlegr",
-  "depth": [
-   4,
-   100
-  ],
-  "basis": "珊瑚茂盛的潟湖和外礁，主要在水道和外礁棚，4～100 公尺"
- },
- {
-  "key": "floral",
-  "depth": [
-   1,
-   30
-  ],
-  "basis": "沙、碎石和珊瑚混雜的潟湖和沿岸礁，1～30 公尺"
- },
- {
-  "key": "cheeklined",
-  "depth": [
-   3,
-   60
-  ],
-  "basis": "珊瑚茂盛的潟湖和有遮蔽的外礁，3～60 公尺"
- },
- {
-  "key": "anchortusk",
-  "depth": [
-   1,
-   25
-  ],
-  "basis": "礁台和潟湖礁、海草床、沙和碎石與珊瑚混雜的地方，1～25 公尺"
- },
- {
-  "key": "archeye",
-  "depth": [
-   1,
-   33
-  ],
-  "basis": "潟湖和外礁，停在小型分枝珊瑚的頂上，通常 1～33 公尺"
- },
- {
-  "key": "dwarfhawk",
-  "depth": [
-   10,
-   20
-  ],
-  "basis": "通常 10～20 公尺"
- },
- {
-  "key": "yellowedge",
-  "depth": [
-   0,
-   150
-  ],
-  "basis": "珊瑚礁或岩礁、沿著斷崖，0～150 公尺"
- },
- {
-  "key": "dianahog",
-  "depth": [
-   6,
-   25
-  ],
-  "basis": "外礁珊瑚茂盛的地方，通常 6～25 公尺"
- },
- {
-  "key": "papuantoby",
-  "depth": [
-   6,
-   50
-  ],
-  "basis": "沿岸到外礁、清澈而珊瑚茂盛的地方，6～50 公尺"
- },
- {
-  "key": "blackbarfile",
-  "depth": [
-   8,
-   20
-  ],
-  "basis": "大型珊瑚旁的岩石、海綿和縫隙之間，8～20 公尺"
- },
- {
-  "key": "twinspotlion",
-  "depth": [
-   1,
-   40
-  ],
-  "basis": "清澈而珊瑚茂盛的礁，1～40 公尺"
- },
- {
-  "key": "radiallion",
-  "depth": [
-   1,
-   30
-  ],
-  "basis": "潟湖和外礁，1～30 公尺"
- },
- {
-  "key": "paintedfrog",
-  "depth": [
-   0,
-   75
-  ],
-  "basis": "有遮蔽的淺礁，成魚常跟海綿在一起，0～75 公尺"
- },
- {
-  "key": "scribbledpipe",
-  "depth": [
-   20,
-   68
-  ],
-  "basis": "礁台、潟湖、沙地或珊瑚區，20～68 公尺"
- },
- {
-  "key": "bamboo",
-  "depth": [
-   0,
-   85
-  ],
-  "basis": "礁區，常在潮池，0～85 公尺"
- },
- {
-  "key": "epaulette",
-  "depth": [
-   0,
-   50
-  ],
-  "basis": "淺的珊瑚礁和潮池，0～50 公尺"
- },
- {
-  "key": "cowtail",
-  "depth": [
-   0,
-   60
-  ],
-  "basis": "潟湖、礁台、礁面，有時進到離海很遠的河裡，0～60 公尺"
- },
- {
-  "key": "linedbfly",
-  "depth": [
-   2,
-   171
-  ],
-  "basis": "潟湖和外礁珊瑚茂盛的地方，2～171 公尺"
- },
- {
-  "key": "copperband",
-  "depth": [
-   1,
-   25
-  ],
-  "basis": "岩岸、珊瑚礁、河口和多泥的內礁，1～25 公尺"
- },
- {
-  "key": "cigar",
-  "depth": [
-   2,
-   30
-  ],
-  "basis": "海草床、藻坪、潟湖和外礁，通常 2～30 公尺"
- },
- {
-  "key": "bennett",
-  "depth": [
-   0,
-   50
-  ],
-  "basis": "珊瑚茂盛的潟湖和外礁，0～50 公尺"
- },
- {
-  "key": "doublesaddle",
-  "depth": [
-   0,
-   40
-  ],
-  "basis": "成魚在珊瑚茂盛的潟湖礁，0～40 公尺"
- },
- {
-  "key": "swallowtail",
-  "depth": [
-   20,
-   45
-  ],
-  "basis": "陡峭的外礁坡、斷崖、洞穴和大石頭底部，20～45 公尺"
- },
- {
-  "key": "orangebanded",
-  "depth": [
-   3,
-   60
-  ],
-  "basis": "沿岸到外礁斷崖，3～60 公尺"
- },
- {
-  "key": "tailspot",
-  "depth": [
-   1,
-   15
-  ],
-  "basis": "淺的珊瑚礁和岩岸、有遮蔽的礁，1～15 公尺"
- },
- {
-  "key": "stareye",
-  "depth": [
-   1,
-   71
-  ],
-  "basis": "潮下帶礁台、潟湖和外礁，珊瑚、碎石、海草和藻叢，1～71 公尺"
- },
- {
-  "key": "stripedpuffer",
-  "depth": [
-   2,
-   20
-  ],
-  "basis": "泥或沙底、海草床、河口、潟湖，2～20 公尺"
- },
- {
-  "key": "reticbox",
-  "depth": [
-   1,
-   20
-  ],
-  "basis": "清澈的沿岸礁、淺的礁頂或上坡、珊瑚茂盛的外礁，1～20 公尺"
- },
- {
-  "key": "mimicfile",
-  "depth": [
-   1,
-   25
-  ],
-  "basis": "清澈的潟湖和外礁，1～25 公尺"
- },
- {
-  "key": "blackbelly",
-  "depth": [
-   1,
-   20
-  ],
-  "basis": "潮下帶礁台、有遮蔽的潟湖、碎石和藻類的地方，1～20 公尺"
- },
- {
-  "key": "falsestone",
-  "depth": [
-   1,
-   70
-  ],
-  "basis": "礁台、潟湖和外礁的碎石或長藻的珊瑚岩底，1～70 公尺"
- },
- {
-  "key": "gurnard",
-  "depth": [
-   1,
-   100
-  ],
-  "basis": "有沙底的沿岸礁區，1～100 公尺"
- },
- {
-  "key": "peacockflounder",
-  "depth": [
-   3,
-   150
-  ],
-  "basis": "沿岸珊瑚礁的沙底，常爬過低矮的岩礁，3～150 公尺"
- },
- {
-  "key": "comet",
-  "depth": [
-   3,
-   45
-  ],
-  "basis": "礁石附近、沿著斷崖的洞穴和裂縫，通常 3～45 公尺"
- },
- {
-  "key": "spottedsnakeeel",
-  "depth": [
-   0,
-   262
-  ],
-  "basis": "沙質的礁台、潟湖和外礁，常埋在沙裡，0～262 公尺"
- },
- {
-  "key": "barredthicklip",
-  "depth": [
-   0,
-   25
-  ],
-  "basis": "珊瑚礁和礁台，0～25 公尺"
- },
- {
-  "key": "oriental",
-  "depth": [
-   1,
-   30
-  ],
-  "basis": "長著藻類和珊瑚的岩礁，1～30 公尺"
- },
- {
-  "key": "whitedamsel",
-  "depth": [
-   1,
-   10
-  ],
-  "basis": "長著藻類或海草的淺潟湖小礁，1～10 公尺"
- },
- {
-  "key": "duskyfarmer",
-  "depth": [
-   1,
-   12
-  ],
-  "basis": "礁台和潟湖礁，常一群住在分枝的軸孔珊瑚周圍，1～12 公尺"
- },
- {
-  "key": "zigzag",
-  "depth": [
-   1,
-   20
-  ],
-  "basis": "淺潟湖或海灣的沙、碎石或海草上方，1～20 公尺"
- },
- {
-  "key": "immaculate",
-  "depth": [
-   3,
-   30
-  ],
-  "basis": "海草床、紅樹林、長藻的河口，3～30 公尺"
- },
- {
-  "key": "thornback",
-  "depth": [
-   6,
-   30
-  ],
-  "basis": "清澈的外潟湖和外礁的碎石和沙地上方，通常 6～30 公尺"
- },
- {
-  "key": "midas",
-  "depth": [
-   2,
-   40
-  ],
-  "basis": "清澈的沿岸到外礁峭壁、有中等水流的珊瑚礁，2～40 公尺"
- },
- {
-  "key": "stockyhawk",
-  "depth": [
-   1,
-   3
-  ],
-  "basis": "浪湧中等到強的礁前緣和岩岸，0～23 公尺、通常 1～3 公尺"
- },
- {
-  "key": "sixlinesoap",
-  "depth": [
-   1,
-   20
-  ],
-  "basis": "沿岸礁區的珊瑚和岩石底，通常 1～20 公尺"
- },
- {
-  "key": "twobandsoap",
-  "depth": [
-   5,
-   50
-  ],
-  "basis": "沿岸礁的岩石和珊瑚區，常在洞穴和裂縫附近，通常 5～50 公尺"
- },
- {
-  "key": "leopardhind",
-  "depth": [
-   3,
-   20
-  ],
-  "basis": "珊瑚茂盛的潟湖礁柱、水道和外礁坡，通常 3～20 公尺"
- },
- {
-  "key": "crosshatch",
-  "depth": [
-   6,
-   50
-  ],
-  "basis": "清澈的沿岸到外礁坡，常在鹿角珊瑚附近，6～50 公尺"
- },
- {
-  "key": "goldtrigger",
-  "depth": [
-   24,
-   150
-  ],
-  "basis": "8～150 公尺、通常 24 公尺以深（最深取整體範圍 150）"
- },
- {
-  "key": "longlongnose",
-  "depth": [
-   60,
-   null
-  ],
-  "basis": "外礁，一般在 60 公尺以深（資料沒寫最深，最深填 null）"
- },
- {
-  "key": "pectoralcleaner",
-  "depth": [
-   0,
-   30
-  ],
-  "basis": "珊瑚茂盛的外礁和清澈的潟湖礁，0～30 公尺"
- },
- {
-  "key": "waspfish",
-  "depth": [
-   1,
-   78
-  ],
-  "basis": "淺的潮下帶、沙和碎石和藻類的地方，1～78 公尺"
- }
+{
+"key": "mimicsurgeon",
+"depth": [
+5,
+40
+],
+"basis": "潟湖和外礁，珊瑚、岩石、沙混合的地方，通常 5～40 公尺"
+},
+{
+"key": "sailfin",
+"depth": [
+2,
+30
+],
+"basis": "潟湖和外礁，常在淺的、有遮蔽或混濁的礁區，通常 2～30 公尺"
+},
+{
+"key": "bignose",
+"depth": [
+1,
+50
+],
+"basis": "通常 1～50 公尺（FishBase：「usually 1 - 50 m」；「Occurs in deep lagoon and seaward reefs」、）；整個範圍 1～50"
+},
+{
+"key": "sleekunicorn",
+"depth": [
+10,
+137
+],
+"basis": "清澈的潟湖和外礁坡，通常 10～137 公尺"
+},
+{
+"key": "picasso",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "wedgetail",
+"depth": [
+0,
+20
+],
+"basis": "有湧浪的淺外礁，常在裸岩或溝槽地形，0～20 公尺"
+},
+{
+"key": "scythe",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "halfmoon",
+"depth": [
+0,
+80
+],
+"basis": "0～80 公尺"
+},
+{
+"key": "pinktail",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "blackdurgon",
+"depth": [
+0,
+20
+],
+"basis": "清澈的外礁、靠近陡坡的礁脊，通常 0～20 公尺"
+},
+{
+"key": "yellowmargin",
+"depth": [
+2,
+80
+],
+"basis": "沿岸到內礁、潟湖坡，常在多泥的地方，2～80 公尺"
+},
+{
+"key": "orangelined",
+"depth": [
+0,
+60
+],
+"basis": "珊瑚茂盛的深潟湖和外礁，0～60 公尺"
+},
+{
+"key": "blackspotted",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "whitespotted",
+"depth": [
+1,
+20
+],
+"basis": "通常 1～20 公尺（FishBase：外礁坡到至少 50 公尺，但「usually near rocky reef or on sand-stretches b）；整個範圍 1～50"
+},
+{
+"key": "starry",
+"depth": [
+3,
+58
+],
+"basis": "成魚在清澈的潟湖和外礁，3～58 公尺"
+},
+{
+"key": "mappuffer",
+"depth": [
+4,
+30
+],
+"basis": "清澈的潟湖和有遮蔽的外礁，通常靠近深的陡坡，4～30 公尺"
+},
+{
+"key": "valentini",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "blotchedporc",
+"depth": [
+15,
+30
+],
+"basis": "礁緣和礁坡，通常 15～30 公尺"
+},
+{
+"key": "spottedbox",
+"depth": [
+0,
+30
+],
+"basis": "清澈的潟湖和外礁，成魚在礁脊和礁坡，0～30 公尺"
+},
+{
+"key": "redbreast",
+"depth": [
+4,
+40
+],
+"basis": "潟湖和外礁，珊瑚、沙、碎石混合的地方，通常 4～40 公尺"
+},
+{
+"key": "checkerboard",
+"depth": [
+1,
+30
+],
+"basis": "潟湖和外礁的沙地、陡坡，通常 1～30 公尺"
+},
+{
+"key": "birdwrasse",
+"depth": [
+2,
+30
+],
+"basis": "珊瑚茂盛的潟湖和外礁，通常 2～30 公尺"
+},
+{
+"key": "axilspot",
+"depth": [
+5,
+20
+],
+"basis": "珊瑚茂盛的外礁坡，常在洞穴附近，通常 5～20 公尺"
+},
+{
+"key": "spottedwrasse",
+"depth": [
+5,
+50
+],
+"basis": "外礁有珊瑚、碎石、沙、軟珊瑚或海綿的地方，通常 5～50 公尺"
+},
+{
+"key": "thicklip",
+"depth": [
+5,
+30
+],
+"basis": "礁台、潟湖和外礁，通常 5～30 公尺"
+},
+{
+"key": "slingjaw",
+"depth": [
+0,
+50
+],
+"basis": "珊瑚茂盛的潟湖和外礁，成魚沿著深坡或陡坡，0～50 公尺"
+},
+{
+"key": "bluebarred",
+"depth": [
+1,
+90
+],
+"basis": "潟湖和外礁、礁坡和陡坡，1～90 公尺"
+},
+{
+"key": "ember",
+"depth": [
+1,
+36
+],
+"basis": "外礁的岩石或珊瑚底質、多巨石的斜坡，1～36 公尺"
+},
+{
+"key": "tigergr",
+"depth": [
+1,
+60
+],
+"basis": "清澈的潟湖礁柱、水道和外礁坡，1～60 公尺"
+},
+{
+"key": "giantgr",
+"depth": [
+0,
+50
+],
+"basis": "洞穴、沉船、河口都有，通常 50 公尺以淺"
+},
+{
+"key": "lyretail",
+"depth": [
+15,
+null
+],
+"basis": "島嶼和外海的礁，通常在 15 公尺以深（資料沒寫最深，最深填 null）"
+},
+{
+"key": "peacock",
+"depth": [
+1,
+15
+],
+"basis": "珊瑚區，通常 1～15 公尺"
+},
+{
+"key": "orientalsweet",
+"depth": [
+2,
+25
+],
+"basis": "珊瑚礁和近岸岩礁，2～25 公尺"
+},
+{
+"key": "linedsweet",
+"depth": [
+1,
+50
+],
+"basis": "潟湖和外礁的珊瑚坡，1～50 公尺"
+},
+{
+"key": "spangled",
+"depth": [
+10,
+75
+],
+"basis": "珊瑚礁、潟湖、海草床、沙地，10～75 公尺"
+},
+{
+"key": "bigeyebream",
+"depth": [
+5,
+30
+],
+"basis": "珊瑚礁旁的沙地和碎石，通常 5～30 公尺"
+},
+{
+"key": "manybar",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "sergeant",
+"depth": [
+0,
+15
+],
+"basis": "外礁坡上緣和近岸岩礁，0～15 公尺"
+},
+{
+"key": "saddlebfly",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "ornate",
+"depth": [
+0,
+36
+],
+"basis": "水清、珊瑚茂盛的潟湖和外礁，0～36 公尺"
+},
+{
+"key": "blackback",
+"depth": [
+2,
+15
+],
+"basis": "通常 2～15 公尺（FishBase：成魚在「coral-rich areas of reef flats, lagoons, and seaward reef）；整個範圍 2～20"
+},
+{
+"key": "kleinii",
+"depth": [
+10,
+61
+],
+"basis": "通常 10～61 公尺（FishBase Environment：「depth range 0 - 90 m, usually 10 - ? m」；Biology：）；整個範圍 0～90"
+},
+{
+"key": "chevron",
+"depth": [
+0,
+10
+],
+"basis": "淺潟湖和半遮蔽的外礁，通常 10 公尺以淺"
+},
+{
+"key": "vagabond",
+"depth": [
+0,
+30
+],
+"basis": "礁台、潟湖和外礁，0～30 公尺"
+},
+{
+"key": "latticed",
+"depth": [
+0,
+15
+],
+"basis": "潟湖和外礁，0～15 公尺"
+},
+{
+"key": "baroness",
+"depth": [
+5,
+20
+],
+"basis": "潟湖和外礁，5～20 公尺"
+},
+{
+"key": "pennant",
+"depth": [
+2,
+60
+],
+"basis": "珊瑚茂盛的礁台、潟湖和外礁，2～60 公尺"
+},
+{
+"key": "horned",
+"depth": [
+0,
+30
+],
+"basis": "深潟湖和陡峭的外礁坡，0～30 公尺"
+},
+{
+"key": "bicolorangel",
+"depth": [
+1,
+25
+],
+"basis": "潟湖、水道、有遮蔽的外礁坡，珊瑚和碎石區，1～25 公尺"
+},
+{
+"key": "pearlscale",
+"depth": [
+0,
+30
+],
+"basis": "潟湖和外礁，主要在珊瑚茂盛的地方，0～30 公尺"
+},
+{
+"key": "sixbar",
+"depth": [
+3,
+60
+],
+"basis": "珊瑚茂盛的潟湖和外礁，3～60 公尺"
+},
+{
+"key": "lamarck",
+"depth": [
+10,
+50
+],
+"basis": "淺的礁脊和靠近陡坡的深礁，10～50 公尺"
+},
+{
+"key": "vermiculated",
+"depth": [
+1,
+20
+],
+"basis": "大陸棚的礁區，1～20 公尺"
+},
+{
+"key": "firegoby",
+"depth": [
+6,
+28
+],
+"basis": "外礁坡上緣，通常 6～28 公尺"
+},
+{
+"key": "dartfish",
+"depth": [
+2,
+15
+],
+"basis": "外礁坡、潟湖和海灣，通常 2～15 公尺"
+},
+{
+"key": "sleepergoby",
+"depth": [
+1,
+6
+],
+"basis": "清澈的外潟湖和外礁的硬底、沙和碎石上，通常 1～6 公尺"
+},
+{
+"key": "bicolorblenny",
+"depth": [
+1,
+25
+],
+"basis": "清澈的潟湖和外礁，珊瑚和長藻的岩石混合處，1～25 公尺"
+},
+{
+"key": "fangblenny",
+"depth": [
+1,
+20
+],
+"basis": "有遮蔽的潟湖和外礁，1～20 公尺"
+},
+{
+"key": "falsecleaner",
+"depth": [
+1,
+25
+],
+"basis": "潟湖、礁台和外礁坡，1～25 公尺"
+},
+{
+"key": "jewelledblenny",
+"depth": [
+0,
+8
+],
+"basis": "礁台、潟湖、外礁，0～8 公尺"
+},
+{
+"key": "royaldotty",
+"depth": [
+0,
+15
+],
+"basis": "從淺的沿岸到外礁陡坡，通常 0～15 公尺"
+},
+{
+"key": "purpleanthias",
+"depth": [
+10,
+35
+],
+"basis": "外礁坡，通常 10～35 公尺"
+},
+{
+"key": "squarespot",
+"depth": [
+0,
+25
+],
+"basis": "通常 0～25 公尺"
+},
+{
+"key": "fivelinecard",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "banggai",
+"depth": [
+1,
+2
+],
+"basis": "多泥沙、有海草的地方，0～16 公尺，通常 1～2 公尺"
+},
+{
+"key": "pajama",
+"depth": [
+1,
+14
+],
+"basis": "1～14 公尺"
+},
+{
+"key": "sabre",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "frecklehawk",
+"depth": [
+5,
+35
+],
+"basis": "潟湖和外礁，通常 5～35 公尺"
+},
+{
+"key": "pixyhawk",
+"depth": [
+10,
+25
+],
+"basis": "珊瑚茂盛的潟湖、水道和外礁，通常 10～25 公尺"
+},
+{
+"key": "longnosehawk",
+"depth": [
+25,
+null
+],
+"basis": "陡峭的外礁坡，住在大型海扇和黑珊瑚上，通常 25 公尺以深（資料沒寫最深，最深填 null）"
+},
+{
+"key": "mandarin",
+"depth": [
+1,
+18
+],
+"basis": "通常 1～18 公尺（FishBase 明寫 \"depth range 1 - 18 m, usually 1 - 18 m (Ref. 27115)\"）；整個範圍 1～18"
+},
+{
+"key": "spotfinlion",
+"depth": [
+2,
+86
+],
+"basis": "潟湖和外礁，2～86 公尺"
+},
+{
+"key": "zebralion",
+"depth": [
+3,
+60
+],
+"basis": "礁台、潟湖、洞穴，通常 3～60 公尺"
+},
+{
+"key": "bicolorcleaner",
+"depth": [
+2,
+20
+],
+"basis": "潟湖和外礁，通常 2～20 公尺"
+},
+{
+"key": "rockmover",
+"depth": [
+3,
+14
+],
+"basis": "礁台、潟湖和外礁的沙和碎石區，通常 3～14 公尺"
+},
+{
+"key": "meyeri",
+"depth": [
+2,
+25
+],
+"basis": "珊瑚茂盛的潟湖和外礁，2～25 公尺"
+},
+{
+"key": "giantmoray",
+"depth": [
+0,
+50
+],
+"basis": "潟湖和外礁、深的陡坡，0～50 公尺"
+},
+{
+"key": "honeycomb",
+"depth": [
+1,
+50
+],
+"basis": "大陸型礁區的礁台和外礁坡，1～50 公尺"
+},
+{
+"key": "ribbon",
+"depth": [
+1,
+67
+],
+"basis": "潟湖和外礁，躲在沙或碎石裡，1～67 公尺"
+},
+{
+"key": "snowflake",
+"depth": [
+0,
+10
+],
+"basis": "潮間帶礁台和淺的潟湖、外礁的岩石和珊瑚間，通常 10 公尺以淺"
+},
+{
+"key": "snakeeel",
+"depth": [
+0,
+35
+],
+"basis": "淺沙地和海草床，0～35 公尺"
+},
+{
+"key": "kuda",
+"depth": [
+0,
+8
+],
+"basis": "礁區、海草、藻類、河口，通常 0～8 公尺"
+},
+{
+"key": "redfinpipe",
+"depth": [
+0,
+3
+],
+"basis": "淺的碎石和沙地、通常半泥質，多在 0～3 公尺"
+},
+{
+"key": "ringedpipe",
+"depth": [
+5,
+56
+],
+"basis": "潮池、潟湖、外礁坡的洞穴和縫隙，5～56 公尺"
+},
+{
+"key": "stonefish",
+"depth": [
+0,
+30
+],
+"basis": "礁台和淺潟湖的沙或碎石區，0～30 公尺"
+},
+{
+"key": "tasseled",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "giantfrog",
+"depth": [
+0,
+20
+],
+"basis": "常在海綿之間和碼頭樁上，通常 20 公尺以淺"
+},
+{
+"key": "weedy",
+"depth": [
+10,
+null
+],
+"basis": "岩礁或珊瑚區靠近藻類的地方、軟底的水道，10 公尺以深（資料沒寫最深，最深填 null）"
+},
+{
+"key": "harlequinfile",
+"depth": [
+0.5,
+30
+],
+"basis": "通常 0.5～30 公尺（FishBase Biology：\"Adults occur in clear lagoon and seaward reefs from ）；整個範圍 1～35"
+},
+{
+"key": "pyramid",
+"depth": [
+3,
+60
+],
+"basis": "通常 3～60 公尺（Australian Museum：\"The Pyramid Butterflyfish is usually seen in depths）；整個範圍 0～60"
+},
+{
+"key": "whitemouth",
+"depth": [
+1,
+36
+],
+"basis": "通常 1～36 公尺（FishBase Biology：\"Occurs in coral-rich areas of lagoon and seaward ree）；整個範圍 0～51"
+},
+{
+"key": "ghostpipe",
+"depth": [
+4,
+35
+],
+"basis": "有流的礁緣，4～35 公尺"
+},
+{
+"key": "scrawled",
+"depth": [
+3,
+20
+],
+"basis": "潟湖和外礁、深的沿岸斜坡，通常 3～20 公尺"
+},
+{
+"key": "spanish",
+"depth": [
+10,
+70
+],
+"basis": "大陸棚邊緣到淺的沿岸，10～70 公尺"
+},
+{
+"key": "dogtooth",
+"depth": [
+0,
+250
+],
+"basis": "外海的珊瑚礁周圍，0～250 公尺"
+},
+{
+"key": "mackerel",
+"depth": [
+20,
+90
+],
+"basis": "沿岸海灣、港口和深潟湖，20～90 公尺"
+},
+{
+"key": "yellowback",
+"depth": [
+5,
+60
+],
+"basis": "珊瑚礁和潟湖，5～60 公尺"
+},
+{
+"key": "lunar",
+"depth": [
+0,
+50
+],
+"basis": "沿岸珊瑚礁，主要在陡峭的外礁，0～50 公尺"
+},
+{
+"key": "tile",
+"depth": [
+0,
+60
+],
+"basis": "0～60 公尺"
+},
+{
+"key": "paddletail",
+"depth": [
+6,
+30
+],
+"basis": "通常 6～30 公尺（Australian Museum：\"The species is usually found at depths from 6 m to ）；整個範圍 1～150"
+},
+{
+"key": "blacktail",
+"depth": [
+1,
+80
+],
+"basis": "潟湖和半遮蔽的外礁，1～80 公尺"
+},
+{
+"key": "jobfish",
+"depth": [
+0,
+180
+],
+"basis": "深潟湖、水道和外礁的開闊水域，0～180 公尺"
+},
+{
+"key": "sailfinsnap",
+"depth": [
+5,
+60
+],
+"basis": "珊瑚礁附近的沙地上，5～60 公尺"
+},
+{
+"key": "bigscale",
+"depth": [
+3,
+15
+],
+"basis": "礁台、水道和外礁坡的洞穴和岩棚，通常 3～15 公尺"
+},
+{
+"key": "sammara",
+"depth": [
+0,
+46
+],
+"basis": "海草床和硬底，常在分枝狀軸孔珊瑚附近，0～46 公尺"
+},
+{
+"key": "greathammer",
+"depth": [
+1,
+100
+],
+"basis": "沿岸到半大洋，常靠近礁和底層，通常 1～100 公尺"
+},
+{
+"key": "blotchedray",
+"depth": [
+20,
+60
+],
+"basis": "從淺潟湖到外礁坡，通常 20～60 公尺"
+},
+{
+"key": "devilfish",
+"depth": [
+5,
+80
+],
+"basis": "潟湖和外礁的開闊沙地或泥地，5～80 公尺"
+},
+{
+"key": "mullet",
+"depth": [
+0,
+20
+],
+"basis": "潟湖、礁台、港口，0～20 公尺"
+},
+{
+"key": "teira",
+"depth": [
+3,
+20
+],
+"basis": "通常 3～20 公尺（FishBase：\"adults occur in lagoon and seaward reefs to a depth of 20 m ）；整個範圍 3～25"
+},
+{
+"key": "pinnatus",
+"depth": [
+15,
+30
+],
+"basis": "成魚在陡峭外礁坡的岩棚下，15～30 公尺"
+},
+{
+"key": "mono",
+"depth": [
+0,
+12
+],
+"basis": "海灣、紅樹林河口、多泥的沿岸礁，0～12 公尺"
+},
+{
+"key": "chub",
+"depth": [
+0,
+24
+],
+"basis": "通常 0～24 公尺（FishBase：\"aggregations over ... surf-swept outer reef flats ... lagoon）；整個範圍 0～45"
+},
+{
+"key": "mahi",
+"depth": [
+5,
+10
+],
+"basis": "大洋和近海的表層，通常 5～10 公尺"
+},
+{
+"key": "cobia",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "sprat",
+"depth": [
+0,
+50
+],
+"basis": "近岸、潟湖和礁緣，0～50 公尺"
+},
+{
+"key": "lizardfish",
+"depth": [
+5,
+60
+],
+"basis": "通常 5～60 公尺"
+},
+{
+"key": "sandperch",
+"depth": [
+2,
+22
+],
+"basis": "淺潟湖和有遮蔽的外礁的沙和碎石底，2～22 公尺"
+},
+{
+"key": "crocodile",
+"depth": [
+2,
+3
+],
+"basis": "有遮蔽或半開放礁區的沙或碎石底，也在珊瑚礁和紅樹林，通常 2～3 公尺"
+},
+{
+"key": "cowfish",
+"depth": [
+1,
+50
+],
+"basis": "近岸的泥或沙地、海灣、河口、靠近礁石的藻場，通常 1～50 公尺"
+},
+{
+"key": "sweeper",
+"depth": [
+0,
+36
+],
+"basis": "清澈的淺潟湖和外礁、礁緣，0～36 公尺"
+},
+{
+"key": "foxface",
+"depth": [
+1,
+30
+],
+"basis": "珊瑚茂盛的潟湖和外礁，常在鹿角珊瑚之間，通常 1～30 公尺"
+},
+{
+"key": "goldspotted",
+"depth": [
+0,
+6
+],
+"basis": "通常 0～6 公尺（FishBase：\"Inhabits turbid inshore reefs among mangroves ... also found）；整個範圍 0～25"
+},
+{
+"key": "masked",
+"depth": [
+2,
+30
+],
+"basis": "珊瑚茂盛的淺潟湖和外礁，通常 2～30 公尺"
+},
+{
+"key": "harlequinsweet",
+"depth": [
+1,
+30
+],
+"basis": "珊瑚茂盛、水清的潟湖和外礁，1～30 公尺"
+},
+{
+"key": "honeyfile",
+"depth": [
+6,
+35
+],
+"basis": "外海的珊瑚礁，通常 6～35 公尺"
+},
+{
+"key": "hardwicke",
+"depth": [
+0,
+15
+],
+"basis": "通常 0～15 公尺（FishBase 明寫 \"depth range 0 - 15 m, usually 0 - 15 m (Ref. 27115)\"）；整個範圍 0～15"
+},
+{
+"key": "bluntwrasse",
+"depth": [
+1,
+15
+],
+"basis": "淺潟湖、外礁和礁台，通常 1～15 公尺"
+},
+{
+"key": "canarywrasse",
+"depth": [
+15,
+60
+],
+"basis": "礁緣和沙、碎石區，2～70 公尺、通常 15～60 公尺"
+},
+{
+"key": "fairywrasse",
+"depth": [
+5,
+20
+],
+"basis": "潟湖、水道和外礁坡，通常 5～20 公尺"
+},
+{
+"key": "sixline",
+"depth": [
+4,
+35
+],
+"basis": "外礁的分枝珊瑚之間，通常 4～35 公尺"
+},
+{
+"key": "clowncoris",
+"depth": [
+2,
+30
+],
+"basis": "通常 2～30 公尺（FishBase 明寫 \"depth range 2 - 30 m, usually 2 - 30 m (Ref. 27115)\"；常在半暴）；整個範圍 2～30"
+},
+{
+"key": "duskyparrot",
+"depth": [
+0,
+30
+],
+"basis": "珊瑚茂盛的潟湖、水道和外礁坡，0～30 公尺"
+},
+{
+"key": "bridled",
+"depth": [
+0,
+25
+],
+"basis": "通常在開放的外礁，有時在很淺的水裡，0～25 公尺"
+},
+{
+"key": "longnoseparrot",
+"depth": [
+0,
+40
+],
+"basis": "比起外礁更常在混濁的潟湖，0～40 公尺"
+},
+{
+"key": "merra",
+"depth": [
+0,
+20
+],
+"basis": "沿岸和外海的礁、淺潟湖，通常 20 公尺以淺"
+},
+{
+"key": "camogr",
+"depth": [
+0,
+50
+],
+"basis": "珊瑚茂盛的潟湖和外礁，常在洞穴和礁縫，0～50 公尺"
+},
+{
+"key": "slendergr",
+"depth": [
+5,
+50
+],
+"basis": "珊瑚茂盛的清澈潟湖和外礁，通常 5～50 公尺"
+},
+{
+"key": "redmouth",
+"depth": [
+3,
+60
+],
+"basis": "通常 3～60 公尺（FishBase 明寫 \"depth range 3 - 60 m, usually 3 - 60 m (Ref. 5222)\"）；整個範圍 3～60"
+},
+{
+"key": "redfinanthias",
+"depth": [
+1,
+15
+],
+"basis": "陡峭外礁坡的上緣、有中等水流的地方，通常 1～15 公尺"
+},
+{
+"key": "onespot",
+"depth": [
+1,
+60
+],
+"basis": "珊瑚礁，在洞穴、大型珊瑚和沉船附近，1～60 公尺"
+},
+{
+"key": "twoline",
+"depth": [
+1,
+25
+],
+"basis": "珊瑚礁，1～25 公尺"
+},
+{
+"key": "goldsaddle",
+"depth": null,
+"basis": "資料沒寫"
+},
+{
+"key": "orbicular",
+"depth": [
+0,
+30
+],
+"basis": "有遮蔽的沿岸淺水到深的泥地，常在深的沉船旁，0～30 公尺"
+},
+{
+"key": "leopardwrasse",
+"depth": [
+0,
+30
+],
+"basis": "潮下帶礁台、外潟湖和外礁，常在沙、碎石和珊瑚混雜的地方，通常 0～30 公尺"
+},
+{
+"key": "maskedgr",
+"depth": [
+15,
+120
+],
+"basis": "外礁坡和靠近深水的水道，通常 15～120 公尺"
+},
+{
+"key": "huchtii",
+"depth": [
+5,
+30
+],
+"basis": "清澈外礁坡的珊瑚叢周圍，通常 5～30 公尺"
+},
+{
+"key": "checkered",
+"depth": [
+0,
+50
+],
+"basis": "近岸和外海的珊瑚礁，0～50 公尺"
+},
+{
+"key": "longface",
+"depth": [
+1,
+185
+],
+"basis": "沿岸沙地、潟湖和礁坡，1～185 公尺"
+},
+{
+"key": "goldspotbream",
+"depth": [
+0,
+30
+],
+"basis": "潮下帶礁台、潟湖和外礁，0～30 公尺"
+},
+{
+"key": "doublewhip",
+"depth": [
+2,
+35
+],
+"basis": "清澈的沿岸礁坡，2～35 公尺"
+},
+{
+"key": "dashdot",
+"depth": [
+0,
+100
+],
+"basis": "從礁台到外礁的沙和碎石底，0～100 公尺"
+},
+{
+"key": "yellowfingoat",
+"depth": [
+1,
+113
+],
+"basis": "礁台、潟湖、沿岸和外礁的沙底，1～113 公尺"
+},
+{
+"key": "blackaxil",
+"depth": [
+1,
+29
+],
+"basis": "清澈的潟湖、水道和外礁坡，在活的或死的珊瑚之間，1～29 公尺"
+},
+{
+"key": "spottedunicorn",
+"depth": [
+4,
+46
+],
+"basis": "潟湖外緣和外礁斷崖旁的中層水，通常 4～46 公尺"
+},
+{
+"key": "forktailrabbit",
+"depth": [
+1,
+30
+],
+"basis": "沿岸礁坡和潟湖，通常 1～30 公尺"
+},
+{
+"key": "blackjack",
+"depth": [
+24,
+65
+],
+"basis": "大洋中島嶼的清澈外海、外礁邊緣的斷崖，12～354 公尺、通常 24～65 公尺"
+},
+{
+"key": "queenfish",
+"depth": [
+0,
+100
+],
+"basis": "清澈的潟湖和外礁，0～100 公尺"
+},
+{
+"key": "pompano",
+"depth": [
+1,
+7
+],
+"basis": "礁區，1～7 公尺"
+},
+{
+"key": "bull",
+"depth": [
+1,
+30
+],
+"basis": "沿岸、河口、河流、湖泊和礁區，通常 1～30 公尺"
+},
+{
+"key": "leopardray",
+"depth": [
+20,
+50
+],
+"basis": "沙灘、河口、潟湖、珊瑚礁旁的沙地，20～50 公尺"
+},
+{
+"key": "teardrop",
+"depth": [
+20,
+60
+],
+"basis": "通常 20～60 公尺（FishBase Biology 明寫 \"Adults are mainly in depth 20-60 m\"）；整個範圍 1～60"
+},
+{
+"key": "speckled",
+"depth": [
+1,
+5
+],
+"basis": "開放的淺礁台、潟湖、外礁和珊瑚零散的開闊處，通常 1～5 公尺"
+},
+{
+"key": "majestic",
+"depth": [
+3,
+40
+],
+"basis": "珊瑚茂盛的潟湖、水道和有遮蔽的外礁坡，3～40 公尺"
+},
+{
+"key": "mirror",
+"depth": [
+3,
+30
+],
+"basis": "水螅和海葵多的沿岸礁坡，3～30 公尺"
+},
+{
+"key": "spotband",
+"depth": [
+0,
+45
+],
+"basis": "潟湖和外礁珊瑚茂盛的地方，0～45 公尺"
+},
+{
+"key": "reticbfly",
+"depth": [
+0,
+40
+],
+"basis": "成魚在開放的外礁，0～40 公尺"
+},
+{
+"key": "heraldi",
+"depth": [
+5,
+90
+],
+"basis": "陡峭的外礁坡，偶爾在潟湖礁，5～90 公尺"
+},
+{
+"key": "keyhole",
+"depth": [
+4,
+55
+],
+"basis": "潟湖和外礁珊瑚與碎石混雜的地方，4～55 公尺"
+},
+{
+"key": "flagtail",
+"depth": [
+3,
+15
+],
+"basis": "清澈的淺外礁、潟湖、礁頂，通常 3～15 公尺"
+},
+{
+"key": "sixblotch",
+"depth": [
+0,
+150
+],
+"basis": "有洞穴、長滿無脊椎動物的深處峭壁，0～150 公尺"
+},
+{
+"key": "blacktipgr",
+"depth": [
+20,
+45
+],
+"basis": "外礁坡和有遮蔽的海灣、潟湖，4～160 公尺、通常 20～45 公尺"
+},
+{
+"key": "whiteedge",
+"depth": [
+12,
+90
+],
+"basis": "外礁，4～200 公尺、通常 12～90 公尺"
+},
+{
+"key": "saddlegr",
+"depth": [
+4,
+100
+],
+"basis": "珊瑚茂盛的潟湖和外礁，主要在水道和外礁棚，4～100 公尺"
+},
+{
+"key": "floral",
+"depth": [
+1,
+30
+],
+"basis": "沙、碎石和珊瑚混雜的潟湖和沿岸礁，1～30 公尺"
+},
+{
+"key": "cheeklined",
+"depth": [
+3,
+60
+],
+"basis": "珊瑚茂盛的潟湖和有遮蔽的外礁，3～60 公尺"
+},
+{
+"key": "anchortusk",
+"depth": [
+1,
+25
+],
+"basis": "礁台和潟湖礁、海草床、沙和碎石與珊瑚混雜的地方，1～25 公尺"
+},
+{
+"key": "archeye",
+"depth": [
+1,
+33
+],
+"basis": "潟湖和外礁，停在小型分枝珊瑚的頂上，通常 1～33 公尺"
+},
+{
+"key": "dwarfhawk",
+"depth": [
+10,
+20
+],
+"basis": "通常 10～20 公尺"
+},
+{
+"key": "yellowedge",
+"depth": [
+0,
+150
+],
+"basis": "珊瑚礁或岩礁、沿著斷崖，0～150 公尺"
+},
+{
+"key": "dianahog",
+"depth": [
+6,
+25
+],
+"basis": "外礁珊瑚茂盛的地方，通常 6～25 公尺"
+},
+{
+"key": "papuantoby",
+"depth": [
+6,
+50
+],
+"basis": "沿岸到外礁、清澈而珊瑚茂盛的地方，6～50 公尺"
+},
+{
+"key": "blackbarfile",
+"depth": [
+8,
+15
+],
+"basis": "通常 8～15 公尺（FishBase Biology：\"Occurs in shallow lagoons and seaward reefs to a dep）；整個範圍 8～20"
+},
+{
+"key": "twinspotlion",
+"depth": [
+1,
+40
+],
+"basis": "清澈而珊瑚茂盛的礁，1～40 公尺"
+},
+{
+"key": "radiallion",
+"depth": [
+1,
+30
+],
+"basis": "潟湖和外礁，1～30 公尺"
+},
+{
+"key": "paintedfrog",
+"depth": [
+0,
+16
+],
+"basis": "通常 0～16 公尺（FishBase 明寫 \"depth range 0 - 75 m, usually ? - 16 m (Ref. 90102)\"；\"Inh）；整個範圍 0～75"
+},
+{
+"key": "scribbledpipe",
+"depth": [
+20,
+68
+],
+"basis": "礁台、潟湖、沙地或珊瑚區，20～68 公尺"
+},
+{
+"key": "bamboo",
+"depth": [
+0,
+85
+],
+"basis": "礁區，常在潮池，0～85 公尺"
+},
+{
+"key": "epaulette",
+"depth": [
+0,
+50
+],
+"basis": "淺的珊瑚礁和潮池，0～50 公尺"
+},
+{
+"key": "cowtail",
+"depth": [
+0,
+60
+],
+"basis": "潟湖、礁台、礁面，有時進到離海很遠的河裡，0～60 公尺"
+},
+{
+"key": "linedbfly",
+"depth": [
+2,
+171
+],
+"basis": "潟湖和外礁珊瑚茂盛的地方，2～171 公尺"
+},
+{
+"key": "copperband",
+"depth": [
+1,
+25
+],
+"basis": "岩岸、珊瑚礁、河口和多泥的內礁，1～25 公尺"
+},
+{
+"key": "cigar",
+"depth": [
+2,
+30
+],
+"basis": "海草床、藻坪、潟湖和外礁，通常 2～30 公尺"
+},
+{
+"key": "bennett",
+"depth": [
+0,
+50
+],
+"basis": "珊瑚茂盛的潟湖和外礁，0～50 公尺"
+},
+{
+"key": "doublesaddle",
+"depth": [
+0,
+40
+],
+"basis": "成魚在珊瑚茂盛的潟湖礁，0～40 公尺"
+},
+{
+"key": "swallowtail",
+"depth": [
+20,
+45
+],
+"basis": "陡峭的外礁坡、斷崖、洞穴和大石頭底部，20～45 公尺"
+},
+{
+"key": "orangebanded",
+"depth": [
+3,
+60
+],
+"basis": "沿岸到外礁斷崖，3～60 公尺"
+},
+{
+"key": "tailspot",
+"depth": [
+1,
+15
+],
+"basis": "淺的珊瑚礁和岩岸、有遮蔽的礁，1～15 公尺"
+},
+{
+"key": "stareye",
+"depth": [
+1,
+27
+],
+"basis": "通常 1～27 公尺（FishBase：\"Inhabits subtidal reef flats, and lagoon and seaward reefs t）；整個範圍 1～71"
+},
+{
+"key": "stripedpuffer",
+"depth": [
+2,
+20
+],
+"basis": "通常 2～20 公尺（FishBase：\"Inhabits muddy substrates, usually shallow coastal slopes to）；整個範圍 2～20"
+},
+{
+"key": "reticbox",
+"depth": [
+1,
+15
+],
+"basis": "通常 1～15 公尺（FishBase Biology：清澈的近岸礁，淺礁脊或礁坡上段 \"to about 15 meters depth\"（棲地敘述加數字））；整個範圍 1～20"
+},
+{
+"key": "mimicfile",
+"depth": [
+1,
+25
+],
+"basis": "清澈的潟湖和外礁，1～25 公尺"
+},
+{
+"key": "blackbelly",
+"depth": [
+1,
+20
+],
+"basis": "潮下帶礁台、有遮蔽的潟湖、碎石和藻類的地方，1～20 公尺"
+},
+{
+"key": "falsestone",
+"depth": [
+1,
+70
+],
+"basis": "礁台、潟湖和外礁的碎石或長藻的珊瑚岩底，1～70 公尺"
+},
+{
+"key": "gurnard",
+"depth": [
+1,
+10
+],
+"basis": "通常 1～10 公尺（Australian Museum：\"It is often seen in water less than 10 m in depth, ）；整個範圍 1～100"
+},
+{
+"key": "peacockflounder",
+"depth": [
+3,
+150
+],
+"basis": "沿岸珊瑚礁的沙底，常爬過低矮的岩礁，3～150 公尺"
+},
+{
+"key": "comet",
+"depth": [
+3,
+45
+],
+"basis": "礁石附近、沿著斷崖的洞穴和裂縫，通常 3～45 公尺"
+},
+{
+"key": "spottedsnakeeel",
+"depth": [
+0,
+262
+],
+"basis": "沙質的礁台、潟湖和外礁，常埋在沙裡，0～262 公尺"
+},
+{
+"key": "barredthicklip",
+"depth": [
+0,
+20
+],
+"basis": "通常 0～20 公尺（FishBase：\"Found mostly on coral reefs and reef flats to at least 20 m ）；整個範圍 0～25"
+},
+{
+"key": "oriental",
+"depth": [
+1,
+30
+],
+"basis": "長著藻類和珊瑚的岩礁，1～30 公尺"
+},
+{
+"key": "whitedamsel",
+"depth": [
+1,
+10
+],
+"basis": "長著藻類或海草的淺潟湖小礁，1～10 公尺"
+},
+{
+"key": "duskyfarmer",
+"depth": [
+1,
+12
+],
+"basis": "礁台和潟湖礁，常一群住在分枝的軸孔珊瑚周圍，1～12 公尺"
+},
+{
+"key": "zigzag",
+"depth": [
+1,
+20
+],
+"basis": "淺潟湖或海灣的沙、碎石或海草上方，1～20 公尺"
+},
+{
+"key": "immaculate",
+"depth": [
+3,
+30
+],
+"basis": "海草床、紅樹林、長藻的河口，3～30 公尺"
+},
+{
+"key": "thornback",
+"depth": [
+6,
+30
+],
+"basis": "清澈的外潟湖和外礁的碎石和沙地上方，通常 6～30 公尺"
+},
+{
+"key": "midas",
+"depth": [
+2,
+40
+],
+"basis": "清澈的沿岸到外礁峭壁、有中等水流的珊瑚礁，2～40 公尺"
+},
+{
+"key": "stockyhawk",
+"depth": [
+1,
+3
+],
+"basis": "浪湧中等到強的礁前緣和岩岸，0～23 公尺、通常 1～3 公尺"
+},
+{
+"key": "sixlinesoap",
+"depth": [
+1,
+20
+],
+"basis": "沿岸礁區的珊瑚和岩石底，通常 1～20 公尺"
+},
+{
+"key": "twobandsoap",
+"depth": [
+5,
+50
+],
+"basis": "沿岸礁的岩石和珊瑚區，常在洞穴和裂縫附近，通常 5～50 公尺"
+},
+{
+"key": "leopardhind",
+"depth": [
+3,
+20
+],
+"basis": "珊瑚茂盛的潟湖礁柱、水道和外礁坡，通常 3～20 公尺"
+},
+{
+"key": "crosshatch",
+"depth": [
+15,
+50
+],
+"basis": "通常 15～50 公尺（FishBase Biology：\"Generally seen below 15 m depth\"（一般在 15 m 以深看到；最深取整個）；整個範圍 6～50"
+},
+{
+"key": "goldtrigger",
+"depth": [
+24,
+150
+],
+"basis": "8～150 公尺、通常 24 公尺以深（最深取整體範圍 150）"
+},
+{
+"key": "longlongnose",
+"depth": [
+60,
+null
+],
+"basis": "外礁，一般在 60 公尺以深（資料沒寫最深，最深填 null）"
+},
+{
+"key": "pectoralcleaner",
+"depth": [
+0,
+30
+],
+"basis": "珊瑚茂盛的外礁和清澈的潟湖礁，0～30 公尺"
+},
+{
+"key": "waspfish",
+"depth": [
+1,
+78
+],
+"basis": "淺的潮下帶、沙和碎石和藻類的地方，1～78 公尺"
+}
 ]

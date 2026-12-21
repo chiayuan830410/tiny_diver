@@ -1,4 +1,5 @@
 import { DEPTHS } from './depths.js';
+import { DIEL } from './diel.js';
 import { PARKED } from './parked.js';
 // 每種生物一筆資料。要加新生物或調整習性，只改這個檔。
 // 這裡只定義「單隻」的樣子和習性；魚群、魚球、風暴都不是另外定義的，是很多隻照 school 參數各自游出來的結果（見 sim/boids.ts）。
@@ -49,6 +50,7 @@ export interface Species {
   client?: boolean;             // 巡游時經過清潔站會停下來讓牠清
   ride?: string[];              // 會吸附在這些宿主身上跟著走（䲟魚）
   spiky?: Hurt;                 // 鼓起來的時候再摸會被刺
+  act?: 'day' | 'night' | 'both';   // 日夜活動：白天活動的夜潛不出現，夜行性的只在夜潛出現（資料在 diel.ts）
   contact?: boolean;            // 身體碰到就受傷（有刺、不會躲的），不只是用手摸
   guard?: { r: number; cone?: boolean };   // 護地盤：人進到範圍內就衝過來；cone = 範圍是往上張開的圓錐
   curious?: boolean;            // 好奇：會游過來繞著人
@@ -1440,5 +1442,6 @@ export const SP: Record<string, number> = {};
 SPECIES.forEach((s, i) => {
   SP[s.key] = i;
   if (PARKED.has(s.key)) s.parked = true;
+  s.act = DIEL[s.key] ?? 'both';
   if (DEPTHS[s.key]) { s.depth = DEPTHS[s.key]; if (s.spawn) { delete s.spawn.minY; delete s.spawn.maxY; } }   // 有深度資料的：以深度表為準，不再用各批自己寫的深度限制
 });

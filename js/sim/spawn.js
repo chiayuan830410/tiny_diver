@@ -1,15 +1,15 @@
-import { SPECIES, SP } from "../species.js?v=1.0.6";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=1.0.6";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=1.0.6";
-import { hash } from "../util.js?v=1.0.6";
-import { rand, clamp } from "../util.js?v=1.0.6";
-import { addCreature, freeY, restY, depthFit, topY } from "./creatures.js?v=1.0.6";
+import { SPECIES, SP } from "../species.js?v=1.0.11";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=1.0.11";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=1.0.11";
+import { hash } from "../util.js?v=1.0.11";
+import { rand, clamp } from "../util.js?v=1.0.11";
+import { addCreature, freeY, restY, depthFit, topY, activeNow } from "./creatures.js?v=1.0.11";
 let curCell, curLm;
 let inSchool = false;
 function place(g, key, x, y, init = {}) {
   const s = SPECIES[SP[key]], fit = inSchool || Math.random() < depthFit(s, y);
   const roomy = g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= Math.max(s.hh * 2 + 8, s.hw * 3);
-  if (!s.parked && roomy && fit && y >= topY(s) && y <= SAND_Y) {
+  if (!s.parked && activeNow(g, s) && roomy && fit && y >= topY(s) && y <= SAND_Y) {
     const c2 = addCreature(g, key, x, y, init);
     c2.cell = curCell;
     c2.lmz = curLm;
@@ -36,6 +36,7 @@ function school(g, key, x, y, n, tight) {
   n = n ?? (P.nLog ? Math.round(clamp(P.nLog[0] * Math.exp(P.nLog[1] * Math.sqrt(-2 * Math.log(Math.max(1e-9, Math.random()))) * Math.cos(6.2832 * Math.random())), P.n[0], P.n[1])) : Math.round(rand(P.n[0], P.n[1])));
   const dlo = topY(SPECIES[SP[key]]), dhi = SAND_Y;
   if (g.seed < 0 && (y > groundY(g.seed, x) - 6 || groundY(g.seed, x) - SURFACE_Y < 30)) return;
+  if (!activeNow(g, SPECIES[SP[key]])) return;
   if (SPECIES[SP[key]].parked || y < dlo || y > dhi || Math.random() >= depthFit(SPECIES[SP[key]], y)) return;
   const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band = [Math.max(8, dlo, y - spread - 6), Math.min(SAND_Y - 8, dhi, y + spread + 6)];
   inSchool = true;
@@ -382,7 +383,7 @@ function spawnCell(g, i) {
       const j = Math.floor(hash(g.seed * 2749 + seg * 389 + k * 61 | 0) * keys.length);
       for (let t = 0; t < keys.length; t++) {
         const key = keys[(j + t) % keys.length], y = SCHOOL_AT[key](S0, SY, F.g0);
-        if (y === null) continue;
+        if (y === null || !activeNow(g, SPECIES[SP[key]])) continue;
         if (depthFit(SPECIES[SP[key]], y) < 0.05) continue;
         school(g, key, cx + 20, y, void 0, TIGHT[key]);
         break;
@@ -443,6 +444,7 @@ function feedArrivals(g) {
   const c = g.coach;
   curCell = void 0;
   curLm = void 0;
+  inSchool = true;
   for (let i = 0; i < FEED_FISH; i++) {
     const side = i % 2 ? 1 : -1, x = c.x + side * rand(130, 200), y = clamp(c.y + rand(-30, 45), 8, Math.min(SAND_Y - 10, groundY(g.seed, x) - 6));
     if (i < 10) place(g, i < 6 ? "sgt" : "grunt", x, freeY(g, "sgt", x, y), { vx: -side * 12, home: { x: c.x, y: c.y + 10, r: 0 } });
@@ -452,6 +454,7 @@ function feedArrivals(g) {
     const side = Math.random() < 0.5 ? 1 : -1;
     cruise(g, Math.random() < 0.5 ? "btip" : "grey", c.x + side * rand(230, 290), clamp(c.y + rand(10, 40), 14, Math.min(SAND_Y - 20, groundY(g.seed, c.x) - 10)), -side * 16, 2, 0.7, { pcd: rand(3, 6) });
   }
+  inSchool = false;
 }
 export {
   feedArrivals,

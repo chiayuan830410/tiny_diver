@@ -14,7 +14,8 @@ const web = http.createServer((q, r) => {
   if (p.endsWith('/')) p += 'index.html';
   fs.readFile(p, (e, b) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'text/plain' }); r.end(b); } });
 }).listen(9101, '127.0.0.1');
-const URL0 = 'http://127.0.0.1:9101/?ps=127.0.0.1:9100';
+const URL0 = 'http://127.0.0.1:9101/?ps=127.0.0.1:9100&dive=boat';   // 固定白天船潛（沒指定時船潛／岸潛、白天／夜潛各一半）
+const PH = { ENTRY: 0, BOTTOM: 1, DEPLOY: 2, STOP: 3, ASCEND: 4, BOAT: 5 };   // 跟 src/sim/types.ts 一樣，階段從 0 開始
 
 let pass = 0, fail = 0;
 const check = (name, ok, extra = '') => { if (ok) pass++; else fail++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (ok ? '' : '  ' + extra)); };
@@ -53,7 +54,7 @@ try {
   await host.click('#btnStart');
   await guest.waitForFunction(() => window.__dtg.S.on && window.__dtg.S.divers.size === 2, null, { timeout: 5000 });
   check('手機大小的螢幕畫面放大並鋪滿（740×360 → 278×135）', await guest.evaluate(() => { const c = document.querySelector('#cv'); return c.width === 278 && c.height === 135; }));
-  check('一開始在船上（入水階段）', await host.evaluate(() => __dtg.HOST.g.ph === 0 && [...__dtg.HOST.g.divers.values()].every(d => d.y < 0)));
+  check('一開始在船上（入水階段）、白天船潛', await host.evaluate(PH => __dtg.HOST.g.ph === PH.ENTRY && __dtg.HOST.g.seed > 0 && !__dtg.HOST.g.night && [...__dtg.HOST.g.divers.values()].every(d => d.y < 0), PH));
   await host.waitForFunction(() => [...__dtg.HOST.g.divers.values()].every(d => d.lock <= 0), null, { timeout: 8000 });
   await host.screenshot({ path: '/tmp/e2e_entry.png' });
 
@@ -66,8 +67,8 @@ try {
   check('客人收到自己的新位置', Math.abs(seen[0] - p1[0]) < 12);
 
   // 客人摸一隻放在面前的海星（教練看不到的位置），兩邊分數一致
-  await host.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id); g.ph = 0; g.noSpawn = true; g.cr.length = 0; g.coach.stop = 1e9; g.coach.timer = 1e9; g.coach.st = 0; g.gt = 1e9; g.coach.x = 0; g.coach.y = 180;
-    d.x = -40; d.y = 180; d.face = 1; __dtg.addCreature(g, 'star', d.x + 22, d.y); }, gid);
+  await host.evaluate(([id, BOTTOM]) => { const g = __dtg.HOST.g, d = g.divers.get(id); g.ph = BOTTOM; g.noSpawn = true; g.cr.length = 0; g.coach.stop = 1e9; g.coach.timer = 1e9; g.coach.st = 0; g.gt = 1e9; g.coach.x = 0; g.coach.y = 180;
+    d.x = -40; d.y = 180; d.face = 1; __dtg.addCreature(g, 'star', d.x + 22, d.y); }, [gid, PH.BOTTOM]);
   await guest.keyboard.down('Space'); await guest.waitForTimeout(1200); await guest.keyboard.up('Space'); await guest.waitForTimeout(800);
   const sc = await host.evaluate(id => __dtg.HOST.g.divers.get(id).score, gid);
   check('客人蓄力摸到海星，有距離加成', sc >= 5 && sc <= 25, 'score=' + sc);
@@ -82,13 +83,14 @@ try {
   await guest.waitForTimeout(1800);
   check('水推結束音樂就停', await guest.evaluate(() => __dtg.dpvMusicOn()) === false);
   // 魚群：每一隻都是獨立的生物，傳到客人那邊也是一隻一隻
-  await host.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id); __dtg.school(g, 'jack', d.x + 30, 120, 30); }, gid);
+  // school() 照群中心那個深度的機率決定放不放（規格 8.3），放不下就重擲
+  await host.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id), n0 = g.cr.length; for (let k = 0; k < 300 && g.cr.length === n0; k++) __dtg.school(g, 'jack', d.x + 30, 120, 30); }, gid);
   await guest.waitForTimeout(600);
   check('魚群一隻一隻傳到客人那邊', await guest.evaluate(() => __dtg.S.cr.filter(v => v.s[1] === __dtg.SP.jack).length) === 30);
   await guest.screenshot({ path: '/tmp/e2e_guest.png' });
 
   // 直接跳到水面等船：客人在教練旁邊，房主離很遠
-  await host.evaluate(id => { const g = __dtg.HOST.g; g.ph = 4; g.pt = 1.5; g.coach.y = 7; for (const d of g.divers.values()) { d.y = 7; d.x = d.id === id ? g.coach.x - 12 : g.coach.x - 150; } }, gid);
+  await host.evaluate(([id, BOAT]) => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 1.5; g.coach.y = 7; for (const d of g.divers.values()) { d.y = 7; d.x = d.id === id ? g.coach.x - 12 : g.coach.x - 150; } }, [gid, PH.BOAT]);
   await guest.waitForSelector('#scrResult:not(.hidden)', { timeout: 12000 });
   const rows = await guest.$$eval('#resList li', els => els.map(e => e.textContent));
   check('結算：客人第一名，房主沒上船', rows.length === 2 && rows[0].includes('yy') && rows[1].includes('沒上船'), JSON.stringify(rows));
@@ -124,7 +126,7 @@ try {
   check('手機全螢幕：遊戲畫面鋪滿螢幕（780×360）', lay.w >= 778 && lay.h >= 358 && lay.ch === 135 && lay.cw > 240 && lay.cw <= 320, JSON.stringify(lay));
   check('手機資訊列：只有一條，排名和右上的殘壓區收起來', lay.bar && !lay.scores && !lay.air, JSON.stringify(lay));
   check('手機：有搖桿區和畫了手的「摸」鍵', await m.isVisible('#joyzone') && await m.isVisible('#btnTouch') && await m.evaluate(() => !!document.querySelector('#btnTouch svg rect')));
-  await m.evaluate(() => { const g = __dtg.HOST.g, d = g.divers.get('H'); g.ph = 0; g.noSpawn = true; g.cr.length = 0; g.coach.stop = 1e9; g.coach.timer = 1e9; g.coach.st = 0; g.gt = 1e9; g.coach.x = 0; g.coach.y = 150; d.x = -130; d.y = 100; d.face = 1; d.score = 0; __dtg.addCreature(g, 'star', d.x + 28, d.y); });
+  await m.evaluate(BOTTOM => { const g = __dtg.HOST.g, d = g.divers.get('H'); g.ph = BOTTOM; g.noSpawn = true; g.cr.length = 0; g.coach.stop = 1e9; g.coach.timer = 1e9; g.coach.st = 0; g.gt = 1e9; g.coach.x = 0; g.coach.y = 150; d.x = -130; d.y = 100; d.face = 1; d.score = 0; __dtg.addCreature(g, 'star', d.x + 28, d.y); }, PH.BOTTOM);
   await m.waitForTimeout(400);
   const bar = await m.evaluate(() => ['barScore', 'barAirN', 'barDepth', 'barTime'].map(id => document.getElementById(id).textContent));
   check('手機資訊列：有分數、殘壓、深度、剩餘時間', bar[0] !== '' && +bar[1] > 0 && / m$/.test(bar[2]) && /^\d:\d\d$/.test(bar[3]), JSON.stringify(bar));

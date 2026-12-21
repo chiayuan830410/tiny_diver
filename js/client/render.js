@@ -1,26 +1,31 @@
-import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.6";
-import { SPECIES, SP } from "../species.js?v=1.0.6";
-import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.6";
-import { BEACH_Y } from "../rules.js?v=1.0.6";
-import { clamp, hash } from "../util.js?v=1.0.6";
-import { PH } from "../sim/types.js?v=1.0.6";
-import { LOOK } from "../sim/snapshot.js?v=1.0.6";
-import { BOAT_X } from "../sim/dive.js?v=1.0.6";
-import { S } from "./state.js?v=1.0.6";
-import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.6";
-import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.6";
-import { drawLandmark } from "./landmarks.js?v=1.0.6";
-import { sfx } from "./audio.js?v=1.0.6";
+import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.11";
+import { SPECIES, SP } from "../species.js?v=1.0.11";
+import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.11";
+import { BEACH_Y, NIGHT_BEAM, NIGHT_HALF } from "../rules.js?v=1.0.11";
+const NIGHT_FIRES = [[-146, 70], [-30, 34], [-118, 34]];
+import { clamp, hash } from "../util.js?v=1.0.11";
+import { PH } from "../sim/types.js?v=1.0.11";
+import { LOOK } from "../sim/snapshot.js?v=1.0.11";
+import { BOAT_X } from "../sim/dive.js?v=1.0.11";
+import { S } from "./state.js?v=1.0.11";
+import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.11";
+import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.11";
+import { drawLandmark } from "./landmarks.js?v=1.0.11";
+import { sfx } from "./audio.js?v=1.0.11";
 const GEEL = SP.geel, CLAM = SP.clam, PUFFER = SP.puffer, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 function drawSea(cx, cy, t) {
   const { W, H } = view;
+  const nk = S.night ? 0.62 : 1;
   for (let y = 0; y < H; y += 6) {
     const f = Math.max(0, (cy + y) / WORLD_H);
-    ctx.fillStyle = `rgb(${mix(70, 8, f)},${mix(180, 44, f)},${mix(228, 98, f)})`;
+    ctx.fillStyle = `rgb(${Math.round(mix(70, 8, f) * nk)},${Math.round(mix(180, 44, f) * nk)},${Math.round(mix(228, 98, f) * nk)})`;
     ctx.fillRect(0, y, W, 6);
   }
-  if (cy < 0) {
+  if (cy < 0 && S.night) {
+    ctx.fillStyle = "#0b1233";
+    ctx.fillRect(0, 0, W, -cy);
+  } else if (cy < 0) {
     ctx.fillStyle = "#bfe6ff";
     ctx.fillRect(0, 0, W, -cy);
     ctx.fillStyle = "#ffffff";
@@ -38,6 +43,77 @@ function drawSea(cx, cy, t) {
   for (let gx = Math.floor(cx / 40) - 1; gx <= Math.floor((cx + W) / 40) + 1; gx++) for (let gy = 0; gy < 6; gy++) {
     const h = hash(gx * 131 + gy * 7919);
     ctx.fillRect(Math.round(gx * 40 + h * 40 - cx), Math.round(gy * 40 + hash(gx * 17 + gy * 311) * 40 + Math.sin(t + h * 6) * 2 - cy), 1, 1);
+  }
+}
+let nightCv = null;
+function drawNight(cx, cy, t) {
+  const { W, H } = view, c = S.coach, shore = S.seed < 0;
+  if (!nightCv || nightCv.width !== W || nightCv.height !== H) {
+    nightCv = document.createElement("canvas");
+    nightCv.width = W;
+    nightCv.height = H;
+  }
+  const n = nightCv.getContext("2d");
+  n.globalCompositeOperation = "source-over";
+  n.clearRect(0, 0, W, H);
+  n.fillStyle = "rgba(3,7,22,0.9)";
+  n.fillRect(0, 0, W, H);
+  n.globalCompositeOperation = "destination-out";
+  const glow = (x, y, r, a = 1) => {
+    const g = n.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(0,0,0,${a})`);
+    g.addColorStop(0.55, `rgba(0,0,0,${a * 0.75})`);
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    n.fillStyle = g;
+    n.fillRect(x - r, y - r, r * 2, r * 2);
+  };
+  const beam = (x, y, f, len, half) => {
+    const g = n.createLinearGradient(x, y, x + f * len, y);
+    g.addColorStop(0, "rgba(0,0,0,1)");
+    g.addColorStop(0.65, "rgba(0,0,0,0.85)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    n.fillStyle = g;
+    n.beginPath();
+    n.moveTo(x, y - 2);
+    n.lineTo(x + f * len, y - len * Math.tan(half));
+    n.lineTo(x + f * len, y + len * Math.tan(half));
+    n.lineTo(x, y + 2);
+    n.closePath();
+    n.fill();
+  };
+  const cf = (c.st === 2 ? -1 : 1) * c.dir;
+  beam(c.rx - cx + cf * 7, c.ry - cy, cf, VIS_R, VIS_ANG);
+  glow(c.rx - cx, c.ry - cy, 18);
+  for (const d of S.divers.values()) {
+    if (d.state === 2 && d.ry < 2) {
+      glow(d.rx - cx, d.ry - cy, 12, 0.8);
+      continue;
+    }
+    beam(d.rx - cx + d.face * 6, d.ry - cy, d.face, NIGHT_BEAM, NIGHT_HALF);
+    glow(d.rx - cx, d.ry - cy, 15);
+  }
+  const flick = 1 + Math.sin(t * 9) * 0.06 + Math.sin(t * 23) * 0.04;
+  if (shore) {
+    for (const [fx, r] of NIGHT_FIRES) glow(fx - cx, BEACH_Y - 6 - cy, r * flick);
+    glow(-76 - cx, BEACH_Y - 9 - cy, 18, 0.8);
+  } else {
+    if (S.ph <= PH.BOTTOM) glow(BOAT_X - cx, -cy - 4, 54);
+    if (S.ph === PH.BOAT) glow(Math.round(c.rx + 26 + S.sl / SURF_T * 230) + 34 - cx, -cy - 4, 54);
+  }
+  ctx.drawImage(nightCv, 0, 0);
+  if (cy < 0) {
+    ctx.fillStyle = "#fff6c8";
+    const mx = Math.round(W * 0.78), my = Math.max(6, -cy - 26);
+    ctx.fillRect(mx, my, 7, 7);
+    ctx.fillStyle = "rgba(3,7,22,0.9)";
+    ctx.fillRect(mx + 3, my - 1, 5, 5);
+    for (let k = 0; k < 26; k++) {
+      const sx = Math.floor(hash(k * 53 + 9) * W), sy = Math.floor(hash(k * 97 + 5) * Math.max(1, -cy - 6));
+      if (Math.floor(t * 2 + k) % 7) {
+        ctx.fillStyle = k % 3 ? "#cfd8ff" : "#ffffff";
+        ctx.fillRect(sx, sy, 1, 1);
+      }
+    }
   }
 }
 function drawVision(cx, cy) {
@@ -101,6 +177,20 @@ function drawBeach(cx, cy, t) {
   drawParasol(-178 - cx, g);
   drawParasol(-46 - cx, g);
   drawPalm(-24 - cx, g, 38, 9, t);
+  if (S.night) {
+    const fl = Math.floor(t * 8) % 3;
+    R(-152, -2, 12, 2, "#5b3a1a");
+    R(-150, -3, 8, 1, "#3a2410");
+    R(-150 + fl, -8 - fl, 4, 5 + fl, "#ff9a2e");
+    R(-149, -6, 3, 3, "#ffe14d");
+    R(-147 + (fl & 1), -10, 2, 2, "#ff5d2e");
+    for (const tx of [-30, -118]) {
+      R(tx, -14, 1, 14, "#8a5a2b");
+      R(tx - 1, -17 - (fl & 1), 3, 3, "#ff9a2e");
+      R(tx, -16, 1, 1, "#ffe14d");
+    }
+    R(-79, -11, 7, 5, "#ffe9a0");
+  }
   R(-10, 1, 3, 1, "#ff8a5c");
   R(-9, 0, 1, 3, "#ff8a5c");
   R(-35, 1, 2, 1, "#ffffff");
@@ -489,6 +579,7 @@ function drawGame(now, dt) {
   for (const L of lms) drawLandmark(L, true, cx, sy, t);
   if (!shore && BOAT_X + 40 - cx > -10 && BOAT_X - 40 - cx < W && S.ph <= PH.BOTTOM) drawBoatAt(BOAT_X - 34 - cx, -cy, Math.floor(t * 2) % 2, false, t);
   if (S.ph === PH.BOAT && !shore) drawBoatAt(Math.round(c.rx + 26 + S.sl / SURF_T * 230) - cx, -cy, Math.floor(t * 3) % 2, S.sl > 0.2, t);
+  if (S.night) drawNight(cx, cy, t);
   drawEffects(cx, cy, dt);
   if (S.ph < PH.BOAT && S.ph >= PH.BOTTOM && now > nextBubble) {
     nextBubble = now + 2200 + Math.random() * 1800;
