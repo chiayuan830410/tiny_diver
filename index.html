@@ -41,6 +41,7 @@ body{display:flex;align-items:center;justify-content:center}
 #dc u{flex:1;height:.55em;border:1px solid #9fb3c8;background:#0008;text-decoration:none;align-self:center}#dc u i{display:block;height:100%;background:#4fe08a}
 #dc.low u i{background:#ff4b4b}#dc.low #dcAirRow b{color:#ff8a8a}
 #dc .r3{margin-top:.15em;padding-top:.15em;border-top:1px solid #9fb3c855;color:#ffe14d;white-space:nowrap}#dc .warn{color:#ff6b6b;font-weight:700}
+#ver{position:absolute;right:max(3px,env(safe-area-inset-right));bottom:max(2px,env(safe-area-inset-bottom));z-index:50;pointer-events:none;font:9px/1 ui-monospace,Menlo,Consolas,monospace;color:#fff;opacity:.45;text-shadow:0 0 2px #000}#ver.bad{color:#ff6b6b;opacity:.9}
 #bar{display:none}
 body.phone #scores,body.phone #air{display:none}
 body.phone #bar{display:flex;position:absolute;left:50%;top:max(4px,env(safe-area-inset-top));transform:translateX(-50%);gap:1.1em;align-items:center;padding:.25em .9em;border-radius:1em;background:#061627c8;border:1px solid #fff5;font-weight:700;white-space:nowrap}
@@ -113,6 +114,7 @@ body.portrait{align-items:flex-start}
     <div id="banner" class="hidden"></div>
     <div id="dc"><div class="r1"><span><small>深度</small><b id="dcDepth">0.0</b><small>m</small></span><span><small>潛水時間</small><b id="dcTime">0:00</b></span></div><div class="r2"><span>最深 <b id="dcMax">0.0</b> m</span><span>水溫 <b id="dcTemp">--</b>°C</span></div><div class="r2" id="dcAirRow"><u><i id="dcAirBar"></i></u><span><b id="dcAir">200</b> bar</span></div><div class="r2"><span id="dcLeft"></span><span id="dcRate"></span></div><div class="r3" id="dcStat"></div></div>
   </div>
+  <div id="ver"></div>
   <button id="btnSnd" class="hidden" aria-label="音效開關">🔊</button>
   <div id="touch" class="hidden">
     <div id="joyzone"><div id="joybase"><div id="joyknob"></div></div></div>
@@ -183,6 +185,6 @@ body.portrait{align-items:flex-start}
 </div>
 
 <script src="js/peerjs.min.js"></script>
-<script type="module" src="js/main.js?v=af2e57a3cb"></script>
+<script type="module" src="js/main.js?v=880cbff6b3"></script>
 </body>
 </html>

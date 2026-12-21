@@ -81,3 +81,13 @@ export function updateHud(now: number): void {
   b.textContent = msg; b.classList.toggle('hidden', !msg); b.classList.toggle('red', red);
   $('flash').style.opacity = (warn || (S.ph === PH.BOAT && S.sl <= 4)) && Math.floor(t * 2) % 2 ? '0.8' : '0';
 }
+
+/** 右下角的版本浮水印（除錯用）：網頁載入的版本，和這個程式檔自己的版本；不一樣就兩個都顯示、變紅 */
+export function showVersion(): void {
+  const el = document.getElementById('ver'); if (!el) return;
+  const page = (document.querySelector('script[src*="main.js"]') as HTMLScriptElement | null)?.src.match(/[?&]v=(\w+)/)?.[1] ?? '?';
+  const mod = new URL(import.meta.url).searchParams.get('v') ?? '?';
+  el.textContent = page === mod ? 'v ' + page : `v ${page} / js ${mod}`;
+  el.classList.toggle('bad', page !== mod);
+}
+showVersion();

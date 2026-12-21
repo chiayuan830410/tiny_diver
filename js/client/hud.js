@@ -1,11 +1,11 @@
-import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=af2e57a3cb";
-import { fmt, hash } from "../util.js?v=af2e57a3cb";
-import { ASCENT_SPEED } from "../rules.js?v=af2e57a3cb";
-import { PH } from "../sim/types.js?v=af2e57a3cb";
-import { coachDist } from "../sim/coach.js?v=af2e57a3cb";
-import { $, esc } from "./dom.js?v=af2e57a3cb";
-import { S } from "./state.js?v=af2e57a3cb";
-import { view } from "./view.js?v=af2e57a3cb";
+import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=880cbff6b3";
+import { fmt, hash } from "../util.js?v=880cbff6b3";
+import { ASCENT_SPEED } from "../rules.js?v=880cbff6b3";
+import { PH } from "../sim/types.js?v=880cbff6b3";
+import { coachDist } from "../sim/coach.js?v=880cbff6b3";
+import { $, esc } from "./dom.js?v=880cbff6b3";
+import { S } from "./state.js?v=880cbff6b3";
+import { view } from "./view.js?v=880cbff6b3";
 let last = 0;
 const DC = { ph: -99, t0: 0, max: 0, y: 0, at: 0, rate: 0 };
 function bannerText(now) {
@@ -88,7 +88,17 @@ function updateHud(now) {
   b.classList.toggle("red", red);
   $("flash").style.opacity = (warn || S.ph === PH.BOAT && S.sl <= 4) && Math.floor(t * 2) % 2 ? "0.8" : "0";
 }
+function showVersion() {
+  const el = document.getElementById("ver");
+  if (!el) return;
+  const page = document.querySelector('script[src*="main.js"]')?.src.match(/[?&]v=(\w+)/)?.[1] ?? "?";
+  const mod = new URL(import.meta.url).searchParams.get("v") ?? "?";
+  el.textContent = page === mod ? "v " + page : `v ${page} / js ${mod}`;
+  el.classList.toggle("bad", page !== mod);
+}
+showVersion();
 export {
+  showVersion,
   updateHud
 };
 //# sourceMappingURL=hud.js.map

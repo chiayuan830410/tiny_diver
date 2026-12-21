@@ -1,9 +1,9 @@
-import { SPECIES, SP } from "../species.js?v=af2e57a3cb";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=af2e57a3cb";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=af2e57a3cb";
-import { hash } from "../util.js?v=af2e57a3cb";
-import { rand, clamp } from "../util.js?v=af2e57a3cb";
-import { addCreature, freeY, restY, depthFit, topY } from "./creatures.js?v=af2e57a3cb";
+import { SPECIES, SP } from "../species.js?v=880cbff6b3";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=880cbff6b3";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=880cbff6b3";
+import { hash } from "../util.js?v=880cbff6b3";
+import { rand, clamp } from "../util.js?v=880cbff6b3";
+import { addCreature, freeY, restY, depthFit, topY } from "./creatures.js?v=880cbff6b3";
 let inSchool = false;
 function place(g, key, x, y, init = {}) {
   const s = SPECIES[SP[key]], fit = inSchool || Math.random() < depthFit(s, y);
