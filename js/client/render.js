@@ -1,17 +1,17 @@
-import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.11";
-import { SPECIES, SP } from "../species.js?v=1.0.11";
-import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.11";
-import { BEACH_Y, NIGHT_BEAM, NIGHT_HALF } from "../rules.js?v=1.0.11";
+import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.12";
+import { SPECIES, SP } from "../species.js?v=1.0.12";
+import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.12";
+import { BEACH_Y, NIGHT_BEAM, NIGHT_HALF } from "../rules.js?v=1.0.12";
 const NIGHT_FIRES = [[-146, 70], [-30, 34], [-118, 34]];
-import { clamp, hash } from "../util.js?v=1.0.11";
-import { PH } from "../sim/types.js?v=1.0.11";
-import { LOOK } from "../sim/snapshot.js?v=1.0.11";
-import { BOAT_X } from "../sim/dive.js?v=1.0.11";
-import { S } from "./state.js?v=1.0.11";
-import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.11";
-import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.11";
-import { drawLandmark } from "./landmarks.js?v=1.0.11";
-import { sfx } from "./audio.js?v=1.0.11";
+import { clamp, hash } from "../util.js?v=1.0.12";
+import { PH } from "../sim/types.js?v=1.0.12";
+import { LOOK } from "../sim/snapshot.js?v=1.0.12";
+import { BOAT_X } from "../sim/dive.js?v=1.0.12";
+import { S } from "./state.js?v=1.0.12";
+import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.12";
+import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.12";
+import { drawLandmark } from "./landmarks.js?v=1.0.12";
+import { sfx } from "./audio.js?v=1.0.12";
 const GEEL = SP.geel, CLAM = SP.clam, PUFFER = SP.puffer, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 function drawSea(cx, cy, t) {
@@ -309,6 +309,21 @@ function drawCreatures(cx, cy, t, ia) {
       ctx.drawImage(img, px, py);
       ctx.globalAlpha = 1;
     } else ctx.drawImage(img, px, py);
+    if (look === LOOK.SLEEP) {
+      if (SPECIES[sp].sleep === "cocoon") {
+        ctx.fillStyle = "#dff6ff38";
+        ctx.fillRect(px - 2, py - 2, s.w + 4, s.h + 4);
+        ctx.fillStyle = "#ffffff70";
+        ctx.fillRect(px - 1, py - 2, s.w + 2, 1);
+        ctx.fillRect(px - 2, py - 1, 1, s.h + 2);
+      }
+      if (Math.floor(t * 0.7 + id * 0.37) % 4 === 0) {
+        ctx.fillStyle = "#ffffffb0";
+        ctx.fillRect(px + s.w, py - 4, 3, 1);
+        ctx.fillRect(px + s.w + 1, py - 3, 1, 1);
+        ctx.fillRect(px + s.w, py - 2, 3, 1);
+      }
+    }
     if (look === LOOK.CLEAN && Math.floor(t * 4 + id) % 2) {
       ctx.fillStyle = "#ffffffd0";
       ctx.fillRect(px + id % s.w, py - 2, 1, 1);

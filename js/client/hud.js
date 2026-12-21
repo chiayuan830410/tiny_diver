@@ -1,11 +1,11 @@
-import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.11";
-import { fmt, hash } from "../util.js?v=1.0.11";
-import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.11";
-import { PH } from "../sim/types.js?v=1.0.11";
-import { coachDist } from "../sim/coach.js?v=1.0.11";
-import { $, esc } from "./dom.js?v=1.0.11";
-import { S } from "./state.js?v=1.0.11";
-import { view } from "./view.js?v=1.0.11";
+import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.12";
+import { fmt, hash } from "../util.js?v=1.0.12";
+import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.12";
+import { PH } from "../sim/types.js?v=1.0.12";
+import { coachDist } from "../sim/coach.js?v=1.0.12";
+import { $, esc } from "./dom.js?v=1.0.12";
+import { S } from "./state.js?v=1.0.12";
+import { view } from "./view.js?v=1.0.12";
 let last = 0;
 const DC = { ph: -99, t0: 0, max: 0, y: 0, at: 0, rate: 0 };
 function bannerText(now) {
@@ -20,7 +20,8 @@ function bannerText(now) {
   if (S.ga > 0) return [`\u96C6\u5408\u4E2D\uFF0C\u9084\u6709 ${Math.ceil(S.ga)} \u79D2\uFF0C${fine}`, true];
   if (S.coach.st === 2) return ["\u6559\u7DF4\u56DE\u982D\u4E86\uFF01", true];
   if (S.ph === PH.BOTTOM && S.air <= WARN_AIR) return [`\u5FEB ${AIR_MID} bar \u4E86\uFF0C\u56DE\u6559\u7DF4 ${RING_M} \u516C\u5C3A\u5167`, false];
-  if (shore && S.ph === PH.DEPLOY) return ["130 bar \u56DE\u982D\u4E86\uFF0C\u8DDF\u8457\u6559\u7DF4\u6162\u6162\u6E38\u56DE\u5CB8\u908A", false];
+  if (shore && now - S.turnAt < 5e3) return ["130 bar\uFF0C\u56DE\u982D\uFF01\u8DDF\u8457\u6559\u7DF4\u6E38\u56DE\u5CB8\u908A", true];
+  if (shore && S.ph === PH.DEPLOY) return ["\u56DE\u7A0B\uFF1A\u8DDF\u8457\u6559\u7DF4\u6162\u6162\u6E38\u56DE\u5CB8\u908A", false];
   if (shore && S.ph === PH.ASCEND) return [`\u6E38\u56DE\u5CB8\u908A\uFF0C${fine}`, false];
   if (shore && S.ph === PH.BOAT) return [`\u5230\u5CB8\u908A\u4E86\uFF0C${Math.ceil(S.sl)} \u79D2\u5F8C\u4E0A\u5CB8\uFF0C\u8981\u5728\u6559\u7DF4 ${BOARD_M} \u516C\u5C3A\u5167`, false];
   if (S.ph === PH.DEPLOY) return [(S.dp < 1 ? "\u6559\u7DF4\u5728\u6253\u6D6E\u529B\u888B" : "\u8DDF\u8457\u4E0A\u5347\u5230 5 \u7C73") + `\uFF0C${fine}`, false];
@@ -88,7 +89,7 @@ function updateHud(now) {
   b.textContent = msg;
   b.classList.toggle("hidden", !msg);
   b.classList.toggle("red", red);
-  $("flash").style.opacity = (warn || S.ph === PH.BOAT && S.sl <= 4) && Math.floor(t * 2) % 2 ? "0.8" : "0";
+  $("flash").style.opacity = (warn || now - S.turnAt < 1500 || S.ph === PH.BOAT && S.sl <= 4) && Math.floor(t * 2) % 2 ? "0.8" : "0";
 }
 function showVersion() {
   const el = document.getElementById("ver");

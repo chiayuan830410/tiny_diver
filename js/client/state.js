@@ -1,8 +1,8 @@
-import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.11";
-import { coachY } from "../terrain.js?v=1.0.11";
-import { clamp, fmt } from "../util.js?v=1.0.11";
-import { PH } from "../sim/types.js?v=1.0.11";
-import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.11";
+import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.12";
+import { coachY } from "../terrain.js?v=1.0.12";
+import { clamp, fmt } from "../util.js?v=1.0.12";
+import { PH } from "../sim/types.js?v=1.0.12";
+import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.12";
 const S = {
   on: false,
   // 正在潛水（畫遊戲畫面）
@@ -25,6 +25,8 @@ const S = {
   splashes: [],
   snapT: 0,
   snapDt: 66,
+  turnAt: -9e9,
+  // 岸潛：教練回頭的那一刻（跳 5 秒的大提示）
   caughtAt: -9e9,
   caughtAmt: 0,
   hurtAt: -9e9,
@@ -132,6 +134,7 @@ function applySnap(s) {
     }
     if (kind === "n") {
       S.pops.push({ x, y, txt: "130 bar\uFF0C\u56DE\u982D\uFF01", col: "#ffe14d", age: 0 });
+      S.turnAt = now;
       sfx.bell();
       continue;
     }

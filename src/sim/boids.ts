@@ -101,11 +101,10 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     if (c.home) {
       const stay = P.anchor ?? P.stay * (1 - c.urge) * (1 - c.urge);
       fx += (c.home.x - c.x) * stay; fy += (Math.min(c.home.y, c.y + gap - alt - 4) - c.y) * stay;   // 家的深度在海床裡的話，改成海床上方
-      if (!P.anchor && c.urge > 0.45) { const k = Math.min(1, (c.urge - 0.45) * 4 * dt); c.home.x += (c.x - c.home.x) * k; c.home.y += (c.y - c.home.y) * k; }
-      if (c.org) {   // 戀地：家不會離原本的地方太遠；整隻被趕到範圍外時，多一股往回的力，越遠越強（人趕不走整群魚）
-        c.home.x = clamp(c.home.x, c.org.x - SCHOOL_HOME_R, c.org.x + SCHOOL_HOME_R);
-        const over = Math.abs(c.x - c.org.x) - SCHOOL_HOME_R;
-        if (over > 0) fx -= Math.sign(c.x - c.org.x) * Math.min(260, over * 3);
+      if (!P.anchor && c.urge > 0.45 && c.panic <= 0) { const k = Math.min(1, (c.urge - 0.45) * 4 * dt); c.home.x += (c.x - c.home.x) * k; c.home.y += (c.y - c.home.y) * k; }
+      if (c.panic > 0) {   // 戀地：被人或掠食者趕的時候，家不跟著移動（上一行）；被趕到離家太遠的，多一股往回的力，越遠越強。自己想移動（頂流前進）不受限
+        const over = Math.abs(c.x - c.home.x) - SCHOOL_HOME_R;
+        if (over > 0) fx -= Math.sign(c.x - c.home.x) * Math.min(260, over * 3);
       }
     }
     // 7a. 牠常出現的深度：不是界線

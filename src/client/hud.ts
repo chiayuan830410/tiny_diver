@@ -23,7 +23,8 @@ function bannerText(now: number): [string, boolean] {
   if (S.ga > 0) return [`集合中，還有 ${Math.ceil(S.ga)} 秒，${fine}`, true];
   if (S.coach.st === 2) return ['教練回頭了！', true];
   if (S.ph === PH.BOTTOM && S.air <= WARN_AIR) return [`快 ${AIR_MID} bar 了，回教練 ${RING_M} 公尺內`, false];
-  if (shore && S.ph === PH.DEPLOY) return ['130 bar 回頭了，跟著教練慢慢游回岸邊', false];
+  if (shore && now - S.turnAt < 5000) return ['130 bar，回頭！跟著教練游回岸邊', true];
+  if (shore && S.ph === PH.DEPLOY) return ['回程：跟著教練慢慢游回岸邊', false];
   if (shore && S.ph === PH.ASCEND) return [`游回岸邊，${fine}`, false];
   if (shore && S.ph === PH.BOAT) return [`到岸邊了，${Math.ceil(S.sl)} 秒後上岸，要在教練 ${BOARD_M} 公尺內`, false];
   if (S.ph === PH.DEPLOY) return [(S.dp < 1 ? '教練在打浮力袋' : '跟著上升到 5 米') + `，${fine}`, false];
@@ -81,7 +82,7 @@ export function updateHud(now: number): void {
   $('dcStat').textContent = (shoreDive ? '岸潛' : '船潛') + (S.night ? '・夜' : '') + '｜' + (S.ph === PH.ENTRY ? '入水' : S.ph === PH.BOTTOM ? (shoreDive ? '下潛' : '海底') : S.ph === PH.DEPLOY ? (shoreDive ? '回程' : '準備上升') : S.ph === PH.STOP ? `安全停留 5m ${mmss(rs)}` : S.ph === PH.ASCEND ? '上升' : shoreDive ? '岸邊集合' : '水面');
   const [msg, red] = bannerText(now), b = $('banner');
   b.textContent = msg; b.classList.toggle('hidden', !msg); b.classList.toggle('red', red);
-  $('flash').style.opacity = (warn || (S.ph === PH.BOAT && S.sl <= 4)) && Math.floor(t * 2) % 2 ? '0.8' : '0';
+  $('flash').style.opacity = (warn || (now - S.turnAt < 1500) || (S.ph === PH.BOAT && S.sl <= 4)) && Math.floor(t * 2) % 2 ? '0.8' : '0';
 }
 
 /** 右下角的版本浮水印（除錯用）：網頁載入的版本，和這個程式檔自己的版本；不一樣就兩個都顯示、變紅 */

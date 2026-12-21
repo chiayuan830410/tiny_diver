@@ -1,11 +1,12 @@
-import { VIEW_X, VIEW_Y } from "../rules.js?v=1.0.11";
-import { SPECIES } from "../species.js?v=1.0.11";
-import { r1 } from "../util.js?v=1.0.11";
-import { PH } from "./types.js?v=1.0.11";
-import { reachExt } from "./touch.js?v=1.0.11";
-const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8 };
+import { VIEW_X, VIEW_Y } from "../rules.js?v=1.0.12";
+import { SPECIES } from "../species.js?v=1.0.12";
+import { r1 } from "../util.js?v=1.0.12";
+import { PH } from "./types.js?v=1.0.12";
+import { reachExt } from "./touch.js?v=1.0.12";
+const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8, SLEEP: 9 };
 function look(c) {
   if (c.st === "hide") return LOOK.HIDE;
+  if (c.st === "sleep") return LOOK.SLEEP;
   if (c.st === "warn") return LOOK.WARN;
   if (c.st === "charge") return LOOK.CHARGE;
   if (c.st === "surface") return LOOK.UP;
@@ -16,7 +17,7 @@ function look(c) {
 }
 function dir(c) {
   if (c.st === "surface") return Math.sign(c.ux || 1);
-  if (c.st === "idle" || c.st === "hide" || c.st === "warn" || c.st === "dive" || c.st === "clean" && c.t > 0) return 0;
+  if (c.st === "sleep" || c.st === "idle" || c.st === "hide" || c.st === "warn" || c.st === "dive" || c.st === "clean" && c.t > 0) return 0;
   return Math.abs(c.vx) < 0.5 ? 0 : Math.sign(c.vx);
 }
 function makeSnap(g) {

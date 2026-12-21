@@ -2,6 +2,7 @@
 
 /** 生物同一時間只會在一個狀態 */
 export type CState =
+  | 'sleep'     // 夜潛：白天活動的魚在睡覺，貼著底不動
   | 'idle'      // 待在自己的位置（不動，或在原地小範圍晃）
   | 'cruise'    // 巡游：朝一個方向慢慢游過去
   | 'school'    // 群游：照 boids 規則跟同伴一起游
@@ -45,6 +46,7 @@ export interface Creature {
   feed: number;            // 吃飼料：幾秒後衝向下一口；0 = 不是來吃飼料的
   tb: Record<string, number>;   // 每個潛水員上次摸牠的時間
   cb: Record<string, number>;   // 每個潛水員上次身體碰到牠的時間
+  asleep?: boolean;        // 夜潛：這一隻是在睡覺的（被摸醒之後會回去繼續睡）
   org?: { x: number; y: number };   // 牠原本待的地方（生成時的位置）：被趕開之後不會離這裡太遠
   cell?: number; lmz?: number;   // 生成牠的那一格海床、大地形的編號（釋放後讓那一格可以再生成）
   shown: boolean;          // 教練已經介紹過

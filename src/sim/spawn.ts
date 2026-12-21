@@ -6,13 +6,20 @@ import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from '../terrai
 import { hash } from '../util.js';
 import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
-import { addCreature, freeY, restY, depthFit, topY, activeNow } from './creatures.js';
+import { addCreature, freeY, restY, depthFit, topY, activeNow, sleepsNow } from './creatures.js';
 
 let curCell: number | undefined, curLm: number | undefined;   // 現在正在生成的是哪一格、哪一個大地形（記在生物身上）
-let inSchool = false;   // 魚群：整群的中心已經擲過深度的骰子，每一隻不再各擲一次
+let inSchool = false, feeding = false;   // 魚群：整群的中心已經擲過深度的骰子，每一隻不再各擲一次
 /** 生成一隻生物；位置不在牠常出現的深度（或會露出水面）就不放（回傳的那隻不會進到海裡） */
 function place(g: Game, key: string, x: number, y: number, init: Partial<Creature> = {}): Creature {
-  const s = SPECIES[SP[key]], fit = inSchool || Math.random() < depthFit(s, y);   // 深度不是絕對：範圍外照常態分布的機率出現
+  const s = SPECIES[SP[key]];
+  if (sleepsNow(g, s) && !feeding) {   // 夜潛：白天活動的魚在睡覺，貼著正下方的礁石或海床不動（鑽沙的、水面的不出現）
+    const gone = s.parked || s.sleep === 'bury' || s.spawn?.at === 'surface';
+    y = restY(g, key, x); init = { ...init, st: 'sleep', asleep: true, home: { x, y, r: 0 }, cruise: undefined, band: undefined, vx: 0, vy: 0 };
+    if (gone || Math.random() >= depthFit(s, y)) { const n = g.cr.length, c = addCreature(g, key, x, y, init); g.cr.length = n; c.dead = true; return c; }
+    const c = addCreature(g, key, x, y, init); c.cruise = undefined; c.cell = curCell; c.lmz = curLm; return c;
+  }
+  const fit = inSchool || Math.random() < depthFit(s, y);   // 深度不是絕對：範圍外照常態分布的機率出現
   const roomy = g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= Math.max(s.hh * 2 + 8, s.hw * 3);   // 岸潛的淺處：水深要放得下牠（至少身長的 1.5 倍）
   if (!s.parked && activeNow(g, s) && roomy && fit && y >= topY(s) && y <= SAND_Y) { const c = addCreature(g, key, x, y, init); c.cell = curCell; c.lmz = curLm; return c; }
   const n = g.cr.length, c = addCreature(g, key, x, y, init);
@@ -41,6 +48,11 @@ export function school(g: Game, key: string, x: number, y: number, n?: number, t
   const dlo = topY(SPECIES[SP[key]]), dhi = SAND_Y;
   if (g.seed < 0 && (y > groundY(g.seed, x) - 6 || groundY(g.seed, x) - SURFACE_Y < 30)) return;   // 岸潛：中心在海床裡，或水深不到 3 公尺：不放魚群
   if (!activeNow(g, SPECIES[SP[key]])) return;   // 這個時段不出來
+  if (sleepsNow(g, SPECIES[SP[key]])) {   // 夜潛：成群的魚不成群，散開睡在底下，最多 16 隻
+    const m = Math.min(n ?? Math.round(rand(P.n[0], P.n[1])), 16);
+    for (let k = 0; k < m; k++) place(g, key, x + rand(-60, 60), y);
+    return;
+  }
   if (SPECIES[SP[key]].parked || y < dlo || y > dhi || Math.random() >= depthFit(SPECIES[SP[key]], y)) return;   // 暫時不出現的，或整群的中心不在牠常出現的深度：不放
   const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band: [number, number] = [Math.max(8, dlo, y - spread - 6), Math.min(SAND_Y - 8, dhi, y + spread + 6)];
   inSchool = true;
@@ -52,7 +64,7 @@ export function school(g: Game, key: string, x: number, y: number, n?: number, t
     const a = Math.random() * 6.28;
     place(g, key, fx, fy, { vx: Math.cos(a) * P.speed, vy: Math.sin(a) * P.speed * 0.5, band, home: { x, y, r: 0 } });
   }
-  inSchool = false;
+  inSchool = false; feeding = false;
 }
 /** 稀有生物這一格要不要出現：把「一局平均出現幾次」換算成每一格的機率 */
 const meet = (key: string) => Math.random() < RARITY[SPECIES[SP[key]].rare!] / CELLS_PER_DIVE;
@@ -311,11 +323,12 @@ export function spawnAround(g: Game): void {
 /** 安全停留：教練灑飼料。飼料的味道把遠處的魚引過來；魚聚多了，礁鯊也可能跟來獵食 */
 export function feedArrivals(g: Game): void {
   const c = g.coach; curCell = undefined; curLm = undefined;
-  inSchool = true;   // 被飼料引來的魚是從別的地方游過來的，不擲深度的骰子
+  inSchool = true; feeding = true;   // 被飼料引來的魚是從別的地方游過來的，不擲深度的骰子
+  const N = g.night;   // 夜潛：來的是夜行性的天竺鯛、金鱗魚、大眼鯛
   for (let i = 0; i < FEED_FISH; i++) {
     const side = i % 2 ? 1 : -1, x = c.x + side * rand(130, 200), y = clamp(c.y + rand(-30, 45), 8, Math.min(SAND_Y - 10, groundY(g.seed, x) - 6));
-    if (i < 10) place(g, i < 6 ? 'sgt' : 'grunt', x, freeY(g, 'sgt', x, y), { vx: -side * 12, home: { x: c.x, y: c.y + 10, r: 0 } });
-    else place(g, 'bfly', x, freeY(g, 'bfly', x, y), { st: 'return', tx: c.x + rand(-30, 30), ty: c.y + rand(-8, 26), rs: 55, feed: rand(0.6, 2), home: { x, y, r: 2 } });
+    if (i < 10) place(g, N ? (i < 6 ? 'cardinal' : 'soldier') : i < 6 ? 'sgt' : 'grunt', x, freeY(g, 'sgt', x, y), { vx: -side * 12, home: { x: c.x, y: c.y + 10, r: 0 } });
+    else place(g, N ? 'bigeye' : 'bfly', x, freeY(g, 'bfly', x, y), { st: 'return', tx: c.x + rand(-30, 30), ty: c.y + rand(-8, 26), rs: 55, feed: rand(0.6, 2), home: { x, y, r: 2 } });
   }
   if (Math.random() < FEED_SHARK_P) {
     const side = Math.random() < 0.5 ? 1 : -1;

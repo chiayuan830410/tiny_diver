@@ -46,7 +46,9 @@ export function depthFit(s: Species, y: number): number {
 /** 往這個深度游有多容易：常出現的範圍內是 1，範圍外越遠越難（沒有擋住的界線） */
 export const moveFit = (s: Species, y: number): number => Math.min(1, depthFit(s, y) / 0.135);
 /** 這一局的時段牠出不出來：白天活動的夜潛不出現，夜行性的只在夜潛出現 */
-export const activeNow = (g: Game, s: Species): boolean => s.act === 'both' || !s.act || (s.act === 'night') === g.night;
+export const activeNow = (g: Game, s: Species): boolean => s.act !== 'night' || g.night;
+/** 夜潛時這種生物是不是在睡覺（白天活動的） */
+export const sleepsNow = (g: Game, s: Species): boolean => g.night && s.act === 'day';
 /** 身體不超出水面的最淺位置 */
 export const topY = (s: Species): number => SURFACE_Y + Math.min(s.hh, 8) + 2;
 /** 生成位置如果在石頭裡，往上移到水裡 */
@@ -96,7 +98,7 @@ function goHide(g: Game, c: Creature, s: Species, t: number): void {
 
 /* ---------- 受驚與平靜 ---------- */
 export function startFlee(g: Game, c: Creature, dir: number, speed: number, vy = 0): void {
-  if (SPECIES[c.sp].school) {   // 群游的魚不換狀態，只是驚慌：boids 會讓牠加速躲開
+  if (SPECIES[c.sp].school && !c.asleep) {   // 群游的魚不換狀態，只是驚慌：boids 會讓牠加速躲開
     c.panic = Math.max(c.panic, 1.6); c.vx = dir * speed; c.vy = vy; c.st = 'school';
     return;
   }
@@ -106,6 +108,7 @@ export function startFlee(g: Game, c: Creature, dir: number, speed: number, vy =
 /** 平靜下來：群游的回去群游、巡游的恢復巡游；有固定位置的，原位沒人就游回去，有人就在現在的地方找新位置 */
 export function calm(g: Game, c: Creature): void {
   const s = SPECIES[c.sp];
+  if (c.asleep && c.home) { c.tx = c.home.x; c.ty = c.home.y; c.st = 'return'; c.rs = CALM_SPEED; return; }   // 被吵醒的：游回去繼續睡
   if (s.school) { c.st = 'school'; return; }
   if (c.cruise) { c.st = 'cruise'; c.cruise.by = c.y; c.vx = c.cruise.vx; c.vy = 0; return; }
   const h = c.home ?? { x: c.x, y: c.y, r: 0 };
@@ -120,7 +123,7 @@ export function calm(g: Game, c: Creature): void {
 }
 function settle(g: Game, c: Creature, x: number, y: number): void {
   if (SPECIES[c.sp].move === 'still') y = freeY(g, SPECIES[c.sp].key, x, y);   // 趴著的生物：整個身體都要在石頭外面
-  c.x = x; c.y = y; c.home = { x, y, r: c.home ? c.home.r : 0 }; c.st = 'idle'; c.vx = 0; c.vy = 0;
+  c.x = x; c.y = y; c.home = { x, y, r: c.home ? c.home.r : 0 }; c.st = c.asleep ? 'sleep' : 'idle'; c.vx = 0; c.vy = 0;
 }
 
 /* ---------- 被摸的反應 ---------- */
@@ -217,6 +220,7 @@ function diverNear(divers: Diver[], x: number, y: number, r: number): boolean {
 function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], tick: boolean): void {
   if (c.puff > 0) c.puff -= dt;
   switch (c.st) {
+    case 'sleep': break;   // 睡覺：不動，人靠近也不躲
     case 'idle': {
       if (s.shy && diverNear(divers, c.x, c.y, s.shy.r)) { goHide(g, c, s, s.shy.into === 'dive' ? s.hideT ?? 5 : 2); break; }
       if (c.ccd > 0) c.ccd -= dt;
@@ -278,7 +282,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
     case 'hide':
       if (s.shy && s.shy.into === 'hide' && diverNear(divers, c.x, c.y, s.shy.r)) c.t = Math.max(c.t, 2);   // 人還在就不出來
       if ((c.t -= dt) <= 0) {
-        if (s.move === 'still') c.st = 'idle';
+        if (s.move === 'still') c.st = c.asleep ? 'sleep' : 'idle';
         else if (c.home) { c.tx = c.home.x; c.ty = c.home.y; c.st = 'return'; c.rs = CALM_SPEED; }   // 從遮蔽物出來，游回原位
         else calm(g, c);
       }

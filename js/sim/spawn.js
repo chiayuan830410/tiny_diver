@@ -1,13 +1,30 @@
-import { SPECIES, SP } from "../species.js?v=1.0.11";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=1.0.11";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=1.0.11";
-import { hash } from "../util.js?v=1.0.11";
-import { rand, clamp } from "../util.js?v=1.0.11";
-import { addCreature, freeY, restY, depthFit, topY, activeNow } from "./creatures.js?v=1.0.11";
+import { SPECIES, SP } from "../species.js?v=1.0.12";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=1.0.12";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=1.0.12";
+import { hash } from "../util.js?v=1.0.12";
+import { rand, clamp } from "../util.js?v=1.0.12";
+import { addCreature, freeY, restY, depthFit, topY, activeNow, sleepsNow } from "./creatures.js?v=1.0.12";
 let curCell, curLm;
-let inSchool = false;
+let inSchool = false, feeding = false;
 function place(g, key, x, y, init = {}) {
-  const s = SPECIES[SP[key]], fit = inSchool || Math.random() < depthFit(s, y);
+  const s = SPECIES[SP[key]];
+  if (sleepsNow(g, s) && !feeding) {
+    const gone = s.parked || s.sleep === "bury" || s.spawn?.at === "surface";
+    y = restY(g, key, x);
+    init = { ...init, st: "sleep", asleep: true, home: { x, y, r: 0 }, cruise: void 0, band: void 0, vx: 0, vy: 0 };
+    if (gone || Math.random() >= depthFit(s, y)) {
+      const n2 = g.cr.length, c3 = addCreature(g, key, x, y, init);
+      g.cr.length = n2;
+      c3.dead = true;
+      return c3;
+    }
+    const c2 = addCreature(g, key, x, y, init);
+    c2.cruise = void 0;
+    c2.cell = curCell;
+    c2.lmz = curLm;
+    return c2;
+  }
+  const fit = inSchool || Math.random() < depthFit(s, y);
   const roomy = g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= Math.max(s.hh * 2 + 8, s.hw * 3);
   if (!s.parked && activeNow(g, s) && roomy && fit && y >= topY(s) && y <= SAND_Y) {
     const c2 = addCreature(g, key, x, y, init);
@@ -37,6 +54,11 @@ function school(g, key, x, y, n, tight) {
   const dlo = topY(SPECIES[SP[key]]), dhi = SAND_Y;
   if (g.seed < 0 && (y > groundY(g.seed, x) - 6 || groundY(g.seed, x) - SURFACE_Y < 30)) return;
   if (!activeNow(g, SPECIES[SP[key]])) return;
+  if (sleepsNow(g, SPECIES[SP[key]])) {
+    const m = Math.min(n ?? Math.round(rand(P.n[0], P.n[1])), 16);
+    for (let k = 0; k < m; k++) place(g, key, x + rand(-60, 60), y);
+    return;
+  }
   if (SPECIES[SP[key]].parked || y < dlo || y > dhi || Math.random() >= depthFit(SPECIES[SP[key]], y)) return;
   const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band = [Math.max(8, dlo, y - spread - 6), Math.min(SAND_Y - 8, dhi, y + spread + 6)];
   inSchool = true;
@@ -49,6 +71,7 @@ function school(g, key, x, y, n, tight) {
     place(g, key, fx, fy, { vx: Math.cos(a) * P.speed, vy: Math.sin(a) * P.speed * 0.5, band, home: { x, y, r: 0 } });
   }
   inSchool = false;
+  feeding = false;
 }
 const meet = (key) => Math.random() < RARITY[SPECIES[SP[key]].rare] / CELLS_PER_DIVE;
 const crowded = (_g, _x) => false;
@@ -445,10 +468,12 @@ function feedArrivals(g) {
   curCell = void 0;
   curLm = void 0;
   inSchool = true;
+  feeding = true;
+  const N = g.night;
   for (let i = 0; i < FEED_FISH; i++) {
     const side = i % 2 ? 1 : -1, x = c.x + side * rand(130, 200), y = clamp(c.y + rand(-30, 45), 8, Math.min(SAND_Y - 10, groundY(g.seed, x) - 6));
-    if (i < 10) place(g, i < 6 ? "sgt" : "grunt", x, freeY(g, "sgt", x, y), { vx: -side * 12, home: { x: c.x, y: c.y + 10, r: 0 } });
-    else place(g, "bfly", x, freeY(g, "bfly", x, y), { st: "return", tx: c.x + rand(-30, 30), ty: c.y + rand(-8, 26), rs: 55, feed: rand(0.6, 2), home: { x, y, r: 2 } });
+    if (i < 10) place(g, N ? i < 6 ? "cardinal" : "soldier" : i < 6 ? "sgt" : "grunt", x, freeY(g, "sgt", x, y), { vx: -side * 12, home: { x: c.x, y: c.y + 10, r: 0 } });
+    else place(g, N ? "bigeye" : "bfly", x, freeY(g, "bfly", x, y), { st: "return", tx: c.x + rand(-30, 30), ty: c.y + rand(-8, 26), rs: 55, feed: rand(0.6, 2), home: { x, y, r: 2 } });
   }
   if (Math.random() < FEED_SHARK_P) {
     const side = Math.random() < 0.5 ? 1 : -1;

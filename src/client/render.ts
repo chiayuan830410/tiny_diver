@@ -162,6 +162,10 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
     if (sp === PUFFER && look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));   // 河豚鼓起來
     else if (camo) { ctx.globalAlpha = 0.22; ctx.drawImage(img, px, py); ctx.globalAlpha = 1; }
     else ctx.drawImage(img, px, py);
+    if (look === LOOK.SLEEP) {   // 睡覺：鸚哥魚包在黏液繭裡；每隻偶爾冒一個小小的 z
+      if (SPECIES[sp].sleep === 'cocoon') { ctx.fillStyle = '#dff6ff38'; ctx.fillRect(px - 2, py - 2, s.w + 4, s.h + 4); ctx.fillStyle = '#ffffff70'; ctx.fillRect(px - 1, py - 2, s.w + 2, 1); ctx.fillRect(px - 2, py - 1, 1, s.h + 2); }
+      if (Math.floor(t * 0.7 + id * 0.37) % 4 === 0) { ctx.fillStyle = '#ffffffb0'; ctx.fillRect(px + s.w, py - 4, 3, 1); ctx.fillRect(px + s.w + 1, py - 3, 1, 1); ctx.fillRect(px + s.w, py - 2, 3, 1); }
+    }
     if (look === LOOK.CLEAN && Math.floor(t * 4 + id) % 2) { ctx.fillStyle = '#ffffffd0'; ctx.fillRect(px + (id % s.w), py - 2, 1, 1); ctx.fillRect(px + ((id * 7) % s.w), py + s.h + 1, 1, 1); }   // 正在被清潔：身邊閃小亮點
     if (look === LOOK.LEAP) { ctx.fillStyle = '#dcecff'; ctx.fillRect(px + 1, py - 1, 5, 1); ctx.fillRect(px + 2, py + 3, 4, 1); }   // 飛魚滑翔：張開胸鰭
     if (look === LOOK.WARN || look === LOOK.CHARGE) { ctx.fillStyle = '#ff3b3b'; ctx.fillRect(Math.round(x) - cx, py - 8, 2, 4); ctx.fillRect(Math.round(x) - cx, py - 3, 2, 2); }   // 紅色驚嘆號

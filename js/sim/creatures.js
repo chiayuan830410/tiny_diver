@@ -1,9 +1,9 @@
-import { SPECIES, SP } from "../species.js?v=1.0.11";
-import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R } from "../rules.js?v=1.0.11";
-import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.11";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.11";
-import { PH } from "./types.js?v=1.0.11";
-import { stepSchools } from "./boids.js?v=1.0.11";
+import { SPECIES, SP } from "../species.js?v=1.0.12";
+import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R } from "../rules.js?v=1.0.12";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.12";
+import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.12";
+import { PH } from "./types.js?v=1.0.12";
+import { stepSchools } from "./boids.js?v=1.0.12";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -63,7 +63,8 @@ function depthFit(s, y) {
   return Math.min(1, Math.exp(-0.5 * (z * z - z0 * z0)));
 }
 const moveFit = (s, y) => Math.min(1, depthFit(s, y) / 0.135);
-const activeNow = (g, s) => s.act === "both" || !s.act || s.act === "night" === g.night;
+const activeNow = (g, s) => s.act !== "night" || g.night;
+const sleepsNow = (g, s) => g.night && s.act === "day";
 const topY = (s) => SURFACE_Y + Math.min(s.hh, 8) + 2;
 function freeY(g, key, x, y) {
   const s = SPECIES[SP[key]], hw = Math.min(s.hw, 13), hh = Math.min(s.hh, 8);
@@ -127,7 +128,7 @@ function goHide(g, c, s, t) {
   c.st = "dive";
 }
 function startFlee(g, c, dir, speed, vy = 0) {
-  if (SPECIES[c.sp].school) {
+  if (SPECIES[c.sp].school && !c.asleep) {
     c.panic = Math.max(c.panic, 1.6);
     c.vx = dir * speed;
     c.vy = vy;
@@ -142,6 +143,13 @@ function startFlee(g, c, dir, speed, vy = 0) {
 }
 function calm(g, c) {
   const s = SPECIES[c.sp];
+  if (c.asleep && c.home) {
+    c.tx = c.home.x;
+    c.ty = c.home.y;
+    c.st = "return";
+    c.rs = CALM_SPEED;
+    return;
+  }
   if (s.school) {
     c.st = "school";
     return;
@@ -177,7 +185,7 @@ function settle(g, c, x, y) {
   c.x = x;
   c.y = y;
   c.home = { x, y, r: c.home ? c.home.r : 0 };
-  c.st = "idle";
+  c.st = c.asleep ? "sleep" : "idle";
   c.vx = 0;
   c.vy = 0;
 }
@@ -332,6 +340,9 @@ function diverNear(divers, x, y, r) {
 function stepOne(g, c, s, dt, divers, tick) {
   if (c.puff > 0) c.puff -= dt;
   switch (c.st) {
+    case "sleep":
+      break;
+    // 睡覺：不動，人靠近也不躲
     case "idle": {
       if (s.shy && diverNear(divers, c.x, c.y, s.shy.r)) {
         goHide(g, c, s, s.shy.into === "dive" ? s.hideT ?? 5 : 2);
@@ -434,7 +445,7 @@ function stepOne(g, c, s, dt, divers, tick) {
     case "hide":
       if (s.shy && s.shy.into === "hide" && diverNear(divers, c.x, c.y, s.shy.r)) c.t = Math.max(c.t, 2);
       if ((c.t -= dt) <= 0) {
-        if (s.move === "still") c.st = "idle";
+        if (s.move === "still") c.st = c.asleep ? "sleep" : "idle";
         else if (c.home) {
           c.tx = c.home.x;
           c.ty = c.home.y;
@@ -636,6 +647,7 @@ export {
   moveFit,
   onTouched,
   restY,
+  sleepsNow,
   startFlee,
   stepCreatures,
   topY,
