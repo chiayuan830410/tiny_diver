@@ -18,50 +18,50 @@
  "bullethead": {
   "mode": "cocoon",
   "time": "night",
-  "where": null,
-  "level": "unknown",
-  "source": null,
-  "note": "還沒逐種查證：先照舊的做法（看名字）填的"
+  "where": "夜裡單獨躲在礁縫裡，包黏液繭（大個體有時不包）",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974（以 Scarus sordidus 記錄）：夜間單獨在縫隙休息，30 公分以下的全部包繭；Grutter 2011 的黏液繭研究也用這一種。"
  },
  "bicolor": {
-  "mode": "cocoon",
+  "mode": "rest",
   "time": "night",
-  "where": null,
-  "level": "unknown",
-  "source": null,
-  "note": "還沒逐種查證：先照舊的做法（看名字）填的"
+  "where": "成魚夜裡停在礁坡上；幼魚可能包黏液袋",
+  "level": "species",
+  "source": "https://underwaterkwaj.com/uw-misc/parrot/Cetoscarus-ocellatus.htm",
+  "note": "瓜加林潛水圖鑑：成魚夜裡在礁上休息，幼魚可能用黏液袋包住自己。只有潛水者觀察。"
  },
  "moonwrasse": {
-  "mode": "bury",
+  "mode": "crevice",
   "time": "night",
-  "where": null,
-  "level": "unknown",
-  "source": null,
-  "note": "還沒逐種查證：先照舊的做法（看名字）填的"
+  "where": "夜裡躲在石頭下的縫隙；沒有就自己來回鑽出空間",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Moon_wrasse",
+  "note": "維基：夜間在石頭下的凹處休息。"
  },
  "coris": {
   "mode": "bury",
   "time": "night",
-  "where": null,
-  "level": "unknown",
-  "source": null,
-  "note": "還沒逐種查證：先照舊的做法（看名字）填的"
+  "where": "夜裡看不到，推測鑽進沙裡或躲進礁縫",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974：本種夜裡看不到，作者「推測」埋在沙裡或在縫隙——來源本身就是推測。"
  },
  "checkerboard": {
   "mode": "bury",
   "time": "night",
-  "where": null,
-  "level": "unknown",
-  "source": null,
-  "note": "還沒逐種查證：先照舊的做法（看名字）填的"
+  "where": "夜裡鑽進沙裡（按同屬，推定）",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 的 H. ornatissimus 夜裡推測在縫隙或沙下；FishBase 說同屬 H. dispilus 夜裡鑽沙。本種棲在沙地，FishBase、維基都沒寫晝夜。"
  },
  "ember": {
-  "mode": "cocoon",
+  "mode": "crevice",
   "time": "night",
-  "where": null,
-  "level": "unknown",
-  "source": null,
-  "note": "還沒逐種查證：先照舊的做法（看名字）填的"
+  "where": "夜裡躲進礁洞、縫隙休息，不包繭；雄魚常每晚回同一個洞",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974：觀察 9 隻都沒有黏液繭。"
  },
  "hardwicke": {
   "mode": "crevice",
@@ -4930,82 +4930,82 @@
  "n33_ocellata": {
   "mode": "unknown",
   "time": "unknown",
-  "where": null,
+  "where": "查不到",
   "level": "unknown",
   "source": null,
-  "note": "沒查到（抓取額度用完前未查到海牛的夜間資料）"
+  "note": "英文維基與 seaslugforum 物種頁都沒寫晝夜作息、休息處或群性（seaslugforum 只有一則交配中的一對的照片，不足以判群性）"
  },
  "n33_brevicarpalis": {
   "mode": "unknown",
   "time": "unknown",
-  "where": null,
+  "where": "查不到",
   "level": "unknown",
   "source": null,
-  "note": "沒查到（維基頁面因抓取額度用完沒讀到）"
+  "note": "英文維基只寫與海葵（如 Stichodactyla haddoni）、珊瑚、水母共生，野外常是一對住同一隻宿主；沒寫晝夜作息或休息方式"
  },
  "n33_zosimus": {
   "mode": "unknown",
   "time": "unknown",
-  "where": null,
+  "where": "查不到",
   "level": "unknown",
   "source": null,
-  "note": "沒查到"
+  "note": "英文維基只寫住在潮間帶礁坪；沒寫白天躲在哪或群性"
  },
  "n33_tripneustes": {
-  "mode": "unknown",
+  "mode": "attached",
   "time": "none",
-  "where": null,
+  "where": "不停下休息，日夜都在岩石、礫石間慢慢爬行啃食，身上常頂著碎石海草遮蔽",
   "level": "species",
   "source": "https://en.wikipedia.org/wiki/Tripneustes_gratilla",
-  "note": "維基：本種日夜持續啃食，跟某些只在夜裡吃的海膽不同；常把石塊碎屑蓋在身上。沒有休息狀態可描述"
+  "note": "維基說本種和其他海膽不同，日夜持續啃食、沒有休息期；它會移動不是固著，但沒有睡眠，列舉值裡沒有更貼切的，暫選 attached；群性維基與 SeaLifeBase 都沒寫"
  },
  "n33_atromarginata": {
   "mode": "unknown",
   "time": "unknown",
-  "where": null,
+  "where": "查不到",
   "level": "unknown",
   "source": null,
-  "note": "沒查到"
+  "note": "英文維基與 seaslugforum 物種頁都沒寫作息；seaslugforum 有標題為『Clusters of Glossodoris atromarginata』的留言但內容沒讀到，群性仍不確定"
  },
  "n33_atergatis": {
   "mode": "unknown",
-  "time": "unknown",
-  "where": null,
-  "level": "unknown",
-  "source": null,
-  "note": "沒查到"
+  "time": "day",
+  "where": "查不到",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Atergatis_floridus",
+  "note": "維基說本種大多夜行、偏好珊瑚與礫石區；但沒寫白天躲在哪裡、也沒寫群性，所以 sleep_mode 填 unknown"
  },
  "n33_calcinus": {
   "mode": "unknown",
-  "time": "unknown",
-  "where": null,
-  "level": "unknown",
-  "source": null,
-  "note": "沒查到"
+  "time": "day",
+  "where": "查不到",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Calcinus_elegans",
+  "note": "維基說本種夜行，夜裡在海草床找碎屑；受威脅時找遮蔽或縮進殼裡，但沒寫白天固定休息處；群性沒寫"
  },
  "n33_lissocarcinus": {
   "mode": "unknown",
   "time": "unknown",
-  "where": null,
+  "where": "查不到",
   "level": "unknown",
   "source": null,
-  "note": "沒查到（維基頁面因抓取額度用完沒讀到）"
+  "note": "英文維基沒有物種頁（屬頁只有學名）；SeaLifeBase 只寫底棲、9–82 m，沒寫宿主、作息或群性"
  },
  "n33_gnathophyllum": {
   "mode": "unknown",
   "time": "unknown",
-  "where": null,
+  "where": "查不到",
   "level": "unknown",
   "source": null,
-  "note": "沒查到"
+  "note": "英文維基只寫常見於熱帶潟湖、海灣、礁區，體長約 25 mm；沒寫作息、躲藏處或群性"
  },
  "n33_ciliopagurus": {
   "mode": "unknown",
-  "time": "unknown",
-  "where": null,
-  "level": "unknown",
-  "source": null,
-  "note": "沒查到"
+  "time": "day",
+  "where": "查不到",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Ciliopagurus_strigatus",
+  "note": "維基說本種夜行，多住在空的芋螺殼裡；沒寫白天躲在哪裡或群性，所以 sleep_mode 填 unknown"
  },
  "n33_archaster": {
   "mode": "bury",
@@ -5018,10 +5018,10 @@
  "n33_echinaster": {
   "mode": "unknown",
   "time": "unknown",
-  "where": null,
+  "where": "查不到",
   "level": "unknown",
   "source": null,
-  "note": "沒查到"
+  "note": "英文維基只寫在礁冠與潮間帶、刮食沉積物上的細菌藻類膜；沒寫作息或群性"
  },
  "n33_echinometra": {
   "mode": "crevice",
@@ -5042,10 +5042,10 @@
  "n33_chiragra": {
   "mode": "unknown",
   "time": "unknown",
-  "where": null,
+  "where": "查不到",
   "level": "unknown",
   "source": null,
-  "note": "維基沒有活動時間或埋沙資料"
+  "note": "英文維基（Harpago chiragra）與 Lambis 屬頁都沒寫晝夜作息、是否埋沙或群性"
  },
  "n33_pinctada": {
   "mode": "attached",
@@ -5090,74 +5090,74 @@
  "n33_ramosus": {
   "mode": "unknown",
   "time": "unknown",
-  "where": null,
+  "where": "查不到",
   "level": "unknown",
   "source": null,
-  "note": "沒查到"
+  "note": "英文維基只寫住在珊瑚礁附近沙地與礫石底、約 10 m 內、吃雙殼貝和其他螺；沒寫作息或群性"
  },
  "n33_trapezia": {
-  "mode": "unknown",
+  "mode": "crevice",
   "time": "unknown",
-  "where": null,
-  "level": "unknown",
-  "source": null,
-  "note": "沒查到（維基頁面因抓取額度用完沒讀到）"
+  "where": "躲在宿主珊瑚（鹿角杯形珊瑚、柱狀珊瑚）枝杈深處",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Trapezia_rufopunctata",
+  "note": "維基說本種住在 Pocillopora、Stylophora 珊瑚上、躲在枝杈深處；但沒寫晝夜作息，所以 sleep_time 填 unknown"
  },
  "n33_mauritiana": {
   "mode": "unknown",
-  "time": "unknown",
-  "where": null,
-  "level": "unknown",
-  "source": null,
-  "note": "沒查到（維基頁面因抓取額度用完沒讀到）"
+  "time": "night",
+  "where": "查不到",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Actinopyga_mauritiana",
+  "note": "維基說本種白天較活躍、白天在底質上進食，所以夜裡休息；但沒寫夜裡在哪、什麼姿勢，sleep_mode 填 unknown；群性沒寫"
  },
  "n33_magnifica": {
   "mode": "unknown",
   "time": "unknown",
-  "where": null,
+  "where": "查不到",
   "level": "unknown",
   "source": null,
-  "note": "沒查到"
+  "note": "英文維基只寫吃海綿；seaslugforum 物種頁讀取失敗；沒查到作息或群性"
  },
  "n33_nilotica": {
   "mode": "unknown",
   "time": "unknown",
-  "where": null,
+  "where": "查不到",
   "level": "unknown",
   "source": null,
-  "note": "沒查到（維基頁面因抓取額度用完沒讀到）"
+  "note": "英文維基與 SeaLifeBase 只提到夜間產卵（繁殖，不是作息）、成貝偏好礁冠與礁坡；沒寫白天躲處或群性"
  },
  "n33_lagopodes": {
   "mode": "unknown",
   "time": "unknown",
-  "where": null,
+  "where": "查不到",
   "level": "unknown",
   "source": null,
-  "note": "沒查到（維基頁面因抓取額度用完沒讀到）"
+  "note": "英文維基與 SeaLifeBase 只寫礁區、常用寬口芋螺殼、肉食；沒寫作息、躲藏或群性"
  },
  "n33_multifora": {
   "mode": "unknown",
   "time": "unknown",
-  "where": null,
+  "where": "查不到",
   "level": "unknown",
   "source": null,
-  "note": "沒查到（維基頁面因抓取額度用完沒讀到）"
+  "note": "英文維基沒寫；SeaLifeBase 只標註『隱蔽性』（cryptic），沒說何時、躲在哪；群性沒寫"
  },
  "n33_holthuisi": {
   "mode": "unknown",
   "time": "unknown",
-  "where": null,
+  "where": "查不到",
   "level": "unknown",
   "source": null,
-  "note": "沒查到"
+  "note": "英文維基只寫通常與海葵、石珊瑚或水母共生；沒寫作息或群性"
  },
  "n33_astropecten": {
-  "mode": "unknown",
-  "time": "unknown",
-  "where": null,
-  "level": "unknown",
-  "source": null,
-  "note": "沒查到（維基頁面因抓取額度用完沒讀到）"
+  "mode": "bury",
+  "time": "day",
+  "where": "白天埋在泥沙質海床裡",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Astropecten_polyacanthus",
+  "note": "維基說本種大多夜行（寫在水族飼養段落）、大部分時間埋在泥沙底裡；『白天埋沙』是把這兩點合起來，原文沒直接寫時段；群性沒寫"
  },
  "n34_zebrahorn": {
   "mode": "rest",
@@ -7142,5 +7142,861 @@
   "level": "species",
   "source": "https://en.wikipedia.org/wiki/Protula_bispiralis",
   "note": null
+ },
+ "wobbe": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "白天躺在洞穴裡或岩棚下，尾巴捲起一動也不動",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Tasselled_wobbegong",
+  "note": "維基：夜間出來覓食，白天在洞穴或岩棚下休息，有幾個固定的休息點。"
+ },
+ "eagle": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "查不到睡眠或休息方式",
+  "level": "unknown",
+  "source": "https://en.wikipedia.org/wiki/Spotted_eagle_ray",
+  "note": "本種維基沒寫；同屬斑點鷂鱝只說常在開放水域、靠近水面游動，沒講休息，所以不填。"
+ },
+ "wedge": {
+  "mode": "rest",
+  "time": "unknown",
+  "where": "趴在沙底上不動，用噴水孔把水打過鰓",
+  "level": "species",
+  "source": "https://saveourseas.com/worldofsharks/species/bottlenose-wedgefish",
+  "note": "Save Our Seas：通常看到牠停在沙底休息；行為資料很少，沒說白天或晚上。"
+ },
+ "raccoon": {
+  "mode": "unknown",
+  "time": "day",
+  "where": "白天成群停在礁區（不是夜裡睡）；入夜後散開，一到三隻在礁上活動",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974（夏威夷 Kona）：月斑蝴蝶魚白天聚群、天黑後散開活動，屬於晚上也活動的少數蝴蝶魚；沒寫白天怎麼休息。"
+ },
+ "threadfin": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡停在岩棚或礁石起伏的縫邊，保持警覺但不活動",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974：夜間靠在岩棚和礁石凹凸處；Nanami 2024（八重山）夜間沒有偏好特定基質。"
+ },
+ "longnose": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡貼在岩石、珊瑚的遮蔽處，警覺但不活動",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974：夜間緊貼岩石或珊瑚遮蔽處，看起來不活動。"
+ },
+ "koran": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲在礁石的角落和縫隙裡",
+  "level": "family",
+  "source": "https://en.wikipedia.org/wiki/Marine_angelfish",
+  "note": "只查到科：維基說蓋刺魚白天活動、夜裡躲在礁石角落縫隙。"
+ },
+ "coralbeauty": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進珊瑚深處不動",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 的 Centropyge potteri 夜間深藏在珊瑚間、不活動。"
+ },
+ "mousegr": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡停在珊瑚或岩石形成的岩棚下方（按石斑科）",
+  "level": "family",
+  "source": "https://peerj.com/articles/17772",
+  "note": "只查到科：Nanami 2024 兩種石斑（豹紋鰓棘鱸、E. ongus）夜裡都在珊瑚或岩石下方；本種數量太少沒分析。"
+ },
+ "coraltrout": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲在桌形、繖形珊瑚下方的屋簷狀空間",
+  "level": "species",
+  "source": "https://peerj.com/articles/17772",
+  "note": "Nanami 2024（八重山）：夜間顯著偏好繖形和桌形軸孔珊瑚下方。"
+ },
+ "hind": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡停在珊瑚或岩石形成的岩棚下方（按石斑科）",
+  "level": "family",
+  "source": "https://peerj.com/articles/17772",
+  "note": "只查到科：Nanami 2024 兩種石斑（豹紋鰓棘鱸、E. ongus）夜裡都在珊瑚或岩石下方；本種數量太少沒分析。"
+ },
+ "bohar": {
+  "mode": "swim",
+  "time": "day",
+  "where": "白天成群在礁旁懸停、少活動，天黑後散開覓食",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 的 Lutjanus vaigiensis 白天成群不太活動、夜裡散開狩獵；本種 FishBase 沒寫晝夜。"
+ },
+ "macolor": {
+  "mode": "swim",
+  "time": "day",
+  "where": "白天成群在礁坡外懸停，夜裡覓食",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科（笛鯛科 Lutjanus vaigiensis，Hobson 1974）；FishBase 本種只寫成年大群在陡坡外。"
+ },
+ "maskray": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "查不到睡眠方式；遇到危險會鑽進沙裡躲",
+  "level": "genus",
+  "source": "https://en.wikipedia.org/wiki/Kuhl's_maskray",
+  "note": "近緣種庫氏新魟（N. kuhlii）的維基說牠鑽沙是為了躲掠食者，沒講睡覺；本種頁面沒有行為資料。"
+ },
+ "fiveline": {
+  "mode": "swim",
+  "time": "day",
+  "where": "白天成群在礁旁懸停、少活動，天黑後散開覓食",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 的 Lutjanus vaigiensis 白天成群不太活動、夜裡散開狩獵；本種 FishBase 沒寫晝夜。"
+ },
+ "yface": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲在礁石的角落和縫隙裡",
+  "level": "family",
+  "source": "https://en.wikipedia.org/wiki/Marine_angelfish",
+  "note": "只查到科：維基說蓋刺魚白天活動、夜裡躲在礁石角落縫隙。"
+ },
+ "clarkii": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡深深鑽進宿主海葵的觸手間休息",
+  "level": "genus",
+  "source": "https://en.wikipedia.org/wiki/Clownfish",
+  "note": "維基（小丑魚亞科）：夜間在海葵觸手深處休息。列舉裡沒有「海葵」，用最接近的 crevice。"
+ },
+ "tomato": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡深深鑽進宿主海葵的觸手間休息",
+  "level": "genus",
+  "source": "https://en.wikipedia.org/wiki/Clownfish",
+  "note": "維基（小丑魚亞科）：夜間在海葵觸手深處休息。列舉裡沒有「海葵」，用最接近的 crevice。"
+ },
+ "pinkskunk": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡深深鑽進宿主海葵的觸手間休息",
+  "level": "genus",
+  "source": "https://en.wikipedia.org/wiki/Clownfish",
+  "note": "維基（小丑魚亞科）：夜間在海葵觸手深處休息。列舉裡沒有「海葵」，用最接近的 crevice。"
+ },
+ "saddle": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡深深鑽進宿主海葵的觸手間休息",
+  "level": "genus",
+  "source": "https://en.wikipedia.org/wiki/Clownfish",
+  "note": "維基（小丑魚亞科）：夜間在海葵觸手深處休息。列舉裡沒有「海葵」，用最接近的 crevice。"
+ },
+ "maroon": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡深深鑽進宿主海葵的觸手間休息",
+  "level": "family",
+  "source": "https://en.wikipedia.org/wiki/Clownfish",
+  "note": "維基（小丑魚亞科，含棘頰海葵魚）：夜間在海葵觸手深處休息。列舉沒有「海葵」，用 crevice。"
+ },
+ "orangeskunk": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡深深鑽進宿主海葵的觸手間休息",
+  "level": "genus",
+  "source": "https://en.wikipedia.org/wiki/Clownfish",
+  "note": "維基（小丑魚亞科）：夜間在海葵觸手深處休息。列舉裡沒有「海葵」，用最接近的 crevice。"
+ },
+ "greenchromis": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡待在枝狀珊瑚的枝間，整夜搧鰭（睡游）",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Sleep_in_fish",
+  "note": "維基 Sleep in fish：本種（green chromis）夜裡在珊瑚枝間以約白天兩倍頻率搧鰭，幫珊瑚換氣。"
+ },
+ "humbug": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡待在枝狀珊瑚的枝間，整夜搧鰭（睡游）",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Sleep_in_fish",
+  "note": "維基 Sleep in fish：本種（whitetail dascyllus）夜裡在珊瑚枝間搧鰭；Hobson 1974 同屬 D. albisella 暗夜躲遮蔽處。"
+ },
+ "reticulated": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡待在枝狀珊瑚的枝間搧鰭（按同屬）",
+  "level": "genus",
+  "source": "https://en.wikipedia.org/wiki/Sleep_in_fish",
+  "note": "只查到同屬：維基 Sleep in fish 的 Dascyllus aruanus、D. marginatus 夜裡在珊瑚枝間搧鰭。"
+ },
+ "lemondamsel": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡在遮蔽處下方懸停到天亮（按同屬）",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 的 Pomacentrus jenkinsi。"
+ },
+ "bluedevil": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁縫或珊瑚間（按雀鯛科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 記錄的雀鯛（Abudefduf、Chromis、Dascyllus、Plectroglyphidodon、Pomacentrus）夜裡都躲在遮蔽處。"
+ },
+ "blackdamsel": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁縫或珊瑚間（按雀鯛科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 記錄的雀鯛（Abudefduf、Chromis、Dascyllus、Plectroglyphidodon、Pomacentrus）夜裡都躲在遮蔽處。"
+ },
+ "goldendamsel": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁縫或珊瑚間（按雀鯛科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 記錄的雀鯛（Abudefduf、Chromis、Dascyllus、Plectroglyphidodon、Pomacentrus）夜裡都躲在遮蔽處。"
+ },
+ "jewel": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡深藏在珊瑚間，不活動但警覺（按同屬）",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 的 Plectroglyphidodon johnstonianus。"
+ },
+ "linedsurgeon": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "入夜下到礁上，躲在遮蔽處到天亮（按刺尾鯛科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 的 Acanthurus thompsoni、Naso hexacanthus 夜間躲在礁的遮蔽處，刺尾鯛夜間大致不活動；本種沒有直接資料。"
+ },
+ "orangeband": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "入夜下到礁上，躲在遮蔽處到天亮（按刺尾鯛科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 的 Acanthurus thompsoni、Naso hexacanthus 夜間躲在礁的遮蔽處，刺尾鯛夜間大致不活動；本種沒有直接資料。"
+ },
+ "whitecheek": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "入夜下到礁上，躲在遮蔽處到天亮（按刺尾鯛科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 的 Acanthurus thompsoni、Naso hexacanthus 夜間躲在礁的遮蔽處，刺尾鯛夜間大致不活動；本種沒有直接資料。"
+ },
+ "convict": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡把自己卡進狹窄的岩縫裡睡",
+  "level": "species",
+  "source": "https://seafriends.org.nz/indepth/sleeping_fish.htm",
+  "note": "Seafriends：本種睡覺時卡進窄縫；Hobson 1974 同科 A. thompsoni 天黑躲遮蔽處到天亮。"
+ },
+ "bristletooth": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "入夜下到礁上，躲在遮蔽處到天亮（按刺尾鯛科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 的 Acanthurus thompsoni、Naso hexacanthus 夜間躲在礁的遮蔽處，刺尾鯛夜間大致不活動；本種沒有直接資料。"
+ },
+ "brushtail": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡窩在珊瑚之間（按同屬）",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/703/hobson.pdf",
+  "note": "只查到同屬：Hobson 1972 的照片說明寫 Zebrasoma flavescens 夜裡窩在珊瑚間。"
+ },
+ "bluetang": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "入夜下到礁上，躲在遮蔽處到天亮（按刺尾鯛科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 的 Acanthurus thompsoni、Naso hexacanthus 夜間躲在礁的遮蔽處，刺尾鯛夜間大致不活動；本種沒有直接資料。"
+ },
+ "orangespine": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲在桌形珊瑚下方的屋簷狀空間",
+  "level": "species",
+  "source": "https://peerj.com/articles/17772",
+  "note": "Nanami 2024（八重山）：夜間主要用桌形軸孔珊瑚下方。"
+ },
+ "mimicsurgeon": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "入夜下到礁上，躲在遮蔽處到天亮（按刺尾鯛科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 的 Acanthurus thompsoni、Naso hexacanthus 夜間躲在礁的遮蔽處，刺尾鯛夜間大致不活動；本種沒有直接資料。"
+ },
+ "sailfin": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡窩在珊瑚之間（按同屬）",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/703/hobson.pdf",
+  "note": "只查到同屬：Hobson 1972 的照片說明寫 Zebrasoma flavescens 夜裡窩在珊瑚間。"
+ },
+ "bignose": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲在岩石或珊瑚下方（按鼻魚屬）",
+  "level": "genus",
+  "source": "https://peerj.com/articles/17772",
+  "note": "只查到同屬：Nanami 2024 的 Naso unicornis、N. lituratus 夜裡在岩石或桌形珊瑚下；Hobson 的 N. hexacanthus 靠在岩石珊瑚間。"
+ },
+ "sleekunicorn": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "暗夜分散靠在岩石珊瑚間；月夜有些在礁上成小群游",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974：夜間相對不活動但警覺；月光下部分會游。"
+ },
+ "picasso": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡睡在固定的洞裡（按同屬）",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 的 Rhinecanthus rectangulus。"
+ },
+ "wedgetail": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "睡在固定的一個洞裡，白天受驚也躲同一個洞",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974：有固定的洞當白天避難所和夜間休息處。"
+ },
+ "scythe": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡在礁的遮蔽處側躺到天亮",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974：側躺在遮蔽處休息至早上。"
+ },
+ "halfmoon": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡在礁的遮蔽處側躺（按同屬）",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 的 Sufflamen bursa。"
+ },
+ "pinktail": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "天黑鑽進礁洞側躺（按同屬）",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 的 Melichthys niger。"
+ },
+ "blackdurgon": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "天黑鑽進礁洞，側躺到天亮",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974：入夜進礁洞側躺休息。"
+ },
+ "yellowmargin": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "天黑鑽進礁洞或縫隙側躺休息（按鱗魨科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 的 Melichthys、Xanthichthys、Rhinecanthus、Sufflamen 夜間都進洞或縫隙休息；本種沒有直接資料。"
+ },
+ "orangelined": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "天黑鑽進礁洞或縫隙側躺休息（按鱗魨科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 的 Melichthys、Xanthichthys、Rhinecanthus、Sufflamen 夜間都進洞或縫隙休息；本種沒有直接資料。"
+ },
+ "blackspotted": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡把身體微微鼓起，卡在珊瑚的凹處睡",
+  "level": "species",
+  "source": "https://seafriends.org.nz/indepth/sleeping_fish.htm",
+  "note": "Seafriends：本種睡覺時鼓氣卡進珊瑚凹處、反應遲鈍。同屬 A. hispidus 夜裡仍在游（Hobson 1974），屬內不一致。"
+ },
+ "starry": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "查不到；同屬兩種行為不同",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974：同屬 A. meleagris 夜裡在岩棚下或縫隙不動，A. hispidus 夜裡仍在礁邊游；維基說本種白天活動，沒寫在哪休息。"
+ },
+ "mappuffer": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "查不到；同屬兩種行為不同",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974：同屬 Arothron meleagris 夜裡在岩棚下或縫隙不動，但 A. hispidus 夜裡仍在礁邊游；無法判定本種。"
+ },
+ "valentini": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "天黑後躲進礁縫休息（按同屬）",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 的 Canthigaster jactator 夜間通常在礁縫休息。"
+ },
+ "blotchedporc": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "白天躲在洞穴、岩棚或桌形珊瑚下，夜裡出來覓食",
+  "level": "species",
+  "source": "https://www.fishbase.de/summary/Diodon-liturosus.html",
+  "note": "FishBase：夜間覓食，白天躲在洞穴、岩棚或桌形珊瑚下，單獨。輸入寫只在白天活動，跟來源相反。"
+ },
+ "spottedbox": {
+  "mode": "unknown",
+  "time": "night",
+  "where": "查不到在哪裡睡；零星資料顯示夜裡較不活動",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974：夜間狀況不確定，零星資料顯示天黑後較不活動。輸入寫夜行性，跟來源不符。"
+ },
+ "redbreast": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石裡不活動",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 的 Cheilinus rhodochrous 夜間躲進礁裡、不活動。"
+ },
+ "birdwrasse": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡安靜躺在礁縫裡",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974：夜間安靜躺在礁縫中。"
+ },
+ "axilspot": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石深縫（按同屬）",
+  "level": "genus",
+  "source": "https://seafriends.org.nz/indepth/sleeping_fish.htm",
+  "note": "只查到同屬：Seafriends 的 Bodianus unimaculatus 雌魚睡在深縫裡。"
+ },
+ "spottedwrasse": {
+  "mode": "bury",
+  "time": "night",
+  "where": "夜裡鑽進沙裡（按同屬）",
+  "level": "genus",
+  "source": "https://www.surg.org.au/species/anampses-caeruleopunctatus-ruppell-1829/",
+  "note": "只查到同屬：SURG 圖鑑說 A. caeruleopunctatus 夜裡埋進沙裡；但 Hobson 1974 推測 A. cuvier 在礁縫，屬內不一致。FishBase 本種只有棲地。"
+ },
+ "thicklip": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石縫隙（按隆頭魚科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 多數隆頭魚夜裡躲縫隙、部分鑽沙；維基本種沒寫晝夜。"
+ },
+ "slingjaw": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石縫隙（按隆頭魚科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 多數隆頭魚（Thalassoma、Gomphosus、Cheilinus 等）夜裡躲礁縫；維基本種只寫後宮制，沒寫晝夜。"
+ },
+ "giantgr": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡停在岩棚、洞穴或沉船下方（按石斑科）",
+  "level": "family",
+  "source": "https://peerj.com/articles/17772",
+  "note": "只查到科：Nanami 2024 兩種石斑夜裡在珊瑚或岩石下方；維基說本種常見於洞穴和沉船，沒寫晝夜。"
+ },
+ "lyretail": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡停在珊瑚或岩石形成的岩棚下方（按石斑科）",
+  "level": "family",
+  "source": "https://peerj.com/articles/17772",
+  "note": "只查到科：Nanami 2024 兩種石斑（豹紋鰓棘鱸、E. ongus）夜裡都在珊瑚或岩石下方；本種數量太少沒分析。"
+ },
+ "peacock": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡停在珊瑚或岩石形成的岩棚下方（按石斑科）",
+  "level": "family",
+  "source": "https://peerj.com/articles/17772",
+  "note": "只查到科：Nanami 2024 兩種石斑（豹紋鰓棘鱸、E. ongus）夜裡都在珊瑚或岩石下方；本種數量太少沒分析。"
+ },
+ "linedsweet": {
+  "mode": "rest",
+  "time": "day",
+  "where": "白天在珊瑚坡上停著休息，很顯眼；夜裡到沙地、海草床覓食",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Plectorhinchus-lineatus.html",
+  "note": "FishBase：大致夜行，白天明顯在休息；沒說停在哪裡。"
+ },
+ "spangled": {
+  "mode": "swim",
+  "time": "day",
+  "where": "白天在礁旁鬆散聚群停在水層，夜裡散開覓食（按龍占魚科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 的 Monotaxis grandoculis 白天聚群、夜裡散開；維基本種只說幼魚成大群。"
+ },
+ "bigeyebream": {
+  "mode": "swim",
+  "time": "day",
+  "where": "白天成群在礁上方懸停，夜裡單獨到淺處覓食",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974：白天聚群懸停在礁上，夜間單獨覓食。"
+ },
+ "manybar": {
+  "mode": "rest",
+  "time": "night",
+  "where": "夜裡單獨停在礁上空曠處；月夜有些會游",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974：白天在縫隙間覓食，夜裡單獨停在礁上空曠處休息。輸入寫夜行性，跟來源不符。"
+ },
+ "sergeant": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "天黑後躲在岩石遮蔽處，警覺但不活動（按同屬）",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 的 Abudefduf sordidus、A. sindonis、A. abdominalis 都是白天活動、夜裡躲遮蔽處。輸入寫夜行性，跟來源不符。"
+ },
+ "saddlebfly": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲在鹿角珊瑚枝間的大空隙裡",
+  "level": "species",
+  "source": "https://peerj.com/articles/17772",
+  "note": "Nanami 2024（八重山）：夜間顯著偏好鹿角狀軸孔珊瑚枝間的大空隙。輸入資料寫夜行性，跟來源不符，本種是白天活動。"
+ },
+ "ornate": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡安靜停在遮蔽物旁，保持警覺",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974：夜間安靜、警覺，靠近遮蔽處休息。輸入資料寫夜行性，跟來源不符。"
+ },
+ "blackback": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡停在珊瑚或岩石遮蔽處、珊瑚枝間，不活動",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 多種 Chaetodon 夜間都緊靠珊瑚或岩石遮蔽處、警覺但不活動；Nanami 2024 也記錄多種躲在珊瑚枝間。本種沒有直接資料。"
+ },
+ "kleinii": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡停在珊瑚或岩石遮蔽處、珊瑚枝間，不活動",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 多種 Chaetodon 夜間都緊靠珊瑚或岩石遮蔽處、警覺但不活動；Nanami 2024 也記錄多種躲在珊瑚枝間。本種沒有直接資料。"
+ },
+ "chevron": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲在桌形珊瑚下方的屋簷狀空間或鹿角珊瑚枝間",
+  "level": "species",
+  "source": "https://peerj.com/articles/17772",
+  "note": "Nanami 2024（八重山）：夜間偏好桌形軸孔珊瑚下的屋簷狀空間和鹿角珊瑚枝間。"
+ },
+ "latticed": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡停在珊瑚或岩石遮蔽處、珊瑚枝間，不活動",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 多種 Chaetodon 夜間都緊靠珊瑚或岩石遮蔽處、警覺但不活動；Nanami 2024 也記錄多種躲在珊瑚枝間。本種沒有直接資料。"
+ },
+ "baroness": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡停在珊瑚或岩石遮蔽處、珊瑚枝間，不活動",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 多種 Chaetodon 夜間都緊靠珊瑚或岩石遮蔽處、警覺但不活動；Nanami 2024 也記錄多種躲在珊瑚枝間。本種沒有直接資料。"
+ },
+ "pennant": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡停在礁石遮蔽處（按蝴蝶魚科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 的蝴蝶魚（Chaetodon、Forcipiger、Hemitaurichthys）夜間都靠遮蔽處不活動；馬夫魚屬本身沒有資料。"
+ },
+ "horned": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡停在礁石遮蔽處（按蝴蝶魚科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 的蝴蝶魚（Chaetodon、Forcipiger、Hemitaurichthys）夜間都靠遮蔽處不活動；馬夫魚屬本身沒有資料。"
+ },
+ "bicolorangel": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進珊瑚深處不動",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 的 Centropyge potteri 夜間深藏在珊瑚間、不活動。"
+ },
+ "pearlscale": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進珊瑚深處不動",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 的 Centropyge potteri 夜間深藏在珊瑚間、不活動。"
+ },
+ "sixbar": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲在礁石的角落和縫隙裡",
+  "level": "family",
+  "source": "https://en.wikipedia.org/wiki/Marine_angelfish",
+  "note": "只查到科：維基說蓋刺魚白天活動、夜裡躲在礁石角落縫隙。"
+ },
+ "lamarck": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲在礁石的角落和縫隙裡",
+  "level": "family",
+  "source": "https://en.wikipedia.org/wiki/Marine_angelfish",
+  "note": "只查到科：維基說蓋刺魚白天活動、夜裡躲在礁石角落縫隙。"
+ },
+ "vermiculated": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲在礁石的角落和縫隙裡",
+  "level": "family",
+  "source": "https://en.wikipedia.org/wiki/Marine_angelfish",
+  "note": "只查到科：維基說蓋刺魚白天活動、夜裡躲在礁石角落縫隙。"
+ },
+ "firegoby": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "查不到夜裡在哪；平常會躲進沙底的洞",
+  "level": "species",
+  "source": "https://www.fishbase.de/summary/Nemateleotris-magnifica.html",
+  "note": "FishBase 只寫洞穴和成對，沒寫晝夜或夜間行為（Ptereleotris evides 甚至說遇險是游走而不是進洞）。"
+ },
+ "dartfish": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "查不到夜裡在哪；平常會躲進沙底的洞",
+  "level": "species",
+  "source": "https://www.fishbase.de/summary/Ptereleotris-evides.html",
+  "note": "FishBase 只寫洞穴和成對，沒寫晝夜或夜間行為（Ptereleotris evides 甚至說遇險是游走而不是進洞）。"
+ },
+ "sleepergoby": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": "查不到夜裡在哪；住在碎石下挖的洞",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Valenciennea_strigata",
+  "note": "維基：洞穴是產卵處兼避難所，有兩個口、一個堵住；沒寫夜裡是否回洞。"
+ },
+ "bicolorblenny": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石縫隙或空的蟲管、貝殼管（按鳚科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 的 Exallias brevis、Cirripectus variolosus 夜裡躲縫隙，Plagiotremus goslinei 用空的貝類、蟲管過夜；本種沒有直接資料。"
+ },
+ "fangblenny": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石縫隙或空的蟲管、貝殼管（按鳚科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 的 Exallias brevis、Cirripectus variolosus 夜裡躲縫隙，Plagiotremus goslinei 用空的貝類、蟲管過夜；本種沒有直接資料。"
+ },
+ "falsecleaner": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石縫隙或空的蟲管、貝殼管（按鳚科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 的 Exallias brevis、Cirripectus variolosus 夜裡躲縫隙，Plagiotremus goslinei 用空的貝類、蟲管過夜；本種沒有直接資料。"
+ },
+ "jewelledblenny": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡躲進礁石縫隙或空的蟲管、貝殼管（按鳚科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 的 Exallias brevis、Cirripectus variolosus 夜裡躲縫隙，Plagiotremus goslinei 用空的貝類、蟲管過夜；本種沒有直接資料。"
+ },
+ "royaldotty": {
+  "mode": "unknown",
+  "time": "unknown",
+  "where": null,
+  "level": "unknown",
+  "source": null,
+  "note": "沒查到擬雀鯛科的夜間資料。"
+ },
+ "purpleanthias": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡鑽進礁上的洞裡睡（按同屬）",
+  "level": "genus",
+  "source": "https://underwaterkwaj.com/uw-misc/anthias/Pseudanthias.htm",
+  "note": "只查到同屬：瓜加林環礁潛水圖鑑說很多擬花鮨受威脅和夜裡都鑽進礁洞；只是潛水者觀察，沒有本種記錄。"
+ },
+ "squarespot": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡鑽進礁上的洞裡睡（按同屬）",
+  "level": "genus",
+  "source": "https://underwaterkwaj.com/uw-misc/anthias/Pseudanthias.htm",
+  "note": "只查到同屬：瓜加林環礁潛水圖鑑說很多擬花鮨受威脅和夜裡都鑽進礁洞；只是潛水者觀察，沒有本種記錄。"
+ },
+ "fivelinecard": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "白天躲在礁縫深處或陰影裡，夜裡出來（按天竺鯛科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 多種天竺鯛白天躲縫隙、夜裡在礁上方活動。輸入寫只在白天活動，跟科的習性相反，請確認。"
+ },
+ "banggai": {
+  "mode": "unknown",
+  "time": "night",
+  "where": "白天躲在長刺海膽刺間或枝狀珊瑚間（夜裡位置不明）",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Banggai_cardinalfish",
+  "note": "維基：本種是天竺鯛科唯一白天活動的，受威脅時躲進海膽刺間；沒寫夜裡在哪睡。"
+ },
+ "sabre": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "白天藏在礁縫裡，每天早上回同一個位置；夜裡出來",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974（以 Holocentrus spinifera 記錄）：白天在礁縫隱匿。輸入寫只在白天活動，跟來源相反，本種是夜行性。"
+ },
+ "frecklehawk": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡通常躲在礁縫裡看不到",
+  "level": "species",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "Hobson 1974：夜間一般在礁縫中。"
+ },
+ "pixyhawk": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡停在珊瑚枝間或躲進礁縫（按䱵科）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 的 Paracirrhites arcatus 夜裡深藏珊瑚枝間、P. forsteri 躲礁縫。"
+ },
+ "longnosehawk": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡停在柳珊瑚、黑珊瑚枝間或礁縫（按䱵科，推定）",
+  "level": "family",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到科：Hobson 1974 的 Paracirrhites 夜裡在珊瑚枝間或礁縫；維基說本種住在大型柳珊瑚和黑珊瑚間，沒寫晝夜。輸入寫夜行性，跟科的習性不符。"
+ },
+ "mandarin": {
+  "mode": "unknown",
+  "time": "night",
+  "where": "查不到夜裡在哪",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Synchiropus_splendidus",
+  "note": "維基：野外白天持續覓食；FishBase 說常小群散在小範圍。沒查到夜裡躲在哪。輸入寫夜行性，跟維基不符。"
+ },
+ "spotfinlion": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "白天躲在岩縫或洞穴裡，毒棘朝後",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Pterois_antennata",
+  "note": "維基：夜行，天黑後獵食，白天躲在縫隙和洞穴裡。"
+ },
+ "zebralion": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "白天躲在石頭或珊瑚下的暗處，有時幾隻一起在洞裡",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Dendrochirus_zebra",
+  "note": "維基：習慣在不見光的地方休息，如石塊或珊瑚下、洞穴裡；沒明寫晝夜，白天休息是照輸入的夜行性填。"
+ },
+ "bicolorcleaner": {
+  "mode": "cocoon",
+  "time": "night",
+  "where": "夜裡可能包黏液繭睡",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Labroides_bicolor",
+  "note": "維基：夜裡「可能」睡在黏液繭裡；同屬 L. phthirophagus 在 Hobson 1974 是躲在礁縫。"
+ },
+ "rockmover": {
+  "mode": "bury",
+  "time": "night",
+  "where": "日落前鑽進自己堆的珊瑚碎片沙堆裡",
+  "level": "species",
+  "source": "https://www.aquariumofpacific.org/onlinelearningcenter/species/rockmover_wrasse",
+  "note": "太平洋水族館：日本研究者看到牠用珊瑚碎片堆沙堆、日落前鑽進去並一再回去；頁面沒有直接說是睡覺。"
+ },
+ "meyeri": {
+  "mode": "crevice",
+  "time": "night",
+  "where": "夜裡停在珊瑚或岩石遮蔽處、珊瑚枝間，不活動",
+  "level": "genus",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "只查到同屬：Hobson 1974 多種 Chaetodon 夜間都緊靠珊瑚或岩石遮蔽處、警覺但不活動；Nanami 2024 也記錄多種躲在珊瑚枝間。本種沒有直接資料。"
+ },
+ "honeycomb": {
+  "mode": "crevice",
+  "time": "day",
+  "where": "白天躲在外礁坡的岩縫裡，夜裡出洞獵食",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Gymnothorax_favagineus",
+  "note": "維基：夜行，白天在縫隙裡，晚上離巢沿礁獵食；FishBase 說常和清潔蝦、清潔魚同洞。"
  }
 }

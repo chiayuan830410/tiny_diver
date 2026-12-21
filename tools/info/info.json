@@ -2203,11 +2203,12 @@
   "depth_usual": null,
   "habitat": "清澈的潟湖、外礁（成魚）",
   "diet": null,
-  "social": null,
+  "social": "單獨（守地盤）",
   "human": null,
   "iucn": null,
   "other": "有時游在離底很高的地方或水面正下方",
-  "rules": "單獨在中層水慢慢游（單獨是 Claude 訂的 ※）；被摸會鼓起來；體長約 14 像素"
+  "rules": "單獨在中層水慢慢游（單獨是 Claude 訂的 ※）；被摸會鼓起來；體長約 14 像素",
+  "social_source": "https://en.wikipedia.org/wiki/Arothron_stellatus"
  },
  "mappuffer": {
   "sci": "Arothron mappa",
@@ -2333,11 +2334,12 @@
   "depth_usual": "5～30 公尺",
   "habitat": "礁台、潟湖、外礁",
   "diet": "小型無脊椎動物",
-  "social": null,
+  "social": "單獨或小群",
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "單獨在礁石旁（單獨是 Claude 訂的 ※）；前半淺色、後半深色"
+  "rules": "單獨在礁石旁（單獨是 Claude 訂的 ※）；前半淺色、後半深色",
+  "social_source": "https://en.wikipedia.org/wiki/Hemigymnus_melapterus"
  },
  "slingjaw": {
   "sci": "Epibulus insidiator",
@@ -2372,11 +2374,12 @@
   "depth_usual": "50 公尺以淺",
   "habitat": "洞穴、沉船、河口",
   "diet": "龍蝦、魚、小鯊魚、魟、小海龜、螃蟹",
-  "social": null,
+  "social": "單獨（成魚守地盤）",
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "稀有度 A；單獨待在礁石旁幾乎不動（單獨是 Claude 訂的 ※）；會吞掉靠近的龍蝦、藍斑魟、螃蟹；體長約 24 像素（約 2.5 公尺）"
+  "rules": "稀有度 A；單獨待在礁石旁幾乎不動（單獨是 Claude 訂的 ※）；會吞掉靠近的龍蝦、藍斑魟、螃蟹；體長約 24 像素（約 2.5 公尺）",
+  "social_source": "https://en.wikipedia.org/wiki/Giant_grouper"
  },
  "lyretail": {
   "sci": "Variola louti",
@@ -8517,10 +8520,11 @@
   "depth_usual": null,
   "habitat": "亞潮帶；附生在別的生物身上",
   "diet": null,
-  "social": null,
+  "social": "成對（一叢珊瑚通常住一對，大珊瑚可有數對不同種梯形蟹）",
   "human": null,
   "iucn": null,
-  "other": "附生"
+  "other": "附生",
+  "social_source": "https://en.wikipedia.org/wiki/Trapezia_rufopunctata"
  },
  "n33_mauritiana": {
   "sci": "Actinopyga mauritiana",

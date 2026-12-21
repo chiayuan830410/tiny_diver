@@ -109,7 +109,8 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     }
     // 7a. 牠常出現的深度：不是界線
     const [dl, dh] = depthBand(s);
-    if (c.y < dl) fy += (dl - c.y) * 3; else if (c.y > dh) fy -= (c.y - dh) * 3;   // 範圍內不管；游出去了才有一股往回的力，越遠越強
+    const dlHere = Math.min(dl, c.y + gap - alt - 6);   // 這裡的海床比牠常出現的深度還淺：只往下到海床上方，不往海床裡擠
+    if (c.y < dlHere) fy += (dlHere - c.y) * 3; else if (c.y > dh) fy -= (c.y - dh) * 3;   // 範圍內不管；游出去了才有一股往回的力，越遠越強
     if (g.seed < 0) {   // 岸潛的斜坡：這裡的水容不下牠常出現的深度，就往深的方向（離岸）游，家也跟著往外移
       const short = Math.max(dl + alt + 6, SURFACE_Y + bodyRoom(s)) - sandY(g.seed, c.x);   // 容不下牠常出現的深度，或放不下牠的身體
       if (short > 0) { fx += Math.min(90, short * 3); if (c.home) c.home.x += 24 * dt; }
