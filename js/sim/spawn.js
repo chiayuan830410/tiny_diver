@@ -1,9 +1,9 @@
-import { SPECIES, SP } from "../species.js?v=b29036ff3a";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=b29036ff3a";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js?v=b29036ff3a";
-import { hash } from "../util.js?v=b29036ff3a";
-import { rand, clamp } from "../util.js?v=b29036ff3a";
-import { addCreature, freeY, restY } from "./creatures.js?v=b29036ff3a";
+import { SPECIES, SP } from "../species.js?v=c020a15996";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=c020a15996";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js?v=c020a15996";
+import { hash } from "../util.js?v=c020a15996";
+import { rand, clamp } from "../util.js?v=c020a15996";
+import { addCreature, freeY, restY } from "./creatures.js?v=c020a15996";
 const still = (g, key, x, y, init = {}) => addCreature(g, key, x, freeY(g, key, x, y), init);
 function hover(g, key, x, y, r) {
   y = freeY(g, key, x, y);
@@ -17,7 +17,7 @@ function cruise(g, key, x, y, vx, amp, wf, init = {}) {
 }
 function school(g, key, x, y, n, tight) {
   const P = SPECIES[SP[key]].school;
-  n = n ?? Math.round(rand(P.n[0], P.n[1]));
+  n = n ?? (P.nLog ? Math.round(clamp(P.nLog[0] * Math.exp(P.nLog[1] * Math.sqrt(-2 * Math.log(Math.max(1e-9, Math.random()))) * Math.cos(6.2832 * Math.random())), P.n[0], P.n[1])) : Math.round(rand(P.n[0], P.n[1])));
   const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band = [Math.max(8, y - spread - 6), Math.min(SAND_Y - 8, y + spread + 6)];
   for (let k = 0; k < n; k++) {
     const fx = x + rand(-spread, spread) * 1.4;

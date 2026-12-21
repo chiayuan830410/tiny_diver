@@ -25,7 +25,8 @@ function cruise(g: Game, key: string, x: number, y: number, vx: number, amp: num
 /** 在 (x, y) 附近放下一群同種的魚。每隻都是獨立的個體 */
 export function school(g: Game, key: string, x: number, y: number, n?: number, tight?: number): void {
   const P = SPECIES[SP[key]].school!;
-  n = n ?? Math.round(rand(P.n[0], P.n[1]));
+  // 一群幾隻：一般是範圍內平均抽；有 nLog 的（梭魚、傑克魚）是對數常態分布，最常出現的是中位數附近，很大的群機率很低
+  n = n ?? (P.nLog ? Math.round(clamp(P.nLog[0] * Math.exp(P.nLog[1] * Math.sqrt(-2 * Math.log(Math.max(1e-9, Math.random()))) * Math.cos(6.2832 * Math.random())), P.n[0], P.n[1])) : Math.round(rand(P.n[0], P.n[1])));
   const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band: [number, number] = [Math.max(8, y - spread - 6), Math.min(SAND_Y - 8, y + spread + 6)];
   for (let k = 0; k < n; k++) {
     const fx = x + rand(-spread, spread) * 1.4;

@@ -6,6 +6,7 @@ export interface Hurt { cost: number; text: string }
 /** 單隻魚的群游習性（見 sim/boids.ts） */
 export interface School {
   n: [number, number];   // 一次生成幾隻
+  nLog?: [number, number];   // 有的話：隻數是對數常態分布 [中位數, 離散程度]，n 是上下限
   sense: number;         // 看得到多遠的同伴
   sepR: number;          // 跟同伴保持的最小距離
   speed: number;         // 平常的游速
@@ -167,12 +168,12 @@ export const SPECIES: Species[] = [
     rows: ['...cccccc.', 't.cccdcccf', 'ttceccccdc', 'ttccccdccc', 't.cccccccf', '...cccccc.'], pal: { c: '#c9a27a', d: '#8a6a4a', e: '#000', t: '#a8835e', f: '#e6cfae' } },
   // 梭魚：細長。平常想移動（urge 高）、重視跟同伴同方向，所以會排成一群往前游；偶爾大家都不想動，就會原地繞圈
   { key: 'cuda', name: '梭魚', fine: 30, hw: 7, hh: 1, left: true, move: 'school', react: 'flee',
-    school: { n: [1000, 2000], sense: 42, sepR: 8, speed: 13, sep: 40, ali: 1.6, coh: 0.15, fear: 30, travel: 7, urge: 0.6, stay: 0.5},
+    school: { n: [30, 2000], nLog: [150, 0.5], sense: 42, sepR: 8, speed: 13, sep: 40, ali: 1.6, coh: 0.15, fear: 30, travel: 7, urge: 0.6, stay: 0.5},
     prey: { keys: ['bait', 'sgt', 'grunt'], range: 60, speed: 125, cd: [10, 18] },
     rows: ['essdssdssdsssk', '.sssssssss....'], pal: { s: '#cfd8e0', d: '#8792a0', e: '#000', k: '#5f6a76' } },
   // 傑克魚：很黏同伴（coh 高）、不太想移動（urge 低），所以一大群會自己繞成一顆球
   { key: 'jack', name: '傑克魚', fine: 20, hw: 3, hh: 1.5, left: true, move: 'school', react: 'flee',
-    school: { n: [500, 2000], sense: 36, sepR: 6, speed: 20, sep: 45, ali: 0.9, coh: 0.5, fear: 30, travel: 5, urge: 0.12, stay: 0.4 },
+    school: { n: [30, 2000], nLog: [150, 0.5], sense: 36, sepR: 6, speed: 20, sep: 45, ali: 0.9, coh: 0.5, fear: 30, travel: 5, urge: 0.12, stay: 0.4 },
     rows: ['.sss.k', 'essskk', '.sss.k'], pal: { s: '#d5dde5', e: '#000', k: '#e8c84a' } },
   { key: 'grouper', name: '石斑', fine: 50, hw: 7, hh: 4, left: true, move: 'hover', react: 'flee',
     prey: { keys: ['domino', 'bait', 'glass', 'soldier', 'sgt', 'grunt', 'crab', 'lobster'], range: 24, speed: 105, cd: [8, 14] },
