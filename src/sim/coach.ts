@@ -25,9 +25,9 @@ export function coachSees(g: Game, d: Diver): boolean {
 
 export function stepCoach(g: Game, dt: number): void {
   const c: Coach = g.coach, waiting = g.gw > 0 || g.ga > 0;   // 搖鈴到集合結束，教練停著等
-  // 水推：全員的分數加起來每破一個 500 萬，全隊和教練一起拿
-  let total = 0; for (const d of g.divers.values()) total += d.score;
-  const earned = Math.floor(total / DPV_SCORE);
+  // 水推：隊上每一個人自己的分數都到 500 萬的倍數（看分數最低的那個人），全隊和教練一起拿。不是加總
+  let low = Infinity; for (const d of g.divers.values()) low = Math.min(low, d.score);
+  const earned = g.divers.size ? Math.floor(low / DPV_SCORE) : 0;
   if (earned > g.dpvN) { g.dpvN = earned; c.dpv = DPV_T; for (const d of g.divers.values()) { d.dpv = DPV_T; if (g.divers.size > 1) g.ev.push(['v', d.id, Math.round(d.x * 10) / 10, Math.round(d.y * 10) / 10, earned, 1]); } }   // 單機時跟個人的是同一件事，提示只跳個人的
   if (c.dpv > 0) c.dpv -= dt;
   const COACH_SPEED = COACH_BASE * (c.dpv > 0 ? DPV_MULT : 1);

@@ -94,7 +94,7 @@ export interface Coach {
   stop: number;            // 停下來介紹生物還剩幾秒
   gap: number;             // 還要游幾秒才會再停
   tgt: number;             // 正要帶去看的稀有生物 id（0 = 沒有）
-  dpv: number;             // 水推剩餘秒數（全隊總分每破 500 萬，全隊和教練一起拿）
+  dpv: number;             // 水推剩餘秒數（隊上每個人都到 500 萬的倍數，全隊和教練一起拿）
   tt: number;              // 已經追了幾秒
 }
 
