@@ -1,9 +1,9 @@
-import { SPECIES, SP } from "../species.js?v=3b56e1ba91";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=3b56e1ba91";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js?v=3b56e1ba91";
-import { hash } from "../util.js?v=3b56e1ba91";
-import { rand, clamp } from "../util.js?v=3b56e1ba91";
-import { addCreature, freeY, restY } from "./creatures.js?v=3b56e1ba91";
+import { SPECIES, SP } from "../species.js?v=bcdd14258a";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=bcdd14258a";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js?v=bcdd14258a";
+import { hash } from "../util.js?v=bcdd14258a";
+import { rand, clamp } from "../util.js?v=bcdd14258a";
+import { addCreature, freeY, restY } from "./creatures.js?v=bcdd14258a";
 const still = (g, key, x, y, init = {}) => addCreature(g, key, x, freeY(g, key, x, y), init);
 function hover(g, key, x, y, r) {
   y = freeY(g, key, x, y);
@@ -37,6 +37,9 @@ const SCHOOL_AT = {
   squid: () => SAND_Y - rand(40, 80),
   flying: () => 13,
   needle: () => 11,
+  pcuda: (S0) => clamp(S0 - rand(20, 45), 20, S0 - 10),
+  ycuda: (S0) => clamp(S0 - rand(18, 40), 20, S0 - 8),
+  ecuda: (S0) => clamp(S0 - rand(30, 60), 20, S0 - 10),
   sgt: (S0) => clamp(S0 - rand(14, 34), 20, S0 - 8),
   grunt: (S0) => clamp(S0 - rand(12, 28), 20, S0 - 8),
   tang: (S0) => clamp(S0 - rand(12, 22), 20, S0 - 8),
@@ -259,6 +262,7 @@ function spawnCell(g, i) {
   if (room) {
   }
   if (R() < 0.03) cruise(g, "trumpet", cx + 10, clamp(S0 - rand(8, 20), 20, S0 - 6), -4, 1, 0.8);
+  if (Math.random() < 0.025) cruise(g, "bcuda", cx + 60, rand(24, 56), -8, 2, 0.6, { pcd: rand(2, 6) });
   if (meet("gt")) cruise(g, "gt", cx + 60, SAND_Y - rand(40, 100), -15, 2, 0.6, { pcd: rand(2, 6) });
   if (meet("thresher")) cruise(g, "thresher", cx + 60, SAND_Y - rand(50, 100), -16, 2, 0.6, { pcd: rand(2, 6) });
   if (meet("humpback")) cruise(g, "humpback", cx + 140, rand(34, 50), -10, 2, 0.25);

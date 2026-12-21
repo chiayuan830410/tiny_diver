@@ -44,6 +44,7 @@ const crowded = (_g: Game, _x: number) => false;   // 不限制一個畫面有�
 const SCHOOL_AT: Record<string, (S0: number) => number | null> = {
   bait: S0 => S0 - rand(25, 85), cuda: () => SAND_Y - rand(70, 110), jack: () => SAND_Y - rand(70, 105), fusilier: () => SAND_Y - rand(60, 110), squid: () => SAND_Y - rand(40, 80),
   flying: () => 13, needle: () => 11,
+  pcuda: S0 => clamp(S0 - rand(20, 45), 20, S0 - 10), ycuda: S0 => clamp(S0 - rand(18, 40), 20, S0 - 8), ecuda: S0 => clamp(S0 - rand(30, 60), 20, S0 - 10),
   sgt: S0 => clamp(S0 - rand(14, 34), 20, S0 - 8), grunt: S0 => clamp(S0 - rand(12, 28), 20, S0 - 8), tang: S0 => clamp(S0 - rand(12, 22), 20, S0 - 8),
   banner: S0 => clamp(S0 - rand(22, 40), 20, S0 - 12), unicorn: S0 => clamp(S0 - rand(25, 50), 20, S0 - 10),
   anthias: S0 => (S0 < SAND_Y - 8 ? S0 - rand(12, 20) : null), snapper: S0 => (S0 < SAND_Y - 8 ? S0 - rand(12, 18) : null), catfish: S0 => (S0 === SAND_Y ? S0 - 5 : null),
@@ -179,6 +180,7 @@ export function spawnCell(g: Game, i: number): void {
   if (room) {
   }
   if (R() < 0.03) cruise(g, 'trumpet', cx + 10, clamp(S0 - rand(8, 20), 20, S0 - 6), -4, 1, 0.8);
+  if (Math.random() < 0.025) cruise(g, 'bcuda', cx + 60, rand(24, 56), -8, 2, 0.6, { pcd: rand(2, 6) });   // 巴拉金梭魚：單獨在上層水巡游
   if (meet('gt')) cruise(g, 'gt', cx + 60, SAND_Y - rand(40, 100), -15, 2, 0.6, { pcd: rand(2, 6) });
   if (meet('thresher')) cruise(g, 'thresher', cx + 60, SAND_Y - rand(50, 100), -16, 2, 0.6, { pcd: rand(2, 6) });
   if (meet('humpback')) cruise(g, 'humpback', cx + 140, rand(34, 50), -10, 2, 0.25);

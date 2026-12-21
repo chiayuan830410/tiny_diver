@@ -440,7 +440,7 @@ const SPECIES = [
   // 梭魚：細長。平常想移動（urge 高）、重視跟同伴同方向，所以會排成一群往前游；偶爾大家都不想動，就會原地繞圈
   {
     key: "cuda",
-    name: "\u68AD\u9B5A",
+    name: "\u6697\u9C2D\u91D1\u68AD\u9B5A",
     fine: 30,
     hw: 7,
     hh: 1,
@@ -1442,6 +1442,62 @@ const SPECIES = [
     react: "flee",
     rows: ["..yyy..", ".yyyyy.", "bykyyyy", "byyyyyt", ".yyyyy.", "..kkk.."],
     pal: { y: "#ffd400", b: "#3aa0ff", k: "#111", t: "#e8b800" }
+  },
+  // ---- 第四批：梭魚細分（習性查證見 SPEC「第四批生物」） ----
+  {
+    key: "bcuda",
+    name: "\u5DF4\u62C9\u91D1\u68AD\u9B5A",
+    fine: 80,
+    hw: 9,
+    hh: 2,
+    left: true,
+    move: "cruise",
+    react: "flee",
+    fleeSpeed: 75,
+    curious: true,
+    bite: { p: 0.5, cost: 80, text: "\u88AB\u5DF4\u62C9\u91D1\u68AD\u9B5A\u54AC" },
+    prey: { keys: ["bait", "fusilier", "sgt"], range: 70, speed: 140, cd: [10, 18] },
+    rows: ["..dddddddddddd....", "essssssssssssss.kk", ".wwwwbwwwbwwbww.k.", "....w.....w.....kk"],
+    pal: { s: "#cfd8e0", d: "#6f7a86", w: "#e9edf1", b: "#2a2f36", k: "#3a4048", e: "#000" }
+  },
+  {
+    key: "pcuda",
+    name: "\u6591\u689D\u91D1\u68AD\u9B5A",
+    fine: 50,
+    hw: 8,
+    hh: 1.5,
+    left: true,
+    move: "school",
+    react: "flee",
+    school: { n: [3, 8], sense: 42, sepR: 10, speed: 10, sep: 40, ali: 1.6, coh: 0.15, fear: 30, travel: 5, urge: 0.4, stay: 0.5 },
+    rows: ["esdsdsdsdsdsds.y", ".sssssssssssssyy", "...w....w......y"],
+    pal: { s: "#cfd8e0", d: "#7c8794", w: "#e9edf1", y: "#e8c930", e: "#000" }
+  },
+  {
+    key: "ycuda",
+    name: "\u9EC3\u5C3E\u91D1\u68AD\u9B5A",
+    fine: 10,
+    hw: 3.5,
+    hh: 1,
+    left: true,
+    move: "school",
+    react: "flee",
+    school: { n: [20, 60], sense: 30, sepR: 5, speed: 14, sep: 40, ali: 1.6, coh: 0.2, fear: 55, travel: 6, urge: 0.5, stay: 0.5 },
+    rows: ["esssssy", ".sss..y"],
+    pal: { s: "#cfd8e0", y: "#e8c930", e: "#000" }
+  },
+  {
+    key: "ecuda",
+    name: "\u5927\u773C\u91D1\u68AD\u9B5A",
+    fine: 20,
+    hw: 5,
+    hh: 1,
+    left: true,
+    move: "school",
+    react: "flee",
+    school: { n: [20, 600], nLog: [80, 0.5], sense: 34, sepR: 6, speed: 9, sep: 40, ali: 1.6, coh: 0.2, fear: 30, travel: 4, urge: 0.25, stay: 0.6 },
+    rows: ["eesssssssk", ".sbssss..k"],
+    pal: { s: "#c9d3dc", b: "#1c2026", k: "#5f6a76", e: "#000" }
   }
 ];
 const SP = {};
