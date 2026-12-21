@@ -142,6 +142,11 @@ function drawRing(cx: number, cy: number, meters: number, col: string): void {
 
 function drawCoach(cx: number, cy: number, t: number, fr: number): void {
   const c = S.coach, s = COACH[c.st === 0 ? fr : 0], x = Math.round(c.rx - s.w / 2) - cx, y = Math.round(c.ry - s.h / 2) - cy, calling = S.ga > 0 || S.gw > 0;
+  if (c.dpv > 0) {   // 教練的水推和後面的水流
+    const f = c.st === 2 ? -1 : 1, hx = Math.round(c.rx) + f * 8 - cx, hy = Math.round(c.ry) - cy, sx = f > 0 ? hx + 1 : hx - 10;
+    ctx.fillStyle = '#ffd400'; ctx.fillRect(sx + 1, hy + 2, 8, 3); ctx.fillStyle = '#20242c'; ctx.fillRect(f > 0 ? sx + 9 : sx, hy + 2, 1, 3); ctx.fillRect(f > 0 ? sx : sx + 9, hy + 1, 1, 5);
+    ctx.fillStyle = '#ffffffb0'; for (let j = 0; j < 4; j++) ctx.fillRect(Math.round(c.rx) - cx - f * (10 + j * 4 + Math.floor(t * 14) % 4), hy + 2 + (j % 3), 1, 1);
+  }
   ctx.drawImage(c.st === 2 ? s.l : s.r, x, y);
   if (c.st === 1) { ctx.fillStyle = '#fff'; for (let i = 0; i < 3; i++) ctx.fillRect(x + 5 + i * 3, y - 5, 1, 1); }                    // 回頭前的「…」
   if (c.st === 2) { ctx.fillStyle = '#ff3b3b'; ctx.fillRect(x + 7, y - 10, 2, 5); ctx.fillRect(x + 7, y - 4, 2, 2); }                 // 回頭的「！」

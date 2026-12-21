@@ -199,12 +199,17 @@ test('集合：搖鈴 10 秒後集合 3 秒，不在圈內每秒 1 萬；太遠�
   b.x = -260; run(g, 3.05); assert.equal(b.score, -33, '離教練 20 公尺外每秒 1 千');
 });
 
-test('水推：每賺到 500 萬一次', () => {
-  const g = mk(); const d = me(g); d.x = -200; g.coach.x = -80;
-  d.score = 4990; addCreature(g, 'turtle', d.x + 20, d.y); withRandom(0.99, () => reach(g));
-  assert.equal(d.dpvN, 1); assert.ok(d.dpv > 8);
-  d.score = 9990; run(g, 5.2); addCreature(g, 'manta', d.x + 26, d.y); reach(g);
-  assert.equal(d.dpvN, 2, '到 1000 萬再一次');
+test('水推：全隊總分每破 500 萬，全隊和教練一起拿', () => {
+  const g = newGame([{ id: 'A', name: 'a', ci: 0 }, { id: 'B', name: 'b', ci: 1 }], 7); g.ph = PH.BOTTOM;
+  const a = g.divers.get('A'), b = g.divers.get('B'); a.lock = b.lock = 0; a.x = b.x = g.coach.x - 20; a.y = b.y = g.coach.y;
+  a.score = 2400; b.score = 2500; stepGame(g, 1 / 30);
+  assert.equal(g.dpvN, 0, '兩個人加起來 4900 萬，還沒到'); assert.ok(a.dpv <= 0 && g.coach.dpv <= 0);
+  b.score = 2600; stepGame(g, 1 / 30);
+  assert.equal(g.dpvN, 1); assert.ok(a.dpv > 9 && b.dpv > 9 && g.coach.dpv > 9, '沒到 500 萬的 A 和教練也拿到');
+  b.score = 2000; stepGame(g, 1 / 30); b.score = 2600; a.dpv = b.dpv = g.coach.dpv = 0; stepGame(g, 1 / 30);
+  assert.ok(a.dpv <= 0, '掉回去再漲回來不會重複送');
+  a.score = 7500; stepGame(g, 1 / 30);
+  assert.equal(g.dpvN, 2, '總分破 1000 萬再一次'); assert.ok(g.coach.dpv > 9);
 });
 
 test('地形：五種大地形都有；珊瑚礁的礁棚底下可以鑽', () => {

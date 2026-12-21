@@ -64,7 +64,7 @@ export interface Diver {
   ck: boolean;             // 這次伸手已經碰到珊瑚了
   lock: number;            // 入水動畫還剩幾秒（這段時間不能操作）
   far: number; uns: number;   // 圈外、太遠的累計秒數
-  dpv: number; dpvN: number;  // 水推剩餘秒數、已經領過幾次
+  dpv: number;                // 水推剩餘秒數
   dex: Set<string>;        // 這一局摸到過的物種
   log: DiveLog;            // 潛水日誌用的記錄
   inp: { dx: number; dy: number; k: number };
@@ -94,6 +94,7 @@ export interface Coach {
   stop: number;            // 停下來介紹生物還剩幾秒
   gap: number;             // 還要游幾秒才會再停
   tgt: number;             // 正要帶去看的稀有生物 id（0 = 沒有）
+  dpv: number;             // 水推剩餘秒數（全隊總分每破 500 萬，全隊和教練一起拿）
   tt: number;              // 已經追了幾秒
 }
 
@@ -123,6 +124,7 @@ export interface Game {
   ev: GEvent[];
   inks: Ink[];
   huntAcc: number;
+  dpvN: number;            // 全隊已經領過幾次水推
   noSpawn: boolean;        // 測試用：不自動生成生物
 }
 

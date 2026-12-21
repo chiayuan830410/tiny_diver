@@ -1,11 +1,11 @@
-import { BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP } from "../rules.js?v=c020a15996";
-import { rand, randIn } from "../util.js?v=c020a15996";
-import { PH } from "./types.js?v=c020a15996";
-import { stepDive, stepEntry, BOAT_X, DECK_Y, ENTRY_GAP } from "./dive.js?v=c020a15996";
-import { stepCoach } from "./coach.js?v=c020a15996";
-import { spawnAround } from "./spawn.js?v=c020a15996";
-import { stepCreatures } from "./creatures.js?v=c020a15996";
-import { stepDiver } from "./touch.js?v=c020a15996";
+import { BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP } from "../rules.js?v=896c09b0ad";
+import { rand, randIn } from "../util.js?v=896c09b0ad";
+import { PH } from "./types.js?v=896c09b0ad";
+import { stepDive, stepEntry, BOAT_X, DECK_Y, ENTRY_GAP } from "./dive.js?v=896c09b0ad";
+import { stepCoach } from "./coach.js?v=896c09b0ad";
+import { spawnAround } from "./spawn.js?v=896c09b0ad";
+import { stepCreatures } from "./creatures.js?v=896c09b0ad";
+import { stepDiver } from "./touch.js?v=896c09b0ad";
 function newDiver(id, i) {
   return {
     id,
@@ -25,7 +25,6 @@ function newDiver(id, i) {
     far: 0,
     uns: 0,
     dpv: 0,
-    dpvN: 0,
     dex: /* @__PURE__ */ new Set(),
     log: { maxY: 0, sumY: 0, t: 0, prof: [], seen: /* @__PURE__ */ new Set(), touched: {}, nTouch: 0, earn: 0, nCaught: 0, caught: 0, nHurt: 0, hurt: 0, follow: 0, nCoral: 0, coral: 0 },
     inp: { dx: 0, dy: 0, k: 0 }
@@ -46,7 +45,7 @@ function newGame(players, seed = 1 + Math.floor(Math.random() * 9e4)) {
     gw: 0,
     ga: 0,
     over: false,
-    coach: { x: 0, y: 12, st: 0, timer: rand(3, 5), stop: 0, gap: 2, tgt: 0, tt: 0 },
+    coach: { x: 0, y: 12, st: 0, timer: rand(3, 5), stop: 0, gap: 2, tgt: 0, tt: 0, dpv: 0 },
     divers: /* @__PURE__ */ new Map(),
     cr: [],
     spawned: /* @__PURE__ */ new Set([-1, 0]),
@@ -55,6 +54,7 @@ function newGame(players, seed = 1 + Math.floor(Math.random() * 9e4)) {
     ev: [],
     inks: [],
     huntAcc: 0,
+    dpvN: 0,
     noSpawn: false
   };
   players.forEach((p, i) => g.divers.set(p.id, newDiver(p.id, i)));

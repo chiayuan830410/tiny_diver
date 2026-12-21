@@ -14,7 +14,7 @@ export const S = {
   on: false,                 // 正在潛水（畫遊戲畫面）
   fresh: true,
   seed: 1, air: AIR_START, ph: PH.ENTRY as number, sl: 0, dp: 0, ga: 0, gw: 0,
-  coach: { x: 0, y: coachY(0), st: 0, px: 0, py: 0, rx: 0, ry: 0 },
+  coach: { x: 0, y: coachY(0), st: 0, px: 0, py: 0, rx: 0, ry: 0, dpv: 0 },
   divers: new Map<string, ViewDiver>(),
   cr: [] as ViewCreature[], crMap: new Map<number, ViewCreature>(),
   pops: [] as Pop[], inks: [] as { x: number; y: number; age: number }[], bites: [] as { x: number; y: number; age: number }[],
@@ -41,7 +41,7 @@ export function applySnap(s: Snap): void {
   S.seed = s.sd; S.air = s.a; S.ph = s.ph; S.sl = s.sl; S.dp = s.dp; S.ga = s.ga; S.gw = s.gw;
   if (S.ph === PH.BOAT) boatVolume(0.03 + 0.22 * (1 - S.sl / SURF_T));
   c.px = S.fresh ? s.c[0] : c.x; c.py = S.fresh ? s.c[1] : c.y;
-  c.x = s.c[0]; c.y = s.c[1]; c.st = s.c[2];
+  c.x = s.c[0]; c.y = s.c[1]; c.st = s.c[2]; c.dpv = s.c[3] ?? 0;
 
   const seen = new Set<string>();
   for (const a of s.d) {
@@ -74,7 +74,7 @@ export function applySnap(s: Snap): void {
     if (kind === 'e') { S.bites.push({ x, y, age: 0 }); continue; }
     if (kind === 's') { S.splashes.push({ x, y, age: 0 }); sfx.splash(); continue; }
     if (kind === 'b') { S.splashes.push({ x, y, age: 0 }); continue; }   // 換氣噴出的水氣（沒有聲音）
-    if (kind === 'v') { S.pops.push({ x, y, txt: `賺到 ${fmt(+e[4] * DPV_SCORE)}！水推 ${DPV_T} 秒`, col: '#7dff7d', age: 0 }); if (mine) sfx.dpv(); continue; }
+    if (kind === 'v') { S.pops.push({ x, y, txt: `全隊賺到 ${fmt(+e[4] * DPV_SCORE)}！水推 ${DPV_T} 秒`, col: '#7dff7d', age: 0 }); if (mine) sfx.dpv(); continue; }
     if (kind === 'f') {
       const why = FINE_TXT[+e[5]];
       S.pops.push({ x, y, txt: `${why} −${fmt(+e[4])}`, col: '#ff5b5b', age: 0 });

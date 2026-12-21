@@ -1,8 +1,8 @@
-import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R } from "../rules.js?v=c020a15996";
-import { SPECIES } from "../species.js?v=c020a15996";
-import { coachTargetY, groundY, lineBlocked, solidAt } from "../terrain.js?v=c020a15996";
-import { randIn, clamp } from "../util.js?v=c020a15996";
-import { PH } from "./types.js?v=c020a15996";
+import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R } from "../rules.js?v=896c09b0ad";
+import { SPECIES } from "../species.js?v=896c09b0ad";
+import { coachTargetY, groundY, lineBlocked, solidAt } from "../terrain.js?v=896c09b0ad";
+import { randIn, clamp } from "../util.js?v=896c09b0ad";
+import { PH } from "./types.js?v=896c09b0ad";
 function coachDist(c, d) {
   return Math.hypot(Math.max(Math.abs(d.x - c.x) - 8, 0), Math.max(Math.abs(d.y - c.y) - 3, 0));
 }
@@ -19,6 +19,19 @@ function coachSees(g, d) {
 }
 function stepCoach(g, dt) {
   const c = g.coach, waiting = g.gw > 0 || g.ga > 0;
+  let total = 0;
+  for (const d of g.divers.values()) total += d.score;
+  const earned = Math.floor(total / DPV_SCORE);
+  if (earned > g.dpvN) {
+    g.dpvN = earned;
+    c.dpv = DPV_T;
+    for (const d of g.divers.values()) {
+      d.dpv = DPV_T;
+      g.ev.push(["v", d.id, Math.round(d.x * 10) / 10, Math.round(d.y * 10) / 10, earned]);
+    }
+  }
+  if (c.dpv > 0) c.dpv -= dt;
+  const COACH_SPEED = COACH_BASE * (c.dpv > 0 ? DPV_MULT : 1);
   c.timer -= dt;
   if (c.stop > 0) c.stop -= dt;
   else c.gap -= dt;

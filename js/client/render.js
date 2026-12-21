@@ -1,15 +1,15 @@
-import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=c020a15996";
-import { SPECIES, SP } from "../species.js?v=c020a15996";
-import { gh, GCOL, feature, landmark, ZONE, solidAt } from "../terrain.js?v=c020a15996";
-import { clamp, hash } from "../util.js?v=c020a15996";
-import { PH } from "../sim/types.js?v=c020a15996";
-import { LOOK } from "../sim/snapshot.js?v=c020a15996";
-import { BOAT_X } from "../sim/dive.js?v=c020a15996";
-import { S } from "./state.js?v=c020a15996";
-import { ctx, view, label, place, fade, pruneLabels, mix } from "./view.js?v=c020a15996";
-import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=c020a15996";
-import { drawLandmark } from "./landmarks.js?v=c020a15996";
-import { sfx } from "./audio.js?v=c020a15996";
+import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=896c09b0ad";
+import { SPECIES, SP } from "../species.js?v=896c09b0ad";
+import { gh, GCOL, feature, landmark, ZONE, solidAt } from "../terrain.js?v=896c09b0ad";
+import { clamp, hash } from "../util.js?v=896c09b0ad";
+import { PH } from "../sim/types.js?v=896c09b0ad";
+import { LOOK } from "../sim/snapshot.js?v=896c09b0ad";
+import { BOAT_X } from "../sim/dive.js?v=896c09b0ad";
+import { S } from "./state.js?v=896c09b0ad";
+import { ctx, view, label, place, fade, pruneLabels, mix } from "./view.js?v=896c09b0ad";
+import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=896c09b0ad";
+import { drawLandmark } from "./landmarks.js?v=896c09b0ad";
+import { sfx } from "./audio.js?v=896c09b0ad";
 const GEEL = SP.geel, CLAM = SP.clam, PUFFER = SP.puffer, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 function drawSea(cx, cy, t) {
@@ -246,6 +246,16 @@ function drawRing(cx, cy, meters, col) {
 }
 function drawCoach(cx, cy, t, fr) {
   const c = S.coach, s = COACH[c.st === 0 ? fr : 0], x = Math.round(c.rx - s.w / 2) - cx, y = Math.round(c.ry - s.h / 2) - cy, calling = S.ga > 0 || S.gw > 0;
+  if (c.dpv > 0) {
+    const f = c.st === 2 ? -1 : 1, hx = Math.round(c.rx) + f * 8 - cx, hy = Math.round(c.ry) - cy, sx = f > 0 ? hx + 1 : hx - 10;
+    ctx.fillStyle = "#ffd400";
+    ctx.fillRect(sx + 1, hy + 2, 8, 3);
+    ctx.fillStyle = "#20242c";
+    ctx.fillRect(f > 0 ? sx + 9 : sx, hy + 2, 1, 3);
+    ctx.fillRect(f > 0 ? sx : sx + 9, hy + 1, 1, 5);
+    ctx.fillStyle = "#ffffffb0";
+    for (let j = 0; j < 4; j++) ctx.fillRect(Math.round(c.rx) - cx - f * (10 + j * 4 + Math.floor(t * 14) % 4), hy + 2 + j % 3, 1, 1);
+  }
   ctx.drawImage(c.st === 2 ? s.l : s.r, x, y);
   if (c.st === 1) {
     ctx.fillStyle = "#fff";

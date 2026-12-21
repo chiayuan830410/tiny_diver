@@ -1,8 +1,8 @@
-import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=c020a15996";
-import { coachY } from "../terrain.js?v=c020a15996";
-import { clamp, fmt } from "../util.js?v=c020a15996";
-import { PH } from "../sim/types.js?v=c020a15996";
-import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=c020a15996";
+import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=896c09b0ad";
+import { coachY } from "../terrain.js?v=896c09b0ad";
+import { clamp, fmt } from "../util.js?v=896c09b0ad";
+import { PH } from "../sim/types.js?v=896c09b0ad";
+import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=896c09b0ad";
 const S = {
   on: false,
   // 正在潛水（畫遊戲畫面）
@@ -14,7 +14,7 @@ const S = {
   dp: 0,
   ga: 0,
   gw: 0,
-  coach: { x: 0, y: coachY(0), st: 0, px: 0, py: 0, rx: 0, ry: 0 },
+  coach: { x: 0, y: coachY(0), st: 0, px: 0, py: 0, rx: 0, ry: 0, dpv: 0 },
   divers: /* @__PURE__ */ new Map(),
   cr: [],
   crMap: /* @__PURE__ */ new Map(),
@@ -69,6 +69,7 @@ function applySnap(s) {
   c.x = s.c[0];
   c.y = s.c[1];
   c.st = s.c[2];
+  c.dpv = s.c[3] ?? 0;
   const seen = /* @__PURE__ */ new Set();
   for (const a of s.d) {
     seen.add(a[0]);
@@ -131,7 +132,7 @@ function applySnap(s) {
       continue;
     }
     if (kind === "v") {
-      S.pops.push({ x, y, txt: `\u8CFA\u5230 ${fmt(+e[4] * DPV_SCORE)}\uFF01\u6C34\u63A8 ${DPV_T} \u79D2`, col: "#7dff7d", age: 0 });
+      S.pops.push({ x, y, txt: `\u5168\u968A\u8CFA\u5230 ${fmt(+e[4] * DPV_SCORE)}\uFF01\u6C34\u63A8 ${DPV_T} \u79D2`, col: "#7dff7d", age: 0 });
       if (mine) sfx.dpv();
       continue;
     }

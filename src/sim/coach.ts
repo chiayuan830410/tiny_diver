@@ -1,5 +1,5 @@
 // 教練：走走停停、不定時回頭、視線判定。
-import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R } from '../rules.js';
+import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R } from '../rules.js';
 import { SPECIES } from '../species.js';
 import { coachTargetY, groundY, lineBlocked, solidAt } from '../terrain.js';
 import { randIn, clamp } from '../util.js';
@@ -25,6 +25,12 @@ export function coachSees(g: Game, d: Diver): boolean {
 
 export function stepCoach(g: Game, dt: number): void {
   const c: Coach = g.coach, waiting = g.gw > 0 || g.ga > 0;   // 搖鈴到集合結束，教練停著等
+  // 水推：全員的分數加起來每破一個 500 萬，全隊和教練一起拿
+  let total = 0; for (const d of g.divers.values()) total += d.score;
+  const earned = Math.floor(total / DPV_SCORE);
+  if (earned > g.dpvN) { g.dpvN = earned; c.dpv = DPV_T; for (const d of g.divers.values()) { d.dpv = DPV_T; g.ev.push(['v', d.id, Math.round(d.x * 10) / 10, Math.round(d.y * 10) / 10, earned]); } }
+  if (c.dpv > 0) c.dpv -= dt;
+  const COACH_SPEED = COACH_BASE * (c.dpv > 0 ? DPV_MULT : 1);
   c.timer -= dt;
   if (c.stop > 0) c.stop -= dt; else c.gap -= dt;
   // 走走停停：前方 1 公尺左右有海床生物時，停下來讓學生看

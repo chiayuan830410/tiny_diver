@@ -1,7 +1,7 @@
 // 潛水員：移動、蓄力、伸手、摸到之後怎麼算分。
 import {
   DIVER_SPEED, DIVER_HW, DIVER_HH, SAND_Y, CHARGE_T, REACH_MIN, REACH_MAX, REACH_T, RETOUCH_T, STUN_T,
-  DPV_SCORE, DPV_T, DPV_MULT, BONUS_PTS, PXM, CORAL_FINE, CORAL_CD, CONTACT_CD,
+  DPV_MULT, BONUS_PTS, PXM, CORAL_FINE, CORAL_CD, CONTACT_CD,
 } from '../rules.js';
 import { SPECIES } from '../species.js';
 import { solidAt, lineBlocked, coralAt } from '../terrain.js';
@@ -73,8 +73,6 @@ export function stepDiver(g: Game, d: Diver, dt: number): void {
   let dx = +d.inp.dx || 0, dy = +d.inp.dy || 0;
   const m = Math.hypot(dx, dy);
   if (m > 1) { dx /= m; dy /= m; }
-  const earned = Math.floor(d.score / DPV_SCORE);   // 每賺到 500 萬送一次水推
-  if (earned > d.dpvN) { d.dpvN = earned; d.dpv = DPV_T; g.ev.push(['v', d.id, r1(d.x), r1(d.y), earned]); }
   if (d.dpv > 0) d.dpv -= dt;
   const sp = (d.rt > 0 ? DIVER_SPEED * 0.2 : d.ch > 0 ? DIVER_SPEED * 0.6 : DIVER_SPEED) * (d.dpv > 0 ? DPV_MULT : 1);
   const nx = d.x + dx * sp * dt;
