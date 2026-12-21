@@ -1,9 +1,9 @@
-import { SPECIES, SP } from "../species.js?v=75b4678b63";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=75b4678b63";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=75b4678b63";
-import { hash } from "../util.js?v=75b4678b63";
-import { rand, clamp } from "../util.js?v=75b4678b63";
-import { addCreature, freeY, restY, depthBand } from "./creatures.js?v=75b4678b63";
+import { SPECIES, SP } from "../species.js?v=dc058dfc06";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=dc058dfc06";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=dc058dfc06";
+import { hash } from "../util.js?v=dc058dfc06";
+import { rand, clamp } from "../util.js?v=dc058dfc06";
+import { addCreature, freeY, restY, depthBand } from "./creatures.js?v=dc058dfc06";
 function place(g, key, x, y, init = {}) {
   const s = SPECIES[SP[key]], [lo, hi] = depthBand(s);
   const roomy = g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= Math.max(s.hh * 2 + 8, s.hw * 3);
@@ -84,6 +84,10 @@ function zoneSchools(seed, x) {
   const count = clamp(Math.round((ZONE_SCHOOLS_MEAN + ZONE_SCHOOLS_SD * normal) * k15), 1, pool.length);
   for (let k = 0; k < count; k++) out.push(pool.splice(Math.floor(hash(seed * 7477 + z * 911 + k * 53 | 0) * pool.length), 1)[0]);
   return out;
+}
+function screenSchools(seed, seg) {
+  const u1 = Math.max(1e-9, hash(seed * 4513 + seg * 211 | 0)), u2 = hash(seed * 8191 + seg * 577 | 0);
+  return Math.max(0, Math.round(SCREEN_SCHOOLS_MEAN + SCREEN_SCHOOLS_SD * Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2)));
 }
 function spawnLandmark(g, type, X, r) {
   const S = SAND_Y;
@@ -358,10 +362,20 @@ function spawnCell(g, i) {
   if (meet("orca")) school(g, "orca", cx + 80, rand(22, 40));
   if (room) {
   }
-  if (!full) for (const key of zoneSchools(g.seed, cx)) {
-    if (R() >= 0.08) continue;
-    const y = SCHOOL_AT[key](S0, SY, F.g0);
-    if (y !== null) school(g, key, cx + 20, y, void 0, TIGHT[key]);
+  if (!full) {
+    const seg = Math.floor(i / SCREEN_CELLS), keys = zoneSchools(g.seed, cx);
+    for (let k = 0, n = screenSchools(g.seed, seg); k < n; k++) {
+      if (seg * SCREEN_CELLS + Math.floor(hash(g.seed * 5231 + seg * 733 + k * 97 | 0) * SCREEN_CELLS) !== i) continue;
+      const j = Math.floor(hash(g.seed * 2749 + seg * 389 + k * 61 | 0) * keys.length);
+      for (let t = 0; t < keys.length; t++) {
+        const key = keys[(j + t) % keys.length], y = SCHOOL_AT[key](S0, SY, F.g0);
+        if (y === null) continue;
+        const [lo, hi] = depthBand(SPECIES[SP[key]]);
+        if (y < lo || y > hi) continue;
+        school(g, key, cx + 20, y, void 0, TIGHT[key]);
+        break;
+      }
+    }
   }
   for (const key of ["wtip", "nurse", "zebra", "hawksbill"]) if (meet(key) && (key !== "hawksbill" || F.g0 > 0)) still(g, key, cx + 20, restY(g, key, cx + 20));
   if (meet("dolphin")) school(g, "dolphin", cx + 40, rand(16, 30));
@@ -428,6 +442,7 @@ function feedArrivals(g) {
 export {
   feedArrivals,
   school,
+  screenSchools,
   spawnAround,
   spawnCell,
   zoneSchools

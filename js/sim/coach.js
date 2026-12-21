@@ -1,8 +1,8 @@
-import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R } from "../rules.js?v=75b4678b63";
-import { SPECIES } from "../species.js?v=75b4678b63";
-import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_STOP_X } from "../terrain.js?v=75b4678b63";
-import { randIn, clamp } from "../util.js?v=75b4678b63";
-import { PH } from "./types.js?v=75b4678b63";
+import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R } from "../rules.js?v=dc058dfc06";
+import { SPECIES } from "../species.js?v=dc058dfc06";
+import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_STOP_X } from "../terrain.js?v=dc058dfc06";
+import { randIn, clamp } from "../util.js?v=dc058dfc06";
+import { PH } from "./types.js?v=dc058dfc06";
 function coachDist(c, d) {
   return Math.hypot(Math.max(Math.abs(d.x - c.x) - 8, 0), Math.max(Math.abs(d.y - c.y) - 3, 0));
 }

@@ -1,7 +1,7 @@
 // 生物在哪裡出現：跟著棲地（海床每 40px 一格的小地形、每 480px 一處的大地形）生成，每格只生成一次。
 // 魚群不是一個東西：school() 只是在同一個地方放下很多隻單獨的魚，之後怎麼游由每隻自己決定（見 boids.ts）。
 import { SPECIES, SP } from '../species.js';
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from '../rules.js';
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from '../rules.js';
 import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from '../terrain.js';
 import { hash } from '../util.js';
 import { rand, clamp } from '../util.js';
@@ -80,6 +80,12 @@ export function zoneSchools(seed: number, x: number): string[] {
   const count = clamp(Math.round((ZONE_SCHOOLS_MEAN + ZONE_SCHOOLS_SD * normal) * k15), 1, pool.length);
   for (let k = 0; k < count; k++) out.push(pool.splice(Math.floor(hash((seed * 7477 + z * 911 + k * 53) | 0) * pool.length), 1)[0]);
   return out;
+}
+
+/** 一個畫面寬（SCREEN_CELLS 格）的海底有幾群魚：常態分布，由種子決定 */
+export function screenSchools(seed: number, seg: number): number {
+  const u1 = Math.max(1e-9, hash((seed * 4513 + seg * 211) | 0)), u2 = hash((seed * 8191 + seg * 577) | 0);
+  return Math.max(0, Math.round(SCREEN_SCHOOLS_MEAN + SCREEN_SCHOOLS_SD * Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2)));
 }
 
 function spawnLandmark(g: Game, type: string, X: number, r: number): void {
@@ -251,10 +257,19 @@ export function spawnCell(g: Game, i: number): void {
   if (meet('orca')) school(g, 'orca', cx + 80, rand(22, 40));
   if (room) {
   }
-  if (!full) for (const key of zoneSchools(g.seed, cx)) {   // 這一段海域的魚群
-    if (R() >= 0.08) continue;
-    const y = SCHOOL_AT[key](S0, SY, F.g0);
-    if (y !== null) school(g, key, cx + 20, y, undefined, TIGHT[key]);
+  if (!full) {   // 這個畫面寬的海底有幾群魚（常態分布），其中落在這一格的就放
+    const seg = Math.floor(i / SCREEN_CELLS), keys = zoneSchools(g.seed, cx);
+    for (let k = 0, n = screenSchools(g.seed, seg); k < n; k++) {
+      if (seg * SCREEN_CELLS + Math.floor(hash((g.seed * 5231 + seg * 733 + k * 97) | 0) * SCREEN_CELLS) !== i) continue;
+      const j = Math.floor(hash((g.seed * 2749 + seg * 389 + k * 61) | 0) * keys.length);
+      for (let t = 0; t < keys.length; t++) {   // 抽到的魚種不適合這一格（棲地或深度不對）就換下一種
+        const key = keys[(j + t) % keys.length], y = SCHOOL_AT[key](S0, SY, F.g0);
+        if (y === null) continue;
+        const [lo, hi] = depthBand(SPECIES[SP[key]]);
+        if (y < lo || y > hi) continue;
+        school(g, key, cx + 20, y, undefined, TIGHT[key]); break;
+      }
+    }
   }
   // 稀有的生物照稀有度出現，不受「這一帶夠多了」限制
   for (const key of ['wtip', 'nurse', 'zebra', 'hawksbill']) if (meet(key) && (key !== 'hawksbill' || F.g0 > 0)) still(g, key, cx + 20, restY(g, key, cx + 20));

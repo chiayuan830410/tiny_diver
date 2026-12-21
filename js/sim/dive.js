@@ -23,12 +23,12 @@ import {
   SHORE_ENTRY_T,
   SHORE_OUT_T,
   COACH_SPEED
-} from "../rules.js?v=75b4678b63";
-import { coachY, coachTargetY, sandY, solidAt, SHORE_START_X, SHORE_STOP_X, SHORE_EXIT_X } from "../terrain.js?v=75b4678b63";
-import { randIn, r1, hash } from "../util.js?v=75b4678b63";
-import { PH } from "./types.js?v=75b4678b63";
-import { coachDist } from "./coach.js?v=75b4678b63";
-import { feedArrivals } from "./spawn.js?v=75b4678b63";
+} from "../rules.js?v=dc058dfc06";
+import { coachY, coachTargetY, sandY, solidAt, SHORE_START_X, SHORE_STOP_X, SHORE_EXIT_X } from "../terrain.js?v=dc058dfc06";
+import { randIn, r1, hash } from "../util.js?v=dc058dfc06";
+import { PH } from "./types.js?v=dc058dfc06";
+import { coachDist } from "./coach.js?v=dc058dfc06";
+import { feedArrivals } from "./spawn.js?v=dc058dfc06";
 const BOAT_X = -30, DECK_Y = -9;
 const COACH_DESCENT = 34;
 const ENTRY_GAP = 0.45;
