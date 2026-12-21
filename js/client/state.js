@@ -1,8 +1,8 @@
-import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=880cbff6b3";
-import { coachY } from "../terrain.js?v=880cbff6b3";
-import { clamp, fmt } from "../util.js?v=880cbff6b3";
-import { PH } from "../sim/types.js?v=880cbff6b3";
-import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=880cbff6b3";
+import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=ec72990bd6";
+import { coachY } from "../terrain.js?v=ec72990bd6";
+import { clamp, fmt } from "../util.js?v=ec72990bd6";
+import { PH } from "../sim/types.js?v=ec72990bd6";
+import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=ec72990bd6";
 const S = {
   on: false,
   // 正在潛水（畫遊戲畫面）
@@ -129,7 +129,7 @@ function applySnap(s) {
       continue;
     }
     if (kind === "n") {
-      S.pops.push({ x, y, txt: "150 bar\uFF0C\u6298\u8FD4\uFF01", col: "#ffe14d", age: 0 });
+      S.pops.push({ x, y, txt: "130 bar\uFF0C\u56DE\u982D\uFF01", col: "#ffe14d", age: 0 });
       sfx.bell();
       continue;
     }

@@ -1,7 +1,7 @@
 // 教練：走走停停、不定時回頭、視線判定。
-import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R } from '../rules.js';
+import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T } from '../rules.js';
 import { SPECIES } from '../species.js';
-import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_STOP_X } from '../terrain.js';
+import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from '../terrain.js';
 import { randIn, clamp } from '../util.js';
 import { Game, Coach, Diver, PH } from './types.js';
 
@@ -32,9 +32,13 @@ export function stepCoach(g: Game, dt: number): void {
   if (c.dpv > 0) c.dpv -= dt;
   const COACH_SPEED = COACH_BASE * (c.dpv > 0 ? DPV_MULT : 1);
   c.timer -= dt;
+  // 岸潛的回程（130 → 50 bar）照進度表走：落後就不再停下來，超前太多就在原地等
+  const back = g.seed < 0 && g.ph === PH.DEPLOY && g.et < SHORE_BACK_T, cruising = g.ph === PH.BOTTOM || back;
+  const due = back ? SHORE_EXIT_X + Math.max(0, (g.tx0 ?? c.x) - SHORE_EXIT_X) * (1 - g.et / SHORE_BACK_T) : 0, late = back && c.x > due + 20;
+  if (late) { c.stop = 0; c.tgt = 0; }
   if (c.stop > 0) c.stop -= dt; else c.gap -= dt;
   // 走走停停：前方 1 公尺左右有海床生物時，停下來讓學生看
-  if (g.ph === PH.BOTTOM && c.st === 0 && c.stop <= 0 && c.gap <= 0 && !waiting) {
+  if (cruising && !late && c.st === 0 && c.stop <= 0 && c.gap <= 0 && !waiting) {
     for (const o of g.cr) {
       if (o.shown || o.cruise || SPECIES[o.sp].school || SPECIES[o.sp].camo || o.st === 'surface' || o.y < groundY(g.seed, o.x) - 40) continue;
       const ahead = (o.x - c.x) * c.dir;
@@ -43,7 +47,7 @@ export function stepCoach(g: Game, dt: number): void {
   }
   // 回頭：往前游 → 預警 → 回頭 → 往前游
   if (c.st === 0) {
-    if (g.ph === PH.BOTTOM && c.stop <= 0 && !waiting) {
+    if (cruising && c.stop <= 0 && !waiting) {
       // 帶去看稀有生物：前方有保育類或高價的、還沒介紹過的，就游向牠的深度，靠近了停下來指給學生看
       const RANK: Record<string, number> = { S: 4, A: 3, B: 2, C: 1 };
       const rank = (o: { sp: number }) => RANK[SPECIES[o.sp].rare ?? ''] ?? 0;
@@ -51,7 +55,7 @@ export function stepCoach(g: Game, dt: number): void {
       let best: typeof rare, bestRank = rare ? rank(rare) : -1, bestDx = 1e9;   // 找前方最值得看的：先比級別（S > A > B > C），同級挑最近的
       for (const o of g.cr) {
         const s = SPECIES[o.sp], dx = (o.x - c.x) * c.dir, r = rank(o);
-        if (o.shown || o.dead || o.st === 'hide' || r === 1 || !(r > 0 || s.isProtected || s.fine >= RARE_FINE)) continue;   // C 級（常客）不特地去看
+        if (late || o.shown || o.dead || o.st === 'hide' || r === 1 || !(r > 0 || s.isProtected || s.fine >= RARE_FINE)) continue;   // C 級（常客）不特地去看
         const wide = r >= 2;   // S、A、B：看得遠、不管多淺都去；C（常客）和其他：只看附近的
         if (dx < -10 || dx > (wide ? RARE_AHEAD_S : RARE_AHEAD) || (!wide && Math.abs(o.y - c.y) > RARE_UP)) continue;
         if (r > bestRank || (!rare && r === bestRank && Math.abs(dx) < bestDx)) { best = o; bestRank = r; bestDx = Math.abs(dx); }
@@ -72,7 +76,7 @@ export function stepCoach(g: Game, dt: number): void {
         }
       }
       if (rare && (rare.x - c.x) * c.dir - SPECIES[rare.sp].hw < 6) { /* 牠在正上方或後面：原地等牠過來，不往前衝過頭 */ } else c.x += c.dir * COACH_SPEED * dt;
-      if (g.seed < 0 && c.dir < 0 && c.x < SHORE_STOP_X) c.x = SHORE_STOP_X;   // 岸潛回程：提早游到安全停留點就在那裡等殘壓 100
+      if (back) c.x = Math.max(c.x, SHORE_EXIT_X, due - 40);   // 岸潛回程：超前進度太多就等一下，剛好在 50 bar 時到岸邊
       const ny = c.y + clamp(wantY - c.y, -40 * dt, 40 * dt);
       if (!solidAt(g.seed, c.x, ny, 8, 3) || ny < c.y) c.y = ny;
     }

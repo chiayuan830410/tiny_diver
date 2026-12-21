@@ -73,7 +73,7 @@ export function applySnap(s: Snap): void {
     if (kind === 'k') { S.inks.push({ x, y, age: 0 }); continue; }
     if (kind === 'e') { S.bites.push({ x, y, age: 0 }); continue; }
     if (kind === 's') { S.splashes.push({ x, y, age: 0 }); sfx.splash(); continue; }
-    if (kind === 'n') { S.pops.push({ x, y, txt: '150 bar，折返！', col: '#ffe14d', age: 0 }); sfx.bell(); continue; }   // 岸潛：折返的提示
+    if (kind === 'n') { S.pops.push({ x, y, txt: '130 bar，回頭！', col: '#ffe14d', age: 0 }); sfx.bell(); continue; }   // 岸潛：折返的提示
     if (kind === 'b') { S.splashes.push({ x, y, age: 0 }); continue; }   // 換氣噴出的水氣（沒有聲音）
     if (kind === 'v') { S.pops.push({ x, y, txt: `${e[5] ? '全隊' : ''}賺到 ${fmt(+e[4] * DPV_SCORE)}！水推 ${DPV_T} 秒`, col: '#7dff7d', age: 0 }); if (mine) sfx.dpv(); continue; }
     if (kind === 'f') {

@@ -11,6 +11,7 @@ export const SAND_Y = WORLD_H - 16;           // 沙地的高度
 export const SURFACE_Y = 7;
 // ---- 岸潛（種子是負數的那一局）：岸邊 → 斜坡下到 30 公尺 → 平底 → 斜坡回到另一處岸邊
 export const SHORE_SLOPE = 900;                           // 岸邊下到 30 公尺的斜坡水平長度（像素）；之後是一直延伸的平底
+export const SHORE_TURN_AIR = 130, SHORE_GO_T = 126, SHORE_BACK_T = 144;   // 岸潛：幾 bar 回頭、去程秒數（200→130）、回程秒數（130→50），耗氣速度跟船潛的海底一樣
 export const SHORE_MIN = 20;                              // 水深不到這麼多像素（約 2 公尺）的地方沒有礁石和生物
 export const SHORE_ENTRY_T = 5, SHORE_OUT_T = 3;          // 走進水裡、走上岸的秒數
 export const BEACH_Y = -10;                               // 沙灘（陸地）的高度                   // 浮在水面時的高度

@@ -1,8 +1,8 @@
-import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R } from "../rules.js?v=880cbff6b3";
-import { SPECIES } from "../species.js?v=880cbff6b3";
-import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_STOP_X } from "../terrain.js?v=880cbff6b3";
-import { randIn, clamp } from "../util.js?v=880cbff6b3";
-import { PH } from "./types.js?v=880cbff6b3";
+import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T } from "../rules.js?v=ec72990bd6";
+import { SPECIES } from "../species.js?v=ec72990bd6";
+import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=ec72990bd6";
+import { randIn, clamp } from "../util.js?v=ec72990bd6";
+import { PH } from "./types.js?v=ec72990bd6";
 function coachDist(c, d) {
   return Math.hypot(Math.max(Math.abs(d.x - c.x) - 8, 0), Math.max(Math.abs(d.y - c.y) - 3, 0));
 }
@@ -33,9 +33,15 @@ function stepCoach(g, dt) {
   if (c.dpv > 0) c.dpv -= dt;
   const COACH_SPEED = COACH_BASE * (c.dpv > 0 ? DPV_MULT : 1);
   c.timer -= dt;
+  const back = g.seed < 0 && g.ph === PH.DEPLOY && g.et < SHORE_BACK_T, cruising = g.ph === PH.BOTTOM || back;
+  const due = back ? SHORE_EXIT_X + Math.max(0, (g.tx0 ?? c.x) - SHORE_EXIT_X) * (1 - g.et / SHORE_BACK_T) : 0, late = back && c.x > due + 20;
+  if (late) {
+    c.stop = 0;
+    c.tgt = 0;
+  }
   if (c.stop > 0) c.stop -= dt;
   else c.gap -= dt;
-  if (g.ph === PH.BOTTOM && c.st === 0 && c.stop <= 0 && c.gap <= 0 && !waiting) {
+  if (cruising && !late && c.st === 0 && c.stop <= 0 && c.gap <= 0 && !waiting) {
     for (const o of g.cr) {
       if (o.shown || o.cruise || SPECIES[o.sp].school || SPECIES[o.sp].camo || o.st === "surface" || o.y < groundY(g.seed, o.x) - 40) continue;
       const ahead = (o.x - c.x) * c.dir;
@@ -50,14 +56,14 @@ function stepCoach(g, dt) {
     }
   }
   if (c.st === 0) {
-    if (g.ph === PH.BOTTOM && c.stop <= 0 && !waiting) {
+    if (cruising && c.stop <= 0 && !waiting) {
       const RANK = { S: 4, A: 3, B: 2, C: 1 };
       const rank = (o) => RANK[SPECIES[o.sp].rare ?? ""] ?? 0;
       let rare = c.tgt ? g.cr.find((o) => o.id === c.tgt && !o.dead) : void 0;
       let best, bestRank = rare ? rank(rare) : -1, bestDx = 1e9;
       for (const o of g.cr) {
         const s = SPECIES[o.sp], dx = (o.x - c.x) * c.dir, r = rank(o);
-        if (o.shown || o.dead || o.st === "hide" || r === 1 || !(r > 0 || s.isProtected || s.fine >= RARE_FINE)) continue;
+        if (late || o.shown || o.dead || o.st === "hide" || r === 1 || !(r > 0 || s.isProtected || s.fine >= RARE_FINE)) continue;
         const wide = r >= 2;
         if (dx < -10 || dx > (wide ? RARE_AHEAD_S : RARE_AHEAD) || !wide && Math.abs(o.y - c.y) > RARE_UP) continue;
         if (r > bestRank || !rare && r === bestRank && Math.abs(dx) < bestDx) {
@@ -95,7 +101,7 @@ function stepCoach(g, dt) {
       }
       if (rare && (rare.x - c.x) * c.dir - SPECIES[rare.sp].hw < 6) {
       } else c.x += c.dir * COACH_SPEED * dt;
-      if (g.seed < 0 && c.dir < 0 && c.x < SHORE_STOP_X) c.x = SHORE_STOP_X;
+      if (back) c.x = Math.max(c.x, SHORE_EXIT_X, due - 40);
       const ny = c.y + clamp(wantY - c.y, -40 * dt, 40 * dt);
       if (!solidAt(g.seed, c.x, ny, 8, 3) || ny < c.y) c.y = ny;
     }

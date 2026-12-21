@@ -1,7 +1,7 @@
 // 畫面上的資訊：分數、殘壓、離教練多遠、上方的提示橫幅。
 import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from '../rules.js';
 import { fmt, hash } from '../util.js';
-import { ASCENT_SPEED } from '../rules.js';
+import { ASCENT_SPEED, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from '../rules.js';
 import { PH } from '../sim/types.js';
 import { coachDist } from '../sim/coach.js';
 import { $, esc } from './dom.js';
@@ -22,9 +22,9 @@ function bannerText(now: number): [string, boolean] {
   if (S.ga > 0) return [`集合中，還有 ${Math.ceil(S.ga)} 秒，${fine}`, true];
   if (S.coach.st === 2) return ['教練回頭了！', true];
   if (S.ph === PH.BOTTOM && S.air <= WARN_AIR) return [`快 ${AIR_MID} bar 了，回教練 ${RING_M} 公尺內`, false];
-  if (shore && S.ph === PH.DEPLOY) return ['100 bar 了，跟著教練游到 5 米安全停留', false];
+  if (shore && S.ph === PH.DEPLOY) return ['130 bar 回頭了，跟著教練慢慢游回岸邊', false];
   if (shore && S.ph === PH.ASCEND) return [`游回岸邊，${fine}`, false];
-  if (shore && S.ph === PH.BOAT) return [`上岸了，要在教練 ${BOARD_M} 公尺內`, false];
+  if (shore && S.ph === PH.BOAT) return [`到岸邊了，${Math.ceil(S.sl)} 秒後上岸，要在教練 ${BOARD_M} 公尺內`, false];
   if (S.ph === PH.DEPLOY) return [(S.dp < 1 ? '教練在打浮力袋' : '跟著上升到 5 米') + `，${fine}`, false];
   if (S.ph === PH.STOP) { const rs = Math.round(S.sl * 180 / STOP_T); return [`安全停留 ${Math.floor(rs / 60)}:${String(rs % 60).padStart(2, '0')}，教練在灑飼料，${fine}`, false]; }
   if (S.ph === PH.ASCEND) return [`上升到水面，${fine}`, false];
@@ -50,7 +50,8 @@ export function updateHud(now: number): void {
   $('dist').textContent = visible ? `離教練 ${dm.toFixed(1)} m` : '看不到教練';
   $('dist').style.color = !visible || dm > need ? '#ff6b6b' : '#fff';
   // 手機的資訊列：分數、殘壓、深度、剩餘時間
-  const mine = S.roster.find(q => q.id === S.myId), left = Math.max(0, Math.round((S.air - AIR_MID) / (AIR_START - AIR_MID) * BOTTOM_T));
+  const mine = S.roster.find(q => q.id === S.myId), shoreT = S.seed < 0;
+  const left = Math.max(0, Math.round(!shoreT ? (S.air - AIR_MID) / (AIR_START - AIR_MID) * BOTTOM_T : S.ph === PH.BOTTOM ? (S.air - SHORE_TURN_AIR) / (AIR_START - SHORE_TURN_AIR) * SHORE_GO_T : (S.air - AIR_END) / (SHORE_TURN_AIR - AIR_END) * SHORE_BACK_T));
   $('barScore').innerHTML = `<i style="background:${COLORS[mine?.ci ?? 0]}"></i>${fmt(me?.score ?? 0)}`;
   ($('barAir').firstElementChild!.firstElementChild as HTMLElement).style.width = S.air / AIR_START * 100 + '%';
   $('barAir').classList.toggle('low', S.air <= WARN_AIR);
@@ -71,12 +72,12 @@ export function updateHud(now: number): void {
   $('dcTemp').textContent = (tTop - tDrop * Math.min(1, dep / 30)).toFixed(1);
   $('dcAir').textContent = String(Math.ceil(S.air)); ($('dcAirBar') as HTMLElement).style.width = S.air / AIR_START * 100 + '%';
   $('dc').classList.toggle('low', S.air <= WARN_AIR);
-  $('dcLeft').textContent = S.ph === PH.BOTTOM ? `到100bar ${mmss(left)}` : '';
+  $('dcLeft').textContent = S.ph === PH.BOTTOM ? `${shoreDive ? '回頭' : '到100bar'} ${mmss(left)}` : shoreDive && S.ph === PH.DEPLOY ? `到岸 ${mmss(left)}` : '';
   const fast = DC.rate > ASCENT_SPEED / PXM * 1.5, rt = $('dcRate');
   rt.textContent = !inWater ? '' : fast ? '▲ 上升太快' : DC.rate > 0.15 ? `▲ ${DC.rate.toFixed(1)} m/s` : DC.rate < -0.15 ? `▼ ${(-DC.rate).toFixed(1)} m/s` : '— 持平';
   rt.classList.toggle('warn', fast);
   const rs = Math.round(S.sl * 180 / STOP_T);
-  $('dcStat').textContent = (shoreDive ? '岸潛' : '船潛') + '｜' + (S.ph === PH.ENTRY ? '入水' : S.ph === PH.BOTTOM ? '海底' : S.ph === PH.DEPLOY ? (shoreDive ? '回 5 米' : '準備上升') : S.ph === PH.STOP ? `安全停留 5m ${mmss(rs)}` : S.ph === PH.ASCEND ? '上升' : shoreDive ? '上岸' : '水面');
+  $('dcStat').textContent = (shoreDive ? '岸潛' : '船潛') + '｜' + (S.ph === PH.ENTRY ? '入水' : S.ph === PH.BOTTOM ? (shoreDive ? '下潛' : '海底') : S.ph === PH.DEPLOY ? (shoreDive ? '回程' : '準備上升') : S.ph === PH.STOP ? `安全停留 5m ${mmss(rs)}` : S.ph === PH.ASCEND ? '上升' : shoreDive ? '岸邊集合' : '水面');
   const [msg, red] = bannerText(now), b = $('banner');
   b.textContent = msg; b.classList.toggle('hidden', !msg); b.classList.toggle('red', red);
   $('flash').style.opacity = (warn || (S.ph === PH.BOAT && S.sl <= 4)) && Math.floor(t * 2) % 2 ? '0.8' : '0';

@@ -106,6 +106,7 @@ export type GEvent = (string | number)[];
 export interface Ink { x: number; y: number; born: number }
 
 export interface Game {
+  tx0?: number;            // 岸潛：教練回頭的位置（算回程進度用）
   turned?: boolean;        // 岸潛：已經提示過折返
   seed: number;
   time: number;

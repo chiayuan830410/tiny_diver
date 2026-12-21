@@ -17,12 +17,12 @@ import {
   CORAL_FINE,
   CORAL_CD,
   CONTACT_CD
-} from "../rules.js?v=880cbff6b3";
-import { SPECIES } from "../species.js?v=880cbff6b3";
-import { solidAt, lineBlocked, coralAt } from "../terrain.js?v=880cbff6b3";
-import { clamp, r1, bonusMult } from "../util.js?v=880cbff6b3";
-import { coachSees, coachDist } from "./coach.js?v=880cbff6b3";
-import { onTouched, hurt } from "./creatures.js?v=880cbff6b3";
+} from "../rules.js?v=ec72990bd6";
+import { SPECIES } from "../species.js?v=ec72990bd6";
+import { solidAt, lineBlocked, coralAt } from "../terrain.js?v=ec72990bd6";
+import { clamp, r1, bonusMult } from "../util.js?v=ec72990bd6";
+import { coachSees, coachDist } from "./coach.js?v=ec72990bd6";
+import { onTouched, hurt } from "./creatures.js?v=ec72990bd6";
 function reachExt(rt) {
   const t = REACH_T - rt;
   return t < 0.18 ? t / 0.18 : t < 0.28 ? 1 : Math.max(0, 1 - (t - 0.28) / 0.12);
