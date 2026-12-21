@@ -1,7 +1,7 @@
 // 生物的行為：每隻同一時間只在一個狀態（見 types.ts 的 CState），所有移動都經過 tryMove，所以不會穿牆。
 import { SPECIES, SP, Species } from '../species.js';
 import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from '../rules.js';
-import { solidAt, groundY, roofGap } from '../terrain.js';
+import { solidAt, groundY, roofGap, sandY } from '../terrain.js';
 import { rand, randIn, clamp, r1 } from '../util.js';
 import { Game, Creature, Diver, CState } from './types.js';
 import { stepSchools } from './boids.js';
@@ -22,19 +22,28 @@ export function addCreature(g: Game, key: string, x: number, y: number, init: Pa
   return c;
 }
 /** 這種生物可以待的深度範圍（像素）：常出現的深度上下各放寬 1 公尺；身體不超出水面（要換氣、會跳的除外） */
+/** 牠在每個深度出現的機率是一條常態分布：中心 = 深度範圍的正中間，標準差 = 範圍寬度的 1/4（最少 1.5 公尺）。
+ *  遊戲的海只有 30 公尺，範圍最深那一端超過 40 公尺的當 40 公尺算。回傳 [中心, 標準差]（公尺）；不看深度的回傳 null */
+function depthNorm(s: Species): [number, number] | null {
+  if (!s.depth || s.breath) return null;   // 要上水面換氣的（海龜、鯨豚、海蛇）不看深度
+  const lo = s.depth[0], hi = Math.min(s.depth[1], Math.max(lo + 10, 40));
+  return [(lo + hi) / 2, Math.max(1.5, (hi - lo) / 4)];
+}
+/** 牠常出現的深度範圍（中心上下各 2 個標準差），像素 */
 export function depthBand(s: Species): [number, number] {
-  const top = SURFACE_Y + Math.min(s.hh, 8) + 2;
-  if (!s.depth || s.breath) return [top, SAND_Y];   // 要上水面換氣的（海龜、鯨豚、海蛇）不限深度
-  return [Math.max(top, (s.depth[0] - 1) * PXM), Math.min(SAND_Y, (s.depth[1] + 1) * PXM)];
+  const top = SURFACE_Y + Math.min(s.hh, 8) + 2, N = depthNorm(s);
+  if (!N) return [top, SAND_Y];
+  return [Math.max(top, (N[0] - 2 * N[1]) * PXM), Math.min(SAND_Y, (N[0] + 2 * N[1]) * PXM)];
 }
-/** 這個深度有多適合牠：常出現的範圍內是 1，範圍外照常態分布的尾巴往下降（標準差 = 範圍寬度的 1/6，最少 1.5 公尺）。不是絕對的界線 */
+/** 牠在這個深度出現的機率（0～1）：最常出現的深度是 1（中心比 30 公尺深的，以 30 公尺當 1） */
 export function depthFit(s: Species, y: number): number {
-  if (!s.depth || s.breath) return 1;
-  const [lo, hi] = depthBand(s), out = y < lo ? lo - y : y > hi ? y - hi : 0;
-  if (!out) return 1;
-  const z = out / (Math.max(1.5, (s.depth[1] - s.depth[0]) / 6) * PXM);
-  return Math.exp(-0.5 * z * z);
+  const N = depthNorm(s);
+  if (!N) return 1;
+  const z = (y / PXM - N[0]) / N[1], z0 = (clamp(N[0], 0, 30) - N[0]) / N[1];
+  return Math.min(1, Math.exp(-0.5 * (z * z - z0 * z0)));
 }
+/** 往這個深度游有多容易：常出現的範圍內是 1，範圍外越遠越難（沒有擋住的界線） */
+export const moveFit = (s: Species, y: number): number => Math.min(1, depthFit(s, y) / 0.135);
 /** 身體不超出水面的最淺位置 */
 export const topY = (s: Species): number => SURFACE_Y + Math.min(s.hh, 8) + 2;
 /** 生成位置如果在石頭裡，往上移到水裡 */
@@ -57,7 +66,7 @@ export function tryMove(g: Game, c: Creature, nx: number, ny: number, dt: number
   const s = SPECIES[c.sp], hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8);
   const free = c.st === 'surface' || c.st === 'leap', [lo, hi] = free ? [6, SAND_Y - 1] : [topY(s), SAND_Y - 1];   // 換氣、跳出水面時才可以到水面
   ny = clamp(ny, Math.min(lo, c.y), Math.max(hi, c.y));
-  if (!free) { const f0 = depthFit(s, c.y), f1 = depthFit(s, ny); if (f1 < f0) ny = c.y + (ny - c.y) * f1; }   // 離常出現的深度越遠，再往外游越慢（沒有擋住的界線）
+  if (!free) { const f0 = moveFit(s, c.y), f1 = moveFit(s, ny); if (f1 < f0) ny = c.y + (ny - c.y) * f1; }   // 離常出現的深度越遠，再往外游越慢（沒有擋住的界線）
   if (!solidAt(g.seed, nx, ny, hw, hh)) { c.x = nx; c.y = ny; return true; }
   const up = c.y - 36 * dt;
   if (up >= lo && !solidAt(g.seed, c.x, up, hw, hh)) { c.y = up; return true; }
@@ -211,6 +220,12 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       c.vx = cr.vx;
       if (tryMove(g, c, c.x + cr.vx * dt, cr.by + wob, dt)) { if (Math.abs(c.y - (cr.by + wob)) > 0.01) cr.by += c.y - y0; }
       else cr.vx = -cr.vx;   // 繞不過去就掉頭
+      if (g.seed < 0) {   // 岸潛的斜坡：前面的水容不下牠常出現的深度、或放不下牠的身體，就掉頭往深處游
+        const dl = depthBand(s)[0], need = Math.max(dl + Math.min(s.hh, 8) + 6, SURFACE_Y + Math.max(s.hh * 2 + 8, s.hw * 3));
+        const here = sandY(g.seed, c.x), ahead = sandY(g.seed, c.x + Math.sign(cr.vx) * 24);
+        if (ahead < here && ahead < need) cr.vx = -cr.vx;
+        if (c.y < dl) cr.by += 14 * dt;   // 已經比常出現的深度淺：慢慢游回去
+      }
       if (tick && s.prey) { seekPrey(g, c, s); tryHunt(g, c, s); }
       if (tick && s.curious) {   // 好奇：附近有人就游過去繞
         const d = divers.find(q => Math.abs(q.x - c.x) < 95 && Math.abs(q.y - c.y) < 70);

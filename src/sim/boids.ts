@@ -11,7 +11,7 @@
 //   6. 不想移動的魚會記得自己停下來的位置，繞著它游（很多隻一起繞就是魚球、梭魚風暴）
 //   7. 待在自己喜歡的深度
 import { SPECIES } from '../species.js';
-import { floorGap, roofGap } from '../terrain.js';
+import { floorGap, roofGap, sandY } from '../terrain.js';
 import { ROOF_GAP } from '../rules.js';
 import { clamp } from '../util.js';
 import { Game, Creature, Diver, PH } from './types.js';
@@ -104,10 +104,15 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
       if (!P.anchor && c.urge > 0.45) { const k = Math.min(1, (c.urge - 0.45) * 4 * dt); c.home.x += (c.x - c.home.x) * k; c.home.y += (c.y - c.home.y) * k; }
     }
     // 7a. 牠常出現的深度：不是界線
-    { const [dl, dh] = depthBand(s); if (c.y < dl) fy += (dl - c.y) * 1.5; else if (c.y > dh) fy -= (c.y - dh) * 1.5; }   // 範圍內不管；游出去了才有一股往回的力，越遠越強
+    const [dl, dh] = depthBand(s);
+    if (c.y < dl) fy += (dl - c.y) * 3; else if (c.y > dh) fy -= (c.y - dh) * 3;   // 範圍內不管；游出去了才有一股往回的力，越遠越強
+    if (g.seed < 0) {   // 岸潛的斜坡：這裡的水容不下牠常出現的深度，就往深的方向（離岸）游，家也跟著往外移
+      const short = dl + alt + 6 - sandY(g.seed, c.x);
+      if (short > 0) { fx += Math.min(90, short * 3); if (c.home) c.home.x += 24 * dt; }
+    }
     // 7. 喜歡的深度
     if (c.band) {   // 海床比牠喜歡的深度淺的地方（岸潛的斜坡）：整個範圍往上移到海床上方
-      const lift = Math.min(0, c.y + gap - alt - 6 - c.band[1]), b0 = Math.max(14, c.band[0] + lift), b1 = Math.max(b0 + 4, c.band[1] + lift);
+      const lift = Math.min(0, c.y + gap - alt - 6 - c.band[1]), b0 = Math.max(14, Math.min(dl, c.y + gap - alt - 10), c.band[0] + lift), b1 = Math.max(b0 + 4, c.band[1] + lift);
       if (c.y < b0) fy += (b0 - c.y) * 2; else if (c.y > b1) fy -= (c.y - b1) * 2;
     }
     // 9. 離腳下的海床太近就往上游

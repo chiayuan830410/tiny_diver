@@ -1,8 +1,8 @@
-import { SPECIES, SP } from "../species.js?v=29f53174dc";
-import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from "../rules.js?v=29f53174dc";
-import { solidAt, groundY, roofGap } from "../terrain.js?v=29f53174dc";
-import { rand, randIn, clamp, r1 } from "../util.js?v=29f53174dc";
-import { stepSchools } from "./boids.js?v=29f53174dc";
+import { SPECIES, SP } from "../species.js?v=3edae87662";
+import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from "../rules.js?v=3edae87662";
+import { solidAt, groundY, roofGap, sandY } from "../terrain.js?v=3edae87662";
+import { rand, randIn, clamp, r1 } from "../util.js?v=3edae87662";
+import { stepSchools } from "./boids.js?v=3edae87662";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -44,18 +44,23 @@ function addCreature(g, key, x, y, init = {}) {
   g.cr.push(c);
   return c;
 }
+function depthNorm(s) {
+  if (!s.depth || s.breath) return null;
+  const lo = s.depth[0], hi = Math.min(s.depth[1], Math.max(lo + 10, 40));
+  return [(lo + hi) / 2, Math.max(1.5, (hi - lo) / 4)];
+}
 function depthBand(s) {
-  const top = SURFACE_Y + Math.min(s.hh, 8) + 2;
-  if (!s.depth || s.breath) return [top, SAND_Y];
-  return [Math.max(top, (s.depth[0] - 1) * PXM), Math.min(SAND_Y, (s.depth[1] + 1) * PXM)];
+  const top = SURFACE_Y + Math.min(s.hh, 8) + 2, N = depthNorm(s);
+  if (!N) return [top, SAND_Y];
+  return [Math.max(top, (N[0] - 2 * N[1]) * PXM), Math.min(SAND_Y, (N[0] + 2 * N[1]) * PXM)];
 }
 function depthFit(s, y) {
-  if (!s.depth || s.breath) return 1;
-  const [lo, hi] = depthBand(s), out = y < lo ? lo - y : y > hi ? y - hi : 0;
-  if (!out) return 1;
-  const z = out / (Math.max(1.5, (s.depth[1] - s.depth[0]) / 6) * PXM);
-  return Math.exp(-0.5 * z * z);
+  const N = depthNorm(s);
+  if (!N) return 1;
+  const z = (y / PXM - N[0]) / N[1], z0 = (clamp(N[0], 0, 30) - N[0]) / N[1];
+  return Math.min(1, Math.exp(-0.5 * (z * z - z0 * z0)));
 }
+const moveFit = (s, y) => Math.min(1, depthFit(s, y) / 0.135);
 const topY = (s) => SURFACE_Y + Math.min(s.hh, 8) + 2;
 function freeY(g, key, x, y) {
   const s = SPECIES[SP[key]], hw = Math.min(s.hw, 13), hh = Math.min(s.hh, 8);
@@ -73,7 +78,7 @@ function tryMove(g, c, nx, ny, dt) {
   const free = c.st === "surface" || c.st === "leap", [lo, hi] = free ? [6, SAND_Y - 1] : [topY(s), SAND_Y - 1];
   ny = clamp(ny, Math.min(lo, c.y), Math.max(hi, c.y));
   if (!free) {
-    const f0 = depthFit(s, c.y), f1 = depthFit(s, ny);
+    const f0 = moveFit(s, c.y), f1 = moveFit(s, ny);
     if (f1 < f0) ny = c.y + (ny - c.y) * f1;
   }
   if (!solidAt(g.seed, nx, ny, hw, hh)) {
@@ -353,6 +358,12 @@ function stepOne(g, c, s, dt, divers, tick) {
       if (tryMove(g, c, c.x + cr.vx * dt, cr.by + wob, dt)) {
         if (Math.abs(c.y - (cr.by + wob)) > 0.01) cr.by += c.y - y0;
       } else cr.vx = -cr.vx;
+      if (g.seed < 0) {
+        const dl = depthBand(s)[0], need = Math.max(dl + Math.min(s.hh, 8) + 6, SURFACE_Y + Math.max(s.hh * 2 + 8, s.hw * 3));
+        const here = sandY(g.seed, c.x), ahead = sandY(g.seed, c.x + Math.sign(cr.vx) * 24);
+        if (ahead < here && ahead < need) cr.vx = -cr.vx;
+        if (c.y < dl) cr.by += 14 * dt;
+      }
       if (tick && s.prey) {
         seekPrey(g, c, s);
         tryHunt(g, c, s);
@@ -587,6 +598,7 @@ export {
   depthFit,
   freeY,
   hurt,
+  moveFit,
   onTouched,
   restY,
   startFlee,
