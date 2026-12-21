@@ -1,47 +1,73 @@
-import { SPECIES } from "../species.js?v=70cb8ceaf2";
-import { floorGap, roofGap } from "../terrain.js?v=70cb8ceaf2";
-import { ROOF_GAP } from "../rules.js?v=70cb8ceaf2";
-import { clamp } from "../util.js?v=70cb8ceaf2";
-import { PH } from "./types.js?v=70cb8ceaf2";
-import { tryMove } from "./creatures.js?v=70cb8ceaf2";
+import { SPECIES } from "../species.js?v=b29036ff3a";
+import { floorGap, roofGap } from "../terrain.js?v=b29036ff3a";
+import { ROOF_GAP } from "../rules.js?v=b29036ff3a";
+import { clamp } from "../util.js?v=b29036ff3a";
+import { PH } from "./types.js?v=b29036ff3a";
+import { tryMove } from "./creatures.js?v=b29036ff3a";
+let phase = 0;
 const TRAVEL_DIR = -1;
 const flow = (g, x) => 0.5 + 0.5 * Math.sin(g.time * 0.07 + x * 2e-3 + g.seed);
 function stepSchools(g, active, divers, dt) {
   const fish = active.filter((c) => c.st === "school");
   if (!fish.length) return;
   const predators = active.filter((c) => SPECIES[c.sp].prey && c.st !== "hide");
-  const feeding = g.ph === PH.STOP, kin = /* @__PURE__ */ new Map();
+  const feeding = g.ph === PH.STOP, grids = /* @__PURE__ */ new Map();
   for (const c of fish) {
-    const l = kin.get(c.sp);
+    let gr = grids.get(c.sp);
+    if (!gr) grids.set(c.sp, gr = /* @__PURE__ */ new Map());
+    const R = SPECIES[c.sp].school.sense, k = Math.floor(c.x / R) * 64 + Math.floor((c.y + 64) / R);
+    const l = gr.get(k);
     if (l) l.push(c);
-    else kin.set(c.sp, [c]);
+    else gr.set(k, [c]);
   }
+  const eaters = /* @__PURE__ */ new Map();
+  const eatersOf = (sp) => {
+    let l = eaters.get(sp);
+    if (!l) {
+      const key = SPECIES[sp].key;
+      eaters.set(sp, l = predators.filter((p) => SPECIES[p.sp].prey.keys.includes(key)));
+    }
+    return l;
+  };
   const n = fish.length, ax = new Float32Array(n), ay = new Float32Array(n), du = new Float32Array(n);
+  const turns = n > 1200 ? 3 : n > 500 ? 2 : 1;
+  phase++;
   for (let i = 0; i < n; i++) {
     const c = fish[i], s = SPECIES[c.sp], P = s.school;
+    if (turns > 1 && (c.id + phase) % turns) {
+      ax[i] = c.fx ?? 0;
+      ay[i] = c.fy ?? 0;
+      continue;
+    }
     let cnt = 0, sumX = 0, sumY = 0, sumVx = 0, sumVy = 0, sumU = 0, fx = 0, fy = 0, near = 0;
-    const aliR = P.sepR * 2 + (P.sense - P.sepR * 2) * c.urge;
-    for (const q of kin.get(c.sp)) {
-      if (q === c) continue;
-      const dx = q.x - c.x, dy = q.y - c.y;
-      if (dx > P.sense || dx < -P.sense || dy > P.sense || dy < -P.sense) continue;
-      const d = Math.hypot(dx, dy);
-      if (d > P.sense) continue;
-      cnt++;
-      sumX += q.x;
-      sumY += q.y;
-      sumU += q.urge;
-      if (d < aliR) {
-        near++;
-        sumVx += q.vx;
-        sumVy += q.vy;
+    const aliR = P.sepR * 2 + (P.sense - P.sepR * 2) * c.urge, sense2 = P.sense * P.sense;
+    const gr = grids.get(c.sp), gx = Math.floor(c.x / P.sense), gy = Math.floor((c.y + 64) / P.sense);
+    for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) {
+      const cell = gr.get((gx + ox) * 64 + gy + oy);
+      if (!cell) continue;
+      for (const q of cell) {
+        if (q === c) continue;
+        const dx = q.x - c.x, dy = q.y - c.y;
+        if (dx > P.sense || dx < -P.sense || dy > P.sense || dy < -P.sense) continue;
+        const d2 = dx * dx + dy * dy;
+        if (d2 > sense2) continue;
+        const d = Math.sqrt(d2);
+        cnt++;
+        sumX += q.x;
+        sumY += q.y;
+        sumU += q.urge;
+        if (d < aliR) {
+          near++;
+          sumVx += q.vx;
+          sumVy += q.vy;
+        }
+        if (d < P.sepR && d > 0.01) {
+          const k = (P.sepR - d) / P.sepR * P.sep;
+          fx -= dx / d * k;
+          fy -= dy / d * k;
+        }
+        if (q.panic > 0.3 && c.panic < q.panic - 0.2) c.panic = q.panic - 0.2;
       }
-      if (d < P.sepR && d > 0.01) {
-        const k = (P.sepR - d) / P.sepR * P.sep;
-        fx -= dx / d * k;
-        fy -= dy / d * k;
-      }
-      if (q.panic > 0.3 && c.panic < q.panic - 0.2) c.panic = q.panic - 0.2;
     }
     if (cnt) {
       if (near) {
@@ -53,7 +79,7 @@ function stepSchools(g, active, divers, dt) {
       fy += (sumY / cnt - c.y) * P.coh;
     }
     const want = clamp(P.urge + (flow(g, c.x) - 0.5) * 0.8, 0, 1);
-    du[i] = ((cnt ? sumU / cnt - c.urge : 0) * 1.5 + (want - c.urge) * 0.5 + (Math.random() - 0.5) * 0.7) * dt;
+    du[i] = ((cnt ? sumU / cnt - c.urge : 0) * 1.5 + (want - c.urge) * 0.5 + (Math.random() - 0.5) * 0.7) * dt * turns;
     fx += TRAVEL_DIR * P.travel * c.urge;
     let fear = P.fear;
     if (feeding && !s.prey && Math.abs(c.x - g.coach.x) < 220) {
@@ -80,8 +106,8 @@ function stepSchools(g, active, divers, dt) {
         c.panic = Math.max(c.panic, 0.6);
       }
     }
-    for (const p of predators) {
-      if (p === c || !SPECIES[p.sp].prey.keys.includes(s.key)) continue;
+    for (const p of eatersOf(c.sp)) {
+      if (p === c) continue;
       const hunting = p.st === "hunt" || p.st === "charge", rad = P.fear * (hunting ? 1.7 : 0.7);
       const dx = c.x - p.x, dy = c.y - p.y, dd = Math.hypot(dx, dy);
       if (dd < rad && dd > 0.01) {
@@ -108,8 +134,8 @@ function stepSchools(g, active, divers, dt) {
       if (gap < alt) fy -= (alt - gap) * 8;
       if (roof < ROOF_GAP) fy += (ROOF_GAP - roof) * 8;
     }
-    ax[i] = fx;
-    ay[i] = fy;
+    ax[i] = c.fx = fx;
+    ay[i] = c.fy = fy;
   }
   for (let i = 0; i < n; i++) {
     const c = fish[i], P = SPECIES[c.sp].school;

@@ -1,8 +1,8 @@
-import { SPECIES, SP } from "../species.js?v=70cb8ceaf2";
-import { SAND_Y, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from "../rules.js?v=70cb8ceaf2";
-import { solidAt, groundY, roofGap } from "../terrain.js?v=70cb8ceaf2";
-import { rand, randIn, clamp, r1 } from "../util.js?v=70cb8ceaf2";
-import { stepSchools } from "./boids.js?v=70cb8ceaf2";
+import { SPECIES, SP } from "../species.js?v=b29036ff3a";
+import { SAND_Y, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from "../rules.js?v=b29036ff3a";
+import { solidAt, groundY, roofGap } from "../terrain.js?v=b29036ff3a";
+import { rand, randIn, clamp, r1 } from "../util.js?v=b29036ff3a";
+import { stepSchools } from "./boids.js?v=b29036ff3a";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -198,13 +198,34 @@ function onTouched(g, c, d) {
       break;
   }
 }
+let idxGame = null, idxTime = -1;
+const idx = /* @__PURE__ */ new Map();
+function preyOf(g, keys) {
+  if (idxGame !== g || idxTime !== g.time) {
+    idx.clear();
+    idxGame = g;
+    idxTime = g.time;
+    for (const q of g.cr) {
+      const k = SPECIES[q.sp].key, l = idx.get(k);
+      if (l) l.push(q);
+      else idx.set(k, [q]);
+    }
+  }
+  if (keys.length === 1) return idx.get(keys[0]) ?? [];
+  const out = [];
+  for (const k of keys) {
+    const l = idx.get(k);
+    if (l) for (const q of l) out.push(q);
+  }
+  return out;
+}
 function tryHunt(g, c, s) {
   const P = s.prey;
   if (c.pcd < 0) c.pcd = rand(2, P.cd[1]);
   if ((c.pcd -= 0.25) > 0) return;
   let best = P.range, prey = null;
-  for (const q of g.cr) {
-    if (q.dead || q.st === "hide" || q.st === "dive" || q.st === "leap" || !P.keys.includes(SPECIES[q.sp].key)) continue;
+  for (const q of preyOf(g, P.keys)) {
+    if (q.dead || q.st === "hide" || q.st === "dive" || q.st === "leap") continue;
     const dd = Math.hypot(q.x - c.x, q.y - c.y);
     if (dd < best) {
       best = dd;
@@ -243,8 +264,8 @@ function seekPrey(g, c, s) {
   const P = s.prey;
   if (!P.seek || !c.cruise) return;
   let n = 0, sx = 0, sy = 0;
-  for (const q of g.cr) {
-    if (q.dead || !P.keys.includes(SPECIES[q.sp].key)) continue;
+  for (const q of preyOf(g, P.keys)) {
+    if (q.dead) continue;
     if (Math.hypot(q.x - c.x, q.y - c.y) < P.seek) {
       n++;
       sx += q.x;

@@ -110,13 +110,24 @@ export function onTouched(g: Game, c: Creature, d: Diver): void {
 }
 
 /* ---------- 捕食 ---------- */
+// 找獵物時只看「會被吃的那幾種」：每一拍把場上的生物照種類分一次，不用每隻掠食者都把全場掃一遍
+let idxGame: Game | null = null, idxTime = -1; const idx = new Map<string, Creature[]>();
+function preyOf(g: Game, keys: string[]): Creature[] {
+  if (idxGame !== g || idxTime !== g.time) {
+    idx.clear(); idxGame = g; idxTime = g.time;
+    for (const q of g.cr) { const k = SPECIES[q.sp].key, l = idx.get(k); if (l) l.push(q); else idx.set(k, [q]); }
+  }
+  if (keys.length === 1) return idx.get(keys[0]) ?? [];
+  const out: Creature[] = []; for (const k of keys) { const l = idx.get(k); if (l) for (const q of l) out.push(q); }
+  return out;
+}
 function tryHunt(g: Game, c: Creature, s: Species): void {
   const P = s.prey!;
   if (c.pcd < 0) c.pcd = rand(2, P.cd[1]);
   if ((c.pcd -= 0.25) > 0) return;
   let best = P.range, prey: Creature | null = null;
-  for (const q of g.cr) {
-    if (q.dead || q.st === 'hide' || q.st === 'dive' || q.st === 'leap' || !P.keys.includes(SPECIES[q.sp].key)) continue;
+  for (const q of preyOf(g, P.keys)) {
+    if (q.dead || q.st === 'hide' || q.st === 'dive' || q.st === 'leap') continue;
     const dd = Math.hypot(q.x - c.x, q.y - c.y);
     if (dd < best) { best = dd; prey = q; }
   }
@@ -140,8 +151,8 @@ function seekPrey(g: Game, c: Creature, s: Species): void {
   const P = s.prey!;
   if (!P.seek || !c.cruise) return;
   let n = 0, sx = 0, sy = 0;
-  for (const q of g.cr) {
-    if (q.dead || !P.keys.includes(SPECIES[q.sp].key)) continue;
+  for (const q of preyOf(g, P.keys)) {
+    if (q.dead) continue;
     if (Math.hypot(q.x - c.x, q.y - c.y) < P.seek) { n++; sx += q.x; sy += q.y; }
   }
   if (n < 6) return;

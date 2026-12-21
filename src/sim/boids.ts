@@ -17,6 +17,7 @@ import { clamp } from '../util.js';
 import { Game, Creature, Diver, PH } from './types.js';
 import { tryMove } from './creatures.js';
 
+let phase = 0;            // 魚很多時輪流算：這一拍輪到哪一批
 const TRAVEL_DIR = -1;   // 想移動時朝哪邊（迎著教練前進的方向游過來）
 
 /** 海流強弱（0～1）：隨時間和位置慢慢變 */
@@ -26,26 +27,38 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
   const fish = active.filter(c => c.st === 'school');
   if (!fish.length) return;
   const predators = active.filter(c => SPECIES[c.sp].prey && c.st !== 'hide');
-  const feeding = g.ph === PH.STOP, kin = new Map<number, Creature[]>();
-  for (const c of fish) { const l = kin.get(c.sp); if (l) l.push(c); else kin.set(c.sp, [c]); }
+  // 找附近的同伴：同種的魚先照位置分格子（格子邊長 = 這種魚看得到的距離），之後只看自己和隔壁共 9 格
+  const feeding = g.ph === PH.STOP, grids = new Map<number, Map<number, Creature[]>>();
+  for (const c of fish) {
+    let gr = grids.get(c.sp); if (!gr) grids.set(c.sp, gr = new Map());
+    const R = SPECIES[c.sp].school!.sense, k = Math.floor(c.x / R) * 64 + Math.floor((c.y + 64) / R);
+    const l = gr.get(k); if (l) l.push(c); else gr.set(k, [c]);
+  }
+  const eaters = new Map<number, Creature[]>();   // 每種魚：會吃牠的掠食者（一拍只整理一次）
+  const eatersOf = (sp: number) => { let l = eaters.get(sp); if (!l) { const key = SPECIES[sp].key; eaters.set(sp, l = predators.filter(p => SPECIES[p.sp].prey!.keys.includes(key))); } return l; };
   const n = fish.length, ax = new Float32Array(n), ay = new Float32Array(n), du = new Float32Array(n);
 
+  // 魚很多的時候，每一拍只重新決定其中一批魚要怎麼游，其他的沿用上一次的決定（每隻魚仍然是自己看自己附近）
+  const turns = n > 1200 ? 3 : n > 500 ? 2 : 1; phase++;
   for (let i = 0; i < n; i++) {
     const c = fish[i], s = SPECIES[c.sp], P = s.school!;
+    if (turns > 1 && (c.id + phase) % turns) { ax[i] = c.fx ?? 0; ay[i] = c.fy ?? 0; continue; }
     let cnt = 0, sumX = 0, sumY = 0, sumVx = 0, sumVy = 0, sumU = 0, fx = 0, fy = 0, near = 0;
     // 不想移動時只看身邊很近的同伴往哪游（所以整群會繞圈）；想移動時看得遠，整群才會同方向
-    const aliR = P.sepR * 2 + (P.sense - P.sepR * 2) * c.urge;
-    for (const q of kin.get(c.sp)!) {   // 只看同種的
+    const aliR = P.sepR * 2 + (P.sense - P.sepR * 2) * c.urge, sense2 = P.sense * P.sense;
+    const gr = grids.get(c.sp)!, gx = Math.floor(c.x / P.sense), gy = Math.floor((c.y + 64) / P.sense);
+    for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) { const cell = gr.get((gx + ox) * 64 + gy + oy); if (!cell) continue; for (const q of cell) {   // 只看同種的、隔壁格子的
       if (q === c) continue;
       const dx = q.x - c.x, dy = q.y - c.y;
       if (dx > P.sense || dx < -P.sense || dy > P.sense || dy < -P.sense) continue;
-      const d = Math.hypot(dx, dy);
-      if (d > P.sense) continue;
+      const d2 = dx * dx + dy * dy;
+      if (d2 > sense2) continue;
+      const d = Math.sqrt(d2);
       cnt++; sumX += q.x; sumY += q.y; sumU += q.urge;
       if (d < aliR) { near++; sumVx += q.vx; sumVy += q.vy; }
       if (d < P.sepR && d > 0.01) { const k = (P.sepR - d) / P.sepR * P.sep; fx -= dx / d * k; fy -= dy / d * k; }   // 1. 分離
       if (q.panic > 0.3 && c.panic < q.panic - 0.2) c.panic = q.panic - 0.2;                                         // 驚慌會傳染
-    }
+    } }
     if (cnt) {
       if (near) { const w = P.ali * (0.3 + 0.7 * c.urge); fx += (sumVx / near - c.vx) * w; fy += (sumVy / near - c.vy) * w; }   // 2. 對齊
       fx += (sumX / cnt - c.x) * P.coh; fy += (sumY / cnt - c.y) * P.coh;                // 3. 聚集
@@ -53,7 +66,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     // 4. 想移動的程度：受同伴影響、慢慢回到這種魚平常的程度、再加一點隨機
     //    「平常的程度」會跟著海流變：流強的時候頂流往前游，流弱的時候留在原地繞
     const want = clamp(P.urge + (flow(g, c.x) - 0.5) * 0.8, 0, 1);
-    du[i] = ((cnt ? sumU / cnt - c.urge : 0) * 1.5 + (want - c.urge) * 0.5 + (Math.random() - 0.5) * 0.7) * dt;
+    du[i] = ((cnt ? sumU / cnt - c.urge : 0) * 1.5 + (want - c.urge) * 0.5 + (Math.random() - 0.5) * 0.7) * dt * turns;
     fx += TRAVEL_DIR * P.travel * c.urge;
     // 8. 水裡有飼料（安全停留時教練灑的）：聞到的魚會游過去搶，這時候比較不怕人
     let fear = P.fear;
@@ -70,8 +83,8 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
       const dx = c.x - d.x, dy = c.y - d.y, dd = Math.hypot(dx, dy);
       if (dd < fear && dd > 0.01) { flee(dx / dd, dy / dd, (1 - dd / fear) * 240); c.panic = Math.max(c.panic, 0.6); }
     }
-    for (const p of predators) {
-      if (p === c || !SPECIES[p.sp].prey!.keys.includes(s.key)) continue;
+    for (const p of eatersOf(c.sp)) {
+      if (p === c) continue;
       const hunting = p.st === 'hunt' || p.st === 'charge', rad = P.fear * (hunting ? 1.7 : 0.7);
       const dx = c.x - p.x, dy = c.y - p.y, dd = Math.hypot(dx, dy);
       if (dd < rad && dd > 0.01) { flee(dx / dd, dy / dd, (1 - dd / rad) * 300); c.panic = Math.max(c.panic, hunting ? 1.2 : 0.4); }
@@ -88,7 +101,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     // 9. 離腳下的海床太近就往上游
     if (high && gap + roof < alt + ROOF_GAP + 2) fy += (gap - roof) * 9;   // 上下都很窄：游在正中間
     else { if (gap < alt) fy -= (alt - gap) * 8; if (roof < ROOF_GAP) fy += (ROOF_GAP - roof) * 8; }   // 頭上有岩頂：往下讓開
-    ax[i] = fx; ay[i] = fy;
+    ax[i] = c.fx = fx; ay[i] = c.fy = fy;
   }
 
   for (let i = 0; i < n; i++) {

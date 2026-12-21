@@ -447,7 +447,7 @@ const SPECIES = [
     left: true,
     move: "school",
     react: "flee",
-    school: { n: [18, 28], sense: 42, sepR: 8, speed: 13, sep: 40, ali: 1.6, coh: 0.15, fear: 30, travel: 7, urge: 0.6, stay: 0.5 },
+    school: { n: [1e3, 2e3], sense: 42, sepR: 8, speed: 13, sep: 40, ali: 1.6, coh: 0.15, fear: 30, travel: 7, urge: 0.6, stay: 0.5 },
     prey: { keys: ["bait", "sgt", "grunt"], range: 60, speed: 125, cd: [10, 18] },
     rows: ["essdssdssdsssk", ".sssssssss...."],
     pal: { s: "#cfd8e0", d: "#8792a0", e: "#000", k: "#5f6a76" }
@@ -462,7 +462,7 @@ const SPECIES = [
     left: true,
     move: "school",
     react: "flee",
-    school: { n: [30, 42], sense: 36, sepR: 6, speed: 20, sep: 45, ali: 0.9, coh: 0.5, fear: 30, travel: 5, urge: 0.12, stay: 0.4 },
+    school: { n: [500, 2e3], sense: 36, sepR: 6, speed: 20, sep: 45, ali: 0.9, coh: 0.5, fear: 30, travel: 5, urge: 0.12, stay: 0.4 },
     rows: [".sss.k", "essskk", ".sss.k"],
     pal: { s: "#d5dde5", e: "#000", k: "#e8c84a" }
   },

@@ -1,8 +1,8 @@
-import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R } from "../rules.js?v=70cb8ceaf2";
-import { SPECIES } from "../species.js?v=70cb8ceaf2";
-import { coachTargetY, groundY, lineBlocked, solidAt } from "../terrain.js?v=70cb8ceaf2";
-import { randIn, clamp } from "../util.js?v=70cb8ceaf2";
-import { PH } from "./types.js?v=70cb8ceaf2";
+import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R } from "../rules.js?v=b29036ff3a";
+import { SPECIES } from "../species.js?v=b29036ff3a";
+import { coachTargetY, groundY, lineBlocked, solidAt } from "../terrain.js?v=b29036ff3a";
+import { randIn, clamp } from "../util.js?v=b29036ff3a";
+import { PH } from "./types.js?v=b29036ff3a";
 function coachDist(c, d) {
   return Math.hypot(Math.max(Math.abs(d.x - c.x) - 8, 0), Math.max(Math.abs(d.y - c.y) - 3, 0));
 }
