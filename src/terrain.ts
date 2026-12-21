@@ -28,7 +28,9 @@ export function landmark(seed: number, z: number): Landmark | null {
   if (z > 0 && h < 0.1) return null;
   const pick = (Math.floor(hash((seed * 17 + 4421) | 0) * 5) + z * 2 + (hash((seed * 29 + z * 613) | 0) < 0.3 ? 1 : 0)) % 5;
   const type = LM_TYPES[pick], w = LM_W[type];
-  return { type, w, z, v: h2, x: z * ZONE + 150 + Math.floor(h2 * (ZONE - 190 - w)) };
+  const lx = z * ZONE + 150 + Math.floor(h2 * (ZONE - 190 - w));
+  if (shelfH(seed, lx - 70) > 0 || shelfH(seed, lx + w / 2) > 0 || shelfH(seed, lx + w + 70) > 0) return null;   // 礁坡、礁台上不放大地形
+  return { type, w, z, v: h2, x: lx };
 }
 export function lmAt(seed: number, x: number): Landmark | null {
   const L = landmark(seed, Math.floor(x / ZONE));
@@ -77,7 +79,7 @@ export function gh(seed: number, x: number): number {
     if (v < 3) v = 0;
     // 礁坡和礁台：每 SHELF_ZONE 一段，八成機率有一座，斜上去到約 5 公尺深
     const sh = shelfH(seed, cxm);
-    if (sh > 0) v = Math.max(v, Math.round((sh + (hash((seed * 13 + col * 7) | 0) - 0.5) * 3 + (r2 + (r3 - r2) * f2) * 5) * Math.min(1, fade * 1.4)));
+    if (sh > 0) v = Math.max(v, Math.round((sh + (hash((seed * 13 + col * 7) | 0) - 0.5) * 3 + (r2 + (r3 - r2) * f2) * 5)));
   }
   if (gcache.size > 6000) gcache.clear();
   gcache.set(key, v);

@@ -1,5 +1,5 @@
-import { SAND_Y, CELL, COACH_ALT, COACH_RISE, REEF_EXTRA, SHELF_ZONE, SHELF_P, SHELF_RAMP, SHELF_TOP, SHELF_Y } from "./rules.js?v=25606a2038";
-import { hash } from "./util.js?v=25606a2038";
+import { SAND_Y, CELL, COACH_ALT, COACH_RISE, REEF_EXTRA, SHELF_ZONE, SHELF_P, SHELF_RAMP, SHELF_TOP, SHELF_Y } from "./rules.js?v=80b9db3fa3";
+import { hash } from "./util.js?v=80b9db3fa3";
 const ZONE = 480;
 const LM_TYPES = ["rocks", "reef", "cave", "wreck", "plane"];
 const LM_W = { rocks: 126, reef: 120, cave: 130, wreck: 150, plane: 112 };
@@ -22,7 +22,9 @@ function landmark(seed, z) {
   if (z > 0 && h < 0.1) return null;
   const pick = (Math.floor(hash(seed * 17 + 4421 | 0) * 5) + z * 2 + (hash(seed * 29 + z * 613 | 0) < 0.3 ? 1 : 0)) % 5;
   const type = LM_TYPES[pick], w = LM_W[type];
-  return { type, w, z, v: h2, x: z * ZONE + 150 + Math.floor(h2 * (ZONE - 190 - w)) };
+  const lx = z * ZONE + 150 + Math.floor(h2 * (ZONE - 190 - w));
+  if (shelfH(seed, lx - 70) > 0 || shelfH(seed, lx + w / 2) > 0 || shelfH(seed, lx + w + 70) > 0) return null;
+  return { type, w, z, v: h2, x: lx };
 }
 function lmAt(seed, x) {
   const L = landmark(seed, Math.floor(x / ZONE));
@@ -66,7 +68,7 @@ function gh(seed, x) {
     }
     if (v < 3) v = 0;
     const sh = shelfH(seed, cxm);
-    if (sh > 0) v = Math.max(v, Math.round((sh + (hash(seed * 13 + col * 7 | 0) - 0.5) * 3 + (r2 + (r3 - r2) * f2) * 5) * Math.min(1, fade * 1.4)));
+    if (sh > 0) v = Math.max(v, Math.round(sh + (hash(seed * 13 + col * 7 | 0) - 0.5) * 3 + (r2 + (r3 - r2) * f2) * 5));
   }
   if (gcache.size > 6e3) gcache.clear();
   gcache.set(key, v);

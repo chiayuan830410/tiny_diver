@@ -1,9 +1,9 @@
-import { SPECIES, SP } from "../species.js?v=25606a2038";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=25606a2038";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js?v=25606a2038";
-import { hash } from "../util.js?v=25606a2038";
-import { rand, clamp } from "../util.js?v=25606a2038";
-import { addCreature, freeY, restY } from "./creatures.js?v=25606a2038";
+import { SPECIES, SP } from "../species.js?v=80b9db3fa3";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=80b9db3fa3";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js?v=80b9db3fa3";
+import { hash } from "../util.js?v=80b9db3fa3";
+import { rand, clamp } from "../util.js?v=80b9db3fa3";
+import { addCreature, freeY, restY } from "./creatures.js?v=80b9db3fa3";
 const still = (g, key, x, y, init = {}) => addCreature(g, key, x, freeY(g, key, x, y), init);
 function hover(g, key, x, y, r) {
   y = freeY(g, key, x, y);
