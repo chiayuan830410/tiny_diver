@@ -1554,7 +1554,7 @@ const SPECIES = [
   {
     key: "silvertip",
     rare: "B",
-    name: "\u9280\u9C2D\u9BCA",
+    name: "\u767D\u908A\u9C2D\u771F\u9BCA",
     fine: 150,
     hw: 11,
     hh: 4.5,
@@ -1585,7 +1585,7 @@ const SPECIES = [
   {
     key: "tiger",
     rare: "A",
-    name: "\u864E\u9BCA",
+    name: "\u9F2C\u9BCA",
     fine: 300,
     hw: 15,
     hh: 6,
@@ -1630,7 +1630,7 @@ const SPECIES = [
   {
     key: "wedge",
     rare: "B",
-    name: "\u7435\u7436\u9C5D",
+    name: "\u5357\u65B9\u9F8D\u7D0B\u9C5D",
     fine: 150,
     hw: 11,
     hh: 2.5,
@@ -1785,7 +1785,7 @@ const SPECIES = [
   },
   {
     key: "bicolor",
-    name: "\u96D9\u8272\u9E1A\u54E5\u9B5A",
+    name: "\u6591\u9EDE\u9BE8\u9E1A\u54E5\u9B5A",
     fine: 30,
     hw: 7,
     hh: 3.5,
@@ -1850,7 +1850,7 @@ const SPECIES = [
   },
   {
     key: "yface",
-    name: "\u9EC3\u984F\u795E\u4ED9",
+    name: "\u9EC3\u9871\u84CB\u523A\u9B5A",
     fine: 30,
     hw: 4.5,
     hh: 3,
@@ -1863,7 +1863,7 @@ const SPECIES = [
   // ---- 第六批：海葵魚、雀鯛、刺尾鯛（習性查證見 SPEC「第六批生物」） ----
   {
     key: "clarkii",
-    name: "\u514B\u6C0F\u6D77\u8475\u9B5A",
+    name: "\u514B\u6C0F\u96D9\u92F8\u9B5A",
     fine: 10,
     hw: 4,
     hh: 2.5,
@@ -1877,7 +1877,7 @@ const SPECIES = [
   },
   {
     key: "tomato",
-    name: "\u767D\u689D\u6D77\u8475\u9B5A",
+    name: "\u767D\u689D\u96D9\u92F8\u9B5A",
     fine: 10,
     hw: 3.5,
     hh: 2.5,
@@ -1891,7 +1891,7 @@ const SPECIES = [
   },
   {
     key: "pinkskunk",
-    name: "\u7C89\u7D05\u6D77\u8475\u9B5A",
+    name: "\u7C89\u7D05\u96D9\u92F8\u9B5A",
     fine: 10,
     hw: 3.5,
     hh: 2,
@@ -1905,7 +1905,7 @@ const SPECIES = [
   },
   {
     key: "saddle",
-    name: "\u978D\u6591\u6D77\u8475\u9B5A",
+    name: "\u978D\u6591\u96D9\u92F8\u9B5A",
     fine: 10,
     hw: 4,
     hh: 2.5,
@@ -1933,7 +1933,7 @@ const SPECIES = [
   },
   {
     key: "orangeskunk",
-    name: "\u767D\u80CC\u6D77\u8475\u9B5A",
+    name: "\u767D\u80CC\u96D9\u92F8\u9B5A",
     fine: 10,
     hw: 3.5,
     hh: 2,
@@ -2015,7 +2015,7 @@ const SPECIES = [
   },
   {
     key: "blackdamsel",
-    name: "\u9ED1\u65B0\u7BAD\u96C0\u9BDB",
+    name: "\u9ED1\u65B0\u523B\u9F52\u96C0\u9BDB",
     fine: 10,
     hw: 3.5,
     hh: 2,
@@ -2108,7 +2108,7 @@ const SPECIES = [
   },
   {
     key: "bristletooth",
-    name: "\u6ADB\u9F52\u523A\u5C3E\u9BDB",
+    name: "\u6F23\u7D0B\u6ADB\u9F52\u523A\u5C3E\u9BDB",
     fine: 10,
     hw: 4,
     hh: 2.5,
@@ -2244,7 +2244,7 @@ const SPECIES = [
   },
   {
     key: "scythe",
-    name: "\u9805\u5E36\u591A\u68D8\u9C57\u9B68",
+    name: "\u9838\u5E36\u9F13\u6C23\u9C57\u9B68",
     fine: 20,
     hw: 4.5,
     hh: 2.5,
@@ -2311,7 +2311,7 @@ const SPECIES = [
   },
   {
     key: "orangelined",
-    name: "\u6CE2\u7D0B\u9264\u9C57\u9B68",
+    name: "\u6CE2\u7D0B\u920E\u9C57\u9B68",
     fine: 20,
     hw: 4.5,
     hh: 3,
@@ -2394,7 +2394,7 @@ const SPECIES = [
   },
   {
     key: "blotchedporc",
-    name: "\u5BC6\u6591\u523A\u9B68",
+    name: "\u7D0B\u4E8C\u9F52\u9B68",
     fine: 20,
     hw: 5,
     hh: 3,
@@ -2437,7 +2437,7 @@ const SPECIES = [
   },
   {
     key: "checkerboard",
-    name: "\u9ED1\u9C2D\u6D77\u8C6C\u9B5A",
+    name: "\u96F2\u6591\u6D77\u8C6C\u9B5A",
     fine: 10,
     hw: 4.5,
     hh: 1.5,
@@ -2530,7 +2530,7 @@ const SPECIES = [
   },
   {
     key: "ember",
-    name: "\u920D\u982D\u9E1A\u54E5\u9B5A",
+    name: "\u7D05\u7D2B\u9E1A\u54E5\u9B5A",
     fine: 20,
     hw: 6,
     hh: 3,
@@ -2798,7 +2798,7 @@ const SPECIES = [
   },
   {
     key: "horned",
-    name: "\u9ED1\u8EAB\u99AC\u592B\u9B5A",
+    name: "\u9ED1\u8EAB\u7ACB\u65D7\u9BDB",
     fine: 10,
     hw: 4,
     hh: 3,
@@ -2922,7 +2922,7 @@ const SPECIES = [
   },
   {
     key: "bicolorblenny",
-    name: "\u4E8C\u8272\u7121\u9B1A\u4C81",
+    name: "\u4E8C\u8272\u7121\u9B1A\u9CDA",
     fine: 10,
     hw: 3.5,
     hh: 1,
@@ -2937,7 +2937,7 @@ const SPECIES = [
   },
   {
     key: "fangblenny",
-    name: "\u9ED1\u5E36\u7A00\u68D8\u4C81",
+    name: "\u9ED1\u5E36\u7A00\u68D8\u9CDA",
     fine: 10,
     hw: 4,
     hh: 1.5,
@@ -2951,7 +2951,7 @@ const SPECIES = [
   },
   {
     key: "falsecleaner",
-    name: "\u7E31\u5E36\u76FE\u9F52\u4C81",
+    name: "\u7E31\u5E36\u76FE\u9F52\u9CDA",
     fine: 10,
     hw: 3.5,
     hh: 1.5,
@@ -2965,7 +2965,7 @@ const SPECIES = [
   },
   {
     key: "jewelledblenny",
-    name: "\u7D30\u7D0B\u9CF3\u4C81",
+    name: "\u7D30\u7D0B\u5507\u9F52\u9CDA",
     fine: 10,
     hw: 4,
     hh: 1.5,
@@ -2993,7 +2993,7 @@ const SPECIES = [
   },
   {
     key: "purpleanthias",
-    name: "\u7D2B\u7D05\u64EC\u82B1\u9BA8",
+    name: "\u975C\u64EC\u82B1\u9BA8",
     fine: 5,
     hw: 2,
     hh: 1.5,
@@ -3021,7 +3021,7 @@ const SPECIES = [
   },
   {
     key: "fivelinecard",
-    name: "\u4E94\u5E36\u5DE8\u9F52\u5929\u7AFA\u9BDB",
+    name: "\u4E94\u7DDA\u5DE8\u9F52\u5929\u7AFA\u9BDB",
     fine: 5,
     hw: 3.5,
     hh: 1.5,
@@ -3076,7 +3076,7 @@ const SPECIES = [
   },
   {
     key: "frecklehawk",
-    name: "\u526F\u4C75",
+    name: "\u798F\u6C0F\u526F\u4C75",
     fine: 10,
     hw: 4,
     hh: 1.5,
@@ -3103,7 +3103,7 @@ const SPECIES = [
   },
   {
     key: "longnosehawk",
-    name: "\u5C16\u5634\u4C75",
+    name: "\u5C16\u543B\u4C75",
     fine: 20,
     hw: 4,
     hh: 1.5,
@@ -3249,7 +3249,7 @@ const SPECIES = [
   },
   {
     key: "snowflake",
-    name: "\u96F2\u7D0B\u86C7\u9BD9",
+    name: "\u661F\u5E36\u876E\u9BD9",
     fine: 20,
     hw: 5,
     hh: 1.5,
@@ -3633,7 +3633,7 @@ const SPECIES = [
   },
   {
     key: "blotchedray",
-    name: "\u9081\u6C0F\u689D\u5C3E\u9B5F",
+    name: "\u9081\u6C0F\u64EC\u689D\u5C3E\u9B5F",
     fine: 100,
     hw: 10,
     hh: 2,
@@ -3766,7 +3766,7 @@ const SPECIES = [
   },
   {
     key: "sprat",
-    name: "\u9280\u5E36\u5C0F\u9AD4\u9BE1",
+    name: "\u93FD\u773C\u9280\u5E36\u9BE1",
     fine: 1,
     hw: 2,
     hh: 1,
@@ -3794,7 +3794,7 @@ const SPECIES = [
   },
   {
     key: "sandperch",
-    name: "\u516D\u775B\u64EC\u9C78",
+    name: "\u592A\u5E73\u6D0B\u64EC\u9C78",
     fine: 10,
     hw: 4.5,
     hh: 1.5,
@@ -3835,7 +3835,7 @@ const SPECIES = [
   },
   {
     key: "sweeper",
-    name: "\u9ED1\u7DE3\u55AE\u9C2D\u9B5A",
+    name: "\u70CF\u4F0A\u862D\u64EC\u91D1\u773C\u9BDB",
     fine: 5,
     hw: 2.5,
     hh: 2,
@@ -3848,7 +3848,7 @@ const SPECIES = [
   },
   {
     key: "foxface",
-    name: "\u72D0\u7C43\u5B50\u9B5A",
+    name: "\u55AE\u6591\u81ED\u809A\u9B5A",
     fine: 20,
     hw: 4.5,
     hh: 2.5,
@@ -4260,7 +4260,7 @@ const SPECIES = [
   },
   {
     key: "dashdot",
-    name: "\u689D\u6591\u6D77\u7DCB\u9BC9",
+    name: "\u55AE\u5E36\u6D77\u7DCB\u9BC9",
     fine: 20,
     hw: 6,
     hh: 2,
@@ -4345,7 +4345,7 @@ const SPECIES = [
   },
   {
     key: "queenfish",
-    name: "\u9006\u9264\u9C3A",
+    name: "\u9006\u920E\u9C3A",
     fine: 50,
     hw: 8,
     hh: 2,
@@ -4374,7 +4374,7 @@ const SPECIES = [
   },
   {
     key: "bull",
-    name: "\u516C\u725B\u9BCA",
+    name: "\u4F4E\u9C2D\u771F\u9BCA",
     fine: 300,
     hw: 12.5,
     hh: 4.5,
@@ -4628,7 +4628,7 @@ const SPECIES = [
   },
   {
     key: "archeye",
-    name: "\u5F27\u7D0B\u526F\u4C75",
+    name: "\u526F\u4C75",
     fine: 10,
     hw: 4,
     hh: 1.5,
@@ -4685,7 +4685,7 @@ const SPECIES = [
   },
   {
     key: "papuantoby",
-    name: "\u5DF4\u5E03\u4E9E\u5C16\u9F3B\u9B68",
+    name: "\u7D22\u6C0F\u5C16\u9F3B\u9B68",
     fine: 10,
     hw: 3.5,
     hh: 1.5,
@@ -4857,32 +4857,6 @@ const SPECIES = [
     rows: [".gggggggggggg.", "ekkkkkkkkkkkgg", ".yyyyyyyyyyy.."],
     pal: { g: "#7a8a4a", k: "#3a4a2a", y: "#d8d090", e: "#000" }
   },
-  {
-    key: "spottedparrot",
-    name: "\u773C\u6591\u9BE8\u9E1A\u54E5\u9B5A",
-    fine: 30,
-    hw: 7,
-    hh: 2.5,
-    left: true,
-    move: "hover",
-    react: "flee",
-    spawn: { at: "coral", p: 0.02, n: [2, 4], r: 9, dy: [3, 9] },
-    rows: ["...gggggggg...", ".ggpgpgpgpgg.g", "egpgpgpgpgpggg", ".ggpgpgpgpgg.g", "...gggggggg..."],
-    pal: { g: "#2a9a78", p: "#f080a0", e: "#000" }
-  },
-  {
-    key: "blackblotchporc",
-    name: "\u7D0B\u4E8C\u9F52\u9B68",
-    fine: 30,
-    hw: 5,
-    hh: 2.5,
-    left: true,
-    move: "hover",
-    react: "puff",
-    spawn: { at: "rock", p: 0.02, n: [1, 1], r: 1, dy: [2, 5], minY: 141 },
-    rows: ["..nnnnnn..", ".nkknnkkn.", "ennnnnnnnt", ".nwknnkwn.", "..wwwwww.."],
-    pal: { n: "#b8a078", k: "#1a1a1a", w: "#f4f0e8", t: "#8a7448", e: "#000" }
-  },
   // ---- 第十八批生物：蝴蝶魚、月蝶魚、少女魚、海豬魚、鸚哥魚、叉鼻魨、箱魨、單棘魨、棘魨、擬鮋、飛角魚、鮃、七夕魚、蛇鰻（只加單獨、成對或小家族的）（習性查證見 SPEC） ----
   {
     key: "bennett",
@@ -4912,7 +4886,7 @@ const SPECIES = [
   },
   {
     key: "swallowtail",
-    name: "\u6708\u8776\u9B5A\uFF08\u9ED1\u6591\uFF09",
+    name: "\u9ED1\u7D0B\u9830\u523A\u9B5A",
     fine: 30,
     hw: 5.5,
     hh: 2.5,
@@ -4925,7 +4899,7 @@ const SPECIES = [
   },
   {
     key: "orangebanded",
-    name: "\u8910\u5E36\u5C11\u5973\u9B5A",
+    name: "\u91D1\u6591\u5C11\u5973\u9B5A",
     fine: 20,
     hw: 4,
     hh: 2.5,
@@ -4951,7 +4925,7 @@ const SPECIES = [
   },
   {
     key: "stareye",
-    name: "\u661F\u773C\u7D62\u9E1A\u54E5\u9B5A",
+    name: "\u5361\u7F85\u9E1A\u9BC9",
     fine: 20,
     hw: 5.5,
     hh: 2.5,
@@ -4961,19 +4935,6 @@ const SPECIES = [
     spawn: { at: "reef", p: 0.02, n: [1, 3], r: 8, dy: [3, 8] },
     rows: ["..gggggg...", ".pgggnnnn.g", "epgggnnnngg", ".pgggnnnn.g", "..gggggg..."],
     pal: { g: "#3a9a90", n: "#7a5a70", p: "#f080a0", e: "#000" }
-  },
-  {
-    key: "ember2",
-    name: "\u7D05\u7D2B\u9E1A\u54E5\u9B5A",
-    fine: 20,
-    hw: 6.5,
-    hh: 2.5,
-    left: true,
-    move: "hover",
-    react: "flee",
-    spawn: { at: "rock", p: 0.02, n: [1, 2], r: 8, dy: [4, 10] },
-    rows: ["...nnnnppp...", ".cnnnnnpppp.p", "ecnnnnnpppppp", ".cnnnnnpppp.p", "...nnnnppp..."],
-    pal: { n: "#7a3a4a", p: "#e8a0a8", c: "#40c0b0", e: "#000" }
   },
   {
     key: "stripedpuffer",
@@ -5018,7 +4979,7 @@ const SPECIES = [
   },
   {
     key: "blackbelly",
-    name: "\u6BD2\u68D8\u543B\u68D8\u9B68",
+    name: "\u6BD2\u543B\u68D8\u9B68",
     fine: 20,
     hw: 5.5,
     hh: 2.5,
@@ -5261,7 +5222,7 @@ const SPECIES = [
   },
   {
     key: "leopardhind",
-    name: "\u8C79\u7D0B\u4E5D\u523A\u9BA8",
+    name: "\u8C79\u7D0B\u4E5D\u68D8\u9BA8",
     fine: 20,
     hw: 5,
     hh: 2,
@@ -5276,7 +5237,7 @@ const SPECIES = [
   // ---- 第二十批生物：海加深到 30 公尺後補上的三種（習性查證見 SPEC） ----
   {
     key: "crosshatch",
-    name: "\u9EC3\u5C3E\u8774\u8776\u9B5A",
+    name: "\u7D05\u5C3E\u8774\u8776\u9B5A",
     fine: 20,
     hw: 4.5,
     hh: 3,
@@ -5346,7 +5307,7 @@ const SPECIES = [
   },
   {
     key: "barredmoray",
-    name: "\u591A\u5E36\u86C7\u9BD9",
+    name: "\u591A\u74B0\u876E\u9BD9",
     fine: 30,
     hw: 4.5,
     hh: 1.5,

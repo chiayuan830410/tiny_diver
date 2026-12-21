@@ -901,8 +901,6 @@ export const SPECIES: Species[] = [
     rows: ['...owowok.', '..oowowoo.', 'eeowowowoo', '..oowowoo.', '...owowo..'], pal: { o: '#f08a30', w: '#f4f4f0', k: '#111', e: '#000' } },
   { key: 'cigar', name: '管唇魚', fine: 10, hw: 7, hh: 1.5, left: true, move: 'hover', react: 'flee', spawn: { at: 'reef', p: 0.02, n: [1, 1], r: 8, dy: [3, 8] },
     rows: ['.gggggggggggg.', 'ekkkkkkkkkkkgg', '.yyyyyyyyyyy..'], pal: { g: '#7a8a4a', k: '#3a4a2a', y: '#d8d090', e: '#000' } },
-    rows: ['...gggggggg...', '.ggpgpgpgpgg.g', 'egpgpgpgpgpggg', '.ggpgpgpgpgg.g', '...gggggggg...'], pal: { g: '#2a9a78', p: '#f080a0', e: '#000' } },
-    rows: ['..nnnnnn..', '.nkknnkkn.', 'ennnnnnnnt', '.nwknnkwn.', '..wwwwww..'], pal: { n: '#b8a078', k: '#1a1a1a', w: '#f4f0e8', t: '#8a7448', e: '#000' } },
   // ---- 第十八批生物：蝴蝶魚、月蝶魚、少女魚、海豬魚、鸚哥魚、叉鼻魨、箱魨、單棘魨、棘魨、擬鮋、飛角魚、鮃、七夕魚、蛇鰻（只加單獨、成對或小家族的）（習性查證見 SPEC） ----
   { key: 'bennett', name: '本氏蝴蝶魚', fine: 20, hw: 4, hh: 3, left: true, move: 'hover', react: 'flee', spawn: { at: 'coral', p: 0.02, n: [2, 2], r: 5 },
     rows: ['..yyyy..', '.yybbyy.', 'kyybkbyy', 'eyyybyyy', '.ybyyyy.', '..byyy..'], pal: { y: '#ffd820', b: '#40a0f0', k: '#111', e: '#fff' } },
@@ -916,7 +914,6 @@ export const SPECIES: Species[] = [
     rows: ['.cococo.', 'ecococok', '.cococo.'], pal: { c: '#30a8b8', o: '#f08a40', k: '#111', e: '#000' } },
   { key: 'stareye', name: '卡羅鸚鯉', fine: 20, hw: 5.5, hh: 2.5, left: true, move: 'hover', react: 'flee', spawn: { at: 'reef', p: 0.02, n: [1, 3], r: 8, dy: [3, 8] },
     rows: ['..gggggg...', '.pgggnnnn.g', 'epgggnnnngg', '.pgggnnnn.g', '..gggggg...'], pal: { g: '#3a9a90', n: '#7a5a70', p: '#f080a0', e: '#000' } },
-    rows: ['...nnnnppp...', '.cnnnnnpppp.p', 'ecnnnnnpppppp', '.cnnnnnpppp.p', '...nnnnppp...'], pal: { n: '#7a3a4a', p: '#e8a0a8', c: '#40c0b0', e: '#000' } },
   { key: 'stripedpuffer', name: '菲律賓叉鼻魨', fine: 20, hw: 5, hh: 2.5, left: true, move: 'hover', react: 'puff', fleeSpeed: 10, spawn: { at: 'sand', p: 0.06, n: [1, 1], r: 5, dy: [3, 8], maxY: 188 },
     rows: ['..nnnnnn..', '.wkwkwkwk.', 'enknknknkt', '.wkwkwkwk.', '..wwwwww..'], pal: { n: '#c8b890', k: '#3a3020', w: '#f0e8d0', t: '#8a7a50', e: '#000' } },
   { key: 'reticbox', name: '藍帶箱魨', fine: 20, hw: 3.5, hh: 2, left: true, move: 'hover', react: 'flee', fleeSpeed: 12, spawn: { at: 'coral', p: 0.02, n: [1, 2], r: 4, maxY: 141 },
