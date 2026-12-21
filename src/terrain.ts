@@ -1,5 +1,5 @@
 // 地形：全部由種子決定，主機和每個玩家算出來都一樣，所以不用透過網路傳。
-import { SAND_Y, CELL, COACH_ALT, COACH_RISE, REEF_EXTRA } from './rules.js';
+import { SAND_Y, CELL, COACH_ALT, COACH_RISE } from './rules.js';
 import { hash } from './util.js';
 
 export type LandmarkType = 'rocks' | 'reef' | 'cave' | 'wreck' | 'plane';
@@ -61,7 +61,7 @@ export function gh(seed: number, x: number): number {
     const r2 = hash((seed * 577 + i2 * 811) | 0), r3 = hash((seed * 577 + (i2 + 1) * 811) | 0);
     if (n > 0 && fade > 0) {
       const rough = (r2 + (r3 - r2) * f2) * 9 + (hash((seed * 13 + col * 7) | 0) - 0.5) * 3;
-      v = Math.round((n * 34 + 5 + rough + Math.sqrt(n) * REEF_EXTRA) * Math.min(1, fade * 1.4) * Math.min(1, (cxm - 70) / 60));   // 海加深後，大礁長得更高，礁頂維持在原本的深度
+      v = Math.round((n * 34 + 5 + rough) * Math.min(1, fade * 1.4) * Math.min(1, (cxm - 70) / 60));
     }
     if (v < 3) v = 0;
   }

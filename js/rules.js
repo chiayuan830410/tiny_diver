@@ -5,7 +5,6 @@ const PHONE_MAX = 500;
 const PXM = 16 / 1.7;
 const WORLD_H = 298;
 const SAND_Y = WORLD_H - 16;
-const REEF_EXTRA = 68;
 const SURFACE_Y = 7;
 const BOTTOM_T = 180;
 const AIR_START = 200, AIR_MID = 100, AIR_END = 50;
@@ -139,7 +138,6 @@ export {
   REACH_MAX,
   REACH_MIN,
   REACH_T,
-  REEF_EXTRA,
   RETOUCH_T,
   RING_FINE,
   RING_M,

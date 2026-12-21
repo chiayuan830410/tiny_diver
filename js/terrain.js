@@ -1,5 +1,5 @@
-import { SAND_Y, CELL, COACH_ALT, COACH_RISE, REEF_EXTRA } from "./rules.js?v=d1d696cea3";
-import { hash } from "./util.js?v=d1d696cea3";
+import { SAND_Y, CELL, COACH_ALT, COACH_RISE } from "./rules.js?v=48ae63ed01";
+import { hash } from "./util.js?v=48ae63ed01";
 const ZONE = 480;
 const LM_TYPES = ["rocks", "reef", "cave", "wreck", "plane"];
 const LM_W = { rocks: 126, reef: 120, cave: 130, wreck: 150, plane: 112 };
@@ -52,7 +52,7 @@ function gh(seed, x) {
     const r2 = hash(seed * 577 + i2 * 811 | 0), r3 = hash(seed * 577 + (i2 + 1) * 811 | 0);
     if (n > 0 && fade > 0) {
       const rough = (r2 + (r3 - r2) * f2) * 9 + (hash(seed * 13 + col * 7 | 0) - 0.5) * 3;
-      v = Math.round((n * 34 + 5 + rough + Math.sqrt(n) * REEF_EXTRA) * Math.min(1, fade * 1.4) * Math.min(1, (cxm - 70) / 60));
+      v = Math.round((n * 34 + 5 + rough) * Math.min(1, fade * 1.4) * Math.min(1, (cxm - 70) / 60));
     }
     if (v < 3) v = 0;
   }
