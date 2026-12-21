@@ -64,7 +64,7 @@ export interface Diver {
   ck: boolean;             // 這次伸手已經碰到珊瑚了
   lock: number;            // 入水動畫還剩幾秒（這段時間不能操作）
   far: number; uns: number;   // 圈外、太遠的累計秒數
-  dpv: number;                // 水推剩餘秒數
+  dpv: number; dpvN: number;  // 水推剩餘秒數、個人已經領過幾次
   dex: Set<string>;        // 這一局摸到過的物種
   log: DiveLog;            // 潛水日誌用的記錄
   inp: { dx: number; dy: number; k: number };

@@ -1,11 +1,11 @@
-import { BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP } from "../rules.js?v=896c09b0ad";
-import { rand, randIn } from "../util.js?v=896c09b0ad";
-import { PH } from "./types.js?v=896c09b0ad";
-import { stepDive, stepEntry, BOAT_X, DECK_Y, ENTRY_GAP } from "./dive.js?v=896c09b0ad";
-import { stepCoach } from "./coach.js?v=896c09b0ad";
-import { spawnAround } from "./spawn.js?v=896c09b0ad";
-import { stepCreatures } from "./creatures.js?v=896c09b0ad";
-import { stepDiver } from "./touch.js?v=896c09b0ad";
+import { BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP } from "../rules.js?v=3b56e1ba91";
+import { rand, randIn } from "../util.js?v=3b56e1ba91";
+import { PH } from "./types.js?v=3b56e1ba91";
+import { stepDive, stepEntry, BOAT_X, DECK_Y, ENTRY_GAP } from "./dive.js?v=3b56e1ba91";
+import { stepCoach } from "./coach.js?v=3b56e1ba91";
+import { spawnAround } from "./spawn.js?v=3b56e1ba91";
+import { stepCreatures } from "./creatures.js?v=3b56e1ba91";
+import { stepDiver } from "./touch.js?v=3b56e1ba91";
 function newDiver(id, i) {
   return {
     id,
@@ -25,6 +25,7 @@ function newDiver(id, i) {
     far: 0,
     uns: 0,
     dpv: 0,
+    dpvN: 0,
     dex: /* @__PURE__ */ new Set(),
     log: { maxY: 0, sumY: 0, t: 0, prof: [], seen: /* @__PURE__ */ new Set(), touched: {}, nTouch: 0, earn: 0, nCaught: 0, caught: 0, nHurt: 0, hurt: 0, follow: 0, nCoral: 0, coral: 0 },
     inp: { dx: 0, dy: 0, k: 0 }

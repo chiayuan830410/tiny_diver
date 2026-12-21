@@ -1,8 +1,8 @@
-import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=896c09b0ad";
-import { coachY } from "../terrain.js?v=896c09b0ad";
-import { clamp, fmt } from "../util.js?v=896c09b0ad";
-import { PH } from "../sim/types.js?v=896c09b0ad";
-import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=896c09b0ad";
+import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=3b56e1ba91";
+import { coachY } from "../terrain.js?v=3b56e1ba91";
+import { clamp, fmt } from "../util.js?v=3b56e1ba91";
+import { PH } from "../sim/types.js?v=3b56e1ba91";
+import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=3b56e1ba91";
 const S = {
   on: false,
   // 正在潛水（畫遊戲畫面）
@@ -132,7 +132,7 @@ function applySnap(s) {
       continue;
     }
     if (kind === "v") {
-      S.pops.push({ x, y, txt: `\u5168\u968A\u8CFA\u5230 ${fmt(+e[4] * DPV_SCORE)}\uFF01\u6C34\u63A8 ${DPV_T} \u79D2`, col: "#7dff7d", age: 0 });
+      S.pops.push({ x, y, txt: `${e[5] ? "\u5168\u968A" : ""}\u8CFA\u5230 ${fmt(+e[4] * DPV_SCORE)}\uFF01\u6C34\u63A8 ${DPV_T} \u79D2`, col: "#7dff7d", age: 0 });
       if (mine) sfx.dpv();
       continue;
     }

@@ -28,7 +28,7 @@ export function stepCoach(g: Game, dt: number): void {
   // 水推：全員的分數加起來每破一個 500 萬，全隊和教練一起拿
   let total = 0; for (const d of g.divers.values()) total += d.score;
   const earned = Math.floor(total / DPV_SCORE);
-  if (earned > g.dpvN) { g.dpvN = earned; c.dpv = DPV_T; for (const d of g.divers.values()) { d.dpv = DPV_T; g.ev.push(['v', d.id, Math.round(d.x * 10) / 10, Math.round(d.y * 10) / 10, earned]); } }
+  if (earned > g.dpvN) { g.dpvN = earned; c.dpv = DPV_T; for (const d of g.divers.values()) { d.dpv = DPV_T; if (g.divers.size > 1) g.ev.push(['v', d.id, Math.round(d.x * 10) / 10, Math.round(d.y * 10) / 10, earned, 1]); } }   // 單機時跟個人的是同一件事，提示只跳個人的
   if (c.dpv > 0) c.dpv -= dt;
   const COACH_SPEED = COACH_BASE * (c.dpv > 0 ? DPV_MULT : 1);
   c.timer -= dt;

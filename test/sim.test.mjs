@@ -199,6 +199,13 @@ test('集合：搖鈴 10 秒後集合 3 秒，不在圈內每秒 1 萬；太遠�
   b.x = -260; run(g, 3.05); assert.equal(b.score, -33, '離教練 20 公尺外每秒 1 千');
 });
 
+test('水推：個人每賺到 500 萬，自己拿一次', () => {
+  const g = newGame([{ id: 'A', name: 'a', ci: 0 }, { id: 'B', name: 'b', ci: 1 }], 7); g.ph = PH.BOTTOM;
+  const a = g.divers.get('A'), b = g.divers.get('B'); a.lock = b.lock = 0; a.x = b.x = g.coach.x - 20; a.y = b.y = g.coach.y;
+  g.dpvN = 99; a.score = 5100; stepGame(g, 1 / 30);   // 先不看全隊的
+  assert.equal(a.dpvN, 1); assert.ok(a.dpv > 9, 'A 自己到 500 萬，A 拿到'); assert.ok(b.dpv <= 0 && g.coach.dpv <= 0, 'B 和教練沒有');
+});
+
 test('水推：全隊總分每破 500 萬，全隊和教練一起拿', () => {
   const g = newGame([{ id: 'A', name: 'a', ci: 0 }, { id: 'B', name: 'b', ci: 1 }], 7); g.ph = PH.BOTTOM;
   const a = g.divers.get('A'), b = g.divers.get('B'); a.lock = b.lock = 0; a.x = b.x = g.coach.x - 20; a.y = b.y = g.coach.y;

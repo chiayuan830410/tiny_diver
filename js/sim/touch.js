@@ -9,18 +9,20 @@ import {
   REACH_T,
   RETOUCH_T,
   STUN_T,
+  DPV_SCORE,
+  DPV_T,
   DPV_MULT,
   BONUS_PTS,
   PXM,
   CORAL_FINE,
   CORAL_CD,
   CONTACT_CD
-} from "../rules.js?v=896c09b0ad";
-import { SPECIES } from "../species.js?v=896c09b0ad";
-import { solidAt, lineBlocked, coralAt } from "../terrain.js?v=896c09b0ad";
-import { clamp, r1, bonusMult } from "../util.js?v=896c09b0ad";
-import { coachSees, coachDist } from "./coach.js?v=896c09b0ad";
-import { onTouched, hurt } from "./creatures.js?v=896c09b0ad";
+} from "../rules.js?v=3b56e1ba91";
+import { SPECIES } from "../species.js?v=3b56e1ba91";
+import { solidAt, lineBlocked, coralAt } from "../terrain.js?v=3b56e1ba91";
+import { clamp, r1, bonusMult } from "../util.js?v=3b56e1ba91";
+import { coachSees, coachDist } from "./coach.js?v=3b56e1ba91";
+import { onTouched, hurt } from "./creatures.js?v=3b56e1ba91";
 function reachExt(rt) {
   const t = REACH_T - rt;
   return t < 0.18 ? t / 0.18 : t < 0.28 ? 1 : Math.max(0, 1 - (t - 0.28) / 0.12);
@@ -102,6 +104,12 @@ function stepDiver(g, d, dt) {
   if (m > 1) {
     dx /= m;
     dy /= m;
+  }
+  const earned = Math.floor(d.score / DPV_SCORE);
+  if (earned > d.dpvN) {
+    d.dpvN = earned;
+    d.dpv = DPV_T;
+    g.ev.push(["v", d.id, r1(d.x), r1(d.y), earned, 0]);
   }
   if (d.dpv > 0) d.dpv -= dt;
   const sp = (d.rt > 0 ? DIVER_SPEED * 0.2 : d.ch > 0 ? DIVER_SPEED * 0.6 : DIVER_SPEED) * (d.dpv > 0 ? DPV_MULT : 1);

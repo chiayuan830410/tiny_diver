@@ -74,7 +74,7 @@ export function applySnap(s: Snap): void {
     if (kind === 'e') { S.bites.push({ x, y, age: 0 }); continue; }
     if (kind === 's') { S.splashes.push({ x, y, age: 0 }); sfx.splash(); continue; }
     if (kind === 'b') { S.splashes.push({ x, y, age: 0 }); continue; }   // 換氣噴出的水氣（沒有聲音）
-    if (kind === 'v') { S.pops.push({ x, y, txt: `全隊賺到 ${fmt(+e[4] * DPV_SCORE)}！水推 ${DPV_T} 秒`, col: '#7dff7d', age: 0 }); if (mine) sfx.dpv(); continue; }
+    if (kind === 'v') { S.pops.push({ x, y, txt: `${e[5] ? '全隊' : ''}賺到 ${fmt(+e[4] * DPV_SCORE)}！水推 ${DPV_T} 秒`, col: '#7dff7d', age: 0 }); if (mine) sfx.dpv(); continue; }
     if (kind === 'f') {
       const why = FINE_TXT[+e[5]];
       S.pops.push({ x, y, txt: `${why} −${fmt(+e[4])}`, col: '#ff5b5b', age: 0 });
