@@ -1,5 +1,5 @@
-import { SAND_Y, CELL, COACH_ALT, COACH_RISE } from "./rules.js?v=aafe4e442b";
-import { hash } from "./util.js?v=aafe4e442b";
+import { SAND_Y, CELL, COACH_ALT, COACH_RISE } from "./rules.js?v=4216ef94cf";
+import { hash } from "./util.js?v=4216ef94cf";
 const ZONE = 480;
 const LM_TYPES = ["rocks", "reef", "cave", "wreck", "plane"];
 const LM_W = { rocks: 126, reef: 120, cave: 130, wreck: 150, plane: 112 };
