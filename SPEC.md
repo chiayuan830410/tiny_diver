@@ -124,7 +124,7 @@ Ken 看過調查後選 A：維持下面的做法，不加全螢幕按鈕。
 | 等船 | 不罰，可以摸 | Ken |
 | 船到 | 不在 1 公尺內 → 沒上船，歸零 | Ken |
 
-## 8. 生物（609 種）
+## 8. 生物（606 種）
 
 「反應」是被摸之後。「捕食」是牠會吃誰。金額單位：萬。
 
@@ -323,6 +323,62 @@ Ken 看過調查後選 A：維持下面的做法，不加全螢幕按鈕。
 - 地紋芋螺在野外是 6～17 公尺的沙地；遊戲的淺沙地只有礁台頂（約 5 公尺），所以放寬成 5 公尺起。
 - 加了礁台頂的沙地之後再量（472 種、模擬 400 局）：出現機率是 0 的只剩地紋芋螺一種，已用上一條處理。
 - 改完量到的（模擬 400 局）：出現機率是 0 的從 32 種剩 5 種——考氏鰭天竺鯛、紅鰭冠海龍、菲律賓叉鼻魨、顯盤雀鯛、側帶海豬魚。後三種要「淺的沙地」（礁台上的潟湖沙地），這次沒做；前兩種還沒查原因。
+
+#### 中文名核對結果（2026-12-21，Ken 要求；Opus 用台灣物種名錄 TaiCOL 逐筆查）
+
+查了第五批還沒核對的 17 筆、第六批 22 筆、第七到二十一批 230 筆，共 269 筆：跟 TaiCOL 主名相同 159 筆、不同 98 筆、TaiCOL 查不到 12 筆。第二十二批以後（無脊椎動物和後面的魚，約 220 筆）還沒核對。
+
+- **處理方式：** 目前的名字如果是 TaiCOL 列出的別名（57 筆）就保留；其餘改成 TaiCOL 的主名，共改了 44 筆。下面各批表格裡還是舊名，以這張對照表和遊戲裡的名字為準。
+- **同一種魚重複加了兩次（Claude 的疏失），刪掉後加的那一筆，總數少 3 種：** 斑點鯨鸚哥魚 Cetoscarus ocellatus（原「雙色鸚哥魚」和「眼斑鯨鸚哥魚」）、紋二齒魨 Diodon liturosus（原「密斑刺魨」和「紋二齒魨」）、紅紫鸚哥魚 Scarus rubroviolaceus（原「鈍頭鸚哥魚」和「紅紫鸚哥魚」）。
+- **沒有改的：** 腸紋冠海龍 Corythoichthys intestinalis——TaiCOL 把這個學名當成紅鰭冠海龍 C. haematopterus 的同物異名，但 FishBase 當成兩種，遊戲裡兩種都有，名字先不動。天竺舵魚——TaiCOL 主名的字（魚字旁加舵）打不出來，用別名。
+- **TaiCOL 查不到、名字沒核對的 12 種：** 黑角鱗魨、紫黃擬雀鯛、考氏鰭天竺鯛、帆鰭笛鯛、侯氏擬花鮨、馬鞍刺蓋魚、眼斑長尾鬚鯊、褶尾蘿蔔魟、藍帶箱魨、金黃無鬚䲁、顯盤雀鯛、棘頰海葵魚。
+
+| 舊名 | 新名 | 學名 |
+|---|---|---|
+| 項帶多棘鱗魨 | 頸帶鼓氣鱗魨 | Sufflamen bursa |
+| 波紋鉤鱗魨 | 波紋鈎鱗魨 | Balistapus undulatus |
+| 密斑刺魨 | 紋二齒魨 | Diodon liturosus |
+| 黑鰭海豬魚 | 雲斑海豬魚 | Halichoeres hortulanus |
+| 鈍頭鸚哥魚 | 紅紫鸚哥魚 | Scarus rubroviolaceus |
+| 黑身馬夫魚 | 黑身立旗鯛 | Heniochus varius |
+| 二色無鬚䲁 | 二色無鬚鳚 | Ecsenius bicolor |
+| 黑帶稀棘䲁 | 黑帶稀棘鳚 | Meiacanthus grammistes |
+| 縱帶盾齒䲁 | 縱帶盾齒鳚 | Aspidontus taeniatus |
+| 細紋鳳䲁 | 細紋唇齒鳚 | Salarias fasciatus |
+| 紫紅擬花鮨 | 靜擬花鮨 | Pseudanthias tuka |
+| 五帶巨齒天竺鯛 | 五線巨齒天竺鯛 | Cheilodipterus quinquelineatus |
+| 副䱵 | 福氏副䱵 | Paracirrhites forsteri |
+| 尖嘴䱵 | 尖吻䱵 | Oxycirrhites typus |
+| 雲紋蛇鯙 | 星帶蝮鯙 | Echidna nebulosa |
+| 邁氏條尾魟 | 邁氏擬條尾魟 | Taeniurops meyeni |
+| 銀帶小體鯡 | 鏽眼銀帶鯡 | Spratelloides delicatulus |
+| 六睛擬鱸 | 太平洋擬鱸 | Parapercis hexophtalma |
+| 黑緣單鰭魚 | 烏伊蘭擬金眼鯛 | Pempheris oualensis |
+| 狐籃子魚 | 單斑臭肚魚 | Siganus vulpinus |
+| 條斑海緋鯉 | 單帶海緋鯉 | Parupeneus barberinus |
+| 逆鉤鰺 | 逆鈎鰺 | Scomberoides lysan |
+| 公牛鯊 | 低鰭真鯊 | Carcharhinus leucas |
+| 弧紋副䱵 | 副䱵 | Paracirrhites arcatus |
+| 巴布亞尖鼻魨 | 索氏尖鼻魨 | Canthigaster papua |
+| 月蝶魚（黑斑） | 黑紋頰刺魚 | Genicanthus melanospilos |
+| 褐帶少女魚 | 金斑少女魚 | Coradion chrysozonus |
+| 星眼絢鸚哥魚 | 卡羅鸚鯉 | Calotomus carolinus |
+| 毒棘吻棘魨 | 毒吻棘魨 | Rhinecanthus verrucosus |
+| 豹紋九刺鮨 | 豹紋九棘鮨 | Cephalopholis leopardus |
+| 黃尾蝴蝶魚 | 紅尾蝴蝶魚 | Chaetodon xanthurus |
+| 多帶蛇鯙 | 多環蝮鯙 | Echidna polyzona |
+| 銀鰭鯊 | 白邊鰭真鯊 | Carcharhinus albimarginatus |
+| 虎鯊 | 鼬鯊 | Galeocerdo cuvier |
+| 琵琶鱝 | 南方龍紋鱝 | Rhynchobatus australiae |
+| 雙色鸚哥魚 | 斑點鯨鸚哥魚 | Cetoscarus ocellatus |
+| 黃顏神仙 | 黃顱蓋刺魚 | Pomacanthus xanthometopon |
+| 克氏海葵魚 | 克氏雙鋸魚 | Amphiprion clarkii |
+| 白條海葵魚 | 白條雙鋸魚 | Amphiprion frenatus |
+| 粉紅海葵魚 | 粉紅雙鋸魚 | Amphiprion perideraion |
+| 鞍斑海葵魚 | 鞍斑雙鋸魚 | Amphiprion polymnus |
+| 白背海葵魚 | 白背雙鋸魚 | Amphiprion sandaracinos |
+| 黑新箭雀鯛 | 黑新刻齒雀鯛 | Neoglyphidodon melas |
+| 櫛齒刺尾鯛 | 漣紋櫛齒刺尾鯛 | Ctenochaetus striatus |
 
 #### 補到 500 種的做法（進行中）
 
