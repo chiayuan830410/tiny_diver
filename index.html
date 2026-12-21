@@ -34,10 +34,10 @@ body{display:flex;align-items:center;justify-content:center}
 #airbar.low b{background:#ff4b4b}
 #banner{position:absolute;left:50%;top:13%;transform:translateX(-50%);padding:.15em .7em;background:#000a;border:2px solid #fff;font-weight:700;white-space:nowrap}
 #banner.red{background:#c0182acc}
-#dc{position:absolute;left:max(1.2%,env(safe-area-inset-left));bottom:max(1.6%,env(safe-area-inset-bottom));width:13.5em;padding:.4em .6em;border-radius:.9em;background:#06131fd9;border:2px solid #9fb3c8;box-shadow:inset 0 0 0 2px #0a2233;color:#b9f5c9;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82em;line-height:1.3;text-shadow:none}
+#dc{position:absolute;left:max(1.2%,env(safe-area-inset-left));bottom:max(1.6%,env(safe-area-inset-bottom));width:max-content;min-width:13em;max-width:60vw;box-sizing:border-box;padding:.4em .7em;border-radius:.9em;background:#06131fd9;border:2px solid #9fb3c8;box-shadow:inset 0 0 0 2px #0a2233;color:#b9f5c9;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82em;line-height:1.3;text-shadow:none}
 #dc small{color:#7fa3b8;font-size:.72em;margin-right:.3em}#dc b{color:#e9fff0}
 #dc .r1,#dc .r2{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;white-space:nowrap}
-#dc .r1 b{font-size:1.7em}#dc .r1 span:last-child{text-align:right}
+#dc .r1{gap:1em}#dc .r1 b{font-size:1.5em}#dc .r1 span{white-space:nowrap}#dc .r1 span:last-child{text-align:right}
 #dc u{flex:1;height:.55em;border:1px solid #9fb3c8;background:#0008;text-decoration:none;align-self:center}#dc u i{display:block;height:100%;background:#4fe08a}
 #dc.low u i{background:#ff4b4b}#dc.low #dcAirRow b{color:#ff8a8a}
 #dc .r3{margin-top:.15em;padding-top:.15em;border-top:1px solid #9fb3c855;color:#ffe14d;white-space:nowrap}#dc .warn{color:#ff6b6b;font-weight:700}
@@ -186,6 +186,6 @@ body.portrait{align-items:flex-start}
 </div>
 
 <script src="js/peerjs.min.js"></script>
-<script type="module" src="js/main.js?v=1.0.1"></script>
+<script type="module" src="js/main.js?v=1.0.2"></script>
 </body>
 </html>
