@@ -14,12 +14,30 @@ export function drawIdle(now: number): void {
 }
 
 /** 有上船的潛水員一個一個游到船尾、爬梯子上船、站在甲板上；第一名戴皇冠；沒上船的留在海裡漂 */
+/** 結算的背景。夜潛的結算也是晚上：畫完之後整個壓暗，再加一盞暖色的燈（船艙的燈或沙灘的營火） */
 export function drawResult(now: number): void {
-  const { W, H } = view, t = now / 1000, ts = (now - RES.t0) / 1000, y0 = Math.round(H * 0.62), bob = Math.floor(t * 2) % 2;
+  drawResultScene(now);
+  const L0 = RES.res[0]?.log; if (!L0?.night) return;
+  const { W, H } = view, t = now / 1000, y0 = Math.round(H * 0.62), shore = L0.seed < 0;
+  ctx.fillStyle = 'rgba(3,7,22,0.5)'; ctx.fillRect(0, 0, W, H);
+  const lx = shore ? Math.round(W * 0.22) : Math.round(W * 0.07) + Math.min(150, Math.round(W * 0.5)) - 25, ly = shore ? y0 - 12 : y0 - 22, r = (shore ? 90 : 70) * (1 + Math.sin(t * 9) * 0.04);
+  const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, r); g.addColorStop(0, 'rgba(255,214,130,0.5)'); g.addColorStop(0.5, 'rgba(255,190,100,0.22)'); g.addColorStop(1, 'rgba(255,180,90,0)');
+  ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(lx - r, ly - r, r * 2, r * 2); ctx.globalCompositeOperation = 'source-over';
+  if (shore) { const fl = Math.floor(t * 8) % 3; ctx.fillStyle = '#5b3a1a'; ctx.fillRect(lx - 6, ly + 8, 12, 2); ctx.fillStyle = '#ff9a2e'; ctx.fillRect(lx - 2 + fl, ly + 2 - fl, 4, 6 + fl); ctx.fillStyle = '#ffe14d'; ctx.fillRect(lx - 1, ly + 5, 3, 3); }   // 營火
+  else { ctx.fillStyle = '#ffe9a0'; ctx.fillRect(lx - 1, ly, 3, 3); }   // 船艙上的燈
+}
+function drawResultScene(now: number): void {
+  const { W, H } = view, t = now / 1000, ts = (now - RES.t0) / 1000, y0 = Math.round(H * 0.62), bob = Math.floor(t * 2) % 2, night = !!RES.res[0]?.log.night;
   view.camX = 0; view.camY = 0;
+  if (night) {   // 夜空：月亮和星星
+    ctx.fillStyle = '#0b1233'; ctx.fillRect(0, 0, W, y0);
+    ctx.fillStyle = '#fff6c8'; ctx.fillRect(W - 34, 12, 10, 10); ctx.fillStyle = '#0b1233'; ctx.fillRect(W - 30, 10, 8, 8);
+    for (let k = 0; k < 30; k++) { const sx = (k * 97 + 13) % W, sy = (k * 53 + 7) % Math.max(1, y0 - 8); if (Math.floor(t * 2 + k) % 7) { ctx.fillStyle = k % 3 ? '#cfd8ff' : '#ffffff'; ctx.fillRect(sx, sy, 1, 1); } }
+  } else {
   ctx.fillStyle = '#bfe6ff'; ctx.fillRect(0, 0, W, y0);
   ctx.fillStyle = '#fff2a8'; ctx.fillRect(W - 34, 12, 12, 12); ctx.fillStyle = '#fff';
   for (let j = 0; j < 3; j++) { const x = (j * 110 + Math.floor(t * 3)) % (W + 40) - 30; ctx.fillRect(x, 16 + j * 9, 24, 3); ctx.fillRect(x + 6, 13 + j * 9, 12, 3); }
+  }
   for (let y = y0; y < H; y += 6) { const f = (y - y0) / (H - y0) * 0.5; ctx.fillStyle = `rgb(${mix(70, 8, f)},${mix(180, 44, f)},${mix(228, 98, f)})`; ctx.fillRect(0, y, W, 6); }
   ctx.fillStyle = '#d8f3ff'; for (let x = 0; x < W; x += 4) ctx.fillRect(x, y0 + (Math.floor(x / 4 + t * 3) % 2), 4, 2);
   if ((RES.res[0]?.log.seed ?? 1) < 0) { drawShoreResult(W, H, t, ts, y0); return; }   // 岸潛：大家走上沙灘

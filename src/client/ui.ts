@@ -51,6 +51,7 @@ function renderDex(thisGame: string[]): void {
   for (const k of thisGame) all.add(k);
   store('dtg-dex', JSON.stringify([...all]));
   const live = SPECIES.filter(s => !s.parked), total = live.length, box = $('dex'), have = live.filter(s => all.has(s.key)).length;   // 暫時不出現的生物不算進圖鑑
+  { const L0 = RES.res[0]?.log, tt = document.getElementById('resTitle'); if (tt && L0) tt.textContent = (L0.seed < 0 ? '上岸結算' : '上船結算') + (L0.night ? '（夜潛）' : ''); }
   $('dexTitle').textContent = `圖鑑 ${have}／${total}` + (fresh.size ? `（這一局新解鎖 ${fresh.size} 種）` : '');
   box.textContent = '';
   let no = 0;

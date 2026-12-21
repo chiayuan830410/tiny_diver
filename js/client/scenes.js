@@ -1,6 +1,6 @@
-import { COLORS } from "../rules.js?v=1.0.14";
-import { ctx, view, label, place, pruneLabels, clearLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.14";
-import { COACH, DIVERS, STAND, STAND_COACH, CROWN } from "./sprites.js?v=1.0.14";
+import { COLORS } from "../rules.js?v=1.0.16";
+import { ctx, view, label, place, pruneLabels, clearLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.16";
+import { COACH, DIVERS, STAND, STAND_COACH, CROWN } from "./sprites.js?v=1.0.16";
 const RES = { on: false, res: [], t0: 0 };
 function drawIdle(now) {
   const { W, H } = view, t = now / 1e3;
@@ -13,18 +13,63 @@ function drawIdle(now) {
   clearLabels();
 }
 function drawResult(now) {
-  const { W, H } = view, t = now / 1e3, ts = (now - RES.t0) / 1e3, y0 = Math.round(H * 0.62), bob = Math.floor(t * 2) % 2;
+  drawResultScene(now);
+  const L0 = RES.res[0]?.log;
+  if (!L0?.night) return;
+  const { W, H } = view, t = now / 1e3, y0 = Math.round(H * 0.62), shore = L0.seed < 0;
+  ctx.fillStyle = "rgba(3,7,22,0.5)";
+  ctx.fillRect(0, 0, W, H);
+  const lx = shore ? Math.round(W * 0.22) : Math.round(W * 0.07) + Math.min(150, Math.round(W * 0.5)) - 25, ly = shore ? y0 - 12 : y0 - 22, r = (shore ? 90 : 70) * (1 + Math.sin(t * 9) * 0.04);
+  const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, r);
+  g.addColorStop(0, "rgba(255,214,130,0.5)");
+  g.addColorStop(0.5, "rgba(255,190,100,0.22)");
+  g.addColorStop(1, "rgba(255,180,90,0)");
+  ctx.globalCompositeOperation = "lighter";
+  ctx.fillStyle = g;
+  ctx.fillRect(lx - r, ly - r, r * 2, r * 2);
+  ctx.globalCompositeOperation = "source-over";
+  if (shore) {
+    const fl = Math.floor(t * 8) % 3;
+    ctx.fillStyle = "#5b3a1a";
+    ctx.fillRect(lx - 6, ly + 8, 12, 2);
+    ctx.fillStyle = "#ff9a2e";
+    ctx.fillRect(lx - 2 + fl, ly + 2 - fl, 4, 6 + fl);
+    ctx.fillStyle = "#ffe14d";
+    ctx.fillRect(lx - 1, ly + 5, 3, 3);
+  } else {
+    ctx.fillStyle = "#ffe9a0";
+    ctx.fillRect(lx - 1, ly, 3, 3);
+  }
+}
+function drawResultScene(now) {
+  const { W, H } = view, t = now / 1e3, ts = (now - RES.t0) / 1e3, y0 = Math.round(H * 0.62), bob = Math.floor(t * 2) % 2, night = !!RES.res[0]?.log.night;
   view.camX = 0;
   view.camY = 0;
-  ctx.fillStyle = "#bfe6ff";
-  ctx.fillRect(0, 0, W, y0);
-  ctx.fillStyle = "#fff2a8";
-  ctx.fillRect(W - 34, 12, 12, 12);
-  ctx.fillStyle = "#fff";
-  for (let j = 0; j < 3; j++) {
-    const x = (j * 110 + Math.floor(t * 3)) % (W + 40) - 30;
-    ctx.fillRect(x, 16 + j * 9, 24, 3);
-    ctx.fillRect(x + 6, 13 + j * 9, 12, 3);
+  if (night) {
+    ctx.fillStyle = "#0b1233";
+    ctx.fillRect(0, 0, W, y0);
+    ctx.fillStyle = "#fff6c8";
+    ctx.fillRect(W - 34, 12, 10, 10);
+    ctx.fillStyle = "#0b1233";
+    ctx.fillRect(W - 30, 10, 8, 8);
+    for (let k = 0; k < 30; k++) {
+      const sx = (k * 97 + 13) % W, sy = (k * 53 + 7) % Math.max(1, y0 - 8);
+      if (Math.floor(t * 2 + k) % 7) {
+        ctx.fillStyle = k % 3 ? "#cfd8ff" : "#ffffff";
+        ctx.fillRect(sx, sy, 1, 1);
+      }
+    }
+  } else {
+    ctx.fillStyle = "#bfe6ff";
+    ctx.fillRect(0, 0, W, y0);
+    ctx.fillStyle = "#fff2a8";
+    ctx.fillRect(W - 34, 12, 12, 12);
+    ctx.fillStyle = "#fff";
+    for (let j = 0; j < 3; j++) {
+      const x = (j * 110 + Math.floor(t * 3)) % (W + 40) - 30;
+      ctx.fillRect(x, 16 + j * 9, 24, 3);
+      ctx.fillRect(x + 6, 13 + j * 9, 12, 3);
+    }
   }
   for (let y = y0; y < H; y += 6) {
     const f = (y - y0) / (H - y0) * 0.5;

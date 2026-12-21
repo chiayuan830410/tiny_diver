@@ -1,13 +1,13 @@
-import { COLORS, MAX_PLAYERS } from "../rules.js?v=1.0.14";
-import { SPECIES } from "../species.js?v=1.0.14";
-import { fmt } from "../util.js?v=1.0.14";
-import { $, esc, store } from "./dom.js?v=1.0.14";
-import { S, resetState } from "./state.js?v=1.0.14";
-import { isTouch } from "./input.js?v=1.0.14";
-import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=1.0.14";
-import { clearLabels, resize } from "./view.js?v=1.0.14";
-import { CREATURES } from "./sprites.js?v=1.0.14";
-import { RES } from "./scenes.js?v=1.0.14";
+import { COLORS, MAX_PLAYERS } from "../rules.js?v=1.0.16";
+import { SPECIES } from "../species.js?v=1.0.16";
+import { fmt } from "../util.js?v=1.0.16";
+import { $, esc, store } from "./dom.js?v=1.0.16";
+import { S, resetState } from "./state.js?v=1.0.16";
+import { isTouch } from "./input.js?v=1.0.16";
+import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=1.0.16";
+import { clearLabels, resize } from "./view.js?v=1.0.16";
+import { CREATURES } from "./sprites.js?v=1.0.16";
+import { RES } from "./scenes.js?v=1.0.16";
 function updateTouchUI() {
   $("touch").classList.toggle("hidden", !(isTouch && S.on));
 }
@@ -63,6 +63,10 @@ function renderDex(thisGame) {
   for (const k of thisGame) all.add(k);
   store("dtg-dex", JSON.stringify([...all]));
   const live = SPECIES.filter((s) => !s.parked), total = live.length, box = $("dex"), have = live.filter((s) => all.has(s.key)).length;
+  {
+    const L0 = RES.res[0]?.log, tt = document.getElementById("resTitle");
+    if (tt && L0) tt.textContent = (L0.seed < 0 ? "\u4E0A\u5CB8\u7D50\u7B97" : "\u4E0A\u8239\u7D50\u7B97") + (L0.night ? "\uFF08\u591C\u6F5B\uFF09" : "");
+  }
   $("dexTitle").textContent = `\u5716\u9451 ${have}\uFF0F${total}` + (fresh.size ? `\uFF08\u9019\u4E00\u5C40\u65B0\u89E3\u9396 ${fresh.size} \u7A2E\uFF09` : "");
   box.textContent = "";
   let no = 0;
