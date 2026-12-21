@@ -6,7 +6,7 @@ const PXM = 16 / 1.7;
 const WORLD_H = 298;
 const SAND_Y = WORLD_H - 16;
 const SURFACE_Y = 7;
-const SHORE_SLOPE = 600;
+const SHORE_SLOPE = 900;
 const SHORE_MIN = 20;
 const SHORE_ENTRY_T = 5, SHORE_OUT_T = 3;
 const BEACH_Y = -10;
