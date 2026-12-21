@@ -77,6 +77,7 @@ export const ACTIVE_R = 270;                  // 只計算潛水員周圍這個�
 export const VIEW_X = 210, VIEW_Y = 270;      // 只傳送玩家周圍這個範圍內的生物
 export const ROOF_GAP = 10;                   // 魚離頭上的岩頂至少要多遠（像素，約 1 公尺）
 export const ZONE_SCHOOLS_MEAN = 2.5;         // 每一段海域會出現幾種魚群：常態分布的平均
+export const ZONE_SCHOOLS_BASE = 15;              // 上面的平均和標準差是名單 15 種時的數字；名單變長就等比例放大
 export const ZONE_SCHOOLS_SD = 1;             // 標準差（調大，出現很多種的機會就變高）
 export const CALM_SPEED = 22;                 // 平靜後游回去的速度
 export const FLEE_T: [number, number] = [1.6, 2.4];     // 受驚後逃多久

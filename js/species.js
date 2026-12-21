@@ -61,25 +61,6 @@ function scaleRows(rows, k) {
   return out;
 }
 const barRows = (rows, from, to, every) => rows.map((r, y) => y < rows.length * 0.6 ? [...r].map((ch, x) => ch === from && x % every === 0 && x > 4 ? to : ch).join("") : r);
-const T = {
-  bfly: ["..fff..", ".aabaa.", "eaabaat", "kaabaat", ".aabaa.", "..fff.."],
-  longnose: ["...fff..", "..aaaaa.", "eekaaaat", "..kaaaat", "..aaaaa.", "...fff.."],
-  angel: ["..aaaaa..", ".abababa.", "eaabababt", "aabababat", ".abababa.", "..aaaaa.."],
-  angelS: [".aaa.", "eaabt", "aabbt", ".aaa."],
-  grouper: ["....bbbbbb....", "..bbbdbbbdbb..", ".bebbbbdbbbbb.t", "lbbbdbbbbbdbbtt", "lbbbbbdbbbbbbtt", ".bbdbbbbbdbbb.t", "..bbbbbdbbbb..", "....bbbbbb...."],
-  hind: ["..aaaaa..", ".abaabaa.", "eaabaabat", ".abaabaat", "..aaaaa.."],
-  snapL: ["...aaaaaa...", ".aaaaaaaaa.t", "eaaabaaabaatt", "aaaaaaaaaaatt", ".acccccccc.t", "...cccc....."],
-  snapS: [".aaaaa.", "eabaaat", "aaabaat", ".cccc.."],
-  parrot: ["..aaaaaa..", ".aaaaaaaa.", "paeaaaaaat", "paaaccaatt", "..aaaaaa.."],
-  parrotL: ["...aaaaaaa....", ".aaaaaaaaaaa..", "paaeaaaaaaaaat", "ppaaaccccaaatt", ".aaaccccccaat.", "..aaaaaaaaa...", "....aaaaa....."],
-  wrasse: [".aaaaaaa.", "eabababat", ".ccccccc."],
-  trevally: ["......ss........", "....ssssss....k.", "..sssssssssss.kk", ".sesssssssssskk.", "sssssssssssssk..", ".swwwwwwwwwss.kk", "...wwwwwww....k.", ".....s.........."],
-  jackM: ["...aaaa....", ".aabaabaa.t", "eaabaabaatt", ".aabaabaa.t", "...ffff...."],
-  runner: [".aaaaaaaaa.t", "ebbbbbbbbbtt", ".cccccccc..t"],
-  carpet: ["....aaaa....aa......", "ffaaabaaabaaaaaaa...", "eaabaaabaaabaaaaaaat", "ffaaaaaaaaaaa..aaatt", "....f...f..........."],
-  eagle: [".......aa.............", "...aaaaaaaa...........", "caabaabaabaaatttttttt.", "...aacccaa............", ".......aa............."],
-  wedge: ["..........aa......a...", "....aaaaaaaaaa...aa...", "caaaeaaaaaaaaaaaaaaaat", "..aaaaaaaaaccc...att..", "....c................."]
-};
 const SPECIES = [
   {
     key: "slug",
@@ -1529,33 +1510,33 @@ const SPECIES = [
     rows: ["eesssssssk", ".sbssss..k"],
     pal: { s: "#c9d3dc", b: "#1c2026", k: "#5f6a76", e: "#000" }
   },
-  // ---- 第五批（習性查證見 SPEC「第五批生物」） ----
+  // ---- 第五批（習性查證見 SPEC「第五批生物」）：每一種各畫各的 ----
   {
     key: "bluefin",
     name: "\u85CD\u9C2D\u9C3A",
     fine: 30,
     hw: 8,
-    hh: 4,
+    hh: 3.5,
     left: true,
     move: "cruise",
     react: "flee",
     fleeSpeed: 70,
     prey: { keys: ["bait", "anthias", "sgt"], range: 70, speed: 145, cd: [9, 16] },
-    rows: T.trevally,
+    rows: [".....kk.........", "...ssssss....k..", ".sssssssssss.kk.", "essssssssssskk..", ".swwwwwwwwss.kk.", "...wwwwww....k..", ".....kk........."],
     pal: { s: "#a8c0d0", w: "#e9edf1", k: "#2f6fd0", e: "#000" }
   },
   {
     key: "golden",
-    name: "\u9EC3\u91D1\u9C3A",
+    name: "\u7121\u9F52\u9C3A",
     fine: 30,
     hw: 5.5,
     hh: 2.5,
     left: true,
     move: "school",
     react: "flee",
-    school: { n: [4, 10], sense: 50, sepR: 9, speed: 12, sep: 40, ali: 1.6, coh: 0.3, fear: 28, travel: 8, urge: 0.7, stay: 0.2, alt: 4 },
-    rows: T.jackM,
-    pal: { a: "#f0d040", b: "#3a3020", f: "#f0d040", t: "#c8a820", e: "#000" }
+    school: { n: [4, 10], sense: 50, sepR: 9, speed: 12, sep: 40, ali: 1.6, coh: 0.3, fear: 28, travel: 8, urge: 0.7, stay: 0.2, alt: 4, escort: true },
+    rows: ["...aaaa....", ".abaabaab.t", "eabaabaabtt", ".abaabaab.t", "...aaaa...."],
+    pal: { a: "#f0d040", b: "#3a3020", t: "#c8a820", e: "#000" }
   },
   {
     key: "runner",
@@ -1567,7 +1548,7 @@ const SPECIES = [
     move: "school",
     react: "flee",
     school: { n: [12, 30], sense: 44, sepR: 8, speed: 24, sep: 40, ali: 1.8, coh: 0.2, fear: 32, travel: 14, urge: 0.95, stay: 0 },
-    rows: T.runner,
+    rows: [".aaaaaaaaa.t", "ebbbbbbbbbtt", ".cccccccc..t"],
     pal: { a: "#3f6f9f", b: "#f0d040", c: "#e9edf1", t: "#d8c040", e: "#000" }
   },
   {
@@ -1576,13 +1557,13 @@ const SPECIES = [
     name: "\u9280\u9C2D\u9BCA",
     fine: 150,
     hw: 11,
-    hh: 4,
+    hh: 4.5,
     left: true,
     move: "cruise",
     react: "attack",
     attack: SHARK_ATTACK,
     prey: SHARK_PREY,
-    rows: SHARK,
+    rows: [".........xx...........", ".........ss..........x", "........sss.........ss", "..ssssssssssssss...ss.", ".sesssssssssssssssss..", "sssswwwwwwwwwssssss...", "..wwwwwwwwwww....ss...", "......sx..........ss..", ".......x............x."],
     pal: { s: "#7a8490", w: "#e9edf1", e: "#000", x: "#fff" }
   },
   {
@@ -1598,8 +1579,8 @@ const SPECIES = [
     fleeSpeed: 40,
     bite: { p: 0.6, cost: 150, text: "\u88AB\u6AB8\u6AAC\u9BCA\u54AC" },
     prey: { keys: ["ray", "goat", "flounder"], range: 50, speed: 110, cd: [12, 20] },
-    rows: SHARK,
-    pal: { s: "#b8a868", w: "#efe8c8", e: "#000", x: "#a89858" }
+    rows: ["........ss.....ss.....", ".......sss....sss....s", "..ssssssssssssssss..ss", ".sesssssssssssssssss..", "sssswwwwwwwwwwsssss...", ".swwwwwwwwwwww...ss...", ".....ss.......s...ss..", "......s.............s."],
+    pal: { s: "#b8a868", w: "#efe8c8", e: "#000" }
   },
   {
     key: "tiger",
@@ -1613,8 +1594,8 @@ const SPECIES = [
     react: "attack",
     attack: { ...SHARK_ATTACK, cost: 300, text: "\u88AB\u864E\u9BCA\u54AC" },
     prey: { keys: ["turtle", "hawksbill", "ray"], range: 90, speed: 120, cd: [14, 24] },
-    rows: barRows(scaleRows(SHARK, 1.4), "s", "k", 4),
-    pal: { s: "#7f8a80", w: "#eef0e8", k: "#4a544c", x: "#6a746c", e: "#000" }
+    rows: barRows(scaleRows([".........s............", "........sss..........s", ".......ssss.........ss", ".sssssssssssssss...ss.", "sesssssssssssssssss...", "sssswwwwwwwwwssssss...", ".swwwwwwwwwww....ss...", ".....ss...........ss..", "......s.............s."], 1.4), "s", "k", 4),
+    pal: { s: "#7f8a80", w: "#eef0e8", k: "#4a544c", e: "#000" }
   },
   {
     key: "wobbe",
@@ -1629,13 +1610,13 @@ const SPECIES = [
     camo: true,
     bite: { p: 0.7, cost: 100, text: "\u88AB\u8449\u9B1A\u9BCA\u54AC" },
     prey: { keys: ["soldier", "glass"], range: 14, speed: 150, cd: [10, 18] },
-    rows: T.carpet,
+    rows: ["....aaaa....aa......", "ffaaabaaabaaaaaaa...", "eaabaaabaaabaaaaaaat", "ffaaaaaaaaaaa..aaatt", "....f...f..........."],
     pal: { a: "#b89a6a", b: "#6a4a2a", f: "#d8c8a0", t: "#9a7a4a", e: "#000" }
   },
   {
     key: "eagle",
     rare: "C",
-    name: "\u773C\u6591\u9DF9\u9B5F",
+    name: "\u773C\u6591\u9DC2\u9C5D",
     fine: 80,
     hw: 10,
     hh: 2.5,
@@ -1643,7 +1624,7 @@ const SPECIES = [
     move: "cruise",
     react: "flee",
     fleeSpeed: 60,
-    rows: T.eagle,
+    rows: [".......aa.............", "...aaaaaaaa...........", "caabaabaabaaatttttttt.", "...aacccaa............", ".......aa............."],
     pal: { a: "#3f5a5a", b: "#e8f0f0", c: "#f4f8f8", t: "#2a3a3a" }
   },
   {
@@ -1658,7 +1639,7 @@ const SPECIES = [
     react: "flee",
     fleeSpeed: 35,
     bottom: true,
-    rows: T.wedge,
+    rows: ["..........aa......a...", "....aaaaaaaaaa...aa...", "caaaeaaaaaaaaaaaaaaaat", "..aaaaaaaaaccc...att..", "....c................."],
     pal: { a: "#a89878", c: "#e8e0c8", t: "#8a7a5a", e: "#000" }
   },
   {
@@ -1670,32 +1651,32 @@ const SPECIES = [
     left: true,
     move: "hover",
     react: "flee",
-    rows: T.bfly,
-    pal: { a: "#e8a020", b: "#5a3a10", k: "#111", e: "#fff", f: "#c98010", t: "#ffd400" }
+    rows: ["..aaa..", ".kaaab.", "ewkaaat", "akkabat", ".aaaab.", "..aaa.."],
+    pal: { a: "#e8a020", b: "#5a3a10", k: "#111", w: "#fff", e: "#111", t: "#ffd400" }
   },
   {
     key: "threadfin",
     name: "\u63DA\u65DB\u8774\u8776\u9B5A",
-    fine: 10,
-    hw: 3.5,
-    hh: 3,
-    left: true,
-    move: "hover",
-    react: "flee",
-    rows: T.bfly,
-    pal: { a: "#f4f4f4", b: "#b0b0b0", k: "#111", e: "#000", f: "#ffd400", t: "#ffd400" }
-  },
-  {
-    key: "longnose",
-    name: "\u9EC3\u9477\u53E3\u9B5A",
     fine: 10,
     hw: 4,
     hh: 3,
     left: true,
     move: "hover",
     react: "flee",
-    rows: T.longnose,
-    pal: { a: "#ffd400", k: "#111", e: "#d8d8d8", f: "#ffd400", t: "#fff" }
+    rows: [".....y..", "..aaay..", ".aaabyy.", "ekabbyyt", ".kabyyyt", "..ayyy.."],
+    pal: { a: "#f4f4f4", b: "#b0b0b0", k: "#111", e: "#000", y: "#ffd400", t: "#ffd400" }
+  },
+  {
+    key: "longnose",
+    name: "\u9EC3\u9477\u53E3\u9B5A",
+    fine: 10,
+    hw: 4.5,
+    hh: 3,
+    left: true,
+    move: "hover",
+    react: "flee",
+    rows: ["....yyy..", "...yyyyy.", "eekyyyyyt", "..kyyyyyt", "...yyyyo.", "....yyy.."],
+    pal: { y: "#ffd400", k: "#111", e: "#d8d8d8", o: "#111", t: "#fff" }
   },
   {
     key: "koran",
@@ -1706,12 +1687,12 @@ const SPECIES = [
     left: true,
     move: "hover",
     react: "flee",
-    rows: T.angel,
+    rows: ["..aaaaa..", ".aababaa.", "eaabababt", "aaabababt", ".aababaa.", "..aaaaa.."],
     pal: { a: "#2f5f6a", b: "#3f9fd0", t: "#3f9fd0", e: "#000" }
   },
   {
     key: "coralbeauty",
-    name: "\u4E8C\u523A\u523A\u5C3B\u9B5A",
+    name: "\u96D9\u68D8\u523A\u5C3B\u9B5A",
     fine: 10,
     hw: 2.5,
     hh: 2,
@@ -1720,34 +1701,34 @@ const SPECIES = [
     react: "hide",
     hideT: 4,
     shy: { r: 18, into: "hide" },
-    rows: T.angelS,
+    rows: [".aaa.", "eaabt", "aabbt", ".aaa."],
     pal: { a: "#3a2fa0", b: "#ff8a3a", t: "#3a2fa0", e: "#000" }
   },
   {
     key: "mousegr",
     name: "\u8001\u9F20\u6591",
     fine: 80,
-    hw: 7,
-    hh: 4,
+    hw: 6.5,
+    hh: 3.5,
     left: true,
     move: "hover",
     react: "flee",
     prey: { keys: ["domino", "bait", "crab"], range: 22, speed: 100, cd: [9, 16] },
-    rows: T.grouper,
-    pal: { b: "#e8e4dc", d: "#111", e: "#000", l: "#e8e4dc", t: "#d0ccc4" }
+    rows: [".....aaaaaa..", "...aadaadaaa.", ".aaadaaaadaat", "eaadaadaaaatt", ".aaaadaadaaat", "...adaaaada..", ".....aaaa...."],
+    pal: { a: "#e8e4dc", d: "#111", t: "#d0ccc4", e: "#000" }
   },
   {
     key: "coraltrout",
     name: "\u6771\u661F\u6591",
     fine: 80,
     hw: 7,
-    hh: 4,
+    hh: 3,
     left: true,
     move: "hover",
     react: "flee",
     prey: { keys: ["anthias", "sgt", "cardinal"], range: 26, speed: 110, cd: [8, 14] },
-    rows: T.grouper,
-    pal: { b: "#d8452a", d: "#3aa0ff", e: "#000", l: "#e07050", t: "#b83a22" }
+    rows: ["...aaaaaaaa...", ".aabaaabaaaa.t", "eaaaabaaabaatt", ".abaaaabaaaa.t", "..aaabaaaba...", "....aaaaa....."],
+    pal: { a: "#d8452a", b: "#3aa0ff", t: "#b83a22", e: "#000" }
   },
   {
     key: "hind",
@@ -1759,26 +1740,26 @@ const SPECIES = [
     move: "hover",
     react: "flee",
     prey: { keys: ["anthias"], range: 22, speed: 105, cd: [8, 14] },
-    rows: T.hind,
+    rows: ["..aaaaa..", ".abaabaa.", "eaabaabat", ".abaabaat", "..aaaaa.."],
     pal: { a: "#e0402a", b: "#3aa0ff", t: "#c0301e", e: "#000" }
   },
   {
     key: "bohar",
     name: "\u767D\u6591\u7B1B\u9BDB",
     fine: 30,
-    hw: 6,
+    hw: 6.5,
     hh: 3,
     left: true,
     move: "cruise",
     react: "flee",
     fleeSpeed: 60,
     prey: { keys: ["fusilier", "anthias"], range: 50, speed: 125, cd: [9, 16] },
-    rows: T.snapL,
+    rows: ["...aaaaaa....", ".aaaaaaaaa.t.", "eaaabaaabaatt", "aaaaaaaaaaatt", ".acccccccc.t.", "...cccc......"],
     pal: { a: "#8a3a2a", b: "#f0e0d0", c: "#b06050", t: "#5a2218", e: "#000" }
   },
   {
     key: "macolor",
-    name: "\u9ED1\u80CC\u7B1B\u9BDB",
+    name: "\u9ED1\u80CC\u7FBD\u9C13\u7B1B\u9BDB",
     fine: 20,
     hw: 3.5,
     hh: 2,
@@ -1786,7 +1767,7 @@ const SPECIES = [
     move: "school",
     react: "flee",
     school: { n: [10, 25], sense: 34, sepR: 7, speed: 8, sep: 40, ali: 1.4, coh: 0.25, fear: 26, travel: 3, urge: 0.2, stay: 0.6 },
-    rows: T.snapS,
+    rows: [".aaaaa.", "eabaaat", "aaabaat", ".cccc.."],
     pal: { a: "#22262c", b: "#e8e8e8", c: "#8a9098", t: "#22262c", e: "#fff" }
   },
   {
@@ -1799,7 +1780,7 @@ const SPECIES = [
     move: "school",
     react: "flee",
     school: { n: [6, 14], sense: 36, sepR: 9, speed: 10, sep: 40, ali: 1.4, coh: 0.25, fear: 26, travel: 5, urge: 0.5, stay: 0.3, alt: 5 },
-    rows: T.parrot,
+    rows: ["..aaaaaa..", ".aaaaaaaa.", "paeaaaaaat", "paaaccaatt", "..aaaaaa.."],
     pal: { a: "#2f9f8f", c: "#e8d070", p: "#f2d7c9", t: "#1f7f70", e: "#000" }
   },
   {
@@ -1811,20 +1792,20 @@ const SPECIES = [
     left: true,
     move: "hover",
     react: "flee",
-    rows: T.parrotL,
+    rows: ["...aaaaaaa....", ".aaaaaaaaaaa..", "paaeaaaaaaaaat", "ppaaaccccaaatt", ".aaaccccccaat.", "..aaaaaaaaa...", "....aaaaa....."],
     pal: { a: "#2f8fa8", c: "#e87aa0", p: "#f2d7c9", t: "#1f6f88", e: "#000" }
   },
   {
     key: "moonwrasse",
     name: "\u65B0\u6708\u9326\u9B5A",
     fine: 10,
-    hw: 4.5,
+    hw: 5,
     hh: 1.5,
     left: true,
     move: "hover",
     react: "flee",
-    rows: T.wrasse,
-    pal: { a: "#2fa870", b: "#3f7fd0", c: "#2fa870", t: "#ffd400", e: "#d04a8a" }
+    rows: [".aaaaaaa.t", "ebabababat", ".aaaaaaa.t"],
+    pal: { a: "#2fa870", b: "#3f7fd0", t: "#ffd400", e: "#d04a8a" }
   },
   {
     key: "coris",
@@ -1835,8 +1816,49 @@ const SPECIES = [
     left: true,
     move: "hover",
     react: "flee",
-    rows: T.wrasse,
-    pal: { a: "#c8502a", b: "#3aa0ff", c: "#a83a20", t: "#ffd400", e: "#000" }
+    rows: [".abababa.", "eaaaaaaat", ".abababa."],
+    pal: { a: "#c8502a", b: "#3aa0ff", t: "#ffd400", e: "#000" }
+  },
+  {
+    key: "maskray",
+    name: "\u6771\u65B9\u65B0\u9B5F",
+    fine: 30,
+    hw: 6.5,
+    hh: 1.5,
+    left: true,
+    move: "still",
+    react: "flee",
+    fleeSpeed: 40,
+    bottom: true,
+    camo: true,
+    venom: { cost: 30, text: "\u88AB\u9B5F\u9B5A\u7684\u5C3E\u523A\u523A\u5230" },
+    rows: ["....aaaaa....", ".aabaeabaa...", "aaaabaaaaakwk"],
+    pal: { a: "#b09a6a", b: "#3d8bff", e: "#000", k: "#222", w: "#eee" }
+  },
+  {
+    key: "fiveline",
+    name: "\u4E94\u7DDA\u7B1B\u9BDB",
+    fine: 10,
+    hw: 3.5,
+    hh: 2,
+    left: true,
+    move: "school",
+    react: "flee",
+    school: { n: [15, 300], nLog: [60, 0.5], sense: 32, sepR: 6, speed: 8, sep: 40, ali: 1.4, coh: 0.25, fear: 26, travel: 3, urge: 0.2, stay: 0.6 },
+    rows: [".yyyyy.", "ebbbbbt", "ybbkbyt", ".yyyy.."],
+    pal: { y: "#ffd400", b: "#5fc3ff", k: "#111", t: "#e8b800", e: "#000" }
+  },
+  {
+    key: "yface",
+    name: "\u9EC3\u984F\u795E\u4ED9",
+    fine: 30,
+    hw: 4.5,
+    hh: 3,
+    left: true,
+    move: "hover",
+    react: "flee",
+    rows: ["..bbbbb..", ".bbbybyb.", "yybybybyt", "eyyybybyt", ".bbbybyb.", "..bbbbb.."],
+    pal: { b: "#2f5fc0", y: "#ffd400", t: "#ffd400", e: "#000" }
   }
 ];
 const SP = {};

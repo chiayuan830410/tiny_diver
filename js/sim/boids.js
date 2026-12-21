@@ -1,9 +1,9 @@
-import { SPECIES } from "../species.js?v=69e31365ff";
-import { floorGap, roofGap } from "../terrain.js?v=69e31365ff";
-import { ROOF_GAP } from "../rules.js?v=69e31365ff";
-import { clamp } from "../util.js?v=69e31365ff";
-import { PH } from "./types.js?v=69e31365ff";
-import { tryMove } from "./creatures.js?v=69e31365ff";
+import { SPECIES } from "../species.js?v=420ca4b5dd";
+import { floorGap, roofGap } from "../terrain.js?v=420ca4b5dd";
+import { ROOF_GAP } from "../rules.js?v=420ca4b5dd";
+import { clamp } from "../util.js?v=420ca4b5dd";
+import { PH } from "./types.js?v=420ca4b5dd";
+import { tryMove } from "./creatures.js?v=420ca4b5dd";
 let phase = 0;
 const TRAVEL_DIR = -1;
 const flow = (g, x) => 0.5 + 0.5 * Math.sin(g.time * 0.07 + x * 2e-3 + g.seed);
@@ -20,6 +20,7 @@ function stepSchools(g, active, divers, dt) {
     if (l) l.push(c);
     else gr.set(k, [c]);
   }
+  const bigs = active.filter((q) => !q.dead && SPECIES[q.sp].hw >= 9 && q.st !== "hide");
   const eaters = /* @__PURE__ */ new Map();
   const eatersOf = (sp) => {
     let l = eaters.get(sp);
@@ -82,6 +83,30 @@ function stepSchools(g, active, divers, dt) {
     du[i] = ((cnt ? sumU / cnt - c.urge : 0) * 1.5 + (want - c.urge) * 0.5 + (Math.random() - 0.5) * 0.7) * dt * turns;
     fx += TRAVEL_DIR * P.travel * c.urge;
     let fear = P.fear;
+    if (P.escort) {
+      let bx = 0, by = 0, bd = 150;
+      for (const d of divers) {
+        const dd = Math.hypot(d.x - c.x, d.y - c.y);
+        if (dd < bd) {
+          bd = dd;
+          bx = d.x;
+          by = d.y + 9;
+        }
+      }
+      for (const q of bigs) {
+        const dd = Math.hypot(q.x - c.x, q.y - c.y);
+        if (dd < bd) {
+          bd = dd;
+          bx = q.x;
+          by = q.y + SPECIES[q.sp].hh + 4;
+        }
+      }
+      if (bd < 150) {
+        fx += clamp((bx - c.x) * 1.2, -50, 50);
+        fy += clamp((by - c.y) * 1.2, -50, 50);
+        fear = 5;
+      }
+    }
     if (feeding && !s.prey && Math.abs(c.x - g.coach.x) < 220) {
       const tx = g.coach.x + Math.sin(c.ph * 7 + g.time * 0.9) * 30, ty = g.coach.y + 10 + Math.cos(c.ph * 5 + g.time * 1.3) * 18;
       fx += clamp((tx - c.x) * 1.6, -60, 60);

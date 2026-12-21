@@ -34,6 +34,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     const R = SPECIES[c.sp].school!.sense, k = Math.floor(c.x / R) * 64 + Math.floor((c.y + 64) / R);
     const l = gr.get(k); if (l) l.push(c); else gr.set(k, [c]);
   }
+  const bigs = active.filter(q => !q.dead && SPECIES[q.sp].hw >= 9 && q.st !== 'hide');   // 大型生物：無齒鰺會貼著游
   const eaters = new Map<number, Creature[]>();   // 每種魚：會吃牠的掠食者（一拍只整理一次）
   const eatersOf = (sp: number) => { let l = eaters.get(sp); if (!l) { const key = SPECIES[sp].key; eaters.set(sp, l = predators.filter(p => SPECIES[p.sp].prey!.keys.includes(key))); } return l; };
   const n = fish.length, ax = new Float32Array(n), ay = new Float32Array(n), du = new Float32Array(n);
@@ -70,6 +71,12 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     fx += TRAVEL_DIR * P.travel * c.urge;
     // 8. 水裡有飼料（安全停留時教練灑的）：聞到的魚會游過去搶，這時候比較不怕人
     let fear = P.fear;
+    if (P.escort) {   // 貼著最近的潛水員或大型生物游，而且不怕人
+      let bx = 0, by = 0, bd = 150;
+      for (const d of divers) { const dd = Math.hypot(d.x - c.x, d.y - c.y); if (dd < bd) { bd = dd; bx = d.x; by = d.y + 9; } }
+      for (const q of bigs) { const dd = Math.hypot(q.x - c.x, q.y - c.y); if (dd < bd) { bd = dd; bx = q.x; by = q.y + SPECIES[q.sp].hh + 4; } }
+      if (bd < 150) { fx += clamp((bx - c.x) * 1.2, -50, 50); fy += clamp((by - c.y) * 1.2, -50, 50); fear = 5; }
+    }
     if (feeding && !s.prey && Math.abs(c.x - g.coach.x) < 220) {
       const tx = g.coach.x + Math.sin(c.ph * 7 + g.time * 0.9) * 30, ty = g.coach.y + 10 + Math.cos(c.ph * 5 + g.time * 1.3) * 18;
       fx += clamp((tx - c.x) * 1.6, -60, 60); fy += clamp((ty - c.y) * 1.6, -60, 60);

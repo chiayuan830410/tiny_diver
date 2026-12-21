@@ -62,6 +62,7 @@ const ACTIVE_R = 270;
 const VIEW_X = 210, VIEW_Y = 270;
 const ROOF_GAP = 10;
 const ZONE_SCHOOLS_MEAN = 2.5;
+const ZONE_SCHOOLS_BASE = 15;
 const ZONE_SCHOOLS_SD = 1;
 const CALM_SPEED = 22;
 const FLEE_T = [1.6, 2.4];
@@ -160,6 +161,7 @@ export {
   VIS_R,
   WARN_AIR,
   WORLD_H,
+  ZONE_SCHOOLS_BASE,
   ZONE_SCHOOLS_MEAN,
   ZONE_SCHOOLS_SD
 };
