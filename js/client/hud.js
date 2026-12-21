@@ -1,12 +1,11 @@
-import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=cd60f003d5";
-import { fmt, hash } from "../util.js?v=cd60f003d5";
-import { VERSION } from "../version.js?v=cd60f003d5";
-import { ASCENT_SPEED, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=cd60f003d5";
-import { PH } from "../sim/types.js?v=cd60f003d5";
-import { coachDist } from "../sim/coach.js?v=cd60f003d5";
-import { $, esc } from "./dom.js?v=cd60f003d5";
-import { S } from "./state.js?v=cd60f003d5";
-import { view } from "./view.js?v=cd60f003d5";
+import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.1";
+import { fmt, hash } from "../util.js?v=1.0.1";
+import { ASCENT_SPEED, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.1";
+import { PH } from "../sim/types.js?v=1.0.1";
+import { coachDist } from "../sim/coach.js?v=1.0.1";
+import { $, esc } from "./dom.js?v=1.0.1";
+import { S } from "./state.js?v=1.0.1";
+import { view } from "./view.js?v=1.0.1";
 let last = 0;
 const DC = { ph: -99, t0: 0, max: 0, y: 0, at: 0, rate: 0 };
 function bannerText(now) {
@@ -93,9 +92,9 @@ function updateHud(now) {
 function showVersion() {
   const el = document.getElementById("ver");
   if (!el) return;
-  const page = document.querySelector('script[src*="main.js"]')?.src.match(/[?&]v=(\w+)/)?.[1] ?? "?";
+  const page = document.querySelector('script[src*="main.js"]')?.src.match(/[?&]v=([\w.]+)/)?.[1] ?? "?";
   const mod = new URL(import.meta.url).searchParams.get("v") ?? "?";
-  el.textContent = page === mod ? "v" + VERSION : `v${VERSION}\uFF08\u7DB2\u9801 ${page} / \u7A0B\u5F0F ${mod}\uFF09`;
+  el.textContent = page === mod ? "v" + page : `v${page}\uFF08\u7A0B\u5F0F\u6A94 v${mod}\uFF09`;
   el.classList.toggle("bad", page !== mod);
 }
 showVersion();

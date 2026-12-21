@@ -1,7 +1,6 @@
 // 畫面上的資訊：分數、殘壓、離教練多遠、上方的提示橫幅。
 import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from '../rules.js';
 import { fmt, hash } from '../util.js';
-import { VERSION } from '../version.js';
 import { ASCENT_SPEED, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from '../rules.js';
 import { PH } from '../sim/types.js';
 import { coachDist } from '../sim/coach.js';
@@ -87,9 +86,9 @@ export function updateHud(now: number): void {
 /** 右下角的版本浮水印（除錯用）：網頁載入的版本，和這個程式檔自己的版本；不一樣就兩個都顯示、變紅 */
 export function showVersion(): void {
   const el = document.getElementById('ver'); if (!el) return;
-  const page = (document.querySelector('script[src*="main.js"]') as HTMLScriptElement | null)?.src.match(/[?&]v=(\w+)/)?.[1] ?? '?';
+  const page = (document.querySelector('script[src*="main.js"]') as HTMLScriptElement | null)?.src.match(/[?&]v=([\w.]+)/)?.[1] ?? '?';
   const mod = new URL(import.meta.url).searchParams.get('v') ?? '?';
-  el.textContent = page === mod ? 'v' + VERSION : `v${VERSION}（網頁 ${page} / 程式 ${mod}）`;
+  el.textContent = page === mod ? 'v' + page : `v${page}（程式檔 v${mod}）`;
   el.classList.toggle('bad', page !== mod);
 }
 showVersion();

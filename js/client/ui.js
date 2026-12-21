@@ -1,13 +1,13 @@
-import { COLORS, MAX_PLAYERS } from "../rules.js?v=cd60f003d5";
-import { SPECIES } from "../species.js?v=cd60f003d5";
-import { fmt } from "../util.js?v=cd60f003d5";
-import { $, esc, store } from "./dom.js?v=cd60f003d5";
-import { S, resetState } from "./state.js?v=cd60f003d5";
-import { isTouch } from "./input.js?v=cd60f003d5";
-import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=cd60f003d5";
-import { clearLabels, resize } from "./view.js?v=cd60f003d5";
-import { CREATURES } from "./sprites.js?v=cd60f003d5";
-import { RES } from "./scenes.js?v=cd60f003d5";
+import { COLORS, MAX_PLAYERS } from "../rules.js?v=1.0.1";
+import { SPECIES } from "../species.js?v=1.0.1";
+import { fmt } from "../util.js?v=1.0.1";
+import { $, esc, store } from "./dom.js?v=1.0.1";
+import { S, resetState } from "./state.js?v=1.0.1";
+import { isTouch } from "./input.js?v=1.0.1";
+import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=1.0.1";
+import { clearLabels, resize } from "./view.js?v=1.0.1";
+import { CREATURES } from "./sprites.js?v=1.0.1";
+import { RES } from "./scenes.js?v=1.0.1";
 function updateTouchUI() {
   $("touch").classList.toggle("hidden", !(isTouch && S.on));
 }
