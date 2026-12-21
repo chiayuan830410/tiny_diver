@@ -9,6 +9,9 @@ export const PXM = 16 / 1.7;                  // 1 公尺 = 幾像素（潛水�
 export const WORLD_H = 298;                   // 海水深度（沙地在 30 公尺）
 export const SAND_Y = WORLD_H - 16;           // 沙地的高度
 export const REEF_EXTRA = 68;                 // 海從 24 加深到 30 公尺後，最高的礁石多長這麼多像素（約 7 公尺），礁頂才會留在原本的深度
+export const SHELF_ZONE = 2400, SHELF_P = 0.8;   // 礁台：每幾像素一段、出現機率
+export const SHELF_RAMP = 300, SHELF_TOP = 200; // 礁坡的水平長度、礁台頂的寬度
+export const SHELF_Y = 47;                    // 礁台頂的深度（約 5 公尺）
 export const SURFACE_Y = 7;                   // 浮在水面時的高度
 
 // ---- 潛水流程

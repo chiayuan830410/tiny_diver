@@ -1,5 +1,5 @@
 // 地形：全部由種子決定，主機和每個玩家算出來都一樣，所以不用透過網路傳。
-import { SAND_Y, CELL, COACH_ALT, COACH_RISE, REEF_EXTRA } from './rules.js';
+import { SAND_Y, CELL, COACH_ALT, COACH_RISE, REEF_EXTRA, SHELF_ZONE, SHELF_P, SHELF_RAMP, SHELF_TOP, SHELF_Y } from './rules.js';
 import { hash } from './util.js';
 
 export type LandmarkType = 'rocks' | 'reef' | 'cave' | 'wreck' | 'plane';
@@ -37,6 +37,17 @@ export function lmAt(seed: number, x: number): Landmark | null {
 
 /* ---------- 礁石海床：每 6px 一根，高度由種子決定 ---------- */
 export const GCOL = 6;
+/** 礁坡和礁台在這個位置比沙地高多少（0 = 沒有） */
+export function shelfH(seed: number, x: number): number {
+  const z = Math.floor(x / SHELF_ZONE);
+  if (hash((seed * 4513 + z * 9241) | 0) > SHELF_P) return 0;
+  const span = SHELF_RAMP * 2 + SHELF_TOP, x0 = z * SHELF_ZONE + hash((seed * 337 + z * 5701) | 0) * (SHELF_ZONE - span);
+  if (x0 < 400) return 0;
+  const d = x - x0;
+  if (d <= 0 || d >= span) return 0;
+  const u = d < SHELF_RAMP ? d / SHELF_RAMP : d > SHELF_RAMP + SHELF_TOP ? (span - d) / SHELF_RAMP : 1;
+  return (SAND_Y - SHELF_Y) * u * u * (3 - 2 * u);
+}
 const gcache = new Map<number, number>();
 /** 這個位置的礁石比沙地高出多少像素（0 = 沙地） */
 export function gh(seed: number, x: number): number {
@@ -64,6 +75,9 @@ export function gh(seed: number, x: number): number {
       v = Math.round((n * 34 + 5 + rough + Math.sqrt(n) * REEF_EXTRA) * Math.min(1, fade * 1.4) * Math.min(1, (cxm - 70) / 60));   // 海加深後，大礁長得更高，礁頂維持在原本的深度
     }
     if (v < 3) v = 0;
+    // 礁坡和礁台：每 SHELF_ZONE 一段，八成機率有一座，斜上去到約 5 公尺深
+    const sh = shelfH(seed, cxm);
+    if (sh > 0) v = Math.max(v, Math.round((sh + (hash((seed * 13 + col * 7) | 0) - 0.5) * 3 + (r2 + (r3 - r2) * f2) * 5) * Math.min(1, fade * 1.4)));
   }
   if (gcache.size > 6000) gcache.clear();
   gcache.set(key, v);

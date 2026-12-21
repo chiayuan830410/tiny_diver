@@ -1,5 +1,5 @@
-import { SAND_Y, CELL, COACH_ALT, COACH_RISE, REEF_EXTRA } from "./rules.js?v=979e0048c3";
-import { hash } from "./util.js?v=979e0048c3";
+import { SAND_Y, CELL, COACH_ALT, COACH_RISE, REEF_EXTRA, SHELF_ZONE, SHELF_P, SHELF_RAMP, SHELF_TOP, SHELF_Y } from "./rules.js?v=f957671a3a";
+import { hash } from "./util.js?v=f957671a3a";
 const ZONE = 480;
 const LM_TYPES = ["rocks", "reef", "cave", "wreck", "plane"];
 const LM_W = { rocks: 126, reef: 120, cave: 130, wreck: 150, plane: 112 };
@@ -29,6 +29,16 @@ function lmAt(seed, x) {
   return L && x >= L.x - 8 && x <= L.x + L.w + 8 ? L : null;
 }
 const GCOL = 6;
+function shelfH(seed, x) {
+  const z = Math.floor(x / SHELF_ZONE);
+  if (hash(seed * 4513 + z * 9241 | 0) > SHELF_P) return 0;
+  const span = SHELF_RAMP * 2 + SHELF_TOP, x0 = z * SHELF_ZONE + hash(seed * 337 + z * 5701 | 0) * (SHELF_ZONE - span);
+  if (x0 < 400) return 0;
+  const d = x - x0;
+  if (d <= 0 || d >= span) return 0;
+  const u = d < SHELF_RAMP ? d / SHELF_RAMP : d > SHELF_RAMP + SHELF_TOP ? (span - d) / SHELF_RAMP : 1;
+  return (SAND_Y - SHELF_Y) * u * u * (3 - 2 * u);
+}
 const gcache = /* @__PURE__ */ new Map();
 function gh(seed, x) {
   const col = Math.floor(x / GCOL), key = seed * 100003 + col;
@@ -55,6 +65,8 @@ function gh(seed, x) {
       v = Math.round((n * 34 + 5 + rough + Math.sqrt(n) * REEF_EXTRA) * Math.min(1, fade * 1.4) * Math.min(1, (cxm - 70) / 60));
     }
     if (v < 3) v = 0;
+    const sh = shelfH(seed, cxm);
+    if (sh > 0) v = Math.max(v, Math.round((sh + (hash(seed * 13 + col * 7 | 0) - 0.5) * 3 + (r2 + (r3 - r2) * f2) * 5) * Math.min(1, fade * 1.4)));
   }
   if (gcache.size > 6e3) gcache.clear();
   gcache.set(key, v);
@@ -168,6 +180,7 @@ export {
   lineBlocked,
   lmAt,
   roofGap,
+  shelfH,
   solidAt
 };
 //# sourceMappingURL=terrain.js.map

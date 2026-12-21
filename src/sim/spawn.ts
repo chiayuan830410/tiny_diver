@@ -206,8 +206,8 @@ export function spawnCell(g: Game, i: number): void {
     const W = s.spawn!; if (s.school || R() >= W.p) continue;
     const here = W.at === 'coral' ? F.k === 'coral' : W.at === 'rock' ? F.k === 'rock' || F.k === 'flat' : W.at === 'reef' ? F.k === 'coral' || F.k === 'rock' : W.at === 'sand' ? F.k === 'sand' && S0 === SAND_Y : W.at === 'anem' ? F.k === 'anem' : true;
     if (!here) continue;
-    const dy = W.dy ?? [3, 10], base = W.at === 'surface' ? 0 : W.at === 'water' ? SAND_Y : W.at === 'sand' || W.at === 'anem' ? S0 : top;
-    const y0 = W.at === 'surface' ? rand(dy[0], dy[1]) : base - rand(dy[0], dy[1]);
+    const dy = W.dy ?? [3, 10], base = W.at === 'surface' ? 0 : W.at === 'water' ? (S0 < SAND_Y - 60 ? S0 : SAND_Y) : W.at === 'sand' || W.at === 'anem' ? S0 : top;   // 礁坡、礁台上：中層水的生物改放在礁石表面上方
+    const y0 = W.at === 'surface' ? Math.min(rand(dy[0], dy[1]), S0 - 8) : base - rand(dy[0], dy[1]);
     if ((W.minY && y0 < W.minY) || (W.maxY && y0 > W.maxY)) continue;
     const n = W.n ? W.n[0] + Math.floor(R() * (W.n[1] - W.n[0] + 1)) : 1;
     for (let k = 0; k < n; k++) {

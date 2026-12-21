@@ -1,9 +1,9 @@
-import { SPECIES, SP } from "../species.js?v=979e0048c3";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=979e0048c3";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js?v=979e0048c3";
-import { hash } from "../util.js?v=979e0048c3";
-import { rand, clamp } from "../util.js?v=979e0048c3";
-import { addCreature, freeY, restY } from "./creatures.js?v=979e0048c3";
+import { SPECIES, SP } from "../species.js?v=f957671a3a";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=f957671a3a";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js?v=f957671a3a";
+import { hash } from "../util.js?v=f957671a3a";
+import { rand, clamp } from "../util.js?v=f957671a3a";
+import { addCreature, freeY, restY } from "./creatures.js?v=f957671a3a";
 const still = (g, key, x, y, init = {}) => addCreature(g, key, x, freeY(g, key, x, y), init);
 function hover(g, key, x, y, r) {
   y = freeY(g, key, x, y);
@@ -310,8 +310,8 @@ function spawnCell(g, i) {
     if (s.school || R() >= W.p) continue;
     const here = W.at === "coral" ? F.k === "coral" : W.at === "rock" ? F.k === "rock" || F.k === "flat" : W.at === "reef" ? F.k === "coral" || F.k === "rock" : W.at === "sand" ? F.k === "sand" && S0 === SAND_Y : W.at === "anem" ? F.k === "anem" : true;
     if (!here) continue;
-    const dy = W.dy ?? [3, 10], base = W.at === "surface" ? 0 : W.at === "water" ? SAND_Y : W.at === "sand" || W.at === "anem" ? S0 : top;
-    const y0 = W.at === "surface" ? rand(dy[0], dy[1]) : base - rand(dy[0], dy[1]);
+    const dy = W.dy ?? [3, 10], base = W.at === "surface" ? 0 : W.at === "water" ? S0 < SAND_Y - 60 ? S0 : SAND_Y : W.at === "sand" || W.at === "anem" ? S0 : top;
+    const y0 = W.at === "surface" ? Math.min(rand(dy[0], dy[1]), S0 - 8) : base - rand(dy[0], dy[1]);
     if (W.minY && y0 < W.minY || W.maxY && y0 > W.maxY) continue;
     const n = W.n ? W.n[0] + Math.floor(R() * (W.n[1] - W.n[0] + 1)) : 1;
     for (let k = 0; k < n; k++) {
