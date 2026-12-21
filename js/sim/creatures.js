@@ -1,8 +1,8 @@
-import { SPECIES, SP } from "../species.js?v=921d927461";
-import { SAND_Y, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from "../rules.js?v=921d927461";
-import { solidAt, groundY, roofGap } from "../terrain.js?v=921d927461";
-import { rand, randIn, clamp, r1 } from "../util.js?v=921d927461";
-import { stepSchools } from "./boids.js?v=921d927461";
+import { SPECIES, SP } from "../species.js?v=64fcf6289b";
+import { SAND_Y, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from "../rules.js?v=64fcf6289b";
+import { solidAt, groundY, roofGap } from "../terrain.js?v=64fcf6289b";
+import { rand, randIn, clamp, r1 } from "../util.js?v=64fcf6289b";
+import { stepSchools } from "./boids.js?v=64fcf6289b";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
