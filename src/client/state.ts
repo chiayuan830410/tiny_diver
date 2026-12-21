@@ -39,6 +39,7 @@ export function applySnap(s: Snap): void {
     if (s.ph === PH.DEPLOY && S.ph === PH.BOTTOM && s.sd >= 0) sfx.smb();
     if (s.ph === PH.BOAT && S.ph !== PH.BOAT && s.sd >= 0) startBoat();   // 岸潛沒有浮力袋和船
   }
+  if (s.sd < 0 && S.ph === PH.BOTTOM && s.ph === PH.DEPLOY && now - S.turnAt > 8000) { S.turnAt = now; sfx.bell(); }   // 岸潛：看階段變成回程來跳提示（漏掉 'n' 事件也會跳）
   S.seed = s.sd; S.night = !!s.nt; S.air = s.a; S.ph = s.ph; S.sl = s.sl; S.dp = s.dp; S.ga = s.ga; S.gw = s.gw;
   if (S.ph === PH.BOAT && S.seed >= 0) boatVolume(0.03 + 0.22 * (1 - S.sl / SURF_T));
   c.px = S.fresh ? s.c[0] : c.x; c.py = S.fresh ? s.c[1] : c.y;

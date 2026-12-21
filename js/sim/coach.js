@@ -1,8 +1,8 @@
-import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT } from "../rules.js?v=1.0.19";
-import { SPECIES } from "../species.js?v=1.0.19";
-import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.19";
-import { randIn, clamp } from "../util.js?v=1.0.19";
-import { PH } from "./types.js?v=1.0.19";
+import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT } from "../rules.js?v=1.0.22";
+import { SPECIES } from "../species.js?v=1.0.22";
+import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.22";
+import { randIn, clamp } from "../util.js?v=1.0.22";
+import { PH } from "./types.js?v=1.0.22";
 function coachDist(c, d) {
   return Math.hypot(Math.max(Math.abs(d.x - c.x) - 8, 0), Math.max(Math.abs(d.y - c.y) - 3, 0));
 }
@@ -99,11 +99,22 @@ function stepCoach(g, dt) {
           c.tt = 0;
         }
       }
+      const nx = c.x + c.dir * COACH_SPEED * dt, drop = () => {
+        if (rare) {
+          rare.shown = true;
+          c.tgt = 0;
+          c.tt = 0;
+        }
+        wantY = path;
+      };
       if (rare && (rare.x - c.x) * c.dir - SPECIES[rare.sp].hw < 6) {
-      } else c.x += c.dir * COACH_SPEED * dt;
+      } else if (c.y < path - 1 && solidAt(g.seed, nx, c.y, 8, 3) && !solidAt(g.seed, c.x, c.y, 8, 3)) drop();
+      else c.x = nx;
       if (back) c.x = Math.max(c.x, SHORE_EXIT_X, due - 40);
       const ny = c.y + clamp(wantY - c.y, -40 * dt, 40 * dt);
-      if (!solidAt(g.seed, c.x, ny, 8, 3) || ny < c.y) c.y = ny;
+      const here = solidAt(g.seed, c.x, c.y, 8, 3);
+      if (!solidAt(g.seed, c.x, ny, 8, 3) || here && ny < c.y) c.y = ny;
+      else if (ny < c.y) drop();
     }
     if (c.timer <= 0) {
       c.st = 1;

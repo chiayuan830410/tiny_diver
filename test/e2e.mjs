@@ -97,13 +97,13 @@ try {
   check('結算第一頁是名次和圖鑑在一起', await guest.isVisible('#resList') && await guest.isVisible('#dex') && !(await guest.isVisible('#diveLog')) && (await guest.$$('#resTabs button')).length === 2);
   await guest.click('#resTabs button[data-pg="1"]');
   const logTxt = await guest.textContent('#diveLog');
-  check('潛水日誌：深度、水溫、氣瓶、潛伴、摸到的生物', /最大深度/.test(logTxt) && /°C/.test(logTxt) && /200 → \d+ bar/.test(logTxt) && logTxt.includes('教練、房主') && logTxt.includes('海星 ×1') && logTxt.includes('傑克魚'), logTxt.slice(0, 200));
+  check('潛水日誌：深度、水溫、氣瓶、潛伴、摸到的生物', /最大深度/.test(logTxt) && /°C/.test(logTxt) && /200 → \d+ bar/.test(logTxt) && logTxt.includes('教練、房主') && logTxt.includes('海星 ×1') && logTxt.includes('六帶鰺'), logTxt.slice(0, 200));
   check('潛水日誌有側面圖', await guest.evaluate(() => { const p = document.querySelector('#diveLog svg polyline'); return !!p && p.getAttribute('points').split(' ').length > 5; }));
   await guest.screenshot({ path: '/tmp/e2e_log.png' });
   await guest.click('#resTabs button[data-pg="0"]');
   check('結算標題是上船結算', (await guest.textContent('#scrResult h1')) === '上船結算');
   const dex1 = await guest.textContent('#dexTitle');
-  check('圖鑑解鎖了海星', /圖鑑 1／600/.test(dex1), dex1);
+  check('圖鑑解鎖了海星', /圖鑑 1／558/.test(dex1), dex1);
   check('圖鑑存在瀏覽器裡（跨局累積）', await guest.evaluate(() => JSON.parse(localStorage.getItem('dtg-dex')).includes('star')));
   await guest.screenshot({ path: '/tmp/e2e_result.png' });
 

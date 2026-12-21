@@ -11,6 +11,9 @@ import { view } from './view.js';
 let last = 0;
 const DC = { ph: -99, t0: 0, max: 0, y: 0, at: 0, rate: 0 };   // 潛水儀表板自己記的：入水時間、最大深度、上一次的深度（算升降速度）
 
+/** 岸潛回程：自己還在教練的外海那一側、超過 3 公尺 */
+function pastCoach(): boolean { const me = S.divers.get(S.myId); return !!me && S.seed < 0 && S.ph === PH.DEPLOY && me.rx - S.coach.rx > RING_M * PXM; }
+
 function bannerText(now: number): [string, boolean] {
   const me = S.divers.get(S.myId), calling = S.gw > 0 || S.ga > 0, fine = `圈外每秒罰 ${fmt(RING_FINE)}`;
   if (now - S.caughtAt < 1500) return [`被教練抓到！罰 ${fmt(S.caughtAmt)}`, true];
@@ -24,6 +27,7 @@ function bannerText(now: number): [string, boolean] {
   if (S.coach.st === 2) return ['教練回頭了！', true];
   if (S.ph === PH.BOTTOM && S.air <= WARN_AIR) return [`快 ${AIR_MID} bar 了，回教練 ${RING_M} 公尺內`, false];
   if (shore && now - S.turnAt < 5000) return ['130 bar，回頭！跟著教練游回岸邊', true];
+  if (shore && S.ph === PH.DEPLOY && pastCoach()) return ['130 bar 回程了！你游過頭了，回頭跟著教練', true];
   if (shore && S.ph === PH.DEPLOY) return ['回程：跟著教練慢慢游回岸邊', false];
   if (shore && S.ph === PH.ASCEND) return [`游回岸邊，${fine}`, false];
   if (shore && S.ph === PH.BOAT) return [`到岸邊了，${Math.ceil(S.sl)} 秒後上岸，要在教練 ${BOARD_M} 公尺內`, false];
@@ -82,7 +86,7 @@ export function updateHud(now: number): void {
   $('dcStat').textContent = (shoreDive ? '岸潛' : '船潛') + (S.night ? '・夜' : '') + '｜' + (S.ph === PH.ENTRY ? '入水' : S.ph === PH.BOTTOM ? (shoreDive ? '下潛' : '海底') : S.ph === PH.DEPLOY ? (shoreDive ? '回程' : '準備上升') : S.ph === PH.STOP ? `安全停留 5m ${mmss(rs)}` : S.ph === PH.ASCEND ? '上升' : shoreDive ? '岸邊集合' : '水面');
   const [msg, red] = bannerText(now), b = $('banner');
   b.textContent = msg; b.classList.toggle('hidden', !msg); b.classList.toggle('red', red);
-  $('flash').style.opacity = (warn || (now - S.turnAt < 1500) || (S.ph === PH.BOAT && S.sl <= 4)) && Math.floor(t * 2) % 2 ? '0.8' : '0';
+  $('flash').style.opacity = (warn || (now - S.turnAt < 1500) || pastCoach() || (S.ph === PH.BOAT && S.sl <= 4)) && Math.floor(t * 2) % 2 ? '0.8' : '0';
 }
 
 /** 右下角的版本浮水印（除錯用）：網頁載入的版本，和這個程式檔自己的版本；不一樣就兩個都顯示、變紅 */

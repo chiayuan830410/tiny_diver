@@ -1,8 +1,8 @@
-import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.19";
-import { coachY } from "../terrain.js?v=1.0.19";
-import { clamp, fmt } from "../util.js?v=1.0.19";
-import { PH } from "../sim/types.js?v=1.0.19";
-import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.19";
+import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.22";
+import { coachY } from "../terrain.js?v=1.0.22";
+import { clamp, fmt } from "../util.js?v=1.0.22";
+import { PH } from "../sim/types.js?v=1.0.22";
+import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.22";
 const S = {
   on: false,
   // 正在潛水（畫遊戲畫面）
@@ -58,6 +58,10 @@ function applySnap(s) {
     if (s.gw > 0 && !(S.gw > 0)) sfx.bell();
     if (s.ph === PH.DEPLOY && S.ph === PH.BOTTOM && s.sd >= 0) sfx.smb();
     if (s.ph === PH.BOAT && S.ph !== PH.BOAT && s.sd >= 0) startBoat();
+  }
+  if (s.sd < 0 && S.ph === PH.BOTTOM && s.ph === PH.DEPLOY && now - S.turnAt > 8e3) {
+    S.turnAt = now;
+    sfx.bell();
   }
   S.seed = s.sd;
   S.night = !!s.nt;

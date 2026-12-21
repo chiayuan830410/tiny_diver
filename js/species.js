@@ -1,6 +1,6 @@
-import { DEPTHS } from "./depths.js?v=1.0.19";
-import { DIEL } from "./diel.js?v=1.0.19";
-import { PARKED } from "./parked.js?v=1.0.19";
+import { DEPTHS } from "./depths.js?v=1.0.22";
+import { DIEL } from "./diel.js?v=1.0.22";
+import { PARKED } from "./parked.js?v=1.0.22";
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
   for (let y = 0; y < H; y++) {
@@ -67,7 +67,7 @@ const barRows = (rows, from, to, every) => rows.map((r, y) => y < rows.length * 
 const SPECIES = [
   {
     key: "slug",
-    name: "\u6D77\u86DE\u8753",
+    name: "\u816B\u7D0B\u8449\u6D77\u725B",
     fine: 5,
     hw: 4,
     hh: 2,
@@ -78,7 +78,7 @@ const SPECIES = [
   },
   {
     key: "clown",
-    name: "\u5C0F\u4E11\u9B5A",
+    name: "\u773C\u6591\u96D9\u92F8\u9B5A",
     fine: 10,
     hw: 5,
     hh: 3,
@@ -91,7 +91,7 @@ const SPECIES = [
   },
   {
     key: "puffer",
-    name: "\u6CB3\u8C5A",
+    name: "\u7D0B\u8179\u53C9\u9F3B\u9B68",
     fine: 20,
     hw: 4,
     hh: 4,
@@ -131,7 +131,7 @@ const SPECIES = [
   },
   {
     key: "star",
-    name: "\u6D77\u661F",
+    name: "\u85CD\u6307\u6D77\u661F",
     fine: 5,
     hw: 3,
     hh: 3,
@@ -143,7 +143,7 @@ const SPECIES = [
   {
     key: "urchin",
     contact: true,
-    name: "\u6D77\u81BD",
+    name: "\u523A\u51A0\u6D77\u81BD",
     fine: 0,
     hw: 3,
     hh: 3,
@@ -155,7 +155,7 @@ const SPECIES = [
   },
   {
     key: "octopus",
-    name: "\u7AE0\u9B5A",
+    name: "\u85CD\u7AE0",
     fine: 30,
     hw: 4,
     hh: 3,
@@ -169,7 +169,7 @@ const SPECIES = [
   },
   {
     key: "moray",
-    name: "\u88F8\u80F8\u9BD9",
+    name: "\u722A\u54C7\u88F8\u80F8\u9BD9",
     fine: 20,
     hw: 4,
     hh: 2,
@@ -196,7 +196,7 @@ const SPECIES = [
   },
   {
     key: "bfly",
-    name: "\u8776\u9B5A",
+    name: "\u98C4\u6D6E\u8774\u8776\u9B5A",
     fine: 10,
     hw: 3,
     hh: 3,
@@ -208,7 +208,7 @@ const SPECIES = [
   {
     key: "lion",
     contact: true,
-    name: "\u7345\u5B50\u9B5A",
+    name: "\u9B54\u9B3C\u84D1\u9B8B",
     fine: 0,
     hw: 5,
     hh: 3,
@@ -221,7 +221,7 @@ const SPECIES = [
   },
   {
     key: "parrot",
-    name: "\u9E1A\u54E5\u9B5A",
+    name: "\u85CD\u9EDE\u9E1A\u54E5\u9B5A",
     fine: 20,
     hw: 5,
     hh: 3,
@@ -232,7 +232,7 @@ const SPECIES = [
   },
   {
     key: "ray",
-    name: "\u85CD\u6591\u9B5F",
+    name: "\u85CD\u6591\u689D\u5C3E\u9B5F",
     fine: 30,
     hw: 7,
     hh: 2,
@@ -246,7 +246,7 @@ const SPECIES = [
   {
     key: "jelly",
     contact: true,
-    name: "\u6C34\u6BCD",
+    name: "\u6D77\u6708\u6C34\u6BCD",
     fine: 0,
     hw: 3,
     hh: 4,
@@ -260,7 +260,7 @@ const SPECIES = [
     key: "manta",
     rare: "B",
     client: true,
-    name: "\u9B3C\u8760\u9B5F",
+    name: "\u963F\u6C0F\u524D\u53E3\u8760\u9C5D",
     fine: 300,
     hw: 12,
     hh: 3,
@@ -273,7 +273,7 @@ const SPECIES = [
   },
   {
     key: "shorse",
-    name: "\u8C46\u4E01\u6D77\u99AC",
+    name: "\u5DF4\u6C0F\u6D77\u99AC",
     fine: 50,
     hw: 1.5,
     hh: 2.5,
@@ -301,7 +301,7 @@ const SPECIES = [
     key: "napo",
     rare: "C",
     client: true,
-    name: "\u8607\u7709\u9B5A",
+    name: "\u66F2\u7D0B\u5507\u9B5A",
     fine: 300,
     hw: 10,
     hh: 5,
@@ -315,7 +315,7 @@ const SPECIES = [
   },
   {
     key: "ctrig",
-    name: "\u5C0F\u4E11\u7832\u5F48",
+    name: "\u82B1\u6591\u64EC\u9C57\u9B68",
     fine: 30,
     hw: 6,
     hh: 4,
@@ -343,7 +343,7 @@ const SPECIES = [
   },
   {
     key: "cuke",
-    name: "\u6D77\u53C3",
+    name: "\u9ED1\u6D77\u53C3",
     fine: 5,
     hw: 5,
     hh: 2,
@@ -356,7 +356,7 @@ const SPECIES = [
     key: "btip",
     rare: "C",
     client: true,
-    name: "\u9ED1\u9C2D\u7901\u9BCA",
+    name: "\u6C59\u7FC5\u771F\u9BCA",
     fine: 100,
     hw: 11,
     hh: 4,
@@ -371,7 +371,7 @@ const SPECIES = [
   {
     key: "wtip",
     rare: "C",
-    name: "\u767D\u9C2D\u7901\u9BCA",
+    name: "\u7070\u4E09\u9F52\u9BCA",
     fine: 100,
     hw: 11,
     hh: 4,
@@ -387,7 +387,7 @@ const SPECIES = [
     key: "grey",
     rare: "C",
     client: true,
-    name: "\u7070\u7901\u9BCA",
+    name: "\u920D\u543B\u771F\u9BCA",
     fine: 100,
     hw: 11,
     hh: 4,
@@ -428,7 +428,7 @@ const SPECIES = [
   {
     key: "goat",
     client: true,
-    name: "\u64EC\u7F8A\u9B5A",
+    name: "\u7121\u6591\u64EC\u7F8A\u9B5A",
     fine: 10,
     hw: 4,
     hh: 2,
@@ -440,7 +440,7 @@ const SPECIES = [
   },
   {
     key: "cuttle",
-    name: "\u58A8\u9B5A",
+    name: "\u5BEC\u8155\u70CF\u8CCA",
     fine: 30,
     hw: 5,
     hh: 3,
@@ -469,7 +469,7 @@ const SPECIES = [
   // 傑克魚：很黏同伴（coh 高）、不太想移動（urge 低），所以一大群會自己繞成一顆球
   {
     key: "jack",
-    name: "\u5091\u514B\u9B5A",
+    name: "\u516D\u5E36\u9C3A",
     fine: 20,
     hw: 3,
     hh: 1.5,
@@ -482,7 +482,7 @@ const SPECIES = [
   },
   {
     key: "grouper",
-    name: "\u77F3\u6591",
+    name: "\u68D5\u9EDE\u77F3\u6591\u9B5A",
     fine: 50,
     hw: 7,
     hh: 4,
@@ -495,7 +495,7 @@ const SPECIES = [
   },
   {
     key: "lobster",
-    name: "\u9F8D\u8766",
+    name: "\u96DC\u8272\u9F8D\u8766",
     fine: 30,
     hw: 5,
     hh: 3,
@@ -537,7 +537,7 @@ const SPECIES = [
   },
   {
     key: "bat",
-    name: "\u71D5\u9B5A",
+    name: "\u5C16\u7FC5\u71D5\u9B5A",
     fine: 20,
     hw: 4,
     hh: 5,
@@ -549,7 +549,7 @@ const SPECIES = [
   },
   {
     key: "clam",
-    name: "\u7868\u78F2\u8C9D",
+    name: "\u9577\u7868\u78F2\u86E4",
     fine: 50,
     hw: 5,
     hh: 3,
@@ -561,7 +561,7 @@ const SPECIES = [
   },
   {
     key: "crab",
-    name: "\u8783\u87F9",
+    name: "\u7D05\u6591\u74E2\u87F9",
     fine: 5,
     hw: 4,
     hh: 3,
@@ -573,7 +573,7 @@ const SPECIES = [
   },
   {
     key: "bait",
-    name: "\u5C0F\u9B5A",
+    name: "\u93FD\u773C\u9280\u5E36\u9BE1",
     fine: 5,
     hw: 2,
     hh: 1,
@@ -706,7 +706,7 @@ const SPECIES = [
   },
   {
     key: "flounder",
-    name: "\u6BD4\u76EE\u9B5A",
+    name: "\u51F9\u543B\u9B83",
     fine: 20,
     hw: 5,
     hh: 1.5,
@@ -721,7 +721,7 @@ const SPECIES = [
   {
     key: "scorp",
     contact: true,
-    name: "\u77F3\u72D7\u516C",
+    name: "\u5C16\u982D\u64EC\u9B8B",
     fine: 0,
     hw: 4.5,
     hh: 2.5,
@@ -735,7 +735,7 @@ const SPECIES = [
   },
   {
     key: "tubeworm",
-    name: "\u7BA1\u87F2",
+    name: "\u65CB\u9C13\u87F2",
     fine: 5,
     hw: 2.5,
     hh: 2.5,
@@ -764,7 +764,7 @@ const SPECIES = [
   },
   {
     key: "angelb",
-    name: "\u85CD\u74B0\u795E\u4ED9",
+    name: "\u74B0\u7D0B\u84CB\u523A\u9B5A",
     fine: 20,
     hw: 4,
     hh: 3,
@@ -776,7 +776,7 @@ const SPECIES = [
   },
   {
     key: "emperor",
-    name: "\u7687\u5E1D\u795E\u4ED9",
+    name: "\u80CC\u7D0B\u84CB\u523A\u9B5A",
     fine: 30,
     hw: 4.5,
     hh: 3,
@@ -814,7 +814,7 @@ const SPECIES = [
   },
   {
     key: "box",
-    name: "\u7BB1\u9B68",
+    name: "\u7C92\u7A81\u7BB1\u9B68",
     fine: 20,
     hw: 3,
     hh: 2.5,
@@ -841,7 +841,7 @@ const SPECIES = [
   },
   {
     key: "squirt",
-    name: "\u6D77\u9798",
+    name: "\u91D1\u5507\u6D77\u9798",
     fine: 5,
     hw: 2,
     hh: 2.5,
@@ -852,7 +852,7 @@ const SPECIES = [
   },
   {
     key: "soldier",
-    name: "\u91D1\u9C57\u9B5A",
+    name: "\u8D64\u92F8\u9C57\u9B5A",
     fine: 10,
     hw: 3,
     hh: 2,
@@ -877,7 +877,7 @@ const SPECIES = [
   },
   {
     key: "shrimp",
-    name: "\u6E05\u6F54\u8766",
+    name: "\u5B89\u6CE2\u97AD\u8155\u8766",
     fine: 10,
     hw: 3,
     hh: 1.5,
@@ -891,7 +891,7 @@ const SPECIES = [
   {
     key: "zebra",
     rare: "B",
-    name: "\u8C79\u7D0B\u9BCA",
+    name: "\u5927\u5C3E\u864E\u9BCA",
     fine: 100,
     hw: 12,
     hh: 3,
@@ -921,7 +921,7 @@ const SPECIES = [
   {
     key: "mola",
     rare: "A",
-    name: "\u7FFB\u8ECA\u9B5A",
+    name: "\u7FFB\u8ECA\u9B68",
     fine: 150,
     hw: 7,
     hh: 7.5,
@@ -936,7 +936,7 @@ const SPECIES = [
   {
     key: "mobula",
     rare: "B",
-    name: "\u8760\u9C5D",
+    name: "\u5EAB\u6C0F\u8760\u9C5D",
     fine: 50,
     hw: 8,
     hh: 2.5,
@@ -949,7 +949,7 @@ const SPECIES = [
   },
   {
     key: "frog",
-    name: "\u8E84\u9B5A",
+    name: "\u5EB7\u6C0F\u8E84\u9B5A",
     fine: 50,
     hw: 3.5,
     hh: 3,
@@ -963,7 +963,7 @@ const SPECIES = [
   },
   {
     key: "leaf",
-    name: "\u8449\u9B5A",
+    name: "\u4E09\u68D8\u5E36\u9B8B",
     fine: 30,
     hw: 2.5,
     hh: 3,
@@ -976,7 +976,7 @@ const SPECIES = [
   },
   {
     key: "hermit",
-    name: "\u5BC4\u5C45\u87F9",
+    name: "\u6591\u9EDE\u771F\u5BC4\u5C45\u87F9",
     fine: 5,
     hw: 3,
     hh: 2,
@@ -989,7 +989,7 @@ const SPECIES = [
   },
   {
     key: "crinoid",
-    name: "\u6D77\u767E\u5408",
+    name: "\u8A31\u6C0F\u5927\u7FBD\u82B1",
     fine: 5,
     hw: 3.5,
     hh: 3,
@@ -1042,7 +1042,7 @@ const SPECIES = [
   },
   {
     key: "goby",
-    name: "\u9C15\u864E",
+    name: "\u5C3E\u6591\u920D\u9C15\u864E",
     fine: 10,
     hw: 3,
     hh: 1,
@@ -1056,7 +1056,7 @@ const SPECIES = [
   },
   {
     key: "pshrimp",
-    name: "\u69CD\u8766",
+    name: "\u7F8E\u9E97\u69CD\u8766",
     fine: 10,
     hw: 2,
     hh: 1,
@@ -1070,7 +1070,7 @@ const SPECIES = [
   },
   {
     key: "squid",
-    name: "\u8EDF\u7D72",
+    name: "\u840A\u6C0F\u64EC\u70CF\u8CCA",
     fine: 30,
     hw: 5,
     hh: 2,
@@ -1083,7 +1083,7 @@ const SPECIES = [
   },
   {
     key: "mantis",
-    name: "\u8766\u86C4",
+    name: "\u87EC\u5F62\u9F52\u6307\u8766\u86C4",
     fine: 20,
     hw: 4,
     hh: 1.5,
@@ -1097,7 +1097,7 @@ const SPECIES = [
   },
   {
     key: "farmer",
-    name: "\u96C0\u9BDB",
+    name: "\u9ED1\u9AD8\u8EAB\u96C0\u9BDB",
     fine: 5,
     hw: 2.5,
     hh: 2,
@@ -1125,7 +1125,7 @@ const SPECIES = [
   },
   {
     key: "cone",
-    name: "\u828B\u87BA",
+    name: "\u6BBA\u624B\u828B\u87BA",
     fine: 0,
     hw: 2.5,
     hh: 1.5,
@@ -1163,7 +1163,7 @@ const SPECIES = [
   },
   {
     key: "fusilier",
-    name: "\u70CF\u5C3E\u9B97",
+    name: "\u9EC3\u5C3E\u6885\u9BDB",
     fine: 10,
     hw: 3,
     hh: 1,
@@ -1189,7 +1189,7 @@ const SPECIES = [
   },
   {
     key: "sweetlips",
-    name: "\u80E1\u6912\u9BDB",
+    name: "\u689D\u6591\u80E1\u6912\u9BDB",
     fine: 20,
     hw: 4.5,
     hh: 2.5,
@@ -1201,7 +1201,7 @@ const SPECIES = [
   },
   {
     key: "cardinal",
-    name: "\u5929\u7AFA\u9BDB",
+    name: "\u7D72\u9C2D\u5713\u5929\u7AFA\u9BDB",
     fine: 5,
     hw: 2,
     hh: 1.5,
@@ -1214,7 +1214,7 @@ const SPECIES = [
   },
   {
     key: "needle",
-    name: "\u9DB4\u9C75",
+    name: "\u9C77\u5F62\u53C9\u5C3E\u9DB4\u9C75",
     fine: 10,
     hw: 5,
     hh: 1,
@@ -1228,7 +1228,7 @@ const SPECIES = [
   {
     key: "gt",
     rare: "C",
-    name: "\u725B\u6E2F\u9C3A",
+    name: "\u6D6A\u4EBA\u9C3A",
     fine: 50,
     hw: 8,
     hh: 4,
@@ -1258,7 +1258,7 @@ const SPECIES = [
   {
     key: "thresher",
     rare: "A",
-    name: "\u9577\u5C3E\u9BCA",
+    name: "\u6DFA\u6D77\u72D0\u9BCA",
     fine: 150,
     hw: 15,
     hh: 4.5,
@@ -1274,7 +1274,7 @@ const SPECIES = [
   {
     key: "nurse",
     rare: "B",
-    name: "\u8B77\u58EB\u9BCA",
+    name: "\u93FD\u9B1A\u9BCA",
     fine: 100,
     hw: 11,
     hh: 2.5,
@@ -1348,7 +1348,7 @@ const SPECIES = [
   },
   {
     key: "seahare",
-    name: "\u6D77\u5154",
+    name: "\u9ED1\u6307\u7D0B\u6D77\u5154",
     fine: 5,
     hw: 3,
     hh: 1.5,
@@ -1373,7 +1373,7 @@ const SPECIES = [
   },
   {
     key: "dancer",
-    name: "\u897F\u73ED\u7259\u821E\u5B43",
+    name: "\u8840\u7D05\u516D\u9C13\u6D77\u725B",
     fine: 30,
     hw: 4,
     hh: 2,
@@ -1386,7 +1386,7 @@ const SPECIES = [
   },
   {
     key: "cowrie",
-    name: "\u5BF6\u87BA",
+    name: "\u9ED1\u661F\u5BF6\u87BA",
     fine: 10,
     hw: 2.5,
     hh: 1.5,
@@ -1398,7 +1398,7 @@ const SPECIES = [
   },
   {
     key: "seaapple",
-    name: "\u6D77\u860B\u679C",
+    name: "\u7D2B\u507D\u7FFC\u624B\u53C3",
     fine: 5,
     hw: 2.5,
     hh: 2.5,
@@ -1435,7 +1435,7 @@ const SPECIES = [
   },
   {
     key: "regal",
-    name: "\u5E1D\u738B\u795E\u4ED9",
+    name: "\u96D9\u68D8\u7532\u5C3B\u9B5A",
     fine: 30,
     hw: 4,
     hh: 3,
@@ -1447,7 +1447,7 @@ const SPECIES = [
   },
   {
     key: "threespot",
-    name: "\u9EC3\u65B0\u5A18",
+    name: "\u4E09\u6591\u68D8\u8776\u9B5A",
     fine: 20,
     hw: 3.5,
     hh: 3,
@@ -1683,7 +1683,7 @@ const SPECIES = [
   },
   {
     key: "koran",
-    name: "\u85CD\u7D0B\u795E\u4ED9",
+    name: "\u758A\u6CE2\u84CB\u523A\u9B5A",
     fine: 30,
     hw: 4.5,
     hh: 3,
@@ -1709,7 +1709,7 @@ const SPECIES = [
   },
   {
     key: "mousegr",
-    name: "\u8001\u9F20\u6591",
+    name: "\u99DD\u80CC\u9C78",
     fine: 80,
     hw: 6.5,
     hh: 3.5,
@@ -1722,7 +1722,7 @@ const SPECIES = [
   },
   {
     key: "coraltrout",
-    name: "\u6771\u661F\u6591",
+    name: "\u82B1\u6591\u523A\u9C13\u9BA8",
     fine: 80,
     hw: 7,
     hh: 3,
@@ -2340,20 +2340,6 @@ const SPECIES = [
     pal: { g: "#8a8f96", k: "#111", w: "#e8e8e0", t: "#70757c", e: "#000" }
   },
   {
-    key: "whitespotted",
-    name: "\u7D0B\u8179\u53C9\u9F3B\u9B68",
-    fine: 20,
-    hw: 5,
-    hh: 3,
-    left: true,
-    move: "hover",
-    react: "puff",
-    fleeSpeed: 10,
-    spawn: { at: "sand", p: 0.12, n: [1, 1], r: 4, dy: [5, 9] },
-    rows: ["..nnnnnn..", ".nwnnwnnn.", "ennnnnwnnt", "nnwnnnnnnt", ".yyyyyyyy.", "..yyyyyy.."],
-    pal: { n: "#6a6a52", w: "#f4f4f4", y: "#e8e0b0", t: "#5a5a44", e: "#000" }
-  },
-  {
     key: "starry",
     name: "\u661F\u6591\u53C9\u9F3B\u9B68",
     fine: 50,
@@ -2519,19 +2505,6 @@ const SPECIES = [
     pal: { n: "#4a3020", w: "#e8e0d0", y: "#e8c020", t: "#3a2418", e: "#000" }
   },
   {
-    key: "bluebarred",
-    name: "\u85CD\u9EDE\u9E1A\u54E5\u9B5A",
-    fine: 20,
-    hw: 6,
-    hh: 3,
-    left: true,
-    move: "hover",
-    react: "flee",
-    spawn: { at: "rock", p: 0.03, n: [1, 3], r: 8 },
-    rows: ["...oooooo...", ".oobooboooo.", "peoobooboooy", "poobooboooyy", ".oooooooooo.", "...oooooo..."],
-    pal: { o: "#f0a040", b: "#3f9fe0", p: "#f2d7c9", y: "#3f9fe0", e: "#000" }
-  },
-  {
     key: "ember",
     name: "\u7D05\u7D2B\u9E1A\u54E5\u9B5A",
     fine: 20,
@@ -2543,20 +2516,6 @@ const SPECIES = [
     spawn: { at: "rock", p: 0.03, n: [1, 2], r: 8 },
     rows: ["..dddddggg..", ".ddddddgggg.", "pdeddddggggt", "pddddddggggt", ".ddddddgggg.", "..dddddggg.."],
     pal: { d: "#1f6f6a", g: "#5fc0a0", p: "#3fa0d0", t: "#1f6f6a", e: "#000" }
-  },
-  {
-    key: "tigergr",
-    name: "\u68D5\u9EDE\u77F3\u6591\u9B5A",
-    fine: 80,
-    hw: 7,
-    hh: 4,
-    left: true,
-    move: "hover",
-    react: "flee",
-    prey: { keys: ["sgt", "grunt", "crab"], range: 22, speed: 105, cd: [10, 18] },
-    spawn: { at: "rock", p: 0.02, n: [1, 1], r: 2 },
-    rows: ["....aaaaaa....", "..aabaaabaaa..", ".aeaaabaaaba.t", "laabaaaabaaatt", "laaaabaaaabatt", ".abaaaabaaaa.t", "..aaabaaaba...", "....aaaaaa...."],
-    pal: { a: "#a88a5a", b: "#5a3a1e", l: "#c8aa7a", t: "#7a6238", e: "#000" }
   },
   {
     key: "giantgr",
@@ -2601,19 +2560,6 @@ const SPECIES = [
     spawn: { at: "rock", p: 0.035, n: [2, 5], r: 3, maxY: 150 },
     rows: ["..nnnnnn..", ".nbnnbnnn.", "enbnnbnnbt", ".nnbnnbnnt", "..nnnnnn.."],
     pal: { n: "#3a2a2a", b: "#3aa0ff", t: "#2a1e1e", e: "#000" }
-  },
-  {
-    key: "orientalsweet",
-    name: "\u689D\u6591\u80E1\u6912\u9BDB",
-    fine: 20,
-    hw: 5.5,
-    hh: 3,
-    left: true,
-    move: "hover",
-    react: "flee",
-    spawn: { at: "rock", p: 0.035, n: [1, 4], r: 3, dy: [4, 9] },
-    rows: ["..yyyyyy...", ".kkkkkkkkky", "ewwwwwwwwyy", ".kkkkkkkkky", ".wwwwwwww..", "..yyyy....."],
-    pal: { k: "#1a1a1a", w: "#f4f4f0", y: "#ffd400", e: "#000" }
   },
   {
     key: "linedsweet",
@@ -2746,19 +2692,6 @@ const SPECIES = [
     spawn: { at: "coral", p: 0.04, n: [1, 2], r: 2, maxY: 113 },
     rows: [".wgwgwgy.", "kgwgwgwyk", "ewgwgwgyk", "kgwgwgwyk", ".wgwgwgy."],
     pal: { w: "#f4f4f0", g: "#8a8a8a", k: "#111", y: "#ffd400", e: "#000" }
-  },
-  {
-    key: "vagabond",
-    name: "\u98C4\u6D6E\u8774\u8776\u9B5A",
-    fine: 10,
-    hw: 4,
-    hh: 3,
-    left: true,
-    move: "hover",
-    react: "flee",
-    spawn: { at: "coral", p: 0.05, n: [2, 2], r: 9 },
-    rows: ["..wgwk..", ".wgwgwk.", "kgwgwgky", "ewgwgwky", ".gwgwgk.", "..wgyy.."],
-    pal: { w: "#f4f4f0", g: "#9a9a9a", k: "#111", y: "#ffd400", e: "#000" }
   },
   {
     key: "latticed",
@@ -3051,19 +2984,6 @@ const SPECIES = [
     pal: { k: "#1a1a1a", w: "#e8e8e0", e: "#fff" }
   },
   {
-    key: "pajama",
-    name: "\u7D72\u9C2D\u5713\u5929\u7AFA\u9BDB",
-    fine: 10,
-    hw: 3,
-    hh: 2,
-    left: true,
-    move: "hover",
-    react: "flee",
-    spawn: { at: "coral", p: 0.04, n: [5, 10], r: 1, dy: [2, 6], maxY: 132 },
-    rows: [".yy.w.", "eyykwo", ".yykwo", "..y.w."],
-    pal: { y: "#e8e070", k: "#1a1a1a", w: "#f0e8e0", o: "#c86a3a", e: "#c02020" }
-  },
-  {
     key: "sabre",
     name: "\u5C16\u543B\u68D8\u9C57\u9B5A",
     fine: 20,
@@ -3204,22 +3124,6 @@ const SPECIES = [
     pal: { w: "#d8e8f0", k: "#111", y: "#ffd400", e: "#000" }
   },
   {
-    key: "giantmoray",
-    name: "\u722A\u54C7\u88F8\u80F8\u9BD9",
-    fine: 50,
-    hw: 5,
-    hh: 2.5,
-    left: true,
-    move: "still",
-    react: "hide",
-    hideT: 5,
-    bite: { p: 0.7, cost: 100, text: "\u88AB\u722A\u54C7\u88F8\u80F8\u9BD9\u54AC" },
-    prey: { keys: ["sgt", "grunt"], range: 16, speed: 120, cd: [10, 18] },
-    spawn: { at: "rock", p: 0.025, n: [1, 1], dy: [2, 4] },
-    rows: ["..nnnnnnnn", ".nknnknnnn", "ennnnnnknn", ".nnyyynnnn", "..nnnnnnnn"],
-    pal: { n: "#8a6a3a", k: "#3a2a12", y: "#c8a868", e: "#000" }
-  },
-  {
     key: "honeycomb",
     name: "\u5927\u6591\u88F8\u80F8\u9BD9",
     fine: 50,
@@ -3333,37 +3237,6 @@ const SPECIES = [
     spawn: { at: "rock", p: 0.025, n: [1, 1], dy: [1, 2] },
     rows: ["..nmnnmn..", ".nnnmnnnn.", "enmnnnmnnt", "nnnnmnnnn."],
     pal: { n: "#7a6a5a", m: "#a85a4a", t: "#5a4a3a", e: "#2a1a1a" }
-  },
-  {
-    key: "tasseled",
-    name: "\u5C16\u982D\u64EC\u9B8B",
-    fine: 0,
-    hw: 4.5,
-    hh: 2,
-    left: true,
-    move: "still",
-    react: "stay",
-    camo: true,
-    venom: { cost: 30, text: "\u88AB\u64EC\u9B8B\u523A\u5230" },
-    contact: true,
-    spawn: { at: "rock", p: 0.03, n: [1, 1], dy: [1, 2] },
-    rows: [".r.r.r...", "rrorrorr.", "erroorrot", "wrrrrrr.."],
-    pal: { r: "#b04a3a", o: "#e89a6a", w: "#e8d0c0", t: "#8a3a2a", e: "#000" }
-  },
-  {
-    key: "giantfrog",
-    name: "\u5EB7\u6C0F\u8E84\u9B5A",
-    fine: 50,
-    hw: 4.5,
-    hh: 3,
-    left: true,
-    move: "still",
-    react: "stay",
-    camo: true,
-    prey: { keys: ["domino", "glass", "bait"], range: 12, speed: 140, cd: [10, 18] },
-    spawn: { at: "rock", p: 0.02, n: [1, 1], dy: [1, 3], maxY: 188 },
-    rows: ["...yyyy..", ".yyyyyyy.", "eyyoyyyyy", "yyyyyyoyt", ".yyyyyyy.", ".y.yy.y.."],
-    pal: { y: "#e8c020", o: "#b89000", t: "#c8a010", e: "#000" }
   },
   {
     key: "weedy",
@@ -3683,20 +3556,6 @@ const SPECIES = [
     pal: { s: "#8a9aa0", w: "#e4e8ea", k: "#5a6a70", e: "#000" }
   },
   {
-    key: "teira",
-    name: "\u5C16\u7FC5\u71D5\u9B5A",
-    fine: 20,
-    hw: 5,
-    hh: 4.5,
-    left: true,
-    move: "school",
-    react: "flee",
-    school: { n: [4, 10], sense: 50, sepR: 12, speed: 7, sep: 40, ali: 1.3, coh: 0.3, fear: 22, travel: 3, urge: 0.3, stay: 0.4 },
-    spawn: { at: "water", p: 0, dy: [60, 120] },
-    rows: ["....ss....", "...sss....", ".ksssks...", "ekssskssst", ".ksssksss.", ".ksssks...", "...sss....", "....ss....", "....y....."],
-    pal: { s: "#c8ccd0", k: "#3a3a3a", y: "#e8c020", t: "#9a9ea2", e: "#000" }
-  },
-  {
     key: "pinnatus",
     name: "\u5713\u7FC5\u71D5\u9B5A",
     fine: 30,
@@ -3768,20 +3627,6 @@ const SPECIES = [
     pal: { n: "#4a3a30", w: "#e8e4dc", e: "#000" }
   },
   {
-    key: "sprat",
-    name: "\u93FD\u773C\u9280\u5E36\u9BE1",
-    fine: 1,
-    hw: 2,
-    hh: 1,
-    left: true,
-    move: "school",
-    react: "flee",
-    school: { n: [30, 1500], nLog: [150, 0.5], sense: 26, sepR: 4, speed: 16, sep: 40, ali: 1.8, coh: 0.25, fear: 34, travel: 8, urge: 0.7, stay: 0.1 },
-    spawn: { at: "surface", p: 0, dy: [14, 45] },
-    rows: ["bbbb", "esss"],
-    pal: { b: "#5f9fd0", s: "#e8ecf0", e: "#000" }
-  },
-  {
     key: "lizardfish",
     name: "\u82B1\u6591\u72D7\u6BCD\u9B5A",
     fine: 10,
@@ -3790,7 +3635,7 @@ const SPECIES = [
     left: true,
     move: "still",
     react: "flee",
-    prey: { keys: ["bait", "anthias", "sprat"], range: 22, speed: 160, cd: [9, 16] },
+    prey: { keys: ["bait", "anthias", "bait"], range: 22, speed: 160, cd: [9, 16] },
     spawn: { at: "rock", p: 0.04, n: [2, 2], dy: [1, 2], minY: 47 },
     rows: ["enrnrnrnr.", "wwnrnrnrnt", ".wwwwww..."],
     pal: { n: "#a88a6a", r: "#a8483a", w: "#f0e8dc", t: "#8a6a4a", e: "#000" }
@@ -4228,7 +4073,7 @@ const SPECIES = [
     move: "cruise",
     react: "flee",
     fleeSpeed: 80,
-    prey: { keys: ["bait", "goat", "sprat"], range: 60, speed: 140, cd: [10, 18] },
+    prey: { keys: ["bait", "goat", "bait"], range: 60, speed: 140, cd: [10, 18] },
     spawn: { at: "reef", p: 0.02, n: [1, 1], dy: [10, 26] },
     rows: ["......gggggggg....", "...ggggggggggggg.g", ".ggggggggggggggggg", "eggggggggggggggg.g", "...wwwwwwwwww....."],
     pal: { g: "#7a8468", w: "#d8d8c8", e: "#000" }
@@ -4273,20 +4118,6 @@ const SPECIES = [
     spawn: { at: "sand", p: 0.06, n: [1, 3], r: 8, dy: [2, 4] },
     rows: ["..wwwwwww...", "ekkkkkkwwk.w", ".wwwwwwwwwww", ".y.wwwww...w"],
     pal: { w: "#f0ece4", k: "#2a2a2a", y: "#e8d040", e: "#000" }
-  },
-  {
-    key: "yellowfingoat",
-    name: "\u7121\u6591\u64EC\u7F8A\u9B5A",
-    fine: 5,
-    hw: 4,
-    hh: 1.5,
-    left: true,
-    move: "school",
-    react: "flee",
-    school: { n: [20, 60], sense: 30, sepR: 7, speed: 6, sep: 40, ali: 1.3, coh: 0.35, fear: 26, travel: 1, urge: 0.1, stay: 0.8 },
-    spawn: { at: "reef", p: 0, dy: [6, 14] },
-    rows: [".yyyyy.y", "eyyyyyyy", ".wwwww.y"],
-    pal: { y: "#ffd820", w: "#f4f0e8", e: "#000" }
   },
   {
     key: "blackaxil",
@@ -4356,7 +4187,7 @@ const SPECIES = [
     move: "cruise",
     react: "flee",
     fleeSpeed: 90,
-    prey: { keys: ["bait", "sprat", "glass"], range: 80, speed: 160, cd: [9, 16] },
+    prey: { keys: ["bait", "bait", "glass"], range: 80, speed: 160, cd: [9, 16] },
     spawn: { at: "surface", p: 0.02, n: [1, 1], dy: [16, 50] },
     rows: ["...gggggggggg..k", ".sskskskskssss.k", "esssssssssssssk.", ".sssssssssss..kk"],
     pal: { g: "#6a8a7a", s: "#dce0e4", k: "#3a4a44", e: "#000" }
@@ -5029,23 +4860,6 @@ const SPECIES = [
     pal: { n: "#b8a078", b: "#4a6ab0", t: "#8a7448", e: "#000" }
   },
   {
-    key: "peacockflounder",
-    name: "\u51F9\u543B\u9B83",
-    fine: 30,
-    hw: 6.5,
-    hh: 1.5,
-    left: true,
-    move: "still",
-    react: "flee",
-    fleeSpeed: 30,
-    camo: true,
-    bottom: true,
-    prey: { keys: ["goby", "bait"], range: 12, speed: 140, cd: [12, 20] },
-    spawn: { at: "sand", p: 0.06, n: [1, 1], dy: [1, 2] },
-    rows: ["..nbnbnbnbn..", "eenbnbnbnbnnt", "..nbnbnbnbn.."],
-    pal: { n: "#b8a888", b: "#4080d0", t: "#8a7a58", e: "#000" }
-  },
-  {
     key: "comet",
     name: "\u73CD\u73E0\u9E97\u4E03\u5915\u9B5A",
     fine: 50,
@@ -5113,20 +4927,6 @@ const SPECIES = [
     spawn: { at: "sand", p: 0.06, n: [2, 2], r: 5, dy: [2, 5], maxY: 94 },
     rows: [".kwwkww.", "ewwwwwwt", ".wwwww.."],
     pal: { w: "#f0ece0", k: "#1a1a1a", t: "#c8c4b8", e: "#000" }
-  },
-  {
-    key: "duskyfarmer",
-    name: "\u9ED1\u9AD8\u8EAB\u96C0\u9BDB",
-    fine: 5,
-    hw: 3,
-    hh: 1.5,
-    left: true,
-    move: "hover",
-    react: "stay",
-    bite: { p: 0.3, cost: 5, text: "\u88AB\u96C0\u9BDB\u5544" },
-    spawn: { at: "coral", p: 0.02, n: [3, 6], r: 6, dy: [2, 5], maxY: 113 },
-    rows: [".nnnk.", "ennnnn", ".nnnn."],
-    pal: { n: "#5a4a3a", k: "#111", e: "#e8c020" }
   },
   {
     key: "zigzag",
@@ -5425,20 +5225,6 @@ const SPECIES = [
     pal: { k: "#0a0a0a", g: "#40e060" }
   },
   {
-    key: "i3_varicosa",
-    name: "\u816B\u7D0B\u8449\u6D77\u725B",
-    fine: 10,
-    hw: 2.5,
-    hh: 1.5,
-    left: true,
-    move: "still",
-    react: "stay",
-    bottom: true,
-    spawn: { at: "coral", p: 0.04, n: [1, 1], dy: [1, 2], minY: 94, maxY: 188 },
-    rows: ["y..y.", "bybyb", "kbkbk"],
-    pal: { y: "#f0d020", b: "#90a8c0", k: "#111" }
-  },
-  {
     key: "i3_pustulosa",
     name: "\u7A81\u4E18\u8449\u6D77\u725B",
     fine: 10,
@@ -5579,21 +5365,6 @@ const SPECIES = [
     pal: { b: "#40a0ff", k: "#0a0a14" }
   },
   {
-    key: "i3_dactylomela",
-    name: "\u9ED1\u6307\u7D0B\u6D77\u5154",
-    fine: 20,
-    hw: 4.5,
-    hh: 1.5,
-    left: true,
-    move: "still",
-    react: "ink",
-    fleeSpeed: 3,
-    bottom: true,
-    spawn: { at: "reef", p: 0.02, n: [1, 1], dy: [1, 2], maxY: 188 },
-    rows: ["y.y......", ".yykyyky.", "yykyykyyk"],
-    pal: { y: "#c8c070", k: "#2a2a1a" }
-  },
-  {
     key: "i3_magnifica",
     name: "\u516C\u4E3B\u6D77\u8475",
     fine: 30,
@@ -5639,19 +5410,6 @@ const SPECIES = [
     pal: { g: "#7a8a48", w: "#e0e8d0", b: "#c8b888" }
   },
   {
-    key: "i3_aurelia",
-    name: "\u6D77\u6708\u6C34\u6BCD",
-    fine: 10,
-    hw: 5.5,
-    hh: 3,
-    left: true,
-    move: "cruise",
-    react: "stay",
-    spawn: { at: "water", p: 0.02, n: [1, 2], dy: [40, 120] },
-    rows: ["...ccccc...", ".cccpcpccc.", "ccpcccccpcc", "ccccpcpcccc", ".t.t.t.t.t.", "t.t.t.t.t.t"],
-    pal: { c: "#d8eef8", p: "#c890d0", t: "#b8d8e8" }
-  },
-  {
     key: "i3_mastigias",
     name: "\u5DF4\u5E03\u4E9E\u785D\u6C34\u6BCD",
     fine: 10,
@@ -5693,20 +5451,6 @@ const SPECIES = [
     pal: { c: "#e4f2f6", t: "#c8e0e8" }
   },
   {
-    key: "i3_xmastree",
-    name: "\u8056\u8A95\u6A39\u7BA1\u87F2",
-    fine: 10,
-    hw: 1.5,
-    hh: 1.5,
-    left: true,
-    move: "still",
-    react: "stay",
-    bottom: true,
-    spawn: { at: "coral", p: 0.04, n: [1, 1], dy: [1, 2] },
-    rows: ["b.b", "bbb", ".w."],
-    pal: { b: "#3a80e0", w: "#e8e0d0" }
-  },
-  {
     key: "i3_sabellastarte",
     name: "\u83EF\u9E97\u5149\u7E93\u87F2",
     fine: 10,
@@ -5719,20 +5463,6 @@ const SPECIES = [
     spawn: { at: "reef", p: 0.04, n: [1, 1], dy: [1, 2] },
     rows: ["n.w.n", ".nwn.", "..n..", "..t.."],
     pal: { n: "#8a5a30", w: "#f0e8d8", t: "#a09080" }
-  },
-  {
-    key: "i3_polycarpa",
-    name: "\u91D1\u5507\u6D77\u9798",
-    fine: 10,
-    hw: 1.5,
-    hh: 2,
-    left: true,
-    move: "still",
-    react: "stay",
-    bottom: true,
-    spawn: { at: "reef", p: 0.04, n: [1, 1], dy: [1, 2], minY: 28, maxY: 188 },
-    rows: ["y.y", "wpw", "pwp", "wpw"],
-    pal: { y: "#f0c020", w: "#f4f0f0", p: "#7a40a0" }
   },
   {
     key: "i3_didemnum",
@@ -5749,23 +5479,6 @@ const SPECIES = [
     pal: { w: "#f0f4ec", g: "#58a050" }
   },
   // ---- 無脊椎動物（一）（習性查證見 SPEC） ----
-  {
-    key: "i1_dayoctopus",
-    name: "\u85CD\u7AE0",
-    fine: 30,
-    hw: 3,
-    hh: 2,
-    left: true,
-    move: "still",
-    react: "hide",
-    hideT: 5,
-    bottom: true,
-    camo: true,
-    prey: { keys: ["crab"], range: 20, speed: 50, cd: [12, 20] },
-    spawn: { at: "rock", p: 0.04, n: [1, 1], dy: [1, 2] },
-    rows: [".nnnn.", "ennnnd", "nndnnn", "n.n.n."],
-    pal: { n: "#8a5a3a", d: "#5a3a22", e: "#f0e0a0" }
-  },
   {
     key: "i1_mimicoctopus",
     name: "\u64EC\u614B\u7AE0\u9B5A",
@@ -5813,20 +5526,6 @@ const SPECIES = [
     pal: { n: "#7a4a2a", s: "#d8c8a8", e: "#f0e0a0" }
   },
   {
-    key: "i1_broadclub",
-    name: "\u5BEC\u8155\u70CF\u8CCA",
-    fine: 30,
-    hw: 5.5,
-    hh: 3,
-    left: true,
-    move: "hover",
-    react: "flee",
-    fleeSpeed: 40,
-    spawn: { at: "coral", p: 0.04, n: [1, 1], r: 8, dy: [4, 10], minY: 75 },
-    rows: ["...ddddddd.", "t.cdcdcdcdf", "ttecdcdcdcd", "ttcdcdcdcdc", "t.cdcdcdcdf", "...ddddddd."],
-    pal: { c: "#b08a62", d: "#6a4a30", t: "#8a6a4a", f: "#e0c8a0", e: "#000" }
-  },
-  {
     key: "i1_flamboyant",
     name: "\u706B\u7130\u70CF\u8CCA",
     fine: 100,
@@ -5867,20 +5566,6 @@ const SPECIES = [
     spawn: { at: "rock", p: 0.02, n: [1, 1], r: 4, dy: [3, 8], minY: 255 },
     rows: ["..wnwnw.", ".nwnwnwn", "tewnwnwn", "tt.wnwn."],
     pal: { w: "#f4ece0", n: "#a8582a", t: "#c8a888", e: "#000" }
-  },
-  {
-    key: "i1_painted",
-    name: "\u96DC\u8272\u9F8D\u8766",
-    fine: 30,
-    hw: 4.5,
-    hh: 2.5,
-    left: true,
-    move: "still",
-    react: "hide",
-    hideT: 5,
-    spawn: { at: "rock", p: 0.04, n: [1, 1], dy: [1, 2], maxY: 141 },
-    rows: ["w.w......", ".wggggggg", "ekgwgwgwt", ".ggggggtt", "..b.b.b.."],
-    pal: { w: "#f4f4f0", g: "#3a8a7a", k: "#111", t: "#2a6a5a", b: "#6aa0c8", e: "#000" }
   },
   {
     key: "i1_ornate",
@@ -5940,20 +5625,6 @@ const SPECIES = [
     pal: { w: "#f8f8f8", r: "#c82828", t: "#f8f8f8", e: "#000" }
   },
   {
-    key: "i1_scarletcleaner",
-    name: "\u5B89\u6CE2\u97AD\u8155\u8766",
-    fine: 10,
-    hw: 3.5,
-    hh: 2,
-    left: true,
-    move: "still",
-    react: "stay",
-    cleaner: true,
-    spawn: { at: "rock", p: 0.04, n: [1, 1], dy: [1, 3] },
-    rows: ["w......", ".rwwwrr", "eyyyyyt", ".y.y.y."],
-    pal: { w: "#fff", r: "#d02828", y: "#e8c040", t: "#d02828", e: "#000" }
-  },
-  {
     key: "i1_dancing",
     name: "\u5FB7\u73ED\u6C0F\u6D3B\u984D\u8766",
     fine: 5,
@@ -5997,21 +5668,6 @@ const SPECIES = [
     pal: { p: "#6a4ac0", w: "#f8f4f8", e: "#000" }
   },
   {
-    key: "i1_peacockmantis",
-    name: "\u87EC\u5F62\u9F52\u6307\u8766\u86C4",
-    fine: 30,
-    hw: 3.5,
-    hh: 1.5,
-    left: true,
-    move: "still",
-    react: "hide",
-    hideT: 4,
-    bottom: true,
-    spawn: { at: "reef", p: 0.04, n: [1, 1], dy: [1, 2] },
-    rows: ["r......", "eggbggt", ".r.r.r."],
-    pal: { g: "#3aa860", r: "#e83a2a", b: "#3a7ae0", t: "#e8a030", e: "#000" }
-  },
-  {
     key: "i1_zebramantis",
     name: "\u6591\u7434\u8766\u86C4",
     fine: 30,
@@ -6025,21 +5681,6 @@ const SPECIES = [
     spawn: { at: "sand", p: 0.1, n: [1, 1], dy: [1, 2], minY: 56 },
     rows: ["y.......", "eykykykt", ".y.y.y.t"],
     pal: { y: "#e0d090", k: "#2a2a2a", t: "#8a7a50", e: "#000" }
-  },
-  {
-    key: "i1_whitespothermit",
-    name: "\u6591\u9EDE\u771F\u5BC4\u5C45\u87F9",
-    fine: 10,
-    hw: 3,
-    hh: 2,
-    left: true,
-    move: "still",
-    react: "hide",
-    hideT: 4,
-    bottom: true,
-    spawn: { at: "reef", p: 0.04, n: [1, 1], dy: [1, 2] },
-    rows: ["..sss.", ".sdsss", "errsss", "r.r.r."],
-    pal: { s: "#c8b89a", d: "#8a7a5a", r: "#d03a2a", e: "#000" }
   },
   {
     key: "i1_anemonehermit",
@@ -6070,21 +5711,6 @@ const SPECIES = [
     spawn: { at: "sand", p: 0.1, n: [1, 1], dy: [1, 2], minY: 94 },
     rows: [".ccc.", "eccdc", "c.c.c"],
     pal: { c: "#d8b880", d: "#a8885a", e: "#000" }
-  },
-  {
-    key: "i1_spotreefcrab",
-    name: "\u7D05\u6591\u74E2\u87F9",
-    fine: 20,
-    hw: 3,
-    hh: 2,
-    left: true,
-    move: "still",
-    react: "hide",
-    hideT: 4,
-    bottom: true,
-    spawn: { at: "rock", p: 0.04, n: [1, 1], dy: [1, 2] },
-    rows: [".oroo.", "eoorro", "orooro", "k.k.k."],
-    pal: { o: "#f0b080", r: "#c02a20", k: "#5a2a1a", e: "#000" }
   },
   {
     key: "i1_boxer",
@@ -6170,35 +5796,6 @@ const SPECIES = [
   },
   // ---- 無脊椎動物（二）（習性查證見 SPEC） ----
   {
-    key: "i2_bellshrimp",
-    name: "\u7F8E\u9E97\u69CD\u8766",
-    fine: 10,
-    hw: 2.5,
-    hh: 1,
-    left: true,
-    move: "still",
-    react: "hide",
-    hideT: 3,
-    bottom: true,
-    spawn: { at: "sand", p: 0.1, n: [1, 1], dy: [1, 2] },
-    rows: ["erwro", "crwr."],
-    pal: { e: "#000", r: "#d04a30", w: "#f4f0e8", o: "#f08a40", c: "#e05030" }
-  },
-  {
-    key: "i2_bluestar",
-    name: "\u85CD\u6307\u6D77\u661F",
-    fine: 20,
-    hw: 4.5,
-    hh: 2.5,
-    left: true,
-    move: "still",
-    react: "stay",
-    bottom: true,
-    spawn: { at: "reef", p: 0.04, n: [1, 1], dy: [1, 2] },
-    rows: ["....b....", "....b....", "bbbbBbbbb", "..b...b..", ".b.....b."],
-    pal: { b: "#2e6fd8", B: "#4a8ae8" }
-  },
-  {
     key: "i2_cushion",
     name: "\u9EB5\u5305\u6D77\u661F",
     fine: 20,
@@ -6253,22 +5850,6 @@ const SPECIES = [
     spawn: { at: "coral", p: 0.04, n: [1, 1], dy: [1, 2] },
     rows: ["..pp..", "pppppp", ".pwwp.", "pp..pp"],
     pal: { p: "#e88070", w: "#f0d0c0" }
-  },
-  {
-    key: "i2_diadema",
-    name: "\u523A\u51A0\u6D77\u81BD",
-    fine: 0,
-    hw: 3.5,
-    hh: 2.5,
-    left: true,
-    move: "still",
-    react: "stay",
-    contact: true,
-    venom: { cost: 5, text: "\u88AB\u523A\u51A0\u6D77\u81BD\u523A\u5230" },
-    bottom: true,
-    spawn: { at: "rock", p: 0.04, n: [1, 1], dy: [1, 2] },
-    rows: ["k..k..k", ".k.k.k.", "kkkokkk", ".kkkkk.", "k.k.k.k"],
-    pal: { k: "#121212", o: "#f08030" }
   },
   {
     key: "i2_bandurchin",
@@ -6328,20 +5909,6 @@ const SPECIES = [
     spawn: { at: "reef", p: 0.04, n: [1, 1], dy: [1, 2] },
     rows: ["pwpw", "wpwp", ".gg."],
     pal: { p: "#e070a0", w: "#f4e8f0", g: "#6a4a5a" }
-  },
-  {
-    key: "i2_lollyfish",
-    name: "\u9ED1\u6D77\u53C3",
-    fine: 10,
-    hw: 6.5,
-    hh: 1.5,
-    left: true,
-    move: "still",
-    react: "stay",
-    bottom: true,
-    spawn: { at: "sand", p: 0.1, n: [1, 1], dy: [1, 2], maxY: 188 },
-    rows: [".kkkkkkkkkkk.", "kkkkkkkkkkkkk", ".sssssssssss."],
-    pal: { k: "#141414", s: "#b8a888" }
   },
   {
     key: "i2_pinkfish",
@@ -6442,20 +6009,6 @@ const SPECIES = [
     pal: { p: "#9a50c0", d: "#6a2a8a" }
   },
   {
-    key: "i2_schlegel",
-    name: "\u8A31\u6C0F\u5927\u7FBD\u82B1",
-    fine: 20,
-    hw: 3.5,
-    hh: 2.5,
-    left: true,
-    move: "still",
-    react: "stay",
-    bottom: true,
-    spawn: { at: "reef", p: 0.04, n: [1, 1], dy: [1, 2] },
-    rows: ["y..y..y", ".y.y.y.", "yykkkyy", ".y.k.y.", "..kkk.."],
-    pal: { y: "#f0c020", k: "#2a2a2a" }
-  },
-  {
     key: "i2_giantclam",
     name: "\u5DE8\u7868\u78F2\u86E4",
     fine: 150,
@@ -6468,20 +6021,6 @@ const SPECIES = [
     spawn: { at: "reef", p: 0.02, n: [1, 1], dy: [1, 2] },
     rows: ["..s....s....s....s....s...", ".sss..sss..sss..sss..sss..", "smgmmgmmgmmgmmgmmgmmgmmgms", "mkmmgmkmmgmkmmgmkmmgmkmmgm", "ssssssssssssssssssssssssss", ".sasasasasasasasasasasasa.", "..ssssssssssssssssssssss.."],
     pal: { s: "#d8d0c0", a: "#b0a898", m: "#5a6a3a", g: "#3aa0c0", k: "#1a2a50" }
-  },
-  {
-    key: "i2_maxima",
-    name: "\u9577\u7868\u78F2\u86E4",
-    fine: 50,
-    hw: 4.5,
-    hh: 2,
-    left: true,
-    move: "still",
-    react: "stay",
-    bottom: true,
-    spawn: { at: "reef", p: 0.04, n: [1, 1], dy: [1, 2] },
-    rows: [".bbbbbbb.", "bkbkbkbkb", "sasasasas", ".sssssss."],
-    pal: { b: "#1a8ae0", k: "#0a3a80", s: "#e0d8c8", a: "#b8b0a0" }
   },
   {
     key: "i2_squamosa",
@@ -6498,20 +6037,6 @@ const SPECIES = [
     pal: { s: "#f0e8d8", m: "#8a7a30", g: "#c0b050" }
   },
   {
-    key: "i2_tigercowrie",
-    name: "\u9ED1\u661F\u5BF6\u87BA",
-    fine: 20,
-    hw: 2,
-    hh: 1,
-    left: true,
-    move: "still",
-    react: "stay",
-    bottom: true,
-    spawn: { at: "coral", p: 0.04, n: [1, 1], dy: [1, 2] },
-    rows: ["kwkw", "wkwk"],
-    pal: { w: "#f0e8d8", k: "#2a1a10" }
-  },
-  {
     key: "i2_eggcowrie",
     name: "\u6D77\u5154\u87BA",
     fine: 20,
@@ -6524,21 +6049,6 @@ const SPECIES = [
     spawn: { at: "coral", p: 0.04, n: [1, 1], dy: [1, 2], maxY: 188 },
     rows: ["www", "wkw"],
     pal: { w: "#fafaf4", k: "#1a1a1a" }
-  },
-  {
-    key: "i2_geocone",
-    name: "\u6BBA\u624B\u828B\u87BA",
-    fine: 0,
-    hw: 2,
-    hh: 1,
-    left: true,
-    move: "still",
-    react: "stay",
-    venom: { cost: 200, text: "\u88AB\u5730\u7D0B\u828B\u87BA\u87AB\u5230" },
-    bottom: true,
-    spawn: { at: "sand", p: 0.1, n: [1, 1], dy: [1, 2], minY: 56, maxY: 160 },
-    rows: ["nwnw", ".nwn"],
-    pal: { n: "#a86a4a", w: "#f0e0d0" }
   },
   {
     key: "i2_textcone",
@@ -7040,20 +6550,6 @@ const SPECIES = [
     pal: { p: "#c0a0d8", y: "#f0e060", k: "#111", e: "#000" }
   },
   {
-    key: "f2_ocellaris",
-    name: "\u773C\u6591\u96D9\u92F8\u9B5A",
-    fine: 20,
-    hw: 3.5,
-    hh: 1.5,
-    left: true,
-    move: "hover",
-    react: "hide",
-    hideT: 3,
-    spawn: { at: "anem", p: 0.25, n: [2, 2], r: 3, dy: [11, 16], minY: 28, maxY: 141 },
-    rows: [".kwkok.", "ewooowk", ".kwkok."],
-    pal: { o: "#ff7a10", w: "#ffffff", k: "#111", e: "#000" }
-  },
-  {
     key: "f2_ringtailcard",
     name: "\u74B0\u5C3E\u5929\u7AFA\u9BDB",
     fine: 10,
@@ -7109,20 +6605,6 @@ const SPECIES = [
     pal: { c: "#b8d8e8", e: "#3070e0" }
   },
   {
-    key: "f2_blotcheye",
-    name: "\u767D\u908A\u92F8\u9C57\u9B5A",
-    fine: 20,
-    hw: 7,
-    hh: 3.5,
-    left: true,
-    move: "hover",
-    react: "hide",
-    hideT: 5,
-    spawn: { at: "rock", p: 0.04, n: [1, 1], r: 1, dy: [2, 5] },
-    rows: ["....wrrrrrr...", "..rrkrrrrrrrr.", ".eerkrrrrrrrrt", "eeerkrrrrrrrtt", ".rrrkrrrrrrrrt", "..rrkrrrrrrrr.", "....wrrrrw...."],
-    pal: { r: "#d83a2a", k: "#801810", w: "#f4f0e8", t: "#e86050", e: "#111" }
-  },
-  {
     key: "f2_violetsoldier",
     name: "\u7D2B\u7D05\u92F8\u9C57\u9B5A",
     fine: 10,
@@ -7149,20 +6631,6 @@ const SPECIES = [
     spawn: { at: "water", p: 0, dy: [50, 110] },
     rows: ["..bbbbbbk.", ".bbbbbbbbk", "eyyyyyyyb.", ".ssssssssk", "..ssssss.."],
     pal: { b: "#3a70c0", y: "#f0c830", s: "#c8d8f0", k: "#111", e: "#000" }
-  },
-  {
-    key: "f2_redbellyfus",
-    name: "\u9EC3\u5C3E\u6885\u9BDB",
-    fine: 5,
-    hw: 6,
-    hh: 2.5,
-    left: true,
-    move: "school",
-    react: "flee",
-    school: { n: [20, 60], sense: 42, sepR: 9, speed: 17, sep: 40, ali: 1.8, coh: 0.2, fear: 30, travel: 10, urge: 0.85, stay: 0 },
-    spawn: { at: "water", p: 0, dy: [50, 110] },
-    rows: ["...bbbbbby..", ".bbbbbbbyyyy", "ebbbbbbbyyy.", ".rrrrrrryyyy", "...rrrrry..."],
-    pal: { b: "#6a88b0", y: "#ffd820", r: "#e89090", e: "#000" }
   },
   {
     key: "f2_marrfus",
@@ -7401,19 +6869,6 @@ const SPECIES = [
     pal: { w: "#ece8e0", b: "#4aa0e0", e: "#000" }
   },
   {
-    key: "f5_bluestreakgoby",
-    name: "\u5C3E\u6591\u920D\u9C15\u864E",
-    fine: 10,
-    hw: 2,
-    hh: 1,
-    left: true,
-    move: "hover",
-    react: "flee",
-    spawn: { at: "sand", p: 0.1, n: [1, 2], r: 5, dy: [1, 3], maxY: 188 },
-    rows: ["entn", "nnnk"],
-    pal: { n: "#a8a878", t: "#5a5a40", k: "#111", e: "#000" }
-  },
-  {
     key: "f5_decoratedgoby",
     name: "\u83EF\u9E97\u929C\u9C15\u864E",
     fine: 10,
@@ -7599,19 +7054,6 @@ const SPECIES = [
     spawn: { at: "sand", p: 0.1, n: [1, 2], r: 8, dy: [6, 14], minY: 47 },
     rows: [".....nnn......", "....nnnnn.....", "...nnnnnnn..n.", "..knnnnnnnnnn.", ".eknnnnnnnnn..", "..knnnnnnnnnn.", "...nnnnnnn..n.", "....nnnnn.....", ".....nnn......"],
     pal: { n: "#8a7a6a", k: "#3a3028", e: "#fff" }
-  },
-  {
-    key: "f5_yellowboxfish",
-    name: "\u7C92\u7A81\u7BB1\u9B68",
-    fine: 20,
-    hw: 5,
-    hh: 2.5,
-    left: true,
-    move: "hover",
-    react: "flee",
-    spawn: { at: "reef", p: 0.04, n: [1, 1], r: 6, dy: [2, 6] },
-    rows: [".yyyyyyy..", "eykyykyyy.", ".yyykyyyky", ".ykyyyky.y", "..yyyyy..."],
-    pal: { y: "#e0b830", k: "#111", e: "#000" }
   },
   {
     key: "f5_humpcowfish",
@@ -8274,39 +7716,6 @@ const SPECIES = [
     pal: { n: "#8a7a60", w: "#e8e0cc", k: "#3a3228", e: "#000" }
   },
   {
-    key: "f4_kuhlmobula",
-    name: "\u5EAB\u6C0F\u8760\u9C5D",
-    fine: 50,
-    hw: 10,
-    hh: 2.5,
-    left: true,
-    rare: "B",
-    move: "school",
-    react: "flee",
-    leap: true,
-    school: { n: [4, 15], sense: 60, sepR: 16, speed: 10, sep: 40, ali: 1.5, coh: 0.3, fear: 26, travel: 6, urge: 0.6, stay: 0.1 },
-    spawn: { at: "surface", p: 0, dy: [20, 80] },
-    rows: ["......kk............", "...kkkkkkkk.........", "hekkkkkkkkkkkkkkkkkk", "h.wwwwwwwwkkk.......", "...........k........"],
-    pal: { k: "#2a3040", w: "#f0f0f0", h: "#3a4050", e: "#000" }
-  },
-  {
-    key: "f4_crocneedle",
-    name: "\u9C77\u5F62\u53C9\u5C3E\u9DB4\u9C75",
-    fine: 30,
-    hw: 13,
-    hh: 1.5,
-    left: true,
-    move: "cruise",
-    react: "flee",
-    fleeSpeed: 80,
-    leap: true,
-    bite: { p: 0.15, cost: 20, text: "\u88AB\u9DB4\u9C75\u7684\u5C16\u5634\u523A\u5230" },
-    prey: { keys: ["bait", "sprat"], range: 60, speed: 160, cd: [10, 18] },
-    spawn: { at: "surface", p: 0.04, n: [1, 3], dy: [5, 30], maxY: 122 },
-    rows: [".............g...........g", "kkkkkkkegggggggggggggggggg", ".......wwwwwwwwwwwwww....g"],
-    pal: { k: "#3a5a6a", g: "#4a8aa0", w: "#d8e8ec", e: "#000" }
-  },
-  {
     key: "f4_halfbeak",
     name: "\u6591\u9C75",
     fine: 5,
@@ -8419,21 +7828,6 @@ const SPECIES = [
     spawn: { at: "reef", p: 0.02, n: [1, 1], dy: [1, 2], minY: 169 },
     rows: [".r.r.", "rorro", "erorr", ".r.r."],
     pal: { r: "#e05a8a", o: "#f0a0b8", e: "#000" }
-  },
-  {
-    key: "f4_volitans",
-    name: "\u9B54\u9B3C\u84D1\u9B8B",
-    fine: 30,
-    hw: 5.5,
-    hh: 3.5,
-    left: true,
-    move: "hover",
-    react: "flee",
-    fleeSpeed: 10,
-    bite: { p: 0.4, cost: 20, text: "\u88AB\u84D1\u9B8B\u7684\u6BD2\u68D8\u523A\u5230" },
-    spawn: { at: "reef", p: 0.04, n: [1, 1], r: 1, dy: [2, 5] },
-    rows: ["k.k.k.k....", ".krkwkrk...", "wrwrwrwrrt.", "erwrwrwrrtt", "wrwrwrwrrt.", ".n.n.n.n...", "n.n.n.n...."],
-    pal: { k: "#3a1a1a", r: "#8a2a1e", w: "#f4e8d8", n: "#c08060", t: "#8a2a1e", e: "#000" }
   },
   {
     key: "f4_sanddiver",

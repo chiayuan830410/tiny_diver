@@ -1,13 +1,17 @@
-import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.19";
-import { fmt, hash } from "../util.js?v=1.0.19";
-import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.19";
-import { PH } from "../sim/types.js?v=1.0.19";
-import { coachDist } from "../sim/coach.js?v=1.0.19";
-import { $, esc } from "./dom.js?v=1.0.19";
-import { S } from "./state.js?v=1.0.19";
-import { view } from "./view.js?v=1.0.19";
+import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.22";
+import { fmt, hash } from "../util.js?v=1.0.22";
+import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.22";
+import { PH } from "../sim/types.js?v=1.0.22";
+import { coachDist } from "../sim/coach.js?v=1.0.22";
+import { $, esc } from "./dom.js?v=1.0.22";
+import { S } from "./state.js?v=1.0.22";
+import { view } from "./view.js?v=1.0.22";
 let last = 0;
 const DC = { ph: -99, t0: 0, max: 0, y: 0, at: 0, rate: 0 };
+function pastCoach() {
+  const me = S.divers.get(S.myId);
+  return !!me && S.seed < 0 && S.ph === PH.DEPLOY && me.rx - S.coach.rx > RING_M * PXM;
+}
 function bannerText(now) {
   const me = S.divers.get(S.myId), calling = S.gw > 0 || S.ga > 0, fine = `\u5708\u5916\u6BCF\u79D2\u7F70 ${fmt(RING_FINE)}`;
   if (now - S.caughtAt < 1500) return [`\u88AB\u6559\u7DF4\u6293\u5230\uFF01\u7F70 ${fmt(S.caughtAmt)}`, true];
@@ -21,6 +25,7 @@ function bannerText(now) {
   if (S.coach.st === 2) return ["\u6559\u7DF4\u56DE\u982D\u4E86\uFF01", true];
   if (S.ph === PH.BOTTOM && S.air <= WARN_AIR) return [`\u5FEB ${AIR_MID} bar \u4E86\uFF0C\u56DE\u6559\u7DF4 ${RING_M} \u516C\u5C3A\u5167`, false];
   if (shore && now - S.turnAt < 5e3) return ["130 bar\uFF0C\u56DE\u982D\uFF01\u8DDF\u8457\u6559\u7DF4\u6E38\u56DE\u5CB8\u908A", true];
+  if (shore && S.ph === PH.DEPLOY && pastCoach()) return ["130 bar \u56DE\u7A0B\u4E86\uFF01\u4F60\u6E38\u904E\u982D\u4E86\uFF0C\u56DE\u982D\u8DDF\u8457\u6559\u7DF4", true];
   if (shore && S.ph === PH.DEPLOY) return ["\u56DE\u7A0B\uFF1A\u8DDF\u8457\u6559\u7DF4\u6162\u6162\u6E38\u56DE\u5CB8\u908A", false];
   if (shore && S.ph === PH.ASCEND) return [`\u6E38\u56DE\u5CB8\u908A\uFF0C${fine}`, false];
   if (shore && S.ph === PH.BOAT) return [`\u5230\u5CB8\u908A\u4E86\uFF0C${Math.ceil(S.sl)} \u79D2\u5F8C\u4E0A\u5CB8\uFF0C\u8981\u5728\u6559\u7DF4 ${BOARD_M} \u516C\u5C3A\u5167`, false];
@@ -89,7 +94,7 @@ function updateHud(now) {
   b.textContent = msg;
   b.classList.toggle("hidden", !msg);
   b.classList.toggle("red", red);
-  $("flash").style.opacity = (warn || now - S.turnAt < 1500 || S.ph === PH.BOAT && S.sl <= 4) && Math.floor(t * 2) % 2 ? "0.8" : "0";
+  $("flash").style.opacity = (warn || now - S.turnAt < 1500 || pastCoach() || S.ph === PH.BOAT && S.sl <= 4) && Math.floor(t * 2) % 2 ? "0.8" : "0";
 }
 function showVersion() {
   const el = document.getElementById("ver");

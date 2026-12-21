@@ -16,7 +16,8 @@ function place(g: Game, key: string, x: number, y: number, init: Partial<Creatur
   if (sleepsNow(g, s) && !feeding) {   // 夜潛：白天活動的魚在睡覺，貼著正下方的礁石或海床不動（鑽沙的、水面的不出現）
     const gone = s.parked || s.sleep === 'bury' || s.spawn?.at === 'surface';
     y = restY(g, key, x); init = { ...init, st: 'sleep', asleep: true, home: { x, y, r: 0 }, cruise: undefined, band: undefined, vx: 0, vy: 0 };
-    if (gone || Math.random() >= depthFit(s, y)) { const n = g.cr.length, c = addCreature(g, key, x, y, init); g.cr.length = n; c.dead = true; return c; }
+    const fits = y >= topY(s) && (g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= Math.max(s.hh * 2 + 8, s.hw * 3));   // 水深放得下牠才睡在這裡
+    if (gone || !fits || Math.random() >= depthFit(s, y)) { const n = g.cr.length, c = addCreature(g, key, x, y, init); g.cr.length = n; c.dead = true; return c; }
     const c = addCreature(g, key, x, y, init); c.cruise = undefined; c.cell = curCell; c.lmz = curLm; return c;
   }
   const fit = inSchool || Math.random() < depthFit(s, y);   // 深度不是絕對：範圍外照常態分布的機率出現

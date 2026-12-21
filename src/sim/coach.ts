@@ -75,10 +75,15 @@ export function stepCoach(g: Game, dt: number): void {
           rare.shown = true; c.tgt = 0; c.tt = 0;
         }
       }
-      if (rare && (rare.x - c.x) * c.dir - SPECIES[rare.sp].hw < 6) { /* 牠在正上方或後面：原地等牠過來，不往前衝過頭 */ } else c.x += c.dir * COACH_SPEED * dt;
+      const nx = c.x + c.dir * COACH_SPEED * dt, drop = (): void => { if (rare) { rare.shown = true; c.tgt = 0; c.tt = 0; } wantY = path; };
+      if (rare && (rare.x - c.x) * c.dir - SPECIES[rare.sp].hw < 6) { /* 牠在正上方或後面：原地等牠過來，不往前衝過頭 */ }
+      else if (c.y < path - 1 && solidAt(g.seed, nx, c.y, 8, 3) && !solidAt(g.seed, c.x, c.y, 8, 3)) drop();   // 離開路線時前面是實心的：不過去，放棄這一隻、回到路線
+      else c.x = nx;
       if (back) c.x = Math.max(c.x, SHORE_EXIT_X, due - 40);   // 岸潛回程：超前進度太多就等一下，剛好在 50 bar 時到岸邊
       const ny = c.y + clamp(wantY - c.y, -40 * dt, 40 * dt);
-      if (!solidAt(g.seed, c.x, ny, 8, 3) || ny < c.y) c.y = ny;
+      const here = solidAt(g.seed, c.x, c.y, 8, 3);
+      if (!solidAt(g.seed, c.x, ny, 8, 3) || (here && ny < c.y)) c.y = ny;   // 已經在實心裡才准往上擠出來
+      else if (ny < c.y) drop();                                             // 往上是實心的：放棄這一隻
     }
     if (c.timer <= 0) { c.st = 1; c.timer = randIn(LOOK_WARN); }
   } else if (c.st === 1) {
