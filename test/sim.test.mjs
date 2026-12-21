@@ -653,7 +653,7 @@ test('夜潛：newGame 第三個參數；夜行性的白天不出現、夜潛出
 
 test('夜潛：睡著的魚不動、人靠近也不躲；被摸照原本的反應，之後游回原本睡的地方繼續睡（規格 8.3「睡覺」）', () => {
   const g = mk(); const d = me(g); g.night = true; g.coach.x = -900; d.x = -150; d.y = S - 40;
-  const sp = SPECIES[SP.banner]; assert.equal(sp.act, 'day'); assert.ok(sp.school); assert.equal(sp.react, 'flee'); assert.equal(sp.sleep, 'rest');   // 關刀：白天成群的，深度 15～75 公尺（mk 的沙地在範圍內）
+  const sp = SPECIES[SP.banner]; assert.equal(sp.act, 'day'); assert.ok(sp.school); assert.equal(sp.react, 'flee'); assert.ok(['rest', 'crevice', 'unknown'].includes(sp.sleep), '睡在底上看得到的睡法 ' + sp.sleep);   // 關刀：白天成群的，深度 15～75 公尺（mk 的沙地在範圍內）
   let fish = [];
   for (let k = 0; k < 500 && !fish.length; k++) { school0(g, 'banner', 0, S - 60, 40); fish = g.cr.slice(); }
   assert.ok(fish.length > 0 && fish.length <= 16, '成群的白天魚種夜潛最多 16 隻 ' + fish.length);

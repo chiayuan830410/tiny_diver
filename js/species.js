@@ -1,6 +1,8 @@
-import { DEPTHS } from "./depths.js?v=1.0.22";
-import { DIEL } from "./diel.js?v=1.0.22";
-import { PARKED } from "./parked.js?v=1.0.22";
+import { DEPTHS } from "./depths.js?v=1.0.23";
+import { DIEL } from "./diel.js?v=1.0.23";
+import { PARKED } from "./parked.js?v=1.0.23";
+import { SLEEP } from "./sleep.js?v=1.0.23";
+const NIGHT_OF = { rest: "asleep", crevice: "asleep", cocoon: "asleep", unknown: "asleep", bury: "absent", swim: "active", attached: "active" };
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
   for (let y = 0; y < H; y++) {
@@ -7891,7 +7893,7 @@ SPECIES.forEach((s, i) => {
   SP[s.key] = i;
   if (PARKED.has(s.key)) s.parked = true;
   s.act = DIEL[s.key] ?? "both";
-  s.sleep = /鸚哥|鸚嘴/.test(s.name) ? "cocoon" : /海豬魚|錦魚|盔魚|擬唇魚|豬齒魚|項鰭魚/.test(s.name) ? "bury" : "rest";
+  s.sleep = SLEEP[s.key] ?? "unknown";
   if (DEPTHS[s.key]) {
     s.depth = DEPTHS[s.key];
     if (s.spawn) {
@@ -7901,6 +7903,7 @@ SPECIES.forEach((s, i) => {
   }
 });
 export {
+  NIGHT_OF,
   SP,
   SPECIES
 };

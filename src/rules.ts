@@ -92,6 +92,7 @@ export const SCREEN_CELLS = 8;                 // 一個畫面寬（320px）是�
 export const SCREEN_SCHOOLS_MEAN = 3;         // 一個畫面寬的海底有幾群魚：常態分布的平均
 export const SCREEN_SCHOOLS_SD = 1;           // 標準差
 export const ZONE_SCHOOLS_SD = 1;             // 標準差（調大，出現很多種的機會就變高）
+export const SLEEP_REACH = 120;               // 夜潛：睡覺的魚在左右幾像素內找礁石腳下的位置
 export const HOME_R = 75, SCHOOL_HOME_R = 150;   // 被趕開後最遠離原本的地方多遠（像素）：定點的生物約 8 公尺、魚群約 16 公尺
 export const CALM_SPEED = 22;                 // 平靜後游回去的速度
 export const FLEE_T: [number, number] = [1.6, 2.4];     // 受驚後逃多久

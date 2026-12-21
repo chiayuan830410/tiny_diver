@@ -6,25 +6,23 @@ import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from '../terrai
 import { hash } from '../util.js';
 import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
-import { addCreature, freeY, restY, depthFit, topY, activeNow, sleepsNow } from './creatures.js';
+import { addCreature, freeY, restY, depthFit, topY, activeNow, sleepsNow, fitsWater, sleepSpot } from './creatures.js';
 
 let curCell: number | undefined, curLm: number | undefined;   // 現在正在生成的是哪一格、哪一個大地形（記在生物身上）
 let inSchool = false, feeding = false;   // 魚群：整群的中心已經擲過深度的骰子，每一隻不再各擲一次
 /** 生成一隻生物；位置不在牠常出現的深度（或會露出水面）就不放（回傳的那隻不會進到海裡） */
 function place(g: Game, key: string, x: number, y: number, init: Partial<Creature> = {}): Creature {
   const s = SPECIES[SP[key]];
-  if (sleepsNow(g, s) && !feeding) {   // 夜潛：白天活動的魚在睡覺，貼著正下方的礁石或海床不動（鑽沙的、水面的不出現）
-    const gone = s.parked || s.sleep === 'bury' || s.spawn?.at === 'surface';
-    y = restY(g, key, x); init = { ...init, st: 'sleep', asleep: true, home: { x, y, r: 0 }, cruise: undefined, band: undefined, vx: 0, vy: 0 };
-    const fits = y >= topY(s) && (g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= Math.max(s.hh * 2 + 8, s.hw * 3));   // 水深放得下牠才睡在這裡
-    if (gone || !fits || Math.random() >= depthFit(s, y)) { const n = g.cr.length, c = addCreature(g, key, x, y, init); g.cr.length = n; c.dead = true; return c; }
-    const c = addCreature(g, key, x, y, init); c.cruise = undefined; c.cell = curCell; c.lmz = curLm; return c;
+  const asleep = sleepsNow(g, s) && !feeding, spot = asleep ? sleepSpot(g, key, x) : null;
+  if (asleep) {   // 夜潛：白天活動的魚睡在附近礁石的腳下，貼著底不動
+    if (spot) { x = spot.x; y = spot.y; }
+    init = { ...init, st: 'sleep', asleep: true, home: { x, y, r: 0 }, cruise: undefined, band: undefined, vx: 0, vy: 0 };
   }
-  const fit = inSchool || Math.random() < depthFit(s, y);   // 深度不是絕對：範圍外照常態分布的機率出現
-  const roomy = g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= Math.max(s.hh * 2 + 8, s.hw * 3);   // 岸潛的淺處：水深要放得下牠（至少身長的 1.5 倍）
-  if (!s.parked && activeNow(g, s) && roomy && fit && y >= topY(s) && y <= SAND_Y) { const c = addCreature(g, key, x, y, init); c.cell = curCell; c.lmz = curLm; return c; }
+  const fit = (inSchool && !asleep) || Math.random() < depthFit(s, y);   // 深度不是絕對：範圍外照常態分布的機率出現
+  const ok = !s.parked && activeNow(g, s) && (!asleep || spot) && fitsWater(g, s, x) && fit && y >= topY(s) && y <= SAND_Y;
   const n = g.cr.length, c = addCreature(g, key, x, y, init);
-  g.cr.length = n; c.dead = true;
+  if (asleep) c.cruise = undefined;
+  if (ok) { c.cell = curCell; c.lmz = curLm; } else { g.cr.length = n; c.dead = true; }   // 不放：回傳的那隻不在海裡
   return c;
 }
 /** 不動的：放在指定位置 */

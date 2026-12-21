@@ -1,6 +1,12 @@
 import { DEPTHS } from './depths.js';
 import { DIEL } from './diel.js';
 import { PARKED } from './parked.js';
+import { SLEEP } from './sleep.js';
+
+/** 怎麼睡：貼著礁石或海床｜鑽進洞和縫隙｜包黏液繭｜鑽進沙裡｜不停下來一直游｜本來就固著不動｜沒查到 */
+export type SleepMode = 'rest' | 'crevice' | 'cocoon' | 'bury' | 'swim' | 'attached' | 'unknown';
+/** 夜潛時，白天活動的生物照睡法分成：睡在底上看得到｜看不到（不出現）｜照常活動 */
+export const NIGHT_OF: Record<SleepMode, 'asleep' | 'absent' | 'active'> = { rest: 'asleep', crevice: 'asleep', cocoon: 'asleep', unknown: 'asleep', bury: 'absent', swim: 'active', attached: 'active' };
 // 每種生物一筆資料。要加新生物或調整習性，只改這個檔。
 // 這裡只定義「單隻」的樣子和習性；魚群、魚球、風暴都不是另外定義的，是很多隻照 school 參數各自游出來的結果（見 sim/boids.ts）。
 
@@ -50,7 +56,7 @@ export interface Species {
   client?: boolean;             // 巡游時經過清潔站會停下來讓牠清
   ride?: string[];              // 會吸附在這些宿主身上跟著走（䲟魚）
   spiky?: Hurt;                 // 鼓起來的時候再摸會被刺
-  sleep?: 'rest' | 'cocoon' | 'bury';   // 白天活動的魚夜潛時怎麼睡：貼著礁石、包在黏液繭裡（鸚哥魚）、鑽進沙裡看不到（部分隆頭魚）
+  sleep?: SleepMode;            // 怎麼睡（資料在 sleep.ts，由 tools/sleep.py 產生）
   act?: 'day' | 'night' | 'both';   // 日夜活動：白天活動的夜潛不出現，夜行性的只在夜潛出現（資料在 diel.ts）
   contact?: boolean;            // 身體碰到就受傷（有刺、不會躲的），不只是用手摸
   guard?: { r: number; cone?: boolean };   // 護地盤：人進到範圍內就衝過來；cone = 範圍是往上張開的圓錐
@@ -1360,6 +1366,6 @@ SPECIES.forEach((s, i) => {
   SP[s.key] = i;
   if (PARKED.has(s.key)) s.parked = true;
   s.act = DIEL[s.key] ?? 'both';
-  s.sleep = /鸚哥|鸚嘴/.test(s.name) ? 'cocoon' : /海豬魚|錦魚|盔魚|擬唇魚|豬齒魚|項鰭魚/.test(s.name) ? 'bury' : 'rest';
+  s.sleep = SLEEP[s.key] ?? 'unknown';
   if (DEPTHS[s.key]) { s.depth = DEPTHS[s.key]; if (s.spawn) { delete s.spawn.minY; delete s.spawn.maxY; } }   // 有深度資料的：以深度表為準，不再用各批自己寫的深度限制
 });

@@ -1,9 +1,9 @@
-import { SPECIES, SP } from "../species.js?v=1.0.22";
-import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R } from "../rules.js?v=1.0.22";
-import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.22";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.22";
-import { PH } from "./types.js?v=1.0.22";
-import { stepSchools } from "./boids.js?v=1.0.22";
+import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.23";
+import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH } from "../rules.js?v=1.0.23";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.23";
+import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.23";
+import { PH } from "./types.js?v=1.0.23";
+import { stepSchools } from "./boids.js?v=1.0.23";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -63,8 +63,15 @@ function depthFit(s, y) {
   return Math.min(1, Math.exp(-0.5 * (z * z - z0 * z0)));
 }
 const moveFit = (s, y) => Math.min(1, depthFit(s, y) / 0.135);
-const activeNow = (g, s) => s.act !== "night" || g.night;
-const sleepsNow = (g, s) => g.night && s.act === "day";
+function presence(g, s) {
+  if (!g.night) return s.act === "night" ? "absent" : "active";
+  if (s.act !== "day") return "active";
+  return s.spawn?.at === "surface" ? "absent" : NIGHT_OF[s.sleep ?? "unknown"];
+}
+const activeNow = (g, s) => presence(g, s) !== "absent";
+const sleepsNow = (g, s) => presence(g, s) === "asleep";
+const bodyRoom = (s) => Math.max(s.hh * 2 + 8, s.hw * 3);
+const fitsWater = (g, s, x) => g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= bodyRoom(s);
 const topY = (s) => SURFACE_Y + Math.min(s.hh, 8) + 2;
 function freeY(g, key, x, y) {
   const s = SPECIES[SP[key]], hw = Math.min(s.hw, 13), hh = Math.min(s.hh, 8);
@@ -76,6 +83,17 @@ function restY(g, key, x) {
   let top = groundY(g.seed, x);
   for (let dx = -s.hw; dx <= s.hw; dx += 3) top = Math.min(top, groundY(g.seed, x + dx));
   return freeY(g, key, x, top - s.hh - 1);
+}
+function sleepSpot(g, key, x) {
+  const s = SPECIES[SP[key]];
+  let best = null, low = -1;
+  for (let dx = 0; dx <= SLEEP_REACH; dx += 4) for (const sx of dx ? [x - dx, x + dx] : [x]) {
+    const gy = groundY(g.seed, sx), y = restY(g, key, sx);
+    if (gy - y > s.hh + 4 || gy <= low) continue;
+    low = gy;
+    best = { x: sx, y };
+  }
+  return best;
 }
 function tryMove(g, c, nx, ny, dt) {
   const s = SPECIES[c.sp], hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8);
@@ -391,7 +409,7 @@ function stepOne(g, c, s, dt, divers, tick) {
         if (Math.abs(c.y - (cr.by + wob)) > 0.01) cr.by += c.y - y0;
       } else cr.vx = -cr.vx;
       if (g.seed < 0) {
-        const dl = depthBand(s)[0], need = Math.max(dl + Math.min(s.hh, 8) + 6, SURFACE_Y + Math.max(s.hh * 2 + 8, s.hw * 3));
+        const dl = depthBand(s)[0], need = Math.max(dl + Math.min(s.hh, 8) + 6, SURFACE_Y + bodyRoom(s));
         const here = sandY(g.seed, c.x), ahead = sandY(g.seed, c.x + Math.sign(cr.vx) * 24);
         if (ahead < here && ahead < need) cr.vx = -cr.vx;
         if (c.y < dl) cr.by += 14 * dt;
@@ -639,14 +657,18 @@ function stepCreatures(g, dt) {
 export {
   activeNow,
   addCreature,
+  bodyRoom,
   calm,
   depthBand,
   depthFit,
+  fitsWater,
   freeY,
   hurt,
   moveFit,
   onTouched,
+  presence,
   restY,
+  sleepSpot,
   sleepsNow,
   startFlee,
   stepCreatures,

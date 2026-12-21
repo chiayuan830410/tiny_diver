@@ -76,6 +76,7 @@ const SCREEN_CELLS = 8;
 const SCREEN_SCHOOLS_MEAN = 3;
 const SCREEN_SCHOOLS_SD = 1;
 const ZONE_SCHOOLS_SD = 1;
+const SLEEP_REACH = 120;
 const HOME_R = 75, SCHOOL_HOME_R = 150;
 const CALM_SPEED = 22;
 const FLEE_T = [1.6, 2.4];
@@ -176,6 +177,7 @@ export {
   SHOW_GAP,
   SHOW_P,
   SHOW_T,
+  SLEEP_REACH,
   SPAWN_R,
   STOP_DEPTH,
   STOP_T,

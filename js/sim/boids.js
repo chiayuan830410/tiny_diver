@@ -1,9 +1,9 @@
-import { SPECIES } from "../species.js?v=1.0.22";
-import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.22";
-import { ROOF_GAP, SCHOOL_HOME_R } from "../rules.js?v=1.0.22";
-import { clamp } from "../util.js?v=1.0.22";
-import { PH } from "./types.js?v=1.0.22";
-import { tryMove, depthBand } from "./creatures.js?v=1.0.22";
+import { SPECIES } from "../species.js?v=1.0.23";
+import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.23";
+import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y } from "../rules.js?v=1.0.23";
+import { clamp } from "../util.js?v=1.0.23";
+import { PH } from "./types.js?v=1.0.23";
+import { tryMove, depthBand, bodyRoom } from "./creatures.js?v=1.0.23";
 let phase = 0;
 const TRAVEL_DIR = -1;
 const flow = (g, x) => 0.5 + 0.5 * Math.sin(g.time * 0.07 + x * 2e-3 + g.seed);
@@ -158,7 +158,7 @@ function stepSchools(g, active, divers, dt) {
     if (c.y < dl) fy += (dl - c.y) * 3;
     else if (c.y > dh) fy -= (c.y - dh) * 3;
     if (g.seed < 0) {
-      const short = Math.max(dl + alt + 6, 7 + Math.max(s.hh * 2 + 8, s.hw * 3)) - sandY(g.seed, c.x);
+      const short = Math.max(dl + alt + 6, SURFACE_Y + bodyRoom(s)) - sandY(g.seed, c.x);
       if (short > 0) {
         fx += Math.min(90, short * 3);
         if (c.home) c.home.x += 24 * dt;

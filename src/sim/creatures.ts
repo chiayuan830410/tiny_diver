@@ -1,6 +1,6 @@
 // 生物的行為：每隻同一時間只在一個狀態（見 types.ts 的 CState），所有移動都經過 tryMove，所以不會穿牆。
-import { SPECIES, SP, Species } from '../species.js';
-import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R } from '../rules.js';
+import { SPECIES, SP, Species, NIGHT_OF } from '../species.js';
+import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH } from '../rules.js';
 import { solidAt, groundY, roofGap, sandY, feature } from '../terrain.js';
 import { rand, randIn, clamp, r1 } from '../util.js';
 import { Game, Creature, Diver, CState, PH } from './types.js';
@@ -45,10 +45,18 @@ export function depthFit(s: Species, y: number): number {
 }
 /** 往這個深度游有多容易：常出現的範圍內是 1，範圍外越遠越難（沒有擋住的界線） */
 export const moveFit = (s: Species, y: number): number => Math.min(1, depthFit(s, y) / 0.135);
-/** 這一局的時段牠出不出來：白天活動的夜潛不出現，夜行性的只在夜潛出現 */
-export const activeNow = (g: Game, s: Species): boolean => s.act !== 'night' || g.night;
-/** 夜潛時這種生物是不是在睡覺（白天活動的） */
-export const sleepsNow = (g: Game, s: Species): boolean => g.night && s.act === 'day';
+/** 這一局牠是什麼狀態：照常活動｜在睡覺（看得到）｜不出現。白天：夜行性的不出現。夜潛：白天活動的照牠的睡法 */
+export function presence(g: Game, s: Species): 'active' | 'asleep' | 'absent' {
+  if (!g.night) return s.act === 'night' ? 'absent' : 'active';
+  if (s.act !== 'day') return 'active';
+  return s.spawn?.at === 'surface' ? 'absent' : NIGHT_OF[s.sleep ?? 'unknown'];   // 白天在水面的：沒查到晚上在哪，不出現
+}
+export const activeNow = (g: Game, s: Species): boolean => presence(g, s) !== 'absent';
+export const sleepsNow = (g: Game, s: Species): boolean => presence(g, s) === 'asleep';
+/** 身體需要的水深（像素）：身高的兩倍多、身長的 1.5 倍 */
+export const bodyRoom = (s: Species): number => Math.max(s.hh * 2 + 8, s.hw * 3);
+/** 這裡的水放不放得下牠的身體（只有岸潛的斜坡會放不下） */
+export const fitsWater = (g: Game, s: Species, x: number): boolean => g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= bodyRoom(s);
 /** 身體不超出水面的最淺位置 */
 export const topY = (s: Species): number => SURFACE_Y + Math.min(s.hh, 8) + 2;
 /** 生成位置如果在石頭裡，往上移到水裡 */
@@ -63,6 +71,18 @@ export function restY(g: Game, key: string, x: number): number {
   let top = groundY(g.seed, x);
   for (let dx = -s.hw; dx <= s.hw; dx += 3) top = Math.min(top, groundY(g.seed, x + dx));
   return freeY(g, key, x, top - s.hh - 1);
+}
+
+/** 睡覺的位置：附近最低的海床（礁石的腳下），不睡在礁石頂上或大地形上面。找不到就回傳 null */
+export function sleepSpot(g: Game, key: string, x: number): { x: number; y: number } | null {
+  const s = SPECIES[SP[key]];
+  let best: { x: number; y: number } | null = null, low = -1;
+  for (let dx = 0; dx <= SLEEP_REACH; dx += 4) for (const sx of dx ? [x - dx, x + dx] : [x]) {
+    const gy = groundY(g.seed, sx), y = restY(g, key, sx);
+    if (gy - y > s.hh + 4 || gy <= low) continue;   // 被礁石或大地形墊高了：不是腳下；沒有比較低：留近的那個
+    low = gy; best = { x: sx, y };
+  }
+  return best;
 }
 
 /* ---------- 移動：唯一會改生物位置的地方 ---------- */
@@ -246,7 +266,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       if (tryMove(g, c, c.x + cr.vx * dt, cr.by + wob, dt)) { if (Math.abs(c.y - (cr.by + wob)) > 0.01) cr.by += c.y - y0; }
       else cr.vx = -cr.vx;   // 繞不過去就掉頭
       if (g.seed < 0) {   // 岸潛的斜坡：前面的水容不下牠常出現的深度、或放不下牠的身體，就掉頭往深處游
-        const dl = depthBand(s)[0], need = Math.max(dl + Math.min(s.hh, 8) + 6, SURFACE_Y + Math.max(s.hh * 2 + 8, s.hw * 3));
+        const dl = depthBand(s)[0], need = Math.max(dl + Math.min(s.hh, 8) + 6, SURFACE_Y + bodyRoom(s));
         const here = sandY(g.seed, c.x), ahead = sandY(g.seed, c.x + Math.sign(cr.vx) * 24);
         if (ahead < here && ahead < need) cr.vx = -cr.vx;
         if (c.y < dl) cr.by += 14 * dt;   // 已經比常出現的深度淺：慢慢游回去

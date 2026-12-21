@@ -12,10 +12,10 @@
 //   7. 待在自己喜歡的深度
 import { SPECIES } from '../species.js';
 import { floorGap, roofGap, sandY } from '../terrain.js';
-import { ROOF_GAP, SCHOOL_HOME_R } from '../rules.js';
+import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y } from '../rules.js';
 import { clamp } from '../util.js';
 import { Game, Creature, Diver, PH } from './types.js';
-import { tryMove, depthBand } from './creatures.js';
+import { tryMove, depthBand, bodyRoom } from './creatures.js';
 
 let phase = 0;            // 魚很多時輪流算：這一拍輪到哪一批
 const TRAVEL_DIR = -1;   // 想移動時朝哪邊（迎著教練前進的方向游過來）
@@ -111,7 +111,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     const [dl, dh] = depthBand(s);
     if (c.y < dl) fy += (dl - c.y) * 3; else if (c.y > dh) fy -= (c.y - dh) * 3;   // 範圍內不管；游出去了才有一股往回的力，越遠越強
     if (g.seed < 0) {   // 岸潛的斜坡：這裡的水容不下牠常出現的深度，就往深的方向（離岸）游，家也跟著往外移
-      const short = Math.max(dl + alt + 6, 7 + Math.max(s.hh * 2 + 8, s.hw * 3)) - sandY(g.seed, c.x);   // 容不下牠常出現的深度，或放不下牠的身體
+      const short = Math.max(dl + alt + 6, SURFACE_Y + bodyRoom(s)) - sandY(g.seed, c.x);   // 容不下牠常出現的深度，或放不下牠的身體
       if (short > 0) { fx += Math.min(90, short * 3); if (c.home) c.home.x += 24 * dt; }
     }
     // 7. 喜歡的深度
