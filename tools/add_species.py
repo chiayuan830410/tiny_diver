@@ -9,7 +9,7 @@ n0 = len(re.findall(r"\n  \{ key: '", sp)); D = B['species']; n1 = n0 + len(D)
 keys = set(re.findall(r"key: '(\w+)'", sp))
 for d in D:
     assert d[0] not in keys, 'duplicate key ' + d[0]; keys.add(d[0])
-    w = {len(r) for r in d[7]}; assert len(w) == 1, ('ragged rows', d[0], d[7])
+    W = max(len(r) for r in d[7]); d[7][:] = [r.ljust(W, '.') for r in d[7]]   # 每一列補到一樣寬
     for r in d[7]:
         for ch in r: assert ch == '.' or ch in d[8], ('no colour', d[0], ch)
 # 1. SPEC
