@@ -1,7 +1,7 @@
 // 生物的行為：每隻同一時間只在一個狀態（見 types.ts 的 CState），所有移動都經過 tryMove，所以不會穿牆。
 import { SPECIES, SP, Species } from '../species.js';
-import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from '../rules.js';
-import { solidAt, groundY, roofGap, sandY } from '../terrain.js';
+import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL } from '../rules.js';
+import { solidAt, groundY, roofGap, sandY, feature } from '../terrain.js';
 import { rand, randIn, clamp, r1 } from '../util.js';
 import { Game, Creature, Diver, CState, PH } from './types.js';
 import { stepSchools } from './boids.js';
@@ -75,6 +75,22 @@ export function tryMove(g: Game, c: Creature, nx: number, ny: number, dt: number
   return false;
 }
 
+/** 躲起來：不會游的原地縮回去；會游的先游到最近的遮蔽物（海葵魚回海葵，其他的進珊瑚、礁石、礁台），到了才消失。附近沒有就直直往下 */
+function goHide(g: Game, c: Creature, s: Species, t: number): void {
+  c.t = t;
+  if (s.move === 'still') { c.st = 'hide'; return; }
+  const onAnem = s.spawn?.at === 'anem' || (!!c.home && feature(g.seed, Math.floor(c.home.x / CELL)).k === 'anem');   // 住在海葵上的回海葵
+  const want = onAnem ? ['anem'] : ['coral', 'rock', 'flat'], i0 = Math.floor(c.x / CELL);
+  let bx = c.x, by = groundY(g.seed, c.x), bd = 90, found = false;
+  for (let i = i0 - 3; i <= i0 + 3; i++) {
+    const F = feature(g.seed, i); if (!want.includes(F.k)) continue;
+    const px = F.x + (F.k === 'flat' ? 13 : 6), py = F.k === 'anem' ? F.gy - 8 : F.gy - F.hgt + 1, d = Math.hypot(px - c.x, py - c.y);
+    if (d < bd) { bd = d; bx = px; by = py; found = true; }
+  }
+  if (!found) bx = c.x;
+  c.tx = bx; c.ty = by; c.st = 'dive';
+}
+
 /* ---------- 受驚與平靜 ---------- */
 export function startFlee(g: Game, c: Creature, dir: number, speed: number, vy = 0): void {
   if (SPECIES[c.sp].school) {   // 群游的魚不換狀態，只是驚慌：boids 會讓牠加速躲開
@@ -123,8 +139,8 @@ export function onTouched(g: Game, c: Creature, d: Diver): void {
   if (s.bite && Math.random() < s.bite.p) { hurt(g, d, s.bite.cost, s.bite.text, 0.7); if (s.bite.only) return; }
   switch (s.react) {
     case 'stay': break;
-    case 'hide': c.st = 'hide'; c.t = s.hideT ?? 3; break;
-    case 'dive': c.st = 'dive'; break;
+    case 'hide': goHide(g, c, s, s.hideT ?? 3); break;
+    case 'dive': goHide(g, c, s, s.hideT ?? 5); break;
     case 'puff': c.puff = 6; startFlee(g, c, dir, s.fleeSpeed ?? 10); break;
     case 'ink': g.inks.push({ x: c.x, y: c.y, born: g.time }); g.ev.push(['k', 0, r1(c.x), r1(c.y)]); startFlee(g, c, dir, s.fleeSpeed ?? 60, -6); break;
     case 'surface': c.st = 'surface'; c.up = 0; c.ux = dir * 18; c.uy = 30; c.pose = 0; break;
@@ -197,7 +213,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
   if (c.puff > 0) c.puff -= dt;
   switch (c.st) {
     case 'idle': {
-      if (s.shy && diverNear(divers, c.x, c.y, s.shy.r)) { if (s.shy.into === 'dive') c.st = 'dive'; else { c.st = 'hide'; c.t = 2; } break; }
+      if (s.shy && diverNear(divers, c.x, c.y, s.shy.r)) { goHide(g, c, s, s.shy.into === 'dive' ? s.hideT ?? 5 : 2); break; }
       if (c.ccd > 0) c.ccd -= dt;
       else if (s.guard && s.attack) {   // 護地盤：人進到範圍內就先預警再衝過去
         const G = s.guard, hx = c.home ? c.home.x : c.x, hy = c.home ? c.home.y : c.y;
@@ -257,14 +273,17 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
     case 'hide':
       if (s.shy && s.shy.into === 'hide' && diverNear(divers, c.x, c.y, s.shy.r)) c.t = Math.max(c.t, 2);   // 人還在就不出來
       if ((c.t -= dt) <= 0) {
-        if (s.react === 'dive' && c.home) { c.tx = c.home.x; c.ty = c.home.y; c.st = 'return'; c.rs = CALM_SPEED; }   // 從洞裡出來，游回原位
-        else c.st = 'idle';
+        if (s.move === 'still') c.st = 'idle';
+        else if (c.home) { c.tx = c.home.x; c.ty = c.home.y; c.st = 'return'; c.rs = CALM_SPEED; }   // 從遮蔽物出來，游回原位
+        else calm(g, c);
       }
       break;
-    case 'dive': {
-      const ny = c.y + 55 * dt;   // 往下鑽，碰到礁石或海床就躲在那裡（停在石頭表面，不會進到石頭裡）
-      if (ny >= groundY(g.seed, c.x) - 5 || solidAt(g.seed, c.x, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) { c.st = 'hide'; c.t = s.hideT ?? 5; }
-      else c.y = ny;
+    case 'dive': {   // 游向遮蔽物（goHide 訂的目標）；到了、或碰到礁石和海床，就躲在那裡
+      const dx = c.tx - c.x, dy = c.ty - c.y, m = Math.hypot(dx, dy) || 1, step = 60 * dt;
+      const nx = c.x + dx / m * Math.min(step, m), ny = c.y + dy / m * Math.min(step, m);
+      if (Math.abs(dx) > 1) c.vx = Math.sign(dx);
+      if (m <= step + 0.5 || ny >= groundY(g.seed, nx) - 4 || solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) c.st = 'hide';
+      else { c.x = nx; c.y = ny; }
       break;
     }
     case 'hunt': stepHunt(g, c, s, dt); break;
@@ -352,7 +371,15 @@ export function stepCreatures(g: Game, dt: number): void {
   for (const c of g.cr) {
     let near = false, keep = Math.abs(c.x - coach.x) < FREE_R;
     for (const d of divers) { const ax = Math.abs(c.x - d.x); if (ax < ACTIVE_R) near = true; if (ax < FREE_R) keep = true; }
-    if (!keep) { c.dead = true; continue; }                                  // 離所有人都太遠：釋放
+    if (!keep) {                                                             // 離所有人都太遠：釋放
+      c.dead = true;
+      if (c.cell !== undefined) {   // 牠那一格也離所有人都很遠：標回「還沒生成」，有人再靠近會重新長一批
+        const cx = c.cell * CELL; let far = Math.abs(cx - coach.x) > FREE_R;
+        for (const d of divers) if (Math.abs(cx - d.x) <= FREE_R) far = false;
+        if (far) { g.spawned.delete(c.cell); if (c.lmz !== undefined) g.lmDone.delete(c.lmz); }
+      }
+      continue;
+    }
     if (near || c.st === 'warn' || c.st === 'charge') active.push(c);        // 沒人在附近的不計算
   }
   stepSchools(g, active, divers, dt);

@@ -45,6 +45,7 @@ export interface Creature {
   feed: number;            // 吃飼料：幾秒後衝向下一口；0 = 不是來吃飼料的
   tb: Record<string, number>;   // 每個潛水員上次摸牠的時間
   cb: Record<string, number>;   // 每個潛水員上次身體碰到牠的時間
+  cell?: number; lmz?: number;   // 生成牠的那一格海床、大地形的編號（釋放後讓那一格可以再生成）
   shown: boolean;          // 教練已經介紹過
   dead: boolean;
 }

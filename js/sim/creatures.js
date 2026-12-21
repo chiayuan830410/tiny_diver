@@ -1,9 +1,9 @@
-import { SPECIES, SP } from "../species.js?v=1.0.3";
-import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from "../rules.js?v=1.0.3";
-import { solidAt, groundY, roofGap, sandY } from "../terrain.js?v=1.0.3";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.3";
-import { PH } from "./types.js?v=1.0.3";
-import { stepSchools } from "./boids.js?v=1.0.3";
+import { SPECIES, SP } from "../species.js?v=1.0.4";
+import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL } from "../rules.js?v=1.0.4";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.4";
+import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.4";
+import { PH } from "./types.js?v=1.0.4";
+import { stepSchools } from "./boids.js?v=1.0.4";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -99,6 +99,31 @@ function tryMove(g, c, nx, ny, dt) {
   }
   return false;
 }
+function goHide(g, c, s, t) {
+  c.t = t;
+  if (s.move === "still") {
+    c.st = "hide";
+    return;
+  }
+  const onAnem = s.spawn?.at === "anem" || !!c.home && feature(g.seed, Math.floor(c.home.x / CELL)).k === "anem";
+  const want = onAnem ? ["anem"] : ["coral", "rock", "flat"], i0 = Math.floor(c.x / CELL);
+  let bx = c.x, by = groundY(g.seed, c.x), bd = 90, found = false;
+  for (let i = i0 - 3; i <= i0 + 3; i++) {
+    const F = feature(g.seed, i);
+    if (!want.includes(F.k)) continue;
+    const px = F.x + (F.k === "flat" ? 13 : 6), py = F.k === "anem" ? F.gy - 8 : F.gy - F.hgt + 1, d = Math.hypot(px - c.x, py - c.y);
+    if (d < bd) {
+      bd = d;
+      bx = px;
+      by = py;
+      found = true;
+    }
+  }
+  if (!found) bx = c.x;
+  c.tx = bx;
+  c.ty = by;
+  c.st = "dive";
+}
 function startFlee(g, c, dir, speed, vy = 0) {
   if (SPECIES[c.sp].school) {
     c.panic = Math.max(c.panic, 1.6);
@@ -184,11 +209,10 @@ function onTouched(g, c, d) {
     case "stay":
       break;
     case "hide":
-      c.st = "hide";
-      c.t = s.hideT ?? 3;
+      goHide(g, c, s, s.hideT ?? 3);
       break;
     case "dive":
-      c.st = "dive";
+      goHide(g, c, s, s.hideT ?? 5);
       break;
     case "puff":
       c.puff = 6;
@@ -310,11 +334,7 @@ function stepOne(g, c, s, dt, divers, tick) {
   switch (c.st) {
     case "idle": {
       if (s.shy && diverNear(divers, c.x, c.y, s.shy.r)) {
-        if (s.shy.into === "dive") c.st = "dive";
-        else {
-          c.st = "hide";
-          c.t = 2;
-        }
+        goHide(g, c, s, s.shy.into === "dive" ? s.hideT ?? 5 : 2);
         break;
       }
       if (c.ccd > 0) c.ccd -= dt;
@@ -414,20 +434,24 @@ function stepOne(g, c, s, dt, divers, tick) {
     case "hide":
       if (s.shy && s.shy.into === "hide" && diverNear(divers, c.x, c.y, s.shy.r)) c.t = Math.max(c.t, 2);
       if ((c.t -= dt) <= 0) {
-        if (s.react === "dive" && c.home) {
+        if (s.move === "still") c.st = "idle";
+        else if (c.home) {
           c.tx = c.home.x;
           c.ty = c.home.y;
           c.st = "return";
           c.rs = CALM_SPEED;
-        } else c.st = "idle";
+        } else calm(g, c);
       }
       break;
     case "dive": {
-      const ny = c.y + 55 * dt;
-      if (ny >= groundY(g.seed, c.x) - 5 || solidAt(g.seed, c.x, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) {
-        c.st = "hide";
-        c.t = s.hideT ?? 5;
-      } else c.y = ny;
+      const dx = c.tx - c.x, dy = c.ty - c.y, m = Math.hypot(dx, dy) || 1, step = 60 * dt;
+      const nx = c.x + dx / m * Math.min(step, m), ny = c.y + dy / m * Math.min(step, m);
+      if (Math.abs(dx) > 1) c.vx = Math.sign(dx);
+      if (m <= step + 0.5 || ny >= groundY(g.seed, nx) - 4 || solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) c.st = "hide";
+      else {
+        c.x = nx;
+        c.y = ny;
+      }
       break;
     }
     case "hunt":
@@ -570,6 +594,15 @@ function stepCreatures(g, dt) {
     }
     if (!keep) {
       c.dead = true;
+      if (c.cell !== void 0) {
+        const cx = c.cell * CELL;
+        let far = Math.abs(cx - coach.x) > FREE_R;
+        for (const d of divers) if (Math.abs(cx - d.x) <= FREE_R) far = false;
+        if (far) {
+          g.spawned.delete(c.cell);
+          if (c.lmz !== void 0) g.lmDone.delete(c.lmz);
+        }
+      }
       continue;
     }
     if (near || c.st === "warn" || c.st === "charge") active.push(c);

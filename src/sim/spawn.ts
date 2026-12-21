@@ -8,12 +8,13 @@ import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
 import { addCreature, freeY, restY, depthFit, topY } from './creatures.js';
 
+let curCell: number | undefined, curLm: number | undefined;   // 現在正在生成的是哪一格、哪一個大地形（記在生物身上）
 let inSchool = false;   // 魚群：整群的中心已經擲過深度的骰子，每一隻不再各擲一次
 /** 生成一隻生物；位置不在牠常出現的深度（或會露出水面）就不放（回傳的那隻不會進到海裡） */
 function place(g: Game, key: string, x: number, y: number, init: Partial<Creature> = {}): Creature {
   const s = SPECIES[SP[key]], fit = inSchool || Math.random() < depthFit(s, y);   // 深度不是絕對：範圍外照常態分布的機率出現
   const roomy = g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= Math.max(s.hh * 2 + 8, s.hw * 3);   // 岸潛的淺處：水深要放得下牠（至少身長的 1.5 倍）
-  if (!s.parked && roomy && fit && y >= topY(s) && y <= SAND_Y) return addCreature(g, key, x, y, init);
+  if (!s.parked && roomy && fit && y >= topY(s) && y <= SAND_Y) { const c = addCreature(g, key, x, y, init); c.cell = curCell; c.lmz = curLm; return c; }
   const n = g.cr.length, c = addCreature(g, key, x, y, init);
   g.cr.length = n; c.dead = true;
   return c;
@@ -128,13 +129,14 @@ function spawnLandmark(g: Game, type: string, X: number, r: number): void {
 }
 
 export function spawnCell(g: Game, i: number): void {
+  curCell = i; curLm = undefined;
   const F = feature(g.seed, i), r = Math.random(), r2 = Math.random(), R = Math.random;
   const S0 = F.gy, top = S0 - F.hgt, cx = i * CELL;
   const SY = sandY(g.seed, cx + CELL / 2);   // 這一格的沙地高度（岸潛的斜坡上每一格不一樣）
   if (SY < SHORE_MIN) return;   // 岸潛：陸地和很淺的地方不放生物
   if (F.k === 'lm') {   // 大地形上的生物：每個地形只生成一次
     const L = lmAt(g.seed, cx + 4) || lmAt(g.seed, cx + CELL - 4);
-    if (L && !g.lmDone.has(L.z)) { g.lmDone.add(L.z); spawnLandmark(g, L.type, L.x, r); }
+    if (L && !g.lmDone.has(L.z)) { g.lmDone.add(L.z); curLm = L.z; spawnLandmark(g, L.type, L.x, r); curLm = undefined; }
   } else if (F.k === 'rock') {
     if (r < 0.4) still(g, 'slug', F.x + 6, top - 2); else if (r < 0.6) still(g, 'octopus', F.x + 6, top - 3);
     if (r2 < 0.25) still(g, 'urchin', F.x + 17, S0 - 3);
@@ -307,7 +309,7 @@ export function spawnAround(g: Game): void {
 
 /** 安全停留：教練灑飼料。飼料的味道把遠處的魚引過來；魚聚多了，礁鯊也可能跟來獵食 */
 export function feedArrivals(g: Game): void {
-  const c = g.coach;
+  const c = g.coach; curCell = undefined; curLm = undefined;
   for (let i = 0; i < FEED_FISH; i++) {
     const side = i % 2 ? 1 : -1, x = c.x + side * rand(130, 200), y = clamp(c.y + rand(-30, 45), 8, Math.min(SAND_Y - 10, groundY(g.seed, x) - 6));
     if (i < 10) place(g, i < 6 ? 'sgt' : 'grunt', x, freeY(g, 'sgt', x, y), { vx: -side * 12, home: { x: c.x, y: c.y + 10, r: 0 } });

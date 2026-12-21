@@ -1,14 +1,20 @@
-import { SPECIES, SP } from "../species.js?v=1.0.3";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=1.0.3";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=1.0.3";
-import { hash } from "../util.js?v=1.0.3";
-import { rand, clamp } from "../util.js?v=1.0.3";
-import { addCreature, freeY, restY, depthFit, topY } from "./creatures.js?v=1.0.3";
+import { SPECIES, SP } from "../species.js?v=1.0.4";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=1.0.4";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=1.0.4";
+import { hash } from "../util.js?v=1.0.4";
+import { rand, clamp } from "../util.js?v=1.0.4";
+import { addCreature, freeY, restY, depthFit, topY } from "./creatures.js?v=1.0.4";
+let curCell, curLm;
 let inSchool = false;
 function place(g, key, x, y, init = {}) {
   const s = SPECIES[SP[key]], fit = inSchool || Math.random() < depthFit(s, y);
   const roomy = g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= Math.max(s.hh * 2 + 8, s.hw * 3);
-  if (!s.parked && roomy && fit && y >= topY(s) && y <= SAND_Y) return addCreature(g, key, x, y, init);
+  if (!s.parked && roomy && fit && y >= topY(s) && y <= SAND_Y) {
+    const c2 = addCreature(g, key, x, y, init);
+    c2.cell = curCell;
+    c2.lmz = curLm;
+    return c2;
+  }
   const n = g.cr.length, c = addCreature(g, key, x, y, init);
   g.cr.length = n;
   c.dead = true;
@@ -187,6 +193,8 @@ function spawnLandmark(g, type, X, r) {
   }
 }
 function spawnCell(g, i) {
+  curCell = i;
+  curLm = void 0;
   const F = feature(g.seed, i), r = Math.random(), r2 = Math.random(), R = Math.random;
   const S0 = F.gy, top = S0 - F.hgt, cx = i * CELL;
   const SY = sandY(g.seed, cx + CELL / 2);
@@ -195,7 +203,9 @@ function spawnCell(g, i) {
     const L = lmAt(g.seed, cx + 4) || lmAt(g.seed, cx + CELL - 4);
     if (L && !g.lmDone.has(L.z)) {
       g.lmDone.add(L.z);
+      curLm = L.z;
       spawnLandmark(g, L.type, L.x, r);
+      curLm = void 0;
     }
   } else if (F.k === "rock") {
     if (r < 0.4) still(g, "slug", F.x + 6, top - 2);
@@ -431,6 +441,8 @@ function spawnAround(g) {
 }
 function feedArrivals(g) {
   const c = g.coach;
+  curCell = void 0;
+  curLm = void 0;
   for (let i = 0; i < FEED_FISH; i++) {
     const side = i % 2 ? 1 : -1, x = c.x + side * rand(130, 200), y = clamp(c.y + rand(-30, 45), 8, Math.min(SAND_Y - 10, groundY(g.seed, x) - 6));
     if (i < 10) place(g, i < 6 ? "sgt" : "grunt", x, freeY(g, "sgt", x, y), { vx: -side * 12, home: { x: c.x, y: c.y + 10, r: 0 } });
