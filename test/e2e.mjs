@@ -101,7 +101,7 @@ try {
   await guest.click('#resTabs button[data-pg="0"]');
   check('結算標題是上船結算', (await guest.textContent('#scrResult h1')) === '上船結算');
   const dex1 = await guest.textContent('#dexTitle');
-  check('圖鑑解鎖了海星', /圖鑑 1／262/.test(dex1), dex1);
+  check('圖鑑解鎖了海星', /圖鑑 1／280/.test(dex1), dex1);
   check('圖鑑存在瀏覽器裡（跨局累積）', await guest.evaluate(() => JSON.parse(localStorage.getItem('dtg-dex')).includes('star')));
   await guest.screenshot({ path: '/tmp/e2e_result.png' });
 
