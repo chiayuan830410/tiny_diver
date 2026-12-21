@@ -1,8 +1,9 @@
-import { SPECIES, SP } from "../species.js?v=1.0.2";
-import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from "../rules.js?v=1.0.2";
-import { solidAt, groundY, roofGap, sandY } from "../terrain.js?v=1.0.2";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.2";
-import { stepSchools } from "./boids.js?v=1.0.2";
+import { SPECIES, SP } from "../species.js?v=1.0.3";
+import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from "../rules.js?v=1.0.3";
+import { solidAt, groundY, roofGap, sandY } from "../terrain.js?v=1.0.3";
+import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.3";
+import { PH } from "./types.js?v=1.0.3";
+import { stepSchools } from "./boids.js?v=1.0.3";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -335,7 +336,7 @@ function stepOne(g, c, s, dt, divers, tick) {
         }
       }
       if (c.home && c.home.r > 0) {
-        if (c.feed > 0 && g.ph === 2 && (c.feed -= dt) <= 0) {
+        if (c.feed > 0 && g.ph === PH.STOP && (c.feed -= dt) <= 0) {
           c.feed = rand(0.7, 1.8);
           c.tx = g.coach.x + rand(-34, 34);
           c.ty = clamp(g.coach.y + rand(-10, 32), 10, SAND_Y - 10);

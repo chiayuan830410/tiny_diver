@@ -1,9 +1,9 @@
-import { SPECIES } from "../species.js?v=1.0.2";
-import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.2";
-import { ROOF_GAP } from "../rules.js?v=1.0.2";
-import { clamp } from "../util.js?v=1.0.2";
-import { PH } from "./types.js?v=1.0.2";
-import { tryMove, depthBand } from "./creatures.js?v=1.0.2";
+import { SPECIES } from "../species.js?v=1.0.3";
+import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.3";
+import { ROOF_GAP } from "../rules.js?v=1.0.3";
+import { clamp } from "../util.js?v=1.0.3";
+import { PH } from "./types.js?v=1.0.3";
+import { tryMove, depthBand } from "./creatures.js?v=1.0.3";
 let phase = 0;
 const TRAVEL_DIR = -1;
 const flow = (g, x) => 0.5 + 0.5 * Math.sin(g.time * 0.07 + x * 2e-3 + g.seed);

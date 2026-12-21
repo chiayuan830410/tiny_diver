@@ -1,4 +1,4 @@
-const PH = { ENTRY: -1, BOTTOM: 0, DEPLOY: 1, STOP: 2, ASCEND: 3, BOAT: 4 };
+const PH = { ENTRY: 0, BOTTOM: 1, DEPLOY: 2, STOP: 3, ASCEND: 4, BOAT: 5 };
 export {
   PH
 };

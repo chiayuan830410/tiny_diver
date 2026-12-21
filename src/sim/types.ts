@@ -100,7 +100,7 @@ export interface Coach {
 }
 
 /** 潛水流程的階段 */
-export const PH = { ENTRY: -1, BOTTOM: 0, DEPLOY: 1, STOP: 2, ASCEND: 3, BOAT: 4 } as const;
+export const PH = { ENTRY: 0, BOTTOM: 1, DEPLOY: 2, STOP: 3, ASCEND: 4, BOAT: 5 } as const;   // 階段從 0 開始（規格第 3 節）
 
 export type GEvent = (string | number)[];
 export interface Ink { x: number; y: number; born: number }

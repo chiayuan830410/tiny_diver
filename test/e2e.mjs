@@ -53,7 +53,7 @@ try {
   await host.click('#btnStart');
   await guest.waitForFunction(() => window.__dtg.S.on && window.__dtg.S.divers.size === 2, null, { timeout: 5000 });
   check('手機大小的螢幕畫面放大並鋪滿（740×360 → 278×135）', await guest.evaluate(() => { const c = document.querySelector('#cv'); return c.width === 278 && c.height === 135; }));
-  check('一開始在船上（入水階段）', await host.evaluate(() => __dtg.HOST.g.ph === -1 && [...__dtg.HOST.g.divers.values()].every(d => d.y < 0)));
+  check('一開始在船上（入水階段）', await host.evaluate(() => __dtg.HOST.g.ph === 0 && [...__dtg.HOST.g.divers.values()].every(d => d.y < 0)));
   await host.waitForFunction(() => [...__dtg.HOST.g.divers.values()].every(d => d.lock <= 0), null, { timeout: 8000 });
   await host.screenshot({ path: '/tmp/e2e_entry.png' });
 

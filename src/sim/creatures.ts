@@ -3,7 +3,7 @@ import { SPECIES, SP, Species } from '../species.js';
 import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from '../rules.js';
 import { solidAt, groundY, roofGap, sandY } from '../terrain.js';
 import { rand, randIn, clamp, r1 } from '../util.js';
-import { Game, Creature, Diver, CState } from './types.js';
+import { Game, Creature, Diver, CState, PH } from './types.js';
 import { stepSchools } from './boids.js';
 
 /* ---------- 建立 ---------- */
@@ -205,7 +205,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
         if (d) { c.who = d.id; c.tx = d.x; c.ty = d.y; c.bit = false; c.ccd = 6; c.t = s.attack.tele; c.st = 'warn'; break; }
       }
       if (c.home && c.home.r > 0) {
-        if (c.feed > 0 && g.ph === 2 && (c.feed -= dt) <= 0) {   // 吃飼料：一下一下衝向新的碎屑
+        if (c.feed > 0 && g.ph === PH.STOP && (c.feed -= dt) <= 0) {   // 吃飼料：一下一下衝向新的碎屑
           c.feed = rand(0.7, 1.8); c.tx = g.coach.x + rand(-34, 34); c.ty = clamp(g.coach.y + rand(-10, 32), 10, SAND_Y - 10); c.st = 'return'; c.rs = 55;
           break;
         }
