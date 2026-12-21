@@ -50,6 +50,8 @@ export function shelfH(seed: number, x: number): number {
   const u = d < SHELF_RAMP ? d / SHELF_RAMP : d > SHELF_RAMP + SHELF_TOP ? (span - d) / SHELF_RAMP : 1;
   return (SAND_Y - SHELF_Y) * u * u * (3 - 2 * u);
 }
+/** 礁台頂：上面有潟湖沙坑 */
+export const isLagoon = (seed: number, x: number) => shelfH(seed, x) >= (SAND_Y - SHELF_Y) * 0.97;
 const gcache = new Map<number, number>();
 /** 這個位置的礁石比沙地高出多少像素（0 = 沙地） */
 export function gh(seed: number, x: number): number {
@@ -152,7 +154,7 @@ function makeFeature(seed: number, i: number): Feature {
     if (h < 0.16) k = 'rock'; else if (h < 0.27) k = 'anem'; else if (h < 0.37) k = 'grass'; else if (h < 0.47) k = 'flat';
     else if (h < 0.62) k = 'coral'; else if (h < 0.70) k = 'fan'; else if (h < 0.78) k = 'eels';
   }
-  if (g0 > 0) {   // 礁石上長的是珊瑚、海扇、海葵；海草和花園鰻只在沙地
+  if (g0 > 0 && !isLagoon(seed, x)) {   // 礁石上長的是珊瑚、海扇、海葵；海草和花園鰻只在沙地（礁台頂的沙坑也算沙地）
     if (k === 'grass' || k === 'eels') k = h3 < 0.55 ? 'coral' : 'fan';
     else if (k === 'sand') k = h < 0.88 ? 'coral' : 'anem';
   }

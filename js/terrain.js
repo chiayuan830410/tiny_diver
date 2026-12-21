@@ -1,5 +1,5 @@
-import { SAND_Y, CELL, COACH_ALT, COACH_RISE, REEF_EXTRA, SHELF_ZONE, SHELF_P, SHELF_RAMP, SHELF_TOP, SHELF_Y } from "./rules.js?v=cf112f3798";
-import { hash } from "./util.js?v=cf112f3798";
+import { SAND_Y, CELL, COACH_ALT, COACH_RISE, REEF_EXTRA, SHELF_ZONE, SHELF_P, SHELF_RAMP, SHELF_TOP, SHELF_Y } from "./rules.js?v=f5ae0baac7";
+import { hash } from "./util.js?v=f5ae0baac7";
 const ZONE = 480;
 const LM_TYPES = ["rocks", "reef", "cave", "wreck", "plane"];
 const LM_W = { rocks: 126, reef: 120, cave: 130, wreck: 150, plane: 112 };
@@ -41,6 +41,7 @@ function shelfH(seed, x) {
   const u = d < SHELF_RAMP ? d / SHELF_RAMP : d > SHELF_RAMP + SHELF_TOP ? (span - d) / SHELF_RAMP : 1;
   return (SAND_Y - SHELF_Y) * u * u * (3 - 2 * u);
 }
+const isLagoon = (seed, x) => shelfH(seed, x) >= (SAND_Y - SHELF_Y) * 0.97;
 const gcache = /* @__PURE__ */ new Map();
 function gh(seed, x) {
   const col = Math.floor(x / GCOL), key = seed * 100003 + col;
@@ -139,7 +140,7 @@ function makeFeature(seed, i) {
     else if (h < 0.7) k = "fan";
     else if (h < 0.78) k = "eels";
   }
-  if (g0 > 0) {
+  if (g0 > 0 && !isLagoon(seed, x)) {
     if (k === "grass" || k === "eels") k = h3 < 0.55 ? "coral" : "fan";
     else if (k === "sand") k = h < 0.88 ? "coral" : "anem";
   }
@@ -178,6 +179,7 @@ export {
   floorGap,
   gh,
   groundY,
+  isLagoon,
   landmark,
   lineBlocked,
   lmAt,

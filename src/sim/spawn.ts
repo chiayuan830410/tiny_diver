@@ -2,7 +2,7 @@
 // 魚群不是一個東西：school() 只是在同一個地方放下很多隻單獨的魚，之後怎麼游由每隻自己決定（見 boids.ts）。
 import { SPECIES, SP } from '../species.js';
 import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from '../rules.js';
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from '../terrain.js';
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt, isLagoon } from '../terrain.js';
 import { hash } from '../util.js';
 import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
@@ -193,7 +193,7 @@ export function spawnCell(g: Game, i: number): void {
     if (R() < 0.04) hover(g, 'coris', F.x + 28, S0 - 5, 6);
     if (meet('wobbe')) still(g, 'wobbe', F.x + 12, top - 3);
     if (R() < 0.025) hover(g, 'yface', F.x + 18, top - 10, 4);
-  } else if (F.k === 'sand' && S0 === SAND_Y) {
+  } else if (F.k === 'sand' && (S0 === SAND_Y || isLagoon(g.seed, F.x))) {
     if (R() < 0.07) { still(g, 'goby', F.x + 20, S0 - 1); still(g, 'pshrimp', F.x + 25, S0 - 1); }
     if (R() < 0.04) still(g, 'cone', F.x + 30, S0 - 2);
     if (R() < 0.05) still(g, 'seapen', F.x + 34, S0 - 4);
@@ -204,7 +204,7 @@ export function spawnCell(g: Game, i: number): void {
   // 物種資料裡寫了 spawn 的（第六批開始）：地點對、深度對、擲骰子過了就出現
   for (const s of DATA_SPAWN) {
     const W = s.spawn!; if (s.school || R() >= W.p) continue;
-    const here = W.at === 'coral' ? F.k === 'coral' : W.at === 'rock' ? F.k === 'rock' || F.k === 'flat' : W.at === 'reef' ? F.k === 'coral' || F.k === 'rock' : W.at === 'sand' ? F.k === 'sand' && S0 === SAND_Y : W.at === 'anem' ? F.k === 'anem' : true;
+    const here = W.at === 'coral' ? F.k === 'coral' : W.at === 'rock' ? F.k === 'rock' || F.k === 'flat' : W.at === 'reef' ? F.k === 'coral' || F.k === 'rock' : W.at === 'sand' ? F.k === 'sand' && (S0 === SAND_Y || isLagoon(g.seed, F.x)) : W.at === 'anem' ? F.k === 'anem' : true;
     if (!here) continue;
     const dy = W.dy ?? [3, 10], base = W.at === 'surface' ? 0 : W.at === 'water' ? (S0 < SAND_Y - 60 ? S0 : SAND_Y) : W.at === 'sand' || W.at === 'anem' ? S0 : top;   // 礁坡、礁台上：中層水的生物改放在礁石表面上方
     const y0 = W.at === 'surface' ? Math.min(rand(dy[0], dy[1]), S0 - 8) : base - rand(dy[0], dy[1]);

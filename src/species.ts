@@ -1149,7 +1149,7 @@ export const SPECIES: Species[] = [
     rows: ['kwkw', 'wkwk'], pal: { w: '#f0e8d8', k: '#2a1a10' } },
   { key: 'i2_eggcowrie', name: '海兔螺', fine: 20, hw: 1.5, hh: 1, left: true, move: 'still', react: 'stay', bottom: true, spawn: { at: 'coral', p: 0.04, n: [1, 1], dy: [1, 2], maxY: 188 },
     rows: ['www', 'wkw'], pal: { w: '#fafaf4', k: '#1a1a1a' } },
-  { key: 'i2_geocone', name: '地紋芋螺', fine: 0, hw: 2, hh: 1, left: true, move: 'still', react: 'stay', venom: { cost: 200, text: '被地紋芋螺螫到' }, bottom: true, spawn: { at: 'sand', p: 0.1, n: [1, 1], dy: [1, 2], minY: 56, maxY: 160 },
+  { key: 'i2_geocone', name: '地紋芋螺', fine: 0, hw: 2, hh: 1, left: true, move: 'still', react: 'stay', venom: { cost: 200, text: '被地紋芋螺螫到' }, bottom: true, spawn: { at: 'sand', p: 0.1, n: [1, 1], dy: [1, 2], minY: 45, maxY: 160 },
     rows: ['nwnw', '.nwn'], pal: { n: '#a86a4a', w: '#f0e0d0' } },
   { key: 'i2_textcone', name: '織錦芋螺', fine: 0, hw: 2, hh: 1, left: true, move: 'still', react: 'stay', venom: { cost: 200, text: '被織錦芋螺螫到' }, bottom: true, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [1, 2], maxY: 94 },
     rows: ['ywky', '.kyk'], pal: { y: '#e8c060', k: '#3a2010', w: '#ffffff' } },

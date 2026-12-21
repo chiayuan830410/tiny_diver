@@ -1,9 +1,9 @@
-import { SPECIES, SP } from "../species.js?v=cf112f3798";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=cf112f3798";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js?v=cf112f3798";
-import { hash } from "../util.js?v=cf112f3798";
-import { rand, clamp } from "../util.js?v=cf112f3798";
-import { addCreature, freeY, restY } from "./creatures.js?v=cf112f3798";
+import { SPECIES, SP } from "../species.js?v=f5ae0baac7";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=f5ae0baac7";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt, isLagoon } from "../terrain.js?v=f5ae0baac7";
+import { hash } from "../util.js?v=f5ae0baac7";
+import { rand, clamp } from "../util.js?v=f5ae0baac7";
+import { addCreature, freeY, restY } from "./creatures.js?v=f5ae0baac7";
 const still = (g, key, x, y, init = {}) => addCreature(g, key, x, freeY(g, key, x, y), init);
 function hover(g, key, x, y, r) {
   y = freeY(g, key, x, y);
@@ -294,7 +294,7 @@ function spawnCell(g, i) {
     if (R() < 0.04) hover(g, "coris", F.x + 28, S0 - 5, 6);
     if (meet("wobbe")) still(g, "wobbe", F.x + 12, top - 3);
     if (R() < 0.025) hover(g, "yface", F.x + 18, top - 10, 4);
-  } else if (F.k === "sand" && S0 === SAND_Y) {
+  } else if (F.k === "sand" && (S0 === SAND_Y || isLagoon(g.seed, F.x))) {
     if (R() < 0.07) {
       still(g, "goby", F.x + 20, S0 - 1);
       still(g, "pshrimp", F.x + 25, S0 - 1);
@@ -308,7 +308,7 @@ function spawnCell(g, i) {
   for (const s of DATA_SPAWN) {
     const W = s.spawn;
     if (s.school || R() >= W.p) continue;
-    const here = W.at === "coral" ? F.k === "coral" : W.at === "rock" ? F.k === "rock" || F.k === "flat" : W.at === "reef" ? F.k === "coral" || F.k === "rock" : W.at === "sand" ? F.k === "sand" && S0 === SAND_Y : W.at === "anem" ? F.k === "anem" : true;
+    const here = W.at === "coral" ? F.k === "coral" : W.at === "rock" ? F.k === "rock" || F.k === "flat" : W.at === "reef" ? F.k === "coral" || F.k === "rock" : W.at === "sand" ? F.k === "sand" && (S0 === SAND_Y || isLagoon(g.seed, F.x)) : W.at === "anem" ? F.k === "anem" : true;
     if (!here) continue;
     const dy = W.dy ?? [3, 10], base = W.at === "surface" ? 0 : W.at === "water" ? S0 < SAND_Y - 60 ? S0 : SAND_Y : W.at === "sand" || W.at === "anem" ? S0 : top;
     const y0 = W.at === "surface" ? Math.min(rand(dy[0], dy[1]), S0 - 8) : base - rand(dy[0], dy[1]);

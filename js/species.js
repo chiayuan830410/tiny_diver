@@ -6571,7 +6571,7 @@ const SPECIES = [
     react: "stay",
     venom: { cost: 200, text: "\u88AB\u5730\u7D0B\u828B\u87BA\u87AB\u5230" },
     bottom: true,
-    spawn: { at: "sand", p: 0.1, n: [1, 1], dy: [1, 2], minY: 56, maxY: 160 },
+    spawn: { at: "sand", p: 0.1, n: [1, 1], dy: [1, 2], minY: 45, maxY: 160 },
     rows: ["nwnw", ".nwn"],
     pal: { n: "#a86a4a", w: "#f0e0d0" }
   },
