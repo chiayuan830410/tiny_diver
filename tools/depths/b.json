@@ -1,0 +1,1537 @@
+[
+ {
+  "key": "slug",
+  "depth": [
+   10,
+   20
+  ],
+  "basis": "SPEC 多疣葉海蛞蝓 Phyllidia varicosa：「10～20 公尺；底棲，潮下帶珊瑚礁」",
+  "sci": "Phyllidia varicosa",
+  "rep": "Phyllidia varicosa"
+ },
+ {
+  "key": "clown",
+  "depth": [
+   3,
+   15
+  ],
+  "basis": "SPEC 公子小丑魚：「1～15 公尺、通常 3～15 公尺」",
+  "sci": "Amphiprion ocellaris",
+  "rep": "Amphiprion ocellaris"
+ },
+ {
+  "key": "puffer",
+  "depth": [
+   1,
+   50
+  ],
+  "basis": "SPEC 紋腹叉鼻魨：「外礁坡、內礁台、潟湖、河口，1～50 公尺」",
+  "sci": "Arothron hispidus",
+  "rep": "Arothron hispidus"
+ },
+ {
+  "key": "turtle",
+  "depth": [
+   0,
+   200
+  ],
+  "basis": "SLB: Depth range 0–200 m（no usual）",
+  "sci": "Chelonia mydas",
+  "rep": "Chelonia mydas"
+ },
+ {
+  "key": "sgt",
+  "depth": [
+   1,
+   20
+  ],
+  "basis": "FB: Depth range 1–20 m（no usual）",
+  "sci": "Abudefduf sexfasciatus",
+  "rep": null
+ },
+ {
+  "key": "star",
+  "depth": [
+   0,
+   60
+  ],
+  "basis": "SPEC 藍指海星 Linckia laevigata：「0～60 公尺；陽光照得到的淺礁」",
+  "sci": "Linckia laevigata",
+  "rep": "Linckia laevigata"
+ },
+ {
+  "key": "urchin",
+  "depth": [
+   0,
+   70
+  ],
+  "basis": "SPEC 刺冠海膽 Diadema setosum：「0～70 公尺；礁區、岩石和沙質底」",
+  "sci": "Diadema setosum",
+  "rep": "Diadema setosum"
+ },
+ {
+  "key": "octopus",
+  "depth": [
+   0,
+   150
+  ],
+  "basis": "SPEC 大藍章魚：「0～150 公尺；珊瑚礁和岩石或沙底」",
+  "sci": "Octopus cyanea",
+  "rep": "Octopus cyanea"
+ },
+ {
+  "key": "moray",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "SPEC 爪哇裸胸鯙：「潟湖和外礁、深的陡坡，0～50 公尺」",
+  "sci": "Gymnothorax javanicus",
+  "rep": "Gymnothorax javanicus"
+ },
+ {
+  "key": "geel",
+  "depth": [
+   15,
+   50
+  ],
+  "basis": "FB: Depth range 1–50 m, usually below 15 m",
+  "sci": "Heteroconger hassi",
+  "rep": "Heteroconger hassi"
+ },
+ {
+  "key": "bfly",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "SPEC 飄浮蝴蝶魚：「礁台、潟湖和外礁，0～30 公尺」",
+  "sci": "Chaetodon vagabundus",
+  "rep": "Chaetodon vagabundus"
+ },
+ {
+  "key": "lion",
+  "depth": [
+   2,
+   55
+  ],
+  "basis": "SPEC 魔鬼蓑鮋：「2～55 公尺；礁區，潟湖和外礁」",
+  "sci": "Pterois volitans",
+  "rep": "Pterois volitans"
+ },
+ {
+  "key": "parrot",
+  "depth": [
+   1,
+   90
+  ],
+  "basis": "SPEC 藍點鸚哥魚：「潟湖和外礁、礁坡和陡坡，1～90 公尺」",
+  "sci": "Scarus ghobban",
+  "rep": "Scarus ghobban"
+ },
+ {
+  "key": "ray",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "FB: Depth range 0–20 m",
+  "sci": "Taeniura lymma",
+  "rep": null
+ },
+ {
+  "key": "jelly",
+  "depth": [
+   0,
+   1250
+  ],
+  "basis": "SPEC 海月水母：「0～1250 公尺；漂浮」",
+  "sci": "Aurelia aurita",
+  "rep": "Aurelia aurita"
+ },
+ {
+  "key": "manta",
+  "depth": [
+   0,
+   120
+  ],
+  "basis": "FB: Depth range 0–120 m",
+  "sci": "Mobula alfredi",
+  "rep": "Mobula alfredi"
+ },
+ {
+  "key": "shorse",
+  "depth": [
+   0,
+   40
+  ],
+  "basis": "FB（先前查詢的快取）: Depth 0–40 m",
+  "sci": "Hippocampus bargibanti",
+  "rep": null
+ },
+ {
+  "key": "bump",
+  "depth": [
+   0,
+   40
+  ],
+  "basis": "FB: Depth range 0–40 m（棲地：outer lagoons and seaward reefs to depths of at least 30 m）",
+  "sci": "Bolbometopon muricatum",
+  "rep": null
+ },
+ {
+  "key": "napo",
+  "depth": [
+   2,
+   60
+  ],
+  "basis": "FB: Depth range 0–100 m; adults benthopelagic at 2–60 m（用成魚的範圍）",
+  "sci": "Cheilinus undulatus",
+  "rep": null
+ },
+ {
+  "key": "ctrig",
+  "depth": [
+   1,
+   75
+  ],
+  "basis": "FB: Depth range 1–75 m",
+  "sci": "Balistoides conspicillum",
+  "rep": null
+ },
+ {
+  "key": "rtooth",
+  "depth": [
+   5,
+   110
+  ],
+  "basis": "FB: Depth range 5–110 m",
+  "sci": "Odonus niger",
+  "rep": null
+ },
+ {
+  "key": "cuke",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "SPEC 黑海參 Holothuria atra：「0～30 公尺（很少在 20 公尺以深）」",
+  "sci": "Holothuria atra",
+  "rep": "Holothuria atra"
+ },
+ {
+  "key": "btip",
+  "depth": [
+   0,
+   75
+  ],
+  "basis": "FB: Depth range 0–75 m",
+  "sci": "Carcharhinus melanopterus",
+  "rep": null
+ },
+ {
+  "key": "wtip",
+  "depth": [
+   8,
+   40
+  ],
+  "basis": "FB: Depth range 0–330 m, usually 8–40 m",
+  "sci": "Triaenodon obesus",
+  "rep": null
+ },
+ {
+  "key": "grey",
+  "depth": [
+   0,
+   280
+  ],
+  "basis": "FB: Depth range 0–1000 m, usually 0–280 m",
+  "sci": "Carcharhinus amblyrhynchos",
+  "rep": null
+ },
+ {
+  "key": "domino",
+  "depth": [
+   0,
+   55
+  ],
+  "basis": "FB: Depth range 0–55 m",
+  "sci": "Dascyllus trimaculatus",
+  "rep": null
+ },
+ {
+  "key": "grunt",
+  "depth": null,
+  "basis": "資料沒寫（FB Parapristipoma trilineatum 頁面沒寫深度）",
+  "sci": "Parapristipoma trilineatum",
+  "rep": "Parapristipoma trilineatum"
+ },
+ {
+  "key": "goat",
+  "depth": [
+   1,
+   113
+  ],
+  "basis": "SPEC 無斑擬羊魚：「礁台、潟湖、沿岸和外礁的沙底，1～113 公尺」",
+  "sci": "Mulloidichthys vanicolensis",
+  "rep": "Mulloidichthys vanicolensis"
+ },
+ {
+  "key": "cuttle",
+  "depth": [
+   8,
+   55
+  ],
+  "basis": "SPEC 虎斑烏賊：「8～55 公尺；珊瑚礁」",
+  "sci": "Sepia latimanus",
+  "rep": "Sepia latimanus"
+ },
+ {
+  "key": "cuda",
+  "depth": [
+   0,
+   100
+  ],
+  "basis": "FB: Depth range 0–100 m",
+  "sci": "Sphyraena qenie",
+  "rep": null
+ },
+ {
+  "key": "jack",
+  "depth": [
+   1,
+   96
+  ],
+  "basis": "FB: Depth range 0–146 m; adults pelagic at 1–96 m（用成魚的範圍）",
+  "sci": "Caranx sexfasciatus",
+  "rep": "Caranx sexfasciatus"
+ },
+ {
+  "key": "grouper",
+  "depth": [
+   1,
+   60
+  ],
+  "basis": "SPEC 棕點石斑魚：「清澈的潟湖礁柱、水道和外礁坡，1～60 公尺」",
+  "sci": "Epinephelus fuscoguttatus",
+  "rep": "Epinephelus fuscoguttatus"
+ },
+ {
+  "key": "lobster",
+  "depth": [
+   0,
+   15
+  ],
+  "basis": "SPEC 雜色龍蝦：「0～900 公尺，但通常 15 公尺以淺」",
+  "sci": "Panulirus versicolor",
+  "rep": "Panulirus versicolor"
+ },
+ {
+  "key": "snake",
+  "depth": [
+   0,
+   10
+  ],
+  "basis": "SLB: Depth range 0–10 m, usually in shallow waters",
+  "sci": "Laticauda colubrina",
+  "rep": "Laticauda colubrina"
+ },
+ {
+  "key": "whale",
+  "depth": [
+   0,
+   100
+  ],
+  "basis": "FB: Depth range 0–1928 m, usually 0–100 m",
+  "sci": "Rhincodon typus",
+  "rep": null
+ },
+ {
+  "key": "bat",
+  "depth": [
+   3,
+   25
+  ],
+  "basis": "SPEC 尖翅燕魚：「有遮蔽的海灣、潟湖和外礁，3～25 公尺」",
+  "sci": "Platax teira",
+  "rep": "Platax teira"
+ },
+ {
+  "key": "clam",
+  "depth": [
+   0,
+   35
+  ],
+  "basis": "SPEC 長硨磲 Tridacna maxima：「0～35 公尺；珊瑚礁台、潟湖、潮間帶」",
+  "sci": "Tridacna maxima",
+  "rep": "Tridacna maxima"
+ },
+ {
+  "key": "crab",
+  "depth": [
+   0,
+   35
+  ],
+  "basis": "SPEC 紅斑瓢蟹 Carpilius maculatus：「0～35 公尺；熱帶潮下帶礁區」",
+  "sci": "Carpilius maculatus",
+  "rep": "Carpilius maculatus"
+ },
+ {
+  "key": "bait",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "SPEC 銀帶小體鯡：「近岸、潟湖和礁緣，0～50 公尺」",
+  "sci": "Spratelloides delicatulus",
+  "rep": "Spratelloides delicatulus"
+ },
+ {
+  "key": "dolphin",
+  "depth": [
+   0,
+   4330
+  ],
+  "basis": "SLB: Depth range 0–4330 m（no usual）",
+  "sci": "Stenella longirostris",
+  "rep": "Stenella longirostris"
+ },
+ {
+  "key": "bluewhale",
+  "depth": [
+   80,
+   500
+  ],
+  "basis": "SLB: Depth range 80–500 m（no usual；另寫 feeds at depths under 100 m）",
+  "sci": "Balaenoptera musculus",
+  "rep": null
+ },
+ {
+  "key": "sail",
+  "depth": [
+   0,
+   200
+  ],
+  "basis": "FB: Depth range 0–200 m（摘要寫 usually 30–? m，不完整，故用整個範圍）",
+  "sci": "Istiophorus platypterus",
+  "rep": null
+ },
+ {
+  "key": "tuna",
+  "depth": [
+   1,
+   250
+  ],
+  "basis": "FB: Depth range 1–1602 m, usually 1–250 m",
+  "sci": "Thunnus albacares",
+  "rep": "Thunnus albacares"
+ },
+ {
+  "key": "glass",
+  "depth": [
+   3,
+   30
+  ],
+  "basis": "FB: Depth range 3–30 m",
+  "sci": "Parapriacanthus ransonneti",
+  "rep": "Parapriacanthus ransonneti"
+ },
+ {
+  "key": "flying",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "FB: Depth range 0–20 m; adults live in surface waters",
+  "sci": "Exocoetus volitans",
+  "rep": "Exocoetus volitans"
+ },
+ {
+  "key": "cleaner",
+  "depth": [
+   1,
+   30
+  ],
+  "basis": "FB: Depth range 0–100 m, usually 1–30 m",
+  "sci": "Labroides dimidiatus",
+  "rep": null
+ },
+ {
+  "key": "remora",
+  "depth": [
+   1,
+   85
+  ],
+  "basis": "FB: Depth range 1–85 m",
+  "sci": "Echeneis naucrates",
+  "rep": "Echeneis naucrates"
+ },
+ {
+  "key": "flounder",
+  "depth": [
+   3,
+   150
+  ],
+  "basis": "SPEC 凹吻鮃：「沿岸珊瑚礁的沙底…3～150 公尺」",
+  "sci": "Bothus mancus",
+  "rep": "Bothus mancus"
+ },
+ {
+  "key": "scorp",
+  "depth": [
+   1,
+   35
+  ],
+  "basis": "FB: Depth range ?–400 m（最淺不明）；棲地原文 1 to at least 35 m",
+  "sci": "Scorpaenopsis oxycephala",
+  "rep": "Scorpaenopsis oxycephala"
+ },
+ {
+  "key": "tubeworm",
+  "depth": null,
+  "basis": "資料沒寫（SPEC 聖誕樹管蟲：「深度、單獨或成群：SeaLifeBase 沒寫」）",
+  "sci": "Spirobranchus giganteus",
+  "rep": "Spirobranchus giganteus"
+ },
+ {
+  "key": "catfish",
+  "depth": [
+   1,
+   60
+  ],
+  "basis": "FB: Depth range 1–60 m",
+  "sci": "Plotosus lineatus",
+  "rep": null
+ },
+ {
+  "key": "angelb",
+  "depth": [
+   1,
+   60
+  ],
+  "basis": "FB: Depth range 1–60 m",
+  "sci": "Pomacanthus annularis",
+  "rep": null
+ },
+ {
+  "key": "emperor",
+  "depth": [
+   1,
+   100
+  ],
+  "basis": "FB: Depth range 1–100 m",
+  "sci": "Pomacanthus imperator",
+  "rep": null
+ },
+ {
+  "key": "idol",
+  "depth": [
+   5,
+   182
+  ],
+  "basis": "FB: Depth range 0–182 m, usually 5–182 m",
+  "sci": "Zanclus cornutus",
+  "rep": null
+ },
+ {
+  "key": "tang",
+  "depth": [
+   2,
+   20
+  ],
+  "basis": "FB: usually 2–20 m",
+  "sci": "Prionurus scalprum",
+  "rep": null
+ },
+ {
+  "key": "box",
+  "depth": [
+   1,
+   50
+  ],
+  "basis": "SPEC 粒突箱魨：「1～280 公尺、通常 1～50 公尺」",
+  "sci": "Ostracion cubicus",
+  "rep": "Ostracion cubicus"
+ },
+ {
+  "key": "porc",
+  "depth": [
+   3,
+   20
+  ],
+  "basis": "FB: Depth range 2–50 m, usually 3–20 m",
+  "sci": "Diodon hystrix",
+  "rep": "Diodon hystrix"
+ },
+ {
+  "key": "squirt",
+  "depth": [
+   3,
+   20
+  ],
+  "basis": "SPEC 金唇海鞘：「3～20 公尺」",
+  "sci": "Polycarpa aurata",
+  "rep": "Polycarpa aurata"
+ },
+ {
+  "key": "soldier",
+  "depth": [
+   1,
+   50
+  ],
+  "basis": "SPEC 白邊鋸鱗魚：「1～50 公尺；礁區的礁台、淺潟湖、外礁和縫隙、洞穴」",
+  "sci": "Myripristis murdjan",
+  "rep": "Myripristis murdjan"
+ },
+ {
+  "key": "bigeye",
+  "depth": [
+   8,
+   80
+  ],
+  "basis": "FB: Depth range 0–250 m; 棲地原文 outer reef slopes and deep lagoon pinnacles from 8 to at least 80 m",
+  "sci": "Priacanthus hamrur",
+  "rep": "Priacanthus hamrur"
+ },
+ {
+  "key": "shrimp",
+  "depth": [
+   1,
+   120
+  ],
+  "basis": "SPEC 安波托清潔蝦：「1～120 公尺」",
+  "sci": "Lysmata amboinensis",
+  "rep": "Lysmata amboinensis"
+ },
+ {
+  "key": "zebra",
+  "depth": [
+   5,
+   30
+  ],
+  "basis": "FB: Depth range 0–90 m, usually 5–30 m",
+  "sci": "Stegostoma tigrinum",
+  "rep": null
+ },
+ {
+  "key": "hammer",
+  "depth": [
+   0,
+   25
+  ],
+  "basis": "FB: Depth range 0–1043 m, usually 0–25 m",
+  "sci": "Sphyrna lewini",
+  "rep": "Sphyrna lewini"
+ },
+ {
+  "key": "mola",
+  "depth": [
+   30,
+   70
+  ],
+  "basis": "FB: Depth range 30–1515 m, usually 30–70 m",
+  "sci": "Mola mola",
+  "rep": "Mola mola"
+ },
+ {
+  "key": "mobula",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "SPEC 庫氏蝠鱝：「0～50 公尺；大洋性」",
+  "sci": "Mobula kuhlii",
+  "rep": "Mobula kuhlii"
+ },
+ {
+  "key": "frog",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "SPEC 康氏躄魚：「常在海綿之間和碼頭樁上，通常 20 公尺以淺」",
+  "sci": "Antennarius commerson",
+  "rep": "Antennarius commerson"
+ },
+ {
+  "key": "leaf",
+  "depth": [
+   5,
+   20
+  ],
+  "basis": "FB: Depth range 5–135 m, usually 5–20 m",
+  "sci": "Taenianotus triacanthus",
+  "rep": null
+ },
+ {
+  "key": "hermit",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "SPEC 紅斑寄居蟹 Dardanus megistos：「0～50 公尺；珊瑚礁、礁台、碎石、沙地」",
+  "sci": "Dardanus megistos",
+  "rep": "Dardanus megistos"
+ },
+ {
+  "key": "crinoid",
+  "depth": [
+   0,
+   278
+  ],
+  "basis": "SPEC 許氏海羊齒 Comaster schlegelii：「0～278 公尺」",
+  "sci": "Comaster schlegelii",
+  "rep": "Comaster schlegelii"
+ },
+ {
+  "key": "titan",
+  "depth": [
+   0,
+   60
+  ],
+  "basis": "FB: Depth range 0–60 m",
+  "sci": "Balistoides viridescens",
+  "rep": null
+ },
+ {
+  "key": "trumpet",
+  "depth": [
+   0,
+   122
+  ],
+  "basis": "FB: Depth range 0–122 m",
+  "sci": "Aulostomus chinensis",
+  "rep": null
+ },
+ {
+  "key": "cornet",
+  "depth": [
+   0,
+   132
+  ],
+  "basis": "FB: Depth range 0–132 m",
+  "sci": "Fistularia commersonii",
+  "rep": null
+ },
+ {
+  "key": "goby",
+  "depth": [
+   2,
+   20
+  ],
+  "basis": "SPEC 尾斑鈍鰕虎：「通常 2～20 公尺（最深 52 公尺）」",
+  "sci": "Amblygobius phalaena",
+  "rep": "Amblygobius phalaena"
+ },
+ {
+  "key": "pshrimp",
+  "depth": null,
+  "basis": "資料沒寫（SPEC 美麗槍蝦：「深度…SeaLifeBase 沒寫」）",
+  "sci": "Alpheus bellulus",
+  "rep": "Alpheus bellulus"
+ },
+ {
+  "key": "squid",
+  "depth": [
+   0,
+   100
+  ],
+  "basis": "SLB（先前查詢的快取）: Depth 0–100 m",
+  "sci": "Sepioteuthis lessoniana",
+  "rep": null
+ },
+ {
+  "key": "mantis",
+  "depth": [
+   0,
+   100
+  ],
+  "basis": "SPEC 雀尾螳螂蝦 Odontodactylus scyllarus：「0～100 公尺；淺的粗糙海底」",
+  "sci": "Odontodactylus scyllarus",
+  "rep": "Odontodactylus scyllarus"
+ },
+ {
+  "key": "farmer",
+  "depth": [
+   1,
+   12
+  ],
+  "basis": "SPEC 黑高身雀鯛：「礁台和潟湖礁…1～12 公尺」",
+  "sci": "Stegastes nigricans",
+  "rep": "Stegastes nigricans"
+ },
+ {
+  "key": "bluering",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "SLB（先前查詢的快取）: depth 0–20 m",
+  "sci": "Hapalochlaena lunulata",
+  "rep": "Hapalochlaena lunulata"
+ },
+ {
+  "key": "cone",
+  "depth": [
+   6,
+   17
+  ],
+  "basis": "SPEC 地紋芋螺：「6～17 公尺」",
+  "sci": "Conus geographus",
+  "rep": "Conus geographus"
+ },
+ {
+  "key": "cots",
+  "depth": [
+   0,
+   65
+  ],
+  "basis": "SLB（先前查詢的快取）: depth 0–65 m",
+  "sci": "Acanthaster planci",
+  "rep": null
+ },
+ {
+  "key": "anthias",
+  "depth": [
+   5,
+   35
+  ],
+  "basis": "FB: Depth range 0–55 m, usually 5–35 m",
+  "sci": "Pseudanthias squamipinnis",
+  "rep": "Pseudanthias squamipinnis"
+ },
+ {
+  "key": "fusilier",
+  "depth": [
+   1,
+   30
+  ],
+  "basis": "SPEC 黃尾梅鯛 Caesio cuning：「1～60 公尺、常在 1～30 公尺」",
+  "sci": "Caesio cuning",
+  "rep": "Caesio cuning"
+ },
+ {
+  "key": "snapper",
+  "depth": [
+   30,
+   150
+  ],
+  "basis": "FB: Depth range 3–265 m, usually 30–150 m",
+  "sci": "Lutjanus kasmira",
+  "rep": null
+ },
+ {
+  "key": "sweetlips",
+  "depth": [
+   2,
+   25
+  ],
+  "basis": "SPEC 條斑胡椒鯛：「珊瑚礁和近岸岩礁，2～25 公尺」",
+  "sci": "Plectorhinchus vittatus",
+  "rep": "Plectorhinchus vittatus"
+ },
+ {
+  "key": "cardinal",
+  "depth": [
+   1,
+   14
+  ],
+  "basis": "SPEC 絲鰭圓天竺鯛：「1～14 公尺」",
+  "sci": "Sphaeramia nematoptera",
+  "rep": "Sphaeramia nematoptera"
+ },
+ {
+  "key": "needle",
+  "depth": [
+   0,
+   13
+  ],
+  "basis": "SPEC 鱷形叉尾鶴鱵：「0～13 公尺；礁區、潟湖和外礁」",
+  "sci": "Tylosurus crocodilus",
+  "rep": "Tylosurus crocodilus"
+ },
+ {
+  "key": "gt",
+  "depth": [
+   10,
+   188
+  ],
+  "basis": "FB: Depth range 10–188 m",
+  "sci": "Caranx ignobilis",
+  "rep": null
+ },
+ {
+  "key": "hawksbill",
+  "depth": [
+   0,
+   300
+  ],
+  "basis": "SLB: Depth range 0–300 m（no usual）",
+  "sci": "Eretmochelys imbricata",
+  "rep": null
+ },
+ {
+  "key": "thresher",
+  "depth": [
+   0,
+   150
+  ],
+  "basis": "FB: Depth range 0–300 m, usually 0–150 m",
+  "sci": "Alopias pelagicus",
+  "rep": "Alopias pelagicus"
+ },
+ {
+  "key": "nurse",
+  "depth": [
+   5,
+   30
+  ],
+  "basis": "FB: Depth range 0–70 m, usually 5–30 m",
+  "sci": "Nebrius ferrugineus",
+  "rep": null
+ },
+ {
+  "key": "humpback",
+  "depth": [
+   0,
+   616
+  ],
+  "basis": "SLB: Depth range 0–616 m（no usual）",
+  "sci": "Megaptera novaeangliae",
+  "rep": null
+ },
+ {
+  "key": "sperm",
+  "depth": [
+   0,
+   3200
+  ],
+  "basis": "SLB: Depth range 0–3200 m（usually 欄寫 500–500 m，看起來是誤植，故用整個範圍）",
+  "sci": "Physeter macrocephalus",
+  "rep": null
+ },
+ {
+  "key": "orca",
+  "depth": [
+   0,
+   2652
+  ],
+  "basis": "SLB: Depth range 0–2652 m（no usual）",
+  "sci": "Orcinus orca",
+  "rep": null
+ },
+ {
+  "key": "unicorn",
+  "depth": [
+   0,
+   180
+  ],
+  "basis": "FB: Depth range 0–180 m",
+  "sci": "Naso unicornis",
+  "rep": "Naso unicornis"
+ },
+ {
+  "key": "seahare",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "SPEC 黑指紋海兔：「0～20 公尺」",
+  "sci": "Aplysia dactylomela",
+  "rep": "Aplysia dactylomela"
+ },
+ {
+  "key": "flatworm",
+  "depth": null,
+  "basis": "資料沒寫（SLB 先前查詢的快取：Max size, depth… are not given on this page）",
+  "sci": "Pseudobiceros bedfordi",
+  "rep": "Pseudobiceros bedfordi"
+ },
+ {
+  "key": "dancer",
+  "depth": [
+   10,
+   20
+  ],
+  "basis": "SLB（先前查詢的快取）: depth 1–50 m (usually 10–20 m)",
+  "sci": "Hexabranchus sanguineus",
+  "rep": null
+ },
+ {
+  "key": "cowrie",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "SPEC 虎斑寶螺 Cypraea tigris：「0～30 公尺」",
+  "sci": "Cypraea tigris",
+  "rep": "Cypraea tigris"
+ },
+ {
+  "key": "seaapple",
+  "depth": null,
+  "basis": "資料沒寫（SLB Pseudocolochirus violaceus 頁面沒有深度）",
+  "sci": "Pseudocolochirus violaceus",
+  "rep": null
+ },
+ {
+  "key": "seapen",
+  "depth": [
+   5,
+   20
+  ],
+  "basis": "SLB Cavernularia obesa: Depth range 5–20 m（原選的 Pteroeides esperi 在 SLB 沒有資料，改用這種）",
+  "sci": "Cavernularia obesa",
+  "rep": "Cavernularia obesa"
+ },
+ {
+  "key": "banner",
+  "depth": [
+   15,
+   75
+  ],
+  "basis": "FB: Depth range 2–178 m, usually 15–75 m",
+  "sci": "Heniochus acuminatus",
+  "rep": "Heniochus acuminatus"
+ },
+ {
+  "key": "regal",
+  "depth": [
+   0,
+   110
+  ],
+  "basis": "FB: Depth range 0–110 m",
+  "sci": "Pygoplites diacanthus",
+  "rep": null
+ },
+ {
+  "key": "threespot",
+  "depth": [
+   3,
+   60
+  ],
+  "basis": "FB: Depth range 3–60 m",
+  "sci": "Apolemichthys trimaculatus",
+  "rep": null
+ },
+ {
+  "key": "bcuda",
+  "depth": [
+   3,
+   30
+  ],
+  "basis": "FB: Depth range 0–100 m, usually 3–30 m",
+  "sci": "Sphyraena barracuda",
+  "rep": null
+ },
+ {
+  "key": "pcuda",
+  "depth": [
+   20,
+   60
+  ],
+  "basis": "FB: Depth range 20–200 m, usually ?–60 m",
+  "sci": "Sphyraena jello",
+  "rep": null
+ },
+ {
+  "key": "ycuda",
+  "depth": [
+   2,
+   25
+  ],
+  "basis": "FB: Depth range 2–25 m",
+  "sci": "Sphyraena flavicauda",
+  "rep": null
+ },
+ {
+  "key": "ecuda",
+  "depth": [
+   6,
+   300
+  ],
+  "basis": "FB: Depth range 6–300 m",
+  "sci": "Sphyraena forsteri",
+  "rep": null
+ },
+ {
+  "key": "bluefin",
+  "depth": [
+   0,
+   190
+  ],
+  "basis": "FB: Depth range 0–190 m",
+  "sci": "Caranx melampygus",
+  "rep": null
+ },
+ {
+  "key": "golden",
+  "depth": [
+   0,
+   80
+  ],
+  "basis": "FB: Depth range 0–80 m",
+  "sci": "Gnathanodon speciosus",
+  "rep": null
+ },
+ {
+  "key": "runner",
+  "depth": [
+   2,
+   10
+  ],
+  "basis": "SPEC 雙帶鰺：「通常在 2～10 公尺、靠近水面」",
+  "sci": "Elagatis bipinnulata",
+  "rep": null
+ },
+ {
+  "key": "silvertip",
+  "depth": [
+   20,
+   800
+  ],
+  "basis": "FB: Depth range 0–800 m, usually 20–? m（SPEC：通常在 20 公尺以下）",
+  "sci": "Carcharhinus albimarginatus",
+  "rep": null
+ },
+ {
+  "key": "lemon",
+  "depth": [
+   0,
+   92
+  ],
+  "basis": "FB: Depth range 0–92 m",
+  "sci": "Negaprion acutidens",
+  "rep": null
+ },
+ {
+  "key": "tiger",
+  "depth": [
+   0,
+   140
+  ],
+  "basis": "FB: Depth range 0–800 m, usually 0–140 m",
+  "sci": "Galeocerdo cuvier",
+  "rep": null
+ },
+ {
+  "key": "wobbe",
+  "depth": [
+   2,
+   50
+  ],
+  "basis": "SPEC 葉鬚鯊：「珊瑚礁底棲，2～50 公尺」",
+  "sci": "Eucrossorhinus dasypogon",
+  "rep": null
+ },
+ {
+  "key": "eagle",
+  "depth": [
+   20,
+   25
+  ],
+  "basis": "SPEC 眼斑鷂鱝：「通常在 20～25 公尺」",
+  "sci": "Aetobatus ocellatus",
+  "rep": null
+ },
+ {
+  "key": "wedge",
+  "depth": [
+   0,
+   60
+  ],
+  "basis": "SPEC 琵琶鱝：「近岸軟底質和珊瑚礁附近、0～60 公尺」",
+  "sci": "Rhynchobatus australiae",
+  "rep": null
+ },
+ {
+  "key": "raccoon",
+  "depth": [
+   0,
+   170
+  ],
+  "basis": "FB: Depth range 0–170 m（棲地：shallow reef flats… to depths of over 30 m）",
+  "sci": "Chaetodon lunula",
+  "rep": null
+ },
+ {
+  "key": "threadfin",
+  "depth": [
+   0,
+   60
+  ],
+  "basis": "FB: Depth range 0–60 m",
+  "sci": "Chaetodon auriga",
+  "rep": null
+ },
+ {
+  "key": "longnose",
+  "depth": [
+   0,
+   145
+  ],
+  "basis": "FB: Depth range 0–145 m",
+  "sci": "Forcipiger flavissimus",
+  "rep": null
+ },
+ {
+  "key": "koran",
+  "depth": [
+   1,
+   40
+  ],
+  "basis": "FB: Depth range 1–40 m",
+  "sci": "Pomacanthus semicirculatus",
+  "rep": null
+ },
+ {
+  "key": "coralbeauty",
+  "depth": [
+   0,
+   60
+  ],
+  "basis": "FB: Depth range 0–60 m",
+  "sci": "Centropyge bispinosa",
+  "rep": null
+ },
+ {
+  "key": "mousegr",
+  "depth": [
+   5,
+   25
+  ],
+  "basis": "SPEC 老鼠斑：「通常 5～25 公尺」",
+  "sci": "Cromileptes altivelis",
+  "rep": null
+ },
+ {
+  "key": "coraltrout",
+  "depth": [
+   3,
+   100
+  ],
+  "basis": "FB: Depth range 3–100 m",
+  "sci": "Plectropomus leopardus",
+  "rep": null
+ },
+ {
+  "key": "hind",
+  "depth": [
+   2,
+   150
+  ],
+  "basis": "FB: Depth range 2–150 m",
+  "sci": "Cephalopholis miniata",
+  "rep": null
+ },
+ {
+  "key": "bohar",
+  "depth": [
+   10,
+   70
+  ],
+  "basis": "FB: Depth range 0–180 m, usually 10–70 m",
+  "sci": "Lutjanus bohar",
+  "rep": null
+ },
+ {
+  "key": "macolor",
+  "depth": [
+   2,
+   90
+  ],
+  "basis": "FB: Depth range 2–90 m",
+  "sci": "Macolor niger",
+  "rep": null
+ },
+ {
+  "key": "bullethead",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "FB: Depth range 0–50 m",
+  "sci": "Chlorurus sordidus",
+  "rep": null
+ },
+ {
+  "key": "bicolor",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "SPEC 眼斑鯨鸚哥魚（第 348 列，同種）：「外礁和清澈的潟湖，0～30 公尺」",
+  "sci": "Cetoscarus ocellatus",
+  "rep": null
+ },
+ {
+  "key": "moonwrasse",
+  "depth": [
+   1,
+   20
+  ],
+  "basis": "SPEC 新月錦魚：「1～20 公尺，在礁石上緣」",
+  "sci": "Thalassoma lunare",
+  "rep": null
+ },
+ {
+  "key": "coris",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "FB: Depth range 0–50 m",
+  "sci": "Coris gaimard",
+  "rep": null
+ },
+ {
+  "key": "maskray",
+  "depth": [
+   0,
+   90
+  ],
+  "basis": "FB（先前查詢的快取）: Depth 0–170 m, usually to 90 m",
+  "sci": "Neotrygon kuhlii",
+  "rep": null
+ },
+ {
+  "key": "fiveline",
+  "depth": [
+   30,
+   40
+  ],
+  "basis": "FB: depth range 2 - 40 m；Biology: \"at moderate depths, usually in 30-40m\"",
+  "sci": "Lutjanus quinquelineatus",
+  "rep": null
+ },
+ {
+  "key": "yface",
+  "depth": [
+   5,
+   30
+  ],
+  "basis": "SPEC 黃顏神仙：「珊瑚茂盛的潟湖、水道、外礁坡…5～30 公尺」",
+  "sci": "Pomacanthus xanthometopon",
+  "rep": null
+ },
+ {
+  "key": "clarkii",
+  "depth": [
+   1,
+   70
+  ],
+  "basis": "SPEC 克氏海葵魚：「潟湖和外礁坡，1～70 公尺」",
+  "sci": "Amphiprion clarkii",
+  "rep": null
+ },
+ {
+  "key": "tomato",
+  "depth": [
+   1,
+   12
+  ],
+  "basis": "SPEC 白條海葵魚：「潟湖礁，1～12 公尺」",
+  "sci": "Amphiprion frenatus",
+  "rep": null
+ },
+ {
+  "key": "pinkskunk",
+  "depth": [
+   1,
+   38
+  ],
+  "basis": "SPEC 粉紅海葵魚：「潟湖和外礁，1～38 公尺」",
+  "sci": "Amphiprion perideraion",
+  "rep": null
+ },
+ {
+  "key": "saddle",
+  "depth": [
+   2,
+   30
+  ],
+  "basis": "SPEC 鞍斑海葵魚：「多泥的潟湖和港灣，2～30 公尺」",
+  "sci": "Amphiprion polymnus",
+  "rep": null
+ },
+ {
+  "key": "maroon",
+  "depth": [
+   1,
+   16
+  ],
+  "basis": "SPEC 棘頰海葵魚：「潟湖和外礁、多在有遮蔽的沿岸，1～16 公尺」",
+  "sci": "Premnas biaculeatus",
+  "rep": null
+ },
+ {
+  "key": "orangeskunk",
+  "depth": [
+   3,
+   20
+  ],
+  "basis": "SPEC 白背海葵魚：「潟湖和外礁，3～20 公尺」",
+  "sci": "Amphiprion sandaracinos",
+  "rep": null
+ },
+ {
+  "key": "greenchromis",
+  "depth": [
+   1,
+   20
+  ],
+  "basis": "SPEC 藍綠光鰓雀鯛：「1～20 公尺」",
+  "sci": "Chromis viridis",
+  "rep": null
+ },
+ {
+  "key": "humbug",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "SPEC 三帶圓雀鯛：「淺的潟湖和礁台，0～20 公尺」",
+  "sci": "Dascyllus aruanus",
+  "rep": null
+ },
+ {
+  "key": "reticulated",
+  "depth": [
+   1,
+   50
+  ],
+  "basis": "SPEC 網紋圓雀鯛：「外潟湖和外礁，1～50 公尺」",
+  "sci": "Dascyllus reticulatus",
+  "rep": null
+ },
+ {
+  "key": "lemondamsel",
+  "depth": [
+   1,
+   60
+  ],
+  "basis": "FB（先前查詢的快取）: depth 1–60 m",
+  "sci": "Pomacentrus moluccensis",
+  "rep": null
+ },
+ {
+  "key": "bluedevil",
+  "depth": [
+   0,
+   10
+  ],
+  "basis": "SPEC 圓尾金翅雀鯛：「有遮蔽的潟湖和礁台的碎石與珊瑚間，0～10 公尺」",
+  "sci": "Chrysiptera cyanea",
+  "rep": null
+ },
+ {
+  "key": "blackdamsel",
+  "depth": [
+   1,
+   12
+  ],
+  "basis": "SPEC 黑新箭雀鯛：「珊瑚茂盛的潟湖和外礁，1～12 公尺」",
+  "sci": "Neoglyphidodon melas",
+  "rep": null
+ },
+ {
+  "key": "goldendamsel",
+  "depth": [
+   12,
+   45
+  ],
+  "basis": "SPEC 金凹牙豆娘魚：「陡峭的外礁和有流的地方，通常 12～45 公尺」",
+  "sci": "Amblyglyphidodon aureus",
+  "rep": null
+ },
+ {
+  "key": "jewel",
+  "depth": [
+   0,
+   40
+  ],
+  "basis": "FB: Depth range 0–40 m",
+  "sci": "Plectroglyphidodon lacrymatus",
+  "rep": null
+ },
+ {
+  "key": "linedsurgeon",
+  "depth": [
+   1,
+   3
+  ],
+  "basis": "SPEC 線紋刺尾鯛：「外礁的碎浪帶，通常 1～3 公尺」",
+  "sci": "Acanthurus lineatus",
+  "rep": null
+ },
+ {
+  "key": "orangeband",
+  "depth": [
+   9,
+   46
+  ],
+  "basis": "SPEC 一字刺尾鯛：「外礁的裸岩、碎石和沙地，通常 9～46 公尺」",
+  "sci": "Acanthurus olivaceus",
+  "rep": null
+ },
+ {
+  "key": "whitecheek",
+  "depth": [
+   2,
+   67
+  ],
+  "basis": "FB: Depth range 0–67 m, usually 2–67 m",
+  "sci": "Acanthurus nigricans",
+  "rep": null
+ },
+ {
+  "key": "convict",
+  "depth": [
+   0,
+   90
+  ],
+  "basis": "FB: Depth range 0–90 m, usually 0–90 m",
+  "sci": "Acanthurus triostegus",
+  "rep": null
+ },
+ {
+  "key": "bristletooth",
+  "depth": [
+   6,
+   30
+  ],
+  "basis": "SPEC 櫛齒刺尾鯛：「礁台、潟湖和外礁，通常 6～30 公尺」",
+  "sci": "Ctenochaetus striatus",
+  "rep": null
+ },
+ {
+  "key": "brushtail",
+  "depth": [
+   1,
+   60
+  ],
+  "basis": "FB: Depth range 0–60 m, usually 1–60 m",
+  "sci": "Zebrasoma scopas",
+  "rep": null
+ },
+ {
+  "key": "bluetang",
+  "depth": [
+   10,
+   40
+  ],
+  "basis": "SPEC 擬刺尾鯛：「清澈、有流的外礁平台，通常 10～40 公尺」",
+  "sci": "Paracanthurus hepatus",
+  "rep": null
+ },
+ {
+  "key": "orangespine",
+  "depth": [
+   5,
+   30
+  ],
+  "basis": "SPEC 黑背鼻魚：「潟湖和外礁的珊瑚、岩石、碎石區，通常 5～30 公尺」",
+  "sci": "Naso lituratus",
+  "rep": null
+ }
+]

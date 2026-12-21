@@ -50,10 +50,11 @@ function renderDex(thisGame: string[]): void {
   const all = loadDex(), fresh = new Set(thisGame.filter(k => !all.has(k)));
   for (const k of thisGame) all.add(k);
   store('dtg-dex', JSON.stringify([...all]));
-  const total = SPECIES.length, box = $('dex');
-  $('dexTitle').textContent = `圖鑑 ${all.size}／${total}` + (fresh.size ? `（這一局新解鎖 ${fresh.size} 種）` : '');
+  const live = SPECIES.filter(s => !s.parked), total = live.length, box = $('dex'), have = live.filter(s => all.has(s.key)).length;   // 暫時不出現的生物不算進圖鑑
+  $('dexTitle').textContent = `圖鑑 ${have}／${total}` + (fresh.size ? `（這一局新解鎖 ${fresh.size} 種）` : '');
   box.textContent = '';
   SPECIES.forEach((s, i) => {
+    if (s.parked) return;
     const sp = CREATURES[i], cvs = document.createElement('canvas'), sc = Math.min(2, 22 / sp.h, 50 / sp.w), got = all.has(s.key);
     cvs.width = sp.w; cvs.height = sp.h; cvs.style.width = Math.round(sp.w * sc) + 'px'; cvs.style.height = Math.round(sp.h * sc) + 'px';
     const x = cvs.getContext('2d')!;

@@ -1,4 +1,5 @@
 import { DEPTHS } from './depths.js';
+import { PARKED } from './parked.js';
 // 每種生物一筆資料。要加新生物或調整習性，只改這個檔。
 // 這裡只定義「單隻」的樣子和習性；魚群、魚球、風暴都不是另外定義的，是很多隻照 school 參數各自游出來的結果（見 sim/boids.ts）。
 
@@ -54,6 +55,7 @@ export interface Species {
   breath?: [number, number];    // 用肺呼吸：每隔幾秒要上水面換氣一次
   rare?: 'S' | 'A' | 'B' | 'C'; // 稀有度（見 rules.ts 的 RARITY）；沒寫就是常見
   depth?: [number, number];     // 常出現的深度（公尺，最淺～最深）；由 depths.ts 填入，沒有就是不限
+  parked?: boolean;             // 暫時不出現、圖鑑不算（見 parked.ts）
   /** 出現在哪裡：at 地點、p 每格機率（成群的魚填 0，走「每段海域的魚群」名單）、n 幾隻、r 活動範圍、dy 離地多高、minY/maxY 深度限制（像素） */
   spawn?: { at: 'coral' | 'rock' | 'reef' | 'sand' | 'anem' | 'water' | 'surface'; p: number; n?: [number, number]; r?: number; dy?: [number, number]; minY?: number; maxY?: number };
 }
@@ -739,7 +741,7 @@ export const SPECIES: Species[] = [
     rows: ['..y..', '.sss.', 'eksst', '.sss.', '..y..'], pal: { s: '#dcdfe2', k: '#222', y: '#ffd400', t: '#ffd400', e: '#000' } },
   { key: 'chub', name: '天竺舵魚', fine: 10, hw: 5, hh: 2.5, left: true, move: 'school', react: 'flee', school: { n: [10, 30], sense: 38, sepR: 9, speed: 11, sep: 40, ali: 1.5, coh: 0.25, fear: 26, travel: 5, urge: 0.5, stay: 0.3 }, spawn: { at: 'reef', p: 0, dy: [15, 35] },
     rows: ['..gggggg..', '.gggggggg.', 'egggggggkk', '.gggggggg.', '..gggggg..'], pal: { g: '#6a7078', k: '#3a4048', e: '#000' } },
-  { key: 'mahi', name: '鬼頭刀', fine: 100, hw: 8, hh: 2.5, left: true, rare: 'B', move: 'school', react: 'flee', school: { n: [3, 8], sense: 60, sepR: 14, speed: 26, sep: 40, ali: 1.8, coh: 0.3, fear: 34, travel: 14, urge: 0.95, stay: 0 }, prey: { keys: ['flying', 'bait'], range: 80, speed: 160, cd: [9, 16] }, spawn: { at: 'surface', p: 0, dy: [14, 34] },
+  { key: 'mahi', name: '鬼頭刀', fine: 100, hw: 8, hh: 2.5, left: true, rare: 'B', move: 'school', react: 'flee', school: { n: [3, 8], sense: 60, sepR: 14, speed: 26, sep: 40, ali: 1.8, coh: 0.3, fear: 34, travel: 14, urge: 0.95, stay: 0 }, prey: { keys: ['flying', 'bait'], range: 80, speed: 160, cd: [9, 16] }, spawn: { at: 'surface', p: 0, dy: [42, 95] },
     rows: ['.bbbbbbbbbbbb...', 'ggggggggggggg..y', 'eggygygygyggggyy', '.yyyyyyyyyyy...y', '..yyyyyyy.......'], pal: { b: '#2a6ab0', g: '#5fb070', y: '#e8d040', e: '#000' } },
   { key: 'cobia', name: '海鱺', fine: 50, hw: 9, hh: 2, left: true, move: 'school', react: 'flee', school: { n: [1, 3], sense: 60, sepR: 14, speed: 13, sep: 40, ali: 1.5, coh: 0.3, fear: 26, travel: 7, urge: 0.6, stay: 0.1, escort: true }, spawn: { at: 'water', p: 0, dy: [30, 90] },
     rows: ['....nn............', '.nnnnnnnnnnnnn..n.', 'ewwwwwwwwwwwwwwnn.', '.nnnnnnnnnnnnn..n.'], pal: { n: '#4a3a30', w: '#e8e4dc', e: '#000' } },
@@ -1023,7 +1025,7 @@ export const SPECIES: Species[] = [
     rows: ['...ccccc...', '.cccpcpccc.', 'ccpcccccpcc', 'ccccpcpcccc', '.t.t.t.t.t.', 't.t.t.t.t.t'], pal: { c: '#d8eef8', p: '#c890d0', t: '#b8d8e8' } },
   { key: 'i3_mastigias', name: '巴布亞硝水母', fine: 10, hw: 1.5, hh: 1.5, left: true, move: 'hover', react: 'stay', spawn: { at: 'surface', p: 0.02, n: [1, 1], dy: [3, 20] },
     rows: ['nwn', 'wnw', '.a.'], pal: { n: '#b89a68', w: '#f4ecd8', a: '#d8c8a0' } },
-  { key: 'i3_physalia', name: '僧帽水母', fine: 0, hw: 2.5, hh: 3, left: true, move: 'cruise', react: 'stay', contact: true, venom: { cost: 20, text: '被僧帽水母螫到' }, spawn: { at: 'surface', p: 0.02, n: [1, 1], dy: [1, 3] },
+  { key: 'i3_physalia', name: '僧帽水母', fine: 0, hw: 2.5, hh: 3, left: true, move: 'cruise', react: 'stay', contact: true, venom: { cost: 20, text: '被僧帽水母螫到' }, spawn: { at: 'surface', p: 0.02, n: [1, 1], dy: [13, 17] },
     rows: ['.pppp', 'ppppp', '.bbb.', '.b.b.', 'b..b.', '.b..b'], pal: { p: '#a8b8f0', b: '#4060d0' } },
   { key: 'i3_chironex', name: '澳洲箱形水母', fine: 50, hw: 3.5, hh: 4, left: true, move: 'cruise', react: 'stay', spawn: { at: 'surface', p: 0.02, n: [1, 1], dy: [5, 40], maxY: 47 },
     rows: ['.ccccc.', 'ccccccc', 'ccccccc', 't.t.t.t', 't.t.t.t', '.t.t.t.', 't..t..t', '.t...t.'], pal: { c: '#e4f2f6', t: '#c8e0e8' } },
@@ -1145,7 +1147,7 @@ export const SPECIES: Species[] = [
     rows: ['kwkw', 'wkwk'], pal: { w: '#f0e8d8', k: '#2a1a10' } },
   { key: 'i2_eggcowrie', name: '海兔螺', fine: 20, hw: 1.5, hh: 1, left: true, move: 'still', react: 'stay', bottom: true, spawn: { at: 'coral', p: 0.04, n: [1, 1], dy: [1, 2], maxY: 188 },
     rows: ['www', 'wkw'], pal: { w: '#fafaf4', k: '#1a1a1a' } },
-  { key: 'i2_geocone', name: '地紋芋螺', fine: 0, hw: 2, hh: 1, left: true, move: 'still', react: 'stay', venom: { cost: 200, text: '被地紋芋螺螫到' }, bottom: true, spawn: { at: 'sand', p: 0.1, n: [1, 1], dy: [1, 2], minY: 45, maxY: 160 },
+  { key: 'i2_geocone', name: '地紋芋螺', fine: 0, hw: 2, hh: 1, left: true, move: 'still', react: 'stay', venom: { cost: 200, text: '被地紋芋螺螫到' }, bottom: true, spawn: { at: 'sand', p: 0.1, n: [1, 1], dy: [1, 2], minY: 56, maxY: 160 },
     rows: ['nwnw', '.nwn'], pal: { n: '#a86a4a', w: '#f0e0d0' } },
   { key: 'i2_textcone', name: '織錦芋螺', fine: 0, hw: 2, hh: 1, left: true, move: 'still', react: 'stay', venom: { cost: 200, text: '被織錦芋螺螫到' }, bottom: true, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [1, 2], maxY: 94 },
     rows: ['ywky', '.kyk'], pal: { y: '#e8c060', k: '#3a2010', w: '#ffffff' } },
@@ -1237,7 +1239,7 @@ export const SPECIES: Species[] = [
     rows: ['..bbbbbbk.', '.bbbbbbbbk', 'eyyyyyyyb.', '.ssssssssk', '..ssssss..'], pal: { b: '#3a70c0', y: '#f0c830', s: '#c8d8f0', k: '#111', e: '#000' } },
   { key: 'f2_redbellyfus', name: '黃尾梅鯛', fine: 5, hw: 6, hh: 2.5, left: true, move: 'school', react: 'flee', school: { n: [20, 60], sense: 42, sepR: 9, speed: 17, sep: 40, ali: 1.8, coh: 0.2, fear: 30, travel: 10, urge: 0.85, stay: 0 }, spawn: { at: 'water', p: 0, dy: [50, 110] },
     rows: ['...bbbbbby..', '.bbbbbbbyyyy', 'ebbbbbbbyyy.', '.rrrrrrryyyy', '...rrrrry...'], pal: { b: '#6a88b0', y: '#ffd820', r: '#e89090', e: '#000' } },
-  { key: 'f2_marrfus', name: '馬氏鱗鰭梅鯛', fine: 5, hw: 4, hh: 1.5, left: true, move: 'school', react: 'flee', school: { n: [20, 60], sense: 40, sepR: 7, speed: 18, sep: 40, ali: 1.8, coh: 0.2, fear: 30, travel: 10, urge: 0.85, stay: 0 }, spawn: { at: 'water', p: 0, dy: [20, 60], maxY: 94 },
+  { key: 'f2_marrfus', name: '馬氏鱗鰭梅鯛', fine: 5, hw: 4, hh: 1.5, left: true, move: 'school', react: 'flee', school: { n: [20, 60], sense: 40, sepR: 7, speed: 18, sep: 40, ali: 1.8, coh: 0.2, fear: 30, travel: 10, urge: 0.85, stay: 0 }, spawn: { at: 'surface', p: 0, dy: [20, 95], maxY: 94 },
     rows: ['.ggggggk', 'eyyyyyg.', '.ggggggk'], pal: { g: '#3aa8a8', y: '#f0e040', k: '#111', e: '#000' } },
   { key: 'f2_pisangfus', name: '斑尾鱗鰭梅鯛', fine: 5, hw: 3, hh: 1, left: true, move: 'school', react: 'flee', school: { n: [20, 50], sense: 36, sepR: 6, speed: 19, sep: 40, ali: 1.8, coh: 0.2, fear: 30, travel: 10, urge: 0.85, stay: 0 }, spawn: { at: 'water', p: 0, dy: [40, 100] },
     rows: ['eppppr', '.pppp.'], pal: { p: '#f0a8b8', r: '#a02030', e: '#000' } },
@@ -1435,4 +1437,8 @@ export const SPECIES: Species[] = [
 ];
 
 export const SP: Record<string, number> = {};
-SPECIES.forEach((s, i) => { SP[s.key] = i; if (DEPTHS[s.key]) s.depth = DEPTHS[s.key]; });
+SPECIES.forEach((s, i) => {
+  SP[s.key] = i;
+  if (PARKED.has(s.key)) s.parked = true;
+  if (DEPTHS[s.key]) { s.depth = DEPTHS[s.key]; if (s.spawn) { delete s.spawn.minY; delete s.spawn.maxY; } }   // 有深度資料的：以深度表為準，不再用各批自己寫的深度限制
+});

@@ -1,5 +1,5 @@
 // 地形：全部由種子決定，主機和每個玩家算出來都一樣，所以不用透過網路傳。
-import { SAND_Y, CELL, COACH_ALT, COACH_RISE, REEF_EXTRA, SHELF_ZONE, SHELF_P, SHELF_RAMP, SHELF_TOP, SHELF_Y } from './rules.js';
+import { SAND_Y, CELL, COACH_ALT, COACH_RISE, REEF_EXTRA } from './rules.js';
 import { hash } from './util.js';
 
 export type LandmarkType = 'rocks' | 'reef' | 'cave' | 'wreck' | 'plane';
@@ -28,9 +28,7 @@ export function landmark(seed: number, z: number): Landmark | null {
   if (z > 0 && h < 0.1) return null;
   const pick = (Math.floor(hash((seed * 17 + 4421) | 0) * 5) + z * 2 + (hash((seed * 29 + z * 613) | 0) < 0.3 ? 1 : 0)) % 5;
   const type = LM_TYPES[pick], w = LM_W[type];
-  const lx = z * ZONE + 150 + Math.floor(h2 * (ZONE - 190 - w));
-  if (shelfH(seed, lx - 70) > 0 || shelfH(seed, lx + w / 2) > 0 || shelfH(seed, lx + w + 70) > 0) return null;   // 礁坡、礁台上不放大地形
-  return { type, w, z, v: h2, x: lx };
+  return { type, w, z, v: h2, x: z * ZONE + 150 + Math.floor(h2 * (ZONE - 190 - w)) };
 }
 export function lmAt(seed: number, x: number): Landmark | null {
   const L = landmark(seed, Math.floor(x / ZONE));
@@ -39,19 +37,6 @@ export function lmAt(seed: number, x: number): Landmark | null {
 
 /* ---------- 礁石海床：每 6px 一根，高度由種子決定 ---------- */
 export const GCOL = 6;
-/** 礁坡和礁台在這個位置比沙地高多少（0 = 沒有） */
-export function shelfH(seed: number, x: number): number {
-  const z = Math.floor(x / SHELF_ZONE);
-  if (hash((seed * 4513 + z * 9241) | 0) > SHELF_P) return 0;
-  const span = SHELF_RAMP * 2 + SHELF_TOP, x0 = z * SHELF_ZONE + hash((seed * 337 + z * 5701) | 0) * (SHELF_ZONE - span);
-  if (x0 < 400) return 0;
-  const d = x - x0;
-  if (d <= 0 || d >= span) return 0;
-  const u = d < SHELF_RAMP ? d / SHELF_RAMP : d > SHELF_RAMP + SHELF_TOP ? (span - d) / SHELF_RAMP : 1;
-  return (SAND_Y - SHELF_Y) * u * u * (3 - 2 * u);
-}
-/** 礁台頂：上面有潟湖沙坑 */
-export const isLagoon = (seed: number, x: number) => shelfH(seed, x) >= (SAND_Y - SHELF_Y) * 0.97;
 const gcache = new Map<number, number>();
 /** 這個位置的礁石比沙地高出多少像素（0 = 沙地） */
 export function gh(seed: number, x: number): number {
@@ -79,9 +64,6 @@ export function gh(seed: number, x: number): number {
       v = Math.round((n * 34 + 5 + rough + Math.sqrt(n) * REEF_EXTRA) * Math.min(1, fade * 1.4) * Math.min(1, (cxm - 70) / 60));   // 海加深後，大礁長得更高，礁頂維持在原本的深度
     }
     if (v < 3) v = 0;
-    // 礁坡和礁台：每 SHELF_ZONE 一段，八成機率有一座，斜上去到約 5 公尺深
-    const sh = shelfH(seed, cxm);
-    if (sh > 0) v = Math.max(v, Math.round((sh + (hash((seed * 13 + col * 7) | 0) - 0.5) * 3 + (r2 + (r3 - r2) * f2) * 5)));
   }
   if (gcache.size > 6000) gcache.clear();
   gcache.set(key, v);
@@ -154,7 +136,7 @@ function makeFeature(seed: number, i: number): Feature {
     if (h < 0.16) k = 'rock'; else if (h < 0.27) k = 'anem'; else if (h < 0.37) k = 'grass'; else if (h < 0.47) k = 'flat';
     else if (h < 0.62) k = 'coral'; else if (h < 0.70) k = 'fan'; else if (h < 0.78) k = 'eels';
   }
-  if (g0 > 0 && !isLagoon(seed, x)) {   // 礁石上長的是珊瑚、海扇、海葵；海草和花園鰻只在沙地（礁台頂的沙坑也算沙地）
+  if (g0 > 0) {   // 礁石上長的是珊瑚、海扇、海葵；海草和花園鰻只在沙地
     if (k === 'grass' || k === 'eels') k = h3 < 0.55 ? 'coral' : 'fan';
     else if (k === 'sand') k = h < 0.88 ? 'coral' : 'anem';
   }

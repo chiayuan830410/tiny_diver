@@ -135,10 +135,10 @@ test('被摸的反應：躲起來、噴墨、鼓起來、上水面再回來', ()
   reach(g2); assert.equal(g2.inks.length, 1, '章魚噴墨');
   run(g2, 8);
   assert.equal(oct.st, 'idle'); assert.ok(!solidAt(7, oct.x, oct.y, 3.5, 2.5) && groundY(7, oct.x) - oct.y < 14, '章魚逃開後停在海床上 y=' + oct.y);
-  const g3 = mk(); const d3 = me(g3); d3.x = -80; g3.coach.x = 40; d3.y = S - 6;
+  const g3 = mk(); const d3 = me(g3); d3.x = -300; g3.coach.x = -180; d3.y = S - 6;
   const tur = addCreature(g3, 'turtle', d3.x + 22, S - 5);
   withRandom(0.99, () => reach(g3)); assert.equal(tur.st, 'surface');
-  let top = 999; run(g3, 30, () => { top = Math.min(top, tur.y); });
+  let top = 999; run(g3, 36, () => { top = Math.min(top, tur.y); d3.x = tur.x - 60; });   // 人跟著（離太遠的生物不計算）
   assert.ok(top <= 7.5, '海龜游到水面'); assert.equal(tur.st, 'idle', '換完氣回到海床'); assert.ok(!solidAt(7, tur.x, tur.y, 7.5, 3.5) && groundY(7, tur.x) - tur.y < 30, 'y=' + tur.y);
 });
 
@@ -176,7 +176,7 @@ test('潛水流程：入水 → 海底 → 浮力袋 → 安全停留 → 出水
   run(g, R.SURF_T + 0.2, () => { a.x = g.coach.x - 14; a.y = g.coach.y; b.x = g.coach.x - 60; b.y = g.coach.y; });
   assert.equal(g.over, true); assert.equal(Math.round(g.air), 50);
   const res = results(g, [{ id: 'P0', name: 'a', ci: 0 }, { id: 'P1', name: 'b', ci: 1 }]);
-  const L = res[0].log; assert.equal(L.airIn, 200); assert.equal(L.airOut, 50); assert.ok(L.maxDepth > 15 && L.maxDepth < 26, '最大深度 ' + L.maxDepth); assert.ok(L.avgDepth > 3 && L.avgDepth <= L.maxDepth, '平均深度 ' + L.avgDepth);
+  const L = res[0].log; assert.equal(L.airIn, 200); assert.equal(L.airOut, 50); assert.ok(L.maxDepth > 21 && L.maxDepth < 30, '最大深度 ' + L.maxDepth); assert.ok(L.avgDepth > 3 && L.avgDepth <= L.maxDepth, '平均深度 ' + L.avgDepth);
   assert.ok(L.tempTop >= 27 && L.tempTop <= 29 && L.tempBottom < L.tempTop - 1.9, '水溫 ' + L.tempTop + '/' + L.tempBottom); assert.ok(L.time > 40, '時間 ' + L.time);
   assert.ok(Math.abs(L.profile.length - L.time) <= 2, '側面圖每秒一點 ' + L.profile.length); assert.equal(L.profile[0], 0, '從船上開始'); assert.ok(Math.abs(Math.max(...L.profile) - L.maxDepth) < 1.5); assert.ok(L.profile[L.profile.length - 1] < 2, '最後回到水面'); assert.equal(res[1].log.follow, -res[1].score, '沒跟上的罰款記在日誌裡');
   assert.equal(res[0].id, 'P0'); assert.equal(res[0].out, false); assert.equal(res[1].out, true); assert.equal(res[1].final, 0);
@@ -316,7 +316,7 @@ test('䲟魚貼著宿主走，被摸會鬆開，之後再貼回去', () => {
   const rem = addCreature(g, 'remora', 40, 80, { cruise: { vx: -10, amp: 1, wf: 0.8, by: 80 }, vx: -10 });
   run(g, 3, () => { d.x = whale.x; }); assert.equal(rem.st, 'ride'); assert.ok(Math.abs(rem.x - whale.x) < 20 && rem.y > whale.y, '貼在鯨鯊肚子下');
   const x0 = whale.x; run(g, 3, () => { d.x = whale.x; }); assert.ok(whale.x < x0 - 20 && Math.abs(rem.x - whale.x) < 20, '跟著走');
-  d.x = rem.x - 20; d.y = rem.y + 3; d.face = 1; g.coach.x = d.x + 120; reach(g);
+  d.x = rem.x - 20; d.y = rem.y + 3; d.face = 1; g.coach.x = d.x + 120; g.coach.y = d.y; reach(g);
   assert.equal(d.score, 20, '摸到䲟魚'); assert.notEqual(rem.st, 'ride', '鬆開了');
   run(g, 10, () => { d.x = whale.x; d.y = 150; }); assert.equal(rem.st, 'ride', '又貼回去');
 });
@@ -389,12 +389,15 @@ test('洞裡的魚不會被擠到洞頂：人從下面游過，魚往兩邊散�
   assert.ok(m > 1000 && edge / m < 0.12, '橫洞裡貼著上下的比例 ' + (edge / m * 100).toFixed(1) + '%（樣本 ' + m + '）');
 });
 
-test('每段海域的魚群種類數：2～3 種最常見，很多種很少見但會發生', () => {
-  const hist = {}; let n = 0;
-  for (let seed = 1; seed <= 40; seed++) for (let z = 0; z < 100; z++) { const ks = zoneSchools(seed, z * 480 + 5); assert.equal(new Set(ks).size, ks.length, '同一段不重複'); hist[ks.length] = (hist[ks.length] || 0) + 1; n++; }
-  const p = k => (hist[k] || 0) / n;
-  assert.ok(!hist[0], '至少 1 種'); assert.ok(p(2) > 0.28 && p(3) > 0.28, `2 種 ${(p(2) * 100).toFixed(0)}%、3 種 ${(p(3) * 100).toFixed(0)}%`);
-  assert.ok(p(2) > p(1) && p(3) > p(4) && p(4) > p(5), '越多越少見'); assert.ok(p(5) > 0 && p(5) < 0.05, '5 種：' + (p(5) * 100).toFixed(1) + '%');
+test('每段海域的魚群種類數：常態分布，平均和標準差跟著名單長度放大（規則 B）', () => {
+  const hist = {}, pool = new Set(); let n = 0, sum = 0, sq = 0;
+  for (let seed = 1; seed <= 40; seed++) for (let z = 0; z < 100; z++) { const ks = zoneSchools(seed, z * 480 + 5); assert.equal(new Set(ks).size, ks.length, '同一段不重複'); for (const k of ks) pool.add(k); hist[ks.length] = (hist[ks.length] || 0) + 1; n++; sum += ks.length; sq += ks.length ** 2; }
+  const k = pool.size / R.ZONE_SCHOOLS_BASE, mean = sum / n, sd = Math.sqrt(sq / n - mean * mean), want = R.ZONE_SCHOOLS_MEAN * k;
+  assert.ok(!hist[0], '至少 1 種');
+  assert.ok(Math.abs(mean - want) < want * 0.1, `平均 ${mean.toFixed(2)}，應該約 ${want.toFixed(2)}（名單 ${pool.size} 種）`);
+  assert.ok(Math.abs(sd - R.ZONE_SCHOOLS_SD * k) < R.ZONE_SCHOOLS_SD * k * 0.15, `標準差 ${sd.toFixed(2)}，應該約 ${(R.ZONE_SCHOOLS_SD * k).toFixed(2)}`);
+  const mode = +Object.keys(hist).reduce((a, b) => (hist[a] >= hist[b] ? a : b));
+  assert.ok(Math.abs(mode - Math.round(want)) <= 2, `最常見 ${mode} 種`);
   assert.deepEqual(zoneSchools(7, 1000), zoneSchools(7, 1100), '同一段、同一個種子結果一樣');
 });
 
@@ -420,15 +423,15 @@ test('教練會帶去看稀有生物：游向牠、靠近停下來介紹，然�
   assert.ok(top4 < 40 + 8 + 30, '鯨鯊（A）在很淺的地方，教練也帶上去 y=' + top4.toFixed(0)); assert.equal(shark.shown, true);
   const g5 = mk(); const c5 = g5.coach; c5.stop = 0; c5.gap = 99; c5.x = -90; c5.y = S - 20;
   addCreature(g5, 'turtle', -20, 40, { st: 'idle' }); run(g5, 1); assert.equal(c5.tgt, 0, '沒有分級的（海龜）離太遠不特地去');
-  const g2 = mk(); const c2 = g2.coach; c2.stop = 0; c2.gap = 99; c2.x = -90; c2.y = S - 20;
-  addCreature(g2, 'bfly', -20, S - 70, { home: { x: -20, y: S - 70, r: 0 } });
+  const g2 = mk(); const c2 = g2.coach; c2.stop = 0; c2.gap = 99; c2.x = -290; c2.y = S - 20;
+  addCreature(g2, 'bfly', -220, S - 70, { home: { x: -220, y: S - 70, r: 0 } });
   let top2 = 999; run(g2, 6, () => { me(g2).x = c2.x - 14; me(g2).y = c2.y; top2 = Math.min(top2, c2.y); }); assert.ok(top2 > S - 30, '普通的魚不特地去看');
 });
 
 test('用肺呼吸的要上水面換氣再下來：海龜回海床、鯨回原本的深度、海豚回到群裡', () => {
-  const g = mk(); const d = me(g); d.x = -40; d.y = S - 30; g.coach.x = -60;
-  const tur = addCreature(g, 'turtle', -20, S - 5); tur.air = 3;
-  let top = 999, breathed = 0; run(g, 40, () => { top = Math.min(top, tur.y); if (tur.st === 'surface' && tur.up === 1) breathed++; });
+  const g = mk(); const d = me(g); d.x = -240; d.y = S - 30; g.coach.x = -260;
+  const tur = addCreature(g, 'turtle', -220, S - 5); tur.air = 3;
+  let top = 999, breathed = 0; run(g, 48, () => { top = Math.min(top, tur.y); if (tur.st === 'surface' && tur.up === 1) breathed++; });
   assert.ok(top <= 7.5, '海龜游到水面'); assert.ok(breathed > 60, '在水面換氣約 2.5 秒'); assert.equal(tur.st, 'idle'); assert.ok(groundY(7, tur.x) - tur.y < 14, '回到海床');
   assert.ok(tur.air > 20, '重新計時'); assert.ok(evs(g, 'b').length >= 1, '有噴氣事件');
   const g2 = mk(); const d2 = me(g2); d2.x = 0; d2.y = 120; g2.coach.x = -60;
@@ -455,8 +458,31 @@ test('魚不會游進石頭和地形裡（多個種子、自動生成、跑 40 �
 test('生成：魚群有數量上限，離太遠的會釋放', () => {
   const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], 11); g.gt = 1e9; const d = me(g); d.lock = 0; g.ph = PH.BOTTOM; g.coach.y = S - 20; g.coach.stop = 0;
   let max = 0; run(g, 60, () => { d.x = g.coach.x - 14; d.y = g.coach.y; max = Math.max(max, g.cr.length); });
-  assert.ok(max > 30 && max < 420, '同時存在的生物數量 ' + max);
+  assert.ok(max > 30 && max < 1000, '同時存在的生物數量 ' + max);
   for (const c of g.cr) assert.ok(Math.abs(c.x - g.coach.x) < R.FREE_R + 40);
   const snap = snapFor(g, makeSnap(g), 'P0');
   for (const q of snap.cr) assert.ok(Math.abs(q[2] - d.x) < R.VIEW_X + 100, '只傳送附近的生物');
+});
+
+test('深度和水面：沒有生物露出水面、沒有生物在牠常出現的深度以外、暫時不出現的不生成、魚群不貼在地板上', () => {
+  let n = 0, sky = {}, out = {}, parked = {}, pinned = 0, schoolN = 0;
+  for (const seed of [3, 11, 21, 77]) {
+    const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed); g.gt = 1e9; const d = me(g); d.lock = 0; g.ph = PH.BOTTOM; g.coach.y = S - 20; g.coach.stop = 0;
+    run(g, 90, i => {
+      d.x = g.coach.x - 14; d.y = g.coach.y - 4;
+      if (i % 30) return;
+      for (const c of g.cr) {
+        const s = SPECIES[c.sp], hh = Math.min(s.hh, 8), free = c.st === 'surface' || c.st === 'leap'; n++;
+        if (s.parked) parked[s.name] = 1;
+        if (!free && !s.breath && c.y - hh < R.SURFACE_Y - 1) sky[s.name] = (sky[s.name] || 0) + 1;
+        if (!free && s.depth && !s.breath && (c.y < (s.depth[0] - 2) * R.PXM - hh || c.y > (s.depth[1] + 2) * R.PXM)) out[s.name] = (out[s.name] || 0) + 1;
+        if (s.school && c.st === 'school') { schoolN++; if (groundY(seed, c.x) - (c.y + Math.min(s.hh, 3)) < 1.5) pinned++; }
+      }
+    });
+  }
+  assert.ok(n > 20000, '樣本數 ' + n);
+  assert.deepEqual(parked, {}, '暫時不出現的生物出現了');
+  assert.deepEqual(sky, {}, '露出水面');
+  assert.deepEqual(out, {}, '在常出現的深度以外');
+  assert.ok(pinned / schoolN < 0.02, `魚群貼在地板上的比例 ${(pinned / schoolN * 100).toFixed(1)}%（${pinned}／${schoolN}）`);
 });

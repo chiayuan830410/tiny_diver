@@ -6,9 +6,6 @@ const PXM = 16 / 1.7;
 const WORLD_H = 298;
 const SAND_Y = WORLD_H - 16;
 const REEF_EXTRA = 68;
-const SHELF_ZONE = 2400, SHELF_P = 0.8;
-const SHELF_RAMP = 300, SHELF_TOP = 200;
-const SHELF_Y = 47;
 const SURFACE_Y = 7;
 const BOTTOM_T = 180;
 const AIR_START = 200, AIR_MID = 100, AIR_END = 50;
@@ -148,11 +145,6 @@ export {
   RING_M,
   ROOF_GAP,
   SAND_Y,
-  SHELF_P,
-  SHELF_RAMP,
-  SHELF_TOP,
-  SHELF_Y,
-  SHELF_ZONE,
   SHOW_GAP,
   SHOW_P,
   SHOW_T,

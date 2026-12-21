@@ -18,15 +18,13 @@ export function addCreature(g: Game, key: string, x: number, y: number, init: Pa
   if (s.move !== 'cruise' && s.move !== 'school') c.home = { x, y, r: 0 };
   Object.assign(c, init);
   if (st === 'cruise' && !c.cruise) c.cruise = { vx: -10, amp: 2, wf: 0.7, by: y };
-  const [lo, hi] = depthBand(s);
-  if (c.y < lo || c.y > hi) { c.dead = true; return c; }   // 不在牠常出現的深度（或會露出水面）：不放
   g.cr.push(c);
   return c;
 }
 /** 這種生物可以待的深度範圍（像素）：常出現的深度上下各放寬 1 公尺；身體不超出水面（要換氣、會跳的除外） */
 export function depthBand(s: Species): [number, number] {
   const top = SURFACE_Y + Math.min(s.hh, 8) + 2;
-  if (!s.depth) return [top, SAND_Y];
+  if (!s.depth || s.breath) return [top, SAND_Y];   // 要上水面換氣的（海龜、鯨豚、海蛇）不限深度
   return [Math.max(top, (s.depth[0] - 1) * PXM), Math.min(SAND_Y, (s.depth[1] + 1) * PXM)];
 }
 /** 生成位置如果在石頭裡，往上移到水裡 */
@@ -251,7 +249,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       }
       break;
     case 'charge': {
-      const A = s.attack!, d = g.divers.get(c.who), nx = c.x + c.vx * dt, ny = clamp(c.y + c.vy * dt, 6, SAND_Y - 3);
+      const A = s.attack!, d = g.divers.get(c.who), nx = c.x + c.vx * dt, ny = clamp(c.y + c.vy * dt, depthBand(s)[0], SAND_Y - 3);
       c.t -= dt;
       if (solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) c.t = 0; else { c.x = nx; c.y = ny; }   // 撞到地形就停
       if (d && !c.bit && Math.abs(d.x - c.x) < s.hw + 3 && Math.abs(d.y - c.y) < s.hh + 3) { c.bit = true; d.rt = 0; hurt(g, d, A.cost, A.text, STUN_T); }

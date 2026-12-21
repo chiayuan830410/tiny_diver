@@ -1,13 +1,13 @@
-import { COLORS, MAX_PLAYERS } from "../rules.js?v=8d1d1967bf";
-import { SPECIES } from "../species.js?v=8d1d1967bf";
-import { fmt } from "../util.js?v=8d1d1967bf";
-import { $, esc, store } from "./dom.js?v=8d1d1967bf";
-import { S, resetState } from "./state.js?v=8d1d1967bf";
-import { isTouch } from "./input.js?v=8d1d1967bf";
-import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=8d1d1967bf";
-import { clearLabels, resize } from "./view.js?v=8d1d1967bf";
-import { CREATURES } from "./sprites.js?v=8d1d1967bf";
-import { RES } from "./scenes.js?v=8d1d1967bf";
+import { COLORS, MAX_PLAYERS } from "../rules.js?v=d1d696cea3";
+import { SPECIES } from "../species.js?v=d1d696cea3";
+import { fmt } from "../util.js?v=d1d696cea3";
+import { $, esc, store } from "./dom.js?v=d1d696cea3";
+import { S, resetState } from "./state.js?v=d1d696cea3";
+import { isTouch } from "./input.js?v=d1d696cea3";
+import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=d1d696cea3";
+import { clearLabels, resize } from "./view.js?v=d1d696cea3";
+import { CREATURES } from "./sprites.js?v=d1d696cea3";
+import { RES } from "./scenes.js?v=d1d696cea3";
 function updateTouchUI() {
   $("touch").classList.toggle("hidden", !(isTouch && S.on));
 }
@@ -62,10 +62,11 @@ function renderDex(thisGame) {
   const all = loadDex(), fresh = new Set(thisGame.filter((k) => !all.has(k)));
   for (const k of thisGame) all.add(k);
   store("dtg-dex", JSON.stringify([...all]));
-  const total = SPECIES.length, box = $("dex");
-  $("dexTitle").textContent = `\u5716\u9451 ${all.size}\uFF0F${total}` + (fresh.size ? `\uFF08\u9019\u4E00\u5C40\u65B0\u89E3\u9396 ${fresh.size} \u7A2E\uFF09` : "");
+  const live = SPECIES.filter((s) => !s.parked), total = live.length, box = $("dex"), have = live.filter((s) => all.has(s.key)).length;
+  $("dexTitle").textContent = `\u5716\u9451 ${have}\uFF0F${total}` + (fresh.size ? `\uFF08\u9019\u4E00\u5C40\u65B0\u89E3\u9396 ${fresh.size} \u7A2E\uFF09` : "");
   box.textContent = "";
   SPECIES.forEach((s, i) => {
+    if (s.parked) return;
     const sp = CREATURES[i], cvs = document.createElement("canvas"), sc = Math.min(2, 22 / sp.h, 50 / sp.w), got = all.has(s.key);
     cvs.width = sp.w;
     cvs.height = sp.h;

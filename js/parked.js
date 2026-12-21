@@ -1,0 +1,5 @@
+const PARKED = /* @__PURE__ */ new Set(["clown", "ray", "lobster", "goby", "farmer", "cone", "sweetlips", "cardinal", "seapen", "tomato", "bluedevil", "blackdamsel", "linedsurgeon", "picasso", "chevron", "sleepergoby", "jewelledblenny", "royaldotty", "banggai", "pajama", "rockmover", "snowflake", "kuda", "redfinpipe", "bigscale", "sandperch", "crocodile", "hardwicke", "bluntwrasse", "redfinanthias", "speckled", "flagtail", "stripedpuffer", "whitedamsel", "duskyfarmer", "zigzag", "stockyhawk", "steephead", "i3_cincta", "i3_ianthina", "i3_cassiopea", "i3_didemnum", "i1_wunderpus", "i1_painted", "i1_ornate", "i1_porcelain", "i2_lollyfish", "i2_argus", "i2_greenfish", "i2_geocone", "i2_textcone", "i2_spider", "f1_greyfacemoray", "f2_curacao", "f2_yellowtaildamsel", "f2_yellowstripecard", "f2_threadfincard", "f2_thumbprint", "f2_pearlymonocle", "f2_bluespotbfly", "f5_bluestreakgoby", "f5_decoratedgoby", "f5_chestnutblenny", "f5_leopardblenny", "f5_royaldottyback", "f5_bennettstoby", "f3_ringtailsurgeon", "f3_jansenwrasse", "f3_fivestripewrasse", "f4_sanddiver", "f4_okinawagoby"]);
+export {
+  PARKED
+};
+//# sourceMappingURL=parked.js.map

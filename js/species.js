@@ -1,4 +1,5 @@
-import { DEPTHS } from "./depths.js?v=8d1d1967bf";
+import { DEPTHS } from "./depths.js?v=d1d696cea3";
+import { PARKED } from "./parked.js?v=d1d696cea3";
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
   for (let y = 0; y < H; y++) {
@@ -3747,7 +3748,7 @@ const SPECIES = [
     react: "flee",
     school: { n: [3, 8], sense: 60, sepR: 14, speed: 26, sep: 40, ali: 1.8, coh: 0.3, fear: 34, travel: 14, urge: 0.95, stay: 0 },
     prey: { keys: ["flying", "bait"], range: 80, speed: 160, cd: [9, 16] },
-    spawn: { at: "surface", p: 0, dy: [14, 34] },
+    spawn: { at: "surface", p: 0, dy: [42, 95] },
     rows: [".bbbbbbbbbbbb...", "ggggggggggggg..y", "eggygygygyggggyy", ".yyyyyyyyyyy...y", "..yyyyyyy......."],
     pal: { b: "#2a6ab0", g: "#5fb070", y: "#e8d040", e: "#000" }
   },
@@ -5672,7 +5673,7 @@ const SPECIES = [
     react: "stay",
     contact: true,
     venom: { cost: 20, text: "\u88AB\u50E7\u5E3D\u6C34\u6BCD\u87AB\u5230" },
-    spawn: { at: "surface", p: 0.02, n: [1, 1], dy: [1, 3] },
+    spawn: { at: "surface", p: 0.02, n: [1, 1], dy: [13, 17] },
     rows: [".pppp", "ppppp", ".bbb.", ".b.b.", "b..b.", ".b..b"],
     pal: { p: "#a8b8f0", b: "#4060d0" }
   },
@@ -6533,7 +6534,7 @@ const SPECIES = [
     react: "stay",
     venom: { cost: 200, text: "\u88AB\u5730\u7D0B\u828B\u87BA\u87AB\u5230" },
     bottom: true,
-    spawn: { at: "sand", p: 0.1, n: [1, 1], dy: [1, 2], minY: 45, maxY: 160 },
+    spawn: { at: "sand", p: 0.1, n: [1, 1], dy: [1, 2], minY: 56, maxY: 160 },
     rows: ["nwnw", ".nwn"],
     pal: { n: "#a86a4a", w: "#f0e0d0" }
   },
@@ -7171,7 +7172,7 @@ const SPECIES = [
     move: "school",
     react: "flee",
     school: { n: [20, 60], sense: 40, sepR: 7, speed: 18, sep: 40, ali: 1.8, coh: 0.2, fear: 30, travel: 10, urge: 0.85, stay: 0 },
-    spawn: { at: "water", p: 0, dy: [20, 60], maxY: 94 },
+    spawn: { at: "surface", p: 0, dy: [20, 95], maxY: 94 },
     rows: [".ggggggk", "eyyyyyg.", ".ggggggk"],
     pal: { g: "#3aa8a8", y: "#f0e040", k: "#111", e: "#000" }
   },
@@ -8492,7 +8493,14 @@ const SPECIES = [
 const SP = {};
 SPECIES.forEach((s, i) => {
   SP[s.key] = i;
-  if (DEPTHS[s.key]) s.depth = DEPTHS[s.key];
+  if (PARKED.has(s.key)) s.parked = true;
+  if (DEPTHS[s.key]) {
+    s.depth = DEPTHS[s.key];
+    if (s.spawn) {
+      delete s.spawn.minY;
+      delete s.spawn.maxY;
+    }
+  }
 });
 export {
   SP,

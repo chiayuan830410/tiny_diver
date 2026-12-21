@@ -1,32 +1,40 @@
-import { SPECIES, SP } from "../species.js?v=8d1d1967bf";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=8d1d1967bf";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt, isLagoon } from "../terrain.js?v=8d1d1967bf";
-import { hash } from "../util.js?v=8d1d1967bf";
-import { rand, clamp } from "../util.js?v=8d1d1967bf";
-import { addCreature, freeY, restY, depthBand } from "./creatures.js?v=8d1d1967bf";
-const still = (g, key, x, y, init = {}) => addCreature(g, key, x, freeY(g, key, x, y), init);
+import { SPECIES, SP } from "../species.js?v=d1d696cea3";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=d1d696cea3";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt } from "../terrain.js?v=d1d696cea3";
+import { hash } from "../util.js?v=d1d696cea3";
+import { rand, clamp } from "../util.js?v=d1d696cea3";
+import { addCreature, freeY, restY, depthBand } from "./creatures.js?v=d1d696cea3";
+function place(g, key, x, y, init = {}) {
+  const s = SPECIES[SP[key]], [lo, hi] = depthBand(s);
+  if (!s.parked && y >= lo && y <= hi) return addCreature(g, key, x, y, init);
+  const n = g.cr.length, c = addCreature(g, key, x, y, init);
+  g.cr.length = n;
+  c.dead = true;
+  return c;
+}
+const still = (g, key, x, y, init = {}) => place(g, key, x, freeY(g, key, x, y), init);
 function hover(g, key, x, y, r) {
   y = freeY(g, key, x, y);
   const s = SPECIES[SP[key]], hh = Math.min(s.hh, 8);
   for (let k = 0; k < 8 && roofGap(g.seed, x, y - hh - r, ROOF_GAP) < ROOF_GAP && !solidAt(g.seed, x, y + 2, Math.min(s.hw, 5), hh); k++) y += 2;
-  return addCreature(g, key, x, y, { home: { x, y, r } });
+  return place(g, key, x, y, { home: { x, y, r } });
 }
 function cruise(g, key, x, y, vx, amp, wf, init = {}) {
   y = freeY(g, key, x, y);
-  return addCreature(g, key, x, y, { cruise: { vx, amp, wf, by: y }, vx, ...init });
+  return place(g, key, x, y, { cruise: { vx, amp, wf, by: y }, vx, ...init });
 }
 function school(g, key, x, y, n, tight) {
   const P = SPECIES[SP[key]].school;
   n = n ?? (P.nLog ? Math.round(clamp(P.nLog[0] * Math.exp(P.nLog[1] * Math.sqrt(-2 * Math.log(Math.max(1e-9, Math.random()))) * Math.cos(6.2832 * Math.random())), P.n[0], P.n[1])) : Math.round(rand(P.n[0], P.n[1])));
   const [dlo, dhi] = depthBand(SPECIES[SP[key]]);
-  if (y < dlo || y > dhi) return;
+  if (SPECIES[SP[key]].parked || y < dlo || y > dhi) return;
   const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band = [Math.max(8, dlo, y - spread - 6), Math.min(SAND_Y - 8, dhi, y + spread + 6)];
   for (let k = 0; k < n; k++) {
     const fx = x + rand(-spread, spread) * 1.4;
     let fy = freeY(g, key, fx, clamp(y + rand(-spread, spread), Math.max(10, dlo), Math.min(dhi, groundY(g.seed, fx) - 4)));
     for (let k2 = 0; k2 < 5 && roofGap(g.seed, fx, fy - 2, ROOF_GAP) < ROOF_GAP && !solidAt(g.seed, fx, fy + 2, Math.min(SPECIES[SP[key]].hw, 5), Math.min(SPECIES[SP[key]].hh, 8)); k2++) fy += 2;
     const a = Math.random() * 6.28;
-    addCreature(g, key, fx, fy, { vx: Math.cos(a) * P.speed, vy: Math.sin(a) * P.speed * 0.5, band, home: { x, y, r: 0 } });
+    place(g, key, fx, fy, { vx: Math.cos(a) * P.speed, vy: Math.sin(a) * P.speed * 0.5, band, home: { x, y, r: 0 } });
   }
 }
 const meet = (key) => Math.random() < RARITY[SPECIES[SP[key]].rare] / CELLS_PER_DIVE;
@@ -56,7 +64,7 @@ const SCHOOL_AT = {
   snapper: (S0) => S0 < SAND_Y - 8 ? S0 - rand(12, 18) : null,
   catfish: (S0) => S0 === SAND_Y ? S0 - 5 : null
 };
-const DATA_SPAWN = SPECIES.filter((s) => s.spawn);
+const DATA_SPAWN = SPECIES.filter((s) => s.spawn && !s.parked);
 for (const s of DATA_SPAWN) if (s.school) {
   const W = s.spawn, dy = W.dy ?? [8, 16];
   SCHOOL_AT[s.key] = (S0) => {
@@ -296,7 +304,7 @@ function spawnCell(g, i) {
     if (R() < 0.04) hover(g, "coris", F.x + 28, S0 - 5, 6);
     if (meet("wobbe")) still(g, "wobbe", F.x + 12, top - 3);
     if (R() < 0.025) hover(g, "yface", F.x + 18, top - 10, 4);
-  } else if (F.k === "sand" && (S0 === SAND_Y || isLagoon(g.seed, F.x))) {
+  } else if (F.k === "sand" && S0 === SAND_Y) {
     if (R() < 0.07) {
       still(g, "goby", F.x + 20, S0 - 1);
       still(g, "pshrimp", F.x + 25, S0 - 1);
@@ -310,10 +318,10 @@ function spawnCell(g, i) {
   for (const s of DATA_SPAWN) {
     const W = s.spawn;
     if (s.school || R() >= W.p) continue;
-    const here = W.at === "coral" ? F.k === "coral" : W.at === "rock" ? F.k === "rock" || F.k === "flat" : W.at === "reef" ? F.k === "coral" || F.k === "rock" : W.at === "sand" ? F.k === "sand" && (S0 === SAND_Y || isLagoon(g.seed, F.x)) : W.at === "anem" ? F.k === "anem" : true;
+    const here = W.at === "coral" ? F.k === "coral" : W.at === "rock" ? F.k === "rock" || F.k === "flat" : W.at === "reef" ? F.k === "coral" || F.k === "rock" : W.at === "sand" ? F.k === "sand" && S0 === SAND_Y : W.at === "anem" ? F.k === "anem" : true;
     if (!here) continue;
-    const dy = W.dy ?? [3, 10], base = W.at === "surface" ? 0 : W.at === "water" ? S0 < SAND_Y - 60 ? S0 : SAND_Y : W.at === "sand" || W.at === "anem" ? S0 : top;
-    const y0 = W.at === "surface" ? Math.min(rand(dy[0], dy[1]), S0 - 8) : base - rand(dy[0], dy[1]);
+    const dy = W.dy ?? [3, 10], base = W.at === "surface" ? 0 : W.at === "water" ? SAND_Y : W.at === "sand" || W.at === "anem" ? S0 : top;
+    const y0 = W.at === "surface" ? rand(dy[0], dy[1]) : base - rand(dy[0], dy[1]);
     if (W.minY && y0 < W.minY || W.maxY && y0 > W.maxY) continue;
     const n = W.n ? W.n[0] + Math.floor(R() * (W.n[1] - W.n[0] + 1)) : 1;
     for (let k = 0; k < n; k++) {
@@ -355,7 +363,7 @@ function spawnCell(g, i) {
   if (meet("hammer")) school(g, "hammer", cx + 60, rand(35, 80));
   if (meet("mobula")) school(g, "mobula", cx + 40, rand(20, 50));
   if (meet("mola")) {
-    const y = SAND_Y - rand(60, 110);
+    const y = SAND_Y - rand(14, 28);
     cruise(g, "mola", cx + 50, y, -6, 2, 0.4);
     if (R() < 0.5) cruise(g, "remora", cx + 56, y + 8, -8, 1, 0.8);
   }
@@ -403,8 +411,8 @@ function feedArrivals(g) {
   const c = g.coach;
   for (let i = 0; i < FEED_FISH; i++) {
     const side = i % 2 ? 1 : -1, x = c.x + side * rand(130, 200), y = clamp(c.y + rand(-30, 45), 8, SAND_Y - 10);
-    if (i < 10) addCreature(g, i < 6 ? "sgt" : "grunt", x, freeY(g, "sgt", x, y), { vx: -side * 12, home: { x: c.x, y: c.y + 10, r: 0 } });
-    else addCreature(g, "bfly", x, freeY(g, "bfly", x, y), { st: "return", tx: c.x + rand(-30, 30), ty: c.y + rand(-8, 26), rs: 55, feed: rand(0.6, 2), home: { x, y, r: 2 } });
+    if (i < 10) place(g, i < 6 ? "sgt" : "grunt", x, freeY(g, "sgt", x, y), { vx: -side * 12, home: { x: c.x, y: c.y + 10, r: 0 } });
+    else place(g, "bfly", x, freeY(g, "bfly", x, y), { st: "return", tx: c.x + rand(-30, 30), ty: c.y + rand(-8, 26), rs: 55, feed: rand(0.6, 2), home: { x, y, r: 2 } });
   }
   if (Math.random() < FEED_SHARK_P) {
     const side = Math.random() < 0.5 ? 1 : -1;

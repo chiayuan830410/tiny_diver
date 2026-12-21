@@ -1,5 +1,5 @@
-import { SAND_Y, CELL, COACH_ALT, COACH_RISE, REEF_EXTRA, SHELF_ZONE, SHELF_P, SHELF_RAMP, SHELF_TOP, SHELF_Y } from "./rules.js?v=8d1d1967bf";
-import { hash } from "./util.js?v=8d1d1967bf";
+import { SAND_Y, CELL, COACH_ALT, COACH_RISE, REEF_EXTRA } from "./rules.js?v=d1d696cea3";
+import { hash } from "./util.js?v=d1d696cea3";
 const ZONE = 480;
 const LM_TYPES = ["rocks", "reef", "cave", "wreck", "plane"];
 const LM_W = { rocks: 126, reef: 120, cave: 130, wreck: 150, plane: 112 };
@@ -22,26 +22,13 @@ function landmark(seed, z) {
   if (z > 0 && h < 0.1) return null;
   const pick = (Math.floor(hash(seed * 17 + 4421 | 0) * 5) + z * 2 + (hash(seed * 29 + z * 613 | 0) < 0.3 ? 1 : 0)) % 5;
   const type = LM_TYPES[pick], w = LM_W[type];
-  const lx = z * ZONE + 150 + Math.floor(h2 * (ZONE - 190 - w));
-  if (shelfH(seed, lx - 70) > 0 || shelfH(seed, lx + w / 2) > 0 || shelfH(seed, lx + w + 70) > 0) return null;
-  return { type, w, z, v: h2, x: lx };
+  return { type, w, z, v: h2, x: z * ZONE + 150 + Math.floor(h2 * (ZONE - 190 - w)) };
 }
 function lmAt(seed, x) {
   const L = landmark(seed, Math.floor(x / ZONE));
   return L && x >= L.x - 8 && x <= L.x + L.w + 8 ? L : null;
 }
 const GCOL = 6;
-function shelfH(seed, x) {
-  const z = Math.floor(x / SHELF_ZONE);
-  if (hash(seed * 4513 + z * 9241 | 0) > SHELF_P) return 0;
-  const span = SHELF_RAMP * 2 + SHELF_TOP, x0 = z * SHELF_ZONE + hash(seed * 337 + z * 5701 | 0) * (SHELF_ZONE - span);
-  if (x0 < 400) return 0;
-  const d = x - x0;
-  if (d <= 0 || d >= span) return 0;
-  const u = d < SHELF_RAMP ? d / SHELF_RAMP : d > SHELF_RAMP + SHELF_TOP ? (span - d) / SHELF_RAMP : 1;
-  return (SAND_Y - SHELF_Y) * u * u * (3 - 2 * u);
-}
-const isLagoon = (seed, x) => shelfH(seed, x) >= (SAND_Y - SHELF_Y) * 0.97;
 const gcache = /* @__PURE__ */ new Map();
 function gh(seed, x) {
   const col = Math.floor(x / GCOL), key = seed * 100003 + col;
@@ -68,8 +55,6 @@ function gh(seed, x) {
       v = Math.round((n * 34 + 5 + rough + Math.sqrt(n) * REEF_EXTRA) * Math.min(1, fade * 1.4) * Math.min(1, (cxm - 70) / 60));
     }
     if (v < 3) v = 0;
-    const sh = shelfH(seed, cxm);
-    if (sh > 0) v = Math.max(v, Math.round(sh + (hash(seed * 13 + col * 7 | 0) - 0.5) * 3 + (r2 + (r3 - r2) * f2) * 5));
   }
   if (gcache.size > 6e3) gcache.clear();
   gcache.set(key, v);
@@ -140,7 +125,7 @@ function makeFeature(seed, i) {
     else if (h < 0.7) k = "fan";
     else if (h < 0.78) k = "eels";
   }
-  if (g0 > 0 && !isLagoon(seed, x)) {
+  if (g0 > 0) {
     if (k === "grass" || k === "eels") k = h3 < 0.55 ? "coral" : "fan";
     else if (k === "sand") k = h < 0.88 ? "coral" : "anem";
   }
@@ -179,12 +164,10 @@ export {
   floorGap,
   gh,
   groundY,
-  isLagoon,
   landmark,
   lineBlocked,
   lmAt,
   roofGap,
-  shelfH,
   solidAt
 };
 //# sourceMappingURL=terrain.js.map

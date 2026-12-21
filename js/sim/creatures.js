@@ -1,8 +1,8 @@
-import { SPECIES, SP } from "../species.js?v=8d1d1967bf";
-import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from "../rules.js?v=8d1d1967bf";
-import { solidAt, groundY, roofGap } from "../terrain.js?v=8d1d1967bf";
-import { rand, randIn, clamp, r1 } from "../util.js?v=8d1d1967bf";
-import { stepSchools } from "./boids.js?v=8d1d1967bf";
+import { SPECIES, SP } from "../species.js?v=d1d696cea3";
+import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T } from "../rules.js?v=d1d696cea3";
+import { solidAt, groundY, roofGap } from "../terrain.js?v=d1d696cea3";
+import { rand, randIn, clamp, r1 } from "../util.js?v=d1d696cea3";
+import { stepSchools } from "./boids.js?v=d1d696cea3";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -41,17 +41,12 @@ function addCreature(g, key, x, y, init = {}) {
   if (s.move !== "cruise" && s.move !== "school") c.home = { x, y, r: 0 };
   Object.assign(c, init);
   if (st === "cruise" && !c.cruise) c.cruise = { vx: -10, amp: 2, wf: 0.7, by: y };
-  const [lo, hi] = depthBand(s);
-  if (c.y < lo || c.y > hi) {
-    c.dead = true;
-    return c;
-  }
   g.cr.push(c);
   return c;
 }
 function depthBand(s) {
   const top = SURFACE_Y + Math.min(s.hh, 8) + 2;
-  if (!s.depth) return [top, SAND_Y];
+  if (!s.depth || s.breath) return [top, SAND_Y];
   return [Math.max(top, (s.depth[0] - 1) * PXM), Math.min(SAND_Y, (s.depth[1] + 1) * PXM)];
 }
 function freeY(g, key, x, y) {
@@ -424,7 +419,7 @@ function stepOne(g, c, s, dt, divers, tick) {
       }
       break;
     case "charge": {
-      const A = s.attack, d = g.divers.get(c.who), nx = c.x + c.vx * dt, ny = clamp(c.y + c.vy * dt, 6, SAND_Y - 3);
+      const A = s.attack, d = g.divers.get(c.who), nx = c.x + c.vx * dt, ny = clamp(c.y + c.vy * dt, depthBand(s)[0], SAND_Y - 3);
       c.t -= dt;
       if (solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) c.t = 0;
       else {
