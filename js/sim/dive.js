@@ -20,12 +20,12 @@ import {
   FAR_FINE,
   BOARD_M,
   PXM
-} from "../rules.js?v=1dfc9aeab5";
-import { coachY } from "../terrain.js?v=1dfc9aeab5";
-import { randIn, r1, hash } from "../util.js?v=1dfc9aeab5";
-import { PH } from "./types.js?v=1dfc9aeab5";
-import { coachDist } from "./coach.js?v=1dfc9aeab5";
-import { feedArrivals } from "./spawn.js?v=1dfc9aeab5";
+} from "../rules.js?v=2c1a26c439";
+import { coachY } from "../terrain.js?v=2c1a26c439";
+import { randIn, r1, hash } from "../util.js?v=2c1a26c439";
+import { PH } from "./types.js?v=2c1a26c439";
+import { coachDist } from "./coach.js?v=2c1a26c439";
+import { feedArrivals } from "./spawn.js?v=2c1a26c439";
 const BOAT_X = -30, DECK_Y = -9;
 const COACH_DESCENT = 34;
 const ENTRY_GAP = 0.45;
