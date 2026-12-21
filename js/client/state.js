@@ -1,8 +1,8 @@
-import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1582b2b3ca";
-import { coachY } from "../terrain.js?v=1582b2b3ca";
-import { clamp, fmt } from "../util.js?v=1582b2b3ca";
-import { PH } from "../sim/types.js?v=1582b2b3ca";
-import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1582b2b3ca";
+import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=768c1106fe";
+import { coachY } from "../terrain.js?v=768c1106fe";
+import { clamp, fmt } from "../util.js?v=768c1106fe";
+import { PH } from "../sim/types.js?v=768c1106fe";
+import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=768c1106fe";
 const S = {
   on: false,
   // 正在潛水（畫遊戲畫面）
