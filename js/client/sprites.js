@@ -1,5 +1,5 @@
-import { SPECIES } from "../species.js?v=6ec12cd92e";
-import { COLORS } from "../rules.js?v=6ec12cd92e";
+import { SPECIES } from "../species.js?v=75b4678b63";
+import { COLORS } from "../rules.js?v=75b4678b63";
 function sprite(rows, pal) {
   const w = Math.max(...rows.map((r) => r.length)), h = rows.length;
   const make = (flip) => {

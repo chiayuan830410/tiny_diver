@@ -72,7 +72,7 @@ export function stepDive(g: Game, dt: number): void {
         return c.x >= toX;
       };
       if (g.ph === PH.DEPLOY) { if (swim(SHORE_STOP_X)) { g.ph = PH.STOP; g.pt = STOP_T; feedArrivals(g); } }
-      else if (g.ph === PH.STOP) { if ((g.pt -= dt) <= 0) g.ph = PH.ASCEND; }
+      else if (g.ph === PH.STOP) { c.y += Math.max(-16 * dt, Math.min(16 * dt, STOP_DEPTH - c.y)); if ((g.pt -= dt) <= 0) g.ph = PH.ASCEND; }   // 安全停留固定在 5 公尺
       else if (g.ph === PH.ASCEND) { if (swim(SHORE_EXIT_X)) { g.ph = PH.BOAT; g.pt = SHORE_OUT_T; } }
       else if ((g.pt -= dt) <= 0) { g.pt = 0; g.over = true; }   // 走上岸了
     } else if (g.ph === PH.DEPLOY) {

@@ -190,7 +190,7 @@ export function coachTargetY(seed: number, x: number): number {
     for (let k = -18; k <= 54; k += 6) top = Math.max(top, gh(seed, x + k));   // 貼著礁石的起伏
     return base - top;
   }
-  let top = 1e9;   // 岸潛：海床是斜的，看前後一小段裡最高的地方
-  for (let k = -18; k <= 54; k += 6) top = Math.min(top, sandY(seed, x + k) - gh(seed, x + k));
-  return Math.max(SURFACE_Y, Math.min(base, top - COACH_ALT, top - 6));
+  let reef = 0;   // 岸潛：斜坡的深度看教練所在的位置，前後一小段只看礁石有多高
+  for (let k = -18; k <= 54; k += 6) reef = Math.max(reef, gh(seed, x + k));
+  return Math.max(SURFACE_Y, Math.min(base - reef, sandY(seed, x) - reef - 6));
 }

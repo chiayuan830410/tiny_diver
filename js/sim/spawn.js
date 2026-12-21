@@ -1,12 +1,12 @@
-import { SPECIES, SP } from "../species.js?v=6ec12cd92e";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=6ec12cd92e";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=6ec12cd92e";
-import { hash } from "../util.js?v=6ec12cd92e";
-import { rand, clamp } from "../util.js?v=6ec12cd92e";
-import { addCreature, freeY, restY, depthBand } from "./creatures.js?v=6ec12cd92e";
+import { SPECIES, SP } from "../species.js?v=75b4678b63";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=75b4678b63";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=75b4678b63";
+import { hash } from "../util.js?v=75b4678b63";
+import { rand, clamp } from "../util.js?v=75b4678b63";
+import { addCreature, freeY, restY, depthBand } from "./creatures.js?v=75b4678b63";
 function place(g, key, x, y, init = {}) {
   const s = SPECIES[SP[key]], [lo, hi] = depthBand(s);
-  const roomy = g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= s.hh * 2 + 8;
+  const roomy = g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= Math.max(s.hh * 2 + 8, s.hw * 3);
   if (!s.parked && roomy && y >= lo && y <= hi) return addCreature(g, key, x, y, init);
   const n = g.cr.length, c = addCreature(g, key, x, y, init);
   g.cr.length = n;
@@ -336,6 +336,7 @@ function spawnCell(g, i) {
       else hover(g, s.key, x, y, W.r ?? 3);
     }
   }
+  if (g.seed < 0 && Math.random() > SY / SAND_Y) return;
   const room = !crowded(g, cx);
   if (room) {
   }

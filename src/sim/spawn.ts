@@ -11,7 +11,7 @@ import { addCreature, freeY, restY, depthBand } from './creatures.js';
 /** 生成一隻生物；位置不在牠常出現的深度（或會露出水面）就不放（回傳的那隻不會進到海裡） */
 function place(g: Game, key: string, x: number, y: number, init: Partial<Creature> = {}): Creature {
   const s = SPECIES[SP[key]], [lo, hi] = depthBand(s);
-  const roomy = g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= s.hh * 2 + 8;   // 岸潛的淺處：水深要放得下牠的身體
+  const roomy = g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= Math.max(s.hh * 2 + 8, s.hw * 3);   // 岸潛的淺處：水深要放得下牠（至少身長的 1.5 倍）
   if (!s.parked && roomy && y >= lo && y <= hi) return addCreature(g, key, x, y, init);
   const n = g.cr.length, c = addCreature(g, key, x, y, init);
   g.cr.length = n; c.dead = true;
@@ -231,6 +231,7 @@ export function spawnCell(g: Game, i: number): void {
     }
   }
   // 水層裡的：跟海床格子無關，照機率出現
+  if (g.seed < 0 && Math.random() > SY / SAND_Y) return;   // 岸潛的斜坡：水有多深就照比例出現，淺處的水層才不會擠滿
   const room = !crowded(g, cx);
   if (room) {
   }

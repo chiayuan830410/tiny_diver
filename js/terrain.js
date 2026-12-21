@@ -1,5 +1,5 @@
-import { SAND_Y, CELL, COACH_ALT, COACH_RISE, SURFACE_Y, PXM, STOP_DEPTH, SHORE_SLOPE, SHORE_FLAT, SHORE_END, SHORE_MIN, BEACH_Y } from "./rules.js?v=6ec12cd92e";
-import { hash } from "./util.js?v=6ec12cd92e";
+import { SAND_Y, CELL, COACH_ALT, COACH_RISE, SURFACE_Y, PXM, STOP_DEPTH, SHORE_SLOPE, SHORE_FLAT, SHORE_END, SHORE_MIN, BEACH_Y } from "./rules.js?v=75b4678b63";
+import { hash } from "./util.js?v=75b4678b63";
 const isShore = (seed) => seed < 0;
 function sandY(seed, x) {
   if (seed >= 0) return SAND_Y;
@@ -165,13 +165,13 @@ function coachTargetY(seed, x) {
   const h = Math.max(a ? LM_H[a.type] : 0, b ? LM_H[b.type] : 0);
   if (h > 0) return Math.min(base, SAND_Y - h - 14);
   if (seed >= 0) {
-    let top2 = 0;
-    for (let k = -18; k <= 54; k += 6) top2 = Math.max(top2, gh(seed, x + k));
-    return base - top2;
+    let top = 0;
+    for (let k = -18; k <= 54; k += 6) top = Math.max(top, gh(seed, x + k));
+    return base - top;
   }
-  let top = 1e9;
-  for (let k = -18; k <= 54; k += 6) top = Math.min(top, sandY(seed, x + k) - gh(seed, x + k));
-  return Math.max(SURFACE_Y, Math.min(base, top - COACH_ALT, top - 6));
+  let reef = 0;
+  for (let k = -18; k <= 54; k += 6) reef = Math.max(reef, gh(seed, x + k));
+  return Math.max(SURFACE_Y, Math.min(base - reef, sandY(seed, x) - reef - 6));
 }
 export {
   GCOL,
