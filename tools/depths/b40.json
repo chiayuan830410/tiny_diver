@@ -1,0 +1,242 @@
+[
+ {
+  "key": "n40_shortfinlion",
+  "depth": [
+   2,
+   80
+  ],
+  "basis": "FishBase: depth range 2 - 80 m（沒有 usually）"
+ },
+ {
+  "key": "n40_raggyscorp",
+  "depth": [
+   2,
+   25
+  ],
+  "basis": "FishBase: depth range 2 - 95 m, usually ? - 25 m（通常的最淺沒寫，用整個範圍的 2 m）"
+ },
+ {
+  "key": "n40_papuanscorp",
+  "depth": [
+   1,
+   40
+  ],
+  "basis": "FishBase: depth range 1 - 40 m（沒有 usually）"
+ },
+ {
+  "key": "n40_possscorp",
+  "depth": [
+   2,
+   55
+  ],
+  "basis": "FishBase: depth range 2 - 55 m；Biology: 1-40 m"
+ },
+ {
+  "key": "n40_mozscorp",
+  "depth": [
+   0,
+   18
+  ],
+  "basis": "FishBase: depth range 0 - 18 m（沒有 usually）"
+ },
+ {
+  "key": "n40_ambonscorp",
+  "depth": [
+   3,
+   43
+  ],
+  "basis": "FishBase: depth range 3 - 43 m（沒有 usually）"
+ },
+ {
+  "key": "n40_samariscus",
+  "depth": [
+   3,
+   30
+  ],
+  "basis": "FishBase: depth range 3 - 30 m（沒有 usually）"
+ },
+ {
+  "key": "n40_leopardflounder",
+  "depth": [
+   3,
+   150
+  ],
+  "basis": "FishBase: depth range 3 - 150 m（沒有 usually）；Fishes of Australia: 1-150 m"
+ },
+ {
+  "key": "n40_bandedsole",
+  "depth": [
+   0,
+   10
+  ],
+  "basis": "FishBase: depth range 0 - 10 m（沒有 usually）"
+ },
+ {
+  "key": "n40_janssipipe",
+  "depth": [
+   0,
+   35
+  ],
+  "basis": "FishBase: depth range 0 - 35 m（沒有 usually）"
+ },
+ {
+  "key": "n40_longsnoutpipe",
+  "depth": [
+   3,
+   25
+  ],
+  "basis": "FishBase: depth range 3 - 25 m（沒有 usually）"
+ },
+ {
+  "key": "n40_shorttailpipe",
+  "depth": [
+   1,
+   42
+  ],
+  "basis": "FishBase: depth range 1 - 42 m；Biology: usually soft bottom to about 25 m（是底質的「通常」，深度用整個範圍）"
+ },
+ {
+  "key": "n40_yellowbandpipe",
+  "depth": [
+   0,
+   25
+  ],
+  "basis": "FishBase: depth range ? - 25 m（最淺沒寫，填 0）"
+ },
+ {
+  "key": "n40_alligatorpipe",
+  "depth": [
+   0,
+   10
+  ],
+  "basis": "FishBase: depth range 0 - 10 m（沒有 usually）"
+ },
+ {
+  "key": "n40_pontohihorse",
+  "depth": [
+   3,
+   25
+  ],
+  "basis": "FishBase: depth range 3 - 25 m；觀察主要在 11-25 m"
+ },
+ {
+  "key": "n40_blackheadfile",
+  "depth": [
+   20,
+   40
+  ],
+  "basis": "FishBase: depth range 20 - 40 m, usually 20 - ? m"
+ },
+ {
+  "key": "n40_bristletailfile",
+  "depth": [
+   2,
+   15
+  ],
+  "basis": "FishBase: depth range 2 - 15 m（沒有 usually）"
+ },
+ {
+  "key": "n40_tasselfile",
+  "depth": [
+   2,
+   25
+  ],
+  "basis": "FishBase: depth range 2 - 25 m（沒有 usually）"
+ },
+ {
+  "key": "n40_spectaclefile",
+  "depth": [
+   1,
+   25
+  ],
+  "basis": "FishBase: depth range 1 - 43 m, usually ? - 25 m（通常的最淺沒寫，用 1 m）"
+ },
+ {
+  "key": "n40_ambontoby",
+  "depth": [
+   1,
+   16
+  ],
+  "basis": "FishBase: depth range 1 - 16 m（沒有 usually）"
+ },
+ {
+  "key": "n40_compressatoby",
+  "depth": [
+   2,
+   25
+  ],
+  "basis": "FishBase: depth range 2 - 25 m（沒有 usually）"
+ },
+ {
+  "key": "n40_reticpuffer",
+  "depth": [
+   1,
+   25
+  ],
+  "basis": "FishBase: depth range 1 - 25 m（沒有 usually）"
+ },
+ {
+  "key": "n40_roundbellycow",
+  "depth": [
+   8,
+   50
+  ],
+  "basis": "FishBase: depth range 8 - 50 m（沒有 usually）"
+ },
+ {
+  "key": "n40_bandedmoray",
+  "depth": [
+   0,
+   40
+  ],
+  "basis": "FishBase: depth range 0 - 40 m（沒有 usually）"
+ },
+ {
+  "key": "n40_pepperedmoray",
+  "depth": [
+   0,
+   100
+  ],
+  "basis": "FishBase: depth range 0 - 100 m（沒有 usually）"
+ },
+ {
+  "key": "n40_crocsnakeeel",
+  "depth": [
+   0,
+   2
+  ],
+  "basis": "FishBase: depth range 0 - 30 m, usually 0 - 2 m"
+ },
+ {
+  "key": "n40_napoleonsnakeeel",
+  "depth": [
+   1,
+   20
+  ],
+  "basis": "FishBase: depth range 1 - 20 m（沒有 usually）"
+ },
+ {
+  "key": "n40_twospotlizard",
+  "depth": [
+   1,
+   10
+  ],
+  "basis": "FishBase: depth range 1 - 88 m, usually 1 - 10 m"
+ },
+ {
+  "key": "n40_javelinlizard",
+  "depth": [
+   2,
+   100
+  ],
+  "basis": "FishBase: depth range 2 - 100 m（沒有 usually）"
+ },
+ {
+  "key": "n40_gracilelizard",
+  "depth": [
+   1,
+   12
+  ],
+  "basis": "FishBase: depth range 0 - 135 m, usually 1 - 12 m"
+ }
+]

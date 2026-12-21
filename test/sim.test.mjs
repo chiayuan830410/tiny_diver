@@ -56,8 +56,8 @@ function depthZ(s, y) {
   return Math.abs(y / R.PXM - m) / sd;
 }
 
-test('物種資料：683 種，食物鏈裡的名字都存在', () => {
-  assert.equal(SPECIES.length, 683); assert.equal(new Set(SPECIES.map(s => s.key)).size, 683);
+test('物種資料：食物鏈裡的名字都存在', () => {
+  assert.ok(SPECIES.length >= 683); assert.equal(new Set(SPECIES.map(s => s.key)).size, SPECIES.length, 'key 不重複');
   for (const s of SPECIES) { for (const k of s.ride ?? []) assert.ok(k in SP, k); const w = Math.max(...s.rows.map(r => r.length)); assert.ok(Math.abs(w / 2 - s.hw) <= 2.5 || s.hw > 20, s.key + ' 的圖和碰撞寬度差太多'); for (const r of s.rows) for (const ch of r) assert.ok(ch === '.' || s.pal[ch], s.key + ' 的圖用了沒有定義的顏色 ' + ch); }
   for (const s of SPECIES) for (const k of s.prey?.keys ?? []) assert.ok(k in SP, `${s.key} 吃的 ${k} 不存在`);
   assert.equal(SPECIES.filter(s => s.isProtected).every(s => s.fine === 300), true);

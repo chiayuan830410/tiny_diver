@@ -1,0 +1,242 @@
+[
+ {
+  "key": "n36_steinitzgoby",
+  "depth": [
+   20,
+   20
+  ],
+  "basis": "\"usually at moderate depth of about 20 meters on deeper slopes\"（全範圍 2～43 m）FishBase"
+ },
+ {
+  "key": "n36_shortspinegoby",
+  "depth": [
+   0,
+   25
+  ],
+  "basis": "\"depth range 0 - 25 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n36_okinawapygmy",
+  "depth": [
+   8,
+   35
+  ],
+  "basis": "\"depth range 8 - 35 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n36_bellissimusgoby",
+  "depth": [
+   1,
+   30
+  ],
+  "basis": "\"depth range 1 - 30 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n36_starrygoby",
+  "depth": [
+   1,
+   20
+  ],
+  "basis": "\"depth range 1 - 20 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n36_mossambgoby",
+  "depth": [
+   2,
+   30
+  ],
+  "basis": "\"depth range 2 - 30 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n36_wardgoby",
+  "depth": [
+   5,
+   20
+  ],
+  "basis": "\"usually 5 - 20 m\"（全範圍 5～88 m）FishBase"
+ },
+ {
+  "key": "n36_rigiliusgoby",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "\"depth range 0 - 30 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n36_anjerensisgoby",
+  "depth": [
+   1,
+   46
+  ],
+  "basis": "\"depth range 1 - 46 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n36_bicolorfang",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "\"depth range 0 - 30 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n36_shortheadfang",
+  "depth": [
+   1,
+   10
+  ],
+  "basis": "\"depth range 1 - 15 m, usually ? - 10 m\"（usually 沒寫下限，用全範圍下限 1）FishBase"
+ },
+ {
+  "key": "n36_pianofang",
+  "depth": [
+   0,
+   45
+  ],
+  "basis": "\"depth range 0 - 45 m\"；\"usually the lower surge zone to deeper areas\"（沒有數字）FishBase"
+ },
+ {
+  "key": "n36_namiyeiblenny",
+  "depth": [
+   6,
+   6
+  ],
+  "basis": "\"usually more common on shallow reef flat at the 6 m mark\"（全範圍 1～30 m）FishBase"
+ },
+ {
+  "key": "n36_rippledrock",
+  "depth": [
+   0,
+   1
+  ],
+  "basis": "\"usually 0 - 1 m\"（全範圍 0～5 m）FishBase"
+ },
+ {
+  "key": "n36_barredblenny",
+  "depth": [
+   0,
+   10
+  ],
+  "basis": "\"depth range 0 - 20 m, usually ? - 10 m\"（usually 沒寫下限，用全範圍下限 0）FishBase"
+ },
+ {
+  "key": "n36_linedblenny",
+  "depth": [
+   1,
+   15
+  ],
+  "basis": "\"to about 15 m depth\"（成魚；全範圍 1～28 m，沒有 usually）FishBase"
+ },
+ {
+  "key": "n36_duskydotty",
+  "depth": [
+   3,
+   25
+  ],
+  "basis": "\"usually 3 - 25 m\"（全範圍 2～30 m）FishBase"
+ },
+ {
+  "key": "n36_ringeyedotty",
+  "depth": [
+   10,
+   15
+  ],
+  "basis": "\"usually 10 - 15 m\"（全範圍 2～20 m）FishBase"
+ },
+ {
+  "key": "n36_marshalldotty",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "\"depth range 0 - 30 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n36_broadstripecard",
+  "depth": [
+   6,
+   25
+  ],
+  "basis": "\"on reef crests and slopes, where usually shallow, and along deep drop-offs to 25 m\"（全範圍 6～65 m）FishBase"
+ },
+ {
+  "key": "n36_savaicard",
+  "depth": [
+   3,
+   15
+  ],
+  "basis": "\"to 15 m depth\"（生物學段；全範圍 3～25 m，沒有 usually）FishBase"
+ },
+ {
+  "key": "n36_blackstripecard",
+  "depth": [
+   3,
+   50
+  ],
+  "basis": "\"depth range 3 - 50 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n36_vaiulaecard",
+  "depth": [
+   3,
+   15
+  ],
+  "basis": "\"usually 3 - 15 m\"（全範圍 3～25 m）FishBase"
+ },
+ {
+  "key": "n36_threespotcard",
+  "depth": [
+   1,
+   35
+  ],
+  "basis": "\"depth range 1 - 35 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n36_tigercard",
+  "depth": [
+   3,
+   158
+  ],
+  "basis": "\"depth range 3 - 158 m\"（沒有 usually；生物學段寫 5 公尺到至少 20 公尺）FishBase"
+ },
+ {
+  "key": "n36_stripetriple",
+  "depth": [
+   0,
+   10
+  ],
+  "basis": "\"usually 0 - 10 m\"（全範圍 0～30 m）FishBase"
+ },
+ {
+  "key": "n36_blackfintriple",
+  "depth": [
+   0,
+   10
+  ],
+  "basis": "\"depth range 0 - 10 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n36_fingereddragonet",
+  "depth": [
+   1,
+   55
+  ],
+  "basis": "\"depth range 1 - 55 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n36_ocellateddragonet",
+  "depth": [
+   1,
+   30
+  ],
+  "basis": "\"usually 1 - 30 m\"（全範圍同）FishBase"
+ },
+ {
+  "key": "n36_mangrovedragonet",
+  "depth": [
+   1,
+   15
+  ],
+  "basis": "\"depth range 1 - 15 m\"（沒有 usually）FishBase"
+ }
+]

@@ -1,0 +1,242 @@
+[
+ {
+  "key": "n35_surgewrasse",
+  "depth": [
+   0,
+   10
+  ],
+  "basis": "\"depth range 0 - 10 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_christmaswrasse",
+  "depth": [
+   0,
+   10
+  ],
+  "basis": "\"depth range 0 - 10 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_argus",
+  "depth": [
+   1,
+   15
+  ],
+  "basis": "\"depth range 1 - 15 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_nebulous",
+  "depth": [
+   1,
+   40
+  ],
+  "basis": "\"depth range 1 - 40 m\"（沒有 usually；生物學段寫主要在近岸長海藻處）FishBase"
+ },
+ {
+  "key": "n35_redlined",
+  "depth": [
+   7,
+   35
+  ],
+  "basis": "\"depth range 6 - 35 m, usually 7 - 35 m\" FishBase"
+ },
+ {
+  "key": "n35_thinspine",
+  "depth": [
+   0,
+   4
+  ],
+  "basis": "\"depth range 0 - 4 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_pearly",
+  "depth": [
+   0,
+   5
+  ],
+  "basis": "\"depth range 0 - 5 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_blackhand",
+  "depth": [
+   5,
+   25
+  ],
+  "basis": "\"depth range 5 - 25 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_spotbackcoris",
+  "depth": [
+   2,
+   40
+  ],
+  "basis": "\"depth range 2 - 40 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_yellowbreastanampses",
+  "depth": [
+   5,
+   30
+  ],
+  "basis": "\"depth range 5 - 30 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_geoanampses",
+  "depth": [
+   1,
+   25
+  ],
+  "basis": "\"depth range 1 - 25 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_tripletail",
+  "depth": [
+   1,
+   30
+  ],
+  "basis": "\"depth range 1 - 30 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_pointedhead",
+  "depth": [
+   0,
+   40
+  ],
+  "basis": "\"depth range 0 - 40 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_blackbelthog",
+  "depth": [
+   3,
+   40
+  ],
+  "basis": "\"depth range 3 - 100 m, usually 3 - 40 m\" FishBase"
+ },
+ {
+  "key": "n35_blackspottusk",
+  "depth": [
+   10,
+   20
+  ],
+  "basis": "\"depth range 10 - 60 m, usually 10 - 20 m\" FishBase"
+ },
+ {
+  "key": "n35_eightline",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "\"depth range 0 - 50 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_temminckfairy",
+  "depth": [
+   5,
+   30
+  ],
+  "basis": "\"depth range 3 - 35 m, usually 5 - 30 m\" FishBase"
+ },
+ {
+  "key": "n35_chiseltooth",
+  "depth": [
+   4,
+   40
+  ],
+  "basis": "\"depth range 3 - 60 m, usually 4 - 40 m\" FishBase"
+ },
+ {
+  "key": "n35_cutribbon",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "\"depth range 0 - 20 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_blackleopard",
+  "depth": [
+   8,
+   32
+  ],
+  "basis": "\"depth range 8 - 32 m\", \"usually 8 - 32 m\" FishBase"
+ },
+ {
+  "key": "n35_fivefingerrazor",
+  "depth": [
+   2,
+   30
+  ],
+  "basis": "\"depth range 2 - 30 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_ringslender",
+  "depth": [
+   8,
+   40
+  ],
+  "basis": "\"depth range 8 - 40 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_knifewrasse",
+  "depth": [
+   6,
+   20
+  ],
+  "basis": "\"depth range 2 - 20 m, usually 6 - ? m\"（usually 只有最淺，最深用整個範圍）FishBase"
+ },
+ {
+  "key": "n35_rivulatedparrot",
+  "depth": [
+   1,
+   30
+  ],
+  "basis": "\"depth range 1 - 30 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_quoyparrot",
+  "depth": [
+   2,
+   18
+  ],
+  "basis": "\"depth range 2 - 18 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_greenlippedparrot",
+  "depth": [
+   2,
+   15
+  ],
+  "basis": "\"depth range 0 - 30 m\", \"usually 2 - 15 m\" FishBase"
+ },
+ {
+  "key": "n35_yellowfinparrot",
+  "depth": [
+   3,
+   30
+  ],
+  "basis": "\"depth range 3 - 30 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_japanparrot",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "\"depth range 0 - 20 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_tanfaceparrot",
+  "depth": [
+   10,
+   40
+  ],
+  "basis": "\"depth range 10 - 40 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n35_seagrassparrot",
+  "depth": [
+   1,
+   72
+  ],
+  "basis": "\"depth range 1 - 72 m\"（沒有 usually）FishBase"
+ }
+]

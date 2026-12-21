@@ -1,0 +1,122 @@
+[
+ {
+  "key": "n38_multituberculata",
+  "depth": [
+   0,
+   12
+  ],
+  "basis": "\"depth range ? - 12 m\" SeaLifeBase"
+ },
+ {
+  "key": "n38_rufomarginata",
+  "depth": [
+   5,
+   12
+  ],
+  "basis": "\"depth range 5 - 12 m\" SeaLifeBase"
+ },
+ {
+  "key": "n38_morosa",
+  "depth": [
+   1,
+   4
+  ],
+  "basis": "\"depth range 1 - 4 m\" SeaLifeBase"
+ },
+ {
+  "key": "n38_gracilis",
+  "depth": [
+   1,
+   5
+  ],
+  "basis": "\"depth range 1 - 5 m\" SeaLifeBase"
+ },
+ {
+  "key": "n38_ornata",
+  "depth": [
+   0,
+   76
+  ],
+  "basis": "\"depth range ? - 76 m\" SeaLifeBase"
+ },
+ {
+  "key": "n38_pacifica",
+  "depth": [
+   1,
+   30
+  ],
+  "basis": "\"depth range 1 - 30 m\" SeaLifeBase"
+ },
+ {
+  "key": "n38_rubrolineata",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "\"depth range 0 - 30 m\" SeaLifeBase (Flabellina rubrolineata)"
+ },
+ {
+  "key": "n38_hirundinina",
+  "depth": [
+   1,
+   12
+  ],
+  "basis": "\"depth range 1 - 12 m\" SeaLifeBase"
+ },
+ {
+  "key": "n38_dolabella",
+  "depth": [
+   2,
+   71
+  ],
+  "basis": "\"depth range 2 - 71 m\" SeaLifeBase"
+ },
+ {
+  "key": "n38_stylocheilus",
+  "depth": [
+   2,
+   8
+  ],
+  "basis": "\"depth range 2 - 8 m\" SeaLifeBase (海蛞蝓論壇：intertidal to about 30 m)"
+ },
+ {
+  "key": "n38_bursatella",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "\"depth range 0 - 30 m\" SeaLifeBase"
+ },
+ {
+  "key": "n38_dolabrifera",
+  "depth": [
+   0,
+   16
+  ],
+  "basis": "\"depth range 0 - 16 m\" SeaLifeBase"
+ },
+ {
+  "key": "n38_hydatina",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "\"depth range 0 - 20 m\" SeaLifeBase"
+ },
+ {
+  "key": "n38_festiva",
+  "depth": [
+   0,
+   15
+  ],
+  "basis": "\"depth range 0 - 15 m\" SeaLifeBase"
+ },
+ {
+  "key": "n38_ferrugineus",
+  "depth": [
+   1,
+   15
+  ],
+  "basis": "\"1–15 m\" English Wikipedia (SeaLifeBase 沒寫深度)"
+ }
+]

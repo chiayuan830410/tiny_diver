@@ -1,0 +1,234 @@
+[
+ {
+  "key": "n41_echinothrix",
+  "depth": [
+   0,
+   10
+  ],
+  "basis": "\"living between the surface and 10m deep, but can eventually be found down to 70m\" 英文維基百科；SeaLifeBase \"depth range 1 - 220 m\"、\"at depths of 1 to 40 m\""
+ },
+ {
+  "key": "n41_savignyi",
+  "depth": [
+   0,
+   70
+  ],
+  "basis": "\"depth range 0 - 70 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_astropyga",
+  "depth": [
+   10,
+   30
+  ],
+  "basis": "\"more normally at 10 to 30 metres\" 英文維基百科；SeaLifeBase \"depth range 0 - 70 m\"、\"at depths of 0-60 m\""
+ },
+ {
+  "key": "n41_mespilia",
+  "depth": [
+   0,
+   60
+  ],
+  "basis": "\"at depths 0 to 60 m\" SeaLifeBase 生物學欄（環境欄 \"depth range 0 - 80 m\"）"
+ },
+ {
+  "key": "n41_hilla",
+  "depth": [
+   10,
+   30
+  ],
+  "basis": "\"depth range 0 - 220 m, usually 10 - ? m\" SeaLifeBase（最深沒寫，填遊戲最深 30）"
+ },
+ {
+  "key": "n41_marmorata",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "\"depth range 0 - 20 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_horrens",
+  "depth": [
+   0,
+   25
+  ],
+  "basis": "\"depth range 0 - 25 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_echinites",
+  "depth": [
+   0,
+   12
+  ],
+  "basis": "\"depth range 0 - 12 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_euapta",
+  "depth": [
+   0,
+   77
+  ],
+  "basis": "\"depth range 0 - 77 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_guildingi",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "\"Found in waters less than 30m\" SeaLifeBase（環境欄 \"depth range 0 - 298 m\"）"
+ },
+ {
+  "key": "n41_milleporella",
+  "depth": [
+   0,
+   73
+  ],
+  "basis": "\"depth range 0 - 73 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_ophiarachna",
+  "depth": [
+   1,
+   20
+  ],
+  "basis": "\"depth range 1 - 20 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_carneola",
+  "depth": [
+   0,
+   133
+  ],
+  "basis": "\"depth range 0 - 133 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_annulus",
+  "depth": [
+   1,
+   8
+  ],
+  "basis": "\"depth range 1 - 8 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_mauritiana",
+  "depth": [
+   2,
+   5
+  ],
+  "basis": "\"depth range 2 - 5 m\" SeaLifeBase（頁面註明是法屬玻里尼西亞的紀錄）"
+ },
+ {
+  "key": "n41_marmoreus",
+  "depth": [
+   0,
+   15
+  ],
+  "basis": "\"depth range 0 - 15 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_striatus",
+  "depth": [
+   1,
+   50
+  ],
+  "basis": "\"depth range 1 - 50 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_drupella",
+  "depth": [
+   0,
+   75
+  ],
+  "basis": "\"depth range 0 - 75 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_luhuanus",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "\"depth range 0 - 20 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_crocea",
+  "depth": [
+   0,
+   20
+  ],
+  "basis": "\"depth range 0 - 20 m, usually 0 - 20 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_lopha",
+  "depth": [
+   5,
+   30
+  ],
+  "basis": "\"depth range 5 - 30 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_hyotissa",
+  "depth": [
+   0,
+   5
+  ],
+  "basis": "\"depth range 0 - 50 m, usually 0 - 5 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_luteus",
+  "depth": [
+   0,
+   82
+  ],
+  "basis": "\"Benthic; depth range 0 - 82 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_tullbergi",
+  "depth": [
+   20,
+   100
+  ],
+  "basis": "\"Benthic; depth range 20 - 100 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_vulgaris",
+  "depth": [
+   0,
+   100
+  ],
+  "basis": "\"depth range 0 - 347 m, usually 0 - 100 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_pardalis",
+  "depth": [
+   0,
+   306
+  ],
+  "basis": "\"Benthic; depth range 0 - 306 m\" SeaLifeBase"
+ },
+ {
+  "key": "n41_turbo",
+  "depth": [
+   1,
+   30
+  ],
+  "basis": "\"Benthic; depth range 1 - 30 m\"、\"Found at depths of 10 to 30 m, on rocks\" SeaLifeBase"
+ },
+ {
+  "key": "n41_sinularia",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "\"reef environments between 0-30 meters in depth\" 英文維基百科（SeaLifeBase 沒寫深度）"
+ },
+ {
+  "key": "n41_virgularia",
+  "depth": [
+   18,
+   29
+  ],
+  "basis": "\"Sessile; depth range 18 - 29 m\" SeaLifeBase"
+ }
+]

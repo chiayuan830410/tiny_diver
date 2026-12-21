@@ -1,0 +1,242 @@
+[
+ {
+  "key": "n37_hexagr",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "\"depth range 0 - 30 m\"（頁面的 usually 片語讀不清楚，用整個範圍）FishBase"
+ },
+ {
+  "key": "n37_bigspotgr",
+  "depth": [
+   3,
+   44
+  ],
+  "basis": "\"depth range 3 - 44 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n37_whitespotgr",
+  "depth": [
+   2,
+   65
+  ],
+  "basis": "\"depth range 2 - 65 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n37_formosahind",
+  "depth": [
+   1,
+   15
+  ],
+  "basis": "\"usually 1 - 15 m\"（整個範圍 1～30 公尺）FishBase"
+ },
+ {
+  "key": "n37_snoutspotgr",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "\"depth range 0 - 30 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n37_russellsnap",
+  "depth": [
+   20,
+   50
+  ],
+  "basis": "\"usually 20 - 50 m\"（整個範圍 3～80 公尺）FishBase"
+ },
+ {
+  "key": "n37_brownstripesnap",
+  "depth": [
+   10,
+   72
+  ],
+  "basis": "\"depth range 10 - 72 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n37_starsnap",
+  "depth": [
+   0,
+   30
+  ],
+  "basis": "頁面沒寫深度，先填遊戲的整個海 0～30 公尺（FishBase）"
+ },
+ {
+  "key": "n37_bengalsnap",
+  "depth": [
+   10,
+   30
+  ],
+  "basis": "\"depth range 10 - 30 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n37_spanishflag",
+  "depth": [
+   1,
+   80
+  ],
+  "basis": "\"depth range 1 - 80 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n37_atkinsonemp",
+  "depth": [
+   2,
+   18
+  ],
+  "basis": "\"usually 2 - 18 m\"（整個範圍 2～30 公尺）FishBase"
+ },
+ {
+  "key": "n37_redearemp",
+  "depth": [
+   10,
+   90
+  ],
+  "basis": "\"depth range 10 - 90 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n37_ornateemp",
+  "depth": [
+   5,
+   30
+  ],
+  "basis": "\"depth range 5 - 30 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n37_lessonsweet",
+  "depth": [
+   1,
+   35
+  ],
+  "basis": "\"depth range 1 - 35 m\"（沒有深度的 usually）FishBase"
+ },
+ {
+  "key": "n37_manylinesweet",
+  "depth": [
+   5,
+   40
+  ],
+  "basis": "\"depth range 5 - 40 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n37_yellowstripegoat",
+  "depth": [
+   1,
+   99
+  ],
+  "basis": "\"depth range 1 - 99 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n37_sidespotgoat",
+  "depth": [
+   1,
+   120
+  ],
+  "basis": "\"depth range 1 - 120 m\"（沒有 usually；生物學段寫淺處至少到 46 公尺）FishBase"
+ },
+ {
+  "key": "n37_indiangoat",
+  "depth": [
+   10,
+   30
+  ],
+  "basis": "\"depth range 10 - 30 m\"；\"Large adults usually at moderate depths to about 30 m\" FishBase"
+ },
+ {
+  "key": "n37_diamondgoat",
+  "depth": [
+   2,
+   40
+  ],
+  "basis": "\"usually 2 - 40 m\"（整個範圍 2～91 公尺）FishBase"
+ },
+ {
+  "key": "n37_doublebargoat",
+  "depth": [
+   1,
+   80
+  ],
+  "basis": "\"depth range 1 - 80 m\"（沒有深度的 usually）FishBase"
+ },
+ {
+  "key": "n37_bandtailgoat",
+  "depth": [
+   0,
+   42
+  ],
+  "basis": "\"depth range 0 - 42 m\"（沒有深度的 usually）FishBase"
+ },
+ {
+  "key": "n37_doublelinefus",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "\"depth range 0 - 50 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n37_goldbandfus",
+  "depth": [
+   2,
+   25
+  ],
+  "basis": "\"depth range 2 - 25 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n37_onestripefus",
+  "depth": [
+   1,
+   30
+  ],
+  "basis": "\"depth range 1 - 30 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n37_monomonocle",
+  "depth": [
+   2,
+   50
+  ],
+  "basis": "\"depth range 2 - 50 m\"（沒有 usually）FishBase"
+ },
+ {
+  "key": "n37_vosmermonocle",
+  "depth": [
+   2,
+   30
+  ],
+  "basis": "\"depth range 2 - 30 m\"（沒有深度的 usually）FishBase"
+ },
+ {
+  "key": "n37_yellowtailmonocle",
+  "depth": [
+   3,
+   60
+  ],
+  "basis": "\"depth range 3 - 60 m\"（沒有 usually；成魚多在 15 公尺以深）FishBase"
+ },
+ {
+  "key": "n37_blackseabream",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "FishBase 寫 \"depth range 15 - ? m\"；英文維基百科寫在淺的岩礁、最深到 50 公尺，這裡用 0～50"
+ },
+ {
+  "key": "n37_goldlinebream",
+  "depth": [
+   0,
+   60
+  ],
+  "basis": "\"depth range 0 - 60 m\"（沒有深度的 usually）FishBase"
+ },
+ {
+  "key": "n37_yellowfinbream",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "FishBase 沒寫深度；英文維基百科 \"depths down to 50 m\""
+ }
+]

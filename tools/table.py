@@ -39,6 +39,8 @@ for n, (k, name, fine) in enumerate(SP, 1):
     other = '；'.join(x for x in [i.get('other') or i.get('raw'), 'IUCN：' + i['iucn'] if i.get('iucn') else None] if x)
     rows.append('| ' + ' | '.join([f'{n:03d}', name + ('（暫時不出現）' if k in PARKED else ''), cell(i.get('sci')), cell(i.get('size')), depth, cell(i.get('habitat')), cell(i.get('diet')), cell(i.get('social')), cell(i.get('human')), diel(k), how, when, cell(other), cell(i.get('rules')), f'{float(fine) / 10:g}']) + ' |')
 s = open('SPEC.md').read()
+parked = sum(k in PARKED for k, _, _ in SP)
+s = re.sub(r'## 8\. 生物（[^）]*）', f'## 8. 生物（{len(SP)} 種，其中 {parked} 種暫時不出現，圖鑑 {len(SP) - parked} 種；目標補到 1000 種）', s, count=1)
 a, b = s.index('<!-- species:start -->'), s.index('<!-- species:end -->')
 open('SPEC.md', 'w').write(s[:a] + '<!-- species:start -->\n' + '\n'.join(rows) + '\n' + s[b:])
 print('table', len(SP), 'no info', [k for k, _, _ in SP if k not in INFO][:10])

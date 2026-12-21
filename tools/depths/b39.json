@@ -1,0 +1,242 @@
+[
+ {
+  "key": "n39_debelius",
+  "depth": [
+   20,
+   30
+  ],
+  "basis": "\"depth range 20 - 30 m\" SeaLifeBase（沒有 usually）"
+ },
+ {
+  "key": "n39_tenuirostris",
+  "depth": [
+   0,
+   15
+  ],
+  "basis": "\"depth range 0 - 15 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_randalli",
+  "depth": [
+   1,
+   5
+  ],
+  "basis": "\"depth range 1 - 5 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_penicillatus",
+  "depth": [
+   0,
+   4
+  ],
+  "basis": "\"Usually at depths of less than 4 metres\" 維基；SeaLifeBase 寫 \"depth range 0 - 200 m\""
+ },
+ {
+  "key": "n39_longipes",
+  "depth": [
+   1,
+   18
+  ],
+  "basis": "\"usually 1 - 18 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_squammosus",
+  "depth": [
+   20,
+   50
+  ],
+  "basis": "\"usually 20 - 50 m\" SeaLifeBase（整個範圍 0 - 80 m）"
+ },
+ {
+  "key": "n39_elegans",
+  "depth": [
+   0,
+   146
+  ],
+  "basis": "\"depth range 0 - 146 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_retusa",
+  "depth": [
+   0,
+   220
+  ],
+  "basis": "\"depth range 0 - 220 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_heraldica",
+  "depth": [
+   0,
+   36
+  ],
+  "basis": "\"depth range 0 - 36 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_orbicularis",
+  "depth": [
+   1,
+   60
+  ],
+  "basis": "\"depth range 1 - 60 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_convexus",
+  "depth": [
+   0,
+   95
+  ],
+  "basis": "\"depth range 0 - 95 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_splendidus",
+  "depth": [
+   0,
+   5
+  ],
+  "basis": "\"depth range 0 - 5 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_hepatica",
+  "depth": [
+   1,
+   150
+  ],
+  "basis": "\"depth range 1 - 150 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_dormia",
+  "depth": [
+   5,
+   50
+  ],
+  "basis": "\"Occurs at depths of 5 to 50 m\"（沒用 usually；整個範圍 5 - 112 m）SeaLifeBase"
+ },
+ {
+  "key": "n39_planissimum",
+  "depth": [
+   1,
+   6
+  ],
+  "basis": "\"depth range 1 - 6 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_pelagicus",
+  "depth": [
+   0,
+   65
+  ],
+  "basis": "\"depth range 0 - 65 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_guttatus",
+  "depth": [
+   0,
+   50
+  ],
+  "basis": "\"depth range 0 - 50 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_maximus",
+  "depth": [
+   10,
+   150
+  ],
+  "basis": "\"depth range 10 - 150 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_laevimanus",
+  "depth": [
+   0,
+   95
+  ],
+  "basis": "\"depth range 0 - 95 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_smithii",
+  "depth": [
+   11,
+   62
+  ],
+  "basis": "\"depth range 11 - 62 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_ciliata",
+  "depth": [
+   1,
+   150
+  ],
+  "basis": "\"depth range 1 - 150 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_cymodoce",
+  "depth": [
+   0,
+   59
+  ],
+  "basis": "\"depth range 0 - 59 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_aspera",
+  "depth": [
+   0,
+   40
+  ],
+  "basis": "\"depth range 0 - 40 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_neglectus",
+  "depth": [
+   1,
+   20
+  ],
+  "basis": "\"depth range 1 - 20 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_harpax",
+  "depth": [
+   0,
+   100
+  ],
+  "basis": "\"depth range 0 - 100 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_homarus",
+  "depth": [
+   1,
+   5
+  ],
+  "basis": "\"usually 1 - 5 m\" SeaLifeBase（整個範圍 1 - 90 m）"
+ },
+ {
+  "key": "n39_prymna",
+  "depth": [
+   0,
+   32
+  ],
+  "basis": "\"depth range 0 - 32 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_marsupialis",
+  "depth": [
+   0,
+   35
+  ],
+  "basis": "\"depth range 0 - 35 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_vittata",
+  "depth": [
+   0,
+   60
+  ],
+  "basis": "\"depth range 0 - 60 m\" SeaLifeBase"
+ },
+ {
+  "key": "n39_thenus",
+  "depth": [
+   10,
+   50
+  ],
+  "basis": "\"usually 10 - 50 m\" SeaLifeBase（整個範圍 8 - 100 m）"
+ }
+]
