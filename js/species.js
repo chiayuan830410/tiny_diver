@@ -5372,6 +5372,21 @@ const SPECIES = [
     spawn: { at: "rock", p: 0.02, n: [1, 1], dy: [1, 2], minY: 29 },
     rows: ["..nwnnwnn...", ".nknknknkn..", "enknknknknkt", ".nknknknkn..", "..wwwwww...."],
     pal: { n: "#b89868", k: "#4a3020", w: "#f4f0e8", t: "#8a7048", e: "#000" }
+  },
+  // ---- 第二十二批生物：小鼻綠鸚哥魚（Ken 說要加）（習性查證見 SPEC） ----
+  {
+    key: "steephead",
+    name: "\u5C0F\u9F3B\u7DA0\u9E1A\u54E5\u9B5A",
+    fine: 20,
+    hw: 7.5,
+    hh: 2.5,
+    left: true,
+    move: "school",
+    react: "flee",
+    school: { n: [5, 12], sense: 44, sepR: 11, speed: 10, sep: 40, ali: 1.5, coh: 0.3, fear: 26, travel: 5, urge: 0.5, stay: 0.3 },
+    spawn: { at: "reef", p: 0, dy: [8, 18], maxY: 141 },
+    rows: ["..cccccccc.....", "cccccccccccc.c.", "ecccccccccccccc", ".ccccccccccc.c.", "...ccccccc....."],
+    pal: { c: "#2a9aa8", e: "#000" }
   }
 ];
 const SP = {};
