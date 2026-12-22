@@ -71,6 +71,7 @@ export interface Diver {
   cc: number;              // 碰到珊瑚後還要幾秒才會再罰
   ck: boolean;             // 這次伸手已經碰到珊瑚了
   lock: number;            // 入水動畫還剩幾秒（這段時間不能操作）
+  tow?: boolean;           // 正被教練拖回去（不能操作，位置跟著教練）
   far: number; uns: number;   // 圈外、太遠的累計秒數
   dpv: number; dpvN: number;  // 水推剩餘秒數、個人已經領過幾次
   dex: Set<string>;        // 這一局摸到過的物種
@@ -115,7 +116,8 @@ export interface Coach {
   chk?: string;            // 正要過去看的潛水員 id（離教練太遠的）
   ckt?: number;            // 追這個人，已經幾秒沒有更靠近
   cbest?: number;          // 追這個人到目前最近的距離
-  rush?: boolean;          // 為了找人開著水推
+  home?: { x: number; y: number };   // 去追人之前離開路線的位置（追到之後把人拖回這裡）
+  tow?: string;            // 正在拖回去的潛水員 id
   tt: number;              // 已經追了幾秒
 }
 

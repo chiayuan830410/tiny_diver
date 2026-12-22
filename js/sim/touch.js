@@ -17,13 +17,13 @@ import {
   CORAL_FINE,
   CORAL_CD,
   CONTACT_CD
-} from "../rules.js?v=1.0.105";
-import { SPECIES } from "../species.js?v=1.0.105";
-import { solidAt, lineBlocked, coralAt } from "../terrain.js?v=1.0.105";
-import { clamp, r1, bonusMult } from "../util.js?v=1.0.105";
-import { PH } from "./types.js?v=1.0.105";
-import { coachSees, coachDist } from "./coach.js?v=1.0.105";
-import { onTouched, hurt } from "./creatures.js?v=1.0.105";
+} from "../rules.js?v=1.0.106";
+import { SPECIES } from "../species.js?v=1.0.106";
+import { solidAt, lineBlocked, coralAt } from "../terrain.js?v=1.0.106";
+import { clamp, r1, bonusMult } from "../util.js?v=1.0.106";
+import { PH } from "./types.js?v=1.0.106";
+import { coachSees, coachDist } from "./coach.js?v=1.0.106";
+import { onTouched, hurt } from "./creatures.js?v=1.0.106";
 function reachExt(rt) {
   const t = REACH_T - rt;
   return t < 0.18 ? t / 0.18 : t < 0.28 ? 1 : Math.max(0, 1 - (t - 0.28) / 0.12);
@@ -92,6 +92,7 @@ function stepDiver(g, d, dt) {
   d.pk = k;
   if (g.time >= d.log.prof.length) d.log.prof.push(r1(Math.max(0, d.y) / PXM));
   if (d.lock > 0) return;
+  if (d.tow) return;
   d.log.t += dt;
   d.log.sumY += d.y * dt;
   if (d.y > d.log.maxY) d.log.maxY = d.y;

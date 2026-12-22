@@ -758,25 +758,27 @@ test('水面：原位剛好在最淺處（topY）的懸停生物，原地晃動�
   assert.ok(minTop >= R.SURFACE_Y - 1, `身體最高到 y=${minTop.toFixed(1)}（水面 ${R.SURFACE_Y}）`);
 });
 
-test('教練：有人離太遠就過去看；兩邊都有人太遠就開水推輪流看', () => {
+test('教練：有人離太遠就開水推去追，追到把人拖回離開路線的地方再放開；好幾個人就一個一個來', () => {
   const run = (g, s) => { for (let i = 0; i < s * 30; i++) { g.air = 200; stepGame(g, 1 / 30); g.ev.length = 0; } };
-  const far = R.CHECK_FAR_M * R.PXM;
-  // 一個人、太遠：全隊都太遠 → 開水推游過去，到 3 公尺內停下來，然後回到往前的方向
-  let g = mk(); g.coach.stop = 0; g.coach.timer = 1e9; g.coach.x = 12000; g.coach.y = 80; const d = me(g); d.x = g.coach.x - far - 60; d.y = g.coach.y;
-  run(g, 0.1); assert.equal(g.coach.chk, d.id); assert.equal(g.coach.rush, true); assert.equal(g.coach.dir, -1, '面朝那個人');
-  let seen = false; for (let i = 0; i < 3000 && !seen; i++) { run(g, 0.1); d.x = Math.min(d.x, g.coach.x - 1); seen = d.seen > 0; }
-  assert.equal(seen, true, '追得到人'); assert.equal(coachDist(g.coach, d) <= R.CHECK_NEAR * R.PXM + 2, true, '到他身邊 2 公尺內');
-  run(g, 0.2); assert.equal(g.coach.chk, undefined); assert.equal(g.coach.rush, false); assert.equal(g.coach.dir, 1, '回到路線的方向');
-  // 兩個人、一左一右都太遠：輪流都看到
-  g = mk(2); g.coach.stop = 0; g.coach.gap = 1e9; g.coach.x = 12000; g.coach.y = 80;
-  const [a, b] = [...g.divers.values()]; a.x = g.coach.x - far - 40; b.x = g.coach.x + far + 40; a.y = b.y = g.coach.y;
-  run(g, 0.1); assert.equal(g.coach.rush, true);
-  const first = g.coach.chk, [done, other] = first === a.id ? [a, b] : [b, a]; for (let i = 0; i < 2000 && !(done.seen > 0); i++) run(g, 0.1); run(g, 0.3);
-  assert.ok(done.seen > 0, '先追到一個'); assert.equal(g.coach.chk, other.id, '接著去追另一個'); assert.equal(g.coach.rush, true, '水推還開著');
-  // 一個太遠、一個在身邊：去看，但不開水推
-  g = mk(2); g.coach.stop = 0; g.coach.gap = 1e9; g.coach.x = 12000; g.coach.y = 80;
-  const [p, q] = [...g.divers.values()]; p.x = g.coach.x - far - 40; p.y = q.y = g.coach.y; q.x = g.coach.x - 10;
-  run(g, 0.1); assert.equal(g.coach.chk, p.id); assert.equal(g.coach.rush, false);
+  const until = (g, f, max = 200) => { for (let i = 0; i < max * 10 && !f(); i++) run(g, 0.1); return f(); };
+  const far = R.CHECK_FAR_M * R.PXM, X0 = 12000, lab = n => { const g = mk(n); g.coach.stop = 0; g.coach.gap = 1e9; g.coach.timer = 1e9; g.coach.x = X0; g.coach.y = 80; return g; };
+  // 一個人太遠：開水推追 → 抓住 → 拖回原位 → 放開，回到路線的方向
+  let g = lab(1); const d = me(g); d.x = X0 - far - 60; d.y = 80;
+  run(g, 0.1); assert.equal(g.coach.chk, d.id); assert.equal(g.coach.dir, -1, '面朝那個人'); assert.equal(Math.round(g.coach.home.x), X0, '記下離開路線的位置');
+  const x1 = g.coach.x; run(g, 1); assert.ok(Math.abs((x1 - g.coach.x) - R.COACH_SPEED * R.DPV_MULT * R.CHASE_BOOST) < 12, '追人的速度是平常水推的 2 倍 ' + (x1 - g.coach.x).toFixed(0));
+  assert.ok(until(g, () => d.tow), '追得到人'); assert.ok(coachDist(g.coach, d) <= R.CHECK_NEAR * R.PXM + 2, '到他身邊 2 公尺內'); assert.equal(g.coach.tow, d.id);
+  const xd = d.x; d.inp = { dx: -1, dy: 0, k: 0 }; run(g, 3); assert.ok(d.x > xd, '被拖著往回走，自己不能操作');
+  assert.ok(until(g, () => !d.tow), '拖到了就放開'); assert.ok(Math.abs(g.coach.x - X0) < 12 && Math.abs(d.x - X0) < 30, '回到教練離開路線的地方 ' + g.coach.x.toFixed(0) + ' ' + d.x.toFixed(0));
+  d.inp = { dx: 0, dy: 0, k: 0 }; run(g, 0.2); assert.equal(g.coach.chk, undefined); assert.equal(g.coach.tow, undefined); assert.equal(g.coach.home, undefined); assert.equal(g.coach.dir, 1, '回到路線的方向');
+  // 兩個人一左一右都太遠：拖回第一個，再去追第二個，兩個都帶回來
+  g = lab(2); const [a, b] = [...g.divers.values()]; a.x = X0 - far - 40; b.x = X0 + far + 40; a.y = b.y = 80;
+  run(g, 0.1); const first = g.divers.get(g.coach.chk), other = first === a ? b : a;
+  assert.ok(until(g, () => first.tow), '先追到一個'); assert.ok(until(g, () => !first.tow), '拖回來放開'); run(g, 0.2);
+  assert.equal(g.coach.chk, other.id, '接著去追另一個'); assert.ok(until(g, () => other.tow) && until(g, () => !other.tow), '另一個也帶回來');
+  assert.ok(Math.abs(a.x - X0) < 40 && Math.abs(b.x - X0) < 40, '兩個人都回到原位附近 ' + a.x.toFixed(0) + ' ' + b.x.toFixed(0));
+  // 一個太遠、一個在身邊：也是開水推去追
+  g = lab(2); const [p, q] = [...g.divers.values()]; p.x = X0 - far - 40; p.y = q.y = 80; q.x = X0 - 10;
+  run(g, 0.1); assert.equal(g.coach.chk, p.id); const x2 = g.coach.x; run(g, 1); assert.ok(x2 - g.coach.x > R.COACH_SPEED * R.DPV_MULT, '開著水推');
 });
 
 test('上水面的路線是連續函式：換氣和每一種跳法，位置、速度、姿勢在每一拍之間都沒有突然的變化；走完回到原本的深度和游動（規格 8.4）', async () => {

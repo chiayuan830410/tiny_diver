@@ -69,6 +69,7 @@ export function stepDiver(g: Game, d: Diver, dt: number): void {
   d.pk = k;
   if (g.time >= d.log.prof.length) d.log.prof.push(r1(Math.max(0, d.y) / PXM));   // 每秒記一次深度
   if (d.lock > 0) return;   // 還在入水
+  if (d.tow) return;        // 被教練拖著：不能操作
   d.log.t += dt; d.log.sumY += d.y * dt; if (d.y > d.log.maxY) d.log.maxY = d.y;
   if (d.stun > 0) { d.stun -= dt; d.ch = 0; d.rt = 0; return; }
   let dx = +d.inp.dx || 0, dy = +d.inp.dy || 0;

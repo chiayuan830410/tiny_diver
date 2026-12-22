@@ -60,6 +60,8 @@ const RING_FINE = 10;
 const MID_FINE = 50;
 const FAR_M = 20;
 const CHECK_FAR_M = 200;
+const CHASE_BOOST = 2;
+const TOW_NEAR = 6, TOW_BACK = 10;
 const CHECK_NEAR = 2;
 const CHECK_T = 1.5;
 const CHECK_GIVEUP = 10;
@@ -144,6 +146,7 @@ export {
   CELL,
   CELLS_PER_DIVE,
   CHARGE_T,
+  CHASE_BOOST,
   CHECK_FAR_M,
   CHECK_GIVEUP,
   CHECK_NEAR,
@@ -248,6 +251,8 @@ export {
   SURF_T,
   TICK_MS,
   TIME_SCALE,
+  TOW_BACK,
+  TOW_NEAR,
   VIEW_H,
   VIEW_W,
   VIEW_X,
