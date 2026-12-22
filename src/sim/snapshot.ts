@@ -55,7 +55,7 @@ export function makeSnap(g: Game): Snap {
     c: [r1(c.x), r1(c.y), c.st === 0 && c.stop > 0 && g.ph === PH.BOTTOM ? 3 : c.st, c.dpv > 0 || chasing(c) ? 1 : 0, c.dir],
     d: [...g.divers.values()].map(d => [
       d.id, r1(d.x), r1(d.y), d.score, Math.round(d.ch * 100) / 100,
-      d.lock > 0 ? 2 : d.tow ? 3 : d.stun > 0 ? 1 : 0, d.face, d.rt > 0 ? r1(reachExt(d.rt) * d.rl) : 0, d.dpv > 0 ? Math.ceil(d.dpv) : 0,
+      d.lock > 0 ? 2 : d.tow ? 3 : d.stun > 0 ? 1 : 0, d.face, d.rt > 0 ? r1(reachExt(d.rt) * d.rl) : 0, d.dpv > 0 && !d.tow ? Math.ceil(d.dpv) : 0,   // 被教練拖著：水推收起來
     ] as DiverSnap),
     ev: g.ev, cr: [],
   };

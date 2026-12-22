@@ -796,13 +796,14 @@ test('教練：有一個人離太遠就開水推把全隊抓到一起，從最�
   assert.ok(!d.tow && !g.coach.tow && !g.coach.chk, '只有他一個：抓到就放下'); const xd = d.x; d.inp = { dx: -1, dy: 0, k: 0 }; run(g, 1); assert.ok(d.x < xd, '放下後可以自己游'); d.inp = { dx: 0, dy: 0, k: 0 };
   // 三個人，只有一個太遠：全部都抓，從離教練最近的開始，排成一串；抓到最後一個就在那裡全部放下
   g = lab(3); const [a, b, e] = [...g.divers.values()]; b.x = X0 + 60; a.x = X0 - 900; e.x = X0 - far - 200; a.y = b.y = e.y = 80;
-  run(g, 0.1); assert.equal(g.coach.chk, b.id, '先抓最近的（他沒有太遠也要抓）');
-  assert.ok(until(g, () => b.tow), '抓到最近的'); run(g, 2); assert.equal(g.coach.chk, a.id, '再抓剩下最近的');
+  b.dpv = 20; run(g, 0.1); assert.equal(g.coach.chk, b.id, '先抓最近的（他沒有太遠也要抓）'); assert.ok(makeSnap(g).d.find(r => r[0] === b.id)[8] > 0, '還沒被抓：水推看得到');
+  assert.ok(until(g, () => b.tow), '抓到最近的'); assert.equal(makeSnap(g).d.find(r => r[0] === b.id)[8], 0, '被拖著：水推收起來'); const left = b.dpv; run(g, 2); assert.equal(b.dpv, left, '被拖著時水推時間不倒數'); assert.equal(g.coach.chk, a.id, '再抓剩下最近的');
   assert.ok(until(g, () => a.tow), '抓到第二個'); assert.deepEqual(g.coach.tow, [b.id, a.id], '照抓到的順序排成一串');
   run(g, 4); assert.equal(g.coach.chk, e.id); const gap = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
   assert.ok(Math.abs(gap(g.coach, b) - R.TOW_BACK) < 4 && Math.abs(gap(b, a) - R.TOW_LINK) < 1, '一個抓著一個 ' + [gap(g.coach, b), gap(b, a)].map(v => v.toFixed(1)));
   assert.ok(g.coach.x < b.x && b.x < a.x, '整串跟在教練後面');
   const ex = e.x; assert.ok(until(g, () => !g.coach.round), '抓到最後一個'); assert.ok(!a.tow && !b.tow && !e.tow && !g.coach.tow, '全部放下');
+  assert.ok(makeSnap(g).d.find(r => r[0] === b.id)[8] > 0, '放開後水推再拿出來');
   assert.ok([a, b, e].every(o => Math.abs(o.x - ex) < 60), '全隊聚在最後一個人那裡 ' + [a, b, e].map(o => (o.x - ex).toFixed(0)));
   run(g, 0.2); assert.equal(g.coach.dir, 1, '回到路線的方向'); assert.equal(g.coach.chk, undefined, '都在身邊，不再抓');
   // 沒有人超過 200 公尺：不抓

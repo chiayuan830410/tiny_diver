@@ -1,10 +1,10 @@
-import { VIEW_X, VIEW_Y, VIEW_W, WORLD_H, NET_KEY, NET_FAR, NET_MARGIN } from "../rules.js?v=1.0.121";
-import { tripPose } from "./surfacing.js?v=1.0.121";
-import { SPECIES } from "../species.js?v=1.0.121";
-import { r1 } from "../util.js?v=1.0.121";
-import { chasing } from "./coach.js?v=1.0.121";
-import { PH } from "./types.js?v=1.0.121";
-import { reachExt } from "./touch.js?v=1.0.121";
+import { VIEW_X, VIEW_Y, VIEW_W, WORLD_H, NET_KEY, NET_FAR, NET_MARGIN } from "../rules.js?v=1.0.122";
+import { tripPose } from "./surfacing.js?v=1.0.122";
+import { SPECIES } from "../species.js?v=1.0.122";
+import { r1 } from "../util.js?v=1.0.122";
+import { chasing } from "./coach.js?v=1.0.122";
+import { PH } from "./types.js?v=1.0.122";
+import { reachExt } from "./touch.js?v=1.0.122";
 const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8, SLEEP: 9 };
 const newMemo = () => ({ rows: /* @__PURE__ */ new Map(), n: 0 });
 function look(c) {
@@ -45,7 +45,8 @@ function makeSnap(g) {
       d.lock > 0 ? 2 : d.tow ? 3 : d.stun > 0 ? 1 : 0,
       d.face,
       d.rt > 0 ? r1(reachExt(d.rt) * d.rl) : 0,
-      d.dpv > 0 ? Math.ceil(d.dpv) : 0
+      d.dpv > 0 && !d.tow ? Math.ceil(d.dpv) : 0
+      // 被教練拖著：水推收起來
     ]),
     ev: g.ev,
     cr: []
