@@ -7,7 +7,7 @@ import { Snap, CreatureSnap } from '../sim/snapshot.js';
 import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from './audio.js';
 
 export interface ViewDiver { id: string; x: number; y: number; px: number; py: number; rx: number; ry: number; score: number; ch: number; state: number; face: number; ext: number; dpv: number }
-export interface ViewCreature { s: CreatureSnap; px: number; py: number }
+export interface ViewCreature { s: CreatureSnap; px: number; py: number; tilt?: number }   // tilt：身體現在斜幾弧度（下潛舉尾）
 export interface Pop { x: number; y: number; txt: string; col: string; age: number; k?: string }
 
 export const S = {

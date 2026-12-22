@@ -142,22 +142,17 @@ function drawSeabed(cx: number, cy: number, t: number): number {
   return flatY;
 }
 
-/** 跳出水面時的身體：旋轉跳一直翻、躍身照飛的方向斜著。其他跳法照平常畫（回傳 false） */
-function drawLeap(img: CanvasImageSource, kind: LeapKind | undefined, x: number, y: number, w: number, h: number, dir: number, dx: number, dy: number, t: number): boolean {
-  if (kind !== 'spin' && kind !== 'breach') return false;
-  ctx.save(); ctx.translate(x, y);
-  ctx.rotate(Math.atan2(dy, Math.abs(dx) + (kind === 'breach' ? 0.6 : 0.01)) * dir * (kind === 'breach' ? 0.75 : 1));   // 頭朝飛的方向
-  if (kind === 'spin') ctx.scale(1, Math.cos(t * 21));   // 沿身體長軸翻轉：上下壓扁再翻面，一圈約 0.3 秒
+const FLUKE_TILT = 0.6;   // 下潛舉尾時身體頭朝下斜幾弧度（約 35 度）
+/** 把身體繞中心轉一個角度畫出來（正的角度＝頭朝下）；squash 是上下壓扁的比例 */
+function drawTilted(img: CanvasImageSource, x: number, y: number, w: number, h: number, dir: number, angle: number, squash = 1): void {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(angle * dir); ctx.scale(1, squash);
   ctx.drawImage(img, -w / 2, -h / 2); ctx.restore();
-  return true;
 }
-/** 下潛時舉在水面上的尾鰭（x 是尾柄的位置，y 是水面） */
-function drawFluke(x: number, y: number, col: string): void {
-  ctx.fillStyle = col;
-  ctx.fillRect(x - 1, y - 7, 3, 8);                                  // 尾柄
-  ctx.fillRect(x - 7, y - 9, 15, 2);                                 // 左右兩葉
-  ctx.fillRect(x - 8, y - 11, 3, 2); ctx.fillRect(x + 6, y - 11, 3, 2);   // 葉尖往上翹
-  ctx.fillStyle = '#ffffffb0'; ctx.fillRect(x - 5, y, 11, 1);        // 水面的水痕
+/** 跳出水面時身體的角度和壓扁：旋轉跳一直翻、躍身照飛的方向斜著。其他跳法照平常畫（回傳 null） */
+function leapPose(kind: LeapKind | undefined, dx: number, dy: number, t: number): [number, number] | null {
+  if (kind === 'spin') return [Math.atan2(dy, Math.abs(dx) + 0.01), Math.cos(t * 21)];   // 沿身體長軸翻轉：上下壓扁再翻面，一圈約 0.3 秒
+  if (kind === 'breach') return [Math.atan2(dy, Math.abs(dx) + 0.6) * 0.75, 1];
+  return null;
 }
 /** 鯨豚的噴氣：從頭那一端噴出來，0.2 秒長到最高，之後往上飄並淡掉 */
 function drawBlows(cx: number, cy: number, dt: number): void {
@@ -188,8 +183,10 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
     if (look === LOOK.GRAZE || sp === JELLY) oy = Math.floor(t * 2 + id) % 2;   // 吃海草點頭、水母一縮一放
     if (look === LOOK.WARN) ox = Math.floor(t * 20) % 2 ? 1 : -1;               // 要反擊前發抖
     const px = Math.round(x - s.w / 2) - cx + ox, py = Math.round(y - s.h / 2) - cy + oy;
+    const pose = look === LOOK.LEAP ? leapPose(SPECIES[sp].leap, q[2] - v.px, q[3] - v.py, t + id) : null;
+    const tilt = v.tilt ?? 0; v.tilt = tilt + ((look === LOOK.FLUKE ? FLUKE_TILT : 0) - tilt) * 0.12;   // 下潛舉尾：慢慢轉成頭朝下，結束再慢慢回正
     if (look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));   // 河豚鼓起來
-    else if (look === LOOK.LEAP && drawLeap(img, SPECIES[sp].leap, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, q[2] - v.px, q[3] - v.py, t + id)) { /* 畫好了 */ }
+    else if (pose || Math.abs(v.tilt) > 0.02) drawTilted(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose ? pose[0] : v.tilt!, pose ? pose[1] : 1);
     else if (camo) { ctx.globalAlpha = 0.22; ctx.drawImage(img, px, py); ctx.globalAlpha = 1; }
     else ctx.drawImage(img, px, py);
     if (look === LOOK.SLEEP) {   // 睡覺：鸚哥魚包在黏液繭裡；每隻偶爾冒一個小小的 z
@@ -197,7 +194,6 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
       if (Math.floor(t * 0.7 + id * 0.37) % 4 === 0) { ctx.fillStyle = '#ffffffb0'; ctx.fillRect(px + s.w, py - 4, 3, 1); ctx.fillRect(px + s.w + 1, py - 3, 1, 1); ctx.fillRect(px + s.w, py - 2, 3, 1); }
     }
     if (look === LOOK.CLEAN && Math.floor(t * 4 + id) % 2) { ctx.fillStyle = '#ffffffd0'; ctx.fillRect(px + (id % s.w), py - 2, 1, 1); ctx.fillRect(px + ((id * 7) % s.w), py + s.h + 1, 1, 1); }   // 正在被清潔：身邊閃小亮點
-    if (look === LOOK.FLUKE) drawFluke(Math.round(x) - cx - (dir || 1) * Math.round(s.w * 0.4), SURFACE_Y - cy, SPECIES[sp].pal.b ?? '#334');
     if (look === LOOK.LEAP && SPECIES[sp].leap === 'glide') { ctx.fillStyle = '#dcecff'; ctx.fillRect(px + 1, py - 1, 5, 1); ctx.fillRect(px + 2, py + 3, 4, 1); }   // 飛魚滑翔：張開胸鰭
     if (look === LOOK.WARN || look === LOOK.CHARGE) { ctx.fillStyle = '#ff3b3b'; ctx.fillRect(Math.round(x) - cx, py - 8, 2, 4); ctx.fillRect(Math.round(x) - cx, py - 3, 2, 2); }   // 紅色驚嘆號
     if (sp === TURTLE && look === LOOK.UP && Math.floor(t * 3) % 2) { ctx.fillStyle = '#9bd47a'; ctx.fillRect(Math.round(x) - 6 - cx, Math.round(y) + 5 - cy, 3, 1); ctx.fillRect(Math.round(x) + 3 - cx, Math.round(y) + 5 - cy, 3, 1); }   // 划水
