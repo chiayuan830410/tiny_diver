@@ -1,6 +1,6 @@
 // 生物的行為：每隻同一時間只在一個狀態（見 types.ts 的 CState），所有移動都經過 tryMove，所以不會穿牆。
 import { SPECIES, SP, Species, NIGHT_OF } from '../species.js';
-import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, LEAP_RISE, LEAP_Y } from '../rules.js';
+import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, LEAP_RISE, LEAP_Y, LEAP_ROOM } from '../rules.js';
 import { solidAt, groundY, roofGap, sandY, feature } from '../terrain.js';
 import { rand, randIn, clamp, r1 } from '../util.js';
 import { Game, Creature, Diver, CState, PH } from './types.js';
@@ -284,7 +284,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
         if (ahead < here && ahead < need) cr.vx = -cr.vx;
         if (c.y < dl) cr.by += 14 * dt;   // 已經比常出現的深度淺：慢慢游回去
       }
-      if (s.leapEvery && (c.lcd = (c.lcd ?? Math.random() * s.leapEvery[1]) - dt) <= 0) {   // 會自己跳的：時間到就游上水面去跳
+      if (s.leapEvery && (c.lcd = (c.lcd ?? Math.random() * s.leapEvery[1]) - dt) <= 0 && groundY(g.seed, c.x) - SURFACE_Y > bodyRoom(s) + LEAP_ROOM) {   // 水夠深才跳   // 會自己跳的：時間到就游上水面去跳
         c.lcd = randIn(s.leapEvery); c.st = 'surface'; c.up = 0; c.uy = LEAP_RISE; c.ux = Math.sign(cr.vx) * 0.01; break;   // 幾乎直直往上（岸潛的斜坡上不往旁邊漂）
       }
       if (tick && s.prey) { seekPrey(g, c, s); tryHunt(g, c, s); }
@@ -403,7 +403,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       const h = g.cr.find(q => q.id === c.target);
       if (!h || h.dead || h.st === 'hide') { c.ccd = 2; calm(g, c); break; }
       const hs = SPECIES[h.sp];
-      const tx = h.x + Math.sin(c.ph) * hs.hw * 0.4, ty = Math.min(h.y + Math.min(hs.hh, 9) + 1, SAND_Y - 2), m = Math.hypot(tx - c.x, ty - c.y);
+      const tx = h.x + Math.sin(c.ph) * hs.hw * 0.4, ty = Math.max(Math.min(h.y + Math.min(hs.hh, 9) + 1, SAND_Y - 2), SURFACE_Y + Math.min(s.hh, 8) + 1), m = Math.hypot(tx - c.x, ty - c.y);
       c.vx = h.vx || (h.cruise ? h.cruise.vx : 0);
       if (m > 4) { c.vx = (tx - c.x) / m * 70; if (!tryMove(g, c, c.x + c.vx * dt, c.y + (ty - c.y) / m * 70 * dt, dt)) { c.ccd = 3; calm(g, c); } }   // 還沒貼上：快速游過去
       else if (!solidAt(g.seed, tx, ty, Math.min(s.hw, 5), Math.min(s.hh, 8))) { c.x = tx; c.y = ty; }   // 宿主貼著礁石時不跟進石頭裡

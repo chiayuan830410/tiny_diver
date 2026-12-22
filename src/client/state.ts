@@ -7,8 +7,8 @@ import { Snap, CreatureSnap } from '../sim/snapshot.js';
 import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from './audio.js';
 
 export interface ViewDiver { id: string; x: number; y: number; px: number; py: number; rx: number; ry: number; score: number; ch: number; state: number; face: number; ext: number; dpv: number }
-/** 身體現在的姿勢：斜幾弧度（正的＝頭朝下）、彎多少（正的＝拱背）、舉尾是什麼時候開始的 */
-export interface BodyPose { tilt: number; bend: number; t0: number }
+/** 身體現在的姿勢：斜幾弧度（正的＝頭朝下）、彎多少（正的＝拱背） */
+export interface BodyPose { tilt: number; bend: number }
 export interface ViewCreature { s: CreatureSnap; px: number; py: number; an?: BodyPose }
 export interface Pop { x: number; y: number; txt: string; col: string; age: number; k?: string }
 

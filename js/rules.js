@@ -81,8 +81,9 @@ const SCREEN_SCHOOLS_SD = 1;
 const ZONE_SCHOOLS_SD = 1;
 const LEAPS = { glide: { T: 1.1, vx: 75, h: 16 }, jump: { T: 0.8, vx: 55, h: 12 }, spin: { T: 1.25, vx: 40, h: 28 }, flop: { T: 0.9, vx: 8, h: 19 }, breach: { T: 1.6, vx: 10, h: 22 }, arc: { T: 1.3, vx: 60, h: 14 } };
 const LEAP_RISE = 30;
+const LEAP_ROOM = 30;
 const LEAP_Y = 36;
-const FLUKE_T = 2.5;
+const FLUKE_T = 1.5;
 const SKIM_T = 8;
 const SLEEP_REACH = 120;
 const SCARE_T = 3;
@@ -148,6 +149,7 @@ export {
   INK_T,
   LEAPS,
   LEAP_RISE,
+  LEAP_ROOM,
   LEAP_Y,
   LOOK_GAP,
   LOOK_HOLD,

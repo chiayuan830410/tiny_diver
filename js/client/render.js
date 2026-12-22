@@ -1,17 +1,17 @@
-import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.66";
-import { SPECIES, SP } from "../species.js?v=1.0.66";
-import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.66";
-import { SURFACE_Y, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.66";
+import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.69";
+import { SPECIES, SP } from "../species.js?v=1.0.69";
+import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.69";
+import { SURFACE_Y, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.69";
 const NIGHT_FIRES = [[-146, 70], [-30, 34], [-118, 34]];
-import { clamp, hash } from "../util.js?v=1.0.66";
-import { PH } from "../sim/types.js?v=1.0.66";
-import { LOOK } from "../sim/snapshot.js?v=1.0.66";
-import { BOAT_X } from "../sim/dive.js?v=1.0.66";
-import { S } from "./state.js?v=1.0.66";
-import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.66";
-import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.66";
-import { drawLandmark } from "./landmarks.js?v=1.0.66";
-import { sfx } from "./audio.js?v=1.0.66";
+import { clamp, hash } from "../util.js?v=1.0.69";
+import { PH } from "../sim/types.js?v=1.0.69";
+import { LOOK } from "../sim/snapshot.js?v=1.0.69";
+import { BOAT_X } from "../sim/dive.js?v=1.0.69";
+import { S } from "./state.js?v=1.0.69";
+import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.69";
+import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.69";
+import { drawLandmark } from "./landmarks.js?v=1.0.69";
+import { sfx } from "./audio.js?v=1.0.69";
 const GEEL = SP.geel, CLAM = SP.clam, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 function drawSea(cx, cy, t) {
@@ -284,8 +284,7 @@ function drawSeabed(cx, cy, t) {
   }
   return flatY;
 }
-const FLUKE_ARCH_T = 0.8;
-const FLUKE_ARCH = { tilt: 0.35, bend: 0.6 }, FLUKE_UP = { tilt: 0.8, bend: 0.5 }, FLAT = { tilt: 0, bend: 0 };
+const WHALE_TILT = 0.45, FLUKE_TILT = 0.6, TILT_EASE = 0.06, BEND_LEAD = 0.8, BEND_MAX = 0.3;
 const SEG = 3;
 function drawBody(img, x, y, w, h, dir, angle, bend = 0, squash = 1) {
   if (Math.abs(bend) < 0.02) {
@@ -359,13 +358,13 @@ function drawCreatures(cx, cy, t, ia) {
     if (look === LOOK.WARN) ox = Math.floor(t * 20) % 2 ? 1 : -1;
     const px = Math.round(x - s.w / 2) - cx + ox, py = Math.round(y - s.h / 2) - cy + oy;
     const pose = look === LOOK.LEAP ? leapPose(SPECIES[sp].leap, q[2] - v.px, q[3] - v.py, t + id) : null;
-    const an = v.an ?? (v.an = { tilt: 0, bend: 0, t0: -1 });
-    if (look === LOOK.FLUKE) {
-      if (an.t0 < 0) an.t0 = t;
-    } else an.t0 = -1;
-    const want = an.t0 < 0 ? FLAT : t - an.t0 < FLUKE_ARCH_T ? FLUKE_ARCH : FLUKE_UP, k = an.t0 < 0 ? 0.05 : 0.12;
-    an.tilt += (want.tilt - an.tilt) * k;
-    an.bend += (want.bend - an.bend) * k;
+    const an = v.an ?? (v.an = { tilt: 0, bend: 0 }), S0 = SPECIES[sp];
+    let want = 0;
+    if (look === LOOK.FLUKE) want = FLUKE_TILT;
+    else if (look === LOOK.UP && S0.blow && S0.move === "cruise") want = clamp(Math.atan2(q[3] - v.py, Math.abs(q[2] - v.px) + 0.3), -WHALE_TILT, WHALE_TILT);
+    if (want < 0) want *= clamp((y - SURFACE_Y - 14) / 40, 0, 1);
+    an.bend = clamp((want - an.tilt) * BEND_LEAD, -BEND_MAX, BEND_MAX);
+    an.tilt += (want - an.tilt) * TILT_EASE;
     if (look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));
     else if (pose) drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose[0], pose[2], pose[1]);
     else if (Math.abs(an.tilt) > 0.02 || Math.abs(an.bend) > 0.02) drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, an.tilt, an.bend);

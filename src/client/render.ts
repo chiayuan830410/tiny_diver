@@ -142,9 +142,8 @@ function drawSeabed(cx: number, cy: number, t: number): number {
   return flatY;
 }
 
-/** 下潛舉尾的兩段姿勢（規格 8.4「水面上的動作」）：先拱背，再往前翻到尾巴出水 */
-const FLUKE_ARCH_T = 0.8;
-const FLUKE_ARCH = { tilt: 0.35, bend: 0.6 }, FLUKE_UP = { tilt: 0.8, bend: 0.5 }, FLAT = { tilt: 0, bend: 0 };
+/** 單獨巡游的鯨換氣前後的姿勢（規格 8.4「水面上的動作」）：身體跟著游的方向斜，舉尾時頭多栽一點 */
+const WHALE_TILT = 0.45, FLUKE_TILT = 0.6, TILT_EASE = 0.06, BEND_LEAD = 0.8, BEND_MAX = 0.3;
 const SEG = 3;   // 彎的身體一段切幾像素寬
 /** 把身體畫成斜的、彎的：切成一小段一小段，沿著一條弧線排。
  *  angle：整隻斜幾弧度（正的＝頭朝下）；bend：頭比尾巴多斜幾弧度的一半（正的＝拱背）；squash：上下壓扁（負的＝翻面） */
@@ -205,10 +204,13 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
     if (look === LOOK.WARN) ox = Math.floor(t * 20) % 2 ? 1 : -1;               // 要反擊前發抖
     const px = Math.round(x - s.w / 2) - cx + ox, py = Math.round(y - s.h / 2) - cy + oy;
     const pose = look === LOOK.LEAP ? leapPose(SPECIES[sp].leap, q[2] - v.px, q[3] - v.py, t + id) : null;
-    const an = v.an ??= { tilt: 0, bend: 0, t0: -1 };
-    if (look === LOOK.FLUKE) { if (an.t0 < 0) an.t0 = t; } else an.t0 = -1;
-    const want = an.t0 < 0 ? FLAT : t - an.t0 < FLUKE_ARCH_T ? FLUKE_ARCH : FLUKE_UP, k = an.t0 < 0 ? 0.05 : 0.12;   // 慢慢彎過去；伸直回正更慢
-    an.tilt += (want.tilt - an.tilt) * k; an.bend += (want.bend - an.bend) * k;
+    const an = v.an ??= { tilt: 0, bend: 0 }, S0 = SPECIES[sp];
+    let want = 0;   // 這一拍身體該斜幾弧度
+    if (look === LOOK.FLUKE) want = FLUKE_TILT;
+    else if (look === LOOK.UP && S0.blow && S0.move === 'cruise') want = clamp(Math.atan2(q[3] - v.py, Math.abs(q[2] - v.px) + 0.3), -WHALE_TILT, WHALE_TILT);
+    if (want < 0) want *= clamp((y - SURFACE_Y - 14) / 40, 0, 1);   // 快到水面就回正，頭不衝出水面
+    an.bend = clamp((want - an.tilt) * BEND_LEAD, -BEND_MAX, BEND_MAX);   // 正在轉的時候頭先轉、身體微微彎；轉到定位就是直的
+    an.tilt += (want - an.tilt) * TILT_EASE;
     if (look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));   // 河豚鼓起來
     else if (pose) drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose[0], pose[2], pose[1]);
     else if (Math.abs(an.tilt) > 0.02 || Math.abs(an.bend) > 0.02) drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, an.tilt, an.bend);

@@ -1,9 +1,9 @@
-import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.66";
-import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, LEAP_RISE, LEAP_Y } from "../rules.js?v=1.0.66";
-import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.66";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.66";
-import { PH } from "./types.js?v=1.0.66";
-import { stepSchools } from "./boids.js?v=1.0.66";
+import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.69";
+import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, LEAP_RISE, LEAP_Y, LEAP_ROOM } from "../rules.js?v=1.0.69";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.69";
+import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.69";
+import { PH } from "./types.js?v=1.0.69";
+import { stepSchools } from "./boids.js?v=1.0.69";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -428,7 +428,7 @@ function stepOne(g, c, s, dt, divers, tick) {
         if (ahead < here && ahead < need) cr.vx = -cr.vx;
         if (c.y < dl) cr.by += 14 * dt;
       }
-      if (s.leapEvery && (c.lcd = (c.lcd ?? Math.random() * s.leapEvery[1]) - dt) <= 0) {
+      if (s.leapEvery && (c.lcd = (c.lcd ?? Math.random() * s.leapEvery[1]) - dt) <= 0 && groundY(g.seed, c.x) - SURFACE_Y > bodyRoom(s) + LEAP_ROOM) {
         c.lcd = randIn(s.leapEvery);
         c.st = "surface";
         c.up = 0;
@@ -633,7 +633,7 @@ function stepOne(g, c, s, dt, divers, tick) {
         break;
       }
       const hs = SPECIES[h.sp];
-      const tx = h.x + Math.sin(c.ph) * hs.hw * 0.4, ty = Math.min(h.y + Math.min(hs.hh, 9) + 1, SAND_Y - 2), m = Math.hypot(tx - c.x, ty - c.y);
+      const tx = h.x + Math.sin(c.ph) * hs.hw * 0.4, ty = Math.max(Math.min(h.y + Math.min(hs.hh, 9) + 1, SAND_Y - 2), SURFACE_Y + Math.min(s.hh, 8) + 1), m = Math.hypot(tx - c.x, ty - c.y);
       c.vx = h.vx || (h.cruise ? h.cruise.vx : 0);
       if (m > 4) {
         c.vx = (tx - c.x) / m * 70;
