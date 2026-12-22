@@ -76,6 +76,10 @@ try {
   const before = await drawn(); await guest.keyboard.down('KeyA'); await guest.waitForTimeout(60); const soon = await drawn();
   check('自己先動：按下去 60 毫秒內畫面上的自己就動了', before[0] - soon[0] > 1, JSON.stringify([before, soon]));
   await guest.waitForTimeout(900); await guest.keyboard.up('KeyA'); await guest.waitForTimeout(700);
+  await guest.keyboard.down('Space'); await guest.waitForTimeout(60); const ch1 = await guest.evaluate(id => __dtg.S.divers.get(id).ch, gid);
+  await guest.waitForTimeout(500); await guest.keyboard.up('Space'); await guest.waitForTimeout(80); const arm = await guest.evaluate(id => { const d = __dtg.S.divers.get(id); return [d.ch, d.ext]; }, gid);
+  check('蓄力條本地先動：按下去 60 毫秒內開始蓄', ch1 > 0, String(ch1)); check('放開馬上伸手（蓄力歸零、手伸出去）', arm[0] === 0 && arm[1] > 2, JSON.stringify(arm));
+  await guest.waitForTimeout(600);
   const after = await drawn(), hp = await host.evaluate(id => { const d = __dtg.HOST.g.divers.get(id); return [d.x, d.y]; }, gid);
   check('停下來之後，畫面上的位置和房主算的一樣', Math.hypot(after[0] - hp[0], after[1] - hp[1]) < 3, JSON.stringify([after, hp]));
 

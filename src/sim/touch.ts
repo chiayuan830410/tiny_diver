@@ -10,13 +10,9 @@ import { Game, Diver, Creature, PH } from './types.js';
 import { coachSees, coachDist } from './coach.js';
 import { onTouched, hurt } from './creatures.js';
 import { airborne } from './surfacing.js';
-import { moveDiver, diverSpeed } from './move.js';
+import { moveDiver, diverSpeed, armStep, reachExt } from './move.js';
+export { reachExt };
 
-/** 手伸出去多少（0～1）：伸出 → 停一下 → 收回 */
-export function reachExt(rt: number): number {
-  const t = REACH_T - rt;
-  return t < 0.18 ? t / 0.18 : t < 0.28 ? 1 : Math.max(0, 1 - (t - 0.28) / 0.12);
-}
 
 /** 這次伸手現在摸得到哪些：手的範圍內（重疊也算）、沒躲起來、不在水面上的空中、5 秒內沒摸過、中間沒有隔著地形。全部都算 */
 function findTargets(g: Game, d: Diver, ext: number): Creature[] {
@@ -82,18 +78,14 @@ export function stepDiver(g: Game, d: Diver, dt: number): void {
   bump(g, d, dt);
   if (d.stun > 0) return;
 
-  if (d.rt > 0) {            // 手正在伸出去
-    d.rt -= dt;
+  const reaching = d.rt > 0;
+  if (armStep(d, k, pk, dt)) { d.hit = false; d.ck = false; }   // 蓄力、出手（跟加入的人本地先動用同一個函式）
+  if (reaching) {            // 手正在伸出去
     const ext = reachExt(Math.max(d.rt, 0));
     if (ext > 0) { const seen = coachSees(g, d); for (const o of findTargets(g, d, ext)) touch(g, d, o, seen); }   // 手掃過的每一隻都算
     if (!d.hit && !d.ck && ext > 0) {   // 手沒摸到生物、卻伸進珊瑚裡
       const tip = d.x + d.face * (DIVER_HW + d.rl * ext);
       if (coralAt(g.seed, tip - 1, tip + 1, d.y - 1, d.y + 1)) { d.ck = true; if (d.cc <= 0) coralFine(g, d, tip, d.y); }
     }
-  } else if (k) {
-    d.ch = Math.min(1, d.ch + dt / CHARGE_T);                      // 按住蓄力，蓄越久手伸越遠
-  } else {
-    if (pk && d.ch > 0) { d.rt = REACH_T; d.hit = false; d.ck = false; d.rl = REACH_MIN + (REACH_MAX - REACH_MIN) * d.ch; }   // 放開就出手
-    d.ch = 0;
   }
 }

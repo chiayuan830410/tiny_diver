@@ -1,5 +1,5 @@
 // 潛水員怎麼游。房主的規則（sim/touch.ts）和加入的人「自己先動」（client/predict.ts）用同一份，兩邊才會算出一樣的位置。
-import { DIVER_SPEED, DIVER_HW, DIVER_HH, DPV_MULT, SAND_Y } from '../rules.js';
+import { DIVER_SPEED, DIVER_HW, DIVER_HH, DPV_MULT, SAND_Y, CHARGE_T, REACH_T, REACH_MIN, REACH_MAX } from '../rules.js';
 import { solidAt } from '../terrain.js';
 import { clamp } from '../util.js';
 
@@ -16,4 +16,21 @@ export function moveDiver(seed: number, p: { x: number; y: number }, dx: number,
   const ny = clamp(p.y + dy * sp * dt, 6, SAND_Y - 4);
   if (!diverBlocked(seed, p.x, ny)) p.y = ny;
   if (diverBlocked(seed, p.x, p.y)) p.y = Math.max(6, p.y - 40 * dt);   // 萬一卡在裡面，往上擠出來
+}
+
+/** 手的狀態。ch：蓄力 0～1；rt：伸手動作還剩幾秒；rl：這次最遠伸多長（像素） */
+export interface Arm { ch: number; rt: number; rl: number }
+/** 伸手動作進行到哪：0 收著、1 伸到最長（先伸出去、停一下、再收回來） */
+export function reachExt(rt: number): number {
+  const t = REACH_T - rt;
+  return t < 0.18 ? t / 0.18 : t < 0.28 ? 1 : Math.max(0, 1 - (t - 0.28) / 0.12);
+}
+/** 蓄力和出手的一拍。k：現在有沒有按著；pk：上一拍有沒有按著。按住蓄力，蓄越久手伸越遠；放開就出手。這一拍剛出手回傳 true */
+export function armStep(a: Arm, k: number, pk: number, dt: number): boolean {
+  if (a.rt > 0) { a.rt -= dt; return false; }   // 手正在伸出去
+  if (k) { a.ch = Math.min(1, a.ch + dt / CHARGE_T); return false; }
+  const fire = !!pk && a.ch > 0;
+  if (fire) { a.rt = REACH_T; a.rl = REACH_MIN + (REACH_MAX - REACH_MIN) * a.ch; }
+  a.ch = 0;
+  return fire;
 }

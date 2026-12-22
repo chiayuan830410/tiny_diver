@@ -1,20 +1,25 @@
 // 自己先動（規格 1）：加入的人按了方向，自己的潛水員馬上在本地動，不等房主回傳；房主的位置回來再慢慢修正。
 import { PRED_PULL, PRED_SNAP } from '../rules.js';
-import { moveDiver, diverSpeed } from '../sim/move.js';
+import { moveDiver, diverSpeed, armStep, reachExt, Arm } from '../sim/move.js';
 import { getInput } from './input.js';
 import { S } from './state.js';
 
 const HIST_MS = 1500;
 /** x、y：本地算的位置；hist：最近一段時間每一幀算出來的位置（拿來跟房主晚到的位置比） */
 const P = { x: 0, y: 0, live: false, hist: [] as { t: number; x: number; y: number }[] };
+/** 本地算的手：蓄力、伸手（pk：上一幀有沒有按著） */
+const A: Arm & { pk: number } = { ch: 0, rt: 0, rl: 0, pk: 0 };
 
 /** 每一幀：照現在的操作把自己往前算一步，畫面用這個位置。入水、僵住、被拖著時不算（照房主的） */
 export function predictMe(now: number, dt: number): void {
   const d = S.divers.get(S.myId);
   if (!S.guest || !d || d.state !== 0) { P.live = false; return; }
-  if (!P.live) { P.x = d.x; P.y = d.y; P.hist.length = 0; P.live = true; }
-  const i = getInput(), reaching = d.ext > 0;
-  moveDiver(S.seed, P, i.dx, i.dy, diverSpeed(reaching, !!i.k || d.ch > 0, d.dpv > 0), dt);
+  if (!P.live) { P.x = d.x; P.y = d.y; P.hist.length = 0; P.live = true; A.ch = d.ch; A.rt = 0; A.rl = 0; A.pk = 0; }
+  const i = getInput();
+  armStep(A, i.k, A.pk, dt); A.pk = i.k;   // 蓄力條和伸手的動作：按了馬上有（有沒有摸到還是房主算）
+  const reaching = A.rt > 0;
+  d.ch = A.ch; d.ext = reaching ? reachExt(A.rt) * A.rl : 0;
+  moveDiver(S.seed, P, i.dx, i.dy, diverSpeed(reaching, A.ch > 0, d.dpv > 0), dt);
   P.hist.push({ t: now, x: P.x, y: P.y });
   while (P.hist.length && now - P.hist[0].t > HIST_MS) P.hist.shift();
   d.rx = P.x; d.ry = P.y;

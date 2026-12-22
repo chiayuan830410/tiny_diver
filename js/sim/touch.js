@@ -1,10 +1,6 @@
 import {
   DIVER_HW,
   DIVER_HH,
-  CHARGE_T,
-  REACH_MIN,
-  REACH_MAX,
-  REACH_T,
   RETOUCH_T,
   STUN_T,
   DPV_SCORE,
@@ -14,19 +10,15 @@ import {
   CORAL_FINE,
   CORAL_CD,
   CONTACT_CD
-} from "../rules.js?v=1.0.126";
-import { SPECIES } from "../species.js?v=1.0.126";
-import { lineBlocked, coralAt } from "../terrain.js?v=1.0.126";
-import { clamp, r1, bonusMult } from "../util.js?v=1.0.126";
-import { PH } from "./types.js?v=1.0.126";
-import { coachSees, coachDist } from "./coach.js?v=1.0.126";
-import { onTouched, hurt } from "./creatures.js?v=1.0.126";
-import { airborne } from "./surfacing.js?v=1.0.126";
-import { moveDiver, diverSpeed } from "./move.js?v=1.0.126";
-function reachExt(rt) {
-  const t = REACH_T - rt;
-  return t < 0.18 ? t / 0.18 : t < 0.28 ? 1 : Math.max(0, 1 - (t - 0.28) / 0.12);
-}
+} from "../rules.js?v=1.0.127";
+import { SPECIES } from "../species.js?v=1.0.127";
+import { lineBlocked, coralAt } from "../terrain.js?v=1.0.127";
+import { clamp, r1, bonusMult } from "../util.js?v=1.0.127";
+import { PH } from "./types.js?v=1.0.127";
+import { coachSees, coachDist } from "./coach.js?v=1.0.127";
+import { onTouched, hurt } from "./creatures.js?v=1.0.127";
+import { airborne } from "./surfacing.js?v=1.0.127";
+import { moveDiver, diverSpeed, armStep, reachExt } from "./move.js?v=1.0.127";
 function findTargets(g, d, ext) {
   const xa = d.x - d.face * DIVER_HW, xb = d.x + d.face * (DIVER_HW + d.rl * ext), lo = Math.min(xa, xb), hi = Math.max(xa, xb);
   const out = [];
@@ -112,8 +104,12 @@ function stepDiver(g, d, dt) {
   if (d.rt <= 0 && Math.abs(dx) > 0.15) d.face = dx > 0 ? 1 : -1;
   bump(g, d, dt);
   if (d.stun > 0) return;
-  if (d.rt > 0) {
-    d.rt -= dt;
+  const reaching = d.rt > 0;
+  if (armStep(d, k, pk, dt)) {
+    d.hit = false;
+    d.ck = false;
+  }
+  if (reaching) {
     const ext = reachExt(Math.max(d.rt, 0));
     if (ext > 0) {
       const seen = coachSees(g, d);
@@ -126,16 +122,6 @@ function stepDiver(g, d, dt) {
         if (d.cc <= 0) coralFine(g, d, tip, d.y);
       }
     }
-  } else if (k) {
-    d.ch = Math.min(1, d.ch + dt / CHARGE_T);
-  } else {
-    if (pk && d.ch > 0) {
-      d.rt = REACH_T;
-      d.hit = false;
-      d.ck = false;
-      d.rl = REACH_MIN + (REACH_MAX - REACH_MIN) * d.ch;
-    }
-    d.ch = 0;
   }
 }
 export {

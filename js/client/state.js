@@ -1,9 +1,9 @@
-import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.126";
-import { coachY } from "../terrain.js?v=1.0.126";
-import { clamp, fmt } from "../util.js?v=1.0.126";
-import { PH } from "../sim/types.js?v=1.0.126";
-import { reconcile } from "./predict.js?v=1.0.126";
-import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.126";
+import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.127";
+import { coachY } from "../terrain.js?v=1.0.127";
+import { clamp, fmt } from "../util.js?v=1.0.127";
+import { PH } from "../sim/types.js?v=1.0.127";
+import { reconcile } from "./predict.js?v=1.0.127";
+import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.127";
 const creatureIa = (v, now) => {
   const r = (now - v.t) / v.dt;
   return r > 2 ? 1 : clamp(r, 0, 1.25);
