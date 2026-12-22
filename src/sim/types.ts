@@ -60,6 +60,7 @@ export interface Diver {
   x: number; y: number;
   face: number;            // 1 朝右、-1 朝左
   score: number;
+  seen?: number;           // 教練上一次過來看他的時間（輪流用）
   ch: number;              // 蓄力 0～1
   rt: number;              // 伸手剩餘時間
   rl: number;              // 這次伸手的長度
@@ -102,6 +103,9 @@ export interface Coach {
   gap: number;             // 還要游幾秒才會再停
   tgt: number;             // 正要帶去看的稀有生物 id（0 = 沒有）
   dpv: number;             // 水推剩餘秒數（隊上每個人都到 500 萬的倍數，全隊和教練一起拿）
+  chk?: string;            // 正要過去看的潛水員 id（離教練太遠的）
+  ckt?: number;            // 追這個人追了幾秒
+  rush?: boolean;          // 為了找人開著水推
   tt: number;              // 已經追了幾秒
 }
 

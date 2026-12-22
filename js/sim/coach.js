@@ -1,8 +1,8 @@
-import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT } from "../rules.js?v=1.0.54";
-import { SPECIES } from "../species.js?v=1.0.54";
-import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.54";
-import { randIn, clamp } from "../util.js?v=1.0.54";
-import { PH } from "./types.js?v=1.0.54";
+import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, FAR_M, RING_M, PXM, CHECK_T, CHECK_GIVEUP } from "../rules.js?v=1.0.60";
+import { SPECIES } from "../species.js?v=1.0.60";
+import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.60";
+import { randIn, clamp } from "../util.js?v=1.0.60";
+import { PH } from "./types.js?v=1.0.60";
 function coachDist(c, d) {
   return Math.hypot(Math.max(Math.abs(d.x - c.x) - 8, 0), Math.max(Math.abs(d.y - c.y) - 3, 0));
 }
@@ -33,6 +33,46 @@ function coachSees(g, d) {
   for (const k of g.inks) if (g.time - k.born < INK_T && segDist(k.x, k.y, ex, c.y, d.x, d.y) < INK_R) return false;
   return true;
 }
+const farOf = (g) => [...g.divers.values()].filter((d) => coachDist(g.coach, d) > FAR_M * PXM);
+function endCheck(g) {
+  const c = g.coach;
+  if (c.chk) c.dir = g.seed < 0 && g.ph >= PH.DEPLOY ? -1 : 1;
+  c.chk = void 0;
+  c.ckt = 0;
+  c.rush = false;
+}
+function pickCheck(g) {
+  const c = g.coach, far = farOf(g), cur = c.chk ? g.divers.get(c.chk) : void 0;
+  c.rush = far.length > 1 || far.length > 0 && far.length === g.divers.size;
+  if (cur) return cur;
+  far.sort((a, b) => (a.seen ?? 0) - (b.seen ?? 0) || coachDist(c, b) - coachDist(c, a));
+  if (far[0]) {
+    c.chk = far[0].id;
+    c.ckt = 0;
+  }
+  return far[0];
+}
+function stepCheck(g, d, speed, dt) {
+  const c = g.coach;
+  c.tgt = 0;
+  c.tt = 0;
+  c.dir = d.x < c.x ? -1 : 1;
+  c.ckt = (c.ckt ?? 0) + dt;
+  const arrived = coachDist(c, d) <= RING_M * PXM;
+  if (arrived || c.ckt > CHECK_GIVEUP) {
+    d.seen = g.time;
+    if (arrived) c.stop = CHECK_T;
+    const more = farOf(g).some((o) => o !== d);
+    if (more) {
+      c.chk = void 0;
+      c.ckt = 0;
+    } else endCheck(g);
+    return;
+  }
+  const nx = c.x + clamp(d.x - c.x, -speed * dt, speed * dt), path = coachTargetY(g.seed, nx, c.dir, c.y);
+  const ok = Math.abs(d.x - c.x) < 1 || coachMoveX(g, nx);
+  coachMoveY(g, Math.min(path, Math.max(d.y, SURFACE_Y + 12)), !ok, dt);
+}
 function stepCoach(g, dt) {
   const c = g.coach, waiting = g.gw > 0 || g.ga > 0;
   let low = Infinity;
@@ -47,7 +87,7 @@ function stepCoach(g, dt) {
     }
   }
   if (c.dpv > 0) c.dpv -= dt;
-  const COACH_SPEED = COACH_BASE * (c.dpv > 0 ? DPV_MULT : 1);
+  const COACH_SPEED = COACH_BASE * (c.dpv > 0 || c.rush ? DPV_MULT : 1);
   c.timer -= dt;
   const back = g.seed < 0 && g.ph === PH.DEPLOY && g.et < SHORE_BACK_T, cruising = g.ph === PH.BOTTOM || back;
   const due = back ? SHORE_EXIT_X + Math.max(0, (g.tx0 ?? c.x) - SHORE_EXIT_X) * (1 - g.et / SHORE_BACK_T) : 0, late = back && c.x > due + 20;
@@ -55,6 +95,8 @@ function stepCoach(g, dt) {
     c.stop = 0;
     c.tgt = 0;
   }
+  const lost = cruising && !waiting ? pickCheck(g) : void 0;
+  if (!lost && (c.chk || c.rush)) endCheck(g);
   if (c.stop > 0) c.stop -= dt;
   else c.gap -= dt;
   if (cruising && !late && c.st === 0 && c.stop <= 0 && c.gap <= 0 && !waiting) {
@@ -72,7 +114,9 @@ function stepCoach(g, dt) {
     }
   }
   if (c.st === 0) {
-    if (cruising && c.stop <= 0 && !waiting) {
+    if (lost) {
+      if (c.stop <= 0) stepCheck(g, lost, COACH_SPEED, dt);
+    } else if (cruising && c.stop <= 0 && !waiting) {
       const RANK = { S: 4, A: 3, B: 2, C: 1 };
       const rank = (o) => RANK[SPECIES[o.sp].rare ?? ""] ?? 0;
       let rare = c.tgt ? g.cr.find((o) => o.id === c.tgt && !o.dead) : void 0;
@@ -150,6 +194,7 @@ export {
   coachMoveX,
   coachMoveY,
   coachSees,
+  endCheck,
   stepCoach
 };
 //# sourceMappingURL=coach.js.map

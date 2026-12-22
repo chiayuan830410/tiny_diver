@@ -755,3 +755,23 @@ test('水面：原位剛好在最淺處（topY）的懸停生物，原地晃動�
   let minTop = 99; run(g, 6, () => { minTop = Math.min(minTop, f.y - Math.min(s.hh, 8)); });
   assert.ok(minTop >= R.SURFACE_Y - 1, `身體最高到 y=${minTop.toFixed(1)}（水面 ${R.SURFACE_Y}）`);
 });
+
+test('教練：有人離太遠就過去看；兩邊都有人太遠就開水推輪流看', () => {
+  const run = (g, s) => { for (let i = 0; i < s * 30; i++) { g.air = 200; stepGame(g, 1 / 30); g.ev.length = 0; } };
+  const far = R.FAR_M * R.PXM;
+  // 一個人、太遠：全隊都太遠 → 開水推游過去，到 3 公尺內停下來，然後回到往前的方向
+  let g = mk(); g.coach.stop = 0; g.coach.timer = 1e9; g.coach.x = 800; g.coach.y = 80; const d = me(g); d.x = g.coach.x - far - 60; d.y = g.coach.y;
+  run(g, 0.1); assert.equal(g.coach.chk, d.id); assert.equal(g.coach.rush, true); assert.equal(g.coach.dir, -1, '面朝那個人');
+  let seen = false; for (let i = 0; i < 300 && !seen; i++) { run(g, 0.1); d.x = Math.min(d.x, g.coach.x - 1); seen = d.seen > 0; }
+  assert.equal(seen, true, '10 秒內看到人'); assert.equal(coachDist(g.coach, d) <= R.RING_M * R.PXM + 2, true);
+  run(g, 0.2); assert.equal(g.coach.chk, undefined); assert.equal(g.coach.rush, false); assert.equal(g.coach.dir, 1, '回到路線的方向');
+  // 兩個人、一左一右都太遠：輪流都看到
+  g = mk(2); g.coach.stop = 0; g.coach.gap = 1e9; g.coach.x = 800; g.coach.y = 80;
+  const [a, b] = [...g.divers.values()]; a.x = g.coach.x - far - 40; b.x = g.coach.x + far + 40; a.y = b.y = g.coach.y;
+  run(g, 0.1); assert.equal(g.coach.rush, true);
+  run(g, 25); assert.equal(a.seen > 0 && b.seen > 0, true, '兩個人都被看過');
+  // 一個太遠、一個在身邊：去看，但不開水推
+  g = mk(2); g.coach.stop = 0; g.coach.gap = 1e9; g.coach.x = 800; g.coach.y = 80;
+  const [p, q] = [...g.divers.values()]; p.x = g.coach.x - far - 40; p.y = q.y = g.coach.y; q.x = g.coach.x - 10;
+  run(g, 0.1); assert.equal(g.coach.chk, p.id); assert.equal(g.coach.rush, false);
+});

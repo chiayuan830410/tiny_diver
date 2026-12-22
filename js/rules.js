@@ -59,6 +59,8 @@ const RING_M = 3;
 const RING_FINE = 10;
 const MID_FINE = 50;
 const FAR_M = 20;
+const CHECK_T = 1.5;
+const CHECK_GIVEUP = 10;
 const FAR_FINE = 1;
 const BOARD_M = 1;
 const BONUS_PTS = [[1, 5], [5, 3], [10, 1]];
@@ -78,8 +80,8 @@ const SCREEN_SCHOOLS_MEAN = 3;
 const SCREEN_SCHOOLS_SD = 1;
 const ZONE_SCHOOLS_SD = 1;
 const LEAPS = { glide: { T: 1.1, vx: 75, h: 16 }, jump: { T: 0.8, vx: 55, h: 12 }, spin: { T: 1.25, vx: 40, h: 28 }, flop: { T: 0.9, vx: 8, h: 19 }, breach: { T: 1.6, vx: 10, h: 22 } };
+const LEAP_RISE = 30;
 const LEAP_Y = 36;
-const BREACH_P = 0.3;
 const FLUKE_T = 1.5;
 const SKIM_T = 8;
 const SLEEP_REACH = 120;
@@ -109,11 +111,12 @@ export {
   BOAT_DAY_P,
   BONUS_PTS,
   BOTTOM_T,
-  BREACH_P,
   CALM_SPEED,
   CELL,
   CELLS_PER_DIVE,
   CHARGE_T,
+  CHECK_GIVEUP,
+  CHECK_T,
   COACH_ALT,
   COACH_RISE,
   COACH_SPEED,
@@ -144,6 +147,7 @@ export {
   INK_R,
   INK_T,
   LEAPS,
+  LEAP_RISE,
   LEAP_Y,
   LOOK_GAP,
   LOOK_HOLD,

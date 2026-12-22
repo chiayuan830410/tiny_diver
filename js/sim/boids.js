@@ -1,9 +1,9 @@
-import { SPECIES } from "../species.js?v=1.0.54";
-import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.54";
-import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, SCARE_T } from "../rules.js?v=1.0.54";
-import { clamp, randIn } from "../util.js?v=1.0.54";
-import { PH } from "./types.js?v=1.0.54";
-import { tryMove, tooShallow, depthBand, bodyRoom, startLeap } from "./creatures.js?v=1.0.54";
+import { SPECIES } from "../species.js?v=1.0.60";
+import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.60";
+import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_RISE, SCARE_T } from "../rules.js?v=1.0.60";
+import { clamp, randIn } from "../util.js?v=1.0.60";
+import { PH } from "./types.js?v=1.0.60";
+import { tryMove, tooShallow, depthBand, bodyRoom, startLeap } from "./creatures.js?v=1.0.60";
 let phase = 0;
 const TRAVEL_DIR = -1;
 const flow = (g, x) => 0.5 + 0.5 * Math.sin(g.time * 0.07 + x * 2e-3 + g.seed);
@@ -192,8 +192,8 @@ function stepSchools(g, active, divers, dt) {
     c.scare = c.panic > 0 ? SCARE_T : Math.max(0, (c.scare ?? 0) - dt);
     const S0 = SPECIES[c.sp];
     if (S0.leapEvery) {
-      c.lcd = (c.lcd ?? randIn(S0.leapEvery)) - dt;
-      if (c.lcd <= 0 && c.y >= LEAP_Y) c.vy -= 60 * dt;
+      c.lcd = (c.lcd ?? Math.random() * S0.leapEvery[1]) - dt;
+      if (c.lcd <= 0 && c.y >= LEAP_Y) c.vy = Math.min(c.vy, -LEAP_RISE);
     }
     if (c.t > 0) c.t -= dt;
     else if (S0.leap && c.y < LEAP_Y && (S0.leapEvery ? (c.lcd ?? 1) <= 0 : c.panic > 0.5)) {

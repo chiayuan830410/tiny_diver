@@ -1,7 +1,7 @@
-import { DEPTHS } from "./depths.js?v=1.0.54";
-import { DIEL } from "./diel.js?v=1.0.54";
-import { PARKED } from "./parked.js?v=1.0.54";
-import { SLEEP } from "./sleep.js?v=1.0.54";
+import { DEPTHS } from "./depths.js?v=1.0.60";
+import { DIEL } from "./diel.js?v=1.0.60";
+import { PARKED } from "./parked.js?v=1.0.60";
+import { SLEEP } from "./sleep.js?v=1.0.60";
 const NIGHT_OF = { rest: "asleep", crevice: "asleep", cocoon: "asleep", unknown: "asleep", bury: "absent", swim: "active", attached: "active" };
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
@@ -257,6 +257,8 @@ const SPECIES = [
   },
   {
     key: "manta",
+    leap: "flop",
+    leapEvery: [30, 60],
     rare: "B",
     client: true,
     name: "\u963F\u6C0F\u524D\u53E3\u8760\u9C5D",
@@ -588,7 +590,7 @@ const SPECIES = [
     key: "dolphin",
     blow: { h: 4, w: 2 },
     leap: "spin",
-    leapEvery: [20, 40],
+    leapP: 0.5,
     breath: [14, 22],
     rare: "B",
     name: "\u9577\u543B\u98DB\u65CB\u6D77\u8C5A",
@@ -624,6 +626,8 @@ const SPECIES = [
   // 旗魚：大洋性，單獨在上層快速巡游，會繞著小魚群打轉再衝進去
   {
     key: "sail",
+    leap: "jump",
+    leapEvery: [20, 40],
     rare: "A",
     name: "\u96E8\u5098\u65D7\u9B5A",
     fine: 100,
@@ -640,6 +644,8 @@ const SPECIES = [
   // 金槍魚：幾隻一群在中上層一直往前游，停不下來（urge 很高）
   {
     key: "tuna",
+    leap: "jump",
+    leapEvery: [20, 40],
     rare: "B",
     name: "\u9EC3\u9C2D\u9BAA",
     fine: 50,
@@ -925,6 +931,8 @@ const SPECIES = [
   },
   {
     key: "mola",
+    leap: "breach",
+    leapEvery: [30, 60],
     rare: "A",
     name: "\u7FFB\u8ECA\u9B68",
     fine: 150,
@@ -1267,6 +1275,8 @@ const SPECIES = [
   },
   {
     key: "thresher",
+    leap: "breach",
+    leapEvery: [30, 60],
     rare: "A",
     name: "\u6DFA\u6D77\u72D0\u9BCA",
     fine: 150,
@@ -1302,6 +1312,7 @@ const SPECIES = [
     blow: { h: 30, w: 9 },
     fluke: 0.7,
     leap: "breach",
+    leapP: 0.4,
     breath: [30, 45],
     rare: "S",
     name: "\u5927\u7FC5\u9BE8",
@@ -1317,6 +1328,8 @@ const SPECIES = [
   },
   {
     key: "sperm",
+    leap: "breach",
+    leapP: 0.2,
     blow: { h: 34, w: 5, lean: 0.7 },
     fluke: 1,
     breath: [60, 90],
@@ -1336,7 +1349,7 @@ const SPECIES = [
     key: "orca",
     blow: { h: 10, w: 4 },
     leap: "breach",
-    leapEvery: [40, 90],
+    leapP: 0.4,
     breath: [20, 30],
     rare: "S",
     name: "\u864E\u9BE8",
@@ -3347,6 +3360,8 @@ const SPECIES = [
   },
   {
     key: "spanish",
+    leap: "jump",
+    leapEvery: [20, 40],
     name: "\u5EB7\u6C0F\u99AC\u52A0\u9C06",
     fine: 50,
     hw: 8,
@@ -3569,6 +3584,7 @@ const SPECIES = [
   },
   {
     key: "mullet",
+    leap: "jump",
     name: "\u7C92\u5507\u9BD4",
     fine: 5,
     hw: 4.5,
@@ -3624,6 +3640,8 @@ const SPECIES = [
   },
   {
     key: "mahi",
+    leap: "jump",
+    leapEvery: [20, 40],
     name: "\u9B3C\u982D\u5200",
     fine: 100,
     hw: 8,
@@ -4205,6 +4223,8 @@ const SPECIES = [
   },
   {
     key: "queenfish",
+    leap: "jump",
+    leapEvery: [20, 40],
     name: "\u9006\u920E\u9C3A",
     fine: 50,
     hw: 8,
@@ -7759,6 +7779,7 @@ const SPECIES = [
   },
   {
     key: "f4_halfbeak",
+    leap: "jump",
     name: "\u6591\u9C75",
     fine: 5,
     hw: 5.5,
@@ -9298,6 +9319,8 @@ const SPECIES = [
   },
   {
     key: "n34_wahoo",
+    leap: "jump",
+    leapEvery: [20, 40],
     name: "\u68D8\u9C06",
     fine: 100,
     hw: 13,
@@ -12601,6 +12624,8 @@ const SPECIES = [
   },
   {
     key: "n42_blacktip",
+    leap: "spin",
+    leapEvery: [30, 60],
     name: "\u9ED1\u908A\u9C2D\u771F\u9BCA",
     fine: 100,
     hw: 13,
@@ -12640,7 +12665,7 @@ const SPECIES = [
     move: "school",
     react: "flee",
     leap: "spin",
-    leapEvery: [40, 80],
+    leapEvery: [20, 40],
     prey: { keys: ["bait", "fusilier", "mackerel"], range: 90, speed: 140, cd: [9, 16] },
     school: { n: [3, 6], sense: 60, sepR: 12, speed: 24, sep: 30, ali: 1.6, coh: 0.5, fear: 28, travel: 12, urge: 0.9, stay: 0 },
     spawn: { at: "water", p: 0, dy: [20, 80] },
@@ -12681,6 +12706,8 @@ const SPECIES = [
   },
   {
     key: "n42_oceanicmanta",
+    leap: "flop",
+    leapEvery: [30, 60],
     name: "\u96D9\u543B\u524D\u53E3\u8760\u9C5D",
     fine: 300,
     hw: 13,
@@ -12710,6 +12737,8 @@ const SPECIES = [
   },
   {
     key: "n42_talang",
+    leap: "jump",
+    leapEvery: [20, 40],
     name: "\u5927\u53E3\u9006\u920E\u9C3A",
     fine: 30,
     hw: 11.5,
@@ -12725,6 +12754,8 @@ const SPECIES = [
   },
   {
     key: "n42_needlescaly",
+    leap: "jump",
+    leapEvery: [20, 40],
     name: "\u6258\u723E\u9006\u920E\u9C3A",
     fine: 20,
     hw: 6.5,
@@ -12889,6 +12920,7 @@ const SPECIES = [
   },
   {
     key: "n42_flatneedle",
+    leap: "jump",
     name: "\u6241\u9DB4\u9C75",
     fine: 20,
     hw: 12.5,
@@ -12903,6 +12935,7 @@ const SPECIES = [
   },
   {
     key: "n42_keeltailneedle",
+    leap: "jump",
     name: "\u5BEC\u5C3E\u9DB4\u9C75",
     fine: 10,
     hw: 6.5,
@@ -12917,6 +12950,7 @@ const SPECIES = [
   },
   {
     key: "n42_dussumierhb",
+    leap: "jump",
     name: "\u675C\u6C0F\u4E0B\u9C75",
     fine: 5,
     hw: 5,
@@ -12946,6 +12980,7 @@ const SPECIES = [
   },
   {
     key: "n42_bluespotmullet",
+    leap: "jump",
     name: "\u859B\u6C0F\u83AB\u9BD4",
     fine: 5,
     hw: 5,
@@ -12960,6 +12995,7 @@ const SPECIES = [
   },
   {
     key: "n42_fringelipmullet",
+    leap: "jump",
     name: "\u89D2\u7624\u5507\u9BD4",
     fine: 5,
     hw: 4,
@@ -12974,6 +13010,7 @@ const SPECIES = [
   },
   {
     key: "n42_squaretailmullet",
+    leap: "jump",
     name: "\u9EC3\u9BD4",
     fine: 5,
     hw: 5,
@@ -12988,6 +13025,7 @@ const SPECIES = [
   },
   {
     key: "n42_flatheadmullet",
+    leap: "jump",
     name: "\u9BD4",
     fine: 10,
     hw: 7,
@@ -13002,6 +13040,7 @@ const SPECIES = [
   },
   {
     key: "n42_hardyhead",
+    leap: "jump",
     name: "\u5357\u6D0B\u7F8E\u9280\u6F22\u9B5A",
     fine: 3,
     hw: 2.5,
