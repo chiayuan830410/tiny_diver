@@ -1,13 +1,14 @@
-import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS } from "../rules.js?v=1.0.119";
-import { clamp, r1 } from "../util.js?v=1.0.119";
-import { newGame, stepGame } from "../sim/game.js?v=1.0.119";
-import { results } from "../sim/dive.js?v=1.0.119";
-import { makeSnap, snapFor, snapDelta, newMemo } from "../sim/snapshot.js?v=1.0.119";
-import { $, qs } from "./dom.js?v=1.0.119";
-import { S, applySnap, applyEvents } from "./state.js?v=1.0.119";
-import { view } from "./view.js?v=1.0.119";
-import { getInput } from "./input.js?v=1.0.119";
-import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.119";
+import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS } from "../rules.js?v=1.0.120";
+import { clamp, r1 } from "../util.js?v=1.0.120";
+import { newGame, stepGame } from "../sim/game.js?v=1.0.120";
+import { results } from "../sim/dive.js?v=1.0.120";
+import { makeSnap, snapFor, snapDelta, newMemo } from "../sim/snapshot.js?v=1.0.120";
+import { $, qs } from "./dom.js?v=1.0.120";
+import { S, applySnap, applyEvents } from "./state.js?v=1.0.120";
+import { view } from "./view.js?v=1.0.120";
+import { split, joiner } from "./chunks.js?v=1.0.120";
+import { getInput } from "./input.js?v=1.0.120";
+import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.120";
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const NET = { peer: null, isHost: false, solo: false, conns: /* @__PURE__ */ new Map(), fasts: /* @__PURE__ */ new Map(), conn: null, fast: null, code: "" };
 const STAT = { snaps: 0, bytes: 0, gap: 0, last: 0, sent: 0, tick: 0 };
@@ -51,9 +52,10 @@ function closeNet() {
   NET.code = "";
 }
 function broadcast(msg) {
+  const parts = split(msg);
   for (const c of NET.conns.values()) if (c.open) {
     try {
-      c.send(msg);
+      for (const p of parts) c.send(p);
     } catch (e) {
     }
   }
@@ -190,7 +192,9 @@ function hostTick() {
       const snap = snapDelta(g, base, id, cn._memo ?? (cn._memo = newMemo()), cn._view);
       STAT.sent += size(snap);
       try {
-        quick(NET.fasts.get(id), cn).send(snap);
+        const parts = split(snap);
+        if (parts.length > 1) for (const p of parts) cn.send(p);
+        else quick(NET.fasts.get(id), cn).send(snap);
       } catch (e) {
       }
     }
@@ -232,7 +236,9 @@ function joinRoom(code) {
       const fast = NET.fast = peer.connect(PEER_PREFIX + code, { label: "fast", reliable: false, serialization: "json" });
       fast.on("data", onData);
     });
+    const whole = joiner();
     const onData = (m) => {
+      m = whole(m);
       if (!m || typeof m !== "object") return;
       if (m.t === "lobby") {
         ok = true;

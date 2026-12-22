@@ -8,6 +8,7 @@ import { makeSnap, snapFor, snapDelta, newMemo } from '../sim/snapshot.js';
 import { $, qs } from './dom.js';
 import { S, applySnap, applyEvents } from './state.js';
 import { view } from './view.js';
+import { split, joiner } from './chunks.js';
 import { getInput } from './input.js';
 import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from './ui.js';
 
@@ -38,7 +39,8 @@ export function closeNet(): void {
   try { NET.peer?.destroy(); } catch (e) { /* 已經關了 */ }
   NET.peer = null; NET.conn = null; NET.fast = null; NET.conns.clear(); NET.fasts.clear(); S.guest = false; NET.isHost = false; NET.solo = false; NET.code = '';
 }
-function broadcast(msg: unknown): void { for (const c of NET.conns.values()) if (c.open) { try { c.send(msg); } catch (e) { /* 斷線的下次心跳會清掉 */ } } }
+/** 從可靠通道送給所有人；太大的切成幾段（PeerJS 一則訊息有上限） */
+function broadcast(msg: unknown): void { const parts = split(msg); for (const c of NET.conns.values()) if (c.open) { try { for (const p of parts) c.send(p); } catch (e) { /* 斷線的下次心跳會清掉 */ } } }
 function sendLobby(): void {
   for (const [id, c] of NET.conns) if (c.open) c.send({ t: 'lobby', code: NET.code, players: S.roster, you: id, busy: !!HOST.g });
   if (!S.on) showLobby(NET.code, true);
@@ -127,7 +129,7 @@ function hostTick(): void {
     for (const [id, cn] of NET.conns) if (cn.open) {
       const snap = snapDelta(g, base, id, cn._memo ??= newMemo(), cn._view);
       STAT.sent += size(snap);
-      try { quick(NET.fasts.get(id), cn).send(snap); } catch (e) { /* 斷線的下次心跳會清掉 */ }
+      try { const parts = split(snap); if (parts.length > 1) for (const p of parts) cn.send(p); else quick(NET.fasts.get(id), cn).send(snap); } catch (e) { /* 斷線的下次心跳會清掉 */ }   // 大到要分段的走可靠通道
     }
   }
   if (g.over) {
@@ -155,7 +157,9 @@ export function joinRoom(code: string): void {
       const fast = NET.fast = peer.connect(PEER_PREFIX + code, { label: 'fast', reliable: false, serialization: 'json' });   // 快通道：快照和操作
       fast.on('data', onData);
     });
+    const whole = joiner();
     const onData = (m: any): void => {
+      m = whole(m);   // 分段的訊息：收齊才處理
       if (!m || typeof m !== 'object') return;
       if (m.t === 'lobby') {
         ok = true; clearTimeout(timeout); S.roster = m.players; S.myId = m.you; NET.code = m.code;

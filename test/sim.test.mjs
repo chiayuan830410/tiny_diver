@@ -974,3 +974,16 @@ test('船潛：該打浮力袋時有人離太遠，教練先把全隊抓到一�
   assert.ok(a.score === 0 && b.score === 0, '人都在身邊，不罰 100 bar 沒跟上');
   g = mk(2); g.coach.stop = 0; g.tl = 0.5; run(g, 1); assert.equal(g.ph, PH.DEPLOY, '沒人太遠：照常打浮力袋');
 });
+
+test('大訊息分段：6 個人的結算超過 PeerJS 一則訊息的上限，切開每段都夠小，拼回來一模一樣（規格 1）', async () => {
+  const { split, joiner } = await import('../js/client/chunks.js' + V);
+  const roster = Array.from({ length: 6 }, (_, i) => ({ id: 'P' + i, name: '潛水員' + i, ci: i })), g = newGame(roster, 33);
+  for (let t = 0; t < 900 && !g.over; t += DT) { for (const d of g.divers.values()) if (d.lock <= 0) { d.x = g.coach.x - 14; d.y = g.coach.y + 2; } stepGame(g, DT); if (Math.round(t * 30) % 2 === 0) { const b = makeSnap(g); for (const r of roster) snapFor(g, b, r.id); } g.ev.length = 0; }
+  const msg = { t: 'end', res: results(g, roster) }, size = Buffer.byteLength(JSON.stringify(msg));
+  assert.ok(g.over && size > 16300, '整則 ' + size + ' bytes，超過上限 16300');
+  const parts = split(msg), join = joiner(); let out;
+  assert.ok(parts.length > 1 && parts.every(p => Buffer.byteLength(JSON.stringify(p)) < 16300), '每段都在上限內：' + parts.map(p => Buffer.byteLength(JSON.stringify(p))));
+  for (const p of parts) { assert.equal(out, undefined, '還沒收齊不會提早處理'); out = join(p); }
+  assert.deepEqual(out, msg, '拼回來跟原本一樣');
+  const small = { t: 'lobby', code: 'ABCD' }; assert.deepEqual(split(small), [small]); assert.equal(joiner()(small), small, '小訊息原樣送、原樣收');
+});
