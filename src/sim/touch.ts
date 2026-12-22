@@ -6,7 +6,7 @@ import {
 import { SPECIES } from '../species.js';
 import { solidAt, lineBlocked, coralAt } from '../terrain.js';
 import { clamp, r1, bonusMult } from '../util.js';
-import { Game, Diver, Creature } from './types.js';
+import { Game, Diver, Creature, PH } from './types.js';
 import { coachSees, coachDist } from './coach.js';
 import { onTouched, hurt } from './creatures.js';
 
@@ -59,6 +59,7 @@ function bump(g: Game, d: Diver, dt: number): void {
   }
 }
 function coralFine(g: Game, d: Diver, x: number, y: number): void {
+  if (g.ph === PH.ENTRY) return;   // 入水階段不罰
   d.cc = CORAL_CD; d.score -= CORAL_FINE; d.log.nCoral++; d.log.coral += CORAL_FINE;
   g.ev.push(['f', d.id, r1(x), r1(y), CORAL_FINE, 3]);
 }

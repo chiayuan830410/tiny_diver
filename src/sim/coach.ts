@@ -15,6 +15,25 @@ function segDist(px: number, py: number, x0: number, y0: number, x1: number, y1:
   return Math.hypot(px - x0 - dx * t, py - y0 - dy * t);
 }
 /** 教練看不看得到這個潛水員：要在面朝方向的扇形裡，而且中間沒有地形、沒有墨汁擋住 */
+
+/* ---------- 教練的移動：唯一會改教練位置的地方（coach.ts 和 dive.ts 共用） ---------- */
+const COACH_VY = 40;   // 教練上下移動的速度（像素/秒）
+const inRock = (g: Game, x: number, y: number): boolean => solidAt(g.seed, x, y, 8, 3);
+/** 往前游到 nx；前面是實心的就不動，回傳 false */
+export function coachMoveX(g: Game, nx: number): boolean {
+  const c = g.coach;
+  if (inRock(g, nx, c.y) && !inRock(g, c.x, c.y)) return false;
+  c.x = nx; return true;
+}
+/** 往 wantY 游一步；blocked（前面被擋住）而上方有空就往上翻過去。到不了回傳 false */
+export function coachMoveY(g: Game, wantY: number, blocked: boolean, dt: number): boolean {
+  const c = g.coach, step = COACH_VY * dt;
+  let ny = c.y + clamp(wantY - c.y, -step, step);
+  if (blocked && !inRock(g, c.x + c.dir * 4, c.y - 12)) ny = c.y - step;
+  if (inRock(g, c.x, ny) && !(inRock(g, c.x, c.y) && ny < c.y)) return false;   // 已經在實心裡才准往上擠出來
+  c.y = Math.max(ny, SURFACE_Y); return true;
+}
+
 export function coachSees(g: Game, d: Diver): boolean {
   const c = g.coach, f = (c.st === 2 ? -1 : 1) * c.dir, ex = c.x + f * 7, dx = (d.x - ex) * f, dy = d.y - c.y - (g.night ? dx * Math.tan(NIGHT_TILT) : 0);   // 夜潛：視線跟著手電筒往下斜
   if (!(dx > 0 && Math.hypot(dx, dy) <= VIS_R && Math.abs(dy) <= dx * Math.tan(VIS_ANG))) return false;
@@ -62,7 +81,7 @@ export function stepCoach(g: Game, dt: number): void {
       }
       if (best && best !== rare) { rare = best; c.tgt = best.id; c.tt = 0; }   // 出現更高一級的就改去看牠
       if (!rare) { c.tgt = 0; c.tt = 0; }
-      const path = coachTargetY(g.seed, c.x + c.dir * COACH_SPEED * dt, c.dir);
+      const path = coachTargetY(g.seed, c.x + c.dir * COACH_SPEED * dt, c.dir, c.y);
       let wantY = path;
       if (rare) {
         c.tt += dt;
@@ -75,15 +94,12 @@ export function stepCoach(g: Game, dt: number): void {
           rare.shown = true; c.tgt = 0; c.tt = 0;
         }
       }
+      let blocked = false;
       const nx = c.x + c.dir * COACH_SPEED * dt, drop = (): void => { if (rare) { rare.shown = true; c.tgt = 0; c.tt = 0; } wantY = path; };
       if (rare && (rare.x - c.x) * c.dir - SPECIES[rare.sp].hw < 6) { /* 牠在正上方或後面：原地等牠過來，不往前衝過頭 */ }
-      else if (c.y < path - 1 && solidAt(g.seed, nx, c.y, 8, 3) && !solidAt(g.seed, c.x, c.y, 8, 3)) drop();   // 離開路線時前面是實心的：不過去，放棄這一隻、回到路線
-      else c.x = nx;
+      else if (!coachMoveX(g, nx)) { drop(); blocked = true; }   // 前面是實心的：不過去，放棄這一隻、回到路線
       if (back) c.x = Math.max(c.x, SHORE_EXIT_X, due - 40);   // 岸潛回程：超前進度太多就等一下，剛好在 50 bar 時到岸邊
-      const ny = c.y + clamp(wantY - c.y, -40 * dt, 40 * dt);
-      const here = solidAt(g.seed, c.x, c.y, 8, 3);
-      if (!solidAt(g.seed, c.x, ny, 8, 3) || (here && ny < c.y)) c.y = ny;   // 已經在實心裡才准往上擠出來
-      else if (ny < c.y) drop();                                             // 往上是實心的：放棄這一隻
+      if (!coachMoveY(g, wantY, blocked, dt) && wantY < c.y) drop();   // 往上是實心的：放棄這一隻
     }
     if (c.timer <= 0) { c.st = 1; c.timer = randIn(LOOK_WARN); }
   } else if (c.st === 1) {

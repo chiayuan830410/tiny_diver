@@ -84,7 +84,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
       fear *= 0.45;
     }
     // 5. 躲人、躲掠食者（10. 靠近海床時往旁邊躲，不往下躲）
-    const alt = P.alt ?? 8, hh = Math.min(s.hh, 8), gap = floorGap(g.seed, c.x, c.y + hh, alt + 10), low = gap < alt + 8;
+    const alt = P.alt ?? 8, hh = Math.min(s.hh, 8), gap = Math.min(floorGap(g.seed, c.x, c.y + hh, alt + 10), floorGap(g.seed, c.x + Math.sign(c.vx) * 12, c.y + hh, alt + 10)), low = gap < alt + 8;   // 腳下和前方 12 像素，取比較近的
     const roof = roofGap(g.seed, c.x, c.y - hh, ROOF_GAP + 8), high = roof < ROOF_GAP + 8;
     const flee = (dx: number, dy: number, k: number) => { let kx = dx * k, ky = dy * k; if ((low && ky > 0) || (high && ky < 0)) { kx += (dx !== 0 ? Math.sign(dx) : c.ph > 3.14 ? 1 : -1) * Math.abs(ky); ky = 0; } fx += kx; fy += ky; };
     for (const d of divers) {

@@ -1,5 +1,5 @@
-import { SAND_Y, CELL, COACH_ALT, COACH_RISE, SURFACE_Y, PXM, STOP_DEPTH, SHORE_SLOPE, SHORE_MIN, BEACH_Y } from "./rules.js?v=1.0.45";
-import { hash } from "./util.js?v=1.0.45";
+import { SAND_Y, CELL, COACH_ALT, COACH_RISE, SURFACE_Y, PXM, STOP_DEPTH, SHORE_SLOPE, SHORE_MIN, BEACH_Y } from "./rules.js?v=1.0.46";
+import { hash } from "./util.js?v=1.0.46";
 const isShore = (seed) => seed < 0;
 function sandY(seed, x) {
   if (seed >= 0) return SAND_Y;
@@ -142,6 +142,7 @@ function makeFeature(seed, i) {
     else if (k === "sand") k = h < 0.88 ? "coral" : "anem";
   }
   const hgt = k === "rock" ? 5 + Math.floor(h3 * 8) : k === "flat" ? 6 + Math.floor(h3 * 4) : k === "coral" ? 8 + Math.floor(h3 * 10) : 0;
+  if (seed < 0 && hgt > 0 && gy - hgt < SHORE_MIN) return { k: "sand", x, hgt: 0, v: h3, gy, g0 };
   return { k, x, hgt, v: h3, gy, g0 };
 }
 function coralAt(seed, x0, x1, y0, y1) {
@@ -158,18 +159,25 @@ function coachY(seed, x) {
   const y = sand - COACH_ALT + Math.sin(x * 0.03) * 3 - Math.pow(Math.max(0, Math.sin(x * 8e-3 - 1.5)), 8) * COACH_RISE * deep;
   return seed < 0 ? Math.max(SURFACE_Y, Math.min(y, sand - 6)) : y;
 }
-function coachTargetY(seed, x, dir = 1) {
-  const a = lmAt(seed, x - 14 * dir), b = lmAt(seed, x + 60 * dir), base = coachY(seed, x);
-  if (a && a.type === "cave" || b && b.type === "cave") return Math.max(base, SAND_Y - 26);
-  const h = Math.max(a ? LM_H[a.type] : 0, b ? LM_H[b.type] : 0);
-  if (h > 0) return Math.min(base, SAND_Y - h - 14);
-  if (seed >= 0) {
-    let top = 0;
-    for (let k = -18; k <= 54; k += 6) top = Math.max(top, gh(seed, x + k * dir));
-    return base - top;
-  }
+const CAVE_ROOF = [72, 78];
+const reefTop = (seed, x) => sandY(seed, x) - groundY(seed, x);
+function coachTargetY(seed, x, dir = 1, y = 1e9) {
   let reef = 0;
-  for (let k = -18; k <= 54; k += 6) reef = Math.max(reef, gh(seed, x + k * dir));
+  for (let k = -18; k <= 54; k += 6) reef = Math.max(reef, reefTop(seed, x + k * dir));
+  const a = lmAt(seed, x - 14 * dir), b = lmAt(seed, x + 60 * dir), base = coachY(seed, x);
+  if (a && a.type === "cave" || b && b.type === "cave") {
+    const on = lmAt(seed, x - 8) || lmAt(seed, x + 8);
+    if (on && on.type === "cave" && y < SAND_Y - CAVE_ROOF[0]) return SAND_Y - CAVE_ROOF[1] - 14;
+    if (on || lmAt(seed, x + 16 * dir)) {
+      let near = 0;
+      for (let k = -8; k <= 18; k += 2) near = Math.max(near, reefTop(seed, x + k * dir));
+      return Math.max(SAND_Y - 32, Math.min(Math.max(base, SAND_Y - 26), SAND_Y - near - 4));
+    }
+    return Math.min(Math.max(base, SAND_Y - 26), sandY(seed, x) - reef - 6);
+  }
+  const h = Math.max(a ? LM_H[a.type] : 0, b ? LM_H[b.type] : 0);
+  if (h > 0) return Math.min(base, SAND_Y - h - 14, sandY(seed, x) - reef - 6);
+  if (seed >= 0) return base - reef;
   return Math.max(SURFACE_Y, Math.min(base - reef, sandY(seed, x) - reef - 6));
 }
 export {

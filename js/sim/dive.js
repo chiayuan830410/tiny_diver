@@ -25,12 +25,12 @@ import {
   SHORE_GO_T,
   SHORE_BACK_T,
   COACH_SPEED
-} from "../rules.js?v=1.0.45";
-import { coachY, coachTargetY, sandY, solidAt, SHORE_START_X, SHORE_EXIT_X } from "../terrain.js?v=1.0.45";
-import { randIn, r1, hash } from "../util.js?v=1.0.45";
-import { PH } from "./types.js?v=1.0.45";
-import { coachDist } from "./coach.js?v=1.0.45";
-import { feedArrivals } from "./spawn.js?v=1.0.45";
+} from "../rules.js?v=1.0.46";
+import { coachY, coachTargetY, sandY, SHORE_START_X, SHORE_EXIT_X } from "../terrain.js?v=1.0.46";
+import { randIn, r1, hash } from "../util.js?v=1.0.46";
+import { PH } from "./types.js?v=1.0.46";
+import { coachDist, coachMoveX, coachMoveY } from "./coach.js?v=1.0.46";
+import { feedArrivals } from "./spawn.js?v=1.0.46";
 const BOAT_X = -30, DECK_Y = -9;
 const COACH_DESCENT = 34;
 const ENTRY_GAP = 0.45;
@@ -122,10 +122,9 @@ function stepDive(g, dt) {
     g.air = Math.max(AIR_END, AIR_MID - (AIR_MID - AIR_END) * g.et / g.t2);
     if (g.seed < 0) {
       const swim = (toX) => {
-        const step = COACH_SPEED * dt;
-        c.x = Math.abs(toX - c.x) <= step ? toX : c.x + Math.sign(toX - c.x) * step;
-        const want = coachTargetY(g.seed, c.x, -1), ny = c.y + Math.max(-40 * dt, Math.min(40 * dt, want - c.y));
-        if (!solidAt(g.seed, c.x, ny, 8, 3) || ny < c.y) c.y = ny;
+        const step = COACH_SPEED * dt, nx = Math.abs(toX - c.x) <= step ? toX : c.x + Math.sign(toX - c.x) * step;
+        const ok = coachMoveX(g, nx);
+        coachMoveY(g, coachTargetY(g.seed, c.x, -1, c.y), !ok, dt);
         return c.x === toX;
       };
       if (g.ph === PH.DEPLOY) {

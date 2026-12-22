@@ -1,9 +1,9 @@
-import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.45";
-import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, BREACH_P, FLUKE_T } from "../rules.js?v=1.0.45";
-import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.45";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.45";
-import { PH } from "./types.js?v=1.0.45";
-import { stepSchools } from "./boids.js?v=1.0.45";
+import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.46";
+import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, BREACH_P, FLUKE_T } from "../rules.js?v=1.0.46";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.46";
+import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.46";
+import { PH } from "./types.js?v=1.0.46";
+import { stepSchools } from "./boids.js?v=1.0.46";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -102,8 +102,19 @@ function startLeap(c) {
   c.ty = c.y;
   c.vx = (c.vx < 0 ? -1 : 1) * L.vx;
 }
+const tooShallow = (g, s, x, nx) => g.seed < 0 && nx < x && sandY(g.seed, nx) < Math.max(SHORE_MIN, SURFACE_Y + bodyRoom(s));
+function driftX(g, c, s, dx) {
+  if (!tooShallow(g, s, c.x, c.x + dx)) {
+    c.x += dx;
+    return;
+  }
+  c.vx = Math.abs(c.vx);
+  c.ux = Math.abs(c.ux ?? 0);
+  if (c.cruise) c.cruise.vx = Math.abs(c.cruise.vx);
+}
 function tryMove(g, c, nx, ny, dt) {
   const s = SPECIES[c.sp], hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8);
+  if (tooShallow(g, s, c.x, nx)) return false;
   const free = c.st === "surface" || c.st === "leap", [lo, hi] = free ? [6, SAND_Y - 1] : [topY(s), SAND_Y - 1];
   ny = clamp(ny, Math.min(lo, c.y), Math.max(hi, c.y));
   if (!free) {
@@ -532,7 +543,7 @@ function stepOne(g, c, s, dt, divers, tick) {
           if (s.blow) g.ev.push(["b", 0, r1(c.x), 0, c.sp, Math.sign(ux)]);
         }
       } else if (c.up === 1) {
-        if (s.skim && c.cruise) c.x += c.cruise.vx * 0.6 * dt;
+        if (s.skim && c.cruise) driftX(g, c, s, c.cruise.vx * 0.6 * dt);
         if ((c.t -= dt) <= 0) {
           if (s.breath) c.air = randIn(s.breath);
           if (s.school) {
@@ -550,7 +561,7 @@ function stepOne(g, c, s, dt, divers, tick) {
       } else if (c.cruise) {
         if (c.t > 0) c.t -= dt;
         c.y += 14 * dt;
-        c.x += c.cruise.vx * 0.6 * dt;
+        driftX(g, c, s, c.cruise.vx * 0.6 * dt);
         if (c.y >= c.cruise.by) {
           c.y = c.cruise.by;
           c.st = "cruise";
@@ -567,13 +578,13 @@ function stepOne(g, c, s, dt, divers, tick) {
     }
     case "leap": {
       const L = LEAPS[s.leap], u = 1 - (c.t -= dt) / L.T;
-      c.x += c.vx * dt;
+      driftX(g, c, s, c.vx * dt);
       if (u < 1) {
         c.y = c.ty + (9 - c.ty) * u - Math.sin(Math.PI * u) * (c.ty * 0.5 + L.h);
         break;
       }
       g.ev.push(["s", 0, r1(c.x), 0]);
-      c.y = 9;
+      c.y = Math.max(9, topY(s));
       if (c.cruise) {
         c.st = "surface";
         c.up = 2;

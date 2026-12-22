@@ -1,14 +1,30 @@
-import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT } from "../rules.js?v=1.0.45";
-import { SPECIES } from "../species.js?v=1.0.45";
-import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.45";
-import { randIn, clamp } from "../util.js?v=1.0.45";
-import { PH } from "./types.js?v=1.0.45";
+import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT } from "../rules.js?v=1.0.46";
+import { SPECIES } from "../species.js?v=1.0.46";
+import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.46";
+import { randIn, clamp } from "../util.js?v=1.0.46";
+import { PH } from "./types.js?v=1.0.46";
 function coachDist(c, d) {
   return Math.hypot(Math.max(Math.abs(d.x - c.x) - 8, 0), Math.max(Math.abs(d.y - c.y) - 3, 0));
 }
 function segDist(px, py, x0, y0, x1, y1) {
   const dx = x1 - x0, dy = y1 - y0, t = clamp(((px - x0) * dx + (py - y0) * dy) / (dx * dx + dy * dy || 1), 0, 1);
   return Math.hypot(px - x0 - dx * t, py - y0 - dy * t);
+}
+const COACH_VY = 40;
+const inRock = (g, x, y) => solidAt(g.seed, x, y, 8, 3);
+function coachMoveX(g, nx) {
+  const c = g.coach;
+  if (inRock(g, nx, c.y) && !inRock(g, c.x, c.y)) return false;
+  c.x = nx;
+  return true;
+}
+function coachMoveY(g, wantY, blocked, dt) {
+  const c = g.coach, step = COACH_VY * dt;
+  let ny = c.y + clamp(wantY - c.y, -step, step);
+  if (blocked && !inRock(g, c.x + c.dir * 4, c.y - 12)) ny = c.y - step;
+  if (inRock(g, c.x, ny) && !(inRock(g, c.x, c.y) && ny < c.y)) return false;
+  c.y = Math.max(ny, SURFACE_Y);
+  return true;
 }
 function coachSees(g, d) {
   const c = g.coach, f = (c.st === 2 ? -1 : 1) * c.dir, ex = c.x + f * 7, dx = (d.x - ex) * f, dy = d.y - c.y - (g.night ? dx * Math.tan(NIGHT_TILT) : 0);
@@ -81,7 +97,7 @@ function stepCoach(g, dt) {
         c.tgt = 0;
         c.tt = 0;
       }
-      const path = coachTargetY(g.seed, c.x + c.dir * COACH_SPEED * dt, c.dir);
+      const path = coachTargetY(g.seed, c.x + c.dir * COACH_SPEED * dt, c.dir, c.y);
       let wantY = path;
       if (rare) {
         c.tt += dt;
@@ -99,6 +115,7 @@ function stepCoach(g, dt) {
           c.tt = 0;
         }
       }
+      let blocked = false;
       const nx = c.x + c.dir * COACH_SPEED * dt, drop = () => {
         if (rare) {
           rare.shown = true;
@@ -108,13 +125,12 @@ function stepCoach(g, dt) {
         wantY = path;
       };
       if (rare && (rare.x - c.x) * c.dir - SPECIES[rare.sp].hw < 6) {
-      } else if (c.y < path - 1 && solidAt(g.seed, nx, c.y, 8, 3) && !solidAt(g.seed, c.x, c.y, 8, 3)) drop();
-      else c.x = nx;
+      } else if (!coachMoveX(g, nx)) {
+        drop();
+        blocked = true;
+      }
       if (back) c.x = Math.max(c.x, SHORE_EXIT_X, due - 40);
-      const ny = c.y + clamp(wantY - c.y, -40 * dt, 40 * dt);
-      const here = solidAt(g.seed, c.x, c.y, 8, 3);
-      if (!solidAt(g.seed, c.x, ny, 8, 3) || here && ny < c.y) c.y = ny;
-      else if (ny < c.y) drop();
+      if (!coachMoveY(g, wantY, blocked, dt) && wantY < c.y) drop();
     }
     if (c.timer <= 0) {
       c.st = 1;
@@ -132,6 +148,8 @@ function stepCoach(g, dt) {
 }
 export {
   coachDist,
+  coachMoveX,
+  coachMoveY,
   coachSees,
   stepCoach
 };

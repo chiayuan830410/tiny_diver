@@ -158,6 +158,7 @@ function makeFeature(seed: number, i: number): Feature {
     else if (k === 'sand') k = h < 0.88 ? 'coral' : 'anem';
   }
   const hgt = k === 'rock' ? 5 + Math.floor(h3 * 8) : k === 'flat' ? 6 + Math.floor(h3 * 4) : k === 'coral' ? 8 + Math.floor(h3 * 10) : 0;
+  if (seed < 0 && hgt > 0 && gy - hgt < SHORE_MIN) return { k: 'sand', x, hgt: 0, v: h3, gy, g0 };   // 岸潛：石塊的頂端離水面不到 2 公尺就不放
   return { k, x, hgt, v: h3, gy, g0 };
 }
 
@@ -179,17 +180,26 @@ export function coachY(seed: number, x: number): number {
   const y = sand - COACH_ALT + Math.sin(x * 0.03) * 3 - Math.pow(Math.max(0, Math.sin(x * 0.008 - 1.5)), 8) * COACH_RISE * deep;
   return seed < 0 ? Math.max(SURFACE_Y, Math.min(y, sand - 6)) : y;   // 岸潛的淺處：貼著海床，最淺到水面
 }
-export function coachTargetY(seed: number, x: number, dir = 1): number {   // dir：教練往哪邊游（岸潛回程是 -1）
+const CAVE_ROOF = [72, 78];   // 岩拱的屋頂：底面、頂面比沙地高多少（對應 LM_SOLID 的 cave）
+/** 礁石加上面的石塊比沙地高多少 */
+const reefTop = (seed: number, x: number): number => sandY(seed, x) - groundY(seed, x);
+/** dir：教練往哪邊游（岸潛回程是 -1）；y：教練現在的深度（判斷是不是已經在岩拱的屋頂上方） */
+export function coachTargetY(seed: number, x: number, dir = 1, y = 1e9): number {
+  let reef = 0;   // 前後一小段礁石（含石塊）最高有多高
+  for (let k = -18; k <= 54; k += 6) reef = Math.max(reef, reefTop(seed, x + k * dir));
   const a = lmAt(seed, x - 14 * dir), b = lmAt(seed, x + 60 * dir), base = coachY(seed, x);
-  if ((a && a.type === 'cave') || (b && b.type === 'cave')) return Math.max(base, SAND_Y - 26);   // 岩拱：從底下鑽過
-  const h = Math.max(a ? LM_H[a.type] : 0, b ? LM_H[b.type] : 0);
-  if (h > 0) return Math.min(base, SAND_Y - h - 14);
-  if (seed >= 0) {
-    let top = 0;
-    for (let k = -18; k <= 54; k += 6) top = Math.max(top, gh(seed, x + k * dir));   // 貼著礁石的起伏
-    return base - top;
+  if ((a && a.type === 'cave') || (b && b.type === 'cave')) {
+    const on = lmAt(seed, x - 8) || lmAt(seed, x + 8);
+    if (on && on.type === 'cave' && y < SAND_Y - CAVE_ROOF[0]) return SAND_Y - CAVE_ROOF[1] - 14;   // 已經在屋頂上方：從上面越過
+    if (on || lmAt(seed, x + 16 * dir)) {   // 岩拱：從底下鑽過（只看貼近的礁石）
+      let near = 0;
+      for (let k = -8; k <= 18; k += 2) near = Math.max(near, reefTop(seed, x + k * dir));
+      return Math.max(SAND_Y - 32, Math.min(Math.max(base, SAND_Y - 26), SAND_Y - near - 4));
+    }
+    return Math.min(Math.max(base, SAND_Y - 26), sandY(seed, x) - reef - 6);
   }
-  let reef = 0;   // 岸潛：斜坡的深度看教練所在的位置，前後一小段只看礁石有多高
-  for (let k = -18; k <= 54; k += 6) reef = Math.max(reef, gh(seed, x + k * dir));
-  return Math.max(SURFACE_Y, Math.min(base - reef, sandY(seed, x) - reef - 6));
+  const h = Math.max(a ? LM_H[a.type] : 0, b ? LM_H[b.type] : 0);
+  if (h > 0) return Math.min(base, SAND_Y - h - 14, sandY(seed, x) - reef - 6);
+  if (seed >= 0) return base - reef;   // 貼著礁石的起伏
+  return Math.max(SURFACE_Y, Math.min(base - reef, sandY(seed, x) - reef - 6));   // 岸潛：斜坡的深度看教練所在的位置
 }

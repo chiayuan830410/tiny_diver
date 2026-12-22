@@ -1,9 +1,9 @@
-import { SPECIES } from "../species.js?v=1.0.45";
-import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.45";
-import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, SCARE_T } from "../rules.js?v=1.0.45";
-import { clamp, randIn } from "../util.js?v=1.0.45";
-import { PH } from "./types.js?v=1.0.45";
-import { tryMove, depthBand, bodyRoom, startLeap } from "./creatures.js?v=1.0.45";
+import { SPECIES } from "../species.js?v=1.0.46";
+import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.46";
+import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, SCARE_T } from "../rules.js?v=1.0.46";
+import { clamp, randIn } from "../util.js?v=1.0.46";
+import { PH } from "./types.js?v=1.0.46";
+import { tryMove, depthBand, bodyRoom, startLeap } from "./creatures.js?v=1.0.46";
 let phase = 0;
 const TRAVEL_DIR = -1;
 const flow = (g, x) => 0.5 + 0.5 * Math.sin(g.time * 0.07 + x * 2e-3 + g.seed);
@@ -114,7 +114,7 @@ function stepSchools(g, active, divers, dt) {
       fy += clamp((ty - c.y) * 1.6, -60, 60);
       fear *= 0.45;
     }
-    const alt = P.alt ?? 8, hh = Math.min(s.hh, 8), gap = floorGap(g.seed, c.x, c.y + hh, alt + 10), low = gap < alt + 8;
+    const alt = P.alt ?? 8, hh = Math.min(s.hh, 8), gap = Math.min(floorGap(g.seed, c.x, c.y + hh, alt + 10), floorGap(g.seed, c.x + Math.sign(c.vx) * 12, c.y + hh, alt + 10)), low = gap < alt + 8;
     const roof = roofGap(g.seed, c.x, c.y - hh, ROOF_GAP + 8), high = roof < ROOF_GAP + 8;
     const flee = (dx, dy, k) => {
       let kx = dx * k, ky = dy * k;

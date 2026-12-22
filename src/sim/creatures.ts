@@ -1,6 +1,6 @@
 // 生物的行為：每隻同一時間只在一個狀態（見 types.ts 的 CState），所有移動都經過 tryMove，所以不會穿牆。
 import { SPECIES, SP, Species, NIGHT_OF } from '../species.js';
-import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, BREACH_P, FLUKE_T } from '../rules.js';
+import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, BREACH_P, FLUKE_T } from '../rules.js';
 import { solidAt, groundY, roofGap, sandY, feature } from '../terrain.js';
 import { rand, randIn, clamp, r1 } from '../util.js';
 import { Game, Creature, Diver, CState, PH } from './types.js';
@@ -93,8 +93,16 @@ export function startLeap(c: Creature): void {
 
 /* ---------- 移動：唯一會改生物位置的地方 ---------- */
 /** 往 (nx, ny) 移動；撞到礁石或地形就試著從上面或下面繞。完全動不了才回傳 false */
+/** 岸潛：往岸邊走、而且前面的水太淺（不到 2 公尺，或放不下牠的身體） */
+const tooShallow = (g: Game, s: Species, x: number, nx: number): boolean => g.seed < 0 && nx < x && sandY(g.seed, nx) < Math.max(SHORE_MIN, SURFACE_Y + bodyRoom(s));
+/** 換氣、濾食、跳出水面時的水平移動：太淺就掉頭往外海 */
+function driftX(g: Game, c: Creature, s: Species, dx: number): void {
+  if (!tooShallow(g, s, c.x, c.x + dx)) { c.x += dx; return; }
+  c.vx = Math.abs(c.vx); c.ux = Math.abs(c.ux ?? 0); if (c.cruise) c.cruise.vx = Math.abs(c.cruise.vx);
+}
 export function tryMove(g: Game, c: Creature, nx: number, ny: number, dt: number): boolean {
   const s = SPECIES[c.sp], hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8);
+  if (tooShallow(g, s, c.x, nx)) return false;
   const free = c.st === 'surface' || c.st === 'leap', [lo, hi] = free ? [6, SAND_Y - 1] : [topY(s), SAND_Y - 1];   // 換氣、跳出水面時才可以到水面
   ny = clamp(ny, Math.min(lo, c.y), Math.max(hi, c.y));
   if (!free) { const f0 = moveFit(s, c.y), f1 = moveFit(s, ny); if (f1 < f0) ny = c.y + (ny - c.y) * f1; }   // 離常出現的深度越遠，再往外游越慢（沒有擋住的界線）
@@ -347,7 +355,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
         if (c.y <= topY) { c.y = topY; c.up = 1; c.t = s.skim ? SKIM_T : 2.5; if (s.blow) g.ev.push(['b', 0, r1(c.x), 0, c.sp, Math.sign(ux)]); }
       }
       else if (c.up === 1) {
-        if (s.skim && c.cruise) c.x += c.cruise.vx * 0.6 * dt;   // 鯨鯊：在水面邊游邊濾食
+        if (s.skim && c.cruise) driftX(g, c, s, c.cruise.vx * 0.6 * dt);   // 鯨鯊：在水面邊游邊濾食
         if ((c.t -= dt) <= 0) {
           if (s.breath) c.air = randIn(s.breath);
           if (s.school) { c.st = 'school'; c.vy = 12; c.vx = Math.sign(ux) * s.school.speed; }   // 海豚、虎鯨：換完氣回到群裡
@@ -357,7 +365,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       }
       else if (c.cruise) {   // 鯨：回到原本巡游的深度繼續游
         if (c.t > 0) c.t -= dt;
-        c.y += 14 * dt; c.x += c.cruise.vx * 0.6 * dt;
+        c.y += 14 * dt; driftX(g, c, s, c.cruise.vx * 0.6 * dt);
         if (c.y >= c.cruise.by) { c.y = c.cruise.by; c.st = 'cruise'; c.vx = c.cruise.vx; }
       }
       else {
@@ -371,9 +379,9 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
     }
     case 'leap': {   // 衝出水面，走一條拋物線，再落回水裡（各種跳法的軌跡在 LEAPS）
       const L = LEAPS[s.leap!], u = 1 - (c.t -= dt) / L.T;
-      c.x += c.vx * dt;
+      driftX(g, c, s, c.vx * dt);
       if (u < 1) { c.y = c.ty + (9 - c.ty) * u - Math.sin(Math.PI * u) * (c.ty * 0.5 + L.h); break; }
-      g.ev.push(['s', 0, r1(c.x), 0]); c.y = 9;
+      g.ev.push(['s', 0, r1(c.x), 0]); c.y = Math.max(9, topY(s));
       if (c.cruise) { c.st = 'surface'; c.up = 2; c.t = 0; c.ux = Math.sign(c.vx); }   // 巡游的（鯨）：回到原本的深度
       else { c.st = 'school'; c.t = 3; c.panic = 0.3; c.vx = Math.sign(c.vx) * 16; c.vy = 2; }
       break;

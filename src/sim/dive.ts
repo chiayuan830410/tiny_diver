@@ -7,7 +7,7 @@ import {
 import { coachY, coachTargetY, sandY, solidAt, SHORE_START_X, SHORE_STOP_X, SHORE_EXIT_X } from '../terrain.js';
 import { randIn, r1, hash } from '../util.js';
 import { Game, Diver, PH, Player, Result } from './types.js';
-import { coachDist } from './coach.js';
+import { coachDist, coachMoveX, coachMoveY } from './coach.js';
 import { feedArrivals } from './spawn.js';
 
 export const BOAT_X = -30, DECK_Y = -9;        // 船的位置、甲板高度
@@ -66,10 +66,8 @@ export function stepDive(g: Game, dt: number): void {
     g.air = Math.max(AIR_END, AIR_MID - (AIR_MID - AIR_END) * g.et / g.t2);
     if (g.seed < 0) {   // 岸潛的回岸：游到 5 公尺處 → 安全停留 → 游到岸邊 → 走上岸
       const swim = (toX: number) => {
-        const step = COACH_SPEED * dt;
-        c.x = Math.abs(toX - c.x) <= step ? toX : c.x + Math.sign(toX - c.x) * step;
-        const want = coachTargetY(g.seed, c.x, -1), ny = c.y + Math.max(-40 * dt, Math.min(40 * dt, want - c.y));
-        if (!solidAt(g.seed, c.x, ny, 8, 3) || ny < c.y) c.y = ny;
+        const step = COACH_SPEED * dt, nx = Math.abs(toX - c.x) <= step ? toX : c.x + Math.sign(toX - c.x) * step;
+        const ok = coachMoveX(g, nx); coachMoveY(g, coachTargetY(g.seed, c.x, -1, c.y), !ok, dt);
         return c.x === toX;
       };
       if (g.ph === PH.DEPLOY) {   // 回程：130 → 50 bar。教練在 coach.ts 照進度表游；50 bar 還沒到岸邊就直接游過去
