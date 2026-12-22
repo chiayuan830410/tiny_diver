@@ -1,5 +1,5 @@
 // 教練：走走停停、不定時回頭、視線判定。
-import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, CHECK_FAR_M } from '../rules.js';
+import { SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, CHECK_FAR_M } from '../rules.js';
 import { SPECIES } from '../species.js';
 import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from '../terrain.js';
 import { randIn, clamp, normCdf } from '../util.js';
@@ -25,13 +25,63 @@ export function coachMoveX(g: Game, nx: number): boolean {
   if (inRock(g, nx, c.y) && !inRock(g, c.x, c.y)) return false;
   c.x = nx; return true;
 }
-/** 往 wantY 游一步；blocked（前面被擋住）而上方有空就往上翻過去。到不了回傳 false */
+/** 往 wantY 游一步。blocked（前面被實心地形擋住）時改成沿著牆繞：先往上翻，上面也是實心（屋頂、水面）就往下鑽；選了方向就繞到前面空出來為止。動不了回傳 false */
 export function coachMoveY(g: Game, wantY: number, blocked: boolean, dt: number): boolean {
   const c = g.coach, step = COACH_VY * dt;
-  let ny = c.y + clamp(wantY - c.y, -step, step);
-  if (blocked && !inRock(g, c.x + c.dir * 4, c.y - 12)) ny = c.y - step;
-  if (inRock(g, c.x, ny) && !(inRock(g, c.x, c.y) && ny < c.y)) return false;   // 已經在實心裡才准往上擠出來
-  c.y = Math.max(ny, SURFACE_Y); return true;
+  const open = (y: number): boolean => y >= SURFACE_Y && (!inRock(g, c.x, y) || (inRock(g, c.x, c.y) && y < c.y));   // 已經在實心裡才准往上擠出來
+  if (!blocked) c.av = 0;
+  else if (!c.av) c.av = open(c.y - step) ? -1 : 1;
+  else if (!open(c.y + c.av * step)) c.av = -c.av;   // 這個方向到底了：換另一邊
+  const ny = blocked ? c.y + c.av! * step : c.y + clamp(wantY - c.y, -step, step);
+  if (!open(ny)) return false;
+  c.y = ny; return true;
+}
+
+const GRID = 4, DETOUR_BACK = 200, DETOUR_AHEAD = 240, DETOUR_V = 3, DETOUR_WAIT = 2;   // 找路：格子大小、往後往前找多遠（像素）、照著路游的最高速（平常游速的幾倍）、找不到時隔幾秒再找
+/** 在教練周圍的格子裡找一條繞過障礙的最短路（廣度優先）：通到目標那一側、往前 need 像素以外的空格。找不到回傳 undefined */
+function findDetour(g: Game, dir: number, tx: number): { x: number; y: number }[] | undefined {
+  const c = g.coach, W = Math.ceil((DETOUR_BACK + DETOUR_AHEAD) / GRID), H = Math.ceil((SAND_Y - SURFACE_Y) / GRID);
+  const i0 = DETOUR_BACK / GRID, j0 = Math.floor((c.y - SURFACE_Y) / GRID), need = Math.min(Math.abs(tx - c.x), DETOUR_AHEAD - GRID * 2);
+  const X = (i: number): number => c.x + dir * (i - i0) * GRID, Y = (j: number): number => c.y + (j - j0) * GRID;
+  const state = new Int8Array(W * H), prev = new Int32Array(W * H).fill(-1);   // state：0 還沒看、1 空的、2 實心
+  const free = (i: number, j: number): boolean => {
+    if (i < 0 || j < 0 || i >= W || j >= H) return false;
+    const k = j * W + i;
+    if (!state[k]) state[k] = Y(j) >= SURFACE_Y + 2 && !inRock(g, X(i), Y(j)) && !solidAt(g.seed, X(i), Y(j), 1, 1) ? 1 : 2;
+    return state[k] === 1;
+  };
+  const start = j0 * W + i0, queue = [start]; state[start] = 1; prev[start] = start;
+  for (let q = 0; q < queue.length; q++) {
+    const k = queue[q], i = k % W, j = (k - i) / W;
+    if ((i - i0) * GRID >= need) {   // 到了：往回接成路線
+      const path: { x: number; y: number }[] = [];
+      for (let n = k; n !== start; n = prev[n]) path.unshift({ x: X(n % W), y: Y(Math.floor(n / W)) });
+      return path;
+    }
+    for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+      if (!di && !dj) continue;
+      const n = (j + dj) * W + i + di;
+      if (!free(i + di, j + dj) || prev[n] >= 0 || (di && dj && !(free(i + di, j) && free(i, j + dj)))) continue;   // 斜走：兩邊都要是空的，不切牆角
+      prev[n] = k; queue.push(n);
+    }
+  }
+  return undefined;
+}
+/** 往 tx 那一側游一步（水平最多 step 像素），深度往 wantY 靠。被地形擋住就找路繞過去（規格 6「閃躲地形」） */
+export function coachGo(g: Game, tx: number, wantY: number, step: number, dt: number): void {
+  const c = g.coach, dir = tx < c.x ? -1 : 1;
+  if (c.path?.length && c.pdir === dir) {   // 照著路走
+    let left = Math.min(step, COACH_BASE * DETOUR_V * dt);
+    while (left > 0 && c.path.length) {
+      const p = c.path[0], d = Math.hypot(p.x - c.x, p.y - c.y);
+      if (d <= left) { c.x = p.x; c.y = p.y; left -= d; c.path.shift(); } else { c.x += (p.x - c.x) / d * left; c.y += (p.y - c.y) / d * left; left = 0; }
+    }
+    return;
+  }
+  c.path = undefined;
+  if (Math.abs(tx - c.x) < 1 || coachMoveX(g, c.x + clamp(tx - c.x, -step, step))) { coachMoveY(g, wantY, false, dt); return; }
+  if (g.time >= (c.pwait ?? 0)) { c.path = findDetour(g, dir, tx); c.pdir = dir; if (!c.path) c.pwait = g.time + DETOUR_WAIT; }
+  if (!c.path) coachMoveY(g, wantY, true, dt);
 }
 
 export function coachSees(g: Game, d: Diver): boolean {
@@ -55,7 +105,7 @@ export function endCheck(g: Game): void {
   const c = g.coach;
   for (const id of c.tow ?? []) { const d = g.divers.get(id); if (d) d.tow = false; }
   if (c.round) c.dir = g.seed < 0 && g.ph >= PH.DEPLOY ? -1 : 1;
-  c.round = false; c.chk = undefined; c.tow = undefined; c.ckt = 0; c.cbest = undefined; c.rt = 0;
+  c.round = false; c.chk = undefined; c.tow = undefined; c.ckt = 0; c.cbest = undefined; c.rt = 0; c.path = undefined;
 }
 /** 這一拍要追誰。只要有一個人離教練太遠就開始把全隊抓到一起：正在追的那個；沒有就挑離教練最近的。手上拖著人時，剛放棄過的不追 */
 function pickCheck(g: Game): Diver | undefined {
@@ -78,8 +128,7 @@ function chaseStep(g: Game, x: number, y: number, dist: number, dt: number): num
   const x0 = c.x, y0 = c.y;
   if (dist < (c.cbest ?? Infinity) - 1) { c.cbest = dist; c.ckt = 0; }   // 有在靠近：重新算時間
   c.tgt = 0; c.tt = 0; c.dir = x < c.x ? -1 : 1;
-  const ok = Math.abs(x - c.x) < 1 || coachMoveX(g, c.x + clamp(x - c.x, -step, step));
-  coachMoveY(g, Math.max(y, SURFACE_Y + 12), !ok, dt);
+  coachGo(g, x, Math.max(y, SURFACE_Y + 12), step, dt);
   if (Math.hypot(c.x - x0, c.y - y0) < STUCK_V * dt) c.ckt = (c.ckt ?? 0) + dt;   // 幾乎沒動才算卡住；正在翻過礁石（有在動）不算
   return c.ckt ?? 0;
 }

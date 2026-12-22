@@ -114,6 +114,9 @@ export interface Coach {
   tgt: number;             // 正要帶去看的稀有生物 id（0 = 沒有）
   dpv: number;             // 水推剩餘秒數（隊上每個人都到 500 萬的倍數，全隊和教練一起拿）
   chk?: string;            // 正要過去看的潛水員 id（離教練太遠的）
+  path?: { x: number; y: number }[];   // 正在照著走的繞路路線（還沒走到的點）
+  pdir?: number; pwait?: number;       // 這條路是往哪邊的；找不到路時，幾秒（遊戲時間）之後才再找
+  av?: number;             // 前面被地形擋住時正在往哪邊繞：-1 往上、1 往下、0 沒在繞
   ckt?: number;            // 追這個人，已經幾秒沒有更靠近
   cbest?: number;          // 追這個人到目前最近的距離
   round?: boolean;         // 正在把全隊抓到一起（有人離太遠就開始，抓到最後一個人為止）

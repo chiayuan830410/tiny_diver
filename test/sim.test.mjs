@@ -7,7 +7,7 @@ const V = '?v=' + JSON.parse(readFileSync(new URL('../version.json', import.meta
 const { newGame, stepGame } = await import('../js/sim/game.js' + V);
 const { addCreature, onTouched } = await import('../js/sim/creatures.js' + V);
 const { school: school0, spawnCell, zoneSchools, screenSchools, feedArrivals } = await import('../js/sim/spawn.js' + V);
-const { coachSees, coachDist, chaseMult } = await import('../js/sim/coach.js' + V);
+const { coachSees, coachDist, chaseMult, coachGo } = await import('../js/sim/coach.js' + V);
 const { results } = await import('../js/sim/dive.js' + V);
 const { makeSnap, snapFor, LOOK } = await import('../js/sim/snapshot.js' + V);
 const { PH } = await import('../js/sim/types.js' + V);
@@ -881,5 +881,23 @@ test('船潛的地圖往左也有地形：礁石、小地形、大地形都跟�
       assert.ok(L.small > 40 && L.big >= 6, `種子 ${seed} 左邊小地形 ${L.small}、大地形 ${L.big}`);
       for (let x = -66; x <= 66; x += 6) assert.equal(gh(seed, x), 0, '下水點左右是沙地');
     }
+  } finally { terrainLab.leftBare = true; }
+});
+
+test('教練閃躲地形：五種地標，從左右兩邊、三種高度撞上去，都繞得過去（規格 6）', () => {
+  terrainLab.leftBare = false;
+  try {
+    const seed = 7, seen = new Set();
+    for (let z = 0; z < 60 && seen.size < 5; z++) {
+      const L = landmark(seed, z); if (!L || seen.has(L.type)) continue; seen.add(L.type);
+      for (const dir of [-1, 1]) for (const up of [8, 33, 55, 75]) {
+        const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed), c = g.coach, x0 = dir < 0 ? L.x + L.w + 30 : L.x - 30, goal = dir < 0 ? L.x - 30 : L.x + L.w + 30;
+        c.x = x0; c.y = groundY(seed, x0) - up; c.dir = dir; c.av = 0;
+        for (let i = 0; i < 30 && (solidAt(seed, c.x, c.y, 8, 3) || solidAt(seed, c.x, c.y, 6, 2)); i++) { c.x -= dir * 6; c.y = groundY(seed, c.x) - up; }   // 起點剛好在別的礁石裡就往後退一點
+        let t = 0; for (; t < 30 && (goal - c.x) * dir > 0; t += DT) { coachGo(g, goal + dir * 500, groundY(seed, c.x) - up, 40 * DT, DT); assert.ok(!solidAt(seed, c.x, c.y, 6, 2), `${L.type} 不能進到實心裡 dir=${dir} up=${up} t=${t.toFixed(2)} x=${(c.x - L.x).toFixed(1)} y=${(c.y - groundY(seed, c.x)).toFixed(1)} path=${c.path?.length}`); }
+        assert.ok((goal - c.x) * dir <= 0, `${L.type} 從${dir < 0 ? '右' : '左'}邊、離底 ${up}px：${t.toFixed(1)} 秒後停在 x=${(c.x - L.x).toFixed(0)} y=${(groundY(seed, c.x) - c.y).toFixed(0)}`);
+      }
+    }
+    assert.equal(seen.size, 5, '五種地標都試到');
   } finally { terrainLab.leftBare = true; }
 });
