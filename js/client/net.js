@@ -1,14 +1,14 @@
-import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS } from "../rules.js?v=1.0.124";
-import { clamp, r1 } from "../util.js?v=1.0.124";
-import { newGame, stepGame } from "../sim/game.js?v=1.0.124";
-import { results } from "../sim/dive.js?v=1.0.124";
-import { makeSnap, snapFor, snapDelta, newMemo } from "../sim/snapshot.js?v=1.0.124";
-import { $, qs } from "./dom.js?v=1.0.124";
-import { S, applySnap, applyEvents } from "./state.js?v=1.0.124";
-import { view } from "./view.js?v=1.0.124";
-import { split, joiner } from "./chunks.js?v=1.0.124";
-import { getInput } from "./input.js?v=1.0.124";
-import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.124";
+import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS } from "../rules.js?v=1.0.125";
+import { clamp, r1 } from "../util.js?v=1.0.125";
+import { newGame, stepGame } from "../sim/game.js?v=1.0.125";
+import { results } from "../sim/dive.js?v=1.0.125";
+import { makeSnap, snapFor, snapDelta, newMemo } from "../sim/snapshot.js?v=1.0.125";
+import { $, qs } from "./dom.js?v=1.0.125";
+import { S, applySnap, applyEvents } from "./state.js?v=1.0.125";
+import { view } from "./view.js?v=1.0.125";
+import { split, joiner } from "./chunks.js?v=1.0.125";
+import { getInput } from "./input.js?v=1.0.125";
+import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.125";
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const NET = { peer: null, isHost: false, solo: false, conns: /* @__PURE__ */ new Map(), fasts: /* @__PURE__ */ new Map(), conn: null, fast: null, code: "" };
 const STAT = { snaps: 0, bytes: 0, gap: 0, last: 0, sent: 0, tick: 0 };
@@ -303,6 +303,25 @@ function joinRoom(code) {
     }
   });
 }
+async function routeOf(conn) {
+  const stats = await conn?.peerConnection?.getStats?.();
+  if (!stats) return void 0;
+  let pair;
+  const by = /* @__PURE__ */ new Map();
+  stats.forEach((r) => {
+    by.set(r.id, r);
+  });
+  stats.forEach((r) => {
+    if (r.type === "transport" && r.selectedCandidatePairId) pair = by.get(r.selectedCandidatePairId);
+  });
+  if (!pair) stats.forEach((r) => {
+    if (r.type === "candidate-pair" && r.nominated && r.state === "succeeded") pair = r;
+  });
+  if (!pair) return void 0;
+  const mine = by.get(pair.localCandidateId), theirs = by.get(pair.remoteCandidateId), relay = mine?.candidateType === "relay" ? mine : theirs?.candidateType === "relay" ? theirs : void 0;
+  const server = String(relay?.url ?? relay?.address ?? "").replace(/^turns?:/, "").replace(/[:?].*$/, "");
+  return { route: relay ? `\u4E2D\u7E7C${server ? " " + server : ""}` : "\u76F4\u9023", wire: (pair.currentRoundTripTime ?? 0) * 1e3 };
+}
 function initNet() {
   let q = 0;
   setInterval(() => {
@@ -333,6 +352,16 @@ function initNet() {
     n.buf = NET.isHost ? Math.max(0, ...[...NET.conns.values(), ...NET.fasts.values()].map((c) => c.dataChannel?.bufferedAmount ?? 0)) / 1024 : 0;
     STAT.snaps = STAT.bytes = STAT.gap = STAT.sent = STAT.tick = 0;
   }, 1e3);
+  setInterval(() => {
+    const c = S.guest ? quick(NET.fast, NET.conn) : quick([...NET.fasts.values()][0], [...NET.conns.values()][0]);
+    routeOf(c).then((r) => {
+      if (r) {
+        S.net.route = r.route;
+        S.net.wire = r.wire;
+      }
+    }).catch(() => {
+    });
+  }, 2e3);
   setInterval(() => {
     if (!NET.isHost && NET.conn?.open) {
       try {

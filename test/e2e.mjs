@@ -70,6 +70,7 @@ try {
   const net = await guest.evaluate(() => ({ fast: !!__dtg.NET.fast?.open, max: __dtg.NET.fast?.dataChannel?.maxRetransmits, ord: __dtg.NET.fast?.dataChannel?.ordered, txt: document.querySelector('#net').textContent, n: __dtg.S.net }));
   check('快通道開著，而且是不照順序、不重傳的', net.fast && net.max === 0 && net.ord === false, JSON.stringify([net.fast, net.max, net.ord]));
   check('客人的連線診斷有數字（延遲、每秒快照數）', /延遲 \d+ ms｜快照 1[0-9]\/s/.test(net.txt) && net.txt.includes('快通道'), net.txt);
+  await guest.waitForTimeout(2500); check('診斷列寫出線路是直連還是中繼', /｜直連（線路 \d+ ms）/.test(await guest.textContent('#net')), await guest.textContent('#net'));
   check('房主的連線診斷', /房主｜畫面 \d+ fps｜1 人/.test(await host.textContent('#net')), await host.textContent('#net'));
   const drawn = id => guest.evaluate(id => { const d = __dtg.S.divers.get(id); return [d.rx, d.ry, d.x, d.y]; }, gid);
   const before = await drawn(); await guest.keyboard.down('KeyA'); await guest.waitForTimeout(60); const soon = await drawn();

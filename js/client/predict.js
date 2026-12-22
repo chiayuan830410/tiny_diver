@@ -1,7 +1,7 @@
-import { PRED_PULL, PRED_SNAP } from "../rules.js?v=1.0.124";
-import { moveDiver, diverSpeed } from "../sim/move.js?v=1.0.124";
-import { getInput } from "./input.js?v=1.0.124";
-import { S } from "./state.js?v=1.0.124";
+import { PRED_PULL, PRED_SNAP } from "../rules.js?v=1.0.125";
+import { moveDiver, diverSpeed } from "../sim/move.js?v=1.0.125";
+import { getInput } from "./input.js?v=1.0.125";
+import { S } from "./state.js?v=1.0.125";
 const HIST_MS = 1500;
 const P = { x: 0, y: 0, live: false, hist: [] };
 function predictMe(now, dt) {

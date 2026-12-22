@@ -199,6 +199,19 @@ export function joinRoom(code: string): void {
   });
 }
 
+/** 這條連線實際走哪條路：直連，還是經過中繼伺服器（TURN）；順便讀線路本身的來回時間（毫秒）。讀不到回傳 undefined */
+async function routeOf(conn: Conn): Promise<{ route: string; wire: number } | undefined> {
+  const stats = await conn?.peerConnection?.getStats?.();
+  if (!stats) return undefined;
+  let pair: any; const by = new Map<string, any>();
+  stats.forEach((r: any) => { by.set(r.id, r); });
+  stats.forEach((r: any) => { if (r.type === 'transport' && r.selectedCandidatePairId) pair = by.get(r.selectedCandidatePairId); });
+  if (!pair) stats.forEach((r: any) => { if (r.type === 'candidate-pair' && r.nominated && r.state === 'succeeded') pair = r; });
+  if (!pair) return undefined;
+  const mine = by.get(pair.localCandidateId), theirs = by.get(pair.remoteCandidateId), relay = mine?.candidateType === 'relay' ? mine : theirs?.candidateType === 'relay' ? theirs : undefined;
+  const server = String(relay?.url ?? relay?.address ?? '').replace(/^turns?:/, '').replace(/[:?].*$/, '');
+  return { route: relay ? `中繼${server ? ' ' + server : ''}` : '直連', wire: (pair.currentRoundTripTime ?? 0) * 1000 };
+}
 /** 定時工作：送出自己的操作、量延遲、心跳、清掉斷線的人、結算連線診斷 */
 export function initNet(): void {
   let q = 0;
@@ -214,6 +227,10 @@ export function initNet(): void {
     n.buf = NET.isHost ? Math.max(0, ...[...NET.conns.values(), ...NET.fasts.values()].map(c => c.dataChannel?.bufferedAmount ?? 0)) / 1024 : 0;
     STAT.snaps = STAT.bytes = STAT.gap = STAT.sent = STAT.tick = 0;
   }, 1000);
+  setInterval(() => {   // 每 2 秒看一次線路走哪條路
+    const c = S.guest ? quick(NET.fast, NET.conn) : quick([...NET.fasts.values()][0], [...NET.conns.values()][0]);
+    routeOf(c).then(r => { if (r) { S.net.route = r.route; S.net.wire = r.wire; } }).catch(() => { /* 讀不到就不顯示 */ });
+  }, 2000);
   setInterval(() => {   // 心跳：每 2 秒報到，房主把 8 秒沒消息的人移除（例如直接關掉分頁）
     if (!NET.isHost && NET.conn?.open) { try { NET.conn.send({ t: 'hb' }); } catch (e) { /* 已斷線 */ } }
     if (NET.isHost) { const now = performance.now(); for (const c of [...NET.conns.values()]) if (now - (c._seen || now) > 8000) { try { c.close(); } catch (e) { /* 已斷線 */ } c._drop?.(); } }
