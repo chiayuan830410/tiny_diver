@@ -525,10 +525,13 @@ test('用肺呼吸的要上水面換氣再下來：海龜回海床、鯨回原�
   const g2 = mk(); const d2 = me(g2); d2.x = 0; d2.y = 120; g2.coach.x = -60;
   const bw = addCreature(g2, 'bluewhale', 60, 50, { cruise: { vx: -11, amp: 0, wf: 0.25, by: 50 }, vx: -11 }); bw.air = 2;
   let top2 = 999; run(g2, 12, () => { d2.x = bw.x; top2 = Math.min(top2, bw.y); }); assert.ok(top2 <= 10.5, '藍鯨背部露出水面 y=' + top2.toFixed(0)); assert.equal(bw.st, 'cruise'); assert.ok(Math.abs(bw.y - 50) < 4, '回到原本的深度'); assert.ok(evs(g2, 'b').length >= 1, '鯨會噴水氣');
-  const g3 = mk(); const d3 = me(g3); d3.x = 0; d3.y = 110; g3.coach.x = -60; g3.seed = 0; g3.time = 0;
-  school(g3, 'dolphin', 0, 24, 4); const tops = new Map(); run(g3, 26, () => { d3.x = g3.cr.reduce((a, c) => a + c.x, 0) / 4; g3.coach.x = d3.x; for (const c of g3.cr) tops.set(c.id, Math.min(tops.get(c.id) ?? 999, c.y)); });
+  // 一人跟一隻：跳和換氣會讓海豚分散，離所有人太遠的會停止計算、再遠就釋放（原本只有一個人跟著平均位置，落單的那隻會被凍住，測試偶爾失敗）
+  const g3 = mk(4), ds3 = [...g3.divers.values()]; g3.seed = 0; g3.time = 0;
+  school(g3, 'dolphin', 0, 24, 4); const tops = new Map(g3.cr.map(c => [c.id, 999]));
+  const follow = () => g3.cr.forEach((c, i) => { ds3[i].x = c.x; ds3[i].y = 110; });
+  run(g3, 45, () => { follow(); for (const c of g3.cr) if (c.st === 'surface') tops.set(c.id, Math.min(tops.get(c.id), c.y)); });   // 只算換氣，不算跳。最慢 22 秒才到時間，剛好在跳的話要等跳完（最久約 11 秒）
   assert.ok([...tops.values()].every(y => y <= 7.5), '每隻海豚都上去換過氣 ' + [...tops.values()].map(y => y.toFixed(0))); assert.equal(g3.cr.length, 4);
-  for (const c of g3.cr) { c.air = 99; c.lcd = 99; } run(g3, 9, () => { d3.x = g3.cr.reduce((a, c) => a + c.x, 0) / 4; g3.coach.x = d3.x; });   // 不再換氣、不跳，等正在水面的回來
+  run(g3, 20, () => { follow(); for (const c of g3.cr) { c.air = 99; c.lcd = 99; } });   // 不再換氣、不跳，等正在水面的、正在跳的回來（每一拍都設：換氣換到一半的會自己重新計時）
   assert.equal(g3.cr.filter(c => c.st === 'school').length, 4, '換完氣都回到群裡 ' + g3.cr.map(c => c.st));
 });
 
