@@ -1,8 +1,8 @@
-import { VIEW_X, VIEW_Y } from "../rules.js?v=1.0.60";
-import { SPECIES } from "../species.js?v=1.0.60";
-import { r1 } from "../util.js?v=1.0.60";
-import { PH } from "./types.js?v=1.0.60";
-import { reachExt } from "./touch.js?v=1.0.60";
+import { VIEW_X, VIEW_Y } from "../rules.js?v=1.0.61";
+import { SPECIES } from "../species.js?v=1.0.61";
+import { r1 } from "../util.js?v=1.0.61";
+import { PH } from "./types.js?v=1.0.61";
+import { reachExt } from "./touch.js?v=1.0.61";
 const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8, SLEEP: 9, FLUKE: 10 };
 function look(c) {
   if (c.st === "hide") return LOOK.HIDE;

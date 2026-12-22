@@ -64,7 +64,7 @@ export function applySnap(s: Snap): void {
   S.crMap = new Map(); S.cr = [];
   for (const a of s.cr) {
     const p = old.get(a[0]);
-    const v: ViewCreature = { s: a, px: p ? p.s[2] : a[2], py: p ? p.s[3] : a[3] };
+    const v: ViewCreature = { s: a, px: p ? p.s[2] : a[2], py: p ? p.s[3] : a[3], tilt: p?.tilt };   // 身體斜的角度要接著上一次的，不然每次更新都從水平重來，看起來在抖
     if (Math.abs(a[2] - v.px) + Math.abs(a[3] - v.py) > 40) { v.px = a[2]; v.py = a[3]; }
     S.crMap.set(a[0], v); S.cr.push(v);
   }
