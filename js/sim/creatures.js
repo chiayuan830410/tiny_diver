@@ -1,9 +1,9 @@
-import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.41";
-import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, BREACH_P, FLUKE_T } from "../rules.js?v=1.0.41";
-import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.41";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.41";
-import { PH } from "./types.js?v=1.0.41";
-import { stepSchools } from "./boids.js?v=1.0.41";
+import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.43";
+import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, BREACH_P, FLUKE_T } from "../rules.js?v=1.0.43";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.43";
+import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.43";
+import { PH } from "./types.js?v=1.0.43";
+import { stepSchools } from "./boids.js?v=1.0.43";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -231,13 +231,9 @@ function scare(g, c, fromX) {
 }
 function onTouched(g, c, d) {
   const s = SPECIES[c.sp], dir = c.x >= d.x ? 1 : -1;
-  if (s.spiky && c.puff > 0) hurt(g, d, s.spiky.cost, s.spiky.text, 0.7);
   if (s.ride) c.ccd = 5;
   if (s.venom) hurt(g, d, s.venom.cost, s.venom.text, 0.7);
-  if (s.bite && Math.random() < s.bite.p) {
-    hurt(g, d, s.bite.cost, s.bite.text, 0.7);
-    if (s.bite.only) return;
-  }
+  if (s.bite && Math.random() < s.bite.p) hurt(g, d, s.bite.cost, s.bite.text, 0.7);
   switch (s.react) {
     case "stay":
       break;

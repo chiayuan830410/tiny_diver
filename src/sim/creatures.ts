@@ -167,10 +167,9 @@ function scare(g: Game, c: Creature, fromX: number): void {
 }
 export function onTouched(g: Game, c: Creature, d: Diver): void {
   const s = SPECIES[c.sp], dir = c.x >= d.x ? 1 : -1;
-  if (s.spiky && c.puff > 0) hurt(g, d, s.spiky.cost, s.spiky.text, 0.7);   // 鼓著的時候摸會被刺
   if (s.ride) c.ccd = 5;                                                  // 䲟魚被摸會鬆開，過幾秒才再找宿主
   if (s.venom) hurt(g, d, s.venom.cost, s.venom.text, 0.7);
-  if (s.bite && Math.random() < s.bite.p) { hurt(g, d, s.bite.cost, s.bite.text, 0.7); if (s.bite.only) return; }
+  if (s.bite && Math.random() < s.bite.p) hurt(g, d, s.bite.cost, s.bite.text, 0.7);
   switch (s.react) {
     case 'stay': break;
     case 'hide': goHide(g, c, s, s.hideT ?? 3); break;

@@ -101,7 +101,7 @@ test('教練視線：在視線內摸到才罰；空摸不罰；背後不罰', ()
   assert.equal(coachSees(g, me(g)), true);
   reach(g); assert.equal(me(g).score, 0, '視線內空摸不罰');
   addCreature(g, 'turtle', me(g).x + 20, me(g).y);
-  withRandom(0.99, () => reach(g));
+  reach(g);
   assert.equal(me(g).score, -300, '視線內摸到海龜罰 30 萬');
   g = mk(); me(g).x = -40; me(g).y = g.coach.y;
   assert.equal(coachSees(g, me(g)), false, '在教練背後看不到');
@@ -145,8 +145,9 @@ test('有毒的、會咬人的', () => {
   reach(g); assert.equal(me(g).score, -5, '海膽：沒有分，還要付醫藥費');
   assert.equal(evs(g, 'h')[0][5], '被海膽刺到');
   const g2 = mk(); me(g2).x = -200; g2.coach.x = -80;
-  addCreature(g2, 'clown', me(g2).x + 20, me(g2).y);
-  withRandom(0.1, () => reach(g2)); assert.equal(me(g2).score, 10 - 5, '小丑魚：加分但被咬');
+  addCreature(g2, 'fangblenny', me(g2).x + 20, me(g2).y);
+  withRandom(0.1, () => reach(g2)); assert.equal(me(g2).score, 10 - 10, '黑帶稀棘鳚：加分但被毒牙咬');
+  addCreature(g2, 'clown', me(g2).x + 20, me(g2).y); g2.time += 5; reach(g2); assert.equal(me(g2).score, 10, '小丑魚不咬人');
 });
 
 test('被摸的反應：躲起來、噴墨、鼓起來、上水面再回來', () => {
@@ -160,7 +161,7 @@ test('被摸的反應：躲起來、噴墨、鼓起來、上水面再回來', ()
   assert.equal(oct.st, 'idle'); assert.ok(!solidAt(7, oct.x, oct.y, 3.5, 2.5) && groundY(7, oct.x) - oct.y < 14, '章魚逃開後停在海床上 y=' + oct.y);
   const g3 = mk(); const d3 = me(g3); d3.x = -300; g3.coach.x = -180; d3.y = S - 6;
   const tur = addCreature(g3, 'turtle', d3.x + 22, S - 5);
-  withRandom(0.99, () => reach(g3)); assert.equal(tur.st, 'surface');
+  reach(g3); assert.equal(tur.st, 'surface');
   let top = 999; run(g3, 36, () => { top = Math.min(top, tur.y); d3.x = tur.x - 60; });   // 人跟著（離太遠的生物不計算）
   assert.ok(top <= 7.5, '海龜游到水面'); assert.equal(tur.st, 'idle', '換完氣回到海床'); assert.ok(!solidAt(7, tur.x, tur.y, 7.5, 3.5) && groundY(7, tur.x) - tur.y < 30, 'y=' + tur.y);
 });
@@ -390,7 +391,7 @@ test('管蟲要從遠處蓄滿才摸得到；刺河豚鼓著時再摸會被刺�
   d.x += 14; run(g, 5.5); assert.equal(worm.st, 'hide', '靠近就縮進去'); reach(g, 0.2); assert.equal(d.score, 5, '縮著摸不到');
   const g2 = mk(); const d2 = me(g2); d2.x = -200; g2.coach.x = -80;
   const porc = addCreature(g2, 'porc', d2.x + 22, d2.y); reach(g2); assert.equal(d2.score, 20); assert.ok(porc.puff > 0);
-  d2.x = porc.x - 20; d2.y = porc.y; g2.time += 5; reach(g2, 0.9); assert.equal(d2.score, 20 + 20 - 10, '鼓著時再摸：加分但被刺');
+  d2.x = porc.x - 20; d2.y = porc.y; g2.time += 5; reach(g2, 0.9); assert.equal(d2.score, 20 + 20, '鼓著時再摸：加分，不會被刺');
   const g3 = mk(); const d3 = me(g3); d3.x = -200; g3.coach.x = -80;
   addCreature(g3, 'catfish', d3.x + 20, d3.y, { st: 'idle' }); reach(g3); assert.equal(d3.score, -30); assert.equal(evs(g3, 'h')[0][5], '被鰻鯰刺到');
   const g4 = mk(); g4.coach.stop = 0; g4.coach.gap = 0; g4.coach.x = -40; me(g4).x = -60; addCreature(g4, 'scorp', -24, S - 3);

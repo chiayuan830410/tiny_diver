@@ -1,7 +1,7 @@
-import { DEPTHS } from "./depths.js?v=1.0.41";
-import { DIEL } from "./diel.js?v=1.0.41";
-import { PARKED } from "./parked.js?v=1.0.41";
-import { SLEEP } from "./sleep.js?v=1.0.41";
+import { DEPTHS } from "./depths.js?v=1.0.43";
+import { DIEL } from "./diel.js?v=1.0.43";
+import { PARKED } from "./parked.js?v=1.0.43";
+import { SLEEP } from "./sleep.js?v=1.0.43";
 const NIGHT_OF = { rest: "asleep", crevice: "asleep", cocoon: "asleep", unknown: "asleep", bury: "absent", swim: "active", attached: "active" };
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
@@ -87,7 +87,6 @@ const SPECIES = [
     move: "hover",
     react: "hide",
     hideT: 3,
-    bite: { p: 0.5, cost: 5, text: "\u88AB\u5C0F\u4E11\u9B5A\u54AC" },
     rows: ["...oooo...", "k.owoowoo.", "kkowoowoeo", "kkowoowooo", "k.owoowoo.", "...oooo..."],
     pal: { o: "#ff7a1a", w: "#fff", k: "#ff9a3a", e: "#000" }
   },
@@ -113,7 +112,6 @@ const SPECIES = [
     isProtected: true,
     move: "still",
     react: "surface",
-    bite: { p: 0.35, cost: 30, text: "\u88AB\u6D77\u9F9C\u54AC", only: true },
     prey: { keys: ["jelly"], range: 45, speed: 34, cd: [12, 20] },
     rows: [".....gggggg.....", "...ggdggggdgg...", "..gggggdggggg.ll", ".ggdgggggggdglle", "..ggggggggggglll", "...ggggggggg....", "..ll......ll....", ".ll......ll....."],
     pal: { g: "#2e9e4f", d: "#1c6b34", l: "#9bd47a", e: "#000" }
@@ -248,14 +246,12 @@ const SPECIES = [
   },
   {
     key: "jelly",
-    contact: true,
     name: "\u6D77\u6708\u6C34\u6BCD",
     fine: 0,
     hw: 3,
     hh: 4,
     move: "cruise",
     react: "stay",
-    venom: { cost: 10, text: "\u88AB\u6C34\u6BCD\u87AB\u5230" },
     rows: [".jjjjj.", "jjwjwjj", "jjjjjjj", ".j.j.j.", ".j.j.j.", "..j.j..", "..j....", "....j.."],
     pal: { j: "#e6ccff", w: "#fff" }
   },
@@ -324,8 +320,7 @@ const SPECIES = [
     hh: 4,
     left: true,
     move: "hover",
-    react: "attack",
-    attack: { p: 0.7, tele: 0.6, speed: 100, dur: 0.8, cost: 30, text: "\u88AB\u7832\u5F48\u9B5A\u54AC" },
+    react: "flee",
     prey: { keys: ["urchin"], range: 42, speed: 60, cd: [12, 20] },
     rows: ["....kkkkkk..", "..kkkkykkkk.", ".kkekkkkkkkk", "okkkkkkkkkkt", "okwkkwkkwkkt", ".wkwwkwwkwk.", "..wwkwwkww..", "....wwww...."],
     pal: { k: "#111", w: "#fff", o: "#ffb300", y: "#ffd400", e: "#ddd", t: "#ffd400" }
@@ -845,7 +840,6 @@ const SPECIES = [
     move: "hover",
     react: "puff",
     fleeSpeed: 8,
-    spiky: { cost: 10, text: "\u88AB\u523A\u6CB3\u8C5A\u523A\u5230" },
     rows: [".s.s.s...", "sbbbbbbs.", "ebbbbbbbt", "bbbbbbbbt", "swwwwwws.", ".s.s.s..."],
     pal: { b: "#c2a877", w: "#f5efe0", s: "#6e5a3a", e: "#000", t: "#9a8257" }
   },
@@ -2418,7 +2412,6 @@ const SPECIES = [
     move: "hover",
     react: "puff",
     fleeSpeed: 8,
-    spiky: { cost: 10, text: "\u88AB\u523A\u9B68\u523A\u5230" },
     spawn: { at: "rock", p: 0.03, n: [1, 1], r: 1, dy: [2, 4], minY: 141 },
     rows: [".s.s.s.s..", "sbbkbbbbs.", "ebbbbkbbbt", "bkbbbbbbbt", "swwwwwwws.", ".s.s.s.s.."],
     pal: { b: "#c2a877", k: "#3a2a1a", w: "#f5efe0", s: "#6e5a3a", t: "#9a8257", e: "#000" }
@@ -2921,7 +2914,6 @@ const SPECIES = [
     left: true,
     move: "hover",
     react: "flee",
-    bite: { p: 0.8, cost: 5, text: "\u88AB\u5047\u6E05\u6F54\u9B5A\u54AC\u4E00\u53E3" },
     spawn: { at: "rock", p: 0.03, n: [1, 2], r: 4 },
     rows: [".wwwbbb", "ekkkkkk", ".wwwbbb"],
     pal: { w: "#f4f4f0", b: "#5fb0ff", k: "#111", e: "#000" }
@@ -9588,7 +9580,6 @@ const SPECIES = [
     left: true,
     move: "hover",
     react: "puff",
-    spiky: { cost: 10, text: "\u88AB\u516D\u6591\u4E8C\u9F52\u9B68\u523A\u5230" },
     fleeSpeed: 8,
     prey: { keys: ["hermit", "crab"], range: 10, speed: 40, cd: [14, 24] },
     spawn: { at: "rock", p: 0.02, n: [1, 1], r: 3, dy: [2, 5] },
