@@ -1,9 +1,9 @@
-import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.43";
-import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, BREACH_P, FLUKE_T } from "../rules.js?v=1.0.43";
-import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.43";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.43";
-import { PH } from "./types.js?v=1.0.43";
-import { stepSchools } from "./boids.js?v=1.0.43";
+import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.44";
+import { SAND_Y, SURFACE_Y, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, BREACH_P, FLUKE_T } from "../rules.js?v=1.0.44";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.44";
+import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.44";
+import { PH } from "./types.js?v=1.0.44";
+import { stepSchools } from "./boids.js?v=1.0.44";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";

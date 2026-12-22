@@ -211,7 +211,7 @@ export const SPECIES: Species[] = [
     rows: ['....bbbbbb....', '..bbbdbbbdbb..', '.bebbbbdbbbbb.t', 'lbbbdbbbbbdbbtt', 'lbbbbbdbbbbbbtt', '.bbdbbbbbdbbb.t', '..bbbbbdbbbb..', '....bbbbbb....'], pal: { b: '#8a6a4a', d: '#5e4530', e: '#000', l: '#c9a27a', t: '#6e543a' } },
   { key: 'lobster', name: '雜色龍蝦', fine: 30, hw: 5, hh: 3, left: true, move: 'still', react: 'hide', hideT: 5,
     rows: ['a.a.......', '.arrrrrr..', 'akrrrrrrrt', '.rrrrrrrtt', '..l.l.l...'], pal: { r: '#c0392b', a: '#e67e5a', k: '#000', l: '#8e2a1f', t: '#e67e5a' } },
-  { key: 'snake', breath: [70, 110], name: '黃唇青斑海蛇', fine: 0, hw: 7, hh: 2, left: true, move: 'hover', react: 'stay', venom: { cost: 100, text: '被海蛇咬' },
+  { key: 'snake', breath: [70, 110], name: '黃唇青斑海蛇', fine: 0, hw: 7, hh: 2, left: true, move: 'hover', react: 'stay', bite: { p: 0.05, cost: 100, text: '被海蛇咬' },
     prey: { keys: ['geel'], range: 40, speed: 60, cd: [12, 20] },
     rows: ['..kwkw....kwkw', 'hkw..kwkwkw..k'], pal: { h: '#e8d870', k: '#111', w: '#9fc5e8' } },
   { key: 'whale', breath: [40, 70], skim: true, rare: 'A', name: '鯨鯊', fine: 300, hw: 34, hh: 8, left: true, isProtected: true, move: 'cruise', react: 'stay',

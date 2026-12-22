@@ -411,7 +411,8 @@ test('碰到就罰：珊瑚（身體和手）、有刺有毒的；海蛇經過�
   run(g2, 1); assert.equal(d2.score, 0, '沒碰到不罰');
   d2.x += 26; run(g2, 0.2); assert.equal(d2.score, -30, '身體碰到獅子魚'); run(g2, 2); assert.equal(d2.score, -30, '3 秒內只算一次');
   d2.x -= 56; run(g2, 4); assert.equal(d2.score, -30, '身體碰到海蛇不罰');
-  d2.x -= 20; d2.face = 1; run(g2, 0.1); reach(g2, 0.3); assert.equal(d2.score, -130, '用手摸海蛇才罰');
+  d2.x -= 20; d2.face = 1; run(g2, 0.1); withRandom(0.99, () => reach(g2, 0.3)); assert.equal(d2.score, -30, '用手摸海蛇：多半不咬');
+  g2.time += 5; withRandom(0.01, () => reach(g2, 0.3)); assert.equal(d2.score, -130, '很少數會被咬（5%），咬到 10 萬');
 });
 
 test('褐擬鱗魨護巢：游進巢上方的圓錐會被衝；水平游開就沒事。雀鯛靠太近會啄人', () => {
