@@ -7,7 +7,9 @@ import { Snap, CreatureSnap } from '../sim/snapshot.js';
 import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from './audio.js';
 
 export interface ViewDiver { id: string; x: number; y: number; px: number; py: number; rx: number; ry: number; score: number; ch: number; state: number; face: number; ext: number; dpv: number }
-export interface ViewCreature { s: CreatureSnap; px: number; py: number }
+/** 身體現在的姿勢：斜幾弧度（正的＝頭朝下）、彎多少（正的＝拱背） */
+export interface BodyPose { tilt: number; bend: number }
+export interface ViewCreature { s: CreatureSnap; px: number; py: number; an?: BodyPose }
 export interface Pop { x: number; y: number; txt: string; col: string; age: number; k?: string }
 
 export const S = {
@@ -64,7 +66,7 @@ export function applySnap(s: Snap): void {
   S.crMap = new Map(); S.cr = [];
   for (const a of s.cr) {
     const p = old.get(a[0]);
-    const v: ViewCreature = { s: a, px: p ? p.s[2] : a[2], py: p ? p.s[3] : a[3] };
+    const v: ViewCreature = { s: a, px: p ? p.s[2] : a[2], py: p ? p.s[3] : a[3], an: p?.an };   // 姿勢要接著上一次的，不然每次更新都從水平重來，看起來在抖
     if (Math.abs(a[2] - v.px) + Math.abs(a[3] - v.py) > 40) { v.px = a[2]; v.py = a[3]; }
     S.crMap.set(a[0], v); S.cr.push(v);
   }

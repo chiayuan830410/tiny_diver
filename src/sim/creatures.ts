@@ -1,6 +1,6 @@
 // 生物的行為：每隻同一時間只在一個狀態（見 types.ts 的 CState），所有移動都經過 tryMove，所以不會穿牆。
 import { SPECIES, SP, Species, NIGHT_OF } from '../species.js';
-import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, LEAP_RISE, LEAP_Y, LEAP_ROOM } from '../rules.js';
+import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, LEAP_RISE, LEAP_Y, LEAP_ROOM } from '../rules.js';
 import { solidAt, groundY, roofGap, sandY, feature } from '../terrain.js';
 import { rand, randIn, clamp, r1 } from '../util.js';
 import { Game, Creature, Diver, CState, PH } from './types.js';
@@ -363,7 +363,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
         if ((c.t -= dt) <= 0) {
           if (s.breath) c.air = randIn(s.breath);
           if (s.school) { c.st = 'school'; c.vy = 12; c.vx = Math.sign(ux) * s.school.speed; }   // 海豚、虎鯨：回到群裡
-          else { c.up = 2; c.t = 0; }
+          else { c.up = 2; c.t = Math.random() < (s.fluke ?? 0) ? FLUKE_T : 0; }   // 下潛，有時舉尾
         }
       }
       else if (c.cruise) {   // 鯨：回到原本巡游的深度繼續游

@@ -83,6 +83,7 @@ const LEAPS = { glide: { T: 1.1, vx: 75, h: 16 }, jump: { T: 0.8, vx: 55, h: 12 
 const LEAP_RISE = 30;
 const LEAP_ROOM = 30;
 const LEAP_Y = 36;
+const FLUKE_T = 1.5;
 const SKIM_T = 8;
 const SLEEP_REACH = 120;
 const SCARE_T = 3;
@@ -138,6 +139,7 @@ export {
   FEED_SHARK_P,
   FINE_TXT,
   FLEE_T,
+  FLUKE_T,
   FREE_R,
   GATHER_GAP,
   GATHER_T,

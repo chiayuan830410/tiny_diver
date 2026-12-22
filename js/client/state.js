@@ -1,8 +1,8 @@
-import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.73";
-import { coachY } from "../terrain.js?v=1.0.73";
-import { clamp, fmt } from "../util.js?v=1.0.73";
-import { PH } from "../sim/types.js?v=1.0.73";
-import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.73";
+import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.74";
+import { coachY } from "../terrain.js?v=1.0.74";
+import { clamp, fmt } from "../util.js?v=1.0.74";
+import { PH } from "../sim/types.js?v=1.0.74";
+import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.74";
 const S = {
   on: false,
   // 正在潛水（畫遊戲畫面）
@@ -114,7 +114,7 @@ function applySnap(s) {
   S.cr = [];
   for (const a of s.cr) {
     const p = old.get(a[0]);
-    const v = { s: a, px: p ? p.s[2] : a[2], py: p ? p.s[3] : a[3] };
+    const v = { s: a, px: p ? p.s[2] : a[2], py: p ? p.s[3] : a[3], an: p?.an };
     if (Math.abs(a[2] - v.px) + Math.abs(a[3] - v.py) > 40) {
       v.px = a[2];
       v.py = a[3];
