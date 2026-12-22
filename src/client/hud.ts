@@ -106,6 +106,6 @@ export function updateNetHud(solo: boolean, host: boolean): void {
   if (solo) { el.textContent = ''; return; }
   const route = n.route ? `｜${n.route}（線路 ${n.wire.toFixed(0)} ms）` : '';
   el.textContent = host
-    ? `房主｜畫面 ${n.fps} fps｜${n.n} 人｜每人 ${n.kb.toFixed(1)} KB/s｜積壓 ${n.buf.toFixed(0)} KB｜算一拍最久 ${n.tick.toFixed(1)} ms${route}`
+    ? `房主｜畫面 ${n.fps} fps｜${n.n} 人｜每人 ${n.kb.toFixed(1)} KB/s｜積壓 ${n.buf.toFixed(0)} KB｜略過 ${n.skip}/s｜算一拍最久 ${n.tick.toFixed(1)} ms${route}`
     : `畫面 ${n.fps} fps｜延遲 ${n.rtt.toFixed(0)} ms｜快照 ${n.hz}/s｜最長間隔 ${n.gap.toFixed(0)} ms｜掉 ${n.lost} 晚到 ${n.late}｜${n.kb.toFixed(1)} KB/s｜${n.fast ? '快通道' : '可靠通道'}${route}`;
 }

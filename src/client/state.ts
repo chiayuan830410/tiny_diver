@@ -28,7 +28,7 @@ export const S = {
   snapN: -1,                 // 已經收到的最新快照編號（比它舊的丟掉）
   guest: false,              // 自己是加入的人（不是房主）：自己的潛水員本地先動
   lagMs: 120,                // 房主的畫面比自己的操作晚多久（毫秒；net.ts 量出來的）
-  net: { rtt: 0, hz: 0, gap: 0, lost: 0, late: 0, kb: 0, fast: false, n: 0, buf: 0, tick: 0, fps: 0, frames: 0, route: '', wire: 0 },   // 連線診斷（hud.ts 顯示）
+  net: { rtt: 0, hz: 0, gap: 0, lost: 0, late: 0, kb: 0, fast: false, n: 0, buf: 0, tick: 0, fps: 0, frames: 0, route: '', wire: 0, skip: 0 },   // 連線診斷（hud.ts 顯示）
   turnAt: -9e9,   // 岸潛：教練回頭的那一刻（跳 5 秒的大提示）
   caughtAt: -9e9, caughtAmt: 0, hurtAt: -9e9, hurtMsg: '',
   roster: [] as Player[],

@@ -71,11 +71,18 @@ try {
   check('快通道開著，而且是不照順序、不重傳的', net.fast && net.max === 0 && net.ord === false, JSON.stringify([net.fast, net.max, net.ord]));
   check('客人的連線診斷有數字（延遲、每秒快照數）', /延遲 \d+ ms｜快照 1[0-9]\/s/.test(net.txt) && net.txt.includes('快通道'), net.txt);
   await guest.waitForTimeout(2500); check('診斷列寫出線路是直連還是中繼', /｜直連（線路 \d+ ms）/.test(await guest.textContent('#net')), await guest.textContent('#net'));
+  // 積壓就不送：假裝房主那條通道塞住了，房主應該停送快照；通了再恢復
+  await host.evaluate(() => { for (const c of __dtg.NET.fasts.values()) Object.defineProperty(c.dataChannel, 'bufferedAmount', { get: () => 99999, configurable: true }); });
+  await guest.waitForTimeout(2300); const jam = await guest.evaluate(() => __dtg.S.net.hz), jamHost = await host.textContent('#net');
+  await host.evaluate(() => { for (const c of __dtg.NET.fasts.values()) delete c.dataChannel.bufferedAmount; });
+  await guest.waitForTimeout(2300); const clear = await guest.evaluate(() => __dtg.S.net.hz);
+  check('通道塞住時房主不再往後面排快照，通了就恢復', jam <= 1 && clear >= 10 && /略過 1[0-9]\/s/.test(jamHost), JSON.stringify([jam, clear, jamHost]));
   check('房主的連線診斷', /房主｜畫面 \d+ fps｜1 人/.test(await host.textContent('#net')), await host.textContent('#net'));
   const drawn = id => guest.evaluate(id => { const d = __dtg.S.divers.get(id); return [d.rx, d.ry, d.x, d.y]; }, gid);
   const before = await drawn(); await guest.keyboard.down('KeyA'); await guest.waitForTimeout(60); const soon = await drawn();
   check('自己先動：按下去 60 毫秒內畫面上的自己就動了', before[0] - soon[0] > 1, JSON.stringify([before, soon]));
   await guest.waitForTimeout(900); await guest.keyboard.up('KeyA'); await guest.waitForTimeout(700);
+  await host.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id); g.cr = g.cr.filter(c => Math.abs(c.x - d.x) > 80); }, gid);   // 這次伸手只看動作，不要真的摸到東西
   await guest.keyboard.down('Space'); await guest.waitForTimeout(60); const ch1 = await guest.evaluate(id => __dtg.S.divers.get(id).ch, gid);
   await guest.waitForTimeout(500); await guest.keyboard.up('Space'); await guest.waitForTimeout(80); const arm = await guest.evaluate(id => { const d = __dtg.S.divers.get(id); return [d.ch, d.ext]; }, gid);
   check('蓄力條本地先動：按下去 60 毫秒內開始蓄', ch1 > 0, String(ch1)); check('放開馬上伸手（蓄力歸零、手伸出去）', arm[0] === 0 && arm[1] > 2, JSON.stringify(arm));

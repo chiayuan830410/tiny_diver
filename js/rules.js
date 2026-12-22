@@ -129,6 +129,7 @@ const TICK_MS = 33;
 const NET_EVERY = 2;
 const NET_KEY = 15;
 const NET_FAR = 5;
+const NET_BACKLOG = 2e3;
 const NET_MARGIN = 30;
 const INPUT_MS = 33;
 const PRED_PULL = 0.15, PRED_SNAP = 40, PRED_EXTRA_MS = 60;
@@ -211,6 +212,7 @@ export {
   MAX_PLAYERS,
   MID_FINE,
   MUSTER_MAX,
+  NET_BACKLOG,
   NET_EVERY,
   NET_FAR,
   NET_KEY,

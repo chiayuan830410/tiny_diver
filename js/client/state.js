@@ -1,9 +1,9 @@
-import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.127";
-import { coachY } from "../terrain.js?v=1.0.127";
-import { clamp, fmt } from "../util.js?v=1.0.127";
-import { PH } from "../sim/types.js?v=1.0.127";
-import { reconcile } from "./predict.js?v=1.0.127";
-import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.127";
+import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.128";
+import { coachY } from "../terrain.js?v=1.0.128";
+import { clamp, fmt } from "../util.js?v=1.0.128";
+import { PH } from "../sim/types.js?v=1.0.128";
+import { reconcile } from "./predict.js?v=1.0.128";
+import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.128";
 const creatureIa = (v, now) => {
   const r = (now - v.t) / v.dt;
   return r > 2 ? 1 : clamp(r, 0, 1.25);
@@ -39,7 +39,7 @@ const S = {
   // 自己是加入的人（不是房主）：自己的潛水員本地先動
   lagMs: 120,
   // 房主的畫面比自己的操作晚多久（毫秒；net.ts 量出來的）
-  net: { rtt: 0, hz: 0, gap: 0, lost: 0, late: 0, kb: 0, fast: false, n: 0, buf: 0, tick: 0, fps: 0, frames: 0, route: "", wire: 0 },
+  net: { rtt: 0, hz: 0, gap: 0, lost: 0, late: 0, kb: 0, fast: false, n: 0, buf: 0, tick: 0, fps: 0, frames: 0, route: "", wire: 0, skip: 0 },
   // 連線診斷（hud.ts 顯示）
   turnAt: -9e9,
   // 岸潛：教練回頭的那一刻（跳 5 秒的大提示）

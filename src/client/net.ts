@@ -1,5 +1,5 @@
 // 連線（PeerJS／WebRTC）。房主的瀏覽器負責跑遊戲規則，其他人只送自己的操作、收畫面快照。
-import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS } from '../rules.js';
+import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS, NET_BACKLOG } from '../rules.js';
 import { clamp, r1 } from '../util.js';
 import { Game, GEvent } from '../sim/types.js';
 import { newGame, stepGame } from '../sim/game.js';
@@ -19,7 +19,7 @@ const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 /** conns：房主這邊每個人的可靠通道；fasts：每個人的快通道（不保證送達，送快照和操作）。conn、fast：加入的人自己的兩條 */
 export const NET = { peer: null as any, isHost: false, solo: false, conns: new Map<string, Conn>(), fasts: new Map<string, Conn>(), conn: null as Conn, fast: null as Conn, code: '' };
 /** 連線診斷的計數（每秒結算一次，寫進 S.net） */
-const STAT = { snaps: 0, bytes: 0, gap: 0, last: 0, sent: 0, tick: 0 };
+const STAT = { snaps: 0, bytes: 0, gap: 0, last: 0, sent: 0, tick: 0, skip: 0 };
 /** 模擬爛網路（規格 1，測試用）：?lag=來回延遲毫秒 &jit=隨機多延遲毫秒 &loss=快通道掉包百分比 */
 const SIM = { lag: (+qs.get('lag')! || 0) / 2, jit: +qs.get('jit')! || 0, loss: (+qs.get('loss')! || 0) / 100 };
 /** 把收訊息的函式包一層：延遲之後才處理；lossy（快通道）會隨機丟、不保證順序，可靠通道照順序 */
@@ -140,6 +140,7 @@ function hostTick(): void {
   if (++HOST.tick % NET_EVERY === 0 || g.over) {          // 其他人每秒 15 次，事件累積起來一起送
     if (HOST.evq.length) { broadcast({ t: 'e', ev: HOST.evq }); HOST.evq = []; }   // 事件不能掉：走可靠通道
     for (const [id, cn] of NET.conns) if (cn.open) {
+      if (!g.over && (quick(NET.fasts.get(id), cn).dataChannel?.bufferedAmount ?? 0) > NET_BACKLOG) { STAT.skip++; continue; }   // 上一批還沒送完：這次不送，不往後面排（規格 1「積壓就不送」）
       const snap = snapDelta(g, base, id, cn._memo ??= newMemo(), cn._view);
       STAT.sent += size(snap);
       try { const parts = split(snap); if (parts.length > 1) for (const p of parts) cn.send(p); else quick(NET.fasts.get(id), cn).send(snap); } catch (e) { /* 斷線的下次心跳會清掉 */ }   // 大到要分段的走可靠通道
@@ -222,10 +223,11 @@ export function initNet(): void {
     if (S.guest && NET.conn?.open) { try { quick(NET.fast, NET.conn).send({ t: 'pg', c: performance.now(), vw: view.W, vh: view.H }); } catch (e) { /* 已斷線 */ } }
     const n = S.net, guests = Math.max(NET.conns.size, 1);
     n.fps = n.frames; n.frames = 0;
+    n.skip = STAT.skip;
     n.hz = STAT.snaps; n.gap = STAT.gap; n.fast = !!NET.fast?.open; n.n = NET.conns.size; n.tick = STAT.tick;
     n.kb = (NET.isHost ? STAT.sent / guests : STAT.bytes) / 1024;
     n.buf = NET.isHost ? Math.max(0, ...[...NET.conns.values(), ...NET.fasts.values()].map(c => c.dataChannel?.bufferedAmount ?? 0)) / 1024 : 0;
-    STAT.snaps = STAT.bytes = STAT.gap = STAT.sent = STAT.tick = 0;
+    STAT.snaps = STAT.bytes = STAT.gap = STAT.sent = STAT.tick = STAT.skip = 0;
   }, 1000);
   setInterval(() => {   // 每 2 秒看一次線路走哪條路
     const c = S.guest ? quick(NET.fast, NET.conn) : quick([...NET.fasts.values()][0], [...NET.conns.values()][0]);

@@ -1,17 +1,17 @@
-import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS } from "../rules.js?v=1.0.127";
-import { clamp, r1 } from "../util.js?v=1.0.127";
-import { newGame, stepGame } from "../sim/game.js?v=1.0.127";
-import { results } from "../sim/dive.js?v=1.0.127";
-import { makeSnap, snapFor, snapDelta, newMemo } from "../sim/snapshot.js?v=1.0.127";
-import { $, qs } from "./dom.js?v=1.0.127";
-import { S, applySnap, applyEvents } from "./state.js?v=1.0.127";
-import { view } from "./view.js?v=1.0.127";
-import { split, joiner } from "./chunks.js?v=1.0.127";
-import { getInput } from "./input.js?v=1.0.127";
-import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.127";
+import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS, NET_BACKLOG } from "../rules.js?v=1.0.128";
+import { clamp, r1 } from "../util.js?v=1.0.128";
+import { newGame, stepGame } from "../sim/game.js?v=1.0.128";
+import { results } from "../sim/dive.js?v=1.0.128";
+import { makeSnap, snapFor, snapDelta, newMemo } from "../sim/snapshot.js?v=1.0.128";
+import { $, qs } from "./dom.js?v=1.0.128";
+import { S, applySnap, applyEvents } from "./state.js?v=1.0.128";
+import { view } from "./view.js?v=1.0.128";
+import { split, joiner } from "./chunks.js?v=1.0.128";
+import { getInput } from "./input.js?v=1.0.128";
+import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.128";
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const NET = { peer: null, isHost: false, solo: false, conns: /* @__PURE__ */ new Map(), fasts: /* @__PURE__ */ new Map(), conn: null, fast: null, code: "" };
-const STAT = { snaps: 0, bytes: 0, gap: 0, last: 0, sent: 0, tick: 0 };
+const STAT = { snaps: 0, bytes: 0, gap: 0, last: 0, sent: 0, tick: 0, skip: 0 };
 const SIM = { lag: (+qs.get("lag") || 0) / 2, jit: +qs.get("jit") || 0, loss: (+qs.get("loss") || 0) / 100 };
 function shaped(fn, lossy) {
   if (!SIM.lag && !SIM.jit && !SIM.loss) return fn;
@@ -200,6 +200,10 @@ function hostTick() {
       HOST.evq = [];
     }
     for (const [id, cn] of NET.conns) if (cn.open) {
+      if (!g.over && (quick(NET.fasts.get(id), cn).dataChannel?.bufferedAmount ?? 0) > NET_BACKLOG) {
+        STAT.skip++;
+        continue;
+      }
       const snap = snapDelta(g, base, id, cn._memo ?? (cn._memo = newMemo()), cn._view);
       STAT.sent += size(snap);
       try {
@@ -343,6 +347,7 @@ function initNet() {
     const n = S.net, guests = Math.max(NET.conns.size, 1);
     n.fps = n.frames;
     n.frames = 0;
+    n.skip = STAT.skip;
     n.hz = STAT.snaps;
     n.gap = STAT.gap;
     n.fast = !!NET.fast?.open;
@@ -350,7 +355,7 @@ function initNet() {
     n.tick = STAT.tick;
     n.kb = (NET.isHost ? STAT.sent / guests : STAT.bytes) / 1024;
     n.buf = NET.isHost ? Math.max(0, ...[...NET.conns.values(), ...NET.fasts.values()].map((c) => c.dataChannel?.bufferedAmount ?? 0)) / 1024 : 0;
-    STAT.snaps = STAT.bytes = STAT.gap = STAT.sent = STAT.tick = 0;
+    STAT.snaps = STAT.bytes = STAT.gap = STAT.sent = STAT.tick = STAT.skip = 0;
   }, 1e3);
   setInterval(() => {
     const c = S.guest ? quick(NET.fast, NET.conn) : quick([...NET.fasts.values()][0], [...NET.conns.values()][0]);
