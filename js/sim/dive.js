@@ -25,12 +25,12 @@ import {
   SHORE_GO_T,
   SHORE_BACK_T,
   COACH_SPEED
-} from "../rules.js?v=1.0.104";
-import { coachY, coachTargetY, sandY, SHORE_START_X, SHORE_EXIT_X } from "../terrain.js?v=1.0.104";
-import { randIn, r1, hash } from "../util.js?v=1.0.104";
-import { PH } from "./types.js?v=1.0.104";
-import { coachDist, coachMoveX, coachMoveY } from "./coach.js?v=1.0.104";
-import { feedArrivals } from "./spawn.js?v=1.0.104";
+} from "../rules.js?v=1.0.105";
+import { coachY, coachTargetY, sandY, SHORE_START_X, SHORE_EXIT_X } from "../terrain.js?v=1.0.105";
+import { randIn, r1, hash } from "../util.js?v=1.0.105";
+import { PH } from "./types.js?v=1.0.105";
+import { coachDist, coachMoveX, coachMoveY } from "./coach.js?v=1.0.105";
+import { feedArrivals } from "./spawn.js?v=1.0.105";
 const BOAT_X = -30, DECK_Y = -9;
 const COACH_DESCENT = 34;
 const ENTRY_GAP = 0.45;
@@ -78,7 +78,13 @@ function stepDive(g, dt) {
       if (c.y >= coachY(g.seed, 0)) g.ph = PH.BOTTOM;
     }
   } else if (g.ph === PH.BOTTOM) {
-    if (g.gw > 0) {
+    if (g.coach.chk) {
+      if (g.gw > 0 || g.ga > 0) {
+        g.gw = 0;
+        g.ga = 0;
+        g.gt = randIn(GATHER_GAP);
+      }
+    } else if (g.gw > 0) {
       g.gw -= dt;
       if (g.gw <= 0) {
         g.gw = 0;

@@ -47,7 +47,8 @@ export function stepDive(g: Game, dt: number): void {
     else if (g.pt > ENTRY_T) { c.y = Math.min(coachY(g.seed, 0), c.y + COACH_DESCENT * dt); if (c.y >= coachY(g.seed, 0)) g.ph = PH.BOTTOM; }
   } else if (g.ph === PH.BOTTOM) {
     // 不定時集合：搖鈴 → 10 秒後開始 → 集合 3 秒
-    if (g.gw > 0) { g.gw -= dt; if (g.gw <= 0) { g.gw = 0; g.ga = GATHER_T; } }
+    if (g.coach.chk) { if (g.gw > 0 || g.ga > 0) { g.gw = 0; g.ga = 0; g.gt = randIn(GATHER_GAP); } }   // 教練在追人：不集合，正在搖的取消、重新計時
+    else if (g.gw > 0) { g.gw -= dt; if (g.gw <= 0) { g.gw = 0; g.ga = GATHER_T; } }
     else if (g.ga > 0) { g.ga -= dt; if (g.ga <= 0) { g.ga = 0; g.gt = randIn(GATHER_GAP); } }
     else if (g.air > AIR_MID + 14) { g.gt -= dt; if (g.gt <= 0) g.gw = GATHER_WARN; }
     g.tl -= dt;

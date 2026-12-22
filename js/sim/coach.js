@@ -1,8 +1,8 @@
-import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHECK_FAR_M } from "../rules.js?v=1.0.104";
-import { SPECIES } from "../species.js?v=1.0.104";
-import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.104";
-import { randIn, clamp } from "../util.js?v=1.0.104";
-import { PH } from "./types.js?v=1.0.104";
+import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHECK_FAR_M } from "../rules.js?v=1.0.105";
+import { SPECIES } from "../species.js?v=1.0.105";
+import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.105";
+import { randIn, clamp } from "../util.js?v=1.0.105";
+import { PH } from "./types.js?v=1.0.105";
 function coachDist(c, d) {
   return Math.hypot(Math.max(Math.abs(d.x - c.x) - 8, 0), Math.max(Math.abs(d.y - c.y) - 3, 0));
 }
@@ -100,11 +100,15 @@ function stepCoach(g, dt) {
     c.stop = 0;
     c.tgt = 0;
   }
-  const lost = cruising && !waiting ? pickCheck(g) : void 0;
+  const lost = cruising ? pickCheck(g) : void 0;
+  if (lost) {
+    c.st = 0;
+    c.timer = Math.max(c.timer, 1);
+  }
   if (!lost && (c.chk || c.rush)) endCheck(g);
   if (c.stop > 0) c.stop -= dt;
   else c.gap -= dt;
-  if (cruising && !late && c.st === 0 && c.stop <= 0 && c.gap <= 0 && !waiting) {
+  if (cruising && !late && !lost && c.st === 0 && c.stop <= 0 && c.gap <= 0 && !waiting) {
     for (const o of g.cr) {
       if (o.shown || o.cruise || SPECIES[o.sp].school || SPECIES[o.sp].camo || o.st === "surface" || o.y < groundY(g.seed, o.x) - 40) continue;
       const ahead = (o.x - c.x) * c.dir;

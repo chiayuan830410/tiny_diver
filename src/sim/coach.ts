@@ -89,11 +89,12 @@ export function stepCoach(g: Game, dt: number): void {
   const back = g.seed < 0 && g.ph === PH.DEPLOY && g.et < SHORE_BACK_T, cruising = g.ph === PH.BOTTOM || back;
   const due = back ? SHORE_EXIT_X + Math.max(0, (g.tx0 ?? c.x) - SHORE_EXIT_X) * (1 - g.et / SHORE_BACK_T) : 0, late = back && c.x > due + 20;
   if (late) { c.stop = 0; c.tgt = 0; }
-  const lost = cruising && !waiting ? pickCheck(g) : undefined;   // 安全排在看魚前面
+  const lost = cruising ? pickCheck(g) : undefined;   // 安全排在最前面：追人的時候不集合、不回頭看、不停下來介紹生物
+  if (lost) { c.st = 0; c.timer = Math.max(c.timer, 1); }
   if (!lost && (c.chk || c.rush)) endCheck(g);
   if (c.stop > 0) c.stop -= dt; else c.gap -= dt;
   // 走走停停：前方 1 公尺左右有海床生物時，停下來讓學生看
-  if (cruising && !late && c.st === 0 && c.stop <= 0 && c.gap <= 0 && !waiting) {
+  if (cruising && !late && !lost && c.st === 0 && c.stop <= 0 && c.gap <= 0 && !waiting) {
     for (const o of g.cr) {
       if (o.shown || o.cruise || SPECIES[o.sp].school || SPECIES[o.sp].camo || o.st === 'surface' || o.y < groundY(g.seed, o.x) - 40) continue;
       const ahead = (o.x - c.x) * c.dir;
