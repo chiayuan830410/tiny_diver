@@ -63,7 +63,7 @@ const CHECK_FAR_M = 200;
 const CHASE_MAX = 10;
 const CHASE_RAMP = [1.5, 0.5];
 const CHASE_BRAKE = [60, 20];
-const TOW_NEAR = 6, TOW_BACK = 10, TOW_LINK = 13;
+const TOW_BACK = 10, TOW_LINK = 13;
 const CHECK_REST = 30;
 const CHECK_NEAR = 2;
 const CHECK_T = 1.5;
@@ -259,7 +259,6 @@ export {
   TIME_SCALE,
   TOW_BACK,
   TOW_LINK,
-  TOW_NEAR,
   VIEW_H,
   VIEW_W,
   VIEW_X,

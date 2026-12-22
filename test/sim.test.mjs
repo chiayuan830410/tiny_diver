@@ -781,37 +781,32 @@ test('水面：原位剛好在最淺處（topY）的懸停生物，原地晃動�
   assert.ok(minTop >= R.SURFACE_Y - 1, `身體最高到 y=${minTop.toFixed(1)}（水面 ${R.SURFACE_Y}）`);
 });
 
-test('教練：有人離太遠就開水推去追，一趟把人都抓到、排成一串拖回離開路線的地方再放開', () => {
+test('教練：有一個人離太遠就開水推把全隊抓到一起，從最近的開始，排成一串，抓到最後一個人就全部放下', () => {
   const run = (g, s) => { for (let i = 0; i < s * 30; i++) { g.air = 200; stepGame(g, 1 / 30); g.ev.length = 0; } };
   const until = (g, f, max = 200) => { for (let i = 0; i < max * 10 && !f(); i++) run(g, 0.1); return f(); };
   const far = R.CHECK_FAR_M * R.PXM, X0 = 12000, lab = n => { const g = mk(n); g.coach.stop = 0; g.coach.gap = 1e9; g.coach.timer = 1e9; g.coach.x = X0; g.coach.y = 80; return g; };
-  // 一個人太遠：開水推追 → 抓住 → 拖回原位 → 放開，回到路線的方向
+  // 一個人太遠：開水推追 → 抓到就放下（他就是最後一個），回到路線的方向
   let g = lab(1); const d = me(g); d.x = X0 - far - 60; d.y = 80;
-  run(g, 0.1); assert.equal(g.coach.chk, d.id); assert.equal(g.coach.dir, -1, '面朝那個人'); assert.equal(Math.round(g.coach.home.x), X0, '記下離開路線的位置');
+  run(g, 0.1); assert.equal(g.coach.chk, d.id); assert.equal(g.coach.dir, -1, '面朝那個人');
   const x0 = g.coach.x; run(g, 0.5); assert.ok(x0 - g.coach.x < R.COACH_SPEED * 0.5 * 1.5, '起步慢：頭半秒接近平常游速 ' + (x0 - g.coach.x).toFixed(1));
   let vPrev = 0, jerk = 0; for (let i = 0; i < 90; i++) { const xa = g.coach.x; run(g, 1 / 30); const v = (xa - g.coach.x) * 30; if (i) jerk = Math.max(jerk, Math.abs(v - vPrev)); vPrev = v; }
   assert.ok(Math.abs(vPrev - R.COACH_SPEED * R.CHASE_MAX) < 8, '3 秒多之後貼近平常游速的 10 倍 ' + vPrev.toFixed(0)); assert.ok(jerk < 12, '加速沒有突然的變化（每拍最多變 ' + jerk.toFixed(1) + ' px/s）');
   assert.ok(Math.abs(chaseMult(R.CHASE_RAMP[0], 1e9) - (1 + (R.CHASE_MAX - 1) / 2)) < 1e-6 && Math.abs(chaseMult(99, 0) - 1) < 0.02 && Math.abs(chaseMult(99, 1e9) - R.CHASE_MAX) < 1e-6, '速度曲線：μ 時剛好一半、到了回到 1 倍、最高 10 倍');
-  assert.ok(until(g, () => d.tow), '追得到人'); assert.ok(coachDist(g.coach, d) <= R.CHECK_NEAR * R.PXM + 2, '到他身邊 2 公尺內'); assert.deepEqual(g.coach.tow, [d.id]);
-  const xd = d.x; d.inp = { dx: -1, dy: 0, k: 0 }; run(g, 3); assert.ok(d.x > xd, '被拖著往回走，自己不能操作');
-  assert.ok(until(g, () => !d.tow), '拖到了就放開'); assert.ok(Math.abs(g.coach.x - X0) < 12 && Math.abs(d.x - X0) < 30, '回到教練離開路線的地方 ' + g.coach.x.toFixed(0) + ' ' + d.x.toFixed(0));
-  d.inp = { dx: 0, dy: 0, k: 0 }; run(g, 0.2); assert.equal(g.coach.chk, undefined); assert.equal(g.coach.tow, undefined); assert.equal(g.coach.home, undefined); assert.equal(g.coach.dir, 1, '回到路線的方向');
-  // 三個人都太遠（兩左一右）：先抓最遠的，拖著他去抓下一個最遠的…排成一串，最後一起帶回原位
-  g = lab(3); const [a, b, e] = [...g.divers.values()]; a.x = X0 - far - 40; b.x = X0 + far + 400; e.x = X0 - far - 200; a.y = b.y = e.y = 80;
-  run(g, 0.1); assert.equal(g.coach.chk, b.id, '先追最遠的');
-  assert.ok(until(g, () => b.tow), '抓到最遠的'); run(g, 2); assert.equal(g.coach.chk, e.id, '不先回去，拖著他去追剩下最遠的'); assert.ok(b.tow);
-  assert.ok(until(g, () => e.tow) && until(g, () => a.tow), '三個都抓到'); assert.deepEqual(g.coach.tow, [b.id, e.id, a.id], '照抓到的順序排成一串');
-  run(g, 4); const gap = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
-  assert.ok(Math.abs(gap(g.coach, b) - R.TOW_BACK) < 4 && Math.abs(gap(b, e) - R.TOW_LINK) < 1 && Math.abs(gap(e, a) - R.TOW_LINK) < 1, '一個抓著一個 ' + [gap(g.coach, b), gap(b, e), gap(e, a)].map(v => v.toFixed(1)));
-  assert.ok(g.coach.x > b.x && b.x > e.x && e.x > a.x, '往回游時整串跟在教練後面');
-  assert.ok(until(g, () => !a.tow && !b.tow && !e.tow), '到了一起放開'); assert.ok([a, b, e].every(o => Math.abs(o.x - X0) < 50), '三個人都回到原位附近 ' + [a, b, e].map(o => o.x.toFixed(0)));
-  run(g, 0.2); assert.equal(g.coach.home, undefined); assert.equal(g.coach.dir, 1);
-  // 教練跑去追人的時候，留在原地的人不算脫隊
-  g = lab(2); const [u, w] = [...g.divers.values()]; u.x = X0 - far - 600; w.x = X0 - 10; u.y = w.y = 80;
-  assert.ok(until(g, () => u.tow), '追到遠的那個'); assert.equal(w.tow, undefined, '留在原地的沒被抓'); assert.deepEqual(g.coach.tow, [u.id]);
-  // 一個太遠、一個在身邊：也是開水推去追
-  g = lab(2); const [p, q] = [...g.divers.values()]; p.x = X0 - far - 40; p.y = q.y = 80; q.x = X0 - 10;
-  run(g, 0.1); assert.equal(g.coach.chk, p.id); run(g, 3); const x2 = g.coach.x; run(g, 1); assert.ok(x2 - g.coach.x > R.COACH_SPEED * R.DPV_MULT, '開著水推');
+  assert.ok(until(g, () => !g.coach.round), '追得到人'); assert.ok(coachDist(g.coach, d) <= R.CHECK_NEAR * R.PXM + 2, '到他身邊 2 公尺內'); assert.ok(g.coach.x < X0 - far / 2, '不拖回原位');
+  assert.ok(!d.tow && !g.coach.tow && !g.coach.chk, '只有他一個：抓到就放下'); const xd = d.x; d.inp = { dx: -1, dy: 0, k: 0 }; run(g, 1); assert.ok(d.x < xd, '放下後可以自己游'); d.inp = { dx: 0, dy: 0, k: 0 };
+  // 三個人，只有一個太遠：全部都抓，從離教練最近的開始，排成一串；抓到最後一個就在那裡全部放下
+  g = lab(3); const [a, b, e] = [...g.divers.values()]; b.x = X0 + 60; a.x = X0 - 900; e.x = X0 - far - 200; a.y = b.y = e.y = 80;
+  run(g, 0.1); assert.equal(g.coach.chk, b.id, '先抓最近的（他沒有太遠也要抓）');
+  assert.ok(until(g, () => b.tow), '抓到最近的'); run(g, 2); assert.equal(g.coach.chk, a.id, '再抓剩下最近的');
+  assert.ok(until(g, () => a.tow), '抓到第二個'); assert.deepEqual(g.coach.tow, [b.id, a.id], '照抓到的順序排成一串');
+  run(g, 4); assert.equal(g.coach.chk, e.id); const gap = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+  assert.ok(Math.abs(gap(g.coach, b) - R.TOW_BACK) < 4 && Math.abs(gap(b, a) - R.TOW_LINK) < 1, '一個抓著一個 ' + [gap(g.coach, b), gap(b, a)].map(v => v.toFixed(1)));
+  assert.ok(g.coach.x < b.x && b.x < a.x, '整串跟在教練後面');
+  const ex = e.x; assert.ok(until(g, () => !g.coach.round), '抓到最後一個'); assert.ok(!a.tow && !b.tow && !e.tow && !g.coach.tow, '全部放下');
+  assert.ok([a, b, e].every(o => Math.abs(o.x - ex) < 60), '全隊聚在最後一個人那裡 ' + [a, b, e].map(o => (o.x - ex).toFixed(0)));
+  run(g, 0.2); assert.equal(g.coach.dir, 1, '回到路線的方向'); assert.equal(g.coach.chk, undefined, '都在身邊，不再抓');
+  // 沒有人超過 200 公尺：不抓
+  g = lab(2); const [u, w] = [...g.divers.values()]; u.x = X0 - far + 100; w.x = X0 + 30; u.y = w.y = 80; run(g, 1); assert.ok(!g.coach.round && !g.coach.chk, '沒人太遠就不抓');
 });
 
 test('上水面的路線是連續函式：換氣和每一種跳法，位置、速度、姿勢在每一拍之間都沒有突然的變化；走完回到原本的深度和游動（規格 8.4）', async () => {

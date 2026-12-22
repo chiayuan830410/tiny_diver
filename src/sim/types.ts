@@ -116,8 +116,8 @@ export interface Coach {
   chk?: string;            // 正要過去看的潛水員 id（離教練太遠的）
   ckt?: number;            // 追這個人，已經幾秒沒有更靠近
   cbest?: number;          // 追這個人到目前最近的距離
-  home?: { x: number; y: number };   // 去追人之前離開路線的位置（人都抓到之後拖回這裡）
-  rt?: number;             // 這一段路（追一個人、或拖回去）已經開了幾秒水推：加速用
+  round?: boolean;         // 正在把全隊抓到一起（有人離太遠就開始，抓到最後一個人為止）
+  rt?: number;             // 這一段路（追一個人）已經開了幾秒水推：加速用
   tow?: string[];          // 正拖著的一串潛水員 id：第一個被教練拖著，後面每個抓著前一個的腳
   tt: number;              // 已經追了幾秒
 }

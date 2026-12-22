@@ -1,8 +1,8 @@
-import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_NEAR, TOW_BACK, TOW_LINK, CHECK_REST, CHECK_FAR_M } from "../rules.js?v=1.0.111";
-import { SPECIES } from "../species.js?v=1.0.111";
-import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.111";
-import { randIn, clamp, normCdf } from "../util.js?v=1.0.111";
-import { PH } from "./types.js?v=1.0.111";
+import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, CHECK_FAR_M } from "../rules.js?v=1.0.112";
+import { SPECIES } from "../species.js?v=1.0.112";
+import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.112";
+import { randIn, clamp, normCdf } from "../util.js?v=1.0.112";
+import { PH } from "./types.js?v=1.0.112";
 function coachDist(c, d) {
   return Math.hypot(Math.max(Math.abs(d.x - c.x) - 8, 0), Math.max(Math.abs(d.y - c.y) - 3, 0));
 }
@@ -34,9 +34,9 @@ function coachSees(g, d) {
   return true;
 }
 const chasing = (c) => !!c.chk || !!c.tow?.length;
-function farOf(g) {
-  const o = g.coach.home ?? g.coach, far = (d) => coachDist(o, d);
-  return [...g.divers.values()].filter((d) => !d.tow && far(d) > CHECK_FAR_M * PXM).sort((a, b) => far(b) - far(a));
+function loose(g) {
+  const c = g.coach;
+  return [...g.divers.values()].filter((d) => !d.tow).sort((a, b) => coachDist(c, a) - coachDist(c, b));
 }
 function endCheck(g) {
   const c = g.coach;
@@ -44,10 +44,10 @@ function endCheck(g) {
     const d = g.divers.get(id);
     if (d) d.tow = false;
   }
-  if (c.home) c.dir = g.seed < 0 && g.ph >= PH.DEPLOY ? -1 : 1;
+  if (c.round) c.dir = g.seed < 0 && g.ph >= PH.DEPLOY ? -1 : 1;
+  c.round = false;
   c.chk = void 0;
   c.tow = void 0;
-  c.home = void 0;
   c.ckt = 0;
   c.cbest = void 0;
   c.rt = 0;
@@ -55,13 +55,15 @@ function endCheck(g) {
 function pickCheck(g) {
   const c = g.coach, cur = g.divers.get(c.chk ?? "");
   if (cur && !cur.tow) return cur;
-  const far = farOf(g), fresh = far.filter((d) => g.time - (d.gave ?? -99) > CHECK_REST), next = fresh[0] ?? (c.tow?.length ? void 0 : far[0]);
+  const all = loose(g);
+  if (!c.round && !all.some((d) => coachDist(c, d) > CHECK_FAR_M * PXM)) return void 0;
+  const next = all.find((d) => g.time - (d.gave ?? -99) > CHECK_REST) ?? (c.tow?.length ? void 0 : all[0]);
+  c.round = true;
   if (next) {
     c.chk = next.id;
     c.ckt = 0;
     c.cbest = void 0;
     c.rt = 0;
-    c.home ?? (c.home = { x: c.x, y: c.y });
   } else c.chk = void 0;
   return next;
 }
@@ -103,20 +105,20 @@ function stepCheck(g, d, dt) {
     c.cbest = void 0;
     c.rt = 0;
   };
-  if (d) {
-    const dist = coachDist(c, d);
-    if (dist <= CHECK_NEAR * PXM) {
-      d.tow = true;
-      (c.tow ?? (c.tow = [])).push(d.id);
-      c.stop = CHECK_T;
-      reset();
-    } else if (chaseStep(g, d.x, d.y, dist, dt) > CHECK_GIVEUP && (c.tow?.length || farOf(g).length > 1)) {
-      d.gave = g.time;
-      reset();
-    }
-  } else {
-    const h = c.home, dist = Math.hypot(h.x - c.x, h.y - c.y);
-    if (dist <= TOW_NEAR || chaseStep(g, h.x, h.y, dist, dt) > CHECK_GIVEUP) endCheck(g);
+  if (!d) {
+    endCheck(g);
+    return;
+  }
+  const dist = coachDist(c, d);
+  if (dist <= CHECK_NEAR * PXM) {
+    d.tow = true;
+    (c.tow ?? (c.tow = [])).push(d.id);
+    c.stop = CHECK_T;
+    reset();
+    if (!loose(g).length) endCheck(g);
+  } else if (chaseStep(g, d.x, d.y, dist, dt) > CHECK_GIVEUP && (c.tow?.length || loose(g).length > 1)) {
+    d.gave = g.time;
+    reset();
   }
 }
 function stepCoach(g, dt) {
@@ -145,7 +147,7 @@ function stepCoach(g, dt) {
   if (busy) {
     c.st = 0;
     c.timer = Math.max(c.timer, 1);
-  } else if (c.home) endCheck(g);
+  } else if (c.round) endCheck(g);
   if (c.stop > 0) c.stop -= dt;
   else c.gap -= dt;
   if (cruising && !late && !busy && c.st === 0 && c.stop <= 0 && c.gap <= 0 && !waiting) {
