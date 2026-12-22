@@ -1,11 +1,11 @@
-import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.101";
-import { fmt, hash } from "../util.js?v=1.0.101";
-import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.101";
-import { PH } from "../sim/types.js?v=1.0.101";
-import { coachDist } from "../sim/coach.js?v=1.0.101";
-import { $, esc } from "./dom.js?v=1.0.101";
-import { S } from "./state.js?v=1.0.101";
-import { view } from "./view.js?v=1.0.101";
+import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.102";
+import { fmt, hash } from "../util.js?v=1.0.102";
+import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.102";
+import { PH } from "../sim/types.js?v=1.0.102";
+import { coachDist } from "../sim/coach.js?v=1.0.102";
+import { $, esc } from "./dom.js?v=1.0.102";
+import { S } from "./state.js?v=1.0.102";
+import { view } from "./view.js?v=1.0.102";
 let last = 0;
 const DC = { ph: -99, t0: 0, max: 0, y: 0, at: 0, rate: 0 };
 function pastCoach() {
@@ -53,7 +53,7 @@ function updateHud(now) {
   const me = S.divers.get(S.myId), dm = me ? coachDist({ x: c.rx, y: c.ry }, { x: me.rx, y: me.ry }) / PXM : 0;
   const sx = c.rx - view.camX, sy = c.ry - view.camY, visible = sx >= 0 && sx <= view.W && sy >= 0 && sy <= view.H;
   const need = S.ph === PH.BOAT ? BOARD_M : warn || S.ph >= (S.seed < 0 ? PH.STOP : PH.DEPLOY) || S.ga > 0 || S.gw > 0 ? RING_M : 1e9;
-  $("dist").textContent = visible ? `\u96E2\u6559\u7DF4 ${dm.toFixed(1)} m` : "\u770B\u4E0D\u5230\u6559\u7DF4";
+  $("dist").textContent = `\u96E2\u6559\u7DF4 ${dm.toFixed(dm < 100 ? 1 : 0)} m`;
   $("dist").style.color = !visible || dm > need ? "#ff6b6b" : "#fff";
   const mine = S.roster.find((q) => q.id === S.myId), shoreT = S.seed < 0;
   const left = Math.max(0, Math.round(!shoreT ? (S.air - AIR_MID) / (AIR_START - AIR_MID) * BOTTOM_T : S.ph === PH.BOTTOM ? (S.air - SHORE_TURN_AIR) / (AIR_START - SHORE_TURN_AIR) * SHORE_GO_T : (S.air - AIR_END) / (SHORE_TURN_AIR - AIR_END) * SHORE_BACK_T));
