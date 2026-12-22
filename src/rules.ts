@@ -73,7 +73,8 @@ export const MID_FINE = 50;                   // 100 bar 那一刻不在圈內�
 export const FAR_M = 20;                      // 離教練超過幾公尺開始罰
 export const CHECK_FAR_M = 200;                // 潛水員離教練超過幾公尺，教練才過去看（罰錢的距離是 FAR_M，分開的）
 export const CHASE_BOOST = 2;                 // 教練追人、拖人回去時的水推，是平常水推的幾倍快
-export const TOW_NEAR = 6, TOW_BACK = 10;     // 拖回原位：離原位幾像素內算到了；被拖的人在教練後面幾像素
+export const TOW_NEAR = 6, TOW_BACK = 10, TOW_LINK = 13;   // 拖回原位：離原位幾像素內算到了；第一個人在教練後面幾像素；後面每個人離前一個人幾像素（抓著腳）
+export const CHECK_REST = 30;                 // 追不到而放棄的人，幾秒內不再去追（手上還拖著別人的時候）
 export const CHECK_NEAR = 2;                  // 教練要游到太遠的潛水員身邊幾公尺內才算看過
 export const CHECK_T = 1.5;                   // 教練游到太遠的潛水員身邊，停下來看他幾秒
 export const CHECK_GIVEUP = 10;               // 追幾秒還沒追到就先換下一個

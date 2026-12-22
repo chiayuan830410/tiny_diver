@@ -61,7 +61,7 @@ export interface Diver {
   x: number; y: number;
   face: number;            // 1 朝右、-1 朝左
   score: number;
-  seen?: number;           // 教練上一次過來看他的時間（輪流用）
+  gave?: number;           // 教練上一次追不到他而放棄的時間
   ch: number;              // 蓄力 0～1
   rt: number;              // 伸手剩餘時間
   rl: number;              // 這次伸手的長度
@@ -71,7 +71,7 @@ export interface Diver {
   cc: number;              // 碰到珊瑚後還要幾秒才會再罰
   ck: boolean;             // 這次伸手已經碰到珊瑚了
   lock: number;            // 入水動畫還剩幾秒（這段時間不能操作）
-  tow?: boolean;           // 正被教練拖回去（不能操作，位置跟著教練）
+  tow?: boolean;           // 正被教練拖回去（不能操作，位置跟著前一個人）
   far: number; uns: number;   // 圈外、太遠的累計秒數
   dpv: number; dpvN: number;  // 水推剩餘秒數、個人已經領過幾次
   dex: Set<string>;        // 這一局摸到過的物種
@@ -116,8 +116,8 @@ export interface Coach {
   chk?: string;            // 正要過去看的潛水員 id（離教練太遠的）
   ckt?: number;            // 追這個人，已經幾秒沒有更靠近
   cbest?: number;          // 追這個人到目前最近的距離
-  home?: { x: number; y: number };   // 去追人之前離開路線的位置（追到之後把人拖回這裡）
-  tow?: string;            // 正在拖回去的潛水員 id
+  home?: { x: number; y: number };   // 去追人之前離開路線的位置（人都抓到之後拖回這裡）
+  tow?: string[];          // 正拖著的一串潛水員 id：第一個被教練拖著，後面每個抓著前一個的腳
   tt: number;              // 已經追了幾秒
 }
 

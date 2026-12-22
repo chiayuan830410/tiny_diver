@@ -3,6 +3,7 @@ import { VIEW_X, VIEW_Y } from '../rules.js';
 import { tripPose } from './surfacing.js';
 import { SPECIES } from '../species.js';
 import { r1 } from '../util.js';
+import { chasing } from './coach.js';
 import { Game, Creature, GEvent, PH } from './types.js';
 import { reachExt } from './touch.js';
 
@@ -41,7 +42,7 @@ export function makeSnap(g: Game): Snap {
   const s: Snap = {
     t: 's', sd: g.seed, nt: g.night ? 1 : 0, a: r1(g.air), ph: g.ph, gw: r1(g.gw), ga: r1(g.ga), dp: Math.round(g.dp * 100) / 100,
     sl: g.ph === PH.STOP ? Math.ceil(g.pt) : g.ph === PH.BOAT ? r1(g.pt) : 0,
-    c: [r1(c.x), r1(c.y), c.st === 0 && c.stop > 0 && g.ph === PH.BOTTOM ? 3 : c.st, c.dpv > 0 || c.chk || c.tow ? 1 : 0, c.dir],
+    c: [r1(c.x), r1(c.y), c.st === 0 && c.stop > 0 && g.ph === PH.BOTTOM ? 3 : c.st, c.dpv > 0 || chasing(c) ? 1 : 0, c.dir],
     d: [...g.divers.values()].map(d => [
       d.id, r1(d.x), r1(d.y), d.score, Math.round(d.ch * 100) / 100,
       d.lock > 0 ? 2 : d.stun > 0 ? 1 : 0, d.face, d.rt > 0 ? r1(reachExt(d.rt) * d.rl) : 0, d.dpv > 0 ? Math.ceil(d.dpv) : 0,

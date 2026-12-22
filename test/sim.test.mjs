@@ -781,7 +781,7 @@ test('水面：原位剛好在最淺處（topY）的懸停生物，原地晃動�
   assert.ok(minTop >= R.SURFACE_Y - 1, `身體最高到 y=${minTop.toFixed(1)}（水面 ${R.SURFACE_Y}）`);
 });
 
-test('教練：有人離太遠就開水推去追，追到把人拖回離開路線的地方再放開；好幾個人就一個一個來', () => {
+test('教練：有人離太遠就開水推去追，一趟把人都抓到、排成一串拖回離開路線的地方再放開', () => {
   const run = (g, s) => { for (let i = 0; i < s * 30; i++) { g.air = 200; stepGame(g, 1 / 30); g.ev.length = 0; } };
   const until = (g, f, max = 200) => { for (let i = 0; i < max * 10 && !f(); i++) run(g, 0.1); return f(); };
   const far = R.CHECK_FAR_M * R.PXM, X0 = 12000, lab = n => { const g = mk(n); g.coach.stop = 0; g.coach.gap = 1e9; g.coach.timer = 1e9; g.coach.x = X0; g.coach.y = 80; return g; };
@@ -789,16 +789,23 @@ test('教練：有人離太遠就開水推去追，追到把人拖回離開路�
   let g = lab(1); const d = me(g); d.x = X0 - far - 60; d.y = 80;
   run(g, 0.1); assert.equal(g.coach.chk, d.id); assert.equal(g.coach.dir, -1, '面朝那個人'); assert.equal(Math.round(g.coach.home.x), X0, '記下離開路線的位置');
   const x1 = g.coach.x; run(g, 1); assert.ok(Math.abs((x1 - g.coach.x) - R.COACH_SPEED * R.DPV_MULT * R.CHASE_BOOST) < 12, '追人的速度是平常水推的 2 倍 ' + (x1 - g.coach.x).toFixed(0));
-  assert.ok(until(g, () => d.tow), '追得到人'); assert.ok(coachDist(g.coach, d) <= R.CHECK_NEAR * R.PXM + 2, '到他身邊 2 公尺內'); assert.equal(g.coach.tow, d.id);
+  assert.ok(until(g, () => d.tow), '追得到人'); assert.ok(coachDist(g.coach, d) <= R.CHECK_NEAR * R.PXM + 2, '到他身邊 2 公尺內'); assert.deepEqual(g.coach.tow, [d.id]);
   const xd = d.x; d.inp = { dx: -1, dy: 0, k: 0 }; run(g, 3); assert.ok(d.x > xd, '被拖著往回走，自己不能操作');
   assert.ok(until(g, () => !d.tow), '拖到了就放開'); assert.ok(Math.abs(g.coach.x - X0) < 12 && Math.abs(d.x - X0) < 30, '回到教練離開路線的地方 ' + g.coach.x.toFixed(0) + ' ' + d.x.toFixed(0));
   d.inp = { dx: 0, dy: 0, k: 0 }; run(g, 0.2); assert.equal(g.coach.chk, undefined); assert.equal(g.coach.tow, undefined); assert.equal(g.coach.home, undefined); assert.equal(g.coach.dir, 1, '回到路線的方向');
-  // 兩個人一左一右都太遠：拖回第一個，再去追第二個，兩個都帶回來
-  g = lab(2); const [a, b] = [...g.divers.values()]; a.x = X0 - far - 40; b.x = X0 + far + 40; a.y = b.y = 80;
-  run(g, 0.1); const first = g.divers.get(g.coach.chk), other = first === a ? b : a;
-  assert.ok(until(g, () => first.tow), '先追到一個'); assert.ok(until(g, () => !first.tow), '拖回來放開'); run(g, 0.2);
-  assert.equal(g.coach.chk, other.id, '接著去追另一個'); assert.ok(until(g, () => other.tow) && until(g, () => !other.tow), '另一個也帶回來');
-  assert.ok(Math.abs(a.x - X0) < 40 && Math.abs(b.x - X0) < 40, '兩個人都回到原位附近 ' + a.x.toFixed(0) + ' ' + b.x.toFixed(0));
+  // 三個人都太遠（兩左一右）：先抓最遠的，拖著他去抓下一個最遠的…排成一串，最後一起帶回原位
+  g = lab(3); const [a, b, e] = [...g.divers.values()]; a.x = X0 - far - 40; b.x = X0 + far + 400; e.x = X0 - far - 200; a.y = b.y = e.y = 80;
+  run(g, 0.1); assert.equal(g.coach.chk, b.id, '先追最遠的');
+  assert.ok(until(g, () => b.tow), '抓到最遠的'); run(g, 2); assert.equal(g.coach.chk, e.id, '不先回去，拖著他去追剩下最遠的'); assert.ok(b.tow);
+  assert.ok(until(g, () => e.tow) && until(g, () => a.tow), '三個都抓到'); assert.deepEqual(g.coach.tow, [b.id, e.id, a.id], '照抓到的順序排成一串');
+  run(g, 3); const gap = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+  assert.ok(Math.abs(gap(g.coach, b) - R.TOW_BACK) < 4 && Math.abs(gap(b, e) - R.TOW_LINK) < 1 && Math.abs(gap(e, a) - R.TOW_LINK) < 1, '一個抓著一個 ' + [gap(g.coach, b), gap(b, e), gap(e, a)].map(v => v.toFixed(1)));
+  assert.ok(g.coach.x > b.x && b.x > e.x && e.x > a.x, '往回游時整串跟在教練後面');
+  assert.ok(until(g, () => !a.tow && !b.tow && !e.tow), '到了一起放開'); assert.ok([a, b, e].every(o => Math.abs(o.x - X0) < 50), '三個人都回到原位附近 ' + [a, b, e].map(o => o.x.toFixed(0)));
+  run(g, 0.2); assert.equal(g.coach.home, undefined); assert.equal(g.coach.dir, 1);
+  // 教練跑去追人的時候，留在原地的人不算脫隊
+  g = lab(2); const [u, w] = [...g.divers.values()]; u.x = X0 - far - 600; w.x = X0 - 10; u.y = w.y = 80;
+  assert.ok(until(g, () => u.tow), '追到遠的那個'); assert.equal(w.tow, undefined, '留在原地的沒被抓'); assert.deepEqual(g.coach.tow, [u.id]);
   // 一個太遠、一個在身邊：也是開水推去追
   g = lab(2); const [p, q] = [...g.divers.values()]; p.x = X0 - far - 40; p.y = q.y = 80; q.x = X0 - 10;
   run(g, 0.1); assert.equal(g.coach.chk, p.id); const x2 = g.coach.x; run(g, 1); assert.ok(x2 - g.coach.x > R.COACH_SPEED * R.DPV_MULT, '開著水推');

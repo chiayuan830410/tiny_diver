@@ -1,9 +1,10 @@
-import { VIEW_X, VIEW_Y } from "../rules.js?v=1.0.107";
-import { tripPose } from "./surfacing.js?v=1.0.107";
-import { SPECIES } from "../species.js?v=1.0.107";
-import { r1 } from "../util.js?v=1.0.107";
-import { PH } from "./types.js?v=1.0.107";
-import { reachExt } from "./touch.js?v=1.0.107";
+import { VIEW_X, VIEW_Y } from "../rules.js?v=1.0.108";
+import { tripPose } from "./surfacing.js?v=1.0.108";
+import { SPECIES } from "../species.js?v=1.0.108";
+import { r1 } from "../util.js?v=1.0.108";
+import { chasing } from "./coach.js?v=1.0.108";
+import { PH } from "./types.js?v=1.0.108";
+import { reachExt } from "./touch.js?v=1.0.108";
 const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8, SLEEP: 9 };
 function look(c) {
   if (c.st === "hide") return LOOK.HIDE;
@@ -33,7 +34,7 @@ function makeSnap(g) {
     ga: r1(g.ga),
     dp: Math.round(g.dp * 100) / 100,
     sl: g.ph === PH.STOP ? Math.ceil(g.pt) : g.ph === PH.BOAT ? r1(g.pt) : 0,
-    c: [r1(c.x), r1(c.y), c.st === 0 && c.stop > 0 && g.ph === PH.BOTTOM ? 3 : c.st, c.dpv > 0 || c.chk || c.tow ? 1 : 0, c.dir],
+    c: [r1(c.x), r1(c.y), c.st === 0 && c.stop > 0 && g.ph === PH.BOTTOM ? 3 : c.st, c.dpv > 0 || chasing(c) ? 1 : 0, c.dir],
     d: [...g.divers.values()].map((d) => [
       d.id,
       r1(d.x),

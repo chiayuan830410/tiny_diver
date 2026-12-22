@@ -61,7 +61,8 @@ const MID_FINE = 50;
 const FAR_M = 20;
 const CHECK_FAR_M = 200;
 const CHASE_BOOST = 2;
-const TOW_NEAR = 6, TOW_BACK = 10;
+const TOW_NEAR = 6, TOW_BACK = 10, TOW_LINK = 13;
+const CHECK_REST = 30;
 const CHECK_NEAR = 2;
 const CHECK_T = 1.5;
 const CHECK_GIVEUP = 10;
@@ -150,6 +151,7 @@ export {
   CHECK_FAR_M,
   CHECK_GIVEUP,
   CHECK_NEAR,
+  CHECK_REST,
   CHECK_T,
   CLEAR_DT,
   COACH_ALT,
@@ -252,6 +254,7 @@ export {
   TICK_MS,
   TIME_SCALE,
   TOW_BACK,
+  TOW_LINK,
   TOW_NEAR,
   VIEW_H,
   VIEW_W,

@@ -1,5 +1,5 @@
-import { SAND_Y, CELL, COACH_ALT, COACH_RISE, SURFACE_Y, PXM, STOP_DEPTH, SHORE_SLOPE, SHORE_MIN, BEACH_Y } from "./rules.js?v=1.0.107";
-import { hash } from "./util.js?v=1.0.107";
+import { SAND_Y, CELL, COACH_ALT, COACH_RISE, SURFACE_Y, PXM, STOP_DEPTH, SHORE_SLOPE, SHORE_MIN, BEACH_Y } from "./rules.js?v=1.0.108";
+import { hash } from "./util.js?v=1.0.108";
 const isShore = (seed) => seed < 0;
 function sandY(seed, x) {
   if (seed >= 0) return SAND_Y;
