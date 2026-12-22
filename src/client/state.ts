@@ -20,7 +20,7 @@ export const S = {
   divers: new Map<string, ViewDiver>(),
   cr: [] as ViewCreature[], crMap: new Map<number, ViewCreature>(),
   pops: [] as Pop[], inks: [] as { x: number; y: number; age: number }[], bites: [] as { x: number; y: number; age: number }[],
-  splashes: [] as { x: number; y: number; age: number }[],
+  splashes: [] as { x: number; y: number; age: number; k: number }[],   // k：水花大小（潛水員入水是 1）
   blows: [] as { x: number; sp: number; dir: number; age: number }[],   // 鯨豚換氣的噴氣
   snapT: 0, snapDt: 66,
   turnAt: -9e9,   // 岸潛：教練回頭的那一刻（跳 5 秒的大提示）
@@ -77,7 +77,7 @@ export function applySnap(s: Snap): void {
     const kind = e[0], who = e[1], x = +e[2], y = +e[3], mine = who === S.myId;
     if (kind === 'k') { S.inks.push({ x, y, age: 0 }); continue; }
     if (kind === 'e') { S.bites.push({ x, y, age: 0 }); continue; }
-    if (kind === 's') { S.splashes.push({ x, y, age: 0 }); sfx.splash(); continue; }
+    if (kind === 's') { S.splashes.push({ x, y, age: 0, k: +(e[4] ?? 1) }); sfx.splash(); continue; }
     if (kind === 'n') { S.pops.push({ x, y, txt: '130 bar，回頭！', col: '#ffe14d', age: 0 }); S.turnAt = now; sfx.bell(); continue; }   // 岸潛：折返的提示
     if (kind === 'b') { S.blows.push({ x, sp: +e[4], dir: +e[5] || 1, age: 0 }); continue; }   // 鯨豚換氣噴出的水氣（沒有聲音）
     if (kind === 'v') { S.pops.push({ x, y, txt: `${e[5] ? '全隊' : ''}賺到 ${fmt(+e[4] * DPV_SCORE)}！水推 ${DPV_T} 秒`, col: '#7dff7d', age: 0 }); if (mine) sfx.dpv(); continue; }

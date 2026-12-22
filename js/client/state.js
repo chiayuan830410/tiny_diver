@@ -1,8 +1,8 @@
-import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.82";
-import { coachY } from "../terrain.js?v=1.0.82";
-import { clamp, fmt } from "../util.js?v=1.0.82";
-import { PH } from "../sim/types.js?v=1.0.82";
-import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.82";
+import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.87";
+import { coachY } from "../terrain.js?v=1.0.87";
+import { clamp, fmt } from "../util.js?v=1.0.87";
+import { PH } from "../sim/types.js?v=1.0.87";
+import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.87";
 const S = {
   on: false,
   // 正在潛水（畫遊戲畫面）
@@ -23,6 +23,7 @@ const S = {
   inks: [],
   bites: [],
   splashes: [],
+  // k：水花大小（潛水員入水是 1）
   blows: [],
   // 鯨豚換氣的噴氣
   snapT: 0,
@@ -135,7 +136,7 @@ function applySnap(s) {
       continue;
     }
     if (kind === "s") {
-      S.splashes.push({ x, y, age: 0 });
+      S.splashes.push({ x, y, age: 0, k: +(e[4] ?? 1) });
       sfx.splash();
       continue;
     }

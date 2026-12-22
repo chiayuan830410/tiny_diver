@@ -80,8 +80,17 @@ const SCREEN_CELLS = 8;
 const SCREEN_SCHOOLS_MEAN = 3;
 const SCREEN_SCHOOLS_SD = 1;
 const ZONE_SCHOOLS_SD = 1;
-const LEAPS = { glide: { T: 1.1, vx: 75, h: 16 }, jump: { T: 0.8, vx: 55, h: 12 }, spin: { T: 1.25, vx: 40, h: 28 }, flop: { T: 1.1, vx: 40, h: 19 }, breach: { T: 1.6, vx: 10, h: 22 }, arc: { T: 1.3, vx: 60, h: 14 } };
-const LEAP_RISE = 30;
+const LEAPS = {
+  glide: { T: 1.1, vx: 75, h: 16, splash: 0.6 },
+  jump: { T: 0.8, vx: 55, h: 12, splash: 0.8 },
+  spin: { T: 1.25, vx: 40, h: 28, splash: 1.2 },
+  flop: { T: 1.1, vx: 40, h: 19, splash: 1.6 },
+  breach: { T: 1.6, vx: 10, h: 22, splash: 1.6 },
+  arc: { T: 1.3, vx: 60, h: 14, splash: 0.8 }
+};
+const SPLASH_BODY = 5, SPLASH_MAX = 6;
+const LEAP_RUSH = 3, LEAP_RUSH_R = 100;
+const LEAP_CLIMB = 0.6;
 const LEAP_ROOM = 30;
 const LEAP_Y = 36;
 const BREATH_T = 2.5;
@@ -153,8 +162,10 @@ export {
   INK_R,
   INK_T,
   LEAPS,
-  LEAP_RISE,
+  LEAP_CLIMB,
   LEAP_ROOM,
+  LEAP_RUSH,
+  LEAP_RUSH_R,
   LEAP_Y,
   LOOK_GAP,
   LOOK_HOLD,
@@ -206,6 +217,8 @@ export {
   SKIM_T,
   SLEEP_REACH,
   SPAWN_R,
+  SPLASH_BODY,
+  SPLASH_MAX,
   STOP_DEPTH,
   STOP_T,
   STUN_T,

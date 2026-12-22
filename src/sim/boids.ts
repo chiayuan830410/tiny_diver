@@ -12,10 +12,10 @@
 //   7. 待在自己喜歡的深度
 import { SPECIES } from '../species.js';
 import { floorGap, roofGap, sandY } from '../terrain.js';
-import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_RISE, SCARE_T } from '../rules.js';
+import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_CLIMB, SCARE_T } from '../rules.js';
 import { clamp, randIn } from '../util.js';
 import { Game, Creature, Diver, PH } from './types.js';
-import { tryMove, tooShallow, depthBand, bodyRoom, startLeap } from './creatures.js';
+import { tryMove, tooShallow, depthBand, bodyRoom, startLeap, leapRush } from './creatures.js';
 
 let phase = 0;            // 魚很多時輪流算：這一拍輪到哪一批
 const TRAVEL_DIR = -1;   // 想移動時朝哪邊（迎著教練前進的方向游過來）
@@ -140,7 +140,9 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     const S0 = SPECIES[c.sp];
     if (S0.leapEvery) {   // 會自己跳的：時間到就往水面游
       c.lcd = (c.lcd ?? Math.random() * S0.leapEvery[1]) - dt;   // 第一次：0～最長間隔之間隨機（剛游進來的也可能很快就跳）
-      if (c.lcd <= 0 && c.y >= LEAP_Y) c.vy = Math.min(c.vy, -LEAP_RISE);   // 一路往上游到水面附近（不被群游和深度的力拉住）
+      if (c.lcd <= 0 && c.y >= LEAP_Y) {   // 順著原本的方向邊往前邊往上，游到水面附近（不被群游和深度的力拉住）
+        const f = P.speed * leapRush(c.y); c.vx = (c.vx < 0 ? -1 : 1) * f; c.vy = -f * LEAP_CLIMB;
+      }
     }
     if (c.t > 0) c.t -= dt;   // 剛跳過，要隔一下才會再跳
     else if (S0.leap && c.y < LEAP_Y && (S0.leapEvery ? (c.lcd ?? 1) <= 0 : c.panic > 0.5)) { /* 會自己跳的照牠的間隔；其他的受驚才跳 */ if (S0.leapEvery) c.lcd = randIn(S0.leapEvery); startLeap(c); continue; }

@@ -1,6 +1,6 @@
 // 生物的行為：每隻同一時間只在一個狀態（見 types.ts 的 CState），所有移動都經過 tryMove，所以不會穿牆。
 import { SPECIES, SP, Species, NIGHT_OF } from '../species.js';
-import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, BREATH_T, ROLL_R, ROLL_MIN, LEAP_RISE, LEAP_Y, LEAP_ROOM } from '../rules.js';
+import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, BREATH_T, ROLL_R, ROLL_MIN, LEAP_CLIMB, LEAP_RUSH, LEAP_RUSH_R, SPLASH_BODY, SPLASH_MAX, LEAP_Y, LEAP_ROOM } from '../rules.js';
 import { solidAt, groundY, roofGap, sandY, feature } from '../terrain.js';
 import { rand, randIn, clamp, r1 } from '../util.js';
 import { Game, Creature, Diver, CState, PH } from './types.js';
@@ -87,6 +87,8 @@ export function sleepSpot(g: Game, key: string, x: number): { x: number; y: numb
 
 /** 會舉尾的鯨換氣的那道弧：離水面 d 像素時，上下的速度是原本的幾成 */
 const rollSlow = (d: number): number => clamp(d / ROLL_R, ROLL_MIN, 1);
+/** 要去跳的魚在水裡加速：在深度 y 時是平常速度的幾倍（越接近水面越快） */
+export const leapRush = (y: number): number => 1 + (LEAP_RUSH - 1) * clamp((LEAP_Y + LEAP_RUSH_R - y) / LEAP_RUSH_R, 0, 1);
 /** 開始跳出水面（方向照牠現在游的方向） */
 export function startLeap(c: Creature): void {
   const L = LEAPS[SPECIES[c.sp].leap!];
@@ -287,7 +289,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
         if (c.y < dl) cr.by += 14 * dt;   // 已經比常出現的深度淺：慢慢游回去
       }
       if (s.leapEvery && (c.lcd = (c.lcd ?? Math.random() * s.leapEvery[1]) - dt) <= 0 && groundY(g.seed, c.x) > cr.by + LEAP_ROOM) {   // 腳下的水夠深才跳（岸潛的淺灘不跳）   // 會自己跳的：時間到就游上水面去跳
-        c.lcd = randIn(s.leapEvery); c.toLeap = true; c.st = 'surface'; c.up = 0; c.uy = LEAP_RISE; c.ux = Math.sign(cr.vx) * 0.01; break;   // 幾乎直直往上（岸潛的斜坡上不往旁邊漂）
+        c.lcd = randIn(s.leapEvery); c.toLeap = true; c.st = 'surface'; c.up = 0; c.ux = cr.vx; break;   // 順著原本的方向邊往前邊往上
       }
       if (tick && s.prey) { seekPrey(g, c, s); tryHunt(g, c, s); }
       if (tick && s.curious) {   // 好奇：附近有人就游過去繞
@@ -353,8 +355,10 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       if (c.up === 0) {
         const topY = Math.max(7, Math.min(s.hh, 12) - 2);   // 大型的只有背部露出水面
         const roll = s.fluke !== undefined && !c.toLeap ? rollSlow(c.y - topY) : 1;   // 會舉尾的鯨：快到水面時慢下來，畫出一道弧
-        const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8), nx = c.x + ux * dt, ny = c.y - (c.uy || 12) * roll * dt;
-        if (!solidAt(g.seed, nx, ny, hw, hh)) { c.x = nx; c.y = ny; }
+        const fwd = c.toLeap ? ux * leapRush(c.y) : ux, rise = c.toLeap ? Math.abs(fwd) * LEAP_CLIMB : (c.uy || 12) * roll;   // 要去跳的：邊往前邊往上，越接近水面越快
+        const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8), nx = c.x + fwd * dt, ny = c.y - rise * dt;
+        if (c.toLeap && (tooShallow(g, s, c.x, nx) || (c.cruise && groundY(g.seed, nx) <= c.cruise.by + LEAP_ROOM))) c.y = ny;   // 前面的水不夠深（岸潛的斜坡）：不再往前，只往上
+        else if (!solidAt(g.seed, nx, ny, hw, hh)) { c.x = nx; c.y = ny; }
         else if (!solidAt(g.seed, nx, c.y, hw, hh)) c.x = nx;        // 頭上有東西：先往旁邊游出去
         else if (!solidAt(g.seed, c.x, ny, hw, hh)) c.y = ny;
         else c.ux = -ux;
@@ -388,7 +392,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       const L = LEAPS[s.leap!], u = 1 - (c.t -= dt) / L.T;
       driftX(g, c, s, c.vx * dt);
       if (u < 1) { c.y = c.ty + (9 - c.ty) * u - Math.sin(Math.PI * u) * (c.ty * 0.5 + L.h); break; }
-      g.ev.push(['s', 0, r1(c.x), 0]); c.y = Math.max(9, topY(s));
+      g.ev.push(['s', 0, r1(c.x), 0, r1(Math.min(Math.sqrt(s.hw * s.hh) / SPLASH_BODY * L.splash, SPLASH_MAX))]); c.y = Math.max(9, topY(s));   // 水花照體型和跳法分大小
       if (c.cruise) { c.st = 'surface'; c.up = 2; c.t = 0; c.ux = Math.sign(c.vx); }   // 巡游的（鯨）：回到原本的深度
       else { c.st = 'school'; c.t = 3; c.panic = 0.3; c.vx = Math.sign(c.vx) * 16; c.vy = 2; }
       break;

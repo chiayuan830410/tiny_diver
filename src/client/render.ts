@@ -317,8 +317,12 @@ function drawEffects(cx: number, cy: number, dt: number): void {
   S.bites = S.bites.filter(k => (k.age += dt) < 0.7);   // 捕食：被吃掉的地方噴出幾片鱗片
   for (const k of S.bites) { ctx.fillStyle = k.age < 0.15 ? '#fff' : '#e6eef5'; for (let j = 0; j < 7; j++) { const an = j * 0.9 + k.x, rr = 2 + k.age * 16; ctx.fillRect(Math.round(k.x + Math.cos(an) * rr) - cx, Math.round(k.y + Math.sin(an) * rr * 0.7 + k.age * 6) - cy, 1, 1); } }
   drawBlows(cx, cy, dt);
-  S.splashes = S.splashes.filter(k => (k.age += dt) < 0.6);   // 入水的水花
-  for (const k of S.splashes) { ctx.fillStyle = '#ffffffd0'; for (let j = 0; j < 8; j++) { const vx = (j - 3.5) * 9, a = k.age; ctx.fillRect(Math.round(k.x + vx * a) - cx, Math.round(2 - 26 * a + 60 * a * a + (j % 2) * 2) - cy, 1, 2); } }
+  S.splashes = S.splashes.filter(k => (k.age += dt) < 0.6 * Math.sqrt(k.k));   // 入水的水花：越大水珠越多、噴得越高越遠、停留越久
+  for (const k of S.splashes) {
+    const n = Math.round(8 * k.k), r = Math.sqrt(k.k), a = k.age / r, px = k.k >= 2.5 ? 2 : 1;
+    ctx.fillStyle = '#ffffffd0';
+    for (let j = 0; j < n; j++) { const vx = (j - (n - 1) / 2) * 9 * r * 8 / n; ctx.fillRect(Math.round(k.x + vx * a * r) - cx, Math.round(2 + (-26 * a + 60 * a * a) * r * (0.6 + 0.4 * ((j * 7) % 5) / 4) + (j % 2) * 2) - cy, px, px + 1); }
+  }
   S.inks = S.inks.filter(k => (k.age += dt) < INK_T);   // 墨汁：擋住視線幾秒
   for (const k of S.inks) {
     const a = k.age < 3.5 ? 0.92 : 0.92 * (INK_T - k.age) / 1.5, rad = 8 + Math.min(k.age, 1.5) * 14;

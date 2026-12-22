@@ -1,9 +1,9 @@
-import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.82";
-import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, BREATH_T, ROLL_R, ROLL_MIN, LEAP_RISE, LEAP_Y, LEAP_ROOM } from "../rules.js?v=1.0.82";
-import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.82";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.82";
-import { PH } from "./types.js?v=1.0.82";
-import { stepSchools } from "./boids.js?v=1.0.82";
+import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.87";
+import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, BREATH_T, ROLL_R, ROLL_MIN, LEAP_CLIMB, LEAP_RUSH, LEAP_RUSH_R, SPLASH_BODY, SPLASH_MAX, LEAP_Y, LEAP_ROOM } from "../rules.js?v=1.0.87";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.87";
+import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.87";
+import { PH } from "./types.js?v=1.0.87";
+import { stepSchools } from "./boids.js?v=1.0.87";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -96,6 +96,7 @@ function sleepSpot(g, key, x) {
   return best;
 }
 const rollSlow = (d) => clamp(d / ROLL_R, ROLL_MIN, 1);
+const leapRush = (y) => 1 + (LEAP_RUSH - 1) * clamp((LEAP_Y + LEAP_RUSH_R - y) / LEAP_RUSH_R, 0, 1);
 function startLeap(c) {
   const L = LEAPS[SPECIES[c.sp].leap];
   c.st = "leap";
@@ -434,8 +435,7 @@ function stepOne(g, c, s, dt, divers, tick) {
         c.toLeap = true;
         c.st = "surface";
         c.up = 0;
-        c.uy = LEAP_RISE;
-        c.ux = Math.sign(cr.vx) * 0.01;
+        c.ux = cr.vx;
         break;
       }
       if (tick && s.prey) {
@@ -540,8 +540,10 @@ function stepOne(g, c, s, dt, divers, tick) {
       if (c.up === 0) {
         const topY2 = Math.max(7, Math.min(s.hh, 12) - 2);
         const roll = s.fluke !== void 0 && !c.toLeap ? rollSlow(c.y - topY2) : 1;
-        const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8), nx = c.x + ux * dt, ny = c.y - (c.uy || 12) * roll * dt;
-        if (!solidAt(g.seed, nx, ny, hw, hh)) {
+        const fwd = c.toLeap ? ux * leapRush(c.y) : ux, rise = c.toLeap ? Math.abs(fwd) * LEAP_CLIMB : (c.uy || 12) * roll;
+        const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8), nx = c.x + fwd * dt, ny = c.y - rise * dt;
+        if (c.toLeap && (tooShallow(g, s, c.x, nx) || c.cruise && groundY(g.seed, nx) <= c.cruise.by + LEAP_ROOM)) c.y = ny;
+        else if (!solidAt(g.seed, nx, ny, hw, hh)) {
           c.x = nx;
           c.y = ny;
         } else if (!solidAt(g.seed, nx, c.y, hw, hh)) c.x = nx;
@@ -598,7 +600,7 @@ function stepOne(g, c, s, dt, divers, tick) {
         c.y = c.ty + (9 - c.ty) * u - Math.sin(Math.PI * u) * (c.ty * 0.5 + L.h);
         break;
       }
-      g.ev.push(["s", 0, r1(c.x), 0]);
+      g.ev.push(["s", 0, r1(c.x), 0, r1(Math.min(Math.sqrt(s.hw * s.hh) / SPLASH_BODY * L.splash, SPLASH_MAX))]);
       c.y = Math.max(9, topY(s));
       if (c.cruise) {
         c.st = "surface";
@@ -708,6 +710,7 @@ export {
   fitsWater,
   freeY,
   hurt,
+  leapRush,
   moveFit,
   onTouched,
   presence,

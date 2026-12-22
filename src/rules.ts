@@ -96,9 +96,14 @@ export const SCREEN_CELLS = 8;                 // 一個畫面寬（320px）是�
 export const SCREEN_SCHOOLS_MEAN = 3;         // 一個畫面寬的海底有幾群魚：常態分布的平均
 export const SCREEN_SCHOOLS_SD = 1;           // 標準差
 export const ZONE_SCHOOLS_SD = 1;             // 標準差（調大，出現很多種的機會就變高）
-/** 各種跳法的軌跡：空中幾秒、水平速度（像素/秒）、最高離水面幾像素 */
-export const LEAPS = { glide: { T: 1.1, vx: 75, h: 16 }, jump: { T: 0.8, vx: 55, h: 12 }, spin: { T: 1.25, vx: 40, h: 28 }, flop: { T: 1.1, vx: 40, h: 19 }, breach: { T: 1.6, vx: 10, h: 22 }, arc: { T: 1.3, vx: 60, h: 14 } } as const;
-export const LEAP_RISE = 30;                  // 時間到要去跳的魚往水面游的速度（像素/秒）
+/** 各種跳法：空中幾秒、水平速度（像素/秒）、最高離水面幾像素、落水的水花倍數（頭先入水的小、整面拍下去的大） */
+export const LEAPS = {
+  glide: { T: 1.1, vx: 75, h: 16, splash: 0.6 }, jump: { T: 0.8, vx: 55, h: 12, splash: 0.8 }, spin: { T: 1.25, vx: 40, h: 28, splash: 1.2 },
+  flop: { T: 1.1, vx: 40, h: 19, splash: 1.6 }, breach: { T: 1.6, vx: 10, h: 22, splash: 1.6 }, arc: { T: 1.3, vx: 60, h: 14, splash: 0.8 },
+} as const;
+export const SPLASH_BODY = 5, SPLASH_MAX = 6;   // 水花大小 ＝ √(半長×半高) ÷ SPLASH_BODY × 跳法的倍數，最大 SPLASH_MAX（潛水員入水是 1）
+export const LEAP_RUSH = 3, LEAP_RUSH_R = 100; // 要去跳的魚在水裡加速：離水面這麼遠（像素）開始加速，到水面附近是平常的幾倍
+export const LEAP_CLIMB = 0.6;                // 時間到要去跳的魚邊往前邊往上：往上的速度是往前速度的幾成
 export const LEAP_ROOM = 30;                  // 單獨巡游的魚要上去跳，海床要比牠巡游的深度再深幾像素
 export const LEAP_Y = 36;                     // 離水面這麼近（像素）才跳得出去
 export const BREATH_T = 2.5;                  // 在水面換氣幾秒（會舉尾的鯨不停，見 ROLL_R）

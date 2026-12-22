@@ -1,17 +1,17 @@
-import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.82";
-import { SPECIES, SP } from "../species.js?v=1.0.82";
-import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.82";
-import { SURFACE_Y, ROLL_R, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.82";
+import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.87";
+import { SPECIES, SP } from "../species.js?v=1.0.87";
+import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.87";
+import { SURFACE_Y, ROLL_R, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.87";
 const NIGHT_FIRES = [[-146, 70], [-30, 34], [-118, 34]];
-import { clamp, hash } from "../util.js?v=1.0.82";
-import { PH } from "../sim/types.js?v=1.0.82";
-import { LOOK } from "../sim/snapshot.js?v=1.0.82";
-import { BOAT_X } from "../sim/dive.js?v=1.0.82";
-import { S } from "./state.js?v=1.0.82";
-import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.82";
-import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.82";
-import { drawLandmark } from "./landmarks.js?v=1.0.82";
-import { sfx } from "./audio.js?v=1.0.82";
+import { clamp, hash } from "../util.js?v=1.0.87";
+import { PH } from "../sim/types.js?v=1.0.87";
+import { LOOK } from "../sim/snapshot.js?v=1.0.87";
+import { BOAT_X } from "../sim/dive.js?v=1.0.87";
+import { S } from "./state.js?v=1.0.87";
+import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.87";
+import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.87";
+import { drawLandmark } from "./landmarks.js?v=1.0.87";
+import { sfx } from "./audio.js?v=1.0.87";
 const GEEL = SP.geel, CLAM = SP.clam, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 function drawSea(cx, cy, t) {
@@ -592,12 +592,13 @@ function drawEffects(cx, cy, dt) {
     }
   }
   drawBlows(cx, cy, dt);
-  S.splashes = S.splashes.filter((k) => (k.age += dt) < 0.6);
+  S.splashes = S.splashes.filter((k) => (k.age += dt) < 0.6 * Math.sqrt(k.k));
   for (const k of S.splashes) {
+    const n = Math.round(8 * k.k), r = Math.sqrt(k.k), a = k.age / r, px = k.k >= 2.5 ? 2 : 1;
     ctx.fillStyle = "#ffffffd0";
-    for (let j = 0; j < 8; j++) {
-      const vx = (j - 3.5) * 9, a = k.age;
-      ctx.fillRect(Math.round(k.x + vx * a) - cx, Math.round(2 - 26 * a + 60 * a * a + j % 2 * 2) - cy, 1, 2);
+    for (let j = 0; j < n; j++) {
+      const vx = (j - (n - 1) / 2) * 9 * r * 8 / n;
+      ctx.fillRect(Math.round(k.x + vx * a * r) - cx, Math.round(2 + (-26 * a + 60 * a * a) * r * (0.6 + 0.4 * (j * 7 % 5) / 4) + j % 2 * 2) - cy, px, px + 1);
     }
   }
   S.inks = S.inks.filter((k) => (k.age += dt) < INK_T);
