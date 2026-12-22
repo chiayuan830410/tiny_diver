@@ -53,6 +53,7 @@ function frame(now: number): void {
   requestAnimationFrame(frame);
   const dt = Math.min((now - lastT) / 1000, 0.1);
   lastT = now;
+  S.net.frames++;
   if (S.on) { drawGame(now, dt); updateHud(now); updateNetHud(NET.solo, NET.isHost); }
   else if (RES.on) drawResult(now);
   else drawIdle(now);

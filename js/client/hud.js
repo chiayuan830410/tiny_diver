@@ -1,11 +1,11 @@
-import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.123";
-import { fmt, hash } from "../util.js?v=1.0.123";
-import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.123";
-import { PH } from "../sim/types.js?v=1.0.123";
-import { coachDist } from "../sim/coach.js?v=1.0.123";
-import { $, esc } from "./dom.js?v=1.0.123";
-import { S } from "./state.js?v=1.0.123";
-import { view } from "./view.js?v=1.0.123";
+import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.124";
+import { fmt, hash } from "../util.js?v=1.0.124";
+import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.124";
+import { PH } from "../sim/types.js?v=1.0.124";
+import { coachDist } from "../sim/coach.js?v=1.0.124";
+import { $, esc } from "./dom.js?v=1.0.124";
+import { S } from "./state.js?v=1.0.124";
+import { view } from "./view.js?v=1.0.124";
 let last = 0;
 const DC = { ph: -99, t0: 0, max: 0, y: 0, at: 0, rate: 0 };
 function pastCoach() {
@@ -111,7 +111,7 @@ function updateNetHud(solo, host) {
     el.textContent = "";
     return;
   }
-  el.textContent = host ? `\u623F\u4E3B\uFF5C${n.n} \u4EBA\uFF5C\u6BCF\u4EBA ${n.kb.toFixed(1)} KB/s\uFF5C\u7A4D\u58D3 ${n.buf.toFixed(0)} KB\uFF5C\u7B97\u4E00\u62CD\u6700\u4E45 ${n.tick.toFixed(1)} ms` : `\u5EF6\u9072 ${n.rtt.toFixed(0)} ms\uFF5C\u5FEB\u7167 ${n.hz}/s\uFF5C\u6700\u9577\u9593\u9694 ${n.gap.toFixed(0)} ms\uFF5C\u6389 ${n.lost} \u665A\u5230 ${n.late}\uFF5C${n.kb.toFixed(1)} KB/s\uFF5C${n.fast ? "\u5FEB\u901A\u9053" : "\u53EF\u9760\u901A\u9053"}`;
+  el.textContent = host ? `\u623F\u4E3B\uFF5C\u756B\u9762 ${n.fps} fps\uFF5C${n.n} \u4EBA\uFF5C\u6BCF\u4EBA ${n.kb.toFixed(1)} KB/s\uFF5C\u7A4D\u58D3 ${n.buf.toFixed(0)} KB\uFF5C\u7B97\u4E00\u62CD\u6700\u4E45 ${n.tick.toFixed(1)} ms` : `\u756B\u9762 ${n.fps} fps\uFF5C\u5EF6\u9072 ${n.rtt.toFixed(0)} ms\uFF5C\u5FEB\u7167 ${n.hz}/s\uFF5C\u6700\u9577\u9593\u9694 ${n.gap.toFixed(0)} ms\uFF5C\u6389 ${n.lost} \u665A\u5230 ${n.late}\uFF5C${n.kb.toFixed(1)} KB/s\uFF5C${n.fast ? "\u5FEB\u901A\u9053" : "\u53EF\u9760\u901A\u9053"}`;
 }
 export {
   showVersion,

@@ -20,6 +20,19 @@ const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export const NET = { peer: null as any, isHost: false, solo: false, conns: new Map<string, Conn>(), fasts: new Map<string, Conn>(), conn: null as Conn, fast: null as Conn, code: '' };
 /** 連線診斷的計數（每秒結算一次，寫進 S.net） */
 const STAT = { snaps: 0, bytes: 0, gap: 0, last: 0, sent: 0, tick: 0 };
+/** 模擬爛網路（規格 1，測試用）：?lag=來回延遲毫秒 &jit=隨機多延遲毫秒 &loss=快通道掉包百分比 */
+const SIM = { lag: (+qs.get('lag')! || 0) / 2, jit: +qs.get('jit')! || 0, loss: (+qs.get('loss')! || 0) / 100 };
+/** 把收訊息的函式包一層：延遲之後才處理；lossy（快通道）會隨機丟、不保證順序，可靠通道照順序 */
+function shaped(fn: (m: any) => void, lossy: boolean): (m: any) => void {
+  if (!SIM.lag && !SIM.jit && !SIM.loss) return fn;
+  let last = 0;
+  return (m: any): void => {
+    if (lossy && Math.random() < SIM.loss) return;
+    let at = performance.now() + SIM.lag + Math.random() * SIM.jit;
+    if (!lossy) at = last = Math.max(at, last);
+    setTimeout(() => fn(m), at - performance.now());
+  };
+}
 /** 快通道開著就用快通道，不然退回可靠通道 */
 const quick = (fast: Conn, safe: Conn): Conn => (fast?.open ? fast : safe);
 const size = (m: unknown): number => JSON.stringify(m).length;
@@ -58,7 +71,7 @@ export function hostRoom(tries = 0): void {
   peer.on('connection', (conn: Conn) => {
     const fast = conn.label === 'fast';
     if (fast) { NET.fasts.set(conn.peer, conn); conn.on('close', () => { if (NET.fasts.get(conn.peer) === conn) NET.fasts.delete(conn.peer); }); }
-    conn.on('data', (m: any) => {
+    conn.on('data', shaped((m: any) => {
       if (!m || typeof m !== 'object') return;
       const main = fast ? NET.conns.get(conn.peer) : conn;
       if (main) main._seen = performance.now();
@@ -71,7 +84,7 @@ export function hostRoom(tries = 0): void {
         S.roster.push({ id: conn.peer, name: String(m.name || '潛水員').slice(0, 8), ci: freeColor() });
         sendLobby();
       } else if (m.t === 'in') hostInput(conn.peer, m);
-    });
+    }, fast));
     if (fast) return;
     const drop = () => {
       if (!NET.conns.has(conn.peer)) return;
@@ -155,7 +168,7 @@ export function joinRoom(code: string): void {
     conn.on('open', () => {
       conn.send({ t: 'hello', name: myName() });
       const fast = NET.fast = peer.connect(PEER_PREFIX + code, { label: 'fast', reliable: false, serialization: 'json' });   // 快通道：快照和操作
-      fast.on('data', onData);
+      fast.on('data', shaped(onData, true));
     });
     const whole = joiner();
     const onData = (m: any): void => {
@@ -176,7 +189,7 @@ export function joinRoom(code: string): void {
       else if (m.t === 'end') { if (S.on) showResults(m.res, false); }
       else if (m.t === 'full') { clearTimeout(timeout); fail('房間滿了'); }
     };
-    conn.on('data', onData);
+    conn.on('data', shaped(onData, false));
     conn.on('close', () => fail('與房主的連線中斷'));
   });
   peer.on('disconnected', () => { try { peer.reconnect(); } catch (e) { /* 重連失敗會再觸發 error */ } });
@@ -195,6 +208,7 @@ export function initNet(): void {
   setInterval(() => {   // 每秒：量一次來回時間（順便回報畫面大小），結算這一秒的統計
     if (S.guest && NET.conn?.open) { try { quick(NET.fast, NET.conn).send({ t: 'pg', c: performance.now(), vw: view.W, vh: view.H }); } catch (e) { /* 已斷線 */ } }
     const n = S.net, guests = Math.max(NET.conns.size, 1);
+    n.fps = n.frames; n.frames = 0;
     n.hz = STAT.snaps; n.gap = STAT.gap; n.fast = !!NET.fast?.open; n.n = NET.conns.size; n.tick = STAT.tick;
     n.kb = (NET.isHost ? STAT.sent / guests : STAT.bytes) / 1024;
     n.buf = NET.isHost ? Math.max(0, ...[...NET.conns.values(), ...NET.fasts.values()].map(c => c.dataChannel?.bufferedAmount ?? 0)) / 1024 : 0;

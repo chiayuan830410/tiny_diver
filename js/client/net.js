@@ -1,17 +1,28 @@
-import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS } from "../rules.js?v=1.0.123";
-import { clamp, r1 } from "../util.js?v=1.0.123";
-import { newGame, stepGame } from "../sim/game.js?v=1.0.123";
-import { results } from "../sim/dive.js?v=1.0.123";
-import { makeSnap, snapFor, snapDelta, newMemo } from "../sim/snapshot.js?v=1.0.123";
-import { $, qs } from "./dom.js?v=1.0.123";
-import { S, applySnap, applyEvents } from "./state.js?v=1.0.123";
-import { view } from "./view.js?v=1.0.123";
-import { split, joiner } from "./chunks.js?v=1.0.123";
-import { getInput } from "./input.js?v=1.0.123";
-import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.123";
+import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS } from "../rules.js?v=1.0.124";
+import { clamp, r1 } from "../util.js?v=1.0.124";
+import { newGame, stepGame } from "../sim/game.js?v=1.0.124";
+import { results } from "../sim/dive.js?v=1.0.124";
+import { makeSnap, snapFor, snapDelta, newMemo } from "../sim/snapshot.js?v=1.0.124";
+import { $, qs } from "./dom.js?v=1.0.124";
+import { S, applySnap, applyEvents } from "./state.js?v=1.0.124";
+import { view } from "./view.js?v=1.0.124";
+import { split, joiner } from "./chunks.js?v=1.0.124";
+import { getInput } from "./input.js?v=1.0.124";
+import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.124";
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const NET = { peer: null, isHost: false, solo: false, conns: /* @__PURE__ */ new Map(), fasts: /* @__PURE__ */ new Map(), conn: null, fast: null, code: "" };
 const STAT = { snaps: 0, bytes: 0, gap: 0, last: 0, sent: 0, tick: 0 };
+const SIM = { lag: (+qs.get("lag") || 0) / 2, jit: +qs.get("jit") || 0, loss: (+qs.get("loss") || 0) / 100 };
+function shaped(fn, lossy) {
+  if (!SIM.lag && !SIM.jit && !SIM.loss) return fn;
+  let last = 0;
+  return (m) => {
+    if (lossy && Math.random() < SIM.loss) return;
+    let at = performance.now() + SIM.lag + Math.random() * SIM.jit;
+    if (!lossy) at = last = Math.max(at, last);
+    setTimeout(() => fn(m), at - performance.now());
+  };
+}
 const quick = (fast, safe) => fast?.open ? fast : safe;
 const size = (m) => JSON.stringify(m).length;
 const HOST = { g: null, timer: 0, last: 0, tick: 0, evq: [] };
@@ -88,7 +99,7 @@ function hostRoom(tries = 0) {
         if (NET.fasts.get(conn.peer) === conn) NET.fasts.delete(conn.peer);
       });
     }
-    conn.on("data", (m) => {
+    conn.on("data", shaped((m) => {
       if (!m || typeof m !== "object") return;
       const main = fast ? NET.conns.get(conn.peer) : conn;
       if (main) main._seen = performance.now();
@@ -111,7 +122,7 @@ function hostRoom(tries = 0) {
         S.roster.push({ id: conn.peer, name: String(m.name || "\u6F5B\u6C34\u54E1").slice(0, 8), ci: freeColor() });
         sendLobby();
       } else if (m.t === "in") hostInput(conn.peer, m);
-    });
+    }, fast));
     if (fast) return;
     const drop = () => {
       if (!NET.conns.has(conn.peer)) return;
@@ -234,7 +245,7 @@ function joinRoom(code) {
     conn.on("open", () => {
       conn.send({ t: "hello", name: myName() });
       const fast = NET.fast = peer.connect(PEER_PREFIX + code, { label: "fast", reliable: false, serialization: "json" });
-      fast.on("data", onData);
+      fast.on("data", shaped(onData, true));
     });
     const whole = joiner();
     const onData = (m) => {
@@ -273,7 +284,7 @@ function joinRoom(code) {
         fail("\u623F\u9593\u6EFF\u4E86");
       }
     };
-    conn.on("data", onData);
+    conn.on("data", shaped(onData, false));
     conn.on("close", () => fail("\u8207\u623F\u4E3B\u7684\u9023\u7DDA\u4E2D\u65B7"));
   });
   peer.on("disconnected", () => {
@@ -311,6 +322,8 @@ function initNet() {
       }
     }
     const n = S.net, guests = Math.max(NET.conns.size, 1);
+    n.fps = n.frames;
+    n.frames = 0;
     n.hz = STAT.snaps;
     n.gap = STAT.gap;
     n.fast = !!NET.fast?.open;
