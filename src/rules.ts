@@ -96,7 +96,7 @@ export const SCREEN_SCHOOLS_MEAN = 3;         // 一個畫面寬的海底有幾�
 export const SCREEN_SCHOOLS_SD = 1;           // 標準差
 export const ZONE_SCHOOLS_SD = 1;             // 標準差（調大，出現很多種的機會就變高）
 /** 各種跳法的軌跡：空中幾秒、水平速度（像素/秒）、最高離水面幾像素 */
-export const LEAPS = { glide: { T: 1.1, vx: 75, h: 16 }, jump: { T: 0.8, vx: 55, h: 12 }, spin: { T: 1.25, vx: 40, h: 28 }, flop: { T: 0.9, vx: 8, h: 19 }, breach: { T: 1.6, vx: 10, h: 22 }, arc: { T: 1.3, vx: 60, h: 14 } } as const;
+export const LEAPS = { glide: { T: 1.1, vx: 75, h: 16 }, jump: { T: 0.8, vx: 55, h: 12 }, spin: { T: 1.25, vx: 40, h: 28 }, flop: { T: 1.1, vx: 40, h: 19 }, breach: { T: 1.6, vx: 10, h: 22 }, arc: { T: 1.3, vx: 60, h: 14 } } as const;
 export const LEAP_RISE = 30;                  // 時間到要去跳的魚往水面游的速度（像素/秒）
 export const LEAP_ROOM = 30;                  // 單獨巡游的魚要上去跳，海床要比牠巡游的深度再深幾像素
 export const LEAP_Y = 36;                     // 離水面這麼近（像素）才跳得出去
