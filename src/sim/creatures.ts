@@ -157,6 +157,7 @@ export function settle(g: Game, c: Creature, x: number, y: number): void {
 
 /* ---------- 被摸的反應 ---------- */
 export function hurt(g: Game, d: Diver, cost: number, text: string, stun: number): void {
+  if (d.tow) return;   // 被教練拖著：不會被咬、被螫
   d.score -= cost; d.stun = Math.max(d.stun, stun); d.ch = 0; d.log.nHurt++; d.log.hurt += cost;
   g.ev.push(['h', d.id, r1(d.x), r1(d.y), cost, text]);
 }

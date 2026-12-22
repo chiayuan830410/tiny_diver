@@ -63,6 +63,9 @@ const CHASE_MAX = 10;
 const CHASE_RAMP = [1.5, 0.5];
 const CHASE_BRAKE = [60, 20];
 const TOW_BACK = 10, TOW_LINK = 13;
+const HAUL_MAX = 60;
+const TOW_PULL = 600;
+const FREE_GRACE = 5;
 const MUSTER_MAX = 60;
 const SHORE_HAUL_AIR = 50;
 const CHECK_REST = 30;
@@ -185,10 +188,12 @@ export {
   FLEE_T,
   FLUKE_PART,
   FLUKE_TILT,
+  FREE_GRACE,
   FREE_R,
   GATHER_GAP,
   GATHER_T,
   GATHER_WARN,
+  HAUL_MAX,
   HOME_R,
   INK_R,
   INK_T,
@@ -271,6 +276,7 @@ export {
   TIME_SCALE,
   TOW_BACK,
   TOW_LINK,
+  TOW_PULL,
   VIEW_H,
   VIEW_W,
   VIEW_X,

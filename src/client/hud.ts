@@ -18,6 +18,7 @@ function bannerText(now: number): [string, boolean] {
   const me = S.divers.get(S.myId), calling = S.gw > 0 || S.ga > 0, fine = `圈外每秒罰 ${fmt(RING_FINE)}`;
   if (now - S.caughtAt < 1500) return [`被教練抓到！罰 ${fmt(S.caughtAmt)}`, true];
   if (now - S.hurtAt < 1500) return [S.hurtMsg, true];
+  if (me && me.state === 3) return ['教練用水推帶你回隊伍（這段不能操作）', false];
   const shore = S.seed < 0;
   const nt = S.night ? '夜潛・' : '';
   if (S.ph === PH.ENTRY) return shore ? [`${nt}岸潛：從沙灘走進水裡`, false] : [me && me.state === 2 ? `${nt}船潛：跨步入水` : '跟著教練下潛到海底', false];

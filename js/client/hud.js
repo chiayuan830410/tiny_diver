@@ -1,11 +1,11 @@
-import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.125";
-import { fmt, hash } from "../util.js?v=1.0.125";
-import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.125";
-import { PH } from "../sim/types.js?v=1.0.125";
-import { coachDist } from "../sim/coach.js?v=1.0.125";
-import { $, esc } from "./dom.js?v=1.0.125";
-import { S } from "./state.js?v=1.0.125";
-import { view } from "./view.js?v=1.0.125";
+import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.126";
+import { fmt, hash } from "../util.js?v=1.0.126";
+import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.126";
+import { PH } from "../sim/types.js?v=1.0.126";
+import { coachDist } from "../sim/coach.js?v=1.0.126";
+import { $, esc } from "./dom.js?v=1.0.126";
+import { S } from "./state.js?v=1.0.126";
+import { view } from "./view.js?v=1.0.126";
 let last = 0;
 const DC = { ph: -99, t0: 0, max: 0, y: 0, at: 0, rate: 0 };
 function pastCoach() {
@@ -16,6 +16,7 @@ function bannerText(now) {
   const me = S.divers.get(S.myId), calling = S.gw > 0 || S.ga > 0, fine = `\u5708\u5916\u6BCF\u79D2\u7F70 ${fmt(RING_FINE)}`;
   if (now - S.caughtAt < 1500) return [`\u88AB\u6559\u7DF4\u6293\u5230\uFF01\u7F70 ${fmt(S.caughtAmt)}`, true];
   if (now - S.hurtAt < 1500) return [S.hurtMsg, true];
+  if (me && me.state === 3) return ["\u6559\u7DF4\u7528\u6C34\u63A8\u5E36\u4F60\u56DE\u968A\u4F0D\uFF08\u9019\u6BB5\u4E0D\u80FD\u64CD\u4F5C\uFF09", false];
   const shore = S.seed < 0;
   const nt = S.night ? "\u591C\u6F5B\u30FB" : "";
   if (S.ph === PH.ENTRY) return shore ? [`${nt}\u5CB8\u6F5B\uFF1A\u5F9E\u6C99\u7058\u8D70\u9032\u6C34\u88E1`, false] : [me && me.state === 2 ? `${nt}\u8239\u6F5B\uFF1A\u8DE8\u6B65\u5165\u6C34` : "\u8DDF\u8457\u6559\u7DF4\u4E0B\u6F5B\u5230\u6D77\u5E95", false];

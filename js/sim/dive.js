@@ -17,6 +17,7 @@ import {
   RING_FINE,
   MID_FINE,
   MUSTER_MAX,
+  FREE_GRACE,
   BOARD_M,
   PXM,
   SHORE_ENTRY_T,
@@ -24,12 +25,12 @@ import {
   SHORE_GO_T,
   SHORE_BACK_T,
   COACH_SPEED
-} from "../rules.js?v=1.0.125";
-import { coachY, coachTargetY, sandY, SHORE_START_X, SHORE_EXIT_X } from "../terrain.js?v=1.0.125";
-import { randIn, r1, hash } from "../util.js?v=1.0.125";
-import { PH } from "./types.js?v=1.0.125";
-import { coachDist, coachGo, chasing, mustering } from "./coach.js?v=1.0.125";
-import { feedArrivals } from "./spawn.js?v=1.0.125";
+} from "../rules.js?v=1.0.126";
+import { coachY, coachTargetY, sandY, SHORE_START_X, SHORE_EXIT_X } from "../terrain.js?v=1.0.126";
+import { randIn, r1, hash } from "../util.js?v=1.0.126";
+import { PH } from "./types.js?v=1.0.126";
+import { coachDist, coachGo, chasing, mustering } from "./coach.js?v=1.0.126";
+import { feedArrivals } from "./spawn.js?v=1.0.126";
 const BOAT_X = -30, DECK_Y = -9;
 const COACH_DESCENT = 34;
 const ENTRY_GAP = 0.45;
@@ -38,6 +39,7 @@ function fine(g, d, amount, why) {
   d.log.follow += amount;
   g.ev.push(["f", d.id, r1(d.x), r1(d.y), amount, why]);
 }
+const justFreed = (g, d) => g.time - (d.freed ?? -99) < FREE_GRACE;
 const shoreAir = (et) => Math.max(0, SHORE_TURN_AIR - (SHORE_TURN_AIR - AIR_END) * et / SHORE_BACK_T);
 function stepEntry(g, d, i, dt) {
   if (d.lock <= 0) return;
@@ -123,7 +125,7 @@ function stepDive(g, dt) {
       g.et = 0;
       g.dp = 0;
       g.t2 = DEPLOY_T + (c.y - STOP_DEPTH) / ASCENT_SPEED + STOP_T + (STOP_DEPTH - SURFACE_Y) / ASCENT_SPEED;
-      for (const d of g.divers.values()) if (coachDist(c, d) / PXM > RING_M) fine(g, d, MID_FINE, 0);
+      for (const d of g.divers.values()) if (coachDist(c, d) / PXM > RING_M && !justFreed(g, d)) fine(g, d, MID_FINE, 0);
     }
   } else {
     g.et += dt;
@@ -177,7 +179,7 @@ function stepDive(g, dt) {
   const ringOn = g.ga > 0 || g.seed >= 0 && g.ph >= PH.DEPLOY && g.ph <= PH.ASCEND;
   for (const d of g.divers.values()) {
     const m = coachDist(c, d) / PXM;
-    if (ringOn && m > RING_M) {
+    if (ringOn && m > RING_M && !justFreed(g, d)) {
       d.far += dt;
       if (d.far >= 1) {
         d.far -= 1;

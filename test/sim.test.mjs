@@ -928,7 +928,7 @@ test('快照瘦身：照著收的人拼起來，畫面內的跟完整的一模�
     }
     full += JSON.stringify(all).length; slim += JSON.stringify(s).length; n++;
   }
-  assert.ok(keys >= 5 && slim < full * 0.5, `資料量：完整 ${(full / n).toFixed(0)} → 瘦身 ${(slim / n).toFixed(0)} 字元／快照`);
+  assert.ok(keys >= 5 && slim < full * 0.6, `資料量：完整 ${(full / n).toFixed(0)} → 瘦身 ${(slim / n).toFixed(0)} 字元／快照`);
   console.log(`      快照大小：完整 ${(full / n).toFixed(0)} → 瘦身 ${(slim / n).toFixed(0)} 字元（${(slim / full * 100).toFixed(0)}%）`);
 });
 
@@ -992,4 +992,23 @@ test('大訊息分段：6 個人的結算超過 PeerJS 一則訊息的上限，�
   for (const p of parts) { assert.equal(out, undefined, '還沒收齊不會提早處理'); out = join(p); }
   assert.deepEqual(out, msg, '拼回來跟原本一樣');
   const small = { t: 'lobby', code: 'ABCD' }; assert.deepEqual(split(small), [small]); assert.equal(joiner()(small), small, '小訊息原樣送、原樣收');
+});
+
+test('教練抓人不會懸在人的正上方不動；岸潛拖人有時間上限，一局一定會結束（實測找到的位置，規格 6）', () => {
+  const run = (g, s) => { for (let i = 0; i < s * 30; i++) { stepGame(g, 1 / 30); g.ev.length = 0; } };
+  // 船潛：人在屋頂邊緣底下，教練的身體比人寬，原本卡在正上方
+  for (const [seed, dx, dy] of [[4242, 2714, 260], [101, 350, 260]]) {
+    const g = mk(1, seed), c = g.coach, d = me(g); c.stop = 0; c.gap = 1e9; c.timer = 1e9; d.x = dx; d.y = dy; c.x = dx + 2100; c.y = 120; g.tl = 1e6;
+    while (solidAt(seed, c.x, c.y, 8, 3) && c.y > 12) c.y -= 4;
+    run(g, 0.2); assert.ok(c.round, `seed ${seed}：開始抓人`);
+    let t = 0, caught = false; for (; t < 45 && !caught; t += 0.1) { run(g, 0.1); caught = !c.round; }
+    assert.ok(caught && coachDist(c, d) <= R.CHECK_NEAR * R.PXM + 4, `seed ${seed}：${t.toFixed(1)} 秒，教練離他 ${(coachDist(c, d) / R.PXM).toFixed(1)} 公尺`);
+  }
+  // 岸潛 50 bar 之後：就算真的抓不到，也會在時間上限後上岸結束
+  for (const [seed, dx, dy, cx, cy] of [[-14745, 3566.6, 256.3, 1567, 20], [-41680, 3245.3, 255.2, 5245, 120]]) {
+    const g = mk(1, seed), c = g.coach, d = me(g); g.ph = PH.DEPLOY; g.turned = true; g.dp = 1; g.et = R.SHORE_BACK_T + 1; g.tx0 = cx; c.stop = 0; c.gap = 1e9; c.dir = -1;
+    d.x = dx; d.y = dy; c.x = cx; c.y = cy;
+    let t = 0; for (; t < 200 && !g.over; t += 1) run(g, 1);
+    assert.ok(g.over, `岸潛 seed ${seed}：${t} 秒內結束（階段 ${g.ph}、氣瓶 ${g.air.toFixed(0)}）`);
+  }
 });

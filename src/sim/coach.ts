@@ -1,5 +1,5 @@
 // 教練：走走停停、不定時回頭、視線判定。
-import { SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, CHECK_FAR_M } from '../rules.js';
+import { SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, HAUL_MAX, TOW_PULL, SHORE_BACK_T as BACK_T, CHECK_FAR_M } from '../rules.js';
 import { SPECIES } from '../species.js';
 import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from '../terrain.js';
 import { randIn, clamp, normCdf } from '../util.js';
@@ -37,6 +37,7 @@ export function coachMoveY(g: Game, wantY: number, blocked: boolean, dt: number)
   c.y = ny; return true;
 }
 
+const STEPS = [[1, 0], [0, -1], [0, 1], [-1, 0]];   // 找路時試的方向：往前、往上、往下、往後
 const GRID = 4, DETOUR_BACK = 200, DETOUR_AHEAD = 240, DETOUR_V = 3, DETOUR_WAIT = 2;   // 找路：格子大小、往後往前找多遠（像素）、照著路游的最高速（平常游速的幾倍）、找不到時隔幾秒再找
 /** 在教練周圍的格子裡找一條最短的路（廣度優先）。沒給 goal：繞過障礙，通到目標那一側、往前 need 像素以外的空格；有給 goal：通到第一個符合的空格。找不到回傳 undefined */
 function findDetour(g: Game, dir: number, tx: number, goal?: (x: number, y: number) => boolean): { x: number; y: number }[] | undefined {
@@ -58,10 +59,9 @@ function findDetour(g: Game, dir: number, tx: number, goal?: (x: number, y: numb
       for (let n = k; n !== start; n = prev[n]) path.unshift({ x: X(n % W), y: Y(Math.floor(n / W)) });
       return path;
     }
-    for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
-      if (!di && !dj) continue;
+    for (const [di, dj] of STEPS) {   // 只走上下左右：斜走算一步的話，等長的路會一路往上爬
       const n = (j + dj) * W + i + di;
-      if (!free(i + di, j + dj) || prev[n] >= 0 || (di && dj && !(free(i + di, j) && free(i, j + dj)))) continue;   // 斜走：兩邊都要是空的，不切牆角
+      if (!free(i + di, j + dj) || prev[n] >= 0) continue;
       prev[n] = k; queue.push(n);
     }
   }
@@ -108,7 +108,11 @@ function loose(g: Game): Diver[] {
 /** 不再抓人：放開拖著的整串，回到路線的方向 */
 export function endCheck(g: Game): void {
   const c = g.coach;
-  for (const id of c.tow ?? []) { const d = g.divers.get(id); if (d) d.tow = false; }
+  (c.tow ?? []).forEach((id, i) => {
+    const d = g.divers.get(id); if (!d) return;
+    d.tow = false; d.freed = g.time;
+    if (c.haul) { d.x = c.x + (i % 2 ? 1 : -1) * (3 + i); d.y = c.y + 2; }   // 拖到岸邊：每個人都放在教練身邊（上岸要在 1 公尺內）
+  });
   if (c.round) c.dir = g.seed < 0 && g.ph >= PH.DEPLOY ? -1 : 1;
   c.round = false; c.haul = false; c.chk = undefined; c.tow = undefined; c.ckt = 0; c.cbest = undefined; c.rt = 0; c.path = undefined; c.pfor = undefined;
 }
@@ -126,14 +130,14 @@ function pickCheck(g: Game): Diver | undefined {
 /** 追人水推的速度是平常游速的幾倍：加速度隨時間是高斯分布（速度是它的積分，從 1 倍平滑升到 CHASE_MAX 倍）；快到時同一條曲線用剩下的距離煞車 */
 export const chaseMult = (t: number, dist: number): number =>
   1 + (CHASE_MAX - 1) * Math.min(normCdf((t - CHASE_RAMP[0]) / CHASE_RAMP[1]), normCdf((dist - CHASE_BRAKE[0]) / CHASE_BRAKE[1]));
-const STUCK_V = 4;   // 每秒動不到幾像素算卡住
+const STUCK_V = 4, STUCK_T = 0.5;   // 每秒動不到幾像素算卡住
 /** 要抓的人躲在地形後面（洞裡）：找一條通到他身邊的路。人移動到離路的終點太遠就重找 */
 function pathToDiver(g: Game, d: Diver): void {
   const c = g.coach, near = CHECK_NEAR * PXM, end = c.path?.[c.path.length - 1];
   if (c.pfor === d.id && end && coachDist(end, d) <= near) return;   // 手上的路還能用
   if (c.pfor) { c.path = undefined; c.pfor = undefined; }
   const dir = d.x < c.x ? -1 : 1, ahead = (d.x - c.x) * dir;
-  if (ahead > DETOUR_AHEAD - GRID * 2 || g.time < (c.pwait ?? 0) || !lineBlocked(g.seed, c.x, c.y, d.x, d.y)) return;
+  if (ahead > DETOUR_AHEAD - GRID * 2 || g.time < (c.pwait ?? 0) || (!lineBlocked(g.seed, c.x, c.y, d.x, d.y) && (c.ckt ?? 0) < STUCK_T)) return;   // 隔著地形，或身體卡住下不去（中心線通、身體比較寬）
   c.path = findDetour(g, dir, d.x, (x, y) => coachDist({ x, y }, d) <= near * 0.7);
   if (c.path) { c.pfor = d.id; c.pdir = dir; } else c.pwait = g.time + DETOUR_WAIT;
 }
@@ -148,19 +152,20 @@ function chaseStep(g: Game, x: number, y: number, dist: number, dt: number): num
   return c.ckt ?? 0;
 }
 /** 拖著的一串人：每個人跟在前一個人後面固定的距離（第一個跟著教練），像一條繩子 */
-function dragChain(g: Game): void {
-  const c = g.coach; let px = c.x, py = c.y + 3, len = TOW_BACK;
+function dragChain(g: Game, dt: number): void {
+  const c = g.coach, pull = TOW_PULL * dt; let px = c.x, py = c.y + 3, len = TOW_BACK;
   c.tow = c.tow?.filter(id => g.divers.has(id));
   for (const id of c.tow ?? []) {
     const d = g.divers.get(id)!, dx = d.x - px, dy = d.y - py, n = Math.hypot(dx, dy) || 1;
-    d.x = px + dx / n * len; d.y = Math.max(py + dy / n * len, SURFACE_Y + 4); d.face = dx < 0 ? 1 : -1;   // 臉朝前一個人
+    const tx = px + dx / n * len, ty = Math.max(py + dy / n * len, SURFACE_Y + 4), far = Math.hypot(tx - d.x, ty - d.y), k = Math.min(1, pull / (far || 1));   // 剛被抓到的滑過去，不瞬間跳
+    d.x += (tx - d.x) * k; d.y += (ty - d.y) * k; d.face = dx < 0 ? 1 : -1;   // 臉朝前一個人
     px = d.x; py = d.y; len = TOW_LINK;
   }
 }
 /** 有人離教練太遠，或教練正在抓人、拖人 */
 export const mustering = (g: Game): boolean => chasing(g.coach) || !!g.coach.round || [...g.divers.values()].some(d => coachDist(g.coach, d) > CHECK_FAR_M * PXM);
 /** 岸潛回程、氣瓶快見底：這時候抓到的人不放，整團拖回岸上 */
-const shoreHaul = (g: Game): boolean => g.seed < 0 && g.ph === PH.DEPLOY && g.air <= SHORE_HAUL_AIR;
+const shoreHaul = (g: Game): boolean => g.seed < 0 && g.ph === PH.DEPLOY && g.air <= SHORE_HAUL_AIR && g.et < BACK_T + HAUL_MAX;
 /** 抓人的一拍：追到 CHECK_NEAR 公尺內就接到那一串的最後面、停下來看一下，再去追下一個；抓到最後一個人（或剩下的都追不到）就把整串放下 */
 function stepCheck(g: Game, d: Diver | undefined, dt: number): void {
   const c = g.coach, reset = (): void => { c.chk = undefined; c.ckt = 0; c.cbest = undefined; c.rt = 0; };
@@ -173,7 +178,7 @@ function stepCheck(g: Game, d: Diver | undefined, dt: number): void {
   if (!d) { endCheck(g); return; }   // 剩下的都追不到：原地放下
   const dist = coachDist(c, d);
   if (dist <= CHECK_NEAR * PXM) {   // 抓到了
-    d.tow = true; (c.tow ??= []).push(d.id); c.stop = CHECK_T; reset();
+    d.tow = true; d.ch = 0; d.rt = 0; d.pk = 0; (c.tow ??= []).push(d.id); c.stop = CHECK_T; reset();
     if (!loose(g).length) { if (shoreHaul(g)) c.haul = true; else endCheck(g); }   // 最後一個：全部放下（岸潛快沒氣就不放，拖回岸上）
   } else if ((pathToDiver(g, d), chaseStep(g, d.x, d.y, dist, dt)) > CHECK_GIVEUP && (c.tow?.length || loose(g).length > 1)) { d.gave = g.time; reset(); }   // 追不到：先放棄他
 }
@@ -206,7 +211,7 @@ export function stepCoach(g: Game, dt: number): void {
   }
   // 回頭：往前游 → 預警 → 回頭 → 往前游
   if (c.st === 0) {
-    if (busy) { if (c.stop <= 0) stepCheck(g, lost, dt); dragChain(g); }
+    if (busy) { if (c.stop <= 0) stepCheck(g, lost, dt); dragChain(g, dt); }
     else if (cruising && c.stop <= 0 && !waiting) {
       // 帶去看稀有生物：前方有保育類或高價的、還沒介紹過的，就游向牠的深度，靠近了停下來指給學生看
       const RANK: Record<string, number> = { S: 4, A: 3, B: 2, C: 1 };

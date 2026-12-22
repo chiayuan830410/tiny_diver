@@ -1,5 +1,5 @@
-import { VIEW_W, VIEW_H, PHONE_VIEW_W, PHONE_VIEW_H, PHONE_MIN_H, PHONE_MAX } from "../rules.js?v=1.0.125";
-import { $ } from "./dom.js?v=1.0.125";
+import { VIEW_W, VIEW_H, PHONE_VIEW_W, PHONE_VIEW_H, PHONE_MIN_H, PHONE_MAX } from "../rules.js?v=1.0.126";
+import { $ } from "./dom.js?v=1.0.126";
 const cv = $("cv");
 const ctx = cv.getContext("2d");
 const view = { W: VIEW_W, H: VIEW_H, scale: 1, camX: 0, camY: 0 };

@@ -1,7 +1,7 @@
 // 潛水流程：船上入水 → 海底 → 打浮力袋上升 → 5 米安全停留 → 上升出水 → 水面等船。以及跟隨教練的罰則、結算。
 import {
   BOTTOM_T, AIR_START, AIR_MID, AIR_END, DEPLOY_T, STOP_DEPTH, STOP_T, SURF_T, ASCENT_SPEED, SURFACE_Y, ENTRY_T,
-  GATHER_GAP, GATHER_WARN, GATHER_T, RING_M, RING_FINE, MID_FINE, MUSTER_MAX, BOARD_M, PXM,
+  GATHER_GAP, GATHER_WARN, GATHER_T, RING_M, RING_FINE, MID_FINE, MUSTER_MAX, FREE_GRACE, BOARD_M, PXM,
   SHORE_ENTRY_T, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, COACH_SPEED,
 } from '../rules.js';
 import { coachY, coachTargetY, sandY, solidAt, SHORE_START_X, SHORE_STOP_X, SHORE_EXIT_X } from '../terrain.js';
@@ -20,6 +20,8 @@ function fine(g: Game, d: Diver, amount: number, why: number): void {
 }
 
 /** 入水：站在甲板上輪到自己才跨步，落水後才能操作 */
+/** 剛被教練放開（幾秒內不罰圈外：一串人的尾巴離教練比圈圈遠） */
+const justFreed = (g: Game, d: Diver): boolean => g.time - (d.freed ?? -99) < FREE_GRACE;
 /** 岸潛回程的氣瓶：130 bar 回頭，照計畫 SHORE_BACK_T 秒後剩 50；超過時間還沒上岸就照同樣的速度繼續掉 */
 const shoreAir = (et: number): number => Math.max(0, SHORE_TURN_AIR - (SHORE_TURN_AIR - AIR_END) * et / SHORE_BACK_T);
 export function stepEntry(g: Game, d: Diver, i: number, dt: number): void {
@@ -63,7 +65,7 @@ export function stepDive(g: Game, dt: number): void {
     } else if (g.tl <= 0) {   // 100 bar：不在圈內的罰一次，然後教練打浮力袋
       g.airD = g.air; g.tl = 0; g.ph = PH.DEPLOY; g.et = 0; g.dp = 0;
       g.t2 = DEPLOY_T + (c.y - STOP_DEPTH) / ASCENT_SPEED + STOP_T + (STOP_DEPTH - SURFACE_Y) / ASCENT_SPEED;
-      for (const d of g.divers.values()) if (coachDist(c, d) / PXM > RING_M) fine(g, d, MID_FINE, 0);
+      for (const d of g.divers.values()) if (coachDist(c, d) / PXM > RING_M && !justFreed(g, d)) fine(g, d, MID_FINE, 0);
     }
   } else {
     g.et += dt;
@@ -92,7 +94,7 @@ export function stepDive(g: Game, dt: number): void {
   const ringOn = g.ga > 0 || (g.seed >= 0 && g.ph >= PH.DEPLOY && g.ph <= PH.ASCEND);   // 岸潛：游向安全停留點的那一段不用待在圈內
   for (const d of g.divers.values()) {
     const m = coachDist(c, d) / PXM;
-    if (ringOn && m > RING_M) { d.far += dt; if (d.far >= 1) { d.far -= 1; fine(g, d, RING_FINE, 1); } } else d.far = 0;
+    if (ringOn && m > RING_M && !justFreed(g, d)) { d.far += dt; if (d.far >= 1) { d.far -= 1; fine(g, d, RING_FINE, 1); } } else d.far = 0;
   }
 }
 

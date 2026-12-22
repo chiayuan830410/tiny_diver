@@ -71,6 +71,7 @@ export interface Diver {
   cc: number;              // 碰到珊瑚後還要幾秒才會再罰
   ck: boolean;             // 這次伸手已經碰到珊瑚了
   lock: number;            // 入水動畫還剩幾秒（這段時間不能操作）
+  freed?: number;          // 上一次被教練放開的時間（之後幾秒內不罰圈外）
   tow?: boolean;           // 正被教練拖回去（不能操作，位置跟著前一個人）
   far: number;             // 在圈外累計的秒數
   dpv: number; dpvN: number;  // 水推剩餘秒數、個人已經領過幾次
