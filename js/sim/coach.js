@@ -1,8 +1,8 @@
-import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_BOOST, TOW_NEAR, TOW_BACK, TOW_LINK, CHECK_REST, CHECK_FAR_M } from "../rules.js?v=1.0.108";
-import { SPECIES } from "../species.js?v=1.0.108";
-import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.108";
-import { randIn, clamp } from "../util.js?v=1.0.108";
-import { PH } from "./types.js?v=1.0.108";
+import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_NEAR, TOW_BACK, TOW_LINK, CHECK_REST, CHECK_FAR_M } from "../rules.js?v=1.0.111";
+import { SPECIES } from "../species.js?v=1.0.111";
+import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.111";
+import { randIn, clamp, normCdf } from "../util.js?v=1.0.111";
+import { PH } from "./types.js?v=1.0.111";
 function coachDist(c, d) {
   return Math.hypot(Math.max(Math.abs(d.x - c.x) - 8, 0), Math.max(Math.abs(d.y - c.y) - 3, 0));
 }
@@ -50,29 +50,37 @@ function endCheck(g) {
   c.home = void 0;
   c.ckt = 0;
   c.cbest = void 0;
+  c.rt = 0;
 }
 function pickCheck(g) {
   const c = g.coach, cur = g.divers.get(c.chk ?? "");
   if (cur && !cur.tow) return cur;
   const far = farOf(g), fresh = far.filter((d) => g.time - (d.gave ?? -99) > CHECK_REST), next = fresh[0] ?? (c.tow?.length ? void 0 : far[0]);
-  c.chk = next?.id;
-  c.ckt = 0;
-  c.cbest = void 0;
-  if (next) c.home ?? (c.home = { x: c.x, y: c.y });
+  if (next) {
+    c.chk = next.id;
+    c.ckt = 0;
+    c.cbest = void 0;
+    c.rt = 0;
+    c.home ?? (c.home = { x: c.x, y: c.y });
+  } else c.chk = void 0;
   return next;
 }
-function chaseStep(g, x, y, dist, speed, dt) {
-  const c = g.coach;
+const chaseMult = (t, dist) => 1 + (CHASE_MAX - 1) * Math.min(normCdf((t - CHASE_RAMP[0]) / CHASE_RAMP[1]), normCdf((dist - CHASE_BRAKE[0]) / CHASE_BRAKE[1]));
+const STUCK_V = 4;
+function chaseStep(g, x, y, dist, dt) {
+  const c = g.coach, step = COACH_BASE * chaseMult(c.rt = (c.rt ?? 0) + dt, dist) * dt;
+  const x0 = c.x, y0 = c.y;
   if (dist < (c.cbest ?? Infinity) - 1) {
     c.cbest = dist;
     c.ckt = 0;
-  } else c.ckt = (c.ckt ?? 0) + dt;
+  }
   c.tgt = 0;
   c.tt = 0;
   c.dir = x < c.x ? -1 : 1;
-  const ok = Math.abs(x - c.x) < 1 || coachMoveX(g, c.x + clamp(x - c.x, -speed * dt, speed * dt));
+  const ok = Math.abs(x - c.x) < 1 || coachMoveX(g, c.x + clamp(x - c.x, -step, step));
   coachMoveY(g, Math.max(y, SURFACE_Y + 12), !ok, dt);
-  return c.ckt;
+  if (Math.hypot(c.x - x0, c.y - y0) < STUCK_V * dt) c.ckt = (c.ckt ?? 0) + dt;
+  return c.ckt ?? 0;
 }
 function dragChain(g) {
   const c = g.coach;
@@ -88,11 +96,12 @@ function dragChain(g) {
     len = TOW_LINK;
   }
 }
-function stepCheck(g, d, speed, dt) {
+function stepCheck(g, d, dt) {
   const c = g.coach, reset = () => {
     c.chk = void 0;
     c.ckt = 0;
     c.cbest = void 0;
+    c.rt = 0;
   };
   if (d) {
     const dist = coachDist(c, d);
@@ -101,13 +110,13 @@ function stepCheck(g, d, speed, dt) {
       (c.tow ?? (c.tow = [])).push(d.id);
       c.stop = CHECK_T;
       reset();
-    } else if (chaseStep(g, d.x, d.y, dist, speed, dt) > CHECK_GIVEUP && (c.tow?.length || farOf(g).length > 1)) {
+    } else if (chaseStep(g, d.x, d.y, dist, dt) > CHECK_GIVEUP && (c.tow?.length || farOf(g).length > 1)) {
       d.gave = g.time;
       reset();
     }
   } else {
     const h = c.home, dist = Math.hypot(h.x - c.x, h.y - c.y);
-    if (dist <= TOW_NEAR || chaseStep(g, h.x, h.y, dist, speed, dt) > CHECK_GIVEUP) endCheck(g);
+    if (dist <= TOW_NEAR || chaseStep(g, h.x, h.y, dist, dt) > CHECK_GIVEUP) endCheck(g);
   }
 }
 function stepCoach(g, dt) {
@@ -124,7 +133,7 @@ function stepCoach(g, dt) {
     }
   }
   if (c.dpv > 0) c.dpv -= dt;
-  const COACH_SPEED = COACH_BASE * (chasing(c) ? DPV_MULT * CHASE_BOOST : c.dpv > 0 ? DPV_MULT : 1);
+  const COACH_SPEED = COACH_BASE * (c.dpv > 0 ? DPV_MULT : 1);
   c.timer -= dt;
   const back = g.seed < 0 && g.ph === PH.DEPLOY && g.et < SHORE_BACK_T, cruising = g.ph === PH.BOTTOM || back;
   const due = back ? SHORE_EXIT_X + Math.max(0, (g.tx0 ?? c.x) - SHORE_EXIT_X) * (1 - g.et / SHORE_BACK_T) : 0, late = back && c.x > due + 20;
@@ -155,7 +164,7 @@ function stepCoach(g, dt) {
   }
   if (c.st === 0) {
     if (busy) {
-      if (c.stop <= 0) stepCheck(g, lost, COACH_SPEED, dt);
+      if (c.stop <= 0) stepCheck(g, lost, dt);
       dragChain(g);
     } else if (cruising && c.stop <= 0 && !waiting) {
       const RANK = { S: 4, A: 3, B: 2, C: 1 };
@@ -231,6 +240,7 @@ function stepCoach(g, dt) {
   }
 }
 export {
+  chaseMult,
   chasing,
   coachDist,
   coachMoveX,

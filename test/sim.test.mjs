@@ -7,7 +7,7 @@ const V = '?v=' + JSON.parse(readFileSync(new URL('../version.json', import.meta
 const { newGame, stepGame } = await import('../js/sim/game.js' + V);
 const { addCreature, onTouched } = await import('../js/sim/creatures.js' + V);
 const { school: school0, spawnCell, zoneSchools, screenSchools, feedArrivals } = await import('../js/sim/spawn.js' + V);
-const { coachSees, coachDist } = await import('../js/sim/coach.js' + V);
+const { coachSees, coachDist, chaseMult } = await import('../js/sim/coach.js' + V);
 const { results } = await import('../js/sim/dive.js' + V);
 const { makeSnap, snapFor, LOOK } = await import('../js/sim/snapshot.js' + V);
 const { PH } = await import('../js/sim/types.js' + V);
@@ -788,7 +788,10 @@ test('教練：有人離太遠就開水推去追，一趟把人都抓到、排�
   // 一個人太遠：開水推追 → 抓住 → 拖回原位 → 放開，回到路線的方向
   let g = lab(1); const d = me(g); d.x = X0 - far - 60; d.y = 80;
   run(g, 0.1); assert.equal(g.coach.chk, d.id); assert.equal(g.coach.dir, -1, '面朝那個人'); assert.equal(Math.round(g.coach.home.x), X0, '記下離開路線的位置');
-  const x1 = g.coach.x; run(g, 1); assert.ok(Math.abs((x1 - g.coach.x) - R.COACH_SPEED * R.DPV_MULT * R.CHASE_BOOST) < 12, '追人的速度是平常水推的 2 倍 ' + (x1 - g.coach.x).toFixed(0));
+  const x0 = g.coach.x; run(g, 0.5); assert.ok(x0 - g.coach.x < R.COACH_SPEED * 0.5 * 1.5, '起步慢：頭半秒接近平常游速 ' + (x0 - g.coach.x).toFixed(1));
+  let vPrev = 0, jerk = 0; for (let i = 0; i < 90; i++) { const xa = g.coach.x; run(g, 1 / 30); const v = (xa - g.coach.x) * 30; if (i) jerk = Math.max(jerk, Math.abs(v - vPrev)); vPrev = v; }
+  assert.ok(Math.abs(vPrev - R.COACH_SPEED * R.CHASE_MAX) < 8, '3 秒多之後貼近平常游速的 10 倍 ' + vPrev.toFixed(0)); assert.ok(jerk < 12, '加速沒有突然的變化（每拍最多變 ' + jerk.toFixed(1) + ' px/s）');
+  assert.ok(Math.abs(chaseMult(R.CHASE_RAMP[0], 1e9) - (1 + (R.CHASE_MAX - 1) / 2)) < 1e-6 && Math.abs(chaseMult(99, 0) - 1) < 0.02 && Math.abs(chaseMult(99, 1e9) - R.CHASE_MAX) < 1e-6, '速度曲線：μ 時剛好一半、到了回到 1 倍、最高 10 倍');
   assert.ok(until(g, () => d.tow), '追得到人'); assert.ok(coachDist(g.coach, d) <= R.CHECK_NEAR * R.PXM + 2, '到他身邊 2 公尺內'); assert.deepEqual(g.coach.tow, [d.id]);
   const xd = d.x; d.inp = { dx: -1, dy: 0, k: 0 }; run(g, 3); assert.ok(d.x > xd, '被拖著往回走，自己不能操作');
   assert.ok(until(g, () => !d.tow), '拖到了就放開'); assert.ok(Math.abs(g.coach.x - X0) < 12 && Math.abs(d.x - X0) < 30, '回到教練離開路線的地方 ' + g.coach.x.toFixed(0) + ' ' + d.x.toFixed(0));
@@ -798,7 +801,7 @@ test('教練：有人離太遠就開水推去追，一趟把人都抓到、排�
   run(g, 0.1); assert.equal(g.coach.chk, b.id, '先追最遠的');
   assert.ok(until(g, () => b.tow), '抓到最遠的'); run(g, 2); assert.equal(g.coach.chk, e.id, '不先回去，拖著他去追剩下最遠的'); assert.ok(b.tow);
   assert.ok(until(g, () => e.tow) && until(g, () => a.tow), '三個都抓到'); assert.deepEqual(g.coach.tow, [b.id, e.id, a.id], '照抓到的順序排成一串');
-  run(g, 3); const gap = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+  run(g, 4); const gap = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
   assert.ok(Math.abs(gap(g.coach, b) - R.TOW_BACK) < 4 && Math.abs(gap(b, e) - R.TOW_LINK) < 1 && Math.abs(gap(e, a) - R.TOW_LINK) < 1, '一個抓著一個 ' + [gap(g.coach, b), gap(b, e), gap(e, a)].map(v => v.toFixed(1)));
   assert.ok(g.coach.x > b.x && b.x > e.x && e.x > a.x, '往回游時整串跟在教練後面');
   assert.ok(until(g, () => !a.tow && !b.tow && !e.tow), '到了一起放開'); assert.ok([a, b, e].every(o => Math.abs(o.x - X0) < 50), '三個人都回到原位附近 ' + [a, b, e].map(o => o.x.toFixed(0)));
@@ -808,7 +811,7 @@ test('教練：有人離太遠就開水推去追，一趟把人都抓到、排�
   assert.ok(until(g, () => u.tow), '追到遠的那個'); assert.equal(w.tow, undefined, '留在原地的沒被抓'); assert.deepEqual(g.coach.tow, [u.id]);
   // 一個太遠、一個在身邊：也是開水推去追
   g = lab(2); const [p, q] = [...g.divers.values()]; p.x = X0 - far - 40; p.y = q.y = 80; q.x = X0 - 10;
-  run(g, 0.1); assert.equal(g.coach.chk, p.id); const x2 = g.coach.x; run(g, 1); assert.ok(x2 - g.coach.x > R.COACH_SPEED * R.DPV_MULT, '開著水推');
+  run(g, 0.1); assert.equal(g.coach.chk, p.id); run(g, 3); const x2 = g.coach.x; run(g, 1); assert.ok(x2 - g.coach.x > R.COACH_SPEED * R.DPV_MULT, '開著水推');
 });
 
 test('上水面的路線是連續函式：換氣和每一種跳法，位置、速度、姿勢在每一拍之間都沒有突然的變化；走完回到原本的深度和游動（規格 8.4）', async () => {

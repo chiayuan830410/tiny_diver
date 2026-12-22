@@ -31,3 +31,10 @@ export function bonusMult(dm: number, table: [number, number][]): number {
   }
   return 1;
 }
+
+/** 常態分布的累積函數 Φ(z)（Abramowitz–Stegun 7.1.26，誤差 < 1.5e-7）：高斯分布從 −∞ 積到 z */
+export function normCdf(z: number): number {
+  const x = Math.abs(z) / Math.SQRT2, k = 1 / (1 + 0.3275911 * x);
+  const erf = 1 - ((((1.061405429 * k - 1.453152027) * k + 1.421413741) * k - 0.284496736) * k + 0.254829592) * k * Math.exp(-x * x);
+  return z >= 0 ? (1 + erf) / 2 : (1 - erf) / 2;
+}

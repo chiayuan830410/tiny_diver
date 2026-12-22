@@ -60,7 +60,9 @@ const RING_FINE = 10;
 const MID_FINE = 50;
 const FAR_M = 20;
 const CHECK_FAR_M = 200;
-const CHASE_BOOST = 2;
+const CHASE_MAX = 10;
+const CHASE_RAMP = [1.5, 0.5];
+const CHASE_BRAKE = [60, 20];
 const TOW_NEAR = 6, TOW_BACK = 10, TOW_LINK = 13;
 const CHECK_REST = 30;
 const CHECK_NEAR = 2;
@@ -147,7 +149,9 @@ export {
   CELL,
   CELLS_PER_DIVE,
   CHARGE_T,
-  CHASE_BOOST,
+  CHASE_BRAKE,
+  CHASE_MAX,
+  CHASE_RAMP,
   CHECK_FAR_M,
   CHECK_GIVEUP,
   CHECK_NEAR,
