@@ -763,7 +763,7 @@ test('教練：有人離太遠就過去看；兩邊都有人太遠就開水推�
   let g = mk(); g.coach.stop = 0; g.coach.timer = 1e9; g.coach.x = 800; g.coach.y = 80; const d = me(g); d.x = g.coach.x - far - 60; d.y = g.coach.y;
   run(g, 0.1); assert.equal(g.coach.chk, d.id); assert.equal(g.coach.rush, true); assert.equal(g.coach.dir, -1, '面朝那個人');
   let seen = false; for (let i = 0; i < 300 && !seen; i++) { run(g, 0.1); d.x = Math.min(d.x, g.coach.x - 1); seen = d.seen > 0; }
-  assert.equal(seen, true, '10 秒內看到人'); assert.equal(coachDist(g.coach, d) <= R.RING_M * R.PXM + 2, true);
+  assert.equal(seen, true, '10 秒內看到人'); assert.equal(coachDist(g.coach, d) <= R.CHECK_NEAR * R.PXM + 2, true, '到他身邊 2 公尺內');
   run(g, 0.2); assert.equal(g.coach.chk, undefined); assert.equal(g.coach.rush, false); assert.equal(g.coach.dir, 1, '回到路線的方向');
   // 兩個人、一左一右都太遠：輪流都看到
   g = mk(2); g.coach.stop = 0; g.coach.gap = 1e9; g.coach.x = 800; g.coach.y = 80;

@@ -1,8 +1,8 @@
-import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, FAR_M, RING_M, PXM, CHECK_T, CHECK_GIVEUP } from "../rules.js?v=1.0.76";
-import { SPECIES } from "../species.js?v=1.0.76";
-import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.76";
-import { randIn, clamp } from "../util.js?v=1.0.76";
-import { PH } from "./types.js?v=1.0.76";
+import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, FAR_M, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP } from "../rules.js?v=1.0.77";
+import { SPECIES } from "../species.js?v=1.0.77";
+import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.77";
+import { randIn, clamp } from "../util.js?v=1.0.77";
+import { PH } from "./types.js?v=1.0.77";
 function coachDist(c, d) {
   return Math.hypot(Math.max(Math.abs(d.x - c.x) - 8, 0), Math.max(Math.abs(d.y - c.y) - 3, 0));
 }
@@ -58,20 +58,19 @@ function stepCheck(g, d, speed, dt) {
   c.tt = 0;
   c.dir = d.x < c.x ? -1 : 1;
   c.ckt = (c.ckt ?? 0) + dt;
-  const arrived = coachDist(c, d) <= RING_M * PXM;
-  if (arrived || c.ckt > CHECK_GIVEUP) {
+  const arrived = coachDist(c, d) <= CHECK_NEAR * PXM, more = farOf(g).some((o) => o !== d);
+  if (arrived || c.ckt > CHECK_GIVEUP && more) {
     d.seen = g.time;
     if (arrived) c.stop = CHECK_T;
-    const more = farOf(g).some((o) => o !== d);
     if (more) {
       c.chk = void 0;
       c.ckt = 0;
     } else endCheck(g);
     return;
   }
-  const nx = c.x + clamp(d.x - c.x, -speed * dt, speed * dt), path = coachTargetY(g.seed, nx, c.dir, c.y);
+  const nx = c.x + clamp(d.x - c.x, -speed * dt, speed * dt);
   const ok = Math.abs(d.x - c.x) < 1 || coachMoveX(g, nx);
-  coachMoveY(g, Math.min(path, Math.max(d.y, SURFACE_Y + 12)), !ok, dt);
+  coachMoveY(g, Math.max(d.y, SURFACE_Y + 12), !ok, dt);
 }
 function stepCoach(g, dt) {
   const c = g.coach, waiting = g.gw > 0 || g.ga > 0;

@@ -59,6 +59,7 @@ const RING_M = 3;
 const RING_FINE = 10;
 const MID_FINE = 50;
 const FAR_M = 20;
+const CHECK_NEAR = 2;
 const CHECK_T = 1.5;
 const CHECK_GIVEUP = 10;
 const FAR_FINE = 1;
@@ -83,6 +84,7 @@ const LEAPS = { glide: { T: 1.1, vx: 75, h: 16 }, jump: { T: 0.8, vx: 55, h: 12 
 const LEAP_RISE = 30;
 const LEAP_ROOM = 30;
 const LEAP_Y = 36;
+const BREATH_T = 2.5, ROLL_T = 0.8;
 const FLUKE_T = 1.5;
 const SKIM_T = 8;
 const SLEEP_REACH = 120;
@@ -112,11 +114,13 @@ export {
   BOAT_DAY_P,
   BONUS_PTS,
   BOTTOM_T,
+  BREATH_T,
   CALM_SPEED,
   CELL,
   CELLS_PER_DIVE,
   CHARGE_T,
   CHECK_GIVEUP,
+  CHECK_NEAR,
   CHECK_T,
   COACH_ALT,
   COACH_RISE,
@@ -179,6 +183,7 @@ export {
   RETOUCH_T,
   RING_FINE,
   RING_M,
+  ROLL_T,
   ROOF_GAP,
   SAND_Y,
   SCARE_T,

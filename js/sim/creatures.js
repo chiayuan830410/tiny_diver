@@ -1,9 +1,9 @@
-import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.76";
-import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, LEAP_RISE, LEAP_Y, LEAP_ROOM } from "../rules.js?v=1.0.76";
-import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.76";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.76";
-import { PH } from "./types.js?v=1.0.76";
-import { stepSchools } from "./boids.js?v=1.0.76";
+import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.77";
+import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, BREATH_T, ROLL_T, LEAP_RISE, LEAP_Y, LEAP_ROOM } from "../rules.js?v=1.0.77";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.77";
+import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.77";
+import { PH } from "./types.js?v=1.0.77";
+import { stepSchools } from "./boids.js?v=1.0.77";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -554,11 +554,11 @@ function stepOne(g, c, s, dt, divers, tick) {
         if (c.y <= topY2) {
           c.y = topY2;
           c.up = 1;
-          c.t = s.skim ? SKIM_T : 2.5;
+          c.t = s.skim ? SKIM_T : s.fluke !== void 0 ? ROLL_T : BREATH_T;
           if (s.blow) g.ev.push(["b", 0, r1(c.x), 0, c.sp, Math.sign(ux)]);
         }
       } else if (c.up === 1) {
-        if (s.skim && c.cruise) driftX(g, c, s, c.cruise.vx * 0.6 * dt);
+        if ((s.skim || s.fluke !== void 0) && c.cruise) driftX(g, c, s, c.cruise.vx * (s.skim ? 0.6 : 1) * dt);
         if ((c.t -= dt) <= 0) {
           if (s.breath) c.air = randIn(s.breath);
           if (s.school) {
@@ -573,7 +573,7 @@ function stepOne(g, c, s, dt, divers, tick) {
       } else if (c.cruise) {
         if (c.t > 0) c.t -= dt;
         c.y += 14 * dt;
-        driftX(g, c, s, c.cruise.vx * 0.6 * dt);
+        driftX(g, c, s, c.cruise.vx * (s.fluke !== void 0 ? 1 : 0.6) * dt);
         const floor = groundY(g.seed, c.x) - Math.min(s.hh, 8) - 6;
         if (c.y >= Math.min(c.cruise.by, floor)) {
           c.y = c.cruise.by = Math.min(c.cruise.by, floor);

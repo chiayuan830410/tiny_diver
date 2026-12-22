@@ -71,6 +71,7 @@ export const RING_M = 3;                      // 集合、上升、安全停留�
 export const RING_FINE = 10;                  // 不在圈內每秒罰多少（1 萬）
 export const MID_FINE = 50;                   // 100 bar 那一刻不在圈內，一次罰多少（5 萬）
 export const FAR_M = 20;                      // 離教練超過幾公尺開始罰
+export const CHECK_NEAR = 2;                  // 教練要游到太遠的潛水員身邊幾公尺內才算看過
 export const CHECK_T = 1.5;                   // 教練游到太遠的潛水員身邊，停下來看他幾秒
 export const CHECK_GIVEUP = 10;               // 追幾秒還沒追到就先換下一個
 export const FAR_FINE = 1;                    // 每秒罰多少（1 千）
@@ -100,6 +101,7 @@ export const LEAPS = { glide: { T: 1.1, vx: 75, h: 16 }, jump: { T: 0.8, vx: 55,
 export const LEAP_RISE = 30;                  // 時間到要去跳的魚往水面游的速度（像素/秒）
 export const LEAP_ROOM = 30;                  // 單獨巡游的魚要上去跳，海床要比牠巡游的深度再深幾像素
 export const LEAP_Y = 36;                     // 離水面這麼近（像素）才跳得出去
+export const BREATH_T = 2.5, ROLL_T = 0.8;     // 在水面換氣幾秒：一般的、邊游邊換氣的鯨（資料裡有 fluke）
 export const FLUKE_T = 1.5;                   // 下潛舉尾幾秒
 export const SKIM_T = 8;                       // 鯨鯊在水面濾食幾秒
 export const SLEEP_REACH = 120;               // 夜潛：睡覺的魚在左右幾像素內找礁石腳下的位置
