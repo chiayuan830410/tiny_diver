@@ -18,7 +18,7 @@ function segDist(px: number, py: number, x0: number, y0: number, x1: number, y1:
 
 /* ---------- 教練的移動：唯一會改教練位置的地方（coach.ts 和 dive.ts 共用） ---------- */
 const COACH_VY = 40;   // 教練上下移動的速度（像素/秒）
-const inRock = (g: Game, x: number, y: number): boolean => solidAt(g.seed, x, y, 8, 3);
+const inRock = (g: Game, x: number, y: number): boolean => solidAt(g.seed, x, y, 8, 3) || solidAt(g.seed, x, y, 6, 2);   // solidAt 只看方框的邊角，大小兩個框都要是空的
 /** 往前游到 nx；前面是實心的就不動，回傳 false */
 export function coachMoveX(g: Game, nx: number): boolean {
   const c = g.coach;
@@ -86,7 +86,7 @@ export function stepCoach(g: Game, dt: number): void {
       if (rare) {
         c.tt += dt;
         const rs = SPECIES[rare.sp], dx = (rare.x - c.x) * c.dir, belly = rare.y + Math.min(rs.hh, 12) + 8;
-        wantY = clamp(belly, SURFACE_Y + 12, path);   // 停在牠下方一點；不會比原本的路線更低（不撞礁石）
+        wantY = Math.min(path, Math.max(belly, SURFACE_Y + 12));   // 停在牠下方一點；不會比原本的路線更低（不撞礁石）
         const arrived = Math.max(Math.abs(dx) - rs.hw, 0) < RARE_NEAR && Math.abs(c.y - wantY) < 6;   // 水平靠近到 3 公尺內，而且游到牠下方那個深度了
         if (arrived || dx < -10 - rs.hw || c.tt > RARE_GIVEUP) {
           if (arrived) { c.stop = randIn(SHOW_T); c.gap = SHOW_GAP; }
@@ -95,10 +95,9 @@ export function stepCoach(g: Game, dt: number): void {
         }
       }
       let blocked = false;
-      const nx = c.x + c.dir * COACH_SPEED * dt, drop = (): void => { if (rare) { rare.shown = true; c.tgt = 0; c.tt = 0; } wantY = path; };
+      const fwd = c.x + c.dir * COACH_SPEED * dt, nx = back ? Math.max(fwd, SHORE_EXIT_X, due - 40) : fwd, drop = (): void => { if (rare) { rare.shown = true; c.tgt = 0; c.tt = 0; } wantY = path; };
       if (rare && (rare.x - c.x) * c.dir - SPECIES[rare.sp].hw < 6) { /* 牠在正上方或後面：原地等牠過來，不往前衝過頭 */ }
       else if (!coachMoveX(g, nx)) { drop(); blocked = true; }   // 前面是實心的：不過去，放棄這一隻、回到路線
-      if (back) c.x = Math.max(c.x, SHORE_EXIT_X, due - 40);   // 岸潛回程：超前進度太多就等一下，剛好在 50 bar 時到岸邊
       if (!coachMoveY(g, wantY, blocked, dt) && wantY < c.y) drop();   // 往上是實心的：放棄這一隻
     }
     if (c.timer <= 0) { c.st = 1; c.timer = randIn(LOOK_WARN); }

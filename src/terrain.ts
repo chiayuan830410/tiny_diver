@@ -158,6 +158,7 @@ function makeFeature(seed: number, i: number): Feature {
     else if (k === 'sand') k = h < 0.88 ? 'coral' : 'anem';
   }
   const hgt = k === 'rock' ? 5 + Math.floor(h3 * 8) : k === 'flat' ? 6 + Math.floor(h3 * 4) : k === 'coral' ? 8 + Math.floor(h3 * 10) : 0;
+  if (hgt > 0 && k !== 'coral' && (lmAt(seed, x - 14) || lmAt(seed, x + 42))) return { k: 'sand', x, hgt: 0, v: h3, gy, g0 };   // 大地形旁邊不放石塊和平台礁（教練會卡在岩拱口）
   if (seed < 0 && hgt > 0 && gy - hgt < SHORE_MIN) return { k: 'sand', x, hgt: 0, v: h3, gy, g0 };   // 岸潛：石塊的頂端離水面不到 2 公尺就不放
   return { k, x, hgt, v: h3, gy, g0 };
 }

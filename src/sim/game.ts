@@ -1,5 +1,5 @@
 // 一局遊戲：建立、每一拍照順序跑各個部分。
-import { BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP, SHORE_ENTRY_T, SHORE_GO_T, SURFACE_Y } from '../rules.js';
+import { BOAT_DAY_P, BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP, SHORE_ENTRY_T, SHORE_GO_T, SURFACE_Y } from '../rules.js';
 import { sandY, SHORE_START_X } from '../terrain.js';
 import { rand, randIn } from '../util.js';
 import { Game, Diver, Player, PH } from './types.js';
@@ -19,10 +19,18 @@ export function newDiver(id: string, i: number, seed = 1): Diver {
   };
 }
 
-/** seed 是正數 = 船潛、負數 = 岸潛；沒指定就各一半機率 */
+/** 隨機決定這一局是哪一種潛水：白天船潛 BOAT_DAY_P，其餘三種平分剩下的 */
+function rollDive(): { shore: boolean; night: boolean } {
+  const r = Math.random();
+  if (r < BOAT_DAY_P) return { shore: false, night: false };
+  const rest = [{ shore: false, night: true }, { shore: true, night: false }, { shore: true, night: true }];
+  return rest[Math.min(2, Math.floor((r - BOAT_DAY_P) / (1 - BOAT_DAY_P) * 3))];
+}
+
+/** seed 是正數 = 船潛、負數 = 岸潛；沒指定種子就照 rollDive 隨機。指定了種子但沒指定日夜的當白天（測試用） */
 export function newGame(players: Player[], seed0?: number, night0?: boolean): Game {
-  // 沒指定就隨機：船潛／岸潛各一半，白天／夜潛各一半。指定了種子但沒指定日夜的當白天（測試用）
-  const seed = seed0 ?? (1 + Math.floor(Math.random() * 90000)) * (Math.random() < 0.5 ? -1 : 1), night = night0 ?? (seed0 === undefined && Math.random() < 0.5);
+  const roll = rollDive();
+  const seed = seed0 ?? (1 + Math.floor(Math.random() * 90000)) * (roll.shore ? -1 : 1), night = night0 ?? (seed0 === undefined && roll.night);
   const shore = seed < 0;
   const g: Game = {
     seed, night, time: 0, ph: PH.ENTRY, tl: seed < 0 ? SHORE_GO_T : BOTTOM_T, air: AIR_START, pt: 0, et: 0, t2: 1, dp: 0,

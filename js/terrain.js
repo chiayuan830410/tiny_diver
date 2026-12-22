@@ -1,5 +1,5 @@
-import { SAND_Y, CELL, COACH_ALT, COACH_RISE, SURFACE_Y, PXM, STOP_DEPTH, SHORE_SLOPE, SHORE_MIN, BEACH_Y } from "./rules.js?v=1.0.46";
-import { hash } from "./util.js?v=1.0.46";
+import { SAND_Y, CELL, COACH_ALT, COACH_RISE, SURFACE_Y, PXM, STOP_DEPTH, SHORE_SLOPE, SHORE_MIN, BEACH_Y } from "./rules.js?v=1.0.50";
+import { hash } from "./util.js?v=1.0.50";
 const isShore = (seed) => seed < 0;
 function sandY(seed, x) {
   if (seed >= 0) return SAND_Y;
@@ -142,6 +142,7 @@ function makeFeature(seed, i) {
     else if (k === "sand") k = h < 0.88 ? "coral" : "anem";
   }
   const hgt = k === "rock" ? 5 + Math.floor(h3 * 8) : k === "flat" ? 6 + Math.floor(h3 * 4) : k === "coral" ? 8 + Math.floor(h3 * 10) : 0;
+  if (hgt > 0 && k !== "coral" && (lmAt(seed, x - 14) || lmAt(seed, x + 42))) return { k: "sand", x, hgt: 0, v: h3, gy, g0 };
   if (seed < 0 && hgt > 0 && gy - hgt < SHORE_MIN) return { k: "sand", x, hgt: 0, v: h3, gy, g0 };
   return { k, x, hgt, v: h3, gy, g0 };
 }

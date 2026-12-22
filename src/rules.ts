@@ -16,6 +16,7 @@ export const TIME_SCALE = 12;                              // 遊戲 1 秒代表
 export const ASCENT_MAX = 10;                              // 潛水電腦表：上升超過每分鐘幾公尺算太快
 export const NIGHT_TILT = 15 * Math.PI / 180;                 // 夜潛：手電筒（和教練的視線）往下斜幾度
 export const NIGHT_BEAM = 78, NIGHT_HALF = 0.36;          // 夜潛：潛水員手電筒照多遠（像素）、扇形的半角（弧度）
+export const BOAT_DAY_P = 4 / 5;                          // 一局是白天船潛的機率；其餘三種（船潛夜潛、岸潛、岸潛夜潛）平分剩下的
 export const SHORE_MIN = 20;                              // 水深不到這麼多像素（約 2 公尺）的地方沒有礁石和生物
 export const SHORE_ENTRY_T = 5, SHORE_OUT_T = 3;          // 走進水裡、走上岸的秒數
 export const BEACH_Y = -10;                               // 沙灘（陸地）的高度                   // 浮在水面時的高度

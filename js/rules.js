@@ -12,6 +12,7 @@ const TIME_SCALE = 12;
 const ASCENT_MAX = 10;
 const NIGHT_TILT = 15 * Math.PI / 180;
 const NIGHT_BEAM = 78, NIGHT_HALF = 0.36;
+const BOAT_DAY_P = 4 / 5;
 const SHORE_MIN = 20;
 const SHORE_ENTRY_T = 5, SHORE_OUT_T = 3;
 const BEACH_Y = -10;
@@ -105,6 +106,7 @@ export {
   ASCENT_SPEED,
   BEACH_Y,
   BOARD_M,
+  BOAT_DAY_P,
   BONUS_PTS,
   BOTTOM_T,
   BREACH_P,

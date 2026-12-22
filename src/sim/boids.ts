@@ -15,7 +15,7 @@ import { floorGap, roofGap, sandY } from '../terrain.js';
 import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, SCARE_T } from '../rules.js';
 import { clamp, randIn } from '../util.js';
 import { Game, Creature, Diver, PH } from './types.js';
-import { tryMove, depthBand, bodyRoom, startLeap } from './creatures.js';
+import { tryMove, tooShallow, depthBand, bodyRoom, startLeap } from './creatures.js';
 
 let phase = 0;            // 魚很多時輪流算：這一拍輪到哪一批
 const TRAVEL_DIR = -1;   // 想移動時朝哪邊（迎著教練前進的方向游過來）
@@ -144,6 +144,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     }
     if (c.t > 0) c.t -= dt;   // 剛跳過，要隔一下才會再跳
     else if (S0.leap && c.y < LEAP_Y && (c.panic > 0.5 || (c.lcd ?? 1) <= 0)) { if (S0.leapEvery) c.lcd = randIn(S0.leapEvery); startLeap(c); continue; }
+    if (tooShallow(g, S0, c.x, c.x + c.vx * dt)) c.vx = 0;   // 岸潛：前面太淺就停住，不往岸邊也不掉頭（被人趕在岸邊時原地上下移動）
     if (!tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) { c.vx = -c.vx; c.vy = -c.vy * 0.5; }   // 撞到地形繞不過去就掉頭
   }
 }

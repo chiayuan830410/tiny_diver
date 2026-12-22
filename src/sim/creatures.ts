@@ -94,7 +94,7 @@ export function startLeap(c: Creature): void {
 /* ---------- 移動：唯一會改生物位置的地方 ---------- */
 /** 往 (nx, ny) 移動；撞到礁石或地形就試著從上面或下面繞。完全動不了才回傳 false */
 /** 岸潛：往岸邊走、而且前面的水太淺（不到 2 公尺，或放不下牠的身體） */
-const tooShallow = (g: Game, s: Species, x: number, nx: number): boolean => g.seed < 0 && nx < x && sandY(g.seed, nx) < Math.max(SHORE_MIN, SURFACE_Y + bodyRoom(s));
+export const tooShallow = (g: Game, s: Species, x: number, nx: number): boolean => g.seed < 0 && nx < x && sandY(g.seed, nx) < Math.max(SHORE_MIN, SURFACE_Y + bodyRoom(s));
 /** 換氣、濾食、跳出水面時的水平移動：太淺就掉頭往外海 */
 function driftX(g: Game, c: Creature, s: Species, dx: number): void {
   if (!tooShallow(g, s, c.x, c.x + dx)) { c.x += dx; return; }
