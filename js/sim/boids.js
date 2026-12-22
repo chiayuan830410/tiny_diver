@@ -1,9 +1,9 @@
-import { SPECIES } from "../species.js?v=1.0.87";
-import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.87";
-import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_CLIMB, SCARE_T } from "../rules.js?v=1.0.87";
-import { clamp, randIn } from "../util.js?v=1.0.87";
-import { PH } from "./types.js?v=1.0.87";
-import { tryMove, tooShallow, depthBand, bodyRoom, startLeap, leapRush } from "./creatures.js?v=1.0.87";
+import { SPECIES } from "../species.js?v=1.0.89";
+import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.89";
+import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_CLIMB, LEAP_WITH_R, SCARE_T } from "../rules.js?v=1.0.89";
+import { clamp, randIn } from "../util.js?v=1.0.89";
+import { PH } from "./types.js?v=1.0.89";
+import { tryMove, tooShallow, depthBand, bodyRoom, startLeap, leapRush } from "./creatures.js?v=1.0.89";
 let phase = 0;
 const TRAVEL_DIR = -1;
 const flow = (g, x) => 0.5 + 0.5 * Math.sin(g.time * 0.07 + x * 2e-3 + g.seed);
@@ -192,7 +192,19 @@ function stepSchools(g, active, divers, dt) {
     c.scare = c.panic > 0 ? SCARE_T : Math.max(0, (c.scare ?? 0) - dt);
     const S0 = SPECIES[c.sp];
     if (S0.leapEvery) {
-      c.lcd = (c.lcd ?? Math.random() * S0.leapEvery[1]) - dt;
+      const was = c.lcd ?? Math.random() * S0.leapEvery[1];
+      c.lcd = was - dt;
+      if (was > 0 && c.lcd <= 0 && S0.leapWith) {
+        let n2 = S0.leapWith;
+        for (const q of fish) {
+          if (n2 <= 0) break;
+          if (q !== c && q.sp === c.sp && (q.lcd ?? 1) > 0 && Math.hypot(q.x - c.x, q.y - c.y) < LEAP_WITH_R) {
+            q.lcd = 0;
+            q.vx = Math.abs(q.vx) * Math.sign(c.vx || 1);
+            n2--;
+          }
+        }
+      }
       if (c.lcd <= 0 && c.y >= LEAP_Y) {
         const f = P.speed * leapRush(c.y);
         c.vx = (c.vx < 0 ? -1 : 1) * f;
@@ -202,7 +214,7 @@ function stepSchools(g, active, divers, dt) {
     if (c.t > 0) c.t -= dt;
     else if (S0.leap && c.y < LEAP_Y && (S0.leapEvery ? (c.lcd ?? 1) <= 0 : c.panic > 0.5)) {
       if (S0.leapEvery) c.lcd = randIn(S0.leapEvery);
-      startLeap(c);
+      startLeap(g, c);
       continue;
     }
     if (tooShallow(g, S0, c.x, c.x + c.vx * dt)) c.vx = 0;

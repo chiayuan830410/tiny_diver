@@ -101,6 +101,7 @@ export const LEAPS = {
   glide: { T: 1.1, vx: 75, h: 16, splash: 0.6 }, jump: { T: 0.8, vx: 55, h: 12, splash: 0.8 }, spin: { T: 1.25, vx: 40, h: 28, splash: 1.2 },
   flop: { T: 1.1, vx: 40, h: 19, splash: 1.6 }, breach: { T: 1.6, vx: 10, h: 22, splash: 1.6 }, arc: { T: 1.3, vx: 60, h: 14, splash: 0.8 },
 } as const;
+export const SPLASH_OUT = 0.6, LEAP_WITH_R = 50;   // 出水的水花是落水的幾成；結伴跳：找幾像素內的同伴
 export const SPLASH_BODY = 5, SPLASH_MAX = 6;   // 水花大小 ＝ √(半長×半高) ÷ SPLASH_BODY × 跳法的倍數，最大 SPLASH_MAX（潛水員入水是 1）
 export const LEAP_RUSH = 3, LEAP_RUSH_R = 100; // 要去跳的魚在水裡加速：離水面這麼遠（像素）開始加速，到水面附近是平常的幾倍
 export const LEAP_CLIMB = 0.6;                // 時間到要去跳的魚邊往前邊往上：往上的速度是往前速度的幾成

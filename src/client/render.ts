@@ -145,6 +145,7 @@ function drawSeabed(cx: number, cy: number, t: number): number {
 /** 會舉尾的鯨（資料裡有 fluke）換氣前後的姿勢（規格 8.4「水面上的動作」）：身體跟著游的方向斜，舉尾時頭多栽一點 */
 const WHALE_TILT = 0.45, FLUKE_TILT = 0.6, TILT_EASE = 0.06, BEND_LEAD = 0.8, BEND_MAX = 0.3;
 const BREACH_UP = -1.15, BREACH_DOWN = -0.25;   // 躍身：出水和落水時身體斜幾弧度（負的＝頭朝上）
+const PEC_SWEEP = 1.0;   // 長胸鰭往後斜幾弧度（0＝貼著身體往後，π/2＝垂直往外）
 const FLAP_RATE = 10;   // 魟在空中拍胸鰭的快慢（弧度/秒；約每秒 3 下）
 const SEG = 3;   // 彎的身體一段切幾像素寬
 /** 把身體畫成斜的、彎的：切成一小段一小段，沿著一條弧線排。
@@ -164,6 +165,13 @@ function drawBody(img: CanvasImageSource, x: number, y: number, w: number, h: nu
       px += side * Math.cos(a) * SEG / 2; py += side * Math.sin(a) * SEG / 2;
     }
   }
+}
+/** 躍身時甩出來的長胸鰭（大翅鯨）：從胸口往外、往後斜著伸出去；跟身體同一個角度和翻面 */
+function drawPec(x: number, y: number, w: number, h: number, dir: number, angle: number, squash: number, len: number, dark: string, light: string): void {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(angle * dir); ctx.scale(1, squash);
+  ctx.translate(dir * w * 0.22, h * 0.2); ctx.rotate(dir > 0 ? Math.PI - PEC_SWEEP : PEC_SWEEP);
+  ctx.fillStyle = dark; ctx.fillRect(0, -3, len, 4); ctx.fillRect(0, -2, len * 0.7, 5); ctx.fillStyle = light; ctx.fillRect(0, 1, len * 0.7, 2);   // 根部粗、尖端細，下緣白色
+  ctx.restore();
 }
 /** 跳出水面時身體的姿勢 [斜幾弧度, 上下壓扁, 彎多少]。u：這一跳進行到哪（0～1）；y0：起跳的深度；t：時間（秒）。
  *  飛的方向照軌跡公式算（和 sim/creatures.ts 的 leap 同一條式子），不看畫面上的位移。其他跳法照平常畫（回傳 null） */
@@ -220,7 +228,10 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
     an.bend += (clamp((want - an.tilt) * BEND_LEAD, -BEND_MAX, BEND_MAX) - an.bend) * TILT_EASE * 2;   // 正在轉的時候頭先轉、身體微微彎；慢慢變，不跳動
     an.tilt += (want - an.tilt) * TILT_EASE;
     if (look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));   // 河豚鼓起來
-    else if (pose) drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose[0], pose[2], pose[1]);
+    else if (pose) {
+      drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose[0], pose[2], pose[1]);
+      const S1 = SPECIES[sp]; if (S1.pec && kind === 'breach') drawPec(Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose[0], pose[1], s.w * S1.pec, S1.pal.b ?? '#334', S1.pal.w ?? '#fff');
+    }
     else if (Math.abs(an.tilt) > 0.02 || Math.abs(an.bend) > 0.02) drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, an.tilt, an.bend);
     else if (camo) { ctx.globalAlpha = 0.22; ctx.drawImage(img, px, py); ctx.globalAlpha = 1; }
     else ctx.drawImage(img, px, py);

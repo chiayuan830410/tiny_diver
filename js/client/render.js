@@ -1,17 +1,17 @@
-import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.87";
-import { SPECIES, SP } from "../species.js?v=1.0.87";
-import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.87";
-import { SURFACE_Y, ROLL_R, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.87";
+import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.89";
+import { SPECIES, SP } from "../species.js?v=1.0.89";
+import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.89";
+import { SURFACE_Y, ROLL_R, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.89";
 const NIGHT_FIRES = [[-146, 70], [-30, 34], [-118, 34]];
-import { clamp, hash } from "../util.js?v=1.0.87";
-import { PH } from "../sim/types.js?v=1.0.87";
-import { LOOK } from "../sim/snapshot.js?v=1.0.87";
-import { BOAT_X } from "../sim/dive.js?v=1.0.87";
-import { S } from "./state.js?v=1.0.87";
-import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.87";
-import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.87";
-import { drawLandmark } from "./landmarks.js?v=1.0.87";
-import { sfx } from "./audio.js?v=1.0.87";
+import { clamp, hash } from "../util.js?v=1.0.89";
+import { PH } from "../sim/types.js?v=1.0.89";
+import { LOOK } from "../sim/snapshot.js?v=1.0.89";
+import { BOAT_X } from "../sim/dive.js?v=1.0.89";
+import { S } from "./state.js?v=1.0.89";
+import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.89";
+import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.89";
+import { drawLandmark } from "./landmarks.js?v=1.0.89";
+import { sfx } from "./audio.js?v=1.0.89";
 const GEEL = SP.geel, CLAM = SP.clam, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 function drawSea(cx, cy, t) {
@@ -286,6 +286,7 @@ function drawSeabed(cx, cy, t) {
 }
 const WHALE_TILT = 0.45, FLUKE_TILT = 0.6, TILT_EASE = 0.06, BEND_LEAD = 0.8, BEND_MAX = 0.3;
 const BREACH_UP = -1.15, BREACH_DOWN = -0.25;
+const PEC_SWEEP = 1;
 const FLAP_RATE = 10;
 const SEG = 3;
 function drawBody(img, x, y, w, h, dir, angle, bend = 0, squash = 1) {
@@ -315,6 +316,20 @@ function drawBody(img, x, y, w, h, dir, angle, bend = 0, squash = 1) {
       py += side * Math.sin(a) * SEG / 2;
     }
   }
+}
+function drawPec(x, y, w, h, dir, angle, squash, len, dark, light) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle * dir);
+  ctx.scale(1, squash);
+  ctx.translate(dir * w * 0.22, h * 0.2);
+  ctx.rotate(dir > 0 ? Math.PI - PEC_SWEEP : PEC_SWEEP);
+  ctx.fillStyle = dark;
+  ctx.fillRect(0, -3, len, 4);
+  ctx.fillRect(0, -2, len * 0.7, 5);
+  ctx.fillStyle = light;
+  ctx.fillRect(0, 1, len * 0.7, 2);
+  ctx.restore();
 }
 function leapPose(kind, u, y0, t) {
   if (!kind) return null;
@@ -376,8 +391,11 @@ function drawCreatures(cx, cy, t, ia) {
     an.bend += (clamp((want - an.tilt) * BEND_LEAD, -BEND_MAX, BEND_MAX) - an.bend) * TILT_EASE * 2;
     an.tilt += (want - an.tilt) * TILT_EASE;
     if (look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));
-    else if (pose) drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose[0], pose[2], pose[1]);
-    else if (Math.abs(an.tilt) > 0.02 || Math.abs(an.bend) > 0.02) drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, an.tilt, an.bend);
+    else if (pose) {
+      drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose[0], pose[2], pose[1]);
+      const S1 = SPECIES[sp];
+      if (S1.pec && kind === "breach") drawPec(Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose[0], pose[1], s.w * S1.pec, S1.pal.b ?? "#334", S1.pal.w ?? "#fff");
+    } else if (Math.abs(an.tilt) > 0.02 || Math.abs(an.bend) > 0.02) drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, an.tilt, an.bend);
     else if (camo) {
       ctx.globalAlpha = 0.22;
       ctx.drawImage(img, px, py);

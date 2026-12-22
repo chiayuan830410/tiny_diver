@@ -12,7 +12,7 @@
 //   7. 待在自己喜歡的深度
 import { SPECIES } from '../species.js';
 import { floorGap, roofGap, sandY } from '../terrain.js';
-import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_CLIMB, SCARE_T } from '../rules.js';
+import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_CLIMB, LEAP_WITH_R, SCARE_T } from '../rules.js';
 import { clamp, randIn } from '../util.js';
 import { Game, Creature, Diver, PH } from './types.js';
 import { tryMove, tooShallow, depthBand, bodyRoom, startLeap, leapRush } from './creatures.js';
@@ -139,13 +139,18 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     c.scare = c.panic > 0 ? SCARE_T : Math.max(0, (c.scare ?? 0) - dt);
     const S0 = SPECIES[c.sp];
     if (S0.leapEvery) {   // 會自己跳的：時間到就往水面游
-      c.lcd = (c.lcd ?? Math.random() * S0.leapEvery[1]) - dt;   // 第一次：0～最長間隔之間隨機（剛游進來的也可能很快就跳）
+      const was = c.lcd ?? Math.random() * S0.leapEvery[1];   // 第一次：0～最長間隔之間隨機（剛游進來的也可能很快就跳）
+      c.lcd = was - dt;
+      if (was > 0 && c.lcd <= 0 && S0.leapWith) {   // 結伴跳：帶附近的同伴一起
+        let n = S0.leapWith;
+        for (const q of fish) { if (n <= 0) break; if (q !== c && q.sp === c.sp && (q.lcd ?? 1) > 0 && Math.hypot(q.x - c.x, q.y - c.y) < LEAP_WITH_R) { q.lcd = 0; q.vx = Math.abs(q.vx) * Math.sign(c.vx || 1); n--; } }
+      }
       if (c.lcd <= 0 && c.y >= LEAP_Y) {   // 順著原本的方向邊往前邊往上，游到水面附近（不被群游和深度的力拉住）
         const f = P.speed * leapRush(c.y); c.vx = (c.vx < 0 ? -1 : 1) * f; c.vy = -f * LEAP_CLIMB;
       }
     }
     if (c.t > 0) c.t -= dt;   // 剛跳過，要隔一下才會再跳
-    else if (S0.leap && c.y < LEAP_Y && (S0.leapEvery ? (c.lcd ?? 1) <= 0 : c.panic > 0.5)) { /* 會自己跳的照牠的間隔；其他的受驚才跳 */ if (S0.leapEvery) c.lcd = randIn(S0.leapEvery); startLeap(c); continue; }
+    else if (S0.leap && c.y < LEAP_Y && (S0.leapEvery ? (c.lcd ?? 1) <= 0 : c.panic > 0.5)) { /* 會自己跳的照牠的間隔；其他的受驚才跳 */ if (S0.leapEvery) c.lcd = randIn(S0.leapEvery); startLeap(g, c); continue; }
     if (tooShallow(g, S0, c.x, c.x + c.vx * dt)) c.vx = 0;   // 岸潛：前面太淺就停住，不往岸邊也不掉頭（被人趕在岸邊時原地上下移動）
     if (!tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) { c.vx = -c.vx; c.vy = -c.vy * 0.5; }   // 撞到地形繞不過去就掉頭
   }

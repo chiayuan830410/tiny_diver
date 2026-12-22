@@ -88,6 +88,7 @@ const LEAPS = {
   breach: { T: 1.6, vx: 10, h: 22, splash: 1.6 },
   arc: { T: 1.3, vx: 60, h: 14, splash: 0.8 }
 };
+const SPLASH_OUT = 0.6, LEAP_WITH_R = 50;
 const SPLASH_BODY = 5, SPLASH_MAX = 6;
 const LEAP_RUSH = 3, LEAP_RUSH_R = 100;
 const LEAP_CLIMB = 0.6;
@@ -166,6 +167,7 @@ export {
   LEAP_ROOM,
   LEAP_RUSH,
   LEAP_RUSH_R,
+  LEAP_WITH_R,
   LEAP_Y,
   LOOK_GAP,
   LOOK_HOLD,
@@ -219,6 +221,7 @@ export {
   SPAWN_R,
   SPLASH_BODY,
   SPLASH_MAX,
+  SPLASH_OUT,
   STOP_DEPTH,
   STOP_T,
   STUN_T,

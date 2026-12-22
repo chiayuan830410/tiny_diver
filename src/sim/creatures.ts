@@ -1,6 +1,6 @@
 // 生物的行為：每隻同一時間只在一個狀態（見 types.ts 的 CState），所有移動都經過 tryMove，所以不會穿牆。
 import { SPECIES, SP, Species, NIGHT_OF } from '../species.js';
-import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, BREATH_T, ROLL_R, ROLL_MIN, LEAP_CLIMB, LEAP_RUSH, LEAP_RUSH_R, SPLASH_BODY, SPLASH_MAX, LEAP_Y, LEAP_ROOM } from '../rules.js';
+import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, BREATH_T, ROLL_R, ROLL_MIN, LEAP_CLIMB, LEAP_RUSH, LEAP_RUSH_R, SPLASH_BODY, SPLASH_MAX, SPLASH_OUT, LEAP_Y, LEAP_ROOM } from '../rules.js';
 import { solidAt, groundY, roofGap, sandY, feature } from '../terrain.js';
 import { rand, randIn, clamp, r1 } from '../util.js';
 import { Game, Creature, Diver, CState, PH } from './types.js';
@@ -89,10 +89,13 @@ export function sleepSpot(g: Game, key: string, x: number): { x: number; y: numb
 const rollSlow = (d: number): number => clamp(d / ROLL_R, ROLL_MIN, 1);
 /** 要去跳的魚在水裡加速：在深度 y 時是平常速度的幾倍（越接近水面越快） */
 export const leapRush = (y: number): number => 1 + (LEAP_RUSH - 1) * clamp((LEAP_Y + LEAP_RUSH_R - y) / LEAP_RUSH_R, 0, 1);
-/** 開始跳出水面（方向照牠現在游的方向） */
-export function startLeap(c: Creature): void {
-  const L = LEAPS[SPECIES[c.sp].leap!];
+/** 這一種用這種跳法落水的水花大小（潛水員入水是 1） */
+const splashSize = (s: Species): number => Math.min(Math.sqrt(s.hw * s.hh) / SPLASH_BODY * LEAPS[s.leap!].splash, SPLASH_MAX);
+/** 開始跳出水面（方向照牠現在游的方向）；出水的那一刻有水花 */
+export function startLeap(g: Game, c: Creature): void {
+  const s = SPECIES[c.sp], L = LEAPS[s.leap!];
   c.st = 'leap'; c.t = L.T; c.ty = c.y; c.vx = (c.vx < 0 ? -1 : 1) * L.vx;
+  g.ev.push(['s', 0, r1(c.x), 0, r1(splashSize(s) * SPLASH_OUT)]);
 }
 
 /* ---------- 移動：唯一會改生物位置的地方 ---------- */
@@ -288,7 +291,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
         if (ahead < here && ahead < need) cr.vx = -cr.vx;
         if (c.y < dl) cr.by += 14 * dt;   // 已經比常出現的深度淺：慢慢游回去
       }
-      if (s.leapEvery && (c.lcd = (c.lcd ?? Math.random() * s.leapEvery[1]) - dt) <= 0 && groundY(g.seed, c.x) > cr.by + LEAP_ROOM) {   // 腳下的水夠深才跳（岸潛的淺灘不跳）   // 會自己跳的：時間到就游上水面去跳
+      if (s.leapEvery && g.seed >= 0 && (c.lcd = (c.lcd ?? Math.random() * s.leapEvery[1]) - dt) <= 0 && groundY(g.seed, c.x) > cr.by + LEAP_ROOM) {   // 腳下的水夠深才跳（岸潛的淺灘不跳）   // 會自己跳的：時間到就游上水面去跳
         c.lcd = randIn(s.leapEvery); c.toLeap = true; c.st = 'surface'; c.up = 0; c.ux = cr.vx; break;   // 順著原本的方向邊往前邊往上
       }
       if (tick && s.prey) { seekPrey(g, c, s); tryHunt(g, c, s); }
@@ -362,7 +365,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
         else if (!solidAt(g.seed, nx, c.y, hw, hh)) c.x = nx;        // 頭上有東西：先往旁邊游出去
         else if (!solidAt(g.seed, c.x, ny, hw, hh)) c.y = ny;
         else c.ux = -ux;
-        if (c.toLeap && c.y < LEAP_Y) { c.toLeap = false; c.vx = Math.sign(ux); startLeap(c); break; }   // 不是上來換氣、是上來跳的
+        if (c.toLeap && c.y < LEAP_Y) { c.toLeap = false; c.vx = Math.sign(ux); startLeap(g, c); break; }   // 不是上來換氣、是上來跳的
         if (c.y <= topY) { c.y = topY; c.up = 1; c.t = s.skim ? SKIM_T : s.fluke !== undefined ? 0 : BREATH_T; if (s.blow) g.ev.push(['b', 0, r1(c.x), 0, c.sp, Math.sign(ux)]); }
       }
       else if (c.up === 1) {
@@ -392,7 +395,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       const L = LEAPS[s.leap!], u = 1 - (c.t -= dt) / L.T;
       driftX(g, c, s, c.vx * dt);
       if (u < 1) { c.y = c.ty + (9 - c.ty) * u - Math.sin(Math.PI * u) * (c.ty * 0.5 + L.h); break; }
-      g.ev.push(['s', 0, r1(c.x), 0, r1(Math.min(Math.sqrt(s.hw * s.hh) / SPLASH_BODY * L.splash, SPLASH_MAX))]); c.y = Math.max(9, topY(s));   // 水花照體型和跳法分大小
+      g.ev.push(['s', 0, r1(c.x), 0, r1(splashSize(s))]); c.y = Math.max(9, topY(s));   // 水花照體型和跳法分大小
       if (c.cruise) { c.st = 'surface'; c.up = 2; c.t = 0; c.ux = Math.sign(c.vx); }   // 巡游的（鯨）：回到原本的深度
       else { c.st = 'school'; c.t = 3; c.panic = 0.3; c.vx = Math.sign(c.vx) * 16; c.vy = 2; }
       break;
