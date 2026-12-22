@@ -1,9 +1,9 @@
-import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.77";
-import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, BREATH_T, ROLL_T, LEAP_RISE, LEAP_Y, LEAP_ROOM } from "../rules.js?v=1.0.77";
-import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.77";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.77";
-import { PH } from "./types.js?v=1.0.77";
-import { stepSchools } from "./boids.js?v=1.0.77";
+import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.82";
+import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, BREATH_T, ROLL_R, ROLL_MIN, LEAP_RISE, LEAP_Y, LEAP_ROOM } from "../rules.js?v=1.0.82";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.82";
+import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.82";
+import { PH } from "./types.js?v=1.0.82";
+import { stepSchools } from "./boids.js?v=1.0.82";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -95,6 +95,7 @@ function sleepSpot(g, key, x) {
   }
   return best;
 }
+const rollSlow = (d) => clamp(d / ROLL_R, ROLL_MIN, 1);
 function startLeap(c) {
   const L = LEAPS[SPECIES[c.sp].leap];
   c.st = "leap";
@@ -537,7 +538,9 @@ function stepOne(g, c, s, dt, divers, tick) {
     case "surface": {
       const ux = c.ux || 4;
       if (c.up === 0) {
-        const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8), nx = c.x + ux * dt, ny = c.y - (c.uy || 12) * dt;
+        const topY2 = Math.max(7, Math.min(s.hh, 12) - 2);
+        const roll = s.fluke !== void 0 && !c.toLeap ? rollSlow(c.y - topY2) : 1;
+        const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8), nx = c.x + ux * dt, ny = c.y - (c.uy || 12) * roll * dt;
         if (!solidAt(g.seed, nx, ny, hw, hh)) {
           c.x = nx;
           c.y = ny;
@@ -550,11 +553,10 @@ function stepOne(g, c, s, dt, divers, tick) {
           startLeap(c);
           break;
         }
-        const topY2 = Math.max(7, Math.min(s.hh, 12) - 2);
         if (c.y <= topY2) {
           c.y = topY2;
           c.up = 1;
-          c.t = s.skim ? SKIM_T : s.fluke !== void 0 ? ROLL_T : BREATH_T;
+          c.t = s.skim ? SKIM_T : s.fluke !== void 0 ? 0 : BREATH_T;
           if (s.blow) g.ev.push(["b", 0, r1(c.x), 0, c.sp, Math.sign(ux)]);
         }
       } else if (c.up === 1) {
@@ -572,7 +574,7 @@ function stepOne(g, c, s, dt, divers, tick) {
         }
       } else if (c.cruise) {
         if (c.t > 0) c.t -= dt;
-        c.y += 14 * dt;
+        c.y += 14 * (s.fluke !== void 0 ? rollSlow(c.y - Math.max(7, Math.min(s.hh, 12) - 2)) : 1) * dt;
         driftX(g, c, s, c.cruise.vx * (s.fluke !== void 0 ? 1 : 0.6) * dt);
         const floor = groundY(g.seed, c.x) - Math.min(s.hh, 8) - 6;
         if (c.y >= Math.min(c.cruise.by, floor)) {

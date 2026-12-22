@@ -84,7 +84,8 @@ const LEAPS = { glide: { T: 1.1, vx: 75, h: 16 }, jump: { T: 0.8, vx: 55, h: 12 
 const LEAP_RISE = 30;
 const LEAP_ROOM = 30;
 const LEAP_Y = 36;
-const BREATH_T = 2.5, ROLL_T = 0.8;
+const BREATH_T = 2.5;
+const ROLL_R = 30, ROLL_MIN = 0.45;
 const FLUKE_T = 1.5;
 const SKIM_T = 8;
 const SLEEP_REACH = 120;
@@ -183,7 +184,8 @@ export {
   RETOUCH_T,
   RING_FINE,
   RING_M,
-  ROLL_T,
+  ROLL_MIN,
+  ROLL_R,
   ROOF_GAP,
   SAND_Y,
   SCARE_T,

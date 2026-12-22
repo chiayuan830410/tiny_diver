@@ -101,7 +101,8 @@ export const LEAPS = { glide: { T: 1.1, vx: 75, h: 16 }, jump: { T: 0.8, vx: 55,
 export const LEAP_RISE = 30;                  // 時間到要去跳的魚往水面游的速度（像素/秒）
 export const LEAP_ROOM = 30;                  // 單獨巡游的魚要上去跳，海床要比牠巡游的深度再深幾像素
 export const LEAP_Y = 36;                     // 離水面這麼近（像素）才跳得出去
-export const BREATH_T = 2.5, ROLL_T = 0.8;     // 在水面換氣幾秒：一般的、邊游邊換氣的鯨（資料裡有 fluke）
+export const BREATH_T = 2.5;                  // 在水面換氣幾秒（會舉尾的鯨不停，見 ROLL_R）
+export const ROLL_R = 30, ROLL_MIN = 0.45;     // 會舉尾的鯨換氣走一道弧：離水面這麼近（像素）以內，上下的速度照距離變慢，最慢是原本的幾成
 export const FLUKE_T = 1.5;                   // 下潛舉尾幾秒
 export const SKIM_T = 8;                       // 鯨鯊在水面濾食幾秒
 export const SLEEP_REACH = 120;               // 夜潛：睡覺的魚在左右幾像素內找礁石腳下的位置

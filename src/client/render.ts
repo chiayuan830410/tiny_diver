@@ -2,7 +2,7 @@
 import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from '../rules.js';
 import { SPECIES, SP, LeapKind } from '../species.js';
 import { gh, GCOL, feature, landmark, ZONE, solidAt, Landmark, sandY } from '../terrain.js';
-import { SURFACE_Y, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from '../rules.js';
+import { SURFACE_Y, ROLL_R, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from '../rules.js';
 const NIGHT_FIRES: [number, number][] = [[-146, 70], [-30, 34], [-118, 34]];   // 夜潛岸上的光源：營火、兩支火把（位置、亮的半徑）
 import { clamp, hash } from '../util.js';
 import { PH } from '../sim/types.js';
@@ -144,6 +144,7 @@ function drawSeabed(cx: number, cy: number, t: number): number {
 
 /** 會舉尾的鯨（資料裡有 fluke）換氣前後的姿勢（規格 8.4「水面上的動作」）：身體跟著游的方向斜，舉尾時頭多栽一點 */
 const WHALE_TILT = 0.45, FLUKE_TILT = 0.6, TILT_EASE = 0.06, BEND_LEAD = 0.8, BEND_MAX = 0.3;
+const BREACH_UP = -1.15, BREACH_DOWN = -0.25;   // 躍身：出水和落水時身體斜幾弧度（負的＝頭朝上）
 const FLAP_RATE = 10;   // 魟在空中拍胸鰭的快慢（弧度/秒；約每秒 3 下）
 const SEG = 3;   // 彎的身體一段切幾像素寬
 /** 把身體畫成斜的、彎的：切成一小段一小段，沿著一條弧線排。
@@ -164,15 +165,17 @@ function drawBody(img: CanvasImageSource, x: number, y: number, w: number, h: nu
     }
   }
 }
-/** 跳出水面時身體的姿勢 [斜幾弧度, 上下壓扁, 彎多少]。其他跳法照平常畫（回傳 null） */
-function leapPose(kind: LeapKind | undefined, dx: number, dy: number, t: number): [number, number, number] | null {
-  const a = dx || dy ? Math.atan2(dy, Math.abs(dx) + 0.01) : -Math.PI / 4;   // 現在飛的方向：-π/2 往上 … π/2 往下（剛起跳還沒有位移時當作斜著往上）
+/** 跳出水面時身體的姿勢 [斜幾弧度, 上下壓扁, 彎多少]。u：這一跳進行到哪（0～1）；y0：起跳的深度；t：時間（秒）。
+ *  飛的方向照軌跡公式算（和 sim/creatures.ts 的 leap 同一條式子），不看畫面上的位移。其他跳法照平常畫（回傳 null） */
+function leapPose(kind: LeapKind | undefined, u: number, y0: number, t: number): [number, number, number] | null {
+  if (!kind) return null;
+  const L = LEAPS[kind], a = Math.atan2((9 - y0) - Math.PI * Math.cos(Math.PI * u) * (y0 * 0.5 + L.h), L.vx * L.T);   // -π/2 往上 … π/2 往下
   if (kind === 'spin') return [a, Math.cos(t * 21), 0];   // 沿身體長軸翻轉：上下壓扁再翻面，一圈約 0.3 秒
   if (kind === 'flop') return [a * 0.4, 0.3 + 0.7 * Math.abs(Math.cos(t * FLAP_RATE)), 0];   // 魟：身體大致水平、頭跟著飛的方向微微抬起再低下，在空中拍動胸鰭（上下壓扁再張開）
   if (kind === 'arc') return [a, 1, 0.45 * Math.cos(a)];   // 身體跟著飛的方向轉，整隻順著弧線彎（最高點彎最多）
   if (kind === 'breach') {   // 上升時肚子朝下，最高點附近翻半圈，落水時肚子朝上、微微後仰
-    const roll = Math.cos(a + Math.PI / 2), flat = Math.sign(roll || 1) * Math.max(Math.abs(roll), 0.4);
-    return [Math.atan2(dy, Math.abs(dx) + 0.6) * 0.75, flat, roll < 0 ? -0.25 : 0];
+    const roll = Math.cos(Math.PI * u), flat = Math.sign(roll || 1) * Math.max(Math.abs(roll), 0.4);
+    return [BREACH_UP + (BREACH_DOWN - BREACH_UP) * u, flat, roll < 0 ? 0.25 * roll : 0];   // 全程頭朝上，慢慢往後倒
   }
   return null;
 }
@@ -205,13 +208,16 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
     if (look === LOOK.GRAZE || sp === JELLY) oy = Math.floor(t * 2 + id) % 2;   // 吃海草點頭、水母一縮一放
     if (look === LOOK.WARN) ox = Math.floor(t * 20) % 2 ? 1 : -1;               // 要反擊前發抖
     const px = Math.round(x - s.w / 2) - cx + ox, py = Math.round(y - s.h / 2) - cy + oy;
-    const pose = look === LOOK.LEAP ? leapPose(SPECIES[sp].leap, q[2] - v.px, q[3] - v.py, t + id) : null;
-    const an = v.an ??= { tilt: 0, bend: 0 };
-    let want = 0;   // 這一拍身體該斜幾弧度
-    if (look === LOOK.FLUKE) want = FLUKE_TILT;
-    else if (look === LOOK.UP && SPECIES[sp].fluke) want = clamp(Math.atan2(q[3] - v.py, Math.abs(q[2] - v.px) + 0.3), -WHALE_TILT, WHALE_TILT);
-    if (want < 0) want *= clamp((y - SURFACE_Y - 14) / 40, 0, 1);   // 快到水面就回正，頭不衝出水面
-    an.bend = clamp((want - an.tilt) * BEND_LEAD, -BEND_MAX, BEND_MAX);   // 正在轉的時候頭先轉、身體微微彎；轉到定位就是直的
+    const an = v.an ??= { tilt: 0, bend: 0 }, kind = SPECIES[sp].leap;
+    if (look !== LOOK.LEAP) an.leapT = undefined;
+    else if (an.leapT === undefined) { an.leapT = t; an.leapY = y; }
+    const pose = an.leapT !== undefined && kind ? leapPose(kind, clamp((t - an.leapT) / LEAPS[kind].T, 0, 1), an.leapY!, t + id) : null;
+    let want = 0;   // 這一拍身體該斜幾弧度：只看離水面多深，上來越近水面越平、下去越深越斜
+    if (SPECIES[sp].fluke !== undefined && (look === LOOK.UP || look === LOOK.DIVE || look === LOOK.FLUKE)) {
+      const d = y - SURFACE_Y - 1, deep = clamp(d / ROLL_R, 0, 1);
+      want = look === LOOK.UP ? -WHALE_TILT * deep : look === LOOK.FLUKE ? FLUKE_TILT * clamp(d * 2 / ROLL_R, 0, 1) : WHALE_TILT * deep;   // 舉尾：一半的深度就栽到底，尾巴才出得了水面
+    }
+    an.bend += (clamp((want - an.tilt) * BEND_LEAD, -BEND_MAX, BEND_MAX) - an.bend) * TILT_EASE * 2;   // 正在轉的時候頭先轉、身體微微彎；慢慢變，不跳動
     an.tilt += (want - an.tilt) * TILT_EASE;
     if (look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));   // 河豚鼓起來
     else if (pose) drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose[0], pose[2], pose[1]);
@@ -225,7 +231,7 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
     if (look === LOOK.CLEAN && Math.floor(t * 4 + id) % 2) { ctx.fillStyle = '#ffffffd0'; ctx.fillRect(px + (id % s.w), py - 2, 1, 1); ctx.fillRect(px + ((id * 7) % s.w), py + s.h + 1, 1, 1); }   // 正在被清潔：身邊閃小亮點
     if (look === LOOK.LEAP && SPECIES[sp].leap === 'glide') { ctx.fillStyle = '#dcecff'; ctx.fillRect(px + 1, py - 1, 5, 1); ctx.fillRect(px + 2, py + 3, 4, 1); }   // 飛魚滑翔：張開胸鰭
     if (look === LOOK.WARN || look === LOOK.CHARGE) { ctx.fillStyle = '#ff3b3b'; ctx.fillRect(Math.round(x) - cx, py - 8, 2, 4); ctx.fillRect(Math.round(x) - cx, py - 3, 2, 2); }   // 紅色驚嘆號
-    if (sp === TURTLE && look === LOOK.UP && Math.floor(t * 3) % 2) { ctx.fillStyle = '#9bd47a'; ctx.fillRect(Math.round(x) - 6 - cx, Math.round(y) + 5 - cy, 3, 1); ctx.fillRect(Math.round(x) + 3 - cx, Math.round(y) + 5 - cy, 3, 1); }   // 划水
+    if (sp === TURTLE && (look === LOOK.UP || look === LOOK.DIVE) && Math.floor(t * 3) % 2) { ctx.fillStyle = '#9bd47a'; ctx.fillRect(Math.round(x) - 6 - cx, Math.round(y) + 5 - cy, 3, 1); ctx.fillRect(Math.round(x) + 3 - cx, Math.round(y) + 5 - cy, 3, 1); }   // 划水
   }
 }
 

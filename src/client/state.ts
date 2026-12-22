@@ -8,7 +8,7 @@ import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } f
 
 export interface ViewDiver { id: string; x: number; y: number; px: number; py: number; rx: number; ry: number; score: number; ch: number; state: number; face: number; ext: number; dpv: number }
 /** 身體現在的姿勢：斜幾弧度（正的＝頭朝下）、彎多少（正的＝拱背） */
-export interface BodyPose { tilt: number; bend: number }
+export interface BodyPose { tilt: number; bend: number; leapT?: number; leapY?: number }   // leapT、leapY：這一次是什麼時候、從多深起跳的
 export interface ViewCreature { s: CreatureSnap; px: number; py: number; an?: BodyPose }
 export interface Pop { x: number; y: number; txt: string; col: string; age: number; k?: string }
 
