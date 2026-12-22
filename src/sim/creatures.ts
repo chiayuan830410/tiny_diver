@@ -173,6 +173,7 @@ export function onTouched(g: Game, c: Creature, d: Diver): void {
   if (s.ride) c.ccd = 5;                                                  // 䲟魚被摸會鬆開，過幾秒才再找宿主
   if (s.venom) hurt(g, d, s.venom.cost, s.venom.text, 0.7);
   if (s.bite && Math.random() < s.bite.p) hurt(g, d, s.bite.cost, s.bite.text, 0.7);
+  if (c.st === 'leap') return;                                            // 已經在衝出水面：照樣跳完，不改反應
   switch (s.react) {
     case 'stay': break;
     case 'hide': goHide(g, c, s, s.hideT ?? 3); break;

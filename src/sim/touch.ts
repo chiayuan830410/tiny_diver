@@ -9,6 +9,7 @@ import { clamp, r1, bonusMult } from '../util.js';
 import { Game, Diver, Creature, PH } from './types.js';
 import { coachSees, coachDist } from './coach.js';
 import { onTouched, hurt } from './creatures.js';
+import { airborne } from './surfacing.js';
 
 /** 手伸出去多少（0～1）：伸出 → 停一下 → 收回 */
 export function reachExt(rt: number): number {
@@ -17,13 +18,13 @@ export function reachExt(rt: number): number {
 }
 const blocked = (g: Game, x: number, y: number) => solidAt(g.seed, x, y, DIVER_HW, DIVER_HH);
 
-/** 這次伸手現在摸得到哪些：手的範圍內（重疊也算）、沒躲起來、5 秒內沒摸過、中間沒有隔著地形。全部都算 */
+/** 這次伸手現在摸得到哪些：手的範圍內（重疊也算）、沒躲起來、不在水面上的空中、5 秒內沒摸過、中間沒有隔著地形。全部都算 */
 function findTargets(g: Game, d: Diver, ext: number): Creature[] {
   const xa = d.x - d.face * DIVER_HW, xb = d.x + d.face * (DIVER_HW + d.rl * ext), lo = Math.min(xa, xb), hi = Math.max(xa, xb);
   const out: Creature[] = [];
   for (const o of g.cr) {
     const s = SPECIES[o.sp];
-    if (o.st === 'hide' || o.st === 'dive' || o.st === 'charge' || o.st === 'leap' || g.time - (o.tb[d.id] ?? -99) < RETOUCH_T) continue;
+    if (o.st === 'hide' || o.st === 'dive' || o.st === 'charge' || airborne(o) || g.time - (o.tb[d.id] ?? -99) < RETOUCH_T) continue;
     if (o.x + s.hw + 1 < lo || o.x - s.hw - 1 > hi || Math.abs(o.y - d.y) > s.hh + 3) continue;
     const px = clamp(d.x, o.x - s.hw, o.x + s.hw);   // 生物身上離潛水員最近的那一點
     if (lineBlocked(g.seed, d.x, d.y, px, o.y)) continue;   // 不能隔牆摸

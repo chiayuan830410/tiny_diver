@@ -1,10 +1,10 @@
-import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.106";
-import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, LEAP_RETRY } from "../rules.js?v=1.0.106";
-import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.106";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.106";
-import { PH } from "./types.js?v=1.0.106";
-import { stepSchools } from "./boids.js?v=1.0.106";
-import { beginBreath, leapOnTimer, stepTrip } from "./surfacing.js?v=1.0.106";
+import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.107";
+import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, LEAP_RETRY } from "../rules.js?v=1.0.107";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.107";
+import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.107";
+import { PH } from "./types.js?v=1.0.107";
+import { stepSchools } from "./boids.js?v=1.0.107";
+import { beginBreath, leapOnTimer, stepTrip } from "./surfacing.js?v=1.0.107";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -239,6 +239,7 @@ function onTouched(g, c, d) {
   if (s.ride) c.ccd = 5;
   if (s.venom) hurt(g, d, s.venom.cost, s.venom.text, 0.7);
   if (s.bite && Math.random() < s.bite.p) hurt(g, d, s.bite.cost, s.bite.text, 0.7);
+  if (c.st === "leap") return;
   switch (s.react) {
     case "stay":
       break;

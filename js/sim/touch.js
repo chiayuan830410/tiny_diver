@@ -17,13 +17,14 @@ import {
   CORAL_FINE,
   CORAL_CD,
   CONTACT_CD
-} from "../rules.js?v=1.0.106";
-import { SPECIES } from "../species.js?v=1.0.106";
-import { solidAt, lineBlocked, coralAt } from "../terrain.js?v=1.0.106";
-import { clamp, r1, bonusMult } from "../util.js?v=1.0.106";
-import { PH } from "./types.js?v=1.0.106";
-import { coachSees, coachDist } from "./coach.js?v=1.0.106";
-import { onTouched, hurt } from "./creatures.js?v=1.0.106";
+} from "../rules.js?v=1.0.107";
+import { SPECIES } from "../species.js?v=1.0.107";
+import { solidAt, lineBlocked, coralAt } from "../terrain.js?v=1.0.107";
+import { clamp, r1, bonusMult } from "../util.js?v=1.0.107";
+import { PH } from "./types.js?v=1.0.107";
+import { coachSees, coachDist } from "./coach.js?v=1.0.107";
+import { onTouched, hurt } from "./creatures.js?v=1.0.107";
+import { airborne } from "./surfacing.js?v=1.0.107";
 function reachExt(rt) {
   const t = REACH_T - rt;
   return t < 0.18 ? t / 0.18 : t < 0.28 ? 1 : Math.max(0, 1 - (t - 0.28) / 0.12);
@@ -34,7 +35,7 @@ function findTargets(g, d, ext) {
   const out = [];
   for (const o of g.cr) {
     const s = SPECIES[o.sp];
-    if (o.st === "hide" || o.st === "dive" || o.st === "charge" || o.st === "leap" || g.time - (o.tb[d.id] ?? -99) < RETOUCH_T) continue;
+    if (o.st === "hide" || o.st === "dive" || o.st === "charge" || airborne(o) || g.time - (o.tb[d.id] ?? -99) < RETOUCH_T) continue;
     if (o.x + s.hw + 1 < lo || o.x - s.hw - 1 > hi || Math.abs(o.y - d.y) > s.hh + 3) continue;
     const px = clamp(d.x, o.x - s.hw, o.x + s.hw);
     if (lineBlocked(g.seed, d.x, d.y, px, o.y)) continue;

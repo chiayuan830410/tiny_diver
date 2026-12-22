@@ -22,11 +22,11 @@ import {
   SPLASH_BODY,
   SPLASH_MAX,
   SPLASH_OUT
-} from "../rules.js?v=1.0.106";
-import { SPECIES } from "../species.js?v=1.0.106";
-import { groundY, solidAt } from "../terrain.js?v=1.0.106";
-import { clamp, randIn, r1 } from "../util.js?v=1.0.106";
-import { restY, settle, tooShallow } from "./creatures.js?v=1.0.106";
+} from "../rules.js?v=1.0.107";
+import { SPECIES } from "../species.js?v=1.0.107";
+import { groundY, solidAt } from "../terrain.js?v=1.0.107";
+import { clamp, randIn, r1 } from "../util.js?v=1.0.107";
+import { restY, settle, tooShallow } from "./creatures.js?v=1.0.107";
 const Y_WATER = SURFACE_Y + 2;
 const S = (s) => (1 - Math.cos(Math.PI * clamp(s, 0, 1))) / 2;
 const dS = (s) => s <= 0 || s >= 1 ? 0 : Math.PI * Math.sin(Math.PI * s) / 2;
@@ -102,6 +102,7 @@ function beginBreath(g, c, fast = false, toward) {
   c.pose = 0;
   return true;
 }
+const airborne = (c) => c.st === "leap" && c.y < Y_WATER;
 function beginLeap(g, c) {
   const s = SPECIES[c.sp], L = LEAPS[s.leap], m = motion(c, s), depth = Math.max(c.y - Y_WATER, 1);
   const tw = Math.max(3 * depth * L.T / (4 * L.h), LEAP_RUN_MIN), u = 3 * depth / tw;
@@ -159,6 +160,7 @@ function stepTrip(g, c, dt) {
   } else settle(g, c, c.x, c.y);
 }
 export {
+  airborne,
   beginBreath,
   beginLeap,
   leapNow,

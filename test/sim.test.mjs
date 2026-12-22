@@ -130,6 +130,29 @@ test('教練視線會被地形和墨汁擋住', () => {
   assert.equal(coachSees(g2, d2), true, '墨汁散了又看得到');
 });
 
+test('正要跳出水面的：身體在水裡的助跑摸得到、算分、照樣跳完；在空中摸不到', async () => {
+  const { beginLeap } = await import('../js/sim/surfacing.js' + V);
+  const YW = R.SURFACE_Y + 2, hh = SPECIES[SP.humpback].hh;
+  // 潛水員一直貼著鯨魚、不停地伸手；from(c) 是 true 的時候才開始伸
+  const chase = from => {
+    const g = mk(), d = me(g); g.cr.length = 0; g.coach.x = 420; g.coach.dir = 1; d.lock = 0;
+    const c = addCreature(g, 'humpback', 300, 120, { cruise: { vx: -10, amp: 0, wf: 0.3, by: 120 }, vx: -10 }); assert.ok(beginLeap(g, c));
+    const log = { wet: 0, air: 0, reach: 0, left: false, c };
+    for (let i = 0, on = false; i < 30 * 8 && c.st === 'leap'; i++) {
+      on ||= from(c); const up = c.y < YW, s0 = d.score;
+      d.x = c.x; d.y = Math.max(c.y, R.SURFACE_Y + 6); d.inp = { dx: 0, dy: 0, k: on && i % 12 < 3 ? 1 : 0 };
+      if (up) { log.left = true; if (Math.abs(c.y - d.y) <= hh + 3) log.reach++; }
+      stepGame(g, DT);
+      if (d.score > s0) log[up ? 'air' : 'wet']++;
+    }
+    return log;
+  };
+  const a = chase(() => true);
+  assert.ok(a.wet > 0, '助跑時摸得到，有算分'); assert.ok(a.left, '被摸不會打斷，照樣跳出水面');
+  const b = chase(c => c.y < YW);
+  assert.ok(b.reach > 5, '空中有手伸得到的時候 ' + b.reach); assert.equal(b.air, 0, '在空中摸不到');
+});
+
 test('不能隔牆摸', () => {
   const seed = 7; let L = null; for (let z = 0; z < 30 && !L; z++) { const q = landmark(seed, z); if (q && q.type === 'cave') L = q; }
   assert.ok(L, '找得到岩拱');

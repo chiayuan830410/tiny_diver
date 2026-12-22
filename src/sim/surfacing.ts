@@ -100,6 +100,8 @@ export function beginBreath(g: Game, c: Creature, fast = false, toward?: number)
   return true;
 }
 
+/** 正在跳而且身體在水面上：這段摸不到（水裡的助跑和落水之後摸得到） */
+export const airborne = (c: Creature): boolean => c.st === 'leap' && c.y < Y_WATER;
 /** 開始跳出水面：從現在的深度走整條跳的路線。走不通回傳 false */
 export function beginLeap(g: Game, c: Creature): boolean {
   const s = SPECIES[c.sp], L = LEAPS[s.leap!], m = motion(c, s), depth = Math.max(c.y - Y_WATER, 1);

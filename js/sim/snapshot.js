@@ -1,9 +1,9 @@
-import { VIEW_X, VIEW_Y } from "../rules.js?v=1.0.106";
-import { tripPose } from "./surfacing.js?v=1.0.106";
-import { SPECIES } from "../species.js?v=1.0.106";
-import { r1 } from "../util.js?v=1.0.106";
-import { PH } from "./types.js?v=1.0.106";
-import { reachExt } from "./touch.js?v=1.0.106";
+import { VIEW_X, VIEW_Y } from "../rules.js?v=1.0.107";
+import { tripPose } from "./surfacing.js?v=1.0.107";
+import { SPECIES } from "../species.js?v=1.0.107";
+import { r1 } from "../util.js?v=1.0.107";
+import { PH } from "./types.js?v=1.0.107";
+import { reachExt } from "./touch.js?v=1.0.107";
 const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8, SLEEP: 9 };
 function look(c) {
   if (c.st === "hide") return LOOK.HIDE;
