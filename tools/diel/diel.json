@@ -26,11 +26,11 @@
   "key": "puffer",
   "name": "河豚",
   "sci": "Arothron hispidus",
-  "act": "day",
-  "conf": "family",
-  "basis": "四齒魨科普遍白天活動（一般魚類學的說法）",
-  "source": null,
-  "day_visible": null
+  "act": "both",
+  "conf": "high",
+  "basis": "Hobson 1974：本種白天懸停或慢游，入夜後仍在礁旁活躍游動",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "day_visible": true
  },
  {
   "i": 3,
@@ -1071,10 +1071,10 @@
   "key": "cowrie",
   "name": "寶螺",
   "sci": "Cypraea tigris",
-  "act": "day",
+  "act": "night",
   "conf": "high",
-  "basis": "表「野外的習性」：習性：白天活動",
-  "source": null,
+  "basis": "What's That Fish 本種頁：夜行、夜裡覓食；沒寫白天躲在哪",
+  "source": "https://www.whatsthatfish.com/fish/tiger-cowrie/351",
   "day_visible": null
  },
  {
@@ -1848,17 +1848,6 @@
   "day_visible": null
  },
  {
-  "i": 168,
-  "key": "whitespotted",
-  "name": "紋腹叉鼻魨",
-  "sci": "Arothron hispidus",
-  "act": "day",
-  "conf": "family",
-  "basis": "四齒魨科普遍白天活動（一般魚類學的說法）",
-  "source": null,
-  "day_visible": null
- },
- {
   "i": 169,
   "key": "starry",
   "name": "星斑叉鼻魨",
@@ -1898,9 +1887,9 @@
   "sci": "Diodon liturosus",
   "act": "night",
   "conf": "high",
-  "basis": "表「野外的習性」：白天躲在洞穴和岩棚下；晚上才出來覓食",
-  "source": null,
-  "day_visible": null
+  "basis": "FishBase：本種夜間覓食，白天躲在洞穴、岩棚或桌形珊瑚下",
+  "source": "https://www.fishbase.de/summary/Diodon-liturosus.html",
+  "day_visible": false
  },
  {
   "i": 173,
@@ -1991,17 +1980,6 @@
   "day_visible": null
  },
  {
-  "i": 181,
-  "key": "bluebarred",
-  "name": "藍點鸚哥魚",
-  "sci": "Scarus ghobban",
-  "act": "day",
-  "conf": "family",
-  "basis": "鸚哥魚科普遍白天活動、晚上在礁縫裡睡（一般魚類學的說法）",
-  "source": null,
-  "day_visible": null
- },
- {
   "i": 182,
   "key": "ember",
   "name": "紅紫鸚哥魚",
@@ -2009,17 +1987,6 @@
   "act": "day",
   "conf": "family",
   "basis": "鸚哥魚科普遍白天活動、晚上在礁縫裡睡（一般魚類學的說法）",
-  "source": null,
-  "day_visible": null
- },
- {
-  "i": 183,
-  "key": "tigergr",
-  "name": "棕點石斑魚",
-  "sci": "Epinephelus fuscoguttatus",
-  "act": "both",
-  "conf": "high",
-  "basis": "表「野外的習性」：主要在黃昏活動",
   "source": null,
   "day_visible": null
  },
@@ -2055,17 +2022,6 @@
   "basis": "FishBase：In the Red Sea, they feed early in the morning and late afternoon but in Madagascar, they appear to feed more at night",
   "source": "https://www.fishbase.se/summary/Cephalopholis-argus.html",
   "day_visible": null
- },
- {
-  "i": 187,
-  "key": "orientalsweet",
-  "name": "條斑胡椒鯛",
-  "sci": "Plectorhinchus vittatus",
-  "act": "night",
-  "conf": "family",
-  "basis": "石鱸科（胡椒鯛）普遍晚上覓食、白天在岩棚或礁旁停著休息（一般魚類學的說法）",
-  "source": null,
-  "day_visible": true
  },
  {
   "i": 188,
@@ -2171,17 +2127,6 @@
   "key": "chevron",
   "name": "川紋蝴蝶魚",
   "sci": "Chaetodon trifascialis",
-  "act": "day",
-  "conf": "family",
-  "basis": "蝴蝶魚科普遍白天活動（一般魚類學的說法）",
-  "source": null,
-  "day_visible": null
- },
- {
-  "i": 198,
-  "key": "vagabond",
-  "name": "飄浮蝴蝶魚",
-  "sci": "Chaetodon vagabundus",
   "act": "day",
   "conf": "family",
   "basis": "蝴蝶魚科普遍白天活動（一般魚類學的說法）",
@@ -2413,21 +2358,10 @@
   "key": "banggai",
   "name": "考氏鰭天竺鯛",
   "sci": "Pterapogon kauderni",
-  "act": "night",
-  "conf": "family",
-  "basis": "天竺鯛科普遍夜行，白天在珊瑚、海膽旁或洞口成群停著（一般魚類學的說法）",
-  "source": null,
-  "day_visible": true
- },
- {
-  "i": 220,
-  "key": "pajama",
-  "name": "絲鰭圓天竺鯛",
-  "sci": "Sphaeramia nematoptera",
-  "act": "night",
+  "act": "day",
   "conf": "high",
-  "basis": "表「野外的習性」：晚上散開到底層附近覓食",
-  "source": null,
+  "basis": "維基：本種是天竺鯛科裡唯一日行性的",
+  "source": "https://en.wikipedia.org/wiki/Banggai_cardinalfish",
   "day_visible": true
  },
  {
@@ -2479,10 +2413,10 @@
   "key": "mandarin",
   "name": "花斑連鰭䲗",
   "sci": "Synchiropus splendidus",
-  "act": "both",
-  "conf": "low",
-  "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）（已抓頁面，頁面沒寫日夜）",
-  "source": "https://www.fishbase.se/summary/Synchiropus-splendidus.html",
+  "act": "day",
+  "conf": "high",
+  "basis": "ADW：本種日行性，白天在珊瑚枝間活動",
+  "source": "https://animaldiversity.org/accounts/Synchiropus_splendidus",
   "day_visible": null
  },
  {
@@ -2541,17 +2475,6 @@
   "day_visible": null
  },
  {
-  "i": 231,
-  "key": "giantmoray",
-  "name": "爪哇裸胸鯙",
-  "sci": "Gymnothorax javanicus",
-  "act": "both",
-  "conf": "low",
-  "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）（已抓頁面，頁面沒寫日夜）",
-  "source": "https://www.fishbase.se/summary/Gymnothorax-javanicus.html",
-  "day_visible": null
- },
- {
   "i": 232,
   "key": "honeycomb",
   "name": "大斑裸胸鯙",
@@ -2567,10 +2490,10 @@
   "key": "ribbon",
   "name": "黑身管鼻鯙",
   "sci": "Rhinomuraena quaesita",
-  "act": "both",
-  "conf": "low",
-  "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）（已抓頁面，頁面沒寫日夜）",
-  "source": "https://www.fishbase.se/summary/Rhinomuraena-quaesita.html",
+  "act": "day",
+  "conf": "high",
+  "basis": "維基：本種白天活動，從沙地的洞裡探出頭",
+  "source": "https://en.wikipedia.org/wiki/Ribbon_eel",
   "day_visible": null
  },
  {
@@ -2633,28 +2556,6 @@
   "key": "stonefish",
   "name": "玫瑰毒鮋",
   "sci": "Synanceia verrucosa",
-  "act": "both",
-  "conf": "low",
-  "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）",
-  "source": null,
-  "day_visible": null
- },
- {
-  "i": 240,
-  "key": "tasseled",
-  "name": "尖頭擬鮋",
-  "sci": "Scorpaenopsis oxycephala",
-  "act": "both",
-  "conf": "low",
-  "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）",
-  "source": null,
-  "day_visible": null
- },
- {
-  "i": 241,
-  "key": "giantfrog",
-  "name": "康氏躄魚",
-  "sci": "Antennarius commerson",
   "act": "both",
   "conf": "low",
   "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）",
@@ -2886,11 +2787,11 @@
   "key": "devilfish",
   "name": "雙指鬼鮋",
   "sci": "Inimicus didactylus",
-  "act": "both",
-  "conf": "low",
-  "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）（已抓頁面，頁面沒寫日夜）",
-  "source": "https://www.fishbase.se/summary/Inimicus-didactylus.html",
-  "day_visible": null
+  "act": "night",
+  "conf": "high",
+  "basis": "維基：本種夜行性，白天半埋在海床或趴在珊瑚頭上、用沙和碎屑偽裝（在外面，不是躲洞）",
+  "source": "https://en.wikipedia.org/wiki/Inimicus_didactylus",
+  "day_visible": true
  },
  {
   "i": 263,
@@ -2900,17 +2801,6 @@
   "act": "day",
   "conf": "family",
   "basis": "鯔科白天在淺水吃底上的藻屑（一般魚類學的說法）",
-  "source": null,
-  "day_visible": null
- },
- {
-  "i": 264,
-  "key": "teira",
-  "name": "尖翅燕魚",
-  "sci": "Platax teira",
-  "act": "day",
-  "conf": "family",
-  "basis": "白鯧科（燕魚）白天在礁旁活動（一般魚類學的說法）",
   "source": null,
   "day_visible": null
  },
@@ -2970,17 +2860,6 @@
   "day_visible": null
  },
  {
-  "i": 270,
-  "key": "sprat",
-  "name": "鏽眼銀帶鯡",
-  "sci": "Spratelloides delicatulus",
-  "act": "both",
-  "conf": "family",
-  "basis": "大洋性或表層魚類日夜都在游（一般魚類學的說法）",
-  "source": null,
-  "day_visible": null
- },
- {
   "i": 271,
   "key": "lizardfish",
   "name": "花斑狗母魚",
@@ -2995,7 +2874,7 @@
   "i": 272,
   "key": "sandperch",
   "name": "太平洋擬鱸",
-  "sci": "Parapercis hexophtalma",
+  "sci": "Parapercis pacifica",
   "act": "day",
   "conf": "family",
   "basis": "擬鱸科白天停在沙地上伏擊（一般魚類學的說法）",
@@ -3375,17 +3254,6 @@
   "basis": "表「野外的習性」：白天吃蟹、蟲、雙殼貝",
   "source": null,
   "day_visible": null
- },
- {
-  "i": 307,
-  "key": "yellowfingoat",
-  "name": "無斑擬羊魚",
-  "sci": "Mulloidichthys vanicolensis",
-  "act": "night",
-  "conf": "high",
-  "basis": "表「野外的習性」：白天聚成大群不太動；晚上散到沙地上吃小蟲和甲殼類",
-  "source": null,
-  "day_visible": true
  },
  {
   "i": 308,
@@ -3960,26 +3828,15 @@
   "day_visible": null
  },
  {
-  "i": 360,
-  "key": "peacockflounder",
-  "name": "凹吻鮃",
-  "sci": "Bothus mancus",
-  "act": "both",
-  "conf": "high",
-  "basis": "表「野外的習性」：主要晚上獵食；白天也活動",
-  "source": null,
-  "day_visible": null
- },
- {
   "i": 361,
   "key": "comet",
   "name": "珍珠麗七夕魚",
   "sci": "Calloplesiops altivelis",
   "act": "night",
   "conf": "high",
-  "basis": "表「野外的習性」：夜行；白天躲在岩棚下",
-  "source": null,
-  "day_visible": null
+  "basis": "Fishes of Australia 與維基：本種夜行，白天躲在洞穴、縫隙、岩棚下",
+  "source": "https://fishesofaustralia.net.au/home/species/3243",
+  "day_visible": false
  },
  {
   "i": 362,
@@ -3988,9 +3845,9 @@
   "sci": "Myrichthys maculosus",
   "act": "night",
   "conf": "high",
-  "basis": "表「野外的習性」：晚上比較活躍",
-  "source": null,
-  "day_visible": null
+  "basis": "維基：本種主要夜行，白天多半埋在沙裡（偶爾也在沙地游）",
+  "source": "https://en.wikipedia.org/wiki/Myrichthys_maculosus",
+  "day_visible": false
  },
  {
   "i": 363,
@@ -4019,17 +3876,6 @@
   "key": "whitedamsel",
   "name": "顯盤雀鯛",
   "sci": "Dischistodus perspicillatus",
-  "act": "day",
-  "conf": "family",
-  "basis": "雀鯛科普遍白天活動、晚上躲進珊瑚或海葵睡（一般魚類學的說法）",
-  "source": null,
-  "day_visible": null
- },
- {
-  "i": 366,
-  "key": "duskyfarmer",
-  "name": "黑高身雀鯛",
-  "sci": "Stegastes nigricans",
   "act": "day",
   "conf": "family",
   "basis": "雀鯛科普遍白天活動、晚上躲進珊瑚或海葵睡（一般魚類學的說法）",
@@ -4085,11 +3931,11 @@
   "key": "stockyhawk",
   "name": "翼䱵（暫時不出現）",
   "sci": "Cirrhitus pinnulatus",
-  "act": "day",
-  "conf": "family",
-  "basis": "䱵科普遍白天停在珊瑚上伏擊（一般魚類學的說法）",
-  "source": null,
-  "day_visible": null
+  "act": "night",
+  "conf": "high",
+  "basis": "Hobson 1974：本種白天躲在遮蔽物下、晚上多在外露處；維基也寫夜行性",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf ; https://en.wikipedia.org/wiki/Cirrhitus_pinnulatus",
+  "day_visible": false
  },
  {
   "i": 372,
@@ -4175,9 +4021,9 @@
   "sci": "Ablabys taenianotus",
   "act": "night",
   "conf": "high",
-  "basis": "表「野外的習性」：夜行",
-  "source": null,
-  "day_visible": null
+  "basis": "維基：本種夜行，白天停在海底不動、像枯葉（在外面看得到）",
+  "source": "https://en.wikipedia.org/wiki/Ablabys_taenianotus",
+  "day_visible": true
  },
  {
   "i": 380,
@@ -4261,17 +4107,6 @@
   "key": "i3_cristata",
   "name": "雞冠多角海蛞蝓",
   "sci": "Nembrotha cristata",
-  "act": "both",
-  "conf": "low",
-  "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）",
-  "source": null,
-  "day_visible": null
- },
- {
-  "i": 388,
-  "key": "i3_varicosa",
-  "name": "腫紋葉海牛",
-  "sci": "Phyllidia varicosa",
   "act": "both",
   "conf": "low",
   "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）",
@@ -4389,17 +4224,6 @@
   "day_visible": null
  },
  {
-  "i": 399,
-  "key": "i3_dactylomela",
-  "name": "黑指紋海兔",
-  "sci": "Aplysia dactylomela",
-  "act": "night",
-  "conf": "high",
-  "basis": "表「野外的習性」：晚上在潮池爬；白天躲在石頭下",
-  "source": null,
-  "day_visible": false
- },
- {
   "i": 400,
   "key": "i3_magnifica",
   "name": "公主海葵",
@@ -4426,17 +4250,6 @@
   "key": "i3_cassiopea",
   "name": "倒立水母",
   "sci": "Cassiopea andromeda",
-  "act": "both",
-  "conf": "family",
-  "basis": "水母隨水漂，白天晚上都在",
-  "source": null,
-  "day_visible": null
- },
- {
-  "i": 403,
-  "key": "i3_aurelia",
-  "name": "海月水母",
-  "sci": "Aurelia aurita",
   "act": "both",
   "conf": "family",
   "basis": "水母隨水漂，白天晚上都在",
@@ -4477,32 +4290,10 @@
   "day_visible": null
  },
  {
-  "i": 407,
-  "key": "i3_xmastree",
-  "name": "聖誕樹管蟲",
-  "sci": "Spirobranchus giganteus",
-  "act": "both",
-  "conf": "family",
-  "basis": "固著或幾乎不移動，白天晚上都在原地看得到",
-  "source": null,
-  "day_visible": null
- },
- {
   "i": 408,
   "key": "i3_sabellastarte",
   "name": "華麗光纓蟲",
   "sci": "Sabellastarte spectabilis",
-  "act": "both",
-  "conf": "family",
-  "basis": "固著或幾乎不移動，白天晚上都在原地看得到",
-  "source": null,
-  "day_visible": null
- },
- {
-  "i": 409,
-  "key": "i3_polycarpa",
-  "name": "金唇海鞘",
-  "sci": "Polycarpa aurata",
   "act": "both",
   "conf": "family",
   "basis": "固著或幾乎不移動，白天晚上都在原地看得到",
@@ -4517,17 +4308,6 @@
   "act": "both",
   "conf": "family",
   "basis": "固著或幾乎不移動，白天晚上都在原地看得到",
-  "source": null,
-  "day_visible": null
- },
- {
-  "i": 411,
-  "key": "i1_dayoctopus",
-  "name": "藍章",
-  "sci": "Octopus cyanea",
-  "act": "day",
-  "conf": "high",
-  "basis": "表「野外的習性」：白天活動",
   "source": null,
   "day_visible": null
  },
@@ -4565,17 +4345,6 @@
   "day_visible": null
  },
  {
-  "i": 415,
-  "key": "i1_broadclub",
-  "name": "寬腕烏賊",
-  "sci": "Sepia latimanus",
-  "act": "both",
-  "conf": "low",
-  "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）（已抓頁面，頁面沒寫日夜）",
-  "source": "https://www.sealifebase.se/summary/Sepia-latimanus.html",
-  "day_visible": null
- },
- {
   "i": 416,
   "key": "i1_flamboyant",
   "name": "火焰烏賊",
@@ -4607,17 +4376,6 @@
   "basis": "SeaLifeBase：Exhibits diel vertical migration（白天在深處、晚上上到較淺處，一般說法）",
   "source": "https://www.sealifebase.se/summary/Nautilus-pompilius.html",
   "day_visible": false
- },
- {
-  "i": 419,
-  "key": "i1_painted",
-  "name": "雜色龍蝦",
-  "sci": "Panulirus versicolor",
-  "act": "night",
-  "conf": "high",
-  "basis": "表「野外的習性」：晚上活動；白天躲在縫裡",
-  "source": null,
-  "day_visible": true
  },
  {
   "i": 420,
@@ -4664,17 +4422,6 @@
   "day_visible": null
  },
  {
-  "i": 424,
-  "key": "i1_scarletcleaner",
-  "name": "安波鞭腕蝦",
-  "sci": "Lysmata amboinensis",
-  "act": "both",
-  "conf": "low",
-  "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）",
-  "source": null,
-  "day_visible": null
- },
- {
   "i": 425,
   "key": "i1_dancing",
   "name": "德班氏活額蝦",
@@ -4708,17 +4455,6 @@
   "day_visible": null
  },
  {
-  "i": 428,
-  "key": "i1_peacockmantis",
-  "name": "蟬形齒指蝦蛄",
-  "sci": "Odontodactylus scyllarus",
-  "act": "day",
-  "conf": "high",
-  "basis": "表「野外的習性」：白天活動",
-  "source": null,
-  "day_visible": null
- },
- {
   "i": 429,
   "key": "i1_zebramantis",
   "name": "斑琴蝦蛄",
@@ -4728,17 +4464,6 @@
   "basis": "表「野外的習性」：晚上會游出來",
   "source": null,
   "day_visible": false
- },
- {
-  "i": 430,
-  "key": "i1_whitespothermit",
-  "name": "斑點真寄居蟹",
-  "sci": "Dardanus megistos",
-  "act": "both",
-  "conf": "low",
-  "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）",
-  "source": null,
-  "day_visible": null
  },
  {
   "i": 431,
@@ -4761,17 +4486,6 @@
   "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）（已抓頁面，頁面沒寫日夜）",
   "source": "https://www.sealifebase.se/summary/Calappa-calappa.html",
   "day_visible": null
- },
- {
-  "i": 433,
-  "key": "i1_spotreefcrab",
-  "name": "紅斑瓢蟹",
-  "sci": "Carpilius maculatus",
-  "act": "night",
-  "conf": "high",
-  "basis": "表「野外的習性」：晚上活動",
-  "source": null,
-  "day_visible": false
  },
  {
   "i": 434,
@@ -4840,28 +4554,6 @@
   "day_visible": null
  },
  {
-  "i": 440,
-  "key": "i2_bellshrimp",
-  "name": "美麗槍蝦",
-  "sci": "Alpheus bellulus",
-  "act": "both",
-  "conf": "low",
-  "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）",
-  "source": null,
-  "day_visible": null
- },
- {
-  "i": 441,
-  "key": "i2_bluestar",
-  "name": "藍指海星",
-  "sci": "Linckia laevigata",
-  "act": "both",
-  "conf": "low",
-  "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）",
-  "source": null,
-  "day_visible": null
- },
- {
   "i": 442,
   "key": "i2_cushion",
   "name": "麵包海星",
@@ -4906,17 +4598,6 @@
   "day_visible": null
  },
  {
-  "i": 446,
-  "key": "i2_diadema",
-  "name": "刺冠海膽",
-  "sci": "Diadema setosum",
-  "act": "night",
-  "conf": "high",
-  "basis": "表「野外的習性」：晚上啃死珊瑚和碎石上的藻類",
-  "source": null,
-  "day_visible": true
- },
- {
   "i": 447,
   "key": "i2_bandurchin",
   "name": "環刺棘海膽",
@@ -4954,17 +4635,6 @@
   "key": "i2_flowerurchin",
   "name": "喇叭毒棘海膽",
   "sci": "Toxopneustes pileolus",
-  "act": "both",
-  "conf": "low",
-  "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）",
-  "source": null,
-  "day_visible": null
- },
- {
-  "i": 451,
-  "key": "i2_lollyfish",
-  "name": "黑海參",
-  "sci": "Holothuria atra",
   "act": "both",
   "conf": "low",
   "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）",
@@ -5049,32 +4719,10 @@
   "day_visible": null
  },
  {
-  "i": 459,
-  "key": "i2_schlegel",
-  "name": "許氏大羽花",
-  "sci": "Comaster schlegelii",
-  "act": "both",
-  "conf": "low",
-  "basis": "海百合多數時間停在原地，白天也看得到（頁面沒寫日夜）",
-  "source": null,
-  "day_visible": null
- },
- {
   "i": 460,
   "key": "i2_giantclam",
   "name": "巨硨磲蛤",
   "sci": "Tridacna gigas",
-  "act": "both",
-  "conf": "family",
-  "basis": "固著不動，白天晚上都在原地（硨磲白天張開曬太陽）",
-  "source": null,
-  "day_visible": null
- },
- {
-  "i": 461,
-  "key": "i2_maxima",
-  "name": "長硨磲蛤",
-  "sci": "Tridacna maxima",
   "act": "both",
   "conf": "family",
   "basis": "固著不動，白天晚上都在原地（硨磲白天張開曬太陽）",
@@ -5093,17 +4741,6 @@
   "day_visible": null
  },
  {
-  "i": 463,
-  "key": "i2_tigercowrie",
-  "name": "黑星寶螺",
-  "sci": "Cypraea tigris",
-  "act": "day",
-  "conf": "high",
-  "basis": "表「野外的習性」：白天活動",
-  "source": null,
-  "day_visible": null
- },
- {
   "i": 464,
   "key": "i2_eggcowrie",
   "name": "海兔螺",
@@ -5113,17 +4750,6 @@
   "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）",
   "source": null,
   "day_visible": null
- },
- {
-  "i": 465,
-  "key": "i2_geocone",
-  "name": "殺手芋螺",
-  "sci": "Conus geographus",
-  "act": "night",
-  "conf": "family",
-  "basis": "芋螺科普遍晚上獵食、白天埋在沙裡或躲在石下（一般說法）（已抓頁面，頁面沒寫日夜）",
-  "source": "https://www.sealifebase.se/summary/Conus-geographus.html",
-  "day_visible": false
  },
  {
   "i": 466,
@@ -5511,17 +5137,6 @@
   "day_visible": null
  },
  {
-  "i": 501,
-  "key": "f2_ocellaris",
-  "name": "眼斑雙鋸魚",
-  "sci": "Amphiprion ocellaris",
-  "act": "day",
-  "conf": "family",
-  "basis": "雀鯛科普遍白天活動、晚上躲進珊瑚或海葵睡（一般魚類學的說法）",
-  "source": null,
-  "day_visible": null
- },
- {
   "i": 502,
   "key": "f2_ringtailcard",
   "name": "環尾天竺鯛",
@@ -5566,17 +5181,6 @@
   "day_visible": true
  },
  {
-  "i": 506,
-  "key": "f2_blotcheye",
-  "name": "白邊鋸鱗魚",
-  "sci": "Myripristis murdjan",
-  "act": "night",
-  "conf": "high",
-  "basis": "表「野外的習性」：主要晚上活動、很會躲",
-  "source": null,
-  "day_visible": true
- },
- {
   "i": 507,
   "key": "f2_violetsoldier",
   "name": "紫紅鋸鱗魚",
@@ -5592,17 +5196,6 @@
   "key": "f2_scissortailfus",
   "name": "褐梅鯛",
   "sci": "Caesio caerulaurea",
-  "act": "day",
-  "conf": "family",
-  "basis": "烏尾鮗科普遍白天在中層水成群吃浮游動物（一般魚類學的說法）",
-  "source": null,
-  "day_visible": null
- },
- {
-  "i": 509,
-  "key": "f2_redbellyfus",
-  "name": "黃尾梅鯛",
-  "sci": "Caesio cuning",
   "act": "day",
   "conf": "family",
   "basis": "烏尾鮗科普遍白天在中層水成群吃浮游動物（一般魚類學的說法）",
@@ -5797,17 +5390,6 @@
   "day_visible": null
  },
  {
-  "i": 527,
-  "key": "f5_bluestreakgoby",
-  "name": "尾斑鈍鰕虎",
-  "sci": "Amblygobius phalaena",
-  "act": "day",
-  "conf": "family",
-  "basis": "底棲／穴居鰕虎白天在洞口附近活動、晚上躲進洞（一般魚類學的說法）",
-  "source": null,
-  "day_visible": null
- },
- {
   "i": 528,
   "key": "f5_decoratedgoby",
   "name": "華麗銜鰕虎",
@@ -5958,17 +5540,6 @@
   "act": "day",
   "conf": "family",
   "basis": "白鯧科（燕魚）白天在礁旁活動（一般魚類學的說法）",
-  "source": null,
-  "day_visible": null
- },
- {
-  "i": 542,
-  "key": "f5_yellowboxfish",
-  "name": "粒突箱魨",
-  "sci": "Ostracion cubicus",
-  "act": "day",
-  "conf": "family",
-  "basis": "箱魨科普遍白天活動（一般魚類學的說法）",
   "source": null,
   "day_visible": null
  },
@@ -6501,28 +6072,6 @@
   "day_visible": null
  },
  {
-  "i": 591,
-  "key": "f4_kuhlmobula",
-  "name": "庫氏蝠鱝",
-  "sci": "Mobula kuhlii",
-  "act": "both",
-  "conf": "family",
-  "basis": "鬼蝠魟、鷂鱝日夜都在游（一般魚類學的說法）",
-  "source": null,
-  "day_visible": null
- },
- {
-  "i": 592,
-  "key": "f4_crocneedle",
-  "name": "鱷形叉尾鶴鱵",
-  "sci": "Tylosurus crocodilus",
-  "act": "both",
-  "conf": "family",
-  "basis": "大洋性或表層魚類日夜都在游（一般魚類學的說法）",
-  "source": null,
-  "day_visible": null
- },
- {
   "i": 593,
   "key": "f4_halfbeak",
   "name": "斑鱵",
@@ -6609,17 +6158,6 @@
   "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）",
   "source": null,
   "day_visible": null
- },
- {
-  "i": 601,
-  "key": "f4_volitans",
-  "name": "魔鬼蓑鮋",
-  "sci": "Pterois volitans",
-  "act": "night",
-  "conf": "high",
-  "basis": "表「野外的習性」：晚上獵食小魚、蝦、蟹；白天頭朝下躲著",
-  "source": null,
-  "day_visible": true
  },
  {
   "i": 602,
@@ -7319,10 +6857,10 @@
   "key": "n33_atergatis",
   "name": "花紋愛潔蟹",
   "sci": "Atergatis floridus",
-  "act": "both",
-  "conf": "low",
-  "basis": "頁面沒寫日夜",
-  "source": "https://www.sealifebase.se/summary/Atergatis-floridus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Atergatis%20floridus",
+  "act": "night",
+  "conf": "high",
+  "basis": "維基：本種大多夜行；沒寫白天躲在哪",
+  "source": "https://en.wikipedia.org/wiki/Atergatis_floridus",
   "day_visible": null
  },
  {
@@ -7359,10 +6897,10 @@
   "key": "n33_ciliopagurus",
   "name": "溝紋纖毛寄居蟹",
   "sci": "Ciliopagurus strigatus",
-  "act": "both",
-  "conf": "low",
-  "basis": "頁面沒寫日夜",
-  "source": "https://www.sealifebase.se/summary/Ciliopagurus-strigatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Ciliopagurus%20strigatus",
+  "act": "night",
+  "conf": "high",
+  "basis": "維基：本種夜行；沒寫白天躲在哪",
+  "source": "https://en.wikipedia.org/wiki/Ciliopagurus_strigatus",
   "day_visible": null
  },
  {
@@ -7709,11 +7247,11 @@
   "key": "n34_orangefinemp",
   "name": "紅棘龍占魚",
   "sci": "Lethrinus erythracanthus",
-  "act": "both",
-  "conf": "low",
-  "basis": "頁面只寫白天單獨待在岩棚或洞穴附近，沒寫晚上做什麼，填 both",
-  "source": "https://www.fishbase.de/summary/Lethrinus-erythracanthus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Lethrinus%20erythracanthus",
-  "day_visible": null
+  "act": "night",
+  "conf": "high",
+  "basis": "維基：白天可能在洞穴或岩棚邊休息、大眼睛適合在暗處覓食；FishBase：白天單獨待在岩棚或洞穴附近",
+  "source": "https://en.wikipedia.org/wiki/Lethrinus_erythracanthus",
+  "day_visible": true
  },
  {
   "key": "n34_yellowlipemp",

@@ -1,7 +1,7 @@
-import { DEPTHS } from "./depths.js?v=1.0.37";
-import { DIEL } from "./diel.js?v=1.0.37";
-import { PARKED } from "./parked.js?v=1.0.37";
-import { SLEEP } from "./sleep.js?v=1.0.37";
+import { DEPTHS } from "./depths.js?v=1.0.39";
+import { DIEL } from "./diel.js?v=1.0.39";
+import { PARKED } from "./parked.js?v=1.0.39";
+import { SLEEP } from "./sleep.js?v=1.0.39";
 const NIGHT_OF = { rest: "asleep", crevice: "asleep", cocoon: "asleep", unknown: "asleep", bury: "absent", swim: "active", attached: "active" };
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
@@ -241,6 +241,7 @@ const SPECIES = [
     left: true,
     move: "still",
     react: "flee",
+    venom: { cost: 30, text: "\u88AB\u9B5F\u9B5A\u7684\u5C3E\u523A\u523A\u5230" },
     bottom: true,
     rows: [".....ssssss.......", "..ssbsessbsss.....", "ssssssssssssssstttt"],
     pal: { s: "#a08a5c", b: "#3d8bff", e: "#000", t: "#7a6843" }
@@ -3535,6 +3536,7 @@ const SPECIES = [
     rare: "C",
     move: "still",
     react: "flee",
+    venom: { cost: 30, text: "\u88AB\u9B5F\u9B5A\u7684\u5C3E\u523A\u523A\u5230" },
     fleeSpeed: 35,
     bottom: true,
     spawn: { at: "sand", p: 0.12, n: [1, 1], dy: [1, 2], minY: 170 },
@@ -3721,7 +3723,7 @@ const SPECIES = [
     left: true,
     move: "hover",
     react: "flee",
-    bite: { p: 0.4, cost: 20, text: "\u88AB\u7C43\u5B50\u9B5A\u7684\u6BD2\u68D8\u523A\u5230" },
+    bite: { p: 0.3, cost: 20, text: "\u88AB\u7C43\u5B50\u9B5A\u7684\u6BD2\u68D8\u523A\u5230" },
     spawn: { at: "coral", p: 0.04, n: [1, 2], r: 4 },
     rows: ["...yyyyy.", ".kwyyyyyy", "ekwkyyyyt", ".wkyyyyyy", "...yyyyy."],
     pal: { y: "#ffd400", k: "#111", w: "#f4f4f0", t: "#ffd400", e: "#fff" }
@@ -4251,6 +4253,7 @@ const SPECIES = [
     rare: "C",
     move: "still",
     react: "flee",
+    venom: { cost: 30, text: "\u88AB\u9B5F\u9B5A\u7684\u5C3E\u523A\u523A\u5230" },
     fleeSpeed: 35,
     bottom: true,
     spawn: { at: "sand", p: 0.06, n: [1, 1], dy: [1, 2], minY: 188 },
@@ -4565,14 +4568,15 @@ const SPECIES = [
   {
     key: "twinspotlion",
     name: "\u96D9\u773C\u6591\u77ED\u9C2D\u84D1\u9B8B",
-    fine: 30,
+    fine: 0,
     hw: 4.5,
     hh: 2.5,
     left: true,
     move: "still",
     react: "hide",
     hideT: 5,
-    bite: { p: 0.4, cost: 20, text: "\u88AB\u84D1\u9B8B\u7684\u6BD2\u68D8\u523A\u5230" },
+    contact: true,
+    venom: { cost: 30, text: "\u88AB\u84D1\u9B8B\u7684\u6BD2\u68D8\u523A\u5230" },
     spawn: { at: "rock", p: 0.02, n: [1, 1], dy: [1, 3] },
     rows: [".r.r.kok.", "rnrnrkok.", "ernrnrnnt", "rnrnrnn..", ".r.r....."],
     pal: { r: "#c05838", n: "#7a3a2a", k: "#111", o: "#f0c040", t: "#c05838", e: "#fff" }
@@ -4580,14 +4584,15 @@ const SPECIES = [
   {
     key: "radiallion",
     name: "\u8F3B\u7D0B\u84D1\u9B8B",
-    fine: 30,
+    fine: 0,
     hw: 5,
     hh: 3.5,
     left: true,
     move: "hover",
     react: "flee",
     fleeSpeed: 10,
-    bite: { p: 0.4, cost: 20, text: "\u88AB\u84D1\u9B8B\u7684\u6BD2\u68D8\u523A\u5230" },
+    contact: true,
+    venom: { cost: 30, text: "\u88AB\u84D1\u9B8B\u7684\u6BD2\u68D8\u523A\u5230" },
     spawn: { at: "rock", p: 0.02, n: [1, 1], r: 1, dy: [2, 5] },
     rows: ["w.w.w.w...", ".w.w.w....", "wrwrwrrww.", "erwrwrrwwr", "wrwrwrr...", ".w.w.w....", "w.w.w....."],
     pal: { r: "#8a3024", w: "#f4f0e8", e: "#000" }
@@ -4664,6 +4669,7 @@ const SPECIES = [
     rare: "C",
     move: "still",
     react: "flee",
+    venom: { cost: 30, text: "\u88AB\u9B5F\u9B5A\u7684\u5C3E\u523A\u523A\u5230" },
     fleeSpeed: 35,
     bottom: true,
     spawn: { at: "sand", p: 0.06, n: [1, 1], dy: [1, 2] },
@@ -4855,7 +4861,8 @@ const SPECIES = [
     react: "flee",
     fleeSpeed: 8,
     camo: true,
-    bite: { p: 0.5, cost: 30, text: "\u88AB\u6BD2\u64EC\u9B8B\u7684\u6BD2\u68D8\u523A\u5230" },
+    contact: true,
+    venom: { cost: 50, text: "\u88AB\u6BD2\u64EC\u9B8B\u7684\u6BD2\u68D8\u523A\u5230" },
     prey: { keys: ["goby", "domino"], range: 10, speed: 140, cd: [12, 20] },
     spawn: { at: "rock", p: 0.02, n: [1, 2], dy: [1, 2] },
     rows: ["...nnn....", ".nmnnmnn..", "enmnmnnmnt", "oynnmnn..."],
@@ -9558,6 +9565,7 @@ const SPECIES = [
     left: true,
     move: "hover",
     react: "puff",
+    spiky: { cost: 10, text: "\u88AB\u516D\u6591\u4E8C\u9F52\u9B68\u523A\u5230" },
     fleeSpeed: 8,
     prey: { keys: ["hermit", "crab"], range: 10, speed: 40, cd: [14, 24] },
     spawn: { at: "rock", p: 0.02, n: [1, 1], r: 3, dy: [2, 5] },
@@ -11710,7 +11718,7 @@ const SPECIES = [
     react: "stay",
     bottom: true,
     camo: true,
-    venom: { cost: 30, text: "\u88AB\u6795\u810A\u64EC\u9B8B\u7684\u6BD2\u68D8\u523A\u5230" },
+    venom: { cost: 50, text: "\u88AB\u6795\u810A\u64EC\u9B8B\u7684\u6BD2\u68D8\u523A\u5230" },
     contact: true,
     spawn: { at: "rock", p: 0.02, n: [1, 1], dy: [1, 2] },
     rows: ["..n.n.", ".nbmnb", "eknbnm", "mnnmnn"],
@@ -12171,6 +12179,8 @@ const SPECIES = [
     left: true,
     move: "still",
     react: "stay",
+    contact: true,
+    venom: { cost: 5, text: "\u88AB\u6C99\u6C0F\u51A0\u6D77\u81BD\u523A\u5230" },
     bottom: true,
     spawn: { at: "reef", p: 0.03, n: [3, 8], dy: [1, 2] },
     rows: ["k.k.k.", ".kkkk.", "kkbkkk", ".kkkk."],
@@ -12632,7 +12642,7 @@ const SPECIES = [
     react: "flee",
     fleeSpeed: 30,
     bottom: true,
-    bite: { p: 0.2, cost: 30, text: "\u88AB\u9B5F\u7684\u5C3E\u523A\u523A\u5230" },
+    venom: { cost: 30, text: "\u88AB\u9B5F\u9B5A\u7684\u5C3E\u523A\u523A\u5230" },
     spawn: { at: "sand", p: 0.06, n: [3, 6], r: 10, dy: [1, 2] },
     rows: ["....pppppp............", "..pppppppppp..........", "epppppppppppppkkkkkkkk", "..pppppppppp..........", "....pppppp............"],
     pal: { p: "#c8a090", k: "#6a5048", e: "#000" }
@@ -12648,7 +12658,7 @@ const SPECIES = [
     react: "flee",
     fleeSpeed: 30,
     bottom: true,
-    bite: { p: 0.2, cost: 30, text: "\u88AB\u9B5F\u7684\u5C3E\u523A\u523A\u5230" },
+    venom: { cost: 30, text: "\u88AB\u9B5F\u9B5A\u7684\u5C3E\u523A\u523A\u5230" },
     spawn: { at: "sand", p: 0.06, n: [1, 1], dy: [1, 2] },
     rows: ["....onnnnno...........", "..onnnnnnnnno.........", "oennnnnnnnnnnnkkkkkkkk", "..onnnnnnnnno.........", "....onnnnno..........."],
     pal: { n: "#7a5636", o: "#e08a3a", k: "#4a3424", e: "#000" }

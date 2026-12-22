@@ -1,0 +1,292 @@
+[
+ {
+  "key": "crinoid",
+  "name": "海百合",
+  "old_act": "both",
+  "new_act": "night",
+  "conf": "high",
+  "day_visible": false,
+  "basis": "What's That Fish：本種夜行，白天捲起來躲在縫裡，夜裡張開腕",
+  "source": "https://www.whatsthatfish.com/fish/schlegels-feather-star/1163"
+ },
+ {
+  "key": "dancer",
+  "name": "西班牙舞孃",
+  "old_act": "both",
+  "new_act": "night",
+  "conf": "high",
+  "day_visible": false,
+  "basis": "維基：本種夜行，白天躲在縫隙，深夜才出來",
+  "source": "https://en.wikipedia.org/wiki/Spanish_dancer"
+ },
+ {
+  "key": "honeycomb",
+  "name": "大斑裸胸鯙",
+  "old_act": "both",
+  "new_act": "night",
+  "conf": "high",
+  "day_visible": true,
+  "basis": "維基：本種夜行、夜間沿礁覓食，白天在縫隙裡休息",
+  "source": "https://en.wikipedia.org/wiki/Laced_moray"
+ },
+ {
+  "key": "blotchedray",
+  "name": "邁氏擬條尾魟",
+  "old_act": "both",
+  "new_act": "night",
+  "conf": "high",
+  "day_visible": true,
+  "basis": "維基：本種主要夜行，白天停著不動，常在垂直結構旁、洞裡或岩棚下",
+  "source": "https://en.wikipedia.org/wiki/Taeniura_meyeni"
+ },
+ {
+  "key": "i1_bobtail",
+  "name": "目斗仔",
+  "old_act": "both",
+  "new_act": "night",
+  "conf": "high",
+  "day_visible": false,
+  "basis": "維基：本種夜行，白天通常埋在沙裡",
+  "source": "https://en.wikipedia.org/wiki/Euprymna_berryi"
+ },
+ {
+  "key": "i1_boxcrab",
+  "name": "饅頭蟹",
+  "old_act": "both",
+  "new_act": "night",
+  "conf": "high",
+  "day_visible": null,
+  "basis": "維基：本種夜間活動；沒寫白天在哪休息",
+  "source": "https://en.wikipedia.org/wiki/Calappa_calappa"
+ },
+ {
+  "key": "i1_marbled",
+  "name": "花斑掃帚蝦",
+  "old_act": "both",
+  "new_act": "night",
+  "conf": "high",
+  "day_visible": null,
+  "basis": "維基：本種夜行，夜裡變紅色覓食；沒寫白天躲在哪",
+  "source": "https://en.wikipedia.org/wiki/Saron_marmoratus"
+ },
+ {
+  "key": "i2_bandurchin",
+  "name": "環刺棘海膽",
+  "old_act": "both",
+  "new_act": "night",
+  "conf": "high",
+  "day_visible": false,
+  "basis": "維基：本種夜間活動，白天躲在縫隙或石頭下",
+  "source": "https://en.wikipedia.org/wiki/Echinothrix_calamaris"
+ },
+ {
+  "key": "i2_pinkfish",
+  "name": "紅腹海參",
+  "old_act": "both",
+  "new_act": "night",
+  "conf": "high",
+  "day_visible": false,
+  "basis": "維基：本種主要夜行，白天躲在石頭或珊瑚塊下",
+  "source": "https://en.wikipedia.org/wiki/Holothuria_edulis"
+ },
+ {
+  "key": "n33_echinometra",
+  "name": "梅氏長海膽",
+  "old_act": "both",
+  "new_act": "night",
+  "conf": "high",
+  "day_visible": null,
+  "basis": "維基：本種住在自己鑽的岩洞，夜裡出來啃藻",
+  "source": "https://en.wikipedia.org/wiki/Echinometra_mathaei"
+ },
+ {
+  "key": "n33_pharaonis",
+  "name": "虎斑烏賊",
+  "old_act": "both",
+  "new_act": "night",
+  "conf": "high",
+  "day_visible": true,
+  "basis": "維基：本種主要夜行，白天停在泥底",
+  "source": "https://en.wikipedia.org/wiki/Sepia_pharaonis"
+ },
+ {
+  "key": "n34_bandedhound",
+  "name": "皺唇鯊",
+  "old_act": "both",
+  "new_act": "night",
+  "conf": "high",
+  "day_visible": true,
+  "basis": "維基：本種夜行，可見數隻一起在洞裡休息",
+  "source": "https://en.wikipedia.org/wiki/Banded_houndshark"
+ },
+ {
+  "key": "n34_dorysnap",
+  "name": "火斑笛鯛",
+  "old_act": "both",
+  "new_act": "night",
+  "conf": "family",
+  "day_visible": true,
+  "basis": "Hobson 1974 同屬 Lutjanus vaigiensis：白天組成不活動的魚群、夜裡散開",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+ },
+ {
+  "key": "n34_zebramoray",
+  "name": "斑馬裸鯙",
+  "old_act": "both",
+  "new_act": "night",
+  "conf": "high",
+  "day_visible": true,
+  "basis": "維基：本種夜行、夜裡主動獵食",
+  "source": "https://en.wikipedia.org/wiki/Zebra_moray ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+ },
+ {
+  "key": "n34_leopardmoray",
+  "name": "豹紋勾吻鯙",
+  "old_act": "both",
+  "new_act": "night",
+  "conf": "high",
+  "day_visible": true,
+  "basis": "維基：本種主要夜行，白天藏在礁縫",
+  "source": "https://en.wikipedia.org/wiki/Enchelycore_pardalis"
+ },
+ {
+  "key": "n34_yellowspotscorp",
+  "name": "黃斑鱗頭鮋",
+  "old_act": "both",
+  "new_act": "night",
+  "conf": "high",
+  "day_visible": false,
+  "basis": "維基：本種夜行，白天多半藏在珊瑚枝叢裡",
+  "source": "https://en.wikipedia.org/wiki/Sebastapistes_cyanostigma"
+ },
+ {
+  "key": "n34_plaintaillion",
+  "name": "勒氏簑鮋",
+  "old_act": "both",
+  "new_act": "night",
+  "conf": "family",
+  "day_visible": true,
+  "basis": "Hobson 1974 同屬 Pterois sphex：白天停在礁上不動、主要天黑後活動",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+ },
+ {
+  "key": "i2_prickly",
+  "name": "梅花參",
+  "old_act": "both",
+  "new_act": "day",
+  "conf": "high",
+  "day_visible": null,
+  "basis": "維基：本種白天活動",
+  "source": "https://en.wikipedia.org/wiki/Thelenota_ananas"
+ },
+ {
+  "key": "i2_graeffei",
+  "name": "格皮氏海參",
+  "old_act": "both",
+  "new_act": "day",
+  "conf": "high",
+  "day_visible": null,
+  "basis": "維基：本種天亮開始活動到日落後半小時，夜裡靜止",
+  "source": "https://en.wikipedia.org/wiki/Pearsonothuria_graeffei"
+ },
+ {
+  "key": "i3_chironex",
+  "name": "澳洲箱形水母",
+  "old_act": "both",
+  "new_act": "day",
+  "conf": "high",
+  "day_visible": null,
+  "basis": "維基：本種白天獵食，夜裡可見停在海床休息",
+  "source": "https://en.wikipedia.org/wiki/Chironex_fleckeri"
+ },
+ {
+  "key": "n34_schultzpipe",
+  "name": "史氏冠海龍",
+  "old_act": "both",
+  "new_act": "day",
+  "conf": "high",
+  "day_visible": null,
+  "basis": "維基：本種會找安全的地方過夜",
+  "source": "https://en.wikipedia.org/wiki/Corythoichthys_schultzi"
+ },
+ {
+  "key": "n34_guineafowlpuffer",
+  "name": "白點叉鼻魨",
+  "old_act": "both",
+  "new_act": "day",
+  "conf": "high",
+  "day_visible": null,
+  "basis": "Hobson 1974：本種夜裡看似不活動，總在岩棚下或縫隙裡",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+ },
+ {
+  "key": "n34_bridledtrigger",
+  "name": "黃紋鼓氣鱗魨",
+  "old_act": "both",
+  "new_act": "day",
+  "conf": "family",
+  "day_visible": null,
+  "basis": "Hobson 1974 同屬 Sufflamen bursa：夜裡在礁上遮蔽下側躺休息",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+ },
+ {
+  "key": "n34_spottedtoby",
+  "name": "索氏尖鼻魨",
+  "old_act": "both",
+  "new_act": "day",
+  "conf": "family",
+  "day_visible": null,
+  "basis": "Hobson 1974 同屬 Canthigaster jactator：天黑後多在礁縫休息",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf ; https://seafriends.org.nz/indepth/sleeping_fish.htm"
+ },
+ {
+  "key": "n34_broomfile",
+  "name": "美單棘魨",
+  "old_act": "both",
+  "new_act": "day",
+  "conf": "family",
+  "day_visible": null,
+  "basis": "Hobson 1974 同科 Cantherhines dumerili：黃昏鑽進礁洞，整夜不動",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+ },
+ {
+  "key": "trumpet",
+  "name": "管口魚",
+  "old_act": "day",
+  "new_act": "both",
+  "conf": "high",
+  "day_visible": true,
+  "basis": "Hobson 1974：本種日夜行為看不出差別，各時段都在慢游埋伏",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+ },
+ {
+  "key": "cornet",
+  "name": "馬鞭魚",
+  "old_act": "day",
+  "new_act": "both",
+  "conf": "family",
+  "day_visible": true,
+  "basis": "Hobson 1974 同屬 Fistularia petimba：日夜行為看不出差別",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+ },
+ {
+  "key": "lizardfish",
+  "name": "花斑狗母魚",
+  "old_act": "day",
+  "new_act": "both",
+  "conf": "high",
+  "day_visible": true,
+  "basis": "Hobson 1974：本種日夜都停在海床上",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+ },
+ {
+  "key": "f1_sandlizard",
+  "name": "革狗母魚",
+  "old_act": "day",
+  "new_act": "both",
+  "conf": "family",
+  "day_visible": true,
+  "basis": "Hobson 1974 同屬 Synodus variegatus：日夜都停在海床上",
+  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+ }
+]
