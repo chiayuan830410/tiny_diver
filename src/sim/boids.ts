@@ -12,7 +12,7 @@
 //   7. 待在自己喜歡的深度
 import { SPECIES } from '../species.js';
 import { floorGap, roofGap, sandY } from '../terrain.js';
-import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y } from '../rules.js';
+import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, SCARE_T } from '../rules.js';
 import { clamp, randIn } from '../util.js';
 import { Game, Creature, Diver, PH } from './types.js';
 import { tryMove, depthBand, bodyRoom, startLeap } from './creatures.js';
@@ -44,7 +44,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
   for (let i = 0; i < n; i++) {
     const c = fish[i], s = SPECIES[c.sp], P = s.school!;
     if (turns > 1 && (c.id + phase) % turns) { ax[i] = c.fx ?? 0; ay[i] = c.fy ?? 0; continue; }
-    let cnt = 0, sumX = 0, sumY = 0, sumVx = 0, sumVy = 0, sumU = 0, fx = 0, fy = 0, near = 0;
+    let cnt = 0, sumX = 0, sumY = 0, sumVx = 0, sumVy = 0, sumU = 0, fx = 0, fy = 0, near = 0, chased = c.scare ?? 0;
     // 不想移動時只看身邊很近的同伴往哪游（所以整群會繞圈）；想移動時看得遠，整群才會同方向
     const aliR = P.sepR * 2 + (P.sense - P.sepR * 2) * c.urge, sense2 = P.sense * P.sense;
     const gr = grids.get(c.sp)!, gx = Math.floor(c.x / P.sense), gy = Math.floor((c.y + 64) / P.sense);
@@ -59,6 +59,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
       if (d < aliR) { near++; sumVx += q.vx; sumVy += q.vy; }
       if (d < P.sepR && d > 0.01) { const k = (P.sepR - d) / P.sepR * P.sep; fx -= dx / d * k; fy -= dy / d * k; }   // 1. 分離
       if (q.panic > 0.3 && c.panic < q.panic - 0.2) c.panic = q.panic - 0.2;                                         // 驚慌會傳染
+      if ((q.scare ?? 0) > chased) chased = q.scare!;                                                                // 「被趕」傳遍整群
     } }
     if (cnt) {
       if (near) { const w = P.ali * (0.3 + 0.7 * c.urge); fx += (sumVx / near - c.vx) * w; fy += (sumVy / near - c.vy) * w; }   // 2. 對齊
@@ -101,8 +102,9 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     if (c.home) {
       const stay = P.anchor ?? P.stay * (1 - c.urge) * (1 - c.urge);
       fx += (c.home.x - c.x) * stay; fy += (Math.min(c.home.y, c.y + gap - alt - 4) - c.y) * stay;   // 家的深度在海床裡的話，改成海床上方
-      if (!P.anchor && c.urge > 0.45 && c.panic <= 0) { const k = Math.min(1, (c.urge - 0.45) * 4 * dt); c.home.x += (c.x - c.home.x) * k; c.home.y += (c.y - c.home.y) * k; }
-      if (c.panic > 0) {   // 戀地：被人或掠食者趕的時候，家不跟著移動（上一行）；被趕到離家太遠的，多一股往回的力，越遠越強。自己想移動（頂流前進）不受限
+      c.scare = chased;
+      if (!P.anchor && c.urge > 0.45 && chased <= 0) { const k = Math.min(1, (c.urge - 0.45) * 4 * dt); c.home.x += (c.x - c.home.x) * k; c.home.y += (c.y - c.home.y) * k; }
+      if (chased > 0) {   // 戀地：被人或掠食者趕的時候，家不跟著移動（上一行）；被趕到離家太遠的，多一股往回的力，越遠越強。自己想移動（頂流前進）不受限
         const over = Math.abs(c.x - c.home.x) - SCHOOL_HOME_R;
         if (over > 0) fx -= Math.sign(c.x - c.home.x) * Math.min(260, over * 3);
       }
@@ -134,6 +136,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     const sp = Math.hypot(c.vx, c.vy) || 0.01, want = P.speed * (c.panic > 0 ? 2.6 : 1), next = sp + (want - sp) * Math.min(1, 4 * dt);
     c.vx *= next / sp; c.vy *= next / sp;
     if (c.panic > 0) c.panic -= dt;
+    c.scare = c.panic > 0 ? SCARE_T : Math.max(0, (c.scare ?? 0) - dt);
     const S0 = SPECIES[c.sp];
     if (S0.leapEvery) {   // 會自己跳的：時間到就往水面游
       c.lcd = (c.lcd ?? randIn(S0.leapEvery)) - dt;

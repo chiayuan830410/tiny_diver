@@ -82,6 +82,7 @@ const BREACH_P = 0.3;
 const FLUKE_T = 1.5;
 const SKIM_T = 8;
 const SLEEP_REACH = 120;
+const SCARE_T = 3;
 const HOME_R = 75, SCHOOL_HOME_R = 150;
 const CALM_SPEED = 22;
 const FLEE_T = [1.6, 2.4];
@@ -172,6 +173,7 @@ export {
   RING_M,
   ROOF_GAP,
   SAND_Y,
+  SCARE_T,
   SCHOOL_HOME_R,
   SCREEN_CELLS,
   SCREEN_SCHOOLS_MEAN,

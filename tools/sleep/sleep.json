@@ -2825,11 +2825,11 @@
  },
  "kuda": {
   "mode": "rest",
-  "time": "night",
+  "time": "unknown",
   "where": "用尾巴纏住海草、珊瑚或其他固定物不動",
   "level": "family",
   "source": "https://en.wikipedia.org/wiki/Seahorse",
-  "note": "維基：海馬游泳能力差，最常見的是用捲尾纏住固定物休息；沒有直接講夜裡睡眠，是照這個休息姿勢填"
+  "note": "維基：海馬游泳能力差，最常見的是用捲尾纏住固定物休息；沒有直接講夜裡睡眠，是照這個休息姿勢填｜2026-12-22 重對睡覺時間：來源只說海馬平常用尾巴纏住東西休息，沒講是晚上；正確的日夜是「都有」（沒資料），推不出時段。跟刺海馬（同一個來源、已填 unknown）一致"
  },
  "redfinpipe": {
   "mode": "unknown",
@@ -2881,11 +2881,11 @@
  },
  "whitemouth": {
   "mode": "crevice",
-  "time": "night",
-  "where": "躲在礁石縫裡，白天常把頭伸出縫外",
+  "time": "unknown",
+  "where": "躲在礁石縫裡，常把頭伸出縫外",
   "level": "species",
   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "Hobson 1974：白天從礁縫探頭，入夜後很少看到（推測縮在縫裡）；鯙科普遍夜行，這一種在夏威夷的觀察反而像白天露面，睡的時間沒把握"
+  "note": "Hobson 1974：白天從礁縫探頭，入夜後很少看到（推測縮在縫裡）；鯙科普遍夜行，這一種在夏威夷的觀察反而像白天露面，睡的時間沒把握｜2026-12-22 重對睡覺時間：Hobson 1974 只說白天會從縫裡探頭、入夜後很少看到，「晚上縮在縫裡」是同事推測、自己也寫沒把握；日夜資料寫白天晚上都會活動"
  },
  "ghostpipe": {
   "mode": "unknown",
@@ -4080,12 +4080,12 @@
   "note": "同屬兩種習性相反：Hobson 1974 說 Arothron meleagris 夜裡躲在岩棚或縫隙不動，A. hispidus 卻在夜裡活動；FishBase 只說本種單獨。無法判定。"
  },
  "f5_spotburrfish": {
-  "mode": "crevice",
-  "time": "day",
-  "where": "白天躲在珊瑚洞穴深處、岩棚或淺洞裡，晚上出來",
-  "level": "family",
-  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "Hobson 1974：二齒魨科夜行，Diodon holocanthus 白天藏在洞穴、岩棚下，D. hystrix 也可能在水層高處懸停。本種無個別記載；輸入標「只在白天」與科的夜行性不符。"
+  "mode": "rest",
+  "time": "night",
+  "where": "晚上撐在底上睡",
+  "level": "species",
+  "source": null,
+  "note": "Hobson 1974：二齒魨科夜行，Diodon holocanthus 白天藏在洞穴、岩棚下，D. hystrix 也可能在水層高處懸停。本種無個別記載；輸入標「只在白天」與科的夜行性不符。｜2026-12-22 重對睡覺時間：原本的「白天睡」是拿同科別種（六斑二齒魨等）推的；物種表寫的是本種自己的習性：白天活動、晚上撐在底上睡，日夜資料也是白天"
  },
  "f5_unicornleatherjacket": {
   "mode": "unknown",
@@ -5105,11 +5105,11 @@
  },
  "n33_mauritiana": {
   "mode": "unknown",
-  "time": "night",
+  "time": "unknown",
   "where": "查不到",
   "level": "species",
   "source": "https://en.wikipedia.org/wiki/Actinopyga_mauritiana",
-  "note": "維基說本種白天較活躍、白天在底質上進食，所以夜裡休息；但沒寫夜裡在哪、什麼姿勢，sleep_mode 填 unknown；群性沒寫"
+  "note": "維基說本種白天較活躍、白天在底質上進食，所以夜裡休息；但沒寫夜裡在哪、什麼姿勢，sleep_mode 填 unknown；群性沒寫｜2026-12-22 重對睡覺時間：「晚上休息」是從維基「白天較活躍」推的，沒有來源講休息時段；SeaLifeBase 寫日夜都活動"
  },
  "n33_magnifica": {
   "mode": "unknown",

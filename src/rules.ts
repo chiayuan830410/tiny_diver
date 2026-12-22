@@ -99,6 +99,7 @@ export const BREACH_P = 0.3;                  // 大翅鯨換完氣接著躍身�
 export const FLUKE_T = 1.5;                   // 下潛舉尾幾秒
 export const SKIM_T = 8;                       // 鯨鯊在水面濾食幾秒
 export const SLEEP_REACH = 120;               // 夜潛：睡覺的魚在左右幾像素內找礁石腳下的位置
+export const SCARE_T = 3;                      // 魚群：最後一次被嚇之後，整群還算「被趕」幾秒（活動中心不動）
 export const HOME_R = 75, SCHOOL_HOME_R = 150;   // 被趕開後最遠離原本的地方多遠（像素）：定點的生物約 8 公尺、魚群約 16 公尺
 export const CALM_SPEED = 22;                 // 平靜後游回去的速度
 export const FLEE_T: [number, number] = [1.6, 2.4];     // 受驚後逃多久

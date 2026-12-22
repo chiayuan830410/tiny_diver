@@ -32,6 +32,7 @@ export interface Creature {
   band?: [number, number]; // 群游的魚喜歡待的深度範圍
   urge: number;            // 群游：現在多想移動（0～1）
   panic: number;           // 群游：還要驚慌幾秒
+  scare?: number;          // 群游：這一群還算「被趕」幾秒（一隻被嚇到會傳遍整群）
   pose: number;            // 1 = 正在吃海草
   puff: number;            // 河豚還要鼓幾秒
   up: number; ux: number; uy: number;      // 上水面換氣：0 上升、1 換氣、2 下降

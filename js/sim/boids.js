@@ -1,9 +1,9 @@
-import { SPECIES } from "../species.js?v=1.0.39";
-import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.39";
-import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y } from "../rules.js?v=1.0.39";
-import { clamp, randIn } from "../util.js?v=1.0.39";
-import { PH } from "./types.js?v=1.0.39";
-import { tryMove, depthBand, bodyRoom, startLeap } from "./creatures.js?v=1.0.39";
+import { SPECIES } from "../species.js?v=1.0.41";
+import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.41";
+import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, SCARE_T } from "../rules.js?v=1.0.41";
+import { clamp, randIn } from "../util.js?v=1.0.41";
+import { PH } from "./types.js?v=1.0.41";
+import { tryMove, depthBand, bodyRoom, startLeap } from "./creatures.js?v=1.0.41";
 let phase = 0;
 const TRAVEL_DIR = -1;
 const flow = (g, x) => 0.5 + 0.5 * Math.sin(g.time * 0.07 + x * 2e-3 + g.seed);
@@ -40,7 +40,7 @@ function stepSchools(g, active, divers, dt) {
       ay[i] = c.fy ?? 0;
       continue;
     }
-    let cnt = 0, sumX = 0, sumY = 0, sumVx = 0, sumVy = 0, sumU = 0, fx = 0, fy = 0, near = 0;
+    let cnt = 0, sumX = 0, sumY = 0, sumVx = 0, sumVy = 0, sumU = 0, fx = 0, fy = 0, near = 0, chased = c.scare ?? 0;
     const aliR = P.sepR * 2 + (P.sense - P.sepR * 2) * c.urge, sense2 = P.sense * P.sense;
     const gr = grids.get(c.sp), gx = Math.floor(c.x / P.sense), gy = Math.floor((c.y + 64) / P.sense);
     for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) {
@@ -68,6 +68,7 @@ function stepSchools(g, active, divers, dt) {
           fy -= dy / d * k;
         }
         if (q.panic > 0.3 && c.panic < q.panic - 0.2) c.panic = q.panic - 0.2;
+        if ((q.scare ?? 0) > chased) chased = q.scare;
       }
     }
     if (cnt) {
@@ -144,12 +145,13 @@ function stepSchools(g, active, divers, dt) {
       const stay = P.anchor ?? P.stay * (1 - c.urge) * (1 - c.urge);
       fx += (c.home.x - c.x) * stay;
       fy += (Math.min(c.home.y, c.y + gap - alt - 4) - c.y) * stay;
-      if (!P.anchor && c.urge > 0.45 && c.panic <= 0) {
+      c.scare = chased;
+      if (!P.anchor && c.urge > 0.45 && chased <= 0) {
         const k = Math.min(1, (c.urge - 0.45) * 4 * dt);
         c.home.x += (c.x - c.home.x) * k;
         c.home.y += (c.y - c.home.y) * k;
       }
-      if (c.panic > 0) {
+      if (chased > 0) {
         const over = Math.abs(c.x - c.home.x) - SCHOOL_HOME_R;
         if (over > 0) fx -= Math.sign(c.x - c.home.x) * Math.min(260, over * 3);
       }
@@ -187,6 +189,7 @@ function stepSchools(g, active, divers, dt) {
     c.vx *= next / sp;
     c.vy *= next / sp;
     if (c.panic > 0) c.panic -= dt;
+    c.scare = c.panic > 0 ? SCARE_T : Math.max(0, (c.scare ?? 0) - dt);
     const S0 = SPECIES[c.sp];
     if (S0.leapEvery) {
       c.lcd = (c.lcd ?? randIn(S0.leapEvery)) - dt;

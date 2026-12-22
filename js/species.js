@@ -1,7 +1,7 @@
-import { DEPTHS } from "./depths.js?v=1.0.39";
-import { DIEL } from "./diel.js?v=1.0.39";
-import { PARKED } from "./parked.js?v=1.0.39";
-import { SLEEP } from "./sleep.js?v=1.0.39";
+import { DEPTHS } from "./depths.js?v=1.0.41";
+import { DIEL } from "./diel.js?v=1.0.41";
+import { PARKED } from "./parked.js?v=1.0.41";
+import { SLEEP } from "./sleep.js?v=1.0.41";
 const NIGHT_OF = { rest: "asleep", crevice: "asleep", cocoon: "asleep", unknown: "asleep", bury: "absent", swim: "active", attached: "active" };
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
@@ -908,6 +908,7 @@ const SPECIES = [
     left: true,
     move: "still",
     react: "flee",
+    bite: { p: 0.2, cost: 30, text: "\u88AB\u5927\u5C3E\u864E\u9BCA\u54AC" },
     fleeSpeed: 30,
     bottom: true,
     rows: ["......ss................", "..ssssssssssss..........", ".sekskssksskssssss......", "ssssskssksskssssssssssss", "..wwwwwwwwwww...ssssssss", "....s...s..............."],
@@ -982,6 +983,8 @@ const SPECIES = [
     left: true,
     move: "still",
     react: "stay",
+    contact: true,
+    venom: { cost: 20, text: "\u88AB\u4E09\u68D8\u5E36\u9B8B\u7684\u6BD2\u68D8\u523A\u5230" },
     camo: true,
     rows: ["..y..", ".yyy.", "eyyy.", "yyyyy", ".yyy.", "..y.."],
     pal: { y: "#d9c060", e: "#000" }
@@ -1294,6 +1297,7 @@ const SPECIES = [
     left: true,
     move: "still",
     react: "flee",
+    bite: { p: 0.2, cost: 30, text: "\u88AB\u93FD\u9B1A\u9BCA\u54AC" },
     fleeSpeed: 28,
     bottom: true,
     rows: [".......ss......ss.....", "..sssssssssssssssss...", "sesssssssssssssssssssk", ".ssssssssssss....sskkk", "..s...s..............."],
@@ -1645,6 +1649,7 @@ const SPECIES = [
     left: true,
     move: "cruise",
     react: "flee",
+    bite: { p: 0.2, cost: 30, text: "\u88AB\u9DC2\u9C5D\u7684\u5C3E\u523A\u523A\u5230" },
     fleeSpeed: 60,
     rows: [".......aa.............", "...aaaaaaaa...........", "caabaabaabaaatttttttt.", "...aacccaa............", ".......aa............."],
     pal: { a: "#3f5a5a", b: "#e8f0f0", c: "#f4f8f8", t: "#2a3a3a" }
@@ -2163,6 +2168,7 @@ const SPECIES = [
     left: true,
     move: "hover",
     react: "hide",
+    bite: { p: 0.2, cost: 10, text: "\u88AB\u523A\u5C3E\u9BDB\u5C3E\u67C4\u7684\u5200\u7247\u5272\u5230" },
     hideT: 4,
     shy: { r: 16, into: "hide" },
     spawn: { at: "coral", p: 0.04, n: [3, 7], r: 4, dy: [8, 18], minY: 94 },
@@ -2178,6 +2184,7 @@ const SPECIES = [
     left: true,
     move: "hover",
     react: "flee",
+    bite: { p: 0.2, cost: 10, text: "\u88AB\u9F3B\u9B5A\u5C3E\u67C4\u7684\u9AA8\u677F\u5272\u5230" },
     spawn: { at: "rock", p: 0.04, n: [2, 4], r: 6 },
     rows: [".kkkkkkk..", ".gggggggg.", "eygggggoot", ".ggggggg.t", "..wwwww..."],
     pal: { k: "#111", g: "#6a6e72", y: "#ffd400", o: "#ff7a1a", t: "#e8e8e8", w: "#9a9ea2", e: "#000" }
@@ -2340,6 +2347,7 @@ const SPECIES = [
     left: true,
     move: "hover",
     react: "flee",
+    bite: { p: 0.2, cost: 30, text: "\u88AB\u6CE2\u7D0B\u920E\u9C57\u9B68\u54AC" },
     spawn: { at: "coral", p: 0.04, n: [1, 1], r: 4 },
     rows: ["..ggggg..", ".gogogog.", "egogogogo", "ogogogogo", ".gogogog.", "..ggggg.."],
     pal: { g: "#2f6a4a", o: "#ff8a1e", e: "#000" }
@@ -3266,6 +3274,8 @@ const SPECIES = [
     left: true,
     move: "still",
     react: "stay",
+    contact: true,
+    venom: { cost: 50, text: "\u88AB\u524D\u9C2D\u543B\u9B8B\u7684\u6BD2\u68D8\u523A\u5230" },
     camo: true,
     spawn: { at: "rock", p: 0.012, n: [1, 1], dy: [1, 2], minY: 94 },
     rows: [".p.p.p.p.", "ppwppwppp", "eppwppwpt", ".p.pp.p.."],
@@ -3553,6 +3563,8 @@ const SPECIES = [
     left: true,
     move: "still",
     react: "flee",
+    contact: true,
+    venom: { cost: 100, text: "\u88AB\u96D9\u6307\u9B3C\u9B8B\u7684\u6BD2\u68D8\u523A\u5230" },
     fleeSpeed: 14,
     camo: true,
     bottom: true,
@@ -4568,7 +4580,7 @@ const SPECIES = [
   {
     key: "twinspotlion",
     name: "\u96D9\u773C\u6591\u77ED\u9C2D\u84D1\u9B8B",
-    fine: 0,
+    fine: 30,
     hw: 4.5,
     hh: 2.5,
     left: true,
@@ -4584,7 +4596,7 @@ const SPECIES = [
   {
     key: "radiallion",
     name: "\u8F3B\u7D0B\u84D1\u9B8B",
-    fine: 0,
+    fine: 30,
     hw: 5,
     hh: 3.5,
     left: true,
@@ -5127,6 +5139,8 @@ const SPECIES = [
     left: true,
     move: "still",
     react: "flee",
+    contact: true,
+    venom: { cost: 20, text: "\u88AB\u80CC\u5E36\u5E06\u9C2D\u9B8B\u7684\u6BD2\u68D8\u523A\u5230" },
     fleeSpeed: 8,
     camo: true,
     bottom: true,
@@ -5471,6 +5485,8 @@ const SPECIES = [
     left: true,
     move: "cruise",
     react: "stay",
+    contact: true,
+    venom: { cost: 300, text: "\u88AB\u6FB3\u6D32\u7BB1\u5F62\u6C34\u6BCD\u87AB\u5230" },
     spawn: { at: "surface", p: 0.02, n: [1, 1], dy: [5, 40], maxY: 47 },
     rows: [".ccccc.", "ccccccc", "ccccccc", "t.t.t.t", "t.t.t.t", ".t.t.t.", "t..t..t", ".t...t."],
     pal: { c: "#e4f2f6", t: "#c8e0e8" }
@@ -5701,6 +5717,7 @@ const SPECIES = [
     left: true,
     move: "still",
     react: "hide",
+    bite: { p: 0.3, cost: 30, text: "\u88AB\u8766\u86C4\u7684\u6355\u80A2\u5272\u5230" },
     hideT: 5,
     bottom: true,
     spawn: { at: "sand", p: 0.1, n: [1, 1], dy: [1, 2], minY: 56 },
@@ -5885,6 +5902,8 @@ const SPECIES = [
     left: true,
     move: "still",
     react: "stay",
+    contact: true,
+    venom: { cost: 5, text: "\u88AB\u74B0\u523A\u68D8\u6D77\u81BD\u523A\u5230" },
     bottom: true,
     spawn: { at: "coral", p: 0.04, n: [1, 1], dy: [1, 2] },
     rows: ["b.w.b", ".bwb.", "wbbbw", ".bwb."],
@@ -6957,6 +6976,7 @@ const SPECIES = [
     left: true,
     move: "hover",
     react: "flee",
+    bite: { p: 0.5, cost: 10, text: "\u88AB\u7A00\u68D8\u4C81\u7684\u6BD2\u7259\u54AC" },
     spawn: { at: "reef", p: 0.04, n: [1, 3], r: 5, dy: [2, 6] },
     rows: [".kk", "eby"],
     pal: { k: "#111", b: "#8aa8d8", y: "#f0d030", e: "#000" }
@@ -7181,7 +7201,9 @@ const SPECIES = [
     hh: 3,
     left: true,
     move: "hover",
-    react: "flee",
+    react: "attack",
+    guard: { r: 36, cone: true },
+    attack: { p: 0.8, tele: 0.5, speed: 105, dur: 0.8, cost: 30, text: "\u88AB\u7832\u5F48\u9B5A\u54AC" },
     spawn: { at: "sand", p: 0.1, n: [2, 2], r: 6, dy: [2, 6], minY: 250 },
     rows: ["......yy....", "..nbnbnnny..", ".nbnbnbnnnyy", "enbnbnbnbnnn", ".nnbnbnbnnyy", "...nnnnnny.."],
     pal: { n: "#4a3a2a", b: "#5a8ac0", y: "#f0c030", e: "#fff" }
@@ -7670,8 +7692,8 @@ const SPECIES = [
     left: true,
     rare: "B",
     move: "cruise",
-    react: "flee",
-    fleeSpeed: 80,
+    react: "attack",
+    attack: { ...SHARK_ATTACK, p: 0.3, text: "\u88AB\u5E73\u6ED1\u767D\u773C\u9BAB\u54AC" },
     prey: { keys: ["bait", "fusilier", "squid"], range: 90, speed: 150, cd: [12, 20] },
     spawn: { at: "water", p: 0.014, n: [1, 1], dy: [30, 90] },
     rows: ["..........g...............", ".........ggg...........gg.", "..gggggggggggggggggggggg..", "eggggggggggggggggggggggggg", ".wwwwwwwwwwwwwwwwwwwggg...", "...ww....w.........g......"],
@@ -7734,6 +7756,7 @@ const SPECIES = [
     rare: "C",
     move: "still",
     react: "flee",
+    venom: { cost: 10, text: "\u88AB\u7CD9\u6C99\u7C92\u9B5F\u80CC\u4E0A\u7684\u7C97\u68D8\u522E\u50B7" },
     fleeSpeed: 30,
     bottom: true,
     spawn: { at: "sand", p: 0.02, n: [1, 1], dy: [1, 2], minY: 141 },
