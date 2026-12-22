@@ -895,7 +895,7 @@ test('教練閃躲地形：五種地標，從左右兩邊、三種高度撞上�
         const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed), c = g.coach, x0 = dir < 0 ? L.x + L.w + 30 : L.x - 30, goal = dir < 0 ? L.x - 30 : L.x + L.w + 30;
         c.x = x0; c.y = groundY(seed, x0) - up; c.dir = dir; c.av = 0;
         for (let i = 0; i < 30 && (solidAt(seed, c.x, c.y, 8, 3) || solidAt(seed, c.x, c.y, 6, 2)); i++) { c.x -= dir * 6; c.y = groundY(seed, c.x) - up; }   // 起點剛好在別的礁石裡就往後退一點
-        let t = 0; for (; t < 30 && (goal - c.x) * dir > 0; t += DT) { coachGo(g, goal + dir * 500, groundY(seed, c.x) - up, 40 * DT, DT); assert.ok(!solidAt(seed, c.x, c.y, 6, 2), `${L.type} 不能進到實心裡 dir=${dir} up=${up} t=${t.toFixed(2)} x=${(c.x - L.x).toFixed(1)} y=${(c.y - groundY(seed, c.x)).toFixed(1)} path=${c.path?.length}`); }
+        let t = 0; for (; t < 30 && (goal - c.x) * dir > 0; t += DT) { const xb = c.x; coachGo(g, goal + dir * 500, groundY(seed, c.x) - up, 40 * DT, DT); if (Math.abs(c.x - xb) > 0.05) assert.equal(c.dir, Math.sign(c.x - xb), `${L.type} 臉要朝游的方向`); assert.ok(!solidAt(seed, c.x, c.y, 6, 2), `${L.type} 不能進到實心裡 dir=${dir} up=${up} t=${t.toFixed(2)} x=${(c.x - L.x).toFixed(1)} y=${(c.y - groundY(seed, c.x)).toFixed(1)} path=${c.path?.length}`); }
         assert.ok((goal - c.x) * dir <= 0, `${L.type} 從${dir < 0 ? '右' : '左'}邊、離底 ${up}px：${t.toFixed(1)} 秒後停在 x=${(c.x - L.x).toFixed(0)} y=${(groundY(seed, c.x) - c.y).toFixed(0)}`);
       }
     }
@@ -942,6 +942,7 @@ test('岸潛 50 bar 以下還有人離太遠：教練把整團抓成一串拖回
     const sa = a.score, sb = b.score;
     run(g, 0.2); assert.ok(g.air <= R.SHORE_HAUL_AIR, '氣瓶 ' + g.air.toFixed(0)); assert.ok(c.round, '有人超過 200 公尺：開始抓人');
     assert.ok(until(g, () => c.haul), '兩個都抓到，不放'); assert.equal(c.tow.length, 2); assert.ok(a.tow && b.tow);
+    run(g, 3); assert.equal(c.dir, -1, '拖回岸邊時臉朝岸邊');
     assert.ok(until(g, () => !c.round), '拖到岸邊放開'); assert.ok(Math.abs(c.x - SHORE_EXIT_X) < 4, '教練在上岸的位置 ' + (c.x - SHORE_EXIT_X).toFixed(0));
     assert.ok(!a.tow && !b.tow && Math.abs(a.x - c.x) < 40 && Math.abs(b.x - c.x) < 40, '兩個人都在岸邊 ' + [a.x - c.x, b.x - c.x].map(v => v.toFixed(0)));
     assert.ok(until(g, () => g.over, 30), '接著照原本的流程上岸');

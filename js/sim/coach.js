@@ -1,8 +1,8 @@
-import { SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, CHECK_FAR_M } from "../rules.js?v=1.0.122";
-import { SPECIES } from "../species.js?v=1.0.122";
-import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.122";
-import { randIn, clamp, normCdf } from "../util.js?v=1.0.122";
-import { PH } from "./types.js?v=1.0.122";
+import { SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, CHECK_FAR_M } from "../rules.js?v=1.0.123";
+import { SPECIES } from "../species.js?v=1.0.123";
+import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.123";
+import { randIn, clamp, normCdf } from "../util.js?v=1.0.123";
+import { PH } from "./types.js?v=1.0.123";
 function coachDist(c, d) {
   return Math.hypot(Math.max(Math.abs(d.x - c.x) - 8, 0), Math.max(Math.abs(d.y - c.y) - 3, 0));
 }
@@ -62,6 +62,11 @@ function findDetour(g, dir, tx, goal) {
   return void 0;
 }
 function coachGo(g, tx, wantY, step, dt) {
+  const x0 = g.coach.x;
+  coachStep(g, tx, wantY, step, dt);
+  if (Math.abs(g.coach.x - x0) > 0.01) g.coach.dir = g.coach.x > x0 ? 1 : -1;
+}
+function coachStep(g, tx, wantY, step, dt) {
   const c = g.coach, dir = tx < c.x ? -1 : 1;
   if (c.path?.length && (c.pfor || c.pdir === dir)) {
     let left = Math.min(step, COACH_BASE * DETOUR_V * dt);

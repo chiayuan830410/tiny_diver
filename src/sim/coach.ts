@@ -69,6 +69,11 @@ function findDetour(g: Game, dir: number, tx: number, goal?: (x: number, y: numb
 }
 /** 往 tx 那一側游一步（水平最多 step 像素），深度往 wantY 靠。被地形擋住就找路繞過去（規格 6「閃躲地形」） */
 export function coachGo(g: Game, tx: number, wantY: number, step: number, dt: number): void {
+  const x0 = g.coach.x;
+  coachStep(g, tx, wantY, step, dt);
+  if (Math.abs(g.coach.x - x0) > 0.01) g.coach.dir = g.coach.x > x0 ? 1 : -1;   // 臉朝實際游的方向（照著路往回退時不會倒著游）
+}
+function coachStep(g: Game, tx: number, wantY: number, step: number, dt: number): void {
   const c = g.coach, dir = tx < c.x ? -1 : 1;
   if (c.path?.length && (c.pfor || c.pdir === dir)) {   // 照著路走
     let left = Math.min(step, COACH_BASE * DETOUR_V * dt);
