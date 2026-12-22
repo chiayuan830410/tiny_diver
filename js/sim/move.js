@@ -1,6 +1,6 @@
-import { DIVER_SPEED, DIVER_HW, DIVER_HH, DPV_MULT, SAND_Y, CHARGE_T, REACH_T, REACH_MIN, REACH_MAX } from "../rules.js?v=1.0.128";
-import { solidAt } from "../terrain.js?v=1.0.128";
-import { clamp } from "../util.js?v=1.0.128";
+import { DIVER_SPEED, DIVER_HW, DIVER_HH, DPV_MULT, SAND_Y, CHARGE_T, REACH_T, REACH_MIN, REACH_MAX } from "../rules.js?v=1.0.129";
+import { solidAt } from "../terrain.js?v=1.0.129";
+import { clamp } from "../util.js?v=1.0.129";
 const diverSpeed = (reaching, charging, dpv) => DIVER_SPEED * (reaching ? 0.2 : charging ? 0.6 : 1) * (dpv ? DPV_MULT : 1);
 const diverBlocked = (seed, x, y) => solidAt(seed, x, y, DIVER_HW, DIVER_HH);
 function moveDiver(seed, p, dx, dy, sp, dt) {

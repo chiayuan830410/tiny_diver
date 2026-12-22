@@ -14,7 +14,7 @@ const { PH } = await import('../js/sim/types.js' + V);
 const { SPECIES, SP } = await import('../js/species.js' + V);
 const { solidAt, landmark, LM_SOLID, groundY, lineBlocked, gh, feature, coralAt, terrainLab, ZONE } = await import('../js/terrain.js' + V);
 const R = await import('../js/rules.js' + V);
-const { bonusMult, fmt } = await import('../js/util.js' + V);
+const { bonusMult, fmt, rngLab, useRng, rnd } = await import('../js/util.js' + V);
 
 const DT = 1 / 30, S = R.SAND_Y;
 terrainLab.leftBare = true;   // 規則測試需要一塊沒有地形的地方擺生物：把下水點左邊變回空沙地（遊戲裡左邊有地形，見最後一條測試）
@@ -34,7 +34,7 @@ function reach(g, hold = 1.05, id = 'P0') {
   d.inp = { dx: 0, dy: 0, k: 1 }; run(g, hold);
   d.inp = { dx: 0, dy: 0, k: 0 }; run(g, 0.5);
 }
-const withRandom = (v, fn) => { const o = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = o; } };
+const withRandom = (v, fn) => { const o = Math.random; Math.random = () => v; rngLab.fixed = v; try { return fn(); } finally { Math.random = o; rngLab.fixed = undefined; } };
 const evs = (g, kind) => g.ev.filter(e => e[0] === kind);
 /** 放一群魚。school() 現在照群中心那個深度的機率（depthFit）決定放不放，測試要的是「一定有這群」，所以放不下就重擲 */
 function school(g, key, x, y, n, tight) {
@@ -1011,4 +1011,24 @@ test('教練抓人不會懸在人的正上方不動；岸潛拖人有時間上�
     let t = 0; for (; t < 200 && !g.over; t += 1) run(g, 1);
     assert.ok(g.over, `岸潛 seed ${seed}：${t} 秒內結束（階段 ${g.ph}、氣瓶 ${g.air.toFixed(0)}）`);
   }
+});
+
+test('每隻生物自己一條亂數：同一隻在同樣的狀況下，不管旁邊有誰、先算誰，走的路一模一樣；亂數狀態不同就不一樣（規格 1）', () => {
+  const keys = ['turtle', 'star', 'humpback', 'octo', 'puffer'].filter(k => SP[k] !== undefined);
+  const play = (order, extra, seedOf) => {
+    const g = mk(); me(g).x = -200; me(g).y = 60; g.coach.x = -80;
+    const made = new Map();
+    for (const k of order) { useRng({ rng: seedOf(k) }); const c = addCreature(g, k, -200 + keys.indexOf(k) * 70 - 140, k === 'humpback' ? 80 : S - 6); useRng(null); c.rng = seedOf(k); made.set(k, c); }   // 出生時擲的骰子（憋氣計時等）也固定，兩次才是同樣的起點
+    for (let i = 0; i < extra; i++) addCreature(g, 'star', 500 + i * 30, S - 4);   // 旁邊多幾隻不相干的
+    const path = new Map(keys.map(k => [k, []]));
+    run(g, 40, i => { if (i % 15 === 0) for (const k of keys) path.get(k).push(made.get(k).x.toFixed(3) + ',' + made.get(k).y.toFixed(3) + ',' + made.get(k).st); });
+    return path;
+  };
+  const seedOf = k => 1000 + keys.indexOf(k) * 7919;
+  const a = play(keys, 0, seedOf), b = play([...keys].reverse(), 6, seedOf), c = play(keys, 0, k => seedOf(k) + 1);
+  assert.ok(keys.length >= 4, '測到的種類 ' + keys);
+  for (const k of keys) assert.deepEqual(b.get(k), a.get(k), SPECIES[SP[k]].name + '：順序相反、旁邊多 6 隻，路線還是一樣');
+  assert.ok(keys.some(k => c.get(k).join() !== a.get(k).join()), '亂數狀態不同，至少有一種走的路不一樣（確認真的有用到亂數）');
+  useRng({ rng: 42 }); const x = [rnd(), rnd(), rnd()]; useRng({ rng: 42 }); const y = [rnd(), rnd(), rnd()]; useRng(null);
+  assert.deepEqual(x, y); assert.ok(x.every(v => v >= 0 && v < 1) && new Set(x).size === 3, '同樣的狀態出同樣的數列 ' + x);
 });

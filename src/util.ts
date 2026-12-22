@@ -1,4 +1,19 @@
-export const rand = (a: number, b: number) => a + Math.random() * (b - a);
+/** 身上帶著自己那一條亂數的東西（生物）。rng：亂數的狀態，32 位元整數 */
+export interface RngOwner { rng: number }
+/** 測試用：設了 fixed，所有亂數都回這個值 */
+export const rngLab: { fixed?: number } = {};
+let owner: RngOwner | null = null;
+/** 接下來的亂數用誰的：給一隻生物就用牠自己的那一條（可重現），給 null 用共用的 Math.random。回傳原本用的，方便換回去 */
+export function useRng(o: RngOwner | null): RngOwner | null { const was = owner; owner = o; return was; }
+/** 0～1 的亂數。模擬裡一律用這個，不直接用 Math.random */
+export function rnd(): number {
+  if (rngLab.fixed !== undefined) return rngLab.fixed;
+  if (!owner) return Math.random();
+  let t = (owner.rng = (owner.rng + 0x6D2B79F5) | 0);   // mulberry32
+  t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+export const rand = (a: number, b: number) => a + rnd() * (b - a);
 export const randIn = (r: [number, number]) => rand(r[0], r[1]);
 export const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 export const r1 = (v: number) => Math.round(v * 10) / 10;

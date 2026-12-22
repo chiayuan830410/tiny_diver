@@ -1,10 +1,10 @@
-import { SPECIES } from "../species.js?v=1.0.128";
-import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.128";
-import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_WITH_R, SCARE_T } from "../rules.js?v=1.0.128";
-import { clamp } from "../util.js?v=1.0.128";
-import { PH } from "./types.js?v=1.0.128";
-import { tryMove, tooShallow, depthBand, bodyRoom } from "./creatures.js?v=1.0.128";
-import { leapNow, leapOnTimer } from "./surfacing.js?v=1.0.128";
+import { SPECIES } from "../species.js?v=1.0.129";
+import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.129";
+import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_WITH_R, SCARE_T } from "../rules.js?v=1.0.129";
+import { clamp, rnd, useRng } from "../util.js?v=1.0.129";
+import { PH } from "./types.js?v=1.0.129";
+import { tryMove, tooShallow, depthBand, bodyRoom } from "./creatures.js?v=1.0.129";
+import { leapNow, leapOnTimer } from "./surfacing.js?v=1.0.129";
 let phase = 0;
 const TRAVEL_DIR = -1;
 const flow = (g, x) => 0.5 + 0.5 * Math.sin(g.time * 0.07 + x * 2e-3 + g.seed);
@@ -35,6 +35,7 @@ function stepSchools(g, active, divers, dt) {
   const turns = n > 1200 ? 3 : n > 500 ? 2 : 1;
   phase++;
   for (let i = 0; i < n; i++) {
+    useRng(fish[i]);
     const c = fish[i], s = SPECIES[c.sp], P = s.school;
     if (turns > 1 && (c.id + phase) % turns) {
       ax[i] = c.fx ?? 0;
@@ -82,7 +83,7 @@ function stepSchools(g, active, divers, dt) {
       fy += (sumY / cnt - c.y) * P.coh;
     }
     const want = clamp(P.urge + (flow(g, c.x) - 0.5) * 0.8, 0, 1);
-    du[i] = ((cnt ? sumU / cnt - c.urge : 0) * 1.5 + (want - c.urge) * 0.5 + (Math.random() - 0.5) * 0.7) * dt * turns;
+    du[i] = ((cnt ? sumU / cnt - c.urge : 0) * 1.5 + (want - c.urge) * 0.5 + (rnd() - 0.5) * 0.7) * dt * turns;
     fx += TRAVEL_DIR * P.travel * c.urge;
     let fear = P.fear;
     if (P.escort) {
@@ -182,6 +183,7 @@ function stepSchools(g, active, divers, dt) {
     ay[i] = c.fy = fy;
   }
   for (let i = 0; i < n; i++) {
+    useRng(fish[i]);
     const c = fish[i], P = SPECIES[c.sp].school;
     c.urge = clamp(c.urge + du[i], 0, 1);
     c.vx += ax[i] * dt;
@@ -193,7 +195,7 @@ function stepSchools(g, active, divers, dt) {
     c.scare = c.panic > 0 ? SCARE_T : Math.max(0, (c.scare ?? 0) - dt);
     const S0 = SPECIES[c.sp];
     if (S0.leapEvery) {
-      const was = c.lcd ?? Math.random() * S0.leapEvery[1];
+      const was = c.lcd ?? rnd() * S0.leapEvery[1];
       c.lcd = was - dt;
       if (was > 0 && c.lcd <= 0 && S0.leapWith) {
         let n2 = S0.leapWith;

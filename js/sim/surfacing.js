@@ -22,11 +22,11 @@ import {
   SPLASH_BODY,
   SPLASH_MAX,
   SPLASH_OUT
-} from "../rules.js?v=1.0.128";
-import { SPECIES } from "../species.js?v=1.0.128";
-import { groundY, solidAt } from "../terrain.js?v=1.0.128";
-import { clamp, randIn, r1 } from "../util.js?v=1.0.128";
-import { restY, settle, tooShallow } from "./creatures.js?v=1.0.128";
+} from "../rules.js?v=1.0.129";
+import { SPECIES } from "../species.js?v=1.0.129";
+import { groundY, solidAt } from "../terrain.js?v=1.0.129";
+import { clamp, randIn, r1, rnd } from "../util.js?v=1.0.129";
+import { restY, settle, tooShallow } from "./creatures.js?v=1.0.129";
 const Y_WATER = SURFACE_Y + 2;
 const S = (s) => (1 - Math.cos(Math.PI * clamp(s, 0, 1))) / 2;
 const dS = (s) => s <= 0 || s >= 1 ? 0 : Math.PI * Math.sin(Math.PI * s) / 2;
@@ -89,7 +89,7 @@ const motion = (c, s) => c.cruise ? { dir: Math.sign(c.cruise.vx) || 1, v0: Math
 function beginBreath(g, c, fast = false, toward) {
   const s = SPECIES[c.sp], m = motion(c, s), dir = toward ?? m.dir, top = Math.max(7, Math.min(s.hh, 12) - 2);
   const tu = Math.max(0.6, (c.y - top) / (fast ? BREATH_V_FAST : BREATH_V)), hold = s.skim ? SKIM_T : s.fluke !== void 0 ? 0 : BREATH_T;
-  const fluke = Math.random() < (s.fluke ?? 0), rests = m.v0 === 0;
+  const fluke = rnd() < (s.fluke ?? 0), rests = m.v0 === 0;
   const make = (d, v0, drift2) => {
     const y1 = rests ? restY(g, s.key, c.x + d * drift2) : c.y;
     return { kind: "breath", t: 0, x0: c.x, y0: c.y, dir: d, v0, top, y1, tu, hold, td: Math.max(0.6, (y1 - top) / BREATH_V), drift: drift2, fluke };

@@ -1,12 +1,12 @@
-import { BOAT_DAY_P, BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP, SHORE_ENTRY_T, SHORE_GO_T, SURFACE_Y } from "../rules.js?v=1.0.128";
-import { sandY, SHORE_START_X } from "../terrain.js?v=1.0.128";
-import { rand, randIn } from "../util.js?v=1.0.128";
-import { PH } from "./types.js?v=1.0.128";
-import { stepDive, stepEntry, BOAT_X, DECK_Y, ENTRY_GAP } from "./dive.js?v=1.0.128";
-import { stepCoach } from "./coach.js?v=1.0.128";
-import { spawnAround } from "./spawn.js?v=1.0.128";
-import { stepCreatures } from "./creatures.js?v=1.0.128";
-import { stepDiver } from "./touch.js?v=1.0.128";
+import { BOAT_DAY_P, BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP, SHORE_ENTRY_T, SHORE_GO_T, SURFACE_Y } from "../rules.js?v=1.0.129";
+import { sandY, SHORE_START_X } from "../terrain.js?v=1.0.129";
+import { rand, randIn, rnd } from "../util.js?v=1.0.129";
+import { PH } from "./types.js?v=1.0.129";
+import { stepDive, stepEntry, BOAT_X, DECK_Y, ENTRY_GAP } from "./dive.js?v=1.0.129";
+import { stepCoach } from "./coach.js?v=1.0.129";
+import { spawnAround } from "./spawn.js?v=1.0.129";
+import { stepCreatures } from "./creatures.js?v=1.0.129";
+import { stepDiver } from "./touch.js?v=1.0.129";
 function newDiver(id, i, seed = 1) {
   const shore = seed < 0, sx = -34 - i * 9;
   return {
@@ -33,14 +33,14 @@ function newDiver(id, i, seed = 1) {
   };
 }
 function rollDive() {
-  const r = Math.random();
+  const r = rnd();
   if (r < BOAT_DAY_P) return { shore: false, night: false };
   const rest = [{ shore: false, night: true }, { shore: true, night: false }, { shore: true, night: true }];
   return rest[Math.min(2, Math.floor((r - BOAT_DAY_P) / (1 - BOAT_DAY_P) * 3))];
 }
 function newGame(players, seed0, night0) {
   const roll = rollDive();
-  const seed = seed0 ?? (1 + Math.floor(Math.random() * 9e4)) * (roll.shore ? -1 : 1), night = night0 ?? (seed0 === void 0 && roll.night);
+  const seed = seed0 ?? (1 + Math.floor(rnd() * 9e4)) * (roll.shore ? -1 : 1), night = night0 ?? (seed0 === void 0 && roll.night);
   const shore = seed < 0;
   const g = {
     seed,

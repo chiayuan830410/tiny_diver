@@ -2,7 +2,7 @@
 import { SPECIES, SP, Species, NIGHT_OF } from '../species.js';
 import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, LEAP_RETRY } from '../rules.js';
 import { solidAt, groundY, roofGap, sandY, feature } from '../terrain.js';
-import { rand, randIn, clamp, r1 } from '../util.js';
+import { rand, randIn, clamp, r1, rnd, useRng } from '../util.js';
 import { Game, Creature, Diver, CState, PH } from './types.js';
 import { stepSchools } from './boids.js';
 import { beginBreath, leapOnTimer, stepTrip } from './surfacing.js';
@@ -12,7 +12,7 @@ export function addCreature(g: Game, key: string, x: number, y: number, init: Pa
   const sp = SP[key], s = SPECIES[sp];
   const st: CState = s.move === 'school' ? 'school' : s.move === 'cruise' ? 'cruise' : 'idle';
   const c: Creature = {
-    id: g.cid++, sp, x, y, vx: 0, vy: 0, st, t: 0, ph: Math.random() * 6.28,
+    id: g.cid++, rng: (rnd() * 4294967296) | 0, sp, x, y, vx: 0, vy: 0, st, t: 0, ph: rnd() * 6.28,
     urge: s.school ? s.school.urge : 0, panic: 0, pose: 0, puff: 0, up: 0, ux: 0, uy: 0,
     target: 0, who: '', tx: 0, ty: 0, rs: 0, bit: false, pcd: -1, ccd: 0, air: s.breath ? rand(0.3, 1) * s.breath[1] : 0, feed: 0, tb: {}, cb: {}, shown: false, dead: false,
   };
@@ -169,11 +169,16 @@ function scare(g: Game, c: Creature, fromX: number): void {
     else if (q.st === 'idle' || q.st === 'cruise') startFlee(g, q, q.x >= fromX ? 1 : -1, 40, rand(-8, 8));
   }
 }
+/** 被摸到的反應（用牠自己的亂數） */
 export function onTouched(g: Game, c: Creature, d: Diver): void {
+  const was = useRng(c);
+  try { react(g, c, d); } finally { useRng(was); }
+}
+function react(g: Game, c: Creature, d: Diver): void {
   const s = SPECIES[c.sp], dir = c.x >= d.x ? 1 : -1;
   if (s.ride) c.ccd = 5;                                                  // 䲟魚被摸會鬆開，過幾秒才再找宿主
   if (s.venom) hurt(g, d, s.venom.cost, s.venom.text, 0.7);
-  if (s.bite && Math.random() < s.bite.p) hurt(g, d, s.bite.cost, s.bite.text, 0.7);
+  if (s.bite && rnd() < s.bite.p) hurt(g, d, s.bite.cost, s.bite.text, 0.7);
   if (c.st === 'leap') return;                                            // 已經在衝出水面：照樣跳完，不改反應
   switch (s.react) {
     case 'stay': break;
@@ -183,7 +188,7 @@ export function onTouched(g: Game, c: Creature, d: Diver): void {
     case 'ink': g.inks.push({ x: c.x, y: c.y, born: g.time }); g.ev.push(['k', 0, r1(c.x), r1(c.y)]); startFlee(g, c, dir, s.fleeSpeed ?? 60, -6); break;
     case 'surface': beginBreath(g, c, true, dir); break;
     case 'attack':
-      if (s.attack && Math.random() < s.attack.p) { c.st = 'warn'; c.t = s.attack.tele; c.who = d.id; c.tx = d.x; c.ty = d.y; c.bit = false; }   // 鎖定潛水員被摸當下的位置
+      if (s.attack && rnd() < s.attack.p) { c.st = 'warn'; c.t = s.attack.tele; c.who = d.id; c.tx = d.x; c.ty = d.y; c.bit = false; }   // 鎖定潛水員被摸當下的位置
       else startFlee(g, c, dir, 45);
       break;
     case 'flee': startFlee(g, c, dir, s.fleeSpeed ?? 45, c.y > groundY(g.seed, c.x) - 10 ? 0 : -4); scare(g, c, d.x); break;
@@ -281,7 +286,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
         if (ahead < here && ahead < need) cr.vx = -cr.vx;
         if (c.y < dl) cr.by += 14 * dt;   // 已經比常出現的深度淺：慢慢游回去
       }
-      if (s.leapEvery && (c.lcd = (c.lcd ?? Math.random() * s.leapEvery[1]) - dt) <= 0 && leapOnTimer(g, c, dt)) break;   // 會自己跳的：時間到就去跳
+      if (s.leapEvery && (c.lcd = (c.lcd ?? rnd() * s.leapEvery[1]) - dt) <= 0 && leapOnTimer(g, c, dt)) break;   // 會自己跳的：時間到就去跳
       if (tick && s.prey) { seekPrey(g, c, s); tryHunt(g, c, s); }
       if (tick && s.curious) {   // 好奇：附近有人就游過去繞
         const d = divers.find(q => Math.abs(q.x - c.x) < 95 && Math.abs(q.y - c.y) < 70);
@@ -388,12 +393,14 @@ export function stepCreatures(g: Game, dt: number): void {
   stepSchools(g, active, divers, dt);
   for (const c of active) {
     const s = SPECIES[c.sp];
+    useRng(c);   // 牠的決定只用牠自己的亂數
     if (s.breath && (c.air -= dt) <= 0 && (c.st === 'idle' || c.st === 'cruise' || c.st === 'school')) {   // 憋不住了：上水面換氣
       c.air = beginBreath(g, c) ? s.breath[1] : LEAP_RETRY;   // 路線走不通就過一下再試
     }
     if (c.st === 'school') { if (tick && s.prey && c.panic <= 0) tryHunt(g, c, s); }
     else stepOne(g, c, s, dt, divers, tick);
   }
+  useRng(null);
   g.inks = g.inks.filter(k => g.time - k.born < 6);
   g.cr = g.cr.filter(c => !c.dead);
 }

@@ -13,7 +13,7 @@
 import { SPECIES } from '../species.js';
 import { floorGap, roofGap, sandY } from '../terrain.js';
 import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_WITH_R, SCARE_T } from '../rules.js';
-import { clamp, randIn } from '../util.js';
+import { clamp, randIn, rnd, useRng } from '../util.js';
 import { Game, Creature, Diver, PH } from './types.js';
 import { tryMove, tooShallow, depthBand, bodyRoom } from './creatures.js';
 import { leapNow, leapOnTimer } from './surfacing.js';
@@ -43,6 +43,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
   // 魚很多的時候，每一拍只重新決定其中一批魚要怎麼游，其他的沿用上一次的決定（每隻魚仍然是自己看自己附近）
   const turns = n > 1200 ? 3 : n > 500 ? 2 : 1; phase++;
   for (let i = 0; i < n; i++) {
+    useRng(fish[i]);   // 牠的決定只用牠自己的亂數
     const c = fish[i], s = SPECIES[c.sp], P = s.school!;
     if (turns > 1 && (c.id + phase) % turns) { ax[i] = c.fx ?? 0; ay[i] = c.fy ?? 0; continue; }
     let cnt = 0, sumX = 0, sumY = 0, sumVx = 0, sumVy = 0, sumU = 0, fx = 0, fy = 0, near = 0, chased = c.scare ?? 0;
@@ -69,7 +70,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     // 4. 想移動的程度：受同伴影響、慢慢回到這種魚平常的程度、再加一點隨機
     //    「平常的程度」會跟著海流變：流強的時候頂流往前游，流弱的時候留在原地繞
     const want = clamp(P.urge + (flow(g, c.x) - 0.5) * 0.8, 0, 1);
-    du[i] = ((cnt ? sumU / cnt - c.urge : 0) * 1.5 + (want - c.urge) * 0.5 + (Math.random() - 0.5) * 0.7) * dt * turns;
+    du[i] = ((cnt ? sumU / cnt - c.urge : 0) * 1.5 + (want - c.urge) * 0.5 + (rnd() - 0.5) * 0.7) * dt * turns;
     fx += TRAVEL_DIR * P.travel * c.urge;
     // 8. 水裡有飼料（安全停留時教練灑的）：聞到的魚會游過去搶，這時候比較不怕人
     let fear = P.fear;
@@ -130,6 +131,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
   }
 
   for (let i = 0; i < n; i++) {
+    useRng(fish[i]);   // 牠的決定只用牠自己的亂數
     const c = fish[i], P = SPECIES[c.sp].school!;
     c.urge = clamp(c.urge + du[i], 0, 1);
     c.vx += ax[i] * dt; c.vy += ay[i] * dt;
@@ -140,7 +142,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     c.scare = c.panic > 0 ? SCARE_T : Math.max(0, (c.scare ?? 0) - dt);
     const S0 = SPECIES[c.sp];
     if (S0.leapEvery) {   // 會自己跳的：各自計時
-      const was = c.lcd ?? Math.random() * S0.leapEvery[1];   // 第一次：0～最長間隔之間隨機（剛游進來的也可能很快就跳）
+      const was = c.lcd ?? rnd() * S0.leapEvery[1];   // 第一次：0～最長間隔之間隨機（剛游進來的也可能很快就跳）
       c.lcd = was - dt;
       if (was > 0 && c.lcd <= 0 && S0.leapWith) {   // 結伴跳：帶附近的同伴一起
         let n = S0.leapWith;

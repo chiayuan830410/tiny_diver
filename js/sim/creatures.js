@@ -1,15 +1,16 @@
-import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.128";
-import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, LEAP_RETRY } from "../rules.js?v=1.0.128";
-import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.128";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.128";
-import { PH } from "./types.js?v=1.0.128";
-import { stepSchools } from "./boids.js?v=1.0.128";
-import { beginBreath, leapOnTimer, stepTrip } from "./surfacing.js?v=1.0.128";
+import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.129";
+import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, LEAP_RETRY } from "../rules.js?v=1.0.129";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.129";
+import { rand, randIn, clamp, r1, rnd, useRng } from "../util.js?v=1.0.129";
+import { PH } from "./types.js?v=1.0.129";
+import { stepSchools } from "./boids.js?v=1.0.129";
+import { beginBreath, leapOnTimer, stepTrip } from "./surfacing.js?v=1.0.129";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
   const c = {
     id: g.cid++,
+    rng: rnd() * 4294967296 | 0,
     sp,
     x,
     y,
@@ -17,7 +18,7 @@ function addCreature(g, key, x, y, init = {}) {
     vy: 0,
     st,
     t: 0,
-    ph: Math.random() * 6.28,
+    ph: rnd() * 6.28,
     urge: s.school ? s.school.urge : 0,
     panic: 0,
     pose: 0,
@@ -236,10 +237,18 @@ function scare(g, c, fromX) {
   }
 }
 function onTouched(g, c, d) {
+  const was = useRng(c);
+  try {
+    react(g, c, d);
+  } finally {
+    useRng(was);
+  }
+}
+function react(g, c, d) {
   const s = SPECIES[c.sp], dir = c.x >= d.x ? 1 : -1;
   if (s.ride) c.ccd = 5;
   if (s.venom) hurt(g, d, s.venom.cost, s.venom.text, 0.7);
-  if (s.bite && Math.random() < s.bite.p) hurt(g, d, s.bite.cost, s.bite.text, 0.7);
+  if (s.bite && rnd() < s.bite.p) hurt(g, d, s.bite.cost, s.bite.text, 0.7);
   if (c.st === "leap") return;
   switch (s.react) {
     case "stay":
@@ -263,7 +272,7 @@ function onTouched(g, c, d) {
       beginBreath(g, c, true, dir);
       break;
     case "attack":
-      if (s.attack && Math.random() < s.attack.p) {
+      if (s.attack && rnd() < s.attack.p) {
         c.st = "warn";
         c.t = s.attack.tele;
         c.who = d.id;
@@ -420,7 +429,7 @@ function stepOne(g, c, s, dt, divers, tick) {
         if (ahead < here && ahead < need) cr.vx = -cr.vx;
         if (c.y < dl) cr.by += 14 * dt;
       }
-      if (s.leapEvery && (c.lcd = (c.lcd ?? Math.random() * s.leapEvery[1]) - dt) <= 0 && leapOnTimer(g, c, dt)) break;
+      if (s.leapEvery && (c.lcd = (c.lcd ?? rnd() * s.leapEvery[1]) - dt) <= 0 && leapOnTimer(g, c, dt)) break;
       if (tick && s.prey) {
         seekPrey(g, c, s);
         tryHunt(g, c, s);
@@ -592,6 +601,7 @@ function stepCreatures(g, dt) {
   stepSchools(g, active, divers, dt);
   for (const c of active) {
     const s = SPECIES[c.sp];
+    useRng(c);
     if (s.breath && (c.air -= dt) <= 0 && (c.st === "idle" || c.st === "cruise" || c.st === "school")) {
       c.air = beginBreath(g, c) ? s.breath[1] : LEAP_RETRY;
     }
@@ -599,6 +609,7 @@ function stepCreatures(g, dt) {
       if (tick && s.prey && c.panic <= 0) tryHunt(g, c, s);
     } else stepOne(g, c, s, dt, divers, tick);
   }
+  useRng(null);
   g.inks = g.inks.filter((k) => g.time - k.born < 6);
   g.cr = g.cr.filter((c) => !c.dead);
 }

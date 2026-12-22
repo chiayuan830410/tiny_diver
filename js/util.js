@@ -1,4 +1,19 @@
-const rand = (a, b) => a + Math.random() * (b - a);
+const rngLab = {};
+let owner = null;
+function useRng(o) {
+  const was = owner;
+  owner = o;
+  return was;
+}
+function rnd() {
+  if (rngLab.fixed !== void 0) return rngLab.fixed;
+  if (!owner) return Math.random();
+  let t = owner.rng = owner.rng + 1831565813 | 0;
+  t = Math.imul(t ^ t >>> 15, t | 1);
+  t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+  return ((t ^ t >>> 14) >>> 0) / 4294967296;
+}
+const rand = (a, b) => a + rnd() * (b - a);
 const randIn = (r) => rand(r[0], r[1]);
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const r1 = (v) => Math.round(v * 10) / 10;
@@ -38,6 +53,9 @@ export {
   normCdf,
   r1,
   rand,
-  randIn
+  randIn,
+  rnd,
+  rngLab,
+  useRng
 };
 //# sourceMappingURL=util.js.map

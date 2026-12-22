@@ -2,7 +2,7 @@
 import { SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, HAUL_MAX, TOW_PULL, SHORE_BACK_T as BACK_T, CHECK_FAR_M } from '../rules.js';
 import { SPECIES } from '../species.js';
 import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from '../terrain.js';
-import { randIn, clamp, normCdf } from '../util.js';
+import { randIn, clamp, normCdf, rnd } from '../util.js';
 import { Game, Coach, Diver, PH } from './types.js';
 
 /** 潛水員中心到教練身體的距離（像素） */
@@ -206,7 +206,7 @@ export function stepCoach(g: Game, dt: number): void {
     for (const o of g.cr) {
       if (o.shown || o.cruise || SPECIES[o.sp].school || SPECIES[o.sp].camo || o.st === 'surface' || o.y < groundY(g.seed, o.x) - 40) continue;
       const ahead = (o.x - c.x) * c.dir;
-      if (ahead > 8 && ahead < 22) { o.shown = true; if (Math.random() < SHOW_P) { c.stop = randIn(SHOW_T); c.gap = SHOW_GAP; break; } }
+      if (ahead > 8 && ahead < 22) { o.shown = true; if (rnd() < SHOW_P) { c.stop = randIn(SHOW_T); c.gap = SHOW_GAP; break; } }
     }
   }
   // 回頭：往前游 → 預警 → 回頭 → 往前游

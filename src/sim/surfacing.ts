@@ -6,7 +6,7 @@ import {
 } from '../rules.js';
 import { SPECIES, Species } from '../species.js';
 import { groundY, solidAt } from '../terrain.js';
-import { clamp, randIn, r1 } from '../util.js';
+import { clamp, randIn, r1, rnd } from '../util.js';
 import { Game, Creature, Trip, BreathTrip, LeapTrip } from './types.js';
 import { restY, settle, tooShallow } from './creatures.js';
 
@@ -88,7 +88,7 @@ const motion = (c: Creature, s: Species): { dir: number; v0: number } =>
 export function beginBreath(g: Game, c: Creature, fast = false, toward?: number): boolean {
   const s = SPECIES[c.sp], m = motion(c, s), dir = toward ?? m.dir, top = Math.max(7, Math.min(s.hh, 12) - 2);   // 大型的只有背部露出水面
   const tu = Math.max(0.6, (c.y - top) / (fast ? BREATH_V_FAST : BREATH_V)), hold = s.skim ? SKIM_T : s.fluke !== undefined ? 0 : BREATH_T;
-  const fluke = Math.random() < (s.fluke ?? 0), rests = m.v0 === 0;
+  const fluke = rnd() < (s.fluke ?? 0), rests = m.v0 === 0;
   const make = (d: number, v0: number, drift: number): BreathTrip => {
     const y1 = rests ? restY(g, s.key, c.x + d * drift) : c.y;   // 停著的回到那裡的海床；在游的回到原本的深度
     return { kind: 'breath', t: 0, x0: c.x, y0: c.y, dir: d, v0, top, y1, tu, hold, td: Math.max(0.6, (y1 - top) / BREATH_V), drift, fluke };

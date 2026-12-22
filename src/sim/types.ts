@@ -19,6 +19,7 @@ export type CState =
   | 'ride';     // 吸附在宿主身上跟著走（䲟魚）
 
 export interface Creature {
+  rng: number;             // 牠自己那一條亂數的狀態（util.ts 的 useRng／rnd）
   fx?: number; fy?: number;   // 群游：上一次算出來要往哪游（魚很多時輪流算）
   id: number;
   sp: number;              // species.ts 裡 SPECIES 的索引
