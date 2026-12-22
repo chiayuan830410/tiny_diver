@@ -1,9 +1,9 @@
-import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.70";
-import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, LEAP_RISE, LEAP_Y, LEAP_ROOM } from "../rules.js?v=1.0.70";
-import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.70";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.70";
-import { PH } from "./types.js?v=1.0.70";
-import { stepSchools } from "./boids.js?v=1.0.70";
+import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.73";
+import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, LEAP_RISE, LEAP_Y, LEAP_ROOM } from "../rules.js?v=1.0.73";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.73";
+import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.73";
+import { PH } from "./types.js?v=1.0.73";
+import { stepSchools } from "./boids.js?v=1.0.73";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -428,8 +428,9 @@ function stepOne(g, c, s, dt, divers, tick) {
         if (ahead < here && ahead < need) cr.vx = -cr.vx;
         if (c.y < dl) cr.by += 14 * dt;
       }
-      if (s.leapEvery && (c.lcd = (c.lcd ?? Math.random() * s.leapEvery[1]) - dt) <= 0 && groundY(g.seed, c.x) - SURFACE_Y > bodyRoom(s) + LEAP_ROOM) {
+      if (s.leapEvery && (c.lcd = (c.lcd ?? Math.random() * s.leapEvery[1]) - dt) <= 0 && groundY(g.seed, c.x) > cr.by + LEAP_ROOM) {
         c.lcd = randIn(s.leapEvery);
+        c.toLeap = true;
         c.st = "surface";
         c.up = 0;
         c.uy = LEAP_RISE;
@@ -543,7 +544,8 @@ function stepOne(g, c, s, dt, divers, tick) {
         } else if (!solidAt(g.seed, nx, c.y, hw, hh)) c.x = nx;
         else if (!solidAt(g.seed, c.x, ny, hw, hh)) c.y = ny;
         else c.ux = -ux;
-        if (!s.breath && s.leap && c.y < LEAP_Y) {
+        if (c.toLeap && c.y < LEAP_Y) {
+          c.toLeap = false;
           c.vx = Math.sign(ux);
           startLeap(c);
           break;
@@ -559,16 +561,13 @@ function stepOne(g, c, s, dt, divers, tick) {
         if (s.skim && c.cruise) driftX(g, c, s, c.cruise.vx * 0.6 * dt);
         if ((c.t -= dt) <= 0) {
           if (s.breath) c.air = randIn(s.breath);
-          if (Math.random() < (s.leapP ?? 0)) {
-            c.vx = Math.sign(ux);
-            startLeap(c);
-          } else if (s.school) {
+          if (s.school) {
             c.st = "school";
             c.vy = 12;
             c.vx = Math.sign(ux) * s.school.speed;
           } else {
             c.up = 2;
-            c.t = Math.random() < (s.fluke ?? 0) ? FLUKE_T : 0;
+            c.t = 0;
           }
         }
       } else if (c.cruise) {

@@ -54,9 +54,7 @@ export interface Species {
   school?: School;
   leap?: LeapKind;              // 會跳出水面，怎麼跳（軌跡在 rules.ts 的 LEAPS）
   leapEvery?: [number, number]; // 不換氣的魚：每隔幾秒自己游到水面跳一次
-  leapP?: number;               // 換氣的鯨豚：每次換完氣接著跳的機率
   blow?: { h: number; w: number; lean?: number };   // 換氣時噴水氣（鯨豚）：高、寬（像素）、每升高 1 像素往前偏多少
-  fluke?: number;               // 換完氣下潛時舉尾的機率
   skim?: boolean;               // 上水面是為了濾食（鯨鯊）：在水面往前游一段，不噴氣
   camo?: boolean;               // 偽裝：平常幾乎看不到，靠很近才看得清楚
   cleaner?: boolean;            // 清潔站的主人
@@ -226,11 +224,11 @@ export const SPECIES: Species[] = [
   { key: 'bait', name: '鏽眼銀帶鯡', fine: 5, hw: 2, hh: 1, left: true, move: 'school', react: 'flee',
     school: { n: [16, 26], sense: 26, sepR: 5, speed: 14, sep: 60, ali: 1.2, coh: 0.6, fear: 26, travel: 6, urge: 0.35, stay: 0.5 },
     rows: ['ess.', '.sst'], pal: { s: '#e6eef5', e: '#000', t: '#b8c4d0' } },
-  { key: 'dolphin', blow: { h: 4, w: 2 }, leap: 'spin', leapP: 0.5, breath: [14, 22], rare: 'B', name: '長吻飛旋海豚', fine: 300, hw: 10, hh: 4, left: true, isProtected: true, move: 'school', react: 'flee',
+  { key: 'dolphin', blow: { h: 4, w: 2 }, leap: 'spin', leapEvery: [20, 45], breath: [14, 22], rare: 'B', name: '長吻飛旋海豚', fine: 300, hw: 10, hh: 4, left: true, isProtected: true, move: 'school', react: 'flee',
     school: { n: [3, 5], sense: 70, sepR: 16, speed: 22, sep: 30, ali: 1.5, coh: 0.8, fear: 24, travel: 12, urge: 0.9, stay: 0 },
     prey: { keys: ['bait', 'flying', 'sgt', 'grunt'], range: 85, speed: 145, cd: [8, 14] },
     rows: ['........dd..........', '.......dddd.........', '...ddddddddddd......', '.dddeddddddddddd...t', 'bbddddddddddddddd.tt', '..wwwwwwwwwwddddddt.', '....wwwwww...ddd....', '......d.............'], pal: { d: '#6f8aa3', w: '#dfe7ee', b: '#8fa5b8', e: '#000', t: '#5d778f' } },
-  { key: 'bluewhale', blow: { h: 38, w: 3 }, fluke: 0.2, breath: [30, 45], rare: 'S', name: '藍鯨', fine: 300, hw: 95, hh: 11, left: true, isProtected: true, move: 'cruise', react: 'stay',
+  { key: 'bluewhale', blow: { h: 38, w: 3 }, breath: [30, 45], rare: 'S', name: '藍鯨', fine: 300, hw: 95, hh: 11, left: true, isProtected: true, move: 'cruise', react: 'stay',
     rows: blueWhaleRows(), pal: { b: '#4f6f8f', w: '#c9d6e2', g: '#a9bccd', m: '#6f8dab', e: '#000' } },
   // 旗魚：大洋性，單獨在上層快速巡游，會繞著小魚群打轉再衝進去
   { key: 'sail', leap: 'jump', leapEvery: [20, 40], rare: 'A', name: '雨傘旗魚', fine: 100, hw: 13, hh: 4, left: true, move: 'cruise', react: 'flee', fleeSpeed: 90,
@@ -366,11 +364,11 @@ export const SPECIES: Species[] = [
     pal: { s: '#5f6f86', w: '#e9edf1', e: '#000', x: '#48566a', k: '#5f6f86' } },
   { key: 'nurse', rare: 'B', name: '鏽鬚鯊', fine: 100, hw: 11, hh: 2.5, left: true, move: 'still', react: 'flee', bite: { p: 0.2, cost: 30, text: '被鏽鬚鯊咬' }, fleeSpeed: 28, bottom: true,
     rows: ['.......ss......ss.....', '..sssssssssssssssss...', 'sesssssssssssssssssssk', '.ssssssssssss....sskkk', '..s...s...............'], pal: { s: '#b08a5a', e: '#000', k: '#8a6a40' } },
-  { key: 'humpback', blow: { h: 30, w: 9 }, leap: 'breach', leapP: 0.4, breath: [30, 45], rare: 'S', name: '大翅鯨', fine: 300, hw: 70, hh: 10, left: true, isProtected: true, move: 'cruise', react: 'stay',
+  { key: 'humpback', blow: { h: 30, w: 9 }, leap: 'breach', leapEvery: [25, 50], breath: [30, 45], rare: 'S', name: '大翅鯨', fine: 300, hw: 70, hh: 10, left: true, isProtected: true, move: 'cruise', react: 'stay',
     rows: blueWhaleRows(150, 28), pal: { b: '#2f3640', w: '#e8eef5', g: '#c9d6e2', m: '#4a5563', e: '#000' } },
-  { key: 'sperm', leap: 'breach', leapP: 0.2, blow: { h: 34, w: 5, lean: 0.7 }, fluke: 1, breath: [60, 90], rare: 'S', name: '抹香鯨', fine: 300, hw: 70, hh: 11, left: true, isProtected: true, move: 'cruise', react: 'stay',
+  { key: 'sperm', leap: 'breach', leapEvery: [45, 90], blow: { h: 34, w: 5, lean: 0.7 }, breath: [60, 90], rare: 'S', name: '抹香鯨', fine: 300, hw: 70, hh: 11, left: true, isProtected: true, move: 'cruise', react: 'stay',
     rows: blueWhaleRows(150, 30), pal: { b: '#6b6258', w: '#8a8076', g: '#7a7066', m: '#5a5148', e: '#000' } },
-  { key: 'orca', blow: { h: 10, w: 4 }, leap: 'arc', leapP: 0.4, breath: [20, 30], rare: 'S', name: '虎鯨', fine: 300, hw: 15, hh: 4.5, left: true, isProtected: true, move: 'school', react: 'flee',
+  { key: 'orca', blow: { h: 10, w: 4 }, leap: 'arc', leapEvery: [40, 80], breath: [20, 30], rare: 'S', name: '虎鯨', fine: 300, hw: 15, hh: 4.5, left: true, isProtected: true, move: 'school', react: 'flee',
     school: { n: [2, 4], sense: 110, sepR: 28, speed: 22, sep: 30, ali: 1.5, coh: 0.6, fear: 26, travel: 12, urge: 0.9, stay: 0 },
     prey: { keys: ['tuna', 'dolphin'], range: 100, speed: 150, cd: [12, 20] },
     rows: ['.............kk...............', '............kkk...............', '....kkkkkkkkkkkkkkkk..........', '..kkkkwwkkkkkkkkkkkkkkk.....kk', '.kkekkwwkkkkkkkkkkkkkkkkk..kkk', 'kkkkkkkkkkkkkkkkkkkkkkkkkkkkk.', '.wwwwwwwwwwwwwwkkkkkkkk....kkk', '...wwwwwwwwww...............kk', '.......kk.....................'],
