@@ -144,6 +144,7 @@ function drawSeabed(cx: number, cy: number, t: number): number {
 
 /** 會舉尾的鯨（資料裡有 fluke）換氣前後的姿勢（規格 8.4「水面上的動作」）：身體跟著游的方向斜，舉尾時頭多栽一點 */
 const WHALE_TILT = 0.45, FLUKE_TILT = 0.6, TILT_EASE = 0.06, BEND_LEAD = 0.8, BEND_MAX = 0.3;
+const FLAP_RATE = 10;   // 魟在空中拍胸鰭的快慢（弧度/秒；約每秒 3 下）
 const SEG = 3;   // 彎的身體一段切幾像素寬
 /** 把身體畫成斜的、彎的：切成一小段一小段，沿著一條弧線排。
  *  angle：整隻斜幾弧度（正的＝頭朝下）；bend：頭比尾巴多斜幾弧度的一半（正的＝拱背）；squash：上下壓扁（負的＝翻面） */
@@ -167,6 +168,7 @@ function drawBody(img: CanvasImageSource, x: number, y: number, w: number, h: nu
 function leapPose(kind: LeapKind | undefined, dx: number, dy: number, t: number): [number, number, number] | null {
   const a = dx || dy ? Math.atan2(dy, Math.abs(dx) + 0.01) : -Math.PI / 4;   // 現在飛的方向：-π/2 往上 … π/2 往下（剛起跳還沒有位移時當作斜著往上）
   if (kind === 'spin') return [a, Math.cos(t * 21), 0];   // 沿身體長軸翻轉：上下壓扁再翻面，一圈約 0.3 秒
+  if (kind === 'flop') return [0, 0.3 + 0.7 * Math.abs(Math.cos(t * FLAP_RATE)), 0];   // 魟：身體水平，在空中拍動胸鰭（上下壓扁再張開）
   if (kind === 'arc') return [a, 1, 0.45 * Math.cos(a)];   // 身體跟著飛的方向轉，整隻順著弧線彎（最高點彎最多）
   if (kind === 'breach') {   // 上升時肚子朝下，最高點附近翻半圈，落水時肚子朝上、微微後仰
     const roll = Math.cos(a + Math.PI / 2), flat = Math.sign(roll || 1) * Math.max(Math.abs(roll), 0.4);
