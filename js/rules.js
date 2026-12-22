@@ -93,6 +93,7 @@ const SPLASH_BODY = 5, SPLASH_MAX = 6;
 const LEAP_RUSH = 3, LEAP_RUSH_R = 100;
 const LEAP_CLIMB = 0.6;
 const LEAP_ROOM = 30;
+const LEAP_AGAIN = 8;
 const LEAP_Y = 36;
 const BREATH_T = 2.5;
 const ROLL_R = 30, ROLL_MIN = 0.45;
@@ -163,6 +164,7 @@ export {
   INK_R,
   INK_T,
   LEAPS,
+  LEAP_AGAIN,
   LEAP_CLIMB,
   LEAP_ROOM,
   LEAP_RUSH,

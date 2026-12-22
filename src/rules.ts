@@ -106,6 +106,7 @@ export const SPLASH_BODY = 5, SPLASH_MAX = 6;   // 水花大小 ＝ √(半長×
 export const LEAP_RUSH = 3, LEAP_RUSH_R = 100; // 要去跳的魚在水裡加速：離水面這麼遠（像素）開始加速，到水面附近是平常的幾倍
 export const LEAP_CLIMB = 0.6;                // 時間到要去跳的魚邊往前邊往上：往上的速度是往前速度的幾成
 export const LEAP_ROOM = 30;                  // 單獨巡游的魚要上去跳，海床要比牠巡游的深度再深幾像素
+export const LEAP_AGAIN = 8;                  // 每隻跳完幾秒內不再跳
 export const LEAP_Y = 36;                     // 離水面這麼近（像素）才跳得出去
 export const BREATH_T = 2.5;                  // 在水面換氣幾秒（會舉尾的鯨不停，見 ROLL_R）
 export const ROLL_R = 30, ROLL_MIN = 0.45;     // 會舉尾的鯨換氣走一道弧：離水面這麼近（像素）以內，上下的速度照距離變慢，最慢是原本的幾成

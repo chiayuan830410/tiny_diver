@@ -150,7 +150,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
       }
     }
     if (c.t > 0) c.t -= dt;   // 剛跳過，要隔一下才會再跳
-    else if (S0.leap && c.y < LEAP_Y && (S0.leapEvery ? (c.lcd ?? 1) <= 0 : c.panic > 0.5)) { /* 會自己跳的照牠的間隔；其他的受驚才跳 */ if (S0.leapEvery) c.lcd = randIn(S0.leapEvery); startLeap(g, c); continue; }
+    else if (S0.leap && c.y < LEAP_Y && (c.panic > 0.5 || (c.lcd ?? 1) <= 0)) { /* 靠近水面時受驚就跳；會自己跳的時間到也跳 */ if (S0.leapEvery) c.lcd = randIn(S0.leapEvery); startLeap(g, c); continue; }
     if (tooShallow(g, S0, c.x, c.x + c.vx * dt)) c.vx = 0;   // 岸潛：前面太淺就停住，不往岸邊也不掉頭（被人趕在岸邊時原地上下移動）
     if (!tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) { c.vx = -c.vx; c.vy = -c.vy * 0.5; }   // 撞到地形繞不過去就掉頭
   }

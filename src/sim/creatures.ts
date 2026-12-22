@@ -1,6 +1,6 @@
 // 生物的行為：每隻同一時間只在一個狀態（見 types.ts 的 CState），所有移動都經過 tryMove，所以不會穿牆。
 import { SPECIES, SP, Species, NIGHT_OF } from '../species.js';
-import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, BREATH_T, ROLL_R, ROLL_MIN, LEAP_CLIMB, LEAP_RUSH, LEAP_RUSH_R, SPLASH_BODY, SPLASH_MAX, SPLASH_OUT, LEAP_Y, LEAP_ROOM } from '../rules.js';
+import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, BREATH_T, ROLL_R, ROLL_MIN, LEAP_AGAIN, LEAP_CLIMB, LEAP_RUSH, LEAP_RUSH_R, SPLASH_BODY, SPLASH_MAX, SPLASH_OUT, LEAP_Y, LEAP_ROOM } from '../rules.js';
 import { solidAt, groundY, roofGap, sandY, feature } from '../terrain.js';
 import { rand, randIn, clamp, r1 } from '../util.js';
 import { Game, Creature, Diver, CState, PH } from './types.js';
@@ -397,7 +397,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       if (u < 1) { c.y = c.ty + (9 - c.ty) * u - Math.sin(Math.PI * u) * (c.ty * 0.5 + L.h); break; }
       g.ev.push(['s', 0, r1(c.x), 0, r1(splashSize(s))]); c.y = Math.max(9, topY(s));   // 水花照體型和跳法分大小
       if (c.cruise) { c.st = 'surface'; c.up = 2; c.t = 0; c.ux = Math.sign(c.vx); }   // 巡游的（鯨）：回到原本的深度
-      else { c.st = 'school'; c.t = 3; c.panic = 0.3; c.vx = Math.sign(c.vx) * 16; c.vy = 2; }
+      else { c.st = 'school'; c.t = LEAP_AGAIN; c.panic = 0.3; c.vx = Math.sign(c.vx) * 16; c.vy = 2; }
       break;
     }
     case 'clean': {   // t < 0：正在游向清潔站；t > 0：停著讓牠清
