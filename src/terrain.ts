@@ -34,11 +34,15 @@ export const LM_SOLID: Record<LandmarkType, number[][]> = {
   plane: [[12, -24, 94, -13], [4, -38, 13, -24], [2, -21, 12, -15]],                 // 飛機：機身架高，底下可以鑽
 };
 
+/** 測試用的開關：把船潛下水點左邊變回一整片空沙地（規則測試需要一塊沒有地形的地方擺生物）。遊戲裡永遠是 false */
+export const terrainLab = { leftBare: false };
+/** 這個位置（或這一格、這一段）在測試用的空沙地裡嗎 */
+const bare = (seed: number, v: number): boolean => terrainLab.leftBare && seed >= 0 && v < 0;
 export function landmark(seed: number, z: number): Landmark | null {
-  if (z < 0) return null;
+  if (z < 0 && (seed < 0 || bare(seed, z))) return null;   // 岸潛只有一邊（岸邊在左）；船潛往左、往右都有
   const h = hash((seed * 5381 + z * 9973) | 0), h2 = hash((seed * 131 + z * 7127) | 0);
-  if (z > 0 && h < 0.1) return null;
-  const pick = (Math.floor(hash((seed * 17 + 4421) | 0) * 5) + z * 2 + (hash((seed * 29 + z * 613) | 0) < 0.3 ? 1 : 0)) % 5;
+  if (z !== 0 && h < 0.1) return null;
+  const pick = (Math.floor(hash((seed * 17 + 4421) | 0) * 5) + Math.abs(z) * 2 + (hash((seed * 29 + z * 613) | 0) < 0.3 ? 1 : 0)) % 5;
   const type = LM_TYPES[pick], w = LM_W[type];
   const lx = z * ZONE + 150 + Math.floor(h2 * (ZONE - 190 - w));
   if (seed < 0 && lx - 70 < SHORE_SLOPE) return null;   // 岸潛：大地形只放在 30 公尺的平底
@@ -50,6 +54,7 @@ export function lmAt(seed: number, x: number): Landmark | null {
 }
 
 /* ---------- 礁石海床：每 6px 一根，高度由種子決定 ---------- */
+const CLEAR_X = 70;   // 船潛：下水點左右各這麼多像素是空的沙地
 export const GCOL = 6;
 const gcache = new Map<number, number>();
 /** 這個位置的礁石比沙地高出多少像素（0 = 沙地） */
@@ -60,7 +65,7 @@ export function gh(seed: number, x: number): number {
   const cxm = col * GCOL + 3;
   let v = 0;
   const sand = sandY(seed, cxm);
-  if (seed < 0 ? sand >= SHORE_MIN + 8 : cxm > 70) {
+  if (seed < 0 ? sand >= SHORE_MIN + 8 : Math.abs(cxm) > CLEAR_X && !bare(seed, cxm)) {   // 船潛：下水點左右留一段沙地，兩邊都長礁石
     let fade = 1;   // 大地形周圍留一圈沙地
     const z0 = Math.floor(cxm / ZONE);
     for (const z of [z0 - 1, z0, z0 + 1]) {
@@ -76,7 +81,7 @@ export function gh(seed: number, x: number): number {
     const r2 = hash((seed * 577 + i2 * 811) | 0), r3 = hash((seed * 577 + (i2 + 1) * 811) | 0);
     if (n > 0 && fade > 0) {
       const rough = (r2 + (r3 - r2) * f2) * 9 + (hash((seed * 13 + col * 7) | 0) - 0.5) * 3;
-      v = Math.round((n * 34 + 5 + rough) * Math.min(1, fade * 1.4) * (seed < 0 ? 1 : Math.min(1, (cxm - 70) / 60)));
+      v = Math.round((n * 34 + 5 + rough) * Math.min(1, fade * 1.4) * (seed < 0 ? 1 : Math.min(1, (Math.abs(cxm) - CLEAR_X) / 60)));
       if (seed < 0) v = Math.min(v, Math.round(sand - SHORE_MIN));   // 岸潛的淺處：礁頂至少在水面下 2 公尺
     }
     if (v < 3) v = 0;
@@ -149,7 +154,7 @@ function makeFeature(seed: number, i: number): Feature {
   const sand = Math.min(sandY(seed, x), sandY(seed, x + 12));   // 斜坡上用比較高的那一邊，小地形才不會懸空
   const g0 = Math.min(gh(seed, x), gh(seed, x + 6), gh(seed, x + 12)), gy = sand - g0;
   let k: FeatureKind = 'sand';
-  if (seed < 0 ? sand >= SHORE_MIN + 14 : i >= 1) {
+  if (seed < 0 ? sand >= SHORE_MIN + 14 : i >= 1 || (i <= -2 && !bare(seed, i))) {   // 船潛：下水點那兩格是空的沙地
     if (h < 0.16) k = 'rock'; else if (h < 0.27) k = 'anem'; else if (h < 0.37) k = 'grass'; else if (h < 0.47) k = 'flat';
     else if (h < 0.62) k = 'coral'; else if (h < 0.70) k = 'fan'; else if (h < 0.78) k = 'eels';
   }

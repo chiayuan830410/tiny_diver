@@ -12,12 +12,13 @@ const { results } = await import('../js/sim/dive.js' + V);
 const { makeSnap, snapFor, LOOK } = await import('../js/sim/snapshot.js' + V);
 const { PH } = await import('../js/sim/types.js' + V);
 const { SPECIES, SP } = await import('../js/species.js' + V);
-const { solidAt, landmark, LM_SOLID, groundY, lineBlocked, gh, feature, coralAt } = await import('../js/terrain.js' + V);
+const { solidAt, landmark, LM_SOLID, groundY, lineBlocked, gh, feature, coralAt, terrainLab, ZONE } = await import('../js/terrain.js' + V);
 const R = await import('../js/rules.js' + V);
 const { bonusMult, fmt } = await import('../js/util.js' + V);
 
 const DT = 1 / 30, S = R.SAND_Y;
-/** 一局已經在海底、不會自動生成生物、教練停著不動的遊戲。x 在 -100～60 之間是平的沙地，沒有地形 */
+terrainLab.leftBare = true;   // 規則測試需要一塊沒有地形的地方擺生物：把下水點左邊變回空沙地（遊戲裡左邊有地形，見最後一條測試）
+/** 一局已經在海底、不會自動生成生物、教練停著不動的遊戲。x 小於 60 是平的沙地，沒有地形 */
 function mk(n = 1, seed = 7) {
   const g = newGame(Array.from({ length: n }, (_, i) => ({ id: 'P' + i, name: 'p' + i, ci: i })), seed);
   g.noSpawn = true; g.ph = PH.BOTTOM; g.coach.x = 0; g.coach.y = S - 20; g.coach.stop = 1e9; g.coach.timer = 1e9; g.gt = 1e9;
@@ -770,7 +771,7 @@ test('教練：有人離太遠就過去看；兩邊都有人太遠就開水推�
   g = mk(2); g.coach.stop = 0; g.coach.gap = 1e9; g.coach.x = 12000; g.coach.y = 80;
   const [a, b] = [...g.divers.values()]; a.x = g.coach.x - far - 40; b.x = g.coach.x + far + 40; a.y = b.y = g.coach.y;
   run(g, 0.1); assert.equal(g.coach.rush, true);
-  const first = g.coach.chk; run(g, 125); const [done, other] = first === a.id ? [a, b] : [b, a];
+  const first = g.coach.chk, [done, other] = first === a.id ? [a, b] : [b, a]; for (let i = 0; i < 2000 && !(done.seen > 0); i++) run(g, 0.1); run(g, 0.3);
   assert.ok(done.seen > 0, '先追到一個'); assert.equal(g.coach.chk, other.id, '接著去追另一個'); assert.equal(g.coach.rush, true, '水推還開著');
   // 一個太遠、一個在身邊：去看，但不開水推
   g = mk(2); g.coach.stop = 0; g.coach.gap = 1e9; g.coach.x = 12000; g.coach.y = 80;
@@ -834,4 +835,21 @@ test('上水面的路線是連續函式：換氣和每一種跳法，位置、�
     if (st0 !== 'idle') assert.ok(Math.abs(c.y - y0) < 3, name + '：回到原本的深度 ' + c.y.toFixed(1) + ' / ' + y0);
     assert.ok(top < (name.startsWith('換氣') ? 11 : 0), name + '：有到水面' + (name.startsWith('換氣') ? '' : '以上') + ' ' + top.toFixed(1));
   }
+});
+
+test('船潛的地圖往左也有地形：礁石、小地形、大地形都跟右邊差不多（規格 9）', () => {
+  terrainLab.leftBare = false;
+  try {
+    for (const seed of [107, 121, 177]) {   // 沒在別的測試用過的種子（地形有快取）
+      const side = (a, b) => { let reef = 0, n = 0, small = 0, big = 0;
+        for (let x = a; x < b; x += 6) { n++; if (gh(seed, x) > 0) reef++; }
+        for (let i = Math.floor(a / 40); i < Math.floor(b / 40); i++) if (!['sand', 'lm'].includes(feature(seed, i).k)) small++;
+        for (let z = Math.floor(a / ZONE); z < Math.floor(b / ZONE); z++) if (landmark(seed, z)) big++;
+        return { reef: reef / n, small, big }; };
+      const L = side(-5000, -70), Rt = side(70, 5000);
+      assert.ok(L.reef > 0.4 && Math.abs(L.reef - Rt.reef) < 0.2, `種子 ${seed} 礁石比例 左 ${L.reef.toFixed(2)} 右 ${Rt.reef.toFixed(2)}`);
+      assert.ok(L.small > 40 && L.big >= 6, `種子 ${seed} 左邊小地形 ${L.small}、大地形 ${L.big}`);
+      for (let x = -66; x <= 66; x += 6) assert.equal(gh(seed, x), 0, '下水點左右是沙地');
+    }
+  } finally { terrainLab.leftBare = true; }
 });
