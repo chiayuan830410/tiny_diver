@@ -142,16 +142,36 @@ function drawSeabed(cx: number, cy: number, t: number): number {
   return flatY;
 }
 
-const FLUKE_TILT = 0.6;   // 下潛舉尾時身體頭朝下斜幾弧度（約 35 度）
-/** 把身體繞中心轉一個角度畫出來（正的角度＝頭朝下）；squash 是上下壓扁的比例 */
-function drawTilted(img: CanvasImageSource, x: number, y: number, w: number, h: number, dir: number, angle: number, squash = 1): void {
-  ctx.save(); ctx.translate(x, y); ctx.rotate(angle * dir); ctx.scale(1, squash);
-  ctx.drawImage(img, -w / 2, -h / 2); ctx.restore();
+/** 下潛舉尾的兩段姿勢（規格 8.4「水面上的動作」）：先拱背，再往前翻到尾巴出水 */
+const FLUKE_ARCH_T = 0.8;
+const FLUKE_ARCH = { tilt: 0.35, bend: 0.6 }, FLUKE_UP = { tilt: 0.8, bend: 0.5 }, FLAT = { tilt: 0, bend: 0 };
+const SEG = 3;   // 彎的身體一段切幾像素寬
+/** 把身體畫成斜的、彎的：切成一小段一小段，沿著一條弧線排。
+ *  angle：整隻斜幾弧度（正的＝頭朝下）；bend：頭比尾巴多斜幾弧度的一半（正的＝拱背）；squash：上下壓扁（負的＝翻面） */
+function drawBody(img: CanvasImageSource, x: number, y: number, w: number, h: number, dir: number, angle: number, bend = 0, squash = 1): void {
+  if (Math.abs(bend) < 0.02) {   // 沒有彎：整張轉就好
+    ctx.save(); ctx.translate(x, y); ctx.rotate(angle * dir); ctx.scale(1, squash); ctx.drawImage(img, -w / 2, -h / 2); ctx.restore(); return;
+  }
+  const at = (u: number): number => (angle + bend * (u * dir) / (w / 2)) * dir;   // 身體上這一點的切線方向（u：離中心幾像素）
+  for (const side of [1, -1]) {   // 從中心往兩頭排
+    let px = 0, py = 0;
+    for (let u = 0; u < w / 2; u += SEG) {
+      const mid = side * (u + SEG / 2), a = at(mid), sx = side > 0 ? w / 2 + u : w / 2 - u - SEG;
+      px += side * Math.cos(a) * SEG / 2; py += side * Math.sin(a) * SEG / 2;
+      ctx.save(); ctx.translate(x + px, y + py); ctx.rotate(a); ctx.scale(1, squash);
+      ctx.drawImage(img, sx, 0, SEG, h, -SEG / 2 - 0.5, -h / 2, SEG + 1, h); ctx.restore();
+      px += side * Math.cos(a) * SEG / 2; py += side * Math.sin(a) * SEG / 2;
+    }
+  }
 }
-/** 跳出水面時身體的角度和壓扁：旋轉跳一直翻、躍身照飛的方向斜著。其他跳法照平常畫（回傳 null） */
-function leapPose(kind: LeapKind | undefined, dx: number, dy: number, t: number): [number, number] | null {
-  if (kind === 'spin') return [Math.atan2(dy, Math.abs(dx) + 0.01), Math.cos(t * 21)];   // 沿身體長軸翻轉：上下壓扁再翻面，一圈約 0.3 秒
-  if (kind === 'breach') return [Math.atan2(dy, Math.abs(dx) + 0.6) * 0.75, 1];
+/** 跳出水面時身體的姿勢 [斜幾弧度, 上下壓扁, 彎多少]。其他跳法照平常畫（回傳 null） */
+function leapPose(kind: LeapKind | undefined, dx: number, dy: number, t: number): [number, number, number] | null {
+  const a = dx || dy ? Math.atan2(dy, Math.abs(dx) + 0.01) : -Math.PI / 2;   // 現在飛的方向：-π/2 往上 … π/2 往下（剛起跳還沒有位移時當作往上）
+  if (kind === 'spin') return [a, Math.cos(t * 21), 0];   // 沿身體長軸翻轉：上下壓扁再翻面，一圈約 0.3 秒
+  if (kind === 'breach') {   // 上升時肚子朝下，最高點附近翻半圈，落水時肚子朝上、微微後仰
+    const roll = Math.cos(a + Math.PI / 2), flat = Math.sign(roll || 1) * Math.max(Math.abs(roll), 0.4);
+    return [Math.atan2(dy, Math.abs(dx) + 0.6) * 0.75, flat, roll < 0 ? -0.25 : 0];
+  }
   return null;
 }
 /** 鯨豚的噴氣：從頭那一端噴出來，0.2 秒長到最高，之後往上飄並淡掉 */
@@ -184,9 +204,13 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
     if (look === LOOK.WARN) ox = Math.floor(t * 20) % 2 ? 1 : -1;               // 要反擊前發抖
     const px = Math.round(x - s.w / 2) - cx + ox, py = Math.round(y - s.h / 2) - cy + oy;
     const pose = look === LOOK.LEAP ? leapPose(SPECIES[sp].leap, q[2] - v.px, q[3] - v.py, t + id) : null;
-    const tilt = v.tilt ?? 0; v.tilt = tilt + ((look === LOOK.FLUKE ? FLUKE_TILT : 0) - tilt) * 0.12;   // 下潛舉尾：慢慢轉成頭朝下，結束再慢慢回正
+    const an = v.an ??= { tilt: 0, bend: 0, t0: -1 };
+    if (look === LOOK.FLUKE) { if (an.t0 < 0) an.t0 = t; } else an.t0 = -1;
+    const want = an.t0 < 0 ? FLAT : t - an.t0 < FLUKE_ARCH_T ? FLUKE_ARCH : FLUKE_UP, k = an.t0 < 0 ? 0.05 : 0.12;   // 慢慢彎過去；伸直回正更慢
+    an.tilt += (want.tilt - an.tilt) * k; an.bend += (want.bend - an.bend) * k;
     if (look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));   // 河豚鼓起來
-    else if (pose || Math.abs(v.tilt) > 0.02) drawTilted(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose ? pose[0] : v.tilt!, pose ? pose[1] : 1);
+    else if (pose) drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose[0], pose[2], pose[1]);
+    else if (Math.abs(an.tilt) > 0.02 || Math.abs(an.bend) > 0.02) drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, an.tilt, an.bend);
     else if (camo) { ctx.globalAlpha = 0.22; ctx.drawImage(img, px, py); ctx.globalAlpha = 1; }
     else ctx.drawImage(img, px, py);
     if (look === LOOK.SLEEP) {   // 睡覺：鸚哥魚包在黏液繭裡；每隻偶爾冒一個小小的 z

@@ -1,7 +1,7 @@
-import { DEPTHS } from "./depths.js?v=1.0.61";
-import { DIEL } from "./diel.js?v=1.0.61";
-import { PARKED } from "./parked.js?v=1.0.61";
-import { SLEEP } from "./sleep.js?v=1.0.61";
+import { DEPTHS } from "./depths.js?v=1.0.64";
+import { DIEL } from "./diel.js?v=1.0.64";
+import { PARKED } from "./parked.js?v=1.0.64";
+import { SLEEP } from "./sleep.js?v=1.0.64";
 const NIGHT_OF = { rest: "asleep", crevice: "asleep", cocoon: "asleep", unknown: "asleep", bury: "absent", swim: "active", attached: "active" };
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
