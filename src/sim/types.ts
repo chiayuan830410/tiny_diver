@@ -113,7 +113,8 @@ export interface Coach {
   tgt: number;             // 正要帶去看的稀有生物 id（0 = 沒有）
   dpv: number;             // 水推剩餘秒數（隊上每個人都到 500 萬的倍數，全隊和教練一起拿）
   chk?: string;            // 正要過去看的潛水員 id（離教練太遠的）
-  ckt?: number;            // 追這個人追了幾秒
+  ckt?: number;            // 追這個人，已經幾秒沒有更靠近
+  cbest?: number;          // 追這個人到目前最近的距離
   rush?: boolean;          // 為了找人開著水推
   tt: number;              // 已經追了幾秒
 }

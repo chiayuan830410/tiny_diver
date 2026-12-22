@@ -59,6 +59,7 @@ const RING_M = 3;
 const RING_FINE = 10;
 const MID_FINE = 50;
 const FAR_M = 20;
+const CHECK_FAR_M = 1e3;
 const CHECK_NEAR = 2;
 const CHECK_T = 1.5;
 const CHECK_GIVEUP = 10;
@@ -143,6 +144,7 @@ export {
   CELL,
   CELLS_PER_DIVE,
   CHARGE_T,
+  CHECK_FAR_M,
   CHECK_GIVEUP,
   CHECK_NEAR,
   CHECK_T,

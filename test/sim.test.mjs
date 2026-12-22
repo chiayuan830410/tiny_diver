@@ -504,7 +504,8 @@ test('用肺呼吸的要上水面換氣再下來：海龜回海床、鯨回原�
   const g3 = mk(); const d3 = me(g3); d3.x = 0; d3.y = 110; g3.coach.x = -60; g3.seed = 0; g3.time = 0;
   school(g3, 'dolphin', 0, 24, 4); const tops = new Map(); run(g3, 26, () => { d3.x = g3.cr.reduce((a, c) => a + c.x, 0) / 4; g3.coach.x = d3.x; for (const c of g3.cr) tops.set(c.id, Math.min(tops.get(c.id) ?? 999, c.y)); });
   assert.ok([...tops.values()].every(y => y <= 7.5), '每隻海豚都上去換過氣 ' + [...tops.values()].map(y => y.toFixed(0))); assert.equal(g3.cr.length, 4);
-  assert.ok(g3.cr.filter(c => c.st === 'school' || c.st === 'leap').length >= 3, '換完氣回到群裡（或正在旋轉跳）');
+  for (const c of g3.cr) { c.air = 99; c.lcd = 99; } run(g3, 9, () => { d3.x = g3.cr.reduce((a, c) => a + c.x, 0) / 4; g3.coach.x = d3.x; });   // 不再換氣、不跳，等正在水面的回來
+  assert.equal(g3.cr.filter(c => c.st === 'school').length, 4, '換完氣都回到群裡 ' + g3.cr.map(c => c.st));
 });
 
 test('魚不會游進石頭和地形裡（多個種子、自動生成、跑 40 秒）', () => {
@@ -758,20 +759,21 @@ test('水面：原位剛好在最淺處（topY）的懸停生物，原地晃動�
 
 test('教練：有人離太遠就過去看；兩邊都有人太遠就開水推輪流看', () => {
   const run = (g, s) => { for (let i = 0; i < s * 30; i++) { g.air = 200; stepGame(g, 1 / 30); g.ev.length = 0; } };
-  const far = R.FAR_M * R.PXM;
+  const far = R.CHECK_FAR_M * R.PXM;
   // 一個人、太遠：全隊都太遠 → 開水推游過去，到 3 公尺內停下來，然後回到往前的方向
-  let g = mk(); g.coach.stop = 0; g.coach.timer = 1e9; g.coach.x = 800; g.coach.y = 80; const d = me(g); d.x = g.coach.x - far - 60; d.y = g.coach.y;
+  let g = mk(); g.coach.stop = 0; g.coach.timer = 1e9; g.coach.x = 12000; g.coach.y = 80; const d = me(g); d.x = g.coach.x - far - 60; d.y = g.coach.y;
   run(g, 0.1); assert.equal(g.coach.chk, d.id); assert.equal(g.coach.rush, true); assert.equal(g.coach.dir, -1, '面朝那個人');
-  let seen = false; for (let i = 0; i < 300 && !seen; i++) { run(g, 0.1); d.x = Math.min(d.x, g.coach.x - 1); seen = d.seen > 0; }
-  assert.equal(seen, true, '10 秒內看到人'); assert.equal(coachDist(g.coach, d) <= R.CHECK_NEAR * R.PXM + 2, true, '到他身邊 2 公尺內');
+  let seen = false; for (let i = 0; i < 3000 && !seen; i++) { run(g, 0.1); d.x = Math.min(d.x, g.coach.x - 1); seen = d.seen > 0; }
+  assert.equal(seen, true, '追得到人'); assert.equal(coachDist(g.coach, d) <= R.CHECK_NEAR * R.PXM + 2, true, '到他身邊 2 公尺內');
   run(g, 0.2); assert.equal(g.coach.chk, undefined); assert.equal(g.coach.rush, false); assert.equal(g.coach.dir, 1, '回到路線的方向');
   // 兩個人、一左一右都太遠：輪流都看到
-  g = mk(2); g.coach.stop = 0; g.coach.gap = 1e9; g.coach.x = 800; g.coach.y = 80;
+  g = mk(2); g.coach.stop = 0; g.coach.gap = 1e9; g.coach.x = 12000; g.coach.y = 80;
   const [a, b] = [...g.divers.values()]; a.x = g.coach.x - far - 40; b.x = g.coach.x + far + 40; a.y = b.y = g.coach.y;
   run(g, 0.1); assert.equal(g.coach.rush, true);
-  run(g, 25); assert.equal(a.seen > 0 && b.seen > 0, true, '兩個人都被看過');
+  const first = g.coach.chk; run(g, 125); const [done, other] = first === a.id ? [a, b] : [b, a];
+  assert.ok(done.seen > 0, '先追到一個'); assert.equal(g.coach.chk, other.id, '接著去追另一個'); assert.equal(g.coach.rush, true, '水推還開著');
   // 一個太遠、一個在身邊：去看，但不開水推
-  g = mk(2); g.coach.stop = 0; g.coach.gap = 1e9; g.coach.x = 800; g.coach.y = 80;
+  g = mk(2); g.coach.stop = 0; g.coach.gap = 1e9; g.coach.x = 12000; g.coach.y = 80;
   const [p, q] = [...g.divers.values()]; p.x = g.coach.x - far - 40; p.y = q.y = g.coach.y; q.x = g.coach.x - 10;
   run(g, 0.1); assert.equal(g.coach.chk, p.id); assert.equal(g.coach.rush, false);
 });
@@ -790,8 +792,8 @@ test('上水面的路線是連續函式：換氣和每一種跳法，位置、�
     ['旋轉跳 黑邊鰭真鯊', g => { const c = cruiser(g, 'n42_blacktip', 90, -12); beginLeap(g, c); return c; }],
     ['肚子拍水 阿氏前口蝠鱝', g => { const c = cruiser(g, 'manta', 150, -12); beginLeap(g, c); return c; }],
     ['直接跳 雨傘旗魚', g => { const c = cruiser(g, 'sail', 40, -26); beginLeap(g, c); return c; }],
-    ['弧線跳 長吻飛旋海豚', g => { school(g, 'dolphin', 300, 30, 1); const c = g.cr[0]; beginLeap(g, c); return c; }],
-    ['滑翔 大頭飛魚', g => { school(g, 'flying', 300, 14, 1); const c = g.cr[0]; beginLeap(g, c); return c; }],
+    ['弧線跳 長吻飛旋海豚', g => { school(g, 'dolphin', 300, 30, 1); const c = g.cr[0]; c.y = 30; beginLeap(g, c); return c; }],
+    ['滑翔 大頭飛魚', g => { school(g, 'flying', 300, 14, 1); const c = g.cr[0]; c.y = 25; beginLeap(g, c); return c; }],   // 固定從水面下 1.7 公尺起跳（太貼近水面的助跑不夠、跳不高）
   ];
   for (const [name, start] of cases) {
     const g = mk(); g.seed = 0; const d = me(g); d.y = 100;

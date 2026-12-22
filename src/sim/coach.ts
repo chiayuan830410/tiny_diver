@@ -1,5 +1,5 @@
 // 教練：走走停停、不定時回頭、視線判定。
-import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, FAR_M, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP } from '../rules.js';
+import { RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHECK_FAR_M } from '../rules.js';
 import { SPECIES } from '../species.js';
 import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from '../terrain.js';
 import { randIn, clamp } from '../util.js';
@@ -43,31 +43,32 @@ export function coachSees(g: Game, d: Diver): boolean {
 }
 
 /* ---------- 去看離太遠的潛水員（規格第 6 節） ---------- */
-const farOf = (g: Game): Diver[] => [...g.divers.values()].filter(d => coachDist(g.coach, d) > FAR_M * PXM);
+const farOf = (g: Game): Diver[] => [...g.divers.values()].filter(d => coachDist(g.coach, d) > CHECK_FAR_M * PXM);
 /** 不再找人：回到路線的方向 */
 export function endCheck(g: Game): void {
   const c = g.coach;
   if (c.chk) c.dir = g.seed < 0 && g.ph >= PH.DEPLOY ? -1 : 1;
-  c.chk = undefined; c.ckt = 0; c.rush = false;
+  c.chk = undefined; c.ckt = 0; c.cbest = undefined; c.rush = false;
 }
 /** 這一拍教練要去看誰：正在追的還太遠就繼續追；否則挑最久沒被看過的，一樣久挑最遠的 */
 function pickCheck(g: Game): Diver | undefined {
   const c = g.coach, far = farOf(g), cur = c.chk ? g.divers.get(c.chk) : undefined;
-  c.rush = far.length > 1 || (far.length > 0 && far.length === g.divers.size);   // 不只一個、或全隊都太遠：開水推
+  c.rush = (!!c.rush && (!!cur || far.length > 0)) || far.length > 1 || (far.length > 0 && far.length === g.divers.size);   // 不只一個、或全隊都太遠：開水推；開了就開到沒有人太遠、也追上正在追的人為止
   if (cur) return cur;
   far.sort((a, b) => (a.seen ?? 0) - (b.seen ?? 0) || coachDist(c, b) - coachDist(c, a));
-  if (far[0]) { c.chk = far[0].id; c.ckt = 0; }
+  if (far[0]) { c.chk = far[0].id; c.ckt = 0; c.cbest = undefined; }
   return far[0];
 }
-/** 朝那個潛水員游一步；游到他身邊 CHECK_NEAR 公尺內才算看過、停下來看他。追太久：還有別人太遠就先換人，只有他就繼續追 */
+/** 朝那個潛水員游一步；游到他身邊 CHECK_NEAR 公尺內才算看過、停下來看他。一直沒有更靠近超過 CHECK_GIVEUP 秒：還有別人太遠就先換人，只有他就繼續追 */
 function stepCheck(g: Game, d: Diver, speed: number, dt: number): void {
   const c = g.coach;
-  c.tgt = 0; c.tt = 0; c.dir = d.x < c.x ? -1 : 1; c.ckt = (c.ckt ?? 0) + dt;
-  const arrived = coachDist(c, d) <= CHECK_NEAR * PXM, more = farOf(g).some(o => o !== d);
+  const dist = coachDist(c, d), arrived = dist <= CHECK_NEAR * PXM, more = farOf(g).some(o => o !== d);
+  c.tgt = 0; c.tt = 0; c.dir = d.x < c.x ? -1 : 1;
+  if (dist < (c.cbest ?? Infinity) - 1) { c.cbest = dist; c.ckt = 0; } else c.ckt = (c.ckt ?? 0) + dt;   // 有在靠近就不算時間：只數「沒有更靠近」的秒數
   if (arrived || (c.ckt > CHECK_GIVEUP && more)) {
     d.seen = g.time;
     if (arrived) c.stop = CHECK_T;
-    if (more) { c.chk = undefined; c.ckt = 0; } else endCheck(g);
+    if (more) { c.chk = undefined; c.ckt = 0; c.cbest = undefined; } else endCheck(g);
     return;
   }
   const nx = c.x + clamp(d.x - c.x, -speed * dt, speed * dt);

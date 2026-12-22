@@ -2,7 +2,7 @@
 import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from '../rules.js';
 import { SPECIES, SP, LeapKind } from '../species.js';
 import { gh, GCOL, feature, landmark, ZONE, solidAt, Landmark, sandY } from '../terrain.js';
-import { SURFACE_Y, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from '../rules.js';
+import { SURFACE_Y, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from '../rules.js';
 const NIGHT_FIRES: [number, number][] = [[-146, 70], [-30, 34], [-118, 34]];   // 夜潛岸上的光源：營火、兩支火把（位置、亮的半徑）
 import { clamp, hash } from '../util.js';
 import { PH } from '../sim/types.js';
@@ -142,31 +142,41 @@ function drawSeabed(cx: number, cy: number, t: number): number {
   return flatY;
 }
 
-const PEC_SWEEP = 1.0;   // 長胸鰭往後斜幾弧度（0＝貼著身體往後，π/2＝垂直往外）
+const PEC_FOLD = 0.25, PEC_OPEN = 1.15, PEC_ROOT = 5, PEC_BOW = 0.12;   // 長胸鰭：收著、張開時跟身體夾幾弧度；根部幾像素寬；往後彎多少（佔長度的比例）
+const PEC_SHUT_Y = SURFACE_Y + 20, PEC_FULL_Y = SURFACE_Y - 10;   // 身體中心在這個高度以下胸鰭收著、以上全開
 const SEG = 3;   // 彎的身體一段切幾像素寬
 /** 把身體畫成斜的、彎的：切成一小段一小段，沿著一條弧線排。
  *  angle：整隻斜幾弧度（正的＝頭朝下）；bend：頭比尾巴多斜幾弧度的一半（正的＝拱背）；squash：上下壓扁（負的＝翻面） */
-function drawBody(img: CanvasImageSource, x: number, y: number, w: number, h: number, dir: number, angle: number, bend = 0, squash = 1): void {
-  if (Math.abs(bend) < 0.02) {   // 沒有彎：整張轉就好
-    ctx.save(); ctx.translate(x, y); ctx.rotate(angle * dir); ctx.scale(1, squash); ctx.drawImage(img, -w / 2, -h / 2); ctx.restore(); return;
-  }
+function drawBody(img: CanvasImageSource, x: number, y: number, w: number, h: number, dir: number, angle: number, bend = 0, squash = 1, belly = 0): void {
+  /** 畫身體的一段（sx 起、寬 sw），中心在 (px, py)、斜 a 弧度；belly：疊上肚子朝上那一面的不透明度（沿身體長軸翻轉，厚度不變） */
+  const piece = (sx: number, sw: number, px: number, py: number, a: number, pad: number): void => {
+    for (const [flip, alpha] of [[1, 1], [-1, belly]]) {
+      if (alpha <= 0.01) continue;
+      ctx.save(); ctx.globalAlpha = alpha; ctx.translate(px, py); ctx.rotate(a); ctx.scale(1, squash * flip);
+      ctx.drawImage(img, sx, 0, sw, h, -sw / 2 - pad / 2, -h / 2, sw + pad, h); ctx.restore();
+    }
+  };
+  if (Math.abs(bend) < 0.02) { piece(0, w, x, y, angle * dir, 0); return; }   // 沒有彎：整張轉就好
   const at = (u: number): number => (angle + bend * (u * dir) / (w / 2)) * dir;   // 身體上這一點的切線方向（u：離中心幾像素）
   for (const side of [1, -1]) {   // 從中心往兩頭排
     let px = 0, py = 0;
     for (let u = 0; u < w / 2; u += SEG) {
       const mid = side * (u + SEG / 2), a = at(mid), sx = side > 0 ? w / 2 + u : w / 2 - u - SEG;
       px += side * Math.cos(a) * SEG / 2; py += side * Math.sin(a) * SEG / 2;
-      ctx.save(); ctx.translate(x + px, y + py); ctx.rotate(a); ctx.scale(1, squash);
-      ctx.drawImage(img, sx, 0, SEG, h, -SEG / 2 - 0.5, -h / 2, SEG + 1, h); ctx.restore();
+      piece(sx, SEG, x + px, y + py, a, 1);
       px += side * Math.cos(a) * SEG / 2; py += side * Math.sin(a) * SEG / 2;
     }
   }
 }
-/** 躍身時甩出來的長胸鰭（大翅鯨）：從胸口往外、往後斜著伸出去；跟身體同一個角度和翻面 */
-function drawPec(x: number, y: number, w: number, h: number, dir: number, angle: number, squash: number, len: number, dark: string, light: string): void {
-  ctx.save(); ctx.translate(x, y); ctx.rotate(angle * dir); ctx.scale(1, squash);
-  ctx.translate(dir * w * 0.22, h * 0.2); ctx.rotate(dir > 0 ? Math.PI - PEC_SWEEP : PEC_SWEEP);
-  ctx.fillStyle = dark; ctx.fillRect(0, -3, len, 4); ctx.fillRect(0, -2, len * 0.7, 5); ctx.fillStyle = light; ctx.fillRect(0, 1, len * 0.7, 2);   // 根部粗、尖端細，下緣白色
+/** 大翅鯨的長胸鰭：根部寬、往尖端變細、微微往後彎，上面深色、下緣白色。open（0～1）：貼著身體收著 → 張開；side（1～−1）：翻身時換到另一邊 */
+function drawPec(x: number, y: number, w: number, h: number, dir: number, angle: number, side: number, open: number, len: number, dark: string, light: string): void {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(angle * dir); ctx.scale(-dir, side);   // 之後 +x 是往尾巴的方向、+y 是往肚子那一邊
+  ctx.translate(-w * 0.22, h * 0.2); ctx.rotate(PEC_FOLD + (PEC_OPEN - PEC_FOLD) * open);
+  for (let i = 0; i < len; i++) {
+    const k = i / len, th = Math.max(1, Math.round(PEC_ROOT * (1 - k ** 1.5))), bow = Math.round(-PEC_BOW * len * k * k);   // 越往尖端越細、越往後彎
+    ctx.fillStyle = dark; ctx.fillRect(i, bow - th / 2, 1, th);
+    if (th > 2) { ctx.fillStyle = light; ctx.fillRect(i, bow + th / 2 - 1, 1, 1); }
+  }
   ctx.restore();
 }
 /** 鯨豚的噴氣：從頭那一端噴出來，0.2 秒長到最高，之後往上飄並淡掉 */
@@ -209,9 +219,10 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
     const px = Math.round(x - s.w / 2) - cx + ox, py = Math.round(y - s.h / 2) - cy + oy;
     const pose = bodyPose(v, ia);   // 模擬算好的姿勢（換氣、跳出水面時才有）
     if (look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));   // 河豚鼓起來
-    else if (pose) {
-      drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose[0], pose[2], pose[1]);
-      const S1 = SPECIES[sp]; if (S1.pec && look === LOOK.LEAP) drawPec(Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose[0], pose[1], s.w * S1.pec, S1.pal.b ?? '#334', S1.pal.w ?? '#fff');
+    else if (pose) {   // pose[1]：魟是拍胸鰭的壓扁量；其他的是沿身體長軸翻了多少（cos φ）
+      const S1 = SPECIES[sp], flap = !!(S1.leap && LEAPS[S1.leap].flaps), X = Math.round(x) - cx, Y = Math.round(y) - cy;
+      drawBody(img, X, Y, s.w, s.h, dir || 1, pose[0], pose[2], flap ? pose[1] : 1, flap ? 0 : (1 - pose[1]) / 2);
+      if (S1.pec && look === LOOK.LEAP) drawPec(X, Y, s.w, s.h, dir || 1, pose[0], pose[1], clamp((PEC_SHUT_Y - y) / (PEC_SHUT_Y - PEC_FULL_Y), 0, 1), Math.round(s.w * S1.pec), S1.pal.b ?? '#334', S1.pal.w ?? '#fff');
     }
     else if (camo) { ctx.globalAlpha = 0.22; ctx.drawImage(img, px, py); ctx.globalAlpha = 1; }
     else ctx.drawImage(img, px, py);

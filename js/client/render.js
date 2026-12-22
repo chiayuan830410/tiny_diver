@@ -1,17 +1,17 @@
-import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.97";
-import { SPECIES, SP } from "../species.js?v=1.0.97";
-import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.97";
-import { SURFACE_Y, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.97";
+import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.101";
+import { SPECIES, SP } from "../species.js?v=1.0.101";
+import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.101";
+import { SURFACE_Y, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.101";
 const NIGHT_FIRES = [[-146, 70], [-30, 34], [-118, 34]];
-import { clamp, hash } from "../util.js?v=1.0.97";
-import { PH } from "../sim/types.js?v=1.0.97";
-import { LOOK } from "../sim/snapshot.js?v=1.0.97";
-import { BOAT_X } from "../sim/dive.js?v=1.0.97";
-import { S } from "./state.js?v=1.0.97";
-import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.97";
-import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.97";
-import { drawLandmark } from "./landmarks.js?v=1.0.97";
-import { sfx } from "./audio.js?v=1.0.97";
+import { clamp, hash } from "../util.js?v=1.0.101";
+import { PH } from "../sim/types.js?v=1.0.101";
+import { LOOK } from "../sim/snapshot.js?v=1.0.101";
+import { BOAT_X } from "../sim/dive.js?v=1.0.101";
+import { S } from "./state.js?v=1.0.101";
+import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.101";
+import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.101";
+import { drawLandmark } from "./landmarks.js?v=1.0.101";
+import { sfx } from "./audio.js?v=1.0.101";
 const GEEL = SP.geel, CLAM = SP.clam, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 function drawSea(cx, cy, t) {
@@ -284,16 +284,24 @@ function drawSeabed(cx, cy, t) {
   }
   return flatY;
 }
-const PEC_SWEEP = 1;
+const PEC_FOLD = 0.25, PEC_OPEN = 1.15, PEC_ROOT = 5, PEC_BOW = 0.12;
+const PEC_SHUT_Y = SURFACE_Y + 20, PEC_FULL_Y = SURFACE_Y - 10;
 const SEG = 3;
-function drawBody(img, x, y, w, h, dir, angle, bend = 0, squash = 1) {
+function drawBody(img, x, y, w, h, dir, angle, bend = 0, squash = 1, belly = 0) {
+  const piece = (sx, sw, px, py, a, pad) => {
+    for (const [flip, alpha] of [[1, 1], [-1, belly]]) {
+      if (alpha <= 0.01) continue;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(px, py);
+      ctx.rotate(a);
+      ctx.scale(1, squash * flip);
+      ctx.drawImage(img, sx, 0, sw, h, -sw / 2 - pad / 2, -h / 2, sw + pad, h);
+      ctx.restore();
+    }
+  };
   if (Math.abs(bend) < 0.02) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(angle * dir);
-    ctx.scale(1, squash);
-    ctx.drawImage(img, -w / 2, -h / 2);
-    ctx.restore();
+    piece(0, w, x, y, angle * dir, 0);
     return;
   }
   const at = (u) => (angle + bend * (u * dir) / (w / 2)) * dir;
@@ -303,29 +311,28 @@ function drawBody(img, x, y, w, h, dir, angle, bend = 0, squash = 1) {
       const mid = side * (u + SEG / 2), a = at(mid), sx = side > 0 ? w / 2 + u : w / 2 - u - SEG;
       px += side * Math.cos(a) * SEG / 2;
       py += side * Math.sin(a) * SEG / 2;
-      ctx.save();
-      ctx.translate(x + px, y + py);
-      ctx.rotate(a);
-      ctx.scale(1, squash);
-      ctx.drawImage(img, sx, 0, SEG, h, -SEG / 2 - 0.5, -h / 2, SEG + 1, h);
-      ctx.restore();
+      piece(sx, SEG, x + px, y + py, a, 1);
       px += side * Math.cos(a) * SEG / 2;
       py += side * Math.sin(a) * SEG / 2;
     }
   }
 }
-function drawPec(x, y, w, h, dir, angle, squash, len, dark, light) {
+function drawPec(x, y, w, h, dir, angle, side, open, len, dark, light) {
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(angle * dir);
-  ctx.scale(1, squash);
-  ctx.translate(dir * w * 0.22, h * 0.2);
-  ctx.rotate(dir > 0 ? Math.PI - PEC_SWEEP : PEC_SWEEP);
-  ctx.fillStyle = dark;
-  ctx.fillRect(0, -3, len, 4);
-  ctx.fillRect(0, -2, len * 0.7, 5);
-  ctx.fillStyle = light;
-  ctx.fillRect(0, 1, len * 0.7, 2);
+  ctx.scale(-dir, side);
+  ctx.translate(-w * 0.22, h * 0.2);
+  ctx.rotate(PEC_FOLD + (PEC_OPEN - PEC_FOLD) * open);
+  for (let i = 0; i < len; i++) {
+    const k = i / len, th = Math.max(1, Math.round(PEC_ROOT * (1 - k ** 1.5))), bow = Math.round(-PEC_BOW * len * k * k);
+    ctx.fillStyle = dark;
+    ctx.fillRect(i, bow - th / 2, 1, th);
+    if (th > 2) {
+      ctx.fillStyle = light;
+      ctx.fillRect(i, bow + th / 2 - 1, 1, 1);
+    }
+  }
   ctx.restore();
 }
 function drawBlows(cx, cy, dt) {
@@ -371,9 +378,9 @@ function drawCreatures(cx, cy, t, ia) {
     const pose = bodyPose(v, ia);
     if (look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));
     else if (pose) {
-      drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose[0], pose[2], pose[1]);
-      const S1 = SPECIES[sp];
-      if (S1.pec && look === LOOK.LEAP) drawPec(Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose[0], pose[1], s.w * S1.pec, S1.pal.b ?? "#334", S1.pal.w ?? "#fff");
+      const S1 = SPECIES[sp], flap = !!(S1.leap && LEAPS[S1.leap].flaps), X = Math.round(x) - cx, Y = Math.round(y) - cy;
+      drawBody(img, X, Y, s.w, s.h, dir || 1, pose[0], pose[2], flap ? pose[1] : 1, flap ? 0 : (1 - pose[1]) / 2);
+      if (S1.pec && look === LOOK.LEAP) drawPec(X, Y, s.w, s.h, dir || 1, pose[0], pose[1], clamp((PEC_SHUT_Y - y) / (PEC_SHUT_Y - PEC_FULL_Y), 0, 1), Math.round(s.w * S1.pec), S1.pal.b ?? "#334", S1.pal.w ?? "#fff");
     } else if (camo) {
       ctx.globalAlpha = 0.22;
       ctx.drawImage(img, px, py);
