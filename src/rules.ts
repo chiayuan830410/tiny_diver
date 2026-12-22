@@ -70,17 +70,17 @@ export const GATHER_T = 3;                    // 集合持續幾秒
 export const RING_M = 3;                      // 集合、上升、安全停留時要在教練幾公尺內
 export const RING_FINE = 10;                  // 不在圈內每秒罰多少（1 萬）
 export const MID_FINE = 50;                   // 100 bar 那一刻不在圈內，一次罰多少（5 萬）
-export const FAR_M = 20;                      // 離教練超過幾公尺開始罰
 export const CHECK_FAR_M = 200;                // 潛水員離教練超過幾公尺，教練才過去看（罰錢的距離是 FAR_M，分開的）
 export const CHASE_MAX = 10;                  // 教練追人、拖人回去時水推的最高速，是平常游速的幾倍
 export const CHASE_RAMP = [1.5, 0.5];         // 加速度是高斯分布：[最猛的時刻 μ（秒）, 寬度 σ（秒）]
 export const CHASE_BRAKE = [60, 20];          // 快到時用同一條曲線煞車，時間換成剩下的距離：[μ（像素）, σ（像素）]
 export const TOW_BACK = 10, TOW_LINK = 13;    // 被抓的一串人：第一個人在教練後面幾像素；後面每個人離前一個人幾像素（抓著腳）
+export const MUSTER_MAX = 60;                 // 船潛：打浮力袋前等教練把人抓齊，最多等幾秒
+export const SHORE_HAUL_AIR = 60;              // 岸潛回程：氣瓶剩這麼多以下還有人離太遠，就把整團拖回岸上
 export const CHECK_REST = 30;                 // 追不到而放棄的人，幾秒內不再去追（手上還拖著別人的時候）
 export const CHECK_NEAR = 2;                  // 教練要游到太遠的潛水員身邊幾公尺內才算看過
 export const CHECK_T = 1.5;                   // 教練游到太遠的潛水員身邊，停下來看他幾秒
 export const CHECK_GIVEUP = 10;               // 追幾秒還沒追到就先換下一個
-export const FAR_FINE = 1;                    // 每秒罰多少（1 千）
 export const BOARD_M = 1;                     // 船到時要在教練幾公尺內才算上船
 export const BONUS_PTS: [number, number][] = [[1, 5], [5, 3], [10, 1]];   // 距離加成：[公尺, 倍數]，中間照比例
 
@@ -154,4 +154,4 @@ export const PRED_PULL = 0.15, PRED_SNAP = 40, PRED_EXTRA_MS = 60;   // 自己�
 export const PEER_PREFIX = 'dtg-sneak-touch-';
 export const COLORS = ['#ff5b5b', '#4fc3ff', '#7be36b', '#ffb347', '#d78bff', '#ffffff'];
 
-export const FINE_TXT = ['100 bar 沒跟上教練', '不在教練的圈圈內', '離教練太遠', '碰到珊瑚'];
+export const FINE_TXT = ['100 bar 沒跟上教練', '不在教練的圈圈內', '離教練太遠（已取消）', '碰到珊瑚'];

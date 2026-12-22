@@ -248,14 +248,14 @@ test('安全停留 15 秒；灑飼料時教練一樣抓人', () => {
   assert.ok(evs(g, 'c').length + (d.score < 0 ? 1 : 0) > 0, '在視線內摸被抓');
 });
 
-test('集合：搖鈴 10 秒後集合 3 秒，不在圈內每秒 1 萬；太遠每秒 1 千', () => {
+test('集合：搖鈴 10 秒後集合 3 秒，不在圈內每秒 1 萬；離教練遠不罰', () => {
   const g = mk(2); const [a, b] = [...g.divers.values()]; g.gt = 0.01;
   a.x = -14; b.x = -80;   // b 離教練約 7.6 公尺
   run(g, 0.2); assert.ok(g.gw > 9.5, '搖鈴');
   run(g, 9.5); assert.equal(b.score, 0, '還沒開始集合不罰');
   run(g, 4); assert.equal(a.score, 0); assert.equal(b.score, -30, '集合 3 秒罰 3 次');
   assert.ok(g.gt >= R.GATHER_GAP[0] - 1, '排好下一次集合');
-  b.x = -260; run(g, 3.05); assert.equal(b.score, -33, '離教練 20 公尺外每秒 1 千');
+  b.x = -260; run(g, 3.05); assert.equal(b.score, -30, '離教練 20 公尺外不再罰錢');
 });
 
 test('水推：個人每賺到 500 萬，自己拿一次', () => {
@@ -926,4 +926,51 @@ test('快照瘦身：照著收的人拼起來，畫面內的跟完整的一模�
   }
   assert.ok(keys >= 5 && slim < full * 0.5, `資料量：完整 ${(full / n).toFixed(0)} → 瘦身 ${(slim / n).toFixed(0)} 字元／快照`);
   console.log(`      快照大小：完整 ${(full / n).toFixed(0)} → 瘦身 ${(slim / n).toFixed(0)} 字元（${(slim / full * 100).toFixed(0)}%）`);
+});
+
+test('岸潛快沒氣（60 bar 以下）還有人離太遠：教練把整團抓成一串拖回岸邊才放；離教練遠不再罰錢（規格 6、7）', async () => {
+  const { SHORE_EXIT_X } = await import('../js/terrain.js' + V);
+  terrainLab.leftBare = false;
+  try {
+    const run = (g, s) => { for (let i = 0; i < s * 30; i++) { stepGame(g, 1 / 30); g.ev.length = 0; } };
+    const until = (g, f, max = 120) => { for (let i = 0; i < max * 10 && !f(); i++) run(g, 0.1); return f(); };
+    const g = mk(2, -7), c = g.coach, [a, b] = [...g.divers.values()], far = R.CHECK_FAR_M * R.PXM;
+    g.ph = PH.DEPLOY; g.turned = true; g.dp = 1; g.et = R.SHORE_BACK_T * 0.93; c.stop = 0; c.gap = 1e9; c.dir = -1;
+    c.x = 2600; c.y = 60; g.tx0 = c.x; a.x = c.x + 30; a.y = 60; b.x = c.x + far + 150; b.y = 60;
+    for (const p of [c, a, b]) while (solidAt(-7, p.x, p.y, 8, 3) && p.y > 12) p.y -= 4;
+    const sa = a.score, sb = b.score;
+    run(g, 0.2); assert.ok(g.air <= R.SHORE_HAUL_AIR, '氣瓶 ' + g.air.toFixed(0)); assert.ok(c.round, '有人超過 200 公尺：開始抓人');
+    assert.ok(until(g, () => c.haul), '兩個都抓到，不放'); assert.equal(c.tow.length, 2); assert.ok(a.tow && b.tow);
+    assert.ok(until(g, () => !c.round), '拖到岸邊放開'); assert.ok(Math.abs(c.x - SHORE_EXIT_X) < 4, '教練在上岸的位置 ' + (c.x - SHORE_EXIT_X).toFixed(0));
+    assert.ok(!a.tow && !b.tow && Math.abs(a.x - c.x) < 40 && Math.abs(b.x - c.x) < 40, '兩個人都在岸邊 ' + [a.x - c.x, b.x - c.x].map(v => v.toFixed(0)));
+    assert.ok(until(g, () => g.over, 30), '接著照原本的流程上岸');
+    assert.equal(a.score, sa, '離教練遠不罰錢（在身邊的）'); assert.equal(b.score, sb, '離教練遠不罰錢（200 公尺外的）');
+  } finally { terrainLab.leftBare = true; }
+});
+
+test('教練抓人：躲在石頭洞裡的也抓得到（找路鑽進去，規格 6）', () => {
+  terrainLab.leftBare = false;
+  try {
+    const seed = 7; let L; for (let z = 0; z < 80 && !L; z++) { const m = landmark(seed, z); if (m?.type === 'rocks') L = m; }
+    assert.ok(L, '找得到上下兩層石頭的地標');
+    const run = (g, s) => { for (let i = 0; i < s * 30; i++) { g.air = 200; stepGame(g, 1 / 30); g.ev.length = 0; } };
+    const g = mk(2, seed), c = g.coach, [a, b] = [...g.divers.values()], gy = groundY(seed, L.x + 63);
+    a.x = L.x + 63; a.y = gy - 23; assert.ok(!solidAt(seed, a.x, a.y, 6, 3), '洞裡是空的'); assert.ok(lineBlocked(seed, a.x, a.y - 60, a.x, a.y), '洞的正上方是石頭');
+    c.x = a.x + 20; c.y = gy - 95; c.stop = 0; c.gap = 1e9; c.timer = 1e9; b.x = c.x + R.CHECK_FAR_M * R.PXM + 200; b.y = 60;
+    run(g, 0.1); assert.equal(c.chk, a.id, '先抓最近的（洞裡那個）');
+    let t = 0; for (; t < 25 && !a.tow; t += 0.1) { run(g, 0.1); assert.ok(!solidAt(seed, c.x, c.y, 6, 2), '教練不穿過石頭'); }
+    assert.ok(a.tow, `鑽進洞裡抓到人（${t.toFixed(1)} 秒；教練停在離他 ${(coachDist(c, a) / R.PXM).toFixed(1)} 公尺）`);
+  } finally { terrainLab.leftBare = true; }
+});
+
+test('船潛：該打浮力袋時有人離太遠，教練先把全隊抓到一起才打；沒人太遠就照常打（規格 6）', () => {
+  const run = (g, s) => { for (let i = 0; i < s * 30; i++) { stepGame(g, 1 / 30); g.ev.length = 0; } };
+  const far = R.CHECK_FAR_M * R.PXM;
+  let g = mk(2), c = g.coach, [a, b] = [...g.divers.values()];
+  c.stop = 0; c.gap = 1e9; c.x = 12000; c.y = 80; a.x = c.x - 20; a.y = 80; b.x = c.x - far - 300; b.y = 80; g.tl = 0.5;
+  run(g, 3); assert.equal(g.ph, PH.BOTTOM, '有人太遠：先不打浮力袋'); assert.ok(c.round, '教練在抓人'); assert.equal(Math.round(g.air), R.AIR_MID, '氣瓶停在 100 bar');
+  let t = 0; for (; t < 40 && g.ph === PH.BOTTOM; t += 0.1) run(g, 0.1);
+  assert.equal(g.ph, PH.DEPLOY, `抓齊了才打浮力袋（等了 ${t.toFixed(1)} 秒）`); assert.ok(coachDist(c, a) < 60 && coachDist(c, b) < 60, '兩個人都在教練身邊');
+  assert.ok(a.score === 0 && b.score === 0, '人都在身邊，不罰 100 bar 沒跟上');
+  g = mk(2); g.coach.stop = 0; g.tl = 0.5; run(g, 1); assert.equal(g.ph, PH.DEPLOY, '沒人太遠：照常打浮力袋');
 });

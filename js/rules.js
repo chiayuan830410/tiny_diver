@@ -58,17 +58,17 @@ const GATHER_T = 3;
 const RING_M = 3;
 const RING_FINE = 10;
 const MID_FINE = 50;
-const FAR_M = 20;
 const CHECK_FAR_M = 200;
 const CHASE_MAX = 10;
 const CHASE_RAMP = [1.5, 0.5];
 const CHASE_BRAKE = [60, 20];
 const TOW_BACK = 10, TOW_LINK = 13;
+const MUSTER_MAX = 60;
+const SHORE_HAUL_AIR = 60;
 const CHECK_REST = 30;
 const CHECK_NEAR = 2;
 const CHECK_T = 1.5;
 const CHECK_GIVEUP = 10;
-const FAR_FINE = 1;
 const BOARD_M = 1;
 const BONUS_PTS = [[1, 5], [5, 3], [10, 1]];
 const CORAL_FINE = 10;
@@ -131,7 +131,7 @@ const INPUT_MS = 33;
 const PRED_PULL = 0.15, PRED_SNAP = 40, PRED_EXTRA_MS = 60;
 const PEER_PREFIX = "dtg-sneak-touch-";
 const COLORS = ["#ff5b5b", "#4fc3ff", "#7be36b", "#ffb347", "#d78bff", "#ffffff"];
-const FINE_TXT = ["100 bar \u6C92\u8DDF\u4E0A\u6559\u7DF4", "\u4E0D\u5728\u6559\u7DF4\u7684\u5708\u5708\u5167", "\u96E2\u6559\u7DF4\u592A\u9060", "\u78B0\u5230\u73CA\u745A"];
+const FINE_TXT = ["100 bar \u6C92\u8DDF\u4E0A\u6559\u7DF4", "\u4E0D\u5728\u6559\u7DF4\u7684\u5708\u5708\u5167", "\u96E2\u6559\u7DF4\u592A\u9060\uFF08\u5DF2\u53D6\u6D88\uFF09", "\u78B0\u5230\u73CA\u745A"];
 export {
   ACTIVE_R,
   AIR_END,
@@ -178,8 +178,6 @@ export {
   DPV_SCORE,
   DPV_T,
   ENTRY_T,
-  FAR_FINE,
-  FAR_M,
   FEED_FISH,
   FEED_SHARK_P,
   FINE_TXT,
@@ -207,6 +205,7 @@ export {
   LOOK_WARN,
   MAX_PLAYERS,
   MID_FINE,
+  MUSTER_MAX,
   NET_EVERY,
   NET_FAR,
   NET_KEY,
@@ -249,6 +248,7 @@ export {
   SHORE_BACK_T,
   SHORE_ENTRY_T,
   SHORE_GO_T,
+  SHORE_HAUL_AIR,
   SHORE_MIN,
   SHORE_OUT_T,
   SHORE_SLOPE,

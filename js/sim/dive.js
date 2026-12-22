@@ -16,8 +16,7 @@ import {
   RING_M,
   RING_FINE,
   MID_FINE,
-  FAR_M,
-  FAR_FINE,
+  MUSTER_MAX,
   BOARD_M,
   PXM,
   SHORE_ENTRY_T,
@@ -25,12 +24,12 @@ import {
   SHORE_GO_T,
   SHORE_BACK_T,
   COACH_SPEED
-} from "../rules.js?v=1.0.116";
-import { coachY, coachTargetY, sandY, SHORE_START_X, SHORE_EXIT_X } from "../terrain.js?v=1.0.116";
-import { randIn, r1, hash } from "../util.js?v=1.0.116";
-import { PH } from "./types.js?v=1.0.116";
-import { coachDist, coachGo, chasing } from "./coach.js?v=1.0.116";
-import { feedArrivals } from "./spawn.js?v=1.0.116";
+} from "../rules.js?v=1.0.119";
+import { coachY, coachTargetY, sandY, SHORE_START_X, SHORE_EXIT_X } from "../terrain.js?v=1.0.119";
+import { randIn, r1, hash } from "../util.js?v=1.0.119";
+import { PH } from "./types.js?v=1.0.119";
+import { coachDist, coachGo, chasing, mustering } from "./coach.js?v=1.0.119";
+import { feedArrivals } from "./spawn.js?v=1.0.119";
 const BOAT_X = -30, DECK_Y = -9;
 const COACH_DESCENT = 34;
 const ENTRY_GAP = 0.45;
@@ -115,6 +114,7 @@ function stepDive(g, dt) {
       c.tgt = 0;
       g.tx0 = c.x;
       g.ev.push(["n", 0, r1(c.x), r1(c.y)]);
+    } else if (g.tl <= 0 && g.tl > -MUSTER_MAX && mustering(g)) {
     } else if (g.tl <= 0) {
       g.tl = 0;
       g.ph = PH.DEPLOY;
@@ -134,7 +134,7 @@ function stepDive(g, dt) {
       };
       if (g.ph === PH.DEPLOY) {
         g.air = Math.max(AIR_END, SHORE_TURN_AIR - (SHORE_TURN_AIR - AIR_END) * g.et / SHORE_BACK_T);
-        if (g.et >= SHORE_BACK_T && swim(SHORE_EXIT_X)) {
+        if (g.et >= SHORE_BACK_T && !chasing(c) && swim(SHORE_EXIT_X)) {
           g.ph = PH.BOAT;
           g.pt = SURF_T;
         }
@@ -181,13 +181,6 @@ function stepDive(g, dt) {
         fine(g, d, RING_FINE, 1);
       }
     } else d.far = 0;
-    if (m > FAR_M) {
-      d.uns += dt;
-      if (d.uns >= 1) {
-        d.uns -= 1;
-        fine(g, d, FAR_FINE, 2);
-      }
-    } else d.uns = 0;
   }
 }
 function results(g, roster) {

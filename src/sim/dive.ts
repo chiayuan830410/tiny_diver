@@ -1,13 +1,13 @@
 // 潛水流程：船上入水 → 海底 → 打浮力袋上升 → 5 米安全停留 → 上升出水 → 水面等船。以及跟隨教練的罰則、結算。
 import {
   BOTTOM_T, AIR_START, AIR_MID, AIR_END, DEPLOY_T, STOP_DEPTH, STOP_T, SURF_T, ASCENT_SPEED, SURFACE_Y, ENTRY_T,
-  GATHER_GAP, GATHER_WARN, GATHER_T, RING_M, RING_FINE, MID_FINE, FAR_M, FAR_FINE, BOARD_M, PXM,
+  GATHER_GAP, GATHER_WARN, GATHER_T, RING_M, RING_FINE, MID_FINE, MUSTER_MAX, BOARD_M, PXM,
   SHORE_ENTRY_T, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, COACH_SPEED,
 } from '../rules.js';
 import { coachY, coachTargetY, sandY, solidAt, SHORE_START_X, SHORE_STOP_X, SHORE_EXIT_X } from '../terrain.js';
 import { randIn, r1, hash } from '../util.js';
 import { Game, Diver, PH, Player, Result } from './types.js';
-import { coachDist, coachGo, chasing } from './coach.js';
+import { coachDist, coachGo, chasing, mustering } from './coach.js';
 import { feedArrivals } from './spawn.js';
 
 export const BOAT_X = -30, DECK_Y = -9;        // 船的位置、甲板高度
@@ -57,6 +57,7 @@ export function stepDive(g: Game, dt: number): void {
     if (g.tl <= 0 && g.seed < 0) {   // 岸潛 130 bar：教練回頭，沿原路慢慢游回岸邊（不罰、不做安全停留、不打浮力袋）
       g.tl = 0; g.gw = 0; g.ga = 0; g.ph = PH.DEPLOY; g.et = 0; g.dp = 1; g.turned = true;
       c.dir = -1; c.tgt = 0; g.tx0 = c.x; g.ev.push(['n', 0, r1(c.x), r1(c.y)]);
+    } else if (g.tl <= 0 && g.tl > -MUSTER_MAX && mustering(g)) {   // 100 bar 但有人離太遠：等教練把全隊抓到一起再打浮力袋（最多等 MUSTER_MAX 秒）
     } else if (g.tl <= 0) {   // 100 bar：不在圈內的罰一次，然後教練打浮力袋
       g.tl = 0; g.ph = PH.DEPLOY; g.et = 0; g.dp = 0;
       g.t2 = DEPLOY_T + (c.y - STOP_DEPTH) / ASCENT_SPEED + STOP_T + (STOP_DEPTH - SURFACE_Y) / ASCENT_SPEED;
@@ -73,7 +74,7 @@ export function stepDive(g: Game, dt: number): void {
       };
       if (g.ph === PH.DEPLOY) {   // 回程：130 → 50 bar。教練在 coach.ts 照進度表游；50 bar 還沒到岸邊就直接游過去
         g.air = Math.max(AIR_END, SHORE_TURN_AIR - (SHORE_TURN_AIR - AIR_END) * g.et / SHORE_BACK_T);
-        if (g.et >= SHORE_BACK_T && swim(SHORE_EXIT_X)) { g.ph = PH.BOAT; g.pt = SURF_T; }   // 到岸邊：等 10 秒讓大家靠過來
+        if (g.et >= SHORE_BACK_T && !chasing(c) && swim(SHORE_EXIT_X)) { g.ph = PH.BOAT; g.pt = SURF_T; }   // 到岸邊：等 10 秒讓大家靠過來
       } else { g.air = AIR_END; if ((g.pt -= dt) <= 0) { g.pt = 0; g.over = true; } }   // 10 秒到：在教練旁邊的一起上岸（結算畫面）
     } else if (g.ph === PH.DEPLOY) {
       if (g.dp < 1) g.dp = Math.min(1, g.dp + dt / DEPLOY_T);   // 先打浮力袋，袋子到水面後才上升
@@ -89,7 +90,6 @@ export function stepDive(g: Game, dt: number): void {
   for (const d of g.divers.values()) {
     const m = coachDist(c, d) / PXM;
     if (ringOn && m > RING_M) { d.far += dt; if (d.far >= 1) { d.far -= 1; fine(g, d, RING_FINE, 1); } } else d.far = 0;
-    if (m > FAR_M) { d.uns += dt; if (d.uns >= 1) { d.uns -= 1; fine(g, d, FAR_FINE, 2); } } else d.uns = 0;
   }
 }
 

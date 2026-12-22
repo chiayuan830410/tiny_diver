@@ -1,10 +1,10 @@
-import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.116";
-import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, LEAP_RETRY } from "../rules.js?v=1.0.116";
-import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.116";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.116";
-import { PH } from "./types.js?v=1.0.116";
-import { stepSchools } from "./boids.js?v=1.0.116";
-import { beginBreath, leapOnTimer, stepTrip } from "./surfacing.js?v=1.0.116";
+import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.119";
+import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, LEAP_RETRY } from "../rules.js?v=1.0.119";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.119";
+import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.119";
+import { PH } from "./types.js?v=1.0.119";
+import { stepSchools } from "./boids.js?v=1.0.119";
+import { beginBreath, leapOnTimer, stepTrip } from "./surfacing.js?v=1.0.119";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";

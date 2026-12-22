@@ -1,5 +1,5 @@
 // 教練：走走停停、不定時回頭、視線判定。
-import { SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, CHECK_FAR_M } from '../rules.js';
+import { SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, CHECK_FAR_M } from '../rules.js';
 import { SPECIES } from '../species.js';
 import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from '../terrain.js';
 import { randIn, clamp, normCdf } from '../util.js';
@@ -38,8 +38,8 @@ export function coachMoveY(g: Game, wantY: number, blocked: boolean, dt: number)
 }
 
 const GRID = 4, DETOUR_BACK = 200, DETOUR_AHEAD = 240, DETOUR_V = 3, DETOUR_WAIT = 2;   // 找路：格子大小、往後往前找多遠（像素）、照著路游的最高速（平常游速的幾倍）、找不到時隔幾秒再找
-/** 在教練周圍的格子裡找一條繞過障礙的最短路（廣度優先）：通到目標那一側、往前 need 像素以外的空格。找不到回傳 undefined */
-function findDetour(g: Game, dir: number, tx: number): { x: number; y: number }[] | undefined {
+/** 在教練周圍的格子裡找一條最短的路（廣度優先）。沒給 goal：繞過障礙，通到目標那一側、往前 need 像素以外的空格；有給 goal：通到第一個符合的空格。找不到回傳 undefined */
+function findDetour(g: Game, dir: number, tx: number, goal?: (x: number, y: number) => boolean): { x: number; y: number }[] | undefined {
   const c = g.coach, W = Math.ceil((DETOUR_BACK + DETOUR_AHEAD) / GRID), H = Math.ceil((SAND_Y - SURFACE_Y) / GRID);
   const i0 = DETOUR_BACK / GRID, j0 = Math.floor((c.y - SURFACE_Y) / GRID), need = Math.min(Math.abs(tx - c.x), DETOUR_AHEAD - GRID * 2);
   const X = (i: number): number => c.x + dir * (i - i0) * GRID, Y = (j: number): number => c.y + (j - j0) * GRID;
@@ -53,7 +53,7 @@ function findDetour(g: Game, dir: number, tx: number): { x: number; y: number }[
   const start = j0 * W + i0, queue = [start]; state[start] = 1; prev[start] = start;
   for (let q = 0; q < queue.length; q++) {
     const k = queue[q], i = k % W, j = (k - i) / W;
-    if ((i - i0) * GRID >= need) {   // 到了：往回接成路線
+    if (goal ? goal(X(i), Y(j)) : (i - i0) * GRID >= need) {   // 到了：往回接成路線
       const path: { x: number; y: number }[] = [];
       for (let n = k; n !== start; n = prev[n]) path.unshift({ x: X(n % W), y: Y(Math.floor(n / W)) });
       return path;
@@ -70,7 +70,7 @@ function findDetour(g: Game, dir: number, tx: number): { x: number; y: number }[
 /** 往 tx 那一側游一步（水平最多 step 像素），深度往 wantY 靠。被地形擋住就找路繞過去（規格 6「閃躲地形」） */
 export function coachGo(g: Game, tx: number, wantY: number, step: number, dt: number): void {
   const c = g.coach, dir = tx < c.x ? -1 : 1;
-  if (c.path?.length && c.pdir === dir) {   // 照著路走
+  if (c.path?.length && (c.pfor || c.pdir === dir)) {   // 照著路走
     let left = Math.min(step, COACH_BASE * DETOUR_V * dt);
     while (left > 0 && c.path.length) {
       const p = c.path[0], d = Math.hypot(p.x - c.x, p.y - c.y);
@@ -78,7 +78,7 @@ export function coachGo(g: Game, tx: number, wantY: number, step: number, dt: nu
     }
     return;
   }
-  c.path = undefined;
+  c.path = undefined; c.pfor = undefined;
   if (Math.abs(tx - c.x) < 1 || coachMoveX(g, c.x + clamp(tx - c.x, -step, step))) { coachMoveY(g, wantY, false, dt); return; }
   if (g.time >= (c.pwait ?? 0)) { c.path = findDetour(g, dir, tx); c.pdir = dir; if (!c.path) c.pwait = g.time + DETOUR_WAIT; }
   if (!c.path) coachMoveY(g, wantY, true, dt);
@@ -105,7 +105,7 @@ export function endCheck(g: Game): void {
   const c = g.coach;
   for (const id of c.tow ?? []) { const d = g.divers.get(id); if (d) d.tow = false; }
   if (c.round) c.dir = g.seed < 0 && g.ph >= PH.DEPLOY ? -1 : 1;
-  c.round = false; c.chk = undefined; c.tow = undefined; c.ckt = 0; c.cbest = undefined; c.rt = 0; c.path = undefined;
+  c.round = false; c.haul = false; c.chk = undefined; c.tow = undefined; c.ckt = 0; c.cbest = undefined; c.rt = 0; c.path = undefined; c.pfor = undefined;
 }
 /** 這一拍要追誰。只要有一個人離教練太遠就開始把全隊抓到一起：正在追的那個；沒有就挑離教練最近的。手上拖著人時，剛放棄過的不追 */
 function pickCheck(g: Game): Diver | undefined {
@@ -122,6 +122,16 @@ function pickCheck(g: Game): Diver | undefined {
 export const chaseMult = (t: number, dist: number): number =>
   1 + (CHASE_MAX - 1) * Math.min(normCdf((t - CHASE_RAMP[0]) / CHASE_RAMP[1]), normCdf((dist - CHASE_BRAKE[0]) / CHASE_BRAKE[1]));
 const STUCK_V = 4;   // 每秒動不到幾像素算卡住
+/** 要抓的人躲在地形後面（洞裡）：找一條通到他身邊的路。人移動到離路的終點太遠就重找 */
+function pathToDiver(g: Game, d: Diver): void {
+  const c = g.coach, near = CHECK_NEAR * PXM, end = c.path?.[c.path.length - 1];
+  if (c.pfor === d.id && end && coachDist(end, d) <= near) return;   // 手上的路還能用
+  if (c.pfor) { c.path = undefined; c.pfor = undefined; }
+  const dir = d.x < c.x ? -1 : 1, ahead = (d.x - c.x) * dir;
+  if (ahead > DETOUR_AHEAD - GRID * 2 || g.time < (c.pwait ?? 0) || !lineBlocked(g.seed, c.x, c.y, d.x, d.y)) return;
+  c.path = findDetour(g, dir, d.x, (x, y) => coachDist({ x, y }, d) <= near * 0.7);
+  if (c.path) { c.pfor = d.id; c.pdir = dir; } else c.pwait = g.time + DETOUR_WAIT;
+}
 /** 往 (x, y) 游一步（不穿過礁石，被擋住就往上翻）；回傳「已經連續幾秒沒有更靠近」 */
 function chaseStep(g: Game, x: number, y: number, dist: number, dt: number): number {
   const c = g.coach, step = COACH_BASE * chaseMult(c.rt = (c.rt ?? 0) + dt, dist) * dt;
@@ -142,15 +152,25 @@ function dragChain(g: Game): void {
     px = d.x; py = d.y; len = TOW_LINK;
   }
 }
+/** 有人離教練太遠，或教練正在抓人、拖人 */
+export const mustering = (g: Game): boolean => chasing(g.coach) || !!g.coach.round || [...g.divers.values()].some(d => coachDist(g.coach, d) > CHECK_FAR_M * PXM);
+/** 岸潛回程、氣瓶快見底：這時候抓到的人不放，整團拖回岸上 */
+const shoreHaul = (g: Game): boolean => g.seed < 0 && g.ph === PH.DEPLOY && g.air <= SHORE_HAUL_AIR;
 /** 抓人的一拍：追到 CHECK_NEAR 公尺內就接到那一串的最後面、停下來看一下，再去追下一個；抓到最後一個人（或剩下的都追不到）就把整串放下 */
 function stepCheck(g: Game, d: Diver | undefined, dt: number): void {
   const c = g.coach, reset = (): void => { c.chk = undefined; c.ckt = 0; c.cbest = undefined; c.rt = 0; };
+  if (!d && c.haul) {   // 岸潛快沒氣：整串拖到岸邊才放
+    const dist = Math.abs(SHORE_EXIT_X - c.x);
+    if (dist < 2) { endCheck(g); return; }
+    coachGo(g, SHORE_EXIT_X, coachTargetY(g.seed, c.x, -1, c.y), COACH_BASE * chaseMult(c.rt = (c.rt ?? 0) + dt, dist) * dt, dt);
+    return;
+  }
   if (!d) { endCheck(g); return; }   // 剩下的都追不到：原地放下
   const dist = coachDist(c, d);
   if (dist <= CHECK_NEAR * PXM) {   // 抓到了
     d.tow = true; (c.tow ??= []).push(d.id); c.stop = CHECK_T; reset();
-    if (!loose(g).length) endCheck(g);   // 最後一個：全部放下
-  } else if (chaseStep(g, d.x, d.y, dist, dt) > CHECK_GIVEUP && (c.tow?.length || loose(g).length > 1)) { d.gave = g.time; reset(); }   // 追不到：先放棄他
+    if (!loose(g).length) { if (shoreHaul(g)) c.haul = true; else endCheck(g); }   // 最後一個：全部放下（岸潛快沒氣就不放，拖回岸上）
+  } else if ((pathToDiver(g, d), chaseStep(g, d.x, d.y, dist, dt)) > CHECK_GIVEUP && (c.tow?.length || loose(g).length > 1)) { d.gave = g.time; reset(); }   // 追不到：先放棄他
 }
 
 export function stepCoach(g: Game, dt: number): void {
@@ -166,7 +186,8 @@ export function stepCoach(g: Game, dt: number): void {
   const back = g.seed < 0 && g.ph === PH.DEPLOY && g.et < SHORE_BACK_T, cruising = g.ph === PH.BOTTOM || back;
   const due = back ? SHORE_EXIT_X + Math.max(0, (g.tx0 ?? c.x) - SHORE_EXIT_X) * (1 - g.et / SHORE_BACK_T) : 0, late = back && c.x > due + 20;
   if (late) { c.stop = 0; c.tgt = 0; }
-  const lost = cruising ? pickCheck(g) : undefined, busy = cruising && (!!lost || !!c.tow?.length);   // 安全排在最前面：追人、拖人的時候不集合、不回頭看、不停下來介紹生物
+  const guard = cruising || shoreHaul(g);   // 岸潛回程快沒氣時，過了 50 bar 也繼續抓人、拖人
+  const lost = guard ? pickCheck(g) : undefined, busy = guard && (!!lost || !!c.tow?.length);   // 安全排在最前面：追人、拖人的時候不集合、不回頭看、不停下來介紹生物
   if (busy) { c.st = 0; c.timer = Math.max(c.timer, 1); }
   else if (c.round) endCheck(g);
   if (c.stop > 0) c.stop -= dt; else c.gap -= dt;

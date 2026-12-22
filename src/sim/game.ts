@@ -13,7 +13,7 @@ export function newDiver(id: string, i: number, seed = 1): Diver {
   const shore = seed < 0, sx = -34 - i * 9;   // 岸潛：排在沙灘上
   return {
     id, x: shore ? sx : BOAT_X - 26 + i * 9, y: shore ? sandY(seed, sx) - 5 : DECK_Y, face: 1, score: 0, ch: 0, rt: 0, rl: 0, hit: false, pk: 0, stun: 0, cc: 0, ck: false,
-    lock: (shore ? SHORE_ENTRY_T : ENTRY_T) + 0.8 + i * ENTRY_GAP, far: 0, uns: 0, dpv: 0, dpvN: 0, dex: new Set(),
+    lock: (shore ? SHORE_ENTRY_T : ENTRY_T) + 0.8 + i * ENTRY_GAP, far: 0, dpv: 0, dpvN: 0, dex: new Set(),
     log: { maxY: 0, sumY: 0, t: 0, prof: [], seen: new Set(), touched: {}, nTouch: 0, earn: 0, nCaught: 0, caught: 0, nHurt: 0, hurt: 0, follow: 0, nCoral: 0, coral: 0 },
     inp: { dx: 0, dy: 0, k: 0 },
   };

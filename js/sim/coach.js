@@ -1,8 +1,8 @@
-import { SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, CHECK_FAR_M } from "../rules.js?v=1.0.116";
-import { SPECIES } from "../species.js?v=1.0.116";
-import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.116";
-import { randIn, clamp, normCdf } from "../util.js?v=1.0.116";
-import { PH } from "./types.js?v=1.0.116";
+import { SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, CHECK_FAR_M } from "../rules.js?v=1.0.119";
+import { SPECIES } from "../species.js?v=1.0.119";
+import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from "../terrain.js?v=1.0.119";
+import { randIn, clamp, normCdf } from "../util.js?v=1.0.119";
+import { PH } from "./types.js?v=1.0.119";
 function coachDist(c, d) {
   return Math.hypot(Math.max(Math.abs(d.x - c.x) - 8, 0), Math.max(Math.abs(d.y - c.y) - 3, 0));
 }
@@ -30,7 +30,7 @@ function coachMoveY(g, wantY, blocked, dt) {
   return true;
 }
 const GRID = 4, DETOUR_BACK = 200, DETOUR_AHEAD = 240, DETOUR_V = 3, DETOUR_WAIT = 2;
-function findDetour(g, dir, tx) {
+function findDetour(g, dir, tx, goal) {
   const c = g.coach, W = Math.ceil((DETOUR_BACK + DETOUR_AHEAD) / GRID), H = Math.ceil((SAND_Y - SURFACE_Y) / GRID);
   const i0 = DETOUR_BACK / GRID, j0 = Math.floor((c.y - SURFACE_Y) / GRID), need = Math.min(Math.abs(tx - c.x), DETOUR_AHEAD - GRID * 2);
   const X = (i) => c.x + dir * (i - i0) * GRID, Y = (j) => c.y + (j - j0) * GRID;
@@ -46,7 +46,7 @@ function findDetour(g, dir, tx) {
   prev[start] = start;
   for (let q = 0; q < queue.length; q++) {
     const k = queue[q], i = k % W, j = (k - i) / W;
-    if ((i - i0) * GRID >= need) {
+    if (goal ? goal(X(i), Y(j)) : (i - i0) * GRID >= need) {
       const path = [];
       for (let n = k; n !== start; n = prev[n]) path.unshift({ x: X(n % W), y: Y(Math.floor(n / W)) });
       return path;
@@ -63,7 +63,7 @@ function findDetour(g, dir, tx) {
 }
 function coachGo(g, tx, wantY, step, dt) {
   const c = g.coach, dir = tx < c.x ? -1 : 1;
-  if (c.path?.length && c.pdir === dir) {
+  if (c.path?.length && (c.pfor || c.pdir === dir)) {
     let left = Math.min(step, COACH_BASE * DETOUR_V * dt);
     while (left > 0 && c.path.length) {
       const p = c.path[0], d = Math.hypot(p.x - c.x, p.y - c.y);
@@ -81,6 +81,7 @@ function coachGo(g, tx, wantY, step, dt) {
     return;
   }
   c.path = void 0;
+  c.pfor = void 0;
   if (Math.abs(tx - c.x) < 1 || coachMoveX(g, c.x + clamp(tx - c.x, -step, step))) {
     coachMoveY(g, wantY, false, dt);
     return;
@@ -112,12 +113,14 @@ function endCheck(g) {
   }
   if (c.round) c.dir = g.seed < 0 && g.ph >= PH.DEPLOY ? -1 : 1;
   c.round = false;
+  c.haul = false;
   c.chk = void 0;
   c.tow = void 0;
   c.ckt = 0;
   c.cbest = void 0;
   c.rt = 0;
   c.path = void 0;
+  c.pfor = void 0;
 }
 function pickCheck(g) {
   const c = g.coach, cur = g.divers.get(c.chk ?? "");
@@ -136,6 +139,21 @@ function pickCheck(g) {
 }
 const chaseMult = (t, dist) => 1 + (CHASE_MAX - 1) * Math.min(normCdf((t - CHASE_RAMP[0]) / CHASE_RAMP[1]), normCdf((dist - CHASE_BRAKE[0]) / CHASE_BRAKE[1]));
 const STUCK_V = 4;
+function pathToDiver(g, d) {
+  const c = g.coach, near = CHECK_NEAR * PXM, end = c.path?.[c.path.length - 1];
+  if (c.pfor === d.id && end && coachDist(end, d) <= near) return;
+  if (c.pfor) {
+    c.path = void 0;
+    c.pfor = void 0;
+  }
+  const dir = d.x < c.x ? -1 : 1, ahead = (d.x - c.x) * dir;
+  if (ahead > DETOUR_AHEAD - GRID * 2 || g.time < (c.pwait ?? 0) || !lineBlocked(g.seed, c.x, c.y, d.x, d.y)) return;
+  c.path = findDetour(g, dir, d.x, (x, y) => coachDist({ x, y }, d) <= near * 0.7);
+  if (c.path) {
+    c.pfor = d.id;
+    c.pdir = dir;
+  } else c.pwait = g.time + DETOUR_WAIT;
+}
 function chaseStep(g, x, y, dist, dt) {
   const c = g.coach, step = COACH_BASE * chaseMult(c.rt = (c.rt ?? 0) + dt, dist) * dt;
   const x0 = c.x, y0 = c.y;
@@ -164,6 +182,8 @@ function dragChain(g) {
     len = TOW_LINK;
   }
 }
+const mustering = (g) => chasing(g.coach) || !!g.coach.round || [...g.divers.values()].some((d) => coachDist(g.coach, d) > CHECK_FAR_M * PXM);
+const shoreHaul = (g) => g.seed < 0 && g.ph === PH.DEPLOY && g.air <= SHORE_HAUL_AIR;
 function stepCheck(g, d, dt) {
   const c = g.coach, reset = () => {
     c.chk = void 0;
@@ -171,6 +191,15 @@ function stepCheck(g, d, dt) {
     c.cbest = void 0;
     c.rt = 0;
   };
+  if (!d && c.haul) {
+    const dist2 = Math.abs(SHORE_EXIT_X - c.x);
+    if (dist2 < 2) {
+      endCheck(g);
+      return;
+    }
+    coachGo(g, SHORE_EXIT_X, coachTargetY(g.seed, c.x, -1, c.y), COACH_BASE * chaseMult(c.rt = (c.rt ?? 0) + dt, dist2) * dt, dt);
+    return;
+  }
   if (!d) {
     endCheck(g);
     return;
@@ -181,8 +210,11 @@ function stepCheck(g, d, dt) {
     (c.tow ?? (c.tow = [])).push(d.id);
     c.stop = CHECK_T;
     reset();
-    if (!loose(g).length) endCheck(g);
-  } else if (chaseStep(g, d.x, d.y, dist, dt) > CHECK_GIVEUP && (c.tow?.length || loose(g).length > 1)) {
+    if (!loose(g).length) {
+      if (shoreHaul(g)) c.haul = true;
+      else endCheck(g);
+    }
+  } else if ((pathToDiver(g, d), chaseStep(g, d.x, d.y, dist, dt)) > CHECK_GIVEUP && (c.tow?.length || loose(g).length > 1)) {
     d.gave = g.time;
     reset();
   }
@@ -209,7 +241,8 @@ function stepCoach(g, dt) {
     c.stop = 0;
     c.tgt = 0;
   }
-  const lost = cruising ? pickCheck(g) : void 0, busy = cruising && (!!lost || !!c.tow?.length);
+  const guard = cruising || shoreHaul(g);
+  const lost = guard ? pickCheck(g) : void 0, busy = guard && (!!lost || !!c.tow?.length);
   if (busy) {
     c.st = 0;
     c.timer = Math.max(c.timer, 1);
@@ -316,6 +349,7 @@ export {
   coachMoveY,
   coachSees,
   endCheck,
+  mustering,
   stepCoach
 };
 //# sourceMappingURL=coach.js.map
