@@ -48,7 +48,7 @@ export interface Creature {
   tb: Record<string, number>;   // 每個潛水員上次摸牠的時間
   cb: Record<string, number>;   // 每個潛水員上次身體碰到牠的時間
   lcd?: number;            // 多久之後自己去跳一次（有 leapEvery 的）
-  toLeap?: boolean;        // 這一趟游上水面是要去跳，不是換氣
+  trip?: Trip;             // 正在走的上水面路線（換氣或跳）
   asleep?: boolean;        // 夜潛：這一隻是在睡覺的（被摸醒之後會回去繼續睡）
   org?: { x: number; y: number };   // 牠原本待的地方（生成時的位置）：被趕開之後不會離這裡太遠
   cell?: number; lmz?: number;   // 生成牠的那一格海床、大地形的編號（釋放後讓那一格可以再生成）
@@ -95,6 +95,14 @@ export interface LogOut {
   touched: Record<string, number>; seen: string[]; profile: number[];
   nTouch: number; earn: number; nCaught: number; caught: number; nHurt: number; hurt: number; follow: number; nCoral: number; coral: number;
 }
+/** 上水面的路線（規格 8.4）：t 已經走了幾秒；從 (x0, y0) 出發，往 dir 那邊，出發時往前的速率 v0 */
+interface TripBase { t: number; x0: number; y0: number; dir: number; v0: number }
+/** 換氣：往上 tu 秒到 top，停 hold 秒，往下 td 秒到 y1；drift 是本來停著的順便漂多遠；fluke 這一趟舉不舉尾 */
+export interface BreathTrip extends TripBase { kind: 'breath'; top: number; y1: number; tu: number; hold: number; td: number; drift: number; fluke: boolean }
+/** 跳：從水面下 depth 像素出發，水裡 tw 秒衝到出水速度 u，空中 T 秒（重力 grav、水平速度 V），入水後對稱地減速 */
+export interface LeapTrip extends TripBase { kind: 'leap'; V: number; u: number; grav: number; depth: number; tw: number; T: number }
+export type Trip = BreathTrip | LeapTrip;
+
 export interface Coach {
   x: number; y: number;
   st: number;              // 0 往前游、1 回頭前的預警、2 回頭

@@ -1,22 +1,23 @@
-import { VIEW_X, VIEW_Y } from "../rules.js?v=1.0.92";
-import { SPECIES } from "../species.js?v=1.0.92";
-import { r1 } from "../util.js?v=1.0.92";
-import { PH } from "./types.js?v=1.0.92";
-import { reachExt } from "./touch.js?v=1.0.92";
-const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8, SLEEP: 9, FLUKE: 10, DIVE: 11, CLIMB: 12 };
+import { VIEW_X, VIEW_Y } from "../rules.js?v=1.0.97";
+import { tripPose } from "./surfacing.js?v=1.0.97";
+import { SPECIES } from "../species.js?v=1.0.97";
+import { r1 } from "../util.js?v=1.0.97";
+import { PH } from "./types.js?v=1.0.97";
+import { reachExt } from "./touch.js?v=1.0.97";
+const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8, SLEEP: 9 };
 function look(c) {
   if (c.st === "hide") return LOOK.HIDE;
   if (c.st === "sleep") return LOOK.SLEEP;
   if (c.st === "warn") return LOOK.WARN;
   if (c.st === "charge") return LOOK.CHARGE;
-  if (c.st === "surface") return c.up === 0 && c.toLeap ? LOOK.CLIMB : c.up !== 2 ? LOOK.UP : c.t > 0 ? LOOK.FLUKE : LOOK.DIVE;
+  if (c.st === "surface") return LOOK.UP;
   if (c.st === "leap") return LOOK.LEAP;
   if (c.st === "clean" && c.t > 0) return LOOK.CLEAN;
   if (c.puff > 0) return LOOK.PUFF;
   return c.pose ? LOOK.GRAZE : LOOK.NORMAL;
 }
 function dir(c) {
-  if (c.st === "surface") return Math.sign(c.ux || 1);
+  if (c.trip) return c.trip.dir;
   if (c.st === "sleep" || c.st === "idle" || c.st === "hide" || c.st === "warn" || c.st === "dive" || c.st === "clean" && c.t > 0) return 0;
   return Math.abs(c.vx) < 0.5 ? 0 : Math.sign(c.vx);
 }
@@ -56,7 +57,12 @@ function snapFor(g, base, id) {
     for (const o of g.cr) {
       if (Math.abs(o.x - d.x) < VIEW_X + SPECIES[o.sp].hw && Math.abs(o.y - d.y) < VIEW_Y) {
         d.log.seen.add(SPECIES[o.sp].key);
-        cr.push([o.id, o.sp, Math.round(o.x * 2) / 2, Math.round(o.y * 2) / 2, look(o), dir(o)]);
+        const row = [o.id, o.sp, Math.round(o.x * 2) / 2, Math.round(o.y * 2) / 2, look(o), dir(o)];
+        if (o.trip) {
+          const [tilt, squash, bend] = tripPose(SPECIES[o.sp], o.trip);
+          if (tilt || squash !== 1 || bend) row.push(Math.round(tilt * 100), Math.round(squash * 100), Math.round(bend * 100));
+        }
+        cr.push(row);
       }
     }
   }

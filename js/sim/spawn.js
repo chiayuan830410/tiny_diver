@@ -1,9 +1,10 @@
-import { SPECIES, SP } from "../species.js?v=1.0.92";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=1.0.92";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=1.0.92";
-import { hash } from "../util.js?v=1.0.92";
-import { rand, clamp } from "../util.js?v=1.0.92";
-import { addCreature, freeY, restY, depthFit, topY, activeNow, sleepsNow, fitsWater, sleepSpot } from "./creatures.js?v=1.0.92";
+import { SPECIES, SP } from "../species.js?v=1.0.97";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=1.0.97";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=1.0.97";
+import { hash } from "../util.js?v=1.0.97";
+import { rand, clamp } from "../util.js?v=1.0.97";
+import { addCreature, freeY, restY, depthFit, topY, activeNow, sleepsNow, fitsWater, sleepSpot } from "./creatures.js?v=1.0.97";
+import { beginBreath } from "./surfacing.js?v=1.0.97";
 let curCell, curLm;
 let inSchool = false, feeding = false;
 function place(g, key, x, y, init = {}) {
@@ -426,8 +427,8 @@ function spawnCell(g, i) {
     const y = rand(34, 52);
     cruise(g, "bluewhale", cx + 160, y, -11, 2, 0.25);
   }
-  if (!full && R() < 0.02) still(g, "snake", cx + 10, freeY(g, "snake", cx + 10, S0 - 8), { st: "surface", up: 0 });
-  if (!full && R() < 0.05) still(g, "turtle", cx + 20, freeY(g, "turtle", cx + 20, S0 - 8), { st: "surface", up: 0 });
+  if (!full && R() < 0.02) beginBreath(g, still(g, "snake", cx + 10, freeY(g, "snake", cx + 10, S0 - 8)));
+  if (!full && R() < 0.05) beginBreath(g, still(g, "turtle", cx + 20, freeY(g, "turtle", cx + 20, S0 - 8)));
   if (!full && R() < 0.07) cruise(g, "jelly", cx + 20, SY - rand(35, 100), -2, 6, 0.8);
   if (meet("manta")) {
     const y = SY - rand(75, 110);

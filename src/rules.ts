@@ -96,21 +96,35 @@ export const SCREEN_CELLS = 8;                 // 一個畫面寬（320px）是�
 export const SCREEN_SCHOOLS_MEAN = 3;         // 一個畫面寬的海底有幾群魚：常態分布的平均
 export const SCREEN_SCHOOLS_SD = 1;           // 標準差
 export const ZONE_SCHOOLS_SD = 1;             // 標準差（調大，出現很多種的機會就變高）
-/** 各種跳法：空中幾秒、水平速度（像素/秒）、最高離水面幾像素、落水的水花倍數（頭先入水的小、整面拍下去的大） */
-export const LEAPS = {
-  glide: { T: 1.1, vx: 75, h: 16, splash: 0.6 }, jump: { T: 0.8, vx: 55, h: 12, splash: 0.8 }, spin: { T: 1.25, vx: 40, h: 28, splash: 1.2 },
-  flop: { T: 1.1, vx: 40, h: 19, splash: 1.6 }, breach: { T: 1.6, vx: 10, h: 22, splash: 1.6 }, arc: { T: 1.3, vx: 60, h: 14, splash: 0.8 },
-} as const;
+/** 一種跳法：空中幾秒、空中水平速度（像素/秒）、最高離水面幾像素、落水的水花倍數；
+ *  姿勢：follow 身體順著路線斜幾成（預設 1）、bend 彎幾成、turns 空中沿身體長軸轉幾圈、flaps 空中拍幾下胸鰭、back 躍身落水時頭朝上幾弧度 */
+export interface LeapSpec { T: number; vx: number; h: number; splash: number; follow?: number; bend?: number; turns?: number; flaps?: number; back?: number }
+export const LEAPS: Record<'glide' | 'jump' | 'spin' | 'flop' | 'breach' | 'arc', LeapSpec> = {
+  glide: { T: 1.1, vx: 75, h: 16, splash: 0.6, follow: 0.5 },
+  jump: { T: 0.8, vx: 55, h: 12, splash: 0.8 },
+  spin: { T: 1.25, vx: 40, h: 28, splash: 1.2, turns: 3 },
+  flop: { T: 1.1, vx: 40, h: 19, splash: 1.6, follow: 0.4, flaps: 3 },
+  breach: { T: 1.6, vx: 10, h: 22, splash: 1.6, back: -0.25 },
+  arc: { T: 1.3, vx: 60, h: 14, splash: 0.8, bend: 1 },
+};
 export const SPLASH_OUT = 0.6, LEAP_WITH_R = 50;   // 出水的水花是落水的幾成；結伴跳：找幾像素內的同伴
 export const SPLASH_BODY = 5, SPLASH_MAX = 6;   // 水花大小 ＝ √(半長×半高) ÷ SPLASH_BODY × 跳法的倍數，最大 SPLASH_MAX（潛水員入水是 1）
-export const LEAP_RUSH = 3, LEAP_RUSH_R = 100; // 要去跳的魚在水裡加速：離水面這麼遠（像素）開始加速，到水面附近是平常的幾倍
-export const LEAP_CLIMB = 1;                  // 時間到要去跳的魚邊往前邊往上：往上的速度是往前速度的幾倍（1＝45 度）
 export const LEAP_ROOM = 30;                  // 單獨巡游的魚要上去跳，海床要比牠巡游的深度再深幾像素
+/* 上水面的路線（規格 8.4「上水面的路線」） */
+export const BREATH_T = 2.5;                  // 在水面換氣停幾秒（會舉尾的鯨不停；鯨鯊用 SKIM_T）
+export const BREATH_V = 14, BREATH_V_FAST = 30; // 換氣上下的平均速度（像素/秒）：平常、被摸到
+export const REST_DRIFT = 5;                  // 本來停著的（海龜、海蛇）換氣時順便往旁邊漂，平均每秒幾像素
+export const LEAP_RUN_MIN = 0.25;              // 跳之前在水裡至少加速幾秒（離水面太近的衝不到全速）
+export const CLEAR_DT = 0.1;                  // 出發前檢查路線：每隔幾秒看一點有沒有進礁石
+export const LEAP_RETRY = 2;                  // 路線走不通（頭上有礁石、前面太淺）：過幾秒再試
+export const POSE_DT = 0.12, POSE_EDGE = 0.3;   // 彎多少：比較路線前後各幾秒的方向；彎的量在路線頭尾幾秒內慢慢出現、消失
+export const BEND_MAX = 0.3;                  // 身體最多彎幾弧度
+export const BREATH_FOLLOW = 0.4;             // 會舉尾的鯨換氣時，身體順著路線斜幾成
+export const FLUKE_TILT = 0.35, FLUKE_PART = 0.4; // 舉尾：下去那一段的前幾成，頭多栽幾弧度
+export const FLAP_DEPTH = 0.7;                // 魟在空中拍胸鰭：最扁時剩幾成厚的反面（1 − 這個數）
+export const BREACH_ARCH = 0.25;              // 躍身肚子朝上時往後仰幾弧度
 export const LEAP_AGAIN = 8;                  // 每隻跳完幾秒內不再跳
 export const LEAP_Y = 36;                     // 離水面這麼近（像素）才跳得出去
-export const BREATH_T = 2.5;                  // 在水面換氣幾秒（會舉尾的鯨不停，見 ROLL_R）
-export const ROLL_R = 30, ROLL_MIN = 0.45;     // 會舉尾的鯨換氣走一道弧：離水面這麼近（像素）以內，上下的速度照距離變慢，最慢是原本的幾成
-export const FLUKE_T = 1.5;                   // 下潛舉尾幾秒
 export const SKIM_T = 8;                       // 鯨鯊在水面濾食幾秒
 export const SLEEP_REACH = 120;               // 夜潛：睡覺的魚在左右幾像素內找礁石腳下的位置
 export const SCARE_T = 3;                      // 魚群：最後一次被嚇之後，整群還算「被趕」幾秒（活動中心不動）

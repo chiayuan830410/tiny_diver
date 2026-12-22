@@ -1,9 +1,10 @@
-import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.92";
-import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, SKIM_T, LEAPS, FLUKE_T, BREATH_T, ROLL_R, ROLL_MIN, LEAP_AGAIN, LEAP_CLIMB, LEAP_RUSH, LEAP_RUSH_R, SPLASH_BODY, SPLASH_MAX, SPLASH_OUT, LEAP_Y, LEAP_ROOM } from "../rules.js?v=1.0.92";
-import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.92";
-import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.92";
-import { PH } from "./types.js?v=1.0.92";
-import { stepSchools } from "./boids.js?v=1.0.92";
+import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.97";
+import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, LEAP_RETRY } from "../rules.js?v=1.0.97";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.97";
+import { rand, randIn, clamp, r1 } from "../util.js?v=1.0.97";
+import { PH } from "./types.js?v=1.0.97";
+import { stepSchools } from "./boids.js?v=1.0.97";
+import { beginBreath, leapOnTimer, stepTrip } from "./surfacing.js?v=1.0.97";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -94,17 +95,6 @@ function sleepSpot(g, key, x) {
     best = { x: sx, y };
   }
   return best;
-}
-const rollSlow = (d) => clamp(d / ROLL_R, ROLL_MIN, 1);
-const leapRush = (y) => 1 + (LEAP_RUSH - 1) * clamp((LEAP_Y + LEAP_RUSH_R - y) / LEAP_RUSH_R, 0, 1);
-const splashSize = (s) => Math.min(Math.sqrt(s.hw * s.hh) / SPLASH_BODY * LEAPS[s.leap].splash, SPLASH_MAX);
-function startLeap(g, c) {
-  const s = SPECIES[c.sp], L = LEAPS[s.leap];
-  c.st = "leap";
-  c.t = L.T;
-  c.ty = c.y;
-  c.vx = (c.vx < 0 ? -1 : 1) * L.vx;
-  g.ev.push(["s", 0, r1(c.x), 0, r1(splashSize(s) * SPLASH_OUT)]);
 }
 const tooShallow = (g, s, x, nx) => g.seed < 0 && nx < x && sandY(g.seed, nx) < Math.max(SHORE_MIN, SURFACE_Y + bodyRoom(s));
 function driftX(g, c, s, dx) {
@@ -268,11 +258,7 @@ function onTouched(g, c, d) {
       startFlee(g, c, dir, s.fleeSpeed ?? 60, -6);
       break;
     case "surface":
-      c.st = "surface";
-      c.up = 0;
-      c.ux = dir * 18;
-      c.uy = 30;
-      c.pose = 0;
+      beginBreath(g, c, true, dir);
       break;
     case "attack":
       if (s.attack && Math.random() < s.attack.p) {
@@ -432,14 +418,7 @@ function stepOne(g, c, s, dt, divers, tick) {
         if (ahead < here && ahead < need) cr.vx = -cr.vx;
         if (c.y < dl) cr.by += 14 * dt;
       }
-      if (s.leapEvery && g.seed >= 0 && (c.lcd = (c.lcd ?? Math.random() * s.leapEvery[1]) - dt) <= 0 && groundY(g.seed, c.x) > cr.by + LEAP_ROOM) {
-        c.lcd = randIn(s.leapEvery);
-        c.toLeap = true;
-        c.st = "surface";
-        c.up = 0;
-        c.ux = cr.vx;
-        break;
-      }
+      if (s.leapEvery && (c.lcd = (c.lcd ?? Math.random() * s.leapEvery[1]) - dt) <= 0 && leapOnTimer(g, c, dt)) break;
       if (tick && s.prey) {
         seekPrey(g, c, s);
         tryHunt(g, c, s);
@@ -537,87 +516,11 @@ function stepOne(g, c, s, dt, divers, tick) {
       if (c.t <= 0 || c.bit) startFlee(g, c, c.vx >= 0 ? 1 : -1, 45);
       break;
     }
-    case "surface": {
-      const ux = c.ux || 4;
-      if (c.up === 0) {
-        const topY2 = Math.max(7, Math.min(s.hh, 12) - 2);
-        const roll = s.fluke !== void 0 && !c.toLeap ? rollSlow(c.y - topY2) : 1;
-        const fwd = c.toLeap ? ux * leapRush(c.y) : ux, rise = c.toLeap ? Math.abs(fwd) * LEAP_CLIMB : (c.uy || 12) * roll;
-        const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8), nx = c.x + fwd * dt, ny = c.y - rise * dt;
-        if (c.toLeap && (tooShallow(g, s, c.x, nx) || c.cruise && groundY(g.seed, nx) <= c.cruise.by + LEAP_ROOM)) c.y = ny;
-        else if (!solidAt(g.seed, nx, ny, hw, hh)) {
-          c.x = nx;
-          c.y = ny;
-        } else if (!solidAt(g.seed, nx, c.y, hw, hh)) c.x = nx;
-        else if (!solidAt(g.seed, c.x, ny, hw, hh)) c.y = ny;
-        else c.ux = -ux;
-        if (c.toLeap && c.y < LEAP_Y) {
-          c.toLeap = false;
-          c.vx = Math.sign(ux);
-          startLeap(g, c);
-          break;
-        }
-        if (c.y <= topY2) {
-          c.y = topY2;
-          c.up = 1;
-          c.t = s.skim ? SKIM_T : s.fluke !== void 0 ? 0 : BREATH_T;
-          if (s.blow) g.ev.push(["b", 0, r1(c.x), 0, c.sp, Math.sign(ux)]);
-        }
-      } else if (c.up === 1) {
-        if ((s.skim || s.fluke !== void 0) && c.cruise) driftX(g, c, s, c.cruise.vx * (s.skim ? 0.6 : 1) * dt);
-        if ((c.t -= dt) <= 0) {
-          if (s.breath) c.air = randIn(s.breath);
-          if (s.school) {
-            c.st = "school";
-            c.vy = 12;
-            c.vx = Math.sign(ux) * s.school.speed;
-          } else {
-            c.up = 2;
-            c.t = Math.random() < (s.fluke ?? 0) ? FLUKE_T : 0;
-          }
-        }
-      } else if (c.cruise) {
-        if (c.t > 0) c.t -= dt;
-        c.y += 14 * (s.fluke !== void 0 ? rollSlow(c.y - Math.max(7, Math.min(s.hh, 12) - 2)) : 1) * dt;
-        driftX(g, c, s, c.cruise.vx * (s.fluke !== void 0 ? 1 : 0.6) * dt);
-        const floor = groundY(g.seed, c.x) - Math.min(s.hh, 8) - 6;
-        if (c.y >= Math.min(c.cruise.by, floor)) {
-          c.y = c.cruise.by = Math.min(c.cruise.by, floor);
-          c.st = "cruise";
-          c.vx = c.cruise.vx;
-        }
-      } else {
-        const hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8), nx = c.x + Math.sign(ux) * 5 * dt;
-        c.y += 14 * dt;
-        if (!solidAt(g.seed, nx, c.y, hw, hh)) c.x = nx;
-        const floor = restY(g, s.key, c.x);
-        if (c.y >= floor || solidAt(g.seed, c.x, c.y, hw, hh)) settle(g, c, c.x, Math.min(c.y, floor));
-      }
+    case "surface":
+    case "leap":
+      stepTrip(g, c, dt);
       break;
-    }
-    case "leap": {
-      const L = LEAPS[s.leap], u = 1 - (c.t -= dt) / L.T;
-      driftX(g, c, s, c.vx * dt);
-      if (u < 1) {
-        c.y = c.ty + (9 - c.ty) * u - Math.sin(Math.PI * u) * (c.ty * 0.5 + L.h);
-        break;
-      }
-      g.ev.push(["s", 0, r1(c.x), 0, r1(splashSize(s))]);
-      c.y = Math.max(9, topY(s));
-      if (c.cruise) {
-        c.st = "surface";
-        c.up = 2;
-        c.t = 0;
-        c.ux = Math.sign(c.vx);
-      } else {
-        c.st = "school";
-        c.t = LEAP_AGAIN;
-        c.panic = 0.3;
-        c.vx = Math.sign(c.vx) * 16;
-        c.vy = 2;
-      }
-      break;
-    }
+    // 上水面換氣、跳出水面：沿著路線走（surfacing.ts）
     case "clean": {
       if (c.t < 0) {
         const dx = c.tx - c.x, dy = c.ty - c.y, m = Math.hypot(dx, dy);
@@ -688,12 +591,7 @@ function stepCreatures(g, dt) {
   for (const c of active) {
     const s = SPECIES[c.sp];
     if (s.breath && (c.air -= dt) <= 0 && (c.st === "idle" || c.st === "cruise" || c.st === "school")) {
-      c.air = s.breath[1];
-      c.st = "surface";
-      c.up = 0;
-      c.uy = 14;
-      c.pose = 0;
-      c.ux = c.cruise ? c.cruise.vx * 0.6 : c.vx < 0 ? -6 : 6;
+      c.air = beginBreath(g, c) ? s.breath[1] : LEAP_RETRY;
     }
     if (c.st === "school") {
       if (tick && s.prey && c.panic <= 0) tryHunt(g, c, s);
@@ -712,15 +610,14 @@ export {
   fitsWater,
   freeY,
   hurt,
-  leapRush,
   moveFit,
   onTouched,
   presence,
   restY,
+  settle,
   sleepSpot,
   sleepsNow,
   startFlee,
-  startLeap,
   stepCreatures,
   tooShallow,
   topY,

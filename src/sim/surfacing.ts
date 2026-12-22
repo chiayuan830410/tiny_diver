@@ -1,0 +1,154 @@
+// 上水面的路線：換氣和跳。整趟的位置是時間的連續函式（位置和速度在每個接點都連續），
+// 身體的姿勢（斜幾度、翻面、彎多少）也由同一條路線算。規格 8.4「上水面的路線」。
+import {
+  SURFACE_Y, BREATH_T, BREATH_V, BREATH_V_FAST, REST_DRIFT, SKIM_T, LEAPS, LEAP_AGAIN, LEAP_ROOM, LEAP_RETRY, CLEAR_DT, LEAP_RUN_MIN,
+  POSE_DT, POSE_EDGE, BEND_MAX, BREATH_FOLLOW, FLUKE_TILT, FLUKE_PART, FLAP_DEPTH, BREACH_ARCH, SPLASH_BODY, SPLASH_MAX, SPLASH_OUT,
+} from '../rules.js';
+import { SPECIES, Species } from '../species.js';
+import { groundY, solidAt } from '../terrain.js';
+import { clamp, randIn, r1 } from '../util.js';
+import { Game, Creature, Trip, BreathTrip, LeapTrip } from './types.js';
+import { restY, settle, tooShallow } from './creatures.js';
+
+const Y_WATER = SURFACE_Y + 2;   // 水面線：身體中心過這條線算出水、入水
+
+/** 平滑階梯：0 → 1，頭尾的斜率都是 0 */
+const S = (s: number): number => (1 - Math.cos(Math.PI * clamp(s, 0, 1))) / 2;
+/** S 的斜率 */
+const dS = (s: number): number => (s <= 0 || s >= 1 ? 0 : Math.PI * Math.sin(Math.PI * s) / 2);
+const sin2 = (a: number): number => Math.sin(a) ** 2;
+
+/** 整趟幾秒 */
+const total = (tr: Trip): number => (tr.kind === 'breath' ? tr.tu + tr.hold + tr.td : 2 * tr.tw + tr.T);
+
+/** 換氣的路線在時間 t 的 [往前走了多遠, y, 往前的速率, 上下的速度] */
+function breathAt(tr: BreathTrip, t: number): [number, number, number, number] {
+  const T = total(tr), fwd = tr.v0 * t + tr.drift * S(t / T), fv = tr.v0 + tr.drift * dS(t / T) / T;
+  if (t < tr.tu) return [fwd, tr.y0 + (tr.top - tr.y0) * S(t / tr.tu), fv, (tr.top - tr.y0) * dS(t / tr.tu) / tr.tu];
+  if (t < tr.tu + tr.hold) return [fwd, tr.top, fv, 0];
+  const s = (t - tr.tu - tr.hold) / tr.td;
+  return [fwd, tr.top + (tr.y1 - tr.top) * S(s), fv, (tr.y1 - tr.top) * dS(s) / tr.td];
+}
+
+/** 跳的路線在時間 t 的 [往前走了多遠, y, 往前的速率, 上下的速度]：水裡加速（越來越快）→ 空中拋物線 → 入水減速（和加速對稱） */
+function leapAt(tr: LeapTrip, t: number): [number, number, number, number] {
+  const { v0, V, u, depth, grav, tw, T } = tr, dv = (V - v0) / tw;
+  if (t < tw) { const s = t / tw; return [v0 * t + dv * t * t / 2, tr.y0 - depth * s ** 3, v0 + dv * t, -u * s * s]; }
+  const xa = (v0 + V) / 2 * tw, a = t - tw;
+  if (a < T) return [xa + V * a, Y_WATER - u * a + grav * a * a / 2, V, -u + grav * a];
+  const c = a - T, s = 1 - c / tw;
+  return [xa + V * T + V * c - dv * c * c / 2, tr.y0 - depth * s ** 3, V - dv * c, u * s * s];
+}
+
+/** 路線在時間 t 的 [x, y, 往前的速率, 上下的速度] */
+export function tripAt(tr: Trip, t: number): [number, number, number, number] {
+  const tt = clamp(t, 0, total(tr)), [fwd, y, fv, vy] = tr.kind === 'breath' ? breathAt(tr, tt) : leapAt(tr, tt);
+  return [tr.x0 + tr.dir * fwd, y, fv, vy];
+}
+
+/** 路線在時間 t 的方向（弧度；往上是負的、往下是正的）。路線開始前和結束後是水平 */
+function heading(tr: Trip, t: number): number {
+  if (t <= 0 || t >= total(tr)) return 0;
+  const [, , fv, vy] = tripAt(tr, t);
+  return Math.atan2(vy, Math.max(fv, 1));
+}
+
+/** 身體的姿勢 [斜幾弧度（正的＝頭朝下）, 翻面（1 正、-1 肚子朝上）, 彎多少（正的＝拱背）] */
+export function tripPose(s: Species, tr: Trip): [number, number, number] {
+  const t = tr.t, T = total(tr), follow = heading(tr, t);   // 身體的方向＝路線的方向
+  const edge = S(t / POSE_EDGE) * S((T - t) / POSE_EDGE);   // 彎的量在路線的頭尾慢慢出現、慢慢消失
+  const curve = clamp((heading(tr, t + POSE_DT) - heading(tr, t - POSE_DT)) / 2, -BEND_MAX, BEND_MAX) * edge;   // 頭比尾巴早一點：路線在轉彎，身體就跟著彎
+  if (tr.kind === 'breath') {
+    if (s.fluke === undefined) return [0, 1, 0];   // 只有會舉尾的鯨身體會斜
+    const p = (t - tr.tu - tr.hold) / (tr.td * FLUKE_PART);
+    return [BREATH_FOLLOW * follow + (tr.fluke && p > 0 && p < 1 ? FLUKE_TILT * sin2(Math.PI * p) : 0), 1, BREATH_FOLLOW * curve];
+  }
+  const L = LEAPS[s.leap!], air = clamp((t - tr.tw) / tr.T, 0, 1);
+  if (L.back !== undefined) {   // 躍身：全程頭朝上，空中往後倒並翻半圈，入水後在水裡翻回來
+    const sink = clamp((t - tr.tw - tr.T) / tr.tw, 0, 1), phi = Math.PI * (S(air) + S(sink)), exit = heading(tr, tr.tw - 1e-6);
+    const tilt = t < tr.tw ? follow : t < tr.tw + tr.T ? exit + (L.back - exit) * S(air) : L.back * (1 - S(sink));
+    return [tilt, Math.cos(phi), -BREACH_ARCH * sin2(phi / 2)];
+  }
+  const squash = L.turns ? Math.cos(2 * Math.PI * L.turns * air) : L.flaps ? 1 - FLAP_DEPTH * sin2(Math.PI * L.flaps * air) : 1;
+  return [(L.follow ?? 1) * follow, squash, (L.bend ?? 0) * curve];
+}
+
+/** 這條路線走得通嗎：水裡的每一小段都不進礁石，終點不在太淺的地方 */
+function clear(g: Game, s: Species, tr: Trip): boolean {
+  const T = total(tr), hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8);
+  for (let u = CLEAR_DT; u <= T; u += CLEAR_DT) { const [x, y] = tripAt(tr, u); if (y > Y_WATER + hh && solidAt(g.seed, x, y, hw, hh)) return false; }   // 每隔一小段時間看一點
+  return !tooShallow(g, s, tr.x0, tripAt(tr, T)[0]);
+}
+
+/** 牠現在往哪邊、往前多快（成群的用群游的速度，停著的是 0） */
+const motion = (c: Creature, s: Species): { dir: number; v0: number } =>
+  c.cruise ? { dir: Math.sign(c.cruise.vx) || 1, v0: Math.abs(c.cruise.vx) } : { dir: c.vx < 0 ? -1 : 1, v0: s.school ? s.school.speed : 0 };
+
+/** 開始上水面換氣；fast：被摸到的（游得快）。走不通回傳 false */
+export function beginBreath(g: Game, c: Creature, fast = false, toward?: number): boolean {
+  const s = SPECIES[c.sp], m = motion(c, s), dir = toward ?? m.dir, top = Math.max(7, Math.min(s.hh, 12) - 2);   // 大型的只有背部露出水面
+  const tu = Math.max(0.6, (c.y - top) / (fast ? BREATH_V_FAST : BREATH_V)), hold = s.skim ? SKIM_T : s.fluke !== undefined ? 0 : BREATH_T;
+  const fluke = Math.random() < (s.fluke ?? 0), rests = m.v0 === 0;
+  const make = (d: number, v0: number, drift: number): BreathTrip => {
+    const y1 = rests ? restY(g, s.key, c.x + d * drift) : c.y;   // 停著的回到那裡的海床；在游的回到原本的深度
+    return { kind: 'breath', t: 0, x0: c.x, y0: c.y, dir: d, v0, top, y1, tu, hold, td: Math.max(0.6, (y1 - top) / BREATH_V), drift, fluke };
+  };
+  const drift = rests ? REST_DRIFT * (2 * tu + hold) : 0;
+  const tr = [make(dir, m.v0, drift), make(-dir, m.v0, drift), make(dir, 0, 0)].find(k => clear(g, s, k));   // 這一邊、另一邊、直上直下
+  if (!tr) return false;
+  c.trip = tr; c.st = 'surface'; c.pose = 0;
+  return true;
+}
+
+/** 開始跳出水面：從現在的深度走整條跳的路線。走不通回傳 false */
+export function beginLeap(g: Game, c: Creature): boolean {
+  const s = SPECIES[c.sp], L = LEAPS[s.leap!], m = motion(c, s), depth = Math.max(c.y - Y_WATER, 1);
+  const tw = Math.max(3 * depth * L.T / (4 * L.h), LEAP_RUN_MIN), u = 3 * depth / tw;   // 助跑至少要這麼久；離水面太近就衝不到全速，跳得比較低
+  if (c.cruise && (g.seed < 0 || groundY(g.seed, c.x) <= c.y + LEAP_ROOM)) return false;   // 單獨巡游的：岸潛不跳，腳下的水要夠深
+  const make = (dir: number): LeapTrip => ({ kind: 'leap', t: 0, x0: c.x, y0: c.y, dir, v0: m.v0, V: L.vx, u, grav: 2 * u / L.T, depth, tw, T: L.T });
+  const tr = [make(m.dir), make(-m.dir)].find(k => clear(g, s, k));
+  if (!tr) return false;
+  c.trip = tr; c.st = 'leap';
+  return true;
+}
+
+/** 時間到要去跳：成功就重新計時並走這一拍，走不通過一下再試 */
+export function leapOnTimer(g: Game, c: Creature, dt: number): boolean {
+  const ok = leapNow(g, c, dt), every = SPECIES[c.sp].leapEvery;
+  c.lcd = ok && every ? randIn(every) : LEAP_RETRY;
+  return ok;
+}
+/** 現在就跳（開始路線並走這一拍，這一拍才不會停住）。走不通回傳 false */
+export function leapNow(g: Game, c: Creature, dt: number): boolean {
+  if (!beginLeap(g, c)) return false;
+  stepTrip(g, c, dt);
+  return true;
+}
+
+/** 這一種用這種跳法落水的水花大小（潛水員入水是 1） */
+const splashSize = (s: Species): number => Math.min(Math.sqrt(s.hw * s.hh) / SPLASH_BODY * LEAPS[s.leap!].splash, SPLASH_MAX);
+
+/** 沿著路線走一拍；經過路線上的時刻就發生對應的事（噴氣、重新計時、水花）；走完回到原本的游動 */
+export function stepTrip(g: Game, c: Creature, dt: number): void {
+  const s = SPECIES[c.sp], tr = c.trip!, was = tr.t, passed = (when: number): boolean => was < when && tr.t + dt >= when;
+  if (tr.kind === 'breath') {
+    if (passed(tr.tu) && s.blow) g.ev.push(['b', 0, r1(c.x), 0, c.sp, tr.dir]);
+    if (passed(tr.tu + tr.hold) && s.breath) c.air = randIn(s.breath);
+  } else {
+    if (passed(tr.tw)) g.ev.push(['s', 0, r1(c.x), 0, r1(splashSize(s) * SPLASH_OUT)]);
+    if (passed(tr.tw + tr.T)) g.ev.push(['s', 0, r1(c.x), 0, r1(splashSize(s))]);
+  }
+  tr.t += dt;
+  const [x, y, fv] = tripAt(tr, tr.t);
+  c.x = x; c.y = y; c.vx = tr.dir * Math.max(fv, 0.6);
+  const over = tr.t - total(tr);
+  if (over < 0) return;
+  c.trip = undefined; c.x += tr.dir * tr.v0 * over;   // 這一拍剩下的時間照原本的速度往前，速度才接得上
+  if (c.cruise) {   // 單獨巡游的：從這個深度、這個方向繼續游
+    const cr = c.cruise;
+    cr.vx = tr.dir * Math.abs(cr.vx); cr.by = c.y - Math.sin(g.time * cr.wf + c.ph) * cr.amp; c.vx = cr.vx; c.st = 'cruise';
+  } else if (s.school) {   // 成群的：回到群裡
+    c.st = 'school'; c.vx = tr.dir * s.school.speed; c.vy = 0;
+    if (tr.kind === 'leap') { c.t = LEAP_AGAIN; c.panic = 0; }
+  } else settle(g, c, c.x, c.y);   // 海龜、海蛇：回到海床趴著
+}

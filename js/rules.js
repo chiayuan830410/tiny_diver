@@ -81,23 +81,30 @@ const SCREEN_SCHOOLS_MEAN = 3;
 const SCREEN_SCHOOLS_SD = 1;
 const ZONE_SCHOOLS_SD = 1;
 const LEAPS = {
-  glide: { T: 1.1, vx: 75, h: 16, splash: 0.6 },
+  glide: { T: 1.1, vx: 75, h: 16, splash: 0.6, follow: 0.5 },
   jump: { T: 0.8, vx: 55, h: 12, splash: 0.8 },
-  spin: { T: 1.25, vx: 40, h: 28, splash: 1.2 },
-  flop: { T: 1.1, vx: 40, h: 19, splash: 1.6 },
-  breach: { T: 1.6, vx: 10, h: 22, splash: 1.6 },
-  arc: { T: 1.3, vx: 60, h: 14, splash: 0.8 }
+  spin: { T: 1.25, vx: 40, h: 28, splash: 1.2, turns: 3 },
+  flop: { T: 1.1, vx: 40, h: 19, splash: 1.6, follow: 0.4, flaps: 3 },
+  breach: { T: 1.6, vx: 10, h: 22, splash: 1.6, back: -0.25 },
+  arc: { T: 1.3, vx: 60, h: 14, splash: 0.8, bend: 1 }
 };
 const SPLASH_OUT = 0.6, LEAP_WITH_R = 50;
 const SPLASH_BODY = 5, SPLASH_MAX = 6;
-const LEAP_RUSH = 3, LEAP_RUSH_R = 100;
-const LEAP_CLIMB = 1;
 const LEAP_ROOM = 30;
+const BREATH_T = 2.5;
+const BREATH_V = 14, BREATH_V_FAST = 30;
+const REST_DRIFT = 5;
+const LEAP_RUN_MIN = 0.25;
+const CLEAR_DT = 0.1;
+const LEAP_RETRY = 2;
+const POSE_DT = 0.12, POSE_EDGE = 0.3;
+const BEND_MAX = 0.3;
+const BREATH_FOLLOW = 0.4;
+const FLUKE_TILT = 0.35, FLUKE_PART = 0.4;
+const FLAP_DEPTH = 0.7;
+const BREACH_ARCH = 0.25;
 const LEAP_AGAIN = 8;
 const LEAP_Y = 36;
-const BREATH_T = 2.5;
-const ROLL_R = 30, ROLL_MIN = 0.45;
-const FLUKE_T = 1.5;
 const SKIM_T = 8;
 const SLEEP_REACH = 120;
 const SCARE_T = 3;
@@ -122,11 +129,16 @@ export {
   ASCENT_MAX,
   ASCENT_SPEED,
   BEACH_Y,
+  BEND_MAX,
   BOARD_M,
   BOAT_DAY_P,
   BONUS_PTS,
   BOTTOM_T,
+  BREACH_ARCH,
+  BREATH_FOLLOW,
   BREATH_T,
+  BREATH_V,
+  BREATH_V_FAST,
   CALM_SPEED,
   CELL,
   CELLS_PER_DIVE,
@@ -134,6 +146,7 @@ export {
   CHECK_GIVEUP,
   CHECK_NEAR,
   CHECK_T,
+  CLEAR_DT,
   COACH_ALT,
   COACH_RISE,
   COACH_SPEED,
@@ -154,8 +167,10 @@ export {
   FEED_FISH,
   FEED_SHARK_P,
   FINE_TXT,
+  FLAP_DEPTH,
   FLEE_T,
-  FLUKE_T,
+  FLUKE_PART,
+  FLUKE_TILT,
   FREE_R,
   GATHER_GAP,
   GATHER_T,
@@ -165,10 +180,9 @@ export {
   INK_T,
   LEAPS,
   LEAP_AGAIN,
-  LEAP_CLIMB,
+  LEAP_RETRY,
   LEAP_ROOM,
-  LEAP_RUSH,
-  LEAP_RUSH_R,
+  LEAP_RUN_MIN,
   LEAP_WITH_R,
   LEAP_Y,
   LOOK_GAP,
@@ -185,6 +199,8 @@ export {
   PHONE_MIN_H,
   PHONE_VIEW_H,
   PHONE_VIEW_W,
+  POSE_DT,
+  POSE_EDGE,
   PXM,
   RARE_AHEAD,
   RARE_AHEAD_S,
@@ -196,11 +212,10 @@ export {
   REACH_MAX,
   REACH_MIN,
   REACH_T,
+  REST_DRIFT,
   RETOUCH_T,
   RING_FINE,
   RING_M,
-  ROLL_MIN,
-  ROLL_R,
   ROOF_GAP,
   SAND_Y,
   SCARE_T,

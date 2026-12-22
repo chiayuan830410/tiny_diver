@@ -1,15 +1,17 @@
 // 主機把遊戲狀態壓成精簡的陣列送給每個玩家。格式改這裡，client/state.ts 的 applySnap 要跟著改。
 import { VIEW_X, VIEW_Y } from '../rules.js';
+import { tripPose } from './surfacing.js';
 import { SPECIES } from '../species.js';
 import { r1 } from '../util.js';
 import { Game, Creature, GEvent, PH } from './types.js';
 import { reachExt } from './touch.js';
 
 /** 生物在畫面上的樣子 */
-export const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8, SLEEP: 9, FLUKE: 10, DIVE: 11, CLIMB: 12 } as const;
+export const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8, SLEEP: 9 } as const;
 
 export type DiverSnap = [id: string, x: number, y: number, score: number, charge: number, state: number, face: number, reach: number, dpv: number];
-export type CreatureSnap = [id: number, sp: number, x: number, y: number, look: number, dir: number];
+/** 後面三個只有身體有姿勢時才有：斜幾度、翻面、彎多少（都 ×100；見 sim/surfacing.ts 的 tripPose） */
+export type CreatureSnap = [id: number, sp: number, x: number, y: number, look: number, dir: number, tilt?: number, squash?: number, bend?: number];
 export interface Snap {
   t: 's'; sd: number; nt: number; a: number; ph: number; gw: number; ga: number; dp: number; sl: number;
   c: [number, number, number, number, number];   // 教練：x、y、狀態、有沒有水推、往哪邊游
@@ -21,14 +23,14 @@ function look(c: Creature): number {
   if (c.st === 'sleep') return LOOK.SLEEP;
   if (c.st === 'warn') return LOOK.WARN;
   if (c.st === 'charge') return LOOK.CHARGE;
-  if (c.st === 'surface') return c.up === 0 && c.toLeap ? LOOK.CLIMB : c.up !== 2 ? LOOK.UP : c.t > 0 ? LOOK.FLUKE : LOOK.DIVE;   // 往上游要去跳、往上／在水面、舉尾下潛、一般下潛
+  if (c.st === 'surface') return LOOK.UP;
   if (c.st === 'leap') return LOOK.LEAP;
   if (c.st === 'clean' && c.t > 0) return LOOK.CLEAN;
   if (c.puff > 0) return LOOK.PUFF;
   return c.pose ? LOOK.GRAZE : LOOK.NORMAL;
 }
 function dir(c: Creature): number {
-  if (c.st === 'surface') return Math.sign(c.ux || 1);
+  if (c.trip) return c.trip.dir;
   if (c.st === 'sleep' || c.st === 'idle' || c.st === 'hide' || c.st === 'warn' || c.st === 'dive' || (c.st === 'clean' && c.t > 0)) return 0;
   return Math.abs(c.vx) < 0.5 ? 0 : Math.sign(c.vx);
 }
@@ -56,7 +58,9 @@ export function snapFor(g: Game, base: Snap, id: string): Snap {
     for (const o of g.cr) {
       if (Math.abs(o.x - d.x) < VIEW_X + SPECIES[o.sp].hw && Math.abs(o.y - d.y) < VIEW_Y) {
         d.log.seen.add(SPECIES[o.sp].key);
-        cr.push([o.id, o.sp, Math.round(o.x * 2) / 2, Math.round(o.y * 2) / 2, look(o), dir(o)]);
+        const row: CreatureSnap = [o.id, o.sp, Math.round(o.x * 2) / 2, Math.round(o.y * 2) / 2, look(o), dir(o)];
+        if (o.trip) { const [tilt, squash, bend] = tripPose(SPECIES[o.sp], o.trip); if (tilt || squash !== 1 || bend) row.push(Math.round(tilt * 100), Math.round(squash * 100), Math.round(bend * 100)); }
+        cr.push(row);
       }
     }
   }

@@ -12,10 +12,11 @@
 //   7. 待在自己喜歡的深度
 import { SPECIES } from '../species.js';
 import { floorGap, roofGap, sandY } from '../terrain.js';
-import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_CLIMB, LEAP_WITH_R, SCARE_T } from '../rules.js';
+import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_WITH_R, SCARE_T } from '../rules.js';
 import { clamp, randIn } from '../util.js';
 import { Game, Creature, Diver, PH } from './types.js';
-import { tryMove, tooShallow, depthBand, bodyRoom, startLeap, leapRush } from './creatures.js';
+import { tryMove, tooShallow, depthBand, bodyRoom } from './creatures.js';
+import { leapNow, leapOnTimer } from './surfacing.js';
 
 let phase = 0;            // 魚很多時輪流算：這一拍輪到哪一批
 const TRAVEL_DIR = -1;   // 想移動時朝哪邊（迎著教練前進的方向游過來）
@@ -138,19 +139,17 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     if (c.panic > 0) c.panic -= dt;
     c.scare = c.panic > 0 ? SCARE_T : Math.max(0, (c.scare ?? 0) - dt);
     const S0 = SPECIES[c.sp];
-    if (S0.leapEvery) {   // 會自己跳的：時間到就往水面游
+    if (S0.leapEvery) {   // 會自己跳的：各自計時
       const was = c.lcd ?? Math.random() * S0.leapEvery[1];   // 第一次：0～最長間隔之間隨機（剛游進來的也可能很快就跳）
       c.lcd = was - dt;
       if (was > 0 && c.lcd <= 0 && S0.leapWith) {   // 結伴跳：帶附近的同伴一起
         let n = S0.leapWith;
         for (const q of fish) { if (n <= 0) break; if (q !== c && q.sp === c.sp && (q.lcd ?? 1) > 0 && Math.hypot(q.x - c.x, q.y - c.y) < LEAP_WITH_R) { q.lcd = 0; q.vx = Math.abs(q.vx) * Math.sign(c.vx || 1); n--; } }
       }
-      if (c.lcd <= 0 && c.y >= LEAP_Y) {   // 順著原本的方向邊往前邊往上，游到水面附近（不被群游和深度的力拉住）
-        const f = P.speed * leapRush(c.y); c.vx = (c.vx < 0 ? -1 : 1) * f; c.vy = -f * LEAP_CLIMB;
-      }
     }
     if (c.t > 0) c.t -= dt;   // 剛跳過，要隔一下才會再跳
-    else if (S0.leap && c.y < LEAP_Y && (c.panic > 0.5 || (c.lcd ?? 1) <= 0)) { /* 靠近水面時受驚就跳；會自己跳的時間到也跳 */ if (S0.leapEvery) c.lcd = randIn(S0.leapEvery); startLeap(g, c); continue; }
+    else if (S0.leap && (c.lcd ?? 1) <= 0) { if (leapOnTimer(g, c, dt)) continue; }   // 時間到去跳
+    else if (S0.leap && c.panic > 0.5 && c.y < LEAP_Y && leapNow(g, c, dt)) continue;   // 靠近水面時受驚就跳
     if (tooShallow(g, S0, c.x, c.x + c.vx * dt)) c.vx = 0;   // 岸潛：前面太淺就停住，不往岸邊也不掉頭（被人趕在岸邊時原地上下移動）
     if (!tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) { c.vx = -c.vx; c.vy = -c.vy * 0.5; }   // 撞到地形繞不過去就掉頭
   }

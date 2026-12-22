@@ -7,6 +7,7 @@ import { hash } from '../util.js';
 import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
 import { addCreature, freeY, restY, depthFit, topY, activeNow, sleepsNow, fitsWater, sleepSpot } from './creatures.js';
+import { beginBreath } from './surfacing.js';
 
 let curCell: number | undefined, curLm: number | undefined;   // 現在正在生成的是哪一格、哪一個大地形（記在生物身上）
 let inSchool = false, feeding = false;   // 魚群：整群的中心已經擲過深度的骰子，每一隻不再各擲一次
@@ -297,8 +298,8 @@ export function spawnCell(g: Game, i: number): void {
   if (meet('sail')) cruise(g, 'sail', cx + 60, rand(18, 50), -26, 2, 0.6, { pcd: rand(2, 6) });
   if (meet('whale')) { const y = rand(22, 44); cruise(g, 'whale', cx + 60, y, -9, 2, 0.4); cruise(g, 'remora', cx + 50, y + 10, -10, 1, 0.8); if (R() < 0.5) cruise(g, 'remora', cx + 70, y + 10, -10, 1, 0.8); }
   if (meet('bluewhale')) { const y = rand(34, 52); cruise(g, 'bluewhale', cx + 160, y, -11, 2, 0.25); }
-  if (!full && R() < 0.02) still(g, 'snake', cx + 10, freeY(g, 'snake', cx + 10, S0 - 8), { st: 'surface', up: 0 });       // 上水面換氣的海蛇
-  if (!full && R() < 0.05) still(g, 'turtle', cx + 20, freeY(g, 'turtle', cx + 20, S0 - 8), { st: 'surface', up: 0 });     // 上水面換氣的海龜
+  if (!full && R() < 0.02) beginBreath(g, still(g, 'snake', cx + 10, freeY(g, 'snake', cx + 10, S0 - 8)));       // 上水面換氣的海蛇
+  if (!full && R() < 0.05) beginBreath(g, still(g, 'turtle', cx + 20, freeY(g, 'turtle', cx + 20, S0 - 8)));     // 上水面換氣的海龜
   if (!full && R() < 0.07) cruise(g, 'jelly', cx + 20, SY - rand(35, 100), -2, 6, 0.8);
   if (meet('manta')) { const y = SY - rand(75, 110); cruise(g, 'manta', cx + 40, y, -16, 3, 0.8); if (R() < 0.6) cruise(g, 'remora', cx + 44, y + 5, -16, 1, 0.8); }
   if (meet('bump')) { const n = 5 + Math.floor(R() * 5); for (let k = 0; k < n; k++) cruise(g, 'bump', cx + k * 20, S0 - 13 - (k % 3) * 7, -5, 0.5, 1.6); }   // 隆頭鸚哥成群出現

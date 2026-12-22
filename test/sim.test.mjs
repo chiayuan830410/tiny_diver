@@ -495,7 +495,7 @@ test('教練會帶去看稀有生物：游向牠、靠近停下來介紹，然�
 test('用肺呼吸的要上水面換氣再下來：海龜回海床、鯨回原本的深度、海豚回到群裡', () => {
   const g = mk(); const d = me(g); d.x = -240; d.y = S - 30; g.coach.x = -260;
   const tur = addCreature(g, 'turtle', -220, S - 5); tur.air = 3;
-  let top = 999, breathed = 0; run(g, 48, () => { top = Math.min(top, tur.y); if (tur.st === 'surface' && tur.up === 1) breathed++; });
+  let top = 999, breathed = 0; run(g, 48, () => { top = Math.min(top, tur.y); if (tur.st === 'surface' && tur.y <= 7.01) breathed++; });
   assert.ok(top <= 7.5, '海龜游到水面'); assert.ok(breathed > 60, '在水面換氣約 2.5 秒'); assert.equal(tur.st, 'idle'); assert.ok(groundY(7, tur.x) - tur.y < 14, '回到海床');
   assert.ok(tur.air > 20, '重新計時'); assert.equal(evs(g, 'b').length, 0, '海龜不噴水氣（規格 8.4 換氣）');
   const g2 = mk(); const d2 = me(g2); d2.x = 0; d2.y = 120; g2.coach.x = -60;
@@ -774,4 +774,62 @@ test('教練：有人離太遠就過去看；兩邊都有人太遠就開水推�
   g = mk(2); g.coach.stop = 0; g.coach.gap = 1e9; g.coach.x = 800; g.coach.y = 80;
   const [p, q] = [...g.divers.values()]; p.x = g.coach.x - far - 40; p.y = q.y = g.coach.y; q.x = g.coach.x - 10;
   run(g, 0.1); assert.equal(g.coach.chk, p.id); assert.equal(g.coach.rush, false);
+});
+
+test('上水面的路線是連續函式：換氣和每一種跳法，位置、速度、姿勢在每一拍之間都沒有突然的變化；走完回到原本的深度和游動（規格 8.4）', async () => {
+  const { beginBreath, beginLeap, tripPose, tripAt } = await import('../js/sim/surfacing.js' + V);
+  const cruiser = (g, key, y, vx = -10) => addCreature(g, key, 300, y, { cruise: { vx, amp: 0, wf: 0.3, by: y }, vx });
+  const cases = [   // [說明, 怎麼放、怎麼開始]
+    ['換氣 大翅鯨', g => { const c = cruiser(g, 'humpback', 120); beginBreath(g, c); return c; }],
+    ['換氣 藍鯨', g => { const c = cruiser(g, 'bluewhale', 60); beginBreath(g, c); return c; }],
+    ['換氣 綠蠵龜', g => { const c = addCreature(g, 'turtle', -40, S - 5); beginBreath(g, c); return c; }],
+    ['換氣 綠蠵龜被摸', g => { const c = addCreature(g, 'turtle', -40, S - 5); beginBreath(g, c, true, 1); return c; }],
+    ['換氣 鯨鯊', g => { const c = cruiser(g, 'whale', 40); beginBreath(g, c); return c; }],
+    ['躍身 大翅鯨', g => { const c = cruiser(g, 'humpback', 120); beginLeap(g, c); return c; }],
+    ['躍身 淺海狐鯊', g => { const c = cruiser(g, 'thresher', 200, -14); beginLeap(g, c); return c; }],
+    ['旋轉跳 黑邊鰭真鯊', g => { const c = cruiser(g, 'n42_blacktip', 90, -12); beginLeap(g, c); return c; }],
+    ['肚子拍水 阿氏前口蝠鱝', g => { const c = cruiser(g, 'manta', 150, -12); beginLeap(g, c); return c; }],
+    ['直接跳 雨傘旗魚', g => { const c = cruiser(g, 'sail', 40, -26); beginLeap(g, c); return c; }],
+    ['弧線跳 長吻飛旋海豚', g => { school(g, 'dolphin', 300, 30, 1); const c = g.cr[0]; beginLeap(g, c); return c; }],
+    ['滑翔 大頭飛魚', g => { school(g, 'flying', 300, 14, 1); const c = g.cr[0]; beginLeap(g, c); return c; }],
+  ];
+  for (const [name, start] of cases) {
+    const g = mk(); g.seed = 0; const d = me(g); d.y = 100;
+    const c = start(g); assert.ok(c && c.trip, name + '：有開始'); const y0 = c.y, st0 = c.cruise ? 'cruise' : SPECIES[c.sp].school ? 'school' : 'idle';
+    {   // 公式本身：每 0.001 秒取一點，相鄰兩點的位置、速度、姿勢都只差一點點（有斷點的話會差一大截）；頭尾接得上原本的游動
+      const tr = { ...c.trip }, s = SPECIES[c.sp], T = tr.kind === 'breath' ? tr.tu + tr.hold + tr.td : 2 * tr.tw + tr.T, E = 0.001, gap = { 位置: 0, 速度: 0, 斜: 0, 翻: 0, 彎: 0 };
+      const P = t => tripAt(tr, t), Q = t => tripPose(s, { ...tr, t });
+      for (let t = 0; t + E <= T; t += E) {
+        const a = P(t), b = P(t + E), p = Q(t), q = Q(t + E);
+        gap.位置 = Math.max(gap.位置, Math.hypot(b[0] - a[0], b[1] - a[1])); gap.速度 = Math.max(gap.速度, Math.hypot(b[2] - a[2], b[3] - a[3]));
+        gap.斜 = Math.max(gap.斜, Math.abs(q[0] - p[0])); gap.翻 = Math.max(gap.翻, Math.abs(q[1] - p[1])); gap.彎 = Math.max(gap.彎, Math.abs(q[2] - p[2]));
+      }
+      const g0 = JSON.stringify(gap, (k, v) => typeof v === 'number' ? +v.toFixed(4) : v);
+      assert.ok(gap.位置 < 0.3 && gap.速度 < 0.6, name + '：位置、速度連續 ' + g0);
+      assert.ok(gap.斜 < 0.02 && gap.翻 < 0.03 && gap.彎 < 0.02, name + '：姿勢連續 ' + g0);
+      const a0 = P(0), a1 = P(T), p0 = Q(0), p1 = Q(T), near = (x, y, e) => Math.abs(x - y) < e;
+      assert.ok(near(a0[1], c.y, 0.01) && near(a0[3], 0, 0.01) && near(a0[2], tr.v0, 0.01), name + '：出發時位置和速度跟原本一樣');
+      assert.ok(near(a1[3], 0, 0.01) && near(a1[2], tr.v0, 0.01), name + '：結束時上下速度是 0、往前的速度跟原本一樣');
+      for (const e of [p0, p1]) assert.ok(near(e[0], 0, 0.01) && near(e[1], 1, 0.01) && near(e[2], 0, 0.01), name + '：頭尾的姿勢是水平、正面、不彎 ' + e.map(v => v.toFixed(3)));
+    }
+    let px = c.x, py = c.y, pvx = null, pvy = null, pose = [0, 1, 0], worst = { 位置: 0, 速度: 0, 斜: 0, 翻: 0, 彎: 0 }, top = 999, n = 0;
+    while (c.trip && n++ < 30 * 60) {
+      d.x = g.coach.x = c.x; const s = SPECIES[c.sp];
+      stepGame(g, DT); g.ev.length = 0;
+      const vx = (c.x - px) / DT, vy = (c.y - py) / DT, p = c.trip ? tripPose(s, c.trip) : [0, 1, 0];
+      worst.位置 = Math.max(worst.位置, Math.hypot(c.x - px, c.y - py));
+      if (pvx !== null) worst.速度 = Math.max(worst.速度, Math.hypot(vx - pvx, vy - pvy));
+      worst.斜 = Math.max(worst.斜, Math.abs(p[0] - pose[0])); worst.翻 = Math.max(worst.翻, Math.abs(p[1] - pose[1])); worst.彎 = Math.max(worst.彎, Math.abs(p[2] - pose[2]));
+      px = c.x; py = c.y; pvx = vx; pvy = vy; pose = p; top = Math.min(top, c.y);
+    }
+    const w = JSON.stringify(worst, (k, v) => typeof v === 'number' ? +v.toFixed(2) : v);
+    assert.ok(!c.trip, name + '：有走完');
+    assert.ok(worst.位置 < 8, name + '：一拍最多移動 ' + w);
+    assert.ok(worst.速度 < 16, name + '：速度一拍最多變 ' + w);           // 16 像素/秒 ÷ 1/30 秒 ＝ 加速度 480 像素/秒²；瞬間換速度會遠超過
+    assert.ok(worst.斜 < 0.2 && worst.彎 < 0.12, name + '：角度一拍最多變 ' + w);
+    assert.ok(worst.翻 < 0.55, name + '：翻面一拍最多變 ' + w);
+    assert.equal(c.st, st0, name + '：回到原本的游動');
+    if (st0 !== 'idle') assert.ok(Math.abs(c.y - y0) < 3, name + '：回到原本的深度 ' + c.y.toFixed(1) + ' / ' + y0);
+    assert.ok(top < (name.startsWith('換氣') ? 11 : 0), name + '：有到水面' + (name.startsWith('換氣') ? '' : '以上') + ' ' + top.toFixed(1));
+  }
 });

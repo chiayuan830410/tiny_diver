@@ -1,9 +1,10 @@
-import { SPECIES } from "../species.js?v=1.0.92";
-import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.92";
-import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_CLIMB, LEAP_WITH_R, SCARE_T } from "../rules.js?v=1.0.92";
-import { clamp, randIn } from "../util.js?v=1.0.92";
-import { PH } from "./types.js?v=1.0.92";
-import { tryMove, tooShallow, depthBand, bodyRoom, startLeap, leapRush } from "./creatures.js?v=1.0.92";
+import { SPECIES } from "../species.js?v=1.0.97";
+import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.97";
+import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_WITH_R, SCARE_T } from "../rules.js?v=1.0.97";
+import { clamp } from "../util.js?v=1.0.97";
+import { PH } from "./types.js?v=1.0.97";
+import { tryMove, tooShallow, depthBand, bodyRoom } from "./creatures.js?v=1.0.97";
+import { leapNow, leapOnTimer } from "./surfacing.js?v=1.0.97";
 let phase = 0;
 const TRAVEL_DIR = -1;
 const flow = (g, x) => 0.5 + 0.5 * Math.sin(g.time * 0.07 + x * 2e-3 + g.seed);
@@ -205,18 +206,11 @@ function stepSchools(g, active, divers, dt) {
           }
         }
       }
-      if (c.lcd <= 0 && c.y >= LEAP_Y) {
-        const f = P.speed * leapRush(c.y);
-        c.vx = (c.vx < 0 ? -1 : 1) * f;
-        c.vy = -f * LEAP_CLIMB;
-      }
     }
     if (c.t > 0) c.t -= dt;
-    else if (S0.leap && c.y < LEAP_Y && (c.panic > 0.5 || (c.lcd ?? 1) <= 0)) {
-      if (S0.leapEvery) c.lcd = randIn(S0.leapEvery);
-      startLeap(g, c);
-      continue;
-    }
+    else if (S0.leap && (c.lcd ?? 1) <= 0) {
+      if (leapOnTimer(g, c, dt)) continue;
+    } else if (S0.leap && c.panic > 0.5 && c.y < LEAP_Y && leapNow(g, c, dt)) continue;
     if (tooShallow(g, S0, c.x, c.x + c.vx * dt)) c.vx = 0;
     if (!tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) {
       c.vx = -c.vx;
