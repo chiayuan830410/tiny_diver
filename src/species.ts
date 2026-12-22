@@ -366,7 +366,7 @@ export const SPECIES: Species[] = [
     pal: { s: '#5f6f86', w: '#e9edf1', e: '#000', x: '#48566a', k: '#5f6f86' } },
   { key: 'nurse', rare: 'B', name: '鏽鬚鯊', fine: 100, hw: 11, hh: 2.5, left: true, move: 'still', react: 'flee', bite: { p: 0.2, cost: 30, text: '被鏽鬚鯊咬' }, fleeSpeed: 28, bottom: true,
     rows: ['.......ss......ss.....', '..sssssssssssssssss...', 'sesssssssssssssssssssk', '.ssssssssssss....sskkk', '..s...s...............'], pal: { s: '#b08a5a', e: '#000', k: '#8a6a40' } },
-  { key: 'humpback', blow: { h: 30, w: 9 }, fluke: 0.7, leap: 'breach', leapP: 0.4, breath: [30, 45], rare: 'S', name: '大翅鯨', fine: 300, hw: 70, hh: 10, left: true, isProtected: true, move: 'cruise', react: 'stay',
+  { key: 'humpback', blow: { h: 30, w: 9 }, leap: 'breach', leapP: 0.4, breath: [30, 45], rare: 'S', name: '大翅鯨', fine: 300, hw: 70, hh: 10, left: true, isProtected: true, move: 'cruise', react: 'stay',
     rows: blueWhaleRows(150, 28), pal: { b: '#2f3640', w: '#e8eef5', g: '#c9d6e2', m: '#4a5563', e: '#000' } },
   { key: 'sperm', leap: 'breach', leapP: 0.2, blow: { h: 34, w: 5, lean: 0.7 }, fluke: 1, breath: [60, 90], rare: 'S', name: '抹香鯨', fine: 300, hw: 70, hh: 11, left: true, isProtected: true, move: 'cruise', react: 'stay',
     rows: blueWhaleRows(150, 30), pal: { b: '#6b6258', w: '#8a8076', g: '#7a7066', m: '#5a5148', e: '#000' } },

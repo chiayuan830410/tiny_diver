@@ -142,7 +142,7 @@ function drawSeabed(cx: number, cy: number, t: number): number {
   return flatY;
 }
 
-/** 單獨巡游的鯨換氣前後的姿勢（規格 8.4「水面上的動作」）：身體跟著游的方向斜，舉尾時頭多栽一點 */
+/** 會舉尾的鯨（資料裡有 fluke）換氣前後的姿勢（規格 8.4「水面上的動作」）：身體跟著游的方向斜，舉尾時頭多栽一點 */
 const WHALE_TILT = 0.45, FLUKE_TILT = 0.6, TILT_EASE = 0.06, BEND_LEAD = 0.8, BEND_MAX = 0.3;
 const SEG = 3;   // 彎的身體一段切幾像素寬
 /** 把身體畫成斜的、彎的：切成一小段一小段，沿著一條弧線排。
@@ -207,7 +207,7 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
     const an = v.an ??= { tilt: 0, bend: 0 }, S0 = SPECIES[sp];
     let want = 0;   // 這一拍身體該斜幾弧度
     if (look === LOOK.FLUKE) want = FLUKE_TILT;
-    else if (look === LOOK.UP && S0.blow && S0.move === 'cruise') want = clamp(Math.atan2(q[3] - v.py, Math.abs(q[2] - v.px) + 0.3), -WHALE_TILT, WHALE_TILT);
+    else if (look === LOOK.UP && S0.fluke) want = clamp(Math.atan2(q[3] - v.py, Math.abs(q[2] - v.px) + 0.3), -WHALE_TILT, WHALE_TILT);
     if (want < 0) want *= clamp((y - SURFACE_Y - 14) / 40, 0, 1);   // 快到水面就回正，頭不衝出水面
     an.bend = clamp((want - an.tilt) * BEND_LEAD, -BEND_MAX, BEND_MAX);   // 正在轉的時候頭先轉、身體微微彎；轉到定位就是直的
     an.tilt += (want - an.tilt) * TILT_EASE;
