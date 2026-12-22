@@ -76,7 +76,7 @@ export const CHASE_RAMP = [1.5, 0.5];         // 加速度是高斯分布：[最
 export const CHASE_BRAKE = [60, 20];          // 快到時用同一條曲線煞車，時間換成剩下的距離：[μ（像素）, σ（像素）]
 export const TOW_BACK = 10, TOW_LINK = 13;    // 被抓的一串人：第一個人在教練後面幾像素；後面每個人離前一個人幾像素（抓著腳）
 export const MUSTER_MAX = 60;                 // 船潛：打浮力袋前等教練把人抓齊，最多等幾秒
-export const SHORE_HAUL_AIR = 60;              // 岸潛回程：氣瓶剩這麼多以下還有人離太遠，就把整團拖回岸上
+export const SHORE_HAUL_AIR = 50;              // 岸潛回程：氣瓶到這麼多以下還有人離太遠，就把整團拖回岸上
 export const CHECK_REST = 30;                 // 追不到而放棄的人，幾秒內不再去追（手上還拖著別人的時候）
 export const CHECK_NEAR = 2;                  // 教練要游到太遠的潛水員身邊幾公尺內才算看過
 export const CHECK_T = 1.5;                   // 教練游到太遠的潛水員身邊，停下來看他幾秒

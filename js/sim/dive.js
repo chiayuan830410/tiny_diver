@@ -24,12 +24,12 @@ import {
   SHORE_GO_T,
   SHORE_BACK_T,
   COACH_SPEED
-} from "../rules.js?v=1.0.120";
-import { coachY, coachTargetY, sandY, SHORE_START_X, SHORE_EXIT_X } from "../terrain.js?v=1.0.120";
-import { randIn, r1, hash } from "../util.js?v=1.0.120";
-import { PH } from "./types.js?v=1.0.120";
-import { coachDist, coachGo, chasing, mustering } from "./coach.js?v=1.0.120";
-import { feedArrivals } from "./spawn.js?v=1.0.120";
+} from "../rules.js?v=1.0.121";
+import { coachY, coachTargetY, sandY, SHORE_START_X, SHORE_EXIT_X } from "../terrain.js?v=1.0.121";
+import { randIn, r1, hash } from "../util.js?v=1.0.121";
+import { PH } from "./types.js?v=1.0.121";
+import { coachDist, coachGo, chasing, mustering } from "./coach.js?v=1.0.121";
+import { feedArrivals } from "./spawn.js?v=1.0.121";
 const BOAT_X = -30, DECK_Y = -9;
 const COACH_DESCENT = 34;
 const ENTRY_GAP = 0.45;
@@ -38,6 +38,7 @@ function fine(g, d, amount, why) {
   d.log.follow += amount;
   g.ev.push(["f", d.id, r1(d.x), r1(d.y), amount, why]);
 }
+const shoreAir = (et) => Math.max(0, SHORE_TURN_AIR - (SHORE_TURN_AIR - AIR_END) * et / SHORE_BACK_T);
 function stepEntry(g, d, i, dt) {
   if (d.lock <= 0) return;
   d.lock -= dt;
@@ -100,7 +101,7 @@ function stepDive(g, dt) {
       if (g.gt <= 0) g.gw = GATHER_WARN;
     }
     g.tl -= dt;
-    g.air = AIR_MID + (AIR_START - AIR_MID) * Math.max(g.tl, 0) / BOTTOM_T;
+    g.air = Math.max(0, AIR_MID + (AIR_START - AIR_MID) * g.tl / BOTTOM_T);
     if (g.seed < 0) g.air = SHORE_TURN_AIR + (AIR_START - SHORE_TURN_AIR) * Math.max(g.tl, 0) / SHORE_GO_T;
     if (g.tl <= 0 && g.seed < 0) {
       g.tl = 0;
@@ -116,6 +117,7 @@ function stepDive(g, dt) {
       g.ev.push(["n", 0, r1(c.x), r1(c.y)]);
     } else if (g.tl <= 0 && g.tl > -MUSTER_MAX && mustering(g)) {
     } else if (g.tl <= 0) {
+      g.airD = g.air;
       g.tl = 0;
       g.ph = PH.DEPLOY;
       g.et = 0;
@@ -125,7 +127,8 @@ function stepDive(g, dt) {
     }
   } else {
     g.et += dt;
-    g.air = Math.max(AIR_END, AIR_MID - (AIR_MID - AIR_END) * g.et / g.t2);
+    const used = (AIR_MID - AIR_END) * Math.min(g.et, g.t2) / g.t2;
+    g.air = Math.max(0, (g.airD ?? AIR_MID) - used);
     if (g.seed < 0) {
       const swim = (toX) => {
         const step = COACH_SPEED * dt, nx = Math.abs(toX - c.x) <= step ? toX : c.x + Math.sign(toX - c.x) * step;
@@ -133,13 +136,13 @@ function stepDive(g, dt) {
         return c.x === toX;
       };
       if (g.ph === PH.DEPLOY) {
-        g.air = Math.max(AIR_END, SHORE_TURN_AIR - (SHORE_TURN_AIR - AIR_END) * g.et / SHORE_BACK_T);
+        g.air = shoreAir(g.et);
         if (g.et >= SHORE_BACK_T && !chasing(c) && swim(SHORE_EXIT_X)) {
           g.ph = PH.BOAT;
           g.pt = SURF_T;
         }
       } else {
-        g.air = AIR_END;
+        g.air = shoreAir(g.et);
         if ((g.pt -= dt) <= 0) {
           g.pt = 0;
           g.over = true;

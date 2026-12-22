@@ -103,9 +103,13 @@ try {
   await guest.screenshot({ path: '/tmp/e2e_guest.png' });
 
   // 直接跳到水面等船：客人在教練旁邊，房主離很遠
+  // 先把每個人的紀錄塞大（摸過 700 種）：結算訊息會超過 PeerJS 一則訊息的上限 16,300 bytes，要分段送才收得到
+  const big = await host.evaluate(() => { const keys = Object.keys(__dtg.SP).slice(0, 700); for (const d of __dtg.HOST.g.divers.values()) for (const k of keys) d.log.touched[k] = 1; return JSON.stringify([...__dtg.HOST.g.divers.values()].map(d => d.log.touched)).length; });
+  check('這一局的結算訊息超過一則訊息的上限', big > 16300, String(big));
   await host.evaluate(([id, BOAT]) => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 1.5; g.coach.y = 7; for (const d of g.divers.values()) { d.y = 7; d.x = d.id === id ? g.coach.x - 12 : g.coach.x - 150; } }, [gid, PH.BOAT]);
   await guest.waitForSelector('#scrResult:not(.hidden)', { timeout: 12000 });
   const rows = await guest.$$eval('#resList li', els => els.map(e => e.textContent));
+  check('超過上限的結算，客人也收得到', true);
   check('結算：客人第一名，房主沒上船', rows.length === 2 && rows[0].includes('yy') && rows[1].includes('沒上船'), JSON.stringify(rows));
   check('結算第一頁是名次和圖鑑在一起', await guest.isVisible('#resList') && await guest.isVisible('#dex') && !(await guest.isVisible('#diveLog')) && (await guest.$$('#resTabs button')).length === 2);
   await guest.click('#resTabs button[data-pg="1"]');

@@ -609,7 +609,7 @@ test('岸潛：走進水裡 → 下潛 126 秒（200→130 bar）→ 回頭 → 
     assert.ok(Math.abs(tTurn - tB - R.SHORE_GO_T) < 0.2, '下潛 ' + (tTurn - tB).toFixed(1) + ' 秒');
     assert.ok(Math.abs(airTurn - 130) < 0.5, '回頭時 130 bar：' + airTurn); assert.equal(dirTurn, -1, '教練掉頭往岸邊');
     assert.ok(tBoat - tTurn >= R.SHORE_BACK_T - 0.1 && tBoat - tTurn < R.SHORE_BACK_T + 20, '游回岸邊 ' + (tBoat - tTurn).toFixed(1) + ' 秒');
-    assert.ok(Math.abs(t - tBoat - R.SURF_T) < 0.2, '岸邊等 ' + (t - tBoat).toFixed(1) + ' 秒'); assert.equal(Math.round(g.air), 50);
+    assert.ok(Math.abs(t - tBoat - R.SURF_T) < 0.2, '岸邊等 ' + (t - tBoat).toFixed(1) + ' 秒'); assert.ok(g.air < 46 && g.air > 42, '等上岸的 10 秒照樣耗氣：' + g.air.toFixed(1));
     assert.ok(maxY / R.PXM > 10 && maxY / R.PXM < 30.5, '沿斜坡下去，最深 ' + (maxY / R.PXM).toFixed(1));   // 規格沒有規定岸潛要到多深（教練自己配速、會停下來介紹）
     assert.ok(g.coach.y <= R.SURFACE_Y + 20, '教練最後在岸邊淺水 ' + g.coach.y);
     assert.equal(results(g, [{ id: 'P0', name: 'a', ci: 0 }, { id: 'P1', name: 'b', ci: 1 }])[0].out, false, '跟著教練的人有上岸');
@@ -928,14 +928,14 @@ test('快照瘦身：照著收的人拼起來，畫面內的跟完整的一模�
   console.log(`      快照大小：完整 ${(full / n).toFixed(0)} → 瘦身 ${(slim / n).toFixed(0)} 字元（${(slim / full * 100).toFixed(0)}%）`);
 });
 
-test('岸潛快沒氣（60 bar 以下）還有人離太遠：教練把整團抓成一串拖回岸邊才放；離教練遠不再罰錢（規格 6、7）', async () => {
+test('岸潛 50 bar 以下還有人離太遠：教練把整團抓成一串拖回岸邊才放；離教練遠不再罰錢（規格 6、7）', async () => {
   const { SHORE_EXIT_X } = await import('../js/terrain.js' + V);
   terrainLab.leftBare = false;
   try {
     const run = (g, s) => { for (let i = 0; i < s * 30; i++) { stepGame(g, 1 / 30); g.ev.length = 0; } };
     const until = (g, f, max = 120) => { for (let i = 0; i < max * 10 && !f(); i++) run(g, 0.1); return f(); };
     const g = mk(2, -7), c = g.coach, [a, b] = [...g.divers.values()], far = R.CHECK_FAR_M * R.PXM;
-    g.ph = PH.DEPLOY; g.turned = true; g.dp = 1; g.et = R.SHORE_BACK_T * 0.93; c.stop = 0; c.gap = 1e9; c.dir = -1;
+    g.ph = PH.DEPLOY; g.turned = true; g.dp = 1; g.et = R.SHORE_BACK_T; c.stop = 0; c.gap = 1e9; c.dir = -1;
     c.x = 2600; c.y = 60; g.tx0 = c.x; a.x = c.x + 30; a.y = 60; b.x = c.x + far + 150; b.y = 60;
     for (const p of [c, a, b]) while (solidAt(-7, p.x, p.y, 8, 3) && p.y > 12) p.y -= 4;
     const sa = a.score, sb = b.score;
@@ -944,6 +944,7 @@ test('岸潛快沒氣（60 bar 以下）還有人離太遠：教練把整團抓�
     assert.ok(until(g, () => !c.round), '拖到岸邊放開'); assert.ok(Math.abs(c.x - SHORE_EXIT_X) < 4, '教練在上岸的位置 ' + (c.x - SHORE_EXIT_X).toFixed(0));
     assert.ok(!a.tow && !b.tow && Math.abs(a.x - c.x) < 40 && Math.abs(b.x - c.x) < 40, '兩個人都在岸邊 ' + [a.x - c.x, b.x - c.x].map(v => v.toFixed(0)));
     assert.ok(until(g, () => g.over, 30), '接著照原本的流程上岸');
+    assert.ok(g.air < 48 && g.air > 20, '多花的時間照樣耗氣，上岸時低於 50 bar：' + g.air.toFixed(0));
     assert.equal(a.score, sa, '離教練遠不罰錢（在身邊的）'); assert.equal(b.score, sb, '離教練遠不罰錢（200 公尺外的）');
   } finally { terrainLab.leftBare = true; }
 });
@@ -968,9 +969,9 @@ test('船潛：該打浮力袋時有人離太遠，教練先把全隊抓到一�
   const far = R.CHECK_FAR_M * R.PXM;
   let g = mk(2), c = g.coach, [a, b] = [...g.divers.values()];
   c.stop = 0; c.gap = 1e9; c.x = 12000; c.y = 80; a.x = c.x - 20; a.y = 80; b.x = c.x - far - 300; b.y = 80; g.tl = 0.5;
-  run(g, 3); assert.equal(g.ph, PH.BOTTOM, '有人太遠：先不打浮力袋'); assert.ok(c.round, '教練在抓人'); assert.equal(Math.round(g.air), R.AIR_MID, '氣瓶停在 100 bar');
+  run(g, 3); assert.equal(g.ph, PH.BOTTOM, '有人太遠：先不打浮力袋'); assert.ok(c.round, '教練在抓人'); assert.ok(g.air < R.AIR_MID - 0.5, '等的時候氣瓶照樣掉 ' + g.air.toFixed(1));
   let t = 0; for (; t < 40 && g.ph === PH.BOTTOM; t += 0.1) run(g, 0.1);
-  assert.equal(g.ph, PH.DEPLOY, `抓齊了才打浮力袋（等了 ${t.toFixed(1)} 秒）`); assert.ok(coachDist(c, a) < 60 && coachDist(c, b) < 60, '兩個人都在教練身邊');
+  assert.equal(g.ph, PH.DEPLOY, `抓齊了才打浮力袋（等了 ${t.toFixed(1)} 秒）`); const airAt = g.air; run(g, 2); assert.ok(g.air < airAt && g.air > airAt - 5, '打浮力袋後從當時的氣瓶接著扣，不會跳回 100：' + airAt.toFixed(1) + ' → ' + g.air.toFixed(1)); assert.ok(coachDist(c, a) < 60 && coachDist(c, b) < 60, '兩個人都在教練身邊');
   assert.ok(a.score === 0 && b.score === 0, '人都在身邊，不罰 100 bar 沒跟上');
   g = mk(2); g.coach.stop = 0; g.tl = 0.5; run(g, 1); assert.equal(g.ph, PH.DEPLOY, '沒人太遠：照常打浮力袋');
 });

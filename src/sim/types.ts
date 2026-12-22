@@ -141,6 +141,7 @@ export interface Game {
   time: number;
   ph: number;
   tl: number;              // 海底時間還剩幾秒
+  airD?: number;           // 船潛：打浮力袋那一刻的氣瓶（等教練抓人會低於 100），上升時從這裡接著扣
   air: number;
   pt: number;              // 目前階段的計時（安全停留、等船、入水）
   et: number; t2: number;  // 100 bar 之後經過的秒數、預計總秒數（算殘壓用）

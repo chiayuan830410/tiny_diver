@@ -14,15 +14,15 @@ import {
   CORAL_FINE,
   CORAL_CD,
   CONTACT_CD
-} from "../rules.js?v=1.0.120";
-import { SPECIES } from "../species.js?v=1.0.120";
-import { lineBlocked, coralAt } from "../terrain.js?v=1.0.120";
-import { clamp, r1, bonusMult } from "../util.js?v=1.0.120";
-import { PH } from "./types.js?v=1.0.120";
-import { coachSees, coachDist } from "./coach.js?v=1.0.120";
-import { onTouched, hurt } from "./creatures.js?v=1.0.120";
-import { airborne } from "./surfacing.js?v=1.0.120";
-import { moveDiver, diverSpeed } from "./move.js?v=1.0.120";
+} from "../rules.js?v=1.0.121";
+import { SPECIES } from "../species.js?v=1.0.121";
+import { lineBlocked, coralAt } from "../terrain.js?v=1.0.121";
+import { clamp, r1, bonusMult } from "../util.js?v=1.0.121";
+import { PH } from "./types.js?v=1.0.121";
+import { coachSees, coachDist } from "./coach.js?v=1.0.121";
+import { onTouched, hurt } from "./creatures.js?v=1.0.121";
+import { airborne } from "./surfacing.js?v=1.0.121";
+import { moveDiver, diverSpeed } from "./move.js?v=1.0.121";
 function reachExt(rt) {
   const t = REACH_T - rt;
   return t < 0.18 ? t / 0.18 : t < 0.28 ? 1 : Math.max(0, 1 - (t - 0.28) / 0.12);
