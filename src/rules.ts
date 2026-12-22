@@ -104,7 +104,7 @@ export const LEAPS = {
 export const SPLASH_OUT = 0.6, LEAP_WITH_R = 50;   // 出水的水花是落水的幾成；結伴跳：找幾像素內的同伴
 export const SPLASH_BODY = 5, SPLASH_MAX = 6;   // 水花大小 ＝ √(半長×半高) ÷ SPLASH_BODY × 跳法的倍數，最大 SPLASH_MAX（潛水員入水是 1）
 export const LEAP_RUSH = 3, LEAP_RUSH_R = 100; // 要去跳的魚在水裡加速：離水面這麼遠（像素）開始加速，到水面附近是平常的幾倍
-export const LEAP_CLIMB = 0.6;                // 時間到要去跳的魚邊往前邊往上：往上的速度是往前速度的幾成
+export const LEAP_CLIMB = 1;                  // 時間到要去跳的魚邊往前邊往上：往上的速度是往前速度的幾倍（1＝45 度）
 export const LEAP_ROOM = 30;                  // 單獨巡游的魚要上去跳，海床要比牠巡游的深度再深幾像素
 export const LEAP_AGAIN = 8;                  // 每隻跳完幾秒內不再跳
 export const LEAP_Y = 36;                     // 離水面這麼近（像素）才跳得出去

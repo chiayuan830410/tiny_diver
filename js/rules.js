@@ -91,7 +91,7 @@ const LEAPS = {
 const SPLASH_OUT = 0.6, LEAP_WITH_R = 50;
 const SPLASH_BODY = 5, SPLASH_MAX = 6;
 const LEAP_RUSH = 3, LEAP_RUSH_R = 100;
-const LEAP_CLIMB = 0.6;
+const LEAP_CLIMB = 1;
 const LEAP_ROOM = 30;
 const LEAP_AGAIN = 8;
 const LEAP_Y = 36;
