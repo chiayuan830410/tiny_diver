@@ -1,6 +1,6 @@
 // 把 src/ 裡的每個 .ts 轉成 js/ 裡同名的 .js（不合併），瀏覽器用 ES modules 直接載入
 import { build } from 'esbuild';
-import { readdirSync, statSync, rmSync, mkdirSync, copyFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, statSync, rmSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
@@ -19,7 +19,11 @@ const walk = dir => readdirSync(dir).flatMap(f => { const p = join(dir, f); retu
 rmSync('js', { recursive: true, force: true });
 mkdirSync('js', { recursive: true });
 await build({ entryPoints: walk('src'), outdir: 'js', outbase: 'src', format: 'esm', target: 'es2020', bundle: false, sourcemap: true, logLevel: 'warning' });
-copyFileSync('node_modules/peerjs/dist/peerjs.min.js', 'js/peerjs.min.js');
+{   // PeerJS 的 reliable:false 只有「不照順序」，還是會重傳；補上 maxRetransmits:0 才是掉了就算了（規格 1「兩條通道」）
+  const src = readFileSync('node_modules/peerjs/dist/peerjs.min.js', 'utf8'), from = 'r={ordered:!!e.reliable}', to = 'r=e.reliable?{ordered:!0}:{ordered:!1,maxRetransmits:0}';
+  if (!src.includes(from)) throw new Error('peerjs.min.js 的寫法變了，補不上 maxRetransmits');
+  writeFileSync('js/peerjs.min.js', src.replace(from, to));
+}
 
 const jsFiles = dir => readdirSync(dir).flatMap(f => { const p = join(dir, f); return statSync(p).isDirectory() ? jsFiles(p) : p.endsWith('.js') && !p.endsWith('.min.js') ? [p] : []; });
 const html = readFileSync('index.html', 'utf8').replace(/js\/main\.js(\?v=[\w.]+)?/, 'js/main.js');

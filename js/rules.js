@@ -124,6 +124,11 @@ const FEED_SHARK_P = 0.7;
 const MAX_PLAYERS = 6;
 const TICK_MS = 33;
 const NET_EVERY = 2;
+const NET_KEY = 15;
+const NET_FAR = 5;
+const NET_MARGIN = 30;
+const INPUT_MS = 33;
+const PRED_PULL = 0.15, PRED_SNAP = 40, PRED_EXTRA_MS = 60;
 const PEER_PREFIX = "dtg-sneak-touch-";
 const COLORS = ["#ff5b5b", "#4fc3ff", "#7be36b", "#ffb347", "#d78bff", "#ffffff"];
 const FINE_TXT = ["100 bar \u6C92\u8DDF\u4E0A\u6559\u7DF4", "\u4E0D\u5728\u6559\u7DF4\u7684\u5708\u5708\u5167", "\u96E2\u6559\u7DF4\u592A\u9060", "\u78B0\u5230\u73CA\u745A"];
@@ -189,6 +194,7 @@ export {
   HOME_R,
   INK_R,
   INK_T,
+  INPUT_MS,
   LEAPS,
   LEAP_AGAIN,
   LEAP_RETRY,
@@ -202,6 +208,9 @@ export {
   MAX_PLAYERS,
   MID_FINE,
   NET_EVERY,
+  NET_FAR,
+  NET_KEY,
+  NET_MARGIN,
   NIGHT_BEAM,
   NIGHT_HALF,
   NIGHT_TILT,
@@ -212,6 +221,9 @@ export {
   PHONE_VIEW_W,
   POSE_DT,
   POSE_EDGE,
+  PRED_EXTRA_MS,
+  PRED_PULL,
+  PRED_SNAP,
   PXM,
   RARE_AHEAD,
   RARE_AHEAD_S,

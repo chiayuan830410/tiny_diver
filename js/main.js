@@ -1,18 +1,18 @@
-import { $, qs, store } from "./client/dom.js?v=1.0.114";
-import { S } from "./client/state.js?v=1.0.114";
-import { initInput } from "./client/input.js?v=1.0.114";
-import { unlockAudio, setSound, soundOn, dpvMusicOn } from "./client/audio.js?v=1.0.114";
-import { resize } from "./client/view.js?v=1.0.114";
-import { drawGame } from "./client/render.js?v=1.0.114";
-import { drawIdle, drawResult, RES } from "./client/scenes.js?v=1.0.114";
-import { updateHud } from "./client/hud.js?v=1.0.114";
-import { showScreen, menuMsg, updateTouchUI, showResultPage } from "./client/ui.js?v=1.0.114";
-import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet } from "./client/net.js?v=1.0.114";
-import * as terrain from "./terrain.js?v=1.0.114";
-import * as rules from "./rules.js?v=1.0.114";
-import { SPECIES, SP } from "./species.js?v=1.0.114";
-import { addCreature } from "./sim/creatures.js?v=1.0.114";
-import { school } from "./sim/spawn.js?v=1.0.114";
+import { $, qs, store } from "./client/dom.js?v=1.0.116";
+import { S } from "./client/state.js?v=1.0.116";
+import { initInput } from "./client/input.js?v=1.0.116";
+import { unlockAudio, setSound, soundOn, dpvMusicOn } from "./client/audio.js?v=1.0.116";
+import { resize } from "./client/view.js?v=1.0.116";
+import { drawGame } from "./client/render.js?v=1.0.116";
+import { drawIdle, drawResult, RES } from "./client/scenes.js?v=1.0.116";
+import { updateHud, updateNetHud } from "./client/hud.js?v=1.0.116";
+import { showScreen, menuMsg, updateTouchUI, showResultPage } from "./client/ui.js?v=1.0.116";
+import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet } from "./client/net.js?v=1.0.116";
+import * as terrain from "./terrain.js?v=1.0.116";
+import * as rules from "./rules.js?v=1.0.116";
+import { SPECIES, SP } from "./species.js?v=1.0.116";
+import { addCreature } from "./sim/creatures.js?v=1.0.116";
+import { school } from "./sim/spawn.js?v=1.0.116";
 const inName = $("inName"), inCode = $("inCode");
 $("btnCopy").onclick = async () => {
   const b = $("btnCopy"), url = b.dataset.url || "";
@@ -84,6 +84,7 @@ function frame(now) {
   if (S.on) {
     drawGame(now, dt);
     updateHud(now);
+    updateNetHud(NET.solo, NET.isHost);
   } else if (RES.on) drawResult(now);
   else drawIdle(now);
 }

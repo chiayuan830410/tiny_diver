@@ -1,14 +1,18 @@
-import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS } from "../rules.js?v=1.0.114";
-import { clamp, r1 } from "../util.js?v=1.0.114";
-import { newGame, stepGame } from "../sim/game.js?v=1.0.114";
-import { results } from "../sim/dive.js?v=1.0.114";
-import { makeSnap, snapFor } from "../sim/snapshot.js?v=1.0.114";
-import { $, qs } from "./dom.js?v=1.0.114";
-import { S, applySnap } from "./state.js?v=1.0.114";
-import { getInput } from "./input.js?v=1.0.114";
-import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.114";
+import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS } from "../rules.js?v=1.0.116";
+import { clamp, r1 } from "../util.js?v=1.0.116";
+import { newGame, stepGame } from "../sim/game.js?v=1.0.116";
+import { results } from "../sim/dive.js?v=1.0.116";
+import { makeSnap, snapFor, snapDelta, newMemo } from "../sim/snapshot.js?v=1.0.116";
+import { $, qs } from "./dom.js?v=1.0.116";
+import { S, applySnap, applyEvents } from "./state.js?v=1.0.116";
+import { view } from "./view.js?v=1.0.116";
+import { getInput } from "./input.js?v=1.0.116";
+import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.116";
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-const NET = { peer: null, isHost: false, solo: false, conns: /* @__PURE__ */ new Map(), conn: null, code: "" };
+const NET = { peer: null, isHost: false, solo: false, conns: /* @__PURE__ */ new Map(), fasts: /* @__PURE__ */ new Map(), conn: null, fast: null, code: "" };
+const STAT = { snaps: 0, bytes: 0, gap: 0, last: 0, sent: 0, tick: 0 };
+const quick = (fast, safe) => fast?.open ? fast : safe;
+const size = (m) => JSON.stringify(m).length;
 const HOST = { g: null, timer: 0, last: 0, tick: 0, evq: [] };
 function peerOpts() {
   const o = { debug: 1 }, ps = qs.get("ps");
@@ -38,7 +42,10 @@ function closeNet() {
   }
   NET.peer = null;
   NET.conn = null;
+  NET.fast = null;
   NET.conns.clear();
+  NET.fasts.clear();
+  S.guest = false;
   NET.isHost = false;
   NET.solo = false;
   NET.code = "";
@@ -72,10 +79,26 @@ function hostRoom(tries = 0) {
     showLobby(NET.code, true);
   });
   peer.on("connection", (conn) => {
+    const fast = conn.label === "fast";
+    if (fast) {
+      NET.fasts.set(conn.peer, conn);
+      conn.on("close", () => {
+        if (NET.fasts.get(conn.peer) === conn) NET.fasts.delete(conn.peer);
+      });
+    }
     conn.on("data", (m) => {
       if (!m || typeof m !== "object") return;
-      conn._seen = performance.now();
-      if (m.t === "hello") {
+      const main = fast ? NET.conns.get(conn.peer) : conn;
+      if (main) main._seen = performance.now();
+      if (m.t === "pg") {
+        if (main && m.vw > 0 && m.vh > 0) main._view = { w: +m.vw, h: +m.vh };
+        try {
+          conn.send({ t: "pg", c: m.c });
+        } catch (e) {
+        }
+      } else if (fast) {
+        if (m.t === "in") hostInput(conn.peer, m);
+      } else if (m.t === "hello") {
         if (NET.conns.has(conn.peer)) return;
         if (S.roster.length >= MAX_PLAYERS) {
           conn.send({ t: "full" });
@@ -85,14 +108,17 @@ function hostRoom(tries = 0) {
         NET.conns.set(conn.peer, conn);
         S.roster.push({ id: conn.peer, name: String(m.name || "\u6F5B\u6C34\u54E1").slice(0, 8), ci: freeColor() });
         sendLobby();
-      } else if (m.t === "in" && HOST.g) {
-        const d = HOST.g.divers.get(conn.peer);
-        if (d) d.inp = { dx: clamp(+m.dx || 0, -1, 1), dy: clamp(+m.dy || 0, -1, 1), k: m.k ? 1 : 0 };
-      }
+      } else if (m.t === "in") hostInput(conn.peer, m);
     });
+    if (fast) return;
     const drop = () => {
       if (!NET.conns.has(conn.peer)) return;
       NET.conns.delete(conn.peer);
+      try {
+        NET.fasts.get(conn.peer)?.close();
+      } catch (e) {
+      }
+      NET.fasts.delete(conn.peer);
       S.roster = S.roster.filter((p) => p.id !== conn.peer);
       HOST.g?.divers.delete(conn.peer);
       sendLobby();
@@ -116,6 +142,12 @@ function hostRoom(tries = 0) {
     } else lobbyMsg(`\u914D\u5C0D\u4F3A\u670D\u5668\u9023\u7DDA\u7570\u5E38\uFF08${err.type}\uFF09`);
   });
 }
+function hostInput(id, m) {
+  const d = HOST.g?.divers.get(id), main = NET.conns.get(id);
+  if (!d || !main || m.q !== void 0 && m.q <= (main._q ?? -1)) return;
+  main._q = m.q;
+  d.inp = { dx: clamp(+m.dx || 0, -1, 1), dy: clamp(+m.dy || 0, -1, 1), k: m.k ? 1 : 0 };
+}
 function soloRoom() {
   closeNet();
   NET.isHost = true;
@@ -130,6 +162,7 @@ function hostStart() {
   HOST.last = performance.now();
   HOST.tick = 0;
   HOST.evq = [];
+  for (const cn of NET.conns.values()) cn._memo = newMemo();
   broadcast({ t: "start", players: S.roster });
   startRender();
   applySnap(snapFor(HOST.g, makeSnap(HOST.g), "H"));
@@ -144,15 +177,20 @@ function hostTick() {
   const me = g.divers.get("H");
   if (me) me.inp = getInput();
   stepGame(g, dt);
+  STAT.tick = Math.max(STAT.tick, performance.now() - now);
   const base = makeSnap(g);
   HOST.evq.push(...base.ev);
   applySnap(snapFor(g, base, "H"));
   if (++HOST.tick % NET_EVERY === 0 || g.over) {
-    base.ev = HOST.evq;
-    HOST.evq = [];
+    if (HOST.evq.length) {
+      broadcast({ t: "e", ev: HOST.evq });
+      HOST.evq = [];
+    }
     for (const [id, cn] of NET.conns) if (cn.open) {
+      const snap = snapDelta(g, base, id, cn._memo ?? (cn._memo = newMemo()), cn._view);
+      STAT.sent += size(snap);
       try {
-        cn.send(snapFor(g, base, id));
+        quick(NET.fasts.get(id), cn).send(snap);
       } catch (e) {
       }
     }
@@ -187,9 +225,14 @@ function joinRoom(code) {
   }, 15e3);
   peer.on("open", (id) => {
     S.myId = id;
+    S.guest = true;
     const conn = NET.conn = peer.connect(PEER_PREFIX + code, { reliable: true, serialization: "json" });
-    conn.on("open", () => conn.send({ t: "hello", name: myName() }));
-    conn.on("data", (m) => {
+    conn.on("open", () => {
+      conn.send({ t: "hello", name: myName() });
+      const fast = NET.fast = peer.connect(PEER_PREFIX + code, { label: "fast", reliable: false, serialization: "json" });
+      fast.on("data", onData);
+    });
+    const onData = (m) => {
       if (!m || typeof m !== "object") return;
       if (m.t === "lobby") {
         ok = true;
@@ -205,14 +248,26 @@ function joinRoom(code) {
         S.roster = m.players;
         startRender();
       } else if (m.t === "s") {
+        const now = performance.now();
+        STAT.snaps++;
+        STAT.bytes += size(m);
+        if (STAT.last) STAT.gap = Math.max(STAT.gap, now - STAT.last);
+        STAT.last = now;
         if (S.on) applySnap(m);
+      } else if (m.t === "e") {
+        if (S.on) applyEvents(m.ev);
+      } else if (m.t === "pg") {
+        const rtt = performance.now() - m.c;
+        S.net.rtt = S.net.rtt ? S.net.rtt * 0.8 + rtt * 0.2 : rtt;
+        S.lagMs = S.net.rtt + PRED_EXTRA_MS;
       } else if (m.t === "end") {
         if (S.on) showResults(m.res, false);
       } else if (m.t === "full") {
         clearTimeout(timeout);
         fail("\u623F\u9593\u6EFF\u4E86");
       }
-    });
+    };
+    conn.on("data", onData);
     conn.on("close", () => fail("\u8207\u623F\u4E3B\u7684\u9023\u7DDA\u4E2D\u65B7"));
   });
   peer.on("disconnected", () => {
@@ -232,12 +287,33 @@ function joinRoom(code) {
   });
 }
 function initNet() {
+  let q = 0;
   setInterval(() => {
-    if (S.on && !NET.isHost && NET.conn?.open) {
+    if (S.on && S.guest && NET.conn?.open) {
       const i = getInput();
-      NET.conn.send({ t: "in", dx: r1(i.dx), dy: r1(i.dy), k: i.k });
+      try {
+        quick(NET.fast, NET.conn).send({ t: "in", q: q++, dx: r1(i.dx), dy: r1(i.dy), k: i.k });
+      } catch (e) {
+      }
     }
-  }, 50);
+  }, INPUT_MS);
+  setInterval(() => {
+    if (S.guest && NET.conn?.open) {
+      try {
+        quick(NET.fast, NET.conn).send({ t: "pg", c: performance.now(), vw: view.W, vh: view.H });
+      } catch (e) {
+      }
+    }
+    const n = S.net, guests = Math.max(NET.conns.size, 1);
+    n.hz = STAT.snaps;
+    n.gap = STAT.gap;
+    n.fast = !!NET.fast?.open;
+    n.n = NET.conns.size;
+    n.tick = STAT.tick;
+    n.kb = (NET.isHost ? STAT.sent / guests : STAT.bytes) / 1024;
+    n.buf = NET.isHost ? Math.max(0, ...[...NET.conns.values(), ...NET.fasts.values()].map((c) => c.dataChannel?.bufferedAmount ?? 0)) / 1024 : 0;
+    STAT.snaps = STAT.bytes = STAT.gap = STAT.sent = STAT.tick = 0;
+  }, 1e3);
   setInterval(() => {
     if (!NET.isHost && NET.conn?.open) {
       try {

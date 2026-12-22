@@ -2,13 +2,16 @@
 import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from '../rules.js';
 import { coachY } from '../terrain.js';
 import { clamp, fmt } from '../util.js';
-import { Player, PH } from '../sim/types.js';
+import { Player, PH, GEvent } from '../sim/types.js';
+import { reconcile } from './predict.js';
 import { Snap, CreatureSnap } from '../sim/snapshot.js';
 import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from './audio.js';
 
 export interface ViewDiver { id: string; x: number; y: number; px: number; py: number; rx: number; ry: number; score: number; ch: number; state: number; face: number; ext: number; dpv: number }
-/** s：這一次更新的資料；ps：上一次的（畫面在兩次之間補位置和姿勢）；px、py：上一次的位置 */
-export interface ViewCreature { s: CreatureSnap; ps?: CreatureSnap; px: number; py: number }
+/** s：這一次更新的資料；ps：上一次的（畫面在兩次之間補位置和姿勢）；px、py：收到這次更新時畫面上的位置；t、dt：這次更新的時間、跟上一次隔多久（每隻各算各的） */
+export interface ViewCreature { s: CreatureSnap; ps?: CreatureSnap; px: number; py: number; t: number; dt: number }
+/** 這隻生物現在在兩次更新之間的進度（0～1.25；太久沒更新就停在最後的位置） */
+export const creatureIa = (v: ViewCreature, now: number): number => { const r = (now - v.t) / v.dt; return r > 2 ? 1 : clamp(r, 0, 1.25); };
 export interface Pop { x: number; y: number; txt: string; col: string; age: number; k?: string }
 
 export const S = {
@@ -22,6 +25,10 @@ export const S = {
   splashes: [] as { x: number; y: number; age: number; k: number }[],   // k：水花大小（潛水員入水是 1）
   blows: [] as { x: number; sp: number; dir: number; age: number }[],   // 鯨豚換氣的噴氣
   snapT: 0, snapDt: 66,
+  snapN: -1,                 // 已經收到的最新快照編號（比它舊的丟掉）
+  guest: false,              // 自己是加入的人（不是房主）：自己的潛水員本地先動
+  lagMs: 120,                // 房主的畫面比自己的操作晚多久（毫秒；net.ts 量出來的）
+  net: { rtt: 0, hz: 0, gap: 0, lost: 0, late: 0, kb: 0, fast: false, n: 0, buf: 0, tick: 0 },   // 連線診斷（hud.ts 顯示）
   turnAt: -9e9,   // 岸潛：教練回頭的那一刻（跳 5 秒的大提示）
   caughtAt: -9e9, caughtAmt: 0, hurtAt: -9e9, hurtMsg: '',
   roster: [] as Player[],
@@ -30,12 +37,17 @@ export const S = {
 
 export function resetState(): void {
   S.divers.clear(); S.crMap = new Map(); S.cr = []; S.pops = []; S.inks = []; S.bites = []; S.splashes = []; S.blows = [];
-  S.air = AIR_START; S.ph = PH.ENTRY; S.sl = 0; S.dp = 0; S.ga = 0; S.gw = 0; S.snapT = 0;
+  S.air = AIR_START; S.ph = PH.ENTRY; S.sl = 0; S.dp = 0; S.ga = 0; S.gw = 0; S.snapT = 0; S.snapN = -1;
   S.caughtAt = S.hurtAt = -9e9; S.fresh = true;
 }
 
 export function applySnap(s: Snap): void {
   const now = performance.now(), c = S.coach;
+  if (s.n !== undefined) {   // 快通道不照順序：比已經收到的舊就丟掉
+    if (s.n <= S.snapN) { S.net.late++; return; }
+    if (S.snapN >= 0) S.net.lost += s.n - S.snapN - 1;
+    S.snapN = s.n;
+  }
   if (!S.fresh) {
     if (s.gw > 0 && !(S.gw > 0)) sfx.bell();
     if (s.ph === PH.DEPLOY && S.ph === PH.BOTTOM && s.sd >= 0) sfx.smb();
@@ -60,19 +72,32 @@ export function applySnap(s: Snap): void {
   const riding = (S.divers.get(S.myId)?.dpv ?? 0) > 0;   // 自己在水推上：播音樂；結束就停
   if (riding && !dpvMusicOn()) startDpvMusic(); else if (!riding && dpvMusicOn()) stopDpvMusic();
 
-  // 生物：記住上一個位置，畫面在兩次更新之間補間，動起來才順
+  // 生物：完整的快照整批換掉；瘦身的只更新這次有送的，其他照舊。每隻記住自己上一次的位置和間隔，畫面在兩次更新之間補間
   const old = S.crMap;
-  S.crMap = new Map(); S.cr = [];
-  for (const a of s.cr) {
-    const p = old.get(a[0]);
-    const v: ViewCreature = { s: a, ps: p?.s, px: p ? p.s[2] : a[2], py: p ? p.s[3] : a[3] };
+  if (s.k !== 0) S.crMap = new Map();
+  for (const row of s.cr) {
+    const p = old.get(row[0]);
+    if (row.length === 3 && !p) continue;   // 只有位置的短資料，但前面那一份沒收到：等下一個完整的
+    const a = (row.length === 3 ? [row[0], p!.s[1], row[1], row[2], ...p!.s.slice(4)] : row) as CreatureSnap;
+    const ia = p ? creatureIa(p, now) : 0;
+    const v: ViewCreature = { s: a, ps: p?.s, px: p ? p.px + (p.s[2] - p.px) * ia : a[2], py: p ? p.py + (p.s[3] - p.py) * ia : a[3], t: now, dt: p ? clamp(now - p.t, 33, 400) : 66 };
     if (Math.abs(a[2] - v.px) + Math.abs(a[3] - v.py) > 40) { v.px = a[2]; v.py = a[3]; }
-    S.crMap.set(a[0], v); S.cr.push(v);
+    S.crMap.set(a[0], v);
   }
+  for (const id of s.rm ?? []) S.crMap.delete(id);
+  S.cr = [...S.crMap.values()];
   S.snapDt = clamp(now - (S.snapT || now), 16, 250) || 66; S.snapT = now;
 
+  applyEvents(s.ev);
+  if (S.guest) reconcile(now);
+  S.fresh = false;
+}
+
+/** 事件（摸到、罰款、水花…）。加入的人從可靠通道另外收，房主自己的跟著快照來 */
+export function applyEvents(ev: GEvent[]): void {
+  const now = performance.now();
   // 事件：['t' 摸到 | 'c' 被抓 | 'f' 罰錢 | 'h' 受傷 | 'v' 水推 | 'k' 墨汁 | 'e' 被吃 | 's' 入水, 誰, x, y, ...]
-  for (const e of s.ev) {
+  for (const e of ev) {
     const kind = e[0], who = e[1], x = +e[2], y = +e[3], mine = who === S.myId;
     if (kind === 'k') { S.inks.push({ x, y, age: 0 }); continue; }
     if (kind === 'e') { S.bites.push({ x, y, age: 0 }); continue; }
@@ -96,5 +121,4 @@ export function applySnap(s: Snap): void {
       if (mine) { sfx.caught(); S.caughtAt = now; S.caughtAmt = +e[4]; }
     }
   }
-  S.fresh = false;
 }

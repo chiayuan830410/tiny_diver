@@ -98,3 +98,12 @@ export function showVersion(): void {
   el.classList.toggle('bad', page !== mod);
 }
 showVersion();
+
+/** 連線診斷（規格 1）：連線時左下角一行小字；單機不顯示 */
+export function updateNetHud(solo: boolean, host: boolean): void {
+  const el = $('net'), n = S.net;
+  if (solo) { el.textContent = ''; return; }
+  el.textContent = host
+    ? `房主｜${n.n} 人｜每人 ${n.kb.toFixed(1)} KB/s｜積壓 ${n.buf.toFixed(0)} KB｜算一拍最久 ${n.tick.toFixed(1)} ms`
+    : `延遲 ${n.rtt.toFixed(0)} ms｜快照 ${n.hz}/s｜最長間隔 ${n.gap.toFixed(0)} ms｜掉 ${n.lost} 晚到 ${n.late}｜${n.kb.toFixed(1)} KB/s｜${n.fast ? '快通道' : '可靠通道'}`;
+}

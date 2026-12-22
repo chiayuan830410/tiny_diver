@@ -1,8 +1,13 @@
-import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.114";
-import { coachY } from "../terrain.js?v=1.0.114";
-import { clamp, fmt } from "../util.js?v=1.0.114";
-import { PH } from "../sim/types.js?v=1.0.114";
-import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.114";
+import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.116";
+import { coachY } from "../terrain.js?v=1.0.116";
+import { clamp, fmt } from "../util.js?v=1.0.116";
+import { PH } from "../sim/types.js?v=1.0.116";
+import { reconcile } from "./predict.js?v=1.0.116";
+import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.116";
+const creatureIa = (v, now) => {
+  const r = (now - v.t) / v.dt;
+  return r > 2 ? 1 : clamp(r, 0, 1.25);
+};
 const S = {
   on: false,
   // 正在潛水（畫遊戲畫面）
@@ -28,6 +33,14 @@ const S = {
   // 鯨豚換氣的噴氣
   snapT: 0,
   snapDt: 66,
+  snapN: -1,
+  // 已經收到的最新快照編號（比它舊的丟掉）
+  guest: false,
+  // 自己是加入的人（不是房主）：自己的潛水員本地先動
+  lagMs: 120,
+  // 房主的畫面比自己的操作晚多久（毫秒；net.ts 量出來的）
+  net: { rtt: 0, hz: 0, gap: 0, lost: 0, late: 0, kb: 0, fast: false, n: 0, buf: 0, tick: 0 },
+  // 連線診斷（hud.ts 顯示）
   turnAt: -9e9,
   // 岸潛：教練回頭的那一刻（跳 5 秒的大提示）
   caughtAt: -9e9,
@@ -53,11 +66,20 @@ function resetState() {
   S.ga = 0;
   S.gw = 0;
   S.snapT = 0;
+  S.snapN = -1;
   S.caughtAt = S.hurtAt = -9e9;
   S.fresh = true;
 }
 function applySnap(s) {
   const now = performance.now(), c = S.coach;
+  if (s.n !== void 0) {
+    if (s.n <= S.snapN) {
+      S.net.late++;
+      return;
+    }
+    if (S.snapN >= 0) S.net.lost += s.n - S.snapN - 1;
+    S.snapN = s.n;
+  }
   if (!S.fresh) {
     if (s.gw > 0 && !(S.gw > 0)) sfx.bell();
     if (s.ph === PH.DEPLOY && S.ph === PH.BOTTOM && s.sd >= 0) sfx.smb();
@@ -111,21 +133,30 @@ function applySnap(s) {
   if (riding && !dpvMusicOn()) startDpvMusic();
   else if (!riding && dpvMusicOn()) stopDpvMusic();
   const old = S.crMap;
-  S.crMap = /* @__PURE__ */ new Map();
-  S.cr = [];
-  for (const a of s.cr) {
-    const p = old.get(a[0]);
-    const v = { s: a, ps: p?.s, px: p ? p.s[2] : a[2], py: p ? p.s[3] : a[3] };
+  if (s.k !== 0) S.crMap = /* @__PURE__ */ new Map();
+  for (const row of s.cr) {
+    const p = old.get(row[0]);
+    if (row.length === 3 && !p) continue;
+    const a = row.length === 3 ? [row[0], p.s[1], row[1], row[2], ...p.s.slice(4)] : row;
+    const ia = p ? creatureIa(p, now) : 0;
+    const v = { s: a, ps: p?.s, px: p ? p.px + (p.s[2] - p.px) * ia : a[2], py: p ? p.py + (p.s[3] - p.py) * ia : a[3], t: now, dt: p ? clamp(now - p.t, 33, 400) : 66 };
     if (Math.abs(a[2] - v.px) + Math.abs(a[3] - v.py) > 40) {
       v.px = a[2];
       v.py = a[3];
     }
     S.crMap.set(a[0], v);
-    S.cr.push(v);
   }
+  for (const id of s.rm ?? []) S.crMap.delete(id);
+  S.cr = [...S.crMap.values()];
   S.snapDt = clamp(now - (S.snapT || now), 16, 250) || 66;
   S.snapT = now;
-  for (const e of s.ev) {
+  applyEvents(s.ev);
+  if (S.guest) reconcile(now);
+  S.fresh = false;
+}
+function applyEvents(ev) {
+  const now = performance.now();
+  for (const e of ev) {
     const kind = e[0], who = e[1], x = +e[2], y = +e[3], mine = who === S.myId;
     if (kind === "k") {
       S.inks.push({ x, y, age: 0 });
@@ -183,11 +214,12 @@ function applySnap(s) {
       }
     }
   }
-  S.fresh = false;
 }
 export {
   S,
+  applyEvents,
   applySnap,
+  creatureIa,
   resetState
 };
 //# sourceMappingURL=state.js.map

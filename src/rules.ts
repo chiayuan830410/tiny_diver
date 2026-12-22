@@ -146,6 +146,11 @@ export const FEED_SHARK_P = 0.7;              // 灑飼料引來礁鯊的機率
 export const MAX_PLAYERS = 6;
 export const TICK_MS = 33;                    // 主機每秒算 30 次
 export const NET_EVERY = 2;                   // 每幾拍送一次給其他人（每秒 15 次）
+export const NET_KEY = 15;                    // 每幾個快照送一次完整的（關鍵快照，每秒 1 次）
+export const NET_FAR = 5;                     // 畫面外的生物每幾個快照才送一次（每秒 3 次）
+export const NET_MARGIN = 30;                 // 「畫面內」往外多算幾像素
+export const INPUT_MS = 33;                   // 加入的人每幾毫秒送一次操作
+export const PRED_PULL = 0.15, PRED_SNAP = 40, PRED_EXTRA_MS = 60;   // 自己先動：每個快照修正多少比例；差超過幾像素直接跳；延遲除了來回時間再加多少（送操作、房主算一拍、等快照的平均）
 export const PEER_PREFIX = 'dtg-sneak-touch-';
 export const COLORS = ['#ff5b5b', '#4fc3ff', '#7be36b', '#ffb347', '#d78bff', '#ffffff'];
 

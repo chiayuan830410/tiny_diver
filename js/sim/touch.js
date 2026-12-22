@@ -1,8 +1,6 @@
 import {
-  DIVER_SPEED,
   DIVER_HW,
   DIVER_HH,
-  SAND_Y,
   CHARGE_T,
   REACH_MIN,
   REACH_MAX,
@@ -11,25 +9,24 @@ import {
   STUN_T,
   DPV_SCORE,
   DPV_T,
-  DPV_MULT,
   BONUS_PTS,
   PXM,
   CORAL_FINE,
   CORAL_CD,
   CONTACT_CD
-} from "../rules.js?v=1.0.114";
-import { SPECIES } from "../species.js?v=1.0.114";
-import { solidAt, lineBlocked, coralAt } from "../terrain.js?v=1.0.114";
-import { clamp, r1, bonusMult } from "../util.js?v=1.0.114";
-import { PH } from "./types.js?v=1.0.114";
-import { coachSees, coachDist } from "./coach.js?v=1.0.114";
-import { onTouched, hurt } from "./creatures.js?v=1.0.114";
-import { airborne } from "./surfacing.js?v=1.0.114";
+} from "../rules.js?v=1.0.116";
+import { SPECIES } from "../species.js?v=1.0.116";
+import { lineBlocked, coralAt } from "../terrain.js?v=1.0.116";
+import { clamp, r1, bonusMult } from "../util.js?v=1.0.116";
+import { PH } from "./types.js?v=1.0.116";
+import { coachSees, coachDist } from "./coach.js?v=1.0.116";
+import { onTouched, hurt } from "./creatures.js?v=1.0.116";
+import { airborne } from "./surfacing.js?v=1.0.116";
+import { moveDiver, diverSpeed } from "./move.js?v=1.0.116";
 function reachExt(rt) {
   const t = REACH_T - rt;
   return t < 0.18 ? t / 0.18 : t < 0.28 ? 1 : Math.max(0, 1 - (t - 0.28) / 0.12);
 }
-const blocked = (g, x, y) => solidAt(g.seed, x, y, DIVER_HW, DIVER_HH);
 function findTargets(g, d, ext) {
   const xa = d.x - d.face * DIVER_HW, xb = d.x + d.face * (DIVER_HW + d.rl * ext), lo = Math.min(xa, xb), hi = Math.max(xa, xb);
   const out = [];
@@ -103,12 +100,7 @@ function stepDiver(g, d, dt) {
     d.rt = 0;
     return;
   }
-  let dx = +d.inp.dx || 0, dy = +d.inp.dy || 0;
-  const m = Math.hypot(dx, dy);
-  if (m > 1) {
-    dx /= m;
-    dy /= m;
-  }
+  const dx = +d.inp.dx || 0, dy = +d.inp.dy || 0;
   const earned = Math.floor(d.score / DPV_SCORE);
   if (earned > d.dpvN) {
     d.dpvN = earned;
@@ -116,12 +108,7 @@ function stepDiver(g, d, dt) {
     g.ev.push(["v", d.id, r1(d.x), r1(d.y), earned, 0]);
   }
   if (d.dpv > 0) d.dpv -= dt;
-  const sp = (d.rt > 0 ? DIVER_SPEED * 0.2 : d.ch > 0 ? DIVER_SPEED * 0.6 : DIVER_SPEED) * (d.dpv > 0 ? DPV_MULT : 1);
-  const nx = d.x + dx * sp * dt;
-  if (!blocked(g, nx, d.y)) d.x = nx;
-  const ny = clamp(d.y + dy * sp * dt, 6, SAND_Y - 4);
-  if (!blocked(g, d.x, ny)) d.y = ny;
-  if (blocked(g, d.x, d.y)) d.y = Math.max(6, d.y - 40 * dt);
+  moveDiver(g.seed, d, dx, dy, diverSpeed(d.rt > 0, d.ch > 0, d.dpv > 0), dt);
   if (d.rt <= 0 && Math.abs(dx) > 0.15) d.face = dx > 0 ? 1 : -1;
   bump(g, d, dt);
   if (d.stun > 0) return;

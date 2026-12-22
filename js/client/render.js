@@ -1,17 +1,18 @@
-import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.114";
-import { SPECIES, SP } from "../species.js?v=1.0.114";
-import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.114";
-import { SURFACE_Y, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.114";
+import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.116";
+import { SPECIES, SP } from "../species.js?v=1.0.116";
+import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.116";
+import { SURFACE_Y, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.116";
 const NIGHT_FIRES = [[-146, 70], [-30, 34], [-118, 34]];
-import { clamp, hash } from "../util.js?v=1.0.114";
-import { PH } from "../sim/types.js?v=1.0.114";
-import { LOOK } from "../sim/snapshot.js?v=1.0.114";
-import { BOAT_X } from "../sim/dive.js?v=1.0.114";
-import { S } from "./state.js?v=1.0.114";
-import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.114";
-import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.114";
-import { drawLandmark } from "./landmarks.js?v=1.0.114";
-import { sfx } from "./audio.js?v=1.0.114";
+import { clamp, hash } from "../util.js?v=1.0.116";
+import { PH } from "../sim/types.js?v=1.0.116";
+import { LOOK } from "../sim/snapshot.js?v=1.0.116";
+import { BOAT_X } from "../sim/dive.js?v=1.0.116";
+import { S, creatureIa } from "./state.js?v=1.0.116";
+import { predictMe } from "./predict.js?v=1.0.116";
+import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.116";
+import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.116";
+import { drawLandmark } from "./landmarks.js?v=1.0.116";
+import { sfx } from "./audio.js?v=1.0.116";
 const GEEL = SP.geel, CLAM = SP.clam, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 function drawSea(cx, cy, t) {
@@ -355,10 +356,11 @@ function bodyPose(v, ia) {
   const a = was ?? LEVEL, b = now ?? LEVEL, mix2 = (i) => (a[i] + (b[i] - a[i]) * ia) / 100;
   return [mix2(0), mix2(1), mix2(2)];
 }
-function drawCreatures(cx, cy, t, ia) {
+function drawCreatures(cx, cy, t, now) {
   const { W, H } = view, mine = S.divers.get(S.myId) ?? { rx: 1e9, ry: 1e9 };
   for (const v of S.cr) {
     const q = v.s, id = q[0], sp = q[1], look = q[4], dir = q[5], s = CREATURES[sp];
+    const ia = creatureIa(v, now);
     const x = v.px + (q[2] - v.px) * ia, y = v.py + (q[3] - v.py) * ia, mg = s.w / 2 + 24;
     if (x - cx < -mg || x - cx > W + mg || y - cy < -30 || y - cy > H + 30) continue;
     if (look === LOOK.HIDE) {
@@ -648,6 +650,7 @@ function drawGame(now, dt) {
     d.rx = d.px + (d.x - d.px) * ia;
     d.ry = d.py + (d.y - d.py) * ia;
   }
+  predictMe(now, dt);
   const me = S.divers.get(S.myId) ?? { rx: c.rx, ry: c.ry };
   view.camX = me.rx - W / 2 + 20;
   view.camY = H >= WORLD_H + 34 ? -34 : clamp(me.ry - H * 0.62, -34, WORLD_H - H);
@@ -662,7 +665,7 @@ function drawGame(now, dt) {
     if (L && L.x - cx < W + 20 && L.x + L.w - cx > -20) lms.push(L);
   }
   for (const L of lms) drawLandmark(L, false, cx, sy, t);
-  drawCreatures(cx, cy, t, ia);
+  drawCreatures(cx, cy, t, now);
   if (S.ph === PH.STOP) drawFood(cx, cy, t);
   const shore = S.seed < 0;
   if (S.ph >= PH.DEPLOY && !shore) drawSmb(cx, cy, t);

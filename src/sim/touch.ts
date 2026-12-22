@@ -10,13 +10,13 @@ import { Game, Diver, Creature, PH } from './types.js';
 import { coachSees, coachDist } from './coach.js';
 import { onTouched, hurt } from './creatures.js';
 import { airborne } from './surfacing.js';
+import { moveDiver, diverSpeed } from './move.js';
 
 /** 手伸出去多少（0～1）：伸出 → 停一下 → 收回 */
 export function reachExt(rt: number): number {
   const t = REACH_T - rt;
   return t < 0.18 ? t / 0.18 : t < 0.28 ? 1 : Math.max(0, 1 - (t - 0.28) / 0.12);
 }
-const blocked = (g: Game, x: number, y: number) => solidAt(g.seed, x, y, DIVER_HW, DIVER_HH);
 
 /** 這次伸手現在摸得到哪些：手的範圍內（重疊也算）、沒躲起來、不在水面上的空中、5 秒內沒摸過、中間沒有隔著地形。全部都算 */
 function findTargets(g: Game, d: Diver, ext: number): Creature[] {
@@ -73,18 +73,11 @@ export function stepDiver(g: Game, d: Diver, dt: number): void {
   if (d.tow) return;        // 被教練拖著：不能操作
   d.log.t += dt; d.log.sumY += d.y * dt; if (d.y > d.log.maxY) d.log.maxY = d.y;
   if (d.stun > 0) { d.stun -= dt; d.ch = 0; d.rt = 0; return; }
-  let dx = +d.inp.dx || 0, dy = +d.inp.dy || 0;
-  const m = Math.hypot(dx, dy);
-  if (m > 1) { dx /= m; dy /= m; }
+  const dx = +d.inp.dx || 0, dy = +d.inp.dy || 0;
   const earned = Math.floor(d.score / DPV_SCORE);   // 個人：自己每賺到 500 萬送一次水推（全隊的在 coach.ts）
   if (earned > d.dpvN) { d.dpvN = earned; d.dpv = DPV_T; g.ev.push(['v', d.id, r1(d.x), r1(d.y), earned, 0]); }
   if (d.dpv > 0) d.dpv -= dt;
-  const sp = (d.rt > 0 ? DIVER_SPEED * 0.2 : d.ch > 0 ? DIVER_SPEED * 0.6 : DIVER_SPEED) * (d.dpv > 0 ? DPV_MULT : 1);
-  const nx = d.x + dx * sp * dt;
-  if (!blocked(g, nx, d.y)) d.x = nx;                              // 撞到實心地形就過不去，要找洞鑽
-  const ny = clamp(d.y + dy * sp * dt, 6, SAND_Y - 4);
-  if (!blocked(g, d.x, ny)) d.y = ny;
-  if (blocked(g, d.x, d.y)) d.y = Math.max(6, d.y - 40 * dt);      // 萬一卡在裡面，往上擠出來
+  moveDiver(g.seed, d, dx, dy, diverSpeed(d.rt > 0, d.ch > 0, d.dpv > 0), dt);
   if (d.rt <= 0 && Math.abs(dx) > 0.15) d.face = dx > 0 ? 1 : -1;
   bump(g, d, dt);
   if (d.stun > 0) return;

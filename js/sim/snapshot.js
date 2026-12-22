@@ -1,11 +1,12 @@
-import { VIEW_X, VIEW_Y } from "../rules.js?v=1.0.114";
-import { tripPose } from "./surfacing.js?v=1.0.114";
-import { SPECIES } from "../species.js?v=1.0.114";
-import { r1 } from "../util.js?v=1.0.114";
-import { chasing } from "./coach.js?v=1.0.114";
-import { PH } from "./types.js?v=1.0.114";
-import { reachExt } from "./touch.js?v=1.0.114";
+import { VIEW_X, VIEW_Y, VIEW_W, WORLD_H, NET_KEY, NET_FAR, NET_MARGIN } from "../rules.js?v=1.0.116";
+import { tripPose } from "./surfacing.js?v=1.0.116";
+import { SPECIES } from "../species.js?v=1.0.116";
+import { r1 } from "../util.js?v=1.0.116";
+import { chasing } from "./coach.js?v=1.0.116";
+import { PH } from "./types.js?v=1.0.116";
+import { reachExt } from "./touch.js?v=1.0.116";
 const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8, SLEEP: 9 };
+const newMemo = () => ({ rows: /* @__PURE__ */ new Map(), n: 0 });
 function look(c) {
   if (c.st === "hide") return LOOK.HIDE;
   if (c.st === "sleep") return LOOK.SLEEP;
@@ -41,7 +42,7 @@ function makeSnap(g) {
       r1(d.y),
       d.score,
       Math.round(d.ch * 100) / 100,
-      d.lock > 0 ? 2 : d.stun > 0 ? 1 : 0,
+      d.lock > 0 ? 2 : d.tow ? 3 : d.stun > 0 ? 1 : 0,
       d.face,
       d.rt > 0 ? r1(reachExt(d.rt) * d.rl) : 0,
       d.dpv > 0 ? Math.ceil(d.dpv) : 0
@@ -52,26 +53,51 @@ function makeSnap(g) {
   g.ev = [];
   return s;
 }
-function snapFor(g, base, id) {
-  const d = g.divers.get(id), cr = [];
-  if (d) {
-    for (const o of g.cr) {
-      if (Math.abs(o.x - d.x) < VIEW_X + SPECIES[o.sp].hw && Math.abs(o.y - d.y) < VIEW_Y) {
-        d.log.seen.add(SPECIES[o.sp].key);
-        const row = [o.id, o.sp, Math.round(o.x * 2) / 2, Math.round(o.y * 2) / 2, look(o), dir(o)];
-        if (o.trip) {
-          const [tilt, squash, bend] = tripPose(SPECIES[o.sp], o.trip);
-          if (tilt || squash !== 1 || bend) row.push(Math.round(tilt * 100), Math.round(squash * 100), Math.round(bend * 100));
-        }
-        cr.push(row);
-      }
-    }
+function rowOf(o) {
+  const row = [o.id, o.sp, Math.round(o.x * 2) / 2, Math.round(o.y * 2) / 2, look(o), dir(o)];
+  if (o.trip) {
+    const [tilt, squash, bend] = tripPose(SPECIES[o.sp], o.trip);
+    if (tilt || squash !== 1 || bend) row.push(Math.round(tilt * 100), Math.round(squash * 100), Math.round(bend * 100));
   }
-  return { ...base, cr };
+  return row;
+}
+function around(g, d) {
+  const out = g.cr.filter((o) => Math.abs(o.x - d.x) < VIEW_X + SPECIES[o.sp].hw && Math.abs(o.y - d.y) < VIEW_Y);
+  for (const o of out) d.log.seen.add(SPECIES[o.sp].key);
+  return out;
+}
+function onScreen(d, o, v) {
+  const camX = d.x - v.w / 2 + 20, camY = v.h >= WORLD_H + 34 ? -34 : Math.min(Math.max(d.y - v.h * 0.62, -34), WORLD_H - v.h), m = NET_MARGIN + SPECIES[o.sp].hw;
+  return o.x > camX - m && o.x < camX + v.w + m && o.y > camY - m && o.y < camY + v.h + m;
+}
+function snapFor(g, base, id) {
+  const d = g.divers.get(id);
+  return { ...base, cr: d ? around(g, d).map(rowOf) : [] };
+}
+function snapDelta(g, base, id, memo, view = { w: VIEW_W, h: WORLD_H + 34 }) {
+  const d = g.divers.get(id), n = memo.n++, key = n % NET_KEY === 0, farTurn = n % NET_FAR === 0, cr = [], here = /* @__PURE__ */ new Set();
+  if (key) memo.rows.clear();
+  for (const o of d ? around(g, d) : []) {
+    const row = rowOf(o), text = row.join(), rest = row[1] + "," + row.slice(4).join(), last = memo.rows.get(o.id);
+    here.add(o.id);
+    if (last && !farTurn && !onScreen(d, o, view)) continue;
+    if (last && text === last[0] && !last[1]) continue;
+    memo.rows.set(o.id, [text, !!last && text !== last[0], rest]);
+    cr.push(last && rest === last[2] ? [row[0], row[2], row[3]] : row);
+  }
+  const rm = [];
+  for (const k of memo.rows.keys()) if (!here.has(k)) {
+    memo.rows.delete(k);
+    rm.push(k);
+  }
+  return { ...base, ev: [], cr, n, k: key ? 1 : 0, rm };
 }
 export {
   LOOK,
   makeSnap,
+  newMemo,
+  onScreen,
+  snapDelta,
   snapFor
 };
 //# sourceMappingURL=snapshot.js.map

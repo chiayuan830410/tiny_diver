@@ -1,0 +1,33 @@
+// 自己先動（規格 1）：加入的人按了方向，自己的潛水員馬上在本地動，不等房主回傳；房主的位置回來再慢慢修正。
+import { PRED_PULL, PRED_SNAP } from '../rules.js';
+import { moveDiver, diverSpeed } from '../sim/move.js';
+import { getInput } from './input.js';
+import { S } from './state.js';
+
+const HIST_MS = 1500;
+/** x、y：本地算的位置；hist：最近一段時間每一幀算出來的位置（拿來跟房主晚到的位置比） */
+const P = { x: 0, y: 0, live: false, hist: [] as { t: number; x: number; y: number }[] };
+
+/** 每一幀：照現在的操作把自己往前算一步，畫面用這個位置。入水、僵住、被拖著時不算（照房主的） */
+export function predictMe(now: number, dt: number): void {
+  const d = S.divers.get(S.myId);
+  if (!S.guest || !d || d.state !== 0) { P.live = false; return; }
+  if (!P.live) { P.x = d.x; P.y = d.y; P.hist.length = 0; P.live = true; }
+  const i = getInput(), reaching = d.ext > 0;
+  moveDiver(S.seed, P, i.dx, i.dy, diverSpeed(reaching, !!i.k || d.ch > 0, d.dpv > 0), dt);
+  P.hist.push({ t: now, x: P.x, y: P.y });
+  while (P.hist.length && now - P.hist[0].t > HIST_MS) P.hist.shift();
+  d.rx = P.x; d.ry = P.y;
+  if (!reaching && Math.abs(i.dx) > 0.15) d.face = i.dx > 0 ? 1 : -1;
+}
+/** 收到房主的位置：它是 S.lagMs 之前的事，所以跟那時候本地算的位置比，差多少修正一部分；差太多直接跳過去 */
+export function reconcile(now: number): void {
+  const d = S.divers.get(S.myId);
+  if (!P.live || !d) return;
+  const at = now - S.lagMs, past = P.hist.find(h => h.t >= at) ?? P;
+  const ex = d.x - past.x, ey = d.y - past.y;
+  if (Math.hypot(ex, ey) > PRED_SNAP) { P.x = d.x; P.y = d.y; P.hist.length = 0; return; }
+  const mx = ex * PRED_PULL, my = ey * PRED_PULL;
+  P.x += mx; P.y += my;
+  for (const h of P.hist) { h.x += mx; h.y += my; }
+}

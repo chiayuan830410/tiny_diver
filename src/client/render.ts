@@ -8,7 +8,8 @@ import { clamp, hash } from '../util.js';
 import { PH } from '../sim/types.js';
 import { LOOK } from '../sim/snapshot.js';
 import { BOAT_X } from '../sim/dive.js';
-import { S, ViewCreature } from './state.js';
+import { S, ViewCreature, creatureIa } from './state.js';
+import { predictMe } from './predict.js';
 import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from './view.js';
 import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from './sprites.js';
 import { drawLandmark } from './landmarks.js';
@@ -199,10 +200,11 @@ function bodyPose(v: ViewCreature, ia: number): [number, number, number] | null 
   return [mix(0), mix(1), mix(2)];
 }
 
-function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
+function drawCreatures(cx: number, cy: number, t: number, now: number): void {
   const { W, H } = view, mine = S.divers.get(S.myId) ?? { rx: 1e9, ry: 1e9 };
   for (const v of S.cr) {
     const q = v.s, id = q[0], sp = q[1], look = q[4], dir = q[5], s = CREATURES[sp];
+    const ia = creatureIa(v, now);
     const x = v.px + (q[2] - v.px) * ia, y = v.py + (q[3] - v.py) * ia, mg = s.w / 2 + 24;
     if (x - cx < -mg || x - cx > W + mg || y - cy < -30 || y - cy > H + 30) continue;   // 畫面外不畫
     if (look === LOOK.HIDE) {
@@ -353,6 +355,7 @@ export function drawGame(now: number, dt: number): void {
   const ia = clamp((now - (S.snapT || now)) / (S.snapDt || 66), 0, 1.25);   // 目前在兩次更新之間的進度
   c.rx = c.px + (c.x - c.px) * ia; c.ry = c.py + (c.y - c.py) * ia;
   for (const d of S.divers.values()) { d.rx = d.px + (d.x - d.px) * ia; d.ry = d.py + (d.y - d.py) * ia; }
+  predictMe(now, dt);   // 加入的人：自己的潛水員照本地算的位置畫
   const me = S.divers.get(S.myId) ?? { rx: c.rx, ry: c.ry };
   view.camX = me.rx - W / 2 + 20; view.camY = H >= WORLD_H + 34 ? -34 : clamp(me.ry - H * 0.62, -34, WORLD_H - H);   // 直放的手機看得到整段水深：鏡頭固定，多的高度是沙地
   const cx = Math.round(view.camX), cy = Math.round(view.camY), fr = Math.floor(t * 4) % 2, blink = Math.floor(t * 4) % 2 === 0;
@@ -364,7 +367,7 @@ export function drawGame(now: number, dt: number): void {
   const lms: Landmark[] = [];
   for (let z = Math.floor((cx - 200) / ZONE); z <= Math.floor((cx + W + 40) / ZONE); z++) { const L = landmark(S.seed, z); if (L && L.x - cx < W + 20 && L.x + L.w - cx > -20) lms.push(L); }
   for (const L of lms) drawLandmark(L, false, cx, sy, t);
-  drawCreatures(cx, cy, t, ia);
+  drawCreatures(cx, cy, t, now);
   if (S.ph === PH.STOP) drawFood(cx, cy, t);
   const shore = S.seed < 0;
   if (S.ph >= PH.DEPLOY && !shore) drawSmb(cx, cy, t);   // 岸潛不打浮力袋

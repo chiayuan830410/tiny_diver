@@ -6,7 +6,7 @@ import { unlockAudio, setSound, soundOn, dpvMusicOn } from './client/audio.js';
 import { resize } from './client/view.js';
 import { drawGame } from './client/render.js';
 import { drawIdle, drawResult, RES } from './client/scenes.js';
-import { updateHud } from './client/hud.js';
+import { updateHud, updateNetHud } from './client/hud.js';
 import { showScreen, menuMsg, updateTouchUI, showResultPage } from './client/ui.js';
 import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet } from './client/net.js';
 import * as terrain from './terrain.js';
@@ -53,7 +53,7 @@ function frame(now: number): void {
   requestAnimationFrame(frame);
   const dt = Math.min((now - lastT) / 1000, 0.1);
   lastT = now;
-  if (S.on) { drawGame(now, dt); updateHud(now); }
+  if (S.on) { drawGame(now, dt); updateHud(now); updateNetHud(NET.solo, NET.isHost); }
   else if (RES.on) drawResult(now);
   else drawIdle(now);
 }

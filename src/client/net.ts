@@ -1,12 +1,13 @@
 // 連線（PeerJS／WebRTC）。房主的瀏覽器負責跑遊戲規則，其他人只送自己的操作、收畫面快照。
-import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS } from '../rules.js';
+import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS } from '../rules.js';
 import { clamp, r1 } from '../util.js';
 import { Game, GEvent } from '../sim/types.js';
 import { newGame, stepGame } from '../sim/game.js';
 import { results } from '../sim/dive.js';
-import { makeSnap, snapFor } from '../sim/snapshot.js';
+import { makeSnap, snapFor, snapDelta, newMemo } from '../sim/snapshot.js';
 import { $, qs } from './dom.js';
-import { S, applySnap } from './state.js';
+import { S, applySnap, applyEvents } from './state.js';
+import { view } from './view.js';
 import { getInput } from './input.js';
 import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from './ui.js';
 
@@ -14,7 +15,13 @@ declare const Peer: any;   // js/peerjs.min.js 用一般 <script> 載入
 type Conn = any;
 
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-export const NET = { peer: null as any, isHost: false, solo: false, conns: new Map<string, Conn>(), conn: null as Conn, code: '' };
+/** conns：房主這邊每個人的可靠通道；fasts：每個人的快通道（不保證送達，送快照和操作）。conn、fast：加入的人自己的兩條 */
+export const NET = { peer: null as any, isHost: false, solo: false, conns: new Map<string, Conn>(), fasts: new Map<string, Conn>(), conn: null as Conn, fast: null as Conn, code: '' };
+/** 連線診斷的計數（每秒結算一次，寫進 S.net） */
+const STAT = { snaps: 0, bytes: 0, gap: 0, last: 0, sent: 0, tick: 0 };
+/** 快通道開著就用快通道，不然退回可靠通道 */
+const quick = (fast: Conn, safe: Conn): Conn => (fast?.open ? fast : safe);
+const size = (m: unknown): number => JSON.stringify(m).length;
 export const HOST = { g: null as Game | null, timer: 0, last: 0, tick: 0, evq: [] as GEvent[] };
 
 function peerOpts(): Record<string, unknown> {
@@ -29,7 +36,7 @@ const freeColor = () => { for (let i = 0; i < COLORS.length; i++) if (!S.roster.
 export function closeNet(): void {
   clearInterval(HOST.timer); HOST.timer = 0; HOST.g = null; S.on = false;
   try { NET.peer?.destroy(); } catch (e) { /* 已經關了 */ }
-  NET.peer = null; NET.conn = null; NET.conns.clear(); NET.isHost = false; NET.solo = false; NET.code = '';
+  NET.peer = null; NET.conn = null; NET.fast = null; NET.conns.clear(); NET.fasts.clear(); S.guest = false; NET.isHost = false; NET.solo = false; NET.code = '';
 }
 function broadcast(msg: unknown): void { for (const c of NET.conns.values()) if (c.open) { try { c.send(msg); } catch (e) { /* 斷線的下次心跳會清掉 */ } } }
 function sendLobby(): void {
@@ -47,23 +54,26 @@ export function hostRoom(tries = 0): void {
   const peer = NET.peer = new Peer(PEER_PREFIX + NET.code, peerOpts());
   peer.on('open', () => { menuMsg(''); showLobby(NET.code, true); });
   peer.on('connection', (conn: Conn) => {
+    const fast = conn.label === 'fast';
+    if (fast) { NET.fasts.set(conn.peer, conn); conn.on('close', () => { if (NET.fasts.get(conn.peer) === conn) NET.fasts.delete(conn.peer); }); }
     conn.on('data', (m: any) => {
       if (!m || typeof m !== 'object') return;
-      conn._seen = performance.now();
-      if (m.t === 'hello') {
+      const main = fast ? NET.conns.get(conn.peer) : conn;
+      if (main) main._seen = performance.now();
+      if (m.t === 'pg') { if (main && m.vw > 0 && m.vh > 0) main._view = { w: +m.vw, h: +m.vh }; try { conn.send({ t: 'pg', c: m.c }); } catch (e) { /* 已斷線 */ } }   // 量延遲：原樣送回去；順便記下他的畫面大小
+      else if (fast) { if (m.t === 'in') hostInput(conn.peer, m); }
+      else if (m.t === 'hello') {
         if (NET.conns.has(conn.peer)) return;
         if (S.roster.length >= MAX_PLAYERS) { conn.send({ t: 'full' }); setTimeout(() => conn.close(), 500); return; }
         NET.conns.set(conn.peer, conn);
         S.roster.push({ id: conn.peer, name: String(m.name || '潛水員').slice(0, 8), ci: freeColor() });
         sendLobby();
-      } else if (m.t === 'in' && HOST.g) {
-        const d = HOST.g.divers.get(conn.peer);
-        if (d) d.inp = { dx: clamp(+m.dx || 0, -1, 1), dy: clamp(+m.dy || 0, -1, 1), k: m.k ? 1 : 0 };
-      }
+      } else if (m.t === 'in') hostInput(conn.peer, m);
     });
+    if (fast) return;
     const drop = () => {
       if (!NET.conns.has(conn.peer)) return;
-      NET.conns.delete(conn.peer); S.roster = S.roster.filter(p => p.id !== conn.peer);
+      NET.conns.delete(conn.peer); try { NET.fasts.get(conn.peer)?.close(); } catch (e) { /* 已經關了 */ } NET.fasts.delete(conn.peer); S.roster = S.roster.filter(p => p.id !== conn.peer);
       HOST.g?.divers.delete(conn.peer);
       sendLobby();
     };
@@ -77,6 +87,13 @@ export function hostRoom(tries = 0): void {
     else lobbyMsg(`配對伺服器連線異常（${err.type}）`);
   });
 }
+/** 收到某個人的操作。快通道不照順序：比已經收到的舊就不理 */
+function hostInput(id: string, m: any): void {
+  const d = HOST.g?.divers.get(id), main = NET.conns.get(id);
+  if (!d || !main || (m.q !== undefined && m.q <= (main._q ?? -1))) return;
+  main._q = m.q;
+  d.inp = { dx: clamp(+m.dx || 0, -1, 1), dy: clamp(+m.dy || 0, -1, 1), k: m.k ? 1 : 0 };
+}
 export function soloRoom(): void {
   closeNet(); NET.isHost = true; NET.solo = true; S.myId = 'H';
   S.roster = [{ id: 'H', name: myName(), ci: 0 }];
@@ -86,6 +103,7 @@ export function hostStart(): void {
   const want = new URLSearchParams(location.search).get('dive'), base = 1 + Math.floor(Math.random() * 90000);   // 網址加 ?dive=shore 或 ?dive=boat 可以指定（試玩用）；沒寫就照規格 3 的機率
   // ?dive=boat／shore／boatnight／shorenight 指定哪一種；只寫 boat 或 shore 的是白天
   HOST.g = want && want.startsWith('shore') ? newGame(S.roster, -base, want.endsWith('night')) : want && want.startsWith('boat') ? newGame(S.roster, base, want.endsWith('night')) : newGame(S.roster); HOST.last = performance.now(); HOST.tick = 0; HOST.evq = [];
+  for (const cn of NET.conns.values()) cn._memo = newMemo();
   broadcast({ t: 'start', players: S.roster });
   startRender();
   applySnap(snapFor(HOST.g, makeSnap(HOST.g), 'H'));
@@ -100,12 +118,17 @@ function hostTick(): void {
   const me = g.divers.get('H');
   if (me) me.inp = getInput();
   stepGame(g, dt);
+  STAT.tick = Math.max(STAT.tick, performance.now() - now);
   const base = makeSnap(g);
   HOST.evq.push(...base.ev);
   applySnap(snapFor(g, base, 'H'));                       // 房主自己每一拍都更新（每秒 30 次）
   if (++HOST.tick % NET_EVERY === 0 || g.over) {          // 其他人每秒 15 次，事件累積起來一起送
-    base.ev = HOST.evq; HOST.evq = [];
-    for (const [id, cn] of NET.conns) if (cn.open) { try { cn.send(snapFor(g, base, id)); } catch (e) { /* 斷線的下次心跳會清掉 */ } }
+    if (HOST.evq.length) { broadcast({ t: 'e', ev: HOST.evq }); HOST.evq = []; }   // 事件不能掉：走可靠通道
+    for (const [id, cn] of NET.conns) if (cn.open) {
+      const snap = snapDelta(g, base, id, cn._memo ??= newMemo(), cn._view);
+      STAT.sent += size(snap);
+      try { quick(NET.fasts.get(id), cn).send(snap); } catch (e) { /* 斷線的下次心跳會清掉 */ }
+    }
   }
   if (g.over) {
     clearInterval(HOST.timer); HOST.timer = 0;
@@ -125,20 +148,31 @@ export function joinRoom(code: string): void {
   const fail = (txt: string) => { if (NET.peer !== peer) return; closeNet(); showScreen('scrMenu'); menuMsg(txt); };
   const timeout = setTimeout(() => { if (!ok) fail('連不上房間，請確認房間碼，或換個網路再試'); }, 15000);
   peer.on('open', (id: string) => {
-    S.myId = id;
+    S.myId = id; S.guest = true;
     const conn = NET.conn = peer.connect(PEER_PREFIX + code, { reliable: true, serialization: 'json' });
-    conn.on('open', () => conn.send({ t: 'hello', name: myName() }));
-    conn.on('data', (m: any) => {
+    conn.on('open', () => {
+      conn.send({ t: 'hello', name: myName() });
+      const fast = NET.fast = peer.connect(PEER_PREFIX + code, { label: 'fast', reliable: false, serialization: 'json' });   // 快通道：快照和操作
+      fast.on('data', onData);
+    });
+    const onData = (m: any): void => {
       if (!m || typeof m !== 'object') return;
       if (m.t === 'lobby') {
         ok = true; clearTimeout(timeout); S.roster = m.players; S.myId = m.you; NET.code = m.code;
         if (!S.on) { showLobby(NET.code, false); lobbyMsg(m.busy ? '遊戲進行中，下一局加入' : '等房主開始'); }
       }
       else if (m.t === 'start') { S.roster = m.players; startRender(); }
-      else if (m.t === 's') { if (S.on) applySnap(m); }
+      else if (m.t === 's') {
+        const now = performance.now();
+        STAT.snaps++; STAT.bytes += size(m); if (STAT.last) STAT.gap = Math.max(STAT.gap, now - STAT.last); STAT.last = now;
+        if (S.on) applySnap(m);
+      }
+      else if (m.t === 'e') { if (S.on) applyEvents(m.ev); }
+      else if (m.t === 'pg') { const rtt = performance.now() - m.c; S.net.rtt = S.net.rtt ? S.net.rtt * 0.8 + rtt * 0.2 : rtt; S.lagMs = S.net.rtt + PRED_EXTRA_MS; }
       else if (m.t === 'end') { if (S.on) showResults(m.res, false); }
       else if (m.t === 'full') { clearTimeout(timeout); fail('房間滿了'); }
-    });
+    };
+    conn.on('data', onData);
     conn.on('close', () => fail('與房主的連線中斷'));
   });
   peer.on('disconnected', () => { try { peer.reconnect(); } catch (e) { /* 重連失敗會再觸發 error */ } });
@@ -148,11 +182,20 @@ export function joinRoom(code: string): void {
   });
 }
 
-/** 定時工作：送出自己的操作、心跳、清掉斷線的人 */
+/** 定時工作：送出自己的操作、量延遲、心跳、清掉斷線的人、結算連線診斷 */
 export function initNet(): void {
-  setInterval(() => {   // 每 50ms 把自己的操作送給房主
-    if (S.on && !NET.isHost && NET.conn?.open) { const i = getInput(); NET.conn.send({ t: 'in', dx: r1(i.dx), dy: r1(i.dy), k: i.k }); }
-  }, 50);
+  let q = 0;
+  setInterval(() => {   // 把自己的操作送給房主（有編號，房主不理舊的）
+    if (S.on && S.guest && NET.conn?.open) { const i = getInput(); try { quick(NET.fast, NET.conn).send({ t: 'in', q: q++, dx: r1(i.dx), dy: r1(i.dy), k: i.k }); } catch (e) { /* 已斷線 */ } }
+  }, INPUT_MS);
+  setInterval(() => {   // 每秒：量一次來回時間（順便回報畫面大小），結算這一秒的統計
+    if (S.guest && NET.conn?.open) { try { quick(NET.fast, NET.conn).send({ t: 'pg', c: performance.now(), vw: view.W, vh: view.H }); } catch (e) { /* 已斷線 */ } }
+    const n = S.net, guests = Math.max(NET.conns.size, 1);
+    n.hz = STAT.snaps; n.gap = STAT.gap; n.fast = !!NET.fast?.open; n.n = NET.conns.size; n.tick = STAT.tick;
+    n.kb = (NET.isHost ? STAT.sent / guests : STAT.bytes) / 1024;
+    n.buf = NET.isHost ? Math.max(0, ...[...NET.conns.values(), ...NET.fasts.values()].map(c => c.dataChannel?.bufferedAmount ?? 0)) / 1024 : 0;
+    STAT.snaps = STAT.bytes = STAT.gap = STAT.sent = STAT.tick = 0;
+  }, 1000);
   setInterval(() => {   // 心跳：每 2 秒報到，房主把 8 秒沒消息的人移除（例如直接關掉分頁）
     if (!NET.isHost && NET.conn?.open) { try { NET.conn.send({ t: 'hb' }); } catch (e) { /* 已斷線 */ } }
     if (NET.isHost) { const now = performance.now(); for (const c of [...NET.conns.values()]) if (now - (c._seen || now) > 8000) { try { c.close(); } catch (e) { /* 已斷線 */ } c._drop?.(); } }

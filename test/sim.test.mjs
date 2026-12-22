@@ -901,3 +901,29 @@ test('教練閃躲地形：五種地標，從左右兩邊、三種高度撞上�
     assert.equal(seen.size, 5, '五種地標都試到');
   } finally { terrainLab.leftBare = true; }
 });
+
+test('快照瘦身：照著收的人拼起來，畫面內的跟完整的一模一樣、畫面外的最多晚幾個；每秒一次完整的；資料量少一半以上（規格 1）', async () => {
+  const { snapDelta, newMemo, onScreen } = await import('../js/sim/snapshot.js' + V);
+  const g = newGame([{ id: 'P0', name: 'a', ci: 0 }, { id: 'P1', name: 'b', ci: 1 }], 21), d = g.divers.get('P1'), memo = newMemo(), view = { w: 320, h: 180 }, mine = new Map(), behind = new Map();
+  let full = 0, slim = 0, keys = 0, n = 0;
+  for (let i = 0; i < 30 * 120; i++) {
+    for (const p of g.divers.values()) if (p.lock <= 0) { p.x = g.coach.x - 14; p.y = g.coach.y + 2; }
+    stepGame(g, DT);
+    if (i % R.NET_EVERY) continue;
+    const base = makeSnap(g), all = snapFor(g, base, 'P1'), s = snapDelta(g, base, 'P1', memo, view);
+    assert.equal(s.n, n); assert.equal(s.k, n % R.NET_KEY === 0 ? 1 : 0); assert.deepEqual(s.ev, [], '事件不放在快照裡');
+    if (s.k) { mine.clear(); keys++; assert.equal(s.cr.length, all.cr.length, '關鍵快照是完整的'); }
+    for (const row of s.cr) { const was = mine.get(row[0])?.split(','); mine.set(row[0], (row.length === 3 ? [row[0], was[1], row[1], row[2], ...was.slice(4)] : row).join()); }
+    for (const id of s.rm) mine.delete(id);
+    assert.deepEqual([...mine.keys()].sort((a, b) => a - b), all.cr.map(r => r[0]).sort((a, b) => a - b), '有哪些生物：跟完整的一樣');
+    for (const row of all.cr) {
+      const same = mine.get(row[0]) === row.join(), o = g.cr.find(c => c.id === row[0]);
+      if (onScreen(d, o, view)) assert.ok(same, `畫面內的要是最新的（第 ${n} 個快照，${SPECIES[o.sp].name}）`);
+      behind.set(row[0], same ? 0 : (behind.get(row[0]) ?? 0) + 1);
+      assert.ok(behind.get(row[0]) < R.NET_FAR, '畫面外的最多晚 ' + (R.NET_FAR - 1) + ' 個快照');
+    }
+    full += JSON.stringify(all).length; slim += JSON.stringify(s).length; n++;
+  }
+  assert.ok(keys >= 5 && slim < full * 0.5, `資料量：完整 ${(full / n).toFixed(0)} → 瘦身 ${(slim / n).toFixed(0)} 字元／快照`);
+  console.log(`      快照大小：完整 ${(full / n).toFixed(0)} → 瘦身 ${(slim / n).toFixed(0)} 字元（${(slim / full * 100).toFixed(0)}%）`);
+});
