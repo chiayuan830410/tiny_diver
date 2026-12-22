@@ -369,7 +369,7 @@ export const SPECIES: Species[] = [
     rows: blueWhaleRows(150, 28), pal: { b: '#2f3640', w: '#e8eef5', g: '#c9d6e2', m: '#4a5563', e: '#000' } },
   { key: 'sperm', blow: { h: 34, w: 5, lean: 0.7 }, fluke: 1, breath: [60, 90], rare: 'S', name: '抹香鯨', fine: 300, hw: 70, hh: 11, left: true, isProtected: true, move: 'cruise', react: 'stay',
     rows: blueWhaleRows(150, 30), pal: { b: '#6b6258', w: '#8a8076', g: '#7a7066', m: '#5a5148', e: '#000' } },
-  { key: 'orca', blow: { h: 10, w: 4 }, breath: [20, 30], rare: 'S', name: '虎鯨', fine: 300, hw: 15, hh: 4.5, left: true, isProtected: true, move: 'school', react: 'flee',
+  { key: 'orca', blow: { h: 10, w: 4 }, leap: 'breach', leapEvery: [40, 90], breath: [20, 30], rare: 'S', name: '虎鯨', fine: 300, hw: 15, hh: 4.5, left: true, isProtected: true, move: 'school', react: 'flee',
     school: { n: [2, 4], sense: 110, sepR: 28, speed: 22, sep: 30, ali: 1.5, coh: 0.6, fear: 26, travel: 12, urge: 0.9, stay: 0 },
     prey: { keys: ['tuna', 'dolphin'], range: 100, speed: 150, cd: [12, 20] },
     rows: ['.............kk...............', '............kkk...............', '....kkkkkkkkkkkkkkkk..........', '..kkkkwwkkkkkkkkkkkkkkk.....kk', '.kkekkwwkkkkkkkkkkkkkkkkk..kkk', 'kkkkkkkkkkkkkkkkkkkkkkkkkkkkk.', '.wwwwwwwwwwwwwwkkkkkkkk....kkk', '...wwwwwwwwww...............kk', '.......kk.....................'],
