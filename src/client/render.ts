@@ -166,8 +166,9 @@ function drawBody(img: CanvasImageSource, x: number, y: number, w: number, h: nu
 }
 /** 跳出水面時身體的姿勢 [斜幾弧度, 上下壓扁, 彎多少]。其他跳法照平常畫（回傳 null） */
 function leapPose(kind: LeapKind | undefined, dx: number, dy: number, t: number): [number, number, number] | null {
-  const a = dx || dy ? Math.atan2(dy, Math.abs(dx) + 0.01) : -Math.PI / 2;   // 現在飛的方向：-π/2 往上 … π/2 往下（剛起跳還沒有位移時當作往上）
+  const a = dx || dy ? Math.atan2(dy, Math.abs(dx) + 0.01) : -Math.PI / 4;   // 現在飛的方向：-π/2 往上 … π/2 往下（剛起跳還沒有位移時當作斜著往上）
   if (kind === 'spin') return [a, Math.cos(t * 21), 0];   // 沿身體長軸翻轉：上下壓扁再翻面，一圈約 0.3 秒
+  if (kind === 'arc') return [a, 1, 0.45 * Math.cos(a)];   // 身體跟著飛的方向轉，整隻順著弧線彎（最高點彎最多）
   if (kind === 'breach') {   // 上升時肚子朝下，最高點附近翻半圈，落水時肚子朝上、微微後仰
     const roll = Math.cos(a + Math.PI / 2), flat = Math.sign(roll || 1) * Math.max(Math.abs(roll), 0.4);
     return [Math.atan2(dy, Math.abs(dx) + 0.6) * 0.75, flat, roll < 0 ? -0.25 : 0];

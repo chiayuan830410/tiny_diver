@@ -1,17 +1,17 @@
-import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.64";
-import { SPECIES, SP } from "../species.js?v=1.0.64";
-import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.64";
-import { SURFACE_Y, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.64";
+import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.66";
+import { SPECIES, SP } from "../species.js?v=1.0.66";
+import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.66";
+import { SURFACE_Y, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.66";
 const NIGHT_FIRES = [[-146, 70], [-30, 34], [-118, 34]];
-import { clamp, hash } from "../util.js?v=1.0.64";
-import { PH } from "../sim/types.js?v=1.0.64";
-import { LOOK } from "../sim/snapshot.js?v=1.0.64";
-import { BOAT_X } from "../sim/dive.js?v=1.0.64";
-import { S } from "./state.js?v=1.0.64";
-import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.64";
-import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.64";
-import { drawLandmark } from "./landmarks.js?v=1.0.64";
-import { sfx } from "./audio.js?v=1.0.64";
+import { clamp, hash } from "../util.js?v=1.0.66";
+import { PH } from "../sim/types.js?v=1.0.66";
+import { LOOK } from "../sim/snapshot.js?v=1.0.66";
+import { BOAT_X } from "../sim/dive.js?v=1.0.66";
+import { S } from "./state.js?v=1.0.66";
+import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.66";
+import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.66";
+import { drawLandmark } from "./landmarks.js?v=1.0.66";
+import { sfx } from "./audio.js?v=1.0.66";
 const GEEL = SP.geel, CLAM = SP.clam, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 function drawSea(cx, cy, t) {
@@ -316,8 +316,9 @@ function drawBody(img, x, y, w, h, dir, angle, bend = 0, squash = 1) {
   }
 }
 function leapPose(kind, dx, dy, t) {
-  const a = dx || dy ? Math.atan2(dy, Math.abs(dx) + 0.01) : -Math.PI / 2;
+  const a = dx || dy ? Math.atan2(dy, Math.abs(dx) + 0.01) : -Math.PI / 4;
   if (kind === "spin") return [a, Math.cos(t * 21), 0];
+  if (kind === "arc") return [a, 1, 0.45 * Math.cos(a)];
   if (kind === "breach") {
     const roll = Math.cos(a + Math.PI / 2), flat = Math.sign(roll || 1) * Math.max(Math.abs(roll), 0.4);
     return [Math.atan2(dy, Math.abs(dx) + 0.6) * 0.75, flat, roll < 0 ? -0.25 : 0];

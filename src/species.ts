@@ -4,7 +4,7 @@ import { PARKED } from './parked.js';
 import { SLEEP } from './sleep.js';
 
 /** 怎麼跳出水面：張開胸鰭滑翔（飛魚）｜直接跳（鶴鱵）｜旋轉跳（飛旋海豚）｜直上直下肚子拍水（蝠鱝）｜躍身擊浪（大翅鯨） */
-export type LeapKind = 'glide' | 'jump' | 'spin' | 'flop' | 'breach';
+export type LeapKind = 'glide' | 'jump' | 'spin' | 'flop' | 'breach' | 'arc';
 /** 怎麼睡：貼著礁石或海床｜鑽進洞和縫隙｜包黏液繭｜鑽進沙裡｜不停下來一直游｜本來就固著不動｜沒查到 */
 export type SleepMode = 'rest' | 'crevice' | 'cocoon' | 'bury' | 'swim' | 'attached' | 'unknown';
 /** 夜潛時，白天活動的生物照睡法分成：睡在底上看得到｜看不到（不出現）｜照常活動 */
@@ -370,7 +370,7 @@ export const SPECIES: Species[] = [
     rows: blueWhaleRows(150, 28), pal: { b: '#2f3640', w: '#e8eef5', g: '#c9d6e2', m: '#4a5563', e: '#000' } },
   { key: 'sperm', leap: 'breach', leapP: 0.2, blow: { h: 34, w: 5, lean: 0.7 }, fluke: 1, breath: [60, 90], rare: 'S', name: '抹香鯨', fine: 300, hw: 70, hh: 11, left: true, isProtected: true, move: 'cruise', react: 'stay',
     rows: blueWhaleRows(150, 30), pal: { b: '#6b6258', w: '#8a8076', g: '#7a7066', m: '#5a5148', e: '#000' } },
-  { key: 'orca', blow: { h: 10, w: 4 }, leap: 'breach', leapP: 0.4, breath: [20, 30], rare: 'S', name: '虎鯨', fine: 300, hw: 15, hh: 4.5, left: true, isProtected: true, move: 'school', react: 'flee',
+  { key: 'orca', blow: { h: 10, w: 4 }, leap: 'arc', leapP: 0.4, breath: [20, 30], rare: 'S', name: '虎鯨', fine: 300, hw: 15, hh: 4.5, left: true, isProtected: true, move: 'school', react: 'flee',
     school: { n: [2, 4], sense: 110, sepR: 28, speed: 22, sep: 30, ali: 1.5, coh: 0.6, fear: 26, travel: 12, urge: 0.9, stay: 0 },
     prey: { keys: ['tuna', 'dolphin'], range: 100, speed: 150, cd: [12, 20] },
     rows: ['.............kk...............', '............kkk...............', '....kkkkkkkkkkkkkkkk..........', '..kkkkwwkkkkkkkkkkkkkkk.....kk', '.kkekkwwkkkkkkkkkkkkkkkkk..kkk', 'kkkkkkkkkkkkkkkkkkkkkkkkkkkkk.', '.wwwwwwwwwwwwwwkkkkkkkk....kkk', '...wwwwwwwwww...............kk', '.......kk.....................'],
