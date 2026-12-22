@@ -2,7 +2,7 @@
 import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from '../rules.js';
 import { SPECIES, SP, LeapKind } from '../species.js';
 import { gh, GCOL, feature, landmark, ZONE, solidAt, Landmark, sandY } from '../terrain.js';
-import { SURFACE_Y, ROLL_R, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from '../rules.js';
+import { SURFACE_Y, ROLL_R, LEAPS, LEAP_CLIMB, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from '../rules.js';
 const NIGHT_FIRES: [number, number][] = [[-146, 70], [-30, 34], [-118, 34]];   // 夜潛岸上的光源：營火、兩支火把（位置、亮的半徑）
 import { clamp, hash } from '../util.js';
 import { PH } from '../sim/types.js';
@@ -146,6 +146,7 @@ function drawSeabed(cx: number, cy: number, t: number): number {
 const WHALE_TILT = 0.45, FLUKE_TILT = 0.6, TILT_EASE = 0.06, BEND_LEAD = 0.8, BEND_MAX = 0.3;
 const BREACH_UP = -1.15, BREACH_DOWN = -0.25;   // 躍身：出水和落水時身體斜幾弧度（負的＝頭朝上）
 const PEC_SWEEP = 1.0;   // 長胸鰭往後斜幾弧度（0＝貼著身體往後，π/2＝垂直往外）
+const LEAP_BLEND = 0.25, CLIMB_TILT = Math.atan(LEAP_CLIMB);   // 跳的開頭多少比例用來接角度；往上游要去跳時身體斜幾弧度
 const FLAP_RATE = 10;   // 魟在空中拍胸鰭的快慢（弧度/秒；約每秒 3 下）
 const SEG = 3;   // 彎的身體一段切幾像素寬
 /** 把身體畫成斜的、彎的：切成一小段一小段，沿著一條弧線排。
@@ -218,15 +219,23 @@ function drawCreatures(cx: number, cy: number, t: number, ia: number): void {
     const px = Math.round(x - s.w / 2) - cx + ox, py = Math.round(y - s.h / 2) - cy + oy;
     const an = v.an ??= { tilt: 0, bend: 0 }, kind = SPECIES[sp].leap;
     if (look !== LOOK.LEAP) an.leapT = undefined;
-    else if (an.leapT === undefined) { an.leapT = t; an.leapY = y; }
-    const pose = an.leapT !== undefined && kind ? leapPose(kind, clamp((t - an.leapT) / LEAPS[kind].T, 0, 1), an.leapY!, t + id) : null;
+    else if (an.leapT === undefined) { an.leapT = t; an.leapY = y; an.leapA = an.tilt; }
+    const u = an.leapT !== undefined && kind ? clamp((t - an.leapT) / LEAPS[kind].T, 0, 1) : 0;
+    const pose = an.leapT !== undefined && kind ? leapPose(kind, u, an.leapY!, t + id) : null;
+    if (pose) {   // 開頭的四分之一：從起跳那一刻的角度慢慢轉到這種跳法的角度；落水後再從這個角度慢慢回正
+      const k = Math.min(1, u / LEAP_BLEND), e = k * k * (3 - 2 * k);
+      pose[0] = an.leapA! + (pose[0] - an.leapA!) * e; pose[2] *= e; an.tilt = pose[0]; an.bend = pose[2];
+    }
     let want = 0;   // 這一拍身體該斜幾弧度：只看離水面多深，上來越近水面越平、下去越深越斜
-    if (SPECIES[sp].fluke !== undefined && (look === LOOK.UP || look === LOOK.DIVE || look === LOOK.FLUKE)) {
+    if (look === LOOK.CLIMB) want = -CLIMB_TILT;   // 要去跳、正在往上游：照游的方向斜
+    else if (SPECIES[sp].fluke !== undefined && (look === LOOK.UP || look === LOOK.DIVE || look === LOOK.FLUKE)) {
       const d = y - SURFACE_Y - 1, deep = clamp(d / ROLL_R, 0, 1);
       want = look === LOOK.UP ? -WHALE_TILT * deep : look === LOOK.FLUKE ? FLUKE_TILT * clamp(d * 2 / ROLL_R, 0, 1) : WHALE_TILT * deep;   // 舉尾：一半的深度就栽到底，尾巴才出得了水面
     }
-    an.bend += (clamp((want - an.tilt) * BEND_LEAD, -BEND_MAX, BEND_MAX) - an.bend) * TILT_EASE * 2;   // 正在轉的時候頭先轉、身體微微彎；慢慢變，不跳動
-    an.tilt += (want - an.tilt) * TILT_EASE;
+    if (!pose) {
+      an.bend += (clamp((want - an.tilt) * BEND_LEAD, -BEND_MAX, BEND_MAX) - an.bend) * TILT_EASE * 2;   // 正在轉的時候頭先轉、身體微微彎；慢慢變，不跳動
+      an.tilt += (want - an.tilt) * TILT_EASE;
+    }
     if (look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));   // 河豚鼓起來
     else if (pose) {
       drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose[0], pose[2], pose[1]);

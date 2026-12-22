@@ -1,17 +1,17 @@
-import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.91";
-import { SPECIES, SP } from "../species.js?v=1.0.91";
-import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.91";
-import { SURFACE_Y, ROLL_R, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.91";
+import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.92";
+import { SPECIES, SP } from "../species.js?v=1.0.92";
+import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.92";
+import { SURFACE_Y, ROLL_R, LEAPS, LEAP_CLIMB, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.92";
 const NIGHT_FIRES = [[-146, 70], [-30, 34], [-118, 34]];
-import { clamp, hash } from "../util.js?v=1.0.91";
-import { PH } from "../sim/types.js?v=1.0.91";
-import { LOOK } from "../sim/snapshot.js?v=1.0.91";
-import { BOAT_X } from "../sim/dive.js?v=1.0.91";
-import { S } from "./state.js?v=1.0.91";
-import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.91";
-import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.91";
-import { drawLandmark } from "./landmarks.js?v=1.0.91";
-import { sfx } from "./audio.js?v=1.0.91";
+import { clamp, hash } from "../util.js?v=1.0.92";
+import { PH } from "../sim/types.js?v=1.0.92";
+import { LOOK } from "../sim/snapshot.js?v=1.0.92";
+import { BOAT_X } from "../sim/dive.js?v=1.0.92";
+import { S } from "./state.js?v=1.0.92";
+import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.92";
+import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.92";
+import { drawLandmark } from "./landmarks.js?v=1.0.92";
+import { sfx } from "./audio.js?v=1.0.92";
 const GEEL = SP.geel, CLAM = SP.clam, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 function drawSea(cx, cy, t) {
@@ -287,6 +287,7 @@ function drawSeabed(cx, cy, t) {
 const WHALE_TILT = 0.45, FLUKE_TILT = 0.6, TILT_EASE = 0.06, BEND_LEAD = 0.8, BEND_MAX = 0.3;
 const BREACH_UP = -1.15, BREACH_DOWN = -0.25;
 const PEC_SWEEP = 1;
+const LEAP_BLEND = 0.25, CLIMB_TILT = Math.atan(LEAP_CLIMB);
 const FLAP_RATE = 10;
 const SEG = 3;
 function drawBody(img, x, y, w, h, dir, angle, bend = 0, squash = 1) {
@@ -381,15 +382,27 @@ function drawCreatures(cx, cy, t, ia) {
     else if (an.leapT === void 0) {
       an.leapT = t;
       an.leapY = y;
+      an.leapA = an.tilt;
     }
-    const pose = an.leapT !== void 0 && kind ? leapPose(kind, clamp((t - an.leapT) / LEAPS[kind].T, 0, 1), an.leapY, t + id) : null;
+    const u = an.leapT !== void 0 && kind ? clamp((t - an.leapT) / LEAPS[kind].T, 0, 1) : 0;
+    const pose = an.leapT !== void 0 && kind ? leapPose(kind, u, an.leapY, t + id) : null;
+    if (pose) {
+      const k = Math.min(1, u / LEAP_BLEND), e = k * k * (3 - 2 * k);
+      pose[0] = an.leapA + (pose[0] - an.leapA) * e;
+      pose[2] *= e;
+      an.tilt = pose[0];
+      an.bend = pose[2];
+    }
     let want = 0;
-    if (SPECIES[sp].fluke !== void 0 && (look === LOOK.UP || look === LOOK.DIVE || look === LOOK.FLUKE)) {
+    if (look === LOOK.CLIMB) want = -CLIMB_TILT;
+    else if (SPECIES[sp].fluke !== void 0 && (look === LOOK.UP || look === LOOK.DIVE || look === LOOK.FLUKE)) {
       const d = y - SURFACE_Y - 1, deep = clamp(d / ROLL_R, 0, 1);
       want = look === LOOK.UP ? -WHALE_TILT * deep : look === LOOK.FLUKE ? FLUKE_TILT * clamp(d * 2 / ROLL_R, 0, 1) : WHALE_TILT * deep;
     }
-    an.bend += (clamp((want - an.tilt) * BEND_LEAD, -BEND_MAX, BEND_MAX) - an.bend) * TILT_EASE * 2;
-    an.tilt += (want - an.tilt) * TILT_EASE;
+    if (!pose) {
+      an.bend += (clamp((want - an.tilt) * BEND_LEAD, -BEND_MAX, BEND_MAX) - an.bend) * TILT_EASE * 2;
+      an.tilt += (want - an.tilt) * TILT_EASE;
+    }
     if (look === LOOK.PUFF) ctx.drawImage(img, px - 3, py - 3, Math.round(s.w * 1.6), Math.round(s.h * 1.6));
     else if (pose) {
       drawBody(img, Math.round(x) - cx, Math.round(y) - cy, s.w, s.h, dir || 1, pose[0], pose[2], pose[1]);
