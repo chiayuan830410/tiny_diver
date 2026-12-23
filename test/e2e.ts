@@ -228,7 +228,30 @@ try {
   await m.goto(URL0);
   check('可以加入主畫面：有設定檔和圖示', await m.evaluate(async () => { const mf = await (await fetch(document.querySelector<HTMLLinkElement>('link[rel=manifest]')!.href)).json(); const ic = await fetch(document.querySelector<HTMLLinkElement>('link[rel=apple-touch-icon]')!.href); return mf.display === 'fullscreen' && ic.ok && document.querySelector<HTMLMetaElement>('meta[name=apple-mobile-web-app-capable]')!.content === 'yes'; }));
   check('不是 iPhone 就不顯示「加入主畫面」的提示', !(await m.isVisible('#a2hs')));
-  check('手機的主選單：一條直的卡片，規則全部攤開、沒有分類按鈕', await m.evaluate(() => { const v = (e: HTMLElement) => e.offsetParent !== null; return [...document.querySelectorAll<HTMLElement>('.rules li:not(.sub)')].filter(v).length === 26 && !v(document.getElementById('ruleTabs')!) && document.getElementById('scrMenu')!.offsetWidth <= 440; }));
+  // ---- 手機版的開始和房間（規格第 2 節）：直放一張卡片、橫放兩欄 ----
+  const inside = (id: string) => m.evaluate(id => { const c = document.getElementById(id)!.getBoundingClientRect(), ok = (a: number, b: number) => a >= 0 && Math.abs(a - b) <= 2; return { ok: ok(c.left, innerWidth - c.right) && ok(c.top, innerHeight - c.bottom), c: [c.x, c.y, c.width, c.height].map(Math.round) }; }, id);
+  const sea = () => m.evaluate(async () => { const u = getComputedStyle(document.getElementById('panel')!).backgroundImage.match(/url\("(.+)"\)/)![1]; return (await fetch(u)).ok ? u.replace(/.*\//, '') : '載不到 ' + u; });
+  const besideM = (a: string, b: string) => m.evaluate(([a, b]) => { const p = document.querySelector(a)!.getBoundingClientRect(), q = document.querySelector(b)!.getBoundingClientRect(); return p.right <= q.left; }, [a, b]);
+  const m1 = await inside('scrMenu');
+  check('手機橫放的開始畫面：左右兩欄、置中、有海底背景', m1.ok && await besideM('#btnHost', '#ruleTabs') && await sea() === 'menu-sea.png', JSON.stringify(m1) + await sea());
+  await m.setViewportSize({ width: 390, height: 664 });
+  const m2 = await inside('scrMenu');
+  check('手機直放的開始畫面：一張卡片、置中、有直放的海底背景', m2.ok && !(await besideM('#btnHost', '#ruleTabs')) && await sea() === 'menu-sea-phone.png', JSON.stringify(m2) + await sea());
+  const kinds: string[] = [], tall: number[] = [];
+  for (let i = 1; i <= 5; i++) { await m.click(`#ruleTabs button:nth-child(${i})`); kinds.push(await m.evaluate(() => [...document.querySelectorAll<HTMLElement>('.rules')].filter(e => e.offsetParent !== null).map(e => e.id).join())); tall.push((await inside('scrMenu')).c[3]); }
+  check('手機的規則：五類切換，一次一類，卡片高度不變', kinds.join() === 'rg0,rg1,rg2,rg3,rg4' && new Set(tall).size === 1 && await m.evaluate(() => document.querySelectorAll('.rules li:not(.sub)').length) === 26, kinds.join() + ' ' + tall.join());
+  check('手機的規則：滑得到最後一條', await m.evaluate(() => { const u = document.getElementById('rg4')!; u.scrollTop = 1e5; return u.lastElementChild!.getBoundingClientRect().bottom <= u.getBoundingClientRect().bottom - 20; }));
+  await m.click('#btnHost'); await m.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+  const m3 = await inside('scrLobby');
+  check('手機直放的房間：六個位子、整張放得進一個畫面', m3.ok && await m.evaluate(() => [...document.querySelectorAll<HTMLElement>('#roster li')].filter(e => e.offsetParent !== null).length) === 6 && await m.isVisible('#btnLeave'), JSON.stringify(m3));
+  await m.setViewportSize({ width: 780, height: 360 });
+  const m4 = await inside('scrLobby');
+  check('手機橫放的房間：左右兩欄、放得進一個畫面', m4.ok && await besideM('#btnCopy', '#btnStart'), JSON.stringify(m4));
+  await m.click('#btnStart'); await m.waitForSelector('#countN', { state: 'visible', timeout: 3000 });
+  const m5 = await inside('scrLobby');
+  check('手機橫放的倒數：放得進一個畫面', m5.ok, JSON.stringify(m5));
+  await m.waitForFunction(() => __dtg.S.on, null, { timeout: 9000 });
+  await m.goto(URL0);
   check('主選單沒有操作方式的開關', await m.evaluate(() => !document.getElementById('ctlRow') && !document.getElementById('btnCtlMove')));
   await m.tap('#btnSolo'); await m.waitForFunction(() => __dtg.HOST.g && [...__dtg.HOST.g.divers.values()][0].lock <= 0, null, { timeout: 12000 });
   const lay = await m.evaluate(() => { const r = document.getElementById('stage')!.getBoundingClientRect(), v = (id: string) => { const e = document.getElementById(id); return !!e && getComputedStyle(e).display !== 'none'; }; return { w: r.width, h: r.height, cw: (document.getElementById('cv') as HTMLCanvasElement).width, ch: (document.getElementById('cv') as HTMLCanvasElement).height, bar: v('bar'), scores: v('scores'), air: v('air') }; });
