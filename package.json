@@ -1,6 +1,7 @@
 {
   "name": "tiny_diver",
   "private": true,
+  "release": "1.0",
   "type": "module",
   "scripts": {
     "build": "node build.ts",

@@ -28,6 +28,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          # 版本號的最後一碼是 commit 數，要抓完整的歷史才算得對
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 22
