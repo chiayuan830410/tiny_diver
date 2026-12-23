@@ -127,6 +127,7 @@ const INK_R = 22;
 const FEED_FISH = 12;
 const FEED_SHARK_P = 0.7;
 const MAX_PLAYERS = 6;
+const NAME_MAX = 8;
 const TICK_MS = 33;
 const NET_EVERY = 2;
 const NET_KEY = 15;
@@ -215,6 +216,7 @@ export {
   MAX_PLAYERS,
   MID_FINE,
   MUSTER_MAX,
+  NAME_MAX,
   NET_BACKLOG,
   NET_EVERY,
   NET_FAR,

@@ -1,10 +1,10 @@
-import { SPECIES } from "../species.js?v=1.0.234";
-import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.234";
-import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_WITH_R, SCARE_T } from "../rules.js?v=1.0.234";
-import { clamp, rnd, useRng } from "../util.js?v=1.0.234";
-import { PH } from "./types.js?v=1.0.234";
-import { tryMove, tooShallow, depthBand, bodyRoom } from "./creatures.js?v=1.0.234";
-import { leapNow, leapOnTimer } from "./surfacing.js?v=1.0.234";
+import { SPECIES } from "../species.js?v=1.0.236";
+import { floorGap, roofGap, sandY } from "../terrain.js?v=1.0.236";
+import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_WITH_R, SCARE_T } from "../rules.js?v=1.0.236";
+import { clamp, rnd, useRng } from "../util.js?v=1.0.236";
+import { PH } from "./types.js?v=1.0.236";
+import { tryMove, tooShallow, depthBand, bodyRoom } from "./creatures.js?v=1.0.236";
+import { leapNow, leapOnTimer } from "./surfacing.js?v=1.0.236";
 let phase = 0;
 const TRAVEL_DIR = -1;
 const flow = (g, x) => 0.5 + 0.5 * Math.sin(g.time * 0.07 + x * 2e-3 + g.seed);

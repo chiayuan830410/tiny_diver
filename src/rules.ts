@@ -149,6 +149,7 @@ export const FEED_SHARK_P = 0.7;              // 灑飼料引來礁鯊的機率
 
 // ---- 連線
 export const MAX_PLAYERS = 6;
+export const NAME_MAX = 8;                    // 名字最多幾個字
 export const TICK_MS = 33;                    // 主機每秒算 30 次
 export const NET_EVERY = 2;                   // 每幾拍送一次給其他人（每秒 15 次）
 export const NET_KEY = 15;                    // 每幾個快照送一次完整的（關鍵快照，每秒 1 次）

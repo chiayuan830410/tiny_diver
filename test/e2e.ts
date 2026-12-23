@@ -45,6 +45,23 @@ try {
   await host.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
   check('兩個人都在房間名單上', (await guest.$$('#lobbyList li')).length === 2);
 
+  // ---- 在房間裡改名字（規格第 1 節） ----
+  const names = (p: Awaited<ReturnType<typeof open>>) => p.evaluate(() => [...document.querySelectorAll('#lobbyList li')].map(li => li.querySelector('b, span')!.textContent!.trim()).join());
+  const sees = (p: Awaited<ReturnType<typeof open>>, want: string) => p.waitForFunction((w: string) => [...document.querySelectorAll('#lobbyList li')].map(li => li.querySelector('b, span')!.textContent!.trim()).join() === w, want, { timeout: 5000 }).then(() => true, () => false);
+  check('改名：只有自己那一格有按鈕', await guest.evaluate(() => { const b = document.querySelectorAll('#lobbyList button'); return b.length === 1 && b[0].closest('li') === document.querySelectorAll('#lobbyList li')[1]; }));
+  await guest.click('#lobbyList button'); await guest.fill('#lobbyList input', '海膽殺手'); await guest.press('#lobbyList input', 'Enter');
+  check('加入的人改名：兩邊的名單都更新', await sees(host, '房主,海膽殺手') && await sees(guest, '房主,海膽殺手'), await names(host) + ' / ' + await names(guest));
+  check('改名：記住，下次打開直接帶入', await guest.evaluate(() => localStorage.getItem('dtg-name')) === '海膽殺手');
+  await host.click('#lobbyList button'); await host.fill('#lobbyList input', '打到一半');
+  await guest.click('#lobbyList button'); await guest.fill('#lobbyList input', 'yy'); await guest.click('#lobbyList form button');
+  check('改名：打到一半時名單更新，打的字還在', await host.waitForFunction(() => document.querySelectorAll('#lobbyList li')[1].textContent!.includes('yy'), null, { timeout: 5000 }).then(() => true, () => false) && await host.evaluate(() => { const i = document.querySelector<HTMLInputElement>('#lobbyList input'); return i?.value === '打到一半' && document.activeElement === i; }));
+  await host.press('#lobbyList input', 'Escape');
+  check('改名：按 Esc 取消，名字不變', await sees(host, '房主,yy'), await names(host));
+  await host.click('#lobbyList button'); await host.fill('#lobbyList input', '  '); await host.press('#lobbyList input', 'Enter');
+  check('改名：清空再確定等於沒改', await sees(host, '房主,yy') && await sees(guest, '房主,yy'), await names(guest));
+  await host.click('#lobbyList button'); await host.fill('#lobbyList input', '房主A'); await host.click('#lobbyList form button');
+  check('房主改名：兩邊的名單都更新', await sees(host, '房主A,yy') && await sees(guest, '房主A,yy'), await names(guest));
+
   const bad = await open('bad', { width: 800, height: 450 });
   await bad.goto(URL0); await bad.fill('#inCode', 'ZZZ9'); await bad.click('#btnJoin');
   await bad.waitForFunction(() => document.querySelector('#menuMsg')!.textContent.includes('找不到'), null, { timeout: 15000 }).catch(() => {});
@@ -53,6 +70,7 @@ try {
 
   await host.click('#btnStart');
   await guest.waitForSelector('#countN', { state: 'visible', timeout: 3000 });
+  check('倒數中不能改名', !(await host.$('#lobbyList button')) && !(await guest.$('#lobbyList button')));
   check('房間裡倒數：兩邊都看到數字，遊戲還沒開始', await host.isVisible('#countN') && await host.evaluate(() => !__dtg.HOST.g && !__dtg.S.on) && !(await host.isVisible('#btnStart')));
   await guest.waitForFunction(() => window.__dtg.S.on && window.__dtg.S.divers.size === 2, null, { timeout: 9000 });
   check('手機大小的螢幕畫面放大並鋪滿（740×360 → 278×135）', await guest.evaluate(() => { const c = document.querySelector<HTMLCanvasElement>('#cv')!; return c.width === 278 && c.height === 135; }));

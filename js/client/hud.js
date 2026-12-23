@@ -1,11 +1,11 @@
-import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.234";
-import { fmt, hash } from "../util.js?v=1.0.234";
-import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.234";
-import { PH } from "../sim/types.js?v=1.0.234";
-import { coachDist } from "../sim/coach.js?v=1.0.234";
-import { $, esc } from "./dom.js?v=1.0.234";
-import { S } from "./state.js?v=1.0.234";
-import { view } from "./view.js?v=1.0.234";
+import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.236";
+import { fmt, hash } from "../util.js?v=1.0.236";
+import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.236";
+import { PH } from "../sim/types.js?v=1.0.236";
+import { coachDist } from "../sim/coach.js?v=1.0.236";
+import { $, esc } from "./dom.js?v=1.0.236";
+import { S } from "./state.js?v=1.0.236";
+import { view } from "./view.js?v=1.0.236";
 let last = 0;
 const DC = { ph: -99, t0: 0, max: 0, y: 0, at: 0, rate: 0 };
 function pastCoach() {

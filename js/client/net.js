@@ -1,15 +1,15 @@
-import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT } from "../rules.js?v=1.0.234";
-import { clamp, r1 } from "../util.js?v=1.0.234";
-import { newGame, stepGame, randomWay } from "../sim/game.js?v=1.0.234";
-import { results } from "../sim/dive.js?v=1.0.234";
-import { makeSnap, snapFor, snapDelta, newMemo } from "../sim/snapshot.js?v=1.0.234";
-import { $, qs } from "./dom.js?v=1.0.234";
-import { S, applySnap, applyEvents } from "./state.js?v=1.0.234";
-import { view } from "./view.js?v=1.0.234";
-import { split, joiner } from "./chunks.js?v=1.0.234";
-import { getInput } from "./input.js?v=1.0.234";
-import { sfx } from "./audio.js?v=1.0.234";
-import { showLobby, showCount, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.234";
+import { MAX_PLAYERS, NAME_MAX, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT } from "../rules.js?v=1.0.236";
+import { clamp, r1 } from "../util.js?v=1.0.236";
+import { newGame, stepGame, randomWay } from "../sim/game.js?v=1.0.236";
+import { results } from "../sim/dive.js?v=1.0.236";
+import { makeSnap, snapFor, snapDelta, newMemo } from "../sim/snapshot.js?v=1.0.236";
+import { $, qs } from "./dom.js?v=1.0.236";
+import { S, applySnap, applyEvents } from "./state.js?v=1.0.236";
+import { view } from "./view.js?v=1.0.236";
+import { split, joiner } from "./chunks.js?v=1.0.236";
+import { getInput } from "./input.js?v=1.0.236";
+import { sfx } from "./audio.js?v=1.0.236";
+import { showLobby, showCount, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.236";
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const NET = { peer: null, isHost: false, solo: false, conns: /* @__PURE__ */ new Map(), fasts: /* @__PURE__ */ new Map(), conn: null, fast: null, code: "" };
 const STAT = { snaps: 0, bytes: 0, gap: 0, last: 0, sent: 0, tick: 0, skip: 0 };
@@ -39,7 +39,8 @@ function peerOpts() {
   return o;
 }
 const genCode = () => Array.from({ length: 4 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join("");
-const myName = () => ($("inName").value.trim() || "\u6F5B\u6C34\u54E1").slice(0, 8);
+const cleanName = (s) => String(s ?? "").trim().slice(0, NAME_MAX) || "\u6F5B\u6C34\u54E1";
+const myName = () => cleanName($("inName").value);
 const freeColor = () => {
   for (let i = 0; i < COLORS.length; i++) if (!S.roster.some((p) => p.ci === i)) return i;
   return 0;
@@ -78,6 +79,16 @@ function broadcast(msg) {
 function sendLobby() {
   for (const [id, c] of NET.conns) if (c.open) c.send({ t: "lobby", code: NET.code, players: S.roster, you: id, busy: !!HOST.g });
   if (!S.on) showLobby(NET.code, true);
+}
+function setName(id, name) {
+  const p = S.roster.find((q) => q.id === id);
+  if (!p || HOST.cd || HOST.g?.divers.has(id)) return;
+  p.name = cleanName(name);
+  sendLobby();
+}
+function rename() {
+  if (NET.isHost) setName(S.myId, myName());
+  else if (NET.conn?.open) NET.conn.send({ t: "name", name: myName() });
 }
 function hostRoom(tries = 0) {
   closeNet();
@@ -123,9 +134,10 @@ function hostRoom(tries = 0) {
           return;
         }
         NET.conns.set(conn.peer, conn);
-        S.roster.push({ id: conn.peer, name: String(m.name || "\u6F5B\u6C34\u54E1").slice(0, 8), ci: freeColor() });
+        S.roster.push({ id: conn.peer, name: cleanName(m.name), ci: freeColor() });
         sendLobby();
-      } else if (m.t === "in") hostInput(conn.peer, m);
+      } else if (m.t === "name") setName(conn.peer, m.name);
+      else if (m.t === "in") hostInput(conn.peer, m);
     }, fast));
     if (fast) return;
     const drop = () => {
@@ -423,6 +435,7 @@ export {
   hostStart,
   initNet,
   joinRoom,
+  rename,
   soloRoom
 };
 //# sourceMappingURL=net.js.map

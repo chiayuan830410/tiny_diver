@@ -1,5 +1,5 @@
 // 連線（PeerJS／WebRTC）。房主的瀏覽器負責跑遊戲規則，其他人只送自己的操作、收畫面快照。
-import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT } from '../rules.js';
+import { MAX_PLAYERS, NAME_MAX, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT } from '../rules.js';
 import { clamp, r1 } from '../util.js';
 import { Game, GEvent } from '../sim/types.js';
 import { newGame, stepGame, randomWay } from '../sim/game.js';
@@ -45,7 +45,8 @@ function peerOpts(): Record<string, unknown> {
   return o;
 }
 const genCode = () => Array.from({ length: 4 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join('');
-const myName = () => ($<HTMLInputElement>('inName').value.trim() || '潛水員').slice(0, 8);
+const cleanName = (s: unknown): string => String(s ?? '').trim().slice(0, NAME_MAX) || '潛水員';
+const myName = () => cleanName($<HTMLInputElement>('inName').value);
 const freeColor = () => { for (let i = 0; i < COLORS.length; i++) if (!S.roster.some(p => p.ci === i)) return i; return 0; };
 
 export function closeNet(): void {
@@ -62,6 +63,18 @@ function sendLobby(): void {
 }
 
 /* ---------- 房主 ---------- */
+/** 改名單上的名字。倒數中不改：那時的名單已經要拿去開局了；在海裡的人也不改，頭上的名字才會跟結算一樣 */
+function setName(id: string, name: unknown): void {
+  const p = S.roster.find(q => q.id === id);
+  if (!p || HOST.cd || HOST.g?.divers.has(id)) return;
+  p.name = cleanName(name);
+  sendLobby();
+}
+/** 在房間裡改自己的名字（主選單那一格已經換成新名字了） */
+export function rename(): void {
+  if (NET.isHost) setName(S.myId, myName());
+  else if (NET.conn?.open) NET.conn.send({ t: 'name', name: myName() });
+}
 export function hostRoom(tries = 0): void {
   closeNet(); NET.isHost = true; S.myId = 'H';
   S.roster = [{ id: 'H', name: myName(), ci: 0 }];
@@ -83,9 +96,10 @@ export function hostRoom(tries = 0): void {
         if (NET.conns.has(conn.peer)) return;
         if (S.roster.length >= MAX_PLAYERS) { conn.send({ t: 'full' }); setTimeout(() => conn.close(), 500); return; }
         NET.conns.set(conn.peer, conn);
-        S.roster.push({ id: conn.peer, name: String(m.name || '潛水員').slice(0, 8), ci: freeColor() });
+        S.roster.push({ id: conn.peer, name: cleanName(m.name), ci: freeColor() });
         sendLobby();
-      } else if (m.t === 'in') hostInput(conn.peer, m);
+      } else if (m.t === 'name') setName(conn.peer, m.name);
+      else if (m.t === 'in') hostInput(conn.peer, m);
     }, fast));
     if (fast) return;
     const drop = () => {
