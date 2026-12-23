@@ -1,4 +1,4 @@
-// 量出每一種生物在一局裡出現（生成）的機率和平均隻數，寫進 模擬數據.md。改了生成規則後執行：npm run stats
+// 量出每一種生物在一局裡出現（生成）的機率和平均隻數，寫進 sim-data/spawn-rates.md（最新的一份），並留一份 sim-data/v版本號-spawn-rates.md。改了生成規則後執行：npm run stats
 // 做法：模擬很多局，每局照一局平均會經過的格數（rules.ts 的 CELLS_PER_DIVE）生成海床，統計每種生物有沒有出現。
 // 只算「有沒有生成在教練經過的範圍內」，不代表一定會游進畫面（靠近水面的大型生物，貼著海床游的人不一定看得到）。
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -23,8 +23,11 @@ for (let k = 0; k < N; k++) {
 const pct = v => (v >= 0.995 ? '100%' : v >= 0.1 ? (v * 100).toFixed(0) + '%' : v >= 0.01 ? (v * 100).toFixed(1) + '%' : (v * 100).toFixed(2) + '%');
 const tier = { S: 'S 傳說', A: 'A 稀有', B: 'B 常見的驚喜', C: 'C 常客' };
 const rows = SPECIES.map((s, i) => `| ${i} | ${s.name} | ${s.rare ? tier[s.rare] + '（設定平均 ' + RARITY[s.rare] + ' 次）' : s.school ? '成群' : '常見'} | ${pct(met[i] / N)} | ${(total[i] / N).toFixed(total[i] / N < 0.1 ? 3 : 1)} |`);
-const table = `<!-- spawn-stats:start -->\n模擬 ${N} 局量出來的（\`npm run stats\` 重新產生）。「一局出現的機率」是這種生物有生成在教練經過的範圍內的機率，不代表一定會游進畫面。\n\n| # | 生物 | 類別 | 一局出現的機率 | 平均每局幾隻 |\n|---|---|---|---|---|\n${rows.join('\n')}\n<!-- spawn-stats:end -->`;
-const spec = readFileSync('模擬數據.md', 'utf8');
-if (!spec.includes('<!-- spawn-stats:start -->')) throw new Error('模擬數據.md 裡找不到 spawn-stats 標記');
-writeFileSync('模擬數據.md', spec.replace(/<!-- spawn-stats:start -->[\s\S]*<!-- spawn-stats:end -->/, table));
+const table = `<!-- spawn-stats:start -->\nv${JSON.parse(readFileSync('version.json', 'utf8')).version}，模擬 ${N} 局量出來的（\`npm run stats\` 重新產生）。「一局出現的機率」是這種生物有生成在教練經過的範圍內的機率，不代表一定會游進畫面。\n\n| # | 生物 | 類別 | 一局出現的機率 | 平均每局幾隻 |\n|---|---|---|---|---|\n${rows.join('\n')}\n<!-- spawn-stats:end -->`;
+const FILE = 'sim-data/spawn-rates.md', version = JSON.parse(readFileSync('version.json', 'utf8')).version;
+const page = readFileSync(FILE, 'utf8');
+if (!page.includes('<!-- spawn-stats:start -->')) throw new Error(FILE + ' 裡找不到 spawn-stats 標記');
+const out = page.replace(/<!-- spawn-stats:start -->[\s\S]*<!-- spawn-stats:end -->/, table);
+writeFileSync(FILE, out);                                                   // 最新的一份
+writeFileSync(`sim-data/v${version}-spawn-rates.md`, out.replace('（最新）', `（v${version}）`));   // 這個版本的留底
 console.log(['bluewhale', 'sperm', 'humpback', 'orca', 'whale', 'manta', 'napo', 'gt', 'turtle'].map(k => { const i = SPECIES.findIndex(s => s.key === k); return SPECIES[i].name + ' ' + pct(met[i] / N); }).join('、'));
