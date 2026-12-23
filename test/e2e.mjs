@@ -55,7 +55,9 @@ try {
   await guest.waitForFunction(() => window.__dtg.S.on && window.__dtg.S.divers.size === 2, null, { timeout: 5000 });
   check('手機大小的螢幕畫面放大並鋪滿（740×360 → 278×135）', await guest.evaluate(() => { const c = document.querySelector('#cv'); return c.width === 278 && c.height === 135; }));
   check('一開始在船上（入水階段）、白天船潛', await host.evaluate(PH => __dtg.HOST.g.ph === PH.ENTRY && __dtg.HOST.g.seed > 0 && !__dtg.HOST.g.night && [...__dtg.HOST.g.divers.values()].every(d => d.y < 0), PH));
-  await host.waitForFunction(() => [...__dtg.HOST.g.divers.values()].every(d => d.lock <= 0), null, { timeout: 8000 });
+  check('開局倒數：兩邊都看到數字，遊戲停著', await host.evaluate(() => __dtg.HOST.g.time === 0) && await host.isVisible('#countN') && await guest.isVisible('#countN'));
+  await host.waitForFunction(() => [...__dtg.HOST.g.divers.values()].every(d => d.lock <= 0), null, { timeout: 12000 });
+  check('倒數完數字收起來', !(await host.isVisible('#countN')) && !(await guest.isVisible('#countN')));
   await host.screenshot({ path: '/tmp/e2e_entry.png' });
 
   const gid = await guest.evaluate(() => __dtg.S.myId);
@@ -150,7 +152,7 @@ try {
   check('可以加入主畫面：有設定檔和圖示', await m.evaluate(async () => { const mf = await (await fetch(document.querySelector('link[rel=manifest]').href)).json(); const ic = await fetch(document.querySelector('link[rel=apple-touch-icon]').href); return mf.display === 'fullscreen' && ic.ok && document.querySelector('meta[name=apple-mobile-web-app-capable]').content === 'yes'; }));
   check('不是 iPhone 就不顯示「加入主畫面」的提示', !(await m.isVisible('#a2hs')));
   check('主選單沒有操作方式的開關', await m.evaluate(() => !document.getElementById('ctlRow') && !document.getElementById('btnCtlMove')));
-  await m.tap('#btnSolo'); await m.waitForFunction(() => __dtg.HOST.g && [...__dtg.HOST.g.divers.values()][0].lock <= 0, null, { timeout: 8000 });
+  await m.tap('#btnSolo'); await m.waitForFunction(() => __dtg.HOST.g && [...__dtg.HOST.g.divers.values()][0].lock <= 0, null, { timeout: 12000 });
   const lay = await m.evaluate(() => { const r = document.getElementById('stage').getBoundingClientRect(), v = id => { const e = document.getElementById(id); return !!e && getComputedStyle(e).display !== 'none'; }; return { w: r.width, h: r.height, cw: document.getElementById('cv').width, ch: document.getElementById('cv').height, bar: v('bar'), scores: v('scores'), air: v('air') }; });
   check('手機全螢幕：遊戲畫面鋪滿螢幕（780×360）', lay.w >= 778 && lay.h >= 358 && lay.ch === 135 && lay.cw > 240 && lay.cw <= 320, JSON.stringify(lay));
   check('手機資訊列：只有一條，排名和右上的殘壓區收起來', lay.bar && !lay.scores && !lay.air, JSON.stringify(lay));

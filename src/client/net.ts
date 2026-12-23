@@ -1,9 +1,10 @@
 // 連線（PeerJS／WebRTC）。房主的瀏覽器負責跑遊戲規則，其他人只送自己的操作、收畫面快照。
-import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS, NET_BACKLOG } from '../rules.js';
+import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT } from '../rules.js';
 import { clamp, r1 } from '../util.js';
 import { Game, GEvent } from '../sim/types.js';
 import { newGame, stepGame, randomWay } from '../sim/game.js';
 import { results } from '../sim/dive.js';
+import { spawnAround } from '../sim/spawn.js';
 import { makeSnap, snapFor, snapDelta, newMemo } from '../sim/snapshot.js';
 import { $, qs } from './dom.js';
 import { S, applySnap, applyEvents } from './state.js';
@@ -36,7 +37,7 @@ function shaped(fn: (m: any) => void, lossy: boolean): (m: any) => void {
 /** 快通道開著就用快通道，不然退回可靠通道 */
 const quick = (fast: Conn, safe: Conn): Conn => (fast?.open ? fast : safe);
 const size = (m: unknown): number => JSON.stringify(m).length;
-export const HOST = { g: null as Game | null, timer: 0, last: 0, tick: 0, evq: [] as GEvent[] };
+export const HOST = { g: null as Game | null, timer: 0, last: 0, goAt: 0, tick: 0, evq: [] as GEvent[] };
 
 function peerOpts(): Record<string, unknown> {
   const o: Record<string, unknown> = { debug: 1 }, ps = qs.get('ps');   // 自架配對伺服器：?ps=host:port
@@ -117,11 +118,12 @@ export function soloRoom(): void {
 export function hostStart(): void {
   const want = new URLSearchParams(location.search).get('dive'), base = 1 + Math.floor(Math.random() * 90000);   // 網址加 ?dive=shore 或 ?dive=boat 可以指定（試玩用）；沒寫就照規格 3 的機率
   // ?dive=boat／shore／boatnight／shorenight 指定哪一種；只寫 boat 或 shore 的是白天
-  HOST.g = want && want.startsWith('shore') ? newGame(S.roster, -base, want.endsWith('night')) : want && want.startsWith('boat') ? newGame(S.roster, base, want.endsWith('night'), randomWay()) : newGame(S.roster); HOST.last = performance.now(); HOST.tick = 0; HOST.evq = [];
+  HOST.g = want && want.startsWith('shore') ? newGame(S.roster, -base, want.endsWith('night')) : want && want.startsWith('boat') ? newGame(S.roster, base, want.endsWith('night'), randomWay()) : newGame(S.roster); HOST.last = performance.now(); HOST.goAt = HOST.last + START_COUNT * 1000; HOST.tick = 0; HOST.evq = [];
   for (const cn of NET.conns.values()) cn._memo = newMemo();
   broadcast({ t: 'start', players: S.roster });
   startRender();
-  applySnap(snapFor(HOST.g, makeSnap(HOST.g), 'H'));
+  spawnAround(HOST.g);   // 倒數的時候附近的生物就要在了，才不會一開始突然冒出來
+  applySnap(snapFor(HOST.g, { ...makeSnap(HOST.g), cd: START_COUNT }, 'H'));
   clearInterval(HOST.timer);
   HOST.timer = window.setInterval(hostTick, TICK_MS);
 }
@@ -132,9 +134,11 @@ function hostTick(): void {
   HOST.last = now;
   const me = g.divers.get('H');
   if (me) me.inp = getInput();
-  stepGame(g, dt);
+  const wait = Math.ceil((HOST.goAt - now) / 1000);   // 開局倒數：遊戲停著，照樣送快照（大家的數字都照房主的）
+  if (wait <= 0) stepGame(g, dt);
   STAT.tick = Math.max(STAT.tick, performance.now() - now);
   const base = makeSnap(g);
+  if (wait > 0) base.cd = wait;
   HOST.evq.push(...base.ev);
   applySnap(snapFor(g, base, 'H'));                       // 房主自己每一拍都更新（每秒 30 次）
   if (++HOST.tick % NET_EVERY === 0 || g.over) {          // 其他人每秒 15 次，事件累積起來一起送

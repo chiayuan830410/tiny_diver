@@ -1,4 +1,4 @@
-import { $, store } from "./dom.js?v=1.0.133";
+import { $, store } from "./dom.js?v=1.0.134";
 const SND = { on: store("dtg-snd") !== "0", ctx: null, master: null, boat: null };
 const soundOn = () => SND.on;
 function unlockAudio() {
@@ -46,6 +46,14 @@ const sfx = {
     }
   },
   // 教練集合的鈴鐺
+  count() {
+    tone(660, 0.16, "square", 0.1);
+  },
+  // 開局倒數 3、2、1
+  go() {
+    tone(1320, 0.4, "square", 0.1);
+  },
+  // 倒數完，開始
   coin(big) {
     tone(880, 0.08, "square", 0.1);
     tone(1320, 0.16, "square", 0.1, null, 0.08);

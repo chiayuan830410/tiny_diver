@@ -93,6 +93,7 @@ export const CORAL_CD = 2;                    // 幾秒內只罰一次
 export const CONTACT_CD = 3;                  // 身體碰到同一隻有毒生物，幾秒內只算一次
 
 // ---- 生物
+export const START_COUNT = 3;                 // 按開始之後倒數幾秒才開始（畫面已經在船上／沙灘上，遊戲停著）
 export const CELL = 40;                       // 海床每 40px 一格小地形
 export const SPAWN_R = 270;                   // 每個潛水員和教練周圍多遠內生成生物
 export const FREE_R = 480;                    // 離所有人都超過這個距離就釋放

@@ -1,14 +1,15 @@
-import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS, NET_BACKLOG } from "../rules.js?v=1.0.133";
-import { clamp, r1 } from "../util.js?v=1.0.133";
-import { newGame, stepGame, randomWay } from "../sim/game.js?v=1.0.133";
-import { results } from "../sim/dive.js?v=1.0.133";
-import { makeSnap, snapFor, snapDelta, newMemo } from "../sim/snapshot.js?v=1.0.133";
-import { $, qs } from "./dom.js?v=1.0.133";
-import { S, applySnap, applyEvents } from "./state.js?v=1.0.133";
-import { view } from "./view.js?v=1.0.133";
-import { split, joiner } from "./chunks.js?v=1.0.133";
-import { getInput } from "./input.js?v=1.0.133";
-import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.133";
+import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT } from "../rules.js?v=1.0.134";
+import { clamp, r1 } from "../util.js?v=1.0.134";
+import { newGame, stepGame, randomWay } from "../sim/game.js?v=1.0.134";
+import { results } from "../sim/dive.js?v=1.0.134";
+import { spawnAround } from "../sim/spawn.js?v=1.0.134";
+import { makeSnap, snapFor, snapDelta, newMemo } from "../sim/snapshot.js?v=1.0.134";
+import { $, qs } from "./dom.js?v=1.0.134";
+import { S, applySnap, applyEvents } from "./state.js?v=1.0.134";
+import { view } from "./view.js?v=1.0.134";
+import { split, joiner } from "./chunks.js?v=1.0.134";
+import { getInput } from "./input.js?v=1.0.134";
+import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.134";
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const NET = { peer: null, isHost: false, solo: false, conns: /* @__PURE__ */ new Map(), fasts: /* @__PURE__ */ new Map(), conn: null, fast: null, code: "" };
 const STAT = { snaps: 0, bytes: 0, gap: 0, last: 0, sent: 0, tick: 0, skip: 0 };
@@ -25,7 +26,7 @@ function shaped(fn, lossy) {
 }
 const quick = (fast, safe) => fast?.open ? fast : safe;
 const size = (m) => JSON.stringify(m).length;
-const HOST = { g: null, timer: 0, last: 0, tick: 0, evq: [] };
+const HOST = { g: null, timer: 0, last: 0, goAt: 0, tick: 0, evq: [] };
 function peerOpts() {
   const o = { debug: 1 }, ps = qs.get("ps");
   if (ps) {
@@ -173,12 +174,14 @@ function hostStart() {
   const want = new URLSearchParams(location.search).get("dive"), base = 1 + Math.floor(Math.random() * 9e4);
   HOST.g = want && want.startsWith("shore") ? newGame(S.roster, -base, want.endsWith("night")) : want && want.startsWith("boat") ? newGame(S.roster, base, want.endsWith("night"), randomWay()) : newGame(S.roster);
   HOST.last = performance.now();
+  HOST.goAt = HOST.last + START_COUNT * 1e3;
   HOST.tick = 0;
   HOST.evq = [];
   for (const cn of NET.conns.values()) cn._memo = newMemo();
   broadcast({ t: "start", players: S.roster });
   startRender();
-  applySnap(snapFor(HOST.g, makeSnap(HOST.g), "H"));
+  spawnAround(HOST.g);
+  applySnap(snapFor(HOST.g, { ...makeSnap(HOST.g), cd: START_COUNT }, "H"));
   clearInterval(HOST.timer);
   HOST.timer = window.setInterval(hostTick, TICK_MS);
 }
@@ -189,9 +192,11 @@ function hostTick() {
   HOST.last = now;
   const me = g.divers.get("H");
   if (me) me.inp = getInput();
-  stepGame(g, dt);
+  const wait = Math.ceil((HOST.goAt - now) / 1e3);
+  if (wait <= 0) stepGame(g, dt);
   STAT.tick = Math.max(STAT.tick, performance.now() - now);
   const base = makeSnap(g);
+  if (wait > 0) base.cd = wait;
   HOST.evq.push(...base.ev);
   applySnap(snapFor(g, base, "H"));
   if (++HOST.tick % NET_EVERY === 0 || g.over) {

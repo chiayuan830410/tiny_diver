@@ -18,6 +18,7 @@ export const S = {
   on: false,                 // 正在潛水（畫遊戲畫面）
   fresh: true,
   seed: 1, night: false, air: AIR_START, ph: PH.ENTRY as number, sl: 0, dp: 0, ga: 0, gw: 0,
+  cd: 0,                     // 開局倒數還剩幾秒（0 = 已經開始）
   coach: { x: 0, y: coachY(1, 0), st: 0, px: 0, py: 0, rx: 0, ry: 0, dpv: 0, dir: 1 },
   divers: new Map<string, ViewDiver>(),
   cr: [] as ViewCreature[], crMap: new Map<number, ViewCreature>(),
@@ -37,7 +38,7 @@ export const S = {
 
 export function resetState(): void {
   S.divers.clear(); S.crMap = new Map(); S.cr = []; S.pops = []; S.inks = []; S.bites = []; S.splashes = []; S.blows = [];
-  S.air = AIR_START; S.ph = PH.ENTRY; S.sl = 0; S.dp = 0; S.ga = 0; S.gw = 0; S.snapT = 0; S.snapN = -1;
+  S.air = AIR_START; S.ph = PH.ENTRY; S.sl = 0; S.dp = 0; S.ga = 0; S.gw = 0; S.cd = 0; S.snapT = 0; S.snapN = -1;
   S.caughtAt = S.hurtAt = -9e9; S.fresh = true;
 }
 
@@ -54,6 +55,9 @@ export function applySnap(s: Snap): void {
     if (s.ph === PH.BOAT && S.ph !== PH.BOAT && s.sd >= 0) startBoat();   // 岸潛沒有浮力袋和船
   }
   if (s.sd < 0 && S.ph === PH.BOTTOM && s.ph === PH.DEPLOY && now - S.turnAt > 8000) { S.turnAt = now; sfx.bell(); }   // 岸潛：看階段變成回程來跳提示（漏掉 'n' 事件也會跳）
+  const cd = s.cd ?? 0;
+  if (cd !== S.cd) { if (cd > 0) sfx.count(); else sfx.go(); }
+  S.cd = cd;
   S.seed = s.sd; S.night = !!s.nt; S.air = s.a; S.ph = s.ph; S.sl = s.sl; S.dp = s.dp; S.ga = s.ga; S.gw = s.gw;
   if (S.ph === PH.BOAT && S.seed >= 0) boatVolume(0.03 + 0.22 * (1 - S.sl / SURF_T));
   c.px = S.fresh ? s.c[0] : c.x; c.py = S.fresh ? s.c[1] : c.y;
