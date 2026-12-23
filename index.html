@@ -103,8 +103,6 @@ body.portrait{align-items:flex-start}
 #dex b{display:block;font-size:8px;font-weight:400;color:#7fa3b8;text-align:left;padding-left:2px;margin-bottom:1px}
 #dex div.new{outline:2px solid #ffd400;color:#ffd400}
 #dex canvas{display:block;margin:0 auto 2px;max-width:100%;max-height:22px;image-rendering:pixelated}
-.rules{margin:6px 0 0;padding-left:1.2em;font-size:13px;color:#cfe6ff;line-height:1.55}
-.rules li{margin:2px 0}
 #btnSnd{position:absolute;right:1.2%;top:2%;z-index:3;width:2.1em;height:2.1em;padding:.3em;border:2px solid #fff;border-radius:.45em;background:#0d2b4dcc;color:#fff;font-size:clamp(12px,2.2vw,17px);line-height:0;box-shadow:0 2px 0 #0008}
 #btnSnd svg{width:100%;height:100%;display:block}
 #btnSnd[data-on="0"]{color:#ff8a8a;border-color:#ff8a8a}
@@ -124,10 +122,8 @@ body.portrait{align-items:flex-start}
 #panel.res .card{background:#0d2b4dd9}
 .out{color:#ff8a8a}
 .off,.desk{display:none}
-.rules+.rules{margin-top:0}
-.rules .sub{margin:8px 0 0;list-style:none;font-size:14px;font-weight:700;color:#ffd400}
-#rg3{margin-top:12px;padding-top:8px;border-top:2px solid #46698f}
-/* 電腦版：開始、房間、結算改成左右兩欄（規格第 2 節）。手機和窄的視窗不進這一段，維持一條直的卡片 */
+.rules .sub{font-weight:700;color:#ffd400}
+/* 電腦版：開始、房間、結算改成左右兩欄（規格第 2 節）。手機和窄的視窗用後面「手機版」那一段 */
 @font-face{font-family:"Cubic 11";src:url(assets/cubic11-subset.woff2) format("woff2");font-display:swap}
 @media (min-width:1000px) and (min-height:500px){
 .desk{display:block}.narrow{display:none}
@@ -158,7 +154,6 @@ body.portrait{align-items:flex-start}
 .rules{display:none;margin:0;padding:0;list-style:none;height:398px;overflow-y:auto;font-size:17px;line-height:1.6;color:#e6f1ff}
 .rules.on{display:block}
 .rules li{margin:0;padding:9px 0;border-bottom:2px solid #17385e}
-#rg3{margin:0;padding:0;border:0}
 #rg2 li{padding:7px 0}
 #rg2 .sub{margin:0;padding:2px 0 0;border:0;font-size:18px}#rg2 li~.sub{padding-top:14px}
 #scrLobby .codeHint{margin:14px 0 0;padding-top:14px;background:#05182d;border:2px solid #fff;border-bottom:0;text-align:center;font-size:15px}
@@ -221,6 +216,73 @@ body.portrait{align-items:flex-start}
 }
 @media (min-width:1000px) and (max-width:1150px) and (min-height:500px){#ruleTabs button{padding:0 11px;font-size:15px}#scrMenu h1{font-size:40px}#scrMenu .keys{display:none}}
 @media (min-width:1000px) and (min-height:500px) and (max-height:760px){#resTitle{font-size:36px!important}#resHead{margin-bottom:8px}#resRoom{height:44px}.card #btnCopy2{height:32px}#resList li{margin-bottom:4px;padding:1px 14px;border-width:2px;font-size:15px}#resMoney{font-size:14px;line-height:1.5}#resMoney h3{margin-top:4px;font-size:16px}#resMoney .row:last-child{font-size:16px}#resMsg{margin:4px 0}#btnAgain,#btnLeave2{height:48px;padding-top:0;padding-bottom:0}}
+/* 手機版：開始和房間（規格第 2 節）。條件剛好是電腦版的相反，兩段不會同時生效；結算還是用最上面的共用樣式 */
+@media not all and (min-width:1000px) and (min-height:500px){
+#panel{padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#panel:not(.res){background:#1d4f8c url(assets/menu-sea-phone.png) center bottom/cover no-repeat;image-rendering:pixelated}
+#scrMenu,#scrLobby{flex:none;margin:auto;padding:0;max-height:none;overflow:visible;background:#05182d;color-scheme:dark}
+#scrLobby:not(.hidden){display:flex;flex-direction:column}
+#scrMenu .colA,#scrLobby .colA{padding:14px 16px 12px;background:#0d2b4d}
+#scrMenu .colB,#scrLobby .colB{padding:12px 16px 10px}
+#scrMenu h1,#scrLobby h1,#lobbyCode{font-family:"Cubic 11",system-ui,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:400}
+#scrMenu h1,#scrLobby h1{margin:0 0 8px;font-size:33px;line-height:1.15}
+#scrMenu button,#scrLobby button{margin:0}
+#scrMenu input{height:44px;margin:0;padding:0 12px}
+#scrMenu .row{margin-top:8px}#scrMenu .row button{height:44px}
+#scrMenu #btnHost,#scrLobby #btnStart{height:50px;margin-top:8px;font-size:18px;color:#1c0d00}
+#menuMsg:empty{display:none}
+#ruleTabs{display:flex;gap:5px;margin:0 0 6px}
+#scrMenu #ruleTabs button{flex:1 1 auto;width:auto;height:40px;padding:0 4px;font-size:14px;border:2px solid #5f86b0;background:#0d2b4d;white-space:nowrap}
+#scrMenu #ruleTabs button[aria-selected=true]{background:#ffd400;border-color:#ffd400;color:#1c1500}
+.rules{display:none;margin:0;padding:0;list-style:none;height:clamp(200px,calc(100dvh - 460px),250px);overflow-y:auto;font-size:15px;line-height:1.5;color:#e6f1ff;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
+.rules.on{display:block}
+.rules::after{content:"";display:block;height:22px}   /* 滑到底時最後一行不要被淡出蓋住 */
+.rules li{padding:8px 0;border-bottom:1px solid #17385e}.rules li:last-child{border:0}
+.rules .sub{padding:4px 0 0;border:0}.rules li~.sub{padding-top:12px}
+#scrLobby .codeHint{margin:0;padding-top:8px;background:#05182d;border:2px solid #fff;border-bottom:0;text-align:center}
+#lobbyCode{margin:0 0 8px;padding:2px 0 10px 10px;background:#05182d;border:2px solid #fff;border-top:0;font-size:52px;line-height:1;letter-spacing:10px;color:#ffd400}
+#btnCopy{height:44px}#lobbyLink{margin:6px 0 0;font-size:11px}
+#rosterHead{margin:0 0 6px;font-size:16px;font-weight:700;color:#fff}
+#roster .list{margin:0}
+#roster li{box-sizing:border-box;height:40px;margin:0 0 5px;padding:0 10px;align-items:center;background:#0d2b4d}
+#roster .me{padding-right:4px}#roster .me button{margin-left:10px}
+#roster li>span:last-child,#roster .me>span{color:#ffd400}
+#lobbyEmpty li{border:2px dashed #46698f;background:none!important;color:#a9c4e0;font-size:14px}
+#lobbyMsg{margin:6px 0 0;text-align:center}
+#btnStart.hidden~#lobbyMsg{padding:12px 0;font-size:16px;font-weight:700;border:2px dashed #46698f}
+#scrLobby #btnLeave{width:auto;height:42px;margin:0 16px 14px;padding:0;background:transparent}
+#count{margin:8px 0 0}
+}
+/* 手機直放但比較矮（iPhone 的瀏覽器上下有網址列）：縮一點，房間才放得進一個畫面 */
+@media (max-width:999.9px) and (min-height:500px) and (max-height:760px){
+#scrMenu h1,#scrLobby h1{margin-bottom:6px;font-size:28px}
+#scrMenu .colA,#scrLobby .colA{padding:10px 14px 8px}#scrMenu .colB,#scrLobby .colB{padding:8px 14px}
+#scrLobby .codeHint{padding-top:5px;font-size:12px}#lobbyCode{margin-bottom:6px;padding-bottom:7px;font-size:40px}
+#btnCopy{height:40px;padding:0}#lobbyLink{margin-top:4px}
+#rosterHead{margin-bottom:4px;font-size:14px}
+#roster li{height:36px;margin-bottom:3px}.card .me button,.card .me input{height:30px}
+#scrLobby #btnStart{height:44px;margin-top:6px}#lobbyMsg{margin-top:3px;font-size:12px}
+#scrLobby #btnLeave{height:36px;margin:0 14px 10px}
+#count{margin-top:4px;padding:4px}#countN{width:auto!important;height:80px!important}
+}
+/* 手機橫放：左右兩欄 */
+@media (min-width:640px) and (max-height:499.9px){
+#panel:not(.res){background-image:url(assets/menu-sea.png)}
+#scrMenu:not(.hidden),#scrLobby:not(.hidden){position:relative;width:min(820px,100%);display:grid;grid-template-columns:38% 62%}
+#scrMenu .colA,#scrLobby .colA,#scrMenu .colB,#scrLobby .colB{padding:10px 14px;min-width:0}
+#scrMenu h1,#scrLobby h1{margin-bottom:6px;font-size:30px}
+#scrMenu input,#scrMenu .row button{height:42px}#scrMenu .row button{padding:0 4px;font-size:14px}
+.rules{height:min(262px,calc(100dvh - 100px));font-size:14px}.rules li{padding:6px 0}
+#scrLobby{min-height:min(316px,calc(100dvh - 24px))}
+#scrLobby .colB{display:flex;flex-direction:column}
+#lobbyCode{padding-bottom:8px;font-size:44px}
+#roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#roster .list{display:contents}#roster li{height:42px;margin:0}
+#roster .me button{margin-left:6px;padding:0 8px}
+#scrLobby #btnStart{flex:none;margin-top:auto}#btnStart.hidden~#lobbyMsg{margin-top:auto}
+#scrLobby #btnLeave{position:absolute;left:14px;bottom:10px;width:calc(38% - 28px);height:40px;margin:0}
+#count{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;justify-items:start;gap:2px 24px;height:112px;margin-top:auto;padding:0}
+#countN{grid-area:1/1/3/2;width:auto!important;height:92px!important}#count b{align-self:end}
+}
 </style>
 </head>
 <body>
@@ -265,7 +327,7 @@ body.portrait{align-items:flex-start}
     <p id="a2hs" class="hidden">想要沒有網址列的全螢幕：按瀏覽器的「分享」→「加入主畫面」，再從主畫面的圖示打開。</p>
     </div>
     <div class="colB" id="rulesBox">
-      <div id="ruleTabs" class="desk" role="tablist" aria-label="規則分類"><button type="button" role="tab" id="rt0" aria-controls="rg0" aria-selected="true">基本玩法</button><button type="button" role="tab" id="rt1" aria-controls="rg1" aria-selected="false">教練</button><button type="button" role="tab" id="rt2" aria-controls="rg2" aria-selected="false">回程</button><button type="button" role="tab" id="rt3" aria-controls="rg3" aria-selected="false">危險</button><button type="button" role="tab" id="rt4" aria-controls="rg4" aria-selected="false">海裡的生物</button></div>
+      <div id="ruleTabs" role="tablist" aria-label="規則分類"><button type="button" role="tab" id="rt0" aria-controls="rg0" aria-selected="true">基本玩法</button><button type="button" role="tab" id="rt1" aria-controls="rg1" aria-selected="false">教練</button><button type="button" role="tab" id="rt2" aria-controls="rg2" aria-selected="false">回程</button><button type="button" role="tab" id="rt3" aria-controls="rg3" aria-selected="false">危險</button><button type="button" role="tab" id="rt4" aria-controls="rg4" aria-selected="false">海裡的生物</button></div>
       <ul class="rules on" id="rg0" aria-labelledby="rt0">
         <li>每一局隨機是船潛或岸潛。跟著教練下水，趁他沒看到，偷摸海洋生物。</li>
         <li>摸到的罰金就是你的分數，越高越好。保育類（海龜、蘇眉魚、隆頭鸚哥魚、鬼蝠魟、鯨鯊、海豚、藍鯨）30萬。</li>
@@ -309,14 +371,14 @@ body.portrait{align-items:flex-start}
   <div class="card hidden" id="scrLobby">
     <div class="colA">
     <h1>房間</h1>
-    <p class="desk codeHint">把房間碼告訴朋友</p>
+    <p class="codeHint">把房間碼告訴朋友</p>
     <div class="code" id="lobbyCode"></div>
     <button id="btnCopy" class="alt">複製邀請連結</button>
     <p id="lobbyLink" style="word-break:break-all;-webkit-user-select:text;user-select:text"></p>
     </div>
     <div class="colB">
-    <p class="desk" id="rosterHead"></p>
-    <div id="roster"><ul class="list" id="lobbyList"></ul><ul class="list desk" id="lobbyEmpty"></ul></div>
+    <p id="rosterHead"></p>
+    <div id="roster"><ul class="list" id="lobbyList"></ul><ul class="list" id="lobbyEmpty"></ul></div>
     <button id="btnStart">開始下潛</button>
     <div id="count" class="hidden"><b>遊戲要開始了！</b><canvas id="countN"></canvas><small>準備下水</small></div>
     <p class="msg" id="lobbyMsg"></p>
