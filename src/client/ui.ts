@@ -54,6 +54,8 @@ export function showCount(n: number, code: string, isHost: boolean): void {
   S.cd = n; showLobby(code, isHost); sfx.count();
 }
 
+/** 給朋友的連結，打開就填好房間碼 */
+export const inviteUrl = (code: string): string => location.origin + location.pathname + '?room=' + code;
 /** 房間名單。正在改名的那一格不重畫：重畫會打斷輸入法，打到一半的字就不見了 */
 function renderRoster(): void {
   const box = $('lobbyList'), at = S.roster.findIndex(p => p.id === S.myId), editing = S.cd > 0 ? null : box.querySelector('li.edit');
@@ -81,9 +83,8 @@ export function endEditName(): void { $('lobbyList').querySelector('li.edit')?.c
 export function showLobby(code: string, isHost: boolean): void {
   S.on = false; showScreen('scrLobby');
   $('net').textContent = '';   // 上一局留下的連線診斷
-  const url = location.origin + location.pathname + '?room=' + code;
-  $('lobbyCode').textContent = code; $('lobbyLink').textContent = url;
-  $('btnCopy').dataset.url = url; $('btnCopy').textContent = '複製邀請連結';
+  $('lobbyCode').textContent = code; $('lobbyLink').textContent = inviteUrl(code);
+  $('btnCopy').textContent = '複製邀請連結';
   renderRoster();
   // 電腦版的名單把空位也畫出來；放在另一個清單，名單本身還是只有真的在房間裡的人
   $('rosterHead').textContent = `潛水員 ${S.roster.length}／${MAX_PLAYERS}`;
@@ -111,7 +112,7 @@ function renderDex(thisGame: string[]): void {
   for (const k of thisGame) all.add(k);
   store('dtg-dex', JSON.stringify([...all]));
   const live = SPECIES.filter(s => !s.parked), total = live.length, box = $('dex'), have = live.filter(s => all.has(s.key)).length;   // 暫時不出現的生物不算進圖鑑
-  { const L0 = RES.res[0]?.log, tt = document.getElementById('resTitle'); if (tt && L0) tt.textContent = (L0.seed < 0 ? '上岸結算' : '上船結算') + (L0.night ? '（夜潛）' : ''); }
+  { const L0 = RES.res[0]?.log, tt = document.getElementById('resTitle'); if (tt && L0) tt.innerHTML = (L0.seed < 0 ? '上岸結算' : '上船結算') + (L0.night ? '<small>（夜潛）</small>' : ''); }
   $('dexTitle').textContent = `圖鑑 ${have}／${total}` + (fresh.size ? `（這一局新解鎖 ${fresh.size} 種）` : '');
   box.textContent = '';
   let no = 0;
@@ -190,7 +191,12 @@ function renderLog(me: Result | undefined, res: Result[]): void {
   $('resMoney').innerHTML = money;   // 電腦版的收支在左欄，日誌裡的那一份收起來
 }
 
-export function showResults(res: Result[], isHost: boolean): void {
+/** 看結算時有人進出房間：人留在結算，只更新「誰加入了」 */
+export function showJoined(): void {
+  const names = S.roster.filter(p => !RES.res.some(r => r.id === p.id)).map(p => p.name);   // 不在這一局成績裡的，就是下一支才一起的人
+  $('resJoin').textContent = names.length ? `${names.join('、')} 加入了，下一支一起潛` : '';
+}
+export function showResults(res: Result[], isHost: boolean, code: string): void {
   if (S.on) sfx.horn();
   S.on = false; stopBoat(); stopDpvMusic(); clearLabels();
   RES.res = res; RES.t0 = performance.now(); RES.on = true;
@@ -205,4 +211,6 @@ export function showResults(res: Result[], isHost: boolean): void {
   renderDex(mine?.dex ?? []); renderLog(mine, res); showResultPage(0);
   $('btnAgain').classList.toggle('hidden', !isHost);
   $('resMsg').textContent = isHost ? '' : '等房主開下一局';
+  $('resRoom').classList.toggle('hidden', !code); $('resCode').textContent = code;   // 單機沒有房間
+  showJoined();
 }

@@ -159,12 +159,31 @@ try {
   check('圖鑑存在瀏覽器裡（跨局累積）', await guest.evaluate(() => JSON.parse(localStorage.getItem('dtg-dex')!).includes('star')));
   await guest.screenshot({ path: '/tmp/e2e_result.png' });
 
+  // ---- 結算時加入（規格第 1 節） ----
+  check('結算有房間碼，兩邊都看得到', (await host.textContent('#resCode')) === code && await host.isVisible('#resCode') && (await guest.textContent('#resCode')) === code && await guest.isVisible('#resCode'));
+  await host.click('#btnCopy2');
+  check('結算的複製連結', (await host.evaluate(() => navigator.clipboard.readText())) === link);
+  const late = await open('late', { width: 740, height: 360 });
+  await late.goto(URL0 + '&room=' + code); await late.fill('#inName', '小花'); await late.click('#btnJoin');
+  await late.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+  const told = (p: typeof host, want: string) => p.waitForFunction((w: string) => document.getElementById('resJoin')!.textContent === w, want, { timeout: 5000 }).then(() => true, () => false);
+  check('結算時有人加入：看結算的人都看到是誰，而且留在結算', await told(host, '小花 加入了，下一支一起潛') && await told(guest, '小花 加入了，下一支一起潛') && await host.isVisible('#scrResult') && await guest.isVisible('#scrResult'));
+  check('結算時加入的人在房間等', /大家在看結算/.test((await late.textContent('#lobbyMsg'))!) && (await late.$$('#lobbyList li')).length === 3, (await late.textContent('#lobbyMsg'))!);
+  await late.close();
+  check('結算時有人離開：看結算的人也留在結算', await told(host, '') && await told(guest, '') && await host.isVisible('#scrResult') && await guest.isVisible('#scrResult'));
+  const late2 = await open('late2', { width: 740, height: 360 });
+  await late2.goto(URL0 + '&room=' + code); await late2.fill('#inName', '阿新'); await late2.click('#btnJoin');
+  await told(host, '阿新 加入了，下一支一起潛');
+
   // 再潛一支；客人直接關掉分頁，房主名單會把他移除
   await host.click('#btnAgain');
   await guest.waitForSelector('#countN', { state: 'visible', timeout: 3000 });
   check('再潛一支：回到房間倒數', await host.isVisible('#countN') && !(await guest.isVisible('#scrResult')));
   await guest.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
-  check('再潛一支：兩邊都重新開始', await host.evaluate(() => __dtg.HOST.g.divers.size) === 2);
+  check('再潛一支：兩邊都重新開始，結算時加入的人也一起', await host.evaluate(() => __dtg.HOST.g.divers.size) === 3);
+  await late2.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
+  await late2.close();
+  await host.waitForFunction(() => __dtg.HOST.g && __dtg.HOST.g.divers.size === 2, null, { timeout: 15000 });
   await guest.close();
   await host.waitForFunction(() => __dtg.HOST.g && __dtg.HOST.g.divers.size === 1, null, { timeout: 15000 }).catch(() => {});
   check('客人關掉分頁後被移出這一局', await host.evaluate(() => __dtg.HOST.g.divers.size) === 1);

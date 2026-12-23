@@ -11,7 +11,8 @@ import { view } from './view.js';
 import { split, joiner } from './chunks.js';
 import { getInput } from './input.js';
 import { sfx } from './audio.js';
-import { showLobby, showCount, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from './ui.js';
+import { RES } from './scenes.js';
+import { showLobby, showCount, showResults, showJoined, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from './ui.js';
 
 declare const Peer: any;   // js/peerjs.min.js 用一般 <script> 載入
 type Conn = any;
@@ -58,8 +59,8 @@ export function closeNet(): void {
 /** 從可靠通道送給所有人；太大的切成幾段（PeerJS 一則訊息有上限） */
 function broadcast(msg: unknown): void { const parts = split(msg); for (const c of NET.conns.values()) if (c.open) { try { for (const p of parts) c.send(p); } catch (e) { /* 斷線的下次心跳會清掉 */ } } }
 function sendLobby(): void {
-  for (const [id, c] of NET.conns) if (c.open) c.send({ t: 'lobby', code: NET.code, players: S.roster, you: id, busy: !!HOST.g });
-  if (!S.on) showLobby(NET.code, true);
+  for (const [id, c] of NET.conns) if (c.open) c.send({ t: 'lobby', code: NET.code, players: S.roster, you: id, busy: !!HOST.g, res: RES.on });
+  if (RES.on) showJoined(); else if (!S.on) showLobby(NET.code, true);
 }
 
 /* ---------- 房主 ---------- */
@@ -177,7 +178,8 @@ function hostTick(): void {
     clearInterval(HOST.timer); HOST.timer = 0;
     const res = results(g, S.roster);
     HOST.g = null;
-    broadcast({ t: 'end', res }); showResults(res, true);
+    broadcast({ t: 'end', res }); showResults(res, true, NET.code);
+    if (!NET.solo) sendLobby();   // 玩到一半進來等的人，換成「大家在看結算」
   }
 }
 
@@ -204,7 +206,8 @@ export function joinRoom(code: string): void {
       if (!m || typeof m !== 'object') return;
       if (m.t === 'lobby') {
         ok = true; clearTimeout(timeout); S.roster = m.players; S.myId = m.you; NET.code = m.code;
-        if (!S.on) { showLobby(NET.code, false); lobbyMsg(m.busy ? '遊戲進行中，下一局加入' : '等房主開始'); }
+        if (RES.on) showJoined();
+        else if (!S.on) { showLobby(NET.code, false); lobbyMsg(m.busy ? '遊戲進行中，下一局加入' : m.res ? '大家在看結算，等房主開下一局' : '等房主開始'); }
       }
       else if (m.t === 'cd') { S.roster = m.players; showCount(m.n, NET.code, false); }
       else if (m.t === 'start') { S.roster = m.players; startRender(); sfx.go(); }
@@ -215,7 +218,7 @@ export function joinRoom(code: string): void {
       }
       else if (m.t === 'e') { if (S.on) applyEvents(m.ev); }
       else if (m.t === 'pg') { const rtt = performance.now() - m.c; S.net.rtt = S.net.rtt ? S.net.rtt * 0.8 + rtt * 0.2 : rtt; S.lagMs = S.net.rtt + PRED_EXTRA_MS; }
-      else if (m.t === 'end') { if (S.on) showResults(m.res, false); }
+      else if (m.t === 'end') { if (S.on) showResults(m.res, false, NET.code); }
       else if (m.t === 'full') { clearTimeout(timeout); fail('房間滿了'); }
     };
     conn.on('data', shaped(onData, false));
