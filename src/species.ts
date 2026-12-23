@@ -2,6 +2,8 @@ import { DEPTHS } from './depths.js';
 import { DIEL } from './diel.js';
 import { PARKED } from './parked.js';
 import { SLEEP } from './sleep.js';
+import { SIZES } from './sizes.js';
+import { SIZE_MAX_DISCOUNT, SIZE_SMALL, SIZE_BIG } from './rules.js';
 
 /** 怎麼跳出水面：張開胸鰭滑翔（飛魚）｜直接跳（鶴鱵）｜旋轉跳（飛旋海豚）｜直上直下肚子拍水（蝠鱝）｜躍身擊浪（大翅鯨） */
 export type LeapKind = 'glide' | 'jump' | 'spin' | 'flop' | 'breach' | 'arc';
@@ -2242,11 +2244,24 @@ export const SPECIES: Species[] = [
     rows: ['o.o', 'ooo', '.w.', '.w.'], pal: { o: '#f05a28', w: '#f0eee8' } },
 ];
 
+/** 這個身長（公分）的生物，長邊該畫幾像素（直線關係，規格 8.3「生物畫多大」） */
+export const bodyPx = (cm: number): number => SIZE_SMALL[1] + (cm - SIZE_SMALL[0]) * (SIZE_BIG[1] - SIZE_SMALL[1]) / (SIZE_BIG[0] - SIZE_SMALL[0]);
+/** 把圖縮放到長邊是 px 像素（取最近的點，不是重畫）；碰撞範圍跟著同比例縮放。圖已經是對的大小就不動 */
+function fitSize(s: Species, px: number): void {
+  const w = Math.max(...s.rows.map(r => r.length)), h = s.rows.length, long = Math.max(w, h), want = Math.max(1, Math.round(px));
+  if (want === long) return;
+  const f = want / long, nw = Math.max(1, Math.round(w * f)), nh = Math.max(1, Math.round(h * f));
+  s.rows = Array.from({ length: nh }, (_, j) => { const row = s.rows[Math.min(h - 1, Math.floor((j + .5) * h / nh))]; return Array.from({ length: nw }, (_, i) => row[Math.min(w - 1, Math.floor((i + .5) * w / nw))] ?? '.').join(''); });
+  s.hw = Math.max(1, s.hw * f); s.hh = Math.max(1, s.hh * f);
+}
+
 export const SP: Record<string, number> = {};
 SPECIES.forEach((s, i) => {
   SP[s.key] = i;
   if (PARKED.has(s.key)) s.parked = true;
   s.act = DIEL[s.key] ?? 'both';
   s.sleep = SLEEP[s.key] ?? 'unknown';
+  const size = SIZES[s.key];
+  if (size && size[1] !== 'colony') fitSize(s, bodyPx(size[0] * (size[1] === 'max' ? SIZE_MAX_DISCOUNT : 1)));   // 群體生物和沒有體長資料的：維持原本的圖
   if (DEPTHS[s.key]) { s.depth = DEPTHS[s.key]; if (s.spawn) { delete s.spawn.minY; delete s.spawn.maxY; } }   // 有深度資料的：以深度表為準，不再用各批自己寫的深度限制
 });

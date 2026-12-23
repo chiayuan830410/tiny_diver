@@ -6,6 +6,10 @@ export const PHONE_MIN_H = 110;                // 很長的手機螢幕：寬度
 export const PHONE_MAX = 500;                 // 螢幕短邊小於這個寬度就當成手機
 
 export const PXM = 16 / 1.7;                  // 1 公尺 = 幾像素（潛水員身長 16px = 1.7m）
+// 生物畫多大（規格 8.3「生物畫多大」）：長邊的像素和身長成直線關係，兩個端點是 Ken 訂的（2026-12-24：「豆丁作為最小、大翅鯨作為最大，以比例縮放所有生物」）
+export const SIZE_MAX_DISCOUNT = 0.62;        // 只有最大體長的：乘這個比例當成一般看到的大小（遊戲裡同時有兩種數字的 75 種，常見 ÷ 最大的中位數）
+export const SIZE_SMALL: [number, number] = [2.4 * SIZE_MAX_DISCOUNT, 5];   // 最小的端點：巴氏海馬（豆丁海馬，最大 2.4 公分）長邊 5 像素
+export const SIZE_BIG: [number, number] = [1600, 150];                      // 最大的端點：大翅鯨（成體約 1600 公分）長邊 150 像素
 export const WORLD_H = 298;                   // 海水深度（沙地在 30 公尺）
 export const SAND_Y = WORLD_H - 16;           // 沙地的高度
 export const SURFACE_Y = 7;

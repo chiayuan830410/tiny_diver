@@ -401,6 +401,24 @@ test('清潔站：巡游的大魚經過會停下來給裂唇魚清，停著時�
   run(g, 12); assert.equal(napo.st, 'cruise'); assert.ok(napo.ccd > 20, '短時間內不會再去');
 });
 
+test('生物畫多大：長邊照身長的直線公式，豆丁海馬 5 像素、大翅鯨 150 像素；群體生物和沒有體長的不動', async () => {
+  const { SIZES } = await import('../dist/js/sizes.js' + V) as typeof import('../src/sizes.js');
+  const { bodyPx } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
+  const INFO = JSON.parse(readFileSync(new URL('../tools/info/info.json', import.meta.url), 'utf8')) as Record<string, { sci: string }>;   // 用學名找物種，不用中文名
+  const long = (k: string) => { const s = SPECIES[SP[k]]; return Math.max(s.rows.length, ...s.rows.map(r => r.length)); };
+  const key = (sci: string) => { const hit = Object.entries(INFO).find(([, v]) => v.sci === sci); assert.ok(hit, sci); return hit[0]; };
+  assert.equal(long(key('Hippocampus bargibanti')), 5, '豆丁海馬'); assert.equal(long(key('Megaptera novaeangliae')), 150, '大翅鯨');
+  let n = 0;
+  for (const s of SPECIES) {
+    const z = SIZES[s.key]; if (!z || z[1] === 'colony') continue; n++;
+    const want = Math.max(1, Math.round(bodyPx(z[0] * (z[1] === 'max' ? R.SIZE_MAX_DISCOUNT : 1))));
+    assert.equal(long(s.key), want, s.name + ' 的長邊');
+    assert.ok(s.hw >= 1 && s.hh >= 1, s.name + ' 的碰撞範圍');
+  }
+  assert.ok(n > 900, '有體長資料的種數：' + n);
+  assert.ok(long(key('Gymnothorax javanicus')) > long(key('Gymnothorax pictus')), '最大的鯙畫得比小型的鯙長');
+});
+
 test('䲟魚貼著宿主走，被摸會鬆開，之後再貼回去', () => {
   const g = mk(); const d = me(g); d.x = -200; g.coach.x = -80; d.y = 100;
   const whale = addCreature(g, 'whale', 0, 60, { cruise: { vx: -9, amp: 0, wf: 0.4, by: 60 }, vx: -9 });
@@ -408,7 +426,7 @@ test('䲟魚貼著宿主走，被摸會鬆開，之後再貼回去', () => {
   run(g, 3, () => { d.x = whale.x; }); assert.equal(rem.st, 'ride'); assert.ok(Math.abs(rem.x - whale.x) < 20 && rem.y > whale.y, '貼在鯨鯊肚子下');
   const x0 = whale.x; run(g, 3, () => { d.x = whale.x; }); assert.ok(whale.x < x0 - 20 && Math.abs(rem.x - whale.x) < 20, '跟著走');
   d.x = rem.x - 20; d.y = rem.y + 3; d.face = 1; g.coach.x = d.x + 120; g.coach.y = d.y; reach(g);
-  assert.equal(d.score, 20, '摸到䲟魚'); assert.notEqual(rem.st, 'ride', '鬆開了');
+  assert.ok(d.score === 20 || d.score === 320, '摸到䲟魚（牠貼在鯨鯊肚子下，手同時碰到鯨鯊也算，那就是 20 + 300）：' + d.score); assert.notEqual(rem.st, 'ride', '鬆開了');
   run(g, 10, () => { d.x = whale.x; d.y = 150; }); assert.equal(rem.st, 'ride', '又貼回去');
 });
 
