@@ -22,11 +22,11 @@ import {
   SPLASH_BODY,
   SPLASH_MAX,
   SPLASH_OUT
-} from "../rules.js?v=1.0.137";
-import { SPECIES } from "../species.js?v=1.0.137";
-import { groundY, solidAt } from "../terrain.js?v=1.0.137";
-import { clamp, randIn, r1, rnd } from "../util.js?v=1.0.137";
-import { restY, settle, tooShallow } from "./creatures.js?v=1.0.137";
+} from "../rules.js?v=1.0.138";
+import { SPECIES } from "../species.js?v=1.0.138";
+import { groundY, solidAt } from "../terrain.js?v=1.0.138";
+import { clamp, randIn, r1, rnd } from "../util.js?v=1.0.138";
+import { restY, settle, tooShallow } from "./creatures.js?v=1.0.138";
 const Y_WATER = SURFACE_Y + 2;
 const S = (s) => (1 - Math.cos(Math.PI * clamp(s, 0, 1))) / 2;
 const dS = (s) => s <= 0 || s >= 1 ? 0 : Math.PI * Math.sin(Math.PI * s) / 2;

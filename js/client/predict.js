@@ -1,7 +1,7 @@
-import { PRED_PULL, PRED_SNAP } from "../rules.js?v=1.0.137";
-import { moveDiver, diverSpeed, armStep, reachExt } from "../sim/move.js?v=1.0.137";
-import { getInput } from "./input.js?v=1.0.137";
-import { S } from "./state.js?v=1.0.137";
+import { PRED_PULL, PRED_SNAP } from "../rules.js?v=1.0.138";
+import { moveDiver, diverSpeed, armStep, reachExt } from "../sim/move.js?v=1.0.138";
+import { getInput } from "./input.js?v=1.0.138";
+import { S } from "./state.js?v=1.0.138";
 const HIST_MS = 1500;
 const P = { x: 0, y: 0, live: false, hist: [] };
 const A = { ch: 0, rt: 0, rl: 0, pk: 0 };
