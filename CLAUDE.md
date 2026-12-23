@@ -27,6 +27,11 @@
 - 下面三項檢查全過，開發的人或 AI 可以自己合併；有一項沒過就不能合併。
 - commit 訊息：`v版本號 做了什麼`（中文，講效果不講過程）。
   版本號由 `node build.mjs` 自動加，不要手改 version.json。
+- commit 的作者填「負責這次工作的人」，不要用環境預設的 Claude，並在訊息最後加註 AI 協作。
+  這樣 GitHub 上看得出每個改動是誰那邊做的，也看得出是 AI 寫的：
+      git -c user.name="那個人的名字" -c user.email="他 GitHub 帳號綁定的 email" commit ...
+      （訊息最後空一行，再加）Co-Authored-By: Claude <noreply@anthropic.com>
+  不知道該填誰、或不知道 email：先問人，不要猜。
 - 合併上線後，告訴人「哪一版上線了、改了什麼、哪些驗證過、哪些沒有」。
 
 ## 發 PR 之前必須全過
