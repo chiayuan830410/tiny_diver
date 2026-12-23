@@ -5,20 +5,20 @@ import { readFileSync } from 'node:fs';
 import type { Creature, Game } from '../src/sim/types.js';
 import type { Species } from '../src/species.js';
 import type { Landmark } from '../src/terrain.js';
-// 建置出來的 js/ 彼此用 '?v=版本號' 互相 import；測試也要用同一個網址載入，才是同一份模組（改 SPECIES 之類的資料時，遊戲裡看到的才是同一份）。
+// 建置出來的 dist/js/ 彼此用 '?v=版本號' 互相 import；測試也要用同一個網址載入，才是同一份模組（改 SPECIES 之類的資料時，遊戲裡看到的才是同一份）。
 // 網址是執行時才組出來的，TypeScript 不知道是哪個檔案，所以標明型別來自同名的 src/
-const V = '?v=' + JSON.parse(readFileSync(new URL('../js/version.json', import.meta.url), 'utf8')).version;
-const { newGame, stepGame, randomWay } = await import('../js/sim/game.js' + V) as typeof import('../src/sim/game.js');
-const { addCreature, onTouched } = await import('../js/sim/creatures.js' + V) as typeof import('../src/sim/creatures.js');
-const { school: school0, spawnCell, zoneSchools, screenSchools, feedArrivals } = await import('../js/sim/spawn.js' + V) as typeof import('../src/sim/spawn.js');
-const { coachSees, coachDist, chaseMult, coachGo } = await import('../js/sim/coach.js' + V) as typeof import('../src/sim/coach.js');
-const { results } = await import('../js/sim/dive.js' + V) as typeof import('../src/sim/dive.js');
-const { makeSnap, snapFor, LOOK } = await import('../js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
-const { PH } = await import('../js/sim/types.js' + V) as typeof import('../src/sim/types.js');
-const { SPECIES, SP } = await import('../js/species.js' + V) as typeof import('../src/species.js');
-const { solidAt, landmark, LM_SOLID, groundY, lineBlocked, gh, feature, coralAt, terrainLab, ZONE } = await import('../js/terrain.js' + V) as typeof import('../src/terrain.js');
-const R = await import('../js/rules.js' + V) as typeof import('../src/rules.js');
-const { bonusMult, fmt, rngLab, useRng, rnd } = await import('../js/util.js' + V) as typeof import('../src/util.js');
+const V = '?v=' + JSON.parse(readFileSync(new URL('../dist/js/version.json', import.meta.url), 'utf8')).version;
+const { newGame, stepGame, randomWay } = await import('../dist/js/sim/game.js' + V) as typeof import('../src/sim/game.js');
+const { addCreature, onTouched } = await import('../dist/js/sim/creatures.js' + V) as typeof import('../src/sim/creatures.js');
+const { school: school0, spawnCell, zoneSchools, screenSchools, feedArrivals } = await import('../dist/js/sim/spawn.js' + V) as typeof import('../src/sim/spawn.js');
+const { coachSees, coachDist, chaseMult, coachGo } = await import('../dist/js/sim/coach.js' + V) as typeof import('../src/sim/coach.js');
+const { results } = await import('../dist/js/sim/dive.js' + V) as typeof import('../src/sim/dive.js');
+const { makeSnap, snapFor, LOOK } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
+const { PH } = await import('../dist/js/sim/types.js' + V) as typeof import('../src/sim/types.js');
+const { SPECIES, SP } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
+const { solidAt, landmark, LM_SOLID, groundY, lineBlocked, gh, feature, coralAt, terrainLab, ZONE } = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
+const R = await import('../dist/js/rules.js' + V) as typeof import('../src/rules.js');
+const { bonusMult, fmt, rngLab, useRng, rnd } = await import('../dist/js/util.js' + V) as typeof import('../src/util.js');
 
 const DT = 1 / 30, S = R.SAND_Y;
 terrainLab.leftBare = true;   // 規則測試需要一塊沒有地形的地方擺生物：把下水點左邊變回空沙地（遊戲裡左邊有地形，見最後一條測試）
@@ -135,7 +135,7 @@ test('教練視線會被地形和墨汁擋住', () => {
 });
 
 test('正要跳出水面的：身體在水裡的助跑摸得到、算分、照樣跳完；在空中摸不到', async () => {
-  const { beginLeap } = await import('../js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
+  const { beginLeap } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
   const YW = R.SURFACE_Y + 2, hh = SPECIES[SP.humpback].hh;
   // 潛水員一直貼著鯨魚、不停地伸手；from(c) 是 true 的時候才開始伸
   const chase = (from: (c: Creature) => boolean) => {
@@ -818,7 +818,7 @@ test('教練：有一個人離太遠就開水推把全隊抓到一起，從最�
 });
 
 test('上水面的路線是連續函式：換氣和每一種跳法，位置、速度、姿勢在每一拍之間都沒有突然的變化；走完回到原本的深度和游動（規格 8.4）', async () => {
-  const { beginBreath, beginLeap, tripPose, tripAt } = await import('../js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
+  const { beginBreath, beginLeap, tripPose, tripAt } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
   const cruiser = (g: Game, key: string, y: number, vx = -10) => addCreature(g, key, 300, y, { cruise: { vx, amp: 0, wf: 0.3, by: y }, vx });
   const cases: [string, (g: Game) => Creature][] = [   // [說明, 怎麼放、怎麼開始]
     ['換氣 大翅鯨', g => { const c = cruiser(g, 'humpback', 120); beginBreath(g, c); return c; }],
@@ -911,7 +911,7 @@ test('教練閃躲地形：五種地標，從左右兩邊、三種高度撞上�
 });
 
 test('快照瘦身：照著收的人拼起來，畫面內的跟完整的一模一樣、畫面外的最多晚幾個；每秒一次完整的；資料量少一半以上（規格 1）', async () => {
-  const { snapDelta, newMemo, onScreen } = await import('../js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
+  const { snapDelta, newMemo, onScreen } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
   const g = newGame([{ id: 'P0', name: 'a', ci: 0 }, { id: 'P1', name: 'b', ci: 1 }], 21), d = g.divers.get('P1')!, memo = newMemo(), view = { w: 320, h: 180 }, mine = new Map<number, string>(), behind = new Map<number, number>();
   let full = 0, slim = 0, keys = 0, n = 0;
   for (let i = 0; i < 30 * 120; i++) {
@@ -937,7 +937,7 @@ test('快照瘦身：照著收的人拼起來，畫面內的跟完整的一模�
 });
 
 test('岸潛 50 bar 以下還有人離太遠：教練把整團抓成一串拖回岸邊才放；離教練遠不再罰錢（規格 6、7）', async () => {
-  const { SHORE_EXIT_X } = await import('../js/terrain.js' + V) as typeof import('../src/terrain.js');
+  const { SHORE_EXIT_X } = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
   terrainLab.leftBare = false;
   try {
     const run = (g: Game, s: number) => { for (let i = 0; i < s * 30; i++) { stepGame(g, 1 / 30); g.ev.length = 0; } };
@@ -986,7 +986,7 @@ test('船潛：該打浮力袋時有人離太遠，教練先把全隊抓到一�
 });
 
 test('大訊息分段：6 個人的結算超過 PeerJS 一則訊息的上限，切開每段都夠小，拼回來一模一樣（規格 1）', async () => {
-  const { split, joiner } = await import('../js/client/chunks.js' + V) as typeof import('../src/client/chunks.js');
+  const { split, joiner } = await import('../dist/js/client/chunks.js' + V) as typeof import('../src/client/chunks.js');
   const roster = Array.from({ length: 6 }, (_, i) => ({ id: 'P' + i, name: '潛水員' + i, ci: i })), g = newGame(roster, 33);
   for (let t = 0; t < 900 && !g.over; t += DT) { for (const d of g.divers.values()) if (d.lock <= 0) { d.x = g.coach.x - 14; d.y = g.coach.y + 2; } stepGame(g, DT); if (Math.round(t * 30) % 2 === 0) { const b = makeSnap(g); for (const r of roster) snapFor(g, b, r.id); } g.ev.length = 0; }
   const msg = { t: 'end', res: results(g, roster) }, size = Buffer.byteLength(JSON.stringify(msg));

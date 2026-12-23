@@ -40,16 +40,11 @@ jobs:
       - name: Build
         run: npm run build
 
-      # 只放網站用得到的檔案；網站多了新檔案（圖、音效）要加在這裡
-      - name: Assemble site
-        run: |
-          mkdir _site
-          cp -r index.html manifest.json icon-180.png icon-192.png icon-512.png js assets _site/
-
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: _site
+          # build 把整個網站產生在 dist/（要發哪些檔案寫在 build.ts 的 STATIC）
+          path: dist
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

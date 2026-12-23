@@ -3,11 +3,11 @@
 // 只算「有沒有生成在教練經過的範圍內」，不代表一定會游進畫面（靠近水面的大型生物，貼著海床游的人不一定看得到）。
 import { readFileSync, writeFileSync } from 'node:fs';
 // 網址是執行時才組出來的，TypeScript 不知道是哪個檔案，所以標明型別來自同名的 src/（跟 test/sim.test.ts 一樣的寫法）
-const V = '?v=' + JSON.parse(readFileSync('js/version.json', 'utf8')).version;
-const { newGame } = await import('../js/sim/game.js' + V) as typeof import('../src/sim/game.js');
-const { spawnCell } = await import('../js/sim/spawn.js' + V) as typeof import('../src/sim/spawn.js');
-const { SPECIES } = await import('../js/species.js' + V) as typeof import('../src/species.js');
-const { CELLS_PER_DIVE, RARITY } = await import('../js/rules.js' + V) as typeof import('../src/rules.js');
+const V = '?v=' + JSON.parse(readFileSync('dist/js/version.json', 'utf8')).version;
+const { newGame } = await import('../dist/js/sim/game.js' + V) as typeof import('../src/sim/game.js');
+const { spawnCell } = await import('../dist/js/sim/spawn.js' + V) as typeof import('../src/sim/spawn.js');
+const { SPECIES } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
+const { CELLS_PER_DIVE, RARITY } = await import('../dist/js/rules.js' + V) as typeof import('../src/rules.js');
 
 const N = +process.argv[2] || 4000, met = new Array(SPECIES.length).fill(0), total = new Array(SPECIES.length).fill(0);
 for (let k = 0; k < N; k++) {
@@ -25,8 +25,8 @@ for (let k = 0; k < N; k++) {
 const pct = (v: number) => (v >= 0.995 ? '100%' : v >= 0.1 ? (v * 100).toFixed(0) + '%' : v >= 0.01 ? (v * 100).toFixed(1) + '%' : (v * 100).toFixed(2) + '%');
 const tier = { S: 'S 傳說', A: 'A 稀有', B: 'B 常見的驚喜', C: 'C 常客' };
 const rows = SPECIES.map((s, i) => `| ${i} | ${s.name} | ${s.rare ? tier[s.rare] + '（設定平均 ' + RARITY[s.rare] + ' 次）' : s.school ? '成群' : '常見'} | ${pct(met[i] / N)} | ${(total[i] / N).toFixed(total[i] / N < 0.1 ? 3 : 1)} |`);
-const table = `<!-- spawn-stats:start -->\nv${JSON.parse(readFileSync('js/version.json', 'utf8')).version}，模擬 ${N} 局量出來的（\`npm run stats\` 重新產生）。「一局出現的機率」是這種生物有生成在教練經過的範圍內的機率，不代表一定會游進畫面。\n\n| # | 生物 | 類別 | 一局出現的機率 | 平均每局幾隻 |\n|---|---|---|---|---|\n${rows.join('\n')}\n<!-- spawn-stats:end -->`;
-const FILE = 'sim-data/spawn-rates.md', version = JSON.parse(readFileSync('js/version.json', 'utf8')).version;
+const table = `<!-- spawn-stats:start -->\nv${JSON.parse(readFileSync('dist/js/version.json', 'utf8')).version}，模擬 ${N} 局量出來的（\`npm run stats\` 重新產生）。「一局出現的機率」是這種生物有生成在教練經過的範圍內的機率，不代表一定會游進畫面。\n\n| # | 生物 | 類別 | 一局出現的機率 | 平均每局幾隻 |\n|---|---|---|---|---|\n${rows.join('\n')}\n<!-- spawn-stats:end -->`;
+const FILE = 'sim-data/spawn-rates.md', version = JSON.parse(readFileSync('dist/js/version.json', 'utf8')).version;
 const page = readFileSync(FILE, 'utf8');
 if (!page.includes('<!-- spawn-stats:start -->')) throw new Error(FILE + ' 裡找不到 spawn-stats 標記');
 const out = page.replace(/<!-- spawn-stats:start -->[\s\S]*<!-- spawn-stats:end -->/, table);
