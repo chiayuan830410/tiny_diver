@@ -1,14 +1,14 @@
-import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS, NET_BACKLOG } from "../rules.js?v=1.0.129";
-import { clamp, r1 } from "../util.js?v=1.0.129";
-import { newGame, stepGame } from "../sim/game.js?v=1.0.129";
-import { results } from "../sim/dive.js?v=1.0.129";
-import { makeSnap, snapFor, snapDelta, newMemo } from "../sim/snapshot.js?v=1.0.129";
-import { $, qs } from "./dom.js?v=1.0.129";
-import { S, applySnap, applyEvents } from "./state.js?v=1.0.129";
-import { view } from "./view.js?v=1.0.129";
-import { split, joiner } from "./chunks.js?v=1.0.129";
-import { getInput } from "./input.js?v=1.0.129";
-import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.129";
+import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS, NET_BACKLOG } from "../rules.js?v=1.0.130";
+import { clamp, r1 } from "../util.js?v=1.0.130";
+import { newGame, stepGame, randomWay } from "../sim/game.js?v=1.0.130";
+import { results } from "../sim/dive.js?v=1.0.130";
+import { makeSnap, snapFor, snapDelta, newMemo } from "../sim/snapshot.js?v=1.0.130";
+import { $, qs } from "./dom.js?v=1.0.130";
+import { S, applySnap, applyEvents } from "./state.js?v=1.0.130";
+import { view } from "./view.js?v=1.0.130";
+import { split, joiner } from "./chunks.js?v=1.0.130";
+import { getInput } from "./input.js?v=1.0.130";
+import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.130";
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const NET = { peer: null, isHost: false, solo: false, conns: /* @__PURE__ */ new Map(), fasts: /* @__PURE__ */ new Map(), conn: null, fast: null, code: "" };
 const STAT = { snaps: 0, bytes: 0, gap: 0, last: 0, sent: 0, tick: 0, skip: 0 };
@@ -171,7 +171,7 @@ function soloRoom() {
 }
 function hostStart() {
   const want = new URLSearchParams(location.search).get("dive"), base = 1 + Math.floor(Math.random() * 9e4);
-  HOST.g = want && want.startsWith("shore") ? newGame(S.roster, -base, want.endsWith("night")) : want && want.startsWith("boat") ? newGame(S.roster, base, want.endsWith("night")) : newGame(S.roster);
+  HOST.g = want && want.startsWith("shore") ? newGame(S.roster, -base, want.endsWith("night")) : want && want.startsWith("boat") ? newGame(S.roster, base, want.endsWith("night"), randomWay()) : newGame(S.roster);
   HOST.last = performance.now();
   HOST.tick = 0;
   HOST.evq = [];

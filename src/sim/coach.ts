@@ -113,7 +113,7 @@ export function endCheck(g: Game): void {
     d.tow = false; d.freed = g.time;
     if (c.haul) { d.x = c.x + (i % 2 ? 1 : -1) * (3 + i); d.y = c.y + 2; }   // 拖到岸邊：每個人都放在教練身邊（上岸要在 1 公尺內）
   });
-  if (c.round) c.dir = g.seed < 0 && g.ph >= PH.DEPLOY ? -1 : 1;
+  if (c.round) c.dir = g.seed < 0 && g.ph >= PH.DEPLOY ? -1 : g.way;
   c.round = false; c.haul = false; c.chk = undefined; c.tow = undefined; c.ckt = 0; c.cbest = undefined; c.rt = 0; c.path = undefined; c.pfor = undefined;
 }
 /** 這一拍要追誰。只要有一個人離教練太遠就開始把全隊抓到一起：正在追的那個；沒有就挑離教練最近的。手上拖著人時，剛放棄過的不追 */

@@ -2,7 +2,7 @@
 import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS, NET_BACKLOG } from '../rules.js';
 import { clamp, r1 } from '../util.js';
 import { Game, GEvent } from '../sim/types.js';
-import { newGame, stepGame } from '../sim/game.js';
+import { newGame, stepGame, randomWay } from '../sim/game.js';
 import { results } from '../sim/dive.js';
 import { makeSnap, snapFor, snapDelta, newMemo } from '../sim/snapshot.js';
 import { $, qs } from './dom.js';
@@ -117,7 +117,7 @@ export function soloRoom(): void {
 export function hostStart(): void {
   const want = new URLSearchParams(location.search).get('dive'), base = 1 + Math.floor(Math.random() * 90000);   // 網址加 ?dive=shore 或 ?dive=boat 可以指定（試玩用）；沒寫就照規格 3 的機率
   // ?dive=boat／shore／boatnight／shorenight 指定哪一種；只寫 boat 或 shore 的是白天
-  HOST.g = want && want.startsWith('shore') ? newGame(S.roster, -base, want.endsWith('night')) : want && want.startsWith('boat') ? newGame(S.roster, base, want.endsWith('night')) : newGame(S.roster); HOST.last = performance.now(); HOST.tick = 0; HOST.evq = [];
+  HOST.g = want && want.startsWith('shore') ? newGame(S.roster, -base, want.endsWith('night')) : want && want.startsWith('boat') ? newGame(S.roster, base, want.endsWith('night'), randomWay()) : newGame(S.roster); HOST.last = performance.now(); HOST.tick = 0; HOST.evq = [];
   for (const cn of NET.conns.values()) cn._memo = newMemo();
   broadcast({ t: 'start', players: S.roster });
   startRender();

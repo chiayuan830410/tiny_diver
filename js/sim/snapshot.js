@@ -1,10 +1,10 @@
-import { VIEW_X, VIEW_Y, VIEW_W, WORLD_H, NET_KEY, NET_FAR, NET_MARGIN } from "../rules.js?v=1.0.129";
-import { tripPose } from "./surfacing.js?v=1.0.129";
-import { SPECIES } from "../species.js?v=1.0.129";
-import { r1 } from "../util.js?v=1.0.129";
-import { chasing } from "./coach.js?v=1.0.129";
-import { PH } from "./types.js?v=1.0.129";
-import { reachExt } from "./touch.js?v=1.0.129";
+import { VIEW_X, VIEW_Y, VIEW_W, WORLD_H, NET_KEY, NET_FAR, NET_MARGIN } from "../rules.js?v=1.0.130";
+import { tripPose } from "./surfacing.js?v=1.0.130";
+import { SPECIES } from "../species.js?v=1.0.130";
+import { r1 } from "../util.js?v=1.0.130";
+import { chasing } from "./coach.js?v=1.0.130";
+import { PH } from "./types.js?v=1.0.130";
+import { reachExt } from "./touch.js?v=1.0.130";
 const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8, SLEEP: 9 };
 const newMemo = () => ({ rows: /* @__PURE__ */ new Map(), n: 0 });
 function look(c) {

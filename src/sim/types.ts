@@ -109,7 +109,7 @@ export type Trip = BreathTrip | LeapTrip;
 export interface Coach {
   x: number; y: number;
   st: number;              // 0 往前游、1 回頭前的預警、2 回頭
-  dir: number;             // 往哪邊游：1 = 往前（離岸），-1 = 岸潛的回程（往岸邊）
+  dir: number;             // 現在往哪邊游：1 = 右、-1 = 左。船潛帶隊時是 Game.way；岸潛去程 1（離岸）、回程 -1（往岸邊）
   timer: number;           // 回頭狀態機的計時
   stop: number;            // 停下來介紹生物還剩幾秒
   gap: number;             // 還要游幾秒才會再停
@@ -137,6 +137,7 @@ export interface Ink { x: number; y: number; born: number }
 
 export interface Game {
   night: boolean;          // 夜潛
+  way: number;             // 教練這一局往哪邊帶：1 = 右、-1 = 左（船潛隨機；岸潛一定是 1，往外海）
   tx0?: number;            // 岸潛：教練回頭的位置（算回程進度用）
   turned?: boolean;        // 岸潛：已經提示過折返
   seed: number;
