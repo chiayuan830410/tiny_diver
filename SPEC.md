@@ -3383,7 +3383,7 @@ Ken 看過調查後選 A：維持下面的做法，不加全螢幕按鈕。
 | `test/sim.test.ts` | 規則測試（Node，幾秒跑完）：`npm test` |
 | `test/e2e.ts` | 兩個瀏覽器的連線測試：`npm run e2e` |
 
-`npm run build` 把整個網站產生在 `dist/`：`dist/js/` 是轉好的程式，`index.html`（寫進版本號的那一份）、圖示、`assets/` 也複製進去。`dist/` 不進 repo，repo 裡的檔案 build 完不會被改到；上線的版本由 GitHub 在合併進 main 時 build 並發布 `dist/`（`.github/workflows/deploy.yml`）。網站多了新的靜態檔要加進 `build.ts` 的 `STATIC`（2026-12-24：之前 `js/` 和改過版本號的 `index.html` 都要一起提交，兩個人同時開發每次都在這些檔案上衝突）。`build.ts`、`test/`、`tools/` 裡的 `.ts` 由 Node 直接執行，需要 Node 22.18 以上。
+`npm run build` 把整個網站產生在 `dist/`：`dist/js/` 是轉好的程式，`index.html`（寫進版本號的那一份）、圖示、`assets/` 也複製進去。`dist/` 不進 repo，repo 裡的檔案 build 完不會被改到；上線的版本由 GitHub 在合併進 main 時 build 並發布 `dist/`（`.github/workflows/deploy.yml`）。網站多了新的靜態檔要加進 `build.ts` 的 `STATIC`（2026-12-24：之前 `js/` 和改過版本號的 `index.html` 都要一起提交，兩個人同時開發每次都在這些檔案上衝突）。`build.ts`、`test/`、`tools/` 裡的 `.ts` 由 Node 直接執行，需要 Node 26 以上（2026-12-24 Ken：用最新的長期支援版；`package.json` 的 `engines` 和兩個 workflow 都寫這一版，之後 Node 出新的長期支援版要換的話三個地方一起改）。
 
 ### 版本號（避免手機拿到新舊混在一起的檔案）
 

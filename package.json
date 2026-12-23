@@ -2,6 +2,9 @@
   "name": "tiny_diver",
   "private": true,
   "release": "1.0",
+  "engines": {
+    "node": ">=26"
+  },
   "type": "module",
   "scripts": {
     "build": "node build.ts",
