@@ -1,11 +1,11 @@
-import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.133";
-import { fmt, hash } from "../util.js?v=1.0.133";
-import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.133";
-import { PH } from "../sim/types.js?v=1.0.133";
-import { coachDist } from "../sim/coach.js?v=1.0.133";
-import { $, esc } from "./dom.js?v=1.0.133";
-import { S } from "./state.js?v=1.0.133";
-import { view } from "./view.js?v=1.0.133";
+import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.134";
+import { fmt, hash } from "../util.js?v=1.0.134";
+import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.134";
+import { PH } from "../sim/types.js?v=1.0.134";
+import { coachDist } from "../sim/coach.js?v=1.0.134";
+import { $, esc } from "./dom.js?v=1.0.134";
+import { S } from "./state.js?v=1.0.134";
+import { view } from "./view.js?v=1.0.134";
 let last = 0;
 const DC = { ph: -99, t0: 0, max: 0, y: 0, at: 0, rate: 0 };
 function pastCoach() {
@@ -93,6 +93,14 @@ function updateHud(now) {
   rt.classList.toggle("warn", fast);
   const rs = Math.round(S.sl * 180 / STOP_T);
   $("dcStat").textContent = (shoreDive ? "\u5CB8\u6F5B" : "\u8239\u6F5B") + (S.night ? "\u30FB\u591C" : "") + "\uFF5C" + (S.ph === PH.ENTRY ? "\u5165\u6C34" : S.ph === PH.BOTTOM ? shoreDive ? "\u4E0B\u6F5B" : "\u6D77\u5E95" : S.ph === PH.DEPLOY ? shoreDive ? "\u56DE\u7A0B" : "\u6E96\u5099\u4E0A\u5347" : S.ph === PH.STOP ? `\u5B89\u5168\u505C\u7559 5m ${mmss(rs)}` : S.ph === PH.ASCEND ? "\u4E0A\u5347" : shoreDive ? "\u5CB8\u908A\u96C6\u5408" : "\u6C34\u9762");
+  const n = $("countN"), cd = S.cd > 0 ? String(S.cd) : "";
+  $("count").classList.toggle("hidden", !cd);
+  if (n.textContent !== cd) {
+    n.textContent = cd;
+    n.style.animation = "none";
+    void n.offsetWidth;
+    n.style.animation = "";
+  }
   const [msg, red] = bannerText(now), b = $("banner");
   b.textContent = msg;
   b.classList.toggle("hidden", !msg);

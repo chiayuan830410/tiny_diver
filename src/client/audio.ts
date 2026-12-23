@@ -27,6 +27,8 @@ function tone(freq: number, dur: number, type: OscillatorType = 'sine', vol = 0.
 export const sfx = {
   bubbles() { const n = 3 + Math.floor(Math.random() * 3); for (let i = 0; i < n; i++) tone(350 + Math.random() * 500, 0.1, 'sine', 0.07, 1100 + Math.random() * 600, i * 0.09 + Math.random() * 0.03); },   // 吐氣的泡泡
   bell() { for (let i = 0; i < 4; i++) { tone(1975, 0.45, 'triangle', 0.22, null, i * 0.2); tone(3950, 0.25, 'sine', 0.07, null, i * 0.2); } },   // 教練集合的鈴鐺
+  count() { tone(660, 0.16, 'square', 0.1); },                                                           // 開局倒數 3、2、1
+  go() { tone(1320, 0.4, 'square', 0.1); },                                                              // 倒數完，開始
   coin(big: boolean) { tone(880, 0.08, 'square', 0.1); tone(1320, 0.16, 'square', 0.1, null, 0.08); if (big) tone(1760, 0.22, 'square', 0.1, null, 0.18); },   // 摸到
   caught() { tone(240, 0.4, 'sawtooth', 0.18, 90); },                                                    // 被教練抓到
   hurt() { tone(520, 0.08, 'square', 0.14, 200); tone(180, 0.2, 'square', 0.12, 120, 0.08); },           // 被咬、被刺

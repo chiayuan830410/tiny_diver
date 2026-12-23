@@ -77,6 +77,7 @@ const BONUS_PTS = [[1, 5], [5, 3], [10, 1]];
 const CORAL_FINE = 10;
 const CORAL_CD = 2;
 const CONTACT_CD = 3;
+const START_COUNT = 3;
 const CELL = 40;
 const SPAWN_R = 270;
 const FREE_R = 480;
@@ -269,6 +270,7 @@ export {
   SPLASH_BODY,
   SPLASH_MAX,
   SPLASH_OUT,
+  START_COUNT,
   STOP_DEPTH,
   STOP_T,
   STUN_T,

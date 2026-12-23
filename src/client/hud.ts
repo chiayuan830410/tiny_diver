@@ -86,6 +86,9 @@ export function updateHud(now: number): void {
   rt.classList.toggle('warn', fast);
   const rs = Math.round(S.sl * 180 / STOP_T);
   $('dcStat').textContent = (shoreDive ? '岸潛' : '船潛') + (S.night ? '・夜' : '') + '｜' + (S.ph === PH.ENTRY ? '入水' : S.ph === PH.BOTTOM ? (shoreDive ? '下潛' : '海底') : S.ph === PH.DEPLOY ? (shoreDive ? '回程' : '準備上升') : S.ph === PH.STOP ? `安全停留 5m ${mmss(rs)}` : S.ph === PH.ASCEND ? '上升' : shoreDive ? '岸邊集合' : '水面');
+  const n = $('countN'), cd = S.cd > 0 ? String(S.cd) : '';   // 開局倒數
+  $('count').classList.toggle('hidden', !cd);
+  if (n.textContent !== cd) { n.textContent = cd; n.style.animation = 'none'; void n.offsetWidth; n.style.animation = ''; }   // 換數字就重播一次彈出的動畫
   const [msg, red] = bannerText(now), b = $('banner');
   b.textContent = msg; b.classList.toggle('hidden', !msg); b.classList.toggle('red', red);
   $('flash').style.opacity = (warn || (now - S.turnAt < 1500) || pastCoach() || (S.ph === PH.BOAT && S.sl <= 4)) && Math.floor(t * 2) % 2 ? '0.8' : '0';

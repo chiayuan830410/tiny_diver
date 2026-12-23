@@ -1,9 +1,9 @@
-import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.133";
-import { coachY } from "../terrain.js?v=1.0.133";
-import { clamp, fmt } from "../util.js?v=1.0.133";
-import { PH } from "../sim/types.js?v=1.0.133";
-import { reconcile } from "./predict.js?v=1.0.133";
-import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.133";
+import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT } from "../rules.js?v=1.0.134";
+import { coachY } from "../terrain.js?v=1.0.134";
+import { clamp, fmt } from "../util.js?v=1.0.134";
+import { PH } from "../sim/types.js?v=1.0.134";
+import { reconcile } from "./predict.js?v=1.0.134";
+import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from "./audio.js?v=1.0.134";
 const creatureIa = (v, now) => {
   const r = (now - v.t) / v.dt;
   return r > 2 ? 1 : clamp(r, 0, 1.25);
@@ -20,6 +20,8 @@ const S = {
   dp: 0,
   ga: 0,
   gw: 0,
+  cd: 0,
+  // 開局倒數還剩幾秒（0 = 已經開始）
   coach: { x: 0, y: coachY(1, 0), st: 0, px: 0, py: 0, rx: 0, ry: 0, dpv: 0, dir: 1 },
   divers: /* @__PURE__ */ new Map(),
   cr: [],
@@ -65,6 +67,7 @@ function resetState() {
   S.dp = 0;
   S.ga = 0;
   S.gw = 0;
+  S.cd = 0;
   S.snapT = 0;
   S.snapN = -1;
   S.caughtAt = S.hurtAt = -9e9;
@@ -89,6 +92,12 @@ function applySnap(s) {
     S.turnAt = now;
     sfx.bell();
   }
+  const cd = s.cd ?? 0;
+  if (cd !== S.cd) {
+    if (cd > 0) sfx.count();
+    else sfx.go();
+  }
+  S.cd = cd;
   S.seed = s.sd;
   S.night = !!s.nt;
   S.air = s.a;
