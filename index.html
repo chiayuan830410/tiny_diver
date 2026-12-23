@@ -111,6 +111,93 @@ body.portrait{align-items:flex-start}
 #panel.res{background:transparent}
 #panel.res .card{background:#0d2b4dd9}
 .out{color:#ff8a8a}
+.off,.desk{display:none}
+.rules+.rules{margin-top:0}
+/* 電腦版：開始、房間、結算改成左右兩欄（規格第 2 節）。手機和窄的視窗不進這一段，維持一條直的卡片 */
+@font-face{font-family:"Cubic 11";src:url(assets/cubic11-subset.woff2) format("woff2");font-display:swap}
+@media (min-width:1000px) and (min-height:500px){
+.desk{display:block}.narrow{display:none}
+#panel{align-items:flex-start;padding:24px 32px}
+#panel:not(.res){background:#1d4f8c url(assets/menu-sea.png) center bottom/cover no-repeat;image-rendering:pixelated;padding-top:max(24px,calc((100vh - 516px)*.14))}
+.card{flex:none;padding:0;max-height:none;overflow:visible;color-scheme:dark}
+.card h1,.card .code{font-family:"Cubic 11",system-ui,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:400}
+.card h1{font-size:48px;line-height:1.1;margin:0}
+.card button{cursor:pointer;margin:0;color:#1c0d00;border-width:3px;transition:filter .1s}
+.card button.alt{color:#fff;border-width:2px}
+.card button:hover{filter:brightness(1.15)}
+.card button:focus-visible,.card input:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
+.card label{font-size:15px;color:#cfe6ff;margin:14px 0 6px}
+.card input{height:48px;margin:0;padding:0 14px;font-size:17px}
+#scrMenu,#scrLobby{position:relative;width:min(1160px,100%);display:grid;grid-template-columns:38% 62%;min-height:516px}
+#scrMenu .colA,#scrLobby .colA,#scrMenu .colB,#scrLobby .colB{padding:26px 30px;display:flex;flex-direction:column;min-width:0}
+#scrMenu .colB,#scrLobby .colB{background:#05182d}
+#scrMenu #btnHost{height:60px;flex:none;margin-top:14px;font-size:21px}
+#btnJoin{height:48px;flex:none;width:auto;padding:0 20px;font-size:17px}
+#scrMenu .soloRow{display:contents}
+#btnSolo{height:48px;flex:none;margin-top:14px;font-size:17px}
+#scrMenu .keys{position:absolute;left:30px;bottom:26px;margin:0;line-height:44px;font-size:15px}
+#btnSndMenu{position:absolute;right:calc(62% + 30px);bottom:26px;width:auto;height:44px;padding:0 14px;font-size:15px;background:transparent}
+#menuMsg{margin:10px 0 48px;font-size:16px}
+#ruleTabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#ruleTabs button{width:auto;height:48px;padding:0 18px;font-size:17px;border:2px solid #5f86b0;background:#0d2b4d;color:#fff}
+#ruleTabs button[aria-selected=true]{background:#ffd400;border-color:#ffd400;color:#1c1500}
+.rules{display:none;margin:0;padding:0;list-style:none;height:398px;overflow-y:auto;font-size:17px;line-height:1.6;color:#e6f1ff}
+.rules.on{display:block}
+.rules li{margin:0;padding:10px 0;border-bottom:2px solid #17385e}
+#scrLobby .codeHint{margin:14px 0 0;padding-top:14px;background:#05182d;border:2px solid #fff;border-bottom:0;text-align:center;font-size:15px}
+#scrLobby .code{margin:0 0 14px;padding:6px 0 18px 12px;background:#05182d;border:2px solid #fff;border-top:0;font-size:72px;line-height:1;letter-spacing:12px;color:#ffd400}
+#btnCopy{height:52px;flex:none;font-size:18px}
+#lobbyLink{margin-top:12px;font-size:15px}
+#btnLeave{position:absolute;left:30px;bottom:26px;width:calc(38% - 60px);height:48px;font-size:17px;background:transparent!important}
+#rosterHead{margin:0 0 16px;font-size:24px;font-weight:700;color:#fff}
+#roster{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:auto}
+#roster .list{display:contents}
+#roster li{box-sizing:border-box;height:52px;margin:0;padding:0 18px;align-items:center;font-size:18px;font-weight:700;background:#0d2b4d}
+#roster li i{width:18px;height:18px;margin-right:14px;vertical-align:-2px;border:0}
+#roster li>span:last-child{font-size:15px;color:#ffd400}
+#lobbyEmpty li{border:2px dashed #46698f;background:none;font-size:16px;font-weight:400;color:#a9c4e0}
+#btnStart{height:76px;flex:none;margin-top:16px;font-size:26px}
+#lobbyMsg{margin:10px 0 0;font-size:16px;text-align:center}
+#btnStart.hidden~#lobbyMsg{padding:26px 0;font-size:24px;font-weight:700;border:2px dashed #46698f}
+#count{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;justify-items:start;gap:4px 36px;margin:16px 0 0;padding:0;height:210px;background:#0d2b4d;border-width:3px}
+#countN{grid-area:1/1/3/2;width:auto!important;height:156px!important}
+#count b{font-size:26px;align-self:end}#count small{font-size:18px}
+#panel.res .card{margin:auto;background:#0d2b4d}
+#scrResult{width:min(1280px,100%);height:min(740px,calc(100vh - 48px));min-height:560px;overflow:hidden;padding:26px 30px;display:grid;column-gap:10px;grid-template:"title title tabs" auto "rank rank page" minmax(60px,auto) "money money page" auto "msg msg page" 1fr "again leave page" auto/minmax(0,1fr) auto minmax(0,1.85fr)}
+#scrResult::before{content:"";grid-area:1/3/-1/4;margin:-26px -30px -26px 20px;background:#091f3a}
+#resTitle{grid-area:title;font-size:44px!important;margin-bottom:16px!important}
+#resTabs{grid-area:tabs;position:relative;margin:0 0 16px 50px;gap:8px}
+#resTabs button{flex:none;width:auto;height:48px;padding:0 22px;font-size:17px;border:2px solid #ffd400;background:#091f3a;color:#fff}
+#resTabs button.on{background:#ffd400;border-color:#ffd400;color:#1c1500}
+#resList,#resList.off{grid-area:rank;display:block;margin:0;min-height:0;overflow-y:auto}
+#resList li{margin:0 0 6px;padding:8px 16px;align-items:center;gap:12px;font-size:17px;border:3px solid #05182d}
+#resList li:first-child:not(.out){border-color:#ffd400;font-weight:700}
+#resList li:first-child:not(.out) span:last-child{color:#ffd400}
+#resList li.out{background:#3a1f33;border-color:#3a1f33;color:#ffc4c4;font-size:15px}
+#resList li:not(.out) span:last-child{font-family:"Cubic 11",system-ui,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:400;font-size:22px}
+#resList li.out span:last-child{text-align:right}
+#resMoney{grid-area:money;font-size:16px;line-height:1.7}
+#resMoney h3{margin:8px 0 2px;font-size:19px}
+#resMoney .row{display:flex;justify-content:space-between}#resMoney .row>*{flex:none}
+#resMoney .row:last-child{margin-top:4px;padding-top:4px;border-top:2px solid #fff;font-size:18px;font-weight:700;color:#ffd400}
+#resMoney .neg{color:#ffb3b3}#resMoney .pos{color:#8dff8d}
+#diveLog .money{display:none}
+#resMsg{grid-area:msg;margin:8px 0;font-size:16px}
+#btnAgain{grid-area:again;height:60px;font-size:21px}
+#btnLeave2{grid-area:leave;width:auto;height:60px;padding:0 24px;font-size:17px}
+#pgDex,#diveLog{grid-area:page;position:relative;min-height:0;margin-left:50px;overflow-y:auto}
+#dexTitle{margin:0 0 10px!important;font-size:17px}
+#dex{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px;margin:0;padding:2px}
+#dex div{padding:5px 4px 8px;font-size:13px}
+#dex div.new{order:-1}#dex div.no{color:#9fb9d6}
+#dex b{font-size:12px;color:#9fc2e6;padding-left:3px}
+#dex canvas{max-height:none;margin:8px auto}
+#diveLog{font-size:16px;line-height:1.7;padding-right:8px}
+#diveLog h3{margin:16px 0 4px;font-size:18px}#diveLog h3:first-child{margin-top:0}
+#diveLog .chips{gap:6px}#diveLog .chips i{padding:3px 9px;font-size:15px}#diveLog .chips i.dim{color:#a9c4e0}
+}
+@media (min-width:1000px) and (max-width:1150px) and (min-height:500px){#ruleTabs button{padding:0 11px;font-size:15px}#scrMenu h1{font-size:40px}#scrMenu .keys{display:none}}
+@media (min-width:1000px) and (min-height:500px) and (max-height:760px){#resTitle{font-size:36px!important;margin-bottom:8px!important}#resList li{margin-bottom:4px;padding:1px 14px;border-width:2px;font-size:15px}#resMoney{font-size:14px;line-height:1.5}#resMoney h3{margin-top:4px;font-size:16px}#resMoney .row:last-child{font-size:16px}#resMsg{margin:4px 0}#btnAgain,#btnLeave2{height:48px;padding-top:0;padding-bottom:0}}
 </style>
 </head>
 <body>
@@ -136,61 +223,85 @@ body.portrait{align-items:flex-start}
 
 <div id="panel">
   <div class="card" id="scrMenu">
+    <div class="colA">
     <h1>偷摸海洋生物</h1>
+    <label class="desk" for="inName">你的名字</label>
     <input id="inName" maxlength="8" placeholder="你的名字" autocomplete="off">
     <button id="btnHost">開房間</button>
+    <label class="desk" for="inCode">朋友的房間碼</label>
     <div class="row">
       <input id="inCode" maxlength="4" placeholder="房間碼" autocomplete="off" autocapitalize="characters">
       <button id="btnJoin" class="alt">加入房間</button>
     </div>
-    <div class="row">
+    <div class="row soloRow">
       <button id="btnSolo" class="alt">單機練習</button>
       <button id="btnSndMenu" class="alt">音效：開</button>
     </div>
+    <p class="desk keys">WASD／方向鍵移動，空白鍵蓄力</p>
     <p class="msg" id="menuMsg"></p>
     <p id="a2hs" class="hidden">想要沒有網址列的全螢幕：按瀏覽器的「分享」→「加入主畫面」，再從主畫面的圖示打開。</p>
-    <ul class="rules">
-      <li>從船上跨步入水，跟著教練下潛，偷摸海洋生物。分數是罰金：保育類（海龜、蘇眉魚、隆頭鸚哥魚、鬼蝠魟、鯨鯊、海豚、藍鯨）30萬。</li>
-      <li>摸法：按住蓄力，放開時手往頭朝的方向伸出去，蓄越久伸越遠。手掃過的每一隻都算分，全部加起來。貼在身上的也摸得到，但不能隔著石頭摸。</li>
-      <li>黃色是教練的視線，在裡面摸到會被抓，倒扣同樣的金額。教練會不定時回頭。視線會被地形和墨汁擋住。</li>
-      <li>離教練越近偷摸成功，加成越高：1 公尺內 ×5、5 公尺 ×3、10 公尺 ×1，中間照比例，10 公尺外不加成。</li>
-      <li>離教練超過 200 公尺，教練會開水推來把全隊抓到一起。</li>
-      <li>同一隻生物摸過後，隔 5 秒可以再摸一次，一樣算分。</li>
-      <li>海膽、水母、獅子魚、海蛇有毒，摸了要付醫藥費。小丑魚、海龜、裸胸鯙可能咬人。</li>
-      <li>礁鯊、小丑砲彈被摸可能衝過來，看到紅色驚嘆號要往旁邊閃。</li>
-      <li>裂唇魚和清潔蝦開清潔站，大魚經過會停下來讓牠清，這時候最好摸。䲟魚吸在鯨鯊、鬼蝠魟身上。比目魚、石狗公、躄魚、葉魚會偽裝，靠近才看得到。石狗公、鰻鯰有毒；刺河豚鼓起來時別再摸；管蟲要從遠處蓄滿才摸得到。</li>
-      <li>碰到就罰：身體或手碰到海床上的珊瑚、海扇，罰 1萬。身體碰到海膽、獅子魚、水母、石狗公、鰻鯰、棘冠海星會受傷。海蛇、藍環章魚、芋螺不主動攻擊，用手摸才算。</li>
-      <li>褐擬鱗魨（泰坦砲彈）護巢：別游到牠正上方，被盯上要水平游開。牛港鰺會好奇地靠過來。</li>
-      <li>上層有大洋性的魚：旗魚、金槍魚快速游過，飛魚貼著水面，受驚會跳出水面滑翔。玻璃魚擠在洞穴、沉船、礁棚底下。</li>
-      <li>海裡有食物鏈：鯊魚、梭魚、海豚、旗魚、金槍魚會衝進魚群，石斑、裸胸鯙、獅子魚埋伏偷襲，章魚吃螃蟹，海龜吃水母。</li>
-      <li>傑克魚、梭魚、小魚都是一隻一隻自己游的：會聚成魚球或排成一群，人靠近會散開，鯊魚衝進去會炸開。</li>
-      <li>教練會不定時搖鈴，10 秒後開始集合。集合 3 秒，不在 3 公尺的圈內每秒罰 1萬。</li>
-      <li>100 bar：教練打浮力袋，那一刻不在 3 公尺內罰 5萬。</li>
-      <li>從打浮力袋、上升、5 米安全停留到出水，都要待在 3 公尺的圈內，離開每秒罰 1萬。</li>
-      <li>海底有大石頭、珊瑚礁、岩拱洞穴、沉船和二戰飛機殘骸。地形是實心的，要找洞鑽。</li>
-      <li>安全停留時教練會灑飼料，魚會聚過來，有時也引來鯊魚。這時候教練一樣會抓人。</li>
-      <li>出水後還有 10 秒可以摸。船到時不在教練 1 公尺內就沒上船，分數歸零。</li>
-      <li>每賺到 500萬，送 10 秒水推，游得更快。</li>
-      <li>圖鑑會累積：摸到過的生物變彩色，下一局還在。</li>
-      <li>電腦：WASD／方向鍵移動，空白鍵蓄力。手機：左邊拖曳移動，右邊「摸」鍵蓄力。</li>
-    </ul>
+    </div>
+    <div class="colB" id="rulesBox">
+      <div id="ruleTabs" class="desk" role="tablist" aria-label="規則分類"><button type="button" role="tab" id="rt0" aria-controls="rg0" aria-selected="true">基本玩法</button><button type="button" role="tab" id="rt1" aria-controls="rg1" aria-selected="false">教練</button><button type="button" role="tab" id="rt2" aria-controls="rg2" aria-selected="false">上升和回船</button><button type="button" role="tab" id="rt3" aria-controls="rg3" aria-selected="false">危險</button><button type="button" role="tab" id="rt4" aria-controls="rg4" aria-selected="false">海裡的生物</button></div>
+      <ul class="rules on" id="rg0" aria-labelledby="rt0">
+        <li>從船上跨步入水，跟著教練下潛，偷摸海洋生物。分數是罰金：保育類（海龜、蘇眉魚、隆頭鸚哥魚、鬼蝠魟、鯨鯊、海豚、藍鯨）30萬。</li>
+        <li>摸法：按住蓄力，放開時手往頭朝的方向伸出去，蓄越久伸越遠。手掃過的每一隻都算分，全部加起來。貼在身上的也摸得到，但不能隔著石頭摸。</li>
+        <li>同一隻生物摸過後，隔 5 秒可以再摸一次，一樣算分。</li>
+        <li>每賺到 500萬，送 10 秒水推，游得更快。</li>
+        <li>圖鑑會累積：摸到過的生物變彩色，下一局還在。</li>
+        <li>電腦：WASD／方向鍵移動，空白鍵蓄力。手機：左邊拖曳移動，右邊「摸」鍵蓄力。</li>
+      </ul>
+      <ul class="rules" id="rg1" aria-labelledby="rt1">
+        <li>黃色是教練的視線，在裡面摸到會被抓，倒扣同樣的金額。教練會不定時回頭。視線會被地形和墨汁擋住。</li>
+        <li>離教練越近偷摸成功，加成越高：1 公尺內 ×5、5 公尺 ×3、10 公尺 ×1，中間照比例，10 公尺外不加成。</li>
+        <li>離教練超過 200 公尺，教練會開水推來把全隊抓到一起。</li>
+        <li>教練會不定時搖鈴，10 秒後開始集合。集合 3 秒，不在 3 公尺的圈內每秒罰 1萬。</li>
+      </ul>
+      <ul class="rules" id="rg2" aria-labelledby="rt2">
+        <li>100 bar：教練打浮力袋，那一刻不在 3 公尺內罰 5萬。</li>
+        <li>從打浮力袋、上升、5 米安全停留到出水，都要待在 3 公尺的圈內，離開每秒罰 1萬。</li>
+        <li>安全停留時教練會灑飼料，魚會聚過來，有時也引來鯊魚。這時候教練一樣會抓人。</li>
+        <li>出水後還有 10 秒可以摸。船到時不在教練 1 公尺內就沒上船，分數歸零。</li>
+      </ul>
+      <ul class="rules" id="rg3" aria-labelledby="rt3">
+        <li>海膽、水母、獅子魚、海蛇有毒，摸了要付醫藥費。小丑魚、海龜、裸胸鯙可能咬人。</li>
+        <li>礁鯊、小丑砲彈被摸可能衝過來，看到紅色驚嘆號要往旁邊閃。</li>
+        <li>碰到就罰：身體或手碰到海床上的珊瑚、海扇，罰 1萬。身體碰到海膽、獅子魚、水母、石狗公、鰻鯰、棘冠海星會受傷。海蛇、藍環章魚、芋螺不主動攻擊，用手摸才算。</li>
+        <li>褐擬鱗魨（泰坦砲彈）護巢：別游到牠正上方，被盯上要水平游開。牛港鰺會好奇地靠過來。</li>
+      </ul>
+      <ul class="rules" id="rg4" aria-labelledby="rt4">
+        <li>裂唇魚和清潔蝦開清潔站，大魚經過會停下來讓牠清，這時候最好摸。䲟魚吸在鯨鯊、鬼蝠魟身上。比目魚、石狗公、躄魚、葉魚會偽裝，靠近才看得到。石狗公、鰻鯰有毒；刺河豚鼓起來時別再摸；管蟲要從遠處蓄滿才摸得到。</li>
+        <li>上層有大洋性的魚：旗魚、金槍魚快速游過，飛魚貼著水面，受驚會跳出水面滑翔。玻璃魚擠在洞穴、沉船、礁棚底下。</li>
+        <li>海裡有食物鏈：鯊魚、梭魚、海豚、旗魚、金槍魚會衝進魚群，石斑、裸胸鯙、獅子魚埋伏偷襲，章魚吃螃蟹，海龜吃水母。</li>
+        <li>傑克魚、梭魚、小魚都是一隻一隻自己游的：會聚成魚球或排成一群，人靠近會散開，鯊魚衝進去會炸開。</li>
+        <li>海底有大石頭、珊瑚礁、岩拱洞穴、沉船和二戰飛機殘骸。地形是實心的，要找洞鑽。</li>
+      </ul>
+    </div>
   </div>
   <div class="card hidden" id="scrLobby">
+    <div class="colA">
     <h1>房間</h1>
+    <p class="desk codeHint">把房間碼告訴朋友</p>
     <div class="code" id="lobbyCode"></div>
     <button id="btnCopy" class="alt">複製邀請連結</button>
     <p id="lobbyLink" style="word-break:break-all;-webkit-user-select:text;user-select:text"></p>
-    <ul class="list" id="lobbyList"></ul>
+    </div>
+    <div class="colB">
+    <p class="desk" id="rosterHead"></p>
+    <div id="roster"><ul class="list" id="lobbyList"></ul><ul class="list desk" id="lobbyEmpty"></ul></div>
     <button id="btnStart">開始下潛</button>
     <div id="count" class="hidden"><b>遊戲要開始了！</b><canvas id="countN"></canvas><small>準備下水</small></div>
     <p class="msg" id="lobbyMsg"></p>
+    </div>
     <button id="btnLeave" class="alt">離開</button>
   </div>
   <div class="card hidden" id="scrResult">
     <h1 id="resTitle">上船結算</h1>
-    <div id="resTabs"><button data-pg="0" class="on">名次與圖鑑</button><button data-pg="1">潛水日誌</button></div>
-    <div class="pg" id="pgRank"><ul class="list" id="resList"></ul><p id="dexTitle" style="margin-top:8px;font-weight:700;color:#fff"></p><div id="dex"></div></div>
-    <div class="pg hidden" id="pgLog"><div id="diveLog"></div></div>
+    <div id="resTabs"><button data-pg="0" class="on"><span class="narrow">名次與圖鑑</span><span class="desk">圖鑑</span></button><button data-pg="1">潛水日誌</button></div>
+    <ul class="list" id="resList"></ul>
+    <div class="desk" id="resMoney"></div>
+    <div id="pgDex"><p id="dexTitle" style="margin-top:8px;font-weight:700;color:#fff"></p><div id="dex"></div></div>
+    <div id="diveLog" class="off"></div>
     <button id="btnAgain">再潛一支</button>
     <p class="msg" id="resMsg"></p>
     <button id="btnLeave2" class="alt">離開</button>
@@ -198,6 +309,6 @@ body.portrait{align-items:flex-start}
 </div>
 
 <script src="js/peerjs.min.js"></script>
-<script type="module" src="js/main.js?v=1.0.138"></script>
+<script type="module" src="js/main.js?v=1.0.139"></script>
 </body>
 </html>

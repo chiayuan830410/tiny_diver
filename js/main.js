@@ -1,18 +1,18 @@
-import { $, qs, store } from "./client/dom.js?v=1.0.138";
-import { S } from "./client/state.js?v=1.0.138";
-import { initInput } from "./client/input.js?v=1.0.138";
-import { unlockAudio, setSound, soundOn, dpvMusicOn } from "./client/audio.js?v=1.0.138";
-import { resize } from "./client/view.js?v=1.0.138";
-import { drawGame } from "./client/render.js?v=1.0.138";
-import { drawIdle, drawResult, RES } from "./client/scenes.js?v=1.0.138";
-import { updateHud, updateNetHud } from "./client/hud.js?v=1.0.138";
-import { showScreen, menuMsg, updateTouchUI, showResultPage } from "./client/ui.js?v=1.0.138";
-import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet } from "./client/net.js?v=1.0.138";
-import * as terrain from "./terrain.js?v=1.0.138";
-import * as rules from "./rules.js?v=1.0.138";
-import { SPECIES, SP } from "./species.js?v=1.0.138";
-import { addCreature } from "./sim/creatures.js?v=1.0.138";
-import { school } from "./sim/spawn.js?v=1.0.138";
+import { $, qs, store } from "./client/dom.js?v=1.0.139";
+import { S } from "./client/state.js?v=1.0.139";
+import { initInput } from "./client/input.js?v=1.0.139";
+import { unlockAudio, setSound, soundOn, dpvMusicOn } from "./client/audio.js?v=1.0.139";
+import { resize } from "./client/view.js?v=1.0.139";
+import { drawGame } from "./client/render.js?v=1.0.139";
+import { drawIdle, drawResult, RES } from "./client/scenes.js?v=1.0.139";
+import { updateHud, updateNetHud } from "./client/hud.js?v=1.0.139";
+import { showScreen, menuMsg, updateTouchUI, showResultPage, showRules } from "./client/ui.js?v=1.0.139";
+import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet } from "./client/net.js?v=1.0.139";
+import * as terrain from "./terrain.js?v=1.0.139";
+import * as rules from "./rules.js?v=1.0.139";
+import { SPECIES, SP } from "./species.js?v=1.0.139";
+import { addCreature } from "./sim/creatures.js?v=1.0.139";
+import { school } from "./sim/spawn.js?v=1.0.139";
 const inName = $("inName"), inCode = $("inCode");
 $("btnCopy").onclick = async () => {
   const b = $("btnCopy"), url = b.dataset.url || "";
@@ -41,6 +41,9 @@ $("btnCopy").onclick = async () => {
 };
 $("resTabs").querySelectorAll("button").forEach((b, i) => {
   b.onclick = () => showResultPage(i);
+});
+$("ruleTabs").querySelectorAll("button").forEach((b, i) => {
+  b.onclick = () => showRules(i);
 });
 const standalone = matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches || navigator.standalone === true;
 const root = document.documentElement, canFs = !!(root.requestFullscreen || root.webkitRequestFullscreen);
