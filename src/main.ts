@@ -1,6 +1,6 @@
 // 進入點：把按鈕接到功能上，啟動畫面迴圈。
 import { $, qs, store } from './client/dom.js';
-import { S } from './client/state.js';
+import { S, creaturePos } from './client/state.js';
 import { initInput } from './client/input.js';
 import { unlockAudio, setSound, soundOn, dpvMusicOn } from './client/audio.js';
 import { resize } from './client/view.js';
@@ -80,4 +80,4 @@ addEventListener('orientationchange', () => setTimeout(resize, 200));
 resize(); showScreen('scrMenu'); requestAnimationFrame(frame);
 
 // 給自動測試用
-(window as any).__dtg = { dpvMusicOn, S, NET, HOST, RES, terrain, rules, SPECIES, SP, addCreature, school };
+(window as any).__dtg = { dpvMusicOn, creaturePos, S, NET, HOST, RES, terrain, rules, SPECIES, SP, addCreature, school };

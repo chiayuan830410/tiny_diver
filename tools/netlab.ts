@@ -1,10 +1,10 @@
 // 量加入的人在爛網路下看到什麼（規格 1「模擬爛網路」）：node tools/netlab.ts "lag=150&jit=40&loss=5"
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 import { chromium, type ViewportSize } from 'playwright-core'; import { PeerServer } from 'peer';
-/** 每一幀記下來的：時間、自己畫出來的位置 x y、房主算的位置 x y、生物的 [id, x, y] */
+/** 每一幀記下來的：時間、自己畫出來的位置 x y、房主算的位置 x y、畫面內生物的 [id, x, y] */
 type Frame = [number, number, number, number, number, [number, number, number][]];
 declare global { interface Window { __log: Frame[] } }
-const ROOT = new URL('..', import.meta.url).pathname, extra = process.argv[2] || '', PORT = 9301, PP = 9300;
+const ROOT = new URL('../dist/', import.meta.url).pathname, extra = process.argv[2] || '', PORT = 9301, PP = 9300;
 const types: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.map': 'application/json' };
 const web = http.createServer((q, r) => { let p = decodeURIComponent(q.url!.split('?')[0]); if (p === '/') p = '/index.html'; fs.readFile(path.join(ROOT, p), (e, b) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); r.end(b); } }); }).listen(PORT, '127.0.0.1');
 const ps = PeerServer({ port: PP, host: '127.0.0.1', path: '/' });
@@ -22,7 +22,7 @@ const gid = await guest.evaluate(() => __dtg.S.myId);
 // 房主的潛水員跟著教練；客人照腳本游
 await host.evaluate(() => setInterval(() => { const g = __dtg.HOST.g; if (!g) return; const d = g.divers.get('H')!; d.x = g.coach.x - 20; d.y = g.coach.y + 4; g.air = 180; g.tl = 100; }, 100));
 // 每一幀記：自己畫出來的位置、畫面上生物的位置
-await guest.evaluate(() => { const L: Frame[] = window.__log = []; const f = () => { const S = __dtg.S, d = S.divers.get(S.myId), now = performance.now(); if (d) L.push([now, d.rx, d.ry, d.x, d.y, S.cr.slice(0, 40).map(v => { const r = (now - v.t) / v.dt, ia = r > 2 ? 1 : Math.max(0, Math.min(1.25, r)); return [v.s[0], v.px + (v.s[2] - v.px) * ia, v.py + (v.s[3] - v.py) * ia]; })]); requestAnimationFrame(f); }; requestAnimationFrame(f); });
+await guest.evaluate(() => { const L: Frame[] = window.__log = []; const f = () => { const S = __dtg.S, d = S.divers.get(S.myId), now = performance.now(); if (d) L.push([now, d.rx, d.ry, d.x, d.y, S.cr.filter(v => Math.abs(v.s[2] - d.rx) < 130 && Math.abs(v.s[3] - d.ry) < 60).slice(0, 60).map(v => { const [x, y] = __dtg.creaturePos(v, now); return [v.s[0], x, y]; })]); requestAnimationFrame(f); }; requestAnimationFrame(f); });
 await guest.waitForTimeout(1500);
 const t0 = await guest.evaluate(() => performance.now());
 await guest.keyboard.down('KeyD'); await guest.waitForTimeout(3000); await guest.keyboard.up('KeyD'); await guest.waitForTimeout(1500);
@@ -42,7 +42,12 @@ console.log('放開後被往回拉的幀數', back, '；往左停下後被往右
 const end = L[L.length - 1]; console.log('最後畫面位置和房主差', Math.hypot(end[1] - hp[0], end[2] - hp[1]).toFixed(1), 'px');
 const fdt = v.map(r => r[2]).sort((a, b) => a - b); console.log('每幀間隔 ms 中位', fdt[fdt.length >> 1].toFixed(1), '95%', fdt[Math.floor(fdt.length * .95)].toFixed(1), '最大', fdt[fdt.length - 1].toFixed(1));
 // 生物：每一幀的位移，相鄰兩幀位移差超過 2px 算一次「跳」
-let jumps = 0, n = 0, big = 0; const prev = new Map(), pv = new Map();
+let jumps = 0, n = 0, big = 0; const prev = new Map(), pv = new Map(), prev2 = new Map<number, [number, number]>();
 for (const r of L) { for (const [id, x, y] of r[5]) { const p = prev.get(id); if (p) { const d = Math.hypot(x - p[0], y - p[1]), q = pv.get(id); if (q !== undefined) { n++; if (Math.abs(d - q) > 2) jumps++; if (d > 6) big++; } pv.set(id, d); } prev.set(id, [x, y]); } }
 console.log(`生物：${n} 個取樣，相鄰兩幀位移差 > 2px 的 ${jumps}（${(jumps / n * 100).toFixed(2)}%），單幀移動 > 6px 的 ${big}（${(big / n * 100).toFixed(2)}%）`);
+// 生物：正在游的中途停住（前後半秒都在游，這一幀卻沒動）。快照晚到、畫面沒有東西可以補的時候會這樣
+let stall = 0, moving = 0; const hist = new Map<number, number[]>();
+for (const r of L) for (const [id, x, y] of r[5]) { const p = prev2.get(id); if (p) { const h = hist.get(id) ?? []; h.push(Math.hypot(x - p[0], y - p[1])); hist.set(id, h); } prev2.set(id, [x, y]); }
+for (const h of hist.values()) for (let i = 15; i < h.length - 15; i++) { let path = 0; for (let k = i - 15; k <= i + 15; k++) path += h[k]; if (path > 3) { moving++; if (h[i] < 0.005) stall++; } }   // 前後半秒內有游超過 3 像素的才算「游動中」
+console.log(`生物：游動中的 ${moving} 幀裡，停住沒動的 ${stall} 幀（${(stall / Math.max(1, moving) * 100).toFixed(1)}%）`);
 await browser.close(); web.close(); (ps as { close?: () => void }).close?.(); process.exit(0);
