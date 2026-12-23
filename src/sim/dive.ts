@@ -4,7 +4,7 @@ import {
   GATHER_GAP, GATHER_WARN, GATHER_T, RING_M, RING_FINE, MID_FINE, MUSTER_MAX, FREE_GRACE, BOARD_M, PXM,
   SHORE_ENTRY_T, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, COACH_SPEED,
 } from '../rules.js';
-import { coachY, coachTargetY, sandY, solidAt, SHORE_START_X, SHORE_STOP_X, SHORE_EXIT_X } from '../terrain.js';
+import { coachY, coachTargetY, sandY, solidAt, shoreStartX, shoreStopX, shoreExitX } from '../terrain.js';
 import { randIn, r1, hash } from '../util.js';
 import { Game, Diver, PH, Player, Result } from './types.js';
 import { coachDist, coachGo, chasing, mustering } from './coach.js';
@@ -30,7 +30,7 @@ export function stepEntry(g: Game, d: Diver, i: number, dt: number): void {
   if (g.seed < 0) {   // 岸潛：從沙灘走進水裡，走到水深約 2 公尺才能操作
     const sx = -34 - i * 9, t = SHORE_ENTRY_T - d.lock;
     if (t <= 0) { d.x = sx; d.y = sandY(g.seed, sx) - 5; return; }
-    const u = Math.min(1, t / SHORE_ENTRY_T), ex = SHORE_START_X - i * 8;
+    const u = Math.min(1, t / SHORE_ENTRY_T), ex = shoreStartX(g.seed) - i * 8;
     d.x = sx + (ex - sx) * u; d.y = sandY(g.seed, d.x) - 5; d.face = 1;
     if (d.lock <= 0) g.ev.push(['s', d.id, r1(d.x), r1(d.y)]);
     return;
@@ -79,7 +79,7 @@ export function stepDive(g: Game, dt: number): void {
       };
       if (g.ph === PH.DEPLOY) {   // 回程：130 → 50 bar。教練在 coach.ts 照進度表游；50 bar 還沒到岸邊就直接游過去
         g.air = shoreAir(g.et);
-        if (g.et >= SHORE_BACK_T && !chasing(c) && swim(SHORE_EXIT_X)) { g.ph = PH.BOAT; g.pt = SURF_T; }   // 到岸邊：等 10 秒讓大家靠過來
+        if (g.et >= SHORE_BACK_T && !chasing(c) && swim(shoreExitX(g.seed))) { g.ph = PH.BOAT; g.pt = SURF_T; }   // 到岸邊：等 10 秒讓大家靠過來
       } else { g.air = shoreAir(g.et); if ((g.pt -= dt) <= 0) { g.pt = 0; g.over = true; } }   // 10 秒到：在教練旁邊的一起上岸（結算畫面）
     } else if (g.ph === PH.DEPLOY) {
       if (g.dp < 1) g.dp = Math.min(1, g.dp + dt / DEPLOY_T);   // 先打浮力袋，袋子到水面後才上升

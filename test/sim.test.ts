@@ -16,7 +16,7 @@ const { results } = await import('../dist/js/sim/dive.js' + V) as typeof import(
 const { makeSnap, snapFor, LOOK } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
 const { PH } = await import('../dist/js/sim/types.js' + V) as typeof import('../src/sim/types.js');
 const { SPECIES, SP } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
-const { solidAt, landmark, LM_SOLID, groundY, lineBlocked, gh, feature, coralAt, terrainLab, ZONE } = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
+const { solidAt, landmark, LM_SOLID, groundY, lineBlocked, gh, feature, coralAt, terrainLab, ZONE, floorY } = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
 const R = await import('../dist/js/rules.js' + V) as typeof import('../src/rules.js');
 const { bonusMult, fmt, rngLab, useRng, rnd } = await import('../dist/js/util.js' + V) as typeof import('../src/util.js');
 
@@ -602,6 +602,21 @@ test('深度和水面：沒有生物露出水面、離常出現的深度超過 3
   assert.ok(pinned / schoolN < 0.02, `魚群貼在地板上的比例 ${(pinned / schoolN * 100).toFixed(1)}%（${pinned}／${schoolN}）`);
 });
 
+test('岸潛的地形：每一局平底的水深在 8～18 公尺之間、各局不一樣；斜坡下到那裡就變平；大地形的頂端在水面下 2 公尺以深', () => {
+  const depths: number[] = []; let lms = 0;
+  for (let seed = -1; seed >= -150; seed--) {
+    const f = floorY(seed); depths.push(f / R.PXM);
+    assert.ok(Math.abs(groundY(seed, R.SHORE_SLOPE + 5000) + gh(seed, R.SHORE_SLOPE + 5000) - f) < 40, '斜坡之後是平底');
+    assert.ok(f / R.PXM >= R.SHORE_DEPTH_M[0] - 0.1 && f / R.PXM <= R.SHORE_DEPTH_M[1] + 0.1, `種子 ${seed} 的平底 ${(f / R.PXM).toFixed(1)} 公尺`);
+    for (let z = 0; z < 6; z++) { const L = landmark(seed, z); if (!L) continue; lms++;
+      let top = f; for (let x = L.x; x <= L.x + L.w; x += 4) for (let y = f - 1; y > 0; y -= 2) if (solidAt(seed, x, y, 1, 0.5)) top = Math.min(top, y);
+      assert.ok(top >= R.SHORE_MIN - 1, `種子 ${seed} 的大地形 ${L.type} 頂端離水面 ${(top / R.PXM).toFixed(1)} 公尺`); }
+  }
+  assert.ok(Math.min(...depths) < 9.5 && Math.max(...depths) > 16.5, `各局的深度有散開：${Math.min(...depths).toFixed(1)}～${Math.max(...depths).toFixed(1)}`);
+  assert.ok(lms > 50, '水夠深的那幾局還是有大地形：' + lms);
+  assert.equal(floorY(21), R.SAND_Y, '船潛不變，還是 30 公尺');
+});
+
 test('岸潛：走進水裡 → 下潛 126 秒（200→130 bar）→ 回頭 → 游回岸邊 144 秒（130→50 bar）→ 岸邊等 10 秒 → 上岸；生物不在海床裡、不露出水面、離常出現的深度遠的很少、魚群不貼地', () => {
   let n = 0, sky: Record<string, number> = {}, out: Record<string, number> = {}, nOut = 0, nD = 0, rock: Record<string, number> = {}, pinned = 0, schoolN = 0, coachRock = 0;
   for (const seed of [-3, -21, -77]) {
@@ -635,7 +650,9 @@ test('岸潛：走進水裡 → 下潛 126 秒（200→130 bar）→ 回頭 → 
     assert.ok(Math.abs(airTurn - 130) < 0.5, '回頭時 130 bar：' + airTurn); assert.equal(dirTurn, -1, '教練掉頭往岸邊');
     assert.ok(tBoat - tTurn >= R.SHORE_BACK_T - 0.1 && tBoat - tTurn < R.SHORE_BACK_T + 20, '游回岸邊 ' + (tBoat - tTurn).toFixed(1) + ' 秒');
     assert.ok(Math.abs(t - tBoat - R.SURF_T) < 0.2, '岸邊等 ' + (t - tBoat).toFixed(1) + ' 秒'); assert.ok(g.air < 46 && g.air > 42, '等上岸的 10 秒照樣耗氣：' + g.air.toFixed(1));
-    assert.ok(maxY / R.PXM > 10 && maxY / R.PXM < 30.5, '沿斜坡下去，最深 ' + (maxY / R.PXM).toFixed(1));   // 規格沒有規定岸潛要到多深（教練自己配速、會停下來介紹）
+    const floorM = floorY(seed) / R.PXM;   // 這一局平底的水深（8～18 公尺，每局不一樣）
+    assert.ok(floorM >= R.SHORE_DEPTH_M[0] - 0.1 && floorM <= R.SHORE_DEPTH_M[1] + 0.1, '平底的水深在規格的範圍內：' + floorM.toFixed(1));
+    assert.ok(maxY / R.PXM > floorM - 4 && maxY / R.PXM < floorM, '沿斜坡下去，教練最深 ' + (maxY / R.PXM).toFixed(1) + '，平底 ' + floorM.toFixed(1));   // 教練離海床約 2 公尺
     assert.ok(g.coach.y <= R.SURFACE_Y + 20, '教練最後在岸邊淺水 ' + g.coach.y);
     assert.equal(results(g, [{ id: 'P0', name: 'a', ci: 0 }, { id: 'P1', name: 'b', ci: 1 }])[0].out, false, '跟著教練的人有上岸');
   }
@@ -956,7 +973,7 @@ test('快照瘦身：照著收的人拼起來，畫面內的跟完整的一模�
 });
 
 test('岸潛 50 bar 以下還有人離太遠：教練把整團抓成一串拖回岸邊才放；離教練遠不再罰錢（規格 6、7）', async () => {
-  const { SHORE_EXIT_X } = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
+  const { shoreExitX } = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
   terrainLab.leftBare = false;
   try {
     const run = (g: Game, s: number) => { for (let i = 0; i < s * 30; i++) { stepGame(g, 1 / 30); g.ev.length = 0; } };
@@ -969,7 +986,7 @@ test('岸潛 50 bar 以下還有人離太遠：教練把整團抓成一串拖回
     run(g, 0.2); assert.ok(g.air <= R.SHORE_HAUL_AIR, '氣瓶 ' + g.air.toFixed(0)); assert.ok(c.round, '有人超過 200 公尺：開始抓人');
     assert.ok(until(g, () => c.haul), '兩個都抓到，不放'); assert.equal(c.tow!.length, 2); assert.ok(a.tow && b.tow);
     run(g, 3); assert.equal(c.dir, -1, '拖回岸邊時臉朝岸邊');
-    assert.ok(until(g, () => !c.round), '拖到岸邊放開'); assert.ok(Math.abs(c.x - SHORE_EXIT_X) < 4, '教練在上岸的位置 ' + (c.x - SHORE_EXIT_X).toFixed(0));
+    assert.ok(until(g, () => !c.round), '拖到岸邊放開'); assert.ok(Math.abs(c.x - shoreExitX(g.seed)) < 4, '教練在上岸的位置 ' + (c.x - shoreExitX(g.seed)).toFixed(0));
     assert.ok(!a.tow && !b.tow && Math.abs(a.x - c.x) < 40 && Math.abs(b.x - c.x) < 40, '兩個人都在岸邊 ' + [a.x - c.x, b.x - c.x].map(v => v.toFixed(0)));
     assert.ok(until(g, () => g.over, 30), '接著照原本的流程上岸');
     assert.ok(g.air < 48 && g.air > 20, '多花的時間照樣耗氣，上岸時低於 50 bar：' + g.air.toFixed(0));
