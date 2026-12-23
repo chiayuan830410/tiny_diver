@@ -49,7 +49,7 @@
 
 ## 程式寫法
 - 所有手寫的程式都用 TypeScript：遊戲程式、測試、工具、build 腳本都是。
-  不新增手寫的 .js／.mjs 檔。唯一的例外是 js/，它是 build 產生的成品，不是手寫的。
+  不新增手寫的 .js／.mjs 檔。
 - KISS、DRY、YAGNI、SOLID。
 - 物種的屬性用資料定義（species.ts 的欄位），不要用中文名字比對。
 - 可調的數字（距離、秒數、機率、罰金）放 src/rules.ts，並註明單位，不寫死在邏輯裡。
@@ -65,6 +65,8 @@
 - src/sim/：遊戲規則（房主算的）。coach 教練、creatures 生物、boids 魚群、
   touch 摸魚、dive 潛水流程、spawn 生成、snapshot 傳給玩家的畫面資料。
 - src/client/：畫面和連線。render 畫圖、net 連線、predict 本地先動、hud 介面。
-- js/：build 產生的，不要手改。但要一起 commit（GitHub Pages 直接用它）。
+- dist/：`npm run build` 產生的整個網站（dist/js/ 是轉好的程式），不進 repo、不要手改。
+  上線的版本由 GitHub 在合併進 main 時自己 build。網站多了新的靜態檔（圖、字型）要加進 build.ts 的 STATIC。
+- index.html：網頁本身，build 不會改它（版本號是寫進 dist/ 裡那一份）。
 - test/sim.test.ts：規則測試。test/e2e.ts：瀏覽器測試。
 - tools/：整理物種資料、量連線的工具。

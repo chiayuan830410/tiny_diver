@@ -6,7 +6,7 @@ D = {}
 for f in sorted(glob.glob('tools/depths/*.json')):
     for x in json.load(open(f)):
         if x.get('key'): D[x['key']] = x
-names = dict(l.split('\t') for l in subprocess.check_output(['node', '-e', "import('./js/species.js').then(m=>console.log(m.SPECIES.map(s=>s.key+'\\t'+s.name).join('\\n')))"]).decode().strip().split('\n'))
+names = dict(l.split('\t') for l in subprocess.check_output(['node', '-e', "import('./dist/js/species.js').then(m=>console.log(m.SPECIES.map(s=>s.key+'\\t'+s.name).join('\\n')))"]).decode().strip().split('\n'))
 DEEP = 27   # 野外比遊戲的海（30 公尺）還深的：放在最深的這一段
 out, rows, none, deep = {}, [], [], []
 for k, n in names.items():
