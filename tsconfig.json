@@ -6,6 +6,8 @@
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "types": ["node"],
     "strict": true,
+    // 測試、工具、build 腳本是 Node 直接執行的，Node 只會把型別擦掉；擦不掉的寫法（enum 之類）在型別檢查就擋下來，不要等到執行才壞
+    "erasableSyntaxOnly": true,
     "noEmit": true,
     "skipLibCheck": true
   },
