@@ -94,7 +94,8 @@ try {
 
 
   // 客人摸一隻放在面前的海星（教練看不到的位置），兩邊分數一致
-  await host.evaluate(([id, BOTTOM]) => { const g = __dtg.HOST.g, d = g.divers.get(id); g.ph = BOTTOM; g.noSpawn = true; g.cr.length = 0; g.coach.stop = 1e9; g.coach.timer = 1e9; g.coach.st = 0; g.gt = 1e9; g.coach.x = 0; g.coach.y = 180;
+  // 教練這一局往哪邊帶是隨機的：固定朝右，客人才一定在他背後，不然往左的那幾局會被看到、算被抓
+  await host.evaluate(([id, BOTTOM]) => { const g = __dtg.HOST.g, d = g.divers.get(id); g.ph = BOTTOM; g.noSpawn = true; g.cr.length = 0; g.coach.stop = 1e9; g.coach.timer = 1e9; g.coach.st = 0; g.gt = 1e9; g.coach.x = 0; g.coach.y = 180; g.coach.dir = 1;
     d.x = -40; d.y = 180; d.face = 1; __dtg.addCreature(g, 'star', d.x + 22, d.y); }, [gid, PH.BOTTOM]);
   await guest.keyboard.down('Space'); await guest.waitForTimeout(1200); await guest.keyboard.up('Space'); await guest.waitForTimeout(800);
   const sc = await host.evaluate(id => __dtg.HOST.g.divers.get(id).score, gid);
