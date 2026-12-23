@@ -5,10 +5,13 @@ import { readdirSync, statSync, rmSync, mkdirSync, readFileSync, writeFileSync, 
 import { execSync } from 'node:child_process';
 import { join } from 'node:path';
 
-// 版本（v1.0.231 這種）：前兩個數字寫在 package.json 的 release，由人決定什麼時候進位；
-// 最後一個數字是 git 的 commit 數，不用記在檔案裡，所以兩個人同時開發也不會互相衝突（規格 12「版本號」）。
+// 版本（v2.0.7 這種）：前兩個數字寫在 package.json 的 release，由人決定什麼時候進位；
+// 最後一個數字是「release 那一行上次被改之後」有幾個 commit，所以一進位就從頭數，也不用記在檔案裡（規格 12「版本號」）。
 // 這個版本寫進每個 import 的網址和 index.html（瀏覽器就不會把新舊檔案混在一起用），畫面右下角的浮水印也顯示它
-const VER = `${JSON.parse(readFileSync('package.json', 'utf8')).release}.${execSync('git rev-list --count HEAD', { encoding: 'utf8' }).trim()}`;
+const git = (cmd: string) => execSync('git ' + cmd, { encoding: 'utf8' }).trim();
+const RELEASE: string = JSON.parse(readFileSync('package.json', 'utf8')).release;
+const since = git(`log -1 --format=%H -S"\\"release\\": \\"${RELEASE}\\"" -- package.json`);   // 把 release 改成現在這個值的那個 commit；還沒 commit 就是空的
+const VER = `${RELEASE}.${since ? git(`rev-list --count ${since}..HEAD`) : '0'}`;
 if (!/^\d+\.\d+\.\d+$/.test(VER)) throw new Error(`版本號算不出來：${VER}（package.json 要有 release，而且要在完整的 git 目錄裡 build）`);
 const walk = (dir: string): string[] => readdirSync(dir).flatMap(f => { const p = join(dir, f); return statSync(p).isDirectory() ? walk(p) : p.endsWith('.ts') ? [p] : []; });
 const OUT = 'dist';
