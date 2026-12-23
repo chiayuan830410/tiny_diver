@@ -99,6 +99,7 @@ export const SPAWN_R = 270;                   // 每個潛水員和教練周圍�
 export const FREE_R = 480;                    // 離所有人都超過這個距離就釋放
 export const ACTIVE_R = 270;                  // 只計算潛水員周圍這個範圍內的生物
 export const VIEW_X = 210, VIEW_Y = 270;      // 只傳送玩家周圍這個範圍內的生物
+export const FLOOR_SHIFT = 12;                // 貼地的生物（species.ts 的 floor）：為了找平坦、不壓到珊瑚的地方，最多往左右挪幾像素（約 1.3 公尺）
 export const ROOF_GAP = 10;                   // 魚離頭上的岩頂至少要多遠（像素，約 1 公尺）
 export const ZONE_SCHOOLS_MEAN = 2.5;         // 每一段海域會出現幾種魚群：常態分布的平均
 export const ZONE_SCHOOLS_BASE = 15;              // 上面的平均和標準差是名單 15 種時的數字；名單變長就等比例放大

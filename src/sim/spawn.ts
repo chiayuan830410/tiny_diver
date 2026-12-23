@@ -1,8 +1,8 @@
 // 生物在哪裡出現：跟著棲地（海床每 40px 一格的小地形、每 480px 一處的大地形）生成，每格只生成一次。
 // 魚群不是一個東西：school() 只是在同一個地方放下很多隻單獨的魚，之後怎麼游由每隻自己決定（見 boids.ts）。
 import { SPECIES, SP } from '../species.js';
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from '../rules.js';
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from '../terrain.js';
+import { RARITY, CELLS_PER_DIVE, FLOOR_SHIFT, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from '../rules.js';
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY, coralAt } from '../terrain.js';
 import { hash, rnd } from '../util.js';
 import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
@@ -26,8 +26,24 @@ function place(g: Game, key: string, x: number, y: number, init: Partial<Creatur
   if (ok) { c.cell = curCell; c.lmz = curLm; } else { g.cr.length = n; c.dead = true; }   // 不放：回傳的那隻不在海裡
   return c;
 }
-/** 不動的：放在指定位置 */
-const still = (g: Game, key: string, x: number, y: number, init: Partial<Creature> = {}) => place(g, key, x, freeY(g, key, x, y), init);
+/** 貼著地面的位置：從 (x, y) 往下放到碰到實心的表面為止；左右 FLOOR_SHIFT 內挑身體底下最平、不壓到珊瑚的地方 */
+function onFloor(g: Game, key: string, x: number, y: number): { x: number; y: number } {
+  const s = SPECIES[SP[key]]; let best = { x, y }, low = Infinity;
+  for (let d = 0; d <= FLOOR_SHIFT; d += 2) for (const q of d ? [x + d, x - d] : [x]) {
+    let v = freeY(g, key, q, y);
+    while (v < SAND_Y && !solidAt(g.seed, q, v + 0.5, s.hw, s.hh)) v += 0.5;
+    let gap = coralAt(g.seed, q - s.hw, q + s.hw, v - s.hh, v + s.hh) ? 1.5 : 0;   // 珊瑚後面看不清楚：旁邊有一樣平的就換旁邊
+    for (const k of [-s.hw + 1, 0, s.hw - 1]) { let h = 0; while (h < 12 && !solidAt(g.seed, q + k, v + s.hh + h + 0.5, 0.5, 0.5)) h++; gap += h; }   // 身體底下空的有多少
+    if (g.cr.slice(-8).some(o => SPECIES[o.sp].floor && Math.abs(o.x - q) < SPECIES[o.sp].hw + s.hw && Math.abs(o.y - v) < 6)) gap += 4;   // 不跟剛放的同伴疊在一起
+    if (gap < low) { low = gap; best = { x: q, y: v }; }
+  }
+  return best;
+}
+/** 不動的：放在指定位置（floor 的貼到地面） */
+const still = (g: Game, key: string, x: number, y: number, init: Partial<Creature> = {}) => {
+  if (SPECIES[SP[key]].floor) ({ x, y } = onFloor(g, key, x, y));
+  return place(g, key, x, freeY(g, key, x, y), init);
+};
 /** 身體長的底棲生物：在 x 左右 30 像素內挑一個身體底下最平的位置，才不會架在高低不平的礁石上、看起來懸空 */
 function flatSpot(g: Game, key: string, x: number): number {
   const s = SPECIES[SP[key]]; let best = x, low = Infinity;

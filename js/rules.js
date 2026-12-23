@@ -83,6 +83,7 @@ const SPAWN_R = 270;
 const FREE_R = 480;
 const ACTIVE_R = 270;
 const VIEW_X = 210, VIEW_Y = 270;
+const FLOOR_SHIFT = 12;
 const ROOF_GAP = 10;
 const ZONE_SCHOOLS_MEAN = 2.5;
 const ZONE_SCHOOLS_BASE = 15;
@@ -188,6 +189,7 @@ export {
   FINE_TXT,
   FLAP_DEPTH,
   FLEE_T,
+  FLOOR_SHIFT,
   FLUKE_PART,
   FLUKE_TILT,
   FREE_GRACE,
