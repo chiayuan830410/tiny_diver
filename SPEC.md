@@ -3368,21 +3368,39 @@ Ken 看過調查後選 A：維持下面的做法，不加全螢幕按鈕。
 
 | 檔案 | 內容 |
 |---|---|
+| `index.html` | 網頁本身（畫面、樣式）；build 不會改它，版本號寫進 `dist/` 裡那一份 |
+| `src/main.ts` | 進入點：把按鈕接到功能上，啟動畫面迴圈 |
 | `src/rules.ts` | 所有可調的數值 |
 | `src/species.ts` | 每種生物一筆資料：金額、大小、圖、習性、吃誰、群游參數 |
+| `src/depths.ts`、`diel.ts`、`sleep.ts` | 每種生物常出現的深度、日夜活動、怎麼睡。由 `tools/` 的同名工具產生，不手改 |
+| `src/parked.ts` | 暫時不出現的生物名單 |
 | `src/terrain.ts` | 地形：礁石高度、大地形、實心判定、視線有沒有被擋 |
+| `src/util.ts` | 共用的小工具：亂數（每隻生物自己的亂數）、常態分布、數字格式 |
 | `src/sim/` | 主機端的遊戲規則，不碰瀏覽器，可以直接在 Node 測試 |
+| 　`types.ts` | 一局、潛水員、教練、生物的資料型別，潛水階段 |
 | 　`game.ts` | 建立一局、每一拍照順序跑各部分 |
 | 　`dive.ts` | 潛水流程、集合、跟隨罰則、結算 |
-| 　`coach.ts` | 教練移動、回頭、視線 |
-| 　`touch.ts` | 潛水員移動、蓄力、伸手、算分 |
+| 　`coach.ts` | 教練移動、回頭、視線、追人和拖人、閃地形 |
+| 　`move.ts` | 潛水員怎麼移動、蓄力和伸手怎麼算。房主和加入的人共用同一份（加入的人用它先動自己，規格 1「自己先動」） |
+| 　`touch.ts` | 潛水員每一拍的處理：操作、摸到誰、算分 |
 | 　`creatures.ts` | 生物的狀態機（每隻同時只在一個狀態）、被摸的反應、捕食、`tryMove` |
 | 　`boids.ts` | 群游的個體規則 |
+| 　`surfacing.ts` | 上水面的行為：換氣、濾食、跳出水面 |
 | 　`spawn.ts` | 生物在哪裡生成 |
-| 　`snapshot.ts` | 把狀態壓成陣列送給玩家 |
-| `src/client/` | 瀏覽器端：`net.ts` 連線、`state.ts` 收快照、`render.ts`／`landmarks.ts`／`scenes.ts` 畫圖、`hud.ts`、`ui.ts`、`input.ts`、`audio.ts` |
+| 　`snapshot.ts` | 把狀態壓成陣列送給玩家；只送有變的、畫面外的少送 |
+| `src/client/` | 瀏覽器端 |
+| 　`net.ts` | 連線：開房、加入、兩條通道、房主每一拍算完送出去 |
+| 　`chunks.ts` | 太大的訊息切成幾段送、收到再接回來（規格 1「大訊息分段送」） |
+| 　`state.ts` | 收快照，整理成畫面要用的狀態 |
+| 　`predict.ts` | 加入的人自己的潛水員先在本地動，再跟房主的結果對齊 |
+| 　`render.ts`、`landmarks.ts`、`scenes.ts`、`sprites.ts` | 畫圖：生物和潛水員、大地形、船上和岸上的場景、把圖案資料轉成圖 |
+| 　`view.ts` | 畫布、鏡頭、跟著世界座標移動的文字標籤 |
+| 　`hud.ts`、`ui.ts`、`input.ts`、`audio.ts`、`dom.ts` | 介面和潛水電腦表、選單和房間畫面、鍵盤和觸控、聲音、網頁元素的小工具 |
+| `build.ts` | 產生整個網站到 `dist/`：`npm run build` |
 | `test/sim.test.ts` | 規則測試（Node，幾秒跑完）：`npm test` |
-| `test/e2e.ts` | 兩個瀏覽器的連線測試：`npm run e2e` |
+| `test/e2e.ts`、`test/dtg.d.ts` | 兩個瀏覽器的連線測試：`npm run e2e`；後者是測試用的型別宣告 |
+| `tools/` | `spawn-stats.ts` 量出現機率（`npm run stats`）、`netlab.ts` 量爛網路下的連線；`table.py`、`depths.py`、`diel.py`、`sleep.py`、`add_species.py` 整理物種資料（早期用 Python 寫的，還沒轉成 TypeScript） |
+| `.github/workflows/` | `check.yml`：每個 PR 自動跑三項檢查；`deploy.yml`：合併進 main 自動 build 上線 |
 
 `npm run build` 把整個網站產生在 `dist/`：`dist/js/` 是轉好的程式，`index.html`（寫進版本號的那一份）、圖示、`assets/` 也複製進去。`dist/` 不進 repo，repo 裡的檔案 build 完不會被改到；上線的版本由 GitHub 在合併進 main 時 build 並發布 `dist/`（`.github/workflows/deploy.yml`）。網站多了新的靜態檔要加進 `build.ts` 的 `STATIC`（2026-12-24：之前 `js/` 和改過版本號的 `index.html` 都要一起提交，兩個人同時開發每次都在這些檔案上衝突）。`build.ts`、`test/`、`tools/` 裡的 `.ts` 由 Node 直接執行，需要 Node 26 以上（2026-12-24 Ken：用最新的長期支援版；`package.json` 的 `engines` 和兩個 workflow 都寫這一版，之後 Node 出新的長期支援版要換的話三個地方一起改）。
 
