@@ -26,8 +26,12 @@
 - 一個功能一個 PR、一個 commit，要能單獨 revert。不相干的修正分開。
 - GitHub 上的三項檢查全過（綠燈），開發的人或 AI 可以自己合併；有一項沒過就不能合併。
 - commit 訊息：`做了什麼`（中文，講效果不講過程）。不用寫版本號。
-  版本號是 build 時自動算的：前兩碼在 package.json 的 `release`（要進位先問 Ken），
-  最後一碼是 main 的 commit 數。合併進 main 後 GitHub 自動 build 上線，那時才知道是哪一版。
+  版本號是 build 時自動算的：前兩碼在 package.json 的 `release`，最後一碼是 `release` 上次被改之後
+  main 多了幾個 commit（一進位就從頭數）。合併進 main 後 GitHub 自動 build 上線，那時才知道是哪一版。
+- 什麼時候進位（由 Ken 決定；你覺得該進位時提出來問，不要自己改 `release`）：
+  - 第一碼：有不能向下相容的改動，照原本的方式做會壞。開發的人和玩家都算
+    （例：開發環境或流程換了；新舊版的房間不能互通）。
+  - 第二碼：玩家看得出來的一批新東西，舊的做法都還能用。
 - commit 的作者填「負責這次工作的人」，不要用環境預設的 Claude，並在訊息最後加註 AI 協作。
   這樣 GitHub 上看得出每個改動是誰那邊做的，也看得出是 AI 寫的：
       git -c user.name="那個人的名字" -c user.email="他 GitHub 帳號綁定的 email" commit ...
