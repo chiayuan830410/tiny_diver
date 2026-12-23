@@ -1,7 +1,7 @@
-import { DEPTHS } from "./depths.js?v=1.0.136";
-import { DIEL } from "./diel.js?v=1.0.136";
-import { PARKED } from "./parked.js?v=1.0.136";
-import { SLEEP } from "./sleep.js?v=1.0.136";
+import { DEPTHS } from "./depths.js?v=1.0.137";
+import { DIEL } from "./diel.js?v=1.0.137";
+import { PARKED } from "./parked.js?v=1.0.137";
+import { SLEEP } from "./sleep.js?v=1.0.137";
 const NIGHT_OF = { rest: "asleep", crevice: "asleep", cocoon: "asleep", unknown: "asleep", bury: "absent", swim: "active", attached: "active" };
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
@@ -144,9 +144,10 @@ const SPECIES = [
     key: "urchin",
     contact: true,
     name: "\u523A\u51A0\u6D77\u81BD",
+    floor: true,
     fine: 0,
     hw: 3,
-    hh: 3,
+    hh: 2.5,
     move: "still",
     react: "stay",
     venom: { cost: 5, text: "\u88AB\u6D77\u81BD\u523A\u5230" },
@@ -5915,6 +5916,7 @@ const SPECIES = [
   {
     key: "i2_bandurchin",
     name: "\u74B0\u523A\u68D8\u6D77\u81BD",
+    floor: true,
     fine: 10,
     hw: 2.5,
     hh: 2,
@@ -5931,6 +5933,7 @@ const SPECIES = [
   {
     key: "i2_slatepencil",
     name: "\u77F3\u7B46\u6D77\u81BD",
+    floor: true,
     fine: 20,
     hw: 3,
     hh: 2,
@@ -5945,6 +5948,7 @@ const SPECIES = [
   {
     key: "i2_fireurchin",
     name: "\u706B\u6D77\u81BD",
+    floor: true,
     fine: 0,
     hw: 3,
     hh: 1.5,
@@ -5961,6 +5965,7 @@ const SPECIES = [
   {
     key: "i2_flowerurchin",
     name: "\u5587\u53ED\u6BD2\u68D8\u6D77\u81BD",
+    floor: true,
     fine: 0,
     hw: 2,
     hh: 1.5,
@@ -8814,6 +8819,7 @@ const SPECIES = [
   {
     key: "n33_tripneustes",
     name: "\u767D\u68D8\u4E09\u5217\u6D77\u81BD",
+    floor: true,
     fine: 5,
     hw: 2.5,
     hh: 1.5,
@@ -8945,6 +8951,7 @@ const SPECIES = [
   {
     key: "n33_echinometra",
     name: "\u6885\u6C0F\u9577\u6D77\u81BD",
+    floor: true,
     fine: 5,
     hw: 1.5,
     hh: 1,
@@ -12201,6 +12208,7 @@ const SPECIES = [
   {
     key: "n41_echinothrix",
     name: "\u51A0\u523A\u68D8\u6D77\u81BD",
+    floor: true,
     fine: 0,
     hw: 2.5,
     hh: 2,
@@ -12217,6 +12225,7 @@ const SPECIES = [
   {
     key: "n41_savignyi",
     name: "\u6C99\u6C0F\u51A0\u6D77\u81BD",
+    floor: true,
     fine: 5,
     hw: 3,
     hh: 2,
@@ -12233,6 +12242,7 @@ const SPECIES = [
   {
     key: "n41_astropyga",
     name: "\u661F\u809B\u6D77\u81BD",
+    floor: true,
     fine: 0,
     hw: 2.5,
     hh: 1.5,
@@ -12249,6 +12259,7 @@ const SPECIES = [
   {
     key: "n41_mespilia",
     name: "\u9AD8\u8170\u6D77\u81BD",
+    floor: true,
     fine: 10,
     hw: 1.5,
     hh: 1,

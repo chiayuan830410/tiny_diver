@@ -1,10 +1,10 @@
-import { SPECIES, SP } from "../species.js?v=1.0.136";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=1.0.136";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=1.0.136";
-import { hash, rnd } from "../util.js?v=1.0.136";
-import { rand, clamp } from "../util.js?v=1.0.136";
-import { addCreature, freeY, restY, depthFit, topY, activeNow, sleepsNow, fitsWater, sleepSpot } from "./creatures.js?v=1.0.136";
-import { beginBreath } from "./surfacing.js?v=1.0.136";
+import { SPECIES, SP } from "../species.js?v=1.0.137";
+import { RARITY, CELLS_PER_DIVE, FLOOR_SHIFT, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=1.0.137";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY, coralAt } from "../terrain.js?v=1.0.137";
+import { hash, rnd } from "../util.js?v=1.0.137";
+import { rand, clamp } from "../util.js?v=1.0.137";
+import { addCreature, freeY, restY, depthFit, topY, activeNow, sleepsNow, fitsWater, sleepSpot } from "./creatures.js?v=1.0.137";
+import { beginBreath } from "./surfacing.js?v=1.0.137";
 let curCell, curLm;
 let inSchool = false, feeding = false;
 function place(g, key, x, y, init = {}) {
@@ -30,7 +30,30 @@ function place(g, key, x, y, init = {}) {
   }
   return c;
 }
-const still = (g, key, x, y, init = {}) => place(g, key, x, freeY(g, key, x, y), init);
+function onFloor(g, key, x, y) {
+  const s = SPECIES[SP[key]];
+  let best = { x, y }, low = Infinity;
+  for (let d = 0; d <= FLOOR_SHIFT; d += 2) for (const q of d ? [x + d, x - d] : [x]) {
+    let v = freeY(g, key, q, y);
+    while (v < SAND_Y && !solidAt(g.seed, q, v + 0.5, s.hw, s.hh)) v += 0.5;
+    let gap = coralAt(g.seed, q - s.hw, q + s.hw, v - s.hh, v + s.hh) ? 1.5 : 0;
+    for (const k of [-s.hw + 1, 0, s.hw - 1]) {
+      let h = 0;
+      while (h < 12 && !solidAt(g.seed, q + k, v + s.hh + h + 0.5, 0.5, 0.5)) h++;
+      gap += h;
+    }
+    if (g.cr.slice(-8).some((o) => SPECIES[o.sp].floor && Math.abs(o.x - q) < SPECIES[o.sp].hw + s.hw && Math.abs(o.y - v) < 6)) gap += 4;
+    if (gap < low) {
+      low = gap;
+      best = { x: q, y: v };
+    }
+  }
+  return best;
+}
+const still = (g, key, x, y, init = {}) => {
+  if (SPECIES[SP[key]].floor) ({ x, y } = onFloor(g, key, x, y));
+  return place(g, key, x, freeY(g, key, x, y), init);
+};
 function flatSpot(g, key, x) {
   const s = SPECIES[SP[key]];
   let best = x, low = Infinity;
