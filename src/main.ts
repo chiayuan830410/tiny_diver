@@ -7,7 +7,7 @@ import { resize } from './client/view.js';
 import { drawGame } from './client/render.js';
 import { drawIdle, drawResult, RES } from './client/scenes.js';
 import { updateHud, updateNetHud } from './client/hud.js';
-import { showScreen, menuMsg, updateTouchUI, showResultPage } from './client/ui.js';
+import { showScreen, menuMsg, updateTouchUI, showResultPage, showRules } from './client/ui.js';
 import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet } from './client/net.js';
 import * as terrain from './terrain.js';
 import * as rules from './rules.js';
@@ -28,6 +28,7 @@ $('btnCopy').onclick = async () => {
   setTimeout(() => { b.textContent = '複製邀請連結'; }, 2000);
 };
 $('resTabs').querySelectorAll('button').forEach((b, i) => { (b as HTMLElement).onclick = () => showResultPage(i); });
+$('ruleTabs').querySelectorAll('button').forEach((b, i) => { b.onclick = () => showRules(i); });
 // 全螢幕：Android 等觸控裝置在按開始的那一下自動進；iPhone 不讓網頁自己進，只能提示「加入主畫面」
 const standalone = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || (navigator as any).standalone === true;
 const root = document.documentElement as any, canFs = !!(root.requestFullscreen || root.webkitRequestFullscreen);

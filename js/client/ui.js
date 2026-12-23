@@ -1,13 +1,13 @@
-import { COLORS, MAX_PLAYERS } from "../rules.js?v=1.0.138";
-import { SPECIES } from "../species.js?v=1.0.138";
-import { fmt } from "../util.js?v=1.0.138";
-import { $, esc, store } from "./dom.js?v=1.0.138";
-import { S, resetState } from "./state.js?v=1.0.138";
-import { isTouch } from "./input.js?v=1.0.138";
-import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=1.0.138";
-import { clearLabels, resize } from "./view.js?v=1.0.138";
-import { CREATURES } from "./sprites.js?v=1.0.138";
-import { RES } from "./scenes.js?v=1.0.138";
+import { COLORS, MAX_PLAYERS } from "../rules.js?v=1.0.139";
+import { SPECIES } from "../species.js?v=1.0.139";
+import { fmt } from "../util.js?v=1.0.139";
+import { $, esc, store } from "./dom.js?v=1.0.139";
+import { S, resetState } from "./state.js?v=1.0.139";
+import { isTouch } from "./input.js?v=1.0.139";
+import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=1.0.139";
+import { clearLabels, resize } from "./view.js?v=1.0.139";
+import { CREATURES } from "./sprites.js?v=1.0.139";
+import { RES } from "./scenes.js?v=1.0.139";
 function updateTouchUI() {
   $("touch").classList.toggle("hidden", !(isTouch && S.on));
 }
@@ -74,6 +74,8 @@ function showLobby(code, isHost) {
   $("btnCopy").dataset.url = url;
   $("btnCopy").textContent = "\u8907\u88FD\u9080\u8ACB\u9023\u7D50";
   $("lobbyList").innerHTML = S.roster.map((p) => `<li><span><i style="background:${COLORS[p.ci]}"></i>${esc(p.name)}${p.id === S.myId ? "\uFF08\u4F60\uFF09" : ""}</span><span>${p.id === "H" ? "\u623F\u4E3B" : ""}</span></li>`).join("");
+  $("rosterHead").textContent = `\u6F5B\u6C34\u54E1 ${S.roster.length}\uFF0F${MAX_PLAYERS}`;
+  $("lobbyEmpty").innerHTML = "<li>\u7B49\u4EBA\u52A0\u5165</li>".repeat(Math.max(0, MAX_PLAYERS - S.roster.length));
   const counting = S.cd > 0;
   for (const id of ["btnCopy", "lobbyLink", "btnLeave", "lobbyMsg"]) $(id).classList.toggle("hidden", counting);
   $("count").classList.toggle("hidden", !counting);
@@ -135,8 +137,12 @@ function renderDex(thisGame) {
     box.appendChild(cell);
   });
 }
+function showRules(n) {
+  document.querySelectorAll(".rules").forEach((e, i) => e.classList.toggle("on", i === n));
+  $("ruleTabs").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-selected", String(i === n)));
+}
 function showResultPage(n) {
-  ["pgRank", "pgLog"].forEach((id, i) => $(id).classList.toggle("hidden", i !== n));
+  for (const [id, page] of [["resList", 0], ["pgDex", 0], ["diveLog", 1]]) $(id).classList.toggle("off", page !== n);
   $("resTabs").querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === n));
 }
 function profileSvg(prof, maxDepth) {
@@ -152,6 +158,7 @@ function profileSvg(prof, maxDepth) {
 const nameOf = (key) => SPECIES.find((s) => s.key === key)?.name ?? key;
 function renderLog(me, res) {
   const box = $("diveLog");
+  $("resMoney").textContent = "";
   if (!me) {
     box.textContent = "\u9019\u4E00\u5C40\u6C92\u6709\u4F60\u7684\u65E5\u8A8C";
     return;
@@ -160,7 +167,9 @@ function renderLog(me, res) {
   const row = (a, b, cls = "") => `<div class="row"><span>${a}</span><span class="${cls}">${b}</span></div>`;
   const buddies = ["\u6559\u7DF4", ...res.filter((r) => r.id !== me.id).map((r) => esc(r.name))].join("\u3001");
   const touched = Object.entries(L.touched).sort((a, b) => b[1] - a[1]);
-  box.innerHTML = "<h3>\u6F5B\u6C34\u5074\u9762\u5716</h3>" + (L.profile.length > 1 ? profileSvg(L.profile, L.maxDepth) : "") + "<h3>\u9019\u4E00\u6F5B</h3>" + row("\u65E5\u671F", `${now.getFullYear()}/${p2(now.getMonth() + 1)}/${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())}`) + row("\u6F5B\u9EDE", `\u7B2C ${Math.abs(L.seed)} \u865F\u6F5B\u9EDE\uFF08${L.seed < 0 ? "\u5CB8\u6F5B" : "\u8239\u6F5B"}${L.night ? "\u30FB\u591C\u6F5B" : ""}\uFF09`) + row("\u6F5B\u6C34\u6642\u9593", `${Math.floor(L.time / 60)}:${p2(L.time % 60)}`) + row("\u6700\u5927\u6DF1\u5EA6\uFF0F\u5E73\u5747\u6DF1\u5EA6", `${L.maxDepth.toFixed(1)} m\uFF0F${L.avgDepth.toFixed(1)} m`) + row("\u6C34\u6EAB\uFF08\u6C34\u9762\uFF0F\u6D77\u5E95\uFF09", `${L.tempTop.toFixed(1)}\xB0C\uFF0F${L.tempBottom.toFixed(1)}\xB0C`) + row("\u6C23\u74F6", `${L.airIn} \u2192 ${L.airOut} bar\uFF08\u7528\u4E86 ${L.airIn - L.airOut} bar\uFF09`) + row("\u6F5B\u4F34", buddies) + row("\u7D50\u679C", me.out ? `\u6C92\u4E0A${L.seed < 0 ? "\u5CB8" : "\u8239"}\uFF08\u96E2\u6559\u7DF4 ${me.dist} m\uFF09` : L.seed < 0 ? "\u6709\u4E0A\u5CB8" : "\u6709\u4E0A\u8239", me.out ? "neg" : "pos") + `<h3>\u6478\u5230\u7684\u751F\u7269\uFF08${touched.length} \u7A2E\uFF09</h3><div class="chips">${touched.map(([k, n]) => `<i>${nameOf(k)} \xD7${n}</i>`).join("") || '<i class="dim">\u6C92\u6709</i>'}</div><h3>\u770B\u5230\u6C92\u6478\u7684\uFF08${L.seen.length} \u7A2E\uFF09</h3><div class="chips">${L.seen.map((k) => `<i class="dim">${nameOf(k)}</i>`).join("") || '<i class="dim">\u6C92\u6709</i>'}</div><h3>\u6536\u652F</h3>` + row(`\u5077\u6478\u6210\u529F ${L.nTouch} \u6B21`, "+" + fmt(L.earn), "pos") + row(`\u88AB\u6559\u7DF4\u6293\u5230 ${L.nCaught} \u6B21`, L.caught ? "\u2212" + fmt(L.caught) : "0", L.caught ? "neg" : "") + row(`\u88AB\u54AC\u3001\u88AB\u523A ${L.nHurt} \u6B21`, L.hurt ? "\u2212" + fmt(L.hurt) : "0", L.hurt ? "neg" : "") + row("\u6C92\u8DDF\u4E0A\u6559\u7DF4", L.follow ? "\u2212" + fmt(L.follow) : "0", L.follow ? "neg" : "") + row(`\u78B0\u5230\u73CA\u745A ${L.nCoral} \u6B21`, L.coral ? "\u2212" + fmt(L.coral) : "0", L.coral ? "neg" : "") + row("\u9019\u4E00\u6F5B\u7684\u91D1\u984D", fmt(me.score) + (me.out ? `\uFF08\u6C92\u4E0A${L.seed < 0 ? "\u5CB8" : "\u8239"}\uFF0C\u6B78\u96F6\uFF09` : ""));
+  const money = "<h3>\u6536\u652F</h3>" + row(`\u5077\u6478\u6210\u529F ${L.nTouch} \u6B21`, "+" + fmt(L.earn), "pos") + row(`\u88AB\u6559\u7DF4\u6293\u5230 ${L.nCaught} \u6B21`, L.caught ? "\u2212" + fmt(L.caught) : "0", L.caught ? "neg" : "") + row(`\u88AB\u54AC\u3001\u88AB\u523A ${L.nHurt} \u6B21`, L.hurt ? "\u2212" + fmt(L.hurt) : "0", L.hurt ? "neg" : "") + row("\u6C92\u8DDF\u4E0A\u6559\u7DF4", L.follow ? "\u2212" + fmt(L.follow) : "0", L.follow ? "neg" : "") + row(`\u78B0\u5230\u73CA\u745A ${L.nCoral} \u6B21`, L.coral ? "\u2212" + fmt(L.coral) : "0", L.coral ? "neg" : "") + row("\u9019\u4E00\u6F5B\u7684\u91D1\u984D", fmt(me.score) + (me.out ? `\uFF08\u6C92\u4E0A${L.seed < 0 ? "\u5CB8" : "\u8239"}\uFF0C\u6B78\u96F6\uFF09` : ""));
+  box.innerHTML = "<h3>\u6F5B\u6C34\u5074\u9762\u5716</h3>" + (L.profile.length > 1 ? profileSvg(L.profile, L.maxDepth) : "") + "<h3>\u9019\u4E00\u6F5B</h3>" + row("\u65E5\u671F", `${now.getFullYear()}/${p2(now.getMonth() + 1)}/${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())}`) + row("\u6F5B\u9EDE", `\u7B2C ${Math.abs(L.seed)} \u865F\u6F5B\u9EDE\uFF08${L.seed < 0 ? "\u5CB8\u6F5B" : "\u8239\u6F5B"}${L.night ? "\u30FB\u591C\u6F5B" : ""}\uFF09`) + row("\u6F5B\u6C34\u6642\u9593", `${Math.floor(L.time / 60)}:${p2(L.time % 60)}`) + row("\u6700\u5927\u6DF1\u5EA6\uFF0F\u5E73\u5747\u6DF1\u5EA6", `${L.maxDepth.toFixed(1)} m\uFF0F${L.avgDepth.toFixed(1)} m`) + row("\u6C34\u6EAB\uFF08\u6C34\u9762\uFF0F\u6D77\u5E95\uFF09", `${L.tempTop.toFixed(1)}\xB0C\uFF0F${L.tempBottom.toFixed(1)}\xB0C`) + row("\u6C23\u74F6", `${L.airIn} \u2192 ${L.airOut} bar\uFF08\u7528\u4E86 ${L.airIn - L.airOut} bar\uFF09`) + row("\u6F5B\u4F34", buddies) + row("\u7D50\u679C", me.out ? `\u6C92\u4E0A${L.seed < 0 ? "\u5CB8" : "\u8239"}\uFF08\u96E2\u6559\u7DF4 ${me.dist} m\uFF09` : L.seed < 0 ? "\u6709\u4E0A\u5CB8" : "\u6709\u4E0A\u8239", me.out ? "neg" : "pos") + `<h3>\u6478\u5230\u7684\u751F\u7269\uFF08${touched.length} \u7A2E\uFF09</h3><div class="chips">${touched.map(([k, n]) => `<i>${nameOf(k)} \xD7${n}</i>`).join("") || '<i class="dim">\u6C92\u6709</i>'}</div><h3>\u770B\u5230\u6C92\u6478\u7684\uFF08${L.seen.length} \u7A2E\uFF09</h3><div class="chips">${L.seen.map((k) => `<i class="dim">${nameOf(k)}</i>`).join("") || '<i class="dim">\u6C92\u6709</i>'}</div><div class="money">${money}</div>`;
+  $("resMoney").innerHTML = money;
 }
 function showResults(res, isHost) {
   if (S.on) sfx.horn();
@@ -199,6 +208,7 @@ export {
   showLobby,
   showResultPage,
   showResults,
+  showRules,
   showScreen,
   startRender,
   updateTouchUI

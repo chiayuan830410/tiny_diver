@@ -60,6 +60,9 @@ export function showLobby(code: string, isHost: boolean): void {
   $('lobbyCode').textContent = code; $('lobbyLink').textContent = url;
   $('btnCopy').dataset.url = url; $('btnCopy').textContent = '複製邀請連結';
   $('lobbyList').innerHTML = S.roster.map(p => `<li><span><i style="background:${COLORS[p.ci]}"></i>${esc(p.name)}${p.id === S.myId ? '（你）' : ''}</span><span>${p.id === 'H' ? '房主' : ''}</span></li>`).join('');
+  // 電腦版的名單把空位也畫出來；放在另一個清單，名單本身還是只有真的在房間裡的人
+  $('rosterHead').textContent = `潛水員 ${S.roster.length}／${MAX_PLAYERS}`;
+  $('lobbyEmpty').innerHTML = '<li>等人加入</li>'.repeat(Math.max(0, MAX_PLAYERS - S.roster.length));
   const counting = S.cd > 0;   // 倒數中：按鈕和連結收起來，換成數字（這時有人加入，名單照樣更新）
   for (const id of ['btnCopy', 'lobbyLink', 'btnLeave', 'lobbyMsg']) $(id).classList.toggle('hidden', counting);
   $('count').classList.toggle('hidden', !counting);
@@ -103,9 +106,14 @@ function renderDex(thisGame: string[]): void {
   });
 }
 
-/** 結算的兩頁：0 名次＋圖鑑、1 潛水日誌 */
+/** 規則的分類（只有電腦版有分類按鈕；手機五類全部攤開） */
+export function showRules(n: number): void {
+  document.querySelectorAll('.rules').forEach((e, i) => e.classList.toggle('on', i === n));
+  $('ruleTabs').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-selected', String(i === n)));
+}
+/** 結算的兩頁：0 名次＋圖鑑、1 潛水日誌。收起來用 off 不用 hidden：電腦版的名次在左欄，換頁時要留著 */
 export function showResultPage(n: number): void {
-  ['pgRank', 'pgLog'].forEach((id, i) => $(id).classList.toggle('hidden', i !== n));
+  for (const [id, page] of [['resList', 0], ['pgDex', 0], ['diveLog', 1]] as const) $(id).classList.toggle('off', page !== n);
   $('resTabs').querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === n));
 }
 /** 潛水側面圖：橫軸時間、縱軸深度（越下面越深），像潛水電腦表的深度圖 */
@@ -126,11 +134,20 @@ function profileSvg(prof: number[], maxDepth: number): string {
 const nameOf = (key: string) => SPECIES.find(s => s.key === key)?.name ?? key;
 function renderLog(me: Result | undefined, res: Result[]): void {
   const box = $('diveLog');
+  $('resMoney').textContent = '';
   if (!me) { box.textContent = '這一局沒有你的日誌'; return; }
   const L: LogOut = me.log, now = new Date(), p2 = (n: number) => String(n).padStart(2, '0');
   const row = (a: string, b: string, cls = '') => `<div class="row"><span>${a}</span><span class="${cls}">${b}</span></div>`;
   const buddies = ['教練', ...res.filter(r => r.id !== me.id).map(r => esc(r.name))].join('、');
   const touched = Object.entries(L.touched).sort((a, b) => b[1] - a[1]);
+  const money =
+    '<h3>收支</h3>' +
+    row(`偷摸成功 ${L.nTouch} 次`, '+' + fmt(L.earn), 'pos') +
+    row(`被教練抓到 ${L.nCaught} 次`, L.caught ? '−' + fmt(L.caught) : '0', L.caught ? 'neg' : '') +
+    row(`被咬、被刺 ${L.nHurt} 次`, L.hurt ? '−' + fmt(L.hurt) : '0', L.hurt ? 'neg' : '') +
+    row('沒跟上教練', L.follow ? '−' + fmt(L.follow) : '0', L.follow ? 'neg' : '') +
+    row(`碰到珊瑚 ${L.nCoral} 次`, L.coral ? '−' + fmt(L.coral) : '0', L.coral ? 'neg' : '') +
+    row('這一潛的金額', fmt(me.score) + (me.out ? `（沒上${L.seed < 0 ? '岸' : '船'}，歸零）` : ''));
   box.innerHTML =
     '<h3>潛水側面圖</h3>' + (L.profile.length > 1 ? profileSvg(L.profile, L.maxDepth) : '') +
     '<h3>這一潛</h3>' +
@@ -144,13 +161,8 @@ function renderLog(me: Result | undefined, res: Result[]): void {
     row('結果', me.out ? `沒上${L.seed < 0 ? '岸' : '船'}（離教練 ${me.dist} m）` : L.seed < 0 ? '有上岸' : '有上船', me.out ? 'neg' : 'pos') +
     `<h3>摸到的生物（${touched.length} 種）</h3><div class="chips">${touched.map(([k, n]) => `<i>${nameOf(k)} ×${n}</i>`).join('') || '<i class="dim">沒有</i>'}</div>` +
     `<h3>看到沒摸的（${L.seen.length} 種）</h3><div class="chips">${L.seen.map(k => `<i class="dim">${nameOf(k)}</i>`).join('') || '<i class="dim">沒有</i>'}</div>` +
-    '<h3>收支</h3>' +
-    row(`偷摸成功 ${L.nTouch} 次`, '+' + fmt(L.earn), 'pos') +
-    row(`被教練抓到 ${L.nCaught} 次`, L.caught ? '−' + fmt(L.caught) : '0', L.caught ? 'neg' : '') +
-    row(`被咬、被刺 ${L.nHurt} 次`, L.hurt ? '−' + fmt(L.hurt) : '0', L.hurt ? 'neg' : '') +
-    row('沒跟上教練', L.follow ? '−' + fmt(L.follow) : '0', L.follow ? 'neg' : '') +
-    row(`碰到珊瑚 ${L.nCoral} 次`, L.coral ? '−' + fmt(L.coral) : '0', L.coral ? 'neg' : '') +
-    row('這一潛的金額', fmt(me.score) + (me.out ? `（沒上${L.seed < 0 ? '岸' : '船'}，歸零）` : ''));
+    `<div class="money">${money}</div>`;
+  $('resMoney').innerHTML = money;   // 電腦版的收支在左欄，日誌裡的那一份收起來
 }
 
 export function showResults(res: Result[], isHost: boolean): void {
