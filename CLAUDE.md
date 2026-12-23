@@ -53,7 +53,9 @@
 
 ## 專案結構
 - SPEC.md：所有規則的唯一依據。
-- 模擬數據.md：跑模擬量到的數字。研究/：查習性留下的資料。
+- sim-data/：跑模擬量到的數字。spawn-rates.md 是最新的出現機率表，`v版本號*.md` 是各版本的量測。
+- research/：查習性留下的資料。
+- 檔案和資料夾一律用英文命名（內容可以是中文）。
 - src/rules.ts：所有可調的數字。src/species.ts：1,000 種生物的資料和圖。
 - src/sim/：遊戲規則（房主算的）。coach 教練、creatures 生物、boids 魚群、
   touch 摸魚、dive 潛水流程、spawn 生成、snapshot 傳給玩家的畫面資料。
