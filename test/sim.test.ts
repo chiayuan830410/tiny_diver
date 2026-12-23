@@ -39,6 +39,12 @@ function reach(g: Game, hold = 1.05, id = 'P0') {
   d.inp = { dx: 0, dy: 0, k: 0 }; run(g, 0.5);
 }
 const withRandom = <T>(v: number, fn: () => T): T => { const o = Math.random; Math.random = () => v; rngLab.fixed = v; try { return fn(); } finally { Math.random = o; rngLab.fixed = undefined; } };
+/** 把 Math.random 換成固定種子的亂數（mulberry32）：每次跑的結果都一樣。給結果會跟著亂數大幅變動的測試用 */
+const withSeed = <T>(seed: number, fn: () => T): T => {
+  const o = Math.random; let a = seed >>> 0;
+  Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  try { return fn(); } finally { Math.random = o; }
+};
 const evs = (g: Game, kind: string) => g.ev.filter(e => e[0] === kind);
 /** 放一群魚。school() 現在照群中心那個深度的機率（depthFit）決定放不放，測試要的是「一定有這群」，所以放不下就重擲 */
 function school(g: Game, key: string, x: number, y: number, n?: number, tight?: number) {
@@ -300,7 +306,9 @@ test('地形：五種大地形都有；珊瑚礁的礁棚底下可以鑽', () =>
   assert.ok(reef / n > 0.4, '海床大部分是礁石：' + (reef / n).toFixed(2));
 });
 
-test('魚群是一隻一隻的：傑克魚自己繞成球，人游進去會散開，離開後再聚回來', () => {
+// 魚的游動用 Math.random。球偶爾在人進去之前就繞得很鬆，1.5 秒內再散開不到一成（同一局跑 3,000 次量到 1 次，GitHub 上也遇過 1 次）。
+// 那是亂數排出來的少見隊形，所以這條測試固定亂數種子，每次跑的都是同一局
+test('魚群是一隻一隻的：傑克魚自己繞成球，人游進去會散開，離開後再聚回來', () => withSeed(1, () => {
   const g = mk(); const d = me(g); d.x = -400; g.coach.x = -400; g.time = 45;   // 海流弱的時候
   school(g, 'jack', 0, 110, 36);
   assert.equal(g.cr.length, 36, '36 隻各自獨立');
@@ -317,7 +325,7 @@ test('魚群是一隻一隻的：傑克魚自己繞成球，人游進去會散�
   d.x = 0; d.y = S - 6; run(g, 35, calm); const c2 = stat();
   assert.ok(c2.sd < b.sd * 0.92, `人離開後聚回來 ${b.sd.toFixed(1)} → ${c2.sd.toFixed(1)}`);
   assert.equal(g.cr.length, 36);
-});
+}));
 
 test('梭魚：海流強時排成一群同方向前進；魚群自己想移動時不受 SCHOOL_HOME_R 限制（規格 8.4）', () => {
   const g = mk(); const d = me(g); g.time = 0; g.seed = 0;   // flow 從 0.5 往上升
