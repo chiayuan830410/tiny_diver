@@ -1,18 +1,18 @@
-import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.132";
-import { SPECIES, SP } from "../species.js?v=1.0.132";
-import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY } from "../terrain.js?v=1.0.132";
-import { SURFACE_Y, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.132";
+import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from "../rules.js?v=1.0.133";
+import { SPECIES, SP } from "../species.js?v=1.0.133";
+import { gh, GCOL, feature, landmark, ZONE, solidAt, sandY, floorGap } from "../terrain.js?v=1.0.133";
+import { SURFACE_Y, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from "../rules.js?v=1.0.133";
 const NIGHT_FIRES = [[-146, 70], [-30, 34], [-118, 34]];
-import { clamp, hash } from "../util.js?v=1.0.132";
-import { PH } from "../sim/types.js?v=1.0.132";
-import { LOOK } from "../sim/snapshot.js?v=1.0.132";
-import { BOAT_X } from "../sim/dive.js?v=1.0.132";
-import { S, creatureIa } from "./state.js?v=1.0.132";
-import { predictMe } from "./predict.js?v=1.0.132";
-import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.132";
-import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.132";
-import { drawLandmark } from "./landmarks.js?v=1.0.132";
-import { sfx } from "./audio.js?v=1.0.132";
+import { clamp, hash } from "../util.js?v=1.0.133";
+import { PH } from "../sim/types.js?v=1.0.133";
+import { LOOK } from "../sim/snapshot.js?v=1.0.133";
+import { BOAT_X } from "../sim/dive.js?v=1.0.133";
+import { S, creatureIa } from "./state.js?v=1.0.133";
+import { predictMe } from "./predict.js?v=1.0.133";
+import { ctx, view, label, place, fade, pruneLabels, mix, drawPalm, drawParasol } from "./view.js?v=1.0.133";
+import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from "./sprites.js?v=1.0.133";
+import { drawLandmark } from "./landmarks.js?v=1.0.133";
+import { sfx } from "./audio.js?v=1.0.133";
 const GEEL = SP.geel, CLAM = SP.clam, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 function drawSea(cx, cy, t) {
@@ -356,13 +356,54 @@ function bodyPose(v, ia) {
   const a = was ?? LEVEL, b = now ?? LEVEL, mix2 = (i) => (a[i] + (b[i] - a[i]) * ia) / 100;
   return [mix2(0), mix2(1), mix2(2)];
 }
+const DEN_IN = 0.2, DEN_OUT = 0.8, DEN_TAIL = 3;
+const dens = /* @__PURE__ */ new Map();
+function drawDen(v, x, y, cx, cy, now) {
+  const [id, sp, , , look, dir] = v.s, s = CREATURES[sp], hide = look === LOOK.HIDE;
+  let D = dens.get(id);
+  const rest = !dir && (!v.ps || v.ps[2] === v.s[2] && v.ps[3] === v.s[3]);
+  if (!D || D.sp !== sp || rest && Math.hypot(D.x - x, D.y - y) > 1) {
+    D = { x, y, k: hide ? 1 : 0, at: now, sp };
+    dens.set(id, D);
+  }
+  const dt = clamp((now - D.at) / 1e3, 0, 0.1);
+  D.at = now;
+  D.k = clamp(D.k + (hide ? dt / DEN_IN : -dt / DEN_OUT), 0, 1);
+  const home = hide || Math.hypot(D.x - x, D.y - y) <= 1;
+  const left = Math.round(D.x - s.w / 2), top = Math.round(D.y - s.h / 2), m = left + DEN_TAIL;
+  for (let i = 0; i < 9; i++) {
+    const wx = m - 7 + i, h0 = [3, 1, 0, 0, 0, 0, 0, 1, 2][i], y0 = top - 2 + h0, y1 = top + s.h + clamp(floorGap(S.seed, wx, top + s.h, 8), 0, 8);
+    ctx.fillStyle = "#6d6862";
+    ctx.fillRect(wx - cx, y0 - cy, 1, y1 - y0);
+    ctx.fillStyle = "#918b83";
+    ctx.fillRect(wx - cx, y0 - cy, 1, 1);
+    if (i >= 4) {
+      const o = i === 4 ? 1 : 0;
+      ctx.fillStyle = "#0a0d14";
+      ctx.fillRect(wx - cx, top + o - cy, 1, s.h - o * 2);
+    }
+  }
+  if (!home) return false;
+  const e = hide ? D.k * (2 - D.k) : D.k * D.k * (3 - 2 * D.k), back = Math.round(e * (s.w - DEN_TAIL + 1));
+  if (D.k < 1) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(m - cx, top - 2 - cy, s.w + 4, s.h + 4);
+    ctx.clip();
+    ctx.drawImage(SPECIES[sp].left ? s.l : s.r, left - back - cx, top - cy);
+    ctx.restore();
+  }
+  return true;
+}
 function drawCreatures(cx, cy, t, now) {
+  for (const id of dens.keys()) if (!S.crMap.has(id)) dens.delete(id);
   const { W, H } = view, mine = S.divers.get(S.myId) ?? { rx: 1e9, ry: 1e9 };
   for (const v of S.cr) {
     const q = v.s, id = q[0], sp = q[1], look = q[4], dir = q[5], s = CREATURES[sp];
     const ia = creatureIa(v, now);
     const x = v.px + (q[2] - v.px) * ia, y = v.py + (q[3] - v.py) * ia, mg = s.w / 2 + 24;
     if (x - cx < -mg || x - cx > W + mg || y - cy < -30 || y - cy > H + 30) continue;
+    if (SPECIES[sp].den && drawDen(v, x, y, cx, cy, now)) continue;
     if (look === LOOK.HIDE) {
       if (sp === GEEL) {
         ctx.fillStyle = "#f3ecd2";

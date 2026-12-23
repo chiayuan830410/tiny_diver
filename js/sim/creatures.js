@@ -1,10 +1,10 @@
-import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.132";
-import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, LEAP_RETRY } from "../rules.js?v=1.0.132";
-import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.132";
-import { rand, randIn, clamp, r1, rnd, useRng } from "../util.js?v=1.0.132";
-import { PH } from "./types.js?v=1.0.132";
-import { stepSchools } from "./boids.js?v=1.0.132";
-import { beginBreath, leapOnTimer, stepTrip } from "./surfacing.js?v=1.0.132";
+import { SPECIES, SP, NIGHT_OF } from "../species.js?v=1.0.133";
+import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, LEAP_RETRY } from "../rules.js?v=1.0.133";
+import { solidAt, groundY, roofGap, sandY, feature } from "../terrain.js?v=1.0.133";
+import { rand, randIn, clamp, r1, rnd, useRng } from "../util.js?v=1.0.133";
+import { PH } from "./types.js?v=1.0.133";
+import { stepSchools } from "./boids.js?v=1.0.133";
+import { beginBreath, leapOnTimer, stepTrip } from "./surfacing.js?v=1.0.133";
 function addCreature(g, key, x, y, init = {}) {
   const sp = SP[key], s = SPECIES[sp];
   const st = s.move === "school" ? "school" : s.move === "cruise" ? "cruise" : "idle";
@@ -194,7 +194,7 @@ function calm(g, c) {
   }
   const h = c.home ?? { x: c.x, y: c.y, r: 0 };
   let busy = false;
-  if (!s.guard) {
+  if (!s.guard && !s.den) {
     for (const d of g.divers.values()) if (Math.hypot(d.x - h.x, d.y - h.y) < 55) {
       busy = true;
       break;

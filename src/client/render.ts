@@ -1,7 +1,7 @@
 // 遊戲畫面：只看 state.ts 的 S 來畫，不改遊戲狀態。由後往前一層一層畫。
 import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from '../rules.js';
 import { SPECIES, SP, LeapKind } from '../species.js';
-import { gh, GCOL, feature, landmark, ZONE, solidAt, Landmark, sandY } from '../terrain.js';
+import { gh, GCOL, feature, landmark, ZONE, solidAt, Landmark, sandY, floorGap } from '../terrain.js';
 import { SURFACE_Y, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from '../rules.js';
 const NIGHT_FIRES: [number, number][] = [[-146, 70], [-30, 34], [-118, 34]];   // 夜潛岸上的光源：營火、兩支火把（位置、亮的半徑）
 import { clamp, hash } from '../util.js';
@@ -200,13 +200,41 @@ function bodyPose(v: ViewCreature, ia: number): [number, number, number] | null 
   return [mix(0), mix(1), mix(2)];
 }
 
+/* ---------- 有洞的生物（species 的 den）：尾巴那一端有個石洞，躲的時候整條往後抽進去，時間到再慢慢探出來 ---------- */
+const DEN_IN = 0.2, DEN_OUT = 0.8, DEN_TAIL = 3;   // 抽進去幾秒、探出來幾秒、平常尾巴藏在洞裡幾像素
+interface DenView { x: number; y: number; k: number; at: number; sp: number }   // 洞的位置（身體在家時的中心）；k：縮進去多少（0 全在外面～1 全在洞裡）
+const dens = new Map<number, DenView>();
+/** 畫洞和身體；身體離開洞了（去捕食）只畫洞，回傳 false，身體照平常的畫 */
+function drawDen(v: ViewCreature, x: number, y: number, cx: number, cy: number, now: number): boolean {
+  const [id, sp, , , look, dir] = v.s, s = CREATURES[sp], hide = look === LOOK.HIDE;
+  let D = dens.get(id);
+  const rest = !dir && (!v.ps || (v.ps[2] === v.s[2] && v.ps[3] === v.s[3]));   // 停著不動：在家
+  if (!D || D.sp !== sp || (rest && Math.hypot(D.x - x, D.y - y) > 1)) { D = { x, y, k: hide ? 1 : 0, at: now, sp }; dens.set(id, D); }
+  const dt = clamp((now - D.at) / 1000, 0, 0.1); D.at = now;
+  D.k = clamp(D.k + (hide ? dt / DEN_IN : -dt / DEN_OUT), 0, 1);
+  const home = hide || Math.hypot(D.x - x, D.y - y) <= 1;
+  const left = Math.round(D.x - s.w / 2), top = Math.round(D.y - s.h / 2), m = left + DEN_TAIL;   // m：洞口（往右開）
+  for (let i = 0; i < 9; i++) {   // 石洞：一直欄一直欄畫，底部貼到地面
+    const wx = m - 7 + i, h0 = [3, 1, 0, 0, 0, 0, 0, 1, 2][i], y0 = top - 2 + h0, y1 = top + s.h + clamp(floorGap(S.seed, wx, top + s.h, 8), 0, 8);
+    ctx.fillStyle = '#6d6862'; ctx.fillRect(wx - cx, y0 - cy, 1, y1 - y0);
+    ctx.fillStyle = '#918b83'; ctx.fillRect(wx - cx, y0 - cy, 1, 1);
+    if (i >= 4) { const o = i === 4 ? 1 : 0; ctx.fillStyle = '#0a0d14'; ctx.fillRect(wx - cx, top + o - cy, 1, s.h - o * 2); }
+  }
+  if (!home) return false;
+  const e = hide ? D.k * (2 - D.k) : D.k * D.k * (3 - 2 * D.k), back = Math.round(e * (s.w - DEN_TAIL + 1));   // 縮：一開始最快；探出來：慢慢起步、慢慢停
+  if (D.k < 1) { ctx.save(); ctx.beginPath(); ctx.rect(m - cx, top - 2 - cy, s.w + 4, s.h + 4); ctx.clip(); ctx.drawImage(SPECIES[sp].left ? s.l : s.r, left - back - cx, top - cy); ctx.restore(); }
+  return true;
+}
+
 function drawCreatures(cx: number, cy: number, t: number, now: number): void {
+  for (const id of dens.keys()) if (!S.crMap.has(id)) dens.delete(id);
   const { W, H } = view, mine = S.divers.get(S.myId) ?? { rx: 1e9, ry: 1e9 };
   for (const v of S.cr) {
     const q = v.s, id = q[0], sp = q[1], look = q[4], dir = q[5], s = CREATURES[sp];
     const ia = creatureIa(v, now);
     const x = v.px + (q[2] - v.px) * ia, y = v.py + (q[3] - v.py) * ia, mg = s.w / 2 + 24;
     if (x - cx < -mg || x - cx > W + mg || y - cy < -30 || y - cy > H + 30) continue;   // 畫面外不畫
+    if (SPECIES[sp].den && drawDen(v, x, y, cx, cy, now)) continue;
     if (look === LOOK.HIDE) {
       if (sp === GEEL) { ctx.fillStyle = '#f3ecd2'; ctx.fillRect(Math.round(x) - cx, Math.round(y) + 3 - cy, 1, 1); }   // 花園鰻縮進沙裡，只露一點頭
       else if (sp === CLAM) ctx.drawImage(CLAM_SHUT.r, Math.round(x - 5) - cx, Math.round(y - 3) - cy);              // 硨磲貝闔起來

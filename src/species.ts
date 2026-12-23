@@ -44,6 +44,7 @@ export interface Species {
   move: 'still' | 'hover' | 'cruise' | 'school';
   react: 'stay' | 'hide' | 'flee' | 'ink' | 'puff' | 'surface' | 'dive' | 'attack';
   hideT?: number;               // 躲多久
+  den?: boolean;                // 有自己的洞：畫面上尾巴那一端有個石洞，躲的時候往後抽進洞裡（render.ts 的 drawDen）；離開後一定回原位
   fleeSpeed?: number;
   bottom?: boolean;             // 平靜下來後回到海床上
   venom?: Hurt;                 // 有毒：摸了一定受傷
@@ -152,9 +153,9 @@ export const SPECIES: Species[] = [
   { key: 'octopus', name: '藍章', fine: 30, hw: 4, hh: 3, move: 'still', react: 'ink', fleeSpeed: 60, bottom: true,
     prey: { keys: ['crab', 'hermit'], range: 32, speed: 60, cd: [10, 16] },
     rows: ['..rrrrr..', '.rrrrrrr.', '.rwkrwkr.', '.rrrrrrr.', '..rrrrr..', '.r.r.r.r.', 'r..r.r..r'], pal: { r: '#c8553d', w: '#fff', k: '#000' } },
-  { key: 'moray', name: '爪哇裸胸鯙', fine: 20, hw: 14, hh: 3, move: 'still', react: 'hide', hideT: 4, bite: { p: 0.5, cost: 50, text: '被裸胸鯙咬' },
+  { key: 'moray', name: '爪哇裸胸鯙', fine: 20, hw: 9, hh: 2.5, den: true, move: 'still', react: 'hide', hideT: 4, bite: { p: 0.5, cost: 50, text: '被裸胸鯙咬' },
     prey: { keys: ['domino', 'bait', 'glass', 'soldier', 'sgt', 'grunt', 'goat', 'crab'], range: 18, speed: 95, cd: [8, 14] },
-    rows: ['.....yyyyyy........yyyyyyy..', '..yyyydyyydyyy...yydyyyydey.', '.yydyyyydyyyyyyyyyyyyykyyyyy', 'yyyyy.yyyydyyydyyydyyykywwww', 'yy......yyyyyyyyydyyyyyyyyy.', '...........yyyyyy....yyyy...'], pal: { y: '#a8843c', d: '#4e3814', k: '#1e1408', e: '#000', w: '#fff' } },
+    rows: ['...yyyy.....yyyy..', '.yydyyyyy.yydyyey.', 'yyyyydyydyyyyykyyy', 'yy...yyyydyyykywww', '......yyyyy..yyy..'], pal: { y: '#a8843c', d: '#4e3814', k: '#1e1408', e: '#000', w: '#fff' } },
   { key: 'geel', name: '哈氏異糯鰻', fine: 20, hw: 1, hh: 4, move: 'still', react: 'hide', hideT: 3, shy: { r: 20, into: 'hide' },
     rows: ['.h.', 'hek', '.h.', '.b.', '.h.', '.b.', '.h.', '.b.', '.h.'], pal: { h: '#f3ecd2', b: '#3b3b3b', e: '#000', k: '#f3ecd2' } },
   { key: 'bfly', name: '飄浮蝴蝶魚', fine: 10, hw: 3, hh: 3, move: 'hover', react: 'flee',

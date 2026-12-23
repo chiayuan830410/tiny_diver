@@ -1065,3 +1065,12 @@ test('巡游的生物迎面游向教練：往左帶的那一局左右相反（�
     }
   } finally { terrainLab.leftBare = true; }
 });
+
+test('有洞的（爪哇裸胸鯙）：被摸原地縮回去；捕食完就算旁邊有人，也回到自己的洞（規格 8.4「躲起來」）', () => {
+  const g = mk(); const d = me(g); d.x = -200; d.y = S - 20; g.coach.x = -900;
+  const c = addCreature(g, 'moray', -180, S - 3), x0 = c.x, y0 = c.y; run(g, 0.1);
+  onTouched(g, c, d); assert.equal(c.st, 'hide'); assert.equal(c.x, x0); run(g, SPECIES[c.sp].hideT + 0.2); assert.equal(c.st, 'idle');
+  c.pcd = 0; const q = addCreature(g, 'domino', x0 + 14, S - 8); let out = 0;
+  run(g, 6, () => { d.x = -200; d.y = S - 20; out = Math.max(out, Math.abs(c.x - x0)); });
+  assert.ok(q.dead, '吃到了'); assert.ok(out > 4, '有離開洞 ' + out); assert.equal(c.st, 'idle'); assert.ok(Math.hypot(c.x - x0, c.y - y0) < 1.5, '回到洞口');
+});
