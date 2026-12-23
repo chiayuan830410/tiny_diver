@@ -39,6 +39,28 @@ function bannerText(now: number): [string, boolean] {
   return ['', false];
 }
 
+/* ---------- 開局倒數的像素數字 ---------- */
+const DIGITS: Record<number, string[]> = {
+  1: ['..###..', '.####..', '#####..', '..###..', '..###..', '..###..', '..###..', '#######', '#######'],
+  2: ['.#####.', '#######', '##...##', '....###', '..####.', '.####..', '###....', '#######', '#######'],
+  3: ['.#####.', '#######', '##...##', '....###', '..####.', '....###', '##...##', '#######', '.#####.'],
+};
+let countShown = 0;
+/** 畫一個數字：黑框、黃色、上緣亮、下緣暗；放大整數倍，每一格才一樣大 */
+function drawCount(n: number): void {
+  const rows = DIGITS[n], cv = $<HTMLCanvasElement>('countN'); if (!rows) return;
+  const on = (x: number, y: number): boolean => rows[y]?.[x] === '#', w = rows[0].length, h = rows.length;
+  cv.width = w + 2; cv.height = h + 3;
+  const c = cv.getContext('2d')!, dot = (x: number, y: number, col: string): void => { c.fillStyle = col; c.fillRect(x + 1, y + 1, 1, 1); };
+  for (let y = -1; y <= h + 1; y++) for (let x = -1; x <= w; x++) {
+    if (on(x, y)) dot(x, y, !on(x, y - 1) ? '#fff3a0' : !on(x, y + 1) ? '#f0a000' : '#ffd400');
+    else if ([-1, 0, 1].some(i => [-2, -1, 0, 1].some(j => on(x + i, y + j)))) dot(x, y, '#1a1206');   // 外框；底下多一格當厚度
+  }
+  const k = Math.max(5, Math.floor(Math.min(innerWidth, innerHeight) * 0.36 / cv.height));
+  cv.style.width = cv.width * k + 'px'; cv.style.height = cv.height * k + 'px';
+  cv.style.animation = 'none'; void cv.offsetWidth; cv.style.animation = '';   // 換數字就重播一次彈出的動畫
+}
+
 export function updateHud(now: number): void {
   if (now - last < 120) return;
   last = now;
@@ -86,9 +108,8 @@ export function updateHud(now: number): void {
   rt.classList.toggle('warn', fast);
   const rs = Math.round(S.sl * 180 / STOP_T);
   $('dcStat').textContent = (shoreDive ? '岸潛' : '船潛') + (S.night ? '・夜' : '') + '｜' + (S.ph === PH.ENTRY ? '入水' : S.ph === PH.BOTTOM ? (shoreDive ? '下潛' : '海底') : S.ph === PH.DEPLOY ? (shoreDive ? '回程' : '準備上升') : S.ph === PH.STOP ? `安全停留 5m ${mmss(rs)}` : S.ph === PH.ASCEND ? '上升' : shoreDive ? '岸邊集合' : '水面');
-  const n = $('countN'), cd = S.cd > 0 ? String(S.cd) : '';   // 開局倒數
-  $('count').classList.toggle('hidden', !cd);
-  if (n.textContent !== cd) { n.textContent = cd; n.style.animation = 'none'; void n.offsetWidth; n.style.animation = ''; }   // 換數字就重播一次彈出的動畫
+  $('count').classList.toggle('hidden', S.cd <= 0);   // 開局倒數
+  if (S.cd !== countShown) { countShown = S.cd; if (S.cd > 0) drawCount(S.cd); }
   const [msg, red] = bannerText(now), b = $('banner');
   b.textContent = msg; b.classList.toggle('hidden', !msg); b.classList.toggle('red', red);
   $('flash').style.opacity = (warn || (now - S.turnAt < 1500) || pastCoach() || (S.ph === PH.BOAT && S.sl <= 4)) && Math.floor(t * 2) % 2 ? '0.8' : '0';
