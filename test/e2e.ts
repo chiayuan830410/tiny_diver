@@ -198,7 +198,14 @@ try {
   check('電腦版開始畫面：卡片上下左右置中', middle(dm.c), JSON.stringify(dm.c));
   const shown = () => w.evaluate(() => [...document.querySelectorAll<HTMLElement>('.rules')].filter(e => e.offsetParent !== null).map(e => e.id).join());
   const t0 = await shown(); await w.click('#ruleTabs button:nth-child(4)'); const t3 = await shown();
-  check('電腦版規則：一次一類，按分類按鈕會換', t0 === 'rg0' && t3 === 'rg3' && await w.evaluate(() => document.querySelectorAll('.rules li').length) === 23, t0 + ' ' + t3);
+  check('電腦版規則：一次一類，按分類按鈕會換', t0 === 'rg0' && t3 === 'rg3' && await w.evaluate(() => document.querySelectorAll('.rules li:not(.sub)').length) === 26, t0 + ' ' + t3);
+  await w.click('#ruleTabs button:nth-child(3)');
+  check('電腦版規則：每一類都放得下，不用捲動', await w.evaluate(() => [0, 1, 2, 3, 4].every(i => { (document.querySelectorAll('#ruleTabs button')[i] as HTMLElement).click(); const u = document.getElementById('rg' + i)!; return u.scrollHeight <= u.clientHeight; })));
+  await w.click('#ruleTabs button:nth-child(3)');
+  check('電腦版規則「回程」：船潛四條、岸潛兩條分開寫，不用捲動', await w.evaluate(() => {
+    const u = document.getElementById('rg2')!, li = [...u.children], at = li.findIndex(e => e.textContent === '岸潛');
+    return li[0].textContent === '船潛' && at === 5 && li.length === 8 && u.scrollHeight <= u.clientHeight;
+  }));
   check('電腦版的背景圖和像素字型都載得到', await w.evaluate(async () => { await document.fonts.load('48px "Cubic 11"', '偷'); const u = getComputedStyle(document.getElementById('panel')!).backgroundImage.match(/url\("(.+)"\)/)![1]; return document.fonts.check('48px "Cubic 11"', '偷') && (await fetch(u)).ok; }));
   await w.fill('#inName', 'KK'); await w.click('#btnHost'); await w.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
   const dl = await beside('#scrLobby', '#btnCopy', '#btnStart');
@@ -221,7 +228,7 @@ try {
   await m.goto(URL0);
   check('可以加入主畫面：有設定檔和圖示', await m.evaluate(async () => { const mf = await (await fetch(document.querySelector<HTMLLinkElement>('link[rel=manifest]')!.href)).json(); const ic = await fetch(document.querySelector<HTMLLinkElement>('link[rel=apple-touch-icon]')!.href); return mf.display === 'fullscreen' && ic.ok && document.querySelector<HTMLMetaElement>('meta[name=apple-mobile-web-app-capable]')!.content === 'yes'; }));
   check('不是 iPhone 就不顯示「加入主畫面」的提示', !(await m.isVisible('#a2hs')));
-  check('手機的主選單：一條直的卡片，規則全部攤開、沒有分類按鈕', await m.evaluate(() => { const v = (e: HTMLElement) => e.offsetParent !== null; return [...document.querySelectorAll<HTMLElement>('.rules li')].filter(v).length === 23 && !v(document.getElementById('ruleTabs')!) && document.getElementById('scrMenu')!.offsetWidth <= 440; }));
+  check('手機的主選單：一條直的卡片，規則全部攤開、沒有分類按鈕', await m.evaluate(() => { const v = (e: HTMLElement) => e.offsetParent !== null; return [...document.querySelectorAll<HTMLElement>('.rules li:not(.sub)')].filter(v).length === 26 && !v(document.getElementById('ruleTabs')!) && document.getElementById('scrMenu')!.offsetWidth <= 440; }));
   check('主選單沒有操作方式的開關', await m.evaluate(() => !document.getElementById('ctlRow') && !document.getElementById('btnCtlMove')));
   await m.tap('#btnSolo'); await m.waitForFunction(() => __dtg.HOST.g && [...__dtg.HOST.g.divers.values()][0].lock <= 0, null, { timeout: 12000 });
   const lay = await m.evaluate(() => { const r = document.getElementById('stage')!.getBoundingClientRect(), v = (id: string) => { const e = document.getElementById(id); return !!e && getComputedStyle(e).display !== 'none'; }; return { w: r.width, h: r.height, cw: (document.getElementById('cv') as HTMLCanvasElement).width, ch: (document.getElementById('cv') as HTMLCanvasElement).height, bar: v('bar'), scores: v('scores'), air: v('air') }; });

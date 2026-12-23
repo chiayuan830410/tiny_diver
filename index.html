@@ -125,6 +125,8 @@ body.portrait{align-items:flex-start}
 .out{color:#ff8a8a}
 .off,.desk{display:none}
 .rules+.rules{margin-top:0}
+.rules .sub{margin:8px 0 0;list-style:none;font-size:14px;font-weight:700;color:#ffd400}
+#rg3{margin-top:12px;padding-top:8px;border-top:2px solid #46698f}
 /* 電腦版：開始、房間、結算改成左右兩欄（規格第 2 節）。手機和窄的視窗不進這一段，維持一條直的卡片 */
 @font-face{font-family:"Cubic 11";src:url(assets/cubic11-subset.woff2) format("woff2");font-display:swap}
 @media (min-width:1000px) and (min-height:500px){
@@ -155,7 +157,10 @@ body.portrait{align-items:flex-start}
 #ruleTabs button[aria-selected=true]{background:#ffd400;border-color:#ffd400;color:#1c1500}
 .rules{display:none;margin:0;padding:0;list-style:none;height:398px;overflow-y:auto;font-size:17px;line-height:1.6;color:#e6f1ff}
 .rules.on{display:block}
-.rules li{margin:0;padding:10px 0;border-bottom:2px solid #17385e}
+.rules li{margin:0;padding:9px 0;border-bottom:2px solid #17385e}
+#rg3{margin:0;padding:0;border:0}
+#rg2 li{padding:7px 0}
+#rg2 .sub{margin:0;padding:2px 0 0;border:0;font-size:18px}#rg2 li~.sub{padding-top:14px}
 #scrLobby .codeHint{margin:14px 0 0;padding-top:14px;background:#05182d;border:2px solid #fff;border-bottom:0;text-align:center;font-size:15px}
 #scrLobby .code{margin:0 0 14px;padding:6px 0 18px 12px;background:#05182d;border:2px solid #fff;border-top:0;font-size:72px;line-height:1;letter-spacing:12px;color:#ffd400}
 #btnCopy{height:52px;flex:none;font-size:18px}
@@ -260,9 +265,10 @@ body.portrait{align-items:flex-start}
     <p id="a2hs" class="hidden">想要沒有網址列的全螢幕：按瀏覽器的「分享」→「加入主畫面」，再從主畫面的圖示打開。</p>
     </div>
     <div class="colB" id="rulesBox">
-      <div id="ruleTabs" class="desk" role="tablist" aria-label="規則分類"><button type="button" role="tab" id="rt0" aria-controls="rg0" aria-selected="true">基本玩法</button><button type="button" role="tab" id="rt1" aria-controls="rg1" aria-selected="false">教練</button><button type="button" role="tab" id="rt2" aria-controls="rg2" aria-selected="false">上升和回船</button><button type="button" role="tab" id="rt3" aria-controls="rg3" aria-selected="false">危險</button><button type="button" role="tab" id="rt4" aria-controls="rg4" aria-selected="false">海裡的生物</button></div>
+      <div id="ruleTabs" class="desk" role="tablist" aria-label="規則分類"><button type="button" role="tab" id="rt0" aria-controls="rg0" aria-selected="true">基本玩法</button><button type="button" role="tab" id="rt1" aria-controls="rg1" aria-selected="false">教練</button><button type="button" role="tab" id="rt2" aria-controls="rg2" aria-selected="false">回程</button><button type="button" role="tab" id="rt3" aria-controls="rg3" aria-selected="false">危險</button><button type="button" role="tab" id="rt4" aria-controls="rg4" aria-selected="false">海裡的生物</button></div>
       <ul class="rules on" id="rg0" aria-labelledby="rt0">
-        <li>從船上跨步入水，跟著教練下潛，偷摸海洋生物。分數是罰金：保育類（海龜、蘇眉魚、隆頭鸚哥魚、鬼蝠魟、鯨鯊、海豚、藍鯨）30萬。</li>
+        <li>每一局隨機是船潛或岸潛。跟著教練下水，趁他沒看到，偷摸海洋生物。</li>
+        <li>摸到的罰金就是你的分數，越高越好。保育類（海龜、蘇眉魚、隆頭鸚哥魚、鬼蝠魟、鯨鯊、海豚、藍鯨）30萬。</li>
         <li>摸法：按住蓄力，放開時手往頭朝的方向伸出去，蓄越久伸越遠。手掃過的每一隻都算分，全部加起來。貼在身上的也摸得到，但不能隔著石頭摸。</li>
         <li>同一隻生物摸過後，隔 5 秒可以再摸一次，一樣算分。</li>
         <li>每賺到 500萬，送 10 秒水推，游得更快。</li>
@@ -276,10 +282,14 @@ body.portrait{align-items:flex-start}
         <li>教練會不定時搖鈴，10 秒後開始集合。集合 3 秒，不在 3 公尺的圈內每秒罰 1萬。</li>
       </ul>
       <ul class="rules" id="rg2" aria-labelledby="rt2">
-        <li>100 bar：教練打浮力袋，那一刻不在 3 公尺內罰 5萬。</li>
+        <li class="sub">船潛</li>
+        <li>100 bar 時教練打浮力袋，那一刻不在 3 公尺內罰 5萬。</li>
         <li>從打浮力袋、上升、5 米安全停留到出水，都要待在 3 公尺的圈內，離開每秒罰 1萬。</li>
         <li>安全停留時教練會灑飼料，魚會聚過來，有時也引來鯊魚。這時候教練一樣會抓人。</li>
         <li>出水後還有 10 秒可以摸。船到時不在教練 1 公尺內就沒上船，分數歸零。</li>
+        <li class="sub">岸潛</li>
+        <li>130 bar 時教練掉頭，跟著他游回岸邊，別游過頭。</li>
+        <li>到岸邊後等 10 秒。時間到時不在教練 1 公尺內就沒上岸，分數歸零。</li>
       </ul>
       <ul class="rules" id="rg3" aria-labelledby="rt3">
         <li>海膽、水母、獅子魚、海蛇有毒，摸了要付醫藥費。小丑魚、海龜、裸胸鯙可能咬人。</li>
