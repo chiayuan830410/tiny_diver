@@ -28,6 +28,17 @@ function place(g: Game, key: string, x: number, y: number, init: Partial<Creatur
 }
 /** 不動的：放在指定位置 */
 const still = (g: Game, key: string, x: number, y: number, init: Partial<Creature> = {}) => place(g, key, x, freeY(g, key, x, y), init);
+/** 身體長的底棲生物：在 x 左右 30 像素內挑一個身體底下最平的位置，才不會架在高低不平的礁石上、看起來懸空 */
+function flatSpot(g: Game, key: string, x: number): number {
+  const s = SPECIES[SP[key]]; let best = x, low = Infinity;
+  for (let d = 0; d <= 30; d += 3) for (const q of d ? [x + d, x - d] : [x]) {
+    const gy = groundY(g.seed, q); let gap = 0;
+    for (let k = -s.hw; k <= s.hw; k += 3) gap = Math.max(gap, Math.abs(groundY(g.seed, q + k) - gy));
+    if (lmAt(g.seed, q - s.hw) || lmAt(g.seed, q + s.hw)) gap += 100;   // 不挪進大地形裡
+    if (gap < low - 1) { low = gap; best = q; }
+  }
+  return best;
+}
 /** 在原地小範圍晃的 */
 function hover(g: Game, key: string, x: number, y: number, r: number): Creature {
   y = freeY(g, key, x, y);
@@ -120,7 +131,7 @@ function spawnLandmark(g: Game, type: string, X: number, r: number): void {
     still(g, 'shrimp', X + 50, S - 19); hover(g, 'emperor', X + 112, S - 40, 4); still(g, 'crinoid', X + 60, S - 65); still(g, 'scorp', X + 90, S - 61);
   } else if (type === 'reef') {
     hover(g, 'bfly', X + 20, S - 31, 4); hover(g, 'bfly', X + 60, S - 49, 4); hover(g, 'parrot', X + 82, S - 48, 3); hover(g, 'ctrig', X + 102, S - 50, 5);
-    hover(g, 'lion', X + 84, S - 10, 2); still(g, 'moray', X + 58, S - 3); still(g, 'lobster', X + 70, S - 3);   // 躲在礁棚底下的
+    hover(g, 'lion', X + 84, S - 10, 2); still(g, 'moray', X + 67, S - 3); still(g, 'lobster', X + 88, S - 3);   // 躲在礁棚底下的
     for (let k = 0; k < 4; k++) hover(g, 'domino', X + rand(42, 104), S - rand(45, 55), 2);
     school(g, 'sgt', X + 60, S - 70, 7); still(g, 'shorse', X + 118, S - 8); still(g, 'clam', X + 24, S - 25); still(g, 'clam', X + 92, S - 43); school(g, 'bait', X + 70, S - 66, 14);
     school(g, 'glass', X + 88, S - 11, 22, 6);   // 擠在礁棚底下
@@ -172,7 +183,7 @@ export function spawnCell(g: Game, i: number): void {
     if (r < 0.4) still(g, 'turtle', F.x + 12, S0 - 4, { pose: 1 });   // 吃海草的海龜
   } else if (F.k === 'flat') {
     if (r < 0.35) still(g, 'turtle', F.x + 13, top - 4); else if (r < 0.55) hover(g, 'puffer', F.x + 33, S0 - 9, 3);
-    if (r2 < 0.3) still(g, 'moray', F.x + 29, S0 - 3); else if (r2 < 0.4 && meet('wtip')) still(g, 'wtip', F.x + 42, S0 - 4);
+    if (r2 < 0.3) { const mx = flatSpot(g, 'moray', F.x + 29); still(g, 'moray', mx, groundY(g.seed, mx) - 3); } else if (r2 < 0.4 && meet('wtip')) still(g, 'wtip', F.x + 42, S0 - 4);
     else if (r2 < 0.5) hover(g, 'porc', F.x + 34, S0 - 10, 3); else if (r2 < 0.58) still(g, 'shrimp', F.x + 28, S0 - 2);
   } else if (F.k === 'coral') {
     if (r < 0.15) hover(g, 'puffer', F.x + 17, top - 3, 3);
