@@ -1596,7 +1596,7 @@
   "human": null,
   "iucn": null,
   "other": "有地盤；躲在岩石裡伏擊",
-  "rules": "單獨在礁石旁，會伏擊經過的小魚；白底黑點"
+  "rules": "單獨在礁石旁，會伏擊經過的小魚；淡綠灰到淺褐色、帶暗色大斑塊，全身散布小黑點"
  },
  "coraltrout": {
   "sci": "Plectropomus leopardus",
@@ -4234,7 +4234,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "單獨在珊瑚旁（單獨是 Claude 訂的 ※），只出現在 6 公尺以深；紅褐色、背上一排白點、腹鰭和臀鰭上有黑斑"
+  "rules": "單獨在珊瑚旁（單獨是 Claude 訂的 ※），只出現在 6 公尺以深；頭和身體前半紅褐色、往後轉成黃色，背上一排約 4 個白到淡黃的斑點，腹鰭、臀鰭和尾鰭基部有黑斑"
  },
  "papuantoby": {
   "sci": "Canthigaster papua",
@@ -6344,7 +6344,7 @@
   "human": null,
   "iucn": null,
   "other": "幼魚可能擬態稀棘䲁",
-  "rules": "單獨在靠近礁石的沙地上方（單獨是 Claude 訂的 ※），只出現在 25 公尺以淺；被摸就逃；橄欖褐色的背、鱗片上有珍珠色小點、肚子白色、尾巴黃色"
+  "rules": "單獨在靠近礁石的沙地上方（單獨是 Claude 訂的 ※），只出現在 25 公尺以淺；被摸就逃；橄欖褐色的背、鱗片上有珍珠色小點、肚子白色、尾巴黃色、下葉偏紅"
  },
  "f2_whitestreakmonocle": {
   "sci": "Scolopsis ciliata",
@@ -7059,7 +7059,7 @@
   "human": null,
   "iucn": null,
   "other": "卵生",
-  "rules": "1～3 隻在礁石上啃食，只出現在 20 公尺以淺；藍綠色身體、頭頂一片深色、背上一塊淡黃色"
+  "rules": "1～3 隻在礁石上啃食，只出現在 20 公尺以淺；藍色身體、頭頂到背部前段一片深藍色（終端雄魚的樣子）"
  },
  "f3_greenthroatparrot": {
   "sci": "Scarus prasiognathos",
@@ -8684,7 +8684,7 @@
  },
  "n34_bandedhound": {
   "sci": "Triakis scyllium",
-  "rules": "稀有度 C；單獨趴在沙地上（單獨是 Claude 訂的 ※，野外有時幾隻聚在一起休息），被摸就游走；顏色頁面沒寫，圖是 Claude 畫的灰褐色",
+  "rules": "稀有度 C；單獨趴在沙地上（單獨是 Claude 訂的 ※，野外有時幾隻聚在一起休息），被摸就游走；背面灰色、有較深的鞍狀橫斑和零星黑點（隨年齡變淡），腹面灰白色",
   "source": "https://www.fishbase.de/summary/Triakis-scyllium.html ; https://api.taicol.tw/v2/taxon?scientific_name=Triakis%20scyllium",
   "size": "最大 150 公分",
   "depth": null,
@@ -11181,7 +11181,7 @@
  },
  "n40_pontohihorse": {
   "sci": "Hippocampus pontohi",
-  "rules": "稀有度 B；成對停在礁壁上的藻類或水螅上（只有 1.7 公分，很難找）；被摸不會躲；顏色頁面沒寫，圖是 Claude 畫的淺色小海馬",
+  "rules": "稀有度 B；成對停在礁壁上的藻類或水螅上（只有 1.7 公分，很難找）；被摸不會躲；身體偏白、頭和身體後段帶黃到粉紅，頭冠和背上有紅色分枝細絲，尾巴有紅色環帶",
   "source": "https://www.fishbase.se/summary/Hippocampus-pontohi.html ; https://seafriends.org.nz/indepth/sleeping_fish.htm ; https://api.taicol.tw/v2/taxon?taxon_group=Syngnathidae&rank=Species&limit=200",
   "depth": "3～25 公尺",
   "size": "最大 1.7 公分（標準體長）",
@@ -11233,7 +11233,7 @@
  },
  "n40_spectaclefile": {
   "sci": "Cantherhines fronticinctus",
-  "rules": "稀有度 C；單獨在珊瑚旁、不離遮蔽物太遠，人一靠近就躲進珊瑚；褐色身體、幾條往尾巴收攏的深色寬帶（底色是 Claude 畫的）",
+  "rules": "稀有度 C；單獨在珊瑚旁、不離遮蔽物太遠，人一靠近就躲進珊瑚；淡灰褐色身體、4～5 條往尾巴收攏的深褐色帶，尾柄一圈淡色，尾鰭淡黃橙色、邊緣深褐色",
   "source": "https://www.fishbase.se/summary/Cantherhines-fronticinctus.html ; https://seafriends.org.nz/indepth/sleeping_fish.htm ; https://api.taicol.tw/v2/taxon?taxon_group=Monacanthidae&rank=Species&limit=200",
   "depth": "1～43 公尺",
   "size": "最大 25 公分",
