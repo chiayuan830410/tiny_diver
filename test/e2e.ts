@@ -157,6 +157,8 @@ try {
   const beside = (card: string, l: string, r: string) => w.evaluate(([card, l, r]) => { const b = (s: string) => document.querySelector(s)!.getBoundingClientRect(), c = b(card), a = b(l), z = b(r); return { ok: a.width > 0 && z.width > 0 && a.right <= z.left && c.left >= 0 && c.top >= 0 && c.right <= innerWidth && c.bottom <= innerHeight, c: [c.x, c.y, c.width, c.height].map(Math.round) }; }, [card, l, r]);
   const dm = await beside('#scrMenu', '#btnHost', '#rulesBox');
   check('電腦版開始畫面：左邊操作、右邊規則，整張在視窗裡', dm.ok, JSON.stringify(dm));
+  const middle = (c: number[]) => Math.abs(c[0] * 2 + c[2] - 1440) <= 2 && Math.abs(c[1] * 2 + c[3] - 810) <= 2;
+  check('電腦版開始畫面：卡片上下左右置中', middle(dm.c), JSON.stringify(dm.c));
   const shown = () => w.evaluate(() => [...document.querySelectorAll<HTMLElement>('.rules')].filter(e => e.offsetParent !== null).map(e => e.id).join());
   const t0 = await shown(); await w.click('#ruleTabs button:nth-child(4)'); const t3 = await shown();
   check('電腦版規則：一次一類，按分類按鈕會換', t0 === 'rg0' && t3 === 'rg3' && await w.evaluate(() => document.querySelectorAll('.rules li').length) === 23, t0 + ' ' + t3);
