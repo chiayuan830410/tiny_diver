@@ -26,7 +26,7 @@
 - 一個功能一個 PR、一個 commit，要能單獨 revert。不相干的修正分開。
 - 下面三項檢查全過，開發的人或 AI 可以自己合併；有一項沒過就不能合併。
 - commit 訊息：`v版本號 做了什麼`（中文，講效果不講過程）。
-  版本號由 `node build.mjs` 自動加，不要手改 version.json。
+  版本號由 `npm run build` 自動加，不要手改 version.json。
 - commit 的作者填「負責這次工作的人」，不要用環境預設的 Claude，並在訊息最後加註 AI 協作。
   這樣 GitHub 上看得出每個改動是誰那邊做的，也看得出是 AI 寫的：
       git -c user.name="那個人的名字" -c user.email="他 GitHub 帳號綁定的 email" commit ...
@@ -61,5 +61,5 @@
   touch 摸魚、dive 潛水流程、spawn 生成、snapshot 傳給玩家的畫面資料。
 - src/client/：畫面和連線。render 畫圖、net 連線、predict 本地先動、hud 介面。
 - js/：build 產生的，不要手改。但要一起 commit（GitHub Pages 直接用它）。
-- test/sim.test.mjs：規則測試。test/e2e.mjs：瀏覽器測試。
+- test/sim.test.ts：規則測試。test/e2e.ts：瀏覽器測試。
 - tools/：整理物種資料、量連線的工具。
