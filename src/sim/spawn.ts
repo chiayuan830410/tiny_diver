@@ -2,7 +2,7 @@
 // 魚群不是一個東西：school() 只是在同一個地方放下很多隻單獨的魚，之後怎麼游由每隻自己決定（見 boids.ts）。
 import { SPECIES, SP } from '../species.js';
 import { RARITY, CELLS_PER_DIVE, FLOOR_SHIFT, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from '../rules.js';
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY, coralAt } from '../terrain.js';
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY, coralAt, floorY } from '../terrain.js';
 import { hash, rnd } from '../util.js';
 import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
@@ -138,7 +138,7 @@ export function screenSchools(seed: number, seg: number): number {
 }
 
 function spawnLandmark(g: Game, type: string, X: number, r: number): void {
-  const S = SAND_Y;
+  const S = floorY(g.seed);   // 大地形站在這一局的平底上（岸潛每一局深度不一樣）
   if (type === 'rocks') {
     still(g, 'octopus', X + 58, S - 61); still(g, 'slug', X + 34, S - 60); still(g, 'moray', X + 44, S - 19); hover(g, 'puffer', X + 76, S - 23, 2);
     still(g, 'urchin', X + 2, S - 3); still(g, 'urchin', X + 124, S - 3); still(g, 'star', X + 64, S - 18); still(g, 'lobster', X + 92, S - 19); hover(g, 'grouper', X + 60, S - 23, 1);

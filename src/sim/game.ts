@@ -1,6 +1,6 @@
 // 一局遊戲：建立、每一拍照順序跑各個部分。
 import { BOAT_DAY_P, BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP, SHORE_ENTRY_T, SHORE_GO_T, SURFACE_Y } from '../rules.js';
-import { sandY, SHORE_START_X } from '../terrain.js';
+import { sandY, shoreStartX } from '../terrain.js';
 import { rand, randIn, rnd } from '../util.js';
 import { Game, Diver, Player, PH } from './types.js';
 import { stepDive, stepEntry, BOAT_X, DECK_Y, ENTRY_GAP } from './dive.js';
@@ -39,7 +39,7 @@ export function newGame(players: Player[], seed0?: number, night0?: boolean, way
   const g: Game = {
     seed, night, way, time: 0, ph: PH.ENTRY, tl: seed < 0 ? SHORE_GO_T : BOTTOM_T, air: AIR_START, pt: 0, et: 0, t2: 1, dp: 0,
     gt: randIn(GATHER_GAP), gw: 0, ga: 0, over: false,
-    coach: { x: shore ? SHORE_START_X + 20 : 0, y: shore ? SURFACE_Y + 2 : 12, st: 0, dir: way, timer: rand(3, 5), stop: 0, gap: 2, tgt: 0, tt: 0, dpv: 0 },
+    coach: { x: shore ? shoreStartX(seed) + 20 : 0, y: shore ? SURFACE_Y + 2 : 12, st: 0, dir: way, timer: rand(3, 5), stop: 0, gap: 2, tgt: 0, tt: 0, dpv: 0 },
     divers: new Map(), cr: [], spawned: new Set([-1, 0]), lmDone: new Set(), cid: 1, ev: [], inks: [], huntAcc: 0, dpvN: 0, noSpawn: false,
   };
   players.forEach((p, i) => g.divers.set(p.id, newDiver(p.id, i, seed)));

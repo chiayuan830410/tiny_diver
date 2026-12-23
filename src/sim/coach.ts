@@ -1,7 +1,7 @@
 // 教練：走走停停、不定時回頭、視線判定。
 import { SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, HAUL_MAX, TOW_PULL, SHORE_BACK_T as BACK_T, CHECK_FAR_M } from '../rules.js';
 import { SPECIES } from '../species.js';
-import { coachTargetY, groundY, lineBlocked, solidAt, SHORE_EXIT_X } from '../terrain.js';
+import { coachTargetY, groundY, lineBlocked, solidAt, shoreExitX } from '../terrain.js';
 import { randIn, clamp, normCdf, rnd } from '../util.js';
 import { Game, Coach, Diver, PH } from './types.js';
 
@@ -170,9 +170,9 @@ const shoreHaul = (g: Game): boolean => g.seed < 0 && g.ph === PH.DEPLOY && g.ai
 function stepCheck(g: Game, d: Diver | undefined, dt: number): void {
   const c = g.coach, reset = (): void => { c.chk = undefined; c.ckt = 0; c.cbest = undefined; c.rt = 0; };
   if (!d && c.haul) {   // 岸潛快沒氣：整串拖到岸邊才放
-    const dist = Math.abs(SHORE_EXIT_X - c.x);
+    const dist = Math.abs(shoreExitX(g.seed) - c.x);
     if (dist < 2) { endCheck(g); return; }
-    coachGo(g, SHORE_EXIT_X, coachTargetY(g.seed, c.x, -1, c.y), COACH_BASE * chaseMult(c.rt = (c.rt ?? 0) + dt, dist) * dt, dt);
+    coachGo(g, shoreExitX(g.seed), coachTargetY(g.seed, c.x, -1, c.y), COACH_BASE * chaseMult(c.rt = (c.rt ?? 0) + dt, dist) * dt, dt);
     return;
   }
   if (!d) { endCheck(g); return; }   // 剩下的都追不到：原地放下
@@ -194,7 +194,7 @@ export function stepCoach(g: Game, dt: number): void {
   c.timer -= dt;
   // 岸潛的回程（130 → 50 bar）照進度表走：落後就不再停下來，超前太多就在原地等
   const back = g.seed < 0 && g.ph === PH.DEPLOY && g.et < SHORE_BACK_T, cruising = g.ph === PH.BOTTOM || back;
-  const due = back ? SHORE_EXIT_X + Math.max(0, (g.tx0 ?? c.x) - SHORE_EXIT_X) * (1 - g.et / SHORE_BACK_T) : 0, late = back && c.x > due + 20;
+  const due = back ? shoreExitX(g.seed) + Math.max(0, (g.tx0 ?? c.x) - shoreExitX(g.seed)) * (1 - g.et / SHORE_BACK_T) : 0, late = back && c.x > due + 20;
   if (late) { c.stop = 0; c.tgt = 0; }
   const guard = cruising || shoreHaul(g);   // 岸潛回程快沒氣時，過了 50 bar 也繼續抓人、拖人
   const lost = guard ? pickCheck(g) : undefined, busy = guard && (!!lost || !!c.tow?.length);   // 安全排在最前面：追人、拖人的時候不集合、不回頭看、不停下來介紹生物
@@ -241,7 +241,7 @@ export function stepCoach(g: Game, dt: number): void {
         }
       }
       let blocked = false;
-      const fwd = c.x + c.dir * COACH_SPEED * dt, nx = back ? Math.max(fwd, SHORE_EXIT_X, due - 40) : fwd, drop = (): void => { if (rare) { rare.shown = true; c.tgt = 0; c.tt = 0; } wantY = path; };
+      const fwd = c.x + c.dir * COACH_SPEED * dt, nx = back ? Math.max(fwd, shoreExitX(g.seed), due - 40) : fwd, drop = (): void => { if (rare) { rare.shown = true; c.tgt = 0; c.tt = 0; } wantY = path; };
       if (rare && (rare.x - c.x) * c.dir - SPECIES[rare.sp].hw < 6) { /* 牠在正上方或後面：原地等牠過來，不往前衝過頭 */ }
       else if (!coachMoveX(g, nx)) { drop(); blocked = true; }   // 前面是實心的：不過去，放棄這一隻、回到路線
       if (!coachMoveY(g, wantY, blocked, dt) && wantY < c.y) drop();   // 往上是實心的：放棄這一隻
