@@ -9,7 +9,7 @@ import type { Landmark } from '../src/terrain.js';
 // 網址是執行時才組出來的，TypeScript 不知道是哪個檔案，所以標明型別來自同名的 src/
 const V = '?v=' + JSON.parse(readFileSync(new URL('../dist/js/version.json', import.meta.url), 'utf8')).version;
 const { newGame, stepGame, randomWay } = await import('../dist/js/sim/game.js' + V) as typeof import('../src/sim/game.js');
-const { addCreature, onTouched } = await import('../dist/js/sim/creatures.js' + V) as typeof import('../src/sim/creatures.js');
+const { addCreature, onTouched, depthFit } = await import('../dist/js/sim/creatures.js' + V) as typeof import('../src/sim/creatures.js');
 const { school: school0, spawnCell, zoneSchools, screenSchools, feedArrivals } = await import('../dist/js/sim/spawn.js' + V) as typeof import('../src/sim/spawn.js');
 const { coachSees, coachDist, chaseMult, coachGo } = await import('../dist/js/sim/coach.js' + V) as typeof import('../src/sim/coach.js');
 const { results } = await import('../dist/js/sim/dive.js' + V) as typeof import('../src/sim/dive.js');
@@ -54,10 +54,11 @@ function depthSamples(list: Creature[], ok: (c: Creature) => boolean) {
   for (const [sp, ys] of groups) { ys.sort((a, b) => a - b); out.push([SPECIES[sp], ys[ys.length >> 1]]); }
   return out;
 }
-/** 離牠常出現的深度中心幾個標準差（照規格 8.3：範圍最深端超過 40 公尺當 40、標準差 = 寬度 / 4，最少 1.5 公尺）；不看深度的回傳 0 */
+/** 離牠最常出現的深度幾個標準差（照規格 8.3：範圍最深端超過 40 公尺當 40；兩邊分開算，各是到範圍那一端的一半，最少 1.5 公尺）；不看深度的回傳 0 */
 function depthZ(s: Species, y: number) {
   if (!s.depth || s.breath) return 0;
-  const lo = s.depth[0], hi = Math.min(s.depth[1], Math.max(lo + 10, 40)), m = (lo + hi) / 2, sd = Math.max(1.5, (hi - lo) / 4);
+  const lo = s.depth[0], hi = Math.min(s.depth[1], Math.max(lo + 10, 40)), m = s.depth[2] ?? (lo + hi) / 2;
+  const sd = Math.max(1.5, (y / R.PXM < m ? m - lo : hi - m) / 2);
   return Math.abs(y / R.PXM - m) / sd;
 }
 
@@ -1127,6 +1128,20 @@ test('海膽都貼著海床或礁石，不飄在水裡、不卡進石頭（規�
     }
     assert.ok(n > 500 && kinds.size >= 9, `${n} 隻、${kinds.size} 種`);
   } finally { terrainLab.leftBare = true; }
+});
+
+test('最常出現的深度：資料有填的以那一格為準，兩邊的標準差分開算；沒填的還是範圍正中間（規格 8.3）', () => {
+  const fit = (key: string, m: number) => depthFit(SPECIES[SP[key]], m * R.PXM);
+  // 斑馬裸鯙：範圍 3～50 公尺（超過 40 當 40）、最常出現 4 公尺 → 往淺 1.5、往深 18 公尺一個標準差
+  assert.deepEqual(SPECIES[SP.n34_zebramoray].depth, [3, 50, 4]);
+  assert.equal(fit('n34_zebramoray', 4), 1);
+  for (const m of [1, 2, 3, 6, 10, 20, 30]) assert.ok(fit('n34_zebramoray', m) < 1, `${m} 公尺應該比 4 公尺少`);
+  assert.ok(Math.abs(fit('n34_zebramoray', 1) - Math.exp(-2)) < 1e-6, '往淺 2 個標準差');
+  assert.ok(Math.abs(fit('n34_zebramoray', 22) - Math.exp(-0.5)) < 1e-6, '往深 1 個標準差');
+  assert.ok(fit('n34_zebramoray', 10) > fit('n34_zebramoray', 20) && fit('n34_zebramoray', 20) > fit('n34_zebramoray', 30));
+  // 沒填的：腫紋葉海牛 3～30 公尺，中心 16.5、標準差 6.75，跟改之前一樣
+  assert.equal(SPECIES[SP.slug].depth!.length, 2);
+  assert.ok(Math.abs(fit('slug', 3) - Math.exp(-2)) < 1e-6 && Math.abs(fit('slug', 30) - Math.exp(-2)) < 1e-6 && fit('slug', 16.5) === 1);
 });
 
 test('腫紋葉海牛：深度 3～30 公尺，船潛的礁石上也遇得到（規格 8.3）', () => {

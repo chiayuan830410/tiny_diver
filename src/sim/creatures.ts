@@ -24,25 +24,27 @@ export function addCreature(g: Game, key: string, x: number, y: number, init: Pa
   return c;
 }
 /** 這種生物可以待的深度範圍（像素）：常出現的深度上下各放寬 1 公尺；身體不超出水面（要換氣、會跳的除外） */
-/** 牠在每個深度出現的機率是一條常態分布：中心 = 深度範圍的正中間，標準差 = 範圍寬度的 1/4（最少 1.5 公尺）。
- *  遊戲的海只有 30 公尺，範圍最深那一端超過 40 公尺的當 40 公尺算。回傳 [中心, 標準差]（公尺）；不看深度的回傳 null */
-function depthNorm(s: Species): [number, number] | null {
+/** 牠在每個深度出現的機率是一條常態分布，兩邊的標準差分開算：範圍的兩端各是 2 個標準差（每邊最少 1.5 公尺）。
+ *  中心 = 資料寫的最常出現深度，沒寫就是範圍的正中間（這時兩邊一樣，都是範圍寬度的 1/4）。
+ *  遊戲的海只有 30 公尺，範圍最深那一端超過 40 公尺的當 40 公尺算。回傳 [中心, 往淺的標準差, 往深的標準差]（公尺）；不看深度的回傳 null */
+function depthNorm(s: Species): [number, number, number] | null {
   if (!s.depth || s.breath) return null;   // 要上水面換氣的（海龜、鯨豚、海蛇）不看深度
-  const lo = s.depth[0], hi = Math.min(s.depth[1], Math.max(lo + 10, 40));
-  return [(lo + hi) / 2, Math.max(1.5, (hi - lo) / 4)];
+  const lo = s.depth[0], hi = Math.min(s.depth[1], Math.max(lo + 10, 40)), mu = s.depth[2] ?? (lo + hi) / 2;
+  return [mu, Math.max(1.5, (mu - lo) / 2), Math.max(1.5, (hi - mu) / 2)];
 }
 /** 牠常出現的深度範圍（中心上下各 2 個標準差），像素 */
 export function depthBand(s: Species): [number, number] {
   const top = SURFACE_Y + Math.min(s.hh, 8) + 2, N = depthNorm(s);
   if (!N) return [top, SAND_Y];
-  return [Math.max(top, (N[0] - 2 * N[1]) * PXM), Math.min(SAND_Y, (N[0] + 2 * N[1]) * PXM)];
+  return [Math.max(top, (N[0] - 2 * N[1]) * PXM), Math.min(SAND_Y, (N[0] + 2 * N[2]) * PXM)];
 }
 /** 牠在這個深度出現的機率（0～1）：最常出現的深度是 1（中心比 30 公尺深的，以 30 公尺當 1） */
 export function depthFit(s: Species, y: number): number {
   const N = depthNorm(s);
   if (!N) return 1;
-  const z = (y / PXM - N[0]) / N[1], z0 = (clamp(N[0], 0, 30) - N[0]) / N[1];
-  return Math.min(1, Math.exp(-0.5 * (z * z - z0 * z0)));
+  const z = (m: number) => (m - N[0]) / (m < N[0] ? N[1] : N[2]);   // 幾個標準差：淺的那邊和深的那邊各用各的
+  const a = z(y / PXM), b = z(clamp(N[0], 0, 30));
+  return Math.min(1, Math.exp(-0.5 * (a * a - b * b)));
 }
 /** 往這個深度游有多容易：常出現的範圍內是 1，範圍外越遠越難（沒有擋住的界線） */
 export const moveFit = (s: Species, y: number): number => Math.min(1, depthFit(s, y) / 0.135);

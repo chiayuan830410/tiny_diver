@@ -74,7 +74,7 @@ export interface Species {
   curious?: boolean;            // 好奇：會游過來繞著人
   breath?: [number, number];    // 用肺呼吸：每隔幾秒要上水面換氣一次
   rare?: 'S' | 'A' | 'B' | 'C'; // 稀有度（見 rules.ts 的 RARITY）；沒寫就是常見
-  depth?: [number, number];     // 常出現的深度（公尺，最淺～最深）；由 depths.ts 填入，沒有就是不限
+  depth?: [number, number, number?];     // 常出現的深度（公尺）：最淺、最深、最常出現（沒填就是正中間）；由 depths.ts 填入，沒有就是不限
   parked?: boolean;             // 暫時不出現、圖鑑不算（見 parked.ts）
   /** 出現在哪裡：at 地點、p 每格機率（成群的魚填 0，走「每段海域的魚群」名單）、n 幾隻、r 活動範圍、dy 離地多高、minY/maxY 深度限制（像素） */
   spawn?: { at: 'coral' | 'rock' | 'reef' | 'sand' | 'anem' | 'water' | 'surface'; p: number; n?: [number, number]; r?: number; dy?: [number, number]; minY?: number; maxY?: number };
