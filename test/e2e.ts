@@ -146,19 +146,31 @@ try {
   const rows = await guest.$$eval('#resList li', els => els.map(e => e.textContent));
   check('超過上限的結算，客人也收得到', true);
   check('結算：客人第一名，房主沒上船', rows.length === 2 && rows[0].includes('yy') && rows[1].includes('沒上船'), JSON.stringify(rows));
-  check('結算第一頁是名次和圖鑑在一起', await guest.isVisible('#resList') && await guest.isVisible('#dex') && !(await guest.isVisible('#diveLog')) && (await guest.$$('#resTabs button')).length === 2);
-  await guest.click('#resTabs button[data-pg="1"]');
+  check('手機橫放的結算：左邊名次和收支、右邊圖鑑', await guest.isVisible('#resList') && await guest.isVisible('#resMoney') && await guest.isVisible('#dex') && !(await guest.isVisible('#diveLog')) && await guest.evaluate(() => document.getElementById('resLeft')!.getBoundingClientRect().right <= document.getElementById('pgDex')!.getBoundingClientRect().left));
+  await guest.click('#resTabs button:nth-child(3)');
   const logTxt = (await guest.textContent('#diveLog'))!;
   check('潛水日誌：深度、水溫、氣瓶、潛伴、摸到的生物', /最大深度/.test(logTxt) && /°C/.test(logTxt) && /200 → \d+ bar/.test(logTxt) && logTxt.includes('教練、房主') && logTxt.includes('海星 ×1') && logTxt.includes('六帶鰺'), logTxt.slice(0, 200));
   check('潛水日誌有側面圖', await guest.evaluate(() => { const p = document.querySelector('#diveLog svg polyline'); return !!p && p.getAttribute('points')!.split(' ').length > 5; }));
   await guest.screenshot({ path: '/tmp/e2e_log.png' });
-  await guest.click('#resTabs button[data-pg="0"]');
+  await guest.click('#resTabs button:nth-child(2)');
   check('結算標題是上船結算', (await guest.textContent('#scrResult h1'))! === '上船結算');
   const dex1 = (await guest.textContent('#dexTitle'))!;
   check('圖鑑解鎖了海星', /圖鑑 1／\d+/.test(dex1), dex1);
   check('圖鑑存在瀏覽器裡（跨局累積）', await guest.evaluate(() => JSON.parse(localStorage.getItem('dtg-dex')!).includes('star')));
   await guest.screenshot({ path: '/tmp/e2e_result.png' });
 
+  // ---- 手機直放的結算：三頁、按鈕固定在底部（規格第 10 節） ----
+  await guest.setViewportSize({ width: 390, height: 664 });
+  const pages: string[] = [], reach: boolean[] = [];
+  for (let i = 1; i <= 3; i++) {
+    await guest.click(`#resTabs button:nth-child(${i})`);
+    pages.push(await guest.evaluate(() => ['resList', 'resMoney', 'dex', 'diveLog'].filter(id => document.getElementById(id)!.offsetParent !== null).join('+')));
+    reach.push(await guest.evaluate(() => { document.getElementById('resBody')!.scrollTop = 1e5; const b = document.getElementById('btnLeave2')!.getBoundingClientRect(), c = document.getElementById('scrResult')!.getBoundingClientRect(); return b.top >= 0 && b.bottom <= innerHeight && c.top >= 0 && c.bottom <= innerHeight; }));
+  }
+  check('手機直放的結算：名次和收支、圖鑑、潛水日誌三頁', pages.join() === 'resList+resMoney,dex,diveLog', pages.join());
+  check('手機直放的結算：每一頁滑到底，按鈕都還在畫面裡', reach.every(Boolean), reach.join());
+  await guest.setViewportSize({ width: 740, height: 360 });
+  await guest.click('#resTabs button:nth-child(2)');
   // ---- 結算時加入（規格第 1 節） ----
   check('結算有房間碼，兩邊都看得到', (await host.textContent('#resCode')) === code && await host.isVisible('#resCode') && (await guest.textContent('#resCode')) === code && await guest.isVisible('#resCode'));
   await host.click('#btnCopy2');
@@ -219,8 +231,8 @@ try {
   await w.waitForSelector('#scrResult:not(.hidden)', { timeout: 12000 });
   const dr = await beside('#scrResult', '#resList', '#dex');
   check('電腦版結算：左邊名次、右邊圖鑑', dr.ok && await w.isVisible('#resMoney'), JSON.stringify(dr));
-  await w.click('#resTabs button[data-pg="1"]');
-  check('電腦版結算：換到日誌時名次和收支還在，收支只出現一份', (await beside('#scrResult', '#resList', '#diveLog')).ok && await w.isVisible('#resMoney') && !(await w.isVisible('#dex')) && !(await w.isVisible('#diveLog .money')));
+  await w.click('#resTabs button:nth-child(3)');
+  check('電腦版結算：換到日誌時名次和收支還在，收支只出現一份', (await beside('#scrResult', '#resList', '#diveLog')).ok && await w.isVisible('#resMoney') && !(await w.isVisible('#dex')) && !(await w.textContent('#diveLog'))!.includes('收支'));
   await w.close();
   // ---- 手機介面（單機、觸控螢幕） ----
   const mctx = await browser.newContext({ viewport: { width: 780, height: 360 }, hasTouch: true, isMobile: true });

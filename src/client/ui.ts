@@ -139,7 +139,8 @@ export function showRules(n: number): void {
 }
 /** 結算的兩頁：0 名次＋圖鑑、1 潛水日誌。收起來用 off 不用 hidden：電腦版的名次在左欄，換頁時要留著 */
 export function showResultPage(n: number): void {
-  for (const [id, page] of [['resList', 0], ['pgDex', 0], ['diveLog', 1]] as const) $(id).classList.toggle('off', page !== n);
+  $('scrResult').dataset.pg = String(n);   // 哪一頁顯示哪些東西看版面是一欄還是兩欄，寫在 index.html 的樣式裡
+  $('resBody').scrollTop = 0;
   $('resTabs').querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === n));
 }
 /** 潛水側面圖：橫軸時間、縱軸深度（越下面越深），像潛水電腦表的深度圖 */
@@ -186,9 +187,8 @@ function renderLog(me: Result | undefined, res: Result[]): void {
     row('潛伴', buddies) +
     row('結果', me.out ? `沒上${L.seed < 0 ? '岸' : '船'}（離教練 ${me.dist} m）` : L.seed < 0 ? '有上岸' : '有上船', me.out ? 'neg' : 'pos') +
     `<h3>摸到的生物（${touched.length} 種）</h3><div class="chips">${touched.map(([k, n]) => `<i>${nameOf(k)} ×${n}</i>`).join('') || '<i class="dim">沒有</i>'}</div>` +
-    `<h3>看到沒摸的（${L.seen.length} 種）</h3><div class="chips">${L.seen.map(k => `<i class="dim">${nameOf(k)}</i>`).join('') || '<i class="dim">沒有</i>'}</div>` +
-    `<div class="money">${money}</div>`;
-  $('resMoney').innerHTML = money;   // 電腦版的收支在左欄，日誌裡的那一份收起來
+    `<h3>看到沒摸的（${L.seen.length} 種）</h3><div class="chips">${L.seen.map(k => `<i class="dim">${nameOf(k)}</i>`).join('') || '<i class="dim">沒有</i>'}</div>`;
+  $('resMoney').innerHTML = money;
 }
 
 /** 看結算時有人進出房間：人留在結算，只更新「誰加入了」 */
