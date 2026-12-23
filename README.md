@@ -2,6 +2,8 @@
 
 多人連線的像素風網頁小遊戲：教練帶著潛水員下水，趁教練沒看到偷摸海洋生物。
 
+在教練的眼皮子底下偷摸魚會更高分
+
 玩：https://chiayuan830410.github.io/tiny_diver/
 
 - 規格：[SPEC.md](SPEC.md)
