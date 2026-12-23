@@ -160,6 +160,8 @@ export const NET_KEY = 15;                    // 每幾個快照送一次完整�
 export const NET_FAR = 5;                     // 畫面外的生物每幾個快照才送一次（每秒 3 次）
 export const NET_BACKLOG = 2000;               // 通道裡還沒送出去的資料超過幾 bytes，這次的快照就不送
 export const NET_MARGIN = 30;                 // 「畫面內」往外多算幾像素
+export const NET_FISH_DELAY = 150;             // 加入的人畫生物用的時間比房主晚幾毫秒：先收著再畫，快照晚到或被跳過一個（間隔 133 毫秒）也有東西可以補（規格 1「生物晚一點播放」）
+export const NET_CLOCK_DECAY = 1;               // 對房主時鐘的估計每收一個快照往回放幾毫秒：連線變慢之後才跟得上
 export const INPUT_MS = 33;                   // 加入的人每幾毫秒送一次操作
 export const PRED_PULL = 0.15, PRED_SNAP = 40, PRED_EXTRA_MS = 60;   // 自己先動：每個快照修正多少比例；差超過幾像素直接跳；延遲除了來回時間再加多少（送操作、房主算一拍、等快照的平均）
 export const PEER_PREFIX = 'dtg-sneak-touch-';

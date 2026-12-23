@@ -22,8 +22,8 @@ const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export const NET = { peer: null as any, isHost: false, solo: false, conns: new Map<string, Conn>(), fasts: new Map<string, Conn>(), conn: null as Conn, fast: null as Conn, code: '' };
 /** 連線診斷的計數（每秒結算一次，寫進 S.net） */
 const STAT = { snaps: 0, bytes: 0, gap: 0, last: 0, sent: 0, tick: 0, skip: 0 };
-/** 模擬爛網路（規格 1，測試用）：?lag=來回延遲毫秒 &jit=隨機多延遲毫秒 &loss=快通道掉包百分比 */
-const SIM = { lag: (+qs.get('lag')! || 0) / 2, jit: +qs.get('jit')! || 0, loss: (+qs.get('loss')! || 0) / 100 };
+/** 模擬爛網路（規格 1，測試用）：?lag=來回延遲毫秒 &jit=隨機多延遲毫秒 &loss=快通道掉包百分比 &skip=房主有百分之幾的快照當成積壓、跳過不送 */
+const SIM = { lag: (+qs.get('lag')! || 0) / 2, jit: +qs.get('jit')! || 0, loss: (+qs.get('loss')! || 0) / 100, skip: (+qs.get('skip')! || 0) / 100 };
 /** 把收訊息的函式包一層：延遲之後才處理；lossy（快通道）會隨機丟、不保證順序，可靠通道照順序 */
 function shaped(fn: (m: any) => void, lossy: boolean): (m: any) => void {
   if (!SIM.lag && !SIM.jit && !SIM.loss) return fn;
@@ -168,7 +168,7 @@ function hostTick(): void {
   if (++HOST.tick % NET_EVERY === 0 || g.over) {          // 其他人每秒 15 次，事件累積起來一起送
     if (HOST.evq.length) { broadcast({ t: 'e', ev: HOST.evq }); HOST.evq = []; }   // 事件不能掉：走可靠通道
     for (const [id, cn] of NET.conns) if (cn.open) {
-      if (!g.over && (quick(NET.fasts.get(id), cn).dataChannel?.bufferedAmount ?? 0) > NET_BACKLOG) { STAT.skip++; continue; }   // 上一批還沒送完：這次不送，不往後面排（規格 1「積壓就不送」）
+      if (!g.over && ((quick(NET.fasts.get(id), cn).dataChannel?.bufferedAmount ?? 0) > NET_BACKLOG || Math.random() < SIM.skip)) { STAT.skip++; continue; }   // 上一批還沒送完：這次不送，不往後面排（規格 1「積壓就不送」）
       const snap = snapDelta(g, base, id, cn._memo ??= newMemo(), cn._view);
       STAT.sent += size(snap);
       try { const parts = split(snap); if (parts.length > 1) for (const p of parts) cn.send(p); else quick(NET.fasts.get(id), cn).send(snap); } catch (e) { /* 斷線的下次心跳會清掉 */ }   // 大到要分段的走可靠通道

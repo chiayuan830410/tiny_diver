@@ -22,6 +22,7 @@ export interface Snap {
   n?: number;      // 編號（送給加入的人的才有）：比已經收到的舊就丟掉
   k?: number;      // 1 = 完整的（關鍵快照）；0 = 只有這次要更新的生物，其他的照舊
   rm?: number[];   // 這次離開範圍或消失的生物 id
+  ht?: number;     // 房主的遊戲時間（毫秒，送給加入的人的才有）：加入的人照這個時間排生物的位置，不靠快照什麼時候到
 }
 /** 房主替每個加入的人記的：上次送了什麼（[整列, 上次有沒有變, 位置以外的部分]）、送到第幾個 */
 export interface SnapMemo { rows: Map<number, [text: string, moved: boolean, rest: string]>; n: number }
@@ -97,5 +98,5 @@ export function snapDelta(g: Game, base: Snap, id: string, memo: SnapMemo, view:
   }
   const rm: number[] = [];
   for (const k of memo.rows.keys()) if (!here.has(k)) { memo.rows.delete(k); rm.push(k); }
-  return { ...base, ev: [], cr, n, k: key ? 1 : 0, rm };
+  return { ...base, ev: [], cr, n, k: key ? 1 : 0, rm, ht: Math.round(g.time * 1000) };
 }

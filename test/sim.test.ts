@@ -938,6 +938,7 @@ test('快照瘦身：照著收的人拼起來，畫面內的跟完整的一模�
     if (i % R.NET_EVERY) continue;
     const base = makeSnap(g), all = snapFor(g, base, 'P1'), s = snapDelta(g, base, 'P1', memo, view);
     assert.equal(s.n, n); assert.equal(s.k, n % R.NET_KEY === 0 ? 1 : 0); assert.deepEqual(s.ev, [], '事件不放在快照裡');
+    assert.equal(s.ht, Math.round(g.time * 1000), '帶著房主的遊戲時間（加入的人照這個排生物的位置）'); assert.equal(all.ht, undefined, '房主自己的畫面不用');
     if (s.k) { mine.clear(); keys++; assert.equal(s.cr.length, all.cr.length, '關鍵快照是完整的'); }
     for (const row of s.cr) { const was = mine.get(row[0])?.split(',')!; mine.set(row[0], (row.length === 3 ? [row[0], was[1], row[1], row[2], ...was.slice(4)] : row).join()); }
     for (const id of s.rm!) mine.delete(id);
