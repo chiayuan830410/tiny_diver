@@ -7,8 +7,8 @@ import { resize } from './client/view.js';
 import { drawGame } from './client/render.js';
 import { drawIdle, drawResult, RES } from './client/scenes.js';
 import { updateHud, updateNetHud } from './client/hud.js';
-import { showScreen, menuMsg, updateTouchUI, showResultPage, showRules } from './client/ui.js';
-import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet } from './client/net.js';
+import { showScreen, menuMsg, updateTouchUI, showResultPage, showRules, editName, endEditName } from './client/ui.js';
+import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet, rename } from './client/net.js';
 import * as terrain from './terrain.js';
 import * as rules from './rules.js';
 import { SPECIES, SP } from './species.js';
@@ -47,6 +47,16 @@ $('btnAgain').onclick = () => { if (NET.solo) soloRoom(); else hostStart(); };
 $('btnLeave').onclick = $('btnLeave2').onclick = () => { closeNet(); showScreen('scrMenu'); menuMsg(''); };
 inName.value = store('dtg-name') || '';
 inName.onchange = () => store('dtg-name', inName.value);
+// 房間裡改名：名單會重畫，所以事件掛在外層
+const roster = $('lobbyList');
+roster.onclick = e => { if ((e.target as HTMLElement).matches('.me:not(.edit) button')) editName(); };
+roster.onkeydown = e => { if (e.key === 'Escape' && !e.isComposing) endEditName(); };   // 選字時的 Esc 是關掉選字，不是取消改名
+roster.onsubmit = e => {
+  e.preventDefault();
+  const name = roster.querySelector('input')!.value.trim();
+  endEditName();
+  if (name) { inName.value = name; store('dtg-name', name); rename(); }
+};
 if (qs.get('room')) inCode.value = qs.get('room')!.toUpperCase().slice(0, 4);
 
 let lastT = performance.now();

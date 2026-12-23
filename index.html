@@ -83,6 +83,13 @@ body.portrait{align-items:flex-start}
 .code{font-size:34px;letter-spacing:.25em;font-weight:700;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace;margin:4px 0;-webkit-user-select:text;user-select:text}
 .list{margin:6px 0;padding:0;list-style:none}
 .list li{padding:5px 8px;margin:3px 0;background:#05182d;display:flex;justify-content:space-between;font-size:15px}
+.list .me{align-items:center;padding:4px 6px 4px 8px}
+.me b{font-weight:400;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me i,.me em,.me span,.me button{flex:none;font-style:normal}
+.me span{margin-left:auto}
+.me form{display:flex;flex:1;min-width:0}
+.card .me button{width:auto;height:34px;margin:0 0 0 10px;padding:0 12px;font-size:14px}
+.card .me input{flex:1;width:0;height:34px;margin:0;padding:0 8px}
 .list i{display:inline-block;width:.8em;height:.8em;margin-right:.4em;border:1px solid #000}
 .msg{color:#ffd400!important;min-height:1.2em}
 #dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:4px;margin:4px 0 8px}
@@ -150,11 +157,12 @@ body.portrait{align-items:flex-start}
 #lobbyLink{margin-top:12px;font-size:15px}
 #btnLeave{position:absolute;left:30px;bottom:26px;width:calc(38% - 60px);height:48px;font-size:17px;background:transparent!important}
 #rosterHead{margin:0 0 16px;font-size:24px;font-weight:700;color:#fff}
-#roster{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:auto}
+#roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:auto}
 #roster .list{display:contents}
 #roster li{box-sizing:border-box;height:52px;margin:0;padding:0 18px;align-items:center;font-size:18px;font-weight:700;background:#0d2b4d}
 #roster li i{width:18px;height:18px;margin-right:14px;vertical-align:-2px;border:0}
-#roster li>span:last-child{font-size:15px;color:#ffd400}
+#roster li>span:last-child,#roster .me>span{font-size:15px;color:#ffd400}
+#roster .me{padding:0 8px 0 14px;font-size:16px}#roster .me i{margin-right:10px}#roster .me button{margin-left:8px;padding:0 8px}#roster .me b{font-weight:700}#roster .me button{border-width:2px}
 #lobbyEmpty li{border:2px dashed #46698f;background:none;font-size:16px;font-weight:400;color:#a9c4e0}
 #btnStart{height:76px;flex:none;margin-top:16px;font-size:26px}
 #lobbyMsg{margin:10px 0 0;font-size:16px;text-align:center}
@@ -309,6 +317,6 @@ body.portrait{align-items:flex-start}
 </div>
 
 <script src="js/peerjs.min.js"></script>
-<script type="module" src="js/main.js?v=1.0.234"></script>
+<script type="module" src="js/main.js?v=1.0.236"></script>
 </body>
 </html>

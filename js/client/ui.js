@@ -1,13 +1,13 @@
-import { COLORS, MAX_PLAYERS } from "../rules.js?v=1.0.234";
-import { SPECIES } from "../species.js?v=1.0.234";
-import { fmt } from "../util.js?v=1.0.234";
-import { $, esc, store } from "./dom.js?v=1.0.234";
-import { S, resetState } from "./state.js?v=1.0.234";
-import { isTouch } from "./input.js?v=1.0.234";
-import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=1.0.234";
-import { clearLabels, resize } from "./view.js?v=1.0.234";
-import { CREATURES } from "./sprites.js?v=1.0.234";
-import { RES } from "./scenes.js?v=1.0.234";
+import { COLORS, MAX_PLAYERS, NAME_MAX } from "../rules.js?v=1.0.236";
+import { SPECIES } from "../species.js?v=1.0.236";
+import { fmt } from "../util.js?v=1.0.236";
+import { $, esc, store } from "./dom.js?v=1.0.236";
+import { S, resetState } from "./state.js?v=1.0.236";
+import { isTouch } from "./input.js?v=1.0.236";
+import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=1.0.236";
+import { clearLabels, resize } from "./view.js?v=1.0.236";
+import { CREATURES } from "./sprites.js?v=1.0.236";
+import { RES } from "./scenes.js?v=1.0.236";
 function updateTouchUI() {
   $("touch").classList.toggle("hidden", !(isTouch && S.on));
 }
@@ -15,6 +15,7 @@ function showScreen(id) {
   $("panel").classList.toggle("hidden", !id);
   $("panel").classList.toggle("res", id === "scrResult");
   if (id !== "scrResult") RES.on = false;
+  if (id === "scrMenu") $("lobbyList").innerHTML = "";
   for (const s of ["scrMenu", "scrLobby", "scrResult"]) $(s).classList.toggle("hidden", s !== id);
   $("hud").classList.toggle("hidden", !!id);
   $("btnSnd").classList.toggle("hidden", !!id);
@@ -64,6 +65,33 @@ function showCount(n, code, isHost) {
   showLobby(code, isHost);
   sfx.count();
 }
+function renderRoster() {
+  const box = $("lobbyList"), at = S.roster.findIndex((p) => p.id === S.myId), editing = S.cd > 0 ? null : box.querySelector("li.edit");
+  const rows = S.roster.map((p, i) => {
+    const dot = `<i style="background:${COLORS[p.ci]}"></i>`, host = p.id === "H" ? "\u623F\u4E3B" : "";
+    return i === at ? `<li class="me">${dot}<b>${esc(p.name)}</b><em>\uFF08\u4F60\uFF09</em><span>${host}</span>${S.cd > 0 ? "" : '<button class="alt">\u6539\u540D</button>'}</li>` : `<li><span>${dot}${esc(p.name)}</span><span>${host}</span></li>`;
+  });
+  if (!editing || at < 0) {
+    box.innerHTML = rows.join("");
+    return;
+  }
+  for (const li of [...box.children]) if (li !== editing) li.remove();
+  editing.insertAdjacentHTML("beforebegin", rows.slice(0, at).join(""));
+  editing.insertAdjacentHTML("afterend", rows.slice(at + 1).join(""));
+}
+function editName() {
+  const li = $("lobbyList").querySelector("li.me"), me = S.roster.find((p) => p.id === S.myId);
+  if (!li || !me) return;
+  li.className = "me edit";
+  li.innerHTML = `<i style="background:${COLORS[me.ci]}"></i><form><input maxlength="${NAME_MAX}" value="${esc(me.name)}" aria-label="\u4F60\u7684\u540D\u5B57" autocomplete="off" enterkeyhint="done"><button>\u78BA\u5B9A</button></form>`;
+  const box = li.querySelector("input");
+  box.focus();
+  box.select();
+}
+function endEditName() {
+  $("lobbyList").querySelector("li.edit")?.classList.remove("edit");
+  renderRoster();
+}
 function showLobby(code, isHost) {
   S.on = false;
   showScreen("scrLobby");
@@ -73,7 +101,7 @@ function showLobby(code, isHost) {
   $("lobbyLink").textContent = url;
   $("btnCopy").dataset.url = url;
   $("btnCopy").textContent = "\u8907\u88FD\u9080\u8ACB\u9023\u7D50";
-  $("lobbyList").innerHTML = S.roster.map((p) => `<li><span><i style="background:${COLORS[p.ci]}"></i>${esc(p.name)}${p.id === S.myId ? "\uFF08\u4F60\uFF09" : ""}</span><span>${p.id === "H" ? "\u623F\u4E3B" : ""}</span></li>`).join("");
+  renderRoster();
   $("rosterHead").textContent = `\u6F5B\u6C34\u54E1 ${S.roster.length}\uFF0F${MAX_PLAYERS}`;
   $("lobbyEmpty").innerHTML = "<li>\u7B49\u4EBA\u52A0\u5165</li>".repeat(Math.max(0, MAX_PLAYERS - S.roster.length));
   const counting = S.cd > 0;
@@ -200,6 +228,8 @@ function showResults(res, isHost) {
   $("resMsg").textContent = isHost ? "" : "\u7B49\u623F\u4E3B\u958B\u4E0B\u4E00\u5C40";
 }
 export {
+  editName,
+  endEditName,
   inMenu,
   loadDex,
   lobbyMsg,

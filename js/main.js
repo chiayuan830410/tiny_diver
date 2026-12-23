@@ -1,18 +1,18 @@
-import { $, qs, store } from "./client/dom.js?v=1.0.234";
-import { S } from "./client/state.js?v=1.0.234";
-import { initInput } from "./client/input.js?v=1.0.234";
-import { unlockAudio, setSound, soundOn, dpvMusicOn } from "./client/audio.js?v=1.0.234";
-import { resize } from "./client/view.js?v=1.0.234";
-import { drawGame } from "./client/render.js?v=1.0.234";
-import { drawIdle, drawResult, RES } from "./client/scenes.js?v=1.0.234";
-import { updateHud, updateNetHud } from "./client/hud.js?v=1.0.234";
-import { showScreen, menuMsg, updateTouchUI, showResultPage, showRules } from "./client/ui.js?v=1.0.234";
-import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet } from "./client/net.js?v=1.0.234";
-import * as terrain from "./terrain.js?v=1.0.234";
-import * as rules from "./rules.js?v=1.0.234";
-import { SPECIES, SP } from "./species.js?v=1.0.234";
-import { addCreature } from "./sim/creatures.js?v=1.0.234";
-import { school } from "./sim/spawn.js?v=1.0.234";
+import { $, qs, store } from "./client/dom.js?v=1.0.236";
+import { S } from "./client/state.js?v=1.0.236";
+import { initInput } from "./client/input.js?v=1.0.236";
+import { unlockAudio, setSound, soundOn, dpvMusicOn } from "./client/audio.js?v=1.0.236";
+import { resize } from "./client/view.js?v=1.0.236";
+import { drawGame } from "./client/render.js?v=1.0.236";
+import { drawIdle, drawResult, RES } from "./client/scenes.js?v=1.0.236";
+import { updateHud, updateNetHud } from "./client/hud.js?v=1.0.236";
+import { showScreen, menuMsg, updateTouchUI, showResultPage, showRules, editName, endEditName } from "./client/ui.js?v=1.0.236";
+import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet, rename } from "./client/net.js?v=1.0.236";
+import * as terrain from "./terrain.js?v=1.0.236";
+import * as rules from "./rules.js?v=1.0.236";
+import { SPECIES, SP } from "./species.js?v=1.0.236";
+import { addCreature } from "./sim/creatures.js?v=1.0.236";
+import { school } from "./sim/spawn.js?v=1.0.236";
 const inName = $("inName"), inCode = $("inCode");
 $("btnCopy").onclick = async () => {
   const b = $("btnCopy"), url = b.dataset.url || "";
@@ -78,6 +78,23 @@ $("btnLeave").onclick = $("btnLeave2").onclick = () => {
 };
 inName.value = store("dtg-name") || "";
 inName.onchange = () => store("dtg-name", inName.value);
+const roster = $("lobbyList");
+roster.onclick = (e) => {
+  if (e.target.matches(".me:not(.edit) button")) editName();
+};
+roster.onkeydown = (e) => {
+  if (e.key === "Escape" && !e.isComposing) endEditName();
+};
+roster.onsubmit = (e) => {
+  e.preventDefault();
+  const name = roster.querySelector("input").value.trim();
+  endEditName();
+  if (name) {
+    inName.value = name;
+    store("dtg-name", name);
+    rename();
+  }
+};
 if (qs.get("room")) inCode.value = qs.get("room").toUpperCase().slice(0, 4);
 let lastT = performance.now();
 function frame(now) {

@@ -1,5 +1,5 @@
 // 選單、房間、結算這幾個畫面。
-import { COLORS, MAX_PLAYERS } from '../rules.js';
+import { COLORS, MAX_PLAYERS, NAME_MAX } from '../rules.js';
 import { SPECIES } from '../species.js';
 import { fmt } from '../util.js';
 import { Result, LogOut } from '../sim/types.js';
@@ -17,6 +17,7 @@ export function updateTouchUI(): void { $('touch').classList.toggle('hidden', !(
 export function showScreen(id: Screen): void {
   $('panel').classList.toggle('hidden', !id); $('panel').classList.toggle('res', id === 'scrResult');
   if (id !== 'scrResult') RES.on = false;
+  if (id === 'scrMenu') $('lobbyList').innerHTML = '';   // 改名改到一半就離開：不要留到下一個房間
   for (const s of ['scrMenu', 'scrLobby', 'scrResult']) $(s).classList.toggle('hidden', s !== id);
   $('hud').classList.toggle('hidden', !!id); $('btnSnd').classList.toggle('hidden', !!id);
   updateTouchUI(); resize();
@@ -53,13 +54,37 @@ export function showCount(n: number, code: string, isHost: boolean): void {
   S.cd = n; showLobby(code, isHost); sfx.count();
 }
 
+/** 房間名單。正在改名的那一格不重畫：重畫會打斷輸入法，打到一半的字就不見了 */
+function renderRoster(): void {
+  const box = $('lobbyList'), at = S.roster.findIndex(p => p.id === S.myId), editing = S.cd > 0 ? null : box.querySelector('li.edit');
+  const rows = S.roster.map((p, i) => {
+    const dot = `<i style="background:${COLORS[p.ci]}"></i>`, host = p.id === 'H' ? '房主' : '';
+    return i === at ? `<li class="me">${dot}<b>${esc(p.name)}</b><em>（你）</em><span>${host}</span>${S.cd > 0 ? '' : '<button class="alt">改名</button>'}</li>`
+      : `<li><span>${dot}${esc(p.name)}</span><span>${host}</span></li>`;
+  });
+  if (!editing || at < 0) { box.innerHTML = rows.join(''); return; }
+  for (const li of [...box.children]) if (li !== editing) li.remove();
+  editing.insertAdjacentHTML('beforebegin', rows.slice(0, at).join(''));
+  editing.insertAdjacentHTML('afterend', rows.slice(at + 1).join(''));
+}
+/** 自己那一格換成輸入框 */
+export function editName(): void {
+  const li = $('lobbyList').querySelector('li.me'), me = S.roster.find(p => p.id === S.myId);
+  if (!li || !me) return;
+  li.className = 'me edit';
+  li.innerHTML = `<i style="background:${COLORS[me.ci]}"></i><form><input maxlength="${NAME_MAX}" value="${esc(me.name)}" aria-label="你的名字" autocomplete="off" enterkeyhint="done"><button>確定</button></form>`;
+  const box = li.querySelector('input')!; box.focus(); box.select();
+}
+/** 改完或取消：變回原本的樣子 */
+export function endEditName(): void { $('lobbyList').querySelector('li.edit')?.classList.remove('edit'); renderRoster(); }
+
 export function showLobby(code: string, isHost: boolean): void {
   S.on = false; showScreen('scrLobby');
   $('net').textContent = '';   // 上一局留下的連線診斷
   const url = location.origin + location.pathname + '?room=' + code;
   $('lobbyCode').textContent = code; $('lobbyLink').textContent = url;
   $('btnCopy').dataset.url = url; $('btnCopy').textContent = '複製邀請連結';
-  $('lobbyList').innerHTML = S.roster.map(p => `<li><span><i style="background:${COLORS[p.ci]}"></i>${esc(p.name)}${p.id === S.myId ? '（你）' : ''}</span><span>${p.id === 'H' ? '房主' : ''}</span></li>`).join('');
+  renderRoster();
   // 電腦版的名單把空位也畫出來；放在另一個清單，名單本身還是只有真的在房間裡的人
   $('rosterHead').textContent = `潛水員 ${S.roster.length}／${MAX_PLAYERS}`;
   $('lobbyEmpty').innerHTML = '<li>等人加入</li>'.repeat(Math.max(0, MAX_PLAYERS - S.roster.length));
