@@ -49,7 +49,7 @@
   "human": null,
   "iucn": "EN",
   "other": "雌龜產卵期間會在海床休息；夏威夷有上岸曬太陽的紀錄",
-  "rules": "棲地與行為：趴石頭、吃海草、或上水面換氣；被摸：35% 咬人（3萬），否則游上水面換氣再下來；捕食／備註：水母"
+  "rules": "棲地與行為：趴石頭、吃海草、或上水面換氣；被摸：游上水面換氣再下來（不咬人）；捕食／備註：水母"
  },
  "sgt": {
   "sci": "Abudefduf sexfasciatus",
@@ -193,7 +193,7 @@
   "human": "刺細胞無法穿透人類皮膚",
   "iucn": "NE",
   "other": "壽命可達 2 年",
-  "rules": "棲地與行為：中層漂；被摸：被螫，醫藥費 1萬"
+  "rules": "棲地與行為：中層漂；被摸：沒有反應（不螫人）"
  },
  "manta": {
   "sci": "Mobula alfredi",
@@ -212,10 +212,10 @@
  "shorse": {
   "sci": "Hippocampus bargibanti",
   "size": "最大 2.4 公分",
-  "depth": "0～40 公尺",
+  "depth": "0～40 公尺（FishBase）；16～60 公尺（澳洲魚類資料庫）",
   "depth_usual": null,
   "habitat": "只出現在 Muricella 屬柳珊瑚上（偏好的紅色宿主通常長在 20 公尺以深）",
-  "diet": null,
+  "diet": "推測吃很小的甲殼類；也可能吃柳珊瑚組織或卡在上面的浮游動物",
   "social": "一株柳珊瑚可住多達 28 對，可能一夫一妻",
   "human": "無害",
   "iucn": "LC",
@@ -226,14 +226,14 @@
   "sci": "Bolbometopon muricatum",
   "size": "最大 130 公分，常見 70 公分（標準長），最重 46 公斤",
   "depth": "0～40 公尺",
-  "depth_usual": null,
+  "depth_usual": "1～15 公尺（主要棲地；覓食 1～30 公尺）",
   "habitat": "成魚在清澈的外潟湖和外礁（至少到 30 公尺）；幼魚在潟湖",
   "diet": "底棲藻類、活珊瑚、貝類",
   "social": "通常小群",
   "human": "無害",
   "iucn": "VU",
   "other": "會用頭撞珊瑚幫助進食；夜間在洞穴或沉船裡睡；鸚哥魚中最大也最警覺",
-  "rules": "棲地與行為：兩三隻一群貼著海床；被摸：游走"
+  "rules": "棲地與行為：5～9 隻一群貼著海床；被摸：游走"
  },
  "napo": {
   "sci": "Cheilinus undulatus",
@@ -242,7 +242,7 @@
   "depth_usual": "2～60 公尺",
   "habitat": "成魚在陡外礁坡、水道坡、潟湖礁；幼魚在鹿角珊瑚多的潟湖、藻礁或海草",
   "diet": "軟體動物、魚、海膽、甲殼類、海兔、箱魨、棘冠海星",
-  "social": "通常單獨，偶爾成對",
+  "social": "通常單獨，偶爾成對，或一隻雄魚帶 2～7 隻較小的成魚和幾隻幼魚",
   "human": "有雪卡毒紀錄",
   "iucn": "EN",
   "other": "會吃海兔、箱魨、棘冠海星等有毒動物；白天巡礁，夜間在礁洞或珊瑚簷下休息",
@@ -259,13 +259,13 @@
   "human": "有雪卡毒紀錄",
   "iucn": "LC",
   "other": "有人靠近時成魚可能躲進洞；幼魚躲在小洞裡；在碎珊瑚和沙地產卵",
-  "rules": "棲地與行為：守在珊瑚或礁石旁；被摸：七成機率衝過來（被咬 3萬），要閃；捕食／備註：海膽"
+  "rules": "棲地與行為：守在珊瑚或礁石旁；被摸：游開；捕食／備註：海膽"
  },
  "rtooth": {
   "sci": "Odonus niger",
   "size": "最大 50 公分，常見 30 公分",
   "depth": "5～110 公尺",
-  "depth_usual": null,
+  "depth_usual": "5～40 公尺（澳洲魚類資料庫、RLS）；瓜加林通常約 20 公尺以深",
   "habitat": "海流強的外礁、礁間水道或斜坡；幼魚在有躲藏洞的零星碎石堆或岩縫",
   "diet": "浮游動物、海綿",
   "social": "通常聚集，會成大群吃浮游動物",
@@ -347,7 +347,7 @@
   "depth": null,
   "depth_usual": null,
   "habitat": "較暖、高鹽度的岩岸",
-  "diet": null,
+  "diet": "橈足類、糠蝦、端足類；長大後加上魚（多為鯷）",
   "social": null,
   "human": "無害",
   "iucn": "LC",
@@ -371,9 +371,9 @@
   "sci": "Ascarosepion latimanus",
   "size": "外套膜最長 50 公分",
   "depth": "8～55 公尺",
-  "depth_usual": null,
+  "depth_usual": "10～30 公尺",
   "habitat": "礁區",
-  "diet": null,
+  "diet": "小魚、甲殼類（特別是蝦）",
   "social": "多為單獨；沖繩研究認為可能成群移動",
   "human": null,
   "iucn": "DD",
@@ -414,7 +414,7 @@
   "depth_usual": null,
   "habitat": "潟湖礁柱、水道、外礁坡，通常在珊瑚豐富的清澈水域；幼魚在海草床",
   "diet": "魚、螃蟹、頭足類",
-  "social": null,
+  "social": "通常單獨",
   "human": "有雪卡毒紀錄",
   "iucn": "VU",
   "other": "主要在黃昏活動",
@@ -645,12 +645,12 @@
  "tubeworm": {
   "sci": "Spirobranchus corniculatus",
   "size": "最大 20 公分",
-  "depth": null,
+  "depth": "3～30 公尺",
   "depth_usual": null,
   "habitat": "礁區；石灰質管深埋在珊瑚骨骼裡",
   "diet": "濾食",
   "social": null,
-  "human": null,
+  "human": "無害",
   "iucn": "NE",
   "other": "雌雄異體，平均壽命超過 30 年；常被誤認為鑽孔生物",
   "rules": "棲地與行為：長在礁石和珊瑚上，人靠近就縮進管子 ※；被摸：縮進去 4 秒"
@@ -1496,14 +1496,14 @@
  },
  "eagle": {
   "sci": "Aetobatus ocellatus",
-  "size": "體盤寬常見 1.8 公尺",
-  "depth": null,
+  "size": "體盤寬最大 3 公尺，常見 1.8 公尺",
+  "depth": "1～100 公尺",
   "depth_usual": "20～25 公尺",
   "habitat": "沿岸水域",
-  "diet": "硬殼的底棲無脊椎動物",
+  "diet": "螺、雙殼貝、蟹等硬殼底棲動物，也吃多毛類、章魚、小魚",
   "social": "常見成大群、也會單獨；調查中通常一次一隻，偶爾成大群",
   "human": "害羞，不追牠時會靠近通過",
-  "iucn": null,
+  "iucn": "EN",
   "other": null,
   "rules": "稀有度 C；在中層水巡游，七成是單獨一隻、三成是 3～6 隻一起；深色背上有白點、長尾巴"
  },
@@ -6829,14 +6829,14 @@
  },
  "f3_chocolatesurgeon": {
   "sci": "Acanthurus thompsoni",
-  "size": "最大 27 公分",
+  "size": "最大 27 公分（全長）",
   "depth": "0～119 公尺",
   "depth_usual": "5～70 公尺",
   "habitat": "陡峭的外礁坡和斷崖；珊瑚和沙地上方的水層",
   "diet": "浮游動物（尤其大型膠質的）、魚卵、甲殼類",
   "social": "偶爾成群",
-  "human": null,
-  "iucn": null,
+  "human": "無害",
+  "iucn": "LC",
   "other": "印度洋的族群沒有白色尾鰭",
   "rules": "2～6 隻在礁坡上方的水層吃浮游生物，只出現在 5 公尺以深；深褐近黑色、白色尾鰭"
  },
