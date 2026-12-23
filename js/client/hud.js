@@ -1,11 +1,11 @@
-import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.134";
-import { fmt, hash } from "../util.js?v=1.0.134";
-import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.134";
-import { PH } from "../sim/types.js?v=1.0.134";
-import { coachDist } from "../sim/coach.js?v=1.0.134";
-import { $, esc } from "./dom.js?v=1.0.134";
-import { S } from "./state.js?v=1.0.134";
-import { view } from "./view.js?v=1.0.134";
+import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from "../rules.js?v=1.0.135";
+import { fmt, hash } from "../util.js?v=1.0.135";
+import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from "../rules.js?v=1.0.135";
+import { PH } from "../sim/types.js?v=1.0.135";
+import { coachDist } from "../sim/coach.js?v=1.0.135";
+import { $, esc } from "./dom.js?v=1.0.135";
+import { S } from "./state.js?v=1.0.135";
+import { view } from "./view.js?v=1.0.135";
 let last = 0;
 const DC = { ph: -99, t0: 0, max: 0, y: 0, at: 0, rate: 0 };
 function pastCoach() {
@@ -38,6 +38,33 @@ function bannerText(now) {
   if (S.ph === PH.ASCEND) return [`\u4E0A\u5347\u5230\u6C34\u9762\uFF0C${fine}`, false];
   if (S.ph === PH.BOAT) return [`\u8239 ${Math.ceil(S.sl)} \u79D2\u5F8C\u5230\uFF0C\u4E0A\u8239\u6642\u8981\u5728\u6559\u7DF4 ${BOARD_M} \u516C\u5C3A\u5167`, false];
   return ["", false];
+}
+const DIGITS = {
+  1: ["..###..", ".####..", "#####..", "..###..", "..###..", "..###..", "..###..", "#######", "#######"],
+  2: [".#####.", "#######", "##...##", "....###", "..####.", ".####..", "###....", "#######", "#######"],
+  3: [".#####.", "#######", "##...##", "....###", "..####.", "....###", "##...##", "#######", ".#####."]
+};
+let countShown = 0;
+function drawCount(n) {
+  const rows = DIGITS[n], cv = $("countN");
+  if (!rows) return;
+  const on = (x, y) => rows[y]?.[x] === "#", w = rows[0].length, h = rows.length;
+  cv.width = w + 2;
+  cv.height = h + 3;
+  const c = cv.getContext("2d"), dot = (x, y, col) => {
+    c.fillStyle = col;
+    c.fillRect(x + 1, y + 1, 1, 1);
+  };
+  for (let y = -1; y <= h + 1; y++) for (let x = -1; x <= w; x++) {
+    if (on(x, y)) dot(x, y, !on(x, y - 1) ? "#fff3a0" : !on(x, y + 1) ? "#f0a000" : "#ffd400");
+    else if ([-1, 0, 1].some((i) => [-2, -1, 0, 1].some((j) => on(x + i, y + j)))) dot(x, y, "#1a1206");
+  }
+  const k = Math.max(5, Math.floor(Math.min(innerWidth, innerHeight) * 0.36 / cv.height));
+  cv.style.width = cv.width * k + "px";
+  cv.style.height = cv.height * k + "px";
+  cv.style.animation = "none";
+  void cv.offsetWidth;
+  cv.style.animation = "";
 }
 function updateHud(now) {
   if (now - last < 120) return;
@@ -93,13 +120,10 @@ function updateHud(now) {
   rt.classList.toggle("warn", fast);
   const rs = Math.round(S.sl * 180 / STOP_T);
   $("dcStat").textContent = (shoreDive ? "\u5CB8\u6F5B" : "\u8239\u6F5B") + (S.night ? "\u30FB\u591C" : "") + "\uFF5C" + (S.ph === PH.ENTRY ? "\u5165\u6C34" : S.ph === PH.BOTTOM ? shoreDive ? "\u4E0B\u6F5B" : "\u6D77\u5E95" : S.ph === PH.DEPLOY ? shoreDive ? "\u56DE\u7A0B" : "\u6E96\u5099\u4E0A\u5347" : S.ph === PH.STOP ? `\u5B89\u5168\u505C\u7559 5m ${mmss(rs)}` : S.ph === PH.ASCEND ? "\u4E0A\u5347" : shoreDive ? "\u5CB8\u908A\u96C6\u5408" : "\u6C34\u9762");
-  const n = $("countN"), cd = S.cd > 0 ? String(S.cd) : "";
-  $("count").classList.toggle("hidden", !cd);
-  if (n.textContent !== cd) {
-    n.textContent = cd;
-    n.style.animation = "none";
-    void n.offsetWidth;
-    n.style.animation = "";
+  $("count").classList.toggle("hidden", S.cd <= 0);
+  if (S.cd !== countShown) {
+    countShown = S.cd;
+    if (S.cd > 0) drawCount(S.cd);
   }
   const [msg, red] = bannerText(now), b = $("banner");
   b.textContent = msg;
