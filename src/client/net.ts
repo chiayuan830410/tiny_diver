@@ -4,14 +4,14 @@ import { clamp, r1 } from '../util.js';
 import { Game, GEvent } from '../sim/types.js';
 import { newGame, stepGame, randomWay } from '../sim/game.js';
 import { results } from '../sim/dive.js';
-import { spawnAround } from '../sim/spawn.js';
 import { makeSnap, snapFor, snapDelta, newMemo } from '../sim/snapshot.js';
 import { $, qs } from './dom.js';
 import { S, applySnap, applyEvents } from './state.js';
 import { view } from './view.js';
 import { split, joiner } from './chunks.js';
 import { getInput } from './input.js';
-import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from './ui.js';
+import { sfx } from './audio.js';
+import { showLobby, showCount, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from './ui.js';
 
 declare const Peer: any;   // js/peerjs.min.js 用一般 <script> 載入
 type Conn = any;
@@ -37,7 +37,7 @@ function shaped(fn: (m: any) => void, lossy: boolean): (m: any) => void {
 /** 快通道開著就用快通道，不然退回可靠通道 */
 const quick = (fast: Conn, safe: Conn): Conn => (fast?.open ? fast : safe);
 const size = (m: unknown): number => JSON.stringify(m).length;
-export const HOST = { g: null as Game | null, timer: 0, last: 0, goAt: 0, tick: 0, evq: [] as GEvent[] };
+export const HOST = { g: null as Game | null, timer: 0, last: 0, cd: 0, tick: 0, evq: [] as GEvent[] };
 
 function peerOpts(): Record<string, unknown> {
   const o: Record<string, unknown> = { debug: 1 }, ps = qs.get('ps');   // 自架配對伺服器：?ps=host:port
@@ -50,6 +50,7 @@ const freeColor = () => { for (let i = 0; i < COLORS.length; i++) if (!S.roster.
 
 export function closeNet(): void {
   clearInterval(HOST.timer); HOST.timer = 0; HOST.g = null; S.on = false;
+  clearTimeout(HOST.cd); HOST.cd = 0; S.cd = 0;
   try { NET.peer?.destroy(); } catch (e) { /* 已經關了 */ }
   NET.peer = null; NET.conn = null; NET.fast = null; NET.conns.clear(); NET.fasts.clear(); S.guest = false; NET.isHost = false; NET.solo = false; NET.code = '';
 }
@@ -113,17 +114,27 @@ function hostInput(id: string, m: any): void {
 export function soloRoom(): void {
   closeNet(); NET.isHost = true; NET.solo = true; S.myId = 'H';
   S.roster = [{ id: 'H', name: myName(), ci: 0 }];
-  hostStart();
+  startGame();   // 單機不倒數
 }
+/** 房主按開始（或再潛一支）：大家的房間畫面一起倒數，數完才開始 */
 export function hostStart(): void {
+  if (HOST.cd || HOST.g) return;   // 已經在倒數或在玩了
+  const count = (n: number): void => {
+    if (n <= 0) { HOST.cd = 0; startGame(); return; }
+    broadcast({ t: 'cd', n, players: S.roster });
+    showCount(n, NET.code, true);
+    HOST.cd = window.setTimeout(count, 1000, n - 1);
+  };
+  count(START_COUNT);
+}
+function startGame(): void {
   const want = new URLSearchParams(location.search).get('dive'), base = 1 + Math.floor(Math.random() * 90000);   // 網址加 ?dive=shore 或 ?dive=boat 可以指定（試玩用）；沒寫就照規格 3 的機率
   // ?dive=boat／shore／boatnight／shorenight 指定哪一種；只寫 boat 或 shore 的是白天
-  HOST.g = want && want.startsWith('shore') ? newGame(S.roster, -base, want.endsWith('night')) : want && want.startsWith('boat') ? newGame(S.roster, base, want.endsWith('night'), randomWay()) : newGame(S.roster); HOST.last = performance.now(); HOST.goAt = HOST.last + START_COUNT * 1000; HOST.tick = 0; HOST.evq = [];
+  HOST.g = want && want.startsWith('shore') ? newGame(S.roster, -base, want.endsWith('night')) : want && want.startsWith('boat') ? newGame(S.roster, base, want.endsWith('night'), randomWay()) : newGame(S.roster); HOST.last = performance.now(); HOST.tick = 0; HOST.evq = [];
   for (const cn of NET.conns.values()) cn._memo = newMemo();
   broadcast({ t: 'start', players: S.roster });
-  startRender();
-  spawnAround(HOST.g);   // 倒數的時候附近的生物就要在了，才不會一開始突然冒出來
-  applySnap(snapFor(HOST.g, { ...makeSnap(HOST.g), cd: START_COUNT }, 'H'));
+  startRender(); if (!NET.solo) sfx.go();
+  applySnap(snapFor(HOST.g, makeSnap(HOST.g), 'H'));
   clearInterval(HOST.timer);
   HOST.timer = window.setInterval(hostTick, TICK_MS);
 }
@@ -134,11 +145,9 @@ function hostTick(): void {
   HOST.last = now;
   const me = g.divers.get('H');
   if (me) me.inp = getInput();
-  const wait = Math.ceil((HOST.goAt - now) / 1000);   // 開局倒數：遊戲停著，照樣送快照（大家的數字都照房主的）
-  if (wait <= 0) stepGame(g, dt);
+  stepGame(g, dt);
   STAT.tick = Math.max(STAT.tick, performance.now() - now);
   const base = makeSnap(g);
-  if (wait > 0) base.cd = wait;
   HOST.evq.push(...base.ev);
   applySnap(snapFor(g, base, 'H'));                       // 房主自己每一拍都更新（每秒 30 次）
   if (++HOST.tick % NET_EVERY === 0 || g.over) {          // 其他人每秒 15 次，事件累積起來一起送
@@ -183,7 +192,8 @@ export function joinRoom(code: string): void {
         ok = true; clearTimeout(timeout); S.roster = m.players; S.myId = m.you; NET.code = m.code;
         if (!S.on) { showLobby(NET.code, false); lobbyMsg(m.busy ? '遊戲進行中，下一局加入' : '等房主開始'); }
       }
-      else if (m.t === 'start') { S.roster = m.players; startRender(); }
+      else if (m.t === 'cd') { S.roster = m.players; showCount(m.n, NET.code, false); }
+      else if (m.t === 'start') { S.roster = m.players; startRender(); sfx.go(); }
       else if (m.t === 's') {
         const now = performance.now();
         STAT.snaps++; STAT.bytes += size(m); if (STAT.last) STAT.gap = Math.max(STAT.gap, now - STAT.last); STAT.last = now;

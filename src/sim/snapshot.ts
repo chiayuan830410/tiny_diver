@@ -19,7 +19,6 @@ export interface Snap {
   t: 's'; sd: number; nt: number; a: number; ph: number; gw: number; ga: number; dp: number; sl: number;
   c: [number, number, number, number, number];   // 教練：x、y、狀態、有沒有水推、往哪邊游
   d: DiverSnap[]; ev: GEvent[]; cr: (CreatureSnap | MoveSnap)[];
-  cd?: number;     // 開局倒數還剩幾秒（3、2、1）；開始之後沒有這一欄
   n?: number;      // 編號（送給加入的人的才有）：比已經收到的舊就丟掉
   k?: number;      // 1 = 完整的（關鍵快照）；0 = 只有這次要更新的生物，其他的照舊
   rm?: number[];   // 這次離開範圍或消失的生物 id
