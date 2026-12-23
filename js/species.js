@@ -1,7 +1,7 @@
-import { DEPTHS } from "./depths.js?v=1.0.131";
-import { DIEL } from "./diel.js?v=1.0.131";
-import { PARKED } from "./parked.js?v=1.0.131";
-import { SLEEP } from "./sleep.js?v=1.0.131";
+import { DEPTHS } from "./depths.js?v=1.0.132";
+import { DIEL } from "./diel.js?v=1.0.132";
+import { PARKED } from "./parked.js?v=1.0.132";
+import { SLEEP } from "./sleep.js?v=1.0.132";
 const NIGHT_OF = { rest: "asleep", crevice: "asleep", cocoon: "asleep", unknown: "asleep", bury: "absent", swim: "active", attached: "active" };
 function whaleSharkRows(W = 70, H = 20) {
   const rows = [];
@@ -171,15 +171,15 @@ const SPECIES = [
     key: "moray",
     name: "\u722A\u54C7\u88F8\u80F8\u9BD9",
     fine: 20,
-    hw: 4,
-    hh: 2,
+    hw: 14,
+    hh: 3,
     move: "still",
     react: "hide",
     hideT: 4,
     bite: { p: 0.5, cost: 50, text: "\u88AB\u88F8\u80F8\u9BD9\u54AC" },
     prey: { keys: ["domino", "bait", "glass", "soldier", "sgt", "grunt", "goat", "crab"], range: 18, speed: 95, cd: [8, 14] },
-    rows: ["....yyyy..", "..ydyyeyy.", "yyyydyyyyy", "..yyydyww.", "....yyy..."],
-    pal: { y: "#b89b3c", d: "#5e4a1a", e: "#000", w: "#fff" }
+    rows: [".....yyyyyy........yyyyyyy..", "..yyyydyyydyyy...yydyyyydey.", ".yydyyyydyyyyyyyyyyyyykyyyyy", "yyyyy.yyyydyyydyyydyyykywwww", "yy......yyyyyyyyydyyyyyyyyy.", "...........yyyyyy....yyyy..."],
+    pal: { y: "#a8843c", d: "#4e3814", k: "#1e1408", e: "#000", w: "#fff" }
   },
   {
     key: "geel",

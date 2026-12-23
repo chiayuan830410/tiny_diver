@@ -1,10 +1,10 @@
-import { SPECIES, SP } from "../species.js?v=1.0.131";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=1.0.131";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=1.0.131";
-import { hash, rnd } from "../util.js?v=1.0.131";
-import { rand, clamp } from "../util.js?v=1.0.131";
-import { addCreature, freeY, restY, depthFit, topY, activeNow, sleepsNow, fitsWater, sleepSpot } from "./creatures.js?v=1.0.131";
-import { beginBreath } from "./surfacing.js?v=1.0.131";
+import { SPECIES, SP } from "../species.js?v=1.0.132";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=1.0.132";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=1.0.132";
+import { hash, rnd } from "../util.js?v=1.0.132";
+import { rand, clamp } from "../util.js?v=1.0.132";
+import { addCreature, freeY, restY, depthFit, topY, activeNow, sleepsNow, fitsWater, sleepSpot } from "./creatures.js?v=1.0.132";
+import { beginBreath } from "./surfacing.js?v=1.0.132";
 let curCell, curLm;
 let inSchool = false, feeding = false;
 function place(g, key, x, y, init = {}) {
@@ -31,6 +31,21 @@ function place(g, key, x, y, init = {}) {
   return c;
 }
 const still = (g, key, x, y, init = {}) => place(g, key, x, freeY(g, key, x, y), init);
+function flatSpot(g, key, x) {
+  const s = SPECIES[SP[key]];
+  let best = x, low = Infinity;
+  for (let d = 0; d <= 30; d += 3) for (const q of d ? [x + d, x - d] : [x]) {
+    const gy = groundY(g.seed, q);
+    let gap = 0;
+    for (let k = -s.hw; k <= s.hw; k += 3) gap = Math.max(gap, Math.abs(groundY(g.seed, q + k) - gy));
+    if (lmAt(g.seed, q - s.hw) || lmAt(g.seed, q + s.hw)) gap += 100;
+    if (gap < low - 1) {
+      low = gap;
+      best = q;
+    }
+  }
+  return best;
+}
 function hover(g, key, x, y, r) {
   y = freeY(g, key, x, y);
   const s = SPECIES[SP[key]], hh = Math.min(s.hh, 8);
@@ -144,8 +159,8 @@ function spawnLandmark(g, type, X, r) {
     hover(g, "parrot", X + 82, S - 48, 3);
     hover(g, "ctrig", X + 102, S - 50, 5);
     hover(g, "lion", X + 84, S - 10, 2);
-    still(g, "moray", X + 58, S - 3);
-    still(g, "lobster", X + 70, S - 3);
+    still(g, "moray", X + 67, S - 3);
+    still(g, "lobster", X + 88, S - 3);
     for (let k = 0; k < 4; k++) hover(g, "domino", X + rand(42, 104), S - rand(45, 55), 2);
     school(g, "sgt", X + 60, S - 70, 7);
     still(g, "shorse", X + 118, S - 8);
@@ -254,8 +269,10 @@ function spawnCell(g, i) {
   } else if (F.k === "flat") {
     if (r < 0.35) still(g, "turtle", F.x + 13, top - 4);
     else if (r < 0.55) hover(g, "puffer", F.x + 33, S0 - 9, 3);
-    if (r2 < 0.3) still(g, "moray", F.x + 29, S0 - 3);
-    else if (r2 < 0.4 && meet("wtip")) still(g, "wtip", F.x + 42, S0 - 4);
+    if (r2 < 0.3) {
+      const mx = flatSpot(g, "moray", F.x + 29);
+      still(g, "moray", mx, groundY(g.seed, mx) - 3);
+    } else if (r2 < 0.4 && meet("wtip")) still(g, "wtip", F.x + 42, S0 - 4);
     else if (r2 < 0.5) hover(g, "porc", F.x + 34, S0 - 10, 3);
     else if (r2 < 0.58) still(g, "shrimp", F.x + 28, S0 - 2);
   } else if (F.k === "coral") {
