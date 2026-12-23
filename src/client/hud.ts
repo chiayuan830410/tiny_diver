@@ -56,7 +56,8 @@ export function updateHud(now: number): void {
   const need = S.ph === PH.BOAT ? BOARD_M : warn || S.ph >= (S.seed < 0 ? PH.STOP : PH.DEPLOY) || S.ga > 0 || S.gw > 0 ? RING_M : 1e9;
   $('dist').textContent = `離教練 ${dm.toFixed(dm < 100 ? 1 : 0)} m`;   // 教練不在畫面裡也顯示（字是紅的）
   $('dist').style.color = !visible || dm > need ? '#ff6b6b' : '#fff';
-  // 手機的資訊列：分數、殘壓、深度、剩餘時間
+  $('barDist').textContent = $('dist').textContent; $('barDist').style.color = $('dist').style.color;   // 手機的資訊列也顯示，文字和變紅的時機跟電腦版一樣
+  // 手機的資訊列：分數、殘壓、深度、剩餘時間、離教練幾公尺
   const mine = S.roster.find(q => q.id === S.myId), shoreT = S.seed < 0;
   const left = Math.max(0, Math.round(!shoreT ? (S.air - AIR_MID) / (AIR_START - AIR_MID) * BOTTOM_T : S.ph === PH.BOTTOM ? (S.air - SHORE_TURN_AIR) / (AIR_START - SHORE_TURN_AIR) * SHORE_GO_T : (S.air - AIR_END) / (SHORE_TURN_AIR - AIR_END) * SHORE_BACK_T));
   $('barScore').innerHTML = `<i style="background:${COLORS[mine?.ci ?? 0]}"></i>${fmt(me?.score ?? 0)}`;
