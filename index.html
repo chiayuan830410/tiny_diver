@@ -51,7 +51,11 @@ body.phone #bar{display:flex;position:absolute;left:50%;top:max(4px,env(safe-are
 #barAir b{display:block;height:100%;background:#4fe08a}
 #barAir.low b{background:#ff4b4b}#barAir.low{color:#ff8a8a}
 #barTime:empty{display:none}
+#barDist{font-variant-numeric:tabular-nums}
+body.phone.portrait #bar{flex-wrap:wrap;justify-content:center;gap:.1em .8em;width:max-content}
+body.phone.portrait #barDist{flex-basis:100%;width:0;text-align:center}
 body.phone #banner{top:calc(max(4px,env(safe-area-inset-top)) + 2.7em)}
+body.phone.portrait #banner{top:calc(max(4px,env(safe-area-inset-top)) + 4.1em)}
 body.phone #btnSnd{opacity:.7;right:max(1.2%,env(safe-area-inset-right))}
 #flash{position:absolute;inset:0;box-shadow:inset 0 0 0 6px #ff3b3b;opacity:0}
 #touch{position:fixed;inset:0}
@@ -112,7 +116,7 @@ body.portrait{align-items:flex-start}
     <div id="flash"></div>
     <div id="scores"></div>
     <div id="air"><div id="airbar"><b></b></div><div id="airtxt"></div><div id="dist"></div></div>
-    <div id="bar"><span id="barScore"></span><span id="barAir"><u><b></b></u><span id="barAirN"></span></span><span id="barDepth"></span><span id="barTime"></span></div>
+    <div id="bar"><span id="barScore"></span><span id="barAir"><u><b></b></u><span id="barAirN"></span></span><span id="barDepth"></span><span id="barTime"></span><span id="barDist"></span></div>
     <div id="banner" class="hidden"></div>
     <div id="dc"><div class="r1"><span><small>深度</small><b id="dcDepth">0.0</b><small>m</small></span><span><small>潛水時間</small><b id="dcTime">0:00</b></span></div><div class="r2"><span>最深 <b id="dcMax">0.0</b> m</span><span>水溫 <b id="dcTemp">--</b>°C</span></div><div class="r2" id="dcAirRow"><u><i id="dcAirBar"></i></u><span><b id="dcAir">200</b> bar</span></div><div class="r2"><span id="dcLeft"></span><span id="dcRate"></span></div><div class="r3" id="dcStat"></div></div>
   </div>
@@ -188,6 +192,6 @@ body.portrait{align-items:flex-start}
 </div>
 
 <script src="js/peerjs.min.js"></script>
-<script type="module" src="js/main.js?v=1.0.130"></script>
+<script type="module" src="js/main.js?v=1.0.131"></script>
 </body>
 </html>

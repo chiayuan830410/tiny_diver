@@ -157,8 +157,8 @@ try {
   check('手機：有搖桿區和畫了手的「摸」鍵', await m.isVisible('#joyzone') && await m.isVisible('#btnTouch') && await m.evaluate(() => !!document.querySelector('#btnTouch svg rect')));
   await m.evaluate(BOTTOM => { const g = __dtg.HOST.g, d = g.divers.get('H'); g.ph = BOTTOM; g.noSpawn = true; g.cr.length = 0; g.coach.stop = 1e9; g.coach.timer = 1e9; g.coach.st = 0; g.gt = 1e9; g.coach.x = 0; g.coach.y = 150; d.x = -130; d.y = 100; d.face = 1; d.score = 0; __dtg.addCreature(g, 'star', d.x + 28, d.y); }, PH.BOTTOM);
   await m.waitForTimeout(400);
-  const bar = await m.evaluate(() => ['barScore', 'barAirN', 'barDepth', 'barTime'].map(id => document.getElementById(id).textContent));
-  check('手機資訊列：有分數、殘壓、深度、剩餘時間', bar[0] !== '' && +bar[1] > 0 && / m$/.test(bar[2]) && /^\d:\d\d$/.test(bar[3]), JSON.stringify(bar));
+  const bar = await m.evaluate(() => ['barScore', 'barAirN', 'barDepth', 'barTime', 'barDist'].map(id => document.getElementById(id).textContent));
+  check('手機資訊列：有分數、殘壓、深度、剩餘時間、離教練幾公尺', bar[0] !== '' && +bar[1] > 0 && / m$/.test(bar[2]) && /^\d:\d\d$/.test(bar[3]) && /^離教練 [\d.]+ m$/.test(bar[4]), JSON.stringify(bar));
   const cdp = await mctx.newCDPSession(m), touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
   const bb = await m.evaluate(() => { const r = document.getElementById('btnTouch').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
   await touch('touchStart', bb[0], bb[1]); await m.waitForTimeout(1150);
