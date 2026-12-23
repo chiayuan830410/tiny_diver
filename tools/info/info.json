@@ -3620,7 +3620,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "單獨在珊瑚旁啃食；深紫褐色、眼後一個綠點、鰭邊藍色"
+  "rules": "單獨在珊瑚旁啃食；前半深紫紅色、後半帶綠色、上唇帶紅色、鰓蓋後上方一個黃點、鰭邊藍綠色"
  },
  "bridled": {
   "sci": "Scarus frenatus",
@@ -3646,7 +3646,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "5～12 隻一群在礁石上方移動；淺藍灰色、長長的吻、黃色的尾"
+  "rules": "5～12 隻一群在礁石上方移動；淺灰到淺灰褐色、長長的吻、帶黃色的尾"
  },
  "merra": {
   "sci": "Epinephelus merra",
@@ -3867,7 +3867,7 @@
   "human": null,
   "iucn": null,
   "other": "白天覓食",
-  "rules": "1～3 隻貼著沙地翻找食物；白色身體、一條黑色縱帶、尾柄一個黑點"
+  "rules": "1～3 隻貼著沙地翻找食物；白色身體、一條黑色縱帶、縱帶上方偏黃、尾鰭基部一個黑點"
  },
  "blackaxil": {
   "sci": "Chromis atripectoralis",
@@ -9309,7 +9309,7 @@
  },
  "n35_fivefingerrazor": {
   "sci": "Iniistius pentadactylus",
-  "rules": "3～6 隻分散在沙地上；被摸就頭朝下鑽進沙裡、過一陣子才出來；淡粉灰色、側扁的頭、頭後面幾個小點（顏色是 Claude 依照片畫的，頁面沒寫）",
+  "rules": "3～6 隻分散在沙地上；被摸就頭朝下鑽進沙裡、過一陣子才出來；灰色、側扁的頭、頭後面沿側線幾個相疊的紅點（雄魚）",
   "source": "https://www.fishbase.se/summary/Iniistius-pentadactylus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Iniistius%20pentadactylus",
   "depth": "2～30 公尺",
   "size": "最大 25 公分",
@@ -9318,7 +9318,7 @@
   "diet": "貝類、甲殼類",
   "social": "成大而分散的群，雄魚守著有很多雌魚的一區",
   "human": "對人無害",
-  "other": "外觀：頁面沒寫；受驚時頭朝下鑽進沙裡，要過一陣子才出來"
+  "other": "外觀：雄魚灰色，頭後面沿側線有幾個相疊的紅點（水下看起來是黑色），胸鰭尖端後方常有一塊褐斑；雌魚沒有紅點，體側下方有一大塊白色、鱗片邊緣紅色（Fishes of Australia）；受驚時頭朝下鑽進沙裡，要過一陣子才出來"
  },
  "n35_ringslender": {
   "sci": "Hologymnosus annulatus",
