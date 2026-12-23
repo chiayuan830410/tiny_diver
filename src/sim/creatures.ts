@@ -142,7 +142,7 @@ export function calm(g: Game, c: Creature): void {
   if (c.cruise) { c.st = 'cruise'; c.cruise.by = c.y; c.vx = c.cruise.vx; c.vy = 0; return; }
   const h = c.home ?? { x: c.x, y: c.y, r: 0 };
   let busy = false;
-  if (!s.guard) for (const d of g.divers.values()) if (Math.hypot(d.x - h.x, d.y - h.y) < 55) { busy = true; break; }   // 護地盤的一定回自己的位置
+  if (!s.guard && !s.den) for (const d of g.divers.values()) if (Math.hypot(d.x - h.x, d.y - h.y) < 55) { busy = true; break; }   // 護地盤的、有洞的一定回自己的位置
   if (!busy) { c.tx = h.x; c.ty = h.y; }
   else {   // 原位有人：在附近找新位置，但不會離原本待的地方超過 HOME_R（被人一路趕也不會越趕越遠）
     const nx = c.org ? clamp(c.x, c.org.x - HOME_R, c.org.x + HOME_R) : c.x;
