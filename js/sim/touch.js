@@ -10,15 +10,15 @@ import {
   CORAL_FINE,
   CORAL_CD,
   CONTACT_CD
-} from "../rules.js?v=1.0.137";
-import { SPECIES } from "../species.js?v=1.0.137";
-import { lineBlocked, coralAt } from "../terrain.js?v=1.0.137";
-import { clamp, r1, bonusMult } from "../util.js?v=1.0.137";
-import { PH } from "./types.js?v=1.0.137";
-import { coachSees, coachDist } from "./coach.js?v=1.0.137";
-import { onTouched, hurt } from "./creatures.js?v=1.0.137";
-import { airborne } from "./surfacing.js?v=1.0.137";
-import { moveDiver, diverSpeed, armStep, reachExt } from "./move.js?v=1.0.137";
+} from "../rules.js?v=1.0.138";
+import { SPECIES } from "../species.js?v=1.0.138";
+import { lineBlocked, coralAt } from "../terrain.js?v=1.0.138";
+import { clamp, r1, bonusMult } from "../util.js?v=1.0.138";
+import { PH } from "./types.js?v=1.0.138";
+import { coachSees, coachDist } from "./coach.js?v=1.0.138";
+import { onTouched, hurt } from "./creatures.js?v=1.0.138";
+import { airborne } from "./surfacing.js?v=1.0.138";
+import { moveDiver, diverSpeed, armStep, reachExt } from "./move.js?v=1.0.138";
 function findTargets(g, d, ext) {
   const xa = d.x - d.face * DIVER_HW, xb = d.x + d.face * (DIVER_HW + d.rl * ext), lo = Math.min(xa, xb), hi = Math.max(xa, xb);
   const out = [];

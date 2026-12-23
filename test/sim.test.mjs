@@ -1088,3 +1088,13 @@ test('海膽都貼著海床或礁石，不飄在水裡、不卡進石頭（規�
     assert.ok(n > 500 && kinds.size >= 9, `${n} 隻、${kinds.size} 種`);
   } finally { terrainLab.leftBare = true; }
 });
+
+test('腫紋葉海牛：深度 3～30 公尺，船潛的礁石上也遇得到（規格 8.3）', () => {
+  terrainLab.leftBare = false;
+  try {
+    // 深度寫成 10～20 公尺時，船潛一局平均不到 0.01 隻；改成 3～30 公尺之後約 1.2 隻
+    const N = 200; let n = 0;
+    for (let k = 0; k < N; k++) { const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], 1 + k * 13, false); for (let i = 1; i <= R.CELLS_PER_DIVE; i++) spawnCell(g, i); n += g.cr.filter(c => c.sp === SP.slug).length; }
+    assert.ok(n / N > 0.7 && n / N < 2, `船潛白天一局平均 ${(n / N).toFixed(2)} 隻`);
+  } finally { terrainLab.leftBare = true; }
+});
