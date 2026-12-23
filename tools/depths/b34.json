@@ -146,10 +146,11 @@
  {
   "key": "n34_zebramoray",
   "depth": [
-   0,
-   4
+   3,
+   50
   ],
-  "basis": "\"Benthic from 1-39 m, usually at <4 m\"（另寫 depth range 3 - 50 m）FishBase"
+  "basis": "FishBase：depth range 3 - 50 m；生物學段 \"Benthic from 1-39 m, usually at <4 m\"。最常出現訂在 4 公尺（Ken 2026-12-24）",
+  "peak": 4
  },
  {
   "key": "n34_leopardmoray",

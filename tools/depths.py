@@ -16,12 +16,14 @@ for k, n in names.items():
     lo, hi = x['depth'][0], x['depth'][1] if x['depth'][1] is not None else 999
     game_lo = lo
     if lo > DEEP: game_lo = DEEP; deep.append(n)
-    out[k] = [game_lo, hi]
-    h2 = min(hi, max(game_lo + 10, 40)); mu = (game_lo + h2) / 2; sd = max(1.5, (h2 - game_lo) / 4); best = min(30, max(0, mu))
-    fit = lambda d, mu=mu, sd=sd, best=best: min(1, math.exp(-0.5 * (((d - mu) / sd) ** 2 - ((best - mu) / sd) ** 2)))
+    peak = x.get('peak')   # 資料有寫通常在哪個深度、又不在範圍正中間的才填
+    out[k] = [game_lo, hi] + ([peak] if peak is not None else [])
+    h2 = min(hi, max(game_lo + 10, 40)); mu = peak if peak is not None else (game_lo + h2) / 2; best = min(30, max(0, mu))
+    sd = lambda d, mu=mu, lo=game_lo, h2=h2: max(1.5, ((mu - lo) if d < mu else (h2 - mu)) / 2)
+    fit = lambda d, mu=mu, sd=sd, best=best: min(1, math.exp(-0.5 * (((d - mu) / sd(d)) ** 2 - ((best - mu) / sd(best)) ** 2)))
     pc = lambda d: ('%d%%' % round(fit(d) * 100)) if fit(d) >= 0.005 else '0'
     rows.append('| %s | %s～%s | %s | %s | %s | %s | %s | %s | %s |' % (n, lo, '更深' if hi == 999 else hi, ('%g' % min(30, mu)), pc(2), pc(5), pc(10), pc(20), pc(30), (x.get('basis') or '').replace('|', '／').replace('\n', ' ')[:60]))
-open('src/depths.ts', 'w').write('// 由 tools/depths.py 產生，不要手改。每種生物常出現的深度（公尺）。\nexport const DEPTHS: Record<string, [number, number]> = ' + json.dumps(out, ensure_ascii=False) + ';\n')
+open('src/depths.ts', 'w').write('// 由 tools/depths.py 產生，不要手改。每種生物常出現的深度（公尺）。\nexport const DEPTHS: Record<string, [number, number, number?]> = ' + json.dumps(out, ensure_ascii=False) + ';\n')
 s = open('SPEC.md').read()
 tab = '<!-- depths:start -->\n有深度資料 %d 種；沒有資料、不設限制 %d 種。野外通常比 30 公尺深的 %d 種放在遊戲最深的 %d～30 公尺（不符合野外）：%s。\n\n沒有深度資料的：%s。\n\n| 生物 | 資料的深度（公尺） | 遊戲裡最常出現（公尺） | 2 公尺 | 5 公尺 | 10 公尺 | 20 公尺 | 30 公尺 | 依據 |\n|---|---|---|---|---|---|---|---|---|\n%s\n<!-- depths:end -->' % (len(out), len(none), len(deep), DEEP, '、'.join(deep) or '無', '、'.join(none) or '無', '\n'.join(rows))
 if '<!-- depths:start -->' in s: s = re.sub(r'<!-- depths:start -->.*?<!-- depths:end -->', lambda m: tab, s, flags=re.S)
