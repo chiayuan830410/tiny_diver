@@ -1,0 +1,51 @@
+# 每個 PR 都跑三項檢查；沒全過就不能合併（main 的分支保護要把 checks 設成必過）
+name: Check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 同一個 PR 又推了新的 commit，舊的那次就不用跑完
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    # 分支保護是用這個名字認的，改名會讓所有 PR 卡住
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run check
+      - name: Rule tests
+        run: npm test
+      - name: Browser test (e2e)
+        id: e2e
+        run: npm run e2e
+        env:
+          # GitHub 的 ubuntu 映像檔內建 Chrome，裝在這裡
+          CHROME: /usr/bin/google-chrome
+
+      # 失敗在哪一步看 log；畫面長怎樣要看測試沿路存的截圖
+      - name: Upload e2e screenshots
+        if: failure() && steps.e2e.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-screenshots
+          path: /tmp/e2e_*.png
+          if-no-files-found: ignore
+          retention-days: 7

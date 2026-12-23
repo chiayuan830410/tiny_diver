@@ -1,0 +1,52 @@
+# 合併進 main 就 build 並上線到 GitHub Pages（Settings → Pages → Source 要選 GitHub Actions）
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 一次只上一版；正在上線的不中斷，免得網站停在一半
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: deploy
+    # 手動執行時可以選分支，擋掉不是 main 的
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+
+      # 只放網站用得到的檔案；網站多了新檔案（圖、音效）要加在這裡
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -r index.html manifest.json icon-180.png icon-192.png icon-512.png js _site/
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
