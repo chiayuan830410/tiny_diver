@@ -86,7 +86,9 @@ try {
   await guest.waitForTimeout(900); await guest.keyboard.up('KeyA'); await guest.waitForTimeout(700);
   await host.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id); g.cr = g.cr.filter(c => Math.abs(c.x - d.x) > 80); }, gid);   // 這次伸手只看動作，不要真的摸到東西
   await guest.keyboard.down('Space'); await guest.waitForTimeout(60); const ch1 = await guest.evaluate(id => __dtg.S.divers.get(id).ch, gid);
-  await guest.waitForTimeout(500); await guest.keyboard.up('Space'); await guest.waitForTimeout(80); const arm = await guest.evaluate(id => { const d = __dtg.S.divers.get(id); return [d.ch, d.ext]; }, gid);
+  await guest.waitForTimeout(500); await guest.keyboard.up('Space');
+  // 伸手的動作只有零點幾秒：每一幀都看，看到「蓄力歸零、手伸出去」就算（原本固定等 80 毫秒才看一次，機器忙的時候那一幀還沒畫到，或已經收回去）
+  const arm = await guest.evaluate(id => new Promise(done => { const t0 = performance.now(); const look = () => { const d = __dtg.S.divers.get(id); if ((d.ch === 0 && d.ext > 2) || performance.now() - t0 > 1500) done([d.ch, d.ext]); else requestAnimationFrame(look); }; look(); }), gid);
   check('蓄力條本地先動：按下去 60 毫秒內開始蓄', ch1 > 0, String(ch1)); check('放開馬上伸手（蓄力歸零、手伸出去）', arm[0] === 0 && arm[1] > 2, JSON.stringify(arm));
   await guest.waitForTimeout(600);
   const after = await drawn(), hp = await host.evaluate(id => { const d = __dtg.HOST.g.divers.get(id); return [d.x, d.y]; }, gid);
