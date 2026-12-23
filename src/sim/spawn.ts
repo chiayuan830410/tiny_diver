@@ -35,8 +35,13 @@ function hover(g: Game, key: string, x: number, y: number, r: number): Creature 
   for (let k = 0; k < 8 && roofGap(g.seed, x, y - hh - r, ROOF_GAP) < ROOF_GAP && !solidAt(g.seed, x, y + 2, Math.min(s.hw, 5), hh); k++) y += 2;   // 離岩頂遠一點
   return place(g, key, x, y, { home: { x, y, r } });
 }
-/** 朝一個方向巡游的 */
+/** 朝一個方向巡游的。呼叫時寫的都是往左游（迎面游向往右帶的教練）；教練往左帶的那一局左右相反，才一樣是迎面游過來 */
 function cruise(g: Game, key: string, x: number, y: number, vx: number, amp: number, wf: number, init: Partial<Creature> = {}): Creature {
+  if (g.way < 0 && curCell !== undefined) {   // 灑飼料引來的（curCell 是空的）本來就兩邊都有，不用反過來
+    vx = -vx;
+    const mid = (curCell + 0.5) * CELL;
+    if (curLm === undefined && Math.abs(x - mid) > CELL / 2) x = 2 * mid - x;   // 放在這一格外面的（多半是大型的）：改放到另一邊，才不會在畫面裡突然出現
+  }
   y = freeY(g, key, x, y);
   return place(g, key, x, y, { cruise: { vx, amp, wf, by: y }, vx, ...init });
 }

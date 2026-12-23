@@ -1,10 +1,10 @@
-import { SPECIES, SP } from "../species.js?v=1.0.129";
-import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=1.0.129";
-import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=1.0.129";
-import { hash, rnd } from "../util.js?v=1.0.129";
-import { rand, clamp } from "../util.js?v=1.0.129";
-import { addCreature, freeY, restY, depthFit, topY, activeNow, sleepsNow, fitsWater, sleepSpot } from "./creatures.js?v=1.0.129";
-import { beginBreath } from "./surfacing.js?v=1.0.129";
+import { SPECIES, SP } from "../species.js?v=1.0.130";
+import { RARITY, CELLS_PER_DIVE, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P } from "../rules.js?v=1.0.130";
+import { feature, lmAt, groundY, ZONE, roofGap, solidAt, sandY } from "../terrain.js?v=1.0.130";
+import { hash, rnd } from "../util.js?v=1.0.130";
+import { rand, clamp } from "../util.js?v=1.0.130";
+import { addCreature, freeY, restY, depthFit, topY, activeNow, sleepsNow, fitsWater, sleepSpot } from "./creatures.js?v=1.0.130";
+import { beginBreath } from "./surfacing.js?v=1.0.130";
 let curCell, curLm;
 let inSchool = false, feeding = false;
 function place(g, key, x, y, init = {}) {
@@ -38,6 +38,11 @@ function hover(g, key, x, y, r) {
   return place(g, key, x, y, { home: { x, y, r } });
 }
 function cruise(g, key, x, y, vx, amp, wf, init = {}) {
+  if (g.way < 0 && curCell !== void 0) {
+    vx = -vx;
+    const mid = (curCell + 0.5) * CELL;
+    if (curLm === void 0 && Math.abs(x - mid) > CELL / 2) x = 2 * mid - x;
+  }
   y = freeY(g, key, x, y);
   return place(g, key, x, y, { cruise: { vx, amp, wf, by: y }, vx, ...init });
 }

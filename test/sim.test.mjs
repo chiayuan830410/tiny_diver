@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 // 建置出來的 js/ 彼此用 '?v=版本號' 互相 import；測試也要用同一個網址載入，才是同一份模組（改 SPECIES 之類的資料時，遊戲裡看到的才是同一份）
 const V = '?v=' + JSON.parse(readFileSync(new URL('../version.json', import.meta.url), 'utf8')).version;
-const { newGame, stepGame } = await import('../js/sim/game.js' + V);
+const { newGame, stepGame, randomWay } = await import('../js/sim/game.js' + V);
 const { addCreature, onTouched } = await import('../js/sim/creatures.js' + V);
 const { school: school0, spawnCell, zoneSchools, screenSchools, feedArrivals } = await import('../js/sim/spawn.js' + V);
 const { coachSees, coachDist, chaseMult, coachGo } = await import('../js/sim/coach.js' + V);
@@ -1031,4 +1031,37 @@ test('每隻生物自己一條亂數：同一隻在同樣的狀況下，不管�
   assert.ok(keys.some(k => c.get(k).join() !== a.get(k).join()), '亂數狀態不同，至少有一種走的路不一樣（確認真的有用到亂數）');
   useRng({ rng: 42 }); const x = [rnd(), rnd(), rnd()]; useRng({ rng: 42 }); const y = [rnd(), rnd(), rnd()]; useRng(null);
   assert.deepEqual(x, y); assert.ok(x.every(v => v >= 0 && v < 1) && new Set(x).size === 3, '同樣的狀態出同樣的數列 ' + x);
+});
+
+test('船潛教練隨機往左或往右帶，各約一半；岸潛一定往外海；抓完人回到同一個方向（規格 6「往哪邊帶」）', () => {
+  const P = [{ id: 'P0', name: 'a', ci: 0 }];
+  let left = 0, boat = 0;
+  for (let i = 0; i < 2000; i++) { const g = newGame(P); assert.equal(g.coach.dir, g.way); if (g.seed < 0) assert.equal(g.way, 1, '岸潛往外海'); else { boat++; if (g.way < 0) left++; } }
+  assert.ok(left / boat > 0.43 && left / boat < 0.57, `往左 ${left}／${boat}`);
+  assert.ok([1, -1].includes(randomWay())); assert.equal(newGame(P, -7, false, -1).way, 1, '岸潛不能指定往左');
+  terrainLab.leftBare = false;
+  try {
+    for (const way of [-1, 1]) for (const seed of [131, 257, 389]) {
+      const g = newGame(P, seed, false, way), d = me(g); g.noSpawn = true; g.gt = 1e9;
+      const follow = () => { if (d.lock <= 0) { d.x = g.coach.x - way * 14; d.y = g.coach.y; } };
+      for (let i = 0; i < 1800 && g.ph === PH.ENTRY; i++) stepGame(g, DT);
+      assert.equal(g.ph, PH.BOTTOM); run(g, 40, follow);
+      assert.ok(g.coach.x * way > 500, `種子 ${seed} 方向 ${way}：40 秒游到 ${g.coach.x.toFixed(0)}`);
+      d.x = g.coach.x - way * (R.CHECK_FAR_M * R.PXM + 80); d.y = 80; run(g, 0.2); assert.ok(g.coach.round, '去抓太遠的人');
+      for (let i = 0; i < 3000 && g.coach.round; i++) stepGame(g, DT);
+      assert.ok(!g.coach.round); run(g, 0.2, follow); assert.equal(g.coach.dir, way, '抓完回到這一局的方向');
+    }
+  } finally { terrainLab.leftBare = true; }
+});
+
+test('巡游的生物迎面游向教練：往左帶的那一局左右相反（規格 6「往哪邊帶」）', () => {
+  terrainLab.leftBare = false;
+  try {
+    for (const way of [-1, 1]) {
+      const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], 131, false, way); let n = 0;
+      for (let i = 2; i < 500; i++) spawnCell(g, i * way);
+      for (const c of g.cr) if (c.cruise) { n++; assert.equal(Math.sign(c.cruise.vx), -way, SPECIES[c.sp].key); assert.equal(Math.sign(c.vx), -way); }
+      assert.ok(n > 30, `方向 ${way} 只有 ${n} 隻巡游`);
+    }
+  } finally { terrainLab.leftBare = true; }
 });
