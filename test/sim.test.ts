@@ -7,7 +7,7 @@ import type { Species } from '../src/species.js';
 import type { Landmark } from '../src/terrain.js';
 // 建置出來的 js/ 彼此用 '?v=版本號' 互相 import；測試也要用同一個網址載入，才是同一份模組（改 SPECIES 之類的資料時，遊戲裡看到的才是同一份）。
 // 網址是執行時才組出來的，TypeScript 不知道是哪個檔案，所以標明型別來自同名的 src/
-const V = '?v=' + JSON.parse(readFileSync(new URL('../version.json', import.meta.url), 'utf8')).version;
+const V = '?v=' + JSON.parse(readFileSync(new URL('../js/version.json', import.meta.url), 'utf8')).version;
 const { newGame, stepGame, randomWay } = await import('../js/sim/game.js' + V) as typeof import('../src/sim/game.js');
 const { addCreature, onTouched } = await import('../js/sim/creatures.js' + V) as typeof import('../src/sim/creatures.js');
 const { school: school0, spawnCell, zoneSchools, screenSchools, feedArrivals } = await import('../js/sim/spawn.js' + V) as typeof import('../src/sim/spawn.js');
