@@ -1074,3 +1074,17 @@ test('有洞的（爪哇裸胸鯙）：被摸原地縮回去；捕食完就算�
   run(g, 6, () => { d.x = -200; d.y = S - 20; out = Math.max(out, Math.abs(c.x - x0)); });
   assert.ok(q.dead, '吃到了'); assert.ok(out > 4, '有離開洞 ' + out); assert.equal(c.st, 'idle'); assert.ok(Math.hypot(c.x - x0, c.y - y0) < 1.5, '回到洞口');
 });
+
+test('海膽都貼著海床或礁石，不飄在水裡、不卡進石頭（規格 8.3）', () => {
+  terrainLab.leftBare = false;
+  try {
+    let n = 0; const kinds = new Set();
+    for (let k = 1; k < 40; k++) for (const sg of [1, -1]) {
+      const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], sg * (400 + k * 17), k % 2 === 0); for (let i = 2; i < 200; i++) spawnCell(g, i);
+      for (const c of g.cr) { const s = SPECIES[c.sp]; if (!s.name.endsWith('海膽')) continue;
+        n++; kinds.add(s.key); assert.ok(!solidAt(g.seed, c.x, c.y, s.hw, s.hh), s.name + ' 卡進石頭');
+        assert.ok(solidAt(g.seed, c.x, c.y + 1, s.hw, s.hh), `${s.name} 飄在水裡 種子 ${g.seed} x=${c.x.toFixed(0)}`); }
+    }
+    assert.ok(n > 500 && kinds.size >= 9, `${n} 隻、${kinds.size} 種`);
+  } finally { terrainLab.leftBare = true; }
+});
