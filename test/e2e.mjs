@@ -52,12 +52,12 @@ try {
   await bad.close();
 
   await host.click('#btnStart');
-  await guest.waitForFunction(() => window.__dtg.S.on && window.__dtg.S.divers.size === 2, null, { timeout: 5000 });
+  await guest.waitForSelector('#countN', { state: 'visible', timeout: 3000 });
+  check('房間裡倒數：兩邊都看到數字，遊戲還沒開始', await host.isVisible('#countN') && await host.evaluate(() => !__dtg.HOST.g && !__dtg.S.on) && !(await host.isVisible('#btnStart')));
+  await guest.waitForFunction(() => window.__dtg.S.on && window.__dtg.S.divers.size === 2, null, { timeout: 9000 });
   check('手機大小的螢幕畫面放大並鋪滿（740×360 → 278×135）', await guest.evaluate(() => { const c = document.querySelector('#cv'); return c.width === 278 && c.height === 135; }));
   check('一開始在船上（入水階段）、白天船潛', await host.evaluate(PH => __dtg.HOST.g.ph === PH.ENTRY && __dtg.HOST.g.seed > 0 && !__dtg.HOST.g.night && [...__dtg.HOST.g.divers.values()].every(d => d.y < 0), PH));
-  check('開局倒數：兩邊都看到數字，遊戲停著', await host.evaluate(() => __dtg.HOST.g.time === 0) && await host.isVisible('#countN') && await guest.isVisible('#countN'));
   await host.waitForFunction(() => [...__dtg.HOST.g.divers.values()].every(d => d.lock <= 0), null, { timeout: 12000 });
-  check('倒數完數字收起來', !(await host.isVisible('#countN')) && !(await guest.isVisible('#countN')));
   await host.screenshot({ path: '/tmp/e2e_entry.png' });
 
   const gid = await guest.evaluate(() => __dtg.S.myId);
@@ -140,7 +140,9 @@ try {
 
   // 再潛一支；客人直接關掉分頁，房主名單會把他移除
   await host.click('#btnAgain');
-  await guest.waitForFunction(() => window.__dtg.S.on, null, { timeout: 5000 });
+  await guest.waitForSelector('#countN', { state: 'visible', timeout: 3000 });
+  check('再潛一支：回到房間倒數', await host.isVisible('#countN') && !(await guest.isVisible('#scrResult')));
+  await guest.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
   check('再潛一支：兩邊都重新開始', await host.evaluate(() => __dtg.HOST.g.divers.size) === 2);
   await guest.close();
   await host.waitForFunction(() => __dtg.HOST.g && __dtg.HOST.g.divers.size === 1, null, { timeout: 15000 }).catch(() => {});

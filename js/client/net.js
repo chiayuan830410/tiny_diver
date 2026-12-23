@@ -1,15 +1,15 @@
-import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT } from "../rules.js?v=1.0.135";
-import { clamp, r1 } from "../util.js?v=1.0.135";
-import { newGame, stepGame, randomWay } from "../sim/game.js?v=1.0.135";
-import { results } from "../sim/dive.js?v=1.0.135";
-import { spawnAround } from "../sim/spawn.js?v=1.0.135";
-import { makeSnap, snapFor, snapDelta, newMemo } from "../sim/snapshot.js?v=1.0.135";
-import { $, qs } from "./dom.js?v=1.0.135";
-import { S, applySnap, applyEvents } from "./state.js?v=1.0.135";
-import { view } from "./view.js?v=1.0.135";
-import { split, joiner } from "./chunks.js?v=1.0.135";
-import { getInput } from "./input.js?v=1.0.135";
-import { showLobby, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.135";
+import { MAX_PLAYERS, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT } from "../rules.js?v=1.0.136";
+import { clamp, r1 } from "../util.js?v=1.0.136";
+import { newGame, stepGame, randomWay } from "../sim/game.js?v=1.0.136";
+import { results } from "../sim/dive.js?v=1.0.136";
+import { makeSnap, snapFor, snapDelta, newMemo } from "../sim/snapshot.js?v=1.0.136";
+import { $, qs } from "./dom.js?v=1.0.136";
+import { S, applySnap, applyEvents } from "./state.js?v=1.0.136";
+import { view } from "./view.js?v=1.0.136";
+import { split, joiner } from "./chunks.js?v=1.0.136";
+import { getInput } from "./input.js?v=1.0.136";
+import { sfx } from "./audio.js?v=1.0.136";
+import { showLobby, showCount, showResults, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from "./ui.js?v=1.0.136";
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const NET = { peer: null, isHost: false, solo: false, conns: /* @__PURE__ */ new Map(), fasts: /* @__PURE__ */ new Map(), conn: null, fast: null, code: "" };
 const STAT = { snaps: 0, bytes: 0, gap: 0, last: 0, sent: 0, tick: 0, skip: 0 };
@@ -26,7 +26,7 @@ function shaped(fn, lossy) {
 }
 const quick = (fast, safe) => fast?.open ? fast : safe;
 const size = (m) => JSON.stringify(m).length;
-const HOST = { g: null, timer: 0, last: 0, goAt: 0, tick: 0, evq: [] };
+const HOST = { g: null, timer: 0, last: 0, cd: 0, tick: 0, evq: [] };
 function peerOpts() {
   const o = { debug: 1 }, ps = qs.get("ps");
   if (ps) {
@@ -49,6 +49,9 @@ function closeNet() {
   HOST.timer = 0;
   HOST.g = null;
   S.on = false;
+  clearTimeout(HOST.cd);
+  HOST.cd = 0;
+  S.cd = 0;
   try {
     NET.peer?.destroy();
   } catch (e) {
@@ -168,20 +171,33 @@ function soloRoom() {
   NET.solo = true;
   S.myId = "H";
   S.roster = [{ id: "H", name: myName(), ci: 0 }];
-  hostStart();
+  startGame();
 }
 function hostStart() {
+  if (HOST.cd || HOST.g) return;
+  const count = (n) => {
+    if (n <= 0) {
+      HOST.cd = 0;
+      startGame();
+      return;
+    }
+    broadcast({ t: "cd", n, players: S.roster });
+    showCount(n, NET.code, true);
+    HOST.cd = window.setTimeout(count, 1e3, n - 1);
+  };
+  count(START_COUNT);
+}
+function startGame() {
   const want = new URLSearchParams(location.search).get("dive"), base = 1 + Math.floor(Math.random() * 9e4);
   HOST.g = want && want.startsWith("shore") ? newGame(S.roster, -base, want.endsWith("night")) : want && want.startsWith("boat") ? newGame(S.roster, base, want.endsWith("night"), randomWay()) : newGame(S.roster);
   HOST.last = performance.now();
-  HOST.goAt = HOST.last + START_COUNT * 1e3;
   HOST.tick = 0;
   HOST.evq = [];
   for (const cn of NET.conns.values()) cn._memo = newMemo();
   broadcast({ t: "start", players: S.roster });
   startRender();
-  spawnAround(HOST.g);
-  applySnap(snapFor(HOST.g, { ...makeSnap(HOST.g), cd: START_COUNT }, "H"));
+  if (!NET.solo) sfx.go();
+  applySnap(snapFor(HOST.g, makeSnap(HOST.g), "H"));
   clearInterval(HOST.timer);
   HOST.timer = window.setInterval(hostTick, TICK_MS);
 }
@@ -192,11 +208,9 @@ function hostTick() {
   HOST.last = now;
   const me = g.divers.get("H");
   if (me) me.inp = getInput();
-  const wait = Math.ceil((HOST.goAt - now) / 1e3);
-  if (wait <= 0) stepGame(g, dt);
+  stepGame(g, dt);
   STAT.tick = Math.max(STAT.tick, performance.now() - now);
   const base = makeSnap(g);
-  if (wait > 0) base.cd = wait;
   HOST.evq.push(...base.ev);
   applySnap(snapFor(g, base, "H"));
   if (++HOST.tick % NET_EVERY === 0 || g.over) {
@@ -270,9 +284,13 @@ function joinRoom(code) {
           showLobby(NET.code, false);
           lobbyMsg(m.busy ? "\u904A\u6232\u9032\u884C\u4E2D\uFF0C\u4E0B\u4E00\u5C40\u52A0\u5165" : "\u7B49\u623F\u4E3B\u958B\u59CB");
         }
+      } else if (m.t === "cd") {
+        S.roster = m.players;
+        showCount(m.n, NET.code, false);
       } else if (m.t === "start") {
         S.roster = m.players;
         startRender();
+        sfx.go();
       } else if (m.t === "s") {
         const now = performance.now();
         STAT.snaps++;

@@ -1,13 +1,13 @@
-import { COLORS, MAX_PLAYERS } from "../rules.js?v=1.0.135";
-import { SPECIES } from "../species.js?v=1.0.135";
-import { fmt } from "../util.js?v=1.0.135";
-import { $, esc, store } from "./dom.js?v=1.0.135";
-import { S, resetState } from "./state.js?v=1.0.135";
-import { isTouch } from "./input.js?v=1.0.135";
-import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=1.0.135";
-import { clearLabels, resize } from "./view.js?v=1.0.135";
-import { CREATURES } from "./sprites.js?v=1.0.135";
-import { RES } from "./scenes.js?v=1.0.135";
+import { COLORS, MAX_PLAYERS } from "../rules.js?v=1.0.136";
+import { SPECIES } from "../species.js?v=1.0.136";
+import { fmt } from "../util.js?v=1.0.136";
+import { $, esc, store } from "./dom.js?v=1.0.136";
+import { S, resetState } from "./state.js?v=1.0.136";
+import { isTouch } from "./input.js?v=1.0.136";
+import { sfx, stopBoat, stopDpvMusic } from "./audio.js?v=1.0.136";
+import { clearLabels, resize } from "./view.js?v=1.0.136";
+import { CREATURES } from "./sprites.js?v=1.0.136";
+import { RES } from "./scenes.js?v=1.0.136";
 function updateTouchUI() {
   $("touch").classList.toggle("hidden", !(isTouch && S.on));
 }
@@ -32,16 +32,56 @@ const lobbyMsg = (t) => {
   $("lobbyMsg").textContent = t;
 };
 const inMenu = () => !$("scrMenu").classList.contains("hidden");
+const DIGITS = {
+  1: ["..###..", ".####..", "#####..", "..###..", "..###..", "..###..", "..###..", "#######", "#######"],
+  2: [".#####.", "#######", "##...##", "....###", "..####.", ".####..", "###....", "#######", "#######"],
+  3: [".#####.", "#######", "##...##", "....###", "..####.", "....###", "##...##", "#######", ".#####."]
+};
+let countShown = 0;
+function drawCount(n) {
+  const rows = DIGITS[n], cv = $("countN");
+  if (!rows) return;
+  const on = (x, y) => rows[y]?.[x] === "#", w = rows[0].length, h = rows.length;
+  cv.width = w + 2;
+  cv.height = h + 3;
+  const c = cv.getContext("2d"), dot = (x, y, col) => {
+    c.fillStyle = col;
+    c.fillRect(x + 1, y + 1, 1, 1);
+  };
+  for (let y = -1; y <= h + 1; y++) for (let x = -1; x <= w; x++) {
+    if (on(x, y)) dot(x, y, !on(x, y - 1) ? "#fff3a0" : !on(x, y + 1) ? "#f0a000" : "#ffd400");
+    else if ([-1, 0, 1].some((i) => [-2, -1, 0, 1].some((j) => on(x + i, y + j)))) dot(x, y, "#1a1206");
+  }
+  const k = Math.max(6, Math.floor(Math.min(innerWidth, innerHeight) * 0.22 / cv.height));
+  cv.style.width = cv.width * k + "px";
+  cv.style.height = cv.height * k + "px";
+  cv.style.animation = "none";
+  void cv.offsetWidth;
+  cv.style.animation = "";
+}
+function showCount(n, code, isHost) {
+  S.cd = n;
+  showLobby(code, isHost);
+  sfx.count();
+}
 function showLobby(code, isHost) {
   S.on = false;
   showScreen("scrLobby");
+  $("net").textContent = "";
   const url = location.origin + location.pathname + "?room=" + code;
   $("lobbyCode").textContent = code;
   $("lobbyLink").textContent = url;
   $("btnCopy").dataset.url = url;
   $("btnCopy").textContent = "\u8907\u88FD\u9080\u8ACB\u9023\u7D50";
   $("lobbyList").innerHTML = S.roster.map((p) => `<li><span><i style="background:${COLORS[p.ci]}"></i>${esc(p.name)}${p.id === S.myId ? "\uFF08\u4F60\uFF09" : ""}</span><span>${p.id === "H" ? "\u623F\u4E3B" : ""}</span></li>`).join("");
-  $("btnStart").classList.toggle("hidden", !isHost);
+  const counting = S.cd > 0;
+  for (const id of ["btnCopy", "lobbyLink", "btnLeave", "lobbyMsg"]) $(id).classList.toggle("hidden", counting);
+  $("count").classList.toggle("hidden", !counting);
+  if (S.cd !== countShown) {
+    countShown = S.cd;
+    if (counting) drawCount(S.cd);
+  }
+  $("btnStart").classList.toggle("hidden", !isHost || counting);
   lobbyMsg(isHost ? `${S.roster.length} \u4EBA\uFF0C\u6700\u591A ${MAX_PLAYERS} \u4EBA\u3002\u4E00\u500B\u4EBA\u4E5F\u53EF\u4EE5\u958B\u59CB\u3002` : "\u7B49\u623F\u4E3B\u958B\u59CB");
 }
 function startRender() {
@@ -155,6 +195,7 @@ export {
   loadDex,
   lobbyMsg,
   menuMsg,
+  showCount,
   showLobby,
   showResultPage,
   showResults,

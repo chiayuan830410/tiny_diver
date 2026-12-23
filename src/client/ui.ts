@@ -26,13 +26,45 @@ export const menuMsg = (t: string) => { $('menuMsg').textContent = t; };
 export const lobbyMsg = (t: string) => { $('lobbyMsg').textContent = t; };
 export const inMenu = () => !$('scrMenu').classList.contains('hidden');
 
+/* ---------- 開局倒數的像素數字 ---------- */
+const DIGITS: Record<number, string[]> = {
+  1: ['..###..', '.####..', '#####..', '..###..', '..###..', '..###..', '..###..', '#######', '#######'],
+  2: ['.#####.', '#######', '##...##', '....###', '..####.', '.####..', '###....', '#######', '#######'],
+  3: ['.#####.', '#######', '##...##', '....###', '..####.', '....###', '##...##', '#######', '.#####.'],
+};
+let countShown = 0;
+/** 畫一個數字：黑框、黃色、上緣亮、下緣暗；放大整數倍，每一格才一樣大 */
+function drawCount(n: number): void {
+  const rows = DIGITS[n], cv = $<HTMLCanvasElement>('countN'); if (!rows) return;
+  const on = (x: number, y: number): boolean => rows[y]?.[x] === '#', w = rows[0].length, h = rows.length;
+  cv.width = w + 2; cv.height = h + 3;
+  const c = cv.getContext('2d')!, dot = (x: number, y: number, col: string): void => { c.fillStyle = col; c.fillRect(x + 1, y + 1, 1, 1); };
+  for (let y = -1; y <= h + 1; y++) for (let x = -1; x <= w; x++) {
+    if (on(x, y)) dot(x, y, !on(x, y - 1) ? '#fff3a0' : !on(x, y + 1) ? '#f0a000' : '#ffd400');
+    else if ([-1, 0, 1].some(i => [-2, -1, 0, 1].some(j => on(x + i, y + j)))) dot(x, y, '#1a1206');   // 外框；底下多一格當厚度
+  }
+  const k = Math.max(6, Math.floor(Math.min(innerWidth, innerHeight) * 0.22 / cv.height));
+  cv.style.width = cv.width * k + 'px'; cv.style.height = cv.height * k + 'px';
+  cv.style.animation = 'none'; void cv.offsetWidth; cv.style.animation = '';   // 換數字就重播一次彈出的動畫
+}
+
+/** 房間裡的倒數：大家（包括還在看結算的）都切到房間卡片，下面換成數字 */
+export function showCount(n: number, code: string, isHost: boolean): void {
+  S.cd = n; showLobby(code, isHost); sfx.count();
+}
+
 export function showLobby(code: string, isHost: boolean): void {
   S.on = false; showScreen('scrLobby');
+  $('net').textContent = '';   // 上一局留下的連線診斷
   const url = location.origin + location.pathname + '?room=' + code;
   $('lobbyCode').textContent = code; $('lobbyLink').textContent = url;
   $('btnCopy').dataset.url = url; $('btnCopy').textContent = '複製邀請連結';
   $('lobbyList').innerHTML = S.roster.map(p => `<li><span><i style="background:${COLORS[p.ci]}"></i>${esc(p.name)}${p.id === S.myId ? '（你）' : ''}</span><span>${p.id === 'H' ? '房主' : ''}</span></li>`).join('');
-  $('btnStart').classList.toggle('hidden', !isHost);
+  const counting = S.cd > 0;   // 倒數中：按鈕和連結收起來，換成數字（這時有人加入，名單照樣更新）
+  for (const id of ['btnCopy', 'lobbyLink', 'btnLeave', 'lobbyMsg']) $(id).classList.toggle('hidden', counting);
+  $('count').classList.toggle('hidden', !counting);
+  if (S.cd !== countShown) { countShown = S.cd; if (counting) drawCount(S.cd); }
+  $('btnStart').classList.toggle('hidden', !isHost || counting);
   lobbyMsg(isHost ? `${S.roster.length} 人，最多 ${MAX_PLAYERS} 人。一個人也可以開始。` : '等房主開始');
 }
 
