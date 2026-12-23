@@ -50,6 +50,8 @@
 ## 程式寫法
 - 所有手寫的程式都用 TypeScript：遊戲程式、測試、工具、build 腳本都是。
   不新增手寫的 .js／.mjs 檔。
+- Node 用 26（最新的長期支援版）以上：測試、工具、build 腳本的 .ts 是 Node 直接執行的。
+  版本寫在 package.json 的 engines 和 .github/workflows/ 的兩個檔，要換版本三個地方一起改。
 - KISS、DRY、YAGNI、SOLID。
 - 物種的屬性用資料定義（species.ts 的欄位），不要用中文名字比對。
 - 可調的數字（距離、秒數、機率、罰金）放 src/rules.ts，並註明單位，不寫死在邏輯裡。
