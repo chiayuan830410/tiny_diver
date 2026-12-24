@@ -1,0 +1,1790 @@
+[
+ {
+  "key": "porc",
+  "sci": "Diodon hystrix",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚、沒有鼓起來的樣子",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（大洋漂游）",
+    "kind": "age",
+    "share": null,
+    "words": "約 20 公分以前都在大洋漂游，礁區看不到",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.fishbase.se/summary/1022",
+    "strength": "database"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": 20,
+   "habitat": "大洋漂游，躲在馬尾藻下；約 20 公分靠岸、變底棲",
+   "seenWithAdults": false,
+   "source": "https://www.fishbase.se/summary/1022"
+  },
+  "note": "另一份（https://www.nafo.int/Portals/0/PDFs/fahay/p1558-1603.pdf）寫約 18 公分。照來源，礁區潛水不該抽到這個樣子。"
+ },
+ {
+  "key": "mappuffer",
+  "sci": "Arothron mappa",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "淺灰色型的成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "深色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只寫底色從黃灰到深色，沒有比例。"
+ },
+ {
+  "key": "cowfish",
+  "sci": "Lactoria cornuta",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "黃色型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "橄欖綠型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "橘色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只寫綠、橄欖綠、淡黃、橘都有，沒有比例。"
+ },
+ {
+  "key": "bat",
+  "sci": "Platax teira",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "銀灰色成魚、淡淡的橫帶",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（鰭很長）",
+    "kind": "age",
+    "share": null,
+    "words": "多在漂流物、馬尾藻下或淺的內礁",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishbase.se/summary/5739",
+    "strength": "database"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "很小的在漂流物間，大一點的成群躲在馬尾藻下；FishBase 寫幼魚在有遮蔽的淺內礁，成魚在潟湖和外礁",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/Platax_teira"
+  },
+  "note": "幼魚體長未查到（查了 FAO、FishBase、Fishes of Australia、日本和法國的頁面）。"
+ },
+ {
+  "key": "pinnatus",
+  "sci": "Platax pinnatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "住在別的地方：紅樹林和有遮蔽的內礁",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Platax_pinnatus",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    1.6,
+    14
+   ],
+   "changesAtCm": null,
+   "habitat": "紅樹林、內側有遮蔽的礁的洞穴和岩棚下；成魚在外礁陡坡",
+   "seenWithAdults": false,
+   "source": "https://dn790000.ca.archive.org/0/items/biostor-193978/biostor-193978.pdf"
+  },
+  "note": "標準長。1.6 公分全黑鑲橘邊；14 公分還留一部分橘色；22.4 公分已是成魚銀灰色，所以在 14–22 公分之間變完。都是單隻標本。"
+ },
+ {
+  "key": "sweetlips",
+  "sci": "Plectorhinchus vittatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚：黑白相間的縱紋、黃色吻部、黃鰭帶黑點",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（黑底、鑲橘邊的大白斑）",
+    "kind": "age",
+    "share": null,
+    "words": "住在別的地方：潮池和海草床",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Indian_Ocean_oriental_sweetlips",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "潮池和海草床；成魚在珊瑚礁、潟湖和外礁",
+   "seenWithAdults": false,
+   "source": "https://en.wikipedia.org/wiki/Indian_Ocean_oriental_sweetlips"
+  },
+  "note": "幼魚體長未查到。只知道上限：模式標本 16.2 公分（標準長）已經是縱紋，但也有 17.5–23.3 公分（全長）還是斑塊的（https://dn790006.ca.archive.org/0/items/biostor-110022/biostor-110022.pdf）。"
+ },
+ {
+  "key": "harlequinsweet",
+  "sci": "Plectorhinchus chaetodonoides",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚：灰白底、深褐色斑點",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "住在別的地方：潟湖",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://australian.museum/learn/animals/fishes/spotted-sweetlips-plectorhinchus-chaetodonoides/",
+    "strength": "museum"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    2.7,
+    8
+   ],
+   "changesAtCm": 7,
+   "habitat": "潟湖；成魚移到較深處的岩棚下或洞穴",
+   "seenWithAdults": false,
+   "source": "https://australian.museum/learn/animals/fishes/spotted-sweetlips-plectorhinchus-chaetodonoides/"
+  },
+  "note": "約 7–8 公分以下是幼魚色；下限 2.7 公分（標準長）是科博館照片裡的一隻（https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/haemulidae/02.html）。"
+ },
+ {
+  "key": "catfish",
+  "sci": "Plotosus lineatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "條紋鮮明的幼魚（遊戲裡是幼魚的鯰球）",
+    "share": null,
+    "words": "幼魚成球狀密群，約 100 隻（有的上百隻）",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Plotosus_lineatus",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "大型成魚（條紋變淡）",
+    "kind": "age",
+    "share": null,
+    "words": "單獨或約 20 隻的小群，白天常躲在岩棚下",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Plotosus_lineatus",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    2.7,
+    4.5
+   ],
+   "changesAtCm": null,
+   "habitat": "常在沙地上成群覓食；成魚白天常在岩棚下",
+   "seenWithAdults": null,
+   "source": "https://www.asahi-net.or.jp/~tj6m-etu/fphoto/gonzui.html"
+  },
+  "note": "主圖就是幼魚。2.7 公分（約 40 隻一群）和 4.5 公分是日本個人網站的個體，不是上限。一群的隻數不能直接換成比例，因為不知道幼魚群和成魚群各有幾群。土耳其的成熟體長是 13 公分（https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10893861/）；條紋幾公分變淡未查到。棲地出自 Fishes of Australia。"
+ },
+ {
+  "key": "needle",
+  "sci": "Tylosurus crocodilus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    9.1,
+    20
+   ],
+   "changesAtCm": 20,
+   "habitat": "水面，隨波漂",
+   "seenWithAdults": null,
+   "source": "https://www.fishbase.se/summary/977"
+  },
+  "note": "約 20 公分以前背鰭後段有黑色高起；9.1 公分是日本個人網站的一隻（https://www.asahi-net.or.jp/~tj6m-etu/fphoto/okizayori.html）。沒有比例。"
+ },
+ {
+  "key": "stonefish",
+  "sci": "Synanceia verrucosa",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "灰褐色帶紅、黃斑塊",
+    "share": null,
+    "words": "通常褐色或灰色，身上可能有黃、橘、紅的區塊",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Synanceia_verrucosa",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "橘色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "粉紅色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "深褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "整隻橘色、粉紅色、深褐色各有多少，沒有來源。"
+ },
+ {
+  "key": "leaf",
+  "sci": "Taenianotus triacanthus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "黃色型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "白色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "粉紅色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紅色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "綠色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只列出顏色，沒有寫哪個多。"
+ },
+ {
+  "key": "weedy",
+  "sci": "Rhinopias frondosa",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "粉紫色型（跟原圖同一型）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "黃色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紅色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "橘色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只寫顏色變化很大，沒有寫哪個多；2006 年的分類回顧也沒有。"
+ },
+ {
+  "key": "frog",
+  "sci": "Antennarius commerson",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚：斑駁的黃褐色",
+    "share": null,
+    "words": "多半是斑駁的黃到褐色；夏威夷的攝影圖鑑說成魚最常見的是淺褐色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishesofaustralia.net.au/home/species/2846",
+    "strength": "guide"
+   },
+   {
+    "form": "幼魚（鮮黃色）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "橘色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "夏威夷攝影圖鑑由多到少的排序：第六（在藍灰之後）",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.marinelifephotography.com/fishes/frogfishes/antennarius-commerson.htm",
+    "strength": "guide"
+   },
+   {
+    "form": "紅色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "夏威夷攝影圖鑑由多到少的排序：第四",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.marinelifephotography.com/fishes/frogfishes/antennarius-commerson.htm",
+    "strength": "guide"
+   },
+   {
+    "form": "綠色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "夏威夷攝影圖鑑由多到少的排序：排在淺褐、深褐之後，第三",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.marinelifephotography.com/fishes/frogfishes/antennarius-commerson.htm",
+    "strength": "guide"
+   },
+   {
+    "form": "黑色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "夏威夷攝影圖鑑由多到少的排序：最後一個",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.marinelifephotography.com/fishes/frogfishes/antennarius-commerson.htm",
+    "strength": "guide"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://www.marinelifephotography.com/fishes/frogfishes/antennarius-commerson.htm"
+  },
+  "note": "同一頁說幼魚一開始鮮黃，之後變成成魚色；體長未查到，也沒有百分比。"
+ },
+ {
+  "key": "paintedfrog",
+  "sci": "Antennarius pictus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚橘色型（沿用原本的顏色）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "黃綠色型（黑斑）",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "白色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紅色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "黑色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（黑底黃點、鰭緣藍）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    2.7,
+    2.7
+   ],
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://australian.museum/learn/animals/fishes/painted-anglerfish-antennarius-pictus/"
+  },
+  "note": "2.7 公分是雪梨的一隻幼魚照片，頁面沒寫那隻的顏色。各色沒有比例。"
+ },
+ {
+  "key": "kuda",
+  "sci": "Hippocampus kuda",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "深褐色型（來源寫「常常是深色」）",
+    "share": null,
+    "words": "常常是深色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Hippocampus_kuda",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "黃色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "也有，沒說多少",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Hippocampus_kuda",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "乳白底深色斑",
+    "kind": "morphs",
+    "share": null,
+    "words": "也有，沒說多少",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Hippocampus_kuda",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "偏紅型",
+    "kind": "morphs",
+    "share": null,
+    "words": "也有，沒說多少",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Hippocampus_kuda",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "查了四份野外調查（沙巴、馬來西亞梅蘭邦淺灘 651 隻、新加坡、印度），都沒有各色的隻數。"
+ },
+ {
+  "key": "ghostpipe",
+  "sci": "Solenostomus paradoxus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚、紅白帶黑斑",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "黑色型（帶紅白斑）",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "半透明型（紅黃白斑）",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只列出三種花紋；Animal Diversity Web 說沒有哪個顏色能代表這一種。"
+ },
+ {
+  "key": "mandarin",
+  "sci": "Synchiropus splendidus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "橘藍色的雄魚",
+    "share": 0.447,
+    "words": "每個產卵點平均成年雄魚 2.68 隻",
+    "basis": "species",
+    "where": "帛琉馬拉卡爾島近岸，34 個產卵點、131 個晚上，1997–2001",
+    "n": null,
+    "region": "",
+    "source": "https://link.springer.com/content/pdf/10.1007/s10641-022-01281-1.pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "雌魚（第一背鰭不高）",
+    "kind": "sex",
+    "share": 0.553,
+    "words": "每個產卵點平均成年雌魚 3.32 隻（雄雌 1:1.24，論文說差異不顯著）",
+    "basis": "species",
+    "where": "帛琉馬拉卡爾島近岸，34 個產卵點、131 個晚上，1997–2001",
+    "n": null,
+    "region": "",
+    "source": "https://link.springer.com/content/pdf/10.1007/s10641-022-01281-1.pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "紅色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "整隻紅色帶黑紋的是「少數」；橘色處變紅的沒寫多少",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Synchiropus_splendidus",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "44.7%／55.3% 是我用平均隻數換算的，只算成魚，不含紅色型。是傍晚產卵點的數字。"
+ },
+ {
+  "key": "falsecleaner",
+  "sci": "Aspidontus taeniatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚：前白後藍、一條黑縱帶",
+    "share": 1.0,
+    "words": "找到的 9 隻（全長 5–11 公分）顏色都像成年的裂唇魚",
+    "basis": "species",
+    "where": "日本石垣島",
+    "n": 9,
+    "region": "",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7250849",
+    "strength": "paper"
+   },
+   {
+    "form": "幼魚（黑色、背上一條藍線）",
+    "kind": "age",
+    "share": 0.0,
+    "words": "9 隻裡沒有一隻是幼魚色",
+    "basis": "species",
+    "where": "日本石垣島",
+    "n": 9,
+    "region": "",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7250849",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": 5,
+   "habitat": "全長約 6 公分以前附在流藻上漂浮（https://www.fish-isj.jp/publication/pdf/67/6702_253.pdf）",
+   "seenWithAdults": false,
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7250849"
+  },
+  "note": "只有 9 隻，樣本很小。5 公分是推的上限：礁上最小的約 5 公分，已經是成魚色；幼魚色的實際體長未查到。來源衝突：維基說幼魚黑底藍線、模仿裂唇魚幼魚，並提到幼魚在法屬玻里尼西亞和印尼會咬魚，所以別的地方礁上可能看得到。"
+ },
+ {
+  "key": "crocodile",
+  "sci": "Cymbacephalus beauforti",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "米褐色型的成魚",
+    "share": null,
+    "words": "米色到褐色是主要寫法",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/De_Beaufort%27s_flathead",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "灰綠型",
+    "kind": "morphs",
+    "share": null,
+    "words": "「有時」偏綠到灰",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/De_Beaufort%27s_flathead",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/De_Beaufort%27s_flathead"
+  },
+  "note": "幼魚體長未查到；另一份來源（https://picture-worl.org/actinopterygien-nouvelle-caledonie-6b-cymbacephalus-beauforti-knapp-1973.html）只寫「小幼魚全黑」，慢慢變成成魚的斑塊。"
+ },
+ {
+  "key": "lobster",
+  "sci": "Panulirus versicolor",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成體：綠色腹部帶黑白橫帶、黑白相間的頭胸甲、粉紅觸角基部、藍白條紋的腳",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼體（亮藍色、白線、觸角基部白色）",
+    "kind": "age",
+    "share": null,
+    "words": "外海的礁幾乎看不到幼體，只偶爾一隻",
+    "basis": "species",
+    "where": "大堡礁西北島",
+    "n": null,
+    "region": "",
+    "source": "https://researchonline.jcu.edu.au/2128/8/JCU_2128_Frisch_2007_thesis.pdf",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "可能在近岸的礁長大，快成熟才往外海的礁移（作者的初步觀察）",
+   "seenWithAdults": false,
+   "source": "https://researchonline.jcu.edu.au/2128/8/JCU_2128_Frisch_2007_thesis.pdf"
+  },
+  "note": "幼體體長未查到。同一篇論文說，頭胸甲長 4.3 公分的小龍蝦花紋已經固定，到 8 公分都沒變，所以亮藍色的幼體應該比頭胸甲長 4.3 公分還小（推的；這是頭胸甲長，不是全長）。遊戲現在把幼體畫成和成體一樣大，和這點不符。"
+ },
+ {
+  "key": "i1_harlequin",
+  "sci": "Hymenocera picta",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "粉紫色斑（SPEC 指定）",
+    "share": null,
+    "words": "地區型：粉紫斑、黃邊",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "太平洋中部和東部",
+    "source": "https://en.wikipedia.org/wiki/Hymenocera",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "紅斑型",
+    "kind": "morphs",
+    "share": null,
+    "words": "許多太平洋的個體是紅斑；夏威夷的紫、紅都有",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "太平洋（含夏威夷）",
+    "source": "https://en.wikipedia.org/wiki/Hymenocera",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "褐斑藍邊型（印度洋、西太平洋）",
+    "kind": "morphs",
+    "share": null,
+    "words": "地區型",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "印度洋、西太平洋",
+    "source": "https://en.wikipedia.org/wiki/Hymenocera",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "主圖的粉紫斑是太平洋中部和東部的樣子；印度洋和西太平洋常見的是褐斑藍邊型。但有論文說沖繩兩種花紋都找到過，可能跟食物有關（https://threatenedtaxa.org/index.php/JoTT/article/download/3238/4135/14921?inline=1）。沒有隻數。"
+ },
+ {
+  "key": "i1_emperorshrimp",
+  "sci": "Periclimenes imperator",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "橘紅底、背上白帶",
+    "share": null,
+    "words": "通常的顏色：紅底，頭胸甲和尾部有白色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://eng.reeflex.net/tiere/834_Zenopontonia_rex.htm",
+    "strength": "guide"
+   },
+   {
+    "form": "背上大片白的",
+    "kind": "morphs",
+    "share": null,
+    "words": "有些個體滿是白點；白色素白天會擴張",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://eng.reeflex.net/tiere/834_Zenopontonia_rex.htm",
+    "strength": "guide"
+   },
+   {
+    "form": "黃色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "非常少見",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://eng.reeflex.net/tiere/834_Zenopontonia_rex.htm",
+    "strength": "guide"
+   }
+  ],
+  "juvenile": null,
+  "note": "黃色型寫「非常少見」，用預設平分會太多。白色大小會隨日夜變，不完全是固定的色型。"
+ },
+ {
+  "key": "pshrimp",
+  "sci": "Alpheus bellulus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "橘褐色型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紫褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "淺褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只寫花紋從淺褐到紫褐、橘褐，沒有比例。"
+ },
+ {
+  "key": "i1_boxer",
+  "sci": "Lybia tessellata",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "黃、粉紅、褐色的（SPEC 指定的粉紅和褐色）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "白底橘斑",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只寫色塊有變化，沒有比例。"
+ },
+ {
+  "key": "i1_porcelain",
+  "sci": "Neopetrolisthes maculatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "原圖沒改：紅斑型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紫斑型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "論文只有兩隻標本，紅斑、紫斑各一隻，不能當比例；維基只提到紅斑。顏色和雌雄無關。"
+ },
+ {
+  "key": "dancer",
+  "sci": "Hexabranchus sanguineus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "橘紅底白點的成體、外套膜捲著",
+    "share": null,
+    "words": "通常的顏色：橘紅底、小白點",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://eol.org/pages/46450522/articles",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "全身鮮紅型",
+    "kind": "morphs",
+    "share": null,
+    "words": "紅海相當常見（Bill Rudman）",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.seaslugforum.net/showall/hexasang2",
+    "strength": "guide"
+   },
+   {
+    "form": "黃底紅斑型",
+    "kind": "morphs",
+    "share": null,
+    "words": "有些個體",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://eol.org/pages/46450522/articles",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "幼體（白到淡黃底、紫斑、橘色的鰓和觸角）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    0.7,
+    3
+   ],
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://www.seaslugforum.net/showall/hexasang2"
+  },
+  "note": "0.7–3 公分是論壇各地幼體的紀錄（聖誕島 0.7、峇里約 1、昆士蘭 1.5–2.5、夏威夷和索德瓦納灣到 3）；多數沒寫顏色，峇里那隻是粉紅底紫紅斑，不是白到淡黃底，所以顏色和體長不是同一份來源。2023 年的論文（https://link.springer.com/content/pdf/10.1007/s13127-023-00611-0.pdf）把這個名字下的動物拆成好幾種，各海域顏色不同，會影響這些顏色該不該算同一種。"
+ },
+ {
+  "key": "i2_cushion",
+  "sci": "Culcita novaeguineae",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "橘褐色成體（SPEC 指定）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "綠褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "黃色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "淺褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼體（扁平的五角星形）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    0.7,
+    2
+   ],
+   "changesAtCm": 9,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://www.vliz.be/imisdocs/publications/ocrd/122554.pdf"
+  },
+  "note": "菲律賓標本。論文量的是盤中心到兩腕之間邊緣的半徑：小於 1 公分是星形、約 4.5 公分變成接近五角形、超過 5 公分才鼓起來；我乘 2 換成直徑，所以星形幼體只有約 0.7–2 公分大。遊戲現在把幼體畫成和成體一樣大，和這點不符。各色沒有比例。"
+ },
+ {
+  "key": "i2_chocchip",
+  "sci": "Protoreaster nodosus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "淡黃褐色型（SPEC 寫的）",
+    "share": null,
+    "words": "淡黃褐色是「也可以是」，不是通常的顏色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Protoreaster_nodosus",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "紅褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "通常是深淺不同的紅色或褐色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Protoreaster_nodosus",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "橘色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "和遊戲資料相反：主圖畫的淡黃褐色不是常見的顏色，紅褐色才是。用預設（主圖 70%）會把常見和少見弄反。新加坡國家公園局寫粉紅、橘或米色，和維基不同，顏色可能隨地方不同。"
+ },
+ {
+  "key": "i2_fireurchin",
+  "sci": "Asthenosoma varium",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "紅色型",
+    "share": null,
+    "words": "橘、紅、褐、紫並列為典型的顏色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Asthenosoma_varium",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "橘、紅、褐、紫並列為典型的顏色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Asthenosoma_varium",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "紫色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "橘、紅、褐、紫並列為典型的顏色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Asthenosoma_varium",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "橘色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "橘、紅、褐、紫並列為典型的顏色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Asthenosoma_varium",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "四色並列，沒有哪個較多；用預設會讓紅色型佔 70%，來源不支持也不否定。"
+ },
+ {
+  "key": "i2_slatepencil",
+  "sci": "Heterocentrotus mamillatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "白天、鮮紅色",
+    "share": null,
+    "words": "多數是鮮紅色；夏威夷的通常是鮮紅色刺",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Heterocentrotus_mamillatus",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "也有；夏威夷以外的太平洋，刺可能是黃褐或褐色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Heterocentrotus_mamillatus",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "紫色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "也有",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Heterocentrotus_mamillatus",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "褐色型在夏威夷以外比較會看到，但來源沒寫比例。"
+ },
+ {
+  "key": "crinoid",
+  "sci": "Comaster schlegelii",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "金黃色型（跟原圖同一型）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "淡褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "黑色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "多色型（綠色，腕上有橘、白、黑的環帶）",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只寫顏色變化很大，沒有寫哪個多。"
+ },
+ {
+  "key": "i2_giantclam",
+  "sci": "Tridacna gigas",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成體、金褐色外套膜",
+    "share": null,
+    "words": "通常金褐、黃或綠色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://animaldiversity.org/accounts/tridacna_gigas/",
+    "strength": "database"
+   },
+   {
+    "form": "綠色外套膜",
+    "kind": "morphs",
+    "share": null,
+    "words": "和金褐、黃並列為通常的顏色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://animaldiversity.org/accounts/tridacna_gigas/",
+    "strength": "database"
+   },
+   {
+    "form": "藍紫色外套膜（大型個體）",
+    "kind": "morphs",
+    "share": null,
+    "words": "只有較大的個體，亮點多到看起來整片藍或紫",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://animaldiversity.org/accounts/tridacna_gigas/",
+    "strength": "database"
+   }
+  ],
+  "juvenile": null,
+  "note": "大硨磲沒有查到隻數。長硨磲和番紅硨磲有顏色的計數，但那是別種，顏色分法也不同，沒有拿來套。"
+ },
+ {
+  "key": "cowrie",
+  "sci": "Cypraea tigris",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "白底深色斑點的殼（外套膜縮著的樣子）",
+    "share": null,
+    "words": "典型的樣子：白底深色斑點",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://w.underwaterkwaj.com/shell/cowry/Cypraea-tigris.htm",
+    "strength": "guide"
+   },
+   {
+    "form": "深色型（接近全黑）",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "淡色型（接近全白）",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "接近全黑、接近全白只寫「有」，沒有頻率。"
+ },
+ {
+  "key": "i3_magnifica",
+  "sci": "Heteractis magnifica",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "紫色柱身、黃褐色觸手、淡黃綠尖端",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "白色柱身",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "暗紅色柱身",
+    "kind": "morphs",
+    "share": null,
+    "words": "紅海（沙烏地）和亞丁灣的柱身通常是紅到紅褐色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://link.springer.com/10.1186/s41200-021-00216-6",
+    "strength": "paper"
+   },
+   {
+    "form": "藍色柱身",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "綠色柱身",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "其他海域沒有比例。同一群的柱身通常同色（分裂生殖），可以整群抽同一色（https://www.wildsingapore.com/wildfacts/cnidaria/actiniaria/magnifica.htm）。"
+ },
+ {
+  "key": "i3_quadricolor",
+  "sci": "Entacmaea quadricolor",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "褐綠色型、泡泡鼓起",
+    "share": null,
+    "words": "觸手通常褐色或綠色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://zenodo.org/records/13760325",
+    "strength": "database"
+   },
+   {
+    "form": "紅色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "有時候才有",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://zenodo.org/records/13760325",
+    "strength": "database"
+   },
+   {
+    "form": "橘色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "有時候才有",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://zenodo.org/records/13760325",
+    "strength": "database"
+   },
+   {
+    "form": "綠色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "和褐色並列為通常的顏色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://zenodo.org/records/13760325",
+    "strength": "database"
+   }
+  ],
+  "juvenile": null,
+  "note": "綠色型是常見色，不該和紅、橘分到一樣少。維基說水族缸裡綠色和玫瑰色最多，那不是野外的情況。"
+ }
+]

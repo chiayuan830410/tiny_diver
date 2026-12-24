@@ -465,10 +465,10 @@
  },
  "i3_triton": {
   "mode": "unknown",
-  "time": "unknown",
-  "where": null,
-  "level": "unknown",
-  "source": null,
+  "time": "day",
+  "where": "白天躲在礁縫裡",
+  "level": "species",
+  "source": "https://mdpi.com/1424-2818/14/11/961",
   "note": "維基沒有活動時間或休息資料"
  },
  "i3_annaslug": {
@@ -650,10 +650,10 @@
  "i1_mimicoctopus": {
   "mode": "crevice",
   "time": "night",
-  "where": "休息時待在沙丘上的洞口，觸手埋在沙下",
+  "where": "夜裡待在當天最後到的那個洞裡",
   "level": "species",
-  "source": "https://sites.google.com/site/spinelessanimals/mollusca/the-mimic-octopus",
-  "note": "來源說本種主要白天覓食、休息時坐在沙地洞口；夜間是否睡在洞內沒寫明（由白天活動推定晚上休息）"
+  "source": "https://www.sealifebase.se/summary/Thaumoctopus-mimicus.html",
+  "note": "SeaLifeBase 本種：天剛亮離洞，白天覓食，夜裡待在最後到的洞"
  },
  "i1_wunderpus": {
   "mode": "bury",
@@ -689,10 +689,10 @@
  },
  "i1_nautilus": {
   "mode": "unknown",
-  "time": "unknown",
-  "where": null,
-  "level": "unknown",
-  "source": null,
+  "time": "day",
+  "where": "白天多半停在約 200 公尺深的礁壁",
+  "level": "species",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3043052/",
   "note": "維基只說一般認為夜裡上浮覓食、但實際垂直移動更複雜；沒有休息地點"
  },
  "i1_ornate": {
@@ -865,10 +865,10 @@
  },
  "i2_slatepencil": {
   "mode": "crevice",
-  "time": "unknown",
-  "where": "成體鑽在硬底的洞裡，幼體躲石頭下",
+  "time": "day",
+  "where": "白天在自己鑽的洞或礁縫裡",
   "level": "species",
-  "source": "https://en.wikipedia.org/wiki/Heterocentrotus_mamillatus",
+  "source": "https://escholarship.org/content/qt5dv9q2jr/qt5dv9q2jr.pdf?t=qana3u",
   "note": "維基：成體偏好鑽進石灰岩珊瑚等硬底；沒寫是不是白天躲"
  },
  "i2_fireurchin": {
@@ -2849,11 +2849,11 @@
  },
  "stonefish": {
   "mode": "rest",
-  "time": "unknown",
-  "where": "停在海床、礁石或植物旁不動，靠偽裝等獵物",
+  "time": "day",
+  "where": "白天停在岩棚下、洞裡，或半埋在沙和碎石裡",
   "level": "species",
-  "source": "https://en.wikipedia.org/wiki/Synanceia_verrucosa",
-  "note": "維基：牠一直靜靜趴在礁底伏擊，多半獨居；沒查到晝夜節律，所以睡的時間填 unknown"
+  "source": "https://fishesofaustralia.net.au/home/species/3341",
+  "note": "澳洲魚類資料庫：夜行；白天在礁台上半埋在沙或碎石裡。維基：靜靜趴在礁底伏擊"
  },
  "weedy": {
   "mode": "rest",
@@ -3138,10 +3138,10 @@
  "harlequinsweet": {
   "mode": "rest",
   "time": "day",
-  "where": "白天待在礁上固定的休息點，晚上離開礁去覓食",
+  "where": "白天待在岩棚或洞穴旁邊、底下，晚上出去覓食",
   "level": "species",
-  "source": "https://researchonline.jcu.edu.au/84118/1/Collins%20et%20al%202024%20nocturnal%20behaviour%20of%20fish%20on%20coral%20reefs.pdf",
-  "note": "Collins 等 2024（大堡礁追蹤）：本種白天守著礁上固定的休息處，夜裡離開到礁外覓食；休息點是洞還是開放處沒寫"
+  "source": "https://www.fishbase.se/summary/Plectorhinchus-chaetodonoides.html",
+  "note": "FishBase：白天在岩棚或洞穴附近，晚上覓食。Collins 等 2024（大堡礁追蹤）本種只有 1 隻，只拿來比較"
  },
  "honeyfile": {
   "mode": "crevice",
@@ -5410,10 +5410,10 @@
  "clown": {
   "mode": "rest",
   "time": "night",
-  "where": "待在宿主海葵觸手間，夜裡在觸手間扭動搧水",
-  "level": "genus",
-  "source": "https://www.nationalgeographic.com/science/article/clownfish-help-their-anemones-to-breathe-at-night",
-  "note": "國家地理報導紅海雙帶小丑魚研究：夜裡不是靜止，而是在海葵觸手間用力扭動幫海葵換氣；眼斑雙鋸魚本種沒有直接研究"
+  "where": "夜裡海葵合起來，躲在裡面",
+  "level": "species",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7990958",
+  "note": "本種的日夜節律論文提到夜裡海葵合起來、魚躲在裡面；搧水換氣是同屬紅海種的觀察，本種沒查到"
  },
  "puffer": {
   "mode": "swim",
@@ -5435,9 +5435,9 @@
   "mode": "crevice",
   "time": "night",
   "where": "降到礁上，躲進岩石或珊瑚的遮蔽下",
-  "level": "genus",
-  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "Hobson 1974 夏威夷：同屬的 A. abdominalis 白天在水層成群、黃昏降到珊瑚，夜裡躲在遮蔽下（亮月夜會露在礁旁）；A. sordidus 夜裡在岩石遮蔽下"
+  "level": "species",
+  "source": "https://reeflifesurvey.com/species/abudefduf-sexfasciatus/",
+  "note": "Reef Life Survey：本種夜裡退進縫隙。Hobson 1974 的同屬兩種也是夜裡待在遮蔽下"
  },
  "star": {
   "mode": "unknown",
@@ -5553,11 +5553,11 @@
  },
  "cuke": {
   "mode": "unknown",
-  "time": "unknown",
+  "time": "none",
   "where": "身上常覆滿沙粒，躺在沙地或礁平台上",
   "level": "species",
   "source": "https://www.sealifebase.se/summary/Holothuria-atra.html",
-  "note": "SeaLifeBase：體表常幾乎被沙粒覆蓋（不是鑽進沙裡）；沒找到日夜活動或休息的記錄"
+  "note": "大堡礁研究：進食沒有日夜差別。波納佩研究：不鑽沙。身上的沙是沾上去的"
  },
  "btip": {
   "mode": "rest",
@@ -5602,10 +5602,10 @@
  "goat": {
   "mode": "swim",
   "time": "day",
-  "where": "白天成群在礁上方固定位置懸停，偶爾在岩棚下",
-  "level": "genus",
+  "where": "白天成群在礁上方固定位置懸停，偶爾在岩棚下；每天回同一個地方",
+  "level": "species",
   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "Hobson 1974：同屬 M. auriflamma、M. samoensis 白天成群在礁上方安靜懸停，夜裡分散到沙地覓食"
+  "note": "Hobson 1974 的 M. auriflamma 就是本種的舊名（夏威夷圖鑑網站註明）：白天成群懸停，夜裡單獨或小群到沙地覓食"
  },
  "cuttle": {
   "mode": "rest",
@@ -5625,11 +5625,11 @@
  },
  "jack": {
   "mode": "swim",
-  "time": "unknown",
-  "where": "不找遮蔽，在礁上方或外海巡游",
-  "level": "genus",
-  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "Hobson 1974：同屬 Caranx melampygus 不躲藏，白天在礁上方巡游；鰺科白天成群、夜裡散開覓食；沒有睡眠記錄"
+  "time": "day",
+  "where": "白天成大群在水道或礁外原地打轉、慢游",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Caranx-sexfasciatus.html",
+  "note": "FishBase：本種白天成大群停著或慢游，夜裡單獨覓食；沒有睡眠研究"
  },
  "grouper": {
   "mode": "crevice",
@@ -6026,42 +6026,42 @@
  "anthias": {
   "mode": "crevice",
   "time": "night",
-  "where": "鑽進礁上的洞裡睡",
-  "level": "genus",
-  "source": "https://underwaterkwaj.com/uw-misc/anthias/Pseudanthias.htm",
-  "note": "瓜加林環礁潛水圖鑑：很多擬花鮨受威脅時鑽進礁洞，夜裡也睡在洞裡；沒有本種專門記錄"
+  "where": "夜裡躲進岩縫",
+  "level": "species",
+  "source": "https://eprints.cmfri.org.in/14992/1/Pseudanthias%20squamipinnis.pdf",
+  "note": "印度 CMFRI：本種白天在礁上活動，夜裡躲在岩縫裡"
  },
  "fusilier": {
   "mode": "crevice",
   "time": "night",
-  "where": "整群退到硬珊瑚區，躲進珊瑚結構裡",
+  "where": "貼近礁，常在縫隙裡和珊瑚頭底下",
   "level": "family",
-  "source": "https://blueocean-eg.com/blog/red-sea-fish-families-fusiliers",
-  "note": "紅海潛水店的科介紹：夜裡魚群在硬珊瑚區躲進珊瑚結構，會快速變色；沒有本種專門記錄"
+  "source": "https://www.fao.org/4/t0046e/T0046E02.pdf",
+  "note": "FAO 烏尾鮗科圖鑑（整個科）：夜裡安靜待在礁邊，常在縫裡和珊瑚頭下，體色常變斑駁帶紅；沒有本種專門記錄"
  },
  "snapper": {
   "mode": "swim",
   "time": "day",
-  "where": "白天成群在礁旁不太動地停在水層",
-  "level": "genus",
-  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "Hobson 1974：同屬 Lutjanus vaigiensis 白天成群相對不動，夜裡分散單獨覓食；笛鯛科白天在礁旁成群、夜裡散開"
+  "where": "白天在礁緣、珊瑚、洞穴或沉船旁成群",
+  "level": "species",
+  "source": "https://www.iucngisd.org/gisd/species.php?sc=1094",
+  "note": "GISD：本種白天在礁緣成群，夜裡離礁到沙地上覓食。Hobson 1974 的同屬 L. vaigiensis 也是白天成群不太動"
  },
  "sweetlips": {
   "mode": "swim",
   "time": "day",
-  "where": "白天在礁旁成群停在水層",
-  "level": "family",
-  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "Hobson 1974 只有通則：石鱸科白天在礁旁成群、夜裡散開覓食；沒找到本種白天躲在哪"
+  "where": "白天在礁區單獨或小群停著休息",
+  "level": "species",
+  "source": "https://fishesofaustralia.net.au/home/species/459",
+  "note": "澳洲魚類資料庫：本種夜行，白天常單獨或小群休息；沒寫躲在什麼地方"
  },
  "cardinal": {
   "mode": "crevice",
   "time": "day",
-  "where": "白天躲在洞穴、縫隙或其陰影中懸停",
-  "level": "family",
-  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "Hobson 1974：天竺鯛科（Apogon 數種）白天在洞穴縫隙或陰影裡懸停；沒找到絲鰭圓天竺鯛本種的白天位置"
+  "where": "白天成群停在微孔珊瑚的枝間",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Sphaeramia-nematoptera.html",
+  "note": "FishBase：本種在黑微孔珊瑚和圓柱微孔珊瑚的枝間聚群，夜裡散開到靠近底部覓食"
  },
  "needle": {
   "mode": "unknown",
@@ -6100,8 +6100,8 @@
   "time": "day",
   "where": "白天成群躺在洞穴裡或岩棚下，常互相疊著",
   "level": "species",
-  "source": "https://en.wikipedia.org/wiki/Tawny_nurse_shark",
-  "note": "維基：主要夜行，白天在洞裡或岩棚下休息，可二十多隻疊在一起"
+  "source": "https://fishesofaustralia.net.au/home/species/1974",
+  "note": "澳洲魚類資料庫：夜行，白天可能成小群待在洞穴和大縫裡；維基：可二十多隻疊在一起"
  },
  "humpback": {
   "mode": "swim",
@@ -6210,10 +6210,10 @@
  "bcuda": {
   "mode": "unknown",
   "time": "night",
-  "where": null,
+  "where": "水層，不到海底睡",
   "level": "species",
-  "source": "https://www.fishbase.se/summary/Sphyraena-barracuda.html",
-  "note": "FishBase：日行、多單獨或小群、多在水面附近；沒寫夜裡在哪休息"
+  "source": "https://www.publish.csiro.au/mf/MF10046",
+  "note": "標記追蹤（加速度與深度）：日夜沒有差別，只有中午會到較深的陸棚。沒查到夜裡趴在海底的紀錄"
  },
  "pcuda": {
   "mode": "unknown",
@@ -7324,7 +7324,7 @@
   "time": "night",
   "where": "夜裡待在枝狀珊瑚的枝間，整夜搧鰭（睡游）",
   "level": "species",
-  "source": "https://en.wikipedia.org/wiki/Sleep_in_fish",
+  "source": "https://cris.huji.ac.il/en/publications/aeration-of-corals-by-sleep-swimming-fish/",
   "note": "維基 Sleep in fish：本種（green chromis）夜裡在珊瑚枝間以約白天兩倍頻率搧鰭，幫珊瑚換氣。"
  },
  "humbug": {
@@ -7332,7 +7332,7 @@
   "time": "night",
   "where": "夜裡待在枝狀珊瑚的枝間，整夜搧鰭（睡游）",
   "level": "species",
-  "source": "https://en.wikipedia.org/wiki/Sleep_in_fish",
+  "source": "https://cris.huji.ac.il/en/publications/aeration-of-corals-by-sleep-swimming-fish/",
   "note": "維基 Sleep in fish：本種（whitetail dascyllus）夜裡在珊瑚枝間搧鰭；Hobson 1974 同屬 D. albisella 暗夜躲遮蔽處。"
  },
  "reticulated": {
@@ -7442,10 +7442,10 @@
  "orangespine": {
   "mode": "crevice",
   "time": "night",
-  "where": "夜裡躲在桌形珊瑚下方的屋簷狀空間",
+  "where": "夜裡躲在屋簷狀的空間（多半是桌形軸孔珊瑚下方）和岩石的懸垂下方",
   "level": "species",
   "source": "https://peerj.com/articles/17772",
-  "note": "Nanami 2024（八重山）：夜間主要用桌形軸孔珊瑚下方。"
+  "note": "Nanami 2024（八重山，23 隻，全長 15～30 公分）：屋簷狀空間的關聯顯著；單看桌形軸孔珊瑚沒有達到顯著。小隻的多在桌形珊瑚下，中等大小的多在岩石懸垂下"
  },
  "mimicsurgeon": {
   "mode": "crevice",
@@ -7946,10 +7946,10 @@
  "mandarin": {
   "mode": "unknown",
   "time": "night",
-  "where": "查不到夜裡在哪；白天在珊瑚枝間活動或躲在自己的縫裡",
+  "where": "帛琉：雌魚到附近共用的睡覺處，雄魚天黑後待進有遮蔽的珊瑚洞",
   "level": "species",
-  "source": "https://animaldiversity.org/accounts/Synchiropus_splendidus",
-  "note": "ADW：日行性，白天在珊瑚枝間移動或躲縫；夜裡會成小群在礁上產卵。睡眠位置沒寫；sleep_time 按日行性填 night。輸入寫夜行性跟此來源不符。"
+  "source": "https://link.springer.com/article/10.1007/s10641-022-01281-1",
+  "note": "睡在珊瑚洞是雄魚的紀錄，雌魚只寫共用的睡覺處"
  },
  "spotfinlion": {
   "mode": "crevice",
@@ -7962,10 +7962,10 @@
  "zebralion": {
   "mode": "crevice",
   "time": "day",
-  "where": "躲在石頭或珊瑚下面光照不到的地方休息",
+  "where": "白天躲在洞、縫、岩棚下",
   "level": "species",
-  "source": "https://en.wikipedia.org/wiki/Zebra_lionfish",
-  "note": "維基只說休息在石頭或珊瑚下，沒寫時段；「白天」是按同屬 Dendrochirus brachypterus 夜間活動（Hobson 1972）推的。"
+  "source": "https://fishesofaustralia.net.au/home/species/3210",
+  "note": "澳洲魚類資料庫：本種白天躲在洞、縫、岩棚下；維基也寫在石頭或珊瑚下照不到光的地方休息"
  },
  "bicolorcleaner": {
   "mode": "cocoon",
