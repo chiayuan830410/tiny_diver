@@ -260,10 +260,27 @@ try {
   const dc = await beside('#scrLobby', '#lobbyCode', '#countN');
   check('電腦版倒數：數字在右欄，卡片沒有變大', dc.ok && dc.c.join() === dm.c.join(), JSON.stringify(dc));
   await w.waitForFunction(() => __dtg.S.on && [...__dtg.HOST.g.divers.values()][0].lock <= 0, null, { timeout: 15000 });
-  await w.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.5; g.coach.y = 7; for (const d of g.divers.values()) { d.y = 7; d.x = g.coach.x - 5; d.log.touched = { star: 2, turtle: 1 }; } }, PH.BOAT);
+  await w.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.5; g.coach.y = 7; for (const d of g.divers.values()) { d.y = 7; d.x = g.coach.x - 5; d.log.touched = { star: 2, turtle: 1 }; d.dex = new Set(['star', 'turtle']); } }, PH.BOAT);
   await w.waitForSelector('#scrResult:not(.hidden)', { timeout: 12000 });
   const dr = await beside('#scrResult', '#resList', '#dex');
   check('電腦版結算：左邊名次、右邊圖鑑', dr.ok && await w.isVisible('#resMoney'), JSON.stringify(dr));
+  // ---- 圖鑑點開看詳細資料（規格第 10 節） ----
+  const cellOf = (k: string) => `#dex > [data-key=${k}]`;
+  const more = (p: typeof w) => p.evaluate(() => { const e = document.getElementById('dexMore'), o = document.querySelector('#dex > .open'); if (!e || !o) return ''; const r = e.getBoundingClientRect(), g = document.getElementById('dex')!.getBoundingClientRect(); return (r.top >= o.getBoundingClientRect().bottom && r.width > g.width - 8 && r.right <= innerWidth ? '' : '位置不對 ') + e.querySelector('h4')!.textContent; });
+  await w.route('**/dex.json*', r => r.abort());
+  await w.click(cellOf('turtle')); await w.waitForSelector('#dexMore dd:has-text("讀不到")');
+  check('圖鑑點開：資料讀不到時還是看得到名字和金額', (await more(w)) === '綠蠵龜' && (await w.textContent('#dexMore'))!.includes('+30萬（保育類）'));
+  await w.unroute('**/dex.json*'); await w.click('#dexMore button');
+  const seenMore: string[] = [await more(w)];
+  await w.click(cellOf('turtle')); await w.waitForSelector('#dexMore small'); seenMore.push(await more(w));
+  const facts = (await w.textContent('#dexMore'))!;
+  await w.click(cellOf('star')); await w.waitForSelector('#dexMore small'); seenMore.push(await more(w), String(await w.locator('#dexMore').count()));
+  await w.click(cellOf('star')); seenMore.push(await more(w));
+  await w.focus(cellOf('turtle')); await w.keyboard.press('Enter'); await w.waitForSelector('#dexMore small'); seenMore.push(await more(w));
+  await w.click('#dexMore button'); seenMore.push(await more(w));
+  await w.locator('#dex > .no').first().click(); seenMore.push(await more(w));
+  check('圖鑑點開：在那一格下面展開，換一格跟著換，再點一次或按收起就關掉，沒摸過的點不開', seenMore.join('|') === ['', '綠蠵龜Chelonia mydas', '藍指海星Linckia laevigata', '1', '', '綠蠵龜Chelonia mydas', '', ''].join('|'), seenMore.join('|'));
+  check('圖鑑點開：有體型、吃什麼、摸到多少錢', ['105 公分', '海草、藻類', '+30萬（保育類）'].every(t => facts.includes(t)), facts);
   await w.click('#resTabs button:nth-child(3)');
   check('電腦版結算：換到日誌時名次和收支還在，收支只出現一份', (await beside('#scrResult', '#resList', '#diveLog')).ok && await w.isVisible('#resMoney') && !(await w.isVisible('#dex')) && !(await w.textContent('#diveLog'))!.includes('收支'));
   // ---- 日誌的生物名字打開圖鑑小卡（規格第 10 節） ----
@@ -360,8 +377,12 @@ try {
   await touch('touchStart', 100, 600); await touch('touchMove', 150, 600); await m.waitForTimeout(700);
   check('手機直放：在畫面下方拖曳也能游', await m.evaluate(() => __dtg.HOST.g.divers.get('H')!.x) - px > 15);
   await touch('touchEnd', 150, 600); await m.screenshot({ path: '/tmp/e2e_portrait.png' });
-  await m.evaluate(BOAT => { const g = __dtg.HOST.g, d = g.divers.get('H')!; g.ph = BOAT; g.pt = 0.5; g.coach.y = 7; d.y = 7; d.x = g.coach.x - 5; d.log.touched = { star: 2, turtle: 1 }; }, PH.BOAT);
-  await m.waitForSelector('#scrResult:not(.hidden)', { timeout: 12000 }); await m.tap('#resTabs button:nth-child(3)');
+  await m.evaluate(BOAT => { const g = __dtg.HOST.g, d = g.divers.get('H')!; g.ph = BOAT; g.pt = 0.5; g.coach.y = 7; d.y = 7; d.x = g.coach.x - 5; d.log.touched = { star: 2, turtle: 1 }; d.dex = new Set(['star', 'turtle']); }, PH.BOAT);
+  await m.waitForSelector('#scrResult:not(.hidden)', { timeout: 12000 });
+  await m.tap('#resTabs button:nth-child(2)'); await m.tap(cellOf('turtle')); await m.waitForSelector('#dexMore small');
+  const tapMore = [await more(m)]; await m.tap('#dexMore button'); tapMore.push(await more(m));
+  check('手機圖鑑：點一格展開詳細資料，按收起關掉', tapMore.join('|') === '綠蠵龜Chelonia mydas|', tapMore.join('|'));
+  await m.tap('#resTabs button:nth-child(3)');
   const chip = m.locator(chips), tapsSeen: string[] = [];
   for (const i of [0, 1, 1, 0]) { await chip.nth(i).tap(); tapsSeen.push(await card(m)); }
   await m.locator('#diveLog h3').last().tap(); tapsSeen.push(await card(m));
