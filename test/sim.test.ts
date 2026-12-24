@@ -1,5 +1,5 @@
 // 規則測試：直接在 Node 裡跑主機端的遊戲規則，不需要瀏覽器。執行：npm test
-import test from 'node:test';
+import nodeTest from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import type { Creature, Game } from '../src/sim/types.js';
@@ -45,6 +45,15 @@ const withSeed = <T>(seed: number, fn: () => T): T => {
   Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   try { return fn(); } finally { Math.random = o; }
 };
+/** 每一條測試都用固定的亂數種子跑（種子從測試名稱算出來）：遊戲裡魚的游動、生成都用 Math.random，
+ *  不固定的話同一條測試偶爾會差一點過不了門檻（2026-12-24 一天內在 GitHub 上遇到四條）。
+ *  固定之後每次跑的都是同一局，紅燈就一定是程式或測試真的變了。測試裡自己再包 withSeed 的照它的種子 */
+const test = (name: string, fn: () => void | Promise<void>) => nodeTest(name, async () => {
+  let seed = 0; for (const ch of name) seed = (Math.imul(seed, 31) + ch.codePointAt(0)!) >>> 0;
+  const o = Math.random; let a = seed;
+  Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  try { await fn(); } finally { Math.random = o; }
+});
 const evs = (g: Game, kind: string) => g.ev.filter(e => e[0] === kind);
 /** 放一群魚。school() 現在照群中心那個深度的機率（depthFit）決定放不放，測試要的是「一定有這群」，所以放不下就重擲 */
 function school(g: Game, key: string, x: number, y: number, n?: number, tight?: number) {
