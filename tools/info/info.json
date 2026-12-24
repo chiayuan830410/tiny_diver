@@ -9231,7 +9231,7 @@
  },
  "n35_blackspottusk": {
   "sci": "Choerodon schoenleinii",
-  "rules": "單獨在礁石旁的沙地上方慢慢游；被摸就游開；藍色的大魚、身側一列列藍點、背鰭基部一個小黑點",
+  "rules": "單獨在礁石旁的沙地上方慢慢游；被摸就游開；藍綠色的大魚、身側一列列亮藍點、背鰭硬棘末端的基部一個小黑點",
   "source": "https://www.fishbase.se/summary/Choerodon-schoenleinii.html ; https://api.taicol.tw/v2/taxon?scientific_name=Choerodon%20schoenleinii",
   "depth": "10～60 公尺",
   "size": "最大 100 公分、15.5 公斤",
@@ -9959,7 +9959,7 @@
  },
  "n37_atkinsonemp": {
   "sci": "Lethrinus atkinsoni",
-  "rules": "單獨在沙地上方游（成群的沒做）；灰橄欖色、尖長的吻",
+  "rules": "單獨在沙地上方游（成群的沒做）；藍灰到黃褐色的身體、腹部白，尾柄和尾鰭黃色、身側一條黃色寬帶，吻短而鈍",
   "source": "https://www.fishbase.de/summary/Lethrinus-atkinsoni.html ; https://api.taicol.tw/v2/taxon?scientific_name=Lethrinus%20atkinsoni",
   "depth": "2～30 公尺",
   "size": "最大 50 公分",
@@ -9968,7 +9968,7 @@
   "diet": "甲殼類、軟體動物、魚",
   "social": "單獨或成群",
   "human": "無害",
-  "other": "外觀：頁面沒寫，圖的灰橄欖色是 Claude 畫的"
+  "other": "外觀：上半身藍灰、黃褐或偏黃，腹面白，尾柄和尾鰭黃色，有的身側有一條不明顯的黃色寬帶（黃色範圍每隻不同），唇偏紅（FAO），眼上方一塊黃斑（Reef Life Survey）"
  },
  "n37_redearemp": {
   "sci": "Lethrinus lentjan",
@@ -10791,7 +10791,7 @@
  },
  "n39_planissimum": {
   "sci": "Percnon planissimum",
-  "rules": "單獨貼在很淺的礁石上（單獨是 Claude 訂的 ※）；被摸會很快竄進縫裡；扁平的紅褐色身體、環紋長腳",
+  "rules": "單獨貼在很淺的礁石上（單獨是 Claude 訂的 ※）；被摸會很快竄進縫裡；扁平的紅褐色身體、背中央一條淡藍色縱線、紅褐和淡粉相間的環紋長腳",
   "source": "https://www.sealifebase.se/summary/Percnon-planissimum.html ; https://api.taicol.tw/v2/taxon?scientific_name=Percnon%20planissimum ; https://reeflings.com/species/percnon-planissimum",
   "depth": "1～6 公尺",
   "size": "約 8 公分",
@@ -10800,7 +10800,7 @@
   "diet": "藻類、碎屑、小型無脊椎動物",
   "social": null,
   "human": "吃了會中毒",
-  "other": "外觀：紅褐色帶淡色斑、腳上環紋；動作很快"
+  "other": "外觀：褐色、粉膚色和鮭紅色的雜斑，背甲中央一條亮淡藍色縱線，腳上紅褐和淡粉相間的環紋；動作很快"
  },
  "n39_pelagicus": {
   "sci": "Portunus pelagicus",
@@ -11051,7 +11051,7 @@
  },
  "n40_mozscorp": {
   "sci": "Parascorpaena mossambica",
-  "rules": "夜潛才出來：單獨趴在礁旁的沙地碎石上；身體碰到或用手摸都會被毒棘刺到，罰 2 萬（數字是 Claude 訂的）；摸了沒有分；顏色頁面沒寫，圖是 Claude 畫的斑駁紅褐色",
+  "rules": "夜潛才出來：單獨趴在礁旁的沙地碎石上；身體碰到或用手摸都會被毒棘刺到，罰 2 萬（數字是 Claude 訂的）；摸了沒有分；斑駁的紅褐色身體、眼睛上方一根長皮瓣",
   "source": "https://www.fishbase.se/summary/Parascorpaena-mossambica.html ; https://api.taicol.tw/v2/taxon?scientific_name=Parascorpaena%20mossambica",
   "depth": "0～18 公尺",
   "size": "最大 12 公分",
@@ -11207,7 +11207,7 @@
  },
  "n40_bristletailfile": {
   "sci": "Acreichthys tomentosus",
-  "rules": "單獨在淺礁的海草、藻類和碎石間慢慢游；人一靠近就躲進藻叢；顏色頁面沒寫，圖是 Claude 畫的斑駁綠褐色",
+  "rules": "單獨在淺礁的海草、藻類和碎石間慢慢游；人一靠近就躲進藻叢；綠褐色帶深色斑塊，眼睛和身側中間有偏白的帶紋",
   "source": "https://www.fishbase.se/summary/Acreichthys-tomentosus.html ; https://seafriends.org.nz/indepth/sleeping_fish.htm ; https://api.taicol.tw/v2/taxon?taxon_group=Monacanthidae&rank=Species&limit=200",
   "depth": "2～15 公尺",
   "size": "最大 14 公分（標準體長）",
@@ -11337,7 +11337,7 @@
  },
  "n40_napoleonsnakeeel": {
   "sci": "Ophichthus bonaparti",
-  "rules": "單獨從沙地探出頭（白天只露出頭），一靠近就縮回沙裡；會咬走靠近的小魚；露出的頭是金黃色、有黑色斑",
+  "rules": "單獨從沙地探出頭（白天只露出頭），一靠近就縮回沙裡；會咬走靠近的小魚；露出的頭是橙黃色、有褐色斑紋",
   "source": "https://www.fishbase.de/summary/Ophichthus-bonaparti.html ; https://api.taicol.tw/v2/taxon?taxon_group=Ophichthidae&rank=Species&limit=200",
   "depth": "1～20 公尺",
   "size": "最大 75 公分",
@@ -11346,7 +11346,7 @@
   "diet": "小魚、甲殼類（大概）",
   "social": "單獨",
   "human": "無害",
-  "other": "外觀：金黃色到奶油色、18～27 個黑色鞍斑，吻和頭有金色大理石紋和斑點；白天通常只有頭露出沙面"
+  "other": "外觀：金黃色到奶油色、18～27 個深褐色鞍斑，吻和頭有橙色與褐色的大理石紋和斑點；白天通常只有頭露出沙面"
  },
  "n40_twospotlizard": {
   "sci": "Synodus binotatus",
@@ -11454,7 +11454,7 @@
  },
  "n41_marmorata": {
   "sci": "Bohadschia marmorata",
-  "rules": "夜潛時單獨躺在淺處沙地上（單獨是 Claude 訂的 ※），白天埋在沙裡看不到；被摸不動；淺褐色身上深褐色斑塊（配色是 Claude 訂的 ※）",
+  "rules": "夜潛時單獨躺在淺處沙地上（單獨是 Claude 訂的 ※），白天埋在沙裡看不到；被摸不動；奶油色到淡橙褐色身上深褐色斑塊",
   "source": "https://www.sealifebase.se/summary/Bohadschia-marmorata.html ; https://api.taicol.tw/v2/taxon?taxon_group=Holothuriidae",
   "depth": "0～20 公尺",
   "size": "最大 40 公分",
@@ -11558,7 +11558,7 @@
  },
  "n41_annulus": {
   "sci": "Monetaria annulus",
-  "rules": "單獨在淺處礁石上（單獨是 Claude 訂的 ※）；被摸不動；灰白小殼、背上一圈金黃色的環（配色是 Claude 訂的 ※）",
+  "rules": "單獨在淺處礁石上（單獨是 Claude 訂的 ※）；被摸不動；灰白小殼、背上一圈橙黃色的環",
   "source": "https://www.sealifebase.se/summary/Monetaria-annulus.html ; https://api.taicol.tw/v2/taxon?taxon_group=Cypraeidae",
   "depth": "1～8 公尺",
   "size": "最大殼長 4 公分（常見 3 公分）",
@@ -12013,7 +12013,7 @@
  },
  "n42_obtusecuda": {
   "sci": "Sphyraena obtusata",
-  "rules": "10～40 隻一群在淺處中層水游（數字是 Claude 訂的）；會追小魚群；綠色背、銀色肚子、細長",
+  "rules": "10～40 隻一群在淺處中層水游（數字是 Claude 訂的）；會追小魚群；綠色背、銀色肚子、黃色尾鰭、細長",
   "source": "https://www.fishbase.de/summary/Sphyraena-obtusata.html ; https://api.taicol.tw/v2/taxon?taxon_group=Sphyraenidae&rank=Species",
   "depth": "5～200 公尺",
   "size": "最大 55 公分",
@@ -12022,7 +12022,7 @@
   "diet": "魚類",
   "social": "成群",
   "human": "無害",
-  "other": "外觀：背綠、腹銀（FishBase）"
+  "other": "外觀：背綠、腹銀（FishBase），有的身側有黃色寬帶、尾鰭黃色（Fishes of Australia）"
  },
  "n42_flatneedle": {
   "sci": "Ablennes hians",
@@ -12039,7 +12039,7 @@
  },
  "n42_keeltailneedle": {
   "sci": "Platybelone argalus",
-  "rules": "5～20 隻一群貼著水面游（數字是 Claude 訂的）；被摸就游走；外觀顏色資料沒寫，畫成細長、綠藍背、銀色、長嘴",
+  "rules": "5～20 隻一群貼著水面游（數字是 Claude 訂的）；被摸就游走；細長、藍綠色背、銀色腹、長嘴",
   "source": "https://www.fishbase.se/summary/Platybelone-argalus.html ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf ; https://api.taicol.tw/v2/taxon?taxon_group=Belonidae&rank=Species",
   "depth": "0～？公尺",
   "size": "最大 50 公分",
@@ -12048,7 +12048,7 @@
   "diet": "小型魚類",
   "social": "成群",
   "human": "無害",
-  "other": "外觀：頁面沒寫（身體像鰻一樣細長）"
+  "other": "外觀：背藍綠色、腹銀色，體側一條深藍色縱帶（圖太小沒畫），鰭透明（FAO）；身體像鰻一樣細長、尾柄上下扁平"
  },
  "n42_dussumierhb": {
   "sci": "Hyporhamphus dussumieri",
@@ -12117,7 +12117,7 @@
  },
  "n42_flatheadmullet": {
   "sci": "Mugil cephalus",
-  "rules": "15～50 隻一群在沙地上方游（數字是 Claude 訂的）；被摸就游走；外觀顏色資料沒寫，畫成灰背銀身、粗圓",
+  "rules": "15～50 隻一群在沙地上方游（數字是 Claude 訂的）；被摸就游走；藍灰色背、銀白色腹、胸鰭基部一個深藍點、粗圓",
   "source": "https://www.fishbase.se/summary/Mugil-cephalus.html ; https://api.taicol.tw/v2/taxon?taxon_group=Mugilidae&rank=Species",
   "depth": "0～120 公尺",
   "size": "最大標準長 100 公分",
@@ -12126,7 +12126,7 @@
   "diet": "碎屑、微藻、底棲生物",
   "social": "成群",
   "human": "無害",
-  "other": "外觀：頁面沒寫（身體粗壯、圓筒形、稍側扁）"
+  "other": "外觀：海裡的背藍灰、腹銀白，河口的背橄欖褐色，胸鰭基部一個深藍色斑（Fishes of Australia）；身體粗壯、圓筒形、稍側扁"
  },
  "n42_hardyhead": {
   "sci": "Atherinomorus lacunosus",
@@ -12182,7 +12182,7 @@
  },
  "n43_glauca": {
   "sci": "Chrysiptera glauca",
-  "rules": "2～5 隻在最淺的礁石旁；淡灰藍色（外觀照常見照片畫的 ※）",
+  "rules": "2～5 隻在最淺的礁石旁；上半身淡藍灰色、下半偏白、沒有明顯花紋",
   "source": "https://www.fishbase.de/summary/Chrysiptera-glauca.html ; https://api.taicol.tw/v2/taxon?scientific_name=Chrysiptera%20glauca",
   "depth": "0～3 公尺",
   "size": "最大 11.5 公分",
@@ -12191,7 +12191,7 @@
   "diet": "底棲藻類",
   "social": "小群",
   "human": "無害",
-  "other": "外觀：頁面沒寫；繁殖時成對，雄魚護卵"
+  "other": "外觀：上半身藍灰、往下變淡，沒有明顯花紋（Reef Life Survey）；繁殖時成對，雄魚護卵"
  },
  "n43_biocellata": {
   "sci": "Chrysiptera biocellata",
@@ -12429,7 +12429,7 @@
  },
  "n43_guttatus": {
   "sci": "Acanthurus guttatus",
-  "rules": "8～25 隻一群在很淺、有浪的礁台上吃藻（一群幾隻是 Claude 訂的）；褐色身體滿是白點、黃色腹鰭",
+  "rules": "8～25 隻一群在很淺、有浪的礁台上吃藻（一群幾隻是 Claude 訂的）；灰褐色身體滿是白點、眼後和腹鰭後各一條白色橫帶、黃色腹鰭、尾鰭前半淡黃",
   "source": "https://www.fishbase.se/summary/Acanthurus-guttatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Acanthurus%20guttatus",
   "depth": "0～10 公尺",
   "size": "最大 26 公分",
@@ -12455,7 +12455,7 @@
  },
  "n43_maculiceps": {
   "sci": "Acanthurus maculiceps",
-  "rules": "1～3 隻在淺的外礁台上吃藻；褐色身體、頭上很多小點、鰓蓋上緣一條黑斑、胸鰭尖端淡黃",
+  "rules": "1～3 隻在淺的外礁台上吃藻；褐色身體、頭上很多淡色小點、眼後一條黑斑、嘴下方一塊黃色、胸鰭尖端黃色、尾棘偏白、尾柄常有一條黃帶",
   "source": "https://www.fishbase.se/summary/Acanthurus-maculiceps.html ; https://api.taicol.tw/v2/taxon?scientific_name=Acanthurus%20maculiceps",
   "depth": "1～15 公尺",
   "size": "最大 40 公分（標準體長）",
@@ -12611,7 +12611,7 @@
  },
  "n44_tailspotsq": {
   "sci": "Sargocentron caudimaculatum",
-  "rules": "夜潛時單獨在礁石旁（單獨是 Claude 訂的 ※）；被摸三成機率被前鰓蓋的毒棘刺到（機率和金額照遊戲已有的莎姆金鱗魚）；紅身體、尾柄一塊銀白斑",
+  "rules": "夜潛時單獨在礁石旁（單獨是 Claude 訂的 ※）；被摸三成機率被前鰓蓋的毒棘刺到（機率和金額照遊戲已有的莎姆金鱗魚）；紅身體、尾柄和身體後段銀白色",
   "source": "https://www.fishbase.se/summary/Sargocentron-caudimaculatum.html ; https://en.wikipedia.org/wiki/Sargocentron_caudimaculatum ; https://api.taicol.tw/v2/taxon?taxon_group=Holocentridae&rank=Species&limit=100",
   "depth": "2～40 公尺",
   "size": "最大 25 公分",
@@ -12663,7 +12663,7 @@
  },
  "n44_spothawk": {
   "sci": "Cirrhitichthys aprinus",
-  "rules": "1～3 隻停在礁石上不動（隻數是 Claude 訂的，頁面寫單獨或小群）；被摸就游走；白底紅褐色斑塊、鰓蓋一個眼斑（底色是照同屬畫的 ※）",
+  "rules": "1～3 隻停在礁石上不動（隻數是 Claude 訂的，頁面寫單獨或小群）；被摸就游走；白底紅褐色斑塊、鰓蓋一個眼斑",
   "source": "https://www.fishbase.se/summary/Cirrhitichthys-aprinus.html ; https://api.taicol.tw/v2/taxon?taxon_group=Cirrhitidae&rank=Species&limit=100",
   "depth": "5～40 公尺",
   "size": "最大 12.5 公分",
@@ -12672,7 +12672,7 @@
   "diet": null,
   "social": "單獨或小群",
   "human": "無害",
-  "other": "外觀：像尖頭金䱵，尾鰭沒有斑點、鰓蓋有明顯眼斑（頁面沒寫底色）"
+  "other": "外觀：像尖頭金䱵，尾鰭沒有斑點、鰓蓋有明顯眼斑，底色偏白、身側有紅褐色大斑和橫帶（Fishes of Australia）"
  },
  "n44_goldhawk": {
   "sci": "Cirrhitichthys aureus",
