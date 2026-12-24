@@ -15,6 +15,8 @@ import { CREATURES, DIVERS, COACH, STAND, CLAM_SHUT } from './sprites.js';
 import { drawLandmark } from './landmarks.js';
 import { sfx } from './audio.js';
 
+/** 綠蠵龜往上游時的划水：畫在兩片鰭肢正下方。at 是鰭肢離身體中心多遠（圖寬的比例，正的是頭那一側），color 是圖上鰭肢的顏色 */
+const PADDLE = { at: [-0.41, 0.07], color: '#5c4c34' };
 const GEEL = SP.geel, CLAM = SP.clam, TURTLE = SP.turtle, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 let popSeq = 0, nextBubble = 0;
 
@@ -264,7 +266,11 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
     if (look === LOOK.CLEAN && Math.floor(t * 4 + id) % 2) { ctx.fillStyle = '#ffffffd0'; ctx.fillRect(px + (id % s.w), py - 2, 1, 1); ctx.fillRect(px + ((id * 7) % s.w), py + s.h + 1, 1, 1); }   // 正在被清潔：身邊閃小亮點
     if (look === LOOK.LEAP && SPECIES[sp].leap === 'glide' && y < SURFACE_Y + 3) { ctx.fillStyle = '#dcecff'; ctx.fillRect(px + 1, py - 1, 5, 1); ctx.fillRect(px + 2, py + 3, 4, 1); }   // 飛魚滑翔：張開胸鰭
     if (look === LOOK.WARN || look === LOOK.CHARGE) { ctx.fillStyle = '#ff3b3b'; ctx.fillRect(Math.round(x) - cx, py - 8, 2, 4); ctx.fillRect(Math.round(x) - cx, py - 3, 2, 2); }   // 紅色驚嘆號
-    if (sp === TURTLE && look === LOOK.UP && Math.floor(t * 3) % 2) { ctx.fillStyle = '#9bd47a'; ctx.fillRect(Math.round(x) - 6 - cx, Math.round(y) + 5 - cy, 3, 1); ctx.fillRect(Math.round(x) + 3 - cx, Math.round(y) + 5 - cy, 3, 1); }   // 划水
+    if (sp === TURTLE && look === LOOK.UP && Math.floor(t * 3) % 2) {   // 划水：位置照圖的寬高算，圖重畫或換大小都還對得上
+      const f = dir < 0 ? -1 : 1, X = Math.round(x) - cx, Y = Math.round(y + s.h / 2) - cy;
+      ctx.fillStyle = PADDLE.color;
+      for (const at of PADDLE.at) ctx.fillRect(X + Math.round(f * at * s.w) - 1, Y, 3, 1);
+    }
   }
 }
 
