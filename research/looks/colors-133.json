@@ -1,0 +1,246 @@
+[
+ {
+  "key": "n41_euapta",
+  "changes": [],
+  "note": "",
+  "drawn": "成體（查到的來源只寫一種樣子；縱線有的看起來偏綠）",
+  "source": "https://en.wikipedia.org/wiki/Euapta_godeffroyi"
+ },
+ {
+  "key": "n41_annulus",
+  "changes": [],
+  "note": "外套膜會伸出來蓋住殼（黑到深綠、斑馬紋），不是變色；有的背上帶暗色；幼貝是螺旋形，顏色沒查到",
+  "drawn": "成貝、露出殼的樣子",
+  "source": "https://www.monaconatureencyclopedia.com/monetaria-annulus/?lang=en"
+ },
+ {
+  "key": "n41_mauritiana",
+  "changes": [],
+  "note": "外套膜全黑，伸出來會蓋住殼，不是變色；幼貝的樣子只查到照片、沒有文字，unknown",
+  "drawn": "成貝、露出殼的樣子",
+  "source": "https://en.wikipedia.org/wiki/Mauritia_mauritiana"
+ },
+ {
+  "key": "n41_marmoreus",
+  "changes": [
+   "morphs"
+  ],
+  "note": "從黑底白斑到橘底白網紋都有",
+  "drawn": "黑底白斑的（SPEC 指定）",
+  "source": "https://en.wikipedia.org/wiki/Conus_marmoreus"
+ },
+ {
+  "key": "n41_hyotissa",
+  "changes": [],
+  "note": "小的殼褐色或綠色、有管狀棘，大的磨損又長滿附著生物、看不出殼色（連續的變化，來源沒說是分明的型）",
+  "drawn": "長著附著生物的成貝，開口露出紫黑色外套膜",
+  "source": "https://redseacreatures.com/taxon/invertebrate/molluscs/oysters/giant-honeycomb-oyster"
+ },
+ {
+  "key": "n41_turbo",
+  "changes": [],
+  "note": "unknown：成貝只查到一種樣子；幼貝的殼色查過中英日文都沒找到",
+  "drawn": "成貝",
+  "source": "https://en.wikipedia.org/wiki/Turbo_marmoratus"
+ },
+ {
+  "key": "n42_obtusecuda",
+  "changes": [
+   "morphs"
+  ],
+  "note": "有的個體尾鰭黃色，有的身側還多一條黃色寬帶（來源也說澳洲常把牠和黃尾金梭魚搞混）",
+  "drawn": "背綠、腹銀、黃尾的（SPEC 指定）",
+  "source": "https://fishesofaustralia.net.au/home/species/2547"
+ },
+ {
+  "key": "n42_keeltailneedle",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子；幼魚只差下顎特別長）",
+  "source": "https://www.fao.org/4/x2400e/x2400e09.pdf"
+ },
+ {
+  "key": "n42_viridishb",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒寫幼魚的顏色）",
+  "source": "https://fishesofaustralia.net.au/home/species/4487"
+ },
+ {
+  "key": "n42_flatheadmullet",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "海裡的背藍灰、腹銀白，河口的背橄欖褐色；15 公分以下的幼魚沒有縱線",
+  "drawn": "海裡的成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/3880"
+ },
+ {
+  "key": "n43_brownriggii",
+  "changes": [
+   "morphs"
+  ],
+  "note": "兩種體色：黃底、背上一條亮藍帶；深灰褐底、兩條白色橫帶",
+  "drawn": "黃底藍背型（SPEC 指定的藍背）",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/21.html"
+ },
+ {
+  "key": "n43_glauca",
+  "changes": [
+   "sex"
+  ],
+  "note": "繁殖時雄魚常會變深一兩階、可能出現白斑（暫時的求偶色，差別不大，沒另外畫）；幼魚的顏色只查到照片、沒有文字",
+  "drawn": "平常的成魚",
+  "source": "https://www.whatsthatfish.com/fish/grey-demoiselle/489"
+ },
+ {
+  "key": "n43_biocellata",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚肚子偏黃、沒有白帶、背上一條亮藍線、前面的黑點鑲藍邊；成魚橄欖灰、有白帶，背鰭基部的黑點隨年齡變淡",
+  "drawn": "成魚",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/20.html"
+ },
+ {
+  "key": "n43_prosopotaenia",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "成魚通常白胸，另有黃胸、體側有黑斑的型（印尼伊里安到澳洲東部、萬那杜）；幼魚白底、兩條蜜褐寬帶、背鰭一個鑲黃邊的大黑斑",
+  "drawn": "白胸的成魚",
+  "source": "http://www.wildsingapore.com/wildfacts/vertebrates/fish/pomacentridae/prosopotaenia.htm"
+ },
+ {
+  "key": "n43_labiatus",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚黑色、從眼睛沿背上一條螢光藍細線；成魚褐色",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/319"
+ },
+ {
+  "key": "n43_chrysurus",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚頭和背橘色、背鰭一個鑲邊黑眼斑；成魚暗藍灰、尾巴白色（眼斑有的留到成魚）",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/pomacentrus-chrysurus/"
+ },
+ {
+  "key": "n43_fasciolatus",
+  "changes": [
+   "age",
+   "morphs",
+   "fast"
+  ],
+  "note": "夏威夷的雄魚對峙時黃眼睛會變灰；西印度洋的背鰭後段、臀鰭、尾鰭帶黃色；幼魚灰色、背鰭棘部一個鑲黃邊的黑點（夏威夷的幼魚藍黑色、尾鰭淡黃）",
+  "drawn": "太平洋的成魚",
+  "source": "https://www.hawaiisfishes.com/fish_of_month/past_fom/fom_04_03.htm"
+ },
+ {
+  "key": "n43_sordidus",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚背鰭有一個黃點；繁殖期的雄魚變成大致黑色配白帶",
+  "drawn": "平常的成魚",
+  "source": "https://www.marinelifephotography.com/fishes/damselfishes/abudefduf-sordidus.htm"
+ },
+ {
+  "key": "n43_notata",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子；胸鰭基部的黑斑一輩子都有）",
+  "source": "https://fishbase.se/summary/12425"
+ },
+ {
+  "key": "n43_guttatus",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒寫幼魚的顏色）",
+  "source": "https://en.wikipedia.org/wiki/Acanthurus_guttatus"
+ },
+ {
+  "key": "n43_maculiceps",
+  "changes": [
+   "fast",
+   "age"
+  ],
+  "note": "體色能很快在淡黃到深褐之間變；幼魚白色、尾鰭平截，約 20 公分起慢慢變成成魚的樣子",
+  "drawn": "深褐色的成魚（SPEC 指定）",
+  "source": "https://en.wikipedia.org/wiki/Acanthurus_maculiceps"
+ },
+ {
+  "key": "n44_adusta",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒寫幼魚的顏色）",
+  "source": "https://fishesofaustralia.net.au/Home/species/1403"
+ },
+ {
+  "key": "n44_kuntee",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色從亮紅到銀色、白色都有（來源沒寫是個體差異還是會變）",
+  "drawn": "上紅下銀粉紅的成魚（SPEC 指定）",
+  "source": "https://reeflifesurvey.com/species/myripristis-kuntee/"
+ },
+ {
+  "key": "n44_pralinia",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒寫幼魚的顏色）",
+  "source": "https://reeflifesurvey.com/species/myripristis-pralinia/"
+ },
+ {
+  "key": "n44_tailspotsq",
+  "changes": [],
+  "note": "身體後三分之一活著時常是銀白色，尾柄的白斑死後常消失",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/Home/species/4450"
+ },
+ {
+  "key": "n44_redcoat",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒寫幼魚的顏色）",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/holocentridae/08.html"
+ },
+ {
+  "key": "n44_tiere",
+  "changes": [
+   "daynight"
+  ],
+  "note": "夜裡身上出現兩條白色橫帶（FAO）",
+  "drawn": "白天的成魚",
+  "source": "https://www.fao.org/4/x2400e/x2400e16.pdf"
+ },
+ {
+  "key": "n44_lima",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒寫幼魚的顏色）",
+  "source": "https://fishesofaustralia.net.au/home/species/4448"
+ },
+ {
+  "key": "n44_spothawk",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒寫幼魚的顏色）",
+  "source": "https://fishesofaustralia.net.au/home/species/436"
+ },
+ {
+  "key": "n44_twinspothawk",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒寫幼魚的顏色）",
+  "source": "https://fishesofaustralia.net.au/home/species/435"
+ }
+]

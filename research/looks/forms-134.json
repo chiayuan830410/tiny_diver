@@ -1,0 +1,254 @@
+[
+ {
+  "key": "n44_bluelinelongfin",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..ooo..",
+   ".nbbbn.",
+   "wennnno",
+   "nwnnnno",
+   ".n..o.."
+  ],
+  "pal": {
+   "n": "#8a6a4c",
+   "o": "#f08020",
+   "b": "#3a70e0",
+   "e": "#000",
+   "w": "#f0ead8"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4603",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫；來源只寫淡褐色、頭上有偏白的點，鰭的顏色照成魚"
+ },
+ {
+  "key": "n44_schwenkii",
+  "form": "銅色型",
+  "kind": "morphs",
+  "rows": [
+   "...k....",
+   ".llll..p",
+   "lesslls.",
+   ".ssskk.p",
+   "..skw..."
+  ],
+  "pal": {
+   "l": "#a8744a",
+   "s": "#d0a47c",
+   "k": "#1a1a1e",
+   "w": "#f6f6f4",
+   "p": "#e8a8b0",
+   "e": "#000"
+  },
+  "hw": 4.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/pempheris-schwenkii/",
+  "note": "來源寫體色從銅色到銀色，是連續的深淺，這裡畫銅色的一端"
+ },
+ {
+  "key": "n44_tripletail",
+  "form": "綠黃色型",
+  "kind": "morphs",
+  "rows": [
+   "...........fff......",
+   ".....ffffffffff.....",
+   "....nnnnnmnffff.....",
+   "..nnnmnnnnnnfff.ffy.",
+   ".nennnnnmnnnmnnffffy",
+   "nnnnnnpynnnnnmnffffy",
+   "ssssnpyyssmssnnffffy",
+   "..sssssssssssff.ffy.",
+   "....sssssssffff.....",
+   "......ff...ffff.....",
+   "...........fff......"
+  ],
+  "pal": {
+   "n": "#8c8a40",
+   "m": "#a8a458",
+   "s": "#a0a098",
+   "f": "#5c5a2c",
+   "p": "#d8c878",
+   "y": "#e8c840",
+   "e": "#000"
+  },
+  "hw": 10.0,
+  "hh": 5.5,
+  "share": null,
+  "source": "https://fishbase.se/summary/1077",
+  "note": "背和頭綠黃色的成魚；同一隻也能變深變淺，不一定是固定的色型"
+ },
+ {
+  "key": "n44_tripletail",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...kbb.",
+   ".ybybb.",
+   "yebywbw",
+   ".ybkyb.",
+   "...bkb."
+  ],
+  "pal": {
+   "y": "#d8b040",
+   "e": "#000",
+   "b": "#8a5c2c",
+   "k": "#241c14",
+   "w": "#f6f4ec"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/",
+  "note": "黃、褐、黑斑駁、白色胸鰭、尾鰭白邊；大小照馬尾藻裡採到的幼魚平均 7.3 公分（4.5～11.5 公分，https://aquila.usm.edu/gcr/vol13/iss1/7/）算出 7 像素"
+ },
+ {
+  "key": "n45_pocillopora",
+  "form": "粉紅色型",
+  "kind": "morphs",
+  "rows": [
+   "b.p.b.p",
+   "bpb.bpb",
+   ".bbpbb.",
+   "..bbb..",
+   "...b..."
+  ],
+  "pal": {
+   "b": "#cc7890",
+   "p": "#f4c0cc"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://link.springer.com/article/10.1007/BF00349113",
+  "note": "大堡礁獨樹島：3 公尺以深粉紅型較多，1 公尺以淺褐色型較多（來源摘要沒有比例）"
+ },
+ {
+  "key": "n45_pocillopora",
+  "form": "偏綠色型",
+  "kind": "morphs",
+  "rows": [
+   "b.p.b.p",
+   "bpb.bpb",
+   ".bbpbb.",
+   "..bbb..",
+   "...b..."
+  ],
+  "pal": {
+   "b": "#7c9458",
+   "p": "#c4d49c"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Pocillopora_damicornis",
+  "note": ""
+ },
+ {
+  "key": "n45_pocillopora",
+  "form": "黃褐色型",
+  "kind": "morphs",
+  "rows": [
+   "b.p.b.p",
+   "bpb.bpb",
+   ".bbpbb.",
+   "..bbb..",
+   "...b..."
+  ],
+  "pal": {
+   "b": "#b08c3c",
+   "p": "#e4cc88"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Pocillopora_damicornis",
+  "note": ""
+ },
+ {
+  "key": "n45_heliopora",
+  "form": "藍綠色團塊型",
+  "kind": "morphs",
+  "rows": [
+   "..ggg...",
+   ".gtgggt.",
+   "ggggtggg",
+   "gtggggtg",
+   ".dddddd."
+  ],
+  "pal": {
+   "g": "#5c9490",
+   "d": "#46706e",
+   "t": "#8cbcb4"
+  },
+  "hw": 4.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.livingoceansfoundation.org/blue-coral/",
+  "note": "團塊狀、表面有疙瘩、藍綠色"
+ },
+ {
+  "key": "n45_ophiocoma",
+  "form": "淡褐色型",
+  "kind": "morphs",
+  "rows": [
+   "b.k.b",
+   ".kdk.",
+   "k...k"
+  ],
+  "pal": {
+   "k": "#8a7052",
+   "b": "#dcc8a4",
+   "d": "#b09470"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Ophiocoma_scolopendrina",
+  "note": "來源寫背面從斑駁的黑色到淡褐色，是連續的深淺，這裡畫淡褐色的一端"
+ },
+ {
+  "key": "n45_lamprometra",
+  "form": "褐白環帶型",
+  "kind": "morphs",
+  "rows": [
+   "g.g.g.g",
+   ".wwwww.",
+   "..ggg..",
+   "...k..."
+  ],
+  "pal": {
+   "g": "#7a4a30",
+   "w": "#eef0e4",
+   "k": "#5a4a3a"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://micronesica.org/sites/default/files/ecology_and_distrubution_of_the_shallow-water_crinoids_of_palau_and_guam_micronesica_vol._16_no._1_june_1980o.pdf",
+  "note": ""
+ },
+ {
+  "key": "n45_lamprometra",
+  "form": "橘白環帶型",
+  "kind": "morphs",
+  "rows": [
+   "g.g.g.g",
+   ".wwwww.",
+   "..ggg..",
+   "...k..."
+  ],
+  "pal": {
+   "g": "#d87838",
+   "w": "#eef0e4",
+   "k": "#5a4a3a"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://micronesica.org/sites/default/files/ecology_and_distrubution_of_the_shallow-water_crinoids_of_palau_and_guam_micronesica_vol._16_no._1_june_1980o.pdf",
+  "note": ""
+ }
+]
