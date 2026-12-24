@@ -17,6 +17,7 @@ export function updateTouchUI(): void { $('touch').classList.toggle('hidden', !(
 export function showScreen(id: Screen): void {
   $('panel').classList.toggle('hidden', !id); $('panel').classList.toggle('res', id === 'scrResult');
   if (id !== 'scrResult') RES.on = false;
+  hideDexCard();
   if (id === 'scrMenu') { $('lobbyList').innerHTML = ''; $('scrMenu').classList.remove('invited'); }   // 改名改到一半就離開：不要留到下一個房間；加入失敗也回到一般的主選單，才能開房間或改房間碼
   for (const s of ['scrMenu', 'scrLobby', 'scrResult']) $(s).classList.toggle('hidden', s !== id);
   $('hud').classList.toggle('hidden', !!id); $('btnSnd').classList.toggle('hidden', !!id);
@@ -118,21 +119,52 @@ function renderDex(thisGame: string[]): void {
   { const L0 = RES.res[0]?.log, tt = document.getElementById('resTitle'); if (tt && L0) tt.innerHTML = (L0.seed < 0 ? '上岸結算' : '上船結算') + (L0.night ? '<small>（夜潛）</small>' : ''); }
   $('dexTitle').textContent = `圖鑑 ${have}／${total}` + (fresh.size ? `（這一局新解鎖 ${fresh.size} 種）` : '');
   box.textContent = '';
-  let no = 0;
-  SPECIES.forEach((s, i) => {
-    if (s.parked) return;
-    no++;
-    const sp = CREATURES[i], cvs = document.createElement('canvas'), sc = Math.min(2, 22 / sp.h, 50 / sp.w), got = all.has(s.key);
-    cvs.width = sp.w; cvs.height = sp.h; cvs.style.width = Math.round(sp.w * sc) + 'px'; cvs.style.height = Math.round(sp.h * sc) + 'px';
-    const x = cvs.getContext('2d')!;
-    x.drawImage(sp.r, 0, 0);
-    if (!got) { x.globalCompositeOperation = 'source-in'; x.fillStyle = '#000'; x.fillRect(0, 0, sp.w, sp.h); }   // 沒摸過的是黑色剪影
-    const cell = document.createElement('div');
-    cell.className = fresh.has(s.key) ? 'new' : got ? 'ok' : 'no';
-    const num = document.createElement('b'); num.textContent = 'No.' + String(no).padStart(3, '0');
-    cell.appendChild(num); cell.appendChild(cvs); cell.appendChild(document.createTextNode(got ? s.name : '？？？'));
+  dexNo().forEach((no, key) => {
+    const got = all.has(key), cell = dexCell(key, no, got);
+    cell.className = fresh.has(key) ? 'new' : got ? 'ok' : 'no';
     box.appendChild(cell);
   });
+}
+/** 圖鑑編號：照物種清單的順序，暫時不出現的不佔編號 */
+const dexNo = () => new Map(SPECIES.filter(s => !s.parked).map((s, i) => [s.key, i + 1]));
+/** 圖鑑的一格：編號、圖、名字。圖最大放到 maxW × maxH */
+function dexCell(key: string, no: number, got: boolean, maxSc = 2, maxW = 50, maxH = 22): HTMLElement {
+  const i = SPECIES.findIndex(s => s.key === key), sp = CREATURES[i], cvs = document.createElement('canvas'), sc = Math.min(maxSc, maxH / sp.h, maxW / sp.w);
+  cvs.width = sp.w; cvs.height = sp.h; cvs.style.width = Math.round(sp.w * sc) + 'px'; cvs.style.height = Math.round(sp.h * sc) + 'px';
+  const x = cvs.getContext('2d')!;
+  x.drawImage(sp.r, 0, 0);
+  if (!got) { x.globalCompositeOperation = 'source-in'; x.fillStyle = '#000'; x.fillRect(0, 0, sp.w, sp.h); }   // 沒摸過的是黑色剪影
+  const cell = document.createElement('div'), num = document.createElement('b');
+  num.textContent = 'No.' + String(no).padStart(3, '0');
+  cell.append(num, cvs, got ? SPECIES[i].name : '？？？');
+  return cell;
+}
+
+/* ---------- 日誌裡的生物名字：滑鼠停上去（手機是點一下），旁邊浮出那一種的圖鑑 ---------- */
+let popFor: HTMLElement | null = null;
+export function hideDexCard(): void { popFor?.classList.remove('on'); popFor = null; $('dexCard').classList.add('hidden'); }
+function showDexCard(chip: HTMLElement): void {
+  const key = chip.dataset.key!, no = dexNo().get(key);
+  if (!no) return;
+  hideDexCard();
+  const card = $('dexCard'), r = chip.getBoundingClientRect(), gap = 6;
+  card.replaceChildren(dexCell(key, no, true, 6, 180, 110));
+  card.classList.remove('hidden'); chip.classList.add('on'); popFor = chip;
+  const w = card.offsetWidth, h = card.offsetHeight;
+  card.style.left = Math.max(gap, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - gap)) + 'px';
+  card.style.top = (r.top - h - gap >= gap ? r.top - h - gap : Math.min(r.bottom + gap, innerHeight - h - gap)) + 'px';   // 上面放不下才放下面：手指點的時候下面會被手擋住
+}
+export function initDexCard(): void {
+  const chipOf = (e: Event) => (e.target as HTMLElement).closest<HTMLElement>('#diveLog [data-key]'), res = $('scrResult');
+  let mouse = false;   // 觸控點一下，瀏覽器也會補送滑鼠事件，所以看 pointerType 才知道是不是真的滑鼠
+  res.addEventListener('pointerdown', e => { mouse = e.pointerType === 'mouse'; });
+  // 用 move 不用 over：捲動會收起小卡，滑鼠還停在同一個名字上時，動一下就要能再打開
+  res.addEventListener('pointermove', e => { const c = chipOf(e); if (e.pointerType === 'mouse' && c && c !== popFor) showDexCard(c); });
+  res.addEventListener('pointerout', e => { if (e.pointerType === 'mouse') hideDexCard(); });
+  // 掛在結算卡片上，不掛在 document：iPhone 點到不是按鈕的地方，click 不會傳到 document，就關不掉
+  res.addEventListener('click', e => { const c = chipOf(e), again = !mouse && c === popFor; hideDexCard(); if (c && !again) showDexCard(c); });
+  document.addEventListener('scroll', hideDexCard, true);   // 名字捲走了，卡片不能留在原地
+  addEventListener('resize', hideDexCard);
 }
 
 /** 規則的分類（只有電腦版有分類按鈕；手機五類全部攤開） */
@@ -142,6 +174,7 @@ export function showRules(n: number): void {
 }
 /** 結算的兩頁：0 名次＋圖鑑、1 潛水日誌。收起來用 off 不用 hidden：電腦版的名次在左欄，換頁時要留著 */
 export function showResultPage(n: number): void {
+  hideDexCard();
   $('scrResult').dataset.pg = String(n);   // 哪一頁顯示哪些東西看版面是一欄還是兩欄，寫在 index.html 的樣式裡
   $('resBody').scrollTop = 0;
   $('resTabs').querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === n));
@@ -189,7 +222,7 @@ function renderLog(me: Result | undefined, res: Result[]): void {
     row('氣瓶', `${L.airIn} → ${L.airOut} bar（用了 ${L.airIn - L.airOut} bar）`) +
     row('潛伴', buddies) +
     row('結果', me.out ? `沒上${L.seed < 0 ? '岸' : '船'}（離教練 ${me.dist} m）` : L.seed < 0 ? '有上岸' : '有上船', me.out ? 'neg' : 'pos') +
-    `<h3>摸到的生物（${touched.length} 種）</h3><div class="chips">${touched.map(([k, n]) => `<i>${nameOf(k)} ×${n}</i>`).join('') || '<i class="dim">沒有</i>'}</div>` +
+    `<h3>摸到的生物（${touched.length} 種）</h3><div class="chips">${touched.map(([k, n]) => `<i data-key="${k}">${nameOf(k)} ×${n}</i>`).join('') || '<i class="dim">沒有</i>'}</div>` +
     `<h3>看到沒摸的（${L.seen.length} 種）</h3><div class="chips">${L.seen.map(k => `<i class="dim">${nameOf(k)}</i>`).join('') || '<i class="dim">沒有</i>'}</div>`;
   $('resMoney').innerHTML = money;
 }
