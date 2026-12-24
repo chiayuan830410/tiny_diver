@@ -1,0 +1,1158 @@
+{
+ "turtle": {
+  "findings": {
+   "carapace": {
+    "text": "底色：褐、深褐、橄欖、橄欖綠、銅褐到紅褐、黑褐都有紀錄；Hirth 直接寫同一族群的不同個體、不同體型會不一樣。花紋：放射條紋、斑駁、波浪、素色都有。\n年齡：剛孵化近黑色、白邊 → 未成熟的褐色帶放射紋 → 成龜是素色、條紋或斑點的大地色系；台灣的保育計畫寫成龜像迷彩、放射紋多半已不明顯。\n個別例子：法屬玻里尼西亞 30.5 公分是銅褐底加灰黑放射紋、68.5 公分是銅／黃／黑／褐條紋、100 公分是綠褐底加白黃橄欖黑斑；菲律賓有鏽紅褐底加琥珀條紋；PNG 礁區 45～72 公分是褐到深褐、深褐和橄欖灰放射紋。夏威夷的幼龜和亞成龜變化大（黃金、褐、紅褐、黑、橄欖）。\n性別：夏威夷公龜比母龜多變；阿曼灣／塞席爾公龜黃褐斑較少，作者不確定能不能推到整個族群。西太平洋沒有查到公母的數字。\n附著物：PNG 捕到的 34 隻，沒有一隻有明顯藤壺，只有 1 隻背甲有紅藻；仙本那 32 隻有 16 隻（50%）身上有藤壺，但在背甲上的約 3 隻（從附表數的）。所以「長滿藻的綠殼」不是常態。\n各顏色佔幾成：西太平洋沒有查到任何計數。",
+    "sources": [
+     {
+      "url": "http://www.fao.org/docrep/017/c3466e/c3466e.pdf",
+      "title": "Hirth 1971 FAO 綠蠵龜資料總整理",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.widecast.org/Resources/Docs/Pritchard_and_Mortimer_1999_Sea_Turtle_Taxonomy.pdf",
+      "title": "Pritchard & Mortimer 1999 海龜分類與外形",
+      "type": "paper（專家手冊）",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://micronesica.org/sites/default/files/252article2oed.pdf",
+      "title": "巴布亞紐幾內亞 Wuvulu 島礁區水肺調查（Micronesica 1992）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://georgehbalazs.com/wp-content/uploads/2025/04/1130524海龜保育計畫核定版.pdf",
+      "title": "台灣海龜保育計畫（核定版）",
+      "type": "government agency（台灣）",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://turtles.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=7972",
+      "title": "荷蘭自然史博物館 Turtles of the World：綠蠵龜",
+      "type": "museum",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/turtles/species/green-turtle",
+      "title": "昆士蘭政府：綠蠵龜",
+      "type": "government agency",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://storage.googleapis.com/nmfs_odp_swfsc/Publications/Files/TM/SWFSC/NOAA-TM-NMFS-SWFC-7.pdf",
+      "title": "Balazs 1980 夏威夷綠蠵龜資料總整理（NOAA）",
+      "type": "government agency（NOAA）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://ryukyushimpo.jp/national/entry-3324826.html",
+      "title": "琉球新報：綠蠵龜背甲是紅褐色",
+      "type": "news",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://pkukmweb.ukm.my/jsm/pdf_files/SM-PDF-54-4-2025/1.pdf",
+      "title": "馬來西亞仙本那海龜附著生物（2025）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     }
+    ]
+   },
+   "skin": {
+    "text": "PNG 個體：頭頂褐到深褐、前肢上面黑到深褐、頸肩很深的灰；前肢下面淡黃，末端約十來個黑點；腹甲白到淡黃。幼龜頭和前肢的鱗片有細黃邊，FAO 寫會隨年齡消失。",
+    "sources": [
+     {
+      "url": "https://micronesica.org/sites/default/files/252article2oed.pdf",
+      "title": "巴布亞紐幾內亞 Wuvulu 島礁區水肺調查（Micronesica 1992）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://www.fao.org/docrep/pdf/009/t0244e/T0244E04.pdf",
+      "title": "FAO 世界海龜圖鑑（綠蠵龜、東太平洋黑龜）",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://turtles.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=7972",
+      "title": "荷蘭自然史博物館 Turtles of the World：綠蠵龜",
+      "type": "museum",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   },
+   "morphs": {
+    "text": "東太平洋「黑龜」（agassizii 型）：背甲深灰到黑、腹甲灰，尾端較窄。主要在墨西哥到秘魯、加拉巴哥。\n西太平洋確實有，但不是常態：日本沿岸 127 隻裡 18 隻（14.2%）是黑型，包含鳩間島 1、西表島 4、八重山 1（標本）、沖繩本島宜野座 2。這 127 隻主要來自漁業誤捕，還含圈養和標本，不能當成潛水目擊率。Pritchard & Mortimer 寫往西只有稀少的流浪個體。紐西蘭 41 隻裡 13 隻是東太平洋譜系（看基因，不是看顏色）。台灣、菲律賓、帛琉、密克羅尼西亞、大堡礁沒有查到黑型紀錄。\n夏威夷另一回事：成年母龜多數黑色佔背甲八成以上，褐色不到 3%；那是夏威夷，不要套到西太平洋。",
+    "sources": [
+     {
+      "url": "https://georgehbalazs.com/wp-content/uploads/2020/02/Okamoto-and-Kamezaki2014-Morphological-variation-of-Chelonia-mydas-in-Japan.pdf",
+      "title": "Okamoto & Kamezaki 2014 日本沿岸綠蠵龜外形變異",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.widecast.org/Resources/Docs/Pritchard_and_Mortimer_1999_Sea_Turtle_Taxonomy.pdf",
+      "title": "Pritchard & Mortimer 1999 海龜分類與外形",
+      "type": "paper（專家手冊）",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://repository.library.noaa.gov/view/noaa/60025/noaa_60025_DS1.pdf",
+      "title": "Álvarez-Varas 等 2021 太平洋綠蠵龜譜系與外形",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.fao.org/docrep/pdf/009/t0244e/T0244E04.pdf",
+      "title": "FAO 世界海龜圖鑑（綠蠵龜、東太平洋黑龜）",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://storage.googleapis.com/nmfs_odp_swfsc/Publications/Files/CR/2014/2014Sampson.pdf",
+      "title": "Sampson 等 2014 東太平洋覓食場黑／黃型計數",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://storage.googleapis.com/nmfs_odp_swfsc/Publications/Files/TM/SWFSC/NOAA-TM-NMFS-SWFC-7.pdf",
+      "title": "Balazs 1980 夏威夷綠蠵龜資料總整理（NOAA）",
+      "type": "government agency（NOAA）",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   },
+   "shape": {
+    "text": "背甲平滑、寬卵形、鱗片不重疊、邊緣不成鋸齒。頭圓、嘴鈍，前額鱗 1 對，每隻鰭肢通常 1 爪。\n體高／甲長：野外綠蠵龜沒有查到量測值。能用的旁證：約 2 個月大的 3 隻是 0.41；圖鑑網站 91～122 公分對 36～48 公分，約 0.39（沒交代出處）；別種的赤蠵龜 0.44（小）→0.41→0.36（成龜）。建議畫 0.38～0.41（估計）。夏威夷約 65 公分以下沒有看過高拱形的。\n頭長約甲長 20%。前肢長：加勒比海 86 隻的迴歸 0.4342×甲長＋3.38 公分，換算 45 公分的約 0.51、90 公分的約 0.47（我換算的，不同海域）；約 2 個月大的是 0.59。腹甲比背甲短，約甲長的 0.8（同一份迴歸）。",
+    "sources": [
+     {
+      "url": "https://www.widecast.org/Resources/Docs/Pritchard_and_Mortimer_1999_Sea_Turtle_Taxonomy.pdf",
+      "title": "Pritchard & Mortimer 1999 海龜分類與外形",
+      "type": "paper（專家手冊）",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/turtles/species/green-turtle",
+      "title": "昆士蘭政府：綠蠵龜",
+      "type": "government agency",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.fao.org/docrep/pdf/009/t0244e/T0244E04.pdf",
+      "title": "FAO 世界海龜圖鑑（綠蠵龜、東太平洋黑龜）",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://academic.oup.com/iob/article/8/1/obag017/8661871",
+      "title": "幼海龜水中轉彎研究（體高、前肢比例，3 隻約 2 個月大綠蠵龜）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.gov.ai/document/fisheries/AFMR%20Research%20Bulletin%2004%20(2016)%20-%20Turtle%20Biometric%20Report%202015.pdf",
+      "title": "安圭拉（加勒比海）海龜量測報告",
+      "type": "government agency",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://dimensions.com/element/green-sea-turtle-chelonia-mydas",
+      "title": "Dimensions.com 綠蠵龜",
+      "type": "guide site",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4668024",
+      "title": "赤蠵龜體高／甲長（別種，只作對照）",
+      "type": "paper",
+      "aboutThisSpecies": false,
+      "note": "不是這個物種（赤蠵龜）"
+     },
+     {
+      "url": "https://storage.googleapis.com/nmfs_odp_swfsc/Publications/Files/TM/SWFSC/NOAA-TM-NMFS-SWFC-7.pdf",
+      "title": "Balazs 1980 夏威夷綠蠵龜資料總整理（NOAA）",
+      "type": "government agency（NOAA）",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   },
+   "sizes": {
+    "text": "潛水員在礁區看到的大多是 45～55 公分，不是 90 公分。八重山平均 54.8（37.5～103.5），最多的是 45～50；北馬里亞納平均 51.6（33.6～91.6）；菲律賓 Oslob 平均約 55；PNG 平均 49；大堡礁三處平均 50～55（這是曲線甲長）。蘭嶼產卵母龜曲線甲長平均 103.9 公分（引自 PMC6875684 的表）。公龜 79.4、母龜 82.1 公分以上算成熟體型（小笠原標準）。全長（含頭尾）對甲長的比例沒有查到。",
+    "sources": [
+     {
+      "url": "https://int-res.com/articles/meps2023/716/m716p093.pdf",
+      "title": "八重山覓食場綠蠵龜（MEPS 2023）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://repository.library.noaa.gov/view/noaa/54795/noaa_54795_DS1.pdf",
+      "title": "北馬里亞納近岸捕捉調查（NOAA）",
+      "type": "government agency／paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://repository.library.noaa.gov/view/noaa/65252/noaa_65252_DS1.pdf",
+      "title": "菲律賓 Oslob 綠蠵龜覓食群（2019）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://micronesica.org/sites/default/files/252article2oed.pdf",
+      "title": "巴布亞紐幾內亞 Wuvulu 島礁區水肺調查（Micronesica 1992）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6166616/table/table-1",
+      "title": "大堡礁三處覓食場綠蠵龜（PeerJ 2018 表 1）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6875684",
+      "title": "土耳其產卵綠蠵龜研究（表 1 引用蘭嶼數字）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   },
+   "stages": {
+    "text": "成龜的比例：八重山 4／104（3.8%）；北馬里亞納捕捉約 0.6%（兩種海龜合計 638 隻）；大堡礁三處合計 278 隻＝幼龜 224（81%）、亞成龜 50（18%）、成龜 4（1.4%）；PNG 173 隻全部未成熟；馬里亞納目視 599 隻＝幼龜 68%、幼或成分不出 17%、成龜 12%。台灣的調查沒有讀到成龜比例。",
+    "sources": [
+     {
+      "url": "https://int-res.com/articles/meps2023/716/m716p093.pdf",
+      "title": "八重山覓食場綠蠵龜（MEPS 2023）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://repository.library.noaa.gov/view/noaa/54795/noaa_54795_DS1.pdf",
+      "title": "北馬里亞納近岸捕捉調查（NOAA）",
+      "type": "government agency／paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6166616/table/table-1",
+      "title": "大堡礁三處覓食場綠蠵龜（PeerJ 2018 表 1）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://micronesica.org/sites/default/files/252article2oed.pdf",
+      "title": "巴布亞紐幾內亞 Wuvulu 島礁區水肺調查（Micronesica 1992）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://www.micronesica.org/sites/default/files/97-118_kolinski_371.pdf",
+      "title": "馬里亞納南段島弧目視調查（Kolinski 等，Micronesica）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   }
+  },
+  "looks": [
+   {
+    "name": "幼龜・褐底放射紋",
+    "draw": "深褐底，每片鱗甲從後下角往前散出深褐和橄欖灰的細條紋；頭和前肢深褐，鱗片間有細淡黃邊；腹面淡黃白。代表長度 48 公分。",
+    "colors": {
+     "base": "#5a4a2c",
+     "dark": "#33291a",
+     "ray": "#8a8560",
+     "skin": "#3f352a",
+     "scaleEdge": "#c9b98a",
+     "under": "#ece2b4"
+    },
+    "stage": "幼龜（未成熟）",
+    "lengthCm": [
+     37,
+     65
+    ],
+    "lengthKind": "直線背甲長（不含頭）",
+    "share": 0.45,
+    "basis": "estimate",
+    "evidence": "PNG 礁區個體的描述、Pritchard & Mortimer 對未成熟個體的通則都是「褐色加放射紋」，所以給最大份。顏色的份額是估計。",
+    "stageBasis": "幼龜合計 0.68 有來源。年齡段的比例有來源：馬里亞納南段島弧目視調查 599 隻＝幼龜 68%、分不出幼或成 17%、成龜 12%、不明 3%。",
+    "region": "",
+    "sources": [
+     {
+      "url": "https://micronesica.org/sites/default/files/252article2oed.pdf",
+      "title": "巴布亞紐幾內亞 Wuvulu 島礁區水肺調查（Micronesica 1992）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://www.widecast.org/Resources/Docs/Pritchard_and_Mortimer_1999_Sea_Turtle_Taxonomy.pdf",
+      "title": "Pritchard & Mortimer 1999 海龜分類與外形",
+      "type": "paper（專家手冊）",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://www.micronesica.org/sites/default/files/97-118_kolinski_371.pdf",
+      "title": "馬里亞納南段島弧目視調查（Kolinski 等，Micronesica）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://int-res.com/articles/meps2023/716/m716p093.pdf",
+      "title": "八重山覓食場綠蠵龜（MEPS 2023）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "幼龜・紅褐琥珀紋",
+    "draw": "銅紅褐底，琥珀黃條紋和少量灰黑放射紋，比褐底那款明顯偏紅、偏亮；頭和前肢深褐、淡黃鱗邊；腹面淡黃。代表長度 45 公分。",
+    "colors": {
+     "base": "#7a4526",
+     "dark": "#33241c",
+     "ray": "#c98a3c",
+     "skin": "#4a3324",
+     "scaleEdge": "#d8bd84",
+     "under": "#f0e4b0"
+    },
+    "stage": "幼龜（未成熟）",
+    "lengthCm": [
+     30,
+     65
+    ],
+    "lengthKind": "直線背甲長（不含頭）",
+    "share": 0.23,
+    "basis": "estimate",
+    "evidence": "菲律賓（鏽紅褐＋琥珀條紋）、法屬玻里尼西亞（銅褐＋灰黑放射紋）、琉球新報（紅褐色）都有寫，但沒有人數過，份額是估計。",
+    "stageBasis": "同上，幼龜合計 0.68 有來源。",
+    "region": "",
+    "sources": [
+     {
+      "url": "http://www.fao.org/docrep/017/c3466e/c3466e.pdf",
+      "title": "Hirth 1971 FAO 綠蠵龜資料總整理",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://ryukyushimpo.jp/national/entry-3324826.html",
+      "title": "琉球新報：綠蠵龜背甲是紅褐色",
+      "type": "news",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.micronesica.org/sites/default/files/97-118_kolinski_371.pdf",
+      "title": "馬里亞納南段島弧目視調查（Kolinski 等，Micronesica）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "亞成龜・橄欖雜色",
+    "draw": "橄欖綠褐底，鱗甲上混著短的黃、銅褐、黑條紋，放射感還在但開始碎成斑；鱗片淡邊變細。代表長度 70 公分。",
+    "colors": {
+     "base": "#66663a",
+     "dark": "#2e2a1c",
+     "ray": "#a8904a",
+     "accent": "#7d5230",
+     "skin": "#453d2e",
+     "under": "#ece0ac"
+    },
+    "stage": "亞成龜",
+    "lengthCm": [
+     65,
+     80
+    ],
+    "lengthKind": "直線背甲長（不含頭）",
+    "share": 0.17,
+    "basis": "estimate",
+    "evidence": "68.5 公分個體的描述是銅／黃／黑／褐條紋；昆士蘭政府寫橄欖綠底、常雜褐、紅褐、黑。",
+    "stageBasis": "0.17 取自馬里亞納「分不出幼或成」的 17%，把它當亞成龜是我的解讀；大堡礁的亞成龜是 18%，很接近。",
+    "region": "",
+    "sources": [
+     {
+      "url": "http://www.fao.org/docrep/017/c3466e/c3466e.pdf",
+      "title": "Hirth 1971 FAO 綠蠵龜資料總整理",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/turtles/species/green-turtle",
+      "title": "昆士蘭政府：綠蠵龜",
+      "type": "government agency",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.micronesica.org/sites/default/files/97-118_kolinski_371.pdf",
+      "title": "馬里亞納南段島弧目視調查（Kolinski 等，Micronesica）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6166616/table/table-1",
+      "title": "大堡礁三處覓食場綠蠵龜（PeerJ 2018 表 1）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "成龜・迷彩斑駁",
+    "draw": "綠褐底，不規則的黃、橄欖、黑、少量灰白斑塊，像迷彩；不要畫整齊的放射線；頭和前肢素深褐、幾乎沒有淡邊；腹面黃。代表長度 90 公分。",
+    "colors": {
+     "base": "#5f6240",
+     "dark": "#2f2c20",
+     "spot": "#a59a62",
+     "accent": "#d2caa0",
+     "skin": "#4a4334",
+     "under": "#e6d698"
+    },
+    "stage": "成龜",
+    "lengthCm": [
+     82,
+     105
+    ],
+    "lengthKind": "直線背甲長（不含頭）",
+    "share": 0.08,
+    "basis": "estimate",
+    "evidence": "台灣保育計畫寫成龜斑駁如迷彩、放射紋多不明顯；100 公分個體是綠褐底多色斑。兩種成龜花紋怎麼分是估計。",
+    "stageBasis": "成龜合計 0.12 有來源（馬里亞納目視）；其他地方更低：八重山 3.8%、大堡礁 1.4%。",
+    "region": "",
+    "sources": [
+     {
+      "url": "https://georgehbalazs.com/wp-content/uploads/2025/04/1130524海龜保育計畫核定版.pdf",
+      "title": "台灣海龜保育計畫（核定版）",
+      "type": "government agency（台灣）",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "http://www.fao.org/docrep/017/c3466e/c3466e.pdf",
+      "title": "Hirth 1971 FAO 綠蠵龜資料總整理",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.micronesica.org/sites/default/files/97-118_kolinski_371.pdf",
+      "title": "馬里亞納南段島弧目視調查（Kolinski 等，Micronesica）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "成龜・素深褐",
+    "draw": "整片深褐到橄欖褐，只有鱗甲接縫稍深，幾乎沒有花紋；頭和前肢同色。代表長度 90 公分。",
+    "colors": {
+     "base": "#4f4029",
+     "dark": "#352b1c",
+     "spot": "#655337",
+     "skin": "#3d3327",
+     "under": "#e2d08e"
+    },
+    "stage": "成龜",
+    "lengthCm": [
+     82,
+     105
+    ],
+    "lengthKind": "直線背甲長（不含頭）",
+    "share": 0.04,
+    "basis": "estimate",
+    "evidence": "Pritchard & Mortimer 寫成龜有素色、條紋、斑點三種；紅海有整片土褐色成龜的紀錄。多常見沒有來源。",
+    "stageBasis": "成龜合計 0.12 有來源，同上。",
+    "region": "",
+    "sources": [
+     {
+      "url": "https://www.widecast.org/Resources/Docs/Pritchard_and_Mortimer_1999_Sea_Turtle_Taxonomy.pdf",
+      "title": "Pritchard & Mortimer 1999 海龜分類與外形",
+      "type": "paper（專家手冊）",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "http://www.fao.org/docrep/017/c3466e/c3466e.pdf",
+      "title": "Hirth 1971 FAO 綠蠵龜資料總整理",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.micronesica.org/sites/default/files/97-118_kolinski_371.pdf",
+      "title": "馬里亞納南段島弧目視調查（Kolinski 等，Micronesica）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "黑色型",
+    "draw": "背甲深灰到黑，最多幾個淡灰褐點；頭和前肢全黑；腹面是灰色（和其他款最大的差別）；背甲後段收得較窄。代表長度 64 公分。",
+    "colors": {
+     "base": "#2c2a26",
+     "dark": "#17150f",
+     "spot": "#4a473c",
+     "skin": "#26241f",
+     "under": "#8f8c82"
+    },
+    "stage": "亞成龜到成龜",
+    "lengthCm": [
+     44,
+     92
+    ],
+    "lengthKind": "直線背甲長（不含頭）",
+    "share": 0.03,
+    "basis": "estimate",
+    "evidence": "日本沿岸 127 隻有 18 隻（14.2%），但樣本是漁業誤捕加圈養、標本，日本以外的西太平洋沒查到，而且有專書說往西只是稀少流浪個體，所以往下壓到 0.03。",
+    "stageBasis": "沒有年齡段來源；日本黑型直線甲長平均 64.1 公分（43.8～92.3）。",
+    "region": "日本（含琉球、八重山）和東太平洋；台灣、菲律賓、帛琉、大堡礁沒查到。遊戲不分海域時可以保留 0.03 或拿掉。",
+    "sources": [
+     {
+      "url": "https://georgehbalazs.com/wp-content/uploads/2020/02/Okamoto-and-Kamezaki2014-Morphological-variation-of-Chelonia-mydas-in-Japan.pdf",
+      "title": "Okamoto & Kamezaki 2014 日本沿岸綠蠵龜外形變異",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.widecast.org/Resources/Docs/Pritchard_and_Mortimer_1999_Sea_Turtle_Taxonomy.pdf",
+      "title": "Pritchard & Mortimer 1999 海龜分類與外形",
+      "type": "paper（專家手冊）",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://www.fao.org/docrep/pdf/009/t0244e/T0244E04.pdf",
+      "title": "FAO 世界海龜圖鑑（綠蠵龜、東太平洋黑龜）",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://storage.googleapis.com/nmfs_odp_swfsc/Publications/Files/CR/2014/2014Sampson.pdf",
+      "title": "Sampson 等 2014 東太平洋覓食場黑／黃型計數",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "conflicts": [
+   "黑型在西太平洋有多少：日本樣本 14.2%，Pritchard & Mortimer 說只是稀少流浪個體。日本作者也承認可能是遠距離漂來的。",
+   "腹面顏色：FAO 寫太平洋族群腹甲深灰藍綠；PNG 現場個體、日本普通型都是白到淡黃。採用現場描述，灰色只給黑色型。",
+   "成龜比例差很多：馬里亞納目視 12%，八重山 3.8%、大堡礁 1.4%。目視是遠看估大小，捕捉會漏掉大隻的。我用目視的 12%，因為最接近潛水員看到的；想照捕捉數字就把成龜降到 0.04。",
+   "夏威夷成年母龜多數偏黑，跟西太平洋「褐、橄欖」的描述不同，是地區差異。"
+  ],
+  "notFound": [
+   "西太平洋各種背甲顏色佔幾成（沒有查到任何計數）",
+   "野外綠蠵龜的體高／甲長量測值（只有 2 個月大幼龜和圖鑑網站）",
+   "全長對甲長的比例",
+   "台灣、小琉球的成龜／亞成龜比例和甲長分布（TurtleSpot 2025 論文 PMC11931839 連試幾次都讀不到，建議之後補讀）",
+   "台灣、菲律賓、帛琉、大堡礁的黑色型紀錄",
+   "西太平洋公母顏色差異的數字"
+  ],
+  "vsCurrentGame": [
+   "資料寫「常見 90 公分」：那是成龜，礁區調查平均 49～55 公分。",
+   "主圖是成龜配整齊放射紋：放射紋是未成熟個體的特徵，成龜多半斑駁或素色。",
+   "體高／殼長 0.44（8／18 格）；建議 0.38～0.41。",
+   "腹面黃色那一排畫到頭的下面、比背甲還長；實際腹甲比背甲短，約 0.8 倍。",
+   "偏黑型的地區寫「東太平洋、加拉巴哥」不完整：日本（含八重山）也有；而且腹面應該是灰色，不是現在的米黃色。",
+   "先前的比例是未成熟 0.962／成龜 0.038（八重山捕捉）；這次改用目視調查的 0.12，要用哪個可以選。"
+  ]
+ },
+ "hawksbill": {
+  "findings": {
+   "carapace": {
+    "text": "底色：琥珀、褐、紅褐、橄欖綠、黑都有；花紋是扇形／放射條紋、雲斑、黑底散斑。多個來源寫「個體差異很大」。\n年齡：剛孵化褐到近黑 → 幼龜和較年輕的成龜琥珀褐花紋最鮮明（薩摩亞的幼龜從淺褐到黑，常有黃條紋和斑）→ 成龜深褐、黃紋變淡；所羅門群島成龜越老越黑。Bell 引 Pritchard & Mortimer，寫星芒花紋從淡黃、經紅綠、到深褐。\nPNG 礁區個體（31～49 公分）：大部分是黑色，散著淡橄欖灰、黃、偶爾褐色的斑。所以小隻的不一定是亮琥珀色。\n托雷斯海峽：同一座島顏色一致，島和島之間差很多。\n性別：公龜色素比母龜濃（Deraniyagala 1939、Marquez 1970），沒有數字；保育團體網站寫「較鮮豔」。\n附著物：PNG 檢查過的每一隻，背甲和腹甲都長了大片紅藻（捕到 9 隻）；仙本那 4 隻有 2 隻背甲有藻。大堡礁常見大型藤壺，沒有百分比。\n各顏色佔幾成：沒有查到計數。",
+    "sources": [
+     {
+      "url": "https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf",
+      "title": "FAO 世界海龜圖鑑（玳瑁）",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.widecast.org/Resources/Docs/Pritchard_and_Mortimer_1999_Sea_Turtle_Taxonomy.pdf",
+      "title": "Pritchard & Mortimer 1999 海龜分類與外形",
+      "type": "paper（專家手冊）",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://www.fao.org/4/ap937e/ap937e.pdf",
+      "title": "Witzell 1983 FAO 玳瑁資料總整理",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://researchonline.jcu.edu.au/28951/1/JCU_28951_Bell_2012_Thesis.pdf",
+      "title": "Bell 2012 大堡礁北部 Howick 群礁玳瑁（博士論文）",
+      "type": "paper（學位論文）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://micronesica.org/sites/default/files/252article2oed.pdf",
+      "title": "巴布亞紐幾內亞 Wuvulu 島礁區水肺調查（Micronesica 1992）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/turtles/species/hawksbill-turtle",
+      "title": "昆士蘭政府：玳瑁",
+      "type": "government agency",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://australian.museum/learn/animals/reptiles/hawksbill-sea-turtle",
+      "title": "澳洲博物館：玳瑁",
+      "type": "museum",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://pkukmweb.ukm.my/jsm/pdf_files/SM-PDF-54-4-2025/1.pdf",
+      "title": "馬來西亞仙本那海龜附著生物（2025）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://oliveridleyproject.org/?p=1570",
+      "title": "Olive Ridley Project：玳瑁",
+      "type": "guide site（保育團體）",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   },
+   "skin": {
+    "text": "頭和前肢的鱗片黑到深褐，鱗片間有白到黃色的細邊，很明顯；下顎和喉黃色；前肢下面黃色帶醒目黑點；腹甲淡黃，幼龜可能有褐斑。成熟時腹甲會變深橘。",
+    "sources": [
+     {
+      "url": "https://www.fao.org/4/ap937e/ap937e.pdf",
+      "title": "Witzell 1983 FAO 玳瑁資料總整理",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://micronesica.org/sites/default/files/252article2oed.pdf",
+      "title": "巴布亞紐幾內亞 Wuvulu 島礁區水肺調查（Micronesica 1992）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://turtles.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=7974",
+      "title": "荷蘭自然史博物館 Turtles of the World：玳瑁",
+      "type": "museum",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/turtles/species/hawksbill-turtle",
+      "title": "昆士蘭政府：玳瑁",
+      "type": "government agency",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://researchonline.jcu.edu.au/28951/1/JCU_28951_Bell_2012_Thesis.pdf",
+      "title": "Bell 2012 大堡礁北部 Howick 群礁玳瑁（博士論文）",
+      "type": "paper（學位論文）",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   },
+   "morphs": {
+    "text": "沒有像綠蠵龜那樣有名字的黑色型。FAO 寫東太平洋有些個體接近全黑，但整理資料的 Witzell 引用的作者意見不一致。舊分類把印度太平洋叫 bissa（頭和前肢幾乎全黑、背甲較心形），博物館自己註明這些特徵用處不大，後來的研究也無法確認。東太平洋的偏黑個體沒有做成一款。",
+    "sources": [
+     {
+      "url": "https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf",
+      "title": "FAO 世界海龜圖鑑（玳瑁）",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.fao.org/4/ap937e/ap937e.pdf",
+      "title": "Witzell 1983 FAO 玳瑁資料總整理",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://turtles.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=7974",
+      "title": "荷蘭自然史博物館 Turtles of the World：玳瑁",
+      "type": "museum",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   },
+   "shape": {
+    "text": "比綠蠵龜扁、窄、長。體高／甲長 0.37：佛州野生個體，兩個地點平均 23.3／63.3 和 15.1／40.8 公分（比值是我用平均值算的；體高應該包含腹甲，原文沒確認；大西洋的，印度太平洋沒查到）。圖鑑網站的數字換算是 0.39～0.42，沒交代出處，不採用。\n背甲寬是甲長 70～79%。頭長是甲長 21～33%，平均 27.6%（綠蠵龜約 20%），頭窄，嘴尖而下勾像鳥喙。前額鱗 2 對、每隻鰭肢 2 爪（綠蠵龜 1 對、通常 1 爪）。前肢「中等長度」，沒有查到數字。\n鱗甲重疊：約 5 公分開始、15 公分完全重疊；後緣鋸齒約 28.5 公分時最明顯，到 74 公分左右變鈍、鱗甲也可能變成平接。所以幼龜和亞成龜要畫明顯鋸齒，成龜只留淺淺的。",
+    "sources": [
+     {
+      "url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2023.1199688/full",
+      "title": "佛州野生玳瑁血液與體型（Frontiers 2023）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.dimensions.com/element/hawksbill-sea-turtle-eretmochelys-imbricata",
+      "title": "Dimensions.com 玳瑁",
+      "type": "guide site",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf",
+      "title": "FAO 世界海龜圖鑑（玳瑁）",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.widecast.org/Resources/Docs/Pritchard_and_Mortimer_1999_Sea_Turtle_Taxonomy.pdf",
+      "title": "Pritchard & Mortimer 1999 海龜分類與外形",
+      "type": "paper（專家手冊）",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://www.fao.org/4/ap937e/ap937e.pdf",
+      "title": "Witzell 1983 FAO 玳瑁資料總整理",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://ecos.fws.gov/docs/recovery_plan/931110.pdf",
+      "title": "美國玳瑁復育計畫（大西洋）",
+      "type": "government agency",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://georgehbalazs.com/wp-content/uploads/2025/04/1130524海龜保育計畫核定版.pdf",
+      "title": "台灣海龜保育計畫（核定版）",
+      "type": "government agency（台灣）",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     }
+    ]
+   },
+   "sizes": {
+    "text": "潛水員看到的大多 40～50 公分。八重山 28.9～82.0，最多的是 44～46；北馬里亞納平均 49.7（32.5～74.3）；PNG 平均 42.7（31.8～49.5）。成龜（Howick）母龜平均 84.9、公龜 82.5 公分（曲線甲長）。2017 年北台灣擱淺個體的例子是 41.5～64.5 公分（曲線）。全長對甲長的比例沒有查到。",
+    "sources": [
+     {
+      "url": "https://www.jstage.jst.go.jp/article/hsj1972/14/4/14_4_166/_article/-char/en",
+      "title": "八重山玳瑁體型（Kamezaki & Hirate 1992，摘要）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://core.ac.uk/download/39179173.pdf",
+      "title": "八重山玳瑁追蹤研究（引用 Kamezaki & Hirate）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://repository.library.noaa.gov/view/noaa/54795/noaa_54795_DS1.pdf",
+      "title": "北馬里亞納近岸捕捉調查（NOAA）",
+      "type": "government agency／paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://micronesica.org/sites/default/files/252article2oed.pdf",
+      "title": "巴布亞紐幾內亞 Wuvulu 島礁區水肺調查（Micronesica 1992）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://researchonline.jcu.edu.au/28951/1/JCU_28951_Bell_2012_Thesis.pdf",
+      "title": "Bell 2012 大堡礁北部 Howick 群礁玳瑁（博士論文）",
+      "type": "paper（學位論文）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://conservation.forest.gov.tw/File.aspx?fno=69420",
+      "title": "2017 年北台灣海龜擱淺報告",
+      "type": "government agency（台灣）",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     }
+    ]
+   },
+   "stages": {
+    "text": "Heron 礁成龜約 1%（摘要的成熟比 0.01）；北馬里亞納捕到 36 隻全部未成熟，另外看到 3 隻成龜；PNG 32 隻全部未成熟；八重山多半未成熟；馬爾地夫照片辨識不到 10% 是成龜。例外是大堡礁北部 Howick：648 隻＝成龜 270（42%）、接近成熟 270（42%）、幼龜 108（17%）。",
+    "sources": [
+     {
+      "url": "https://publish.csiro.au/wr/WR9920489",
+      "title": "大堡礁南部 Heron 礁玳瑁（Limpus 1992，摘要）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://repository.library.noaa.gov/view/noaa/54795/noaa_54795_DS1.pdf",
+      "title": "北馬里亞納近岸捕捉調查（NOAA）",
+      "type": "government agency／paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://micronesica.org/sites/default/files/252article2oed.pdf",
+      "title": "巴布亞紐幾內亞 Wuvulu 島礁區水肺調查（Micronesica 1992）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://core.ac.uk/download/39179173.pdf",
+      "title": "八重山玳瑁追蹤研究（引用 Kamezaki & Hirate）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://www.mdpi.com/2076-2615/16/2/307",
+      "title": "馬爾地夫海龜（MDPI Animals，提到照片辨識的成龜比例）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://researchonline.jcu.edu.au/28951/1/JCU_28951_Bell_2012_Thesis.pdf",
+      "title": "Bell 2012 大堡礁北部 Howick 群礁玳瑁（博士論文）",
+      "type": "paper（學位論文）",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   }
+  },
+  "looks": [
+   {
+    "name": "琥珀放射紋",
+    "draw": "琥珀黃底，每片鱗甲從後端散出深褐和黑色扇形條紋；鱗甲一片疊一片，後緣鋸齒明顯；頭和前肢黑褐、鱗片淡黃邊；喉和腹面淡黃。代表長度 45 公分。",
+    "colors": {
+     "base": "#c98a3c",
+     "dark": "#3a2416",
+     "ray": "#7a4a24",
+     "light": "#e6bd6a",
+     "skin": "#2e231b",
+     "scaleEdge": "#dcc68c",
+     "under": "#f0dfa0"
+    },
+    "stage": "幼龜到亞成龜",
+    "lengthCm": [
+     35,
+     65
+    ],
+    "lengthKind": "直線背甲長（不含頭）",
+    "share": 0.33,
+    "basis": "estimate",
+    "evidence": "Pritchard & Mortimer、FAO、澳洲博物館都把琥珀褐花紋當典型，尤其是年輕個體，所以給最大份；份額是估計。",
+    "stageBasis": "未成熟合計 0.88 是估計。成龜比例各地差很多：Heron 礁約 1%、北馬里亞納捕到 36 隻全是未成熟（另外看到 3 隻成龜沒捕到）、PNG 32 隻全未成熟、馬爾地夫照片辨識不到 10%、Howick 群礁 42%。取 0.12 是估計。",
+    "region": "",
+    "sources": [
+     {
+      "url": "https://www.widecast.org/Resources/Docs/Pritchard_and_Mortimer_1999_Sea_Turtle_Taxonomy.pdf",
+      "title": "Pritchard & Mortimer 1999 海龜分類與外形",
+      "type": "paper（專家手冊）",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf",
+      "title": "FAO 世界海龜圖鑑（玳瑁）",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://australian.museum/learn/animals/reptiles/hawksbill-sea-turtle",
+      "title": "澳洲博物館：玳瑁",
+      "type": "museum",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "黑底散斑",
+    "draw": "背甲大部分黑色，零星淡橄欖灰和黃色小斑，不成放射線；頭頂和前肢上面黑色；前肢下面黃底黑點；腹面淡黃；鋸齒明顯。代表長度 43 公分。",
+    "colors": {
+     "base": "#241d18",
+     "dark": "#120e0b",
+     "spot": "#8f8a66",
+     "accent": "#c9a040",
+     "skin": "#1a1613",
+     "scaleEdge": "#b8a878",
+     "under": "#eedc98"
+    },
+    "stage": "幼龜到亞成龜",
+    "lengthCm": [
+     31,
+     65
+    ],
+    "lengthKind": "直線背甲長（不含頭）",
+    "share": 0.25,
+    "basis": "estimate",
+    "evidence": "PNG 礁區個體就是這樣寫的；薩摩亞幼龜的範圍也到黑色；阿爾達布拉各年齡都是黑色。這是離遊戲海域最近的現場描述，所以份額給得高，但仍是估計。",
+    "stageBasis": "同上。",
+    "region": "",
+    "sources": [
+     {
+      "url": "https://micronesica.org/sites/default/files/252article2oed.pdf",
+      "title": "巴布亞紐幾內亞 Wuvulu 島礁區水肺調查（Micronesica 1992）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://www.fao.org/4/ap937e/ap937e.pdf",
+      "title": "Witzell 1983 FAO 玳瑁資料總整理",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "紅褐雲斑",
+    "draw": "褐到橄欖褐底，紅褐、深褐、黑的雲狀斑混在一起，沒有亮琥珀色；頭深褐帶淡邊；鋸齒明顯。代表長度 50 公分。",
+    "colors": {
+     "base": "#6b4a2c",
+     "dark": "#2a1c14",
+     "spot": "#8a4a2a",
+     "light": "#a08a50",
+     "skin": "#33271d",
+     "scaleEdge": "#cdb888",
+     "under": "#ecdca4"
+    },
+    "stage": "幼龜到亞成龜",
+    "lengthCm": [
+     35,
+     70
+    ],
+    "lengthKind": "直線背甲長（不含頭）",
+    "share": 0.2,
+    "basis": "estimate",
+    "evidence": "昆士蘭政府的描述是橄欖綠或褐底、雜紅褐深褐黑；澳洲博物館也列出褐和綠。份額是估計。",
+    "stageBasis": "同上。",
+    "region": "",
+    "sources": [
+     {
+      "url": "https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/turtles/species/hawksbill-turtle",
+      "title": "昆士蘭政府：玳瑁",
+      "type": "government agency",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://australian.museum/learn/animals/reptiles/hawksbill-sea-turtle",
+      "title": "澳洲博物館：玳瑁",
+      "type": "museum",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://researchonline.jcu.edu.au/28951/1/JCU_28951_Bell_2012_Thesis.pdf",
+      "title": "Bell 2012 大堡礁北部 Howick 群礁玳瑁（博士論文）",
+      "type": "paper（學位論文）",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "長紅藻的暗色殼",
+    "draw": "背甲花紋被一層暗紅褐的藻蓋住，只在幾片鱗甲透出一點琥珀；鋸齒邊緣還看得到；頭和前肢乾淨。代表長度 45 公分。",
+    "colors": {
+     "base": "#4a3a30",
+     "dark": "#2a201a",
+     "algae": "#7a4038",
+     "algae2": "#5e5a3c",
+     "skin": "#2a211b",
+     "scaleEdge": "#b8a67c",
+     "under": "#d8c490"
+    },
+    "stage": "幼龜到亞成龜",
+    "lengthCm": [
+     31,
+     65
+    ],
+    "lengthKind": "直線背甲長（不含頭）",
+    "share": 0.1,
+    "basis": "estimate",
+    "evidence": "PNG 檢查過的每一隻都有大片紅藻，仙本那 4 隻有 2 隻背甲有藻；樣本小、別的地方沒有百分比，所以只給 0.10。也可以不當一款，改成疊在其他款上的效果。",
+    "stageBasis": "同上。",
+    "region": "",
+    "sources": [
+     {
+      "url": "https://micronesica.org/sites/default/files/252article2oed.pdf",
+      "title": "巴布亞紐幾內亞 Wuvulu 島礁區水肺調查（Micronesica 1992）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://pkukmweb.ukm.my/jsm/pdf_files/SM-PDF-54-4-2025/1.pdf",
+      "title": "馬來西亞仙本那海龜附著生物（2025）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     }
+    ]
+   },
+   {
+    "name": "成龜・深褐淡紋",
+    "draw": "深褐近黑底，只剩很淡的黃褐條紋；背甲比較長、比較橢圓，後緣鋸齒變淺；頭和前肢深褐到黑、黃色鱗邊；腹面淡黃到橘黃。代表長度 80 公分。",
+    "colors": {
+     "base": "#3e2c1e",
+     "dark": "#20160f",
+     "ray": "#8a6a34",
+     "skin": "#2a2019",
+     "scaleEdge": "#c8a858",
+     "under": "#e8cf88"
+    },
+    "stage": "成龜",
+    "lengthCm": [
+     75,
+     90
+    ],
+    "lengthKind": "直線背甲長（不含頭）",
+    "share": 0.12,
+    "basis": "estimate",
+    "evidence": "薩摩亞：成龜深褐帶淡黃紋；所羅門：越老越黑；Bell：花紋最後變深褐。",
+    "stageBasis": "成龜比例各地差很多：Heron 礁約 1%、北馬里亞納捕到 36 隻全是未成熟（另外看到 3 隻成龜沒捕到）、PNG 32 隻全未成熟、馬爾地夫照片辨識不到 10%、Howick 群礁 42%。取 0.12 是估計。",
+    "region": "",
+    "sources": [
+     {
+      "url": "https://www.fao.org/4/ap937e/ap937e.pdf",
+      "title": "Witzell 1983 FAO 玳瑁資料總整理",
+      "type": "government agency（FAO）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://researchonline.jcu.edu.au/28951/1/JCU_28951_Bell_2012_Thesis.pdf",
+      "title": "Bell 2012 大堡礁北部 Howick 群礁玳瑁（博士論文）",
+      "type": "paper（學位論文）",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://publish.csiro.au/wr/WR9920489",
+      "title": "大堡礁南部 Heron 礁玳瑁（Limpus 1992，摘要）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     },
+     {
+      "url": "https://repository.library.noaa.gov/view/noaa/54795/noaa_54795_DS1.pdf",
+      "title": "北馬里亞納近岸捕捉調查（NOAA）",
+      "type": "government agency／paper",
+      "aboutThisSpecies": true,
+      "note": "兩種都有"
+     },
+     {
+      "url": "https://www.mdpi.com/2076-2615/16/2/307",
+      "title": "馬爾地夫海龜（MDPI Animals，提到照片辨識的成龜比例）",
+      "type": "paper",
+      "aboutThisSpecies": true,
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "conflicts": [
+   "鱗甲重疊隨年齡怎麼變：FAO 圖鑑寫成熟時最明顯、老了才消失；荷蘭博物館寫幼龜最明顯、隨年齡減弱；Deraniyagala 寫 15 公分完全重疊、74 公分變平接；美國復育計畫寫除了剛孵化和很老的都重疊。共同點：幼龜、亞成龜一定重疊，老個體會變平。",
+   "成龜還有沒有花紋：Pritchard & Mortimer 寫年輕成龜仍有鮮明琥珀紋；Witzell 引薩摩亞寫成龜只剩淡紋。所以成龜畫深褐但保留淡紋。",
+   "公龜：FAO 整理和維基百科寫色素較濃；保育團體寫較鮮豔。沒有數字，沒有做成一款。",
+   "年輕個體的顏色：通論寫鮮明琥珀，PNG 現場寫大部分黑色，所以兩款都放。",
+   "成龜比例 1%（Heron）到 42%（Howick）。",
+   "東太平洋是不是特別黑：FAO 圖鑑說有近全黑個體，Hirth & Carr 1970 說沒有特別的顏色趨勢。"
+  ],
+  "notFound": [
+   "各種背甲顏色佔幾成（沒有查到任何計數）",
+   "印度太平洋玳瑁的體高／甲長（0.37 是佛州的）",
+   "前肢長對甲長的數字",
+   "全長對甲長的比例",
+   "台灣玳瑁的體色描述以外的成龜比例和甲長分布（TurtleSpot 2025 論文讀不到；只知道 2017～2021 年 762 隻個體裡 38 隻是玳瑁）",
+   "公母顏色差異的數字"
+  ],
+  "vsCurrentGame": [
+   "資料寫「常見 80 公分」：那是成龜，礁區調查多半 40～50 公分。",
+   "體高／殼長 0.47（8／17 格），太高；實測是 0.37，要畫扁一點，而且要比綠蠵龜扁。",
+   "現在的亮琥珀配色標成「成龜」：這種鮮明花紋主要是年輕個體；成龜偏深褐。",
+   "SPEC 寫「雄龜顏色比雌龜深」有舊文獻支持，但沒有數字。"
+  ]
+ }
+}

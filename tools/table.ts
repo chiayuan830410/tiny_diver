@@ -4,6 +4,7 @@
 //   學名、體型、深度、棲地、食物、群性、對人、其他習性、遊戲裡的規則  ← tools/info/info.json
 //   日夜  ← tools/diel/diel.json      睡覺方式、睡覺時間  ← tools/sleep/sleep.json
 //   顏色變化  ← research/looks/colors-*.json（重畫時逐種查的）
+//   下一版  ← tools/scope/keep.json（下一版留下的 200 種）
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { lookup, num, readJson } from './format.ts';
 
@@ -52,12 +53,14 @@ function looks(key: string): string {
 
 const cell = (v: Text) => (v || '—').replace(/\|/g, '／').replace(/\n/g, ' ');
 
-const HEAD = ['編號', '生物', '學名', '體型', '深度', '棲地', '食物', '群性', '對人', '日夜', '睡覺方式', '睡覺時間', '其他習性', '顏色變化', '遊戲裡的規則', '金額（萬）'];
+// 下一版只做其中 200 種（2026-12-25 Ken）：名單和分組在 tools/scope/keep.json
+const KEEP = new Map((readJson('tools/scope/keep.json') as { group: string; keys: string[] }[]).flatMap(g => g.keys.map(k => [k, g.group] as const)));
+const HEAD = ['編號', '下一版', '生物', '學名', '體型', '深度', '棲地', '食物', '群性', '對人', '日夜', '睡覺方式', '睡覺時間', '其他習性', '顏色變化', '遊戲裡的規則', '金額（萬）'];
 const rows = SP.map(({ key, name, fine }, n) => {
   const i = INFO[key] ?? {};
   const depth = i.depth_usual ? (i.depth ? i.depth + '；' : '') + '通常 ' + i.depth_usual : cell(i.depth);
   const other = [i.other || i.raw, i.iucn && 'IUCN：' + i.iucn].filter(Boolean).join('；');
-  return [String(n + 1).padStart(3, '0'), name + (PARKED.has(key) ? '（暫時不出現）' : ''), cell(i.sci), cell(i.size), depth, cell(i.habitat), cell(i.diet), cell(i.social), cell(i.human),
+  return [String(n + 1).padStart(3, '0'), KEEP.has(key) ? '**做**（' + KEEP.get(key) + '）' : '不做', name + (PARKED.has(key) ? '（暫時不出現）' : ''), cell(i.sci), cell(i.size), depth, cell(i.habitat), cell(i.diet), cell(i.social), cell(i.human),
     diel(key), ...sleep(key), cell(other), cell(looks(key)), cell(i.rules), num(fine / 10)];
 });
 const table = [`| ${HEAD.join(' | ')} |`, '|' + '---|'.repeat(HEAD.length), ...rows.map(r => `| ${r.join(' | ')} |`)].join('\n');
