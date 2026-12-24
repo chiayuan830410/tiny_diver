@@ -1,8 +1,8 @@
 // 遊戲畫面：只看 state.ts 的 S 來畫，不改遊戲狀態。由後往前一層一層畫。
 import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from '../rules.js';
 import { SPECIES, SP, LeapKind } from '../species.js';
-import { gh, GCOL, feature, landmark, ZONE, solidAt, Landmark, sandY, floorGap } from '../terrain.js';
-import { SURFACE_Y, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT } from '../rules.js';
+import { gh, GCOL, feature, landmark, ZONE, solidAt, Landmark, sandY, floorGap, denFace } from '../terrain.js';
+import { SURFACE_Y, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT, DEN_OUT_PX, MOUTH_PERIOD } from '../rules.js';
 const NIGHT_FIRES: [number, number][] = [[-146, 70], [-30, 34], [-118, 34]];   // 夜潛岸上的光源：營火、兩支火把（位置、亮的半徑）
 import { clamp, hash } from '../util.js';
 import { PH } from '../sim/types.js';
@@ -200,11 +200,11 @@ function bodyPose(v: ViewCreature, ia: number): [number, number, number] | null 
   return [mix(0), mix(1), mix(2)];
 }
 
-/* ---------- 有洞的生物（species 的 den）：尾巴那一端有個石洞，躲的時候整條往後抽進去，時間到再慢慢探出來 ---------- */
-const DEN_IN = 0.2, DEN_OUT = 0.8, DEN_TAIL = 3;   // 抽進去幾秒、探出來幾秒、平常尾巴藏在洞裡幾像素
-interface DenView { x: number; y: number; k: number; at: number; sp: number }   // 洞的位置（身體在家時的中心）；k：縮進去多少（0 全在外面～1 全在洞裡）
+/* ---------- 住在礁石洞裡的生物（species 的 den）：身體後段藏在礁石裡，躲的時候整條往後抽進去，時間到再慢慢探出來 ---------- */
+const DEN_IN = 0.2, DEN_OUT = 0.8;   // 抽進去幾秒、探出來幾秒
+interface DenView { x: number; y: number; k: number; at: number; sp: number }   // 在家時身體的中心；k：縮進去多少（0 平常的樣子～1 全在礁石裡）
 const dens = new Map<number, DenView>();
-/** 畫洞和身體；身體離開洞了（去捕食）只畫洞，回傳 false，身體照平常的畫 */
+/** 畫在家的身體：只畫洞口（礁石的邊）外面的那一段。身體離開洞了（去捕食）回傳 false，照平常的畫 */
 function drawDen(v: ViewCreature, x: number, y: number, cx: number, cy: number, now: number): boolean {
   const [id, sp, , , look, dir] = v.s, s = CREATURES[sp], hide = look === LOOK.HIDE;
   let D = dens.get(id);
@@ -212,17 +212,18 @@ function drawDen(v: ViewCreature, x: number, y: number, cx: number, cy: number, 
   if (!D || D.sp !== sp || (rest && Math.hypot(D.x - x, D.y - y) > 1)) { D = { x, y, k: hide ? 1 : 0, at: now, sp }; dens.set(id, D); }
   const dt = clamp((now - D.at) / 1000, 0, 0.1); D.at = now;
   D.k = clamp(D.k + (hide ? dt / DEN_IN : -dt / DEN_OUT), 0, 1);
-  const home = hide || Math.hypot(D.x - x, D.y - y) <= 1;
-  const left = Math.round(D.x - s.w / 2), top = Math.round(D.y - s.h / 2), m = left + DEN_TAIL;   // m：洞口（往右開）
-  for (let i = 0; i < 9; i++) {   // 石洞：一直欄一直欄畫，底部貼到地面
-    const wx = m - 7 + i, h0 = [3, 1, 0, 0, 0, 0, 0, 1, 2][i], y0 = top - 2 + h0, y1 = top + s.h + clamp(floorGap(S.seed, wx, top + s.h, 8), 0, 8);
-    ctx.fillStyle = '#6d6862'; ctx.fillRect(wx - cx, y0 - cy, 1, y1 - y0);
-    ctx.fillStyle = '#918b83'; ctx.fillRect(wx - cx, y0 - cy, 1, 1);
-    if (i >= 4) { const o = i === 4 ? 1 : 0; ctx.fillStyle = '#0a0d14'; ctx.fillRect(wx - cx, top + o - cy, 1, s.h - o * 2); }
+  if (!hide && Math.hypot(D.x - x, D.y - y) > 1) return false;
+  const out = S.night ? DEN_OUT_PX.night : DEN_OUT_PX.day;   // 平常露在外面幾像素
+  const left = Math.round(D.x - s.w / 2), top = Math.round(D.y - s.h / 2);
+  const f = denFace(S.seed, D.x, D.y, s.w / 2, out);   // 頭朝哪邊
+  const e = hide ? D.k * (2 - D.k) : D.k * D.k * (3 - 2 * D.k), back = Math.round(e * (out + 1)) * f;   // 縮：一開始最快；探出來：慢慢起步、慢慢停
+  if (D.k < 1) {
+    ctx.save(); ctx.beginPath(); ctx.rect((f > 0 ? left + s.w - out : left - 4) - cx, top - 2 - cy, out + 4, s.h + 4); ctx.clip();   // 只畫洞口外面的那一段
+    ctx.drawImage((f < 0) === !!SPECIES[sp].left ? s.r : s.l, left - back - cx, top - cy);
+    const mo = SPECIES[sp].mouth;   // 張嘴呼吸：每隻錯開一點，才不會整片一起開合
+    if (mo && !hide && (now / 1000 + id * 0.37) % MOUTH_PERIOD < MOUTH_PERIOD / 2) { ctx.fillStyle = '#0a0d14'; ctx.fillRect(left - back + (f > 0 ? mo[0] : s.w - 1 - mo[0]) - cx, top + mo[1] - cy, 1, 1); }
+    ctx.restore();
   }
-  if (!home) return false;
-  const e = hide ? D.k * (2 - D.k) : D.k * D.k * (3 - 2 * D.k), back = Math.round(e * (s.w - DEN_TAIL + 1));   // 縮：一開始最快；探出來：慢慢起步、慢慢停
-  if (D.k < 1) { ctx.save(); ctx.beginPath(); ctx.rect(m - cx, top - 2 - cy, s.w + 4, s.h + 4); ctx.clip(); ctx.drawImage(SPECIES[sp].left ? s.l : s.r, left - back - cx, top - cy); ctx.restore(); }
   return true;
 }
 

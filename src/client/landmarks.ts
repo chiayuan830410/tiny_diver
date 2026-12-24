@@ -40,7 +40,7 @@ export function drawLandmark(L: Landmark, front: boolean, cx: number, sy: number
       R(30, -83, 2, 5, '#2fbf71'); R(60, -84, 3, 6, '#ff6f91'); R(88, -82, 2, 4, '#ffa64d');
     } else {
       for (let j = 0; j < 9; j++) { const x = 6 + j * 14, hh = 3 + Math.floor(hash(L.z * 53 + j) * 7); R(x, -36, 3, hh, '#4b5563'); R(x + 1, -36 + hh, 1, 2, '#4b5563'); }   // 鐘乳石
-      R(0, -8, 9, 8, '#3d4654'); R(121, -7, 9, 7, '#3d4654');
+      R(0, -8, 18, 8, '#3d4654'); R(112, -7, 18, 7, '#3d4654');   // 洞口腳邊的小石頭（穿得過去；住洞的生物把它當牆，對應 terrain.ts 的 LM_DEN）
     }
   } else if (L.type === 'wreck') {   // 沉船：從船尾的破口或甲板的艙口鑽進船艙
     const H1 = '#6b4a35', H2 = '#8a5a3c', H3 = '#4f3626';

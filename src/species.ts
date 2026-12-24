@@ -46,7 +46,8 @@ export interface Species {
   move: 'still' | 'hover' | 'cruise' | 'school';
   react: 'stay' | 'hide' | 'flee' | 'ink' | 'puff' | 'surface' | 'dive' | 'attack';
   hideT?: number;               // 躲多久
-  den?: boolean;                // 有自己的洞：畫面上尾巴那一端有個石洞，躲的時候往後抽進洞裡（render.ts 的 drawDen）；離開後一定回原位
+  den?: boolean;                // 住在礁石的洞裡：只出現在現有礁石的側面，身體後段藏在礁石裡（spawn.ts 的 denSpot），躲的時候整條抽進去（render.ts 的 drawDen）；離開後一定回原位
+  mouth?: [number, number];     // 嘴巴會一開一合：張開時把圖上這一格（x, y，朝右的圖）畫成暗色
   fleeSpeed?: number;
   floor?: boolean;              // 一定貼著實心的表面（海床、礁石、石頭），不會飄在珊瑚旁邊的水裡（spawn.ts 的 onFloor）
   bottom?: boolean;             // 平靜下來後回到海床上
@@ -54,7 +55,7 @@ export interface Species {
   bite?: Hurt & { p: number };  // 被摸有機率咬人或刺人
   attack?: { p: number; tele: number; speed: number; dur: number; cost: number; text: string };   // 可能衝過來
   shy?: { r: number; into: 'hide' | 'dive' };    // 人靠近就躲
-  prey?: { keys: string[]; range: number; speed: number; cd: [number, number]; seek?: number };   // 吃誰；seek 是會被多遠的魚群吸引
+  prey?: { keys: string[]; range: number; speed: number; cd: [number, number]; seek?: number; night?: boolean };   // 吃誰；seek 是會被多遠的魚群吸引；night：只在夜潛獵食
   school?: School;
   leap?: LeapKind;              // 會跳出水面，怎麼跳（軌跡在 rules.ts 的 LEAPS）
   fluke?: number;               // 換完氣下潛時舉尾的機率；有這一欄的換氣時身體會跟著游的方向斜
@@ -126,8 +127,8 @@ export const SPECIES: Species[] = [
   { key: 'octopus', name: '藍章', fine: 30, hw: 2.7, hh: 2.1, move: 'still', react: 'ink', fleeSpeed: 60, bottom: true,
     prey: { keys: ['crab', 'hermit'], range: 32, speed: 60, cd: [10, 16] },
     rows: ['.rdrr.', 'rkrrkr', 'rrrdrr', '.rrrr.', 'r.rr.r'], pal: { r: '#c8553d', d: '#a03e2c', k: '#000' } },
-  { key: 'moray', name: '爪哇裸胸鯙', fine: 20, hw: 11, hh: 3, den: true, move: 'still', react: 'hide', hideT: 4, bite: { p: 0.5, cost: 50, text: '被裸胸鯙咬' },
-    prey: { keys: ['domino', 'bait', 'glass', 'soldier', 'sgt', 'grunt', 'goat', 'crab'], range: 18, speed: 95, cd: [8, 14] },
+  { key: 'moray', name: '爪哇裸胸鯙', fine: 20, hw: 11, hh: 3, den: true, mouth: [20, 3], move: 'still', react: 'hide', hideT: 4, bite: { p: 0.5, cost: 100, text: '被裸胸鯙咬' },
+    prey: { keys: ['domino', 'bait', 'glass', 'soldier', 'sgt', 'grunt', 'goat', 'crab'], range: 18, speed: 95, cd: [8, 14], night: true },
     rows: ['..............yyyyyy..', '.....yydyyyydyyydyyey.', 'yydyyyyyydyyyyyykyyyyy', 'yyyydyydyyydyydykyywww', 'yyyyyyyyydyyyyyyyyyyy.', '......yyyyyydyy.......'], pal: { y: '#a8843c', d: '#4e3814', k: '#1e1408', e: '#000', w: '#fff' } },
   { key: 'geel', name: '哈氏異糯鰻', fine: 20, hw: 1, hh: 3.1, move: 'still', react: 'hide', hideT: 3, shy: { r: 20, into: 'hide' },
     rows: ['ew', 'k.', 'w.', 'g.', 'w.', 'k.', 'w.'], pal: { w: '#f3ecd2', k: '#2a2a2a', g: '#a8a294', e: '#000' } },

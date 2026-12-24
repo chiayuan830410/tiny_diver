@@ -5465,11 +5465,11 @@
  },
  "moray": {
   "mode": "crevice",
-  "time": "unknown",
-  "where": "躲在礁縫裡，常只把頭伸出來",
-  "level": "genus",
-  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "Hobson 1974：同屬幾種白天躲在礁縫（有的探頭），有的夜裡才出來覓食，有的白天較常見；沒有爪哇裸胸鯙本種的記錄"
+  "time": "day",
+  "where": "白天在礁石的縫隙裡休息，身體常有一部分被擋住",
+  "level": "species",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1750927/",
+  "note": "Bshary 等 2006：白天通常在縫隙裡休息，50 多小時的錄影裡幾乎沒移動；Cryan 等 2024：白天在礁塊裡休息"
  },
  "geel": {
   "mode": "bury",

@@ -16,7 +16,7 @@ const { results } = await import('../dist/js/sim/dive.js' + V) as typeof import(
 const { makeSnap, snapFor, LOOK } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
 const { PH } = await import('../dist/js/sim/types.js' + V) as typeof import('../src/sim/types.js');
 const { SPECIES, SP } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
-const { solidAt, landmark, LM_SOLID, groundY, lineBlocked, gh, feature, coralAt, terrainLab, ZONE, floorY } = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
+const { solidAt, landmark, LM_SOLID, groundY, lineBlocked, gh, feature, coralAt, terrainLab, ZONE, floorY, floorGap, lmAt, denFace, denRock } = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
 const R = await import('../dist/js/rules.js' + V) as typeof import('../src/rules.js');
 const { bonusMult, fmt, rngLab, useRng, rnd } = await import('../dist/js/util.js' + V) as typeof import('../src/util.js');
 
@@ -572,7 +572,7 @@ test('魚不會游進石頭和地形裡（多個種子、自動生成、跑 40 �
     const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed); g.gt = 1e9; const d = me(g); d.lock = 0; g.ph = PH.BOTTOM; g.coach.y = S - 20;
     let t = 0; run(g, 40, () => { t += DT; d.x = g.coach.x - 20 + Math.sin(t * 0.8) * 60; d.y = S - 60 + Math.sin(t * 1.3) * 40; d.inp = { dx: 0, dy: 0, k: 0 };
       if (Math.round(t * 30) % 6) return;
-      for (const c of g.cr) { const s = SPECIES[c.sp]; if (c.st === 'hide' || c.st === 'dive') continue; total++; const rest = s.move === 'still' && c.st === 'idle'; if (solidAt(seed, c.x, c.y, (rest ? Math.min(s.hw, 13) : Math.min(s.hw, 5)) - 0.5, (rest ? Math.min(s.hh, 8) : Math.min(s.hh, 8)) - 0.5)) { inside++; bad[s.key + ':' + c.st] = (bad[s.key + ':' + c.st] || 0) + 1; } } });
+      for (const c of g.cr) { const s = SPECIES[c.sp]; if (c.st === 'hide' || c.st === 'dive' || (s.den && c.st === 'idle')) continue; total++; const rest = s.move === 'still' && c.st === 'idle'; if (solidAt(seed, c.x, c.y, (rest ? Math.min(s.hw, 13) : Math.min(s.hw, 5)) - 0.5, (rest ? Math.min(s.hh, 8) : Math.min(s.hh, 8)) - 0.5)) { inside++; bad[s.key + ':' + c.st] = (bad[s.key + ':' + c.st] || 0) + 1; } } });
   }
   assert.ok(total > 20000, '樣本數 ' + total);
   assert.equal(inside, 0, `${inside} / ${total} 次在石頭裡 ` + JSON.stringify(bad));
@@ -647,7 +647,7 @@ test('岸潛：走進水裡 → 下潛 126 秒（200→130 bar）→ 回頭 → 
       for (const q of g.cr) {
         const s = SPECIES[q.sp], hh = Math.min(s.hh, 8), free = q.st === 'surface' || q.st === 'leap'; n++;
         if (!free && !s.breath && q.y - hh < R.SURFACE_Y - 1) sky[s.name] = (sky[s.name] || 0) + 1;
-        if (q.y - 1 > groundY(seed, q.x) + 3 && q.st !== 'hide' && q.st !== 'dive') rock[s.name] = (rock[s.name] || 0) + 1;
+        if (q.y - 1 > groundY(seed, q.x) + 3 && q.st !== 'hide' && q.st !== 'dive' && !(s.den && q.st === 'idle')) rock[s.name] = (rock[s.name] || 0) + 1;
         if (s.school && q.st === 'school') { schoolN++; if (groundY(seed, q.x) - (q.y + Math.min(s.hh, 3)) < 1.5) pinned++; }
       }
       for (const [s, y] of depthSamples(g.cr, c => c.st !== 'surface' && c.st !== 'leap')) { nD++; if (depthZ(s, y) > 3) { nOut++; out[s.name] = (out[s.name] || 0) + 1; } }
@@ -1115,13 +1115,44 @@ test('巡游的生物迎面游向教練：往左帶的那一局左右相反（�
   } finally { terrainLab.leftBare = true; }
 });
 
-test('有洞的（爪哇裸胸鯙）：被摸原地縮回去；捕食完就算旁邊有人，也回到自己的洞（規格 8.4「躲起來」）', () => {
+test('住在礁石洞裡的（爪哇裸胸鯙）：被摸原地縮回去；只在夜潛獵食，吃完就算旁邊有人也回到自己的洞（規格 8.4「躲起來」）', () => {
   const g = mk(); const d = me(g); d.x = -200; d.y = S - 20; g.coach.x = -900;
   const c = addCreature(g, 'moray', -180, S - 3), x0 = c.x, y0 = c.y; run(g, 0.1);
   onTouched(g, c, d); assert.equal(c.st, 'hide'); assert.equal(c.x, x0); run(g, SPECIES[c.sp].hideT! + 0.2); assert.equal(c.st, 'idle');
+  assert.equal(SPECIES[c.sp].bite!.cost, 100, '咬人 10 萬');
+  // 白天：獵物就在旁邊也不動
   c.pcd = 0; const q = addCreature(g, 'domino', x0 + 14, S - 8); let out = 0;
+  run(g, 6, () => { d.x = -200; d.y = S - 20; c.pcd = 0; out = Math.max(out, Math.abs(c.x - x0)); });
+  assert.ok(!q.dead && out === 0 && c.st === 'idle', '白天不獵食');
+  // 夜潛：會出去吃，吃完回洞
+  g.night = true; c.pcd = 0;
   run(g, 6, () => { d.x = -200; d.y = S - 20; out = Math.max(out, Math.abs(c.x - x0)); });
   assert.ok(q.dead, '吃到了'); assert.ok(out > 4, '有離開洞 ' + out); assert.equal(c.st, 'idle'); assert.ok(Math.hypot(c.x - x0, c.y - y0) < 1.5, '回到洞口');
+});
+
+test('住在礁石洞裡的只出現在礁石的側面：尾巴那一端埋在礁石裡、露出來的那一段是空的、底下有東西托著；左右都有；岩石堆、礁棚、岩拱、平石旁都遇得到，沉船裡沒有（規格 8.3）', () => {
+  terrainLab.leftBare = false;
+  try {
+    const s = SPECIES[SP.moray], N = 200, where: Record<string, number> = {}; let dives = 0, right = 0, left = 0;
+    for (let k = 0; k < N; k++) for (const night of [false, true]) {
+      const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], 1 + k * 13, night); for (let i = 1; i <= R.CELLS_PER_DIVE; i++) spawnCell(g, i);
+      const ms = g.cr.filter(c => c.sp === SP.moray); if (!night && ms.length) dives++;
+      const show = night ? R.DEN_OUT_PX.night : R.DEN_OUT_PX.day;
+      for (const c of ms) {
+        const f = denFace(g.seed, c.x, c.y, s.hw, show), head = c.x + f * s.hw, mouth = head - f * show;   // mouth：洞口
+        assert.ok(!solidAt(g.seed, head - f * show / 2, c.y, show / 2, s.hh), '露出來的那一段是空的');
+        assert.ok(denRock(g.seed, mouth - f * 2, c.y - s.hh + 1) && denRock(g.seed, mouth - f * 2, c.y + s.hh - 1), '洞口後面整個身體的高度都是礁石');
+        assert.ok(floorGap(g.seed, mouth + f * 3, c.y + s.hh, 4) <= 1, '露出來的那一段底下有東西托著');
+        if (f > 0) right++; else left++;
+        const L = lmAt(g.seed, c.x); where[L ? L.type : 'flat'] = (where[L ? L.type : 'flat'] || 0) + 1;
+      }
+    }
+    assert.ok(right > 20 && left > 20, `頭朝右 ${right}、朝左 ${left}`);
+    for (const k of ['rocks', 'reef', 'cave', 'flat']) assert.ok(where[k] > 20, `${k} 旁有 ${where[k]} 隻`);
+    assert.ok(!where.wreck && !where.plane, '沉船和飛機裡沒有 ' + JSON.stringify(where));
+    // 這條機制不能讓牠生不出來：改之前船潛白天 97% 的局遇得到，現在量到約 91%
+    assert.ok(dives / N > 0.8, `船潛白天 ${(dives / N * 100).toFixed(0)}% 的局遇得到`);
+  } finally { terrainLab.leftBare = true; }
 });
 
 test('海膽都貼著海床或礁石，不飄在水裡、不卡進石頭（規格 8.3）', () => {

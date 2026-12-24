@@ -169,3 +169,13 @@ export const PEER_PREFIX = 'dtg-sneak-touch-';
 export const COLORS = ['#ff5b5b', '#4fc3ff', '#7be36b', '#ffb347', '#d78bff', '#ffffff'];
 
 export const FINE_TXT = ['100 bar 沒跟上教練', '不在教練的圈圈內', '離教練太遠（已取消）', '碰到珊瑚'];
+
+// 有洞的生物（species 的 den）怎麼待在礁石裡
+/** 身體露在礁石外面幾像素：白天、夜潛。來源只說「白天在縫裡休息、身體常有一部分被擋住」「夜裡出來獵食」，沒有比例；6 和 12 是 Claude 訂的（Ken 2026-12-24 請 Claude 訂） */
+export const DEN_OUT_PX = { day: 6, night: 12 };
+/** 洞後面的礁石至少要這麼厚（像素），身體才不會像是縮進一片薄薄的石頭裡 */
+export const DEN_WALL = 6;
+/** 找洞口時，從預定的位置往左右、上下各找多遠（像素） */
+export const DEN_SEARCH = [40, 24];
+/** 嘴巴一開一合一次幾秒（鯙張嘴是在呼吸，不是威嚇）。秒數是 Claude 訂的，沒有來源 */
+export const MOUTH_PERIOD = 2.4;
