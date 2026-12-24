@@ -211,6 +211,11 @@ test('被摸的反應：躲起來、噴墨、鼓起來、上水面再回來', ()
   assert.ok(top <= 7.5, '海龜游到水面'); assert.equal(tur.st, 'idle', '換完氣回到海床'); assert.ok(!solidAt(7, tur.x, tur.y, T.hw, T.hh) && groundY(7, tur.x) - tur.y < 30, 'y=' + tur.y);
 });
 
+test('澳洲箱形水母：碰到就被螫、醫藥費 30 萬（規格 8.4 受傷的表；物種表的文字要跟這個一致）', () => {
+  const s = SPECIES[SP.i3_chironex];
+  assert.ok(s.contact, '身體碰到就算'); assert.equal(s.venom?.cost, 300);
+});
+
 test('棘冠海星白天多半躲著：白天看得到的大約是夜潛的四分之一（規格 8.3）', () => {
   const N = 400, n = [0, 0];
   for (let k = 0; k < N; k++) for (const night of [false, true]) {
