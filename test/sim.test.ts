@@ -211,6 +211,13 @@ test('被摸的反應：躲起來、噴墨、鼓起來、上水面再回來', ()
   assert.ok(top <= 7.5, '海龜游到水面'); assert.equal(tur.st, 'idle', '換完氣回到海床'); assert.ok(!solidAt(7, tur.x, tur.y, T.hw, T.hh) && groundY(7, tur.x) - tur.y < 30, 'y=' + tur.y);
 });
 
+test('汙翅真鯊膽小：被摸多半逃走，只有一成會反擊；鈍吻真鯊還是六成（規格 8.5 物種表）', () => {
+  const touched = (key: string, roll: number) => { const g = mk(), d = me(g); d.x = -200; g.coach.x = -80; const sh = addCreature(g, key, d.x + 22, d.y); withRandom(roll, () => reach(g, 1.05)); return sh.st; };
+  assert.equal(touched('btip', 0.2), 'flee', '擲到 0.2：逃走');
+  assert.equal(touched('btip', 0.05), 'warn', '擲到 0.05：反擊');
+  assert.equal(touched('grey', 0.2), 'warn', '鈍吻真鯊擲到 0.2 還是反擊');
+});
+
 test('礁鯊反擊：鎖定被摸當下的位置，閃開就咬不到', () => {
   const g = mk(); const d = me(g); d.x = -200; g.coach.x = -80;
   const sh = addCreature(g, 'grey', d.x + 22, d.y);
