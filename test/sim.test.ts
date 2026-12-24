@@ -1236,6 +1236,12 @@ test('海膽都貼著海床或礁石，不飄在水裡、不卡進石頭（規�
   } finally { terrainLab.leftBare = true; }
 });
 
+test('汙翅真鯊待在淺的地方：最活躍的 4～10 公尺都常出現，20 公尺以下幾乎不去（規格 8.3 深度表）', () => {
+  const fit = (m: number) => depthFit(SPECIES[SP.btip], m * R.PXM);
+  for (const m of [4, 7, 10]) assert.ok(fit(m) > 0.6, `${m} 公尺應該常出現，現在 ${fit(m).toFixed(2)}`);
+  for (const m of [20, 30]) assert.ok(fit(m) < 0.01, `${m} 公尺應該幾乎不去，現在 ${fit(m).toFixed(2)}`);
+});
+
 test('最常出現的深度：資料有填的以那一格為準，兩邊的標準差分開算；沒填的還是範圍正中間（規格 8.3）', () => {
   const fit = (key: string, m: number) => depthFit(SPECIES[SP[key]], m * R.PXM);
   // 斑馬裸鯙：範圍 3～50 公尺（超過 40 當 40）、最常出現 4 公尺 → 往淺 1.5、往深 18 公尺一個標準差

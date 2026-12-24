@@ -223,9 +223,9 @@
 "key": "btip",
 "depth": [
 0,
-75
+14
 ],
-"basis": "FB: Depth range 0–75 m",
+"basis": "帕邁拉環礁的標記研究（PMC6011523）：多數時間在 10 公尺以淺，最活躍 4～10 公尺，只有兩隻各潛到 30 公尺一次；FishBase 的範圍是 0～75 公尺。範圍訂 0～14，是讓 4～10 公尺剛好落在中心 7 公尺的正負一個標準差內（14 是 Claude 訂的 ※）",
 "sci": "Carcharhinus melanopterus",
 "rep": null
 },
