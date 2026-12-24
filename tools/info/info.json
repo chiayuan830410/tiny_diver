@@ -40,7 +40,7 @@
  },
  "turtle": {
   "sci": "Chelonia mydas",
-  "size": "背甲最大 105 公分，常見 90 公分",
+  "size": "成體全長約 108 公分（推算：背甲長加頭長）；背甲最大 105 公分，常見 90 公分",
   "depth": "0～200 公尺",
   "depth_usual": null,
   "habitat": "大洋性；海草或藻類多的淺水覓食",
@@ -171,7 +171,7 @@
  },
  "ray": {
   "sci": "Taeniura lymma",
-  "size": "盤寬最大 35 公分；全長約 70 公分",
+  "size": "全長最大 70 公分；盤寬最大 35 公分",
   "depth": "0～20 公尺",
   "depth_usual": null,
   "habitat": "珊瑚礁周邊；漲潮時游進淺沙地",
@@ -184,7 +184,7 @@
  },
  "jelly": {
   "sci": "Aurelia aurita",
-  "size": "傘徑最大 50 公分",
+  "size": "傘徑最大 50 公分，常見 25 公分",
   "depth": "0～1250 公尺",
   "depth_usual": null,
   "habitat": "大洋性，近水面；沿岸、離岸、海灣、峽灣、河口",
@@ -224,7 +224,7 @@
  },
  "bump": {
   "sci": "Bolbometopon muricatum",
-  "size": "最大 130 公分，常見 70 公分（標準長），最重 46 公斤",
+  "size": "常見全長 82.5 公分（由標準體長 70 換算）；最大 130 公分（全長），最重 46 公斤",
   "depth": "0～40 公尺",
   "depth_usual": "1～15 公尺（主要棲地；覓食 1～30 公尺）",
   "habitat": "成魚在清澈的外潟湖和外礁（至少到 30 公尺）；幼魚在潟湖",
@@ -237,7 +237,7 @@
  },
  "napo": {
   "sci": "Cheilinus undulatus",
-  "size": "最大 229 公分（標準長），常見 60 公分",
+  "size": "最大 229 公分（標準長），常見 60 公分（全長）",
   "depth": "0～100 公尺",
   "depth_usual": "2～60 公尺",
   "habitat": "成魚在陡外礁坡、水道坡、潟湖礁；幼魚在鹿角珊瑚多的潟湖、藻礁或海草",
@@ -369,7 +369,7 @@
  },
  "cuttle": {
   "sci": "Ascarosepion latimanus",
-  "size": "外套膜最長 50 公分",
+  "size": "最大全長約 82 公分（推算）；外套膜最長 50 公分",
   "depth": "8～55 公尺",
   "depth_usual": "10～30 公尺",
   "habitat": "礁區",
@@ -396,7 +396,7 @@
  },
  "jack": {
   "sci": "Caranx sexfasciatus",
-  "size": "最大 120 公分，常見 60 公分（叉長）",
+  "size": "常見全長 69 公分（由叉長 60 換算）；最大 120 公分（全長）",
   "depth": "0～146 公尺",
   "depth_usual": "1～96 公尺",
   "habitat": "與礁區相連的沿岸和大洋水域；幼魚會進河口，偶爾進河",
@@ -540,7 +540,7 @@
  },
  "sail": {
   "sci": "Istiophorus platypterus",
-  "size": "最大 348 公分（叉長），常見 270 公分",
+  "size": "最大 348 公分（叉長），常見 270 公分（全長）",
   "depth": "0～200 公尺",
   "depth_usual": "30 公尺以內",
   "habitat": "大洋表層，通常在溫躍層之上；靠近海岸和島嶼時最密集",
@@ -605,7 +605,7 @@
  },
  "remora": {
   "sci": "Echeneis naucrates",
-  "size": "最大 110 公分（全長），常見 66 公分（標準體長）",
+  "size": "常見全長 76 公分（由標準體長 66 換算）；最大 110 公分（全長）",
   "depth": "1～85 公尺",
   "depth_usual": null,
   "habitat": "近岸與離岸；常在淺的近岸和珊瑚礁周邊自由游動",
@@ -829,7 +829,7 @@
  },
  "mola": {
   "sci": "Mola mola",
-  "size": "最大 333 公分（全長）",
+  "size": "成體上下鰭尖距約 250 公分，平均全長 180 公分；最大 333 公分（全長）",
   "depth": "30～1515 公尺",
   "depth_usual": "30～70 公尺",
   "habitat": "大洋性；成魚會到鄰近深水的斜坡來躲避和找清潔魚",
@@ -973,7 +973,7 @@
  },
  "squid": {
   "sci": "Sepioteuthis lessoniana",
-  "size": "最大胴長 40.1 公分",
+  "size": "常見 32 公分（全長）；外套膜最長 40.1 公分",
   "depth": "0～100 公尺",
   "depth_usual": null,
   "habitat": "溫暖沿岸水域，岩礁、海藻間和河口；白天在較深處或漂流木、礁、岩石、海草旁",
@@ -1144,7 +1144,7 @@
  },
  "hawksbill": {
   "sci": "Eretmochelys imbricata",
-  "size": "最大背甲長 90 公分，常見 80 公分，最重 120 公斤",
+  "size": "成體全長約 102 公分（推算：背甲長加頭長）；最大背甲長 90 公分，常見 80 公分，最重 120 公斤",
   "depth": "0～300 公尺",
   "depth_usual": "最常見於淺水（無數字）",
   "habitat": "礁區、海灣和水道的淺水；珊瑚、海鞘、藻類和海綿等硬底質",
@@ -1327,7 +1327,7 @@
  },
  "regal": {
   "sci": "Pygoplites diacanthus",
-  "size": "最大 25 公分（標準體長）",
+  "size": "最大 25 公分（全長）",
   "depth": "0～110 公尺",
   "depth_usual": null,
   "habitat": "潟湖與外礁珊瑚豐富處；洞穴附近",
@@ -1353,7 +1353,7 @@
  },
  "bcuda": {
   "sci": "Sphyraena barracuda",
-  "size": "最大約 2 公尺",
+  "size": "最大 200 公分，常見 140 公分（全長）",
   "depth": null,
   "depth_usual": null,
   "habitat": "表層水域",
@@ -1405,7 +1405,7 @@
  },
  "bluefin": {
   "sci": "Caranx melampygus",
-  "size": "常見 60 公分，最大 117 公分",
+  "size": "常見 60 公分（全長），最大 117 公分（叉長）",
   "depth": null,
   "depth_usual": null,
   "habitat": null,
@@ -1418,7 +1418,7 @@
  },
  "golden": {
   "sci": "Gnathanodon speciosus",
-  "size": "常見 75 公分",
+  "size": "常見全長 87 公分（由叉長 75 換算）；最大 120 公分（全長）",
   "depth": null,
   "depth_usual": null,
   "habitat": "沙地",
@@ -1444,7 +1444,7 @@
  },
  "silvertip": {
   "sci": "Carcharhinus albimarginatus",
-  "size": "常見 2 公尺，最大 3 公尺",
+  "size": "常見 200 公分（來源沒標量法），最大 300 公分（全長）",
   "depth": null,
   "depth_usual": "20 公尺以下",
   "habitat": "外海島嶼、珊瑚礁、淺灘",
@@ -1496,7 +1496,7 @@
  },
  "eagle": {
   "sci": "Aetobatus ocellatus",
-  "size": "體盤寬最大 3 公尺，常見 1.8 公尺",
+  "size": "成體全長約 480 公分（推算，含完整尾巴）；體盤寬最大 3 公尺，常見 1.8 公尺",
   "depth": "1～100 公尺",
   "depth_usual": "20～25 公尺",
   "habitat": "沿岸水域",
@@ -1600,7 +1600,7 @@
  },
  "coraltrout": {
   "sci": "Plectropomus leopardus",
-  "size": "最大標準長 120 公分，常見 35 公分",
+  "size": "常見全長 43 公分（由標準體長 35 換算）；最大標準長 120 公分",
   "depth": null,
   "depth_usual": null,
   "habitat": null,
@@ -1717,7 +1717,7 @@
  },
  "fiveline": {
   "sci": "Lutjanus quinquelineatus",
-  "size": "最大 38 公分",
+  "size": "最大 38 公分，常見 30 公分（全長）",
   "depth": null,
   "depth_usual": null,
   "habitat": "潟湖、外礁坡（成魚）",
@@ -1795,7 +1795,7 @@
  },
  "maroon": {
   "sci": "Premnas biaculeatus",
-  "size": "最大 17 公分",
+  "size": "最大 17 公分（全長），常見 13 公分（標準體長）",
   "depth": "1～16 公尺",
   "depth_usual": null,
   "habitat": "潟湖、外礁；有遮蔽的沿岸",
@@ -1834,7 +1834,7 @@
  },
  "humbug": {
   "sci": "Dascyllus aruanus",
-  "size": "最大 10 公分",
+  "size": "最大 10 公分，常見 6 公分（全長）",
   "depth": "0～20 公尺",
   "depth_usual": null,
   "habitat": "淺的潟湖和礁台；鹿角珊瑚或珊瑚頭上方",
@@ -1925,7 +1925,7 @@
  },
  "linedsurgeon": {
   "sci": "Acanthurus lineatus",
-  "size": "最大 38 公分",
+  "size": "最大 38 公分，常見 25 公分（全長）",
   "depth": null,
   "depth_usual": "1～3 公尺",
   "habitat": "外礁的碎浪帶",
@@ -1964,7 +1964,7 @@
  },
  "convict": {
   "sci": "Acanthurus triostegus",
-  "size": "最大 27 公分",
+  "size": "最大 27 公分，常見 17 公分（全長）",
   "depth": null,
   "depth_usual": null,
   "habitat": "潟湖和外礁的硬底質",
@@ -2081,7 +2081,7 @@
  },
  "picasso": {
   "sci": "Rhinecanthus aculeatus",
-  "size": "最大 30 公分",
+  "size": "最大 30 公分，常見 15 公分（全長）",
   "depth": null,
   "depth_usual": null,
   "habitat": "礁台、有遮蔽的淺潟湖",
@@ -2290,7 +2290,7 @@
  },
  "birdwrasse": {
   "sci": "Gomphosus varius",
-  "size": "最大 30 公分",
+  "size": "最大 32 公分（全長）",
   "depth": null,
   "depth_usual": "2～30 公尺",
   "habitat": "珊瑚茂盛的潟湖、外礁",
@@ -2369,7 +2369,7 @@
  },
  "giantgr": {
   "sci": "Epinephelus lanceolatus",
-  "size": "最大 270 公分",
+  "size": "最大 270 公分，常見 190 公分（全長）",
   "depth": null,
   "depth_usual": "50 公尺以淺",
   "habitat": "洞穴、沉船、河口",
@@ -2383,7 +2383,7 @@
  },
  "lyretail": {
   "sci": "Variola louti",
-  "size": "最大 83 公分",
+  "size": "最大 83 公分，常見 75 公分（全長）",
   "depth": null,
   "depth_usual": "15 公尺以深",
   "habitat": "島嶼和外海的礁",
@@ -2397,7 +2397,7 @@
  },
  "peacock": {
   "sci": "Cephalopholis argus",
-  "size": "最大 60 公分",
+  "size": "最大 60 公分，常見 40 公分（全長）",
   "depth": null,
   "depth_usual": "1～15 公尺",
   "habitat": "珊瑚區",
@@ -3035,7 +3035,7 @@
  },
  "stonefish": {
   "sci": "Synanceia verrucosa",
-  "size": "最大 40 公分",
+  "size": "最大 40 公分，常見 27 公分（全長）",
   "depth": "0～30 公尺",
   "depth_usual": null,
   "habitat": "礁台和淺潟湖的沙或碎石區",
@@ -3128,7 +3128,7 @@
  },
  "spanish": {
   "sci": "Scomberomorus commerson",
-  "size": "最大 240 公分、常見 120 公分",
+  "size": "最大 240 公分（叉長）、常見 120 公分（全長）",
   "depth": "10～70 公尺",
   "depth_usual": null,
   "habitat": "大陸棚邊緣到淺的沿岸；沿岸斜坡的淺水",
@@ -3141,7 +3141,7 @@
  },
  "dogtooth": {
   "sci": "Gymnosarda unicolor",
-  "size": "最大 248 公分",
+  "size": "最大 248 公分（叉長），常見 190 公分（來源沒標量法）",
   "depth": "0～250 公尺",
   "depth_usual": null,
   "habitat": "外海的珊瑚礁周圍",
@@ -3298,7 +3298,7 @@
  },
  "blotchedray": {
   "sci": "Taeniurops meyeni",
-  "size": "最大 330 公分",
+  "size": "最大 330 公分（全長，含尾巴），盤寬最大 180 公分",
   "depth": null,
   "depth_usual": "20～60 公尺",
   "habitat": "淺潟湖到外礁坡",
@@ -3389,7 +3389,7 @@
  },
  "cobia": {
   "sci": "Rachycentron canadum",
-  "size": "最大 200 公分",
+  "size": "最大 200 公分，常見 110 公分（全長）",
   "depth": null,
   "depth_usual": null,
   "habitat": "珊瑚礁、紅樹林、河口到外海",
@@ -3429,7 +3429,7 @@
  },
  "crocodile": {
   "sci": "Cymbacephalus beauforti",
-  "size": "最大 50 公分",
+  "size": "最大 50 公分，常見 35 公分（全長）",
   "depth": null,
   "depth_usual": "2～3 公尺",
   "habitat": "有遮蔽或半開放礁區的沙或碎石底；珊瑚礁、紅樹林",
@@ -3442,7 +3442,7 @@
  },
  "cowfish": {
   "sci": "Lactoria cornuta",
-  "size": "最大 46 公分",
+  "size": "最大 46 公分，常見 40 公分（全長）",
   "depth": null,
   "depth_usual": "1～50 公尺",
   "habitat": "近岸的泥或沙地、海灣、河口、靠近礁石的藻場",
@@ -3468,7 +3468,7 @@
  },
  "foxface": {
   "sci": "Siganus vulpinus",
-  "size": "最大 25 公分",
+  "size": "最大 25 公分（標準體長），常見 20 公分（全長）",
   "depth": null,
   "depth_usual": "1～30 公尺",
   "habitat": "珊瑚茂盛的潟湖和外礁，常在鹿角珊瑚之間",
@@ -3949,7 +3949,7 @@
  },
  "bull": {
   "sci": "Carcharhinus leucas",
-  "size": "最大 360 公分（雌魚 400 公分）",
+  "size": "最大 360 公分（雌魚 400 公分），常見 260 公分（全長）",
   "depth": null,
   "depth_usual": "1～30 公尺",
   "habitat": "沿岸、河口、河流、湖泊、礁區",
@@ -4541,7 +4541,7 @@
  },
  "gurnard": {
   "sci": "Dactyloptena orientalis",
-  "size": "最大 40 公分",
+  "size": "最大 40 公分，常見 20 公分（全長）",
   "depth": "1～100 公尺",
   "depth_usual": null,
   "habitat": "有沙底的沿岸礁區；貼底",
@@ -5168,7 +5168,7 @@
  },
  "i1_flamboyant": {
   "sci": "Metasepia pfefferi",
-  "size": "最大 6 公分（外套膜）",
+  "size": "最大全長 13 公分；外套膜最長 8 公分",
   "depth": "3～86 公尺",
   "depth_usual": null,
   "habitat": "熱帶的海底和貼底處",
@@ -5619,7 +5619,7 @@
  },
  "i2_giantclam": {
   "sci": "Tridacna gigas",
-  "size": "殼長最大 137 公分",
+  "size": "殼長最大 137 公分，常見 80 公分",
   "depth": "0～35 公尺",
   "depth_usual": null,
   "habitat": "底棲；熱帶珊瑚礁（23～30°C），印度－太平洋",
@@ -11847,7 +11847,7 @@
   "rules": "稀有度 A；1～2 隻在中層水慢慢飛過（數字是 Claude 訂的）；被摸會游開；背黑色、肩上兩塊界線分明的三角形白斑、嘴黑色、腹白色、翼邊灰色",
   "source": "https://www.fishbase.se/summary/Mobula-birostris.html ; https://api.taicol.tw/v2/taxon?scientific_name=Mobula%20birostris",
   "depth": "0～1000 公尺",
-  "size": "最大寬 910 公分",
+  "size": "盤寬最大 910 公分，常見 450 公分",
   "depth_usual": null,
   "habitat": "近岸、珊瑚礁和岩礁附近，有時在深水上方",
   "diet": "浮游生物、中小型魚類",
