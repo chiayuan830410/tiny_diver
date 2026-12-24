@@ -842,7 +842,7 @@ export const SPECIES: Species[] = [
   // ---- 第十二批生物：霞蝶魚、鯙、剃刀魚、革單棘魨、鰆、鯖、烏尾鮗、笛鯛、鋸鱗魚、雙髻鯊、條尾魟（習性查證見 SPEC） ----
   { key: 'pyramid', name: '多鱗霞蝶魚', fine: 10, hw: 4, hh: 3.5, left: true, move: 'school', react: 'flee', school: { alt: 8, n: [20, 60], sense: 26, sepR: 6, speed: 7, sep: 60, ali: 0.6, coh: 0.8, fear: 24, travel: 1, urge: 0.05, stay: 0, anchor: 0.4 }, spawn: { at: 'reef', p: 0, dy: [18, 35] },
     rows: ['...yyy..', '..yywyy.', '.nywwyyw', 'nenwwwww', '.nnwwwyw', '..nwwyy.', '...yyy..'], pal: { y: '#ffd400', w: '#fff', n: '#6a4a24', e: '#000' } },
-  { key: 'whitemouth', name: '白口裸胸鯙', fine: 30, hw: 10.5, hh: 4, left: true, den: true, move: 'still', react: 'hide', hideT: 4, prey: { keys: ['domino', 'sgt'], reach: 11, speed: 120, cd: [10, 18] }, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [2, 4] },
+  { key: 'whitemouth', name: '白口裸胸鯙', fine: 30, hw: 10.5, hh: 4, left: true, den: true, move: 'still', react: 'hide', hideT: 4, bite: { p: 0.5, cost: 50, text: '被白口裸胸鯙咬' }, prey: { keys: ['domino', 'sgt'], reach: 11, speed: 120, cd: [10, 18] }, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [2, 4] },
     rows: ['..nnnnn..............', '.nennwnn......nnnn...', 'nnnnnnnnw...nnwnnnwn.', '..wwnnwnnn.nnnnn..nnn', 'nnnwnnnnnwnnnwn....wn', '.nnnnn.nnnnnn.......y', '.......nwnnwn........', '........nnnn.........'], pal: { n: '#4a3020', w: '#f4f4f0', y: '#e8d060', e: '#fff' } },
   { key: 'ghostpipe', name: '剃刀魚', fine: 50, hw: 3.5, hh: 3, left: true, move: 'still', react: 'stay', camo: true, spawn: { at: 'rock', p: 0.02, n: [1, 2], dy: [3, 6], minY: 38 },
     rows: ['..r..wr', '..wr.rw', '..rwkr.', '.erwrw.', '.w.rkr.', 'r...wr.'], pal: { r: '#c8282a', w: '#f4f0e0', k: '#2a1414', e: '#000' } },
