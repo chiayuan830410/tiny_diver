@@ -3,7 +3,7 @@ import { DIEL } from './diel.js';
 import { PARKED } from './parked.js';
 import { SLEEP } from './sleep.js';
 import { SIZES } from './sizes.js';
-import { SIZE_MAX_DISCOUNT, SIZE_SMALL, SIZE_BIG } from './rules.js';
+import { DEN_OUT, SIZE_MAX_DISCOUNT, SIZE_CURVE } from './rules.js';
 
 /** 怎麼跳出水面：張開胸鰭滑翔（飛魚）｜直接跳（鶴鱵）｜旋轉跳（飛旋海豚）｜直上直下肚子拍水（蝠鱝）｜躍身擊浪（大翅鯨） */
 export type LeapKind = 'glide' | 'jump' | 'spin' | 'flop' | 'breach' | 'arc';
@@ -2387,16 +2387,22 @@ export const SPECIES: Species[] = [
     rows: ['o.o', 'ooo', '.w.', '.w.'], pal: { o: '#f05a28', w: '#f0eee8' } },
 ];
 
-/** 這個身長（公分）的生物，長邊該畫幾像素（直線關係，規格 8.3「生物畫多大」） */
-export const bodyPx = (cm: number): number => SIZE_SMALL[1] + (cm - SIZE_SMALL[0]) * (SIZE_BIG[1] - SIZE_SMALL[1]) / (SIZE_BIG[0] - SIZE_SMALL[0]);
+/** 這個身長（公分）的生物，長邊該畫幾像素（規格 8.5「生物畫多大」的曲線） */
+export const bodyPx = (cm: number): number => SIZE_CURVE.c + SIZE_CURVE.a * cm ** SIZE_CURVE.b;
 /** 把圖縮放到長邊是 px 像素（取最近的點，不是重畫）；碰撞範圍跟著同比例縮放。圖已經是對的大小就不動 */
 function fitSize(s: Species, px: number): void {
   const w = Math.max(...s.rows.map(r => r.length)), h = s.rows.length, long = Math.max(w, h), want = Math.max(1, Math.round(px));
   if (want === long) return;
   const f = want / long, nw = Math.max(1, Math.round(w * f)), nh = Math.max(1, Math.round(h * f));
   s.rows = Array.from({ length: nh }, (_, j) => { const row = s.rows[Math.min(h - 1, Math.floor((j + .5) * h / nh))]; return Array.from({ length: nw }, (_, i) => row[Math.min(w - 1, Math.floor((i + .5) * w / nw))] ?? '.').join(''); });
+  const hw0 = s.hw;
   s.hw = Math.max(1, s.hw * f); s.hh = Math.max(1, s.hh * f);
+  if (s.prey) s.prey.range += s.hw - hw0;   // 找獵物的距離是從身體中心量的：身體往前長了多少就加多少，「鼻子前面多遠內的會去咬」才跟原本一樣（規格 8.4「大魚吃小魚」）
+  if (s.mouth) s.mouth = [Math.min(nw - 1, Math.floor(s.mouth[0] * nw / w)), Math.min(nh - 1, Math.floor(s.mouth[1] * nh / h))];   // 圖上指定的那一格跟著搬
 }
+
+/** 住在礁石洞裡的（den）平常露在礁石外面幾像素：身長（半寬的兩倍）× DEN_OUT 的比例，四捨五入 */
+export const denOut = (s: Species, night: boolean): number => Math.round(2 * s.hw * (night ? DEN_OUT.night : DEN_OUT.day));
 
 export const SP: Record<string, number> = {};
 SPECIES.forEach((s, i) => {

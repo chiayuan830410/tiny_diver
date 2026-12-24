@@ -1,8 +1,8 @@
 // 遊戲畫面：只看 state.ts 的 S 來畫，不改遊戲狀態。由後往前一層一層畫。
 import { WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, SURF_T, INK_T, INK_R, COLORS, DIVER_HW } from '../rules.js';
-import { SPECIES, SP, LeapKind } from '../species.js';
+import { SPECIES, SP, LeapKind, denOut } from '../species.js';
 import { gh, GCOL, feature, landmark, ZONE, solidAt, Landmark, sandY, floorGap, denFace } from '../terrain.js';
-import { SURFACE_Y, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT, DEN_OUT_PX, MOUTH_PERIOD } from '../rules.js';
+import { SURFACE_Y, LEAPS, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT, MOUTH_PERIOD } from '../rules.js';
 const NIGHT_FIRES: [number, number][] = [[-146, 70], [-30, 34], [-118, 34]];   // 夜潛岸上的光源：營火、兩支火把（位置、亮的半徑）
 import { clamp, hash } from '../util.js';
 import { PH } from '../sim/types.js';
@@ -213,7 +213,7 @@ function drawDen(v: ViewCreature, x: number, y: number, cx: number, cy: number, 
   const dt = clamp((now - D.at) / 1000, 0, 0.1); D.at = now;
   D.k = clamp(D.k + (hide ? dt / DEN_IN : -dt / DEN_OUT), 0, 1);
   if (!hide && Math.hypot(D.x - x, D.y - y) > 1) return false;
-  const out = S.night ? DEN_OUT_PX.night : DEN_OUT_PX.day;   // 平常露在外面幾像素
+  const out = denOut(SPECIES[sp], S.night);   // 平常露在外面幾像素
   const left = Math.round(D.x - s.w / 2), top = Math.round(D.y - s.h / 2);
   const f = denFace(S.seed, D.x, D.y, s.w / 2, out);   // 頭朝哪邊
   const e = hide ? D.k * (2 - D.k) : D.k * D.k * (3 - 2 * D.k), back = Math.round(e * (out + 1)) * f;   // 縮：一開始最快；探出來：慢慢起步、慢慢停

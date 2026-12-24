@@ -7,10 +7,10 @@ export const PHONE_MAX = 500;                 // 螢幕短邊小於這個寬度�
 export const ZOOMED_SCALE = 1.01;             // 網頁被放大超過這個倍率才算「被放大」（留一點給小數誤差）
 
 export const PXM = 16 / 1.7;                  // 1 公尺 = 幾像素（潛水員身長 16px = 1.7m）
-// 生物畫多大（規格 8.3「生物畫多大」）：長邊的像素和身長成直線關係，兩個端點是 Ken 訂的（2026-12-24：「豆丁作為最小、大翅鯨作為最大，以比例縮放所有生物」）
+// 生物畫多大（規格 8.5「生物畫多大」）：長邊的像素 = c + a × 身長（公分）^b。三個基準點是 Ken 訂的（2026-12-24），a、b、c 是解這三點得到的：
+// 巴氏海馬（豆丁海馬，2.4 × 0.62 = 1.488 公分）5 像素、65 公分（隆頭鸚哥魚和曲紋唇魚的中間）19 像素、大翅鯨（1600 公分）150 像素
 export const SIZE_MAX_DISCOUNT = 0.62;        // 只有最大體長的：乘這個比例當成一般看到的大小（遊戲裡同時有兩種數字的 75 種，常見 ÷ 最大的中位數）
-export const SIZE_SMALL: [number, number] = [2.4 * SIZE_MAX_DISCOUNT, 5];   // 最小的端點：巴氏海馬（豆丁海馬，最大 2.4 公分）長邊 5 像素
-export const SIZE_BIG: [number, number] = [1600, 150];                      // 最大的端點：大翅鯨（成體約 1600 公分）長邊 150 像素
+export const SIZE_CURVE = { a: 0.7764555, b: 0.7098124, c: 3.970486 };
 export const WORLD_H = 298;                   // 海水深度（沙地在 30 公尺）
 export const SAND_Y = WORLD_H - 16;           // 沙地的高度
 export const SURFACE_Y = 7;
@@ -172,8 +172,10 @@ export const COLORS = ['#ff5b5b', '#4fc3ff', '#7be36b', '#ffb347', '#d78bff', '#
 export const FINE_TXT = ['100 bar 沒跟上教練', '不在教練的圈圈內', '離教練太遠（已取消）', '碰到珊瑚'];
 
 // 有洞的生物（species 的 den）怎麼待在礁石裡
-/** 身體露在礁石外面幾像素：白天、夜潛。來源只說「白天在縫裡休息、身體常有一部分被擋住」「夜裡出來獵食」，沒有比例；6 和 12 是 Claude 訂的（Ken 2026-12-24 請 Claude 訂） */
-export const DEN_OUT_PX = { day: 6, night: 12 };
+/** 身體露在礁石外面的比例（佔身長，算出來四捨五入成整數像素；用 species.ts 的 denOut 算）：白天、夜潛。
+ *  來源只說「白天在縫裡休息、身體常有一部分被擋住」「夜裡出來獵食」，沒有比例；原本是 Claude 訂的 22 像素露 6 和 12（Ken 2026-12-24 請 Claude 訂），
+ *  身體照曲線變大後 Ken 決定露出來的長度跟著變大、比例不變（6÷22、12÷22） */
+export const DEN_OUT = { day: 0.27, night: 0.55 };
 /** 洞後面的礁石至少要這麼厚（像素），身體才不會像是縮進一片薄薄的石頭裡 */
 export const DEN_WALL = 6;
 /** 找洞口時，從預定的位置往左右、上下各找多遠（像素） */

@@ -129,11 +129,14 @@ export function solidAt(seed: number, x: number, y: number, hw: number, hh: numb
 }
 /** 大地形裡畫在前景、魚和人穿得過去的小石頭：住在礁石洞裡的生物可以把它當牆靠著（跟 LM_SOLID 同一種座標）。
  *  不直接改成實心：試過，岩拱底下的魚被擠到洞頂的比例會變高 */
-const LM_DEN: Partial<Record<LandmarkType, number[][]>> = { cave: [[0, -8, 18, 0], [112, -7, 130, 0]] };   // 岩拱兩個洞口腳邊的石頭（對應 landmarks.ts 畫的）
-/** 這一點對住洞的生物來說是不是礁石：實心的地形，加上 LM_DEN 的石頭 */
+const LM_DEN: Partial<Record<LandmarkType, number[][]>> = { cave: [[0, -10, 18, 0], [112, -10, 130, 0]] };   // 岩拱兩個洞口腳邊的石頭（對應 landmarks.ts 畫的）。高 10 像素：要蓋得住爪哇裸胸鯙的身體（圖高 10 像素）
+/** 不是礁石的大地形（鐵殼）：住在礁石洞裡的不住這裡（沒有查到牠住沉船的資料，規格 8.3） */
+const LM_NOT_ROCK: LandmarkType[] = ['wreck', 'plane'];
+/** 這一點對住洞的生物來說是不是礁石：實心的地形（沉船和飛機不算），加上 LM_DEN 的石頭 */
 export function denRock(seed: number, x: number, y: number): boolean {
-  if (solidAt(seed, x, y, 1, 0)) return true;
   const L = lmAt(seed, x), F = floorY(seed);
+  if (L && LM_NOT_ROCK.includes(L.type)) return false;   // 平石旁的那一隻找洞口時，找的範圍會伸進旁邊的沉船：船殼不能當洞
+  if (solidAt(seed, x, y, 1, 0)) return true;
   return !!L && (LM_DEN[L.type] ?? []).some(b => x >= L.x + b[0] && x < L.x + b[2] && y > F + b[1] && y <= F + b[3]);
 }
 /** 住在礁石洞裡的頭朝哪邊（1 = 右、-1 = 左）：洞口後面是礁石、前面是空的那一邊。x, y 是身體中心，hw 是半個身長，out 是露在外面幾像素。
