@@ -210,6 +210,7 @@ function preyOf(g: Game, keys: string[]): Creature[] {
   return out;
 }
 function tryHunt(g: Game, c: Creature, s: Species): void {
+  if (s.prey!.night && !g.night) return;   // 只在夜潛獵食的
   const P = s.prey!;
   if (c.pcd < 0) c.pcd = rand(2, P.cd[1]);
   if ((c.pcd -= 0.25) > 0) return;
@@ -236,6 +237,7 @@ function stepHunt(g: Game, c: Creature, s: Species, dt: number): void {
 }
 /** 掠食者會被魚多的地方吸引：巡游時往魚群的方向偏 */
 function seekPrey(g: Game, c: Creature, s: Species): void {
+  if (s.prey!.night && !g.night) return;   // 只在夜潛獵食的
   const P = s.prey!;
   if (!P.seek || !c.cruise) return;
   let n = 0, sx = 0, sy = 0;

@@ -93,10 +93,10 @@
   "name": "裸胸鯙",
   "sci": "Gymnothorax javanicus",
   "act": "both",
-  "conf": "low",
-  "basis": "資料沒寫日夜（表裡的習性和抓到的頁面都沒寫，科內不一致，不硬猜）（已抓頁面，頁面沒寫日夜）",
-  "source": "https://www.fishbase.se/summary/Gymnothorax-javanicus.html",
-  "day_visible": null
+  "conf": "high",
+  "basis": "夜行／晨昏獵食，白天通常在縫隙裡休息、看得到（Bshary 等 2006 紅海；Cryan 等 2024 茉莉亞島稱牠是活躍的夜行獵人）",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1750927/",
+  "day_visible": true
  },
  {
   "i": 9,
