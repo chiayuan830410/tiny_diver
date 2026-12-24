@@ -153,6 +153,21 @@ try {
   await guest.waitForTimeout(600);
   check('魚群一隻一隻傳到客人那邊', await guest.evaluate(() => __dtg.S.cr.filter(v => v.s[1] === __dtg.SP.jack).length) === 30);
   await guest.screenshot({ path: '/tmp/e2e_guest.png' });
+  // ---- 手機看得到別人的分數（規格「手機介面」）：橫放列出名字和分數，直放一排只有別人的分數 ----
+  const ranks = () => guest.evaluate(() => {
+    const vis = (q: string) => [...document.querySelectorAll<HTMLElement>(q)].filter(e => e.getClientRects().length > 0), box = (id: string) => document.getElementById(id)!.getBoundingClientRect();
+    const banner = document.getElementById('banner')!, wasHidden = banner.classList.contains('hidden'); banner.classList.remove('hidden');
+    const bar = box('bar'), sc = box('scores'), bn = box('banner'); banner.classList.toggle('hidden', wasHidden);
+    const hit = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    return { txt: vis('#scores div').map(e => e.innerText.trim()), clear: !hit(sc, bar) && !hit(sc, bn), inside: sc.left >= 0 && sc.right <= innerWidth };
+  });
+  const land = await ranks();
+  check('手機橫放：左上角列出每個人的名字和分數，不擋資訊列和提示橫幅', land.txt.length === 2 && land.txt.some(t => /^房主A .*\d/.test(t)) && land.txt.some(t => /^yy .*\d/.test(t)) && land.clear && land.inside, JSON.stringify(land));
+  await guest.setViewportSize({ width: 390, height: 664 }); await guest.waitForTimeout(400);
+  const port = await ranks();
+  check('手機直放：資訊列下方一排只有別人的分數，不擋資訊列和提示橫幅', port.txt.length === 1 && /^−?[\d.]+[千萬]?$/.test(port.txt[0]) && port.clear && port.inside, JSON.stringify(port));
+  await guest.screenshot({ path: '/tmp/e2e_guest_portrait.png' });
+  await guest.setViewportSize({ width: 740, height: 360 }); await guest.waitForTimeout(400);
 
   // 直接跳到水面等船：客人在教練旁邊，房主離很遠
   // 先把每個人的紀錄塞大（摸過 700 種）：結算訊息會超過 PeerJS 一則訊息的上限 16,300 bytes，要分段送才收得到
@@ -286,7 +301,7 @@ try {
   await m.tap('#btnSolo'); await m.waitForFunction(() => __dtg.HOST.g && [...__dtg.HOST.g.divers.values()][0].lock <= 0, null, { timeout: 12000 });
   const lay = await m.evaluate(() => { const r = document.getElementById('stage')!.getBoundingClientRect(), v = (id: string) => { const e = document.getElementById(id); return !!e && getComputedStyle(e).display !== 'none'; }; return { w: r.width, h: r.height, cw: (document.getElementById('cv') as HTMLCanvasElement).width, ch: (document.getElementById('cv') as HTMLCanvasElement).height, bar: v('bar'), scores: v('scores'), air: v('air') }; });
   check('手機全螢幕：遊戲畫面鋪滿螢幕（780×360）', lay.w >= 778 && lay.h >= 358 && lay.ch === 135 && lay.cw > 240 && lay.cw <= 320, JSON.stringify(lay));
-  check('手機資訊列：只有一條，排名和右上的殘壓區收起來', lay.bar && !lay.scores && !lay.air, JSON.stringify(lay));
+  check('手機資訊列：只有一條；一個人玩時不顯示排名，右上的殘壓區收起來', lay.bar && !lay.scores && !lay.air, JSON.stringify(lay));
   check('手機：有搖桿區和畫了手的「摸」鍵', await m.isVisible('#joyzone') && await m.isVisible('#btnTouch') && await m.evaluate(() => !!document.querySelector('#btnTouch svg rect')));
   await m.evaluate(BOTTOM => { const g = __dtg.HOST.g, d = g.divers.get('H')!; g.ph = BOTTOM; g.noSpawn = true; g.cr.length = 0; g.coach.stop = 1e9; g.coach.timer = 1e9; g.coach.st = 0; g.gt = 1e9; g.coach.x = 0; g.coach.y = 150; d.x = -130; d.y = 100; d.face = 1; d.score = 0; __dtg.addCreature(g, 'star', d.x + 28, d.y); }, PH.BOTTOM);
   await m.waitForTimeout(400);
