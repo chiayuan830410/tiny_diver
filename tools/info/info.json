@@ -1375,7 +1375,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "取中間：3～8 隻的小群，在礁石上方慢慢游；黃尾巴、身上有橫斑；體長約 16 像素（約 1.5 公尺）"
+  "rules": "取中間：3～8 隻的小群，在礁石上方慢慢游；黃尾巴、身上有橫斑；體長約 23 像素（約 1.5 公尺）"
  },
  "ycuda": {
   "sci": "Sphyraena flavicauda",
@@ -2378,7 +2378,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "稀有度 A；單獨待在礁石旁幾乎不動（單獨是 Claude 訂的 ※）；會吞掉靠近的龍蝦、藍斑魟、螃蟹；體長約 24 像素（約 2.5 公尺）",
+  "rules": "稀有度 A；單獨待在礁石旁幾乎不動（單獨是 Claude 訂的 ※）；會吞掉靠近的龍蝦、藍斑魟、螃蟹；深褐色帶淡淡的斑駁、鰭上很多小黑點、圓圓的尾鰭；體長約 33 像素（約 2.5 公尺）",
   "social_source": "https://en.wikipedia.org/wiki/Giant_grouper"
  },
  "lyretail": {
@@ -2432,7 +2432,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "1～4 隻在沙地上，只出現在 10 公尺以深"
+  "rules": "1～4 隻在沙地上，只出現在 10 公尺以深；黃褐到古銅色、鱗片上一排排淡藍點、臉上藍紋、胸鰭上方一塊黑斑、腹部較淡"
  },
  "bigeyebream": {
   "sci": "Monotaxis grandoculis",
@@ -2601,7 +2601,7 @@
   "human": null,
   "iucn": null,
   "other": "會從一個藏身處衝到下一個",
-  "rules": "2～4 隻貼著珊瑚，只出現在 25 公尺以淺；人一靠近就躲；前半黃、後半藍"
+  "rules": "2～4 隻貼著珊瑚，只出現在 25 公尺以淺；人一靠近就躲；前半和尾鰭黃、後半藍、眼睛上面一塊藍斑"
  },
  "pearlscale": {
   "sci": "Centropyge vrolikii",
@@ -2952,7 +2952,7 @@
   "human": "大的成魚可能有攻擊性",
   "iucn": null,
   "other": "常和清潔魚、清潔蝦待在同一個洞",
-  "rules": "單獨從礁石的洞裡探出頭（單獨是 Claude 訂的 ※）；摸牠六成機率被咬，罰 8 萬；白底黑色蜂巢斑",
+  "rules": "單獨從礁石的洞裡探出頭（單獨是 Claude 訂的 ※）；摸牠六成機率被咬，罰 8 萬；白底、分散的黑色斑塊",
   "social_source": "https://www.aquarium.co.za/animals/honeycomb-moray-eel"
  },
  "ribbon": {
@@ -3333,7 +3333,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "15～40 隻一群在淺的水層游動，只出現在 12 公尺以淺"
+  "rules": "15～40 隻一群在淺的水層游動，只出現在 12 公尺以淺；橄欖綠的背、銀色身體、胸鰭上端一塊黑斑"
  },
  "pinnatus": {
   "sci": "Platax pinnatus",
@@ -3359,7 +3359,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "15～40 隻一群在淺的水層，只出現在 12 公尺以淺；菱形的銀色身體、黃色的鰭"
+  "rules": "15～40 隻一群在淺的水層，只出現在 12 公尺以淺；菱形的銀色身體、黃色的鰭、背鰭和臀鰭尖端黑色"
  },
  "chub": {
   "sci": "Kyphosus cinerascens",
@@ -3385,7 +3385,7 @@
   "human": null,
   "iucn": null,
   "other": "會被漂浮物吸引",
-  "rules": "稀有度 B；3～8 隻一群在靠近水面的地方快速通過；會獵食飛魚和小魚；金綠色、很高的額頭"
+  "rules": "稀有度 B；3～8 隻一群在靠近水面的地方快速通過；會獵食飛魚和小魚；藍背、金綠色身體、黃色肚子、很高的額頭"
  },
  "cobia": {
   "sci": "Rachycentron canadum",
@@ -3672,7 +3672,7 @@
   "human": null,
   "iucn": null,
   "other": "會在洞穴和大礁縫之間穿行",
-  "rules": "1～3 隻停在礁石邊的暗處；淺褐色、深色雜斑、尾柄上一塊黑斑"
+  "rules": "1～3 隻停在礁石邊的暗處；淺褐色、滿身深褐小點、上半身偏白有大塊深斑、尾柄上方一塊黑斑"
  },
  "slendergr": {
   "sci": "Anyperodon leucogrammicus",
@@ -3698,7 +3698,7 @@
   "human": null,
   "iucn": null,
   "other": "幼魚會擬態刺尻魚",
-  "rules": "單獨停在礁石邊的暗處（單獨是 Claude 訂的 ※）；會獵食黑緣單鰭魚；全身黑褐色、身體很高、嘴裡橘紅色"
+  "rules": "單獨停在礁石邊的暗處（單獨是 Claude 訂的 ※）；會獵食黑緣單鰭魚；全身黑褐色、腹側一條淡色直帶、身體很高、嘴裡橘紅色"
  },
  "redfinanthias": {
   "sci": "Pseudanthias dispar",
@@ -3724,7 +3724,7 @@
   "human": null,
   "iucn": null,
   "other": "主要在晚上覓食",
-  "rules": "單獨停在礁石邊（白天休息）；銀灰色帶黃的鰭、側線上一個黑點"
+  "rules": "單獨停在礁石邊（白天休息）；銀灰色帶黃的鰭、體側後段側線上一塊橫長的黑斑"
  },
  "twoline": {
   "sci": "Scolopsis bilineata",
@@ -4433,7 +4433,7 @@
   "human": null,
   "iucn": null,
   "other": "有時到離底很高處覓食",
-  "rules": "成對在最深處的礁石旁，只出現在 20 公尺以深；淡藍白色、很多條黑色細橫帶、燕尾"
+  "rules": "成對在最深處的礁石旁，只出現在 20 公尺以深；雄魚的樣子：淡藍白色、很多條黑色細橫帶、胸前一塊黑斑、尾鰭淡黃鑲藍邊、燕尾"
  },
  "orangebanded": {
   "sci": "Coradion chrysozonus",
@@ -4811,7 +4811,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "單獨趴在礁石底部靠沙地的地方；會吞掉很近的小魚；淺褐色、滿身深褐色圓點、背上兩塊白斑"
+  "rules": "單獨趴在礁石底部靠沙地的地方；會吞掉很近的小魚；淺褐色、滿身深褐色圓點、背上兩大塊暗斑、中間夾一塊淡色"
  },
  "steephead": {
   "sci": "Chlorurus microrhinos",
@@ -5032,7 +5032,7 @@
   "human": null,
   "iucn": null,
   "other": "主要在冬天無性生殖",
-  "rules": "單獨長在礁石上不動；被摸沒反應；紫紅色的柱身、上面一大片淡黃綠色的觸手"
+  "rules": "單獨長在礁石上不動；被摸沒反應；紫色的柱身（也有白、暗紅、藍、綠等色）、上面一大片黃褐色的觸手、尖端淡黃綠色"
  },
  "i3_quadricolor": {
   "sci": "Entacmaea quadricolor",
@@ -5045,7 +5045,7 @@
   "human": null,
   "iucn": null,
   "other": "讓克氏海葵魚住；被打擾時觸手會縮起來",
-  "rules": "1～3 隻長在礁石上（數字是 Claude 訂的）；被摸觸手縮起來一陣子；觸手末端鼓成一顆顆泡泡、褐綠色、尖端粉紅"
+  "rules": "1～3 隻長在礁石上（數字是 Claude 訂的）；被摸觸手縮起來一陣子；觸手末端鼓成一顆顆泡泡、褐綠色、尖端紫紅、基柱紅色（也有紅、橘、綠色的個體）"
  },
  "i3_cassiopea": {
   "sci": "Cassiopea andromeda",
@@ -6175,7 +6175,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "單獨停在珊瑚旁（單獨是 Claude 訂的 ※），被摸就躲；銀粉紅色、鱗片邊緣帶紫色、大眼睛、紅色的鰭"
+  "rules": "單獨停在珊瑚旁（單獨是 Claude 訂的 ※），被摸就躲；銀色大鱗片、邊緣紫紅色、鰓蓋一條暗紅色直帶、大眼睛、橘紅色的鰭"
  },
  "f2_scissortailfus": {
   "sci": "Caesio caerulaurea",
@@ -6201,7 +6201,7 @@
   "human": null,
   "iucn": null,
   "other": "不洄游；會在中層水聚集；卵生，產很多小的漂浮卵；被用作鮪魚釣餌",
-  "rules": "20～60 隻一群在淺處的中層水快速游動，只出現在 10 公尺以淺；藍綠色、兩條細的黃色縱線、尾鰭上下尖端黑色"
+  "rules": "20～60 隻一群在淺處的中層水快速游動，只出現在 10 公尺以淺；銀藍色、兩條細的黃色縱線、腹部偏白、尾鰭上下尖端黑色"
  },
  "f2_pisangfus": {
   "sci": "Pterocaesio pisang",
@@ -6318,7 +6318,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "1～3 隻在礁石和沙地交界處，只出現在 25 公尺以淺；被摸就逃；褐色身體、紅色的鰭和尾巴"
+  "rules": "1～3 隻在礁石和沙地交界處，只出現在 25 公尺以淺；被摸就逃；褐色身體、橘紅色的鰭和尾巴、尾柄兩條淡色橫帶"
  },
  "f2_stripedmonocle": {
   "sci": "Scolopsis lineata",
@@ -6708,7 +6708,7 @@
   "human": null,
   "iucn": null,
   "other": "在珊瑚底下挖洞躲",
-  "rules": "單獨在珊瑚旁；被摸就鑽進珊瑚底下的洞；黑色身體、背鰭和臀鰭基部白線"
+  "rules": "單獨在珊瑚旁；被摸就鑽進珊瑚底下的洞；黑褐色身體、背鰭和臀鰭基部白線、尾鰭白邊"
  },
  "f5_starrytrigger": {
   "sci": "Abalistes stellatus",
@@ -6747,7 +6747,7 @@
   "human": null,
   "iucn": null,
   "other": "小幼魚會側躺著漂、假裝成枯葉",
-  "rules": "1～3 隻在礁石旁，只出現在 8～25 公尺；銀灰到褐色、鱗片邊緣深色、臉部深色、背部隆起、厚嘴唇"
+  "rules": "1～3 隻在礁石旁，只出現在 8～25 公尺；銀灰到褐色、鱗片邊緣深色、臉部深色、背鰭臀鰭後段和尾鰭深色、背部隆起、厚嘴唇"
  },
  "f3_paintedsweetlips": {
   "sci": "Plectorhinchus picus",
@@ -7033,7 +7033,7 @@
   "human": null,
   "iucn": null,
   "other": "會鑽進沙裡睡覺或躲藏；幼魚擬態漂流的枯葉",
-  "rules": "單獨貼著沙地游，一靠近就鑽進沙裡，只出現在 20 公尺以深；淡色身體、幾條暗色橫帶、頭頂背鰭前端高高豎起"
+  "rules": "單獨貼著沙地游，一靠近就鑽進沙裡，只出現在 20 公尺以深；淡色身體、幾條褐色橫帶、眼睛下面一條斜的褐色帶、胸鰭後面一塊白斑"
  },
  "f3_forstenparrot": {
   "sci": "Scarus forsteni",
@@ -7281,7 +7281,7 @@
   "human": null,
   "iucn": null,
   "other": "一夫一妻；成對浮起約 50 公分把卵和精子放到水裡，再滑下來",
-  "rules": "成對趴在最深處的沙地上不動，只出現在 25 公尺以深；褐色、扁平的身體、一對很寬的胸鰭"
+  "rules": "成對趴在最深處的沙地上不動，只出現在 25 公尺以深；褐色帶深色網紋、扁平的身體、長吻、一對邊緣偏白的寬胸鰭"
  },
  "f4_stripedfrog": {
   "sci": "Antennarius striatus",
@@ -7658,7 +7658,7 @@
  },
  "n31_richardsoni": {
   "sci": "Pomachromis richardsoni",
-  "rules": "3～8 隻鬆散地在礁石上方不遠處游（群的大小是 Claude 訂的）；細長、背部淡藍灰色、頭和腹部白色、尾柄上半部黑色並延伸到尾鰭上緣（下緣較淡）",
+  "rules": "3～8 隻鬆散地在礁石上方不遠處游（群的大小是 Claude 訂的）；細長、銀色、背部偏藍灰、背鰭後端基部一個白點、尾鰭上下葉都黑色（上葉從尾柄就開始黑）；也有頭和背黃色的個體",
   "source": "https://www.fishbase.se/summary/Pomachromis-richardsoni.html ; https://api.taicol.tw/v2/taxon?scientific_name=Pomachromis%20richardsoni",
   "size": "最大 6 公分（標準體長）",
   "depth": "5～25 公尺",
@@ -8515,7 +8515,7 @@
  },
  "n33_trapezia": {
   "sci": "Trapezia rufopunctata",
-  "rules": "單獨躲在珊瑚的枝杈間（住在珊瑚裡、單獨是 Claude 訂的 ※）；被摸會縮進珊瑚裡；白色殼上布滿紅色斑點（配色是 Claude 訂的 ※）",
+  "rules": "單獨躲在珊瑚的枝杈間（住在珊瑚裡、單獨是 Claude 訂的 ※）；被摸會縮進珊瑚裡；白色殼上布滿紅色斑點、綠色眼睛",
   "source": "https://www.sealifebase.se/summary/Trapezia-rufopunctata.html ; https://api.taicol.tw/v2/taxon?scientific_name=Trapezia%20rufopunctata",
   "size": null,
   "depth": "0～30 公尺",
@@ -8768,7 +8768,7 @@
  },
  "n34_whitespeckgr": {
   "sci": "Epinephelus ongus",
-  "rules": "單獨躲在礁石的岩棚或洞裡，一靠近就縮進去；褐色、很多白色小點和波浪狀白線、尾鰭近邊緣一條深色帶",
+  "rules": "單獨躲在礁石的岩棚或洞裡，一靠近就縮進去；褐色、很多白色小點和波浪狀白線、幾塊大片淡斑、背鰭臀鰭尾鰭近邊緣一條深色帶",
   "source": "https://www.fishbase.de/summary/Epinephelus-ongus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Epinephelus%20ongus",
   "size": "最大 40 公分",
   "depth": "20～60 公尺",
@@ -8839,7 +8839,7 @@
  },
  "n34_orangefinemp": {
   "sci": "Lethrinus erythracanthus",
-  "rules": "單獨停在礁石的岩棚下或洞口（白天），一靠近就躲進去；褐灰色、鮮橘色的尾鰭和鰭",
+  "rules": "單獨停在礁石的岩棚下或洞口（白天），一靠近就躲進去；深褐灰色、頭部偏藍灰、鮮橘色的尾鰭和鰭",
   "source": "https://www.fishbase.de/summary/Lethrinus-erythracanthus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Lethrinus%20erythracanthus",
   "size": "最大 70 公分",
   "depth": "15～120 公尺",
@@ -9166,7 +9166,7 @@
  },
  "n35_yellowbreastanampses": {
   "sci": "Anampses twistii",
-  "rules": "單獨在大珊瑚旁游；被摸就游開；褐色身體、黃色的胸腹和下頷、紅唇",
+  "rules": "單獨在大珊瑚旁游；被摸就游開；紅褐色身體上一排排藍色小點、黃色的胸腹和下頷、紅唇、背鰭和臀鰭後端各一個黑色眼斑",
   "source": "https://www.fishbase.se/summary/Anampses-twistii.html ; https://api.taicol.tw/v2/taxon?scientific_name=Anampses%20twistii",
   "depth": "5～30 公尺",
   "size": "最大 18 公分",
@@ -9192,7 +9192,7 @@
  },
  "n35_tripletail": {
   "sci": "Cheilinus trilobatus",
-  "rules": "單獨在珊瑚多的礁緣游；很難靠近，被摸就快速游開；綠褐色身體、紫紅色雜斑、尾鰭三葉形",
+  "rules": "單獨在珊瑚多的礁緣游；很難靠近，被摸就快速游開；綠褐色身體、紫紅色雜斑、頭上有紅點和紅線、尾鰭三葉形、後緣偏紅（大型雄魚的樣子）",
   "source": "https://www.fishbase.se/summary/Cheilinus-trilobatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Cheilinus%20trilobatus",
   "depth": "1～30 公尺",
   "size": "最大 45 公分",
@@ -9673,7 +9673,7 @@
  },
  "n36_marshalldotty": {
   "sci": "Pseudochromis marshallensis",
-  "rules": "1～2 隻躲在岩棚下，人靠近就往裡縮；褐灰色身體帶黃點線、黃色尾巴（身體底色是 Claude 依照片畫的，頁面沒寫）",
+  "rules": "1～2 隻躲在岩棚下，人靠近就往裡縮；褐灰色身體帶黃點線、黃色尾巴（底色有來源寫灰色、也有寫褐色）",
   "source": "https://www.fishbase.de/summary/Pseudochromis-marshallensis.html ; https://api.taicol.tw/v2/taxon?scientific_name=Pseudochromis%20marshallensis",
   "depth": "0～30 公尺",
   "size": "最大 8 公分",
@@ -9920,7 +9920,7 @@
  },
  "n37_starsnap": {
   "sci": "Lutjanus stellatus",
-  "rules": "1～3 隻在礁石旁游；褐紫色身體、橘黃色腹部、吻到鰓蓋一條藍線",
+  "rules": "1～3 隻在礁石旁游；褐紫色身體、橘黃色腹部、吻到鰓蓋一條藍線、背上一個小白點",
   "source": "https://www.fishbase.se/summary/Lutjanus-stellatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Lutjanus%20stellatus",
   "depth": null,
   "size": "最大 55 公分",
@@ -9933,7 +9933,7 @@
  },
  "n37_bengalsnap": {
   "sci": "Lutjanus bengalensis",
-  "rules": "3～8 隻一小群停在礁石旁（數字是 Claude 訂的）；黃色身體、幾條藍色縱線",
+  "rules": "3～8 隻一小群停在礁石旁（數字是 Claude 訂的）；黃色身體、四條藍色縱線、白色肚子",
   "source": "https://www.fishbase.de/summary/Lutjanus-bengalensis.html ; https://api.taicol.tw/v2/taxon?scientific_name=Lutjanus%20bengalensis",
   "depth": "10～30 公尺",
   "size": "最大 30 公分",
@@ -9942,7 +9942,7 @@
   "diet": "魚、甲殼類",
   "social": "白天有時在岩石和珊瑚頭旁聚成小群",
   "human": "無害",
-  "other": "外觀：頁面只寫藍色縱線（第一條從眼睛前上方開始）；黃色底色是 Claude 畫的"
+  "other": "外觀：背和體側偏黃、四條亮藍色縱線、肚子銀白、鰭黃到偏白"
  },
  "n37_spanishflag": {
   "sci": "Lutjanus carponotatus",
@@ -10128,7 +10128,7 @@
  },
  "n37_onestripefus": {
   "sci": "Pterocaesio tessellata",
-  "rules": "20～60 隻一群在斷崖旁的中層水快速游動（數字是 Claude 訂的）；藍綠色背、銀藍色腹、粉紅色腹面",
+  "rules": "20～60 隻一群在斷崖旁的中層水快速游動（數字是 Claude 訂的）；藍綠色背、側線上一條黃色縱線、白色肚子、尾鰭上下兩端黑色",
   "source": "https://www.fishbase.se/summary/Pterocaesio-tessellata.html ; https://api.taicol.tw/v2/taxon?scientific_name=Pterocaesio%20tessellata ; https://en.wikipedia.org/wiki/Caesionidae",
   "depth": "1～30 公尺",
   "size": "最大 25 公分",
@@ -10137,7 +10137,7 @@
   "diet": "浮游動物",
   "social": "在中層水聚群（頁面）；烏尾鮗科是群游魚（英文維基百科）",
   "human": "無害",
-  "other": "台灣物種名錄的寫法是「單帯」（帯是日文字形），這裡用「單帶」；外觀：上半藍綠、下半白或銀藍、腹面粉紅"
+  "other": "台灣物種名錄的寫法是「單帯」（帯是日文字形），這裡用「單帶」；外觀：上半藍綠、下半白或銀藍、腹面粉紅、側線上一條黃色縱線、尾鰭暗色而上下兩端黑"
  },
  "n37_monomonocle": {
   "sci": "Scolopsis monogramma",
@@ -10414,7 +10414,7 @@
  },
  "n38_rubrolineata": {
   "sci": "Coryphellina rubrolineata",
-  "rules": "單獨在礁石上的水螅叢裡不動（單獨是 Claude 訂的 ※）；被摸不會躲；配色是 Claude 照一般印象畫的（淡紫色身體、紅色縱線、橘紅色的背突 ※）",
+  "rules": "單獨在礁石上的水螅叢裡不動（單獨是 Claude 訂的 ※）；被摸不會躲；白色半透明的身體、紅紫色縱線、背突有紫色環和橘色尖端",
   "source": "https://www.sealifebase.se/summary/Flabellina-rubrolineata.html ; https://api.taicol.tw/v2/taxon?scientific_name=Coryphellina%20rubrolineata",
   "depth": "0～30 公尺",
   "size": "最大 4 公分",
@@ -10423,7 +10423,7 @@
   "diet": "水螅",
   "social": null,
   "human": "無害",
-  "other": "外觀：頁面沒寫顏色；SeaLifeBase 用舊名 Flabellina rubrolineata"
+  "other": "外觀：白色半透明、三條紅到紫的縱線、背突有紫環和橘尖；也有全身紫色的型（維基）；SeaLifeBase 用舊名 Flabellina rubrolineata"
  },
  "n38_kuroshimae": {
   "sci": "Costasiella kuroshimae",
@@ -10674,7 +10674,7 @@
  },
  "n39_squammosus": {
   "sci": "Scyllarides squammosus",
-  "rules": "單獨倒掛在 20 公尺以深的礁石洞頂（單獨是 Claude 訂的 ※）；夜潛才出來走；被摸會縮回洞裡；金褐色扁平的身體、紫色邊",
+  "rules": "單獨倒掛在 20 公尺以深的礁石洞頂（單獨是 Claude 訂的 ※）；夜潛才出來走；被摸會縮回洞裡；淡紅褐色扁平的身體、紫色邊、槳狀觸角、第一腹節三個紅褐色斑",
   "source": "https://www.sealifebase.se/summary/Scyllarides-squammosus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Scyllarides%20squammosus ; https://en.wikipedia.org/wiki/Scyllarides_squammosus ; https://www.marinelifephotography.com/marine/arthropods/lobsters/scyllarides-squammosus.htm",
   "depth": "0～80 公尺",
   "size": "最大 40 公分",
@@ -11025,7 +11025,7 @@
  },
  "n40_papuanscorp": {
   "sci": "Scorpaenopsis papuensis",
-  "rules": "單獨趴在長藻的碎石上不動、有偽裝；會吞掉很近的小魚；被摸就慢慢游開；斑駁的紅褐色（底色是 Claude 畫的）、背鰭後段一塊深紫斑",
+  "rules": "單獨趴在長藻的碎石上不動、有偽裝；會吞掉很近的小魚；被摸就慢慢游開；斑駁的紅褐色（會變色配合趴的地方）、背鰭後段一塊深紫斑",
   "source": "https://www.fishbase.se/summary/Scorpaenopsis-papuensis.html ; https://api.taicol.tw/v2/taxon?taxon_group=Scorpaenopsis&rank=Species&limit=100",
   "depth": "1～40 公尺",
   "size": "最大 25 公分",
@@ -12078,7 +12078,7 @@
  },
  "n42_bluespotmullet": {
   "sci": "Moolgarda seheli",
-  "rules": "10～40 隻一群在很淺的水面下游（數字是 Claude 訂的）；被摸就游走；外觀顏色資料沒寫，畫成灰綠背、銀色身體",
+  "rules": "10～40 隻一群在很淺的水面下游（數字是 Claude 訂的）；被摸就游走；藍褐到綠色的背、銀色身體、胸鰭上端一塊深藍斑、黃色的腹鰭和臀鰭、尾鰭偏藍",
   "source": "https://www.fishbase.se/summary/Moolgarda-seheli.html ; https://api.taicol.tw/v2/taxon?taxon_group=Mugilidae&rank=Species",
   "depth": "0～3 公尺",
   "size": "最大 60 公分",
@@ -12087,7 +12087,7 @@
   "diet": "微藻、絲狀藻、有孔蟲、矽藻、沙泥中的碎屑",
   "social": "成群",
   "human": "無害",
-  "other": "外觀：頁面沒寫"
+  "other": "外觀：背藍褐到綠、體側和腹銀色、淡淡的縱線、胸鰭基部上端深藍斑、腹鰭臀鰭胸鰭黃色、背鰭和尾鰭上葉尖端深藍"
  },
  "n42_fringelipmullet": {
   "sci": "Oedalechilus labiosus",
@@ -12104,7 +12104,7 @@
  },
  "n42_squaretailmullet": {
   "sci": "Ellochelon vaigiensis",
-  "rules": "10～40 隻一群在淺處水面下游（數字是 Claude 訂的）；被摸就游走；橄欖褐色背、銀白肚子、方形尾巴",
+  "rules": "10～40 隻一群在淺處水面下游（數字是 Claude 訂的）；被摸就游走；橄欖褐色背、銀白肚子、體側細縱紋、黑色胸鰭（成魚下半偏黃）、黃色方形尾巴",
   "source": "https://www.fishbase.se/summary/Ellochelon-vaigiensis.html ; https://api.taicol.tw/v2/taxon?taxon_group=Mugilidae&rank=Species",
   "depth": "0～5 公尺",
   "size": "最大 63 公分",
@@ -12312,7 +12312,7 @@
  },
  "n43_adiergastos": {
   "sci": "Chaetodon adiergastos",
-  "rules": "2～4 隻在軟珊瑚附近；白色身體、斜的深色細線、黑色眼帶、額頭一塊黑斑、後半身黃色（外觀照常見照片畫的 ※）",
+  "rules": "2～4 隻在軟珊瑚附近；白色身體、斜的深色細線、眼睛周圍一大塊黑色橢圓斑、額頭另一個黑點、背鰭臀鰭尾鰭黃色",
   "source": "https://www.fishbase.se/summary/Chaetodon-adiergastos.html ; https://api.taicol.tw/v2/taxon?scientific_name=Chaetodon%20adiergastos",
   "depth": "1～30 公尺",
   "size": "最大 20 公分",
@@ -12321,7 +12321,7 @@
   "diet": "珊瑚、蟹、多毛類、其他無脊椎動物",
   "social": "成對或成群（幼魚單獨）",
   "human": "無害",
-  "other": "外觀：頁面沒寫；有固定活動範圍"
+  "other": "外觀：身體偏白、斜的褐色細線，背鰭、臀鰭、尾鰭黃色鑲褐邊，眼睛周圍黑色橢圓斑，額頭一個黑點（Fishes of Australia）；有固定活動範圍"
  },
  "n43_octofasciatus": {
   "sci": "Chaetodon octofasciatus",
@@ -12338,7 +12338,7 @@
  },
  "n43_selene": {
   "sci": "Chaetodon selene",
-  "rules": "成對在較深的碎石坡上找食物；白色身體、斜排的黃色點線、黑色眼帶、尾柄和尾鰭一條黃帶（外觀照常見照片畫的 ※）",
+  "rules": "成對在較深的碎石坡上找食物；白色身體、斜排的淡色點線、黑色眼帶、一條黑帶從背鰭基部繞過尾柄到臀鰭、背鰭臀鰭和尾鰭前半黃色",
   "source": "https://www.fishbase.se/summary/Chaetodon-selene.html ; https://api.taicol.tw/v2/taxon?scientific_name=Chaetodon%20selene",
   "depth": "8～50 公尺",
   "size": "最大 16 公分",
@@ -12347,7 +12347,7 @@
   "diet": "小型底棲無脊椎動物",
   "social": "通常成對",
   "human": "無害",
-  "other": "外觀：頁面沒寫"
+  "other": "外觀：身體偏白、斜排的點、鑲黃邊的黑色眼帶、第二條黑帶從背鰭繞過尾柄到臀鰭；幼魚黑帶更明顯、沒有斜點（維基）"
  },
  "n43_diphreutes": {
   "sci": "Heniochus diphreutes",
@@ -12377,7 +12377,7 @@
  },
  "n43_melanosoma": {
   "sci": "Chaetodontoplus melanosoma",
-  "rules": "1～2 隻在有流的礁壁旁；黑色身體、頭部灰色、尾鰭黃色、背鰭和臀鰭邊緣淡色（外觀照常見照片畫的 ※）",
+  "rules": "1～2 隻在有流的礁壁旁；黑色身體、背部和頭部灰色、臉偏土黃、背鰭臀鰭後緣和尾鰭邊緣黃色",
   "source": "https://www.fishbase.de/summary/Chaetodontoplus-melanosoma.html ; https://api.taicol.tw/v2/taxon?scientific_name=Chaetodontoplus%20melanosoma",
   "depth": "5～30 公尺",
   "size": "最大 20 公分",
@@ -12386,7 +12386,7 @@
   "diet": "海綿、海鞘",
   "social": "單獨或成對",
   "human": "無害",
-  "other": "外觀：頁面沒寫；不常見"
+  "other": "外觀：身體黑或褐，臉土黃、額頭有橘黃小點，背鰭、臀鰭、尾鰭有黃邊（維基百科）；不常見"
  },
  "n43_interrupta": {
   "sci": "Centropyge interrupta",
@@ -12416,7 +12416,7 @@
  },
  "n43_multifasciata": {
   "sci": "Paracentropyge multifasciata",
-  "rules": "2～3 隻貼在較深的礁洞口，人一靠近就躲進洞裡；白色身體很多條黑色橫帶、背鰭和臀鰭黃色（外觀照常見照片畫的 ※）",
+  "rules": "2～3 隻貼在較深的礁洞口，人一靠近就躲進洞裡；白色身體八條黑色橫帶、橫帶到肚子變黃、嘴和腹鰭和臀鰭黃色",
   "source": "https://www.fishbase.se/summary/Paracentropyge-multifasciata.html ; https://api.taicol.tw/v2/taxon?taxon_group=Pomacanthidae&rank=Species&limit=50",
   "depth": "7～100 公尺",
   "size": "最大 12 公分",
@@ -12425,7 +12425,7 @@
   "diet": null,
   "social": "成對或小群",
   "human": "無害",
-  "other": "外觀：頁面沒寫；很隱密，很少離開逃生洞幾公分；常倒著游"
+  "other": "外觀：白色身體八條黑色橫帶、往下變黃；嘴、腹鰭、臀鰭黃色；尾鰭透明帶黑點；背鰭後半一塊黑斑隨年齡變淡（維基）；很隱密，很少離開逃生洞幾公分；常倒著游"
  },
  "n43_guttatus": {
   "sci": "Acanthurus guttatus",
@@ -12754,7 +12754,7 @@
  },
  "n44_onestripeanthias": {
   "sci": "Pseudanthias fasciatus",
-  "rules": "1～3 隻在 20 公尺以深的岩棚下（隻數是 Claude 訂的，頁面寫單獨或小群），貼著洞頂倒著游；被靠近就游進洞裡；粉橘色、一條紅色縱帶（底色是 Claude 訂的 ※）",
+  "rules": "1～3 隻在 20 公尺以深的岩棚下（隻數是 Claude 訂的，頁面寫單獨或小群），貼著洞頂倒著游；被靠近就游進洞裡；偏黃的橘色、體側中間一條鑲淡邊的紅色縱帶、從吻經過眼睛到胸鰭一條鑲紫邊的帶",
   "source": "https://www.fishbase.se/summary/Pseudanthias-fasciatus.html ; https://api.taicol.tw/v2/taxon?taxon_group=Pseudanthias&rank=Species&limit=100",
   "depth": "20～150 公尺",
   "size": "最大 21 公分",

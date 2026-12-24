@@ -1,0 +1,267 @@
+[
+ {
+  "key": "n34_orangefinemp",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "幼魚偏黃、頭灰、身側有斷續的白線；印度洋的個體鰭是稻草黃，不是橘色",
+  "drawn": "成魚、橘鰭型（太平洋）",
+  "source": "https://en.wikipedia.org/wiki/Lethrinus_erythracanthus"
+ },
+ {
+  "key": "n34_goldspotsweet",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚是橘色縱線，長大斷成網紋再變成小點，老了可能消失",
+  "drawn": "成魚（藍灰底、金黃點）",
+  "source": "https://fishesofaustralia.net.au/home/species/454"
+ },
+ {
+  "key": "n34_schultzpipe",
+  "changes": [
+   "morphs"
+  ],
+  "note": "體色隨地區不同，身上的橫帶從不明顯到很明顯",
+  "drawn": "成魚、偏白帶橘褐短斑的型",
+  "source": "https://fishesofaustralia.net.au/home/species/1523"
+ },
+ {
+  "key": "n37_starsnap",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚偏黃、有藍色縱線，白點外圍有黑邊",
+  "drawn": "成魚",
+  "source": "https://www.fao.org/docrep/pdf/009/ac481e/ac481e32.pdf"
+ },
+ {
+  "key": "n37_manylinesweet",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚是黑褐和白相間的縱紋、數量較少；長大變成細的灰白線",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/plectorhinchus-polytaenia/"
+ },
+ {
+  "key": "n39_maximus",
+  "changes": [
+   "morphs"
+  ],
+  "note": "體色從鮮紅到金黃",
+  "drawn": "成體、金黃色型",
+  "source": "https://en.wikipedia.org/wiki/Aniculus_maximus"
+ },
+ {
+  "key": "n42_needlescaly",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚體側的黑斑很淡或沒有",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Scomberoides_tol"
+ },
+ {
+  "key": "n43_adiergastos",
+  "changes": [],
+  "note": "unknown（成魚只查到一種樣子；幼魚的樣子沒查到）",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2372"
+ },
+ {
+  "key": "n43_melanosoma",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚是黑底、鮮黃色的直帶；成魚的深色隨光線看起來從灰到絲絨黑",
+  "drawn": "成魚",
+  "source": "https://monaconatureencyclopedia.com/chaetodontoplus-melanosoma/?lang=en"
+ },
+ {
+  "key": "mola",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "能把膚色由淺變深，被攻擊時特別明顯；不同地區的個體從褐色到銀灰、白色都有，花紋也不同",
+  "drawn": "成魚、銀灰色型",
+  "source": "https://en.wikipedia.org/wiki/Ocean_sunfish"
+ },
+ {
+  "key": "firegoby",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Nemateleotris_magnifica"
+ },
+ {
+  "key": "whitemouth",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Gymnothorax_meleagris"
+ },
+ {
+  "key": "blotchedray",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "個體之間差很多：淺灰到深灰、灰褐、偏紫，斑紋多寡不同；幼魚花紋少、顏色單純",
+  "drawn": "成魚、灰底黑斑型",
+  "source": "https://en.wikipedia.org/wiki/Round_ribbontail_ray"
+ },
+ {
+  "key": "mono",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚比較黃，有兩條黑色直帶（過眼睛、鰓蓋後）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Monodactylus_argenteus"
+ },
+ {
+  "key": "camogr",
+  "changes": [
+   "age"
+  ],
+  "note": "小型個體連上半身都有小黑點，大了上半身只剩大斑塊；會不會快速變色：unknown",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/epinephelus-polyphekadion/"
+ },
+ {
+  "key": "redmouth",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚尾鰭有寬的白邊、背鰭有細白邊，最小的幼魚擬態刺尻魚",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Aethaloperca"
+ },
+ {
+  "key": "maskedgr",
+  "changes": [
+   "fast",
+   "age"
+  ],
+  "note": "尾柄變白、中間一塊黑斑是暫時的體色，平常尾柄只有深褐斑；幼魚是紫色、鰭邊鮮紅",
+  "drawn": "成魚、尾柄變白的時候（SPEC 寫的樣子）",
+  "source": "https://fao.org/docrep/pdf/009/t0540e/t0540e36.pdf"
+ },
+ {
+  "key": "twobandsoap",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "大型個體可能幾乎全黑、鰭是黃的；幼魚前半身偏藍、後半身黃、硬棘背鰭黑",
+  "drawn": "成魚、黃色型",
+  "source": "https://en.wikipedia.org/wiki/Diploprion_bifasciatum"
+ },
+ {
+  "key": "i3_quadricolor",
+  "changes": [
+   "morphs"
+  ],
+  "note": "觸手常見褐色或綠色，也有鮮紅、橘色；末端的泡泡有時鼓、有時拉長成絲（跟光線、水流有關）",
+  "drawn": "褐綠色型、泡泡鼓起",
+  "source": "https://zenodo.org/records/13760325"
+ },
+ {
+  "key": "f2_violetsoldier",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/myripristis-violacea/"
+ },
+ {
+  "key": "f2_marrfus",
+  "changes": [],
+  "note": "unknown（白天只查到一種樣子；晚上會不會變色沒查到）",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/pterocaesio-marri/"
+ },
+ {
+  "key": "f2_bluelinesnap",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚有 3～8 條褐色橫帶、體側一個黑邊白點，長大消失",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/564"
+ },
+ {
+  "key": "f5_indiantrigger",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/melichthys-indicus/"
+ },
+ {
+  "key": "f3_forstenparrot",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "初期相／雌魚灰色、體側黃褐色裡一塊藍綠斑、上面一個淡色點；雄魚綠色帶粉紅鱗緣；很小的幼魚灰白有四條褐紋",
+  "drawn": "終期相雄魚（SPEC 指定）",
+  "source": "https://fishesofaustralia.net.au/home/species/400"
+ },
+ {
+  "key": "f4_selar",
+  "changes": [
+   "morphs"
+  ],
+  "note": "體側的黃線有的個體有、有的沒有",
+  "drawn": "成魚、有黃線的",
+  "source": "https://en.wikipedia.org/wiki/Bigeye_scad"
+ },
+ {
+  "key": "f4_halfbeak",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Hemiramphus_far"
+ },
+ {
+  "key": "n31_coradion",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚中間兩條帶在下面合成 V 形",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/coradion-altivelis/"
+ },
+ {
+  "key": "n32_bluespotanampses",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "雌魚（初期相）橘褐底藍點、臀鰭腹鰭紅；雄魚深藍綠、胸鰭後一條淡綠短帶、兩眼間淡藍線；小幼魚橄欖色有細褐紋",
+  "drawn": "初期相（SPEC 指定）",
+  "source": "https://reeflifesurvey.com/species/anampses-caeruleopunctatus/"
+ },
+ {
+  "key": "n35_yellowbreastanampses",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚淡褐色、身上有藍色斑塊",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/anampses-twistii/"
+ },
+ {
+  "key": "n35_tripletail",
+  "changes": [
+   "fast",
+   "age",
+   "sex"
+  ],
+  "note": "能很快變色；幼魚體側中線有 3～4 個黑點、橫帶較明顯；大型雄魚的尾鰭才是三葉",
+  "drawn": "大型雄魚（三葉尾，SPEC 指定）",
+  "source": "https://fishesofaustralia.net.au/home/species/2961"
+ }
+]

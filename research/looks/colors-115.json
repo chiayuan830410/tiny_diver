@@ -1,0 +1,259 @@
+[
+ {
+  "key": "n42_squaretailmullet",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚胸鰭全黑，成魚胸鰭下半變黃",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/4420"
+ },
+ {
+  "key": "n44_onestripeanthias",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚沒有紅色縱帶；先雌後雄，雄魚尾鰭和腹鰭末端延長成絲，顏色沒有寫不同",
+  "drawn": "成魚（雌魚的尾形）",
+  "source": "https://fishesofaustralia.net.au/home/species/4392"
+ },
+ {
+  "key": "n44_goldribbonsoap",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/3864"
+ },
+ {
+  "key": "spangled",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚黃尾、腹部黃線、常有斑塊或條紋；成魚有時體側出現不規則暗帶（同科好幾種覓食時會很快變成斑駁，但摘要沒有點名這一種）",
+  "drawn": "成魚、沒有暗帶的樣子",
+  "source": "https://reeflifesurvey.com/species/lethrinus-nebulosus/ ; https://fishesofaustralia.net.au/home/species/2754 ; https://doaj.org/article/88f359ef6c5d4d6eb88809a621e84d21"
+ },
+ {
+  "key": "ghostpipe",
+  "changes": [
+   "morphs"
+  ],
+  "note": "每隻顏色差很多，常配合周圍環境；雌魚比雄魚大很多、有腹鰭合成的育兒袋（顏色沒有寫不同，沒有另外畫）。來源說顏色會適應環境，沒寫多快",
+  "drawn": "成魚、紅白帶黑斑",
+  "source": "https://fishesofaustralia.net.au/home/species/3165 ; https://www.monaconatureencyclopedia.com/solenostomus-paradoxus/?lang=en"
+ },
+ {
+  "key": "pinnatus",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚黑色鑲橘邊、背鰭臀鰭很長，成魚銀色",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Platax_pinnatus"
+ },
+ {
+  "key": "onespot",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚黑斑大而圓，長大縮小變橫長，有的成魚很淡或沒有；RLS 有夜間體色的照片但沒有文字說明",
+  "drawn": "成魚",
+  "source": "https://fishbase.se/summary/166 ; https://reeflifesurvey.com/species/lutjanus-monostigma/"
+ },
+ {
+  "key": "sixblotch",
+  "changes": [],
+  "note": "unknown（沒有找到變色的記載；只寫體側深色帶有時很淡、帶間有時偏白）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Cephalopholis_sexmaculata"
+ },
+ {
+  "key": "blacktipgr",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "幾乎一瞬間就能在白、淡粉紅和鮮紅之間變換；成魚底色從淡灰綠、淡紅黃到鮮紅都有",
+  "drawn": "成魚、淡粉紅帶紅橫帶",
+  "source": "https://reeflifesurvey.com/species/epinephelus-fasciatus/ ; https://en.wikipedia.org/wiki/Blacktip_grouper"
+ },
+ {
+  "key": "bamboo",
+  "changes": [
+   "age"
+  ],
+  "note": "幼鯊淺底約 10 條深色波浪帶，成鯊沒有花紋",
+  "drawn": "成鯊、素色",
+  "source": "https://fishesofaustralia.net.au/home/species/3264 ; https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/brownbanded-bambooshark/"
+ },
+ {
+  "key": "i3_magnifica",
+  "changes": [
+   "morphs"
+  ],
+  "note": "柱身有白、粉紅、暗紅、紫、藍、綠、褐；觸手尖端有黃、綠、白等色",
+  "drawn": "紫色柱身、黃褐色觸手、淡黃綠尖端",
+  "source": "https://www.wildsingapore.com/wildfacts/cnidaria/actiniaria/magnifica.htm ; https://en.wikipedia.org/wiki/Heteractis_magnifica"
+ },
+ {
+  "key": "f1_fimbriatedmoray",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色從米白到淡綠；黑斑的大小形狀每隻不同，也隨成長改變",
+  "drawn": "成魚、米白底",
+  "source": "https://reeflifesurvey.com/species/gymnothorax-fimbriatus/ ; https://en.wikipedia.org/wiki/Fimbriated_moray"
+ },
+ {
+  "key": "f1_orangespotgr",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚斑點較大較少，長大變小變多、顏色變深",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/epinephelus-coioides/ ; https://en.wikipedia.org/wiki/Orange-spotted_grouper"
+ },
+ {
+  "key": "f3_harryhotlips",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚褐色、尾鰭粉紅或透明，側躺著漂裝成枯葉；成魚銀灰",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Plectorhinchus_gibbosus"
+ },
+ {
+  "key": "f4_seamoth",
+  "changes": [
+   "morphs",
+   "sex"
+  ],
+  "note": "顏色變化很大，常配合貝殼碎石；雄魚胸鰭可能有藍白寬邊",
+  "drawn": "成魚、褐色帶深色網紋（從上往下看）",
+  "source": "https://fishesofaustralia.net.au/home/species/3201"
+ },
+ {
+  "key": "n31_richardsoni",
+  "changes": [
+   "morphs"
+  ],
+  "note": "有的個體頭和背是黃色",
+  "drawn": "成魚、銀色型",
+  "source": "https://reeflifesurvey.com/species/pomachromis-richardsoni/"
+ },
+ {
+  "key": "n34_zebrahorn",
+  "changes": [],
+  "note": "unknown（沒有找到顏色隨年齡改變的記載）",
+  "drawn": "成鯊",
+  "source": "https://sharks.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=62503"
+ },
+ {
+  "key": "n34_longfingr",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Longfin_grouper"
+ },
+ {
+  "key": "n34_plaintaillion",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Pterois_russelii"
+ },
+ {
+  "key": "n35_geoanampses",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚頭部藍色細紋、身上藍色小短線；雌魚和幼魚深紅褐色、白嘴、背鰭臀鰭後端有眼斑",
+  "drawn": "雌魚（SPEC 寫的樣子）",
+  "source": "https://reeflifesurvey.com/species/anampses-geographicus/"
+ },
+ {
+  "key": "n35_yellowfinparrot",
+  "changes": [
+   "sex"
+  ],
+  "note": "初期相磚紅到鮮紅，變成終期相雄魚時轉綠；幼魚的顏色沒有找到文字說明",
+  "drawn": "初期相（SPEC 寫的樣子）",
+  "source": "https://underwaterkwaj.com/uw-misc/parrot/Scarus-xanthopleura.htm"
+ },
+ {
+  "key": "n36_marshalldotty",
+  "changes": [],
+  "note": "unknown（沒有找到變色的記載；底色一個來源寫灰、一個寫棕褐到褐）",
+  "drawn": "成魚、灰色",
+  "source": "https://reefbuilders.com/2011/11/17/pseudochromis-marshallensis/ ; https://www.qualitymarine.com/quality-marine/fish/dottyback/pseudochromis/orange-spotted-26048/"
+ },
+ {
+  "key": "n37_whitespotgr",
+  "changes": [
+   "age"
+  ],
+  "note": "25 公分以下的幼魚深灰到黑、明顯白點；成魚褐灰、淡色大斑塊；很大的更褐、斑點不清楚",
+  "drawn": "成魚",
+  "source": "https://fishbase.se/summary/6440"
+ },
+ {
+  "key": "n39_squammosus",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成體",
+  "source": "https://seaunseen.com/blunt-slipper-lobster/"
+ },
+ {
+  "key": "n40_papuanscorp",
+  "changes": [
+   "fast",
+   "age"
+  ],
+  "note": "會改變體色配合趴的地方（來源沒寫多快）；幼魚眼睛上方有往前伸的大觸角",
+  "drawn": "成魚、斑駁紅褐色",
+  "source": "https://en.wikipedia.org/wiki/Scorpaenopsis_papuensis"
+ },
+ {
+  "key": "n40_pepperedmoray",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚偏黃、約三排中空斑點；成魚灰白、密密的深色小點（維基百科說幼魚淡紫沒有斑點，兩個來源不合）",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/3819 ; https://en.wikipedia.org/wiki/Gymnothorax_pictus"
+ },
+ {
+  "key": "n43_unimaculatus",
+  "changes": [
+   "fast",
+   "daynight"
+  ],
+  "note": "晚上或緊張時變成暗沉的斑駁色，受威脅很快變深褐（來源寫的是狐籃子魚 Siganus vulpinus，兩者可能是同一種的不同花色）",
+  "drawn": "成魚、白天",
+  "source": "https://www.wikiwand.com/en/articles/Foxface_rabbitfish ; https://en.wikipedia.org/wiki/Blotched_foxface"
+ },
+ {
+  "key": "f4_orthogrammus",
+  "changes": [],
+  "note": "unknown（沒有找到變色的記載；只寫有時有 9～10 條深色直帶）",
+  "drawn": "成魚、沒有直帶",
+  "source": "https://en.wikipedia.org/wiki/Island_trevally"
+ },
+ {
+  "key": "n34_whitespeckgr",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚深褐帶分開的白點；長大後白點變小變多、連成波浪線，加上大片淡斑",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/epinephelus-ongus/ ; https://en.wikipedia.org/wiki/Epinephelus_ongus"
+ },
+ {
+  "key": "n31_monoceros",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/heniochus-monoceros/ ; https://en.wikipedia.org/wiki/Heniochus_monoceros"
+ }
+]
