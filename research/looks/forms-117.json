@@ -1,0 +1,613 @@
+[
+ {
+  "key": "n36_fingereddragonet",
+  "form": "雄魚（第一背鰭有長絲）",
+  "kind": "sex",
+  "rows": [
+   ".f.f......",
+   "..ffkf.fff",
+   "..fffdftf.",
+   ".ettdttdtf",
+   "tbwttwttwk",
+   ".ttff.f.kf"
+  ],
+  "pal": {
+   "t": "#a07c54",
+   "d": "#5c4228",
+   "f": "#c8a468",
+   "w": "#efe6d2",
+   "k": "#1e1610",
+   "b": "#4a90d8",
+   "e": "#000"
+  },
+  "hw": 5.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://www.fao.org/4/y0870e/y0870e23.pdf",
+  "note": "來源只說雄魚的背鰭絲長、雌魚短，沒說顏色不同"
+ },
+ {
+  "key": "sailfinsnap",
+  "form": "幼魚（灰白底、一條黑縱帶）",
+  "kind": "age",
+  "rows": [
+   "......yyyyyy..",
+   "....yyyyyyyy..",
+   "...gggggggyy..",
+   "..gggggggggg..",
+   ".wwwwwwwwwwwww",
+   "kkekkkkkkkkkkk",
+   ".wwwwwwwwwwwww",
+   "..gggggggggg..",
+   "...yyyyyyyyy..",
+   "......yyyyyy.."
+  ],
+  "pal": {
+   "y": "#f2d030",
+   "k": "#141414",
+   "w": "#fbfaf2",
+   "e": "#000",
+   "g": "#c8c6be"
+  },
+  "hw": 7.0,
+  "hh": 5.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/578",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "cowfish",
+  "form": "橄欖綠型",
+  "kind": "morphs",
+  "rows": [
+   "hh..........",
+   "..hyyyyyy...",
+   "..eybyybyy..",
+   ".yybyybyyttt",
+   "yyyybyyby.tt",
+   ".yybyybyyh..",
+   "..yyyyyy.hh."
+  ],
+  "pal": {
+   "y": "#8c9448",
+   "b": "#8cc4e8",
+   "h": "#c4c890",
+   "t": "#6c7436",
+   "e": "#000"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/837",
+  "note": "來源：綠到橄欖綠、淡黃、橘色都有，沒說各佔多少"
+ },
+ {
+  "key": "cowfish",
+  "form": "橘色型",
+  "kind": "morphs",
+  "rows": [
+   "hh..........",
+   "..hyyyyyy...",
+   "..eybyybyy..",
+   ".yybyybyyttt",
+   "yyyybyyby.tt",
+   ".yybyybyyh..",
+   "..yyyyyy.hh."
+  ],
+  "pal": {
+   "y": "#e09a40",
+   "b": "#8cc4e8",
+   "h": "#f4d09a",
+   "t": "#b87428",
+   "e": "#000"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/837",
+  "note": "來源：綠到橄欖綠、淡黃、橘色都有，沒說各佔多少"
+ },
+ {
+  "key": "pectoralcleaner",
+  "form": "前半身偏紅型",
+  "kind": "morphs",
+  "rows": [
+   ".yyokb",
+   "kekkkk",
+   "ywkokk",
+   ".wwokb"
+  ],
+  "pal": {
+   "y": "#e07048",
+   "o": "#c04a30",
+   "k": "#111",
+   "w": "#f4f4f0",
+   "b": "#a8c8f4",
+   "e": "#fff"
+  },
+  "hw": 3.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/labroides-pectoralis/",
+  "note": "來源：前半身通常紅或黃，會變；沒說各佔多少"
+ },
+ {
+  "key": "checkerboard",
+  "form": "雄魚（綠底、深藍格紋）",
+  "kind": "sex",
+  "rows": [
+   "...gggygg.",
+   ".grgsgsg.t",
+   "geggsgsgtt",
+   ".grlgsgs.t",
+   "...gggg..."
+  ],
+  "pal": {
+   "s": "#24487a",
+   "y": "#f4d030",
+   "e": "#000",
+   "g": "#5aa884",
+   "r": "#d8586c",
+   "l": "#d4ecd8",
+   "t": "#3a7cc4"
+  },
+  "hw": 5.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/halichoeres-hortulanus/",
+  "note": ""
+ },
+ {
+  "key": "checkerboard",
+  "form": "幼魚（黑白塊斑、背鰭眼斑）",
+  "kind": "age",
+  "rows": [
+   "...wkyky..",
+   ".kwkkwwk.y",
+   "ykewkkwkyy",
+   ".kwkkwwk.y",
+   "...wkkw..."
+  ],
+  "pal": {
+   "w": "#eef0ea",
+   "y": "#f4d030",
+   "k": "#0e0e10",
+   "e": "#000"
+  },
+  "hw": 5.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/halichoeres-hortulanus/",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "goldtrigger",
+  "form": "雌魚（沒有藍臉頰、褐色鰭邊）",
+  "kind": "sex",
+  "rows": [
+   "...n.yyyy.",
+   "..nnnwtt.y",
+   ".nennwnwty",
+   "nbbnwnwnty",
+   ".bbbnwtt.y",
+   "...nyyyy.."
+  ],
+  "pal": {
+   "n": "#7c7470",
+   "w": "#dcd8d2",
+   "y": "#6a4a34",
+   "b": "#7c7470",
+   "t": "#f4f2ea",
+   "e": "#000"
+  },
+  "hw": 5.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Gilded_triggerfish",
+  "note": ""
+ },
+ {
+  "key": "n34_longspineporc",
+  "form": "幼魚（腹面有深色小點）",
+  "kind": "age",
+  "rows": [
+   "..s.s.s..",
+   ".bkbkkbs.",
+   "bbebkbbbt",
+   "wbkbbkbtt",
+   "swkwkwks.",
+   "..s.s.s.."
+  ],
+  "pal": {
+   "b": "#c4aa80",
+   "k": "#523a22",
+   "w": "#f0ece0",
+   "s": "#8a7458",
+   "t": "#d8c69c",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/balloonfish",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫；來源說幼魚還在外海漂的時候腹面有點，移到近岸就消失，潛水不容易遇到"
+ },
+ {
+  "key": "n37_brownstripesnap",
+  "form": "幼魚／亞成魚（縱帶較寬較黑）",
+  "kind": "age",
+  "rows": [
+   "...yyyyyy...",
+   ".yypypypyy.y",
+   "pennnnnnnnyy",
+   ".nnnnnnnnn.y",
+   "...y..yy...."
+  ],
+  "pal": {
+   "p": "#f0c8c4",
+   "y": "#ecca44",
+   "n": "#2a1c14",
+   "e": "#000"
+  },
+  "hw": 6.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/569",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "ribbon",
+  "form": "幼魚（黑色、黃背鰭）",
+  "kind": "age",
+  "rows": [
+   "y...bbbb....",
+   "yy.bbbbbby..",
+   ".yybebbbby..",
+   "..yybbbbbby.",
+   "yyyy..bbbby.",
+   "......bbbby.",
+   ".....bbbby..",
+   "....bbbby...",
+   "...bbbby....",
+   "..bbbby.....",
+   "..bbby......",
+   "..bbby......",
+   "..bbbby.....",
+   "...bbbby....",
+   "....bbbby...",
+   ".....bbbby..",
+   "......bbbby.",
+   ".......bbby.",
+   ".......bbby.",
+   "......bbby..",
+   "......bbby.."
+  ],
+  "pal": {
+   "y": "#ffd400",
+   "b": "#16161c",
+   "e": "#f4f4f0"
+  },
+  "hw": 6.0,
+  "hh": 10.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Ribbon_eel",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "ribbon",
+  "form": "雌魚（黃色）",
+  "kind": "sex",
+  "rows": [
+   "y...bbbb....",
+   "yy.bbbbbby..",
+   ".yybebbbby..",
+   "..yybbbbbby.",
+   "yyyy..bbbby.",
+   "......bbbby.",
+   ".....bbbby..",
+   "....bbbby...",
+   "...bbbby....",
+   "..bbbby.....",
+   "..bbby......",
+   "..bbby......",
+   "..bbbby.....",
+   "...bbbby....",
+   "....bbbby...",
+   ".....bbbby..",
+   "......bbbby.",
+   ".......bbby.",
+   ".......bbby.",
+   "......bbby..",
+   "......bbby.."
+  ],
+  "pal": {
+   "y": "#ffe870",
+   "b": "#f0c81c",
+   "e": "#000"
+  },
+  "hw": 6.0,
+  "hh": 10.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Ribbon_eel",
+  "note": "來源說雌魚全黃，或後段帶一點藍"
+ },
+ {
+  "key": "canarywrasse",
+  "form": "幼魚（多一個尾柄黑點）",
+  "kind": "age",
+  "rows": [
+   "..kyky.",
+   "yeyyyyk",
+   ".yyyyyt",
+   "..yy..."
+  ],
+  "pal": {
+   "y": "#ffd820",
+   "k": "#111",
+   "t": "#fff0a0",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Halichoeres_chrysus",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "canarywrasse",
+  "form": "雄魚（只剩前面一個背鰭黑點）",
+  "kind": "sex",
+  "rows": [
+   "..kyyy.",
+   "yegyyyy",
+   ".gyyyyt",
+   "..yy..."
+  ],
+  "pal": {
+   "y": "#ffd820",
+   "k": "#111",
+   "t": "#fff0a0",
+   "e": "#000",
+   "g": "#a8c070"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Halichoeres_chrysus",
+  "note": ""
+ },
+ {
+  "key": "n37_lessonsweet",
+  "form": "幼魚（三條寬黑縱帶）",
+  "kind": "age",
+  "rows": [
+   "...yyyyyy...",
+   "..kkkkkkk..y",
+   ".wwwwwwwww.k",
+   "wekkkkkkkkkk",
+   ".wwwwwwwww.k",
+   "..kkkkkkk..y",
+   "...y..yy...."
+  ],
+  "pal": {
+   "k": "#181412",
+   "w": "#f2ecc8",
+   "y": "#d0b048",
+   "e": "#000"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://picture-worl.org/actinopterygien-nouvelle-caledonie-4a-plectorhinchus-lessonii-cuvier-1830.html",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "pshrimp",
+  "form": "紫褐色型",
+  "kind": "morphs",
+  "rows": [
+   "r.wow",
+   "eowow",
+   "ow.w."
+  ],
+  "pal": {
+   "w": "#f2e8bc",
+   "o": "#7a4a68",
+   "r": "#d03828",
+   "e": "#000"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Tiger_pistol_shrimp",
+  "note": "來源：花紋從淺褐到紫褐、橘褐都有，沒說各佔多少"
+ },
+ {
+  "key": "pshrimp",
+  "form": "淺褐色型",
+  "kind": "morphs",
+  "rows": [
+   "r.wow",
+   "eowow",
+   "ow.w."
+  ],
+  "pal": {
+   "w": "#f2e8bc",
+   "o": "#a88a5c",
+   "r": "#d03828",
+   "e": "#000"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Tiger_pistol_shrimp",
+  "note": "來源：花紋從淺褐到紫褐、橘褐都有，沒說各佔多少"
+ },
+ {
+  "key": "f3_exquisitefairy",
+  "form": "雄魚（橄欖綠背、藍線）",
+  "kind": "sex",
+  "rows": [
+   "..rggr.",
+   "gbggbkr",
+   ".wlwlbr",
+   "..rr..."
+  ],
+  "pal": {
+   "r": "#d85040",
+   "w": "#eef0f0",
+   "k": "#120c18",
+   "b": "#5a90f0",
+   "g": "#6a8a50",
+   "l": "#8ab4e8"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2968",
+  "note": ""
+ },
+ {
+  "key": "thicklip",
+  "form": "雄魚（綠色）",
+  "kind": "sex",
+  "rows": [
+   "....gggggg..",
+   "..gpggsgsgs.",
+   ".gpgpgsgsgst",
+   "pgegpgsgsgst",
+   "ppgpggsgsgst",
+   ".pgggsgsgsg.",
+   "...ggg.ggg.."
+  ],
+  "pal": {
+   "g": "#4aa078",
+   "p": "#ec8cb0",
+   "t": "#3a8a8a",
+   "e": "#000",
+   "s": "#1e4a44"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Hemigymnus_melapterus",
+  "note": ""
+ },
+ {
+  "key": "thicklip",
+  "form": "幼魚（黃尾）",
+  "kind": "age",
+  "rows": [
+   "....ggwkkk..",
+   "..ggggwkkkk.",
+   ".gpgpgwkbkbt",
+   "pgegpgwbkbkt",
+   "ppggpwwkbkbt",
+   ".pgggwkkkkk.",
+   "...gww.kkk.."
+  ],
+  "pal": {
+   "g": "#aeb8b0",
+   "w": "#f6f6f0",
+   "k": "#1e2228",
+   "b": "#1e2228",
+   "p": "#aeb8b0",
+   "t": "#f0c030",
+   "e": "#000"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/hemigymnus-melapterus/",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "n35_tanfaceparrot",
+  "form": "小型個體（臉還沒有黃褐色）",
+  "kind": "age",
+  "rows": [
+   "...bbbb..",
+   ".gpgpgp.b",
+   "gegpgpllb",
+   ".gpgpgp.b",
+   "...b.bb.."
+  ],
+  "pal": {
+   "g": "#38907a",
+   "p": "#c48a98",
+   "l": "#a8e0a0",
+   "b": "#2a7a88",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.wikiwand.com/en/articles/Chlorurus_frontalis",
+  "note": "體長照 15 公分算：來源說尾柄淡綠斑 15 公分就有，臉上黃褐色要超過 20 公分才有"
+ },
+ {
+  "key": "macolor",
+  "form": "幼魚（黑白相間）",
+  "kind": "age",
+  "rows": [
+   "....kkkk..",
+   "..wkwkwk..",
+   ".wkkkkkk.k",
+   "wkekwwwwkk",
+   ".wkwkkkkk.",
+   "...wwww..k"
+  ],
+  "pal": {
+   "e": "#8a7a3a",
+   "k": "#141418",
+   "w": "#f4f4f0"
+  },
+  "hw": 5.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://www.fao.org/docrep/pdf/009/ac481e/ac481e34.pdf",
+  "note": "體長照 20 公分算（來源說大約 20 公分以下是這個樣子，這是上限）"
+ },
+ {
+  "key": "n38_speciosa",
+  "form": "淺褐色型",
+  "kind": "morphs",
+  "rows": [
+   "yynwnn",
+   "nwbobn"
+  ],
+  "pal": {
+   "n": "#a88660",
+   "w": "#f0ece0",
+   "y": "#e8a830",
+   "b": "#3a7ae0",
+   "o": "#e88a28"
+  },
+  "hw": 3.0,
+  "hh": 1,
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/philspec",
+  "note": "來源：淡褐到近黑都有，深淺兩型在夏威夷一起出現，沒說各佔多少"
+ },
+ {
+  "key": "n38_speciosa",
+  "form": "近黑色型",
+  "kind": "morphs",
+  "rows": [
+   "yynwnn",
+   "nwbobn"
+  ],
+  "pal": {
+   "n": "#1c1814",
+   "w": "#f0ece0",
+   "y": "#e8a830",
+   "b": "#3a7ae0",
+   "o": "#e88a28"
+  },
+  "hw": 3.0,
+  "hh": 1,
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/philspec",
+  "note": "來源：淡褐到近黑都有，深淺兩型在夏威夷一起出現，沒說各佔多少"
+ }
+]

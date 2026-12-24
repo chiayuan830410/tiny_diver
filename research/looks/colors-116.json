@@ -1,0 +1,260 @@
+[
+ {
+  "key": "f5_yellowmargintrigger",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "成魚有深褐底黃點黃鰭邊、藍灰底黃點淡藍鰭邊兩種描述；5 公分以下幼魚淺褐色有深色鞍斑，較大的幼魚黃褐色有亮藍波紋",
+  "drawn": "成魚：深褐色、黃點、黃色鰭邊",
+  "source": "https://www.fishbase.se/summary/4466"
+ },
+ {
+  "key": "n37_blackseabream",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Acanthopagrus_schlegelii"
+ },
+ {
+  "key": "n40_janssipipe",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/3179"
+ },
+ {
+  "key": "f5_humpbatfish",
+  "changes": [
+   "age"
+  ],
+  "note": "小幼魚黑底白波紋；亞成魚褐色有兩條黑帶；40 公分以上銀色、帶子變淡",
+  "drawn": "大型成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/1046"
+ },
+ {
+  "key": "n44_glasseye",
+  "changes": [
+   "fast"
+  ],
+  "note": "很快就能在全紅和紅銀斑駁之間變換",
+  "drawn": "紅銀斑駁",
+  "source": "https://reeflifesurvey.com/species/heteropriacanthus-cruentatus/"
+ },
+ {
+  "key": "f3_whitemarginunicorn",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚尾柄有白環，角在 20 公分左右才開始長；成魚尾鰭多一條黑帶；雄魚尾鰭上下端有長絲（太細，畫不出來）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Whitemargin_unicornfish"
+ },
+ {
+  "key": "n34_whitespotbamboo",
+  "changes": [],
+  "note": "",
+  "drawn": "成體（幼魚也是深色橫帶加白點）",
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/whitespotted-bambooshark/"
+ },
+ {
+  "key": "yellowmargin",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚偏黃、有黑點、背上有鞍狀斑",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/767"
+ },
+ {
+  "key": "cigar",
+  "changes": [
+   "age",
+   "sex",
+   "morphs"
+  ],
+  "note": "幼魚中間一條明顯的深色縱帶；大雄魚體側有黑、白、橘等鮮豔的斑；少數個體全黃",
+  "drawn": "一般成魚：斑駁的綠褐色",
+  "source": "https://fishesofaustralia.net.au/home/species/1919"
+ },
+ {
+  "key": "f1_chocolatehind",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚後半身偏黃、吻到背鰭前一條白線",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/4409"
+ },
+ {
+  "key": "spottedbox",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌魚和幼魚深褐到黑色、滿身白點；雄魚背黑側面藍",
+  "drawn": "雄魚",
+  "source": "https://en.wikipedia.org/wiki/Spotted_boxfish"
+ },
+ {
+  "key": "f5_starrytrigger",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/759"
+ },
+ {
+  "key": "n44_jarbua",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/704"
+ },
+ {
+  "key": "n39_debelius",
+  "changes": [
+   "morphs"
+  ],
+  "note": "產地不同白點分布不同：馬爾地夫的腹面也有白點，菲律賓和印尼的只有背甲有（這個大小看不出差別，沒另外畫）",
+  "drawn": "印尼、菲律賓的樣子",
+  "source": "https://www.aquarium-larochelle.com/?p=5410"
+ },
+ {
+  "key": "stareye",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚斑駁橘褐色帶粉紅；雌魚（初期相）斑駁褐色；雄魚（終期相）藍綠色、眼睛周圍放射狀粉紅線",
+  "drawn": "雄魚（終期相）",
+  "source": "https://en.wikipedia.org/wiki/Calotomus_carolinus"
+ },
+ {
+  "key": "n32_latticedsandperch",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚鰓孔上方有黑色眼斑；雌魚和幼魚只有較淡的斑",
+  "drawn": "雄魚",
+  "source": "https://fishesofaustralia.net.au/home/species/521"
+ },
+ {
+  "key": "f5_humpcowfish",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/843"
+ },
+ {
+  "key": "f3_bleekerparrot",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌魚深褐色、3～4 條淡色寬橫帶、尾巴偏黃；雄魚綠色、頰部白斑",
+  "drawn": "雄魚",
+  "source": "https://fishesofaustralia.net.au/home/species/391"
+ },
+ {
+  "key": "n36_anjerensisgoby",
+  "changes": [
+   "morphs"
+  ],
+  "note": "沙地上的偏白，深色泥底上的偏深",
+  "drawn": "沙地上的淡色型",
+  "source": "https://picture-worl.org/actinopterygien-nouvelle-caledonie-44-gnatholepis-anjerensis-bleeker-1851.html"
+ },
+ {
+  "key": "orbicular",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚紅褐色像枯葉、有不規則黑斑；成魚銀黃色",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2208"
+ },
+ {
+  "key": "archeye",
+  "changes": [
+   "morphs"
+  ],
+  "note": "深色型和淡色型：深色的多在玄武岩上、淡色的多在珊瑚上",
+  "drawn": "淡色型",
+  "source": "https://en.wikipedia.org/wiki/Arc-eye_hawkfish"
+ },
+ {
+  "key": "n42_smallspotdart",
+  "changes": [
+   "age"
+  ],
+  "note": "10～13 公分以下的幼魚側線上沒有黑點",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2992"
+ },
+ {
+  "key": "n42_fourspotherring",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2056"
+ },
+ {
+  "key": "maskray",
+  "changes": [],
+  "note": "",
+  "drawn": "成體",
+  "source": "https://www.sharksandrays.com/?p=9072"
+ },
+ {
+  "key": "devilfish",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "底色有紅色和沙黃色；5～6 公分以下的幼魚胸鰭內側還沒有黑帶（收起來看不到，沒另外畫）",
+  "drawn": "沙黃色的成魚",
+  "source": "https://en.wikipedia.org/wiki/Inimicus_didactylus"
+ },
+ {
+  "key": "f1_spotshrimpgoby",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/amblyeleotris-guttata/"
+ },
+ {
+  "key": "n44_ponyfish",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚背上有細灰直線、臀鰭黃色、尾鰭淡黃邊",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/536"
+ },
+ {
+  "key": "floral",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚較均勻的褐綠色、眼睛到體側一條深色寬縱帶，大雄魚頭上有紅點；雌魚橘褐到綠褐色、滿身淡色小點",
+  "drawn": "滿身淡點的褐綠色（雌魚的花紋），頭上加了紅點",
+  "source": "https://fishesofaustralia.net.au/home/species/1917"
+ },
+ {
+  "key": "anchortusk",
+  "changes": [
+   "morphs"
+  ],
+  "note": "有些個體沒有斑紋",
+  "drawn": "有斑紋的成魚",
+  "source": "https://reeflifesurvey.com/species/choerodon-anchorago/"
+ },
+ {
+  "key": "n35_blackhand",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚有黑白（藍）縱線、背鰭和尾柄有眼斑",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2292"
+ }
+]

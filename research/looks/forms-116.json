@@ -1,0 +1,608 @@
+[
+ {
+  "key": "f5_yellowmargintrigger",
+  "form": "藍灰色型（藍色鰭邊）",
+  "kind": "morphs",
+  "rows": [
+   "....k..yyy...",
+   "..nononnn.y.y",
+   ".nnnnnononnny",
+   "nonennonononn",
+   "onnnnononnnny",
+   ".nonononn.y.y",
+   "...non.yyy..."
+  ],
+  "pal": {
+   "n": "#5a6a86",
+   "o": "#c8a850",
+   "k": "#3a4458",
+   "y": "#8cc0e8",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/pseudobalistes-fuscus/",
+  "note": "",
+  "hw": 6.5,
+  "hh": 3.5
+ },
+ {
+  "key": "f5_yellowmargintrigger",
+  "form": "較大的幼魚（黃褐底、亮藍波紋）",
+  "kind": "age",
+  "rows": [
+   "....n..nnn...",
+   "..bnbnbnb.n.n",
+   ".nnnnnbnbnbnn",
+   "nbnenbnbnbnbn",
+   "bnbnnnbnbnbnn",
+   ".nbnbnbnb.n.n",
+   "...bnb.nnn..."
+  ],
+  "pal": {
+   "n": "#c0a050",
+   "e": "#000",
+   "b": "#4aa0f0"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Pseudobalistes_fuscus",
+  "note": "來源沒寫幼魚身長，先用成魚的大小",
+  "hw": 6.5,
+  "hh": 3.5
+ },
+ {
+  "key": "f5_humpbatfish",
+  "form": "亞成魚（褐色、兩條黑帶）",
+  "kind": "age",
+  "rows": [
+   ".......ddddd...",
+   ".....ssmsddd...",
+   "...kssmsssd....",
+   "..skssmssss....",
+   ".sskssmsssss.yy",
+   ".ssessmssssssyy",
+   "sssksmsssssssyy",
+   ".sskssmsssss.yy",
+   "..skssmssss....",
+   "....ssmsssd....",
+   "....d.ssddd....",
+   "....d..dddd...."
+  ],
+  "pal": {
+   "s": "#9a7c5c",
+   "m": "#2a221c",
+   "k": "#1c1614",
+   "d": "#3a2e26",
+   "y": "#b89a6c",
+   "e": "#f4ecc8"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1046",
+  "note": "來源沒寫幼魚身長，先用成魚的大小",
+  "hw": 7.5,
+  "hh": 6.0
+ },
+ {
+  "key": "f5_humpbatfish",
+  "form": "小幼魚（黑底白波紋）",
+  "kind": "age",
+  "rows": [
+   ".........kkkk..",
+   "......kkwkkk...",
+   "....kkwkkwk....",
+   "...kwkkwkkk....",
+   "..kwkkwkkwkk...",
+   ".kekkwkkwkkkwk.",
+   ".kkwkkwkkwkkkw.",
+   "..kkwkkwkkwk...",
+   "...kwkkwkkk....",
+   "....kkwkkwk....",
+   "......kkwkkk...",
+   ".........kkkk.."
+  ],
+  "pal": {
+   "k": "#1a1618",
+   "e": "#fff",
+   "w": "#f0f0ec"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1046",
+  "note": "來源沒寫幼魚身長，先用成魚的大小",
+  "hw": 7.5,
+  "hh": 6.0
+ },
+ {
+  "key": "f3_whitemarginunicorn",
+  "form": "幼魚（還沒長角、尾柄白環）",
+  "kind": "age",
+  "rows": [
+   "...gggg..w",
+   ".ggggggwgw",
+   "gegggggwgw",
+   ".lllllgwgw",
+   "...lll...w"
+  ],
+  "pal": {
+   "g": "#707c90",
+   "l": "#a0a8b4",
+   "w": "#f0f0ec",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Whitemargin_unicornfish",
+  "note": "來源寫 20 公分以下角才開始冒出來，照 20 公分算（10 像素）",
+  "hw": 5.0,
+  "hh": 2.5
+ },
+ {
+  "key": "yellowmargin",
+  "form": "幼魚（偏黃、黑點、背上鞍斑）",
+  "kind": "age",
+  "rows": [
+   "......k..yyy..",
+   "...gkkgggkkg..",
+   "..gggkgkgkgg.y",
+   ".ggeggkgkgkggy",
+   "ggggkgkgkgkggy",
+   "wggggkgkgkgggy",
+   ".ggggggkgkg..y",
+   "..gggggggggg..",
+   ".....g...yyy.."
+  ],
+  "pal": {
+   "g": "#dcc458",
+   "w": "#f0e0a0",
+   "k": "#2e2a24",
+   "y": "#f0c020",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/767",
+  "note": "來源沒寫幼魚身長，先用成魚的大小",
+  "hw": 7.0,
+  "hh": 4.5
+ },
+ {
+  "key": "cigar",
+  "form": "幼魚（上褐下白、中間黑縱帶）",
+  "kind": "age",
+  "rows": [
+   "....nnnnnnn...",
+   ".nnnnnnnnnnnnn",
+   "nekkkkkkkkkkkk",
+   ".yyyyyyyyyyy.."
+  ],
+  "pal": {
+   "n": "#84683e",
+   "k": "#241e18",
+   "y": "#e4dcc0",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/cheilio-inermis/",
+  "note": "來源沒寫幼魚身長，先用成魚的大小",
+  "hw": 7.0,
+  "hh": 2.0
+ },
+ {
+  "key": "cigar",
+  "form": "大雄魚（灰色、黑斑帶白邊、橘色斑）",
+  "kind": "sex",
+  "rows": [
+   "....ggggggg...",
+   ".ggggwkwgggggg",
+   "geggowkwoooggg",
+   ".yyyyoyyyyyy.."
+  ],
+  "pal": {
+   "g": "#8c948c",
+   "k": "#16161a",
+   "y": "#c4c8bc",
+   "e": "#000",
+   "w": "#f0f0ec",
+   "o": "#f0903c"
+  },
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/cheilio-inermis/",
+  "note": "",
+  "hw": 7.0,
+  "hh": 2.0
+ },
+ {
+  "key": "cigar",
+  "form": "全黃型",
+  "kind": "morphs",
+  "rows": [
+   "....ggngngng..",
+   ".nggngngngngnn",
+   "gekkgkkgkkgkgn",
+   ".yyyyyyyyyyy.."
+  ],
+  "pal": {
+   "g": "#f4d024",
+   "n": "#e4bc18",
+   "k": "#d8ac18",
+   "y": "#f8e468",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1919",
+  "note": "來源只說少數、偶爾看到，沒有比例",
+  "hw": 7.0,
+  "hh": 2.0
+ },
+ {
+  "key": "f1_chocolatehind",
+  "form": "幼魚（後半身黃、吻到背鰭一條白線）",
+  "kind": "age",
+  "rows": [
+   "...ncnyyy.",
+   ".wwncnyyyy",
+   "ewnncnyyyy",
+   "nnkncnyyyy",
+   ".nnncnyyy.",
+   "...n..yy.."
+  ],
+  "pal": {
+   "n": "#94785a",
+   "c": "#4a3426",
+   "k": "#141010",
+   "w": "#f4f0e4",
+   "e": "#000",
+   "y": "#e4c040"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4409",
+  "note": "來源沒寫幼魚身長，先用成魚的大小",
+  "hw": 5.0,
+  "hh": 3.0
+ },
+ {
+  "key": "spottedbox",
+  "form": "雌魚／幼魚（深褐底滿身白點）",
+  "kind": "sex",
+  "rows": [
+   ".kwkwkk..",
+   "kkkwkwkk.",
+   "kewkwkwkk",
+   "kkwkwkwkk",
+   ".wkwkwkk.",
+   "..kkkk..."
+  ],
+  "pal": {
+   "k": "#38261e",
+   "w": "#f4f4f4",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Spotted_boxfish",
+  "note": "幼魚也是這個樣子",
+  "hw": 4.5,
+  "hh": 3.0
+ },
+ {
+  "key": "stareye",
+  "form": "雌魚（初期相，斑駁褐色）",
+  "kind": "sex",
+  "rows": [
+   "....nnnnnn...",
+   "..ndnnlnnnn.n",
+   ".nnnlnndnnnn.",
+   "nnenndnlndnn.",
+   ".nnlnndnnnln.",
+   "..nndnlnnn..n",
+   "....nnnnn...."
+  ],
+  "pal": {
+   "n": "#8a6a4c",
+   "e": "#000",
+   "d": "#644a36",
+   "l": "#b89c7c"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Calotomus_carolinus",
+  "note": "",
+  "hw": 6.5,
+  "hh": 3.5
+ },
+ {
+  "key": "stareye",
+  "form": "幼魚（橘褐色帶粉紅）",
+  "kind": "age",
+  "rows": [
+   "....nnnnnn...",
+   "..ndnnlnnnn.n",
+   ".nnnlnndnnnn.",
+   "nnenndnlndnn.",
+   ".nnlnndnnnln.",
+   "..nndnlnnn..n",
+   "....nnnnn...."
+  ],
+  "pal": {
+   "n": "#b87848",
+   "e": "#000",
+   "d": "#8c5434",
+   "l": "#e0a0a0"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Calotomus_carolinus",
+  "note": "來源沒寫幼魚身長，先用成魚的大小",
+  "hw": 6.5,
+  "hh": 3.5
+ },
+ {
+  "key": "n32_latticedsandperch",
+  "form": "雌魚（鰓孔上只有淡斑，沒有黑眼斑）",
+  "kind": "sex",
+  "rows": [
+   ".nn.nnnn.",
+   "nenrnnnnk",
+   "owwrwrwrw",
+   "..r.www.k"
+  ],
+  "pal": {
+   "n": "#b89878",
+   "w": "#f4f0e6",
+   "k": "#1a1414",
+   "r": "#a8502c",
+   "o": "#f09040",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/521",
+  "note": "",
+  "hw": 4.5,
+  "hh": 2.0
+ },
+ {
+  "key": "f3_bleekerparrot",
+  "form": "雌魚（深褐色、淡色寬橫帶、尾巴偏黃）",
+  "kind": "sex",
+  "rows": [
+   "....nnlnn....",
+   "..nnlnnlnnl.y",
+   ".nnnlnnlnnlyy",
+   "nennlnnlnnly.",
+   ".nnnlnnlnnlyy",
+   "..nnlnnlnnl.y",
+   "....nnlnn...."
+  ],
+  "pal": {
+   "e": "#000",
+   "n": "#4a3428",
+   "l": "#a08c74",
+   "y": "#dcc868"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/391",
+  "note": "",
+  "hw": 6.5,
+  "hh": 3.5
+ },
+ {
+  "key": "n36_anjerensisgoby",
+  "form": "深色型（住在深色泥底）",
+  "kind": "morphs",
+  "rows": [
+   "..t.t.",
+   "tetytd",
+   "wkdwdw"
+  ],
+  "pal": {
+   "t": "#8c8270",
+   "w": "#b4aa94",
+   "d": "#564a3c",
+   "k": "#2a221c",
+   "y": "#dcc050",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://picture-worl.org/actinopterygien-nouvelle-caledonie-44-gnatholepis-anjerensis-bleeker-1851.html",
+  "note": "",
+  "hw": 3.0,
+  "hh": 1.5
+ },
+ {
+  "key": "orbicular",
+  "form": "幼魚（紅褐色、像枯葉）",
+  "kind": "age",
+  "rows": [
+   "......nnnnk...",
+   "....nnnknnn...",
+   "..nknnnwnnnn..",
+   ".nnknnnnnknn.t",
+   ".nenkwnnnnnntt",
+   "nnknnnnkwnnktt",
+   ".nnknnnnnnnn.t",
+   "..nknkwnnnnn..",
+   "...nnnnnknn...",
+   "...n...nnnk..."
+  ],
+  "pal": {
+   "k": "#2e1e18",
+   "n": "#a8603a",
+   "e": "#f4ecc8",
+   "w": "#f0e4d0",
+   "t": "#c8a890"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2208",
+  "note": "來源沒寫幼魚身長，先用成魚的大小",
+  "hw": 7.0,
+  "hh": 5.0
+ },
+ {
+  "key": "archeye",
+  "form": "深色型",
+  "kind": "morphs",
+  "rows": [
+   "....ccc..",
+   ".nnnnnwwn",
+   "neobnwwwn",
+   ".nonnnnnn",
+   "..b.n.n.."
+  ],
+  "pal": {
+   "n": "#4a3a30",
+   "c": "#362a24",
+   "o": "#f06030",
+   "b": "#a8d0e0",
+   "w": "#f8f4ec",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Arc-eye_hawkfish",
+  "note": "來源寫深色魚在玄武岩多的地方、淡色魚在珊瑚上",
+  "hw": 4.5,
+  "hh": 2.5
+ },
+ {
+  "key": "n42_smallspotdart",
+  "form": "幼魚（側線上沒有黑點）",
+  "kind": "age",
+  "rows": [
+   "....k...k",
+   ".bbbbbbk.",
+   "besssssb.",
+   ".ssyssgk.",
+   "....k...k"
+  ],
+  "pal": {
+   "b": "#8ca4b8",
+   "s": "#e4e8ec",
+   "k": "#2c3036",
+   "y": "#e8c870",
+   "e": "#000",
+   "g": "#e4e8ec"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2992",
+  "note": "來源寫 10～13 公分以下沒有黑點，照 13 公分算（9 像素）",
+  "hw": 4.5,
+  "hh": 2.5
+ },
+ {
+  "key": "devilfish",
+  "form": "紅色型",
+  "kind": "morphs",
+  "rows": [
+   "..m.m.m..",
+   ".enmnwnk.",
+   "nmnnmnnmk",
+   "wnnmnwnnk",
+   ".kmknn.k.",
+   ".o..o...."
+  ],
+  "pal": {
+   "n": "#b8503e",
+   "m": "#7c2c28",
+   "w": "#e8b8a0",
+   "o": "#e09060",
+   "k": "#321616",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Inimicus_didactylus",
+  "note": "",
+  "hw": 4.5,
+  "hh": 3.0
+ },
+ {
+  "key": "n44_ponyfish",
+  "form": "幼魚（臀鰭黃、尾鰭淡黃邊、背上細灰線）",
+  "kind": "age",
+  "rows": [
+   "....ggg...",
+   "..gsgsgsg.",
+   ".egsgsgs.y",
+   "sgsgsgssg.",
+   ".sssssss.y",
+   "..ssyyy..."
+  ],
+  "pal": {
+   "g": "#949ca4",
+   "s": "#e2e6ea",
+   "e": "#000",
+   "y": "#f0d45c"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/536",
+  "note": "來源沒寫幼魚身長，先用成魚的大小",
+  "hw": 5.0,
+  "hh": 3.0
+ },
+ {
+  "key": "floral",
+  "form": "雄魚（較均勻的褐綠色、眼後深色寬縱帶、頭部紅點）",
+  "kind": "sex",
+  "rows": [
+   "....nwnnwn..",
+   "..nnnnnnnwn.",
+   ".pnnnnnnnnng",
+   "nekkkkkkknng",
+   ".pnpnnnnnnng",
+   "..npnnnnnnn.",
+   "....nn.nnn.."
+  ],
+  "pal": {
+   "n": "#7a7648",
+   "w": "#f0ece0",
+   "p": "#d84a44",
+   "g": "#6a7a4a",
+   "e": "#000",
+   "k": "#3e3a28"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1917",
+  "note": "紅點是大型雄魚才有",
+  "hw": 6.0,
+  "hh": 3.5
+ },
+ {
+  "key": "anchortusk",
+  "form": "素色型（沒有斑紋）",
+  "kind": "morphs",
+  "rows": [
+   "....nnnnnn...",
+   "..nnnnnnnnnn.",
+   ".nnnnnnnnnngg",
+   "nennnnnnnnng.",
+   "wwnnnnnnnnngg",
+   ".wwwwwwwwww..",
+   "....ww.yyy..."
+  ],
+  "pal": {
+   "n": "#84848c",
+   "w": "#f0ece4",
+   "y": "#f0cc40",
+   "g": "#a0a0a4",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/choerodon-anchorago/",
+  "note": "來源只說有些個體沒有斑紋",
+  "hw": 6.5,
+  "hh": 3.5
+ },
+ {
+  "key": "n35_blackhand",
+  "form": "幼魚（黑白縱線、背鰭和尾柄眼斑）",
+  "kind": "age",
+  "rows": [
+   "..wkwow.",
+   "kekkkkko",
+   "wwkwwwoo",
+   "..o.kk.."
+  ],
+  "pal": {
+   "k": "#1c1c2a",
+   "o": "#f0982c",
+   "e": "#000",
+   "w": "#dce4f0"
+  },
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/halichoeres-melanochir/",
+  "note": "來源沒寫幼魚身長，先用成魚的大小",
+  "hw": 4.0,
+  "hh": 2.0
+ }
+]

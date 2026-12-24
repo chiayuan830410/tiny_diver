@@ -1,0 +1,263 @@
+[
+ {
+  "key": "scribbledpipe",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：淺色底、深色橫帶、吻有黑環、尾鰭粉紅",
+  "source": "https://reeflifesurvey.com/species/corythoichthys-intestinalis/"
+ },
+ {
+  "key": "oriental",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚背鰭後端有一個黑眼斑，長大後慢慢消失",
+  "drawn": "成魚：金黃底、褐色細縱線、黑眼帶加白帶",
+  "source": "https://en.wikipedia.org/wiki/Chaetodon_auripes"
+ },
+ {
+  "key": "i2_fireurchin",
+  "changes": [
+   "morphs"
+  ],
+  "note": "體色有橘、紅、褐、紫，偶爾米色或綠色",
+  "drawn": "紅色型",
+  "source": "https://en.wikipedia.org/wiki/Asthenosoma_varium"
+ },
+ {
+  "key": "n40_javelinlizard",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：褐色背、深色鞍斑、尾柄黑斑",
+  "source": "https://www.fishbase.se/summary/7943"
+ },
+ {
+  "key": "n41_lopha",
+  "changes": [
+   "morphs"
+  ],
+  "note": "殼從深紫到淺紫；常長滿紅色海綿，看起來變紅",
+  "drawn": "深紫色的殼",
+  "source": "https://en.wikipedia.org/wiki/Lopha_cristagalli"
+ },
+ {
+  "key": "pyramid",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：褐色頭、白色三角、黃背黃臀、白尾",
+  "source": "https://fishesofaustralia.net.au/home/species/426"
+ },
+ {
+  "key": "i1_coconutoctopus",
+  "changes": [
+   "fast"
+  ],
+  "note": "來源說牠有很多種顏色表現（沒有寫多快、變成什麼）；常見的是深色分枝的脈紋、深色腕配淺色吸盤",
+  "drawn": "平常的褐色帶深色脈紋",
+  "source": "https://en.wikipedia.org/wiki/Veined_octopus"
+ },
+ {
+  "key": "n43_diphreutes",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：白底、兩條斜黑帶、黃色的背鰭後段和尾鰭",
+  "source": "https://en.wikipedia.org/wiki/Schooling_bannerfish"
+ },
+ {
+  "key": "n44_snydersand",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚第一背鰭偏黑（差別很小，沒有另外畫）",
+  "drawn": "成魚：背上一排深色 U 形斑",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pinguipedidae/06.html"
+ },
+ {
+  "key": "n31_weberi",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：灰褐色、眼後和頭後各一條黑帶、尾鰭末端黑",
+  "source": "https://fishesofaustralia.net.au/Home/species/2323"
+ },
+ {
+  "key": "n38_tenue",
+  "changes": [
+   "morphs"
+  ],
+  "note": "顏色非常多變：深橘、白底淡紫斑、黃綠、橘褐底白斑；共同點是外套膜和腳的紫色點線",
+  "drawn": "深橘色型",
+  "source": "https://www.seaslugforum.net/find/4970"
+ },
+ {
+  "key": "n38_gardineri",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色從深褐到深藍；有的頭楯上有白斑",
+  "drawn": "深藍近黑、藍邊",
+  "source": "https://en.seaslug.world/species/tubulophilinopsis_gardineri"
+ },
+ {
+  "key": "catfish",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚條紋鮮明；大型成魚條紋變淡",
+  "drawn": "條紋鮮明的幼魚（遊戲裡是幼魚的鯰球）",
+  "source": "https://fishesofaustralia.net.au/home/species/2766"
+ },
+ {
+  "key": "harlequinsweet",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚褐色帶大塊白斑，長大後變成灰白底深褐色斑點",
+  "drawn": "成魚：灰白底、深褐色斑點",
+  "source": "https://en.wikipedia.org/wiki/Plectorhinchus_chaetodonoides"
+ },
+ {
+  "key": "blackdurgon",
+  "changes": [
+   "fast"
+  ],
+  "note": "會照周圍環境改變顏色，有的個體變成幾乎全白（來源沒寫要多久）",
+  "drawn": "平常的黑色",
+  "source": "https://pressbooks.pub/tropicalmarinebio/chapter/melichthys-niger/"
+ },
+ {
+  "key": "leopardray",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚偏黃、深色斑點分開；長大後斑點變小變密，連成蜂巢狀網紋",
+  "drawn": "成魚：蜂巢狀網紋",
+  "source": "https://en.wikipedia.org/wiki/Reticulate_whipray"
+ },
+ {
+  "key": "longlongnose",
+  "changes": [
+   "morphs"
+  ],
+  "note": "很少數個體全黑，有的黃色變成褐色",
+  "drawn": "黃色型",
+  "source": "https://fishesofaustralia.net.au/home/species/425"
+ },
+ {
+  "key": "n37_goldlinebream",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：銀灰底、金色細縱線、黃色腹鰭和臀鰭",
+  "source": "https://fishesofaustralia.net.au/home/species/679"
+ },
+ {
+  "key": "n41_sarcophyton",
+  "changes": [
+   "daynight",
+   "morphs"
+  ],
+  "note": "珊瑚蟲通常白天伸出、晚上縮回；同屬有褐、米、黃、綠、奶油色",
+  "drawn": "綠色型、珊瑚蟲伸出",
+  "source": "https://aquarium.org/animals/sarcophyton-coral/"
+ },
+ {
+  "key": "flounder",
+  "changes": [
+   "fast",
+   "sex"
+  ],
+  "note": "約 8 秒就能變色、配合底質；雄魚胸鰭有很長的絲（體色沒有差別，沒有另外畫）",
+  "drawn": "平常的褐色底、淡藍色斑、深色斑",
+  "source": "https://en.wikipedia.org/wiki/Bothus_mancus"
+ },
+ {
+  "key": "pixyhawk",
+  "changes": [
+   "morphs"
+  ],
+  "note": "斑塊從紅褐、灰褐到鮮橘紅都有",
+  "drawn": "紅褐斑型",
+  "source": "https://fishesofaustralia.net.au/home/species/437"
+ },
+ {
+  "key": "n34_yellowspotjack",
+  "changes": [
+   "age"
+  ],
+  "note": "10～12 公分以下全身銀灰、只有幾個金點",
+  "drawn": "成魚：藍綠背、金點、側線上一排深色斑",
+  "source": "https://fishesofaustralia.net.au/home/species/4261"
+ },
+ {
+  "key": "n44_brassychub",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚身上是深淺斑駁",
+  "drawn": "成魚：銀藍底、金色縱線",
+  "source": "https://reeflifesurvey.com/species/kyphosus-vaigiensis/"
+ },
+ {
+  "key": "n32_yellowbarparrot",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚吻部藍、眼後一條紫藍帶；雌魚和幼魚背上黃色和暗色橫斑相間（幼魚跟雌魚幾乎一樣）",
+  "drawn": "雌魚（規格寫的樣子）",
+  "source": "https://reeflifesurvey.com/species/scarus-dimidiatus/"
+ },
+ {
+  "key": "n38_pacifica",
+  "changes": [
+   "morphs"
+  ],
+  "note": "有些個體身上有黑線、線中間是藍色",
+  "drawn": "橘色、沒有線紋的",
+  "source": "https://en.wikipedia.org/wiki/Thecacera_pacifica"
+ },
+ {
+  "key": "n38_kuroshimae",
+  "changes": [],
+  "note": "",
+  "drawn": "綠色背突、白頭、黑尖觸角",
+  "source": "https://en.seaslug.world/species/costasiella_kuroshimae"
+ },
+ {
+  "key": "n38_ocellatus",
+  "changes": [
+   "morphs"
+  ],
+  "note": "顏色很多變：奶油白、淡褐、淡綠底，有的多了綠色或藍色眼斑；可能是好幾個種混在一起",
+  "drawn": "奶油色底、綠色和藍色眼斑、紫色觸角尖",
+  "source": "https://en.seaslug.world/species/plakobranchus_ocellatus"
+ },
+ {
+  "key": "n40_leopardflounder",
+  "changes": [
+   "fast",
+   "sex"
+  ],
+  "note": "會變色偽裝（依據規格表原有的資料，這次的來源沒寫）；雄魚胸鰭很長（體色沒有差別，沒有另外畫）",
+  "drawn": "平常的褐色底、深色斑、側線後段一塊大黑斑",
+  "source": "https://fishesofaustralia.net.au/home/species/4687"
+ },
+ {
+  "key": "n43_amboinensis",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "幼魚背鰭後段有眼斑，成熟後通常消失（有些雄魚留著）；體色從黃到淡紫",
+  "drawn": "成魚黃色型，沒有眼斑",
+  "source": "https://fishesofaustralia.net.au/home/species/2336"
+ },
+ {
+  "key": "bullethead",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚深褐和白的縱紋；雌魚紅褐色、尾柄常有白塊加黑點；雄魚綠色帶粉紅鱗邊",
+  "drawn": "終期相雄魚（原本就畫這個）",
+  "source": "https://fishesofaustralia.net.au/home/species/396"
+ }
+]
