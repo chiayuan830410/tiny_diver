@@ -1,0 +1,259 @@
+[
+ {
+  "key": "n44_mojarra",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：背褐銀、腹亮銀、體側淡淡的暗帶、背鰭尖和尾尖黑、腹鰭和臀鰭偏黃（來源只寫一種樣子，沒提到幼魚或夜間）",
+  "source": "https://fishesofaustralia.net.au/home/species/447"
+ },
+ {
+  "key": "ray",
+  "changes": [
+   "morphs"
+  ],
+  "note": "背面底色有灰褐、黃、橄欖綠、紅褐；幼魚跟成魚一樣有藍點",
+  "drawn": "黃褐底、亮藍圓點、尾巴兩側藍色縱線",
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bluespotted-ribbontail-ray"
+ },
+ {
+  "key": "goby",
+  "changes": [
+   "morphs",
+   "sex"
+  ],
+  "note": "花紋和顏色深淺變化大；雄魚身體較高、花紋較鮮豔（來源沒寫具體顏色，所以沒有另外畫）",
+  "drawn": "綠褐色成魚、深色橫帶、白點、第一背鰭和尾鰭基部各一個黑點",
+  "source": "https://reeflifesurvey.com/species/amblygobius-phalaena/"
+ },
+ {
+  "key": "i3_ornata",
+  "changes": [],
+  "note": "",
+  "drawn": "綠色身體、側足邊緣黑色、裡面一圈橘色、白點（橘色帶有時是黃色，有時和黑邊之間多一條白線）",
+  "source": "https://www.seaslugforum.net/find/elysorna"
+ },
+ {
+  "key": "f1_yellowprawngoby",
+  "changes": [
+   "morphs"
+  ],
+  "note": "兩種顏色：黃色帶 4～5 條淡帶；淺底帶褐色橫帶。也有灰、褐和混合的",
+  "drawn": "黃色型（SPEC 指定）",
+  "source": "https://fishesofaustralia.net.au/home/species/98"
+ },
+ {
+  "key": "n31_argentatus",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：銀白底、網狀鱗紋、兩塊黑鞍斑、後段一條從背鰭到臀鰭的黑帶（來源沒寫幼魚）",
+  "source": "https://en.wikipedia.org/wiki/Chaetodon_argentatus"
+ },
+ {
+  "key": "n32_cylsandperch",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：背上一排深褐方斑、下半身褐色橫帶夾淡色圓斑、黃尾（雄魚上唇多半有一個小黑點，畫不出來）",
+  "source": "https://fishesofaustralia.net.au/home/species/5419"
+ },
+ {
+  "key": "n33_spondylus",
+  "changes": [],
+  "note": "外套膜有黃、藍、紫、黑、白等鮮豔顏色，排成條紋和斑點；來源沒說是不是分成不同的型",
+  "drawn": "白色的殼、長刺、殼頂一點紫紅、縫裡露出藍紫色帶斑點的外套膜",
+  "source": "https://www.subdiversion.es/?p=5984"
+ },
+ {
+  "key": "n39_longipes",
+  "changes": [],
+  "note": "分東、西兩個亞種（西邊的 longipes 含台灣、菲律賓、印尼），來源沒寫兩者顏色差在哪裡",
+  "drawn": "深褐色、腹部白色圓點、腳上淡色縱紋",
+  "source": "https://marine-lobsters.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=27992"
+ },
+ {
+  "key": "n41_luhuanus",
+  "changes": [
+   "morphs"
+  ],
+  "note": "白底帶橘褐色斑塊，也有全褐或全白的；殼口橘、紅或粉紅，內唇黑褐",
+  "drawn": "白底褐斑、殼口橘紅的成貝",
+  "source": "https://en.wikipedia.org/wiki/Conomurex_luhuanus"
+ },
+ {
+  "key": "n44_goldhawk",
+  "changes": [
+   "morphs"
+  ],
+  "note": "整體從黃到橘",
+  "drawn": "黃色個體（SPEC 指定）",
+  "source": "https://en.wikipedia.org/wiki/Cirrhitichthys_aureus"
+ },
+ {
+  "key": "clown",
+  "changes": [
+   "morphs"
+  ],
+  "note": "一般是橘色三條白帶；有些地區是黑底白帶（例如澳洲北領地部分海域）",
+  "drawn": "橘色三條白帶的成魚",
+  "source": "https://en.wikipedia.org/wiki/Common_clownfish"
+ },
+ {
+  "key": "cuke",
+  "changes": [],
+  "note": "全身黑色；常沾一層沙，小隻的沙薄、露出一塊塊黑皮膚，大隻的不是光著就是一整層厚沙（是沾的沙，不是變色）",
+  "drawn": "黑色、背上沾著沙",
+  "source": "https://sea-cucumbers.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=28119"
+ },
+ {
+  "key": "lobster",
+  "changes": [
+   "age"
+  ],
+  "note": "幼體亮藍色帶白線、觸角基部白色；成體腹部綠色、觸角基部粉紅",
+  "drawn": "成體：綠色腹部帶黑白橫帶、黑白相間的頭胸甲、粉紅觸角基部、藍白條紋的腳",
+  "source": "https://en.wikipedia.org/wiki/Panulirus_versicolor"
+ },
+ {
+  "key": "crab",
+  "changes": [],
+  "note": "",
+  "drawn": "奶油色頭胸甲帶紅斑（真的有 11 個，8 像素寬畫不下全部）",
+  "source": "https://en.wikipedia.org/wiki/Carpilius_maculatus"
+ },
+ {
+  "key": "tang",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚幾乎透明、不顯眼，尾鰭基部一條白帶；成魚在水裡看起來全黑",
+  "drawn": "成魚：深灰色、尾柄上一排黑色骨板",
+  "source": "https://www.asahi-net.or.jp/~tj6m-etu/fphoto/niza.htm"
+ },
+ {
+  "key": "crinoid",
+  "changes": [
+   "morphs"
+  ],
+  "note": "顏色變化很大：金黃、淡褐、黑，也有綠色帶橘、白、黑環帶的多色型",
+  "drawn": "金黃色型（跟原圖同一型）",
+  "source": "https://en.wikipedia.org/wiki/Comaster_schlegelii"
+ },
+ {
+  "key": "farmer",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚黃到橘褐、頭頂褐色、背鰭前段黑；求偶的雄魚身體中間一條寬白帶、吻到胸鰭一條白線（也算短時間的求偶變色）",
+  "drawn": "平常的成魚：褐色、背鰭後方下面一塊黑斑、頭上淡紫",
+  "source": "https://fishesofaustralia.net.au/home/species/385"
+ },
+ {
+  "key": "cone",
+  "changes": [],
+  "note": "底色從白、奶油到粉紅，個體之間有差；來源沒說分成不同的型",
+  "drawn": "淡粉白底、褐色網紋聚成兩條不規則的帶",
+  "source": "https://en.wikipedia.org/wiki/Geography_cone"
+ },
+ {
+  "key": "sweetlips",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚黑底、鑲橘邊的大白斑（另一個來源寫黃頭、不規則寬黑縱紋）；亞成魚縱紋較寬",
+  "drawn": "成魚：黑白相間的縱紋、黃色吻部、黃鰭帶黑點",
+  "source": "https://reeflifesurvey.com/species/plectorhinchus-vittatus/"
+ },
+ {
+  "key": "cardinal",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：黃頭、紅眼、中間一條寬深褐帶、後半身紫色圓點（來源沒寫幼魚或夜間的顏色）",
+  "source": "https://fishesofaustralia.net.au/home/species/4237"
+ },
+ {
+  "key": "seahare",
+  "changes": [
+   "morphs",
+   "age"
+  ],
+  "note": "灰、褐到橄欖色；側面的深色環紋有的有、有的沒有，隨年齡變淡，很大隻的可能完全沒有",
+  "drawn": "橄欖褐色、有環紋的個體、側足邊緣淡紫",
+  "source": "https://seaslugsofhawaii.com/species/Aplysia-argus-a.html"
+ },
+ {
+  "key": "dancer",
+  "changes": [
+   "morphs",
+   "age"
+  ],
+  "note": "多半橘紅底帶很多小白點，也有全身鮮紅、黃底紅斑的；幼體白到淡黃底、紫斑、橘色的鰓和觸角。平常外套膜邊緣捲起來，受驚或游泳才張開露出紅白花紋（是動作，不是變色）",
+  "drawn": "橘紅底白點的成體、外套膜捲著",
+  "source": "https://eol.org/pages/46450522/articles"
+ },
+ {
+  "key": "cowrie",
+  "changes": [
+   "daynight",
+   "morphs"
+  ],
+  "note": "殼從接近全白到接近全黑都有；白天外套膜縮著露出殼，夜裡灰色帶白尖突起的外套膜伸出來包住殼",
+  "drawn": "白底深色斑點的殼（外套膜縮著的樣子）",
+  "source": "https://w.underwaterkwaj.com/shell/cowry/Cypraea-tigris.htm"
+ },
+ {
+  "key": "seapen",
+  "changes": [],
+  "note": "白天縮起來、常埋進沙裡，夜裡才伸展（是伸縮，不是變色）。顏色的來源很少：一個只寫褐和白，一個寫粉紅色帶白色珊瑚蟲",
+  "drawn": "伸展開的樣子：淡粉褐色、白色珊瑚蟲",
+  "source": "https://reeflings.com/taxonomy/genera/cavernularia"
+ },
+ {
+  "key": "tomato",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚暗紅、兩到三條白帶；雄魚全身紅；雌魚身側黑、體型大很多",
+  "drawn": "橘紅色成魚、眼後一條鑲黑邊的白帶",
+  "source": "https://en.wikipedia.org/wiki/Tomato_clownfish"
+ },
+ {
+  "key": "maroon",
+  "changes": [
+   "age",
+   "sex",
+   "morphs"
+  ],
+  "note": "幼魚和雄魚鮮橘紅；雌魚暗紅到深褐，老的雌魚白帶變細、幾乎不見；蘇門答臘、安達曼、尼科巴的三條帶是黃色",
+  "drawn": "雌魚：暗紅、三條細白帶（跟原圖同一型）",
+  "source": "https://en.wikipedia.org/wiki/Maroon_clownfish"
+ },
+ {
+  "key": "greenchromis",
+  "changes": [
+   "sex"
+  ],
+  "note": "繁殖時（雄魚）變黃到橘色",
+  "drawn": "平常的成魚：藍綠色",
+  "source": "https://fishesofaustralia.net.au/home/species/329"
+ },
+ {
+  "key": "bluedevil",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "雄魚橘（或黃）色尾巴、黃吻、背鰭後方沒有黑點；雌魚和幼魚全藍、背鰭後方基部一個黑點",
+  "drawn": "雌魚（一群裡雌魚和幼魚比雄魚多；幼魚跟雌魚同一個樣子，所以沒另外畫）",
+  "source": "https://en.wikipedia.org/wiki/Chrysiptera_cyanea"
+ },
+ {
+  "key": "blackdamsel",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚淡藍白、背黃、尾鰭上下緣黃、腹鰭和臀鰭淡藍帶黑色前緣；成魚藍黑色",
+  "drawn": "成魚：藍黑色",
+  "source": "https://fishesofaustralia.net.au/home/species/359"
+ }
+]

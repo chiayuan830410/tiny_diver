@@ -1,0 +1,595 @@
+[
+ {
+  "key": "axilspot",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".pppp.",
+   "eypypp",
+   "pppppp",
+   ".ypyp."
+  ],
+  "pal": {
+   "p": "#3c1a44",
+   "y": "#ffe030",
+   "e": "#9a94a0"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/215",
+  "note": "照 5 公分（5～6 公分時變成成魚的樣子）算長邊 6 像素"
+ },
+ {
+  "key": "peacock",
+  "form": "沒有淡色橫帶",
+  "kind": "morphs",
+  "rows": [
+   "....bdddddd...",
+   "..nbnnbnpnpb..",
+   ".bnnbnbnpbpndm",
+   "nenbnnnbpnpbdm",
+   "nbnnwbnnpnpndm",
+   "..bnwwbnnnbd..",
+   "....n.n.bdd..."
+  ],
+  "pal": {
+   "n": "#46302a",
+   "b": "#3a9cf0",
+   "p": "#46302a",
+   "w": "#b8a494",
+   "d": "#26283c",
+   "m": "#c4ccd4",
+   "e": "#000"
+  },
+  "hw": 7,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3844",
+  "note": "來源寫後半的淡色橫帶「有些個體」才有，體型大的較常見"
+ },
+ {
+  "key": "chevron",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..yyyk..",
+   ".kwgwkk.",
+   "wegwgkyy",
+   ".kwgwkk.",
+   "..yyyk.."
+  ],
+  "pal": {
+   "w": "#f4f4f0",
+   "g": "#5a5a60",
+   "k": "#141414",
+   "y": "#ffd400",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Chevron_butterflyfish",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "latticed",
+  "form": "幼魚（背鰭後方一個黑點）",
+  "kind": "age",
+  "rows": [
+   "..yyyy..",
+   ".byoykk.",
+   ".koyokk.",
+   "yeyoyoyy",
+   ".koyoyyy",
+   "..yoyo..",
+   "..yyyy.."
+  ],
+  "pal": {
+   "y": "#ffd400",
+   "o": "#c08a10",
+   "b": "#6a9ae0",
+   "k": "#141414",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Latticed_butterflyfish",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "dartfish",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..o.bb.r",
+   "sebbbbb.",
+   ".bibbbkk",
+   "....bb.r"
+  ],
+  "pal": {
+   "b": "#c4d6de",
+   "i": "#4aa8f0",
+   "k": "#1a1824",
+   "o": "#f0b860",
+   "s": "#8a96a2",
+   "r": "#c0909a",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/192",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "rockmover",
+  "form": "幼魚（酒紅到褐色，西太平洋）",
+  "kind": "age",
+  "rows": [
+   ".n.nnnnn..",
+   ".nnwnwnwnt",
+   "nennwnwnnt",
+   "..nwnwnwn."
+  ],
+  "pal": {
+   "n": "#7c3428",
+   "w": "#f0e4d8",
+   "t": "#c09888",
+   "e": "#000"
+  },
+  "hw": 5,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Novaculichthys",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "rockmover",
+  "form": "幼魚（綠色，夏威夷）",
+  "kind": "age",
+  "rows": [
+   ".n.nnnnn..",
+   ".nnwnwnwnt",
+   "nennwnwnnt",
+   "..nwnwnwn."
+  ],
+  "pal": {
+   "n": "#5c8a3c",
+   "w": "#eef2dc",
+   "t": "#a8c088",
+   "e": "#000"
+  },
+  "hw": 5,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Novaculichthys",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "snowflake",
+  "form": "年輕的個體（黑斑之間是小點、還沒連成線）",
+  "kind": "age",
+  "rows": [
+   "....wkwgkw......",
+   ".wwkywgkywgk....",
+   "yewgkwwkwgkywgkw",
+   ".wwkw....wkwwkw.",
+   "..........wgkw.."
+  ],
+  "pal": {
+   "w": "#f2eedc",
+   "g": "#f2eedc",
+   "k": "#2a2a2a",
+   "y": "#f0c420",
+   "e": "#000"
+  },
+  "hw": 8,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3089",
+  "note": "來源只寫花紋隨年紀變，沒有身長，先照成魚的大小畫"
+ },
+ {
+  "key": "kuda",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   "...b..",
+   "..bdb.",
+   "bbebb.",
+   "...bd.",
+   "..bdbf",
+   "..dbbf",
+   "..bdb.",
+   "...bd.",
+   ".b..b.",
+   "..bd.."
+  ],
+  "pal": {
+   "b": "#e8c040",
+   "d": "#c09428",
+   "f": "#f4e08c",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Hippocampus_kuda"
+ },
+ {
+  "key": "kuda",
+  "form": "乳白底深色斑",
+  "kind": "morphs",
+  "rows": [
+   "...b..",
+   "..bdb.",
+   "bbebb.",
+   "...bd.",
+   "..bdbf",
+   "..dbbf",
+   "..bdb.",
+   "...bd.",
+   ".b..b.",
+   "..bd.."
+  ],
+  "pal": {
+   "b": "#ece0b8",
+   "d": "#7a6448",
+   "f": "#f8f0d8",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 5,
+  "share": null,
+  "source": "https://animaldiversity.org/accounts/Hippocampus_kuda"
+ },
+ {
+  "key": "kuda",
+  "form": "偏紅型",
+  "kind": "morphs",
+  "rows": [
+   "...b..",
+   "..bdb.",
+   "bbebb.",
+   "...bd.",
+   "..bdbf",
+   "..dbbf",
+   "..bdb.",
+   "...bd.",
+   ".b..b.",
+   "..bd.."
+  ],
+  "pal": {
+   "b": "#b85a40",
+   "d": "#7c3428",
+   "f": "#e0a088",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Hippocampus_kuda"
+ },
+ {
+  "key": "weedy",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   ".d.d.d.d.",
+   ".dpwpwp.t",
+   ".pepdwdpt",
+   "pppwpdpwt",
+   "dpwdwppd.",
+   ".d.d.d..."
+  ],
+  "pal": {
+   "p": "#e0b830",
+   "w": "#f8ecb0",
+   "d": "#a07818",
+   "t": "#c89c20",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://blog.wcs.org/photo/2021/11/15/colorful-camouflage-scorpionfish/"
+ },
+ {
+  "key": "weedy",
+  "form": "紅色型",
+  "kind": "morphs",
+  "rows": [
+   ".d.d.d.d.",
+   ".dpwpwp.t",
+   ".pepdwdpt",
+   "pppwpdpwt",
+   "dpwdwppd.",
+   ".d.d.d..."
+  ],
+  "pal": {
+   "p": "#c83a30",
+   "w": "#f4c0b0",
+   "d": "#841c1c",
+   "t": "#a82c28",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://blog.wcs.org/photo/2021/11/15/colorful-camouflage-scorpionfish/"
+ },
+ {
+  "key": "weedy",
+  "form": "橘色型",
+  "kind": "morphs",
+  "rows": [
+   ".d.d.d.d.",
+   ".dpwpwp.t",
+   ".pepdwdpt",
+   "pppwpdpwt",
+   "dpwdwppd.",
+   ".d.d.d..."
+  ],
+  "pal": {
+   "p": "#e87a28",
+   "w": "#fcdcb0",
+   "d": "#a84c14",
+   "t": "#d0681c",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://blog.wcs.org/photo/2021/11/15/colorful-camouflage-scorpionfish/"
+ },
+ {
+  "key": "weedy",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".d.d.d.d.",
+   ".dpwpwp.t",
+   ".pepdwdpt",
+   "pppwpdpwt",
+   "dpwdwppd.",
+   ".d.d.d..."
+  ],
+  "pal": {
+   "p": "#8c6848",
+   "w": "#e0ccb0",
+   "d": "#4c3424",
+   "t": "#74543a",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://www.aquariumofpacific.org/onlinelearningcenter/species/weedy_scorpionfish"
+ },
+ {
+  "key": "crocodile",
+  "form": "灰綠型",
+  "kind": "morphs",
+  "rows": [
+   "...eg.ngng...",
+   ".gbngnbgnbgnt",
+   "gbgngbngbn.gt"
+  ],
+  "pal": {
+   "g": "#74866c",
+   "n": "#40503c",
+   "b": "#b4c0b0",
+   "t": "#546450",
+   "e": "#000"
+  },
+  "hw": 6.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/De_Beaufort%27s_flathead"
+ },
+ {
+  "key": "crocodile",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...ek.kkkk...",
+   ".kkkwkkkkwkkk",
+   "kkkkwkwkkk.kk"
+  ],
+  "pal": {
+   "k": "#1e1a1a",
+   "w": "#f0ece0",
+   "e": "#8a8478"
+  },
+  "hw": 6.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/De_Beaufort%27s_flathead",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "hardwicke",
+  "form": "雄魚（終期相）",
+  "kind": "sex",
+  "rows": [
+   "..kgkgkg.",
+   "gpkgkgkgt",
+   "peppkpppt",
+   "gpbbbbbbt",
+   "...bbbb.."
+  ],
+  "pal": {
+   "g": "#4cc08c",
+   "b": "#5aa8e8",
+   "k": "#101010",
+   "p": "#e8407c",
+   "t": "#3c9c84",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/41.html"
+ },
+ {
+  "key": "bluntwrasse",
+  "form": "雄魚（終期相）",
+  "kind": "sex",
+  "rows": [
+   ".hyrgr.r",
+   "hehyrgrr",
+   ".hyrgr.r"
+  ],
+  "pal": {
+   "h": "#2c9c8c",
+   "y": "#f4d840",
+   "r": "#c84c5c",
+   "g": "#5aa870",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://media.eol.org/pages/46571697/articles"
+ },
+ {
+  "key": "fairywrasse",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..nnnnn.",
+   ".nnsnsnn",
+   "nensnsnn",
+   "..wwww.."
+  ],
+  "pal": {
+   "n": "#a06048",
+   "s": "#c8b8d0",
+   "w": "#f0e4dc",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1931"
+ },
+ {
+  "key": "fairywrasse",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..rrrrr.",
+   ".rrrrrkr",
+   "werrrrrr",
+   "..wwww.."
+  ],
+  "pal": {
+   "r": "#a43c34",
+   "k": "#1c1418",
+   "w": "#f8f0ec",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1931",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "redfinanthias",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   ".ooooo.",
+   ".oooo.t",
+   "peooot.",
+   ".wwoo.t"
+  ],
+  "pal": {
+   "o": "#f4a050",
+   "p": "#f080b0",
+   "w": "#f8dcc8",
+   "t": "#f4d860",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.jungledragon.com/specie/7717/redfin-anthias.html"
+ },
+ {
+  "key": "flagtail",
+  "form": "淡灰褐色型",
+  "kind": "morphs",
+  "rows": [
+   "...rrmmn..",
+   ".orrmmnwn.",
+   "rerrrmmnwn",
+   ".rryrmnwn.",
+   "...r.mnn.."
+  ],
+  "pal": {
+   "r": "#b09c8a",
+   "o": "#d88050",
+   "m": "#8c7466",
+   "n": "#4c3830",
+   "y": "#e0a850",
+   "w": "#e8f0f4",
+   "e": "#000"
+  },
+  "hw": 5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Cephalopholis_urodeta"
+ },
+ {
+  "key": "blackbarfile",
+  "form": "橘褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..k....",
+   ".bbggyt",
+   "bekggnt",
+   ".bkggyt"
+  ],
+  "pal": {
+   "b": "#8a5430",
+   "g": "#b87840",
+   "n": "#c88844",
+   "k": "#101014",
+   "y": "#e0a040",
+   "t": "#f05a28",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://maldivesfishes.blogspot.com/2009/07/pervagorjanthinosoma-bleeker-1854.html"
+ },
+ {
+  "key": "blackbarfile",
+  "form": "深褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..k....",
+   ".bbggyt",
+   "bekggnt",
+   ".bkggyt"
+  ],
+  "pal": {
+   "b": "#33261e",
+   "g": "#5c4634",
+   "n": "#6c5238",
+   "k": "#0a0a0a",
+   "y": "#e0a040",
+   "t": "#f05a28",
+   "e": "#8a7a60"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://media.eol.org/ar/pages/46570839/articles"
+ }
+]

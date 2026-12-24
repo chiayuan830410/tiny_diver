@@ -1,0 +1,650 @@
+[
+ {
+  "key": "paintedfrog",
+  "form": "黃綠色型（黑斑）",
+  "kind": "morphs",
+  "rows": [
+   "w..oooo...",
+   ".nookoookd",
+   "oeoooooodk",
+   "mookoookkd",
+   ".oooooood.",
+   "..oo.od..."
+  ],
+  "pal": {
+   "o": "#ccd04c",
+   "d": "#a8a838",
+   "k": "#26241a",
+   "n": "#8a8c30",
+   "m": "#6a6c28",
+   "w": "#fff4e0",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3831",
+  "hw": 5,
+  "hh": 3
+ },
+ {
+  "key": "paintedfrog",
+  "form": "白色型",
+  "kind": "morphs",
+  "rows": [
+   "w..oooo...",
+   ".nookoookd",
+   "oeoooooodk",
+   "mookoookkd",
+   ".oooooood.",
+   "..oo.od..."
+  ],
+  "pal": {
+   "o": "#ece4d4",
+   "d": "#d0c4b0",
+   "k": "#6a4a38",
+   "n": "#b8a890",
+   "m": "#a08c78",
+   "w": "#fff4e0",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3831",
+  "hw": 5,
+  "hh": 3
+ },
+ {
+  "key": "paintedfrog",
+  "form": "紅色型",
+  "kind": "morphs",
+  "rows": [
+   "w..oooo...",
+   ".nookoookd",
+   "oeoooooodk",
+   "mookoookkd",
+   ".oooooood.",
+   "..oo.od..."
+  ],
+  "pal": {
+   "o": "#b8402c",
+   "d": "#943020",
+   "k": "#4a1810",
+   "n": "#7a281c",
+   "m": "#642018",
+   "w": "#fff4e0",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3831",
+  "hw": 5,
+  "hh": 3
+ },
+ {
+  "key": "paintedfrog",
+  "form": "黑色型",
+  "kind": "morphs",
+  "rows": [
+   "w..oooo...",
+   ".nookoookd",
+   "oeoooooodk",
+   "mookoookkd",
+   ".oooooood.",
+   "..oo.od..."
+  ],
+  "pal": {
+   "o": "#2c2828",
+   "d": "#1e1a1a",
+   "k": "#181414",
+   "n": "#443c38",
+   "m": "#443c38",
+   "w": "#fff4e0",
+   "e": "#d8c080"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3831",
+  "hw": 5,
+  "hh": 3
+ },
+ {
+  "key": "paintedfrog",
+  "form": "幼魚（黑底黃點、鰭緣藍）",
+  "kind": "age",
+  "rows": [
+   "w..kbbb...",
+   ".nkkykkkkb",
+   "kekkkykkyb",
+   "nkykkkkykb",
+   ".kkkykkkb.",
+   "..kb.kb..."
+  ],
+  "pal": {
+   "k": "#1e1c24",
+   "y": "#f4c030",
+   "b": "#5aa4e8",
+   "w": "#fff4e0",
+   "n": "#443c44",
+   "e": "#f0f0e8"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3831",
+  "note": "來源沒有幼魚的體長，照成魚的大小畫",
+  "hw": 5,
+  "hh": 3
+ },
+ {
+  "key": "tailspot",
+  "form": "雌魚（初期相）",
+  "kind": "sex",
+  "rows": [
+   "..okoo..",
+   "bebbbbky",
+   "yoooooob",
+   "..bbbb.."
+  ],
+  "pal": {
+   "o": "#f0a040",
+   "b": "#4aa0e0",
+   "y": "#f4cc50",
+   "k": "#111",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://aquarium.org/animals/tail-spot-wrasse/",
+  "hw": 4,
+  "hh": 2
+ },
+ {
+  "key": "reticbox",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   ".kykyk.",
+   "yekykyt",
+   "ykykyky",
+   ".ykyky."
+  ],
+  "pal": {
+   "k": "#2a2218",
+   "y": "#c4a64c",
+   "t": "#a88c40",
+   "e": "#fff"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2476",
+  "hw": 3.5,
+  "hh": 2
+ },
+ {
+  "key": "comet",
+  "form": "幼魚（頭黑有白點、身體白）",
+  "kind": "age",
+  "rows": [
+   "..kkwwb..",
+   ".kwkwbob.",
+   "kekkwwbww",
+   "kkwkwwwww",
+   ".kkwwwwww",
+   "...wwwww."
+  ],
+  "pal": {
+   "k": "#33241c",
+   "w": "#f4f0e8",
+   "b": "#58a0f0",
+   "o": "#000",
+   "e": "#c8a020"
+  },
+  "share": null,
+  "source": "https://animaldiversity.org/accounts/Calloplesiops_altivelis",
+  "note": "來源描述的是人工繁殖的幼魚（約 2～7 個月）；沒有這個階段的體長，照成魚的大小畫",
+  "hw": 4.5,
+  "hh": 3
+ },
+ {
+  "key": "spottedsnakeeel",
+  "form": "幼魚（背上一排黑鞍斑）",
+  "kind": "age",
+  "rows": [
+   ".ykkkykkkykkkykkky.",
+   "yeykyyykyyykyyykyyy"
+  ],
+  "pal": {
+   "y": "#ece4c4",
+   "k": "#1a1a1a",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2899",
+  "note": "來源沒有幼魚的體長，照成魚的大小畫",
+  "hw": 9.5,
+  "hh": 2
+ },
+ {
+  "key": "whitedamsel",
+  "form": "幼魚（兩條黑橫帶）",
+  "kind": "age",
+  "rows": [
+   "..kwkw..",
+   "wekwkwwt",
+   "wwkwkwwt",
+   "..kwkw.."
+  ],
+  "pal": {
+   "w": "#f0ece0",
+   "k": "#1a1a1a",
+   "t": "#d4d0c4",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/dischistodus-perspicillatus/",
+  "note": "來源沒有幼魚的體長，照成魚的大小畫",
+  "hw": 4,
+  "hh": 2
+ },
+ {
+  "key": "zigzag",
+  "form": "雄魚（終期相）",
+  "kind": "sex",
+  "rows": [
+   "..ggggg..",
+   ".pgkgpgg.",
+   "gekgpgppt",
+   "pglglglgt",
+   "..ggggg.."
+  ],
+  "pal": {
+   "g": "#6cbc88",
+   "k": "#3a2c3a",
+   "p": "#dc90cc",
+   "l": "#c8a4dc",
+   "t": "#8cccac",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/23.html",
+  "hw": 4.5,
+  "hh": 2.5
+ },
+ {
+  "key": "sixlinesoap",
+  "form": "幼魚（黑底黃點）",
+  "kind": "age",
+  "rows": [
+   ".kyk.",
+   "ekkyk",
+   ".yky."
+  ],
+  "pal": {
+   "k": "#2e2016",
+   "y": "#f0e080",
+   "e": "#fff"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Goldenstriped_soapfish",
+  "note": "約 1.75 公分以下是點、約 5 公分有三條線、8 公分以上六條；這裡畫 1.75 公分的",
+  "hw": 2.5,
+  "hh": 1.5
+ },
+ {
+  "key": "steephead",
+  "form": "幼魚（黑底白縱線，8 公分以下）",
+  "kind": "age",
+  "rows": [
+   ".kkkk..",
+   "kewwwwk",
+   "kkkkkkk",
+   ".wwww.."
+  ],
+  "pal": {
+   "k": "#1c1c20",
+   "w": "#f0f0ea",
+   "e": "#c8a020"
+  },
+  "share": null,
+  "source": "https://fishbase.se/summary/60479",
+  "note": "照 8 公分畫",
+  "hw": 3.5,
+  "hh": 2
+ },
+ {
+  "key": "steephead",
+  "form": "未成年（深綠褐色，約 20 公分以下）",
+  "kind": "age",
+  "rows": [
+   "..ccccc...",
+   ".cdcdcdc.t",
+   "ceccccccct",
+   "ccdcdcdc.t",
+   "..cccc...."
+  ],
+  "pal": {
+   "c": "#4c5a3c",
+   "d": "#445236",
+   "t": "#5e6c4a",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishbase.se/summary/60479",
+  "note": "照 20 公分畫",
+  "hw": 5,
+  "hh": 2.5
+ },
+ {
+  "key": "steephead",
+  "form": "黃褐色型（少見）",
+  "kind": "morphs",
+  "rows": [
+   "....ccccccc....",
+   ".cccdcdcdccc..t",
+   "ccecdcdcdcccctt",
+   "cccbbccccccctt.",
+   "gbbbycdcdcdcctt",
+   ".yyyycccccc...t",
+   "....cccccc....."
+  ],
+  "pal": {
+   "c": "#c8a860",
+   "b": "#d8bc78",
+   "d": "#bc9c58",
+   "g": "#7ac8bc",
+   "y": "#dcc88c",
+   "t": "#b09050",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishbase.se/summary/60479",
+  "note": "來源只寫「少見」，沒有比例",
+  "hw": 7.5,
+  "hh": 3.5
+ },
+ {
+  "key": "i3_ianthina",
+  "form": "金褐色型",
+  "kind": "morphs",
+  "rows": [
+   "p.lv.lv.",
+   "bbvvbvvb",
+   "pbbvvbvv",
+   "..vl.vl."
+  ],
+  "pal": {
+   "v": "#a07430",
+   "l": "#d0a858",
+   "b": "#d0bc9c",
+   "p": "#5a2a8a"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Pteraeolidia_ianthina",
+  "hw": 4,
+  "hh": 2
+ },
+ {
+  "key": "i3_ianthina",
+  "form": "淡紫色型",
+  "kind": "morphs",
+  "rows": [
+   "p.lv.lv.",
+   "bbvvbvvb",
+   "pbbvvbvv",
+   "..vl.vl."
+  ],
+  "pal": {
+   "v": "#a88cd8",
+   "l": "#d4c4f0",
+   "b": "#d0bc9c",
+   "p": "#5a2a8a"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Pteraeolidia_ianthina",
+  "hw": 4,
+  "hh": 2
+ },
+ {
+  "key": "i3_ianthina",
+  "form": "幼體（白色、觸角尖紫色）",
+  "kind": "age",
+  "rows": [
+   "p.w.w",
+   "wwwww",
+   "p.w.w"
+  ],
+  "pal": {
+   "w": "#f4f2ee",
+   "p": "#7a40b0"
+  },
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/pteriant",
+  "note": "來源記錄的白色幼體約 1～2 公分，照 1.8 公分畫；觸角尖紫色出自英文維基百科",
+  "hw": 2.5,
+  "hh": 1.5
+ },
+ {
+  "key": "i3_cassiopea",
+  "form": "白色型",
+  "kind": "morphs",
+  "rows": [
+   ".aw.aa.wa.",
+   "waagawaaga",
+   "bbwbbwbbwb"
+  ],
+  "pal": {
+   "a": "#d8d0bc",
+   "g": "#c0bca0",
+   "w": "#fbf8f0",
+   "b": "#d8c8a0"
+  },
+  "share": null,
+  "source": "https://invasions.si.edu/nemesis/species_summary/51760",
+  "hw": 5,
+  "hh": 1.5
+ },
+ {
+  "key": "i3_cassiopea",
+  "form": "紫色型",
+  "kind": "morphs",
+  "rows": [
+   ".aw.aa.wa.",
+   "waagawaaga",
+   "bbwbbwbbwb"
+  ],
+  "pal": {
+   "a": "#8458a0",
+   "g": "#6a4888",
+   "w": "#d8c0e8",
+   "b": "#b89878"
+  },
+  "share": null,
+  "source": "https://invasions.si.edu/nemesis/species_summary/51760",
+  "hw": 5,
+  "hh": 1.5
+ },
+ {
+  "key": "i3_didemnum",
+  "form": "灰褐色型（較深處）",
+  "kind": "morphs",
+  "rows": [
+   "wgw",
+   "sws"
+  ],
+  "pal": {
+   "w": "#a08c74",
+   "g": "#58a050",
+   "s": "#84725e"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Didemnum_molle",
+  "hw": 1.5,
+  "hh": 1
+ },
+ {
+  "key": "i1_ornate",
+  "form": "紅褐色型",
+  "kind": "morphs",
+  "rows": [
+   "a..a.........",
+   "k...k.bb.....",
+   ".a.obgbbnnnt.",
+   "..aebgbbknknt",
+   "...bbbbbwnwtt",
+   "..ykykyk.....",
+   ".y.k.y.k....."
+  ],
+  "pal": {
+   "a": "#d8c8a0",
+   "b": "#9a4a34",
+   "g": "#d8a080",
+   "o": "#ecd8b0",
+   "n": "#8a6450",
+   "w": "#f0ecd8",
+   "k": "#1c2430",
+   "t": "#7a3c2c",
+   "y": "#ece0a8",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://www.dpi.nsw.gov.au/fishing/fish-species/species-list/ornate-rock-lobster",
+  "hw": 6.5,
+  "hh": 3.5
+ },
+ {
+  "key": "i1_boxcrab",
+  "form": "紅斑型",
+  "kind": "morphs",
+  "rows": [
+   "..crc..",
+   ".crccr.",
+   "eccrccr",
+   "crc.crc"
+  ],
+  "pal": {
+   "c": "#dcc49c",
+   "r": "#9c3a30",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://sealifebase.ca/Summary/SpeciesSummary.php?id=21135",
+  "hw": 3.5,
+  "hh": 2
+ },
+ {
+  "key": "i1_porcelain",
+  "form": "紫斑型",
+  "kind": "morphs",
+  "rows": [
+   "wpw",
+   "epw"
+  ],
+  "pal": {
+   "w": "#f8f4f0",
+   "p": "#8a3a80",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://www.esrec.shimane-u.ac.jp/_files/00184748/Osawa-2014.pdf",
+  "hw": 1.5,
+  "hh": 1
+ },
+ {
+  "key": "i1_marbled",
+  "form": "紅褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".sgks",
+   "egkgk",
+   "b.k.b"
+  ],
+  "pal": {
+   "g": "#a8543c",
+   "k": "#5a2a20",
+   "s": "#d8a890",
+   "b": "#6a7ca8",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Saron_marmoratus",
+  "hw": 2.5,
+  "hh": 1.5
+ },
+ {
+  "key": "i2_bandurchin",
+  "form": "白刺型",
+  "kind": "morphs",
+  "rows": [
+   "w..bb..w",
+   ".b.ww.b.",
+   "..wppw..",
+   "bwkkkkwb",
+   ".wkkkkw.",
+   "b.wbbw.b"
+  ],
+  "pal": {
+   "b": "#f0ece0",
+   "w": "#f8f6f0",
+   "k": "#5a4a48",
+   "p": "#a8a49c"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Echinothrix_calamaris",
+  "hw": 4,
+  "hh": 3
+ },
+ {
+  "key": "i2_bandurchin",
+  "form": "全深色型（沒有環紋）",
+  "kind": "morphs",
+  "rows": [
+   "w..bb..w",
+   ".b.ww.b.",
+   "..wppw..",
+   "bwkkkkwb",
+   ".wkkkkw.",
+   "b.wbbw.b"
+  ],
+  "pal": {
+   "b": "#1c2824",
+   "w": "#2c3c34",
+   "k": "#141214",
+   "p": "#4a4a48"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Echinothrix_calamaris",
+  "hw": 4,
+  "hh": 3
+ },
+ {
+  "key": "i2_pinkfish",
+  "form": "褐背白腹型（堡礁）",
+  "kind": "morphs",
+  "rows": [
+   ".kkkkkkkkk.",
+   "kkdkkdkkdkk",
+   "ppppppppppp"
+  ],
+  "pal": {
+   "k": "#6a5040",
+   "d": "#4e3a2e",
+   "p": "#e4dcd0"
+  },
+  "share": null,
+  "source": "https://www.sealifebase.se/summary/83486",
+  "hw": 5.5,
+  "hh": 1.5
+ },
+ {
+  "key": "i2_greenfish",
+  "form": "偏藍色型",
+  "kind": "morphs",
+  "rows": [
+   ".o.o.o.o.o..",
+   ".gggggggggg.",
+   "ggoggoggoggg",
+   "gggggggggggg",
+   "o.o.o.o.o.o."
+  ],
+  "pal": {
+   "g": "#1c4460",
+   "o": "#f0903a"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Stichopus_chloronotus",
+  "hw": 6,
+  "hh": 2.5
+ }
+]
