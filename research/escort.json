@@ -1,0 +1,1148 @@
+{
+ "golden": {
+  "hosts": [
+   {
+    "host": "鯨鯊 Rhincodon typus",
+    "level": "species",
+    "gameKeys": [
+     "whale"
+    ],
+    "lifeStage": "juvenile",
+    "position": "嘴邊、頭前方（3～10 公分的幼魚多半在嘴邊）",
+    "sources": [
+     {
+      "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+      "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+      "type": "paper"
+     },
+     {
+      "title": "Sheaves et al. 2023（期刊網頁版）",
+      "url": "https://publish.csiro.au/pc/fulltext/PC23004",
+      "type": "paper"
+     }
+    ],
+    "note": "圖 1a 的 60%，是最多的宿主"
+   },
+   {
+    "host": "阿氏前口蝠鱝 Mobula alfredi",
+    "level": "species",
+    "gameKeys": [
+     "manta"
+    ],
+    "lifeStage": "juvenile",
+    "position": "頭的周圍，不是腹面",
+    "sources": [
+     {
+      "title": "Nicholson-Jack et al. 2021, PLoS ONE（馬爾地夫鬼蝠魟的同行魚）",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8279400",
+      "type": "paper"
+     }
+    ],
+    "note": "536 次目擊，一次最多 29 隻；年幼的鬼蝠魟比成體更常有"
+   },
+   {
+    "host": "鬼蝠魟（圖上只寫 Manta，沒寫種）",
+    "level": "group",
+    "gameKeys": [
+     "n42_oceanicmanta"
+    ],
+    "lifeStage": "juvenile",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+      "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+      "type": "paper"
+     }
+    ],
+    "note": "Nicholson-Jack 2021 的雙吻前口蝠鱝（M. birostris）沒有無齒鰺的紀錄"
+   },
+   {
+    "host": "綠蠵龜 Chelonia mydas",
+    "level": "species",
+    "gameKeys": [
+     "turtle"
+    ],
+    "lifeStage": "juvenile",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+      "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+      "type": "paper"
+     },
+     {
+      "title": "Photo12 照片說明：綠蠵龜與無齒鰺（紅海）",
+      "url": "https://www.photo12.com/en/image/brk23e27_304",
+      "type": "photo caption"
+     }
+    ],
+    "note": "照片說明寫「一群」，沒寫是幼魚還是成魚"
+   },
+   {
+    "host": "海龜（沒寫種）",
+    "level": "group",
+    "gameKeys": [
+     "hawksbill"
+    ],
+    "lifeStage": "juvenile",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Fishes of Australia：Gnathanodon speciosus",
+      "url": "https://fishesofaustralia.net.au/Home/species/4274",
+      "type": "museum/database"
+     }
+    ]
+   },
+   {
+    "host": "鼬鯊（虎鯊）tiger shark",
+    "level": "species",
+    "gameKeys": [
+     "tiger"
+    ],
+    "lifeStage": "juvenile",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+      "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+      "type": "paper"
+     }
+    ]
+   },
+   {
+    "host": "blacktail reef shark（FishBase 用這個名字叫 Carcharhinus amblyrhynchos）",
+    "level": "species",
+    "gameKeys": [
+     "grey"
+    ],
+    "lifeStage": "juvenile",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+      "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+      "type": "paper"
+     }
+    ],
+    "note": "圖上只有英文俗名；學名對照只在搜尋結果的 FishBase 頁面標題看到，沒打開那一頁"
+   },
+   {
+    "host": "leopard shark（澳洲叫 Stegostoma tigrinum）",
+    "level": "species",
+    "gameKeys": [
+     "zebra"
+    ],
+    "lifeStage": "juvenile",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+      "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+      "type": "paper"
+     },
+     {
+      "title": "Fishes of Australia：Stegostoma tigrinum 又叫 Leopard Shark",
+      "url": "https://fishesofaustralia.net.au/home/species/1978",
+      "type": "museum/database"
+     }
+    ],
+    "note": "圖上只有英文俗名；作者在澳洲，照澳洲用法對照"
+   },
+   {
+    "host": "sicklefin lemon shark＝Negaprion acutidens",
+    "level": "species",
+    "gameKeys": [
+     "lemon"
+    ],
+    "lifeStage": "juvenile",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+      "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+      "type": "paper"
+     }
+    ]
+   },
+   {
+    "host": "tawny nurse shark＝Nebrius ferrugineus",
+    "level": "species",
+    "gameKeys": [
+     "nurse"
+    ],
+    "lifeStage": "juvenile",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+      "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+      "type": "paper"
+     }
+    ]
+   },
+   {
+    "host": "blacktip reef shark＝Carcharhinus melanopterus",
+    "level": "species",
+    "gameKeys": [
+     "btip"
+    ],
+    "lifeStage": "juvenile",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+      "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+      "type": "paper"
+     }
+    ]
+   },
+   {
+    "host": "sand tiger shark（沙虎鯊）",
+    "level": "species",
+    "gameKeys": [],
+    "lifeStage": "juvenile",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+      "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+      "type": "paper"
+     }
+    ],
+    "note": "遊戲沒有"
+   },
+   {
+    "host": "鞍帶石斑魚 Epinephelus lanceolatus",
+    "level": "species",
+    "gameKeys": [
+     "giantgr"
+    ],
+    "lifeStage": "juvenile",
+    "position": "旁邊",
+    "sources": [
+     {
+      "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+      "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+      "type": "paper"
+     },
+     {
+      "title": "AAP/Ardea 照片說明：鞍帶石斑魚與無齒鰺幼魚（斐濟）",
+      "url": "https://prints.aap.com.au/ardea-wildlife-pets-environment/giant-grouper-golden-trevally-juv-1837039.html",
+      "type": "photo caption"
+     }
+    ]
+   },
+   {
+    "host": "瑪拉巴石斑魚 Epinephelus malabaricus",
+    "level": "species",
+    "gameKeys": [
+     "f1_malabargr"
+    ],
+    "lifeStage": "juvenile",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+      "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+      "type": "paper"
+     }
+    ]
+   },
+   {
+    "host": "儒艮 Dugong dugon",
+    "level": "species",
+    "gameKeys": [],
+    "lifeStage": "juvenile",
+    "position": "鼻子前面，借牠推出來的水壓前進",
+    "sources": [
+     {
+      "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+      "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+      "type": "paper"
+     },
+     {
+      "title": "倫敦自然史博物館 Wildlife Photographer of the Year 2013",
+      "url": "https://www.nhm.ac.uk/wpy/gallery/2013-travelling-companions",
+      "type": "museum (photo caption)"
+     }
+    ],
+    "note": "近岸宿主裡最多（39%），遊戲沒有"
+   },
+   {
+    "host": "六斑二齒魨 Diodon holocanthus",
+    "level": "species",
+    "gameKeys": [
+     "n34_longspineporc"
+    ],
+    "lifeStage": "juvenile",
+    "position": "跟在後面",
+    "sources": [
+     {
+      "title": "Photo12 照片說明：六斑二齒魨與無齒鰺幼魚（藍碧）",
+      "url": "https://photo12.com/en/image/brk22f75_133",
+      "type": "photo caption"
+     },
+     {
+      "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+      "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+      "type": "paper"
+     }
+    ],
+    "note": "種名來自照片說明；論文圖上只寫 porcupinefish"
+   },
+   {
+    "host": "河豚（圖上只寫 pufferfish）",
+    "level": "group",
+    "gameKeys": [
+     "puffer",
+     "blackspotted",
+     "starry",
+     "mappuffer",
+     "stripedpuffer",
+     "immaculate",
+     "f5_bluespotpuffer",
+     "n34_guineafowlpuffer",
+     "n40_reticpuffer"
+    ],
+    "lifeStage": "juvenile",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+      "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+      "type": "paper"
+     }
+    ]
+   },
+   {
+    "host": "longfin batfish（可能是尖翅燕魚或圓翅燕魚，兩種都有人這樣叫，只在搜尋結果標題看到）",
+    "level": "group",
+    "gameKeys": [
+     "bat",
+     "pinnatus"
+    ],
+    "lifeStage": "juvenile",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+      "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+      "type": "paper"
+     }
+    ]
+   },
+   {
+    "host": "鯊魚（沒寫種）",
+    "level": "group",
+    "gameKeys": [
+     "wtip",
+     "silvertip",
+     "bull",
+     "hammer",
+     "greathammer",
+     "thresher",
+     "f4_silky",
+     "f4_sandbar",
+     "n42_blacktip",
+     "n42_spottail",
+     "n42_spinner"
+    ],
+    "lifeStage": "juvenile",
+    "position": "前方",
+    "sources": [
+     {
+      "title": "Fishes of Australia：Gnathanodon speciosus",
+      "url": "https://fishesofaustralia.net.au/Home/species/4274",
+      "type": "museum/database"
+     },
+     {
+      "title": "Reef Life Survey：Gnathanodon speciosus",
+      "url": "https://reeflifesurvey.com/species/gnathanodon-speciosus/",
+      "type": "database"
+     },
+     {
+      "title": "FishBase：Gnathanodon speciosus",
+      "url": "https://www.fishbase.se/summary/Gnathanodon-speciosus.html",
+      "type": "database"
+     }
+    ],
+    "note": "只列平常在水層游的鯊；趴在海底的鬚鯊、斑竹鯊、異齒鯊沒列"
+   },
+   {
+    "host": "石斑（沒寫種）",
+    "level": "group",
+    "gameKeys": [
+     "grouper",
+     "f1_orangespotgr",
+     "f1_greasygr",
+     "saddlegr",
+     "coraltrout",
+     "camogr"
+    ],
+    "lifeStage": "juvenile",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Naturalis 魚卵仔魚資料庫：Gnathanodon speciosus",
+      "url": "https://fish-eggs-and-larvae-from-amw.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=113707",
+      "type": "museum/database"
+     },
+     {
+      "title": "Wikipedia：Golden trevally",
+      "url": "https://en.wikipedia.org/wiki/Golden_trevally",
+      "type": "encyclopedia"
+     }
+    ],
+    "note": "只列 70 公分以上的石斑"
+   },
+   {
+    "host": "海蛇（花紋相近的）",
+    "level": "group",
+    "gameKeys": [
+     "snake"
+    ],
+    "lifeStage": "juvenile",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Choong et al. 2022, Nature in Singapore",
+      "url": "https://lkcnhm.nus.edu.sg/wp-content/uploads/sites/10/2022/02/NIS-2022-0018.pdf",
+      "type": "paper (note)"
+     },
+     {
+      "title": "Nausicaá 水族館",
+      "url": "https://nausicaa.fr/en/my-visit/animals/golden-trevally",
+      "type": "aquarium site"
+     }
+    ],
+    "note": "證據弱：只有一句泛稱；Nausicaá 指的是黑背海蛇（遊戲沒有），不是黃唇青斑海蛇"
+   },
+   {
+    "host": "水母（觸手間）",
+    "level": "group",
+    "gameKeys": [
+     "jelly",
+     "i3_mastigias",
+     "i3_physalia",
+     "i3_chironex"
+    ],
+    "lifeStage": "juvenile",
+    "position": "觸手之間",
+    "sources": [
+     {
+      "title": "Fishes of Australia：Gnathanodon speciosus",
+      "url": "https://fishesofaustralia.net.au/Home/species/4274",
+      "type": "museum/database"
+     },
+     {
+      "title": "FishBase：Gnathanodon speciosus",
+      "url": "https://www.fishbase.se/summary/Gnathanodon-speciosus.html",
+      "type": "database"
+     },
+     {
+      "title": "Aquarium of the Pacific",
+      "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/golden_trevally",
+      "type": "aquarium site"
+     }
+    ],
+    "note": "有爭議：Sheaves 2023 看過網路照片，認為那些其實是平線若鰺（C. ferdau）的幼魚"
+   },
+   {
+    "host": "潛水員、浮潛者",
+    "level": "group",
+    "gameKeys": [
+     "diver"
+    ],
+    "lifeStage": "both",
+    "position": "面鏡前面、貼著身體",
+    "sources": [
+     {
+      "title": "FishBase：Gnathanodon speciosus",
+      "url": "https://www.fishbase.se/summary/Gnathanodon-speciosus.html",
+      "type": "database"
+     },
+     {
+      "title": "Reef Life Survey：Gnathanodon speciosus",
+      "url": "https://reeflifesurvey.com/species/gnathanodon-speciosus/",
+      "type": "database"
+     },
+     {
+      "title": "自由潛水者遊記（一條幼魚跟了兩個多小時）",
+      "url": "https://excursionistas2.blogspot.com/2015/05/losing-nemo.html",
+      "type": "blog"
+     },
+     {
+      "title": "Wikipedia：Golden trevally",
+      "url": "https://en.wikipedia.org/wiki/Golden_trevally",
+      "type": "encyclopedia"
+     }
+    ],
+    "note": "FishBase 的「跟潛水員」寫在成魚；Reef Life Survey 和遊記寫的是幼魚。diver 不是物種 key，指遊戲裡的潛水員"
+   },
+   {
+    "host": "鯨、船",
+    "level": "group",
+    "gameKeys": [
+     "humpback",
+     "bluewhale",
+     "sperm"
+    ],
+    "lifeStage": "not stated",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "animal.photos",
+      "url": "https://www.animal.photos/fish1/trev-gldn.htm",
+      "type": "guide site"
+     }
+    ],
+    "note": "證據很弱：只有一個導覽網站"
+   },
+   {
+    "host": "浮標、漂浮垃圾",
+    "level": "group",
+    "gameKeys": [],
+    "lifeStage": "juvenile",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+      "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+      "type": "paper"
+     }
+    ]
+   }
+  ],
+  "lifeStageSummary": "以幼魚和亞成魚為主。唯一專門統計的研究（Sheaves 2023，52 張網路照片，照體色判斷）沒有看到任何成魚跟著宿主。FishBase、Fishes of Australia 寫成魚也常在鯊魚和大魚旁邊成群。鯨鯊旁的幼魚叉長 3～15 公分。沒有來源寫「幾公分以後不再跟」；馬爾地夫的論文只寫長到能自己生存為止。",
+  "adultBehaviour": "成魚成群，在潟湖和外礁翻沙找甲殼類和無脊椎動物（FishBase）；大群，常和 Carangoides fulvoguttatus 混在一起（Reef Life Survey）。",
+  "appearance": "幼魚亮黃色、7～11 條寬窄相間的黑橫帶；成魚銀色到銀金色、橫帶變淡、有黑斑、鰭仍黃。FAO：約 30 公分還是黃色帶深色直條，更大的才變淡、出現黑斑。首次成熟 32.5 公分、常見 75 公分、最大 120 公分（FishBase）。",
+  "sources": [
+   {
+    "title": "Sheaves et al. 2023, Pacific Conservation Biology（全文 PDF，圖 1 有宿主清單）",
+    "url": "https://researchonline.jcu.edu.au/79216/1/Sheaves%20et%20al%202023%20Pac%20Conser%20Biol%20Whale%20sharks%20as%20oceanic%20nurseries.pdf",
+    "type": "paper"
+   },
+   {
+    "title": "Sheaves et al. 2023（期刊網頁版）",
+    "url": "https://publish.csiro.au/pc/fulltext/PC23004",
+    "type": "paper"
+   },
+   {
+    "title": "Nicholson-Jack et al. 2021, PLoS ONE（馬爾地夫鬼蝠魟的同行魚）",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8279400",
+    "type": "paper"
+   },
+   {
+    "title": "Fishes of Australia：Gnathanodon speciosus",
+    "url": "https://fishesofaustralia.net.au/Home/species/4274",
+    "type": "museum/database"
+   },
+   {
+    "title": "FishBase：Gnathanodon speciosus",
+    "url": "https://www.fishbase.se/summary/Gnathanodon-speciosus.html",
+    "type": "database"
+   },
+   {
+    "title": "Reef Life Survey：Gnathanodon speciosus",
+    "url": "https://reeflifesurvey.com/species/gnathanodon-speciosus/",
+    "type": "database"
+   },
+   {
+    "title": "Wikipedia：Golden trevally",
+    "url": "https://en.wikipedia.org/wiki/Golden_trevally",
+    "type": "encyclopedia"
+   },
+   {
+    "title": "FAO 西印度洋魚類鑑定手冊：Gnathanodon speciosus",
+    "url": "https://www.fao.org/4/e9163e/E9163e1j.pdf",
+    "type": "FAO guide"
+   }
+  ],
+  "groupLevelNote": "level=group 的 gameKeys 是「屬於這個群的遊戲物種」，不是該種的直接紀錄"
+ },
+ "cobia": {
+  "hosts": [
+   {
+    "host": "阿氏前口蝠鱝 Mobula alfredi",
+    "level": "species",
+    "gameKeys": [
+     "manta"
+    ],
+    "lifeStage": "not stated",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Nicholson-Jack et al. 2021, PLoS ONE（馬爾地夫鬼蝠魟的同行魚）",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8279400",
+      "type": "paper"
+     }
+    ],
+    "note": "18 次目擊，每次都只有 1 隻"
+   },
+   {
+    "host": "Mobula yarae（大西洋的鬼蝠魟）",
+    "level": "species",
+    "gameKeys": [],
+    "lifeStage": "not stated",
+    "position": "背側（只有 2 筆）",
+    "sources": [
+     {
+      "title": "Yeager et al., Marine Biology（南佛羅里達 Mobula yarae 的同行魚）",
+      "url": "https://link.springer.com/10.1007/s00227-025-04764-8",
+      "type": "paper"
+     }
+    ],
+    "note": "遊戲沒有；同屬：manta、n42_oceanicmanta。南佛羅里達很少見，中、北佛羅里達釣客會去找"
+   },
+   {
+    "host": "邁氏擬條尾魟（マダラエイ，論文寫 Dasyatis maculatus）",
+    "level": "species",
+    "gameKeys": [
+     "blotchedray"
+    ],
+    "lifeStage": "not stated",
+    "position": "繞著牠游，沒寫確切位置",
+    "sources": [
+     {
+      "title": "Takamatsu 1967，日本魚類學雜誌（水族箱觀察）",
+      "url": "https://www.jstage.jst.go.jp/article/jji1950/14/4-6/14_4-6_183/_article/-char/en",
+      "type": "paper (captive)"
+     },
+     {
+      "title": "同上，日文摘要（マダラエイ、アカエイ、ドチザメ）",
+      "url": "https://www.jstage.jst.go.jp/article/jji1950/14/4-6/14_4-6_183/_article/-char/ja",
+      "type": "paper (captive)"
+     },
+     {
+      "title": "BISMaL：マダラエイ＝Taeniurops meyeni",
+      "url": "https://www.godac.jamstec.go.jp/bismal/j/view/9048795",
+      "type": "database"
+     }
+    ],
+    "note": "水族箱裡，跟了半年"
+   },
+   {
+    "host": "赤魟 アカエイ",
+    "level": "species",
+    "gameKeys": [
+     "n42_redray"
+    ],
+    "lifeStage": "not stated",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Takamatsu 1967，日本魚類學雜誌（水族箱觀察）",
+      "url": "https://www.jstage.jst.go.jp/article/jji1950/14/4-6/14_4-6_183/_article/-char/en",
+      "type": "paper (captive)"
+     },
+     {
+      "title": "同上，日文摘要（マダラエイ、アカエイ、ドチザメ）",
+      "url": "https://www.jstage.jst.go.jp/article/jji1950/14/4-6/14_4-6_183/_article/-char/ja",
+      "type": "paper (captive)"
+     }
+    ],
+    "note": "水族箱裡，短暫"
+   },
+   {
+    "host": "皺唇鯊 ドチザメ（英文摘要寫 leopard shark）",
+    "level": "species",
+    "gameKeys": [
+     "n34_bandedhound"
+    ],
+    "lifeStage": "not stated",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Takamatsu 1967，日本魚類學雜誌（水族箱觀察）",
+      "url": "https://www.jstage.jst.go.jp/article/jji1950/14/4-6/14_4-6_183/_article/-char/en",
+      "type": "paper (captive)"
+     },
+     {
+      "title": "同上，日文摘要（マダラエイ、アカエイ、ドチザメ）",
+      "url": "https://www.jstage.jst.go.jp/article/jji1950/14/4-6/14_4-6_183/_article/-char/ja",
+      "type": "paper (captive)"
+     },
+     {
+      "title": "GBIF：ドチザメ＝Triakis scyllium",
+      "url": "https://gbif.org/ja/species/2418374",
+      "type": "database"
+     }
+    ],
+    "note": "水族箱裡，短暫；同一篇說牠不跟 nurse shark 和 horned shark"
+   },
+   {
+    "host": "美洲魟 Hypanus americanus",
+    "level": "species",
+    "gameKeys": [],
+    "lifeStage": "not stated",
+    "position": "緊跟著，吃牠翻出來的獵物",
+    "sources": [
+     {
+      "title": "Saltzman et al. 2025, Ethology",
+      "url": "https://scholarship.miami.edu/esploro/outputs/journalArticle/Behavioral-Evidence-of-Predator-Predator-Commensalism-Cobia/991032927370902976",
+      "type": "paper"
+     }
+    ],
+    "note": "遊戲沒有；一次 7 分 13 秒的空拍，九成以上時間跟著"
+   },
+   {
+    "host": "牛鼻鱝 Rhinoptera bonasus",
+    "level": "species",
+    "gameKeys": [],
+    "lifeStage": "not stated",
+    "position": "在牠上方",
+    "sources": [
+     {
+      "title": "Nicholson-Jack et al. 2021, PLoS ONE（馬爾地夫鬼蝠魟的同行魚）",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8279400",
+      "type": "paper"
+     },
+     {
+      "title": "Shaffer & Nakamura 1989，NOAA 海鱺生物資料彙整",
+      "url": "https://www.st.nmfs.noaa.gov/spo/SPO/tr82.pdf",
+      "type": "government technical report"
+     }
+    ],
+    "note": "遊戲沒有；同屬的是 n34_javacownose（屬層級）"
+   },
+   {
+    "host": "大型魟、鱝（沒寫種）",
+    "level": "group",
+    "gameKeys": [
+     "leopardray",
+     "cowtail",
+     "f4_porcupineray",
+     "n42_pinkray",
+     "eagle",
+     "n34_javacownose"
+    ],
+    "lifeStage": "adult",
+    "position": "上方或跟在後面",
+    "sources": [
+     {
+      "title": "Shaffer & Nakamura 1989，NOAA 海鱺生物資料彙整",
+      "url": "https://www.st.nmfs.noaa.gov/spo/SPO/tr82.pdf",
+      "type": "government technical report"
+     },
+     {
+      "title": "佛羅里達自然史博物館：Cobia",
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/cobia/",
+      "type": "museum"
+     },
+     {
+      "title": "南卡羅來納州自然資源部：Cobia",
+      "url": "https://www.dnr.sc.gov/marine/species/cobia.html",
+      "type": "government"
+     }
+    ]
+   },
+   {
+    "host": "鯨鯊 Rhincodon typus",
+    "level": "species",
+    "gameKeys": [
+     "whale"
+    ],
+    "lifeStage": "not stated",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Marine Biology 2023（鯨鯊與鰺；第一段把海鱺列為常與鯨鯊同行的魚）",
+      "url": "https://link.springer.com/article/10.1007/s00227-023-04291-4",
+      "type": "paper"
+     },
+     {
+      "title": "JungleDragon 照片說明：海鱺與鯨鯊（馬爾地夫）",
+      "url": "https://www.jungledragon.com/image/49114/cobia_-_rachycentron_canadum.html",
+      "type": "photo caption"
+     },
+     {
+      "title": "iStock 影片說明：鯨鯊與海鱺（安達曼海）",
+      "url": "https://www.istockphoto.com/video/endangered-species-pelagic-whale-shark-swimming-with-cobia-and-people-a-perfect-gm660922190-121668745",
+      "type": "photo caption"
+     },
+     {
+      "title": "Big Blue Diving（龜島潛店）",
+      "url": "https://www.bigbluediving.com/koh-tao-marine-life/cobia-fish/",
+      "type": "guide site"
+     }
+    ],
+    "note": "論文只是提一句，沒附數字；另有兩則照片／影片說明"
+   },
+   {
+    "host": "低鰭真鯊（公牛鯊）bull shark",
+    "level": "species",
+    "gameKeys": [
+     "bull"
+    ],
+    "lifeStage": "not stated",
+    "position": "跟在後面、背上",
+    "sources": [
+     {
+      "title": "Florida Sportsman：跟在低鰭真鯊後面的海鱺",
+      "url": "https://www.floridasportsman.com/editorial/spearfishing-cobia-off-bull-sharks/399819",
+      "type": "magazine"
+     }
+    ],
+    "note": "釣魚雜誌：一條鯊後面約 30 隻，另一條 3 隻"
+   },
+   {
+    "host": "鯊魚（沒寫種）",
+    "level": "group",
+    "gameKeys": [
+     "grey",
+     "wtip",
+     "silvertip",
+     "hammer",
+     "greathammer",
+     "thresher",
+     "f4_silky",
+     "f4_sandbar",
+     "n42_blacktip",
+     "n42_spottail",
+     "n42_spinner",
+     "tiger",
+     "lemon"
+    ],
+    "lifeStage": "adult",
+    "position": "沒寫",
+    "sources": [
+     {
+      "title": "Shaffer & Nakamura 1989，NOAA 海鱺生物資料彙整",
+      "url": "https://www.st.nmfs.noaa.gov/spo/SPO/tr82.pdf",
+      "type": "government technical report"
+     },
+     {
+      "title": "佛羅里達自然史博物館：Cobia",
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/cobia/",
+      "type": "museum"
+     },
+     {
+      "title": "南卡羅來納州自然資源部：Cobia",
+      "url": "https://www.dnr.sc.gov/marine/species/cobia.html",
+      "type": "government"
+     }
+    ],
+    "note": "只列平常在水層游的鯊"
+   },
+   {
+    "host": "海龜（沒寫種）",
+    "level": "group",
+    "gameKeys": [
+     "turtle",
+     "hawksbill"
+    ],
+    "lifeStage": "adult",
+    "position": "下方",
+    "sources": [
+     {
+      "title": "Shaffer & Nakamura 1989，NOAA 海鱺生物資料彙整",
+      "url": "https://www.st.nmfs.noaa.gov/spo/SPO/tr82.pdf",
+      "type": "government technical report"
+     },
+     {
+      "title": "佛羅里達自然史博物館：Cobia",
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/cobia/",
+      "type": "museum"
+     },
+     {
+      "title": "南卡羅來納州自然資源部：Cobia",
+      "url": "https://www.dnr.sc.gov/marine/species/cobia.html",
+      "type": "government"
+     }
+    ],
+    "note": "NOAA 引 Baughman 1950"
+   },
+   {
+    "host": "船、浮標、漂流物、柱子",
+    "level": "group",
+    "gameKeys": [],
+    "lifeStage": "adult",
+    "position": "船的影子裡",
+    "sources": [
+     {
+      "title": "Shaffer & Nakamura 1989，NOAA 海鱺生物資料彙整",
+      "url": "https://www.st.nmfs.noaa.gov/spo/SPO/tr82.pdf",
+      "type": "government technical report"
+     },
+     {
+      "title": "佛羅里達自然史博物館：Cobia",
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/cobia/",
+      "type": "museum"
+     },
+     {
+      "title": "Wikipedia：Cobia",
+      "url": "https://en.wikipedia.org/wiki/Cobia",
+      "type": "encyclopedia"
+     }
+    ]
+   },
+   {
+    "host": "潛水員",
+    "level": "group",
+    "gameKeys": [
+     "diver"
+    ],
+    "lifeStage": "not stated",
+    "position": "短暫靠近再離開",
+    "sources": [
+     {
+      "title": "Big Blue Diving（龜島潛店）",
+      "url": "https://www.bigbluediving.com/koh-tao-marine-life/cobia-fish/",
+      "type": "guide site"
+     }
+    ],
+    "note": "只有一家潛店這樣寫；沒查到論文。diver 不是物種 key"
+   }
+  ],
+  "lifeStageSummary": "NOAA 和南卡州政府寫的是成魚；其他來源沒寫年齡。沒查到幼魚跟著宿主的記載。",
+  "adultBehaviour": "單獨或小群；跟著大型動物撿食物殘渣和被翻出來的獵物；也聚在浮標、柱子、停著的船旁邊。",
+  "appearance": "成魚深褐色、兩條窄深色帶、彎月尾；幼魚黑白帶明顯、尾圓。常見 110 公分、最大 200 公分。",
+  "sources": [
+   {
+    "title": "Shaffer & Nakamura 1989，NOAA 海鱺生物資料彙整",
+    "url": "https://www.st.nmfs.noaa.gov/spo/SPO/tr82.pdf",
+    "type": "government technical report"
+   },
+   {
+    "title": "佛羅里達自然史博物館：Cobia",
+    "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/cobia/",
+    "type": "museum"
+   },
+   {
+    "title": "Nicholson-Jack et al. 2021, PLoS ONE（馬爾地夫鬼蝠魟的同行魚）",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8279400",
+    "type": "paper"
+   },
+   {
+    "title": "Saltzman et al. 2025, Ethology",
+    "url": "https://scholarship.miami.edu/esploro/outputs/journalArticle/Behavioral-Evidence-of-Predator-Predator-Commensalism-Cobia/991032927370902976",
+    "type": "paper"
+   },
+   {
+    "title": "Takamatsu 1967，日本魚類學雜誌（水族箱觀察）",
+    "url": "https://www.jstage.jst.go.jp/article/jji1950/14/4-6/14_4-6_183/_article/-char/en",
+    "type": "paper (captive)"
+   },
+   {
+    "title": "Yeager et al., Marine Biology（南佛羅里達 Mobula yarae 的同行魚）",
+    "url": "https://link.springer.com/10.1007/s00227-025-04764-8",
+    "type": "paper"
+   },
+   {
+    "title": "Marine Biology 2023（鯨鯊與鰺；第一段把海鱺列為常與鯨鯊同行的魚）",
+    "url": "https://link.springer.com/article/10.1007/s00227-023-04291-4",
+    "type": "paper"
+   }
+  ],
+  "groupLevelNote": "level=group 的 gameKeys 是「屬於這個群的遊戲物種」，不是該種的直接紀錄"
+ },
+ "names": {
+  "f4_ferdau": {
+   "taiwanName": "平線若鰺",
+   "otherNames": [
+    "印度平鰺（TaiCOL 列為別名）",
+    "甘仔魚（TaiCOL 列為別名）",
+    "半裸胸鰺、平線鰺（FishBase 俗名表，沒標地區）",
+    "平线若鲹（FAO 中文詞表）"
+   ],
+   "whichIsNewer": "沒查到兩個名字各自的年代。TaiCOL 現在（2026-12-03 更新）的主要名稱是平線若鰺，印度平鰺是別名；推測印度平鰺比較舊，但沒有文獻直接寫。",
+   "taiwanVsMainland": "兩個名字都在台灣名錄裡。沒查到證據說印度平鰺是中國用名；FAO 的簡體中文用的也是平线若鲹。",
+   "note": "TaiCOL 的有效學名仍是 Carangoides ferdau，查 Ferdauia ferdau 是 0 筆。同類情況：f4 的直線平鰺（C. orthogrammus），TaiCOL 主要名稱是直線若鰺，直線平鰺是別名。",
+   "sources": [
+    {
+     "title": "TaiCOL 臺灣物種名錄 API：Carangoides ferdau",
+     "url": "https://api.taicol.tw/v2/taxon?scientific_name=Carangoides%20ferdau",
+     "type": "official database"
+    },
+    {
+     "title": "TaiCOL API：Carangoides orthogrammus",
+     "url": "https://api.taicol.tw/v2/taxon?scientific_name=Carangoides%20orthogrammus",
+     "type": "official database"
+    },
+    {
+     "title": "台灣生物多樣性網絡 TBN 紀錄（2009）",
+     "url": "https://www.tbn.org.tw/occurrence/3133d771-0285-472d-85e5-7377ff40fddb",
+     "type": "official database"
+    },
+    {
+     "title": "FAO AGROVOC 中文詞表",
+     "url": "https://agrovoc.fao.org/browse/agrovoc/fr/page/c_42801?clang=zh",
+     "type": "FAO thesaurus"
+    },
+    {
+     "title": "FishBase 俗名表：Ferdauia ferdau",
+     "url": "https://www.fishbase.se/comnames/CommonNamesList.php?ID=1921&GenusName=Ferdauia&SpeciesName=ferdau",
+     "type": "database"
+    }
+   ]
+  },
+  "golden": {
+   "taiwanName": "無齒鰺",
+   "otherNames": [
+    "黃鸝無齒鰺（TaiCOL 別名；中文維基標為中國大陸用名）",
+    "虎斑瓜（TaiCOL 別名）"
+   ],
+   "whichIsNewer": "不用改",
+   "sources": [
+    {
+     "title": "TaiCOL API：Gnathanodon speciosus",
+     "url": "https://api.taicol.tw/v2/taxon?scientific_name=Gnathanodon%20speciosus",
+     "type": "official database"
+    },
+    {
+     "title": "中文維基百科鏡像：無齒鰺",
+     "url": "https://www.zhwikip.workers.dev/zh-mo/%E7%84%A1%E9%BD%92%E9%B0%BA",
+     "type": "encyclopedia mirror"
+    }
+   ]
+  }
+ },
+ "topView": [
+  {
+   "key": "f4_seamoth",
+   "name": "寬海蛾魚",
+   "sci": "Eurypegasus draconis",
+   "currentArt": "俯視（上下對稱）",
+   "howSeen": "趴在或「走」在沙地、碎石上，常成對，很會偽裝。沒查到來源直接寫「潛水員通常從上面看」。",
+   "shape": "身體寬而上下扁平、包著骨板；大胸鰭像翅膀、水平張開；長吻也是扁的。體高是標準長的 19.2～34.4%。沒查到體寬數字。",
+   "whichView": "翅膀狀胸鰭、寬身體、網紋、雄魚胸鰭的藍白邊：從上面最清楚。側面看，水平的胸鰭只剩一條線（這句是推論）；側面看得到長吻和用腹鰭走路。",
+   "suggestion": "俯視有根據（建議，由 Ken 決定）",
+   "sources": [
+    {
+     "title": "Fishes of Australia：Eurypegasus draconis",
+     "url": "https://fishesofaustralia.net.au/home/species/3201",
+     "type": "museum/database"
+    },
+    {
+     "title": "日本國立科學博物館：Pegasidae",
+     "url": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pegasidae/top.html",
+     "type": "museum"
+    },
+    {
+     "title": "FishBase：Eurypegasus draconis",
+     "url": "https://fishbase.se/summary/4606",
+     "type": "database"
+    },
+    {
+     "title": "澳洲博物館：Eurypegasus draconis",
+     "url": "https://australian.museum/learn/animals/fishes/little-dragonfish-eurypegasus-draconis/",
+     "type": "museum"
+    },
+    {
+     "title": "Scuba Diver Life：Seamoth",
+     "url": "https://scubadiverlife.com/marine-species-seamoth",
+     "type": "guide site"
+    }
+   ]
+  },
+  {
+   "key": "n39_thenus",
+   "name": "東方扁蝦",
+   "sci": "Thenus orientalis",
+   "currentArt": "俯視（上下對稱）",
+   "howSeen": "白天埋在軟底裡，只露出眼睛和小觸角；晚上活動。",
+   "shape": "非常扁；頭胸甲扁平、三角形、往後變窄。沒查到厚度和寬度的比例。",
+   "whichView": "三角形的頭胸甲、眼睛在前側角、寬扁觸角：從上面才看得出來。",
+   "suggestion": "俯視根據最強（建議）",
+   "sources": [
+    {
+     "title": "FAO 中西太平洋鑑定手冊：Scyllaridae",
+     "url": "https://www.fao.org/docrep/pdf/009/ad468e/ad468ePS.pdf",
+     "type": "FAO guide"
+    },
+    {
+     "title": "IntechOpen：蟬蝦科綜述",
+     "url": "https://www.intechopen.com/online-first/68314",
+     "type": "book chapter"
+    },
+    {
+     "title": "Naturalis Marine Lobsters：Thenus orientalis",
+     "url": "https://marine-lobsters.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=28040",
+     "type": "museum/database"
+    }
+   ]
+  },
+  {
+   "key": "n39_squammosus",
+   "name": "鱗突擬扇蝦",
+   "sci": "Scyllarides squammosus",
+   "currentArt": "俯視（上下對稱）",
+   "howSeen": "夜行性，住在礁石和岩石區。來源沒寫潛水員從哪個角度看。",
+   "shape": "蟬蝦科整科是龍蝦裡最扁的，但這一屬頭胸甲拱起、側邊厚，沒有 Parribacus 那麼扁。",
+   "whichView": "第一腹節背面三個紅斑是辨認特徵，從上面看得到；不過身體夠厚，畫側面也說得通。",
+   "suggestion": "兩種都可以，俯視根據較弱（建議）",
+   "sources": [
+    {
+     "title": "FAO 中西太平洋鑑定手冊：Scyllaridae",
+     "url": "https://www.fao.org/docrep/pdf/009/ad468e/ad468ePS.pdf",
+     "type": "FAO guide"
+    },
+    {
+     "title": "IntechOpen：蟬蝦科綜述",
+     "url": "https://www.intechopen.com/online-first/68314",
+     "type": "book chapter"
+    },
+    {
+     "title": "Naturalis Marine Lobsters：Scyllarides squammosus",
+     "url": "https://marine-lobsters.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=28019",
+     "type": "museum/database"
+    }
+   ]
+  },
+  {
+   "key": "i1_slipper",
+   "name": "南極岩礁扇蝦",
+   "sci": "Parribacus antarcticus",
+   "currentArt": "上下兩邊都有鋸齒但只有一隻眼、不對稱，看起來介於兩者之間",
+   "howSeen": "白天躲在縫隙、大石板或岩棚下，有時一小群；晚上活動。",
+   "shape": "非常扁；頭胸甲寬大於長，側邊很薄、切成扁平的齒。",
+   "whichView": "側緣的彩色大齒是辨認特徵，從上面最清楚；FAO 的頭胸甲圖也是背面圖。",
+   "suggestion": "改成俯視有根據（建議）",
+   "sources": [
+    {
+     "title": "FAO 中西太平洋鑑定手冊：Scyllaridae",
+     "url": "https://www.fao.org/docrep/pdf/009/ad468e/ad468ePS.pdf",
+     "type": "FAO guide"
+    },
+    {
+     "title": "IntechOpen：蟬蝦科綜述",
+     "url": "https://www.intechopen.com/online-first/68314",
+     "type": "book chapter"
+    },
+    {
+     "title": "Wikipedia：Parribacus antarcticus",
+     "url": "https://en.wikipedia.org/wiki/Parribacus_antarcticus",
+     "type": "encyclopedia"
+    },
+    {
+     "title": "FAO Marine Lobsters of the World：Parribacus",
+     "url": "https://www.fao.org/docrep/pdf/009/t0411e/t0411e38.pdf",
+     "type": "FAO guide"
+    }
+   ]
+  }
+ ],
+ "notFound": [
+  "無齒鰺長到幾公分或幾歲就不再跟著宿主",
+  "無齒鰺跟著隆頭鸚哥魚、曲紋唇魚（蘇眉）、雙髻鯊、雙吻前口蝠鱝的種層級紀錄",
+  "海鱺在鯨鯊、海龜、低鰭真鯊旁的研究數字；海鱺跟著宿主時的體長",
+  "海鱺會靠近潛水員的論文或博物館來源（只有潛店網站）",
+  "「平線若鰺」「印度平鰺」各自從哪一年開始用、最早出自哪本書",
+  "臺灣魚類資料庫的頁面內容（被驗證頁擋住，沒有嘗試通過）；邵廣昭名錄也沒讀到這一筆",
+  "海蛾魚和蟬蝦的「體厚對體寬」數字；明寫潛水員通常從上方看的來源"
+ ],
+ "conflicts": [
+  "無齒鰺成魚會不會跟大魚：FishBase 和 Fishes of Australia 說會；Sheaves 2023 的照片統計一隻成魚都沒有",
+  "無齒鰺幼魚躲在水母觸手間：FishBase、Fishes of Australia、水族館說有；Sheaves 2023 認為是把平線若鰺的幼魚認錯",
+  "無齒鰺成魚的群：FishBase、Reef Life Survey 說成群；英文和中文維基說單獨或小群",
+  "東方扁蝦白天在哪：SPEC 寫躲在洞穴和裂縫；IntechOpen 綜述寫埋在軟底裡，只露眼睛和小觸角（順帶發現）",
+  "海鱺和鬼蝠魟：Wikipedia 寫會跟；馬爾地夫 7 萬多次目擊只有 18 次，南佛羅里達也少見"
+ ],
+ "gameMismatch": [
+  "遊戲讓無齒鰺貼在宿主「下方」；鯨鯊、鬼蝠魟、儒艮、潛水員的來源寫的是頭部周圍、嘴邊、鼻子前面、面鏡前面；照片說明另有旁邊（石斑）、後面（二齒魨）。沒有一個寫下方",
+  "遊戲畫的是無齒鰺成魚，但有直接紀錄的跟隨者是幼魚",
+  "遊戲讓海鱺貼在下方；來源寫上方（牛鼻鱝）、後面和背上（低鰭真鯊）、下方（海龜）"
+ ]
+}

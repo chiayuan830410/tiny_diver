@@ -1,0 +1,863 @@
+[
+ {
+  "key": "domino",
+  "sci": "Dascyllus trimaculatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚：暗灰褐色，只剩身側上方一個小白點",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "大型海葵、海膽旁或小珊瑚頭；成魚住在附近的珊瑚或礁縫",
+   "seenWithAdults": null,
+   "source": "https://www.fishbase.se/summary/5112"
+  },
+  "note": "體長未查到。"
+ },
+ {
+  "key": "moray",
+  "sci": "Gymnothorax javanicus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    7.5,
+    7.5
+   ],
+   "changesAtCm": null,
+   "habitat": "夏威夷潮池一筆目擊",
+   "seenWithAdults": null,
+   "source": "https://www.hawaiisfishes.com/fishes/neatfish/Gymnothorax_javanicus_juvenile.htm"
+  },
+  "note": "7.5 公分只是一隻的目擊（約 3 吋），不是範圍；幾公分變色未查到。"
+ },
+ {
+  "key": "shorse",
+  "sci": "Hippocampus bargibanti",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "淺色身體配紅色瘤突的色型",
+    "share": null,
+    "words": "兩種色型之一；沒有比例",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Hippocampus_bargibanti",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "黃色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "兩種色型之一；沒有比例",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Hippocampus_bargibanti",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "顏色是否跟著宿主柳珊瑚走，維基說還不確定。"
+ },
+ {
+  "key": "turtle",
+  "sci": "Chelonia mydas",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成龜：褐色、有放射狀花紋",
+    "share": 0.038,
+    "words": "成熟體型 4／104",
+    "basis": "species",
+    "where": "日本八重山群島覓食場，2016–2018",
+    "n": 104,
+    "region": "",
+    "source": "https://int-res.com/articles/meps2023/716/m716p093.pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "幼龜",
+    "kind": "age",
+    "share": 0.962,
+    "words": "未成熟體型 100／104（含幼龜和亞成龜，來源沒分開）",
+    "basis": "species",
+    "where": "日本八重山群島覓食場，2016–2018",
+    "n": 104,
+    "region": "",
+    "source": "https://int-res.com/articles/meps2023/716/m716p093.pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "東太平洋偏黑型",
+    "kind": "morphs",
+    "share": null,
+    "words": "地區型",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "東太平洋、加拉巴哥",
+    "source": "https://en.wikipedia.org/wiki/Green_sea_turtle",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    37.5,
+    79.4
+   ],
+   "changesAtCm": null,
+   "habitat": "沿岸覓食場",
+   "seenWithAdults": true,
+   "source": "https://int-res.com/articles/meps2023/716/m716p093.pdf"
+  },
+  "note": "長度是直線背甲長：下限是樣本最小的一隻，上限是公龜成熟門檻 79.4 公分（母龜 82.1）；最多的是 45–50 公分。樣本來自標記再捕計畫，不是潛水隨機目擊。幼龜和主圖的比例不含東太平洋型。"
+ },
+ {
+  "key": "jelly",
+  "sci": "Aurelia aurita",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成體：透明偏白的傘、紫色生殖腺",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "粉紅色調",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只列出顏色，沒有比例。"
+ },
+ {
+  "key": "napo",
+  "sci": "Cheilinus undulatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚：藍綠色（雄魚的顏色）",
+    "share": null,
+    "words": "大多數小型成魚是雌魚；超過 1 公尺的主要是雄魚",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://link.springer.com/article/10.1023/B:RFBF.0000033122.90679.97",
+    "strength": "paper"
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "雌魚",
+    "kind": "sex",
+    "share": null,
+    "words": "大多數小型成魚是雌魚；沒有雌雄比數字",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://link.springer.com/article/10.1023/B:RFBF.0000033122.90679.97",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    0.8,
+    15
+   ],
+   "changesAtCm": null,
+   "habitat": "淺水矮分枝珊瑚夾雜叢生大型藻",
+   "seenWithAdults": false,
+   "source": "https://digitalarchive.worldfishcenter.org/bitstream/handle/20.500.12348/1606/702.pdf"
+  },
+  "note": "0.8 公分是沉降體長，15 公分是帛琉調查定義幼魚的上限，不是變色體長。DORIS 說約 70 公分起有雌魚轉雄。"
+ },
+ {
+  "key": "grey",
+  "sci": "Carcharhinus amblyrhynchos",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚：太平洋的樣子（第一背鰭沒有白邊）",
+    "share": null,
+    "words": "太平洋族群通常沒有白邊",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "太平洋",
+    "source": "https://en.wikipedia.org/wiki/Grey_reef_shark",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "第一背鰭白邊型",
+    "kind": "morphs",
+    "share": null,
+    "words": "地區型",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "西印度洋、紅海",
+    "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/grey-reef-shark/",
+    "strength": "museum"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "bump",
+  "sci": "Bolbometopon muricatum",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": 0.994,
+    "words": "629／633",
+    "basis": "species",
+    "where": "大堡礁",
+    "n": 633,
+    "region": "",
+    "source": "https://link.springer.com/doi/10.1007/s00338-011-0738-2",
+    "strength": "paper"
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": 0.006,
+    "words": "幼魚 4／633",
+    "basis": "species",
+    "where": "大堡礁",
+    "n": 633,
+    "region": "",
+    "source": "https://link.springer.com/doi/10.1007/s00338-011-0738-2",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    5.5,
+    64.2
+   ],
+   "changesAtCm": null,
+   "habitat": "潟湖；約 1 公分時沉降在遮蔽潟湖的軸孔珊瑚",
+   "seenWithAdults": false,
+   "source": "https://researchonline.jcu.edu.au/70584/1/70584.pdf"
+  },
+  "note": "5.5–64.2 公分是論文的幼魚全部範圍（所羅門群島）；白斑幾公分消失未查到，畫白斑幼魚宜取小的一端。所羅門的漁獲樣本幼魚 1,692／成魚 2,232，幼魚多，但那是在潟湖採的，不能當礁區比例。"
+ },
+ {
+  "key": "gt",
+  "sci": "Caranx ignobilis",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "成魚：銀灰色（雌魚或較小的雄魚）",
+    "share": 0.58,
+    "words": "下限：雌魚 58%，加上還沒變黑的雄魚",
+    "basis": "species",
+    "where": "夏威夷",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Giant_trevally",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "深色雄魚",
+    "kind": "sex",
+    "share": 0.42,
+    "words": "上限：這是雄魚的比例（雄雌 1:1.39），不是每隻雄魚都黑",
+    "basis": "species",
+    "where": "夏威夷",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Giant_trevally",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "亞成魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    8,
+    31
+   ],
+   "changesAtCm": null,
+   "habitat": "河口、混濁的內灣和沙灘",
+   "seenWithAdults": false,
+   "source": "https://pubs.usgs.gov/publication/70024322"
+  },
+  "note": "8–31 公分（尾叉長）是夏威夷河口裡珍鰺和藍鰭鰺兩種合在一起的範圍；六條直紋幾公分消失未查到。0.42／0.58 只分雌雄，不含亞成魚。"
+ },
+ {
+  "key": "grunt",
+  "sci": "Parapristipoma trilineatum",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚：縱帶變淡但還看得到",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "中小型的魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    10,
+    20
+   ],
+   "changesAtCm": 25,
+   "habitat": "淺水藻場，長大後往稍深處移",
+   "seenWithAdults": null,
+   "source": "https://tsurihack.com/zukan_isaki"
+  },
+  "note": "25 公分以上條紋消失（釣魚圖鑑）；10–20 公分（尾叉長）是神奈川定置網的小型魚（https://www.pref.kanagawa.jp/documents/11499/500176.pdf）；藻場出自 Honda 釣魚圖鑑。"
+ },
+ {
+  "key": "ctrig",
+  "sci": "Balistoides conspicillum",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "躲在無脊椎動物茂密的小洞穴，行蹤隱密",
+   "seenWithAdults": null,
+   "source": "https://fishesofaustralia.net.au/home/species/761"
+  },
+  "note": "體長未查到；FishBase 說全種在大部分分布區少見到罕見。DORIS 的頁面打不開。"
+ },
+ {
+  "key": "grouper",
+  "sci": "Epinephelus fuscoguttatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": 8,
+   "habitat": "海草床；成魚在潟湖尖礁、水道和外礁坡",
+   "seenWithAdults": false,
+   "source": "https://fishesofaustralia.net.au/home/species/4670"
+  },
+  "note": "來源只寫「8 公分以下的小幼魚」，沒有下限，所以範圍留空；可以用 8 公分當上限。"
+ },
+ {
+  "key": "eagle",
+  "sci": "Aetobatus ocellatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "深綠灰色的背、白點",
+    "share": null,
+    "words": "一般是深綠灰色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishesofaustralia.net.au/home/species/2034",
+    "strength": "guide"
+   },
+   {
+    "form": "接近黑色的",
+    "kind": "morphs",
+    "share": null,
+    "words": "顏色可以深到接近黑色；沒有比例",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishesofaustralia.net.au/home/species/2034",
+    "strength": "guide"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "parrot",
+  "sci": "Scarus ghobban",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "終期雄魚",
+    "share": null,
+    "words": "終期通常超過 45 公分（標準長）；沒有比例",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.fao.org/4/ad468e/AD468eJT.pdf",
+    "strength": "guide"
+   },
+   {
+    "form": "初期（雌魚）",
+    "kind": "sex",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "小幼魚成群在近岸長藻的礁區，有時進混濁水域",
+   "seenWithAdults": null,
+   "source": "https://www.fishbase.org/summary/5548"
+  },
+  "note": "體長未查到。來源衝突：FishBase 說雌變雄（約 29 公分）；印尼 Tresnati 2021 認為可能雌雄異體、不變性（作者自己說是初步）。"
+ },
+ {
+  "key": "emperor",
+  "sci": "Pomacanthus imperator",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    1,
+    12
+   ],
+   "changesAtCm": 12,
+   "habitat": "單獨住在淺處的懸岩、礁洞、水道",
+   "seenWithAdults": null,
+   "source": "https://doris.ffessm.fr/Especes/Pomacanthus-imperator-Poisson-ange-empereur-768"
+  },
+  "note": "DORIS：約 1 公分沉降，8–12 公分開始變色；Practical Fishkeeping：約 12 公分開始，有的到約 20 公分才變完。兩個來源大致吻合。"
+ },
+ {
+  "key": "tubeworm",
+  "sci": "Spirobranchus corniculatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "橘紅色的色型",
+    "share": 0.256,
+    "words": "橘色第二多（143／558）",
+    "basis": "genus",
+    "where": "法屬玻里尼西亞茉莉亞島",
+    "n": 558,
+    "region": "",
+    "source": "https://escholarship.org/content/qt305555sk/qt305555sk.pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "藍色型",
+    "kind": "morphs",
+    "share": 0.095,
+    "words": "最少的顏色",
+    "basis": "genus",
+    "where": "法屬玻里尼西亞茉莉亞島（另一篇研究）",
+    "n": null,
+    "region": "",
+    "source": "https://escholarship.org/uc/item/12t2697d",
+    "strength": "paper"
+   },
+   {
+    "form": "黃色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "兩篇都是柏克萊大學的學生報告，種名寫 S. giganteus（不是 corniculatus），所以列為同屬證據。兩個比例出自不同研究，不能直接相加。同一座島上最多的顏色，一篇說褐色（27%），一篇說白色（24%），還有一篇說紫條紋和褐條紋。黃色沒有數字。"
+ },
+ {
+  "key": "f3_chocolatesurgeon",
+  "sci": "Acanthurus thompsoni",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚：太平洋的樣子（白色尾鰭）",
+    "share": null,
+    "words": "白色尾鰭是一般樣子",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "太平洋",
+    "source": "https://fishbase.se/summary/4734",
+    "strength": "database"
+   },
+   {
+    "form": "沒有白尾的",
+    "kind": "morphs",
+    "share": null,
+    "words": "地區型：印度洋族群沒有白尾",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "印度洋",
+    "source": "https://fishbase.se/summary/4734",
+    "strength": "database"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "clarkii",
+  "sci": "Amphiprion clarkii",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚：黑身、橘色吻和腹部、黃尾鰭",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "接近全黑的",
+    "kind": "morphs",
+    "share": 0.29,
+    "words": "黑化型佔 29%",
+    "basis": "species",
+    "where": "巴布亞紐幾內亞 Kavieng",
+    "n": null,
+    "region": "",
+    "source": "https://research.usc.edu.au/esploro/outputs/journalArticle/Frequency-and-distribution-of-melanistic-morphs/99450317402621",
+    "strength": "paper"
+   },
+   {
+    "form": "白尾雌魚",
+    "kind": "sex",
+    "share": null,
+    "words": "一隻海葵一對成魚加數隻幼魚；尾鰭顏色各地不同",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://animaldiversity.org/site/accounts/information/Amphiprion_clarkii.html",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "和一對成魚同住一隻海葵",
+   "seenWithAdults": true,
+   "source": "https://animaldiversity.org/site/accounts/information/Amphiprion_clarkii.html"
+  },
+  "note": "幼魚體長未查到。黑化型多半住在 Stichodactyla 屬海葵；樣本數只在全文裡，摘要頁沒有。尾鰭顏色來源衝突：維基說雌白雄黃；日本論文說沖繩雌魚整片黃尾、雄魚尾鰭橘邊。"
+ },
+ {
+  "key": "star",
+  "sci": "Linckia laevigata",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成體：最常見的藍色",
+    "share": 0.405,
+    "words": "背面藍：全藍 84＋藍背橘腹 39",
+    "basis": "species",
+    "where": "菲律賓巴拉望和卡拉延群島",
+    "n": 304,
+    "region": "",
+    "source": "https://www.researchsquare.com/article/rs-10280560/v1",
+    "strength": "paper"
+   },
+   {
+    "form": "橘色型",
+    "kind": "morphs",
+    "share": 0.2,
+    "words": "全橘 61／304",
+    "basis": "species",
+    "where": "菲律賓巴拉望和卡拉延群島",
+    "n": 304,
+    "region": "",
+    "source": "https://www.researchsquare.com/article/rs-10280560/v1",
+    "strength": "paper"
+   },
+   {
+    "form": "背面灰色型",
+    "kind": "morphs",
+    "share": 0.138,
+    "words": "上限：背面灰或橘、腹面橘 42／304",
+    "basis": "species",
+    "where": "菲律賓巴拉望和卡拉延群島",
+    "n": 304,
+    "region": "",
+    "source": "https://www.researchsquare.com/article/rs-10280560/v1",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": null,
+  "note": "預印本；沒寫是不是隨機採樣。藍色 0.405 是我把兩類相加算的（潛水看到的是背面）。其餘約 26% 是其他混色，沒有對應的圖，所以不到 1。各地差很多：巴拉望幾乎沒有橘色，仁愛暗沙 8 隻全橘。"
+ },
+ {
+  "key": "urchin",
+  "sci": "Diadema setosum",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成體：黑色的棘",
+    "share": null,
+    "words": "通常是黑棘",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Diadema_setosum",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "白棘型",
+    "kind": "morphs",
+    "share": null,
+    "words": "只有一張照片說明，沒有頻率",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Diadema_setosum",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "環紋棘型",
+    "kind": "morphs",
+    "share": null,
+    "words": "有時",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Diadema_setosum",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ }
+]

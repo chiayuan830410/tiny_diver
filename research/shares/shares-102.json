@@ -1,0 +1,674 @@
+[
+ {
+  "key": "slug",
+  "sci": "Phyllidia varicosa",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成體",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼體",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    2.5,
+    2.5
+   ],
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://seaslugsofhawaii.com/species/Phyllidia-varicosa-o.html"
+  },
+  "note": "2.5 公分是一隻的照片（夏威夷大島）。"
+ },
+ {
+  "key": "clam",
+  "sci": "Tridacna maxima",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "藍色為主、夾綠褐斑的個體",
+    "share": 0.31,
+    "words": "偏藍的約 39／127",
+    "basis": "species",
+    "where": "法屬玻里尼西亞茉莉亞島",
+    "n": 127,
+    "region": "",
+    "source": "https://escholarship.org/content/qt5t94w4gc/qt5t94w4gc.pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "褐色型",
+    "kind": "morphs",
+    "share": 0.69,
+    "words": "偏褐的約 88／127；其中卡其色 39 隻最多",
+    "basis": "species",
+    "where": "法屬玻里尼西亞茉莉亞島",
+    "n": 127,
+    "region": "",
+    "source": "https://escholarship.org/content/qt5t94w4gc/qt5t94w4gc.pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "綠色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "被論文歸在褐色那一類（cloudy green），沒有單獨數字",
+    "basis": "species",
+    "where": "法屬玻里尼西亞茉莉亞島",
+    "n": 127,
+    "region": "",
+    "source": "https://escholarship.org/content/qt5t94w4gc/qt5t94w4gc.pdf",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": null,
+  "note": "學生報告。0.31 是我用各體型的百分比換算的（5 公分以下 42 隻的 40.5%、5–10 公分 70 隻的 31.4%、10 公分以上 15 隻都沒有藍色）；重點：大隻的沒有藍色。褐色 0.69 已經包含綠色。"
+ },
+ {
+  "key": "bluefin",
+  "sci": "Caranx melampygus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚，平常的淺色樣子",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    4,
+    17
+   ],
+   "changesAtCm": 16,
+   "habitat": "大型開闊的河口，長大後往深礁移",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/Bluefin_trevally"
+  },
+  "note": "4–17 公分是南非河口的紀錄；超過約 16 公分開始長藍黑點（FAO 寫 16–22 公分尾叉長）。"
+ },
+ {
+  "key": "dolphin",
+  "sci": "Stenella longirostris",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "最普遍的三層色型",
+    "share": null,
+    "words": "分布最廣的型",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "東太平洋以外的熱帶海域",
+    "source": "https://www.fao.org/docrep/pdf/009/t0725e/t0725e24.pdf",
+    "strength": "guide"
+   },
+   {
+    "form": "東太平洋型",
+    "kind": "morphs",
+    "share": null,
+    "words": "地區亞種",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "東太平洋熱帶",
+    "source": "https://www.fao.org/docrep/pdf/009/t0725e/t0725e24.pdf",
+    "strength": "guide"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "manta",
+  "sci": "Mobula alfredi",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "一般的黑背白肚色型",
+    "share": 0.892,
+    "words": "3,918／4,394",
+    "basis": "species",
+    "where": "六地合計",
+    "n": 4394,
+    "region": "",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6790782",
+    "strength": "paper"
+   },
+   {
+    "form": "黑色型",
+    "kind": "morphs",
+    "share": 0.108,
+    "words": "476／4,394；四王群島 40.7%、科莫多 9.9%、珀尼達島 9.6%、日本 0.7%、莫三比克 0.1%、夏威夷 0%",
+    "basis": "species",
+    "where": "六地合計",
+    "n": 4394,
+    "region": "",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6790782",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": null,
+  "note": "合計比例是我加總的；各地差很大，之後按海域挑比較準。"
+ },
+ {
+  "key": "remora",
+  "sci": "Echeneis naucrates",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "自由游泳約一年，到約 3 公分才吸附宿主；有時在礁上設清潔站",
+   "seenWithAdults": null,
+   "source": "https://doris.ffessm.fr/Especes/Echeneis-naucrates-Remora-raye-2349"
+  },
+  "note": "白色鰭尖隨年齡變淡，但來源沒寫白鰭尖的幼魚多長；3 公分是開始吸附的體長，不是外觀的體長，所以範圍留空。"
+ },
+ {
+  "key": "trumpet",
+  "sci": "Aulostomus chinensis",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "最常見的褐色帶淺色紋",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "黃色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "有些地方常見",
+    "basis": "species",
+    "where": "澳洲索利塔里群島的頁面",
+    "n": null,
+    "region": "",
+    "source": "https://www.surg.org.au/?p=2704",
+    "strength": "guide"
+   }
+  ],
+  "juvenile": null,
+  "note": "DORIS 說黃色可能只是暫時的狀態，不是固定的型。"
+ },
+ {
+  "key": "bohar",
+  "sci": "Lutjanus bohar",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "大型成魚，紅色、沒有白點",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    10,
+    15
+   ],
+   "changesAtCm": null,
+   "habitat": "較淺、有遮蔽的水域；海草床",
+   "seenWithAdults": false,
+   "source": "https://open.uct.ac.za/bitstreams/a2dee11e-283a-4a2e-be36-d61d9b1decb8/download"
+  },
+  "note": "東非的紀錄：約 10 公分和約 15 公分的幼魚。白點幾公分消失未查到，有些成魚也保留。海草床出自 DORIS。"
+ },
+ {
+  "key": "cleaner",
+  "sci": "Labroides dimidiatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    3,
+    3
+   ],
+   "changesAtCm": null,
+   "habitat": "一隻雄魚的家族裡會有幾隻幼魚",
+   "seenWithAdults": true,
+   "source": "https://doris.ffessm.fr/Especes/Labroides-dimidiatus-Labre-nettoyeur-commun-2269"
+  },
+  "note": "3 公分是一張幼魚照片的說明；幾公分變色未查到。一雄配 3–6 雌加幾隻幼魚，但最常見的是成對。"
+ },
+ {
+  "key": "scorp",
+  "sci": "Scorpaenopsis oxycephala",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "常見的紅褐色個體",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "橘色個體",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "沒有查到比例。"
+ },
+ {
+  "key": "box",
+  "sci": "Ostracion cubicum",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "大型成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "軸孔珊瑚枝間、窄縫",
+   "seenWithAdults": null,
+   "source": "https://fishbase.se/summary/Ostracion-cubicum"
+  },
+  "note": "體長未查到。"
+ },
+ {
+  "key": "i3_physalia",
+  "sci": "Physalia physalis",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "藍紫色的個體",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紫色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "粉紅色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "NOAA 只列藍、紫、粉紅，沒有比例。"
+ },
+ {
+  "key": "spanish",
+  "sci": "Scomberomorus commerson",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": 40,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://fishesofaustralia.net.au/Home/species/728"
+  },
+  "note": "來源：40 公分的魚約 20 條橫帶，幼魚少於 20 條；沒有幼魚的體長範圍。成熟 65–70 公分尾叉長。"
+ },
+ {
+  "key": "n42_blacktip",
+  "sci": "Carcharhinus limbatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "一般鰭有黑色的成魚",
+    "share": null,
+    "words": "大多數個體",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Blacktip_shark",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "鰭沒有黑色的個體",
+    "kind": "morphs",
+    "share": null,
+    "words": "部分較大的個體",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Blacktip_shark",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "angelb",
+  "sci": "Pomacanthus annularis",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "極淺的近岸，岩石或死珊瑚上長短絲藻的地方",
+   "seenWithAdults": null,
+   "source": "https://www.fishbase.de/summary/Pomacanthus-annularis.html"
+  },
+  "note": "體長未查到。"
+ },
+ {
+  "key": "pompano",
+  "sci": "Trachinotus blochii",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚（還沒變金橘色的）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "大型成魚",
+    "kind": "age",
+    "share": null,
+    "words": "大型成魚有時",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishesofaustralia.net.au/Home/species/2993",
+    "strength": "guide"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "河口附近和沙岸的淺沙泥地，成群；成魚多在礁邊",
+   "seenWithAdults": false,
+   "source": "https://fishesofaustralia.net.au/Home/species/2993"
+  },
+  "note": "體長未查到。"
+ },
+ {
+  "key": "starry",
+  "sci": "Arothron stellatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    3,
+    3
+   ],
+   "changesAtCm": null,
+   "habitat": "河口、近岸礁、淺的沙藻潟湖；成魚在清澈潟湖和外礁坡",
+   "seenWithAdults": false,
+   "source": "https://www.jungledragon.com/image/52464/juvenile_starry_puffer_-_arothron_stellatus.html"
+  },
+  "note": "3 公分是一張照片的說明（峇里島）；棲地出自澳洲魚類網和 DORIS。"
+ }
+]

@@ -1,0 +1,806 @@
+[
+ {
+  "key": "tiger",
+  "sci": "Galeocerdo cuvier",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚（條紋還看得到）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼鯊",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    51,
+    76
+   ],
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/Tiger_shark"
+  },
+  "note": "51–76 公分是剛出生的體長；條紋幾公分變淡未查到。"
+ },
+ {
+  "key": "f3_twospotbristle",
+  "sci": "Ctenochaetus binotatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": ""
+  },
+  "note": "未查到體長和棲地。Randall 1955 的原文打不開。"
+ },
+ {
+  "key": "f3_eyestripesurgeon",
+  "sci": "Acanthurus dussumieri",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": ""
+  },
+  "note": "未查到體長。Randall 1956 的原文打不開。"
+ },
+ {
+  "key": "f3_slatey",
+  "sci": "Diagramma pictum",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": 30,
+   "habitat": "多在岩石或沙地",
+   "seenWithAdults": null,
+   "source": "https://www.honda.co.jp/fishing/picture-book/korodai/"
+  },
+  "note": "到約 30 公分為止是幼魚和成魚之間的花色，再大才變成魚花色；條紋幼魚本身的體長未查到。棲地出自 Lembeh Resort。"
+ },
+ {
+  "key": "f3_twostripesweetlips",
+  "sci": "Plectorhinchus albovittatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚（規格寫的）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "半鹹水、混濁的淺海岸、河口下游和鄰近的礁；成魚在外礁坡",
+   "seenWithAdults": false,
+   "source": "https://australian.museum/learn/animals/fishes/giant-sweetlips-plectorhinchus-albovittatus/"
+  },
+  "note": "體長未查到。"
+ },
+ {
+  "key": "f3_bulbnoseunicorn",
+  "sci": "Naso tonganus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": ""
+  },
+  "note": "體長和幾公分長出吻瘤都未查到。"
+ },
+ {
+  "key": "f4_ferdau",
+  "sci": "Ferdauia ferdau",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "有時躲在大型漂浮水母的觸手間",
+   "seenWithAdults": false,
+   "source": "https://fishesofaustralia.net.au/home/species/4260"
+  },
+  "note": "體長未查到。"
+ },
+ {
+  "key": "f5_unicornleatherjacket",
+  "sci": "Aluterus monoceros",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "大洋漂浮，躲在漂流木、雜物、水母下；成魚在外礁",
+   "seenWithAdults": false,
+   "source": "https://fishesofaustralia.net.au/home/species/792"
+  },
+  "note": "體長未查到。"
+ },
+ {
+  "key": "n35_redlined",
+  "sci": "Halichoeres biocellatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雌魚",
+    "share": 0.83,
+    "words": "推算：同屬的小海豬魚一雄配約 3–7 隻大雌魚",
+    "basis": "genus",
+    "where": "大堡礁蜥蜴島（Halichoeres miniatus）",
+    "n": null,
+    "region": "",
+    "source": "https://researchonline.jcu.edu.au/5362/5/JCU_5362_Ryen_2007_thesis.pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "雄魚",
+    "kind": "sex",
+    "share": 0.17,
+    "words": "推算：0.125–0.25，取一雄五雌",
+    "basis": "genus",
+    "where": "大堡礁蜥蜴島（Halichoeres miniatus）",
+    "n": null,
+    "region": "",
+    "source": "https://researchonline.jcu.edu.au/5362/5/JCU_5362_Ryen_2007_thesis.pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": ""
+  },
+  "note": "幼魚體長未查到。雌雄比是同屬別種的資料，取中間值，不含幼魚。"
+ },
+ {
+  "key": "n35_ringslender",
+  "sci": "Hologymnosus annulatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雄魚（規格寫的）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "雌魚",
+    "kind": "sex",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "平常單獨，多在底部附近",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/Hologymnosus_annulatus"
+  },
+  "note": "體長和雌雄比未查到；DORIS 的頁面打不開。"
+ },
+ {
+  "key": "f5_stocky_anthias",
+  "sci": "Pseudanthias hypselosoma",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雄魚（規格原本寫的背鰭紅斑是雄魚的特徵）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "雌魚",
+    "kind": "sex",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只查到成群、雄魚顏色較鮮，沒有雌雄比。"
+ },
+ {
+  "key": "n32_blackdotsandperch",
+  "sci": "Parapercis millepunctata",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雌魚",
+    "share": 0.71,
+    "words": "推算：同屬的圓擬鱸一雄配 2–3 隻成年雌魚，另有亞成雌魚",
+    "basis": "genus",
+    "where": "大堡礁（Parapercis cylindrica）",
+    "n": null,
+    "region": "",
+    "source": "https://researchonline.jcu.edu.au/33041/1/33041-stroud-1982-thesis.pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "雄魚",
+    "kind": "sex",
+    "share": 0.29,
+    "words": "推算：0.25–0.33，取一雄配 2.5 雌",
+    "basis": "genus",
+    "where": "大堡礁（Parapercis cylindrica）",
+    "n": null,
+    "region": "",
+    "source": "https://researchonline.jcu.edu.au/33041/1/33041-stroud-1982-thesis.pdf",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": null,
+  "note": "同屬別種的資料，取中間值；沒算亞成雌魚，所以雄魚實際可能更少。"
+ },
+ {
+  "key": "i3_funebris",
+  "sci": "Jorunna funebris",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成體",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼體",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    1,
+    2
+   ],
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://www.seaslugforum.net/showall/jorufune"
+  },
+  "note": "有寫到黑點的小個體是約 1 公分（塞席爾）和 1.5–2 公分（蘇拉威西）；其他幼體紀錄從 0.7 到 3.5 公分，但沒寫花紋。"
+ },
+ {
+  "key": "i3_bullockii",
+  "sci": "Hypselodoris bullockii",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "淡紫色型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "白色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "深紫紅型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "論壇只寫顏色從白到深紫紅，沒有比例。"
+ },
+ {
+  "key": "i3_willani",
+  "sci": "Chromodoris willani",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "淡藍白色型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "深藍型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只列出顏色，沒有比例。"
+ },
+ {
+  "key": "i3_trilobatum",
+  "sci": "Ceratosoma trilobatum",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "橘紅色型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "淺綠型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只列出顏色，沒有比例。"
+ },
+ {
+  "key": "i3_kubaryana",
+  "sci": "Nembrotha kubaryana",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "綠色縱紋型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "綠色突起型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "橘粉斑型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只說顏色變化很大，沒有比例。"
+ },
+ {
+  "key": "i3_tryoni",
+  "sci": "Hypselodoris tryoni",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "淺褐底、小紫斑多的型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "大斑深色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只有個別目擊，沒有比例。"
+ },
+ {
+  "key": "i3_mastigias",
+  "sci": "Mastigias papua",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "橄欖綠型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "藍綠型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只說顏色變化大，沒有比例。"
+ },
+ {
+  "key": "cots",
+  "sci": "Acanthaster cf. solaris",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "紫色配紅刺尖",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "綠色黃刺型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紅灰型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只說顏色隨食物或地區變，沒有比例，也沒有對應到地區。"
+ }
+]

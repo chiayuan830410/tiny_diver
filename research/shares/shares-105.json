@@ -1,0 +1,776 @@
+[
+ {
+  "key": "n38_goslineri",
+  "sci": "Pseudoceros goslineri",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成體，奶油色底、橘色斑駁",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "中線黃條型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只說花色因個體不同，沒有比例。"
+ },
+ {
+  "key": "n41_savignyi",
+  "sci": "Diadema savignyi",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成體，黑棘的常見型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼體（棘有橫帶）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "灰褐色棘",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": ""
+  },
+  "note": "幼體大小未查到；Plazi 的描述頁只有轉址。"
+ },
+ {
+  "key": "n41_milleporella",
+  "sci": "Fromia milleporella",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "紅色型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只說紅或褐，沒有比例。"
+ },
+ {
+  "key": "titan",
+  "sci": "Balistoides viridescens",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚，灰色",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    4.1,
+    4.1
+   ],
+   "changesAtCm": null,
+   "habitat": "有遮蔽、散布珊瑚塊的淺沙地",
+   "seenWithAdults": null,
+   "source": "https://fishesofaustralia.net.au/home/species/762"
+  },
+  "note": "4.1 公分（標準長）是一張照片的標本（茉莉亞島）；棲地出自 DORIS；幾公分變色未查到。"
+ },
+ {
+  "key": "wobbe",
+  "sci": "Eucrossorhinus dasypogon",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚，黃褐色底",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "灰色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "底色灰或黃褐，沒有比例。"
+ },
+ {
+  "key": "n33_ocellata",
+  "sci": "Phyllidia ocellata",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "典型的黑圈白疣型",
+    "share": null,
+    "words": "典型型；同一個地方花紋也極多變",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://doris.ffessm.fr/Especes/Phyllidia-ocellata-Phyllidie-ocellee-1164",
+    "strength": "guide"
+   },
+   {
+    "form": "黑背黃疣型",
+    "kind": "morphs",
+    "share": null,
+    "words": "泰國南部看得到",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "泰國南部",
+    "source": "https://doris.ffessm.fr/Especes/Phyllidia-ocellata-Phyllidie-ocellee-1164",
+    "strength": "guide"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "n38_sinuata",
+  "sci": "Miamira sinuata",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "綠色型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紫褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只說從亮綠到暗紫褐，沒有比例。"
+ },
+ {
+  "key": "n38_chamberlaini",
+  "sci": "Nembrotha chamberlaini",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "白底、黑褐色背的型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "綠色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "當地相當常見（一位潛水員）",
+    "basis": "species",
+    "where": "菲律賓 Anilao、Puerto Galera",
+    "n": null,
+    "region": "",
+    "source": "https://www.seaslugforum.net/showall/nembcham",
+    "strength": "museum"
+   },
+   {
+    "form": "紅褐色背型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "hammer",
+  "sci": "Sphyrna lewini",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    31,
+    57
+   ],
+   "changesAtCm": null,
+   "habitat": "近岸淺水育幼場，頭兩年都在近岸",
+   "seenWithAdults": false,
+   "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scalloped-hammerhead/"
+  },
+  "note": "31–57 公分是接近出生的胚胎體長，也就是最小的幼魚；較大幼魚的體長未查到。"
+ },
+ {
+  "key": "reticulated",
+  "sci": "Dascyllus reticulatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚，兩條黑帶的型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "只有前面一條黑帶",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "沒有查到只有一條黑帶的頻率或地區。"
+ },
+ {
+  "key": "n36_tigercard",
+  "sci": "Cheilodipterus artus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": ""
+  },
+  "note": "體長未查到；礁魚調查只說幼魚 4 或 5 條縱紋，長大再增加。"
+ },
+ {
+  "key": "geel",
+  "sci": "Heteroconger hassi",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（全黑）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/congridae/02.html"
+  },
+  "note": "體長未查到。全黑這點：日本國立科博館寫幼魚幾乎全黑，DORIS 寫「據說全黑，待確認」。"
+ },
+ {
+  "key": "zebra",
+  "sci": "Stegostoma tigrinum",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚，淡底深色斑點",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（深褐底黃橫紋）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    20,
+    90
+   ],
+   "changesAtCm": 50,
+   "habitat": "不清楚：一說比 50 公尺深，印度的報告說比成魚淺",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/Zebra_shark"
+  },
+  "note": "孵化 20–36 公分；50–90 公分之間橫紋散成斑點，50 是開始變的體長。"
+ },
+ {
+  "key": "nurse",
+  "sci": "Nebrius ferrugineus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚，黃褐色",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紅褐色",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "灰褐色",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "體色可以慢慢變來配合環境，所以三種顏色不是固定的型；沒有比例。"
+ },
+ {
+  "key": "brushtail",
+  "sci": "Zebrasoma scopas",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    2.5,
+    6.5
+   ],
+   "changesAtCm": 6.5,
+   "habitat": "多在軸孔珊瑚叢旁",
+   "seenWithAdults": null,
+   "source": "https://core.ac.uk/download/5098343.pdf"
+  },
+  "note": "Randall 1955（標準長）：4.5 公分以下有淡色細直紋，4.5–6.5 公分直紋斷開；2.5–3 公分沉降出自 DORIS。"
+ },
+ {
+  "key": "bluetang",
+  "sci": "Paracanthurus hepatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚，白天，太平洋型",
+    "share": null,
+    "words": "下半身偏藍",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "太平洋",
+    "source": "https://en.wikipedia.org/wiki/Paracanthurus",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "幼魚（黑紋沒連起來）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "印度洋型（下半身黃）",
+    "kind": "morphs",
+    "share": null,
+    "words": "地區型；南印度洋族群「常常」肚子偏黃（DORIS）",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "印度洋",
+    "source": "https://en.wikipedia.org/wiki/Paracanthurus",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    3,
+    3
+   ],
+   "changesAtCm": 14.9,
+   "habitat": "淺處，成小群在分枝珊瑚上方",
+   "seenWithAdults": null,
+   "source": "https://core.ac.uk/download/5098343.pdf"
+  },
+  "note": "3 公分（標準長）是 Randall 1955 記的一隻；14.9 公分是維基寫的成熟體長，維基說黑紋要到成熟才連起來，所以這個數字是推的。Animal Diversity Web 寫幼魚鮮黃色，和 Randall 記的 3 公分藍身黃尾不合，不採用。"
+ },
+ {
+  "key": "f5_bicoloranthias",
+  "sci": "Pseudanthias bicolor",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雄魚",
+    "share": null,
+    "words": "一群一隻主導雄魚",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Pseudanthias_bicolor",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "雌魚",
+    "kind": "sex",
+    "share": null,
+    "words": "一群有數隻雌魚加幼魚",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Pseudanthias_bicolor",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "seaapple",
+  "sci": "Pseudocolochirus violaceus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "紫色型（澳洲），紅色管足、紫白色觸手",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紅色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "藍色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "顏色從紅到紫、藍，沒有比例。澳洲的藍身紅足海蘋果，維基另列為 P. axiologus；我沒有查證主圖標的「澳洲紫色型」是不是同一種。"
+ },
+ {
+  "key": "blackspotted",
+  "sci": "Arothron nigropunctatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚，灰色型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "黃色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "藍灰配黃型",
+    "kind": "morphs",
+    "share": null,
+    "words": "有時",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Blackspotted_puffer",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "其他顏色沒有頻率；DORIS 的頁面打不開。"
+ }
+]

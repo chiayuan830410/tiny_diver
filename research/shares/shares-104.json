@@ -1,0 +1,722 @@
+[
+ {
+  "key": "coralbeauty",
+  "sci": "Centropyge bispinosa",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "最常見的藍紫底橘色橫紋成魚",
+    "share": null,
+    "words": "最常見的樣子",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://reefbuilders.com/2012/03/07/diversity-forms-centropyge-bispinosa",
+    "strength": "guide"
+   },
+   {
+    "form": "橘紋淡的",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "「橘紋淡的」沒有查到頻率；網站另外說全橘的很罕見、整隻黃橘或奶油色的多來自深水。"
+ },
+ {
+  "key": "lamarck",
+  "sci": "Genicanthus lamarck",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雌魚（一群一雄配 2～6 隻雌魚，最常看到）",
+    "share": 0.8,
+    "words": "一群一隻雄魚配 2–6 隻雌魚",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Genicanthus_lamarck",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "雄魚",
+    "kind": "sex",
+    "share": 0.2,
+    "words": "推算：0.14–0.33，取一群 5 隻",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Genicanthus_lamarck",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "n35_blackbelthog",
+  "sci": "Bodianus loxozonus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": ""
+  },
+  "note": "體長和棲地未查到。"
+ },
+ {
+  "key": "n35_blackleopard",
+  "sci": "Macropharyngodon negrosensis",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雄魚平常的樣子",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "雌魚",
+    "kind": "sex",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只說單獨或小群、雌變雄，沒有雌雄比。"
+ },
+ {
+  "key": "n32_axilhog",
+  "sci": "Bodianus axillaris",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雌魚／幼魚的樣子（SPEC 指定）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "雄魚",
+    "kind": "sex",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "沒有雌雄比；DORIS 的頁面打不開。"
+ },
+ {
+  "key": "n35_spotbackcoris",
+  "sci": "Coris dorsomacula",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": ""
+  },
+  "note": "體長未查到。"
+ },
+ {
+  "key": "n45_diploastrea",
+  "sci": "Diploastrea heliopora",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "灰褐色",
+    "share": null,
+    "words": "通常是奶油色或灰褐色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Diploastrea_heliopora",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "奶油色",
+    "kind": "morphs",
+    "share": null,
+    "words": "通常是奶油色或灰褐色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Diploastrea_heliopora",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "帶綠色",
+    "kind": "morphs",
+    "share": null,
+    "words": "有時",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Diploastrea_heliopora",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "i3_pustulosa",
+  "sci": "Phyllidiella pustulosa",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "最常見的粉紅疣",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "綠疣",
+    "kind": "morphs",
+    "share": null,
+    "words": "不算少見（Rudman）",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.seaslugforum.net/showall/phylpust",
+    "strength": "museum"
+   },
+   {
+    "form": "白疣",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "同一隻可以在幾小時內從粉紅變綠，所以不是固定的型。"
+ },
+ {
+  "key": "i2_squamosa",
+  "sci": "Tridacna squamosa",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "黃褐色外套膜（SPEC 指定）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紫色外套膜",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "綠色外套膜",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只列出顏色範圍，沒有比例。"
+ },
+ {
+  "key": "n32_sunsetwrasse",
+  "sci": "Thalassoma lutescens",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "初期相成魚（SPEC 指定）",
+    "share": null,
+    "words": "初期雄魚通常比終期雄魚多（同屬）",
+    "basis": "genus",
+    "where": "關島（Thalassoma hardwicke）",
+    "n": null,
+    "region": "",
+    "source": "https://www.uog.edu/_resources/files/ml/theses/MLThesis_Ebeling-WhitedK.pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "終期相雄魚",
+    "kind": "sex",
+    "share": null,
+    "words": "比初期雄魚少（同屬）",
+    "basis": "genus",
+    "where": "關島（Thalassoma hardwicke）",
+    "n": null,
+    "region": "",
+    "source": "https://www.uog.edu/_resources/files/ml/theses/MLThesis_Ebeling-WhitedK.pdf",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": ""
+  },
+  "note": "幼魚體長未查到；雌雄或初終期沒有數字。"
+ },
+ {
+  "key": "n33_tripneustes",
+  "sci": "Tripneustes gratilla",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "深紫殼、白棘",
+    "share": null,
+    "words": "通常是藍紫色配白棘",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Tripneustes_gratilla",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "深紫殼橘尖棘",
+    "kind": "morphs",
+    "share": null,
+    "words": "有些個體",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Tripneustes_gratilla",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "橘殼白棘",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "n33_echinaster",
+  "sci": "Echinaster luzonicus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "紅褐色",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "深褐色",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只說從紅到深褐，兩型都在蒼鷺島採到，沒有比例。"
+ },
+ {
+  "key": "n42_oceanicmanta",
+  "sci": "Mobula birostris",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "一般型：背黑、肩上白斑",
+    "share": 0.986,
+    "words": "印度太平洋四地 1,019／1,033",
+    "basis": "species",
+    "where": "四王群島、緬甸、泰國、莫三比克",
+    "n": 1033,
+    "region": "",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6790782",
+    "strength": "paper"
+   },
+   {
+    "form": "黑色型",
+    "kind": "morphs",
+    "share": 0.014,
+    "words": "14／1,033；厄瓜多另計 330／2,007（16.4%）",
+    "basis": "species",
+    "where": "四王群島、緬甸、泰國、莫三比克",
+    "n": 1033,
+    "region": "",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6790782",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": null,
+  "note": "合計是我加總的，刻意沒把東太平洋的厄瓜多算進去。"
+ },
+ {
+  "key": "n45_acropora",
+  "sci": "Acropora hyacinthus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "褐色",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "奶油色",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "灰色",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "綠色",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只列出四種顏色，沒有比例。"
+ },
+ {
+  "key": "n45_plerogyra",
+  "sci": "Plerogyra sinuosa",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "奶油色帶藍",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "淡褐色",
+    "kind": "morphs",
+    "share": null,
+    "words": "最常見（水族）",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.tfhmagazine.com/articles/saltwater/plerogyra-sinuosa",
+    "strength": "guide"
+   },
+   {
+    "form": "淡綠色",
+    "kind": "morphs",
+    "share": null,
+    "words": "部分個體帶淡綠",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.tfhmagazine.com/articles/saltwater/plerogyra-sinuosa",
+    "strength": "guide"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "n33_magnifica",
+  "sci": "Chromodoris magnifica",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "典型型：黑色縱線、靠近邊緣一圈橘帶、白邊",
+    "share": null,
+    "words": "典型型；沒有比例",
+    "basis": "species",
+    "where": "印尼、巴布亞紐幾內亞、澳洲東部和西北部",
+    "n": null,
+    "region": "",
+    "source": "https://www.seaslugforum.net/showall/chrmag",
+    "strength": "museum"
+   },
+   {
+    "form": "藍底型",
+    "kind": "morphs",
+    "share": null,
+    "words": "只有地點，沒有比例",
+    "basis": "species",
+    "where": "菲律賓、峇里島、蘇拉威西",
+    "n": null,
+    "region": "",
+    "source": "https://www.seaslugforum.net/showall/chrmag",
+    "strength": "museum"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "n38_parva",
+  "sci": "Jorunna parva",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "白色型（SPEC 指定）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "黃色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "綠色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "很少被拍到",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.wikiwand.com/en/articles/Jorunna_parva",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "n38_maculosa",
+  "sci": "Hypselodoris maculosa",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "奶油色底、白線、紫斑",
+    "share": null,
+    "words": "典型型比較多（一位潛水員在南非 Sodwana 灣的觀察）",
+    "basis": "species",
+    "where": "南非 Sodwana 灣",
+    "n": null,
+    "region": "",
+    "source": "https://www.seaslugforum.net/showall/hypmacu",
+    "strength": "museum"
+   },
+   {
+    "form": "紫斑多的",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "他說的少見型是不是我們的「紫斑多的」，頁面沒講清楚。"
+ }
+]
