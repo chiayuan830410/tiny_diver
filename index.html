@@ -86,6 +86,14 @@ body.portrait{align-items:flex-start}
 #resRoom b{font:700 24px ui-monospace,Menlo,Consolas,monospace;letter-spacing:4px;color:#ffd400;-webkit-user-select:text;user-select:text}
 .card #btnCopy2{width:auto;height:36px;margin:0 0 0 auto;padding:0 12px;font-size:14px}
 #resJoin:empty{display:none}
+/* 沒取過名字的人從邀請連結進來：只留名字和加入，免得按錯開了新房間（規格第 1 節） */
+#invite{display:none}
+#invite b{color:#ffd400;font-size:1.35em;letter-spacing:2px}
+#btnMenu{display:none}
+#scrMenu.invited :is(#btnHost,#inCode,label[for=inCode],#btnSolo){display:none}
+#scrMenu.invited #invite{display:block;margin:0 0 10px;font-size:17px;color:#fff}
+#scrMenu.invited #btnMenu{display:block}
+#scrMenu.invited #btnJoin{flex:1;height:52px;background:#ff7a1a;color:#1c0d00;font-size:19px}
 .list{margin:6px 0;padding:0;list-style:none}
 .list li{padding:5px 8px;margin:3px 0;background:#05182d;display:flex;justify-content:space-between;font-size:15px}
 .list .me{align-items:center;padding:4px 6px 4px 8px}
@@ -149,7 +157,8 @@ body.portrait{align-items:flex-start}
 #scrMenu #btnHost{height:60px;flex:none;margin-top:14px;font-size:21px}
 #btnJoin{height:48px;flex:none;width:auto;padding:0 20px;font-size:17px}
 #scrMenu .soloRow{display:contents}
-#btnSolo{height:48px;flex:none;margin-top:14px;font-size:17px}
+#scrMenu.invited #btnJoin{margin-top:14px}
+#btnSolo,#btnMenu{height:48px;flex:none;margin-top:14px;font-size:17px}
 #scrMenu .keys{position:absolute;left:30px;bottom:26px;margin:0;line-height:44px;font-size:15px}
 #btnSndMenu{position:absolute;right:calc(62% + 30px);bottom:26px;width:auto;height:44px;padding:0 14px;font-size:15px;background:transparent}
 #menuMsg{margin:10px 0 48px;font-size:16px}
@@ -356,6 +365,7 @@ body.portrait{align-items:flex-start}
   <div class="card" id="scrMenu">
     <div class="colA">
     <h1>偷摸海洋生物</h1>
+    <p id="invite">朋友邀你加入房間 <b id="inviteCode"></b></p>
     <label class="desk" for="inName">你的名字</label>
     <input id="inName" maxlength="8" placeholder="你的名字" autocomplete="off">
     <button id="btnHost">開房間</button>
@@ -366,6 +376,7 @@ body.portrait{align-items:flex-start}
     </div>
     <div class="row soloRow">
       <button id="btnSolo" class="alt">單機練習</button>
+      <button id="btnMenu" class="alt">回主選單</button>
       <button id="btnSndMenu" class="alt">音效：開</button>
     </div>
     <p class="desk keys">WASD／方向鍵移動，空白鍵蓄力</p>

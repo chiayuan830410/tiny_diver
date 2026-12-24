@@ -7,7 +7,7 @@ import { resize } from './client/view.js';
 import { drawGame } from './client/render.js';
 import { drawIdle, drawResult, RES } from './client/scenes.js';
 import { updateHud, updateNetHud } from './client/hud.js';
-import { showScreen, menuMsg, updateTouchUI, showResultPage, showRules, editName, endEditName, inviteUrl } from './client/ui.js';
+import { showScreen, menuMsg, updateTouchUI, showResultPage, showRules, editName, endEditName, inviteUrl, showInvite } from './client/ui.js';
 import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet, rename } from './client/net.js';
 import * as terrain from './terrain.js';
 import * as rules from './rules.js';
@@ -35,14 +35,20 @@ $('ruleTabs').querySelectorAll('button').forEach((b, i) => { b.onclick = () => s
 const standalone = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || (navigator as any).standalone === true;
 const root = document.documentElement as any, canFs = !!(root.requestFullscreen || root.webkitRequestFullscreen);
 if (/iPhone|iPod/.test(navigator.userAgent) && !standalone) $('a2hs').classList.remove('hidden');
-for (const id of ['btnHost', 'btnJoin', 'btnSolo']) $(id).addEventListener('click', () => {
+function enterFullscreen(): void {
   if (!matchMedia('(pointer:coarse)').matches || standalone || !canFs || document.fullscreenElement) return;
   try { const p = (root.requestFullscreen || root.webkitRequestFullscreen).call(root, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => { /* 不給進就算了 */ }); } catch (e) { /* 同上 */ }
-});
+}
+for (const id of ['btnHost', 'btnJoin', 'btnSolo']) $(id).addEventListener('click', enterFullscreen);
 $('btnSnd').onclick = $('btnSndMenu').onclick = () => setSound(!soundOn());
 for (const id of ['btnHost', 'btnJoin', 'btnSolo', 'btnStart', 'btnAgain']) $(id).addEventListener('click', unlockAudio);
 $('btnHost').onclick = () => hostRoom();
-$('btnJoin').onclick = () => { const c = inCode.value.trim().toUpperCase(); if (c.length !== 4) return menuMsg('房間碼是 4 個字'); joinRoom(c); };
+$('btnJoin').onclick = () => {
+  if ($('scrMenu').classList.contains('invited') && !inName.value.trim()) return menuMsg('先取個名字');
+  const c = inCode.value.trim().toUpperCase(); if (c.length !== 4) return menuMsg('房間碼是 4 個字');
+  joinRoom(c);
+};
+$('btnMenu').onclick = () => { showScreen('scrMenu'); menuMsg(''); };
 $('btnSolo').onclick = soloRoom;
 $('btnStart').onclick = hostStart;
 $('btnAgain').onclick = () => { if (NET.solo) soloRoom(); else hostStart(); };
@@ -78,6 +84,17 @@ initNet();
 addEventListener('resize', () => { resize(); updateTouchUI(); });
 addEventListener('orientationchange', () => setTimeout(resize, 200));
 resize(); showScreen('scrMenu'); requestAnimationFrame(frame);
+
+// 從邀請連結進來（規格第 1 節）
+const invited = qs.get('room') ? inCode.value.trim() : '';
+if (invited.length === 4) {
+  if (inName.value.trim()) {
+    // 沒有按到按鈕，瀏覽器不給全螢幕和聲音：等第一次點畫面或按鍵盤
+    addEventListener('pointerup', () => { unlockAudio(); enterFullscreen(); }, { once: true });
+    addEventListener('keydown', unlockAudio, { once: true });
+    joinRoom(invited);
+  } else showInvite(invited);
+}
 
 // 給自動測試用
 (window as any).__dtg = { dpvMusicOn, creaturePos, S, NET, HOST, RES, terrain, rules, SPECIES, SP, addCreature, school };
