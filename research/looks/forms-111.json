@@ -1,0 +1,481 @@
+[
+ {
+  "key": "unicorn",
+  "form": "幼魚（還沒長角）",
+  "kind": "age",
+  "rows": [
+   "...yyyy..",
+   ".ggggggyt",
+   "gegggggbt",
+   "gggggggbt",
+   ".lllllgyt",
+   "...yyyy.."
+  ],
+  "pal": {
+   "g": "#74857e",
+   "l": "#a3b0a4",
+   "y": "#b0a860",
+   "b": "#2a6cf0",
+   "t": "#5a6a68",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://fishbase.se/summary/1265",
+  "note": "來源說約 12 公分時額頭才開始鼓起，照 12 公分算長邊 9 像素；顏色來源沒寫，沿用成魚的 ※"
+ },
+ {
+  "key": "ember",
+  "form": "雌魚（初期相）",
+  "kind": "sex",
+  "rows": [
+   ".....rrrrrrr...",
+   "..nnknnnnknnnrr",
+   ".nnnnnnknnnnnrr",
+   ".nennknnnnknnrr",
+   "nnnnnrrnnknnnrr",
+   "nnnnknnnnnnnnrr",
+   "..ppppppppppprr",
+   ".....rrrrrrr..."
+  ],
+  "pal": {
+   "p": "#d89488",
+   "e": "#000",
+   "n": "#8c5a4c",
+   "k": "#3a2420",
+   "r": "#b83c34"
+  },
+  "hw": 7.5,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/scaridae/12.html"
+ },
+ {
+  "key": "lyretail",
+  "form": "幼魚（10～25 公分）",
+  "kind": "age",
+  "rows": [
+   "...rrrry.y",
+   ".wkbrrbr.y",
+   "rekkkkkkk.",
+   ".rbrrbrr.y",
+   "...rrrry.y"
+  ],
+  "pal": {
+   "r": "#d03a3a",
+   "b": "#ff9ac0",
+   "y": "#ffd400",
+   "e": "#000",
+   "k": "#1a1214",
+   "w": "#f4ecc0"
+  },
+  "hw": 5.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishbase.se/summary/5354",
+  "note": "照來源的體長 10～25 公分取中間 17.5 公分，長邊 10 像素；底色來源沒寫，沿用成魚的紅色 ※"
+ },
+ {
+  "key": "lyretail",
+  "form": "黃褐色型",
+  "kind": "morphs",
+  "rows": [
+   "....rrrrrrrry...y",
+   "..rrrbrrbrrbr..ry",
+   ".rebrrrrbrrrrrry.",
+   "rrrrrbrrrrbrrrry.",
+   ".rrbrryrrbrrbrry.",
+   "..rrrrrrrrrrr..ry",
+   "......r..rrry...y"
+  ],
+  "pal": {
+   "r": "#b87838",
+   "b": "#ff9ac0",
+   "y": "#ffd400",
+   "e": "#000"
+  },
+  "hw": 8.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishbase.se/summary/5354",
+  "note": "來源說從黃褐到橘紅，越深越紅"
+ },
+ {
+  "key": "lunar",
+  "form": "幼魚（黃尾）",
+  "kind": "age",
+  "rows": [
+   "...bbbbb...y",
+   ".bbbbbbbb.y.",
+   "bebbbbbbbyy.",
+   ".llkwllll.y.",
+   "...lllll...y"
+  ],
+  "pal": {
+   "b": "#4f9fe8",
+   "l": "#a8d0f0",
+   "w": "#e8f4ff",
+   "k": "#111",
+   "e": "#000",
+   "y": "#f0d030"
+  },
+  "hw": 6.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Lunar_fusilier",
+  "note": "來源沒有給幼魚的長度，所以畫成和成魚一樣大；來源寫「常常」是黃尾，不是每隻都是"
+ },
+ {
+  "key": "cobia",
+  "form": "幼魚（黑白分明、圓尾）",
+  "kind": "age",
+  "rows": [
+   "..............nn............",
+   ".....n.n.n.nnnnnnnnnnn......",
+   "...nnnnnnnnnnnnnnnnnnnnnnnn.",
+   ".nnewwwwwwwwwwwwwwwwwwnnnnnn",
+   "nndddddddddddddddddddddnnnnn",
+   ".wwwwwwddddwwwwwwwwwwwn.nnn.",
+   "..............nnnnnnn......."
+  ],
+  "pal": {
+   "n": "#241c18",
+   "d": "#120e0c",
+   "w": "#f4f2ec",
+   "e": "#000"
+  },
+  "hw": 14.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/cobia/",
+  "note": "來源沒有給幼魚的長度，所以畫成和成魚一樣大"
+ },
+ {
+  "key": "slendergr",
+  "form": "幼魚（金黃底、淡藍灰縱線）",
+  "kind": "age",
+  "rows": [
+   "....gggggkgg...",
+   "..gbbbbbbbbbgg.",
+   ".gegggggggggkgg",
+   "gbbbbbbbbbbbkgg",
+   "..ggggggggg.gg."
+  ],
+  "pal": {
+   "g": "#e0b030",
+   "e": "#000",
+   "b": "#a8bcd0",
+   "k": "#141420"
+  },
+  "hw": 7.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/4922",
+  "note": "來源沒有給幼魚的長度，所以畫成和成魚一樣大；背鰭和尾鰭基部的黑點有藍邊，這個大小畫不出藍邊"
+ },
+ {
+  "key": "huchtii",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "......y",
+   "gegggg.",
+   ".yyyyg.",
+   "......y"
+  ],
+  "pal": {
+   "g": "#c4c848",
+   "y": "#ece070",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/pseudanthias-huchtii/",
+  "note": "雌魚最大約 6 公分，是雄魚的一半；照規則同一種畫一樣大"
+ },
+ {
+  "key": "majestic",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...nnnnn..",
+   "..nwnnwnn.",
+   ".nwnnwnnw.",
+   "bennbnnbnt",
+   "nwnnwnnwnt",
+   ".nwnnwnnwt",
+   "..nwnnwnn.",
+   "....nnnn.."
+  ],
+  "pal": {
+   "b": "#60a8f0",
+   "n": "#141c58",
+   "e": "#000",
+   "w": "#e8f0f8",
+   "t": "#a8c0d8"
+  },
+  "hw": 5.0,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Pomacanthus_navarchus",
+  "note": "來源沒有給幼魚的長度，所以畫成和成魚一樣大；尾鰭顏色來源沒寫，是 Claude 訂的 ※"
+ },
+ {
+  "key": "i2_giantclam",
+  "form": "綠色外套膜",
+  "kind": "morphs",
+  "rows": [
+   "..mgm...mmgm...mgmm...",
+   ".mgmmgmgmmmgmgmmgmgm..",
+   "smmdddmmmddddmmmdddmms",
+   "sssmmmsssmmmmsssmmmsss",
+   "sssaaasssaaaassssaasss",
+   ".sssaassssaasssaasss..",
+   "...ssssassssassssss..."
+  ],
+  "pal": {
+   "s": "#e4ded0",
+   "a": "#b0a898",
+   "m": "#5a8a3c",
+   "d": "#365a28",
+   "g": "#38b0d8"
+  },
+  "hw": 11.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://animaldiversity.org/accounts/Tridacna_gigas"
+ },
+ {
+  "key": "i2_giantclam",
+  "form": "藍紫色外套膜（大型個體）",
+  "kind": "morphs",
+  "rows": [
+   "..mgm...mmgm...mgmm...",
+   ".mgmmgmgmmmgmgmmgmgm..",
+   "smmdddmmmddddmmmdddmms",
+   "sssmmmsssmmmmsssmmmsss",
+   "sssaaasssaaaassssaasss",
+   ".sssaassssaasssaasss..",
+   "...ssssassssassssss..."
+  ],
+  "pal": {
+   "s": "#e4ded0",
+   "a": "#b0a898",
+   "m": "#4a58b8",
+   "d": "#2c3478",
+   "g": "#58c8f0"
+  },
+  "hw": 11.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://animaldiversity.org/accounts/Tridacna_gigas",
+  "note": "大型個體的亮點多到看起來整片是藍色或紫色"
+ },
+ {
+  "key": "f5_spotfintoby",
+  "form": "淡綠點型",
+  "kind": "morphs",
+  "rows": [
+   "..wkw..",
+   ".enwnwn",
+   "nnwnwnn",
+   "..nln.."
+  ],
+  "pal": {
+   "n": "#a05a30",
+   "w": "#b8e0b0",
+   "k": "#2a1a10",
+   "l": "#d0a880",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/858",
+  "note": "來源說點有淡綠、偏黃、橘、白幾種"
+ },
+ {
+  "key": "f4_papuensis",
+  "form": "幼魚（全身銀色）",
+  "kind": "age",
+  "rows": [
+   "........bb......t",
+   "...bbbbbbbbb...t.",
+   ".bbbbbbbbbbbbbt..",
+   "bebsbbbbbbbbbbt..",
+   "ssssssssssssssy..",
+   ".ssssssssssss.yw.",
+   "...ssssssyy....yw"
+  ],
+  "pal": {
+   "s": "#e4e8e8",
+   "y": "#d0b040",
+   "t": "#8a8a78",
+   "w": "#ffffff",
+   "e": "#000",
+   "b": "#b4bcc0"
+  },
+  "hw": 8.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Brassy_trevally",
+  "note": "來源沒有給幼魚的長度，所以畫成和成魚一樣大"
+ },
+ {
+  "key": "n37_doublebargoat",
+  "form": "太平洋型（褐到紅色）",
+  "kind": "morphs",
+  "rows": [
+   "....w..t...",
+   "..wwkkykk.t",
+   ".kewkkwkkt.",
+   "kwywywywyt.",
+   ".wwywywyw.t",
+   ".y.w...t..."
+  ],
+  "pal": {
+   "w": "#c08070",
+   "y": "#d8a868",
+   "k": "#1c1a1a",
+   "t": "#a07880",
+   "e": "#d03828"
+  },
+  "hw": 5.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://australian.museum/learn/animals/fishes/doublebar-goatfish-parupeneus-crassilabris/"
+ },
+ {
+  "key": "n37_doublebargoat",
+  "form": "印度洋型（橫帶往腹部變窄）",
+  "kind": "morphs",
+  "rows": [
+   "....w..t...",
+   "..wwkkkkk.t",
+   ".kewkkwkkt.",
+   "kwywkywkyt.",
+   ".wwykwyky.t",
+   ".y.w...t..."
+  ],
+  "pal": {
+   "w": "#f0dcd4",
+   "y": "#e8c840",
+   "k": "#1c1a1a",
+   "t": "#8a9ab0",
+   "e": "#d03828"
+  },
+  "hw": 5.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://australian.museum/learn/animals/fishes/doublebar-goatfish-parupeneus-crassilabris/",
+  "note": "底色偏白到淡紅，依國立科學博物館安達曼海的描述"
+ },
+ {
+  "key": "n39_aspera",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..l.l.",
+   "wlebbl",
+   ".hobbb",
+   ".hobob",
+   "wlebbl",
+   "..l.l."
+  ],
+  "pal": {
+   "b": "#7a5a3a",
+   "o": "#54402a",
+   "l": "#5a4028",
+   "h": "#a08058",
+   "w": "#f4ece0",
+   "e": "#111111"
+  },
+  "hw": 3.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://www.sealifebase.se/summary/Schizophrys-aspera"
+ },
+ {
+  "key": "n41_guildingi",
+  "form": "灰色型",
+  "kind": "morphs",
+  "rows": [
+   "..o..",
+   "ooooo",
+   ".o.o."
+  ],
+  "pal": {
+   "o": "#8e8e8c"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://animaldiversity.org/accounts/Linckia_guildingii",
+  "note": "來源說成體大多是均勻的灰色，但沒有給比例"
+ },
+ {
+  "key": "n41_guildingi",
+  "form": "黃褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..o..",
+   "ooooo",
+   ".o.o."
+  ],
+  "pal": {
+   "o": "#c09458"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://animaldiversity.org/accounts/Linckia_guildingii"
+ },
+ {
+  "key": "n41_guildingi",
+  "form": "幼體（斑駁）",
+  "kind": "age",
+  "rows": [
+   "..w..",
+   "opowo",
+   ".w.p."
+  ],
+  "pal": {
+   "o": "#8a5a58",
+   "w": "#d8d4d0",
+   "p": "#8a6a9c"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://animaldiversity.org/accounts/Linckia_guildingii",
+  "note": "來源沒有給幼魚的長度，所以畫成和成魚一樣大"
+ },
+ {
+  "key": "n43_maculata",
+  "form": "幼魚（灰黑底、白點鮮明、圓尾）",
+  "kind": "age",
+  "rows": [
+   ".......nnn...",
+   "...nwnnwnnn..",
+   ".nnnnwnnwnntt",
+   "nenwnnwnnwntt",
+   "nnnnnwnnnnntt",
+   ".nnwnnnwnwntt",
+   "...nnwnnnnn..",
+   ".......nnn..."
+  ],
+  "pal": {
+   "n": "#2c2c32",
+   "w": "#f4f4f4",
+   "t": "#3a3a42",
+   "e": "#000"
+  },
+  "hw": 6.5,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Canthidermis_maculata",
+  "note": "來源沒有給幼魚的長度，所以畫成和成魚一樣大"
+ }
+]

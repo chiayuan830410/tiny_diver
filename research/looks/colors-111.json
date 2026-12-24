@@ -1,0 +1,270 @@
+[
+ {
+  "key": "unicorn",
+  "changes": [
+   "fast",
+   "age",
+   "sex"
+  ],
+  "note": "求偶時雄魚的角和身體會很快變色，有時背鰭棘部下方出現一塊淡綠斑；幼魚沒有角，約 12 公分才開始鼓起。雄魚的角、尾柄骨板和尾絲比較大，顏色沒有差別，所以沒有另外畫雌魚",
+  "drawn": "成魚、白天的灰綠色",
+  "source": "https://fishbase.se/summary/1265"
+ },
+ {
+  "key": "banner",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚的背鰭長絲較短，其他和成魚幾乎一樣，這個大小看不出差別，所以沒有另外畫",
+  "drawn": "成魚",
+  "source": "https://animaldiversity.org/accounts/Heniochus_acuminatus"
+ },
+ {
+  "key": "ember",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌魚（初期相）紅褐到灰、帶小黑點和不規則黑線、鰭紅色；約 37 公分時變成雄魚，前半深綠、後半淺綠",
+  "drawn": "雄魚（終期相），依 SPEC",
+  "source": "https://fishbase.se/summary/5555"
+ },
+ {
+  "key": "lyretail",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "體色從黃褐到橘紅，越深越紅；10～25 公分的幼魚體側上方有一條不規則黑帶",
+  "drawn": "成魚、偏紅的",
+  "source": "https://fishbase.se/summary/5354"
+ },
+ {
+  "key": "mackerel",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/725"
+ },
+ {
+  "key": "lunar",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚的尾鰭常常是黃色",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Lunar_fusilier"
+ },
+ {
+  "key": "tile",
+  "changes": [
+   "fast",
+   "daynight"
+  ],
+  "note": "側線以下可以很快變紅，通常在晚上，白天偶爾也會；亮藍帶也會縮短或消失",
+  "drawn": "成魚、白天的樣子",
+  "source": "https://reeflifesurvey.com/species/pterocaesio-tile/"
+ },
+ {
+  "key": "cobia",
+  "changes": [
+   "fast",
+   "age"
+  ],
+  "note": "產卵時從褐色變成淺色帶縱紋；幼魚的深色帶很明顯、尾鰭圓形，長大後帶變模糊、尾鰭變彎月形",
+  "drawn": "成魚",
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/cobia/"
+ },
+ {
+  "key": "sixline",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Six-line_wrasse"
+ },
+ {
+  "key": "slendergr",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚金黃色底、淡藍灰縱線，背鰭和尾鰭基部有鑲藍邊的黑點，和成魚完全不同",
+  "drawn": "成魚",
+  "source": "https://www.fishbase.se/summary/4922"
+ },
+ {
+  "key": "huchtii",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚眼睛到胸鰭有橘紅色斜帶、背鰭一根長棘；雌魚黃綠色、斜帶是不明顯的黃色，幼魚像雌魚",
+  "drawn": "雄魚，依 SPEC 的描述",
+  "source": "https://reeflifesurvey.com/species/pseudanthias-huchtii/"
+ },
+ {
+  "key": "teardrop",
+  "changes": [],
+  "note": "unknown（查了四頁，都沒有寫幼魚或變色）",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2404"
+ },
+ {
+  "key": "majestic",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚深藍色、有彎彎的白色和淡藍色細線，變成成魚的過程很突然",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Pomacanthus_navarchus"
+ },
+ {
+  "key": "i2_necklacestar",
+  "changes": [
+   "morphs"
+  ],
+  "note": "顏色和骨板的排列變化很大，但來源沒有寫有哪幾種，所以沒有另外畫",
+  "drawn": "常見的紅色中心和腕尖、淡橘色骨板",
+  "source": "https://en.wikipedia.org/wiki/Fromia_monilis"
+ },
+ {
+  "key": "i2_giantclam",
+  "changes": [
+   "morphs"
+  ],
+  "note": "外套膜金褐、黃或綠色；大型個體亮點多到看起來整片藍色或紫色。幼貝的殼可能有鱗片，沒有另外畫",
+  "drawn": "成體、金褐色外套膜",
+  "source": "https://animaldiversity.org/accounts/Tridacna_gigas"
+ },
+ {
+  "key": "f2_scissortailfus",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Caesio_caerulaurea"
+ },
+ {
+  "key": "f5_spotfintoby",
+  "changes": [
+   "morphs"
+  ],
+  "note": "點的顏色有淡綠、偏黃、橘、白幾種",
+  "drawn": "成魚、白點",
+  "source": "https://fishesofaustralia.net.au/home/species/858"
+ },
+ {
+  "key": "f3_elongatesurgeon",
+  "changes": [
+   "fast"
+  ],
+  "note": "活體的底色可以在深褐和淡藍之間變",
+  "drawn": "成魚、藍灰色",
+  "source": "https://fishbase.se/summary/1255"
+ },
+ {
+  "key": "f4_papuensis",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚沒有黃銅色，全身銀色；身上的黑點長大後越來越多",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Brassy_trevally"
+ },
+ {
+  "key": "n34_kawakawa",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/720"
+ },
+ {
+  "key": "n37_doublebargoat",
+  "changes": [
+   "morphs",
+   "age"
+  ],
+  "note": "三種依地區不同的色型：印澳型淡色底黃點、太平洋型褐到紅、印度洋型的橫帶往腹部變窄；幼魚的顏色比成魚濃，花紋一樣，所以沒有另外畫",
+  "drawn": "成魚、印澳型",
+  "source": "https://australian.museum/learn/animals/fishes/doublebar-goatfish-parupeneus-crassilabris/"
+ },
+ {
+  "key": "n37_doublelinefus",
+  "changes": [
+   "daynight",
+   "fast"
+  ],
+  "note": "晚上會變色（來源沒寫變成什麼）；SPEC 記載產卵時變成鮮紅色",
+  "drawn": "成魚、白天的樣子",
+  "source": "https://australian.museum/learn/animals/fishes/doubleline-fusilier-pterocaesio-digramma/"
+ },
+ {
+  "key": "n39_retusa",
+  "changes": [
+   "morphs"
+  ],
+  "note": "身上黏的海綿、海藻和碎屑決定看起來的顏色，每隻都不一樣；本身的顏色沒有查到，也沒有可以照著畫的固定色型",
+  "drawn": "蓋滿海綿的樣子（配色是 Claude 訂的 ※）",
+  "source": "https://www.nparks.gov.sg/florafaunaweb/fauna/1/2/128"
+ },
+ {
+  "key": "n39_guttatus",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成體",
+  "source": "https://www.subdiversion.es/en/species/crustaceans/hermit-crabs/dardanus-guttatus/"
+ },
+ {
+  "key": "n39_aspera",
+  "changes": [
+   "morphs"
+  ],
+  "note": "兩個來源寫的顏色不同：Reef Life Survey 寫橘紅色，SeaLifeBase 寫褐色；當成兩種色型是 Claude 的推測 ※。身上常蓋滿海綿和海鞘",
+  "drawn": "成體、橘紅色",
+  "source": "https://reeflifesurvey.com/species/schizophrys-aspera/"
+ },
+ {
+  "key": "n41_guildingi",
+  "changes": [
+   "morphs",
+   "age"
+  ],
+  "note": "成體大多是均勻的灰色，也有紅褐、黃褐、淡褐、紫色；幼體斑駁",
+  "drawn": "成體、暗紅褐色，依 SPEC",
+  "source": "https://animaldiversity.org/accounts/Linckia_guildingii"
+ },
+ {
+  "key": "n41_luteus",
+  "changes": [
+   "fast"
+  ],
+  "note": "平常紅褐色，受刺激時全身出現像星星的白點；來源說這是牠唯一會的變色",
+  "drawn": "有白點的樣子，依 SPEC",
+  "source": "https://critters.lembehresort.com/starry_night_octopus_callistoctopus_luteus_c114.html"
+ },
+ {
+  "key": "n42_pilot",
+  "changes": [
+   "fast"
+  ],
+  "note": "興奮時橫帶暫時消失，身體變銀白、背上出現三塊寬藍斑",
+  "drawn": "成魚、平常的樣子",
+  "source": "https://en.wikipedia.org/wiki/Pilot_fish"
+ },
+ {
+  "key": "n43_flavescens",
+  "changes": [
+   "daynight",
+   "fast"
+  ],
+  "note": "晚上黃色變淡，身體中間出現褐色斑和一條白色橫帶，天亮很快變回鮮黃；雄魚求偶時會變色",
+  "drawn": "成魚、白天的樣子",
+  "source": "https://en.wikipedia.org/wiki/Yellow_tang"
+ },
+ {
+  "key": "n43_maculata",
+  "changes": [
+   "age",
+   "fast"
+  ],
+  "note": "幼魚灰黑底、白點鮮明、尾鰭圓形，長大後白點變淡；守巢和求偶時臉上和胸鰭會出現深色斑，幾秒內就消失",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Canthidermis_maculata"
+ }
+]

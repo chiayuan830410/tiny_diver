@@ -1,0 +1,576 @@
+[
+ {
+  "key": "coraltrout",
+  "form": "橄欖褐型",
+  "kind": "morphs",
+  "rows": [
+   "....dddddd....",
+   "..aabaaabaad.t",
+   ".aebaabaaabaat",
+   "aaaabaaabaaabt",
+   ".waaaabaaaad.t",
+   "...ww.dd.dd..."
+  ],
+  "pal": {
+   "a": "#7c7a4c",
+   "d": "#5e5a38",
+   "b": "#4aa4f0",
+   "w": "#b8b094",
+   "t": "#5e5a38",
+   "e": "#000"
+  },
+  "hw": 7,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4518",
+  "note": "來源寫底色從橄欖、灰、褐到橘紅、紅都有，沒寫各占多少"
+ },
+ {
+  "key": "cheeklined",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "...ddddddd..",
+   ".ggdggdgdg.t",
+   "ggegddggdgtt",
+   "rpgprrgrrg.t",
+   "..prrrgrr..."
+  ],
+  "pal": {
+   "g": "#9a9474",
+   "d": "#6e6a50",
+   "p": "#8a3a9a",
+   "r": "#c8604a",
+   "t": "#8a8a64",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/263",
+  "note": "雜斑，下半身兩條寬的紅帶、腹鰭基部一塊紅"
+ },
+ {
+  "key": "cheeklined",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...ddddddd..",
+   ".ggggggggg.t",
+   "ooeooookoktt",
+   "wwwwwwwwww.t",
+   "..wwwwwwd..."
+  ],
+  "pal": {
+   "g": "#a8a07c",
+   "d": "#8a8464",
+   "o": "#b8642c",
+   "t": "#b0a880",
+   "e": "#000",
+   "k": "#2a1c14",
+   "w": "#e4d8c4"
+  },
+  "hw": 6,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/263",
+  "note": "體側中間一條橘褐色寬縱帶，後段兩個小黑點；背腹的底色來源沒寫，是配的。來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "i2_flowerurchin",
+  "form": "偏黃白型",
+  "kind": "morphs",
+  "rows": [
+   "..wwpw..",
+   ".wvwwvw.",
+   "pwwpwwpw",
+   "wvwwvwwv",
+   "pwwpwwpw",
+   ".wvwwvw.",
+   "..tpwt.."
+  ],
+  "pal": {
+   "w": "#f8f0cc",
+   "p": "#e8d498",
+   "v": "#8f3f94",
+   "t": "#8a3a44"
+  },
+  "hw": 4,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Toxopneustes_pileolus",
+  "note": "叉棘顏色從粉白到黃白"
+ },
+ {
+  "key": "f1_bluespothind",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...yyyy.",
+   ".nnnnn.y",
+   "nennnnyy",
+   "..ynyyy."
+  ],
+  "pal": {
+   "n": "#4a3428",
+   "e": "#000",
+   "y": "#f0cc30"
+  },
+  "hw": 4,
+  "hh": 2,
+  "share": null,
+  "source": "https://fao.org/docrep/pdf/009/t0540e/t0540e07.pdf",
+  "note": "身體和胸鰭深褐、其他鰭鮮黃、藍點不明顯。用來源描述的標本標準長 9.3 公分算"
+ },
+ {
+  "key": "n32_palenoseparrot",
+  "form": "終相雄魚",
+  "kind": "sex",
+  "rows": [
+   "...pppppp...",
+   ".vvgggpggg..",
+   "vvegpggpgg.c",
+   "bbbbggggggcc",
+   ".vbgpggpgg.c",
+   "...ppp.pp..."
+  ],
+  "pal": {
+   "e": "#000",
+   "g": "#5fae8c",
+   "p": "#e8927e",
+   "v": "#a898c4",
+   "b": "#3a8fc8",
+   "c": "#7f8fd0"
+  },
+  "hw": 6,
+  "hh": 3,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/5553",
+  "note": "綠到淡褐、鱗緣鮭粉紅、吻淡紫灰、藍帶從上唇到眼下、尾鰭藍到淡紫。求偶時身體變鮮黃，沒另外畫"
+ },
+ {
+  "key": "n34_guineafowlpuffer",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   "...yyyyyy....",
+   ".yyyyyyyyydd.",
+   "yyeyyykyyyyy.",
+   "yyyyyyyyyyyyd",
+   "yyyykyyyykyyd",
+   ".yyyyyyyyydd.",
+   "...yyyyyy...."
+  ],
+  "pal": {
+   "k": "#26221f",
+   "d": "#fbe88c",
+   "e": "#1a1410",
+   "y": "#f4c81e"
+  },
+  "hw": 6.5,
+  "hh": 3.5,
+  "share": 0.1,
+  "source": "https://en.wikipedia.org/wiki/Arothron_meleagris",
+  "note": "博物館標本調查：黑色型 79%、黃色型 10%、中間型 11%，不是潛水看到的比例"
+ },
+ {
+  "key": "n34_guineafowlpuffer",
+  "form": "中間型",
+  "kind": "morphs",
+  "rows": [
+   "...kkwkkk....",
+   ".kkwkkykkwdd.",
+   "kkekyykkykyk.",
+   "kwyywkkyykykd",
+   "yykywyykwkkyd",
+   ".yyykyyykydd.",
+   "...yyykyy...."
+  ],
+  "pal": {
+   "k": "#26221f",
+   "w": "#e4e6ea",
+   "d": "#423a34",
+   "e": "#e8b040",
+   "y": "#d8b028"
+  },
+  "hw": 6.5,
+  "hh": 3.5,
+  "share": 0.11,
+  "source": "https://en.wikipedia.org/wiki/Arothron_meleagris",
+  "note": "同一份調查；花樣每隻差很多，這張是其中一種畫法"
+ },
+ {
+  "key": "n34_guineafowlpuffer",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...kkkkkk....",
+   ".kwwkkwwkkdd.",
+   "kkewkkwwkkkk.",
+   "kkkkkkkkkwwkd",
+   "kwwkkwwkkwwkd",
+   ".wwkkwwkkkdd.",
+   "...kkkkkk...."
+  ],
+  "pal": {
+   "k": "#26221f",
+   "w": "#f0dc78",
+   "d": "#423a34",
+   "e": "#e8b040"
+  },
+  "hw": 6.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/849",
+  "note": "黑底、比較大的黃點或白點；住在河口的水草裡，潛水少見。來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "n36_threespotcard",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..kd.k..",
+   ".dkkdkd.",
+   "deldddkt",
+   "lldddd.t",
+   "..d..d.."
+  ],
+  "pal": {
+   "d": "#d8ccb4",
+   "l": "#f0e8d8",
+   "k": "#2a221c",
+   "t": "#c8bca4",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Pristicon_trimaculatus",
+  "note": "淺底、斑紋很深很清楚。來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "n39_convexus",
+  "form": "黃褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..rrrr..",
+   ".rnrrnr.",
+   "rrrnnrrr",
+   "ccerrecc",
+   "kc.rr.ck"
+  ],
+  "pal": {
+   "r": "#c08a48",
+   "n": "#6a3e20",
+   "c": "#cc9a58",
+   "k": "#2a1a10",
+   "e": "#111111"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Carpilius_convexus",
+  "note": "來源寫黃褐色或紅色，帶褐色斑"
+ },
+ {
+  "key": "n42_spinner",
+  "form": "幼鯊",
+  "kind": "age",
+  "rows": [
+   "...................g.",
+   ".......gg.........gg.",
+   "...ggggggggggg.g.gg..",
+   "gegsggggwwwwwwgggg...",
+   ".wwwggwwwwwwwwwggg...",
+   "......gg...w....gg..."
+  ],
+  "pal": {
+   "g": "#8e959b",
+   "w": "#f4f4f0",
+   "s": "#6a7278",
+   "e": "#000"
+  },
+  "hw": 10.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2884",
+  "note": "鰭尖沒有黑色。用來源的出生體長上限 80 公分算"
+ },
+ {
+  "key": "n42_amberjack",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...........yyyyyyy........y",
+   "......ykkyyykkyyykkyy....yy",
+   "....yyykkyyykkyyykkyyykyyy.",
+   "..kyyyykkyyykkyyykkyyykyy..",
+   ".ykeyyykkyyykkyyykkyyykyy..",
+   ".wkwwwwkkwwwkkwwwkkwwwkyyy.",
+   "...wwwwkkwwwkkwwwkkyy....yy",
+   ".......yy..wyywwyyy.......y"
+  ],
+  "pal": {
+   "y": "#c8a848",
+   "w": "#ece0b0",
+   "e": "#000",
+   "k": "#5a4a2c"
+  },
+  "hw": 13.5,
+  "hh": 4,
+  "share": null,
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/greater-amberjack",
+  "note": "身上五條不規則的深色橫帶、尾柄再一條；底色來源沒寫，黃色是配的。跟著漂浮物住，潛水少見。來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "golden",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..........yy.........",
+   "......kykykkyk.....ky",
+   "...yykkykykkykyk..yy.",
+   "..kyykkykykkykykkyyy.",
+   ".yeyykkykykkykykkyy..",
+   "yykyykkykykkykykkyy..",
+   ".ykyykkykykkykyk.yyy.",
+   "...yykkykykkykykk.yy.",
+   "......kykykkykyk...ky",
+   "..........yyy........"
+  ],
+  "pal": {
+   "y": "#f4d02c",
+   "k": "#2e2818",
+   "e": "#000"
+  },
+  "hw": 10.5,
+  "hh": 5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Golden_trevally",
+  "note": "亮黃色、7～11 條黑色橫帶、尾鰭兩端黑。日本國立科學博物館的標本 37.7 公分還有橫帶。跟著大魚游的多半是幼魚。來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "birdwrasse",
+  "form": "雌魚（初期）",
+  "kind": "sex",
+  "rows": [
+   "...gkgkk.k",
+   "..egkgkkkk",
+   "rrrwwwkkkk",
+   "...wwwkk.k"
+  ],
+  "pal": {
+   "g": "#b4b8b4",
+   "e": "#000",
+   "k": "#3a3a3e",
+   "w": "#f4f2ea",
+   "r": "#e0583a"
+  },
+  "hw": 5,
+  "hh": 2,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/gomphosus-varius/",
+  "note": "前半白和淺灰帶黑點、後半黑、吻紅橘色"
+ },
+ {
+  "key": "birdwrasse",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...gggggg.",
+   ".gggggggg.",
+   "kkekkkkkkg",
+   ".wwwwwwww.",
+   "..kkkkkkk."
+  ],
+  "pal": {
+   "g": "#6a9a50",
+   "e": "#8a8a80",
+   "k": "#1e1e1e",
+   "w": "#f4f4ec"
+  },
+  "hw": 5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/gomphosus-varius/",
+  "note": "背綠、體側白、兩條黑縱線，吻還沒變長。來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "honeyfile",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..g.ffffff.",
+   "..gwggwgg..",
+   ".gegwggwggf",
+   "gggwggwggff",
+   ".gwggwggwgf",
+   "...ggwfff.."
+  ],
+  "pal": {
+   "g": "#4e4c4a",
+   "w": "#f0f0ea",
+   "f": "#e8cc40",
+   "e": "#ffe040"
+  },
+  "hw": 5.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/796",
+  "note": "深灰色、滿身白點、黃鰭。來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "heraldi",
+  "form": "黑背鰭邊型",
+  "kind": "morphs",
+  "rows": [
+   "..yykk.",
+   "yedyyyk",
+   "yydyyyo",
+   "..yyyo."
+  ],
+  "pal": {
+   "y": "#ffe030",
+   "o": "#f0b020",
+   "d": "#a89a3c",
+   "e": "#000",
+   "k": "#1a1a24"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://reefbuilders.com/2014/12/05/black-tailed-centropyge-heraldi-numerous-confusing-variations",
+  "note": "地區型：萬那杜常見，以前叫 C. woodheadi"
+ },
+ {
+  "key": "keyhole",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..kwkkb.",
+   "kekwkkkb",
+   "kkkwkkkb",
+   ".kkwkkkb",
+   "..ywyyb."
+  ],
+  "pal": {
+   "k": "#161a34",
+   "w": "#f4f4f0",
+   "b": "#3a62d0",
+   "y": "#ffd820",
+   "e": "#8a90a0"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Centropyge_tibicen",
+  "note": "白斑還是一整條直的白帶，長大才縮成一塊。來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "whiteedge",
+  "form": "粉橘型",
+  "kind": "morphs",
+  "rows": [
+   "....ddddddd...r",
+   "..rbrrbrrbrr.rw",
+   "rerrbrrbrrbrrw.",
+   "oorbrrbrrbrr.rw",
+   "...oo.oodd....r"
+  ],
+  "pal": {
+   "r": "#f0906c",
+   "b": "#5a86e0",
+   "d": "#e0705c",
+   "o": "#f8c0a8",
+   "w": "#f4f4f0",
+   "e": "#000"
+  },
+  "hw": 7.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/variola-albimarginata/",
+  "note": "來源寫顏色多變，大多粉紅到橘色"
+ },
+ {
+  "key": "falsestone",
+  "form": "偏紅型",
+  "kind": "morphs",
+  "rows": [
+   "...nmrn...",
+   ".mnrmnnm..",
+   "menwnrmnmt",
+   "mnrmrnmrnt"
+  ],
+  "pal": {
+   "n": "#8a4a48",
+   "m": "#b87a70",
+   "r": "#c85a48",
+   "w": "#d0c8bc",
+   "t": "#6a3438",
+   "e": "#000"
+  },
+  "hw": 5,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/scorpaenidae/12.html",
+  "note": "來源寫顏色變化很大，雜斑偏紅、偏藍或偏灰"
+ },
+ {
+  "key": "f2_mangrovejack",
+  "form": "深水偏紅型",
+  "kind": "morphs",
+  "rows": [
+   "......dddddddddd.....",
+   "...gggggggggggd....tt",
+   "..nngnngnngnngnnn..tt",
+   "nennnnnnnnnnnnnnnnttt",
+   "nnnnrnnrnnrnnrnnnn.tt",
+   "..rrrrrrrrrrrrrr...tt",
+   "....cccccc.ccddd....."
+  ],
+  "pal": {
+   "n": "#b8483a",
+   "g": "#a04034",
+   "r": "#cc6a54",
+   "c": "#ecc8bc",
+   "d": "#8e3028",
+   "t": "#a83028",
+   "e": "#000"
+  },
+  "hw": 10.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/548",
+  "note": "較深的水裡整隻偏紅"
+ },
+ {
+  "key": "f2_mangrovejack",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "......dddddddddd.....",
+   "...ggwgwgwgwgwd....tt",
+   "..nngwnwnwgwnwnwn..tt",
+   "nennnwnwnwnwnwnwnnttt",
+   "nbbbrwnwnwrwnwnwnn.tt",
+   "..rrrwrwrwrwrwrw...tt",
+   "....cccccc.ccddd....."
+  ],
+  "pal": {
+   "n": "#7a5a38",
+   "g": "#5c5a38",
+   "r": "#8e4434",
+   "c": "#dcc8b8",
+   "d": "#4a4030",
+   "t": "#6a4430",
+   "e": "#000",
+   "w": "#e0d4bc",
+   "b": "#4a9ae8"
+  },
+  "hw": 10.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/548",
+  "note": "約八條白色橫帶（這個大小放得下六條）、臉頰藍線；住紅樹林和河口，約 40～50 公分才移到外海的礁。來源沒有幼魚的身長，先照成魚的大小畫"
+ }
+]
