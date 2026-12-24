@@ -211,6 +211,12 @@ test('被摸的反應：躲起來、噴墨、鼓起來、上水面再回來', ()
   assert.ok(top <= 7.5, '海龜游到水面'); assert.equal(tur.st, 'idle', '換完氣回到海床'); assert.ok(!solidAt(7, tur.x, tur.y, T.hw, T.hh) && groundY(7, tur.x) - tur.y < 30, 'y=' + tur.y);
 });
 
+test('淺海狐鯊很少跳：一局海底的時間內最多跳一次（規格 8.4 水面上的動作）', () => {
+  const every = SPECIES[SP.thresher].leapEvery!;
+  assert.ok(every[0] > R.BOTTOM_T, `最短間隔 ${every[0]} 秒要比一局海底 ${R.BOTTOM_T} 秒長`);
+  assert.ok(R.BOTTOM_T / every[1] < 0.3, '整局都在，看到牠跳的機會不到三成');
+});
+
 test('汙翅真鯊膽小：被摸多半逃走，只有一成會反擊；鈍吻真鯊還是六成（規格 8.5 物種表）', () => {
   const touched = (key: string, roll: number) => { const g = mk(), d = me(g); d.x = -200; g.coach.x = -80; const sh = addCreature(g, key, d.x + 22, d.y); withRandom(roll, () => reach(g, 1.05)); return sh.st; };
   assert.equal(touched('btip', 0.2), 'flee', '擲到 0.2：逃走');
