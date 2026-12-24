@@ -3445,7 +3445,7 @@ Ken 看過調查後選 A：維持下面的做法，不加全螢幕按鈕。
 | `build.ts` | 產生整個網站到 `dist/`：`npm run build` |
 | `test/sim.test.ts` | 規則測試（Node，幾秒跑完）：`npm test` |
 | `test/e2e.ts`、`test/dtg.d.ts` | 兩個瀏覽器的連線測試：`npm run e2e`；後者是測試用的型別宣告 |
-| `tools/` | `spawn-stats.ts` 量出現機率（`npm run stats`）、`netlab.ts` 量爛網路下的連線；`sizes.ts`、`table.ts`、`depths.ts`、`diel.ts`、`sleep.ts`（`npm run` 加檔名執行）和 `add_species.ts`（`npm run add-species`）整理物種資料，`format.ts`、`batch-literal.ts` 是它們共用的讀寫格式；`batches/` 是以前各批物種的原始資料（Python 字典的寫法，只當資料讀） |
+| `tools/` | `spawn-stats.ts` 量出現機率（`npm run stats`）、`netlab.ts` 量爛網路下的連線；`sizes.ts`、`table.ts`、`depths.ts`、`diel.ts`、`sleep.ts`（`npm run` 加檔名執行）和 `add_species.ts`（`npm run add-species`）整理物種資料，`format.ts` 是它們共用的讀寫格式。以前各批物種的原始批次檔（`tools/batches/`，39 個 Python 字典寫法的檔）2026-12-24 刪掉了（Ken 決定）：加進去之後沒有程式再讀，現行資料以 `info.json` 和 `species.ts` 為準，要查在 git 歷史裡 |
 | `.github/workflows/` | `check.yml`：每個 PR 自動跑三項檢查；`deploy.yml`：合併進 main 自動 build 上線 |
 
 `npm run build` 把整個網站產生在 `dist/`：`dist/js/` 是轉好的程式，`index.html`（寫進版本號的那一份）、圖示、`assets/` 也複製進去。`dist/` 不進 repo，repo 裡的檔案 build 完不會被改到；上線的版本由 GitHub 在合併進 main 時 build 並發布 `dist/`（`.github/workflows/deploy.yml`）。網站多了新的靜態檔要加進 `build.ts` 的 `STATIC`（2026-12-24：之前 `js/` 和改過版本號的 `index.html` 都要一起提交，兩個人同時開發每次都在這些檔案上衝突）。`build.ts`、`test/`、`tools/` 裡的 `.ts` 由 Node 直接執行，需要 Node 26 以上（2026-12-24 Ken：用最新的長期支援版；`package.json` 的 `engines` 和兩個 workflow 都寫這一版，之後 Node 出新的長期支援版要換的話三個地方一起改）。
