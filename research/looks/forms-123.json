@@ -1,0 +1,594 @@
+[
+ {
+  "key": "f2_stripedmonocle",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..kwwkw..",
+   ".kkwkkw.w",
+   "wewkwwkww",
+   ".wwwwww.w",
+   "...ww...."
+  ],
+  "pal": {
+   "k": "#1e1e1e",
+   "w": "#f6f6f0",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1206",
+  "note": "來源沒寫幼魚多大時是這個樣子，先照成魚的大小畫"
+ },
+ {
+  "key": "n39_prymna",
+  "form": "褐色型（黃褐色）",
+  "kind": "morphs",
+  "rows": [
+   "b....b",
+   ".gggg.",
+   "gkggkg",
+   "p.pp.p"
+  ],
+  "pal": {
+   "g": "#94805a",
+   "k": "#20221a",
+   "b": "#5a86b8",
+   "p": "#a8946c"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://tidechaser.blogspot.com/2013/07/swimming-crabs-portunidae-singapore.html"
+ },
+ {
+  "key": "f4_bowmouth",
+  "form": "幼魚（顏色和白點更鮮明）",
+  "kind": "age",
+  "rows": [
+   "......gg...g...g",
+   ".gkegwggwgg.gg.g",
+   "gggwkwgwggwgggg.",
+   ".wwgggwwww....g.",
+   "....gg.........."
+  ],
+  "pal": {
+   "g": "#54606c",
+   "k": "#1c1c20",
+   "w": "#ffffff",
+   "e": "#000"
+  },
+  "hw": 8,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Rhina_ancylostoma",
+  "note": "照剛出生 45～51 公分取 48 公分，算出來 16 像素"
+ },
+ {
+  "key": "mousegr",
+  "form": "幼魚（斑點大而少）",
+  "kind": "age",
+  "rows": [
+   ".....wwkkww....",
+   "....wwwkkwww...",
+   "...wkkwwwwwk.ww",
+   ".wewkkwwkkwwwkk",
+   "wwwwwwwwkkwwwkk",
+   ".wwkkwwwwwwk.ww",
+   "..wkkwkkwwww...",
+   "....wwkkwkk...."
+  ],
+  "pal": {
+   "w": "#e2e4e0",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 7.5,
+  "hh": 4,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4661",
+  "note": "來源沒寫幼魚多大時是這個樣子，先照成魚的大小畫"
+ },
+ {
+  "key": "squarespot",
+  "form": "雌魚（幼魚也是這樣）",
+  "kind": "sex",
+  "rows": [
+   "..yyyyy.y",
+   ".oyoyoyy.",
+   "yevvvvvyy",
+   ".ooooooo.",
+   "..vvv...y"
+  ],
+  "pal": {
+   "y": "#ffd040",
+   "o": "#f89a38",
+   "v": "#b878d8",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4399"
+ },
+ {
+  "key": "immaculate",
+  "form": "斑駁型",
+  "kind": "morphs",
+  "rows": [
+   "..gmggm....",
+   ".gmgggmy...",
+   "gegmggmg.yk",
+   "ggggbbggmyk",
+   ".wwwbwwy.yk",
+   "..wwwww...."
+  ],
+  "pal": {
+   "g": "#b0a68e",
+   "w": "#f0ece0",
+   "b": "#4a3a24",
+   "y": "#e8c840",
+   "k": "#2a2620",
+   "e": "#000",
+   "m": "#84785e"
+  },
+  "hw": 5.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/846"
+ },
+ {
+  "key": "f2_ochrecard",
+  "form": "幼魚（黃色尾柄一個黑點）",
+  "kind": "age",
+  "rows": [
+   "..nnn.p",
+   "nebwyyp",
+   "wnnnkyp",
+   "..ww..p"
+  ],
+  "pal": {
+   "n": "#a8583a",
+   "w": "#f6e6e0",
+   "p": "#ecd2cc",
+   "k": "#111",
+   "b": "#30a8ff",
+   "e": "#000",
+   "y": "#ffd428"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3248",
+  "note": "來源沒寫幼魚多大時是這個樣子，先照成魚的大小畫"
+ },
+ {
+  "key": "n34_bandedhound",
+  "form": "幼魚（橫斑和黑點明顯）",
+  "kind": "age",
+  "rows": [
+   "....g..g.g",
+   ".egskgskg.",
+   "gkwwpwww.g"
+  ],
+  "pal": {
+   "g": "#aaa89e",
+   "s": "#4e4a44",
+   "k": "#161616",
+   "p": "#7e7c74",
+   "w": "#e6e2d8",
+   "e": "#000"
+  },
+  "hw": 5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Banded_houndshark",
+  "note": "照剛出生 18～20 公分取 19 公分，算出來 10 像素"
+ },
+ {
+  "key": "puffer",
+  "form": "頭和身體帶黃色的個體",
+  "kind": "morphs",
+  "rows": [
+   "....ggggg....",
+   "..gwgwgggyy..",
+   "t.ggwggwgwewy",
+   "twgwggwggyyyy",
+   "tggggwkkwyyyy",
+   ".ggybwkkwyyy.",
+   "..yybybybyy..",
+   "....yyyyy...."
+  ],
+  "pal": {
+   "g": "#7c8468",
+   "w": "#f4f4ea",
+   "b": "#8a8c7c",
+   "k": "#1c1c18",
+   "t": "#6a7058",
+   "e": "#000",
+   "y": "#e8cc48"
+  },
+  "hw": 5.8,
+  "hh": 4,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/845"
+ },
+ {
+  "key": "thornback",
+  "form": "綠色型",
+  "kind": "morphs",
+  "rows": [
+   "....h....",
+   "h.nnnnn..",
+   ".nebnbn.t",
+   "nnbnnbntt",
+   ".nnbnnb.t",
+   "..nnnnnhh"
+  ],
+  "pal": {
+   "n": "#90a86a",
+   "b": "#3a8ae0",
+   "t": "#6a824a",
+   "h": "#d8e4b0",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/839"
+ },
+ {
+  "key": "n35_japanparrot",
+  "form": "雄魚（終期相）",
+  "kind": "sex",
+  "rows": [
+   "....ppppy.....",
+   "..ppppppyy...y",
+   ".peppppyyyyyy.",
+   "bccpppyyyyyyyy",
+   ".ccppyyyyyyyy.",
+   "..pppyyyyy...y",
+   "....ppy.yy...."
+  ],
+  "pal": {
+   "p": "#6a4058",
+   "c": "#ecc848",
+   "y": "#f0e4a0",
+   "b": "#d8d0b8",
+   "e": "#000"
+  },
+  "hw": 7,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/393",
+  "note": "SPEC 查到一小群是一隻雄魚帶 1～3 隻初期相，換算雄魚約佔 1/4～1/2；這是群的組成，不是潛水員看到的比例，所以 share 留 null"
+ },
+ {
+  "key": "chub",
+  "form": "褐色到近黑的個體",
+  "kind": "morphs",
+  "rows": [
+   "......kkk....",
+   "....gggggk..k",
+   "..llllllll.kk",
+   "gegggggggggk.",
+   "..llllllll.kk",
+   "....wwwwwk..k",
+   "......kkk...."
+  ],
+  "pal": {
+   "g": "#4e4640",
+   "l": "#665c52",
+   "w": "#867a6c",
+   "k": "#2a2622",
+   "e": "#000"
+  },
+  "hw": 6.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Kyphosus_cinerascens"
+ },
+ {
+  "key": "n40_raggyscorp",
+  "form": "深灰斑駁型",
+  "kind": "morphs",
+  "rows": [
+   "...n.m.n.",
+   ".tnmnnmn.",
+   "nenmbnmnm",
+   "mnkkkmbnn",
+   ".nmknnnmm",
+   "..mn.mn.m"
+  ],
+  "pal": {
+   "n": "#85837e",
+   "m": "#4a4846",
+   "b": "#9ad0f0",
+   "k": "#24140c",
+   "t": "#b0aea6",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/scorpaenidae/16.html"
+ },
+ {
+  "key": "n40_raggyscorp",
+  "form": "幼魚（背上三個白點）",
+  "kind": "age",
+  "rows": [
+   "...w.w.w.",
+   ".tnwnwnw.",
+   "nenmbnmnm",
+   "mnkkkmbnn",
+   ".nmknnnmm",
+   "..mn.mn.m"
+  ],
+  "pal": {
+   "n": "#96754f",
+   "m": "#5e4632",
+   "b": "#9ad0f0",
+   "k": "#24140c",
+   "t": "#c0a078",
+   "e": "#000",
+   "w": "#fff"
+  },
+  "hw": 4.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2126",
+  "note": "來源沒寫幼魚多大時是這個樣子，先照成魚的大小畫"
+ },
+ {
+  "key": "n35_cutribbon",
+  "form": "雌魚（初期相）",
+  "kind": "sex",
+  "rows": [
+   "..nnnn..",
+   ".nwnwnn.",
+   "nenwnwkn",
+   ".ssssss.",
+   "..wwww.."
+  ],
+  "pal": {
+   "n": "#7c8468",
+   "w": "#f4f4ec",
+   "s": "#f09a88",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/40.html"
+ },
+ {
+  "key": "leopardwrasse",
+  "form": "雄魚（終期相）",
+  "kind": "sex",
+  "rows": [
+   "..rgrg..",
+   "gerykrgr",
+   "rgrkrgrr",
+   "..grgr.."
+  ],
+  "pal": {
+   "r": "#d8582e",
+   "g": "#48b088",
+   "k": "#111",
+   "y": "#f4d430",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/252"
+ },
+ {
+  "key": "leopardwrasse",
+  "form": "幼魚（背鰭、臀鰭後方各一個眼斑）",
+  "kind": "age",
+  "rows": [
+   "..nwkw..",
+   "wenwnwnw",
+   "nwwnwwnw",
+   "..wnkw.."
+  ],
+  "pal": {
+   "w": "#eef0dc",
+   "n": "#a08a68",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.reeflifesurvey.com/species/macropharyngodon-meleagris",
+  "note": "來源沒寫幼魚多大時是這個樣子，先照成魚的大小畫"
+ },
+ {
+  "key": "n31_nigroris",
+  "form": "黑色型（安達曼海到日本）",
+  "kind": "morphs",
+  "rows": [
+   "..kkk.k",
+   "kekkkk.",
+   "kkkkkk.",
+   "..kkk.k"
+  ],
+  "pal": {
+   "k": "#25232a",
+   "e": "#9a98a4"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Neoglyphidodon_nigroris"
+ },
+ {
+  "key": "n31_nigroris",
+  "form": "幼魚（黃色、兩條黑縱線）",
+  "kind": "age",
+  "rows": [
+   "..yyyy.",
+   "ekkkkky",
+   "yyyyyyy",
+   ".kkkkky"
+  ],
+  "pal": {
+   "y": "#ffd820",
+   "k": "#111",
+   "e": "#8a7a30"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/360",
+  "note": "來源沒寫幼魚多大時是這個樣子，先照成魚的大小畫"
+ },
+ {
+  "key": "n38_bursatella",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".t.t.t.t.",
+   "t.gngbgnt",
+   ".gbggnggg",
+   "ggnggbggn"
+  ],
+  "pal": {
+   "g": "#a48662",
+   "n": "#4e3a26",
+   "t": "#ece2cc",
+   "b": "#30b0f8"
+  },
+  "hw": 4.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.surg.org.au/species/bursatella-leachii-blainville-1817/"
+ },
+ {
+  "key": "f3_darkcapparrot",
+  "form": "雌魚（初期相）",
+  "kind": "sex",
+  "rows": [
+   "...kkykyk...",
+   "..kkkkykyk.g",
+   ".kekkykyggg.",
+   "pgggggggggg.",
+   ".wwwwwwwwgg.",
+   "..wwwwwww..g",
+   "....gggg...."
+  ],
+  "pal": {
+   "k": "#4a4644",
+   "y": "#e8d060",
+   "g": "#a09c90",
+   "w": "#cfcabc",
+   "p": "#dcd0b8",
+   "e": "#fff"
+  },
+  "hw": 6,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/Scarus-oviceps.html",
+  "note": "黃色和深色斜帶有來源；身體底色的灰是照鸚哥魚科初期相多為灰褐畫的"
+ },
+ {
+  "key": "f3_darkcapparrot",
+  "form": "幼魚（黃底、背上深灰斜帶）",
+  "kind": "age",
+  "rows": [
+   ".kykyk",
+   "ekykyy",
+   "yyyyy.",
+   ".yyy.y"
+  ],
+  "pal": {
+   "y": "#f0d848",
+   "k": "#4a4a4c",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://journals.australian.museum/media/Uploads/Journals/17700/134_complete.pdf",
+  "note": "來源寫 2.5 公分以上是這個樣子、超過 5 公分就像初期相，取 4 公分，算出來 6 像素"
+ },
+ {
+  "key": "moonwrasse",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...ggkkgg...",
+   ".ggggggggg.w",
+   "geggggggkkww",
+   ".bbbbbbbkkww",
+   "...bbbbb...w"
+  ],
+  "pal": {
+   "g": "#5a9a50",
+   "b": "#a8d0f0",
+   "k": "#141418",
+   "w": "#cfe0d0",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/42.html",
+  "note": "來源沒寫幼魚多大時是這個樣子，先照成魚的大小畫"
+ },
+ {
+  "key": "f3_greenthroatparrot",
+  "form": "雌魚（初期相）",
+  "kind": "sex",
+  "rows": [
+   "....rrrrrrr....",
+   "..oorwrrrwrr..q",
+   ".oeorrrwrrrppq.",
+   "voogrwrrrwrppq.",
+   ".ggorrrwrrrppq.",
+   "..oorwrrwrr...q",
+   "....rrrrrrr...."
+  ],
+  "pal": {
+   "r": "#7a3434",
+   "o": "#d86a40",
+   "w": "#f0e4dc",
+   "p": "#d8a898",
+   "q": "#c05848",
+   "g": "#2c6a4c",
+   "v": "#48a888",
+   "e": "#000"
+  },
+  "hw": 7.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/scaridae/10.html"
+ },
+ {
+  "key": "f3_greenthroatparrot",
+  "form": "幼魚（灰褐底白點、尾巴白）",
+  "kind": "age",
+  "rows": [
+   ".wgwg.",
+   "oegwgw",
+   ".gwgww",
+   "..gg.w"
+  ],
+  "pal": {
+   "g": "#5a5450",
+   "w": "#f0ece4",
+   "o": "#f0a030",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://journals.australian.museum/media/Uploads/Journals/17700/134_complete.pdf",
+  "note": "來源的描述是近緣的 Scarus altipinnis，並寫綠頜鸚哥魚的幼魚非常像；3～5 公分取 4 公分，算出來 6 像素"
+ }
+]

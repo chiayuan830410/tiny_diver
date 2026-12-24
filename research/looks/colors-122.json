@@ -1,0 +1,268 @@
+[
+ {
+  "key": "bridled",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "雌魚紅褐到灰褐、6～7 條深色縱線、鰭紅；雄魚綠底橘色蟲紋、尾柄變淡；幼魚尾巴白、臉上有淡色縱線",
+  "drawn": "雄魚（SPEC 指定）",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/scaridae/07.html"
+ },
+ {
+  "key": "f4_randalljaw",
+  "changes": [],
+  "note": "unknown（查得到的資料只寫一種樣子，沒提到會不會變）",
+  "drawn": "成魚：白底橘色橫紋、黃鰭、深褐頭、金色眼圈",
+  "source": "https://absolutelyfishnaturals.com/products/tiger-jawfish"
+ },
+ {
+  "key": "bat",
+  "changes": [
+   "fast",
+   "age"
+  ],
+  "note": "成魚可以從沒有橫帶的銀白變成有深帶的褐色再變回來；最小的幼魚褐色像枯葉，大一點的幼魚背鰭、臀鰭、腹鰭很長",
+  "drawn": "銀灰色成魚、淡淡的橫帶",
+  "source": "https://en.wikipedia.org/wiki/Platax_teira"
+ },
+ {
+  "key": "humbug",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）",
+  "source": "https://fishesofaustralia.net.au/home/species/347"
+ },
+ {
+  "key": "i2_prickly",
+  "changes": [
+   "morphs"
+  ],
+  "note": "背面紅橘到褐色，每隻深淺不同",
+  "drawn": "紅橘色",
+  "source": "https://www.sealifebase.se/summary/Thelenota-ananas"
+ },
+ {
+  "key": "f5_crabeyegoby",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）",
+  "source": "https://www.monaconatureencyclopedia.com/signigobius-biocellatus/?lang=en"
+ },
+ {
+  "key": "n35_temminckfairy",
+  "changes": [
+   "fast",
+   "sex",
+   "age",
+   "morphs"
+  ],
+  "note": "雄魚求偶時身體變成近白、藍線發亮；雌魚和幼魚橘色白肚、尾柄一個黑點；日本、印尼、宿霧等地的雄魚配色不同",
+  "drawn": "雄魚平常的樣子（日本型：紅背、藍線）",
+  "source": "https://reefbuilders.com/2015/09/29/32-fairy-wrasses-temminckii-group"
+ },
+ {
+  "key": "goldspotbream",
+  "changes": [
+   "daynight"
+  ],
+  "note": "有夜間的體色（來源只附照片，沒寫怎麼變）",
+  "drawn": "白天的成魚",
+  "source": "https://reeflifesurvey.com/species/gnathodentex-aureolineatus/"
+ },
+ {
+  "key": "n34_yellowlipemp",
+  "changes": [
+   "fast"
+  ],
+  "note": "能很快變成斑駁的褐色",
+  "drawn": "平常的淡黃灰色成魚",
+  "source": "https://reeflifesurvey.com/species/lethrinus-xanthochilus/"
+ },
+ {
+  "key": "n41_tullbergi",
+  "changes": [
+   "fast"
+  ],
+  "note": "深色帶一波波掃過身體（passing clouds）",
+  "drawn": "深褐底、亮黃點、紅色腕膜",
+  "source": "https://en.wikipedia.org/wiki/Ascarosepion_tullbergi"
+ },
+ {
+  "key": "n45_protula",
+  "changes": [
+   "morphs"
+  ],
+  "note": "羽狀冠有紅、白、紅白斑駁",
+  "drawn": "橘紅色",
+  "source": "https://zenodo.org/records/3511741/files/treatment.html"
+ },
+ {
+  "key": "blackaxil",
+  "changes": [
+   "morphs"
+  ],
+  "note": "從淡綠到藍都有",
+  "drawn": "中間的藍綠色",
+  "source": "https://www.surg.org.au/species/chromis-atripectoralis-welander-and-schultz-1951/"
+ },
+ {
+  "key": "f1_crownsquirrel",
+  "changes": [
+   "daynight"
+  ],
+  "note": "晚上背上出現一條斜的寬白帶、尾柄上方一塊白斑",
+  "drawn": "白天的成魚",
+  "source": "https://reeflifesurvey.com/species/sargocentron-diadema/"
+ },
+ {
+  "key": "n35_rivulatedparrot",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "雌魚灰到淡褐、腹部 2～3 條淡縱帶；雄魚綠底橘斑、頰和鰓蓋橘；幼魚淡褐、尾巴淡黃；繁殖時雄魚前半身轉深綠",
+  "drawn": "雌魚（SPEC 指定）",
+  "source": "https://animaldiversity.org/accounts/Scarus_rivulatus/"
+ },
+ {
+  "key": "snapper",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒查到夜間或幼魚的變化）",
+  "source": "https://fishesofaustralia.net.au/home/species/559"
+ },
+ {
+  "key": "n33_pharaonis",
+  "changes": [
+   "fast",
+   "sex"
+  ],
+  "note": "平常單色（白到深褐）或褐白雜斑，會很快變色；雌雄都能換成斑馬紋（示威），求偶時雄的亮條紋、雌的維持雜斑",
+  "drawn": "條紋（SPEC 指定的虎紋）",
+  "source": "https://animaldiversity.org/accounts/Sepia_pharaonis"
+ },
+ {
+  "key": "n37_ornateemp",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（來源提到早期幼魚的花紋另有文獻，但頁面沒寫內容）",
+  "source": "https://fishesofaustralia.net.au/home/species/2464"
+ },
+ {
+  "key": "ycuda",
+  "changes": [
+   "morphs"
+  ],
+  "note": "有的個體尾巴不黃、側線條紋不明顯（差別小，沒有另外畫）",
+  "drawn": "黃尾的成魚",
+  "source": "https://reeflifesurvey.com/species/sphyraena-flavicauda/"
+ },
+ {
+  "key": "f4_porcupineray",
+  "changes": [
+   "age"
+  ],
+  "note": "大型個體體盤上才有很多高的粗刺；顏色不變（幼體沒寫細節，沒有另外畫）",
+  "drawn": "有刺的成體",
+  "source": "https://en.wikipedia.org/wiki/Porcupine_ray"
+ },
+ {
+  "key": "n36_bellissimusgoby",
+  "changes": [],
+  "note": "兩個來源寫法不同：上褐下黃加深帶，或褐色斑駁加淡色鞍斑；沒有來源說是不同色型",
+  "drawn": "成魚（SPEC 指定的上褐下黃）",
+  "source": "https://fishesofaustralia.net.au/home/species/114"
+ },
+ {
+  "key": "n40_pontohihorse",
+  "changes": [
+   "morphs"
+  ],
+  "note": "偏白帶粉紅或黃，也有褐底白點的",
+  "drawn": "偏白的",
+  "source": "https://en.wikipedia.org/wiki/Hippocampus_pontohi"
+ },
+ {
+  "key": "i2_slatepencil",
+  "changes": [
+   "daynight",
+   "morphs"
+  ],
+  "note": "多數鮮紅，也有褐色和紫色；晚上紅色的刺變成粉紅",
+  "drawn": "白天、鮮紅色",
+  "source": "https://en.wikipedia.org/wiki/Heterocentrotus_mamillatus"
+ },
+ {
+  "key": "n36_rigiliusgoby",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚腹部有時有 3～4 條暗色橫帶（差別很小，圖上畫不出來，沒有另外畫）",
+  "drawn": "雌雄共同的樣子",
+  "source": "https://fishesofaustralia.net.au/home/species/3060"
+ },
+ {
+  "key": "n38_ornata",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色從髒白到褐色",
+  "drawn": "髒白底",
+  "source": "https://www.sealifebase.se/summary/Kalinga-ornata.html"
+ },
+ {
+  "key": "dianahog",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚紅褐色、一排排白斑、鰭上有大黑斑；成魚前紅後黃",
+  "drawn": "成魚",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/05.html"
+ },
+ {
+  "key": "f2_undulatedmoray",
+  "changes": [
+   "morphs",
+   "age"
+  ],
+  "note": "底色有黃褐、褐、灰、白；幼魚的鏈狀花紋比成魚清楚",
+  "drawn": "深褐色斑塊、淡色細線的成魚",
+  "source": "https://mexican-fish.com/undulated-moray/"
+ },
+ {
+  "key": "n40_spectaclefile",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "最常見是幾條往尾巴收攏的深帶，有時是斑駁型；幼魚眼睛有藍圈（一個像素內畫不出來，沒有另外畫）",
+  "drawn": "有深帶的成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/797"
+ },
+ {
+  "key": "wedge",
+  "changes": [
+   "age"
+  ],
+  "note": "幼體和年輕成體灰褐色、有白點和胸鰭上方黑點；大型成體近黑、白點看不清",
+  "drawn": "年輕成體（遊戲的大小約 1.9 公尺）",
+  "source": "https://en.wikipedia.org/wiki/Rhynchobatus_australiae"
+ },
+ {
+  "key": "orangeskunk",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）",
+  "source": "https://fishesofaustralia.net.au/home/species/1278"
+ },
+ {
+  "key": "i1_flamboyant",
+  "changes": [
+   "fast"
+  ],
+  "note": "平常幾乎都是深褐色的保護色；受驚、求偶、打鬥時不到一秒就亮出黑褐白黃紅",
+  "drawn": "亮色的樣子（SPEC 指定，也是人靠近時的樣子）",
+  "source": "https://www.sciencedaily.com/releases/2020/08/200819170221.htm"
+ }
+]

@@ -1,0 +1,267 @@
+[
+ {
+  "key": "f5_picturedragonet",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚第一背鰭明顯較長，雌魚較圓短；雌雄花紋和顏色相同（差別小，沒有另外畫）；來源沒寫夜間或幼魚",
+  "drawn": "成魚：綠底、橘圈包著深色斑、土耳其藍的點",
+  "source": "https://www.monaconatureencyclopedia.com/synchiropus-picturatus-2/?lang=en"
+ },
+ {
+  "key": "n41_virgularia",
+  "changes": [],
+  "note": "unknown（查了 SeaLifeBase、GBIF、海鰓綜述和日文標本頁，都沒寫這一種活體的顏色）",
+  "drawn": "原圖沒改：淡黃色的細長羽狀",
+  "source": "https://www.sealifebase.se/summary/Virgularia-juncea.html"
+ },
+ {
+  "key": "n36_shortspinegoby",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）",
+  "source": "https://fishesofaustralia.net.au/home/species/120"
+ },
+ {
+  "key": "f1_blackfinsquirrel",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子；沒查到夜間的樣子）",
+  "source": "https://www.fishbase.se/summary/6582"
+ },
+ {
+  "key": "n37_vosmermonocle",
+  "changes": [
+   "fast",
+   "age",
+   "morphs"
+  ],
+  "note": "有些個體游動時白帶會閃現；多數有一條白縱帶、有些沒有；幼魚上半紅褐、下半淡粉到白，一條白縱帶夾在深色帶之間",
+  "drawn": "成魚：有白縱帶的",
+  "source": "https://zenodo.org/records/6343773"
+ },
+ {
+  "key": "n44_yellowbarsand",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚臉頰和鰓蓋黃到橘色、有深色邊的白斜線",
+  "drawn": "沒有臉頰斜線的樣子（來源只寫雄魚有斜線，當作雌魚）",
+  "source": "https://fishesofaustralia.net.au/home/species/755"
+ },
+ {
+  "key": "squirt",
+  "changes": [],
+  "note": "",
+  "drawn": "白底、紫色和橘色斑、虹吸口黃色（查到的來源只寫一種樣子）",
+  "source": "https://en.wikipedia.org/wiki/Polycarpa_aurata"
+ },
+ {
+  "key": "frog",
+  "changes": [
+   "fast",
+   "age",
+   "morphs"
+  ],
+  "note": "躄魚幾週內能換顏色配合環境（來源寫的是躄魚類，沒寫這一種要多久）；多半是斑駁的黃到褐色，也有白、粉紅、橘、紅、綠、黑；幼魚鮮黃色",
+  "drawn": "成魚：斑駁的黃褐色",
+  "source": "https://fishesofaustralia.net.au/home/species/2846"
+ },
+ {
+  "key": "wedgetail",
+  "changes": [
+   "age"
+  ],
+  "note": "成魚黑楔形前面的 V 字線是黃色，幼魚是白色；沒查到夜間的樣子",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/770"
+ },
+ {
+  "key": "f5_sixspotgoby",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，條紋有深有淺）",
+  "source": "https://reeflifesurvey.com/species/valenciennea-sexguttata/"
+ },
+ {
+  "key": "n40_compressatoby",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）",
+  "source": "https://fishesofaustralia.net.au/home/species/856"
+ },
+ {
+  "key": "scrawled",
+  "changes": [
+   "fast",
+   "daynight",
+   "age"
+  ],
+  "note": "底色幾乎瞬間就能變深變淺，藍色花紋不變；晚上多出深淺相間的橫帶；幼魚黃底黑點，約 7 公分時開始變成成魚的樣子",
+  "drawn": "白天的成魚",
+  "source": "https://www.monaconatureencyclopedia.com/aluterus-scriptus/?lang=en"
+ },
+ {
+  "key": "i2_synapta",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色從褐到黃都有，都有寬縱紋和大塊深色斑",
+  "drawn": "黃褐色",
+  "source": "https://sea-cucumbers.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=28104"
+ },
+ {
+  "key": "barredthicklip",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "雌魚黑底四條白橫帶；雄魚白帶常帶綠色、眼後一塊暗紅到黑的斑、尾鰭邊緣黃；幼魚深褐色、六條不規則的細白帶、嘴唇白",
+  "drawn": "雌魚（初期相）",
+  "source": "https://fishesofaustralia.net.au/home/species/244"
+ },
+ {
+  "key": "n32_citrongoby",
+  "changes": [
+   "morphs"
+  ],
+  "note": "從淡黃、黃綠到深褐色都有，藍線都在",
+  "drawn": "黃色型",
+  "source": "https://en.wikipedia.org/wiki/Gobiodon_citrinus"
+ },
+ {
+  "key": "n31_philippinus",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "成魚炭灰色帶黑鱗邊，有的整體黑到深褐；幼魚（標準體長 3 公分以下）藍灰色、身體後段和尾巴鮮黃",
+  "drawn": "炭灰色成魚、橘色尾巴",
+  "source": "https://www.fishbase.se/summary/5727"
+ },
+ {
+  "key": "n44_whitespothawk",
+  "changes": [
+   "morphs"
+  ],
+  "note": "淡色型上半身黑點、臉粉紅、一條白縱帶；深色型灰底深褐點；兩型體側都有一塊白或粉紅色斑",
+  "drawn": "淡色型（SPEC 指定的淺褐色加白縱帶）",
+  "source": "https://australian.museum/learn/animals/fishes/ornate-hawkfish-paracirrhites-hemistictus/"
+ },
+ {
+  "key": "n34_robustghost",
+  "changes": [
+   "fast",
+   "sex",
+   "morphs"
+  ],
+  "note": "約 24～36 小時慢慢變成周圍的顏色；灰、褐、粉紅、黃、綠都有，海草床的多半綠、較深的礁多半紅褐；雌魚較大、腹鰭合成育兒袋（體色相同，沒有另外畫）",
+  "drawn": "褐色型、大腹鰭",
+  "source": "https://en.wikipedia.org/wiki/Robust_ghost_pipefish"
+ },
+ {
+  "key": "f2_pearlymonocle",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚淡色、背較深、體側一條黑縱帶、有時下半身黃，擬態稀棘䲁",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Scolopsis_margaritifera"
+ },
+ {
+  "key": "baroness",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源沒寫幼魚或夜間有什麼不同）",
+  "source": "https://fishesofaustralia.net.au/home/species/2376"
+ },
+ {
+  "key": "n33_chiragra",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌螺通常比雄螺大很多；雌螺殼口淡粉紅、雄螺殼口顏色較鮮豔（殼口顏色是貝殼商店的說法）",
+  "drawn": "雌螺：白底褐色斑、殼口淡粉橘",
+  "source": "https://en.wikipedia.org/wiki/Harpago_chiragra"
+ },
+ {
+  "key": "n36_starrygoby",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色從黃褐到近黑，都有淡藍色小點",
+  "drawn": "深褐色",
+  "source": "https://fishesofaustralia.net.au/home/species/1307"
+ },
+ {
+  "key": "leaf",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "蛻皮（約 10～14 天一次）後可能換成別的顏色，不是當場變色；白、綠、粉紅、黃、褐、紅都有",
+  "drawn": "黃色型",
+  "source": "https://en.wikipedia.org/wiki/Taenianotus"
+ },
+ {
+  "key": "i1_slipper",
+  "changes": [],
+  "note": "",
+  "drawn": "成體（查到的來源只寫一種樣子）",
+  "source": "https://en.wikipedia.org/wiki/Parribacus_antarcticus"
+ },
+ {
+  "key": "f3_striatedwrasse",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌雄相似，雌魚顏色淡一點（差別小，沒有另外畫）；有時身上有 5～6 條深色橫帶",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Striated_wrasse"
+ },
+ {
+  "key": "blackbelly",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源沒寫幼魚或夜間有什麼不同）",
+  "source": "https://fishesofaustralia.net.au/home/species/771"
+ },
+ {
+  "key": "i2_spider",
+  "changes": [
+   "sex",
+   "morphs"
+  ],
+  "note": "殼底白到奶油色，斑紋有褐、紫、藍黑，每顆不同；雄螺前面三根棘短又向後彎、雌螺長又向上彎",
+  "drawn": "雌螺：奶油色底、褐色斑",
+  "source": "https://en.wikipedia.org/wiki/Lambis_lambis"
+ },
+ {
+  "key": "n40_longsnoutpipe",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "顏色跟棲地有關：淡褐、深褐到粉紅紅色，藻類碎石上較鮮豔；幼魚背上有 8～10 對大葉狀皮瓣，長大後變少",
+  "drawn": "成魚：碎石上的紅褐斑駁色（SPEC 指定）",
+  "source": "https://fishesofaustralia.net.au/home/species/1529"
+ },
+ {
+  "key": "n43_octofasciatus",
+  "changes": [
+   "morphs"
+  ],
+  "note": "清澈的礁區是淡奶油色，混濁、近河口的水裡較黃",
+  "drawn": "淡奶油色",
+  "source": "https://en.wikipedia.org/wiki/Eightband_butterflyfish"
+ },
+ {
+  "key": "n45_fungia",
+  "changes": [
+   "morphs"
+  ],
+  "note": "多半褐色，偶爾帶紫或綠",
+  "drawn": "褐色",
+  "source": "https://indo-malayan-reef-corals.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=27670"
+ }
+]

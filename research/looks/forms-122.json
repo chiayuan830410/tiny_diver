@@ -1,0 +1,498 @@
+[
+ {
+  "key": "bridled",
+  "form": "雌魚（初期相）",
+  "kind": "sex",
+  "rows": [
+   "...rrrrrr...",
+   "..kkkkkkn..r",
+   ".nennnnnnprr",
+   "nkkkkkkknprr",
+   ".yyyyyyyy..r",
+   "...rrr.r...."
+  ],
+  "pal": {
+   "r": "#c04a38",
+   "k": "#5a3428",
+   "n": "#a8684c",
+   "p": "#d8b898",
+   "y": "#d8a048",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 3,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/scaridae/07.html"
+ },
+ {
+  "key": "bridled",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...nknknn...",
+   "..llllnnn..w",
+   ".nennnnnnnww",
+   "nllllllnnnww",
+   ".nnnnnnnn..w",
+   "...nknkn...."
+  ],
+  "pal": {
+   "n": "#8a6248",
+   "k": "#2a201a",
+   "l": "#d8c0a0",
+   "w": "#f4f0ea",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 3,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/scarus-frenatus/",
+  "note": "來源沒寫幼魚多大時是這個樣子，先照成魚的大小畫"
+ },
+ {
+  "key": "bat",
+  "form": "幼魚（鰭很長）",
+  "kind": "age",
+  "rows": [
+   ".........nnk",
+   ".......nnnk.",
+   "......nnnk..",
+   ".....nnnk...",
+   "..nnbnnn....",
+   ".nbnbnnnb...",
+   "nnennbnnbt..",
+   "nnbnnbnnbtt.",
+   ".nbnnbnnbt..",
+   "..nnbnnn....",
+   "..k.nnnk....",
+   "..k..nnnk...",
+   "..kk..nnnk..",
+   "...k...nnnk.",
+   "...k.....nnk"
+  ],
+  "pal": {
+   "n": "#a87c50",
+   "b": "#6a4628",
+   "k": "#4a3020",
+   "t": "#e0d4bc",
+   "e": "#000"
+  },
+  "hw": 5.3,
+  "hh": 6.8,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2210",
+  "note": "來源沒寫幼魚多大時是這個樣子，先照成魚的大小畫"
+ },
+ {
+  "key": "n35_temminckfairy",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..oooo.",
+   ".oooooo",
+   "weoooko",
+   ".wwwww.",
+   "..ooo.."
+  ],
+  "pal": {
+   "o": "#f08a50",
+   "w": "#fdf4ee",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reefbuilders.com/2015/09/29/32-fairy-wrasses-temminckii-group",
+  "note": "來源寫的是這一群的雌魚和幼魚通用的樣子，不是單獨寫這一種"
+ },
+ {
+  "key": "i2_prickly",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".d.d..d.d..d.d..",
+   "drdrrdrrdrrdrrd.",
+   "rrrdrrdrrdrrdrrd",
+   "rdrrdrrdrrdrrdr.",
+   ".uouououououou.."
+  ],
+  "pal": {
+   "r": "#a06a48",
+   "d": "#6a3e28",
+   "u": "#c83a34",
+   "o": "#f0904a"
+  },
+  "hw": 8,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.sealifebase.se/summary/Thelenota-ananas"
+ },
+ {
+  "key": "n45_protula",
+  "form": "白色羽狀冠",
+  "kind": "morphs",
+  "rows": [
+   "o..o",
+   "dood",
+   "oddo",
+   ".ws.",
+   ".ws."
+  ],
+  "pal": {
+   "o": "#ffffff",
+   "d": "#dcd8d8",
+   "w": "#f4f2ec",
+   "s": "#d0ccc0"
+  },
+  "hw": 2,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://zenodo.org/records/3511741/files/treatment.html"
+ },
+ {
+  "key": "n45_protula",
+  "form": "紅白斑駁的羽狀冠",
+  "kind": "morphs",
+  "rows": [
+   "o..o",
+   "dood",
+   "oddo",
+   ".ws.",
+   ".ws."
+  ],
+  "pal": {
+   "o": "#f8f0ea",
+   "d": "#e0502c",
+   "w": "#f4f2ec",
+   "s": "#d0ccc0"
+  },
+  "hw": 2,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://zenodo.org/records/3511741/files/treatment.html"
+ },
+ {
+  "key": "blackaxil",
+  "form": "淡綠色",
+  "kind": "morphs",
+  "rows": [
+   ".cccc.c",
+   "cecccc.",
+   ".lkll.c",
+   "..ll..."
+  ],
+  "pal": {
+   "c": "#90dcb0",
+   "l": "#e4f4e4",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.surg.org.au/species/chromis-atripectoralis-welander-and-schultz-1951/"
+ },
+ {
+  "key": "blackaxil",
+  "form": "藍色",
+  "kind": "morphs",
+  "rows": [
+   ".cccc.c",
+   "cecccc.",
+   ".lkll.c",
+   "..ll..."
+  ],
+  "pal": {
+   "c": "#50a8e8",
+   "l": "#dcecf8",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.surg.org.au/species/chromis-atripectoralis-welander-and-schultz-1951/"
+ },
+ {
+  "key": "n35_rivulatedparrot",
+  "form": "雄魚（終期相）",
+  "kind": "sex",
+  "rows": [
+   "....oooob...",
+   "...gogogg..b",
+   ".oegogogggoo",
+   "goofgogogggo",
+   ".ofggogogg.b",
+   "..gggggg....",
+   "...oooob...."
+  ],
+  "pal": {
+   "g": "#3aa880",
+   "o": "#f09048",
+   "f": "#d0e040",
+   "b": "#4080e0",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://animaldiversity.org/accounts/Scarus_rivulatus/"
+ },
+ {
+  "key": "n35_rivulatedparrot",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..nnn..",
+   ".ennnnt",
+   "nwwwwnt",
+   "..nnn.."
+  ],
+  "pal": {
+   "n": "#b8a47c",
+   "w": "#dccca8",
+   "t": "#f0e080",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://animaldiversity.org/accounts/Scarus_rivulatus/",
+  "note": "來源寫這是標準體長約 6 公分以前的樣子，照 6 公分算長邊 7 像素"
+ },
+ {
+  "key": "n33_pharaonis",
+  "form": "褐白雜斑（雌性求偶時的樣子，平常雌雄也常見）",
+  "kind": "sex",
+  "rows": [
+   "....lnwnln..",
+   "..lnwnnwnnl.",
+   "aaenwnccnwnn",
+   "aaalnnccnnw.",
+   "aa.ffffffff."
+  ],
+  "pal": {
+   "n": "#a87850",
+   "w": "#e8dcc8",
+   "c": "#5a3820",
+   "f": "#ecdcbc",
+   "l": "#c49a70",
+   "a": "#b88c64",
+   "e": "#111111"
+  },
+  "hw": 6,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://animaldiversity.org/accounts/Sepia_pharaonis"
+ },
+ {
+  "key": "n40_pontohihorse",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "ro.",
+   "we.",
+   ".rw",
+   ".w.",
+   "kw."
+  ],
+  "pal": {
+   "r": "#c83c34",
+   "o": "#a87858",
+   "w": "#8a6048",
+   "k": "#5a3a28",
+   "e": "#000"
+  },
+  "hw": 1.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1533"
+ },
+ {
+  "key": "i2_slatepencil",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "r.rr.r",
+   ".pbbp.",
+   "rpbbpr",
+   ".r..r."
+  ],
+  "pal": {
+   "r": "#96643c",
+   "p": "#ecdcc4",
+   "b": "#5a3a28"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Heterocentrotus_mamillatus"
+ },
+ {
+  "key": "i2_slatepencil",
+  "form": "紫色型",
+  "kind": "morphs",
+  "rows": [
+   "r.rr.r",
+   ".pbbp.",
+   "rpbbpr",
+   ".r..r."
+  ],
+  "pal": {
+   "r": "#84488c",
+   "p": "#e8d4e4",
+   "b": "#4a2850"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Heterocentrotus_mamillatus"
+ },
+ {
+  "key": "n38_ornata",
+  "form": "褐底型",
+  "kind": "morphs",
+  "rows": [
+   ".y.y.yg",
+   "yrwrwrg",
+   "rwwrwwr",
+   ".wwwww."
+  ],
+  "pal": {
+   "w": "#b08c68",
+   "r": "#e03020",
+   "y": "#f8d040",
+   "g": "#f0b0a0"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.sealifebase.se/summary/Kalinga-ornata.html"
+ },
+ {
+  "key": "dianahog",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..rkrrk.",
+   "rersrsrr",
+   "rsrrsrkr",
+   "..k.kr.."
+  ],
+  "pal": {
+   "r": "#94402c",
+   "s": "#fbf6e8",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/05.html",
+  "note": "來源沒寫幼魚多大時是這個樣子，先照成魚的大小畫"
+ },
+ {
+  "key": "f2_undulatedmoray",
+  "form": "淺底型（灰白底深斑）",
+  "kind": "morphs",
+  "rows": [
+   "..yyy..................",
+   ".yyyyyn..............nn",
+   "yyeyynnwnn.........nnwn",
+   "yyyyynnwnnwnn...nnwnnw.",
+   ".yyyynwnnwnnwnnwnnwnn..",
+   "..yy.nnwnnwnnwnnwnnw...",
+   ".......nnwnnwnnwnn.....",
+   "..........nwnnw........"
+  ],
+  "pal": {
+   "y": "#d0c468",
+   "n": "#8a7e6c",
+   "w": "#f0ead8",
+   "e": "#000"
+  },
+  "hw": 11.5,
+  "hh": 4,
+  "share": null,
+  "source": "https://mexican-fish.com/undulated-moray/"
+ },
+ {
+  "key": "f2_undulatedmoray",
+  "form": "幼魚（鏈狀花紋更清楚）",
+  "kind": "age",
+  "rows": [
+   "..yyy..................",
+   ".yyyyyn..............nn",
+   "yyeyynnwnn.........nnwn",
+   "yyyyynnwnnwnn...nnwnnw.",
+   ".yyyynwnnwnnwnnwnnwnn..",
+   "..yy.nnwnnwnnwnnwnnw...",
+   ".......nnwnnwnnwnn.....",
+   "..........nwnnw........"
+  ],
+  "pal": {
+   "y": "#c0b048",
+   "n": "#35220f",
+   "w": "#f0e06a",
+   "e": "#000"
+  },
+  "hw": 11.5,
+  "hh": 4,
+  "share": null,
+  "source": "https://mexican-fish.com/undulated-moray/",
+  "note": "來源沒寫幼魚多大時是這個樣子，先照成魚的大小畫"
+ },
+ {
+  "key": "n40_spectaclefile",
+  "form": "斑駁型",
+  "kind": "morphs",
+  "rows": [
+   "..k......",
+   ".nknbnn.k",
+   "nnebnbwok",
+   "nknnbnwok",
+   ".nbnnbn.k",
+   "..nbnn..."
+  ],
+  "pal": {
+   "n": "#c0b09a",
+   "b": "#8a7458",
+   "k": "#5a4630",
+   "w": "#f0e8d8",
+   "o": "#f0b050",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/Cantherhines-fronticinctus.html"
+ },
+ {
+  "key": "wedge",
+  "form": "大型成體（近黑、白點看不清）",
+  "kind": "age",
+  "rows": [
+   "...............aa..........aa......a",
+   "..............aaa.........aaa.....aa",
+   "........aaaaaaaaaaaaaaaaaaaaaaa..aa.",
+   "....aaeaaaaaawaaaawaaaaawaaaaaaaaa..",
+   "caaaaaaaaawkwaaaaaaaaaaaaaaaaaaaaa..",
+   "...aaaaaaaawaaaaaaaaacccccccaa..aa..",
+   ".....aaaaaaaacccccaaa............aa.",
+   "........aaaaaa......................"
+  ],
+  "pal": {
+   "a": "#4a4844",
+   "c": "#e8e4d8",
+   "w": "#6a6862",
+   "k": "#2a2826",
+   "e": "#000"
+  },
+  "hw": 18,
+  "hh": 4,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Rhynchobatus_australiae",
+  "note": "來源沒寫多大開始變深，照同一個大小畫"
+ }
+]
