@@ -875,8 +875,8 @@
   "sci": "Acanthaster cf. solaris",
   "act": "night",
   "conf": "high",
-  "basis": "表「野外的習性」：習性：夜行性",
-  "source": null,
+  "basis": "大堡礁 Rib Reef 的調查（同一種）：早上 13.78% 露在外面、夜裡 52.09%；進食夜裡 65.4%、白天 13.4～26.7%",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7032693",
   "day_visible": true
  },
  {
