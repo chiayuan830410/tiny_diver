@@ -1,0 +1,707 @@
+[
+ {
+  "key": "goldendamsel",
+  "sci": "Amblyglyphidodon aureus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚、常見的黃色型",
+    "share": null,
+    "words": "較常見的一型",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishesofaustralia.net.au/home/species/312",
+    "strength": "guide"
+   },
+   {
+    "form": "淡灰色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "較少見的一型",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishesofaustralia.net.au/home/species/312",
+    "strength": "guide"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "raccoon",
+  "sci": "Chaetodon lunula",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚、白天",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    2.2,
+    6
+   ],
+   "changesAtCm": null,
+   "habitat": "內礁平台的石塊間和潮池；成魚到 30 公尺以上",
+   "seenWithAdults": null,
+   "source": "https://www.asahi-net.or.jp/~tj6m-etu/fphoto/cyouhan.htm"
+  },
+  "note": "2.2、5.4、6 公分是日本潮池採集者量的個體（個人網站）；眼斑幾公分消失未查到。棲地出自 FishBase。"
+ },
+ {
+  "key": "sixbar",
+  "sci": "Pomacanthus sexstriatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": 8,
+   "habitat": "有遮蔽的內礁，很會躲；成魚在潟湖和外礁坡",
+   "seenWithAdults": false,
+   "source": "https://researchonline.jcu.edu.au/1280/2/02whole.pdf"
+  },
+  "note": "8–15 公分變成成魚色（論文引 Allen 等 1998），8 是開始變的體長；沒有下限，所以範圍留空。"
+ },
+ {
+  "key": "lizardfish",
+  "sci": "Synodus variegatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚、灰白底帶紅褐色斑塊的樣子",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紅色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "維基只寫從灰到紅，還標著「需要出處」；沒有比例。"
+ },
+ {
+  "key": "f4_thornyhorse",
+  "sci": "Hippocampus histrix",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚、黃色型（規格寫的黃色）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紅色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "顏色隨環境變化，沒有比例。"
+ },
+ {
+  "key": "n31_semifasciatus",
+  "sci": "Genicanthus semifasciatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雄魚（規格寫的）",
+    "share": 0.22,
+    "words": "推算：同屬各種一群 2–7 隻、一隻雄魚，取一群 4.5 隻",
+    "basis": "genus",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.fao.org/4/y0770e/y0770e50.pdf",
+    "strength": "guide"
+   },
+   {
+    "form": "雌魚",
+    "kind": "sex",
+    "share": 0.78,
+    "words": "推算：0.5–0.86",
+    "basis": "genus",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.fao.org/4/y0770e/y0770e50.pdf",
+    "strength": "guide"
+   }
+  ],
+  "juvenile": null,
+  "note": "本種維基只寫「一隻雄魚和數隻雌魚」，沒有數字。"
+ },
+ {
+  "key": "n32_blackspotpurple",
+  "sci": "Stethojulis bandanensis",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "初期（雌魚，規格寫的）",
+    "share": 0.917,
+    "words": "同屬的 Stethojulis interrupta：初期相花色 366／399",
+    "basis": "genus",
+    "where": "日本駿河灣，1973 年 5 月 11 日採集",
+    "n": 399,
+    "region": "",
+    "source": "https://www.jstage.jst.go.jp/article/jji1950/21/2/21_2_101/_article/-char/en",
+    "strength": "paper"
+   },
+   {
+    "form": "終期雄魚",
+    "kind": "sex",
+    "share": 0.083,
+    "words": "同屬的 Stethojulis interrupta：終期相花色 33／399",
+    "basis": "genus",
+    "where": "日本駿河灣，1973 年 5 月 11 日採集",
+    "n": 399,
+    "region": "",
+    "source": "https://www.jstage.jst.go.jp/article/jji1950/21/2/21_2_101/_article/-char/en",
+    "strength": "paper"
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    1.5,
+    3
+   ],
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://ir.kagoshima-u.ac.jp/record/14160/files/9784905464136_6.pdf"
+  },
+  "note": "出自鹿兒島大學的奄美群島魚類圖鑑（標準長）；標本沒有標「幼魚」，是我依體長和同頁的幼魚描述推的。取 1.45、2.44、3.04 公分三隻。比例只分初期和終期，不含幼魚。"
+ },
+ {
+  "key": "n32_redbaranthias",
+  "sci": "Pseudanthias cooperi",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雄魚（規格寫的橫帶是雄魚的）",
+    "share": 0.12,
+    "words": "推算：同屬的金擬花鮨一雄配 5–10 雌（雄魚 9–17%），取一雄配 7.5 雌",
+    "basis": "genus",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Sea_goldie",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "雌魚",
+    "kind": "sex",
+    "share": 0.88,
+    "words": "推算：0.83–0.91",
+    "basis": "genus",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Sea_goldie",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "本種只查到「鬆散的群」，沒有雌雄比。"
+ },
+ {
+  "key": "n39_cymodoce",
+  "sci": "Trapezia cymodoce",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "橘紅色型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紫色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "沒有查到比例。"
+ },
+ {
+  "key": "n43_punctatus",
+  "sci": "Siganus punctatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚、白天",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": 13,
+   "habitat": "珊瑚礁較淺處，約 3 公尺以內；最多約 50 隻一群，大魚成對",
+   "seenWithAdults": null,
+   "source": "https://www.fao.org/4/y0870e/y0870e28.pdf"
+  },
+  "note": "13 公分（標準長）是 FAO 用尾鰭形狀分的幼魚上限，不是斑點變化的體長；沒有下限。"
+ },
+ {
+  "key": "hind",
+  "sci": "Cephalopholis miniata",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚、沒有斜帶的樣子",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/coral-hind"
+  },
+  "note": "體長未查到；約 26 公分成熟。一群一隻雄魚配 2–12 隻雌魚，但雌雄外觀沒有分開畫。"
+ },
+ {
+  "key": "orangeband",
+  "sci": "Acanthurus olivaceus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚、前淺後深的樣子",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    2.9,
+    5.5
+   ],
+   "changesAtCm": 5.5,
+   "habitat": "較淺、有遮蔽的地方，成小群；成魚在外礁坡",
+   "seenWithAdults": false,
+   "source": "https://storage.googleapis.com/nmfs_odp_swfsc/Publications/Files/CR/1986/8638.pdf"
+  },
+  "note": "標準長 2.9–5.5 公分之間由黃色變成成魚色（NOAA 報告引 Randall 1956），是變色的範圍，更小的也是黃色。棲地出自維基。"
+ },
+ {
+  "key": "goldsaddle",
+  "sci": "Parupeneus cyclostomus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚、藍灰型（尾柄有黃斑）",
+    "share": null,
+    "words": "兩型裡較常見的",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Parupeneus_cyclostomus",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "全黃型",
+    "kind": "morphs",
+    "share": null,
+    "words": "兩型裡較少見的；夏威夷沒有黃色型（FAO）",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Parupeneus_cyclostomus",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "海草床最多，單獨或成小群",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/Parupeneus_cyclostomus"
+  },
+  "note": "體長未查到。夏威夷沒有黃色型出自 https://www.fao.org/4/y0770e/y0770e40.pdf。"
+ },
+ {
+  "key": "blackjack",
+  "sci": "Caranx lugubris",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚、灰黑色的樣子（規格寫的）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "橄欖褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "只寫從橄欖、褐、灰到黑，沒有比例。"
+ },
+ {
+  "key": "n34_midnightsnap",
+  "sci": "Macolor macularis",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚（規格寫的）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    1.7,
+    20
+   ],
+   "changesAtCm": 20,
+   "habitat": "單獨住在有遮蔽的礁坡，靠近海羊齒、鹿角珊瑚或大海綿；成魚在陡坡外側",
+   "seenWithAdults": null,
+   "source": "https://journals.australian.museum/media/Uploads/Journals/18043/1484_complete.pdf"
+  },
+  "note": "標準長。1.7–2.0 公分是剛沉降的本種標本；約 20 公分開始變色是這個屬的說法，不是單指本種。"
+ },
+ {
+  "key": "n43_interrupta",
+  "sci": "Centropyge interrupta",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/Japanese_angelfish"
+  },
+  "note": "體長未查到。三宅島的研究是一隻雄魚配 1–4 隻雌魚（https://www.jstage.jst.go.jp/article/jji1950/25/1/25_1_25/_article/-char/en），但雌雄外觀沒有分開畫。"
+ },
+ {
+  "key": "orca",
+  "sci": "Orcinus orca",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成體、常見的黑白型",
+    "share": 0.964,
+    "words": "推算：其餘 320／332",
+    "basis": "species",
+    "where": "加拿大卑詩省北方居留型，2021 年普查",
+    "n": 332,
+    "region": "",
+    "source": "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41076680.pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "剛出生的幼鯨",
+    "kind": "age",
+    "share": 0.036,
+    "words": "推算上限：當年出生 12／332；橘色只在剛出生時，實際更少",
+    "basis": "species",
+    "where": "加拿大卑詩省北方居留型，2021 年普查",
+    "n": 332,
+    "region": "",
+    "source": "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41076680.pdf",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    240,
+    240
+   ],
+   "changesAtCm": null,
+   "habitat": "跟著家族群",
+   "seenWithAdults": true,
+   "source": "https://en.wikipedia.org/wiki/Orca"
+  },
+  "note": "240 公分是出生體長（維基）；橘色維持多久未查到。3.6% 是我用普查的出生數除以總數算的，那年普查只涵蓋 78% 的族群。"
+ },
+ {
+  "key": "humpback",
+  "sci": "Megaptera novaeangliae",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成體、黑背白腹",
+    "share": null,
+    "words": "南半球的白色通常比較多",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Humpback_whale",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "黑腹型",
+    "kind": "morphs",
+    "share": null,
+    "words": "沒有腹部的計數。東澳體側看不到白色的約 37%（約 64／174），但體側全黑不等於腹部全黑",
+    "basis": "species",
+    "where": "東澳",
+    "n": 174,
+    "region": "",
+    "source": "https://www.pacificwhale.org/wp-content/uploads/2021/06/Kaufman-et-al-1987-Use-of-lateral-body-pigmentation-patterns-for-photo-ID.pdf",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": null,
+  "note": "東澳那張表在我讀到的文字版是亂的，數字是重組的，用之前要核對原檔。尾鰭腹面「大多黑」的比例差很多：東澳 0%、西澳 2.6%、墨西哥 35.8%、夏威夷 43.2%、日本 48.3%（https://whalesound.com/wp-content/uploads/2024/09/Gibbons-et-al.-2004.-Ventral_fluke_pigmentation_of_Humpback_Whale.pdf）；那是尾鰭，不是肚子，只能看出北太平洋偏黑。"
+ }
+]

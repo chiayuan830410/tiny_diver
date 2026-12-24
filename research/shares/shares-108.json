@@ -1,0 +1,815 @@
+[
+ {
+  "key": "redbreast",
+  "sci": "Cheilinus fasciatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "雄魚（成魚）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "雌魚（橘色較少）",
+    "kind": "sex",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "很會躲",
+   "seenWithAdults": null,
+   "source": "https://fishesofaustralia.net.au/home/species/1918"
+  },
+  "note": "幼魚體長和雌雄比都未查到。"
+ },
+ {
+  "key": "kleinii",
+  "sci": "Chaetodon kleinii",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚，兩條淺色帶",
+    "share": null,
+    "words": "東邊的個體是兩條",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "太平洋（分布的東側）",
+    "source": "https://en.wikipedia.org/wiki/Chaetodon_kleinii",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "一條淺色帶（西印度洋型）",
+    "kind": "morphs",
+    "share": null,
+    "words": "西邊的個體通常是一條",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "西印度洋",
+    "source": "https://en.wikipedia.org/wiki/Chaetodon_kleinii",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "日本國立科博館的安達曼海頁面把兩條帶當成全種的樣子，沒有分地區。"
+ },
+ {
+  "key": "midas",
+  "sci": "Ecsenius midas",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚，金黃色型",
+    "share": null,
+    "words": "平常的顏色是金橘色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Midas_blenny",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "灰色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "綠色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "灰、綠沒有頻率；會變色配合一起游的魚。"
+ },
+ {
+  "key": "f2_emperorsnap",
+  "sci": "Lutjanus sebae",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "三條紅帶（SPEC 寫的樣子）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "大型成魚（全身粉紅）",
+    "kind": "age",
+    "share": null,
+    "words": "體型大的住得深（東非：20–48 噚，約 37–88 公尺）；沒有比例",
+    "basis": "species",
+    "where": "東非",
+    "n": null,
+    "region": "",
+    "source": "https://open.uct.ac.za/bitstreams/a2dee11e-283a-4a2e-be36-d61d9b1decb8/download",
+    "strength": "paper"
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    9.5,
+    20
+   ],
+   "changesAtCm": null,
+   "habitat": "近岸混濁水域、紅樹林、淺灣，常躲在海膽棘間；長大往深處移",
+   "seenWithAdults": null,
+   "source": "https://fishbase.se/summary/178"
+  },
+  "note": "20 公分是 FishBase 寫的近岸幼魚上限；9.5 公分（標準長）是東非論文圖版的一隻。大型成魚幾公分變成全身粉紅未查到。"
+ },
+ {
+  "key": "n35_nebulous",
+  "sci": "Halichoeres nebulosus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雌魚（SPEC 寫的樣子）",
+    "share": 0.83,
+    "words": "推算：同屬的小海豬魚一雄配 3–7 隻大雌魚，另有較小的雌魚",
+    "basis": "genus",
+    "where": "大堡礁蜥蜴島（Halichoeres miniatus）",
+    "n": null,
+    "region": "",
+    "source": "https://researchonline.jcu.edu.au/5362/5/JCU_5362_Ryen_2007_thesis.pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "雄魚",
+    "kind": "sex",
+    "share": 0.17,
+    "words": "推算：0.125–0.25，取一雄五雌",
+    "basis": "genus",
+    "where": "大堡礁蜥蜴島（Halichoeres miniatus）",
+    "n": null,
+    "region": "",
+    "source": "https://researchonline.jcu.edu.au/5362/5/JCU_5362_Ryen_2007_thesis.pdf",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "n35_chiseltooth",
+  "sci": "Pseudodax moluccanus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（像清潔魚）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "陡壁，常在洞穴裡",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/Chiseltooth_wrasse"
+  },
+  "note": "體長未查到。深度來源衝突：維基寫淺於 18 公尺，FishBase 寫 18 公尺以下。"
+ },
+ {
+  "key": "bristletooth",
+  "sci": "Ctenochaetus striatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚和小型成魚（背鰭後端基部有黑點）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    6,
+    6
+   ],
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://www.asahi-net.or.jp/~tj6m-etu/fphoto/sazahagi.htm"
+  },
+  "note": "6 公分是一隻採集的幼魚（個人網站），那頁沒提到黑點；黑點幾公分消失未查到。FishBase 說小型成魚也有黑點，約 10 公分起成熟。"
+ },
+ {
+  "key": "mimicsurgeon",
+  "sci": "Acanthurus pyroferus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（黃色型）",
+    "kind": "age",
+    "share": null,
+    "words": "地區型：擬態黃刺尻魚",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "大洋洲東部、關島",
+    "source": "https://www.fao.org/4/y0870e/y0870e30.pdf",
+    "strength": "guide"
+   },
+   {
+    "form": "幼魚（擬福氏刺尻魚型）",
+    "kind": "age",
+    "share": null,
+    "words": "地區型：擬態福氏刺尻魚",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "西太平洋（帛琉、菲律賓、巴布亞紐幾內亞）",
+    "source": "https://www.fao.org/4/y0870e/y0870e30.pdf",
+    "strength": "guide"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": 12,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://researchonline.jcu.edu.au/6757"
+  },
+  "note": "12 公分是推的：論文說長到刺尻魚的最大體型就換成成魚色，福氏刺尻魚最大 12 公分（維基）。論文也說幼魚數量一直比刺尻魚少。關島出自 FishBase，巴布亞紐幾內亞出自論文。"
+ },
+ {
+  "key": "slingjaw",
+  "sci": "Epibulus insidiator",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雄魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "雌魚（黃色型）",
+    "kind": "sex",
+    "share": null,
+    "words": "有時全身黃色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishbase.se/summary/5606",
+    "strength": "database"
+   },
+   {
+    "form": "雌魚（褐色型）",
+    "kind": "sex",
+    "share": null,
+    "words": "雌魚和亞成魚一般是褐色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishbase.se/summary/5606",
+    "strength": "database"
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://fishbase.se/summary/5606"
+  },
+  "note": "幼魚體長、雌雄比、黃褐比都未查到。"
+ },
+ {
+  "key": "saddlegr",
+  "sci": "Plectropomus laevis",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "白底黑鞍斑型（SPEC 寫的樣子）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "灰色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "兩型沒有比例。維基：兩型的幼魚在約 20 公分以下都擬態瓦氏尖鼻魨。"
+ },
+ {
+  "key": "f4_stripedfrog",
+  "sci": "Antennarius striatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "黃底深色條紋型（SPEC 寫的樣子）",
+    "share": null,
+    "words": "主要的顏色是黃到橘褐",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Striated_frogfish",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "黑色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "灰白底條紋型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "橘褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "主要的顏色是黃到橘褐",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Striated_frogfish",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "黑、灰白只寫「也有」；幾週內會變色，所以不是固定的型。"
+ },
+ {
+  "key": "bcuda",
+  "sci": "Sphyraena barracuda",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚，淡淡的橫帶",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    3,
+    11
+   ],
+   "changesAtCm": null,
+   "habitat": "第一年在紅樹林和海草床，第二年才移到深一點的礁",
+   "seenWithAdults": false,
+   "source": "https://www.asahi-net.or.jp/~tj6m-etu/fphoto/onikamasu.htm"
+  },
+  "note": "3–11 公分是日本潮池和淺灘看到的（個人網站）；4 公分時深色帶還很淡。棲地出自佛羅里達博物館。縱帶幾公分裂成斑點未查到。離開河口的體長來源衝突：佛羅里達博物館寫約 5 公分，EOL 引 Blaber 1997 寫約 50 公分。"
+ },
+ {
+  "key": "koran",
+  "sci": "Pomacanthus semicirculatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    2,
+    8
+   ],
+   "changesAtCm": 8,
+   "habitat": "淺而有遮蔽的地方；成魚在珊瑚茂密的沿岸礁",
+   "seenWithAdults": false,
+   "source": "https://en.wikipedia.org/wiki/Pomacanthus_semicirculatus"
+  },
+  "note": "8–16 公分慢慢換成成魚色，8 是開始變的體長；2 公分是日本潮池採集的一隻（https://www.asahi-net.or.jp/~tj6m-etu/fphoto/sazanamiyattuko.html）。"
+ },
+ {
+  "key": "jewel",
+  "sci": "Plectroglyphidodon lacrymatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚，深色型、淺色尾巴",
+    "share": null,
+    "words": "一般是深色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://reeflifesurvey.com/species/plectroglyphidodon-lacrymatus/",
+    "strength": "database"
+   },
+   {
+    "form": "淺黃褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "也有，深淺之間都有；沒有比例",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://reeflifesurvey.com/species/plectroglyphidodon-lacrymatus/",
+    "strength": "database"
+   },
+   {
+    "form": "老成魚（尾巴變暗）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://reeflifesurvey.com/species/plectroglyphidodon-lacrymatus/"
+  },
+  "note": "這個 age 外觀是老成魚，不是幼魚；尾巴幾公分變暗未查到。"
+ },
+ {
+  "key": "halfmoon",
+  "sci": "Sufflamen chrysopterum",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚，黃褐色型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "後半身黃色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "有些成魚",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishbase.se/summary/5842",
+    "strength": "database"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    1.4,
+    1.4
+   ],
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/balistidae/09.html"
+  },
+  "note": "1.4 公分（標準長）是一張照片的標本，頁面沒標「幼魚」；幾公分變色未查到。"
+ },
+ {
+  "key": "blacktail",
+  "sci": "Lutjanus fulvus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚，淡黃褐色型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "橘褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    3.8,
+    10
+   ],
+   "changesAtCm": null,
+   "habitat": "紅樹林淺沼和溪流下游；成魚在潟湖和外礁坡",
+   "seenWithAdults": false,
+   "source": "https://www.asahi-net.or.jp/~tj6m-etu/fphoto/okifuedai.html"
+  },
+  "note": "3.8 公分是採集的一隻（個人網站，全長）；10 公分（標準長）是東非論文描述的幼魚色標本（https://open.uct.ac.za/bitstreams/a2dee11e-283a-4a2e-be36-d61d9b1decb8/download）。棲地出自 FAO。橘褐色型沒有比例。"
+ },
+ {
+  "key": "f4_eschmeyer",
+  "sci": "Rhinopias eschmeyeri",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "粉紅色型（SPEC 寫的樣子）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "米白色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "橘色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "鮮紅色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "2006 年的論文只列出顏色，沒有各色的隻數。"
+ }
+]

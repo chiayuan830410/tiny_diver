@@ -1,0 +1,734 @@
+[
+ {
+  "key": "n31_watanabei",
+  "sci": "Genicanthus watanabei",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雄魚",
+    "share": 0.29,
+    "words": "推算：一群 2–5 隻、一隻雄魚（雄魚 20–50%），取一群 3.5 隻",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.fao.org/4/y0770e/y0770e50.pdf",
+    "strength": "guide"
+   },
+   {
+    "form": "雌魚",
+    "kind": "sex",
+    "share": 0.71,
+    "words": "推算：0.5–0.8",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.fao.org/4/y0770e/y0770e50.pdf",
+    "strength": "guide"
+   }
+  ],
+  "juvenile": null,
+  "note": "來源衝突：FAO 寫 2–5 隻的一雄多雌群；維基寫大雄魚各佔領地、數量較多的雌魚在之間移動，沒有數字。"
+ },
+ {
+  "key": "n33_multifora",
+  "sci": "Linckia multifora",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "紅褐色型",
+    "share": null,
+    "words": "紅色型在潮下帶（潛水看得到的深度）",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://muse.jhu.edu/article/215193/pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "灰色帶紅點型",
+    "kind": "morphs",
+    "share": null,
+    "words": "藍灰色型在潮間帶",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://muse.jhu.edu/article/215193/pdf",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": null,
+  "note": "只讀到論文摘要，全文要付費；沒有比例。"
+ },
+ {
+  "key": "n36_blackstripecard",
+  "sci": "Ostorhinchus nigrofasciatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "黃色細帶型",
+    "share": null,
+    "words": "黑帶之間常是黃色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://reeflifesurvey.com/species/ostorhinchus-nigrofasciatus/",
+    "strength": "database"
+   },
+   {
+    "form": "白底型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "白底型沒有比例。"
+ },
+ {
+  "key": "n41_sinularia",
+  "sci": "Sinularia flexibilis",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "黃褐色型",
+    "share": null,
+    "words": "黃、褐、綠是最常見的三種顏色，沒有排序",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Sinularia_flexibilis",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "綠色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "黃、褐、綠是最常見的三種顏色，沒有排序",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Sinularia_flexibilis",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "黃、褐、綠是最常見的三種顏色，沒有排序",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Sinularia_flexibilis",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "bicolor",
+  "sci": "Cetoscarus ocellatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雄魚（終端相，沿用原本的圖）",
+    "share": 0.29,
+    "words": "推算：通常一群 1 隻終期配 2–3 隻初期（0.25–0.33）",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.fao.org/4/y0870e/y0870e11.pdf",
+    "strength": "guide"
+   },
+   {
+    "form": "雌魚（初期相）",
+    "kind": "sex",
+    "share": 0.71,
+    "words": "推算：0.67–0.75",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.fao.org/4/y0870e/y0870e11.pdf",
+    "strength": "guide"
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    0.9,
+    4.7
+   ],
+   "changesAtCm": null,
+   "habitat": "珊瑚和藻類茂密處，通常單獨",
+   "seenWithAdults": null,
+   "source": "https://ir.kagoshima-u.ac.jp/record/14160/files/9784905464136_6.pdf"
+  },
+  "note": "出自鹿兒島大學的奄美群島魚類圖鑑（標準長）；標本沒有標「幼魚」，是我依體長和同頁的幼魚描述推的。取 0.9、2.27、4.69 公分三隻。FAO 用舊名 Cetoscarus bicolor 寫太平洋的這種魚。棲地出自 FishBase。比例不含幼魚。"
+ },
+ {
+  "key": "coris",
+  "sci": "Coris gaimard",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "成魚（偏紅的雌魚樣子，照 SPEC 的橘紅色）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "雄魚",
+    "kind": "sex",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://www.fishbase.se/summary/5625"
+  },
+  "note": "幼魚體長和雌雄比都未查到。日本口永良部島的研究只說 5 公分以上會翻石頭找食物，沒寫花色。"
+ },
+ {
+  "key": "f5_spotburrfish",
+  "sci": "Chilomycterus reticulatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "漂游期幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": 20,
+   "habitat": "大洋表層，常跟著漂流海藻；成魚在底層",
+   "seenWithAdults": false,
+   "source": "https://fishesofaustralia.net.au/home/species/777"
+  },
+  "note": "約 20 公分（標準長）以前都在大洋漂游，所以潛水的礁區看不到；沒有下限，範圍留空。FAO 也寫 20 公分。"
+ },
+ {
+  "key": "orangespine",
+  "sci": "Naso lituratus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚平常的灰褐色",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://www.monaconatureencyclopedia.com/naso-lituratus-2/?lang=en"
+  },
+  "note": "體長未查到。"
+ },
+ {
+  "key": "linedsweet",
+  "sci": "Plectorhinchus lineatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    2.25,
+    20
+   ],
+   "changesAtCm": null,
+   "habitat": "淺而有遮蔽的礁，單獨；成魚在較深的內外礁坡",
+   "seenWithAdults": null,
+   "source": "https://dn790006.ca.archive.org/0/items/biostor-110022/biostor-110022.pdf"
+  },
+  "note": "2.25–20 公分（標準長）是日本學者畫出整個變色過程的範圍，不全是幼魚花色；4.1 公分的模式標本是橫的縱帶，畫幼魚宜取小的一端。變色體長隨地點和環境不同。棲地出自維基。"
+ },
+ {
+  "key": "n45_tubastraea",
+  "sci": "Tubastraea coccinea",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "橘紅色型，帶黃色觸手（沿用原本的圖）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "玫瑰紅型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "沒有查到比例；玫瑰紅型沒有頻率。"
+ },
+ {
+  "key": "n45_lobophyllia",
+  "sci": "Lobophyllia hemprichii",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "褐色、中間淡色型",
+    "share": null,
+    "words": "多半是深淺不同的褐色，中間常較淡",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.marinelifephotography.com/corals/lobophylliidae/lobophyllia-hemprichii.htm",
+    "strength": "guide"
+   },
+   {
+    "form": "綠邊紅心型",
+    "kind": "morphs",
+    "share": null,
+    "words": "陰暗處有時帶螢光紅或綠",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.marinelifephotography.com/corals/lobophylliidae/lobophyllia-hemprichii.htm",
+    "strength": "guide"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "sailfin",
+  "sci": "Zebrasoma velifer",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    5.7,
+    5.7
+   ],
+   "changesAtCm": null,
+   "habitat": "淺而有遮蔽的礁，單獨；有時在混濁水域",
+   "seenWithAdults": null,
+   "source": "https://www.science.nus.edu.sg/wp-content/uploads/sites/11/2024/03/NIS-2023-0107.pdf"
+  },
+  "note": "5.72 公分（標準長）是新加坡的一隻幼魚；幾公分變色未查到。棲地出自維基和 Animal Diversity Web。"
+ },
+ {
+  "key": "f2_twospotsnap",
+  "sci": "Lutjanus biguttatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/Lutjanus_biguttatus"
+  },
+  "note": "體長未查到。"
+ },
+ {
+  "key": "f3_duskywrasse",
+  "sci": "Halichoeres marginatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雄魚（終端相，沿用原本的圖）",
+    "share": null,
+    "words": "大型終期雄魚在離岸處佔臨時領地；沒有終期和初期的比例",
+    "basis": "species",
+    "where": "日本口永良部島",
+    "n": null,
+    "region": "",
+    "source": "https://www.jstage.jst.go.jp/article/jji1950/40/3/40_3_351/_article/-char/en",
+    "strength": "paper"
+   },
+   {
+    "form": "雌魚（初期相）",
+    "kind": "sex",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    3.3,
+    3.3
+   ],
+   "changesAtCm": null,
+   "habitat": "暴露的外礁平台",
+   "seenWithAdults": null,
+   "source": "https://www.asahi-net.or.jp/~tj6m-etu/fphoto/kanokobela.htm"
+  },
+  "note": "3.3 公分是採集的一隻（個人網站）；科博館 3.8 公分（標準長）的照片已標為初期相。棲地出自 FishBase。口永良部島的研究說天生的雄魚約佔全部 4.9%，那不是終期相的比例。"
+ },
+ {
+  "key": "f3_filamentflasher",
+  "sci": "Paracheilinus filamentosus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雄魚平常的樣子",
+    "share": null,
+    "words": "產卵群是一到兩隻雄魚",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishesofaustralia.net.au/home/species/2307",
+    "strength": "guide"
+   },
+   {
+    "form": "雌魚",
+    "kind": "sex",
+    "share": null,
+    "words": "一群較小的雌魚；沒有數字，雌魚明顯較多",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishesofaustralia.net.au/home/species/2307",
+    "strength": "guide"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "n32_pencilwrasse",
+  "sci": "Hologymnosus doliatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雄魚（SPEC 指定）",
+    "share": null,
+    "words": "單獨、有領域，守一大片礁",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Hologymnosus_doliatus",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "雌魚（初期相）",
+    "kind": "sex",
+    "share": null,
+    "words": "通常成小群",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Hologymnosus_doliatus",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    3.3,
+    3.3
+   ],
+   "changesAtCm": null,
+   "habitat": "成群貼近底部；成魚游得較高",
+   "seenWithAdults": null,
+   "source": "https://ir.kagoshima-u.ac.jp/record/14160/files/9784905464136_6.pdf"
+  },
+  "note": "出自鹿兒島大學的奄美群島魚類圖鑑（標準長）；標本沒有標「幼魚」，是我依體長和同頁的幼魚描述推的。3.27 公分一隻。棲地出自 FishBase。"
+ },
+ {
+  "key": "n32_redbeltanthias",
+  "sci": "Pseudanthias rubrizonatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雄魚（SPEC 指定）",
+    "share": 0.12,
+    "words": "推算：同屬的金擬花鮨一雄配 5–10 雌（雄魚 9–17%），取一雄配 7.5 雌",
+    "basis": "genus",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Sea_goldie",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "雌魚",
+    "kind": "sex",
+    "share": 0.88,
+    "words": "推算：0.83–0.91",
+    "basis": "genus",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Sea_goldie",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "本種維基寫大群裡再分小群，每群通常一隻雄魚和數隻雌魚，沒有數字。"
+ },
+ {
+  "key": "n37_russellsnap",
+  "sci": "Lutjanus russellii",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    2.8,
+    22
+   ],
+   "changesAtCm": null,
+   "habitat": "紅樹林河口和溪流下游；成魚在離岸礁，多在 20 公尺以下",
+   "seenWithAdults": false,
+   "source": "https://researchonline.jcu.edu.au/24125/2/02whole.pdf"
+  },
+  "note": "2.8–22 公分（尾叉長）是澳洲河口籠具捕到的範圍，作者認為都是未成熟魚；四條縱帶幾公分消失未查到，畫縱帶幼魚宜取小的一端。印度洋成魚另有 7–8 條金褐細紋。棲地出自 FishBase。"
+ }
+]
