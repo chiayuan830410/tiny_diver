@@ -118,10 +118,11 @@ function renderDex(thisGame: string[]): void {
   const live = SPECIES.filter(s => !s.parked), total = live.length, box = $('dex'), have = live.filter(s => all.has(s.key)).length;   // 暫時不出現的生物不算進圖鑑
   { const L0 = RES.res[0]?.log, tt = document.getElementById('resTitle'); if (tt && L0) tt.innerHTML = (L0.seed < 0 ? '上岸結算' : '上船結算') + (L0.night ? '<small>（夜潛）</small>' : ''); }
   $('dexTitle').textContent = `圖鑑 ${have}／${total}` + (fresh.size ? `（這一局新解鎖 ${fresh.size} 種）` : '');
-  box.textContent = '';
+  closeDexMore(); box.textContent = '';
   dexNo().forEach((no, key) => {
     const got = all.has(key), cell = dexCell(key, no, got);
     cell.className = fresh.has(key) ? 'new' : got ? 'ok' : 'no';
+    if (got) { cell.dataset.key = key; cell.tabIndex = 0; cell.setAttribute('role', 'button'); cell.setAttribute('aria-expanded', 'false'); }
     box.appendChild(cell);
   });
 }
@@ -138,6 +139,46 @@ function dexCell(key: string, no: number, got: boolean, maxSc = 2, maxW = 50, ma
   num.textContent = 'No.' + String(no).padStart(3, '0');
   cell.append(num, cvs, got ? SPECIES[i].name : '？？？');
   return cell;
+}
+
+/* ---------- 圖鑑的一格點開：下面展開那一種的詳細資料 ---------- */
+type DexInfo = Record<string, { sci: string; rows: [string, string][] }>;
+let dexInfo: Promise<DexInfo> | null = null, moreFor: HTMLElement | null = null;
+/** 第一次點開才下載：大部分的人玩一局不會點，不要拖慢進遊戲 */
+function loadDexInfo(): Promise<DexInfo> {
+  return dexInfo ??= fetch(new URL('../dex.json' + new URL(import.meta.url).search, import.meta.url)).then(r => { if (!r.ok) throw new Error('dex.json ' + r.status); return r.json() as Promise<DexInfo>; }).catch(e => { dexInfo = null; throw e; });
+}
+function closeDexMore(): void {
+  document.getElementById('dexMore')?.remove();
+  moreFor?.classList.remove('open'); moreFor?.setAttribute('aria-expanded', 'false'); moreFor = null;
+}
+async function openDexMore(cell: HTMLElement): Promise<void> {
+  closeDexMore();
+  const key = cell.dataset.key!, s = SPECIES.find(x => x.key === key)!, box = document.createElement('section');
+  const el = (tag: string, text: string) => { const e = document.createElement(tag); e.textContent = text; return e; };
+  box.id = 'dexMore'; box.classList.toggle('fresh', cell.classList.contains('new'));
+  const pic = dexCell(key, dexNo().get(key)!, true, 6, 180, 110), head = el('h4', s.name), list = document.createElement('dl'), close = el('button', '收起');
+  const fill = (rows: [string, string][]) => list.replaceChildren(...rows.flatMap(([k, v]) => [el('dt', k), el('dd', v)]));
+  pic.className = 'pic'; pic.lastChild!.remove();
+  fill([['', '讀取中…']]);
+  box.append(pic, head, list, close);
+  cell.after(box); cell.classList.add('open'); cell.setAttribute('aria-expanded', 'true'); moreFor = cell;
+  const money: [string, string] = ['摸到', (s.fine ? '+' + fmt(s.fine) : '沒有分') + (s.isProtected ? '（保育類）' : '')];
+  try {
+    const d = (await loadDexInfo())[key];
+    if (d?.sci) head.append(el('small', d.sci));
+    fill([...(d?.rows ?? []), money]);
+  } catch { fill([money, ['', '詳細資料讀不到，請檢查網路後再點一次']]); }
+  if (moreFor === cell) box.scrollIntoView({ block: 'nearest' });
+}
+export function initDexMore(): void {
+  const toggle = (e: Event) => {
+    const t = e.target as HTMLElement, cell = t.closest<HTMLElement>('#dex > [data-key]');
+    if (cell) { if (cell === moreFor) closeDexMore(); else void openDexMore(cell); }
+    else if (t.closest('#dexMore button')) { const c = moreFor; closeDexMore(); c?.focus(); }
+  };
+  $('dex').addEventListener('click', toggle);
+  $('dex').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && (e.target as HTMLElement).dataset.key) { e.preventDefault(); toggle(e); } });
 }
 
 /* ---------- 日誌裡的生物名字：滑鼠停上去（手機是點一下），旁邊浮出那一種的圖鑑 ---------- */

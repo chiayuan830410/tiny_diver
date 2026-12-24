@@ -7,7 +7,7 @@ import { resize } from './client/view.js';
 import { drawGame } from './client/render.js';
 import { drawIdle, drawResult, RES } from './client/scenes.js';
 import { updateHud, updateNetHud } from './client/hud.js';
-import { showScreen, menuMsg, updateTouchUI, showResultPage, initDexCard, showRules, editName, endEditName, inviteUrl, showInvite } from './client/ui.js';
+import { showScreen, menuMsg, updateTouchUI, showResultPage, initDexCard, initDexMore, showRules, editName, endEditName, inviteUrl, showInvite } from './client/ui.js';
 import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet, rename } from './client/net.js';
 import * as terrain from './terrain.js';
 import * as rules from './rules.js';
@@ -30,6 +30,7 @@ async function copyInvite(id: string, done: string, failed: string): Promise<voi
 $('btnCopy').onclick = () => copyInvite('btnCopy', '已複製，貼給朋友就能加入', '複製失敗，請長按下面的連結');
 $('btnCopy2').onclick = () => copyInvite('btnCopy2', '已複製', '複製失敗');
 initDexCard();
+initDexMore();
 $('resTabs').querySelectorAll('button').forEach((b, i) => { (b as HTMLElement).onclick = () => showResultPage(i); });
 $('ruleTabs').querySelectorAll('button').forEach((b, i) => { b.onclick = () => showRules(i); });
 // 全螢幕：Android 等觸控裝置在按開始的那一下自動進；iPhone 不讓網頁自己進，只能提示「加入主畫面」

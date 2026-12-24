@@ -1337,3 +1337,12 @@ test('腫紋葉海牛：深度 3～30 公尺，船潛的礁石上也遇得到（
     assert.ok(n / N > 0.7 && n / N < 2, `船潛白天一局平均 ${(n / N).toFixed(2)} 隻`);
   } finally { terrainLab.leftBare = true; }
 });
+
+test('圖鑑的詳細資料：每一種都有學名和內容，不會出現給開發的人看的查證說明（規格第 10 節）', () => {
+  const dex = JSON.parse(readFileSync(new URL('../dist/js/dex.json', import.meta.url), 'utf8')) as Record<string, { sci: string; rows: [string, string][] }>;
+  for (const s of SPECIES) {
+    const d = dex[s.key];
+    assert.ok(d?.sci && d.rows.length > 0, s.name + '沒有詳細資料');
+    for (const [k, v] of d.rows) assert.ok(v && !/頁面|沒寫|沒查到|原文|遊戲|FishBase|SeaLifeBase/.test(v), `${s.name}的${k}：${v}`);
+  }
+});

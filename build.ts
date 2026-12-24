@@ -4,6 +4,7 @@ import { build } from 'esbuild';
 import { readdirSync, statSync, rmSync, mkdirSync, readFileSync, writeFileSync, cpSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { join } from 'node:path';
+import { dexInfo } from './tools/dex.ts';
 
 // 版本（v2.0.7 這種）：前兩個數字寫在 package.json 的 release，由人決定什麼時候進位；
 // 最後一個數字是「release 那一行上次被改之後」有幾個 commit，所以一進位就從頭數，也不用記在檔案裡（規格 12「版本號」）。
@@ -19,6 +20,7 @@ const STATIC = ['manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png',
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(`${OUT}/js`, { recursive: true });
 writeFileSync(`${OUT}/js/version.json`, JSON.stringify({ version: VER }) + '\n');   // 測試和工具從這裡讀現在是哪一版
+writeFileSync(`${OUT}/js/dex.json`, JSON.stringify(dexInfo()));
 await build({ entryPoints: walk('src'), outdir: `${OUT}/js`, outbase: 'src', format: 'esm', target: 'es2020', bundle: false, sourcemap: true, logLevel: 'warning' });
 {   // PeerJS 的 reliable:false 只有「不照順序」，還是會重傳；補上 maxRetransmits:0 才是掉了就算了（規格 1「兩條通道」）
   const src = readFileSync('node_modules/peerjs/dist/peerjs.min.js', 'utf8'), from = 'r={ordered:!!e.reliable}', to = 'r=e.reliable?{ordered:!0}:{ordered:!1,maxRetransmits:0}';

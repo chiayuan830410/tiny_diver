@@ -346,6 +346,17 @@ html.zoomed,html.zoomed body{touch-action:pinch-zoom}html.zoomed #panel{touch-ac
 #scrResult #resJoin{grid-area:join;padding:4px 12px 2px}
 #resFoot{grid-area:foot;padding:7px 12px 9px}#scrResult #resFoot button{height:42px}
 }
+/* 圖鑑點開的詳細資料：佔滿一整排；dense 讓後面的格子補滿被點那一排剩下的空位 */
+#dex{grid-auto-flow:row dense}
+#dex>[data-key]{cursor:pointer}#dex>div.open,#dex>div.open.new{background:#ffd400;color:#1c1500}#dex>div.open b{color:#1c1500}
+#dex #dexMore{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;padding:12px;background:#05182d;border:2px solid #ffd400;color:#fff;font-size:15px;line-height:1.55}
+#dex #dexMore.fresh{order:-1}
+#dex #dexMore .pic{grid-row:1/4;padding:0;background:none;outline:0}
+#dex #dexMore canvas{box-sizing:content-box;max-width:none;max-height:none;margin:4px 0;padding:10px;background:#2f7fb0}
+#dexMore h4{margin:0;font-size:19px;color:#ffd400}#dexMore h4 small{margin-left:8px;font-size:13px;font-weight:400;font-style:italic;color:#a9c4e0}
+#dexMore dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:0}#dexMore dt{color:#9fc2e6;white-space:nowrap}#dexMore dd{margin:0;overflow-wrap:anywhere}
+#scrResult #dexMore button{justify-self:end;width:auto;height:40px;margin:4px 0 0;padding:0 18px;font-size:15px}
+@media (max-width:639.9px){#dex #dexMore{grid-template-columns:minmax(0,1fr)}#dex #dexMore .pic{grid-row:auto}#dex #dexMore canvas{margin:4px auto}}
 </style>
 </head>
 <body>
