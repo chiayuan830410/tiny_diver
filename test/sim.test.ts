@@ -1198,6 +1198,10 @@ test('住在礁石洞裡的（爪哇裸胸鯙）：被摸原地縮回去；只�
   assert.ok(q.dead, '吃到了'); assert.ok(out > 4, '有離開洞 ' + out); assert.equal(c.st, 'idle'); assert.ok(Math.hypot(c.x - x0, c.y - y0) < 1.5, '回到洞口');
 });
 
+test('會咬人的裸胸鯙，醫藥費照體型排：爪哇和大斑 10 萬、黃邊鰭 9 萬、波紋 8 萬（規格 8.5 物種表）', () => {
+  assert.deepEqual(['moray', 'honeycomb', 'yellowedge', 'f2_undulatedmoray'].map(k => SPECIES[SP[k]].bite!.cost), [100, 100, 90, 80]);
+});
+
 test('其他裸胸鯙什麼時候獵食照各自的來源：七種只在夜潛，白口和黃邊鰭白天也會；吃完回到自己的洞（規格 8.4 捕食）', () => {
   const hunts = (key: string, night: boolean) => {
     const g = mk(); const d = me(g); d.x = -400; d.y = S - 60; g.coach.x = -900; g.night = night;
