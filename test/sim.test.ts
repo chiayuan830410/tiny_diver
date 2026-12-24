@@ -211,6 +211,17 @@ test('被摸的反應：躲起來、噴墨、鼓起來、上水面再回來', ()
   assert.ok(top <= 7.5, '海龜游到水面'); assert.equal(tur.st, 'idle', '換完氣回到海床'); assert.ok(!solidAt(7, tur.x, tur.y, T.hw, T.hh) && groundY(7, tur.x) - tur.y < 30, 'y=' + tur.y);
 });
 
+test('棘冠海星白天多半躲著：白天看得到的大約是夜潛的四分之一（規格 8.3）', () => {
+  const N = 400, n = [0, 0];
+  for (let k = 0; k < N; k++) for (const night of [false, true]) {
+    const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], 1 + k * 13, night); for (let i = 1; i <= R.CELLS_PER_DIVE; i++) spawnCell(g, i);
+    n[+night] += g.cr.filter(c => c.sp === SP.cots).length;
+  }
+  assert.ok(n[1] > 100, `夜潛 ${N} 局有 ${n[1]} 隻`);
+  const ratio = n[0] / n[1];
+  assert.ok(ratio > 0.15 && ratio < 0.4, `白天 ${n[0]} 隻、夜潛 ${n[1]} 隻，比例 ${ratio.toFixed(2)}（應該約 ${R.COTS_DAY_SHARE.toFixed(2)}）`);
+});
+
 test('淺海狐鯊很少跳：一局海底的時間內最多跳一次（規格 8.4 水面上的動作）', () => {
   const every = SPECIES[SP.thresher].leapEvery!;
   assert.ok(every[0] > R.BOTTOM_T, `最短間隔 ${every[0]} 秒要比一局海底 ${R.BOTTOM_T} 秒長`);

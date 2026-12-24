@@ -1,7 +1,7 @@
 // 生物在哪裡出現：跟著棲地（海床每 40px 一格的小地形、每 480px 一處的大地形）生成，每格只生成一次。
 // 魚群不是一個東西：school() 只是在同一個地方放下很多隻單獨的魚，之後怎麼游由每隻自己決定（見 boids.ts）。
 import { SPECIES, SP, denOut } from '../species.js';
-import { RARITY, CELLS_PER_DIVE, FLOOR_SHIFT, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P, DEN_WALL, DEN_SEARCH } from '../rules.js';
+import { RARITY, CELLS_PER_DIVE, FLOOR_SHIFT, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P, DEN_WALL, DEN_SEARCH, COTS_DAY_SHARE } from '../rules.js';
 import { feature, lmAt, groundY, ZONE, roofGap, floorGap, solidAt, sandY, coralAt, floorY, denRock, denFace } from '../terrain.js';
 import { hash, rnd } from '../util.js';
 import { rand, clamp } from '../util.js';
@@ -254,7 +254,7 @@ export function spawnCell(g: Game, i: number): void {
   const full = crowded(g, cx);
   if (full) { /* 夠多了 */ }
   else if (F.k === 'coral') {
-    if (R() < 0.06) still(g, 'cots', F.x + 5, top - 3);
+    if (R() < 0.06 * (g.night ? 1 : COTS_DAY_SHARE)) still(g, 'cots', F.x + 5, top - 3);   // 白天多半躲在珊瑚底下，看得到的少
     if (R() < 0.12) hover(g, 'farmer', F.x + 12, top - 4, 2);
     if (R() < 0.08) school(g, 'cardinal', F.x + 6, top - 5, undefined, 4);
     if (R() < 0.04) hover(g, 'regal', F.x + 20, top - 9, 4);
