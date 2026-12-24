@@ -46,8 +46,9 @@ export function updateHud(now: number): void {
   const list = [...S.divers.values()].sort((a, b) => b.score - a.score);
   $('scores').innerHTML = list.map(d => {
     const p = S.roster.find(q => q.id === d.id) ?? { name: '?', ci: 0 };
-    return `<div class="${d.id === S.myId ? 'me' : ''}"><i style="background:${COLORS[p.ci]}"></i>${esc(p.name)} ${fmt(d.score)}</div>`;
+    return `<div class="${d.id === S.myId ? 'me' : ''}"><i style="background:${COLORS[p.ci]}"></i><span class="nm">${esc(p.name)} </span>${fmt(d.score)}</div>`;
   }).join('');
+  $('hud').classList.toggle('solo', list.length < 2);   // 手機上只有自己時不顯示排名：自己的分數資訊列已經有了
   ($('airbar').firstElementChild as HTMLElement).style.width = S.air / AIR_START * 100 + '%';
   $('airbar').classList.toggle('low', S.air <= WARN_AIR);
   $('airtxt').textContent = `殘壓 ${Math.ceil(S.air)} bar`;
