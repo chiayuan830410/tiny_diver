@@ -1198,6 +1198,16 @@ test('住在礁石洞裡的（爪哇裸胸鯙）：被摸原地縮回去；只�
   assert.ok(q.dead, '吃到了'); assert.ok(out > 4, '有離開洞 ' + out); assert.equal(c.st, 'idle'); assert.ok(Math.hypot(c.x - x0, c.y - y0) < 1.5, '回到洞口');
 });
 
+test('住洞的鯙都會張嘴呼吸：每一種都指定了嘴巴那一格，而且那一格在頭那一端、圖上有畫東西（規格 8.4「躲起來」）', () => {
+  const dens = SPECIES.filter(s => s.den); assert.equal(dens.length, 10);
+  for (const s of dens) {
+    assert.ok(s.mouth, s.name + ' 沒有指定嘴巴');
+    const [x, y] = s.mouth, w = s.rows[0].length, raw = s.left ? w - 1 - x : x;   // mouth 是朝右的圖上的位置
+    assert.ok(s.rows[y][raw] !== '.', s.name + ' 嘴巴那一格是空的');
+    assert.ok(x >= w - 4, s.name + ' 嘴巴要在頭那一端');
+  }
+});
+
 test('會咬人的裸胸鯙，醫藥費照體型排：爪哇和大斑 10 萬、黃邊鰭 9 萬、波紋 8 萬、白口 5 萬（規格 8.4 受傷）', () => {
   assert.deepEqual(['moray', 'honeycomb', 'yellowedge', 'f2_undulatedmoray', 'whitemouth'].map(k => SPECIES[SP[k]].bite!.cost), [100, 100, 90, 80, 50]);
 });
