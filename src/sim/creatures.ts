@@ -225,7 +225,7 @@ function tryHunt(g: Game, c: Creature, s: Species): void {
   const P = s.prey!;
   if (c.pcd < 0) c.pcd = rand(2, P.cd[1]);
   if ((c.pcd -= 0.25) > 0) return;
-  let best = P.range, prey: Creature | null = null;
+  let best = s.hw + P.reach, prey: Creature | null = null;   // 距離從身體中心量：半個身長加上鼻子前面的 reach
   for (const q of preyOf(g, P.keys)) {
     if (q.dead || q.st === 'hide' || q.st === 'dive' || q.st === 'leap') continue;
     const dd = Math.hypot(q.x - c.x, q.y - c.y);
