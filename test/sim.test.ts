@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import type { Creature, Game } from '../src/sim/types.js';
 import type { Species } from '../src/species.js';
 import type { Landmark } from '../src/terrain.js';
+import { readSize } from '../tools/size-text.ts';
 // 建置出來的 dist/js/ 彼此用 '?v=版本號' 互相 import；測試也要用同一個網址載入，才是同一份模組（改 SPECIES 之類的資料時，遊戲裡看到的才是同一份）。
 // 網址是執行時才組出來的，TypeScript 不知道是哪個檔案，所以標明型別來自同名的 src/
 const V = '?v=' + JSON.parse(readFileSync(new URL('../dist/js/version.json', import.meta.url), 'utf8')).version;
@@ -475,14 +476,14 @@ test('清潔站和吸附只留有文獻的：汙翅真鯊不去清潔站、長�
   assert.ok(visit('napo', 'shrimp') > 60, '曲紋唇魚照舊會給清潔蝦清');
 });
 
-test('生物畫多大：長邊照身長的曲線，豆丁海馬 5 像素、曲紋唇魚 18、隆頭鸚哥魚 20 像素、大翅鯨 150 像素；群體生物和沒有體長的不動', async () => {
+test('生物畫多大：長邊照身長的曲線，豆丁海馬 5 像素、曲紋唇魚 18、隆頭鸚哥魚 22 像素、大翅鯨 150 像素；群體生物和沒有體長的不動', async () => {
   const { SIZES } = await import('../dist/js/sizes.js' + V) as typeof import('../src/sizes.js');
   const { bodyPx } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
   const INFO = JSON.parse(readFileSync(new URL('../tools/info/info.json', import.meta.url), 'utf8')) as Record<string, { sci: string }>;   // 用學名找物種，不用中文名
   const long = (k: string) => { const s = SPECIES[SP[k]]; return Math.max(s.rows.length, ...s.rows.map(r => r.length)); };
   const key = (sci: string) => { const hit = Object.entries(INFO).find(([, v]) => v.sci === sci); assert.ok(hit, sci); return hit[0]; };
   assert.equal(long(key('Hippocampus bargibanti')), 5, '豆丁海馬'); assert.equal(long(key('Megaptera novaeangliae')), 150, '大翅鯨');
-  assert.equal(long(key('Bolbometopon muricatum')), 20, '隆頭鸚哥魚'); assert.equal(long(key('Cheilinus undulatus')), 18, '曲紋唇魚');
+  assert.equal(long(key('Bolbometopon muricatum')), 22, '隆頭鸚哥魚'); assert.equal(long(key('Cheilinus undulatus')), 18, '曲紋唇魚');
   assert.ok(Math.abs(bodyPx(65) - 19) < 0.01, '中間的基準點：65 公分 19 像素');
   let n = 0;
   for (const s of SPECIES) {
@@ -493,6 +494,21 @@ test('生物畫多大：長邊照身長的曲線，豆丁海馬 5 像素、曲�
   }
   assert.ok(n > 900, '有體長資料的種數：' + n);
   assert.ok(long(key('Gymnothorax javanicus')) > long(key('Gymnothorax pictus')), '最大的鯙畫得比小型的鯙長');
+});
+
+test('體型文字的讀法：常見的說法都認得、範圍取中間、部位的數字不會蓋過整隻的', () => {
+  const read = (text: string) => { const { common, max } = readSize(text); return common != null ? [common, 'common'] : [max, 'max']; };
+  assert.deepEqual(read('最大 60 公分，平均 40 公分'), [40, 'common'], '平均');
+  assert.deepEqual(read('一般 35～40 公分，最大 60 公分'), [37.5, 'common'], '一般，範圍取中間');
+  assert.deepEqual(read('常見 25～38 公分'), [31.5, 'common'], '只寫範圍，不會退回去抓 38 當最大');
+  assert.deepEqual(read('常見 1.5-2 公尺'), [175, 'common'], '範圍的單位兩個數字共用');
+  assert.deepEqual(read('最大約 40 公分，平均不到 30 公分'), [40, 'max'], '「不到」是上限，不是平均');
+  assert.deepEqual(read('最大全長 70 公分；盤寬常見 30 公分'), [70, 'max'], '整隻的寫在前面，後面的盤寬不讀');
+  assert.deepEqual(read('最大 330 公分（全長，含尾巴），盤寬平均 180 公分'), [330, 'max'], '逗號隔開的也一樣');
+  assert.deepEqual(read('最大全長 82 公分；外套膜最長 50 公分，常見 30 公分'), [82, 'max'], '部位後面接著的常見值也是在講部位');
+  assert.deepEqual(read('背甲最大 105 公分，常見 90 公分'), [90, 'common'], '整句只有部位的，照舊讀');
+  assert.deepEqual(read('最大 10 公分（殼長），常見 8 公分'), [8, 'common'], '括號裡只是註明量法，後面的常見值照讀');
+  assert.deepEqual(readSize(''), { common: null, max: null }, '沒有資料');
 });
 
 test('䲟魚貼著宿主走，被摸會鬆開，之後再貼回去', () => {

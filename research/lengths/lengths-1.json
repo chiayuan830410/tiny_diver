@@ -1,0 +1,2901 @@
+[
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "turtle",
+  "name": "綠蠵龜",
+  "sci": "Chelonia mydas",
+  "storedText": "背甲最大 105 公分，常見 90 公分",
+  "parsed": [
+   90,
+   "common"
+  ],
+  "drawnCm": 90,
+  "measures": "背甲長 CL",
+  "sourceMaxCm": "105 CL",
+  "sourceCommonCm": "90 CL",
+  "equalsLongSide": false,
+  "status": "change",
+  "suggestedText": "成體全長約 108 公分（推算：背甲長加頭長）；背甲最大 105 公分，常見 90 公分",
+  "suggestedParsed": [
+   108.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 108.0,
+  "reason": "90 是背甲長，不含頭。找不到頭到尾的全長；FAO 寫頭長約背甲長的 20%，90 × 1.2 = 108（沒算脖子和尾巴，所以偏保守）",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "inferred",
+  "sources": [
+   "https://www.sealifebase.se/summary/Chelonia-mydas.html",
+   "https://fao.org/docrep/pdf/009/t0244e/T0244E04.pdf"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "hawksbill",
+  "name": "玳瑁",
+  "sci": "Eretmochelys imbricata",
+  "storedText": "最大背甲長 90 公分，常見 80 公分，最重 120 公斤",
+  "parsed": [
+   80,
+   "common"
+  ],
+  "drawnCm": 80,
+  "measures": "背甲長 CL",
+  "sourceMaxCm": "90 CL",
+  "sourceCommonCm": "80 CL",
+  "equalsLongSide": false,
+  "status": "change",
+  "suggestedText": "成體全長約 102 公分（推算：背甲長加頭長）；最大背甲長 90 公分，常見 80 公分，最重 120 公斤",
+  "suggestedParsed": [
+   102.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 102.0,
+  "reason": "80 是背甲長，不含頭。找不到頭到尾的全長；FAO 寫頭長平均是背甲長的 27.6%，80 × 1.276 = 102（沒算脖子和尾巴）",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "inferred",
+  "sources": [
+   "https://www.sealifebase.se/summary/Eretmochelys-imbricata.html",
+   "https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "whale",
+  "name": "鯨鯊",
+  "sci": "Rhincodon typus",
+  "storedText": "雄性最大 17 公尺、雌性 20 公尺，常見 10 公尺",
+  "parsed": [
+   1000,
+   "common"
+  ],
+  "drawnCm": 1000,
+  "measures": "TL",
+  "sourceMaxCm": "1700 TL（雄）／2000 TL（雌）",
+  "sourceCommonCm": "1000 TL",
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Rhincodon-typus.html"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "manta",
+  "name": "阿氏前口蝠鱝",
+  "sci": "Mobula alfredi",
+  "storedText": "盤寬最大 450 公分（形態段寫約 550 公分）",
+  "parsed": [
+   450,
+   "max"
+  ],
+  "drawnCm": 279.0,
+  "measures": "盤寬 DW",
+  "sourceMaxCm": "450 DW（內文寫最大約 550）",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "change",
+  "suggestedText": "盤寬常見 325 公分（一般 300～350 的中間）；最大 450 公分（形態段寫約 550 公分）",
+  "suggestedParsed": [
+   325.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 325.0,
+  "reason": "沒有常見值，現在用最大 × 0.62 = 279。維基寫一般 3～3.5 公尺。盤寬就是長邊：盤寬是盤長的 2.2～2.4 倍、完整尾巴約盤長的 123%，全長 ≈ 盤寬的 0.93～1.01 倍（FishBase 的比例算的）",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source（只有維基）",
+  "sources": [
+   "https://www.fishbase.se/summary/Mobula-alfredi.html",
+   "https://en.wikipedia.org/wiki/Reef_manta_ray",
+   "https://fishbase.ca/summary/Manta-alfredi"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "n42_oceanicmanta",
+  "name": "雙吻前口蝠鱝",
+  "sci": "Mobula birostris",
+  "storedText": "最大寬 910 公分",
+  "parsed": [
+   910,
+   "max"
+  ],
+  "drawnCm": 564.2,
+  "measures": "盤寬 DW",
+  "sourceMaxCm": "910 DW",
+  "sourceCommonCm": "450 DW",
+  "equalsLongSide": true,
+  "status": "change",
+  "suggestedText": "盤寬最大 910 公分，常見 450 公分",
+  "suggestedParsed": [
+   450.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 450.0,
+  "reason": "來源有常見盤寬 450，info.json 漏了。盤寬就是長邊：體盤寬是體盤長的 2.2 倍，尾巴比盤寬短（佛羅里達博物館）",
+  "note": null,
+  "commonMissingInInfo": true,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Mobula-birostris.html",
+   "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/manta-ray"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "mobula",
+  "name": "庫氏蝠鱝",
+  "sci": "Mobula kuhlii",
+  "storedText": "最大盤寬 119～120 公分，最重 30 公斤",
+  "parsed": [
+   120,
+   "max"
+  ],
+  "drawnCm": 74.4,
+  "measures": "盤寬 DW",
+  "sourceMaxCm": "119 DW（雄）／120 DW（雌）",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": "盤寬就是長邊：尾巴比體盤短（澳洲魚類資料庫）；FAO 科的比例（盤寬 1.5～1.8 倍盤長、尾 0.5～1.3 倍盤長）算全長約是盤寬的 0.8～1.3 倍，這一種的全長沒查到",
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Mobula-kuhlii.html",
+   "https://fishesofaustralia.net.au/home/species/5778",
+   "https://www.fao.org/4/x2401e/x2401e13.pdf"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "dolphin",
+  "name": "長吻飛旋海豚",
+  "sci": "Stenella longirostris",
+  "storedText": "雄性最大 240 公分、雌性 200 公分，最重 77 公斤",
+  "parsed": [
+   240,
+   "max"
+  ],
+  "drawnCm": 148.8,
+  "measures": "TL",
+  "sourceMaxCm": "240 TL（雄）／200 TL（雌）",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "decision",
+  "suggestedText": "雄性最大 240 公分、雌性 200 公分，最重 77 公斤；雄性成體 183 公分（158～207 的中間）",
+  "suggestedParsed": [
+   183.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 183.0,
+  "reason": "來源只有範圍：Gray 亞種成年雄 5.2～6.8 呎（158～207）、雌 4.6～6.7 呎（140～204）（NOAA）。取中間當常見要 Ken 同意",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.sealifebase.se/summary/Stenella-longirostris.html",
+   "https://www.fisheries.noaa.gov/species/spinner-dolphin"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "humpback",
+  "name": "大翅鯨",
+  "sci": "Megaptera novaeangliae",
+  "storedText": "最大 1890 公分，成體約 1600 公分",
+  "parsed": [
+   1600,
+   "common"
+  ],
+  "drawnCm": 1600,
+  "measures": "全長（「成體 1600 公分」沒標量法；同頁最大是 TL）",
+  "sourceMaxCm": "1890 TL",
+  "sourceCommonCm": "成體 1600",
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": "SeaLifeBase 生物段寫「成體 1600 公分」",
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.sealifebase.se/summary/Megaptera-novaeangliae.html"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "sperm",
+  "name": "抹香鯨",
+  "sci": "Physeter macrocephalus",
+  "storedText": "雄性最大 2400 公分，雌性 1200 公分",
+  "parsed": [
+   2400,
+   "max"
+  ],
+  "drawnCm": 1488.0,
+  "measures": "TL",
+  "sourceMaxCm": "2400 TL（雄）／1200 TL（雌）",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "change",
+  "suggestedText": "雄性最大 2400 公分，雌性 1200 公分；雄性成體約 1600 公分，雌性約 1100 公分",
+  "suggestedParsed": [
+   1600.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 1600.0,
+  "reason": "2400 比其他來源大很多。NOAA：雄約 52 呎（1585）；維基：雄平均 16 公尺、雌 11 公尺，準確量過最大 20.7 公尺",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.sealifebase.se/summary/Physeter-macrocephalus.html",
+   "https://www.fisheries.noaa.gov/species/sperm-whale",
+   "https://en.wikipedia.org/wiki/Sperm_whale"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "orca",
+  "name": "虎鯨",
+  "sci": "Orcinus orca",
+  "storedText": "雄性最大 980 公分，雌性 850 公分",
+  "parsed": [
+   980,
+   "max"
+  ],
+  "drawnCm": 607.6,
+  "measures": "TL",
+  "sourceMaxCm": "980 TL（雄）／850 TL（雌）",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "decision",
+  "suggestedText": "雄性最大 980 公分，雌性 850 公分；雄性成體 700 公分（一般 600～800 的中間）",
+  "suggestedParsed": [
+   700.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 700.0,
+  "reason": "來源只有範圍：雄 600～800、雌 500～700（維基）。取範圍中間當常見要 Ken 同意",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.sealifebase.se/summary/Orcinus-orca.html",
+   "https://en.wikipedia.org/wiki/Orca"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "bluewhale",
+  "name": "藍鯨",
+  "sci": "Balaenoptera musculus",
+  "storedText": "最大 33 公尺，最重 160 公噸",
+  "parsed": [
+   3300,
+   "max"
+  ],
+  "drawnCm": 2046.0,
+  "measures": "TL",
+  "sourceMaxCm": "3300 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": "NOAA：北半球約到 27 公尺、南極約到 33.5 公尺；沒有常見值",
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.sealifebase.se/summary/Balaenoptera-musculus.html",
+   "https://www.fisheries.noaa.gov/species/blue-whale"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "mola",
+  "name": "翻車魨",
+  "sci": "Mola mola",
+  "storedText": "最大 333 公分（全長）",
+  "parsed": [
+   333,
+   "max"
+  ],
+  "drawnCm": 206.5,
+  "measures": "TL",
+  "sourceMaxCm": "333 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": false,
+  "status": "change",
+  "suggestedText": "成體上下鰭尖距約 250 公分，平均全長 180 公分；最大 333 公分（全長）",
+  "suggestedParsed": [
+   250.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 250.0,
+  "reason": "333 是全長，但這種魚的長邊是背鰭尖到臀鰭尖的高度（遊戲的圖也是高大於寬）。維基：成體平均長 1.8 公尺、上下鰭尖距 2.5 公尺",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Mola-mola.html",
+   "https://en.wikipedia.org/wiki/Ocean_sunfish"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "btip",
+  "name": "汙翅真鯊",
+  "sci": "Carcharhinus melanopterus",
+  "storedText": "最大 200 公分",
+  "parsed": [
+   200,
+   "max"
+  ],
+  "drawnCm": 124.0,
+  "measures": "TL",
+  "sourceMaxCm": "200 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": "維基寫一般約 160、佛羅里達博物館寫多在 160 以下（最大 180）；現在畫 124，可以考慮，但 160 比較像上限",
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Carcharhinus-melanopterus.html",
+   "https://en.wikipedia.org/wiki/Blacktip_reef_shark",
+   "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/blacktip-reef-shark/"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "wtip",
+  "name": "灰三齒鯊",
+  "sci": "Triaenodon obesus",
+  "storedText": "最大 213 公分，常見 160 公分",
+  "parsed": [
+   160,
+   "common"
+  ],
+  "drawnCm": 160,
+  "measures": "TL",
+  "sourceMaxCm": "213 TL",
+  "sourceCommonCm": "160 TL",
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Triaenodon-obesus.html"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "grey",
+  "name": "鈍吻真鯊",
+  "sci": "Carcharhinus amblyrhynchos",
+  "storedText": "最大 255 公分",
+  "parsed": [
+   255,
+   "max"
+  ],
+  "drawnCm": 158.1,
+  "measures": "TL",
+  "sourceMaxCm": "255 TL（雄或未分）／172 TL（雌）",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": "維基寫多數不到 190；現在畫 158，合理",
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Carcharhinus-amblyrhynchos.html",
+   "https://en.wikipedia.org/wiki/Grey_reef_shark"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "silvertip",
+  "name": "白邊鰭真鯊",
+  "sci": "Carcharhinus albimarginatus",
+  "storedText": "常見 2 公尺，最大 3 公尺",
+  "parsed": [
+   200,
+   "common"
+  ],
+  "drawnCm": 200,
+  "measures": "來源沒標量法（NG）",
+  "sourceMaxCm": "300 TL",
+  "sourceCommonCm": "200（NG）",
+  "equalsLongSide": "unknown",
+  "status": "label",
+  "suggestedText": "常見 200 公分（來源沒標量法），最大 300 公分（全長）",
+  "suggestedParsed": [
+   200.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 200.0,
+  "reason": "數字不動",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Carcharhinus-albimarginatus.html"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "lemon",
+  "name": "尖齒檸檬鯊",
+  "sci": "Negaprion acutidens",
+  "storedText": "最大 3.8 公尺",
+  "parsed": [
+   380,
+   "max"
+  ],
+  "drawnCm": 235.6,
+  "measures": "TL",
+  "sourceMaxCm": "380 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": "維基寫一般不超過 310；現在畫 236，合理",
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Negaprion-acutidens.html",
+   "https://en.wikipedia.org/wiki/Sicklefin_lemon_shark"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "tiger",
+  "name": "鼬鯊",
+  "sci": "Galeocerdo cuvier",
+  "storedText": "常見 5 公尺",
+  "parsed": [
+   500,
+   "common"
+  ],
+  "drawnCm": 500,
+  "measures": "TL",
+  "sourceMaxCm": "750 TL",
+  "sourceCommonCm": "500 TL",
+  "equalsLongSide": true,
+  "status": "decision",
+  "suggestedText": "最大 750 公分（全長），常見 375 公分（325～425 的中間）",
+  "suggestedParsed": [
+   375.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 375.0,
+  "reason": "來源互相矛盾：FishBase 常見 500；佛羅里達博物館常見 325～425、最大 550",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Galeocerdo-cuvier.html",
+   "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tiger-shark/"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "bull",
+  "name": "低鰭真鯊",
+  "sci": "Carcharhinus leucas",
+  "storedText": "最大 360 公分（雌魚 400 公分）",
+  "parsed": [
+   360,
+   "max"
+  ],
+  "drawnCm": 223.2,
+  "measures": "TL",
+  "sourceMaxCm": "360 TL／400 TL（雌）",
+  "sourceCommonCm": "260 TL",
+  "equalsLongSide": true,
+  "status": "change",
+  "suggestedText": "最大 360 公分（雌魚 400 公分），常見 260 公分（全長）",
+  "suggestedParsed": [
+   260.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 260.0,
+  "reason": "來源有常見 260，info.json 漏了",
+  "note": null,
+  "commonMissingInInfo": true,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Carcharhinus-leucas.html"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "hammer",
+  "name": "路易氏雙髻鯊",
+  "sci": "Sphyrna lewini",
+  "storedText": "最大 430 公分，常見 360 公分（全長）",
+  "parsed": [
+   360,
+   "common"
+  ],
+  "drawnCm": 360,
+  "measures": "TL",
+  "sourceMaxCm": "430 TL",
+  "sourceCommonCm": "360 TL",
+  "equalsLongSide": true,
+  "status": "decision",
+  "suggestedText": "最大 430 公分，常見 250 公分（全長；成熟雌魚）",
+  "suggestedParsed": [
+   250.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 250.0,
+  "reason": "來源互相矛盾：FishBase 常見 360；維基寫成熟雄魚 150～180、雌魚約 250",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Sphyrna-lewini.html",
+   "https://en.wikipedia.org/wiki/Scalloped_hammerhead"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "greathammer",
+  "name": "無溝雙髻鯊",
+  "sci": "Sphyrna mokarran",
+  "storedText": "最大 610 公分，常見 370 公分（全長）",
+  "parsed": [
+   370,
+   "common"
+  ],
+  "drawnCm": 370,
+  "measures": "TL",
+  "sourceMaxCm": "610 TL",
+  "sourceCommonCm": "370 TL",
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Sphyrna-mokarran.html"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "thresher",
+  "name": "淺海狐鯊",
+  "sci": "Alopias pelagicus",
+  "storedText": "最大 428 公分，常見 276 公分（全長）",
+  "parsed": [
+   276,
+   "common"
+  ],
+  "drawnCm": 276,
+  "measures": "TL",
+  "sourceMaxCm": "428 TL／383 TL（雌）",
+  "sourceCommonCm": "276 TL",
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Alopias-pelagicus.html"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "nurse",
+  "name": "鏽鬚鯊",
+  "sci": "Nebrius ferrugineus",
+  "storedText": "最大 320 公分，常見 250 公分",
+  "parsed": [
+   250,
+   "common"
+  ],
+  "drawnCm": 250,
+  "measures": "TL",
+  "sourceMaxCm": "320 TL",
+  "sourceCommonCm": "250 TL",
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Nebrius-ferrugineus.html"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "zebra",
+  "name": "大尾虎鯊",
+  "sci": "Stegostoma tigrinum",
+  "storedText": "最大 354 公分（全長），出生 20～26 公分",
+  "parsed": [
+   354,
+   "max"
+  ],
+  "drawnCm": 219.5,
+  "measures": "TL",
+  "sourceMaxCm": "354 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "decision",
+  "suggestedText": "最大 250 公分（全長），出生 20～26 公分",
+  "suggestedParsed": [
+   250.0,
+   "max"
+  ],
+  "suggestedDrawnCm": 155.0,
+  "reason": "來源互相矛盾：FishBase、澳洲魚類資料庫最大 354；維基寫 250，說 350 那筆沒有證實",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Stegostoma-tigrinum.html",
+   "https://en.wikipedia.org/wiki/Zebra_shark",
+   "https://fishesofaustralia.net.au/home/species/1978"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "ray",
+  "name": "藍斑條尾魟",
+  "sci": "Taeniura lymma",
+  "storedText": "盤寬最大 35 公分；全長約 70 公分",
+  "parsed": [
+   35,
+   "max"
+  ],
+  "drawnCm": 21.7,
+  "measures": "盤寬 DW",
+  "sourceMaxCm": "35 DW（內文寫全長約 70 TL）",
+  "sourceCommonCm": null,
+  "equalsLongSide": false,
+  "status": "change",
+  "suggestedText": "全長最大 70 公分；盤寬最大 35 公分",
+  "suggestedParsed": [
+   70.0,
+   "max"
+  ],
+  "suggestedDrawnCm": 43.4,
+  "reason": "35 是盤寬，不含尾巴。全長約 70（FishBase、佛羅里達博物館；維基寫 80）。sizes.ts 抓了「盤寬最大 35」，沒抓後面的「全長約 70」",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Taeniura-lymma.html",
+   "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bluespotted-ribbontail-ray",
+   "https://en.wikipedia.org/wiki/Bluespotted_ribbontail_ray"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "eagle",
+  "name": "眼斑鷂鱝",
+  "sci": "Aetobatus ocellatus",
+  "storedText": "體盤寬最大 3 公尺，常見 1.8 公尺",
+  "parsed": [
+   180,
+   "common"
+  ],
+  "drawnCm": 180,
+  "measures": "盤寬 DW",
+  "sourceMaxCm": "300 DW（內文寫尾巴完整時全長到 880）",
+  "sourceCommonCm": "180 DW",
+  "equalsLongSide": false,
+  "status": "change",
+  "suggestedText": "成體全長約 480 公分（推算，含完整尾巴）；體盤寬最大 3 公尺，常見 1.8 公尺",
+  "suggestedParsed": [
+   480.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 480.0,
+  "reason": "180 是盤寬，這一種的尾巴比盤寬長很多。只有最大值的全長：880（FishBase、澳洲博物館）；常見大小的全長沒有來源，照最大值的比例換算：880÷350～880÷300，得 453～528，取 FAO 的 880÷330 → 480。畫的時候身體只佔長邊的約 38%",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "inferred",
+  "sources": [
+   "https://www.fishbase.se/summary/Aetobatus-ocellatus.html",
+   "https://australian.museum/learn/animals/fishes/white-spotted-eagle-ray-aetobatus-narinari-euphrasen-1790/",
+   "https://www.fao.org/4/x2401e/x2401e12.pdf"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "blotchedray",
+  "name": "邁氏擬條尾魟",
+  "sci": "Taeniurops meyeni",
+  "storedText": "最大 330 公分",
+  "parsed": [
+   330,
+   "max"
+  ],
+  "drawnCm": 204.6,
+  "measures": "TL",
+  "sourceMaxCm": "330 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "label",
+  "suggestedText": "最大 330 公分（全長，含尾巴），盤寬最大 180 公分",
+  "suggestedParsed": [
+   330.0,
+   "max"
+  ],
+  "suggestedDrawnCm": 204.6,
+  "reason": "330 是全長，數字不動；補上盤寬給畫圖用（身體約佔長邊 55%）",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Taeniurops-meyeni.html",
+   "https://fish.gov.au/docs/SharkReport/2023_FRDC_Taeniurops_meyeni_Final.pdf",
+   "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/blotched-fantail-ray/"
+  ]
+ },
+ {
+  "group": "大型動物、鯊魚、魟、海蛇",
+  "key": "snake",
+  "name": "黃唇青斑海蛇",
+  "sci": "Laticauda colubrina",
+  "storedText": "最大 150 公分",
+  "parsed": [
+   150,
+   "max"
+  ],
+  "drawnCm": 93.0,
+  "measures": "TL",
+  "sourceMaxCm": "150 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "change",
+  "suggestedText": "最大 150 公分，成體平均 125 公分（雌約 142～150、雄約 75～100）",
+  "suggestedParsed": [
+   125.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 125.0,
+  "reason": "ADW 寫平均 125；維基寫雌平均全長 142、雄 87.5。雌雄差很多",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.sealifebase.se/summary/Laticauda-colubrina.html",
+   "https://animaldiversity.org/accounts/Laticauda_colubrina/",
+   "https://en.wikipedia.org/wiki/Yellow-lipped_sea_krait"
+  ]
+ },
+ {
+  "group": "大洋性的魚",
+  "key": "sail",
+  "name": "雨傘旗魚",
+  "sci": "Istiophorus platypterus",
+  "storedText": "最大 348 公分（叉長），常見 270 公分",
+  "parsed": [
+   270,
+   "common"
+  ],
+  "drawnCm": 270,
+  "measures": "TL",
+  "sourceMaxCm": "348 FL",
+  "sourceCommonCm": "270 TL",
+  "equalsLongSide": true,
+  "status": "label",
+  "suggestedText": "最大 348 公分（叉長），常見 270 公分（全長）",
+  "suggestedParsed": [
+   270.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 270.0,
+  "reason": "用到的 270 是全長（佛羅里達博物館：全長含長喙和尾鰭），數字不動；只是現在的文字看起來像叉長。那裡寫南佛州多為 173～229，270 偏大型",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Istiophorus-platypterus.html",
+   "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/istiophorus-platypterus"
+  ]
+ },
+ {
+  "group": "大洋性的魚",
+  "key": "tuna",
+  "name": "黃鰭鮪",
+  "sci": "Thunnus albacares",
+  "storedText": "最大 239 公分（叉長），常見 150 公分",
+  "parsed": [
+   150,
+   "common"
+  ],
+  "drawnCm": 150,
+  "measures": "叉長 FL",
+  "sourceMaxCm": "239 FL",
+  "sourceCommonCm": "150 FL",
+  "equalsLongSide": false,
+  "status": "unverified",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": "150 是叉長，全長會更長一點；全長換算表兩次都沒打開，另找的 IOTC 文件沒有全長換算。先不動",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "not found",
+  "sources": [
+   "https://www.fishbase.se/summary/Thunnus-albacares.html"
+  ]
+ },
+ {
+  "group": "大洋性的魚",
+  "key": "mahi",
+  "name": "鬼頭刀",
+  "sci": "Coryphaena hippurus",
+  "storedText": "最大 210 公分、常見 100 公分",
+  "parsed": [
+   100,
+   "common"
+  ],
+  "drawnCm": 100,
+  "measures": "TL",
+  "sourceMaxCm": "210 TL",
+  "sourceCommonCm": "100 TL",
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Coryphaena-hippurus.html"
+  ]
+ },
+ {
+  "group": "大洋性的魚",
+  "key": "gt",
+  "name": "浪人鰺",
+  "sci": "Caranx ignobilis",
+  "storedText": "最大 170 公分，常見 100 公分（全長）",
+  "parsed": [
+   100,
+   "common"
+  ],
+  "drawnCm": 100,
+  "measures": "TL",
+  "sourceMaxCm": "170 TL",
+  "sourceCommonCm": "100 TL",
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Caranx-ignobilis.html"
+  ]
+ },
+ {
+  "group": "大洋性的魚",
+  "key": "bluefin",
+  "name": "藍鰭鰺",
+  "sci": "Caranx melampygus",
+  "storedText": "常見 60 公分，最大 117 公分",
+  "parsed": [
+   60,
+   "common"
+  ],
+  "drawnCm": 60,
+  "measures": "TL",
+  "sourceMaxCm": "117 FL",
+  "sourceCommonCm": "60 TL",
+  "equalsLongSide": true,
+  "status": "label",
+  "suggestedText": "常見 60 公分（全長），最大 117 公分（叉長）",
+  "suggestedParsed": [
+   60.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 60.0,
+  "reason": "數字不動，補量法",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Caranx-melampygus.html"
+  ]
+ },
+ {
+  "group": "大洋性的魚",
+  "key": "jack",
+  "name": "六帶鰺",
+  "sci": "Caranx sexfasciatus",
+  "storedText": "最大 120 公分，常見 60 公分（叉長）",
+  "parsed": [
+   60,
+   "common"
+  ],
+  "drawnCm": 60,
+  "measures": "叉長 FL",
+  "sourceMaxCm": "120 TL",
+  "sourceCommonCm": "60 FL",
+  "equalsLongSide": false,
+  "status": "change",
+  "suggestedText": "常見全長 69 公分（由叉長 60 換算）；最大 120 公分（全長）",
+  "suggestedParsed": [
+   69.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 69.0,
+  "reason": "60 是叉長。FishBase 有兩條換算：1.084 FL → 65、0.650 + 1.140 FL → 69，取後者（跟無齒鰺的 1.163 較接近）",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "computed-from-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Caranx-sexfasciatus.html",
+   "https://www.fishbase.se/popdyn/LLRelationshipList.php?ID=1917&GenusName=Caranx&SpeciesName=sexfasciatus&fc=314"
+  ]
+ },
+ {
+  "group": "大洋性的魚",
+  "key": "golden",
+  "name": "無齒鰺",
+  "sci": "Gnathanodon speciosus",
+  "storedText": "常見 75 公分",
+  "parsed": [
+   75,
+   "common"
+  ],
+  "drawnCm": 75,
+  "measures": "叉長 FL",
+  "sourceMaxCm": "120 TL",
+  "sourceCommonCm": "75 FL",
+  "equalsLongSide": false,
+  "status": "change",
+  "suggestedText": "常見全長 87 公分（由叉長 75 換算）；最大 120 公分（全長）",
+  "suggestedParsed": [
+   87.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 87.0,
+  "reason": "75 是叉長，info.json 沒標，也漏了最大 120。FishBase 換算 TL = 1.163 FL → 87.2",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "computed-from-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Gnathanodon-speciosus.html",
+   "https://www.fishbase.se/popdyn/LLRelationshipList.php?ID=4464&GenusName=Gnathanodon&SpeciesName=speciosus&fc=314"
+  ]
+ },
+ {
+  "group": "大洋性的魚",
+  "key": "cobia",
+  "name": "海鱺",
+  "sci": "Rachycentron canadum",
+  "storedText": "最大 200 公分",
+  "parsed": [
+   200,
+   "max"
+  ],
+  "drawnCm": 124.0,
+  "measures": "TL",
+  "sourceMaxCm": "200 TL",
+  "sourceCommonCm": "110 TL",
+  "equalsLongSide": true,
+  "status": "change",
+  "suggestedText": "最大 200 公分，常見 110 公分（全長）",
+  "suggestedParsed": [
+   110.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 110.0,
+  "reason": "來源有常見 110，info.json 漏了",
+  "note": null,
+  "commonMissingInInfo": true,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Rachycentron-canadum.html"
+  ]
+ },
+ {
+  "group": "大洋性的魚",
+  "key": "cuda",
+  "name": "暗鰭金梭魚",
+  "sci": "Sphyraena qenie",
+  "storedText": "最大 170 公分，常見 80 公分",
+  "parsed": [
+   80,
+   "common"
+  ],
+  "drawnCm": 80,
+  "measures": "TL",
+  "sourceMaxCm": "170 TL",
+  "sourceCommonCm": "80 TL",
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Sphyraena-qenie.html"
+  ]
+ },
+ {
+  "group": "大洋性的魚",
+  "key": "bcuda",
+  "name": "巴拉金梭魚",
+  "sci": "Sphyraena barracuda",
+  "storedText": "最大約 2 公尺",
+  "parsed": [
+   200,
+   "max"
+  ],
+  "drawnCm": 124.0,
+  "measures": "TL",
+  "sourceMaxCm": "200 TL",
+  "sourceCommonCm": "140 TL",
+  "equalsLongSide": true,
+  "status": "change",
+  "suggestedText": "最大 200 公分，常見 140 公分（全長）",
+  "suggestedParsed": [
+   140.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 140.0,
+  "reason": "來源有常見 140，info.json 漏了",
+  "note": null,
+  "commonMissingInInfo": true,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Sphyraena-barracuda.html"
+  ]
+ },
+ {
+  "group": "大洋性的魚",
+  "key": "dogtooth",
+  "name": "裸鰆",
+  "sci": "Gymnosarda unicolor",
+  "storedText": "最大 248 公分",
+  "parsed": [
+   248,
+   "max"
+  ],
+  "drawnCm": 153.8,
+  "measures": "叉長 FL",
+  "sourceMaxCm": "248 FL",
+  "sourceCommonCm": "190（NG，沒標量法）",
+  "equalsLongSide": false,
+  "status": "change",
+  "suggestedText": "最大 248 公分（叉長），常見 190 公分（來源沒標量法）",
+  "suggestedParsed": [
+   190.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 190.0,
+  "reason": "來源有常見 190，info.json 漏了；248 是叉長（換成全長約 272）",
+  "note": null,
+  "commonMissingInInfo": true,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Gymnosarda-unicolor.html",
+   "https://www.fishbase.se/popdyn/LLRelationshipList.php?ID=106&GenusName=Gymnosarda&SpeciesName=unicolor&fc=416"
+  ]
+ },
+ {
+  "group": "大洋性的魚",
+  "key": "spanish",
+  "name": "康氏馬加鰆",
+  "sci": "Scomberomorus commerson",
+  "storedText": "最大 240 公分、常見 120 公分",
+  "parsed": [
+   120,
+   "common"
+  ],
+  "drawnCm": 120,
+  "measures": "TL",
+  "sourceMaxCm": "240 FL",
+  "sourceCommonCm": "120 TL",
+  "equalsLongSide": true,
+  "status": "label",
+  "suggestedText": "最大 240 公分（叉長）、常見 120 公分（全長）",
+  "suggestedParsed": [
+   120.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 120.0,
+  "reason": "數字不動，補量法",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Scomberomorus-commerson.html"
+  ]
+ },
+ {
+  "group": "大洋性的魚",
+  "key": "remora",
+  "name": "長印魚",
+  "sci": "Echeneis naucrates",
+  "storedText": "最大 110 公分（全長），常見 66 公分（標準體長）",
+  "parsed": [
+   66,
+   "common"
+  ],
+  "drawnCm": 66,
+  "measures": "標準體長 SL",
+  "sourceMaxCm": "110 TL",
+  "sourceCommonCm": "66 SL",
+  "equalsLongSide": false,
+  "status": "change",
+  "suggestedText": "常見全長 76 公分（由標準體長 66 換算）；最大 110 公分（全長）",
+  "suggestedParsed": [
+   76.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 76.0,
+  "reason": "66 是標準體長，不含尾鰭。FishBase 換算 SL = 0.864 TL（57～90 公分的個體）→ 76.4",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "computed-from-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Echeneis-naucrates.html",
+   "https://www.fishbase.se/popdyn/LLRelationshipList.php?ID=2467&GenusName=Echeneis&SpeciesName=naucrates&fc=313"
+  ]
+ },
+ {
+  "group": "大洋性的魚",
+  "key": "flying",
+  "name": "大頭飛魚",
+  "sci": "Exocoetus volitans",
+  "storedText": "最大 30 公分，常見 20 公分",
+  "parsed": [
+   20,
+   "common"
+  ],
+  "drawnCm": 20,
+  "measures": "TL",
+  "sourceMaxCm": "30 TL",
+  "sourceCommonCm": "20 TL",
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Exocoetus-volitans.html"
+  ]
+ },
+ {
+  "group": "鯙和鰻",
+  "key": "moray",
+  "name": "爪哇裸胸鯙",
+  "sci": "Gymnothorax javanicus",
+  "storedText": "最大 300 公分，最重 30 公斤",
+  "parsed": [
+   300,
+   "max"
+  ],
+  "drawnCm": 186.0,
+  "measures": "TL",
+  "sourceMaxCm": "300 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Gymnothorax-javanicus.html"
+  ]
+ },
+ {
+  "group": "鯙和鰻",
+  "key": "honeycomb",
+  "name": "大斑裸胸鯙",
+  "sci": "Gymnothorax favagineus",
+  "storedText": "最大 3 公尺",
+  "parsed": [
+   300,
+   "max"
+  ],
+  "drawnCm": 186.0,
+  "measures": "TL",
+  "sourceMaxCm": "300 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "change",
+  "suggestedText": "最大 300 公分，常見 200 公分",
+  "suggestedParsed": [
+   200.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 200.0,
+  "reason": "Nausicaá 水族館寫平均約 2 公尺，FishBase 沒有常見值",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Gymnothorax-favagineus.html",
+   "https://www.nausicaa.fr/fr/ma-visite/animaux/la-murene-leopard"
+  ]
+ },
+ {
+  "group": "鯙和鰻",
+  "key": "whitemouth",
+  "name": "白口裸胸鯙",
+  "sci": "Gymnothorax meleagris",
+  "storedText": "最大 120 公分、常見 80 公分",
+  "parsed": [
+   80,
+   "common"
+  ],
+  "drawnCm": 80,
+  "measures": "TL",
+  "sourceMaxCm": "120 TL",
+  "sourceCommonCm": "80 TL",
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Gymnothorax-meleagris.html"
+  ]
+ },
+ {
+  "group": "鯙和鰻",
+  "key": "yellowedge",
+  "name": "黃邊鰭裸胸鯙",
+  "sci": "Gymnothorax flavimarginatus",
+  "storedText": "最大 240 公分",
+  "parsed": [
+   240,
+   "max"
+  ],
+  "drawnCm": 148.8,
+  "measures": "TL",
+  "sourceMaxCm": "240 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Gymnothorax-flavimarginatus.html"
+  ]
+ },
+ {
+  "group": "鯙和鰻",
+  "key": "snowflake",
+  "name": "星帶蝮鯙",
+  "sci": "Echidna nebulosa",
+  "storedText": "最大 100 公分、常見 50 公分",
+  "parsed": [
+   50,
+   "common"
+  ],
+  "drawnCm": 50,
+  "measures": "TL",
+  "sourceMaxCm": "100 TL",
+  "sourceCommonCm": "50 TL",
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Echidna-nebulosa.html"
+  ]
+ },
+ {
+  "group": "鯙和鰻",
+  "key": "ribbon",
+  "name": "黑身管鼻鯙",
+  "sci": "Rhinomuraena quaesita",
+  "storedText": "最大 130 公分",
+  "parsed": [
+   130,
+   "max"
+  ],
+  "drawnCm": 80.6,
+  "measures": "TL",
+  "sourceMaxCm": "130 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": "全長；遊戲的圖是直立的，畫的若只是露出洞的部分，不該等於全長",
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Rhinomuraena-quaesita.html"
+  ]
+ },
+ {
+  "group": "鯙和鰻",
+  "key": "geel",
+  "name": "哈氏異糯鰻",
+  "sci": "Heteroconger hassi",
+  "storedText": "最大 45 公分",
+  "parsed": [
+   45,
+   "max"
+  ],
+  "drawnCm": 27.9,
+  "measures": "TL",
+  "sourceMaxCm": "45 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": "整條的全長；維基寫只有約三分之一露在洞外，畫的若是露出的部分，不該等於全長",
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Heteroconger-hassi.html",
+   "https://en.wikipedia.org/wiki/Spotted_garden_eel"
+  ]
+ },
+ {
+  "group": "鯙和鰻",
+  "key": "f2_undulatedmoray",
+  "name": "波紋裸胸鯙",
+  "sci": "Gymnothorax undulatus",
+  "storedText": "最大 150 公分",
+  "parsed": [
+   150,
+   "max"
+  ],
+  "drawnCm": 93.0,
+  "measures": "TL",
+  "sourceMaxCm": "150 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "change",
+  "suggestedText": "最大 150 公分，常見 120 公分",
+  "suggestedParsed": [
+   120.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 120.0,
+  "reason": "Fishipedia 寫平均 120（只有這一個來源），FishBase、DORIS 只有最大 150",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Gymnothorax-undulatus.html",
+   "https://www.fishipedia.fr/fr/poissons/gymnothorax-undulatus",
+   "https://doris.ffessm.fr/Especes/Gymnothorax-undulatus-Murene-ondulante-1642"
+  ]
+ },
+ {
+  "group": "石斑、隆頭魚、鸚哥魚、花鮨",
+  "key": "napo",
+  "name": "曲紋唇魚",
+  "sci": "Cheilinus undulatus",
+  "storedText": "最大 229 公分（標準長），常見 60 公分",
+  "parsed": [
+   60,
+   "common"
+  ],
+  "drawnCm": 60,
+  "measures": "TL",
+  "sourceMaxCm": "229 SL",
+  "sourceCommonCm": "60 TL",
+  "equalsLongSide": true,
+  "status": "label",
+  "suggestedText": "最大 229 公分（標準長），常見 60 公分（全長）",
+  "suggestedParsed": [
+   60.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 60.0,
+  "reason": "數字不動，補量法",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Cheilinus-undulatus.html"
+  ]
+ },
+ {
+  "group": "石斑、隆頭魚、鸚哥魚、花鮨",
+  "key": "bump",
+  "name": "隆頭鸚哥魚",
+  "sci": "Bolbometopon muricatum",
+  "storedText": "最大 130 公分，常見 70 公分（標準長），最重 46 公斤",
+  "parsed": [
+   70,
+   "common"
+  ],
+  "drawnCm": 70,
+  "measures": "標準體長 SL",
+  "sourceMaxCm": "130 TL",
+  "sourceCommonCm": "70 SL",
+  "equalsLongSide": false,
+  "status": "change",
+  "suggestedText": "常見全長 82.5 公分（由標準體長 70 換算）；最大 130 公分（全長），最重 46 公斤",
+  "suggestedParsed": [
+   82.5,
+   "common"
+  ],
+  "suggestedDrawnCm": 82.5,
+  "reason": "70 是標準體長。FishBase 換算 TL = 1.178 SL → 82.5",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "computed-from-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Bolbometopon-muricatum.html",
+   "https://www.fishbase.se/popdyn/LLRelationshipList.php?ID=5537&GenusName=Bolbometopon&SpeciesName=muricatum&fc=364"
+  ]
+ },
+ {
+  "group": "石斑、隆頭魚、鸚哥魚、花鮨",
+  "key": "grouper",
+  "name": "棕點石斑魚",
+  "sci": "Epinephelus fuscoguttatus",
+  "storedText": "最大 120 公分，常見 50 公分",
+  "parsed": [
+   50,
+   "common"
+  ],
+  "drawnCm": 50,
+  "measures": "TL",
+  "sourceMaxCm": "120 TL",
+  "sourceCommonCm": "50 TL",
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Epinephelus-fuscoguttatus.html"
+  ]
+ },
+ {
+  "group": "石斑、隆頭魚、鸚哥魚、花鮨",
+  "key": "giantgr",
+  "name": "鞍帶石斑魚",
+  "sci": "Epinephelus lanceolatus",
+  "storedText": "最大 270 公分",
+  "parsed": [
+   270,
+   "max"
+  ],
+  "drawnCm": 167.4,
+  "measures": "TL",
+  "sourceMaxCm": "270 TL",
+  "sourceCommonCm": "190 TL",
+  "equalsLongSide": true,
+  "status": "change",
+  "suggestedText": "最大 270 公分，常見 190 公分（全長）",
+  "suggestedParsed": [
+   190.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 190.0,
+  "reason": "來源有常見 190，info.json 漏了",
+  "note": null,
+  "commonMissingInInfo": true,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Epinephelus-lanceolatus.html"
+  ]
+ },
+ {
+  "group": "石斑、隆頭魚、鸚哥魚、花鮨",
+  "key": "coraltrout",
+  "name": "花斑刺鰓鮨",
+  "sci": "Plectropomus leopardus",
+  "storedText": "最大標準長 120 公分，常見 35 公分",
+  "parsed": [
+   35,
+   "common"
+  ],
+  "drawnCm": 35,
+  "measures": "標準體長 SL",
+  "sourceMaxCm": "120 SL",
+  "sourceCommonCm": "35 SL",
+  "equalsLongSide": false,
+  "status": "change",
+  "suggestedText": "常見全長 43 公分（由標準體長 35 換算）；最大標準長 120 公分",
+  "suggestedParsed": [
+   43.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 43.0,
+  "reason": "35 是標準體長（FishBase）。換算 TL = 1.182～1.292 SL → 41～45，取 1.23 → 43。維基把同一個 35 寫成全長，兩邊不一致",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "computed-from-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Plectropomus-leopardus.html",
+   "https://www.fishbase.se/popdyn/LLRelationshipList.php?ID=4826&GenusName=Plectropomus&SpeciesName=leopardus&fc=798",
+   "https://en.wikipedia.org/wiki/Leopard_coral_grouper"
+  ]
+ },
+ {
+  "group": "石斑、隆頭魚、鸚哥魚、花鮨",
+  "key": "peacock",
+  "name": "斑點九刺鮨",
+  "sci": "Cephalopholis argus",
+  "storedText": "最大 60 公分",
+  "parsed": [
+   60,
+   "max"
+  ],
+  "drawnCm": 37.2,
+  "measures": "TL",
+  "sourceMaxCm": "60 TL",
+  "sourceCommonCm": "40 TL",
+  "equalsLongSide": true,
+  "status": "change",
+  "suggestedText": "最大 60 公分，常見 40 公分（全長）",
+  "suggestedParsed": [
+   40.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 40.0,
+  "reason": "來源有常見 40，info.json 漏了",
+  "note": null,
+  "commonMissingInInfo": true,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Cephalopholis-argus.html"
+  ]
+ },
+ {
+  "group": "石斑、隆頭魚、鸚哥魚、花鮨",
+  "key": "mousegr",
+  "name": "駝背鱸",
+  "sci": "Cromileptes altivelis",
+  "storedText": "最大 70 公分",
+  "parsed": [
+   70,
+   "max"
+  ],
+  "drawnCm": 43.4,
+  "measures": "TL",
+  "sourceMaxCm": "70 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Cromileptes-altivelis.html"
+  ]
+ },
+ {
+  "group": "石斑、隆頭魚、鸚哥魚、花鮨",
+  "key": "cleaner",
+  "name": "裂唇魚",
+  "sci": "Labroides dimidiatus",
+  "storedText": "最大 14 公分（全長）",
+  "parsed": [
+   14,
+   "max"
+  ],
+  "drawnCm": 8.7,
+  "measures": "TL",
+  "sourceMaxCm": "14 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Labroides-dimidiatus.html"
+  ]
+ },
+ {
+  "group": "石斑、隆頭魚、鸚哥魚、花鮨",
+  "key": "parrot",
+  "name": "藍點鸚哥魚",
+  "sci": "Scarus ghobban",
+  "storedText": "最大 75 公分，常見 30 公分",
+  "parsed": [
+   30,
+   "common"
+  ],
+  "drawnCm": 30,
+  "measures": "TL",
+  "sourceMaxCm": "75 TL",
+  "sourceCommonCm": "30 TL",
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Scarus-ghobban.html"
+  ]
+ },
+ {
+  "group": "石斑、隆頭魚、鸚哥魚、花鮨",
+  "key": "bullethead",
+  "name": "藍頭綠鸚哥魚",
+  "sci": "Chlorurus sordidus",
+  "storedText": "最大 40 公分",
+  "parsed": [
+   40,
+   "max"
+  ],
+  "drawnCm": 24.8,
+  "measures": "TL",
+  "sourceMaxCm": "40 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Chlorurus-sordidus.html"
+  ]
+ },
+ {
+  "group": "石斑、隆頭魚、鸚哥魚、花鮨",
+  "key": "bicolor",
+  "name": "斑點鯨鸚哥魚",
+  "sci": "Cetoscarus ocellatus",
+  "storedText": "最大 80 公分",
+  "parsed": [
+   80,
+   "max"
+  ],
+  "drawnCm": 49.6,
+  "measures": "標準體長 SL",
+  "sourceMaxCm": "80 SL",
+  "sourceCommonCm": null,
+  "equalsLongSide": false,
+  "status": "decision",
+  "suggestedText": "最大 98.6 公分（全長，由標準體長 80 換算）",
+  "suggestedParsed": [
+   98.6,
+   "max"
+  ],
+  "suggestedDrawnCm": 61.1,
+  "reason": "80 是標準體長（FishBase），換算 SL = −0.245 + 0.814 TL → 98.6；但澳洲魚類資料庫只寫超過 70（沒標量法），80 本身可能偏大",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "computed-from-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Cetoscarus-ocellatus.html",
+   "https://www.fishbase.se/popdyn/LLRelationshipList.php?ID=66097&GenusName=Cetoscarus&SpeciesName=ocellatus&fc=362",
+   "https://fishesofaustralia.net.au/home/species/390"
+  ]
+ },
+ {
+  "group": "石斑、隆頭魚、鸚哥魚、花鮨",
+  "key": "moonwrasse",
+  "name": "新月錦魚",
+  "sci": "Thalassoma lunare",
+  "storedText": "最大 45 公分",
+  "parsed": [
+   45,
+   "max"
+  ],
+  "drawnCm": 27.9,
+  "measures": "TL",
+  "sourceMaxCm": "45 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "decision",
+  "suggestedText": "最大 32 公分（全長）",
+  "suggestedParsed": [
+   32.0,
+   "max"
+  ],
+  "suggestedDrawnCm": 19.8,
+  "reason": "來源互相矛盾：FishBase 45；澳洲魚類資料庫 32 全長、澳洲博物館 30",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Thalassoma-lunare.html",
+   "https://fishesofaustralia.net.au/home/species/286",
+   "https://australian.museum/learn/animals/fishes/moon-wrasse-thalassoma-lunare/"
+  ]
+ },
+ {
+  "group": "石斑、隆頭魚、鸚哥魚、花鮨",
+  "key": "birdwrasse",
+  "name": "雜色尖嘴魚",
+  "sci": "Gomphosus varius",
+  "storedText": "最大 30 公分",
+  "parsed": [
+   30,
+   "max"
+  ],
+  "drawnCm": 18.6,
+  "measures": "標準體長 SL",
+  "sourceMaxCm": "30 SL",
+  "sourceCommonCm": null,
+  "equalsLongSide": false,
+  "status": "change",
+  "suggestedText": "最大 32 公分（全長）",
+  "suggestedParsed": [
+   32.0,
+   "max"
+  ],
+  "suggestedDrawnCm": 19.8,
+  "reason": "30 是標準體長（FishBase）；澳洲魚類資料庫最大 32 全長",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Gomphosus-varius.html",
+   "https://fishesofaustralia.net.au/Home/species/2288"
+  ]
+ },
+ {
+  "group": "石斑、隆頭魚、鸚哥魚、花鮨",
+  "key": "lyretail",
+  "name": "星鱠",
+  "sci": "Variola louti",
+  "storedText": "最大 83 公分",
+  "parsed": [
+   83,
+   "max"
+  ],
+  "drawnCm": 51.5,
+  "measures": "TL",
+  "sourceMaxCm": "83 TL",
+  "sourceCommonCm": "75 TL",
+  "equalsLongSide": true,
+  "status": "change",
+  "suggestedText": "最大 83 公分，常見 75 公分（全長）",
+  "suggestedParsed": [
+   75.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 75.0,
+  "reason": "來源有常見 75，info.json 漏了。75 很接近最大的 83，照規則用但數字偏高",
+  "note": null,
+  "commonMissingInInfo": true,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Variola-louti.html",
+   "https://fishesofaustralia.net.au/home/species/4521"
+  ]
+ },
+ {
+  "group": "石斑、隆頭魚、鸚哥魚、花鮨",
+  "key": "anthias",
+  "name": "絲鰭擬花鮨",
+  "sci": "Pseudanthias squamipinnis",
+  "storedText": "雄魚最大 15 公分，雌魚 7 公分（全長）",
+  "parsed": [
+   15,
+   "max"
+  ],
+  "drawnCm": 9.3,
+  "measures": "TL",
+  "sourceMaxCm": "15 TL（雄）／7 TL（雌）",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": "15 是雄魚；雌魚只有 7。若圖畫的是雌魚就太大（程式抓第一個數字＝雄魚）",
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Pseudanthias-squamipinnis.html"
+  ]
+ },
+ {
+  "group": "石斑、隆頭魚、鸚哥魚、花鮨",
+  "key": "purpleanthias",
+  "name": "靜擬花鮨",
+  "sci": "Pseudanthias tuka",
+  "storedText": "最大 12 公分",
+  "parsed": [
+   12,
+   "max"
+  ],
+  "drawnCm": 7.4,
+  "measures": "TL",
+  "sourceMaxCm": "12 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Pseudanthias-tuka.html"
+  ]
+ },
+ {
+  "group": "小丑魚和雀鯛",
+  "key": "clown",
+  "name": "眼斑雙鋸魚",
+  "sci": "Amphiprion ocellaris",
+  "storedText": "最大 11 公分",
+  "parsed": [
+   11,
+   "max"
+  ],
+  "drawnCm": 6.8,
+  "measures": "TL",
+  "sourceMaxCm": "11 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Amphiprion-ocellaris.html"
+  ]
+ },
+ {
+  "group": "小丑魚和雀鯛",
+  "key": "clarkii",
+  "name": "克氏雙鋸魚",
+  "sci": "Amphiprion clarkii",
+  "storedText": "最大 15 公分",
+  "parsed": [
+   15,
+   "max"
+  ],
+  "drawnCm": 9.3,
+  "measures": "標準體長 SL",
+  "sourceMaxCm": "15 SL",
+  "sourceCommonCm": null,
+  "equalsLongSide": false,
+  "status": "unverified",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": "FishBase 的 15 是標準體長，全長沒查到；Reef Life Survey 寫 15（沒標量法）、科博館（日本）安達曼海只到 8.5 標準體長。先不動",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "not found",
+  "sources": [
+   "https://www.fishbase.se/summary/Amphiprion-clarkii.html",
+   "https://reeflifesurvey.com/species/amphiprion-clarkii/",
+   "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/09.html"
+  ]
+ },
+ {
+  "group": "小丑魚和雀鯛",
+  "key": "tomato",
+  "name": "白條雙鋸魚",
+  "sci": "Amphiprion frenatus",
+  "storedText": "最大 14 公分",
+  "parsed": [
+   14,
+   "max"
+  ],
+  "drawnCm": 8.7,
+  "measures": "TL",
+  "sourceMaxCm": "14 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Amphiprion-frenatus.html"
+  ]
+ },
+ {
+  "group": "小丑魚和雀鯛",
+  "key": "pinkskunk",
+  "name": "粉紅雙鋸魚",
+  "sci": "Amphiprion perideraion",
+  "storedText": "最大 10 公分",
+  "parsed": [
+   10,
+   "max"
+  ],
+  "drawnCm": 6.2,
+  "measures": "TL",
+  "sourceMaxCm": "10 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Amphiprion-perideraion.html"
+  ]
+ },
+ {
+  "group": "小丑魚和雀鯛",
+  "key": "saddle",
+  "name": "鞍斑雙鋸魚",
+  "sci": "Amphiprion polymnus",
+  "storedText": "最大 13 公分",
+  "parsed": [
+   13,
+   "max"
+  ],
+  "drawnCm": 8.1,
+  "measures": "TL",
+  "sourceMaxCm": "13 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Amphiprion-polymnus.html"
+  ]
+ },
+ {
+  "group": "小丑魚和雀鯛",
+  "key": "maroon",
+  "name": "棘頰海葵魚",
+  "sci": "Premnas biaculeatus",
+  "storedText": "最大 17 公分",
+  "parsed": [
+   17,
+   "max"
+  ],
+  "drawnCm": 10.5,
+  "measures": "TL",
+  "sourceMaxCm": "17 TL",
+  "sourceCommonCm": "13 SL",
+  "equalsLongSide": true,
+  "status": "change",
+  "suggestedText": "最大 17 公分（全長），常見 13 公分（標準體長）",
+  "suggestedParsed": [
+   13.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 13.0,
+  "reason": "來源有常見 13，info.json 漏了；13 是標準體長，全長換算表沒打開，所以還會略小。澳洲魚類資料庫最大只寫 16 全長",
+  "note": null,
+  "commonMissingInInfo": true,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source（13 是 SL；TL 沒查到）",
+  "sources": [
+   "https://www.fishbase.se/summary/Premnas-biaculeatus.html",
+   "https://fishesofaustralia.net.au/home/species/378"
+  ]
+ },
+ {
+  "group": "小丑魚和雀鯛",
+  "key": "domino",
+  "name": "三斑圓雀鯛",
+  "sci": "Dascyllus trimaculatus",
+  "storedText": "最大 14 公分",
+  "parsed": [
+   14,
+   "max"
+  ],
+  "drawnCm": 8.7,
+  "measures": "TL",
+  "sourceMaxCm": "14 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Dascyllus-trimaculatus.html"
+  ]
+ },
+ {
+  "group": "小丑魚和雀鯛",
+  "key": "sgt",
+  "name": "六線豆娘魚",
+  "sci": "Abudefduf sexfasciatus",
+  "storedText": "最大 19 公分",
+  "parsed": [
+   19,
+   "max"
+  ],
+  "drawnCm": 11.8,
+  "measures": "TL",
+  "sourceMaxCm": "19 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Abudefduf-sexfasciatus.html"
+  ]
+ },
+ {
+  "group": "小丑魚和雀鯛",
+  "key": "sergeant",
+  "name": "條紋豆娘魚",
+  "sci": "Abudefduf vaigiensis",
+  "storedText": "最大 20 公分",
+  "parsed": [
+   20,
+   "max"
+  ],
+  "drawnCm": 12.4,
+  "measures": "TL",
+  "sourceMaxCm": "20 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Abudefduf-vaigiensis.html"
+  ]
+ },
+ {
+  "group": "小丑魚和雀鯛",
+  "key": "humbug",
+  "name": "三帶圓雀鯛",
+  "sci": "Dascyllus aruanus",
+  "storedText": "最大 10 公分",
+  "parsed": [
+   10,
+   "max"
+  ],
+  "drawnCm": 6.2,
+  "measures": "TL",
+  "sourceMaxCm": "10 TL",
+  "sourceCommonCm": "6 TL",
+  "equalsLongSide": true,
+  "status": "change",
+  "suggestedText": "最大 10 公分，常見 6 公分（全長）",
+  "suggestedParsed": [
+   6.0,
+   "common"
+  ],
+  "suggestedDrawnCm": 6.0,
+  "reason": "來源有常見 6，info.json 漏了（影響很小）",
+  "note": null,
+  "commonMissingInInfo": true,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Dascyllus-aruanus.html"
+  ]
+ },
+ {
+  "group": "小丑魚和雀鯛",
+  "key": "greenchromis",
+  "name": "藍綠光鰓雀鯛",
+  "sci": "Chromis viridis",
+  "storedText": "最大 10 公分",
+  "parsed": [
+   10,
+   "max"
+  ],
+  "drawnCm": 6.2,
+  "measures": "TL",
+  "sourceMaxCm": "10 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Chromis-viridis.html"
+  ]
+ },
+ {
+  "group": "小丑魚和雀鯛",
+  "key": "bluedevil",
+  "name": "圓尾金翅雀鯛",
+  "sci": "Chrysiptera cyanea",
+  "storedText": "最大 8.5 公分",
+  "parsed": [
+   8.5,
+   "max"
+  ],
+  "drawnCm": 5.3,
+  "measures": "TL",
+  "sourceMaxCm": "8.5 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Chrysiptera-cyanea.html"
+  ]
+ },
+ {
+  "group": "小丑魚和雀鯛",
+  "key": "farmer",
+  "name": "黑高身雀鯛",
+  "sci": "Stegastes nigricans",
+  "storedText": "最大 14 公分，常見 9 公分（全長）",
+  "parsed": [
+   9,
+   "common"
+  ],
+  "drawnCm": 9,
+  "measures": "TL",
+  "sourceMaxCm": "14 TL",
+  "sourceCommonCm": "9 TL",
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Stegastes-nigricans.html"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "bfly",
+  "name": "飄浮蝴蝶魚",
+  "sci": "Chaetodon vagabundus",
+  "storedText": "最大 23 公分，常見 15 公分",
+  "parsed": [
+   15,
+   "common"
+  ],
+  "drawnCm": 15,
+  "measures": "TL",
+  "sourceMaxCm": "23 TL",
+  "sourceCommonCm": "15 TL",
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": "來源的 15 是全長，但遊戲的圖高略大於寬（3.9 × 4），差很小",
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Chaetodon-vagabundus.html"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "raccoon",
+  "name": "月斑蝴蝶魚",
+  "sci": "Chaetodon lunula",
+  "storedText": "最大 20 公分",
+  "parsed": [
+   20,
+   "max"
+  ],
+  "drawnCm": 12.4,
+  "measures": "TL",
+  "sourceMaxCm": "20 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Chaetodon-lunula.html"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "threadfin",
+  "name": "揚旛蝴蝶魚",
+  "sci": "Chaetodon auriga",
+  "storedText": "最大 25 公分",
+  "parsed": [
+   25,
+   "max"
+  ],
+  "drawnCm": 15.5,
+  "measures": "TL",
+  "sourceMaxCm": "25 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Chaetodon-auriga.html"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "longnose",
+  "name": "黃鑷口魚",
+  "sci": "Forcipiger flavissimus",
+  "storedText": "最大 22 公分",
+  "parsed": [
+   22,
+   "max"
+  ],
+  "drawnCm": 13.6,
+  "measures": "TL",
+  "sourceMaxCm": "22 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Forcipiger-flavissimus.html"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "saddlebfly",
+  "name": "鞍斑蝴蝶魚",
+  "sci": "Chaetodon ephippium",
+  "storedText": "最大 30 公分",
+  "parsed": [
+   30,
+   "max"
+  ],
+  "drawnCm": 18.6,
+  "measures": "TL",
+  "sourceMaxCm": "30 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Chaetodon-ephippium.html"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "ornate",
+  "name": "華麗蝴蝶魚",
+  "sci": "Chaetodon ornatissimus",
+  "storedText": "最大 20 公分",
+  "parsed": [
+   20,
+   "max"
+  ],
+  "drawnCm": 12.4,
+  "measures": "TL",
+  "sourceMaxCm": "20 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Chaetodon-ornatissimus.html"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "pyramid",
+  "name": "多鱗霞蝶魚",
+  "sci": "Hemitaurichthys polylepis",
+  "storedText": "最大 18 公分",
+  "parsed": [
+   18,
+   "max"
+  ],
+  "drawnCm": 11.2,
+  "measures": "TL",
+  "sourceMaxCm": "18 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Hemitaurichthys-polylepis.html"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "banner",
+  "name": "白吻雙帶立旗鯛",
+  "sci": "Heniochus acuminatus",
+  "storedText": "最大 25 公分，常見 15 公分",
+  "parsed": [
+   15,
+   "common"
+  ],
+  "drawnCm": 15,
+  "measures": "TL",
+  "sourceMaxCm": "25 TL",
+  "sourceCommonCm": "15 TL",
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": "來源的 15 是全長，但遊戲的圖高（含背鰭長絲）大於寬，長邊變成高度；長絲高度沒有來源",
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Heniochus-acuminatus.html"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "pennant",
+  "name": "金口馬夫魚",
+  "sci": "Heniochus chrysostomus",
+  "storedText": "最大 18 公分",
+  "parsed": [
+   18,
+   "max"
+  ],
+  "drawnCm": 11.2,
+  "measures": "TL",
+  "sourceMaxCm": "18 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Heniochus-chrysostomus.html"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "idol",
+  "name": "角蝶魚",
+  "sci": "Zanclus cornutus",
+  "storedText": "最大 23 公分（全長），常見 21 公分",
+  "parsed": [
+   21,
+   "common"
+  ],
+  "drawnCm": 21,
+  "measures": "來源沒標量法（NG）",
+  "sourceMaxCm": "23 TL",
+  "sourceCommonCm": "21（NG）",
+  "equalsLongSide": "unknown",
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": "全長應該不含背鰭長絲（推測，來源沒寫）；遊戲的圖寬高相同，長絲的長度沒有來源",
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Zanclus-cornutus.html",
+   "https://fishesofaustralia.net.au/home/species/1891"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "emperor",
+  "name": "背紋蓋刺魚",
+  "sci": "Pomacanthus imperator",
+  "storedText": "最大 40 公分（標準體長）",
+  "parsed": [
+   40,
+   "max"
+  ],
+  "drawnCm": 24.8,
+  "measures": "標準體長 SL",
+  "sourceMaxCm": "40 SL",
+  "sourceCommonCm": null,
+  "equalsLongSide": false,
+  "status": "decision",
+  "suggestedText": "最大 45 公分（全長，由標準體長 40 換算）",
+  "suggestedParsed": [
+   45.0,
+   "max"
+  ],
+  "suggestedDrawnCm": 27.9,
+  "reason": "FishBase 40 是標準體長（SL = 0.882 TL → 45）；澳洲魚類資料庫寫最大 38 全長，互相矛盾",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "computed-from-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Pomacanthus-imperator.html",
+   "https://www.fishbase.se/popdyn/LLRelationshipList.php?ID=6504&GenusName=Pomacanthus&SpeciesName=imperator&fc=460",
+   "https://fishesofaustralia.net.au/Home/species/653"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "angelb",
+  "name": "環紋蓋刺魚",
+  "sci": "Pomacanthus annularis",
+  "storedText": "最大 45 公分（全長）",
+  "parsed": [
+   45,
+   "max"
+  ],
+  "drawnCm": 27.9,
+  "measures": "TL",
+  "sourceMaxCm": "45 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Pomacanthus-annularis.html"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "regal",
+  "name": "雙棘甲尻魚",
+  "sci": "Pygoplites diacanthus",
+  "storedText": "最大 25 公分（標準體長）",
+  "parsed": [
+   25,
+   "max"
+  ],
+  "drawnCm": 15.5,
+  "measures": "標準體長 SL",
+  "sourceMaxCm": "25 SL",
+  "sourceCommonCm": null,
+  "equalsLongSide": false,
+  "status": "label",
+  "suggestedText": "最大 25 公分（全長）",
+  "suggestedParsed": [
+   25.0,
+   "max"
+  ],
+  "suggestedDrawnCm": 15.5,
+  "reason": "FishBase 寫 25 標準體長、澳洲魚類資料庫寫 25 全長，同一個數字、量法不同；數字不動",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "checked-in-source",
+  "sources": [
+   "https://www.fishbase.se/summary/Pygoplites-diacanthus.html",
+   "https://fishesofaustralia.net.au/home/species/658",
+   "https://www.fishbase.se/popdyn/LLRelationshipList.php?ID=6572&GenusName=Pygoplites&SpeciesName=diacanthus&fc=460"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "koran",
+  "name": "疊波蓋刺魚",
+  "sci": "Pomacanthus semicirculatus",
+  "storedText": "最大 40 公分",
+  "parsed": [
+   40,
+   "max"
+  ],
+  "drawnCm": 24.8,
+  "measures": "標準體長 SL",
+  "sourceMaxCm": "40 SL",
+  "sourceCommonCm": null,
+  "equalsLongSide": false,
+  "status": "decision",
+  "suggestedText": "最大 45 公分（全長，照近緣種推算）",
+  "suggestedParsed": [
+   45.0,
+   "max"
+  ],
+  "suggestedDrawnCm": 27.9,
+  "reason": "40 是標準體長（FishBase、澳洲魚類資料庫一致），全長沒查到；借同屬的背紋蓋刺魚比例（0.835～0.882）→ 45～48",
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": "inferred",
+  "sources": [
+   "https://www.fishbase.se/summary/Pomacanthus-semicirculatus.html",
+   "https://fishesofaustralia.net.au/home/species/655",
+   "https://www.fishbase.se/popdyn/LLRelationshipList.php?ID=6504&GenusName=Pomacanthus&SpeciesName=imperator&fc=460"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "sixbar",
+  "name": "六帶蓋刺魚",
+  "sci": "Pomacanthus sexstriatus",
+  "storedText": "最大 46 公分",
+  "parsed": [
+   46,
+   "max"
+  ],
+  "drawnCm": 28.5,
+  "measures": "TL",
+  "sourceMaxCm": "46 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Pomacanthus-sexstriatus.html"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "coralbeauty",
+  "name": "雙棘刺尻魚",
+  "sci": "Centropyge bispinosa",
+  "storedText": "最大 11.5 公分",
+  "parsed": [
+   11.5,
+   "max"
+  ],
+  "drawnCm": 7.1,
+  "measures": "TL",
+  "sourceMaxCm": "11.5 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Centropyge-bispinosa.html"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "bicolorangel",
+  "name": "二色刺尻魚",
+  "sci": "Centropyge bicolor",
+  "storedText": "最大 15 公分",
+  "parsed": [
+   15,
+   "max"
+  ],
+  "drawnCm": 9.3,
+  "measures": "TL",
+  "sourceMaxCm": "15 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Centropyge-bicolor.html"
+  ]
+ },
+ {
+  "group": "蝴蝶魚、蓋刺魚、角蝶魚",
+  "key": "yface",
+  "name": "黃顱蓋刺魚",
+  "sci": "Pomacanthus xanthometopon",
+  "storedText": "最大 38 公分",
+  "parsed": [
+   38,
+   "max"
+  ],
+  "drawnCm": 23.6,
+  "measures": "TL",
+  "sourceMaxCm": "38 TL",
+  "sourceCommonCm": null,
+  "equalsLongSide": true,
+  "status": "ok",
+  "suggestedText": null,
+  "suggestedParsed": null,
+  "suggestedDrawnCm": null,
+  "reason": null,
+  "note": null,
+  "commonMissingInInfo": false,
+  "measureConfidence": "checked-in-source",
+  "newFigureConfidence": null,
+  "sources": [
+   "https://www.fishbase.se/summary/Pomacanthus-xanthometopon.html"
+  ]
+ }
+]
