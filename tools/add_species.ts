@@ -43,8 +43,9 @@ for (const [key, name, sci, fine, habits, rules, ts, rawRows, rawPal] of species
   if (x.depth?.length) depths.push({ key, depth: x.depth, basis: x.depth_basis ?? null });
   diel.push({ key, name, sci, act, conf: act_conf, basis: x.act_basis ?? null, source: x.source ?? null, day_visible: x.day_visible ?? null });
 }
-const end = source.lastIndexOf('];\n\nexport const SP');
-if (end < 0) throw new Error('src/species.ts 裡找不到物種清單的結尾');
+// 清單的結尾：SPECIES 開頭之後第一個單獨一行的 ];。不靠「後面接著什麼」來找：清單後面的程式會變（2026-12-24 加了大小的公式之後，原本的找法就找不到了）
+const start = source.search(/^export const SPECIES\b/m), end = start < 0 ? -1 : source.indexOf('\n];\n', start) + 1;
+if (end < 1) throw new Error('src/species.ts 裡找不到物種清單的結尾');
 writeFileSync('src/species.ts', source.slice(0, end) + added.join('') + source.slice(end));
 const dump = (o: unknown, path: string) => writeFileSync(path, JSON.stringify(o, null, 1));
 dump(sleep, 'tools/sleep/sleep.json'); dump(info, 'tools/info/info.json'); dump(diel, 'tools/diel/diel.json'); dump(depths, 'tools/depths/' + basename(batch).replace('.py', '.json'));
