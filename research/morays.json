@@ -1,0 +1,707 @@
+[
+ {
+  "key": "honeycomb",
+  "sci": "Gymnothorax favagineus",
+  "hunt": {
+   "when": "night",
+   "basis": "this species",
+   "text": "白天躲著，晚上離開洞去獵食。FishBase 沒寫活動時間；依據是維基百科和三家水族館。",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gymnothorax_favagineus",
+    "https://www.nausicaa.fr/fr/ma-visite/animaux/la-murene-leopard",
+    "https://www.visitsealife.com/muenchen/en/whats-inside/areas/shipwreck/laced-moray/",
+    "https://www.aquarium.co.za/animals/honeycomb-moray-eel"
+   ]
+  },
+  "shelter": {
+   "text": "白天在礁石縫或洞裡，只露出頭；常和清潔魚、清潔蝦同洞，也有跟別種裸胸鯙（包括爪哇裸胸鯙）同洞的紀錄。晚上會離開洞。",
+   "leavesShelter": true,
+   "sources": [
+    "https://www.fishbase.se/summary/Gymnothorax-favagineus.html",
+    "https://www.nausicaa.fr/fr/ma-visite/animaux/la-murene-leopard",
+    "https://en.wikipedia.org/wiki/Gymnothorax_favagineus",
+    "https://xray-mag.com/content/moray-eels",
+    "https://reeflifesurvey.com/species/gymnothorax-favagineus/"
+   ]
+  },
+  "prey": {
+   "text": "頭足類和小魚為主；有吃章魚、吞下較小裸胸鯙的影片紀錄。海生館網頁另外寫甲殼類。",
+   "gamePrey": [
+    {
+     "key": "squid",
+     "name": "萊氏擬烏賊",
+     "supported": true,
+     "why": "來源寫頭足類，也有直接寫魷魚或烏賊類"
+    },
+    {
+     "key": "domino",
+     "name": "三斑圓雀鯛",
+     "supported": true,
+     "why": "來源寫小魚；科博館網頁舉的例子就是一隻雀鯛（沒寫哪一種）"
+    }
+   ],
+   "sources": [
+    "https://www.fishbase.se/summary/Gymnothorax-favagineus.html",
+    "https://fishesofaustralia.net.au/home/species/3550",
+    "https://www.nausicaa.fr/fr/ma-visite/animaux/la-murene-leopard",
+    "https://www.visitsealife.com/muenchen/en/whats-inside/areas/shipwreck/laced-moray/",
+    "https://www.nmns.edu.tw/ch/learn/museum-education/naturalist/science/Theme-G00072/"
+   ]
+  },
+  "danger": {
+   "text": "大隻的成魚可能有攻擊性；覺得受威脅時會咬，傷口很痛、可能感染。平常不會主動攻擊人。沒找到指名這一種的咬傷病例。",
+   "sources": [
+    "https://www.fishbase.se/summary/Gymnothorax-favagineus.html",
+    "https://www.nausicaa.fr/fr/ma-visite/animaux/la-murene-leopard",
+    "https://www.visitsealife.com/muenchen/en/whats-inside/areas/shipwreck/laced-moray/"
+   ]
+  },
+  "commonLengthCm": 200,
+  "usualDepth": null,
+  "conflicts": "常見大小：Nausicaá 水族館寫平均約 2 公尺，維基百科只說遇到的多半比 3 公尺小很多；澳洲博物館寫約 1.8 公尺、3 公尺沒有證實（https://australian.museum/learn/animals/fishes/tessellate-moray-gymnothorax-favagineus/）。"
+ },
+ {
+  "key": "snowflake",
+  "sci": "Echidna nebulosa",
+  "hunt": {
+   "when": "both",
+   "basis": "this species",
+   "text": "來源不一致，兩邊都有寫到這一種：FishBase 寫夜行；環境資訊中心寫主要晚上活動、白天很少出來找吃的；DORIS 寫主要晚上，但白天也常在外面走動。夏威夷的圖鑑寫白天獵食，當地報紙寫牠比別的裸胸鯙更常在白天游到外面。",
+   "sources": [
+    "https://www.fishbase.se/summary/Echidna-nebulosa.html",
+    "https://e-info.org.tw/node/12169",
+    "https://doris.ffessm.fr/Especes/Echidna-nebulosa-Murene-etoilee-1168",
+    "https://www.marinelifephotography.com/fishes/eels/echidna-nebulosa.htm",
+    "https://archives.starbulletin.com/2008/03/07/news/oceanwatch.html",
+    "https://staradvertiser.com/2019/06/15/hawaii-news/ocean-watch/ocean-watch-eels-are-just-long-skinny-fish-wanting-solitude"
+   ]
+  },
+  "shelter": {
+   "text": "躲在石頭下、洞或縫裡；但常常整隻在外面，或只露出頭。論文引用 Fishelson 1977：會到潮間帶、甚至水面以上吃螃蟹。",
+   "leavesShelter": true,
+   "sources": [
+    "https://www.fishbase.se/summary/Echidna-nebulosa.html",
+    "https://doris.ffessm.fr/Especes/Echidna-nebulosa-Murene-etoilee-1168",
+    "https://archives.starbulletin.com/2008/03/07/news/oceanwatch.html",
+    "https://e-info.org.tw/node/12169",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8214832/"
+   ]
+  },
+  "prey": {
+   "text": "以甲殼類為主，特別是螃蟹；澳洲的資料寫有時也吃小魚。",
+   "gamePrey": [
+    {
+     "key": "crab",
+     "name": "紅斑瓢蟹",
+     "supported": true,
+     "why": "多個來源直接寫螃蟹；沒有點名這一種蟹"
+    },
+    {
+     "key": "hermit",
+     "name": "斑點真寄居蟹",
+     "supported": true,
+     "why": "來源寫「甲殼類」，寄居蟹屬於甲殼類；沒有來源直接寫寄居蟹"
+    }
+   ],
+   "sources": [
+    "https://www.fishbase.se/summary/Echidna-nebulosa.html",
+    "https://fishesofaustralia.net.au/home/species/3089",
+    "https://e-info.org.tw/node/12169",
+    "https://archives.starbulletin.com/2008/03/07/news/oceanwatch.html"
+   ]
+  },
+  "danger": {
+   "text": "無害、溫和（FishBase、DORIS、夏威夷報紙）。",
+   "sources": [
+    "https://www.fishbase.se/summary/Echidna-nebulosa.html",
+    "https://doris.ffessm.fr/Especes/Echidna-nebulosa-Murene-etoilee-1168",
+    "https://archives.starbulletin.com/2008/03/07/news/oceanwatch.html"
+   ]
+  },
+  "commonLengthCm": 50,
+  "usualDepth": "10 公尺以淺（FishBase、DORIS）",
+  "conflicts": "白天或晚上獵食說法不同（見上）。維基百科說牠能造成嚴重咬傷（https://en.wikipedia.org/wiki/Snowflake_moray），其他來源都說無害、溫和。"
+ },
+ {
+  "key": "whitemouth",
+  "sci": "Gymnothorax meleagris",
+  "hunt": {
+   "when": "both",
+   "basis": "this species",
+   "text": "Hobson 1974 在夏威夷觀察：白天最常看到牠從縫裡伸出頭，天黑後很少看到；結論是白天抓小魚和甲殼類，晚上「可能」也抓。FishBase 同樣寫白天、晚上可能也有。白天的證據比晚上強。",
+   "sources": [
+    "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+    "https://www.fishbase.se/summary/Gymnothorax-meleagris.html",
+    "https://en.wikipedia.org/wiki/Turkey_moray"
+   ]
+  },
+  "shelter": {
+   "text": "住在珊瑚茂盛處的洞和縫裡，頭伸在外面。退潮時會在半露出水面的礁上獵食。",
+   "leavesShelter": true,
+   "sources": [
+    "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+    "https://fishesofaustralia.net.au/home/species/3812",
+    "https://www.fishbase.se/summary/Gymnothorax-meleagris.html"
+   ]
+  },
+  "prey": {
+   "text": "魚為主，也吃甲殼類。Hobson 剖開 9 隻，5 隻胃是空的，其他的胃裡有一種豆娘魚屬的小雀鯛（論文寫 Abudefduf imparipennis）、扇蟹和一條消化掉的魚。",
+   "gamePrey": [
+    {
+     "key": "domino",
+     "name": "三斑圓雀鯛",
+     "supported": true,
+     "why": "胃裡真的找到過雀鯛科的魚（不是這一種）"
+    },
+    {
+     "key": "sgt",
+     "name": "六線豆娘魚",
+     "supported": true,
+     "why": "胃裡找到的雀鯛在論文裡就列在豆娘魚屬（不是這一種）"
+    }
+   ],
+   "sources": [
+    "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+    "https://www.fishbase.se/summary/Gymnothorax-meleagris.html",
+    "https://fishesofaustralia.net.au/home/species/3812"
+   ]
+  },
+  "danger": {
+   "text": "受威脅時會用力咬，可能造成嚴重傷口（Fishipedia）；臺灣的數位典藏寫性情凶猛。沒找到咬傷病例。",
+   "sources": [
+    "https://www.fishipedia.fr/fr/poissons/gymnothorax-meleagris",
+    "https://catalog.digitalarchives.tw/item/00/42/67/0e.html"
+   ]
+  },
+  "commonLengthCm": 80,
+  "usualDepth": "偏好很淺的地方（FishBase，沒給數字）",
+  "conflicts": "Fishipedia 和一個潛水網站（https://scuba.spanglers.com/species/gymnothorax-meleagris）只寫白天獵食；維基百科寫日夜都活動；Hobson 說天黑後很少看到。"
+ },
+ {
+  "key": "yellowedge",
+  "sci": "Gymnothorax flavimarginatus",
+  "hunt": {
+   "when": "both",
+   "basis": "this species",
+   "text": "Hobson 1974：多半在白天遇到，天黑後只偶爾看到，並把牠列為白天會固定進食的種類。維基百科等寫主要晚上獵食，早上和傍晚也會自由游動。",
+   "sources": [
+    "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+    "https://en.wikipedia.org/wiki/Gymnothorax_flavimarginatus",
+    "https://seaunseen.com/yellow-edged-moray-eel-facts-and-photographs/"
+   ]
+  },
+  "shelter": {
+   "text": "躲在縫或小洞裡只露出頭；有時跟同種或別種裸胸鯙共用。附近有魚被刺中受傷時會出來；晚上有時會在礁上。",
+   "leavesShelter": true,
+   "sources": [
+    "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+    "https://www.fishbase.se/summary/Gymnothorax-flavimarginatus.html",
+    "https://fishesofaustralia.net.au/home/species/2039",
+    "https://en.wikipedia.org/wiki/Gymnothorax_flavimarginatus",
+    "https://seaunseen.com/yellow-edged-moray-eel-facts-and-photographs/",
+    "https://xray-mag.com/content/moray-eels"
+   ]
+  },
+  "prey": {
+   "text": "魚、頭足類、甲殼類；對受傷的魚特別敏感。也有吞下較小裸胸鯙的影片紀錄。",
+   "gamePrey": [
+    {
+     "key": "sgt",
+     "name": "六線豆娘魚",
+     "supported": true,
+     "why": "來源寫「魚」，支持到這一類；沒有來源點名這一種"
+    },
+    {
+     "key": "grunt",
+     "name": "三線磯鱸",
+     "supported": true,
+     "why": "來源寫「魚」，支持到這一類；沒有來源點名這一種"
+    },
+    {
+     "key": "squid",
+     "name": "萊氏擬烏賊",
+     "supported": true,
+     "why": "來源寫頭足類，支持到這一類；有寫細的來源提到的是章魚，沒有點名烏賊"
+    }
+   ],
+   "sources": [
+    "https://www.fishbase.se/summary/Gymnothorax-flavimarginatus.html",
+    "https://fishesofaustralia.net.au/home/species/2039",
+    "https://www.marinelifephotography.com/fishes/eels/gymnothorax-flavimarginatus.htm",
+    "https://www.researchsquare.com/article/rs-2400605/v1"
+   ]
+  },
+  "danger": {
+   "text": "大隻的有點兇、受威脅會咬（Sea Unseen）；手伸進牠躲的石縫時會自衛咬人（Fishipedia）。FishBase、Fishes of Australia 沒寫牠咬人；FishBase 形容牠好奇。",
+   "sources": [
+    "https://seaunseen.com/yellow-edged-moray-eel-facts-and-photographs/",
+    "https://www.fishipedia.fr/fr/poissons/gymnothorax-flavimarginatus",
+    "https://www.fishbase.se/summary/Gymnothorax-flavimarginatus.html"
+   ]
+  },
+  "commonLengthCm": null,
+  "usualDepth": null,
+  "conflicts": "日夜：Hobson（實地觀察）偏白天；維基百科、Sea Unseen、mexican-fish 偏晚上；Fishipedia 自己前後矛盾。常見大小：維基百科約 80 公分，Fishipedia 平均約 200 公分，夏威夷圖鑑 90～150 公分，Hobson 在當地看到的最大約 120 公分——差太多，沒有採用任何一個。"
+ },
+ {
+  "key": "barredmoray",
+  "sci": "Echidna polyzona",
+  "hunt": {
+   "when": "both",
+   "basis": "this species",
+   "text": "FishBase 寫白天、晚上都吃小型甲殼類；維基百科相同。",
+   "sources": [
+    "https://www.fishbase.se/summary/Echidna-polyzona.html",
+    "https://en.wikipedia.org/wiki/Barred_moray"
+   ]
+  },
+  "shelter": {
+   "text": "沒有來源直接說明牠平常躲在哪裡。只查到：生性害羞、很少看到；有一張跟密點裸胸鯙同在一個洞裡的照片紀錄。棲地是礁台、淺潟湖、外礁。會不會離開躲藏處：沒查到。",
+   "leavesShelter": null,
+   "sources": [
+    "https://xray-mag.com/content/moray-eels",
+    "https://underwaterkwaj.com/bali/fish/eel/Gymnothorax-thyrsoideus.htm",
+    "https://www.fishbase.se/summary/Echidna-polyzona.html"
+   ]
+  },
+  "prey": {
+   "text": "小型甲殼類：蝦、螃蟹、等足類，另有多毛類（維基百科）。遊戲目前沒有給牠獵物。",
+   "gamePrey": [],
+   "sources": [
+    "https://www.fishbase.se/summary/Echidna-polyzona.html",
+    "https://en.wikipedia.org/wiki/Barred_moray",
+    "https://www.marinelifephotography.com/fishes/eels/echidna-polyzona.htm"
+   ]
+  },
+  "danger": {
+   "text": "無害（FishBase），害羞（X-Ray Mag）。沒找到咬人紀錄。",
+   "sources": [
+    "https://www.fishbase.se/summary/Echidna-polyzona.html",
+    "https://xray-mag.com/content/moray-eels"
+   ]
+  },
+  "commonLengthCm": null,
+  "usualDepth": null,
+  "conflicts": ""
+ },
+ {
+  "key": "f1_greyfacemoray",
+  "sci": "Gymnothorax thyrsoideus",
+  "hunt": {
+   "when": "night",
+   "basis": "this species",
+   "text": "主要晚上離開洞去獵食（DORIS、維基百科；水族資料也這樣寫）。FishBase 和澳洲的資料沒寫。",
+   "sources": [
+    "https://doris.ffessm.fr/Especes/Gymnothorax-thyrsoideus-Murene-a-oeil-blanc-1742",
+    "https://en.wikipedia.org/wiki/Greyface_moray_eel",
+    "https://eng.reeflex.net/tiere/2798_Gymnothorax_thyrsoideus.htm"
+   ]
+  },
+  "shelter": {
+   "text": "洞和縫裡，白天常只露出頭（也會用沉船裡的舊輪胎、桶子）。同洞很常見：好幾隻同種一起，或跟別種一起——有紀錄的包括花鰭裸胸鯙、多環蝮鯙、爪哇裸胸鯙。",
+   "leavesShelter": true,
+   "sources": [
+    "https://doris.ffessm.fr/Especes/Gymnothorax-thyrsoideus-Murene-a-oeil-blanc-1742",
+    "https://reeflifesurvey.com/species/gymnothorax-thrysoideus",
+    "https://www.fishbase.se/summary/Gymnothorax-thyrsoideus.html",
+    "https://fishesofaustralia.net.au/home/species/3820",
+    "https://underwaterkwaj.com/bali/fish/eel/Gymnothorax-thyrsoideus.htm",
+    "https://www.bubblevision.com/underwater-pictures/shark-cave/pages/morays.htm",
+    "https://catalog.digitalarchives.tw/item/00/42/67/1b.html"
+   ]
+  },
+  "prey": {
+   "text": "甲殼類、小魚、章魚。",
+   "gamePrey": [
+    {
+     "key": "domino",
+     "name": "三斑圓雀鯛",
+     "supported": true,
+     "why": "來源寫「魚」，支持到這一類；沒有來源點名這一種"
+    },
+    {
+     "key": "crab",
+     "name": "紅斑瓢蟹",
+     "supported": true,
+     "why": "來源寫「甲殼類」或「螃蟹」，支持到這一類；沒有來源點名這一種"
+    }
+   ],
+   "sources": [
+    "https://www.fishbase.se/summary/Gymnothorax-thyrsoideus.html",
+    "https://doris.ffessm.fr/Especes/Gymnothorax-thyrsoideus-Murene-a-oeil-blanc-1742",
+    "https://catalog.digitalarchives.tw/item/00/42/67/1b.html"
+   ]
+  },
+  "danger": {
+   "text": "對人無害（FishBase、DORIS）。",
+   "sources": [
+    "https://www.fishbase.se/summary/Gymnothorax-thyrsoideus.html",
+    "https://doris.ffessm.fr/Especes/Gymnothorax-thyrsoideus-Murene-a-oeil-blanc-1742"
+   ]
+  },
+  "commonLengthCm": 40,
+  "usualDepth": "0～4 公尺（FishBase）",
+  "conflicts": "臺灣數位典藏只說牠敏捷、常外出獵食，沒寫白天或晚上。Reef Life Survey 同一頁寫常成對、又寫調查時平均一次 1 隻。"
+ },
+ {
+  "key": "f1_fimbriatedmoray",
+  "sci": "Gymnothorax fimbriatus",
+  "hunt": {
+   "when": "night",
+   "basis": "this species",
+   "text": "FishBase 寫「大概」是夜行；Reef Life Survey 寫多半晚上活動；維基百科寫晚上離開洞沿著礁石獵食。",
+   "sources": [
+    "https://fishbase.org/summary/6495",
+    "https://reeflifesurvey.com/species/gymnothorax-fimbriatus/",
+    "https://en.wikipedia.org/wiki/Fimbriated_moray"
+   ]
+  },
+  "shelter": {
+   "text": "白天在礁石縫、小洞穴、死珊瑚間、雜物堆或繫船設施底下。有跟密點裸胸鯙同洞的紀錄。",
+   "leavesShelter": true,
+   "sources": [
+    "https://fishbase.org/summary/6495",
+    "https://www.lembehresort.com/critter-log/critter/gymnothorax-fimbriatus",
+    "https://en.wikipedia.org/wiki/Fimbriated_moray",
+    "https://www.bubblevision.com/underwater-pictures/shark-cave/pages/morays.htm"
+   ]
+  },
+  "prey": {
+   "text": "魚和甲殼類。",
+   "gamePrey": [
+    {
+     "key": "domino",
+     "name": "三斑圓雀鯛",
+     "supported": true,
+     "why": "來源寫「魚」，支持到這一類；沒有來源點名這一種"
+    },
+    {
+     "key": "crab",
+     "name": "紅斑瓢蟹",
+     "supported": true,
+     "why": "來源寫「甲殼類」或「螃蟹」，支持到這一類；沒有來源點名這一種"
+    }
+   ],
+   "sources": [
+    "https://fishbase.org/summary/6495",
+    "https://en.wikipedia.org/wiki/Fimbriated_moray",
+    "https://www.fishipedia.fr/fr/poissons/gymnothorax-fimbriatus"
+   ]
+  },
+  "danger": {
+   "text": "FishBase 列為無害；Fishipedia 說在躲藏處受威脅時可能會咬。沒找到咬傷病例。",
+   "sources": [
+    "https://fishbase.org/summary/6495",
+    "https://www.fishipedia.fr/fr/poissons/gymnothorax-fimbriatus"
+   ]
+  },
+  "commonLengthCm": null,
+  "usualDepth": null,
+  "conflicts": "大小：FishBase 最大 93.4 公分；澳洲、維基百科、Reef Life Survey 最大 80 公分；Fishipedia 寫平均約 90 公分，跟別人的最大值差不多，所以沒採用。"
+ },
+ {
+  "key": "f2_undulatedmoray",
+  "sci": "Gymnothorax undulatus",
+  "hunt": {
+   "when": "night",
+   "basis": "this species",
+   "text": "夜行。Hobson 1974：晚上會離開遮蔽處找吃的。馬紹爾群島的潛水員看過牠晚上在礁上抓睡著的魚。",
+   "sources": [
+    "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+    "https://www.fishbase.se/summary/Gymnothorax-undulatus.html",
+    "https://fishesofaustralia.net.au/home/species/3818",
+    "https://underwaterkwaj.com/uw-misc/eel/Gymnothorax-undulatus.htm"
+   ]
+  },
+  "shelter": {
+   "text": "白天在洞、縫或大石頭底下，只露出頭；晚上離開。DORIS 寫單獨生活，常跟清潔蝦在一起。",
+   "leavesShelter": true,
+   "sources": [
+    "https://doris.ffessm.fr/Especes/Gymnothorax-undulatus-Murene-ondulante-1642",
+    "https://underwaterkwaj.com/uw-misc/eel/Gymnothorax-undulatus.htm",
+    "https://catalog.digitalarchives.tw/item/00/42/67/1c.html",
+    "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+   ]
+  },
+  "prey": {
+   "text": "魚、章魚、甲殼類（FishBase 對甲殼類寫「可能」；臺灣和澳洲的資料直接寫有）。",
+   "gamePrey": [
+    {
+     "key": "domino",
+     "name": "三斑圓雀鯛",
+     "supported": true,
+     "why": "來源寫「魚」，支持到這一類；沒有來源點名這一種"
+    },
+    {
+     "key": "octopus",
+     "name": "藍章",
+     "supported": true,
+     "why": "來源直接寫章魚；沒有點名這一種"
+    }
+   ],
+   "sources": [
+    "https://www.fishbase.se/summary/Gymnothorax-undulatus.html",
+    "https://fishesofaustralia.net.au/home/species/3818",
+    "https://catalog.digitalarchives.tw/item/00/42/67/1c.html",
+    "https://underwaterkwaj.com/uw-misc/eel/Gymnothorax-undulatus.htm"
+   ]
+  },
+  "danger": {
+   "text": "12 種裡咬人的說法最一致：FishBase、Fishes of Australia、DORIS 都說牠兇或容易咬人。夏威夷的圖鑑說會無故攻擊；當地一位海洋生物學者說咬人少見但發生過，他的相機殼被咬過。",
+   "sources": [
+    "https://www.fishbase.se/summary/Gymnothorax-undulatus.html",
+    "https://fishesofaustralia.net.au/home/species/3818",
+    "https://doris.ffessm.fr/Especes/Gymnothorax-undulatus-Murene-ondulante-1642",
+    "https://marinelifephotography.com/fishes/eels/gymnothorax-undulatus.htm",
+    "https://www.thegardenisland.com/2022/11/13/lifestyles/critter-meet-puhi-lau-milo-the-undulated-moray-eel/"
+   ]
+  },
+  "commonLengthCm": 120,
+  "usualDepth": null,
+  "conflicts": "「無故攻擊」只有一個來源這樣寫，其他寫受威脅才咬。深度：FishBase 的意思是礁台到至少 26 公尺，整體 0～110；澳洲寫 9～110。"
+ },
+ {
+  "key": "n34_zebramoray",
+  "sci": "Gymnomuraena zebra",
+  "hunt": {
+   "when": "night",
+   "basis": "this species",
+   "text": "DORIS、維基百科和兩家水族館都寫晚上出來找吃的。Hobson 1974 沒有下日夜的結論：白天晚上都只看到牠一動不動的一段身體，白天不同時間抓的 4 隻胃裡都有螃蟹。",
+   "sources": [
+    "https://doris.ffessm.fr/Especes/Gymnomuraena-zebra-Murene-zebre-2920",
+    "https://en.wikipedia.org/wiki/Zebra_moray",
+    "https://www.oceanario.pt/en/exhibitions/aquarium/fishes/zebra-moray",
+    "https://aquarium.co.za/animals/zebra-moray-eel",
+    "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+   ]
+  },
+  "shelter": {
+   "text": "白天在洞、縫、岩棚下，很隱密，常只看得到一段身體；偶爾幾隻同洞。會不會到開闊處有兩種說法：DORIS 說晚上離開躲藏處；Hobson 認為牠是在礁石縫裡面抓螃蟹。",
+   "leavesShelter": null,
+   "sources": [
+    "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+    "https://doris.ffessm.fr/Especes/Gymnomuraena-zebra-Murene-zebre-2920",
+    "https://www.fishbase.se/summary/Gymnomuraena-zebra.html",
+    "https://fishesofaustralia.net.au/home/species/4295",
+    "https://2fwww.underwaterkwaj.com/uw-misc/eel/Gymnomuraena-zebra.htm"
+   ]
+  },
+  "prey": {
+   "text": "主要是扇蟹，也吃其他甲殼類、軟體動物、海膽。Hobson 的 4 隻胃裡全是壓碎的、體型不小的螃蟹。",
+   "gamePrey": [
+    {
+     "key": "crab",
+     "name": "紅斑瓢蟹",
+     "supported": true,
+     "why": "多個來源直接寫螃蟹（主要是扇蟹）；沒有點名這一種蟹"
+    }
+   ],
+   "sources": [
+    "https://www.fishbase.se/summary/Gymnomuraena-zebra.html",
+    "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/muraenidae/02.html",
+    "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+    "https://doris.ffessm.fr/Especes/Gymnomuraena-zebra-Murene-zebre-2920"
+   ]
+  },
+  "danger": {
+   "text": "無害、很溫和（FishBase、DORIS、南非水族館）。",
+   "sources": [
+    "https://www.fishbase.se/summary/Gymnomuraena-zebra.html",
+    "https://doris.ffessm.fr/Especes/Gymnomuraena-zebra-Murene-zebre-2920",
+    "https://aquarium.co.za/animals/zebra-moray-eel"
+   ]
+  },
+  "commonLengthCm": 50,
+  "usualDepth": "4 公尺以淺（FishBase）；DORIS 寫通常 3～50 公尺",
+  "conflicts": "夏威夷圖鑑寫白天獵食（https://www.marinelifephotography.com/fishes/eels/gymnomuraena-zebra.htm），跟其他來源相反。"
+ },
+ {
+  "key": "n34_leopardmoray",
+  "sci": "Enchelycore pardalis",
+  "hunt": {
+   "when": "night",
+   "basis": "this species",
+   "text": "維基百科寫主要夜行（引用 Lieske & Myers 1994 圖鑑，原書沒讀到）；水族業者也寫傍晚出來找吃的。FishBase 沒寫。",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Enchelycore_pardalis",
+    "https://www.qualitymarine.com/quality-marine/fish/eels/enchelycore/japanese-dragon-moray-16061/"
+   ]
+  },
+  "shelter": {
+   "text": "白天在礁石縫、洞或石堆裡，常只露出頭。會出來找吃的這一點只有水族業者直接寫，證據弱。",
+   "leavesShelter": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Enchelycore_pardalis",
+    "https://www.qualitymarine.com/quality-marine/fish/eels/enchelycore/japanese-dragon-moray-16061/",
+    "https://reeflings.com/species/enchelycore-pardalis",
+    "https://thegardenisland.com/?p=300567"
+   ]
+  },
+  "prey": {
+   "text": "魚為主；維基百科加上小型頭足類。",
+   "gamePrey": [
+    {
+     "key": "domino",
+     "name": "三斑圓雀鯛",
+     "supported": true,
+     "why": "來源寫「魚」，支持到這一類；沒有來源點名這一種"
+    },
+    {
+     "key": "cardinal",
+     "name": "絲鰭圓天竺鯛",
+     "supported": true,
+     "why": "來源寫「魚」，支持到這一類；沒有來源點名這一種"
+    },
+    {
+     "key": "glass",
+     "name": "雷氏充金眼鯛",
+     "supported": true,
+     "why": "來源寫「魚」，支持到這一類；沒有來源點名這一種"
+    }
+   ],
+   "sources": [
+    "https://www.fishbase.se/summary/Enchelycore-pardalis.html",
+    "https://en.wikipedia.org/wiki/Enchelycore_pardalis",
+    "https://thegardenisland.com/?p=300567"
+   ]
+  },
+  "danger": {
+   "text": "說法相反：FishBase 列為無害，夏威夷海洋生物學者說溫和、沒看過牠咬人；日本釣魚網站說牠凶猛、會張大嘴威嚇、咬了傷口很深（講的是釣上來的情況）；水族業者也警告會咬。",
+   "sources": [
+    "https://www.fishbase.se/summary/Enchelycore-pardalis.html",
+    "https://thegardenisland.com/?p=300567",
+    "https://www.excite.co.jp/news/article/FishingJapan_009613",
+    "https://www.qualitymarine.com/quality-marine/fish/eels/enchelycore/japanese-dragon-moray-16061/"
+   ]
+  },
+  "commonLengthCm": null,
+  "usualDepth": null,
+  "conflicts": "日夜：夏威夷專欄寫白天晚上都獵食（文章只寫俗名「夏威夷龍紋裸胸鯙」，沒寫學名，是依俗名對應到這一種）。對人的危險程度也互相矛盾。深度 FishBase 自己有 5～60 和 1～35 公尺兩個數字。"
+ },
+ {
+  "key": "n40_bandedmoray",
+  "sci": "Gymnothorax rueppelliae",
+  "hunt": {
+   "when": "night",
+   "basis": "this species",
+   "text": "Hobson 1974（當時用的舊名 G. petelli，GBIF 列為同一種）：白天多半看不到，晚上在外面活動。FishBase、Fishes of Australia 也寫主要晚上。",
+   "sources": [
+    "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+    "https://www.fishbase.se/summary/Gymnothorax-rueppelliae.html",
+    "https://fishesofaustralia.net.au/home/species/3817",
+    "https://gbif.org/species/2403768",
+    "https://2fwww.underwaterkwaj.com/uw-misc/eel/Gymnothorax-rueppelliae.htm"
+   ]
+  },
+  "shelter": {
+   "text": "白天躲在縫裡；晚上常在開闊處獵食，也有在沙地上追螃蟹的紀錄。",
+   "leavesShelter": true,
+   "sources": [
+    "https://fishesofaustralia.net.au/home/species/3817",
+    "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+    "https://2fwww.underwaterkwaj.com/uw-misc/eel/Gymnothorax-rueppelliae.htm"
+   ]
+  },
+  "prey": {
+   "text": "魚、螃蟹、蝦。Hobson 看過一隻晚上咬著一條尖鼻魨（Canthigaster jactator）。",
+   "gamePrey": [
+    {
+     "key": "domino",
+     "name": "三斑圓雀鯛",
+     "supported": true,
+     "why": "來源寫「魚」，支持到這一類；沒有來源點名這一種"
+    },
+    {
+     "key": "crab",
+     "name": "紅斑瓢蟹",
+     "supported": true,
+     "why": "有直接看到追螃蟹的紀錄；沒有點名這一種蟹"
+    },
+    {
+     "key": "shrimp",
+     "name": "安波鞭腕蝦",
+     "supported": true,
+     "why": "來源寫「甲殼類」或「蝦」，支持到這一類；但這一種是清潔蝦，沒有來源寫這種裸胸鯙會吃清潔蝦"
+    }
+   ],
+   "sources": [
+    "https://www.fishbase.se/summary/Gymnothorax-rueppelliae.html",
+    "https://en.wikipedia.org/wiki/Gymnothorax_rueppelliae",
+    "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+   ]
+  },
+  "danger": {
+   "text": "神經質、具攻擊性（FishBase、維基百科；馬紹爾群島的潛水員也說牠在夏威夷被認為偏兇），但 FishBase 的危險欄寫無害。沒找到咬人紀錄。",
+   "sources": [
+    "https://www.fishbase.se/summary/Gymnothorax-rueppelliae.html",
+    "https://en.wikipedia.org/wiki/Gymnothorax_rueppelliae",
+    "https://2fwww.underwaterkwaj.com/uw-misc/eel/Gymnothorax-rueppelliae.htm"
+   ]
+  },
+  "commonLengthCm": null,
+  "usualDepth": null,
+  "conflicts": "FishBase 同一頁寫「具攻擊性」又寫「無害」。"
+ },
+ {
+  "key": "n40_pepperedmoray",
+  "sci": "Gymnothorax pictus",
+  "hunt": {
+   "when": "day",
+   "basis": "this species",
+   "text": "白天。查戈斯群島的論文（Graham 等 2009）記錄牠白天離開水面抓岸蟹；新加坡 2025 年的紀錄寫牠是日行性；Hobson 引用 Chave & Randall 1971：在中太平洋白天活動、晚上不活動。",
+   "sources": [
+    "https://dx.doi.org/10.1007/s00338-009-0488-6",
+    "https://lkcnhm.nus.edu.sg/wp-content/uploads/sites/11/2025/01/NIS-2025-0004.pdf",
+    "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+   ]
+  },
+  "shelter": {
+   "text": "在礁台和岩岸潮間帶，躲在縫、石頭或大塊碎礁底下。會離開躲藏處，退潮時在潮池獵食、爬過乾的礁面，甚至整隻跳出水面抓螃蟹。潛水時很少看到。",
+   "leavesShelter": true,
+   "sources": [
+    "https://fishesofaustralia.net.au/home/species/3819",
+    "https://underwaterkwaj.com/uw-misc/eel/Gymnothorax-pictus.htm",
+    "https://dx.doi.org/10.1007/s00338-009-0488-6",
+    "https://lkcnhm.nus.edu.sg/wp-content/uploads/sites/11/2025/01/NIS-2025-0004.pdf"
+   ]
+  },
+  "prey": {
+   "text": "主要是螃蟹，也吃小魚和其他甲殼類。查戈斯的獵物是細紋方蟹（Grapsus tenuicrustatus，論文摘要拼作 tenicrustatus）。",
+   "gamePrey": [
+    {
+     "key": "crab",
+     "name": "紅斑瓢蟹",
+     "supported": true,
+     "why": "多個來源直接寫主要吃螃蟹；點名的是岸上的方蟹，不是這一種"
+    },
+    {
+     "key": "goby",
+     "name": "尾斑鈍鰕虎",
+     "supported": true,
+     "why": "來源寫小魚，支持到這一類；沒有點名"
+    },
+    {
+     "key": "shrimp",
+     "name": "安波鞭腕蝦",
+     "supported": true,
+     "why": "來源寫「甲殼類」或「蝦」，支持到這一類；但這一種是清潔蝦，沒有來源寫這種裸胸鯙會吃清潔蝦"
+    }
+   ],
+   "sources": [
+    "https://fishesofaustralia.net.au/home/species/3819",
+    "https://www.fishbase.se/summary/Gymnothorax-pictus.html",
+    "https://dx.doi.org/10.1007/s00338-009-0488-6",
+    "https://lkcnhm.nus.edu.sg/wp-content/uploads/sites/11/2025/01/NIS-2025-0004.pdf"
+   ]
+  },
+  "danger": {
+   "text": "很膽小、很少咬人——只有 mexican-fish 一個來源；其他來源沒寫會不會咬人。",
+   "sources": [
+    "https://mexican-fish.com/paintspotted-moray/"
+   ]
+  },
+  "commonLengthCm": null,
+  "usualDepth": "0～3 公尺（Fishes of Australia 的分布範圍，不是「通常」的數字）",
+  "conflicts": "mexican-fish 寫夜行、潮下帶到 100 公尺，跟論文和現場紀錄相反（這個網站的裸胸鯙頁面用詞都差不多）。深度：FishBase 0～100，Fishes of Australia 0～3。"
+ }
+]
