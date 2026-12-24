@@ -410,13 +410,15 @@ test('清潔站：巡游的大魚經過會停下來給裂唇魚清，停著時�
   run(g, 12); assert.equal(napo.st, 'cruise'); assert.ok(napo.ccd > 20, '短時間內不會再去');
 });
 
-test('生物畫多大：長邊照身長的直線公式，豆丁海馬 5 像素、大翅鯨 150 像素；群體生物和沒有體長的不動', async () => {
+test('生物畫多大：長邊照身長的曲線，豆丁海馬 5 像素、隆頭鸚哥魚和曲紋唇魚 19～20 像素、大翅鯨 150 像素；群體生物和沒有體長的不動', async () => {
   const { SIZES } = await import('../dist/js/sizes.js' + V) as typeof import('../src/sizes.js');
   const { bodyPx } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
   const INFO = JSON.parse(readFileSync(new URL('../tools/info/info.json', import.meta.url), 'utf8')) as Record<string, { sci: string }>;   // 用學名找物種，不用中文名
   const long = (k: string) => { const s = SPECIES[SP[k]]; return Math.max(s.rows.length, ...s.rows.map(r => r.length)); };
   const key = (sci: string) => { const hit = Object.entries(INFO).find(([, v]) => v.sci === sci); assert.ok(hit, sci); return hit[0]; };
   assert.equal(long(key('Hippocampus bargibanti')), 5, '豆丁海馬'); assert.equal(long(key('Megaptera novaeangliae')), 150, '大翅鯨');
+  assert.equal(long(key('Bolbometopon muricatum')), 20, '隆頭鸚哥魚'); assert.equal(long(key('Cheilinus undulatus')), 19, '曲紋唇魚');
+  assert.ok(Math.abs(bodyPx(65) - 19) < 0.01, '中間的基準點：65 公分 19 像素');
   let n = 0;
   for (const s of SPECIES) {
     const z = SIZES[s.key]; if (!z || z[1] === 'colony') continue; n++;
