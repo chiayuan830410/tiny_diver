@@ -260,12 +260,23 @@ try {
   const dc = await beside('#scrLobby', '#lobbyCode', '#countN');
   check('電腦版倒數：數字在右欄，卡片沒有變大', dc.ok && dc.c.join() === dm.c.join(), JSON.stringify(dc));
   await w.waitForFunction(() => __dtg.S.on && [...__dtg.HOST.g.divers.values()][0].lock <= 0, null, { timeout: 15000 });
-  await w.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.5; g.coach.y = 7; for (const d of g.divers.values()) { d.y = 7; d.x = g.coach.x - 5; } }, PH.BOAT);
+  await w.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.5; g.coach.y = 7; for (const d of g.divers.values()) { d.y = 7; d.x = g.coach.x - 5; d.log.touched = { star: 2, turtle: 1 }; } }, PH.BOAT);
   await w.waitForSelector('#scrResult:not(.hidden)', { timeout: 12000 });
   const dr = await beside('#scrResult', '#resList', '#dex');
   check('電腦版結算：左邊名次、右邊圖鑑', dr.ok && await w.isVisible('#resMoney'), JSON.stringify(dr));
   await w.click('#resTabs button:nth-child(3)');
   check('電腦版結算：換到日誌時名次和收支還在，收支只出現一份', (await beside('#scrResult', '#resList', '#diveLog')).ok && await w.isVisible('#resMoney') && !(await w.isVisible('#dex')) && !(await w.textContent('#diveLog'))!.includes('收支'));
+  // ---- 日誌的生物名字打開圖鑑小卡（規格第 10 節） ----
+  const chips = '#diveLog [data-key]', dexNoOf = (p: typeof w, name: string) => p.evaluate(n => ((window as any).__dtg.SPECIES as { name: string; parked?: boolean }[]).filter(s => !s.parked).findIndex(s => s.name === n) + 1, name);
+  const card = (p: typeof w) => p.evaluate(() => { const e = document.getElementById('dexCard')!, r = e.getBoundingClientRect(); return e.classList.contains('hidden') ? '' : (r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && e.querySelector('canvas')!.width > 0 ? '' : '超出畫面 ') + e.textContent; });
+  const wantOf = async (p: typeof w, i: number) => { const n = (await p.locator(chips).nth(i).textContent())!.split(' ×')[0]; return 'No.' + String(await dexNoOf(p, n)).padStart(3, '0') + n; };
+  await w.locator(chips).nth(0).scrollIntoViewIfNeeded(); await w.waitForTimeout(200);   // 先捲好：捲動會收起小卡
+  const hov: string[] = [await card(w)];
+  for (const i of [0, 1]) { await w.locator(chips).nth(i).hover(); hov.push(await card(w)); }
+  await w.locator(chips).nth(1).click(); hov.push(await card(w));
+  await w.hover('#btnAgain'); hov.push(await card(w));
+  const h0 = await wantOf(w, 0), h1 = await wantOf(w, 1);
+  check('電腦版日誌：滑鼠停在生物名字上就打開牠的圖鑑，換一個就跟著換，移開收起來', h0 !== h1 && hov.join('|') === ['', h0, h1, h1, ''].join('|'), hov.join('|') + ' 應為 ' + h0 + ' ' + h1);
   await w.close();
   // ---- 手機介面（單機、觸控螢幕） ----
   const mctx = await browser.newContext({ viewport: { width: 780, height: 360 }, hasTouch: true, isMobile: true });
@@ -348,7 +359,17 @@ try {
   const px = await m.evaluate(() => __dtg.HOST.g.divers.get('H')!.x);
   await touch('touchStart', 100, 600); await touch('touchMove', 150, 600); await m.waitForTimeout(700);
   check('手機直放：在畫面下方拖曳也能游', await m.evaluate(() => __dtg.HOST.g.divers.get('H')!.x) - px > 15);
-  await touch('touchEnd', 150, 600); await m.screenshot({ path: '/tmp/e2e_portrait.png' }); await mctx.close();
+  await touch('touchEnd', 150, 600); await m.screenshot({ path: '/tmp/e2e_portrait.png' });
+  await m.evaluate(BOAT => { const g = __dtg.HOST.g, d = g.divers.get('H')!; g.ph = BOAT; g.pt = 0.5; g.coach.y = 7; d.y = 7; d.x = g.coach.x - 5; d.log.touched = { star: 2, turtle: 1 }; }, PH.BOAT);
+  await m.waitForSelector('#scrResult:not(.hidden)', { timeout: 12000 }); await m.tap('#resTabs button:nth-child(3)');
+  const chip = m.locator(chips), tapsSeen: string[] = [];
+  for (const i of [0, 1, 1, 0]) { await chip.nth(i).tap(); tapsSeen.push(await card(m)); }
+  await m.locator('#diveLog h3').last().tap(); tapsSeen.push(await card(m));
+  await m.setViewportSize({ width: 390, height: 520 }); await chip.nth(0).scrollIntoViewIfNeeded(); await m.waitForTimeout(200);
+  await chip.nth(0).tap(); tapsSeen.push(await card(m)); await m.evaluate(() => { document.getElementById('resBody')!.scrollTop = 0; }); await m.waitForTimeout(200); tapsSeen.push(await card(m));
+  const c0 = await wantOf(m, 0), c1 = await wantOf(m, 1);
+  check('手機日誌：點生物名字打開圖鑑，再點一次、點別的地方、捲動都會收起來', tapsSeen.join('|') === [c0, c1, '', c0, '', c0, ''].join('|'), tapsSeen.join('|') + ' 應為 ' + c0 + ' ' + c1);
+  await mctx.close();
   const ictx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
   const ip = await ictx.newPage(); ip.on('pageerror', e => errors.push('iphone: ' + e)); await ip.goto(URL0);
   check('iPhone 的瀏覽器：主選單有「加入主畫面」的提示', await ip.isVisible('#a2hs'));

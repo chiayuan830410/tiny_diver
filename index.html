@@ -127,6 +127,9 @@ html.zoomed,html.zoomed body{touch-action:pinch-zoom}html.zoomed #panel{touch-ac
 #diveLog .chips{display:flex;flex-wrap:wrap;gap:3px;margin:3px 0}
 #diveLog .chips i{font-style:normal;background:#05182d;padding:1px 5px;font-size:12px}
 #diveLog .chips i.dim{color:#7f9dbd}
+#diveLog .chips i[data-key]{cursor:pointer}#diveLog .chips i.on{background:#ffd400;color:#1c1500}
+#dexCard{position:fixed;z-index:6;pointer-events:none;box-sizing:border-box;min-width:150px;padding:8px 12px 10px;background:#05182d;border:3px solid #ffd400;color:#fff;font-size:17px;font-weight:700;text-align:center}
+#dexCard b{display:block;font-size:13px;font-weight:400;color:#9fc2e6;text-align:left}#dexCard canvas{display:block;box-sizing:content-box;margin:8px auto;padding:8px 10px;background:#2f7fb0;image-rendering:pixelated}
 #diveLog svg{display:block;width:100%;height:auto;background:#05182d;margin:2px 0 4px}
 #diveLog .neg{color:#ff8a8a}#diveLog .pos{color:#7dff7d}
 #panel.res{background:transparent}
@@ -464,6 +467,7 @@ html.zoomed,html.zoomed body{touch-action:pinch-zoom}html.zoomed #panel{touch-ac
   </div>
 </div>
 
+<div id="dexCard" class="hidden"></div>
 <script src="js/peerjs.min.js"></script>
 <script type="module" src="js/main.js"></script>
 </body>
