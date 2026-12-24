@@ -1,0 +1,788 @@
+[
+ {
+  "key": "f2_whitebelly",
+  "form": "太平洋型（肚子銀灰）",
+  "kind": "morphs",
+  "rows": [
+   "..skkk..",
+   ".sssss.k",
+   "geskssgt",
+   "gggggggt",
+   ".yyyyy.k",
+   "..f.kk.."
+  ],
+  "pal": {
+   "s": "#98a4a4",
+   "g": "#ccd4d0",
+   "y": "#e4e8e4",
+   "f": "#f0d030",
+   "t": "#c0c8c4",
+   "k": "#1a1a1a",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 3,
+  "share": null,
+  "source": "https://australian.museum/learn/animals/fishes/white-belly-damsel-amblyglyphidodon-leucogaster-bleeker-1847/",
+  "note": ""
+ },
+ {
+  "key": "n33_atromarginata",
+  "form": "淡褐色型",
+  "kind": "morphs",
+  "rows": [
+   "k.k.gkg",
+   ".cccccc",
+   "cckccck",
+   "kk.kkk."
+  ],
+  "pal": {
+   "c": "#c8a478",
+   "g": "#a8845c",
+   "k": "#111111"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Doriprismatica_atromarginata",
+  "note": ""
+ },
+ {
+  "key": "n35_pointedhead",
+  "form": "綠褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..knnnn.",
+   ".nnwnwn.",
+   "nenwnkwn",
+   ".wnnwnnn",
+   "...n.nn."
+  ],
+  "pal": {
+   "n": "#66683a",
+   "w": "#f0d8c8",
+   "k": "#1c100c",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2960",
+  "note": ""
+ },
+ {
+  "key": "n39_elegans",
+  "form": "暗紅單色型",
+  "kind": "morphs",
+  "rows": [
+   "pppp.",
+   ".eyyp",
+   "pppp."
+  ],
+  "pal": {
+   "p": "#8a1a24",
+   "y": "#8a1a24",
+   "e": "#f8f8f8"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Allogalathea_elegans",
+  "note": ""
+ },
+ {
+  "key": "n39_elegans",
+  "form": "橘色單色型",
+  "kind": "morphs",
+  "rows": [
+   "pppp.",
+   ".eyyp",
+   "pppp."
+  ],
+  "pal": {
+   "p": "#e07a28",
+   "y": "#e07a28",
+   "e": "#111111"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Allogalathea_elegans",
+  "note": ""
+ },
+ {
+  "key": "n39_elegans",
+  "form": "褐色單色型",
+  "kind": "morphs",
+  "rows": [
+   "pppp.",
+   ".eyyp",
+   "pppp."
+  ],
+  "pal": {
+   "p": "#6e4a2e",
+   "y": "#6e4a2e",
+   "e": "#f8f8f8"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Allogalathea_elegans",
+  "note": ""
+ },
+ {
+  "key": "threespot",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...yyyyy..",
+   "..kyyyyyy.",
+   ".ykydydyy.",
+   "yyeydydydt",
+   "yykydydydt",
+   ".ykydydyyt",
+   "..yydydyy.",
+   "...yyyyy..",
+   "....yyy..."
+  ],
+  "pal": {
+   "y": "#ffd400",
+   "k": "#111",
+   "t": "#e8b800",
+   "e": "#000",
+   "d": "#d89a10"
+  },
+  "hw": 5,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/637",
+  "note": "來源沒寫幼體體長，先照成體大小畫"
+ },
+ {
+  "key": "pennant",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "....ww..",
+   "...nw...",
+   "..nwnwn.",
+   ".ynwnwny",
+   "yenwnwny",
+   ".nnwwnwy",
+   "..nwwyky",
+   "..n..yy."
+  ],
+  "pal": {
+   "n": "#4a3020",
+   "w": "#fff",
+   "y": "#ffc820",
+   "e": "#000",
+   "k": "#111"
+  },
+  "hw": 4,
+  "hh": 4,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Heniochus_chrysostomus",
+  "note": "來源沒寫幼體體長，先照成體大小畫"
+ },
+ {
+  "key": "frecklehawk",
+  "form": "幼魚（大洋洲：背金綠、肚白）",
+  "kind": "age",
+  "rows": [
+   "...uuuu..",
+   ".uuuuuu.u",
+   "ueuuuuuuu",
+   "wwwwwww.u",
+   "..w.ww..."
+  ],
+  "pal": {
+   "e": "#000",
+   "u": "#a0a830",
+   "w": "#f0eee4"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/paracirrhites-forsteri",
+  "note": "來源沒寫幼體體長，先照成體大小畫"
+ },
+ {
+  "key": "frecklehawk",
+  "form": "幼魚（亞洲大陸沿岸：背紅）",
+  "kind": "age",
+  "rows": [
+   "...uuuu..",
+   ".uuuuuu.u",
+   "ueuuuuuuu",
+   "wwwwwww.u",
+   "..w.ww..."
+  ],
+  "pal": {
+   "e": "#000",
+   "u": "#c04838",
+   "w": "#f0eee4"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/paracirrhites-forsteri",
+  "note": "來源沒寫幼體體長，先照成體大小畫；肚子顏色這一型沒寫，照另一型畫白色"
+ },
+ {
+  "key": "frecklehawk",
+  "form": "褐紅配黃型",
+  "kind": "morphs",
+  "rows": [
+   "...mmmm..",
+   ".mmmmmm.y",
+   "memmmmyyy",
+   "myyyyyy.y",
+   "..y.yy..."
+  ],
+  "pal": {
+   "y": "#f0d870",
+   "e": "#000",
+   "m": "#6e2028"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/paracirrhites-forsteri",
+  "note": "褐紅和黃色的分布位置來源沒寫，是推測"
+ },
+ {
+  "key": "f3_twotonewrasse",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".kkkkk.",
+   "wewwwww",
+   "kkkkkkk",
+   "..www.w"
+  ],
+  "pal": {
+   "k": "#1c2030",
+   "e": "#000",
+   "w": "#e8e4d0"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/239",
+  "note": "來源沒寫幼體體長，先照成體大小畫；四條黑縱帶只畫得下兩條，底色來源沒寫"
+ },
+ {
+  "key": "f3_yellowbackwrasse",
+  "form": "雄魚",
+  "kind": "sex",
+  "rows": [
+   "..kkkk.",
+   ".kykykw",
+   "yeykykk",
+   ".kykykw",
+   "..kkk.."
+  ],
+  "pal": {
+   "y": "#f0d030",
+   "k": "#2a2440",
+   "e": "#fff",
+   "w": "#e8e8f0"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/labropsis-xanthonota/",
+  "note": "尾巴 V 形紋的顏色來源沒寫，先畫淡色"
+ },
+ {
+  "key": "n33_lagopodes",
+  "form": "黑色型",
+  "kind": "morphs",
+  "rows": [
+   "ye.ccd",
+   "mtmccc",
+   "m.tmcc"
+  ],
+  "pal": {
+   "c": "#c8b090",
+   "d": "#a08460",
+   "m": "#2a2426",
+   "t": "#d8a880",
+   "y": "#f0c838",
+   "e": "#a8bccc"
+  },
+  "hw": 3,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.surg.org.au/species/dardanus-lagopodes-forsskal-1775/",
+  "note": ""
+ },
+ {
+  "key": "regal",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "....bwww.",
+   "..owbwkw.",
+   ".yowbwww.",
+   "yeowbowbt",
+   "yyowbowbt",
+   ".yowbowo.",
+   "..owbobo.",
+   "....obob."
+  ],
+  "pal": {
+   "y": "#f0c050",
+   "o": "#ff9a1e",
+   "b": "#1f3fb5",
+   "w": "#dfe9ff",
+   "t": "#ffd400",
+   "e": "#000",
+   "k": "#14182a"
+  },
+  "hw": 4.5,
+  "hh": 4,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacanthidae/09.html",
+  "note": "來源沒寫幼體體長，先照成體大小畫"
+ },
+ {
+  "key": "regal",
+  "form": "黃色型（沒有藍色，偶爾見到）",
+  "kind": "morphs",
+  "rows": [
+   "....bddd.",
+   "..owbowd.",
+   ".yowbowb.",
+   "yeowbowbt",
+   "yyowbowbt",
+   ".yowbowo.",
+   "..owbobo.",
+   "....obob."
+  ],
+  "pal": {
+   "y": "#f0c050",
+   "o": "#ff9a1e",
+   "b": "#d88410",
+   "w": "#fff0c0",
+   "d": "#c07010",
+   "t": "#ffd400",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 4,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/pygoplites-diacanthus/",
+  "note": "沒有藍色之後條紋的顏色來源沒寫，是推測"
+ },
+ {
+  "key": "f1_schlegelparrot",
+  "form": "初期相（雌魚）",
+  "kind": "sex",
+  "rows": [
+   "...bbbbbbb..",
+   ".bbwbbwbbw.b",
+   "bebbwbbwbbwb",
+   "bbbbwbbwbbw.",
+   ".bbwbbwbbwbb",
+   "..bbbbbbb..b",
+   "....bb.b...."
+  ],
+  "pal": {
+   "e": "#000",
+   "b": "#5a3c2e",
+   "w": "#c8b09c"
+  },
+  "hw": 6,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/401",
+  "note": ""
+ },
+ {
+  "key": "i3_annaslug",
+  "form": "灰藍色型（橘邊很淡）",
+  "kind": "morphs",
+  "rows": [
+   "o..o.",
+   "bbbbb",
+   "kkkkk",
+   "wwwww"
+  ],
+  "pal": {
+   "o": "#f08a20",
+   "b": "#8098b8",
+   "k": "#111",
+   "w": "#f4f4f4"
+  },
+  "hw": 2.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/chroanna",
+  "note": ""
+ },
+ {
+  "key": "i1_whipcrab",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".obo",
+   "ewwb",
+   ".obo"
+  ],
+  "pal": {
+   "o": "#7a5236",
+   "b": "#5a3a26",
+   "w": "#f8f0e4",
+   "e": "#000"
+  },
+  "hw": 2,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.surg.org.au/?p=1791",
+  "note": "來源寫的是同屬，不是專指這一種"
+ },
+ {
+  "key": "i1_whipcrab",
+  "form": "綠色型",
+  "kind": "morphs",
+  "rows": [
+   ".obo",
+   "ewwb",
+   ".obo"
+  ],
+  "pal": {
+   "o": "#7a8a40",
+   "b": "#56662e",
+   "w": "#f8f0e4",
+   "e": "#000"
+  },
+  "hw": 2,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.surg.org.au/?p=1791",
+  "note": "來源寫的是同屬，不是專指這一種"
+ },
+ {
+  "key": "i1_whipcrab",
+  "form": "紅色型",
+  "kind": "morphs",
+  "rows": [
+   ".obo",
+   "ewwb",
+   ".obo"
+  ],
+  "pal": {
+   "o": "#c03a34",
+   "b": "#8a2028",
+   "w": "#f8f0e4",
+   "e": "#000"
+  },
+  "hw": 2,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.surg.org.au/?p=1791",
+  "note": "來源寫的是同屬，不是專指這一種；原本的紫紅色圖最接近這一型"
+ },
+ {
+  "key": "i1_softcoralcrab",
+  "form": "白色型",
+  "kind": "morphs",
+  "rows": [
+   "r.r",
+   "pep",
+   "p.p"
+  ],
+  "pal": {
+   "p": "#f4ece8",
+   "e": "#000",
+   "r": "#d84050"
+  },
+  "hw": 1.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Hoplophrys",
+  "note": ""
+ },
+ {
+  "key": "i1_softcoralcrab",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   "w.w",
+   "pep",
+   "p.p"
+  ],
+  "pal": {
+   "p": "#f0c840",
+   "w": "#fff",
+   "e": "#000"
+  },
+  "hw": 1.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Hoplophrys",
+  "note": ""
+ },
+ {
+  "key": "i1_softcoralcrab",
+  "form": "紅色型",
+  "kind": "morphs",
+  "rows": [
+   "w.w",
+   "pep",
+   "p.p"
+  ],
+  "pal": {
+   "p": "#d03030",
+   "w": "#fff",
+   "e": "#000"
+  },
+  "hw": 1.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Hoplophrys",
+  "note": ""
+ },
+ {
+  "key": "i2_granulstar",
+  "form": "灰色型",
+  "kind": "morphs",
+  "rows": [
+   "..pp..",
+   "ppbbpp",
+   ".pbbp.",
+   "pp..pp"
+  ],
+  "pal": {
+   "p": "#b8b4ac",
+   "b": "#8a7466"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Choriaster",
+  "note": ""
+ },
+ {
+  "key": "i2_granulstar",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   "..pp..",
+   "ppbbpp",
+   ".pbbp.",
+   "pp..pp"
+  ],
+  "pal": {
+   "p": "#e8cc78",
+   "b": "#a87c40"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Choriaster",
+  "note": ""
+ },
+ {
+  "key": "i2_granulstar",
+  "form": "紅色型",
+  "kind": "morphs",
+  "rows": [
+   "..pp..",
+   "ppbbpp",
+   ".pbbp.",
+   "pp..pp"
+  ],
+  "pal": {
+   "p": "#d05a48",
+   "b": "#8a3a30"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Choriaster",
+  "note": ""
+ },
+ {
+  "key": "i2_purplebrittle",
+  "form": "紅色型",
+  "kind": "morphs",
+  "rows": [
+   "p..p..p",
+   ".p.p.p.",
+   "..ddd..",
+   ".p...p.",
+   "p.....p"
+  ],
+  "pal": {
+   "p": "#c83a48",
+   "d": "#8a1e30"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflings.com/species/ophiothrix-purpurea",
+  "note": "來源只有照片說明提到紅色、粉紅色，依據薄弱"
+ },
+ {
+  "key": "n44_luzonanthias",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..oooo..",
+   "oepypy.o",
+   "ppppppo.",
+   "..ooo..o"
+  ],
+  "pal": {
+   "p": "#f4a890",
+   "o": "#f0986a",
+   "y": "#f4cc78",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2,
+  "share": null,
+  "source": "https://topshelfaquatics.com/products/luzon-anthias-female",
+  "note": "來源是水族商，不是圖鑑"
+ },
+ {
+  "key": "f1_princessdamsel",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..yykc.",
+   "yeyyy.b",
+   "bbbbbbb",
+   "..bbb.b"
+  ],
+  "pal": {
+   "b": "#2a48c8",
+   "k": "#111",
+   "e": "#000",
+   "y": "#ffd820",
+   "c": "#60a8ff"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2354",
+  "note": "來源沒寫幼體體長，先照成體大小畫"
+ },
+ {
+  "key": "f1_princessdamsel",
+  "form": "深藍色型",
+  "kind": "morphs",
+  "rows": [
+   "..oobk.",
+   "oeoop.p",
+   "bpppppp",
+   "..ppp.p"
+  ],
+  "pal": {
+   "o": "#f0a830",
+   "p": "#2c50c4",
+   "b": "#60a0ff",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2354",
+  "note": ""
+ },
+ {
+  "key": "f1_princessdamsel",
+  "form": "金褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..oobk.",
+   "oeoop.p",
+   "bpppppp",
+   "..ppp.p"
+  ],
+  "pal": {
+   "o": "#f0a830",
+   "p": "#a07838",
+   "b": "#3a70f0",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2354",
+  "note": ""
+ },
+ {
+  "key": "f3_paintedsweetlips",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".....kkkkkkkk....",
+   "...kkwwkkkwwkk...",
+   ".wwkkwwkkkwwkk..k",
+   "wewkkkkkkkkkkkkwk",
+   "wwwkkwkkwkkwkkkkk",
+   ".wwwwwwwwwwww...k",
+   "....kw.....kw...."
+  ],
+  "pal": {
+   "k": "#2c2420",
+   "e": "#000",
+   "w": "#f4f0e4"
+  },
+  "hw": 8.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/460",
+  "note": "來源沒寫幼體體長，先照成體大小畫"
+ },
+ {
+  "key": "n32_bluestripedfang",
+  "form": "藍色型",
+  "kind": "morphs",
+  "rows": [
+   ".bbbbb.",
+   "bbbbbbt",
+   "kekkkkt",
+   ".bbbbb."
+  ],
+  "pal": {
+   "k": "#1a1a20",
+   "b": "#40a0f0",
+   "t": "#c8b868",
+   "e": "#f0f0f0"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Bluestriped_fangblenny",
+  "note": ""
+ },
+ {
+  "key": "n32_bluestripedfang",
+  "form": "橘色型",
+  "kind": "morphs",
+  "rows": [
+   ".ooooo.",
+   "bbbbbbt",
+   "oeoooot",
+   ".bbbbb."
+  ],
+  "pal": {
+   "b": "#40a0f0",
+   "t": "#c8b868",
+   "e": "#000",
+   "o": "#e88a28"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Bluestriped_fangblenny",
+  "note": ""
+ }
+]

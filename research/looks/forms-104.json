@@ -1,0 +1,601 @@
+[
+ {
+  "key": "coralbeauty",
+  "form": "橘紋淡的",
+  "kind": "morphs",
+  "rows": [
+   "..bbbb.",
+   ".aaaaa.",
+   "aeaoaab",
+   "aayaoab",
+   ".aaoaa.",
+   "..bbbb."
+  ],
+  "pal": {
+   "a": "#4636b0",
+   "o": "#b06a70",
+   "b": "#2f6bff",
+   "y": "#ffc840",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/centropyge-bispinosa/"
+ },
+ {
+  "key": "lamarck",
+  "form": "雄魚",
+  "kind": "sex",
+  "rows": [
+   "...kkkk.g",
+   ".ywwwwwg.",
+   "weddddgw.",
+   "wwwwwwwg.",
+   ".wddddd.g",
+   "..kwww..."
+  ],
+  "pal": {
+   "k": "#1a1a1a",
+   "w": "#f0f0f0",
+   "d": "#4a4a4c",
+   "g": "#c4c8cc",
+   "e": "#000",
+   "y": "#f0c030"
+  },
+  "hw": 4.5,
+  "hh": 3,
+  "share": 0.2,
+  "source": "https://fishesofaustralia.net.au/home/species/649",
+  "note": "share 是推算：一群 3～7 隻只有一隻雄魚，也就是 0.14～0.33，取一群 5 隻"
+ },
+ {
+  "key": "n35_blackbelthog",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "....rrkkkk..",
+   "..yrwrkkkk.k",
+   ".yewrwkkkkkk",
+   "ywyyyykkkkk.",
+   ".yywwwwkkkkk",
+   "...yyy.kk..k"
+  ],
+  "pal": {
+   "r": "#d05038",
+   "w": "#f4f0e0",
+   "y": "#e8c040",
+   "k": "#141414",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/214",
+  "note": "來源沒寫幼魚體長，先畫成成魚的大小"
+ },
+ {
+  "key": "n35_blackleopard",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..wkwk.",
+   ".kkwkk.",
+   "wekkkwt",
+   ".kwkwkt",
+   "..kkkk."
+  ],
+  "pal": {
+   "k": "#1c1c1e",
+   "w": "#e8ece8",
+   "t": "#c4d0d4",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/macropharyngodon-negrosensis"
+ },
+ {
+  "key": "n32_axilhog",
+  "form": "雄魚",
+  "kind": "sex",
+  "rows": [
+   "...rrkk..",
+   ".rrrrwww.",
+   "rerrrwwww",
+   "rrrkrwwww",
+   ".rrrrwww.",
+   "...rrkk.."
+  ],
+  "pal": {
+   "r": "#9c4430",
+   "w": "#f4f0e8",
+   "k": "#1a1414",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/210"
+ },
+ {
+  "key": "n35_spotbackcoris",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...wwwwk...",
+   ".wwwwwwww.w",
+   "deddwddwddw",
+   ".wwwowwww.w",
+   "...wwwww..."
+  ],
+  "pal": {
+   "w": "#ecece0",
+   "d": "#5a3a34",
+   "o": "#e8c040",
+   "k": "#1a1a1a",
+   "e": "#000"
+  },
+  "hw": 5.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2284",
+  "note": "來源沒寫幼魚體長，先畫成成魚的大小"
+ },
+ {
+  "key": "n45_diploastrea",
+  "form": "奶油色",
+  "kind": "morphs",
+  "rows": [
+   "...gggggg...",
+   ".gogogogogg.",
+   "gogogogogogo",
+   "gggggggggggg"
+  ],
+  "pal": {
+   "g": "#d8caa4",
+   "o": "#f0e6c8"
+  },
+  "hw": 6,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Diploastrea_heliopora"
+ },
+ {
+  "key": "n45_diploastrea",
+  "form": "帶綠色",
+  "kind": "morphs",
+  "rows": [
+   "...gggggg...",
+   ".gogogogogg.",
+   "gogogogogogo",
+   "gggggggggggg"
+  ],
+  "pal": {
+   "g": "#8c9c74",
+   "o": "#c4cca0"
+  },
+  "hw": 6,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Diploastrea_heliopora"
+ },
+ {
+  "key": "i3_pustulosa",
+  "form": "綠疣",
+  "kind": "morphs",
+  "rows": [
+   "k.p.p.",
+   "kpkpkp",
+   "mmmmmm"
+  ],
+  "pal": {
+   "k": "#121212",
+   "p": "#8cb890",
+   "m": "#d0dccc"
+  },
+  "hw": 3,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Phyllidiella_pustulosa"
+ },
+ {
+  "key": "i3_pustulosa",
+  "form": "白疣",
+  "kind": "morphs",
+  "rows": [
+   "k.p.p.",
+   "kpkpkp",
+   "mmmmmm"
+  ],
+  "pal": {
+   "k": "#121212",
+   "p": "#e8e4e0",
+   "m": "#f4f2ee"
+  },
+  "hw": 3,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Phyllidiella_pustulosa"
+ },
+ {
+  "key": "i2_squamosa",
+  "form": "紫色外套膜",
+  "kind": "morphs",
+  "rows": [
+   ".mm......mm.",
+   "mgmmm..mmmgm",
+   "smmgmmmmgmms",
+   "ssmmmssmmmss",
+   "sddssddssdds",
+   ".ssddssddss.",
+   "..ddssddss.."
+  ],
+  "pal": {
+   "m": "#6a4a8a",
+   "g": "#b49cd0",
+   "s": "#f0e8d8",
+   "d": "#c0ae88"
+  },
+  "hw": 6,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Tridacna_squamosa"
+ },
+ {
+  "key": "i2_squamosa",
+  "form": "綠色外套膜",
+  "kind": "morphs",
+  "rows": [
+   ".mm......mm.",
+   "mgmmm..mmmgm",
+   "smmgmmmmgmms",
+   "ssmmmssmmmss",
+   "sddssddssdds",
+   ".ssddssddss.",
+   "..ddssddss.."
+  ],
+  "pal": {
+   "m": "#4a7a48",
+   "g": "#a8c878",
+   "s": "#f0e8d8",
+   "d": "#c0ae88"
+  },
+  "hw": 6,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Tridacna_squamosa"
+ },
+ {
+  "key": "n32_sunsetwrasse",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...gggg...",
+   ".gggggggg.",
+   "gekkkkkkkk",
+   ".wwwwwwww.",
+   "...yyyy..."
+  ],
+  "pal": {
+   "g": "#90a860",
+   "k": "#1a1a1a",
+   "w": "#f4f4ee",
+   "y": "#f0dc70",
+   "e": "#000"
+  },
+  "hw": 5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/287",
+  "note": "來源沒寫幼魚體長，先畫成成魚的大小"
+ },
+ {
+  "key": "n32_sunsetwrasse",
+  "form": "終期相雄魚",
+  "kind": "sex",
+  "rows": [
+   "...rttrt..",
+   ".rorttttrr",
+   "oeroybttt.",
+   ".rorttttrr",
+   "...ttrt..."
+  ],
+  "pal": {
+   "r": "#e0603c",
+   "o": "#f0a070",
+   "t": "#3aa8a0",
+   "y": "#f4d838",
+   "b": "#3a60c8",
+   "e": "#000"
+  },
+  "hw": 5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/287"
+ },
+ {
+  "key": "n33_tripneustes",
+  "form": "深紫殼橘尖棘",
+  "kind": "morphs",
+  "rows": [
+   ".o.o.o.",
+   "opppppo",
+   "pwpwpwp",
+   "opppppo"
+  ],
+  "pal": {
+   "p": "#3e2a66",
+   "w": "#f0f0f0",
+   "o": "#f0903c"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Tripneustes_gratilla"
+ },
+ {
+  "key": "n33_tripneustes",
+  "form": "橘殼白棘",
+  "kind": "morphs",
+  "rows": [
+   ".w.w.w.",
+   "wpppppw",
+   "pwpwpwp",
+   "wpppppw"
+  ],
+  "pal": {
+   "w": "#f0f0f0",
+   "p": "#c8682c"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/tripneustes-gratilla/"
+ },
+ {
+  "key": "n33_echinaster",
+  "form": "深褐色",
+  "kind": "morphs",
+  "rows": [
+   "r..r..",
+   ".rdrrr",
+   ".rrd..",
+   "r.r..r"
+  ],
+  "pal": {
+   "r": "#5c3426",
+   "d": "#3e2018"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Echinaster_luzonicus"
+ },
+ {
+  "key": "n42_oceanicmanta",
+  "form": "黑色型",
+  "kind": "morphs",
+  "rows": [
+   "...................................kkkk...................................",
+   "................................kkkkkkk...................................",
+   ".............................kkkkkkkkk....................................",
+   "...........................kkkkkkkkkkk....................................",
+   ".........................kkkkkkkkkkkkk....................................",
+   ".......................kkkkkkkkkkkkkkkk...................................",
+   "...................kkkkkkkkkkkkkkkkkkkk...................................",
+   "..kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk..................................",
+   "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk...kk............................",
+   "kkk..kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk............................",
+   "....kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk............................",
+   "....kkkkkgekkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+   "....kkkkkggkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk........................",
+   "kkk.kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk..............................",
+   "kkkkkkkkk.kkkkkkwwwwwwwkkkkkkkkkkkkkkkkkkkk...............................",
+   "..kkkkkk....kkkkwwwwwwwkkkkkkkkkkkkkkkkkkk................................",
+   "................wwwwwwwkkkkkkkkkkkkkkkkkkk................................",
+   "...........................kkkkkkkkkkkkkk.................................",
+   ".............................kkkkkkkkkkkk.................................",
+   "...............................kkkkkkkkkkk................................",
+   ".................................kkkkkkkkk................................",
+   "....................................kkkkkkk...............................",
+   ".......................................kkkkk.............................."
+  ],
+  "pal": {
+   "k": "#1c1f26",
+   "w": "#e8ecf0",
+   "g": "#9aa0a8",
+   "e": "#000"
+  },
+  "hw": 37,
+  "hh": 11.5,
+  "share": 0.014,
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6790782",
+  "note": "share 是把論文裡印度太平洋四地合起來算：拉賈安帕 6/267、緬甸 3/131、泰國 3/344、莫三比克 2/291；厄瓜多高達 16.4%"
+ },
+ {
+  "key": "n45_acropora",
+  "form": "奶油色",
+  "kind": "morphs",
+  "rows": [
+   ".t.t.t.t.t.t.t.t.",
+   "ttttttttttttttttt",
+   ".......bbb.......",
+   ".......bbb.......",
+   "......bbbbb......"
+  ],
+  "pal": {
+   "t": "#e4d8b4",
+   "b": "#b4a680"
+  },
+  "hw": 8.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://marinelifephotography.com/corals/rice/acropora-hyacinthus.htm"
+ },
+ {
+  "key": "n45_acropora",
+  "form": "灰色",
+  "kind": "morphs",
+  "rows": [
+   ".t.t.t.t.t.t.t.t.",
+   "ttttttttttttttttt",
+   ".......bbb.......",
+   ".......bbb.......",
+   "......bbbbb......"
+  ],
+  "pal": {
+   "t": "#a8a8a4",
+   "b": "#7c7c7a"
+  },
+  "hw": 8.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://marinelifephotography.com/corals/rice/acropora-hyacinthus.htm"
+ },
+ {
+  "key": "n45_acropora",
+  "form": "綠色",
+  "kind": "morphs",
+  "rows": [
+   ".t.t.t.t.t.t.t.t.",
+   "ttttttttttttttttt",
+   ".......bbb.......",
+   ".......bbb.......",
+   "......bbbbb......"
+  ],
+  "pal": {
+   "t": "#86a468",
+   "b": "#66784e"
+  },
+  "hw": 8.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://marinelifephotography.com/corals/rice/acropora-hyacinthus.htm"
+ },
+ {
+  "key": "n45_plerogyra",
+  "form": "淡褐色",
+  "kind": "morphs",
+  "rows": [
+   ".cbc.cbc.",
+   "cbcccbccc",
+   "ccbcbccbc",
+   ".cccccccb",
+   "..sssss.."
+  ],
+  "pal": {
+   "c": "#d8bc94",
+   "b": "#ecd8b8",
+   "s": "#9a9080"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.tfhmagazine.com/articles/saltwater/plerogyra-sinuosa",
+  "note": "來源說淡褐色最常見，但講的是水族缸裡養的"
+ },
+ {
+  "key": "n45_plerogyra",
+  "form": "淡綠色",
+  "kind": "morphs",
+  "rows": [
+   ".cbc.cbc.",
+   "cbcccbccc",
+   "ccbcbccbc",
+   ".cccccccb",
+   "..sssss.."
+  ],
+  "pal": {
+   "c": "#cfe0b8",
+   "b": "#e8f0d8",
+   "s": "#9a9080"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.tfhmagazine.com/articles/saltwater/plerogyra-sinuosa"
+ },
+ {
+  "key": "n33_magnifica",
+  "form": "藍底型",
+  "kind": "morphs",
+  "rows": [
+   "o..oo",
+   "bkbkb",
+   "ooooo",
+   "wwwww"
+  ],
+  "pal": {
+   "o": "#f07820",
+   "k": "#141a40",
+   "b": "#4a86dc",
+   "w": "#f4f4f4"
+  },
+  "hw": 2.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/chrmag"
+ },
+ {
+  "key": "n38_parva",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   "k.k.n",
+   "wwkww",
+   "wkwwk"
+  ],
+  "pal": {
+   "w": "#f4c83c",
+   "k": "#222222",
+   "n": "#6a4a38"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.wikiwand.com/en/articles/Jorunna_parva"
+ },
+ {
+  "key": "n38_parva",
+  "form": "綠色型",
+  "kind": "morphs",
+  "rows": [
+   "k.k.n",
+   "wwkww",
+   "wkwwk"
+  ],
+  "pal": {
+   "w": "#9cb870",
+   "k": "#222222",
+   "n": "#6a4a38"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.wikiwand.com/en/articles/Jorunna_parva",
+  "note": "來源說很少拍到"
+ },
+ {
+  "key": "n38_maculosa",
+  "form": "紫斑多的",
+  "kind": "morphs",
+  "rows": [
+   "o..oo",
+   "pcpwp",
+   "vpvpv"
+  ],
+  "pal": {
+   "c": "#f0dcb8",
+   "p": "#4a2060",
+   "v": "#c0a0d8",
+   "w": "#f8f8f8",
+   "o": "#f08030"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/hypmacu"
+ }
+]

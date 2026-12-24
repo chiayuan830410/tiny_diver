@@ -1,0 +1,260 @@
+[
+ {
+  "key": "n38_goslineri",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色和粉紅、紫色小點的花紋每隻不同",
+  "drawn": "成體，奶油色底、橘色斑駁",
+  "source": "https://it.reeflex.net/tiere/6938_Pseudoceros_goslineri.htm"
+ },
+ {
+  "key": "n41_savignyi",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "幼體的棘有橫帶；成體的棘多為黑色，也有灰、深褐、紫，偶爾全白",
+  "drawn": "成體，黑棘的常見型",
+  "source": "https://en.wikipedia.org/wiki/Diadema_savignyi"
+ },
+ {
+  "key": "n41_milleporella",
+  "changes": [
+   "morphs"
+  ],
+  "note": "紅色深淺不一，也有褐色的，背上都有黑點",
+  "drawn": "紅色型",
+  "source": "https://belombrepedia.belombre.com/en/content/sea-star"
+ },
+ {
+  "key": "titan",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚底色淡、身上布滿黑點；成魚的底色各資料寫灰、黃灰到黃綠",
+  "drawn": "成魚，灰色",
+  "source": "https://monaconatureencyclopedia.com/balistoides-viridescens/?lang=en"
+ },
+ {
+  "key": "wobbe",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色灰到黃褐，有的多幾條深色寬帶",
+  "drawn": "成魚，黃褐色底",
+  "source": "https://en.wikipedia.org/wiki/Tasselled_wobbegong"
+ },
+ {
+  "key": "bignose",
+  "changes": [
+   "fast"
+  ],
+  "note": "成魚能很快變色；藍色花紋可顯現或隱藏，求偶或給清潔魚清潔時變成亮藍色",
+  "drawn": "成魚，藍色花紋顯現的樣子",
+  "source": "https://en.wikipedia.org/wiki/Naso_vlamingii"
+ },
+ {
+  "key": "n33_ocellata",
+  "changes": [
+   "morphs"
+  ],
+  "note": "黑圈數目和形狀差異大，有的黑色連成彎曲帶狀，有的背上大半是黑色",
+  "drawn": "典型的黑圈白疣型",
+  "source": "https://www.seaslugforum.net/find/phylocel"
+ },
+ {
+  "key": "n34_spottedtoby",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚背鰭基部的眼斑比成魚明顯",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/5656"
+ },
+ {
+  "key": "n38_sinuata",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色從鮮綠到紫褐都有",
+  "drawn": "綠色型",
+  "source": "https://seaslugforum.net/find/cerasinu"
+ },
+ {
+  "key": "n38_chamberlaini",
+  "changes": [
+   "morphs"
+  ],
+  "note": "背上深色區的顏色和大小每隻不同，有紅褐、黑褐、近黑和綠色型",
+  "drawn": "白底、黑褐色背的型",
+  "source": "https://www.seaslugforum.net/showall/nembcham"
+ },
+ {
+  "key": "n38_fungia",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成體",
+  "source": "https://en.seaslug.world/species/reticulidia_fungia"
+ },
+ {
+  "key": "n41_carneola",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成體的殼",
+  "source": "https://www.surg.org.au/species/lyncina-carneola-linnaeus-1758/"
+ },
+ {
+  "key": "hammer",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚胸鰭、尾鰭下葉和第二背鰭的尖端深色；成魚只剩胸鰭尖端暗色",
+  "drawn": "成魚",
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scalloped-hammerhead/"
+ },
+ {
+  "key": "reticulated",
+  "changes": [
+   "morphs"
+  ],
+  "note": "身體灰色的深淺每隻不同，後面那條黑帶有的有、有的沒有",
+  "drawn": "成魚，兩條黑帶的型",
+  "source": "https://www.reeflifesurvey.com/species/dascyllus-reticulatus"
+ },
+ {
+  "key": "saddlebfly",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2380"
+ },
+ {
+  "key": "n36_tigercard",
+  "changes": [
+   "fast",
+   "age"
+  ],
+  "note": "成魚能很快變色；幼魚條紋少、尾柄金黃色大斑中間一個小黑點，成魚八到九條縱帶、尾柄全黑",
+  "drawn": "成魚",
+  "source": "https://www.fishbase.se/summary/Cheilodipterus-artus.html"
+ },
+ {
+  "key": "geel",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚全黑；成魚白底、黑色小點和三個大黑斑",
+  "drawn": "成魚",
+  "source": "https://australian.museum/learn/animals/fishes/spotted-garden-eel-heteroconger-hassi-klausewitz-eibl-eibesfeldt-1959/"
+ },
+ {
+  "key": "tuna",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowfin-tuna/"
+ },
+ {
+  "key": "zebra",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "幼魚深褐底、黃色橫紋和斑點，長到約 50～90 公分後漸漸變成淡底深色斑點；另有少見的沙褐色無斑型",
+  "drawn": "成魚，淡底深色斑點",
+  "source": "https://en.wikipedia.org/wiki/Zebra_shark"
+ },
+ {
+  "key": "nurse",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "能慢慢改變體色配合環境（多久沒有寫）；體色有黃褐、紅褐、灰褐；曾有白化個體",
+  "drawn": "成魚，黃褐色",
+  "source": "https://en.wikipedia.org/wiki/Tawny_nurse_shark"
+ },
+ {
+  "key": "brushtail",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚較淡、身體前段有偏黃的橫紋；成魚淡褐色往尾部變成黑褐色",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Zebrasoma_scopas"
+ },
+ {
+  "key": "bluetang",
+  "changes": [
+   "daynight",
+   "age",
+   "morphs"
+  ],
+  "note": "晚上藍色變淡；幼魚的黑色花紋還沒連起來；印度洋中西部的下半身偏黃，太平洋的是藍色",
+  "drawn": "成魚，白天，太平洋型",
+  "source": "https://en.wikipedia.org/wiki/Paracanthurus"
+ },
+ {
+  "key": "f1_bicolorchromis",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2320"
+ },
+ {
+  "key": "f5_bicoloranthias",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚顏色較濃：身體紫色、背部黃色，背鰭前端兩根黃尖的長絲；雌魚淡紫色、背部黃色",
+  "drawn": "雄魚",
+  "source": "https://en.wikipedia.org/wiki/Pseudanthias_bicolor"
+ },
+ {
+  "key": "flatworm",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成體，深褐底、粉紅橫紋、黃色小點",
+  "source": "https://en.wikipedia.org/wiki/Pseudobiceros_bedfordi"
+ },
+ {
+  "key": "seaapple",
+  "changes": [
+   "morphs"
+  ],
+  "note": "體色從紅到紫、藍都有；管足和觸手的顏色各資料寫的不同",
+  "drawn": "紫色型（澳洲），紅色管足、紫白色觸手",
+  "source": "https://www.pierrewildlife.com/?p=31731"
+ },
+ {
+  "key": "longnose",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2410"
+ },
+ {
+  "key": "blackspotted",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色有灰、褐、藍灰、鮮黃、橘黃，也有藍灰配黃的雙色型",
+  "drawn": "成魚，灰色型",
+  "source": "https://en.wikipedia.org/wiki/Blackspotted_puffer"
+ },
+ {
+  "key": "sammara",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/holocentridae/03.html"
+ },
+ {
+  "key": "i3_longicirrum",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成體",
+  "source": "https://www.seaslugforum.net/find/phyllong"
+ }
+]
