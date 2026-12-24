@@ -1,0 +1,3495 @@
+[
+ {
+  "key": "f5_stocky_anthias",
+  "sci": "Pseudanthias hypselosoma",
+  "accepted_name": "Pseudanthias hypselosoma",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Pseudanthias hypselosoma",
+    "evidence": "WoRMS 列為有效名（accepted）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudanthias%20hypselosoma?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "只在白天（依據：花鱸類通則，沒有來源）",
+    "evidence": "沒查到本種日夜活動的記載",
+    "level": "none",
+    "verdict": "no-evidence",
+    "sources": [
+     "https://www.fishbase.se/summary/Pseudanthias-hypselosoma.html",
+     "https://fishesofaustralia.net.au/home/species/1724",
+     "https://reeflifesurvey.com/species/pseudanthias-hypselosoma/"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "礁石上方約 0.3～1 公尺",
+    "evidence": "近岸，潟湖或海灣裡受遮蔽的礁",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Pseudanthias-hypselosoma.html"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "飲食空白、不捕食",
+    "evidence": "沒查到本種食性",
+    "level": "none",
+    "verdict": "no-evidence",
+    "sources": [
+     "https://www.fishbase.se/summary/Pseudanthias-hypselosoma.html",
+     "https://fishesofaustralia.net.au/home/species/1724"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "6～50 公尺",
+    "evidence": "6～50，三個來源一致；都沒寫通常在幾公尺",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Pseudanthias-hypselosoma.html",
+     "https://fishesofaustralia.net.au/home/species/1724",
+     "https://reeflifesurvey.com/species/pseudanthias-hypselosoma/"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "只寫最大 19 公分",
+    "evidence": "最大 19（TL）、常見 15（SL）；兩個數字量法不同",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Pseudanthias-hypselosoma.html",
+     "https://fishesofaustralia.net.au/home/species/1724"
+    ]
+   },
+   {
+    "topic": "behaviour:成群",
+    "game": "3～8 隻",
+    "evidence": "成群有據；Reef Life Survey 在有牠的樣線上平均約 19 隻，遊戲的群偏小",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Pseudanthias-hypselosoma.html",
+     "https://reeflifesurvey.com/species/pseudanthias-hypselosoma/"
+    ]
+   },
+   {
+    "topic": "behaviour:圖",
+    "game": "紅斑畫在背鰭前端，規則文字也這樣寫",
+    "evidence": "雄魚的紅斑在背鰭約三分之二的位置（偏後），雌魚沒有這塊斑",
+    "level": "species",
+    "verdict": "contradict",
+    "sources": [
+     "https://reeflifesurvey.com/species/pseudanthias-hypselosoma/"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "human",
+    "from": null,
+    "to": "無害",
+    "source": "https://www.fishbase.se/summary/Pseudanthias-hypselosoma.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Pseudanthias-hypselosoma.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "size",
+    "from": "最大 19 公分",
+    "to": "最大 19 公分（全長），常見 15 公分（標準體長）",
+    "source": "https://www.fishbase.se/summary/Pseudanthias-hypselosoma.html",
+    "strength": "strong",
+    "changes_gameplay": true
+   },
+   {
+    "file": "info.json",
+    "field": "habitat",
+    "from": "近岸潟湖和海灣",
+    "to": "近岸潟湖和海灣裡受遮蔽的礁",
+    "source": "https://www.fishbase.se/summary/Pseudanthias-hypselosoma.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": [
+   {
+    "what": "雄魚的紅斑往後移到背鰭約三分之二處，群裡多數畫成沒有紅斑的粉紅色雌魚",
+    "why": "圖和來源的描述不合；雌多雄少是建議，本種沒查到比例",
+    "source": [
+     "https://reeflifesurvey.com/species/pseudanthias-hypselosoma/"
+    ]
+   },
+   {
+    "what": "群的上限加大（例如到 20 隻左右）",
+    "why": "有牠的樣線平均約 19 隻",
+    "source": [
+     "https://reeflifesurvey.com/species/pseudanthias-hypselosoma/"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "f3_eyestripesurgeon",
+  "sci": "Acanthurus dussumieri",
+  "accepted_name": "Acanthurus dussumieri",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Acanthurus dussumieri",
+    "evidence": "WoRMS 列為有效名（accepted）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Acanthurus%20dussumieri?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "只在白天，夜裡睡覺",
+    "evidence": "FishBase 寫主要白天活動；但大堡礁的聲學追蹤發現牠白天多半待在遮蔽處、傍晚離開，作者推測夜裡到別處覓食。兩邊不一致",
+    "level": "species",
+    "verdict": "contradict",
+    "sources": [
+     "https://www.fishbase.se/summary/Acanthurus-dussumieri.html",
+     "https://researchonline.jcu.edu.au/51728/6/JCU_51728%20aam.pdf"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "礁石旁；夜裡塞在珊瑚或岩石之間（依據：同科）",
+    "evidence": "外礁深坡、外礁壁、深的沉船。追蹤研究裡遮蔽處是白天用的，夜裡離開",
+    "level": "species",
+    "verdict": "contradict",
+    "sources": [
+     "https://www.fishbase.se/summary/Acanthurus-dussumieri.html",
+     "https://researchonline.jcu.edu.au/51728/6/JCU_51728%20aam.pdf"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "藻膜、矽藻、碎屑",
+    "evidence": "沙面上的藻膜、矽藻、碎屑",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Acanthurus-dussumieri.html"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "4～131，通常 9～130",
+    "evidence": "FishBase 4～131、通常 9～130；澳洲魚類資料庫 1～130",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Acanthurus-dussumieri.html",
+     "https://fishesofaustralia.net.au/home/species/1023"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "最大 54、常見 35",
+    "evidence": "相同（都是 TL）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Acanthurus-dussumieri.html"
+    ]
+   },
+   {
+    "topic": "behaviour:單獨或小群",
+    "game": "1～4 隻",
+    "evidence": "單獨或小群，也有成大群的說法",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Acanthurus-dussumieri.html",
+     "https://fishesofaustralia.net.au/home/species/1023"
+    ]
+   },
+   {
+    "topic": "behaviour:尾柄利棘",
+    "game": "不會傷人",
+    "evidence": "尾柄每側一根可豎起的利棘；FishBase 標無害，沒查到傷人或有毒的記載",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Acanthurus-dussumieri.html",
+     "https://fishesofaustralia.net.au/home/species/1023"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "human",
+    "from": "尾柄有一根銳利的棘",
+    "to": "無害（FishBase）；尾柄每側有一根可豎起的利棘",
+    "source": "https://www.fishbase.se/summary/Acanthurus-dussumieri.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Acanthurus-dussumieri.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "sleep.json",
+    "field": "note",
+    "from": "Hobson 1972：刺尾鯛科黃昏聚集後在珊瑚間安頓，Zebrasoma 夜裡塞在珊瑚中；本種無個別記載。",
+    "to": "Hobson 1972 只到同科：刺尾鯛黃昏聚集後在珊瑚間安頓。本種的聲學追蹤（大堡礁）相反：白天待在遮蔽處、傍晚離開，推測夜裡覓食；FishBase 寫主要白天活動。來源衝突，未定。",
+    "source": "https://researchonline.jcu.edu.au/51728/6/JCU_51728%20aam.pdf",
+    "strength": "strong",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": [
+   {
+    "what": "先不改日夜，由 Ken 決定要信哪一邊；若採追蹤研究，白天停在大石或沉船邊、夜潛時離開礁區",
+    "why": "兩個本種來源衝突；追蹤只有 7 隻左右、一個地點",
+    "source": [
+     "https://www.fishbase.se/summary/Acanthurus-dussumieri.html",
+     "https://researchonline.jcu.edu.au/51728/6/JCU_51728%20aam.pdf"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "i3_varians",
+  "sci": "Chelidonura varians",
+  "accepted_name": "Chelidonura varians",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Chelidonura varians",
+    "evidence": "WoRMS 列為有效名（accepted）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Chelidonura%20varians?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "日夜都有（沒有資料）",
+    "evidence": "沒有研究；潛水員的紀錄多在白天，也有一筆夜潛看到牠在沙上爬",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.seaslugforum.net/showall/chelvar"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "放在礁石上（標 Claude 訂的 ※）",
+    "evidence": "多數紀錄在沙地；維基寫淺潟湖的沙或泥底和礁區。只有一筆明確在礁上",
+    "level": "species",
+    "verdict": "contradict",
+    "sources": [
+     "https://www.seaslugforum.net/showall/chelvar",
+     "https://en.wikipedia.org/wiki/Chelidonura_varians"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "飲食空白",
+    "evidence": "扁蟲（水族箱裡看到吃紅色無腸扁蟲；野外進食 Rudman 說沒親眼見過）",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.seaslugforum.net/showall/chelvar",
+     "https://en.wikipedia.org/wiki/Chelidonura_varians"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "沒有資料",
+    "evidence": "紀錄點 5～20 公尺；維基寫到 30。沒寫通常在幾公尺",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.seaslugforum.net/showall/chelvar",
+     "https://en.wikipedia.org/wiki/Chelidonura_varians"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "最大 3 公分",
+    "evidence": "SeaLifeBase 3；海蛞蝓論壇約 7、看到的 3～8；維基 7。3 公分明顯偏小",
+    "level": "species",
+    "verdict": "contradict",
+    "sources": [
+     "https://www.sealifebase.se/summary/Chelidonura-varians.html",
+     "https://www.seaslugforum.net/showall/chelvar",
+     "https://en.wikipedia.org/wiki/Chelidonura_varians"
+    ]
+   },
+   {
+    "topic": "behaviour:單獨",
+    "game": "1 隻（標 ※）",
+    "evidence": "常看到交配的一對，也有三隻和一串的；昆士蘭有人沿 100 公尺沙地看到約 20 隻",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.seaslugforum.net/showall/chelvar"
+    ]
+   },
+   {
+    "topic": "behaviour:圖",
+    "game": "後面兩條小尾巴",
+    "evidence": "有兩條尾巴，左邊那條比較長",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Chelidonura_varians"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "human",
+    "from": null,
+    "to": "無害",
+    "source": "https://www.sealifebase.se/summary/Chelidonura-varians.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "NE",
+    "source": "https://www.sealifebase.se/summary/Chelidonura-varians.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "size",
+    "from": "最大 3 公分",
+    "to": "最大 7 公分（海蛞蝓論壇、維基百科；SeaLifeBase 寫 3 公分）",
+    "source": "https://www.seaslugforum.net/showall/chelvar",
+    "strength": "weak",
+    "changes_gameplay": true
+   },
+   {
+    "file": "info.json",
+    "field": "diet",
+    "from": null,
+    "to": "扁蟲",
+    "source": "https://www.seaslugforum.net/showall/chelvar",
+    "strength": "weak",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "habitat",
+    "from": "底棲；熱帶印度西太平洋",
+    "to": "淺潟湖和礁區的沙或泥底",
+    "source": "https://www.seaslugforum.net/showall/chelvar",
+    "strength": "weak",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "depth",
+    "from": null,
+    "to": "紀錄 5～20 公尺，最深約 30 公尺",
+    "source": "https://en.wikipedia.org/wiki/Chelidonura_varians",
+    "strength": "weak",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": [
+   {
+    "what": "出現位置從礁石改成沙地；補上 5～30 公尺的深度",
+    "why": "多數紀錄在沙上",
+    "source": [
+     "https://www.seaslugforum.net/showall/chelvar",
+     "https://en.wikipedia.org/wiki/Chelidonura_varians"
+    ]
+   },
+   {
+    "what": "改成 1～2 隻，偶爾一對",
+    "why": "交配成對的紀錄很多",
+    "source": [
+     "https://www.seaslugforum.net/showall/chelvar"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "i3_sabellastarte",
+  "sci": "Sabellastarte spectabilis",
+  "accepted_name": "Sabellastarte spectabilis",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Sabellastarte spectabilis",
+    "evidence": "WoRMS 列為有效名（accepted）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Sabellastarte%20spectabilis?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "日夜都在原地",
+    "evidence": "固著不動",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.sealifebase.se/summary/Sabellastarte-spectabilis.html"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "長在礁石上",
+    "evidence": "礁石和珊瑚的洞、縫裡，也在碼頭樁和浮台上",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Sabellastarte_spectabilis",
+     "https://data.bishopmuseum.org/HBS/invertguide/species/sabellastarte_spectabilis.htm"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "濾食",
+    "evidence": "大隻的濾食浮游生物和有機顆粒，小隻的也撿沉積物裡的有機物",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.sealifebase.se/summary/Sabellastarte-spectabilis.html"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "沒有資料",
+    "evidence": "只寫潮間帶、潮下帶、淺水；夏威夷照片紀錄約 0.6～10.7 公尺。沒查到完整範圍",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.sealifebase.se/summary/Sabellastarte-spectabilis.html",
+     "https://data.bishopmuseum.org/HBS/invertguide/species/sabellastarte_spectabilis.htm",
+     "https://www.marinelifephotography.com/marine/worms/sabellastarte-spectabilis.htm"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "沒有資料",
+    "evidence": "身體長約 8 公分、寬 1～1.2 公分（不含羽冠）；羽冠直徑約 13 公分（攝影圖鑑）",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://data.bishopmuseum.org/HBS/invertguide/species/sabellastarte_spectabilis.htm",
+     "https://www.marinelifephotography.com/marine/worms/sabellastarte-spectabilis.htm"
+    ]
+   },
+   {
+    "topic": "behaviour:被摸沒反應",
+    "game": "react=stay；但 sleep.json 寫「有危險才縮回」，兩邊互相矛盾",
+    "evidence": "同屬的 S. australiensis 受擾會很快把羽冠縮回管子；本種的頁面沒有直接寫",
+    "level": "genus",
+    "verdict": "contradict",
+    "removal_candidate": true,
+    "sources": [
+     "https://collections.museumsvictoria.com.au/species/8516"
+    ]
+   },
+   {
+    "topic": "behaviour:單獨",
+    "game": "1 隻（標 ※）",
+    "evidence": "沒查到群性；夏威夷有的地方數量很多",
+    "level": "species",
+    "verdict": "no-evidence",
+    "sources": [
+     "https://data.bishopmuseum.org/HBS/invertguide/species/sabellastarte_spectabilis.htm"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "NE",
+    "source": "https://www.sealifebase.se/summary/Sabellastarte-spectabilis.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "size",
+    "from": null,
+    "to": "最大 8 公分（身體長，不含羽冠）；羽冠直徑約 13 公分",
+    "source": "https://data.bishopmuseum.org/HBS/invertguide/species/sabellastarte_spectabilis.htm",
+    "strength": "strong",
+    "changes_gameplay": true
+   },
+   {
+    "file": "info.json",
+    "field": "depth",
+    "from": null,
+    "to": "潮間帶到淺水（夏威夷照片紀錄約 0.6～10.7 公尺）",
+    "source": "https://www.marinelifephotography.com/marine/worms/sabellastarte-spectabilis.htm",
+    "strength": "weak",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": [
+   {
+    "what": "被摸或人靠近就縮回管子，過幾秒再伸出來（遊戲的旋鰓蟲已有這個機制）",
+    "why": "同屬的博物館頁面有寫；同屬層級，要不要套用由人決定",
+    "source": [
+     "https://collections.museumsvictoria.com.au/species/8516"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "n35_redlined",
+  "sci": "Halichoeres biocellatus",
+  "accepted_name": "Halichoeres biocellatus",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Halichoeres biocellatus",
+    "evidence": "WoRMS 列為有效名（accepted）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Halichoeres%20biocellatus?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "只在白天（依據：同科）",
+    "evidence": "本種沒查到；同屬的 H. ornatissimus 白天活動、天黑後看不到",
+    "level": "genus",
+    "verdict": "match",
+    "sources": [
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "礁和沙交界；夜裡鑽沙",
+    "evidence": "棲地符合。鑽沙沒有本種紀錄：Hobson 對同屬只說「推測」在縫裡或沙裡",
+    "level": "genus",
+    "verdict": "no-evidence",
+    "sources": [
+     "https://www.fishbase.se/summary/Halichoeres-biocellatus.html",
+     "https://fishesofaustralia.net.au/home/species/2289",
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "飲食空白",
+    "evidence": "沒查到本種食性；同屬種吃底棲小動物",
+    "level": "genus",
+    "verdict": "no-evidence",
+    "sources": [
+     "https://www.fishbase.se/summary/Halichoeres-biocellatus.html",
+     "https://fishesofaustralia.net.au/home/species/2289",
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "6～35，通常 7～35",
+    "evidence": "FishBase 相同；澳洲魚類資料庫 4～50",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Halichoeres-biocellatus.html",
+     "https://fishesofaustralia.net.au/home/species/2289"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "最大 12 公分",
+    "evidence": "相同（TL），沒有常見體長",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Halichoeres-biocellatus.html",
+     "https://fishesofaustralia.net.au/home/species/2289"
+    ]
+   },
+   {
+    "topic": "behaviour:小群",
+    "game": "2～5 隻",
+    "evidence": "小群有據",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Halichoeres-biocellatus.html"
+    ]
+   },
+   {
+    "topic": "behaviour:圖",
+    "game": "綠身體、紅色縱線（自己訂的）",
+    "evidence": "雄魚綠褐色、頭上有橘和綠的條紋；雌魚粉紅、藍、紫的縱紋，背鰭一對眼斑；尾鰭有寬的紅帶",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://fishesofaustralia.net.au/home/species/2289"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Halichoeres-biocellatus.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "other",
+    "from": "外觀：頁面沒寫顏色（英文俗名 Red-lined wrasse）；幼魚和亞成魚背鰭有一對眼斑，長大消失",
+    "to": "外觀：雄魚綠褐色、頭上橘綠條紋；雌魚有粉紅、藍、紫縱紋；尾鰭近邊緣一條寬紅帶、眼後一塊小綠斑；幼魚和亞成魚背鰭有一對眼斑，長大消失",
+    "source": "https://fishesofaustralia.net.au/home/species/2289",
+    "strength": "strong",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": []
+ },
+ {
+  "key": "n35_ringslender",
+  "sci": "Hologymnosus annulatus",
+  "accepted_name": "Hologymnosus annulatus",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Hologymnosus annulatus",
+    "evidence": "WoRMS 列為有效名（accepted）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Hologymnosus%20annulatus?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "只在白天（依據：同科）",
+    "evidence": "沒查到本種日夜活動的記載",
+    "level": "family",
+    "verdict": "no-evidence",
+    "sources": [
+     "https://www.fishbase.se/summary/Hologymnosus-annulatus.html",
+     "https://fishesofaustralia.net.au/home/species/246"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "礁坡上方約 0.9～1.9 公尺",
+    "evidence": "外礁坡、潟湖的沙和碎石區；成魚會游到離底較高處",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Hologymnosus-annulatus.html",
+     "https://fishesofaustralia.net.au/home/species/246"
+    ]
+   },
+   {
+    "topic": "behaviour:睡法",
+    "game": "沒查到",
+    "evidence": "水族飼養頁建議鋪約 7.5 公分的沙讓牠夜裡或受驚時鑽進去；不是野外觀察",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://fishkeeper.co.uk/fish/marine/wrasses/ring-wrasse"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "撲向附近的尾斑鈍鰕虎、雷氏充金眼鯛",
+    "evidence": "主要吃小魚、也吃甲殼類。獵捕小魚有據；沒查到點名這兩種",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Hologymnosus-annulatus.html",
+     "https://fishesofaustralia.net.au/home/species/246"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "8～40 公尺",
+    "evidence": "FishBase 8～40；澳洲魚類資料庫 1～30。沒寫通常在幾公尺",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Hologymnosus-annulatus.html",
+     "https://fishesofaustralia.net.au/home/species/246"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "只寫最大 40 公分",
+    "evidence": "最大 40、常見 34（TL）",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Hologymnosus-annulatus.html"
+    ]
+   },
+   {
+    "topic": "behaviour:單獨",
+    "game": "1 隻（標 ※）",
+    "evidence": "幼魚通常單獨；成魚沒查到",
+    "level": "species",
+    "verdict": "no-evidence",
+    "sources": [
+     "https://www.fishbase.se/summary/Hologymnosus-annulatus.html",
+     "https://en.wikipedia.org/wiki/Hologymnosus_annulatus"
+    ]
+   },
+   {
+    "topic": "behaviour:幼魚像別種",
+    "game": "沒有",
+    "evidence": "幼魚很像 Malacanthus latovittatus（一種弱棘魚） 的幼魚",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://fishesofaustralia.net.au/home/species/246",
+     "https://en.wikipedia.org/wiki/Hologymnosus_annulatus"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Hologymnosus-annulatus.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "size",
+    "from": "最大 40 公分",
+    "to": "最大 40 公分（全長），常見 34 公分",
+    "source": "https://www.fishbase.se/summary/Hologymnosus-annulatus.html",
+    "strength": "strong",
+    "changes_gameplay": true
+   },
+   {
+    "file": "info.json",
+    "field": "social",
+    "from": null,
+    "to": "幼魚通常單獨；成魚沒寫",
+    "source": "https://www.fishbase.se/summary/Hologymnosus-annulatus.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "sleep.json",
+    "field": "mode",
+    "from": "unknown",
+    "to": "bury",
+    "source": "https://fishkeeper.co.uk/fish/marine/wrasses/ring-wrasse",
+    "strength": "weak",
+    "changes_gameplay": true
+   },
+   {
+    "file": "sleep.json",
+    "field": "time",
+    "from": "unknown",
+    "to": "night",
+    "source": "https://fishkeeper.co.uk/fish/marine/wrasses/ring-wrasse",
+    "strength": "weak",
+    "changes_gameplay": true
+   }
+  ],
+  "mechanic_changes": []
+ },
+ {
+  "key": "i3_mastigias",
+  "sci": "Mastigias papua",
+  "accepted_name": "Mastigias papua",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Mastigias papua",
+    "evidence": "WoRMS 有效。但 2018 年的修訂把牠限定在熱帶西太平洋島嶼（巴布亞、帛琉、埃內韋塔克）；菲律賓、日本的多半是 M. albipunctata，日本的序列全部屬於後者。台灣名錄沒有這個種，GBIF 台灣 0 筆。遊戲以帛琉為樣本就對，放在台灣或日本就不對",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Mastigias%20papua?like=false&marine_only=false",
+     "https://www.mapress.com/zt/article/view/zootaxa.4457.4.2",
+     "https://www.mdpi.com/2673-1924/7/5/80",
+     "https://api.taicol.tw/v2/taxon?scientific_name=Mastigias%20papua",
+     "https://api.gbif.org/v1/occurrence/search?country=TW&limit=3&scientificName=Mastigias%20papua"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "只在白天；夜裡不出現",
+    "evidence": "白天在淺水、日落下沉。依據對；但夜裡是下沉、不是消失",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.sealifebase.se/summary/Mastigias-papua.html",
+     "https://animaldiversity.org/accounts/Mastigias_papua"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "水面下約 0.3～2 公尺",
+    "evidence": "白天在 2.5 公尺以淺",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://animaldiversity.org/accounts/Mastigias_papua"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "浮游生物等",
+    "evidence": "共生藻供應大部分能量，約三成來自捕食浮游生物",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.sealifebase.se/summary/Mastigias-papua.html",
+     "https://animaldiversity.org/accounts/Mastigias_papua"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "沒有資料",
+    "evidence": "白天 2.5 公尺以淺；完整範圍沒查到",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://animaldiversity.org/accounts/Mastigias_papua"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "最大 8 公分寬",
+    "evidence": "SeaLifeBase 8、ADW 3～8；水族館和維基寫平均約 10、可到 30。來源差很多",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.sealifebase.se/summary/Mastigias-papua.html",
+     "https://animaldiversity.org/accounts/Mastigias_papua",
+     "https://aquariumofpacific.org/onlinelearningcenter/species/spotted_lagoon_jelly",
+     "https://en.wikipedia.org/wiki/Spotted_jelly"
+    ]
+   },
+   {
+    "topic": "behaviour:單獨",
+    "game": "1 隻",
+    "evidence": "平常單獨，繁殖期聚集；帛琉的湖和潟湖數量很多",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.sealifebase.se/summary/Mastigias-papua.html",
+     "https://animaldiversity.org/accounts/Mastigias_papua",
+     "https://aquariumofpacific.org/onlinelearningcenter/species/spotted_lagoon_jelly"
+    ]
+   },
+   {
+    "topic": "behaviour:螫人",
+    "game": "沒有反應、不罰",
+    "evidence": "單隻很輕；成群時敏感的人會癢、刺痛，ADW 寫可能起疹子、噁心",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://aquariumofpacific.org/onlinelearningcenter/species/spotted_lagoon_jelly",
+     "https://animaldiversity.org/accounts/Mastigias_papua"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "NE",
+    "source": "https://www.sealifebase.se/summary/Mastigias-papua.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "human",
+    "from": null,
+    "to": "單隻螫人很輕；大群時可能發癢、起疹子",
+    "source": "https://aquariumofpacific.org/onlinelearningcenter/species/spotted_lagoon_jelly",
+    "strength": "weak",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "depth",
+    "from": null,
+    "to": "白天在 2.5 公尺以淺，日落後下沉",
+    "source": "https://animaldiversity.org/accounts/Mastigias_papua",
+    "strength": "weak",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "depth_usual",
+    "from": null,
+    "to": "白天 0～2.5 公尺",
+    "source": "https://animaldiversity.org/accounts/Mastigias_papua",
+    "strength": "weak",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": [
+   {
+    "what": "夜潛時放在較深的水層，不是整隻不出現",
+    "why": "本種日落後下沉；深度數字沒查到",
+    "source": [
+     "https://www.sealifebase.se/summary/Mastigias-papua.html",
+     "https://animaldiversity.org/accounts/Mastigias_papua"
+    ]
+   },
+   {
+    "what": "如果場景改寫成台灣或日本，改用 Mastigias albipunctata",
+    "why": "修訂後這一帶是另一種",
+    "source": [
+     "https://www.mapress.com/zt/article/view/zootaxa.4457.4.2",
+     "https://www.mdpi.com/2673-1924/7/5/80"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "f3_slatey",
+  "sci": "Diagramma pictum",
+  "accepted_name": "Diagramma pictum",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Diagramma pictum",
+    "evidence": "WoRMS 有效，模式產地是日本。澳洲的亞種 labiosum（石板灰、沒有黃點）名稱還沒定案；遊戲畫的灰底黃點是東南亞、西南太平洋的型，正確",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Diagramma%20pictum?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "夜行，白天看得到在休息（依據：同科）",
+    "evidence": "澳洲亞種：成魚白天在礁坡和深潟湖成群，夜裡散開覓食。日本圖鑑：年輕的白天活動，老大的白天躲岩棚",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://fishesofaustralia.net.au/home/species/450",
+     "https://www.honda.co.jp/fishing/picture-book/korodai/index.html"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "白天躲岩棚（依據：同科）；1～4 隻在礁沙交界",
+    "evidence": "大隻老魚白天躲岩棚或縫裡；其他白天成群停在礁坡。也常在混濁的泥沙海灣",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.honda.co.jp/fishing/picture-book/korodai/index.html",
+     "https://fishesofaustralia.net.au/home/species/450",
+     "https://www.fishbase.se/summary/Diagramma-pictum.html"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "底棲無脊椎動物、魚；不捕食",
+    "evidence": "相同；夜裡覓食",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Diagramma-pictum.html",
+     "https://fishesofaustralia.net.au/home/species/450"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "1～170，通常 1～50",
+    "evidence": "FishBase 相同；澳洲博物館到 80、澳洲魚類資料庫（亞種）0～88",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Diagramma-pictum.html",
+     "https://australian.museum/learn/animals/fishes/painted-sweetlips-diagramma-pictum-thunberg-1792/",
+     "https://fishesofaustralia.net.au/home/species/450"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "100（叉長），常見 55",
+    "evidence": "最大 100 是 FL、常見 55 是 TL，量法不同；澳洲博物館寫常見 45",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Diagramma-pictum.html",
+     "https://australian.museum/learn/animals/fishes/painted-sweetlips-diagramma-pictum-thunberg-1792/"
+    ]
+   },
+   {
+    "topic": "behaviour:單獨或成群",
+    "game": "1～4 隻",
+    "evidence": "單獨或成群；白天成魚成群（亞種）",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Diagramma-pictum.html",
+     "https://fishesofaustralia.net.au/home/species/450"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "human",
+    "from": null,
+    "to": "有吃了引起熱帶魚毒（ciguatera）的紀錄",
+    "source": "https://www.fishbase.se/summary/Diagramma-pictum.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "NE",
+    "source": "https://www.fishbase.se/summary/Diagramma-pictum.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "size",
+    "from": "最大 100 公分（叉長，常見 55 公分）",
+    "to": "最大 100 公分（叉長），常見 55 公分（全長）",
+    "source": "https://www.fishbase.se/summary/Diagramma-pictum.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "conf",
+    "from": "family",
+    "to": "high",
+    "source": "https://fishesofaustralia.net.au/home/species/450",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "basis",
+    "from": "石鱸科（胡椒鯛）普遍晚上覓食、白天在岩棚或礁旁停著休息（一般魚類學的說法）",
+    "to": "本種（澳洲亞種 labiosum）：成魚白天在礁坡和深潟湖成群、夜裡散開覓食",
+    "source": "https://fishesofaustralia.net.au/home/species/450",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "source",
+    "from": null,
+    "to": "https://fishesofaustralia.net.au/home/species/450",
+    "source": "https://fishesofaustralia.net.au/home/species/450",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "sleep.json",
+    "field": "level",
+    "from": "family",
+    "to": "species",
+    "source": "https://www.honda.co.jp/fishing/picture-book/korodai/index.html",
+    "strength": "weak",
+    "changes_gameplay": false
+   },
+   {
+    "file": "sleep.json",
+    "field": "source",
+    "from": "https://www.myreefguide.com/page5/page151/page151.html",
+    "to": "https://www.honda.co.jp/fishing/picture-book/korodai/index.html",
+    "source": "https://www.honda.co.jp/fishing/picture-book/korodai/index.html",
+    "strength": "weak",
+    "changes_gameplay": false
+   },
+   {
+    "file": "sleep.json",
+    "field": "note",
+    "from": "myreefguide 石鱸科：白天在岩棚、洞穴、珊瑚頭下休息，夜間單獨覓食；本種無個別記載。",
+    "to": "日本圖鑑：年輕的白天活動，老大的個體白天躲在岩棚或縫裡。澳洲亞種成魚白天成群停在礁坡、夜裡散開覓食（fishesofaustralia.net.au/home/species/450）。",
+    "source": "https://www.honda.co.jp/fishing/picture-book/korodai/index.html",
+    "strength": "weak",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": [
+   {
+    "what": "白天改成較大的一群停著（數量由人決定），夜潛時散成單獨覓食",
+    "why": "亞種有白天成群、夜裡散開的描述",
+    "source": [
+     "https://fishesofaustralia.net.au/home/species/450"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "f3_bulbnoseunicorn",
+  "sci": "Naso tonganus",
+  "accepted_name": "Naso tonganus",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Naso tonganus",
+    "evidence": "WoRMS 有效。FishBase 分布只列西印度洋，但澳洲魚類資料庫寫東非到薩摩亞、北到日本琉球；台灣名錄有、GBIF 台灣 15 筆。用這個種沒問題（舊資料常叫 N. tuberosus）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Naso%20tonganus?like=false&marine_only=false",
+     "https://fishesofaustralia.net.au/home/species/2200",
+     "https://api.taicol.tw/v2/taxon?scientific_name=Naso%20tonganus",
+     "https://api.gbif.org/v1/occurrence/search?country=TW&limit=3&scientificName=Naso%20tonganus"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "只在白天（依據：同科）",
+    "evidence": "本種沒查到；同屬 N. hexacanthus 白天活動",
+    "level": "genus",
+    "verdict": "match",
+    "sources": [
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "礁石上方；夜裡在岩石珊瑚間（依據同屬）",
+    "evidence": "跟珊瑚礁一起；夜裡的位置沒查到本種",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Naso-tonganus.html",
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "葉狀藻、浮游動物",
+    "evidence": "FishBase 寫葉狀或肉質藻和浮游動物；澳洲魚類資料庫寫啃藻皮和絲狀紅綠藻",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Naso-tonganus.html",
+     "https://fishesofaustralia.net.au/home/species/2200"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "2～40 公尺",
+    "evidence": "FishBase 2～40；澳洲魚類資料庫 3～25。沒寫通常在幾公尺",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Naso-tonganus.html",
+     "https://fishesofaustralia.net.au/home/species/2200"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "最大 60（標準體長）",
+    "evidence": "FishBase 60 SL；澳洲魚類資料庫 60 TL。同一個數字、量法不同",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Naso-tonganus.html",
+     "https://fishesofaustralia.net.au/home/species/2200"
+    ]
+   },
+   {
+    "topic": "behaviour:單獨或小群",
+    "game": "1～3 隻",
+    "evidence": "單獨或小群",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Naso-tonganus.html"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "human",
+    "from": null,
+    "to": "無害",
+    "source": "https://www.fishbase.se/summary/Naso-tonganus.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Naso-tonganus.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": []
+ },
+ {
+  "key": "f4_ferdau",
+  "sci": "Carangoides ferdau",
+  "accepted_name": "Ferdauia ferdau",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Carangoides ferdau",
+    "evidence": "WoRMS 列為舊組合，現在的有效名是 Ferdauia ferdau，FishBase 也已改用。台灣名錄還沒跟上，仍用 Carangoides ferdau，中文名是「平線若鰺」，跟遊戲的「印度平鰺」不同",
+    "level": "species",
+    "verdict": "contradict",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Carangoides%20ferdau?like=false&marine_only=false",
+     "https://www.fishbase.se/summary/Carangoides-ferdau.html",
+     "https://api.taicol.tw/v2/taxon?scientific_name=Carangoides%20ferdau"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "日夜都有（依據：同科）",
+    "evidence": "沒有研究；只有南非釣客說清晨和傍晚最好釣",
+    "level": "species",
+    "verdict": "no-evidence",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Blue_trevally"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "礁沙上方巡游",
+    "evidence": "近沙灘的沿岸水域，常靠近礁；沙地、潟湖",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Carangoides-ferdau.html",
+     "https://fishesofaustralia.net.au/home/species/4260"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "每 12～20 秒追鏽眼銀帶鯡（唯一獵物）",
+    "evidence": "主食是底棲蝦蟹和軟體動物，小魚只是偶爾；沒查到點名這種銀帶鯡",
+    "level": "species",
+    "verdict": "contradict",
+    "sources": [
+     "https://www.fishbase.se/summary/Carangoides-ferdau.html",
+     "https://fishesofaustralia.net.au/home/species/4260"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "0～60 公尺",
+    "evidence": "FishBase 0～60；澳洲魚類資料庫 1～60。沒寫通常在幾公尺",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Carangoides-ferdau.html",
+     "https://fishesofaustralia.net.au/home/species/4260"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "只寫最大 70 公分",
+    "evidence": "最大 70、常見 30（TL）",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Carangoides-ferdau.html"
+    ]
+   },
+   {
+    "topic": "behaviour:單獨或小群",
+    "game": "1～3 隻",
+    "evidence": "單獨或小群",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Carangoides-ferdau.html"
+    ]
+   },
+   {
+    "topic": "behaviour:跟著羊魚撿食",
+    "game": "沒有",
+    "evidence": "夏威夷：跟著翻沙的羊魚或北梭魚吃剩的（維基引夏威夷圖鑑）",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Blue_trevally"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "sci",
+    "from": "Carangoides ferdau",
+    "to": "Ferdauia ferdau",
+    "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Carangoides%20ferdau?like=false&marine_only=false",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "sci",
+    "from": "Carangoides ferdau",
+    "to": "Ferdauia ferdau",
+    "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Carangoides%20ferdau?like=false&marine_only=false",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "size",
+    "from": "最大 70 公分",
+    "to": "最大 70 公分（全長），常見 30 公分",
+    "source": "https://www.fishbase.se/summary/Carangoides-ferdau.html",
+    "strength": "strong",
+    "changes_gameplay": true
+   },
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Carangoides-ferdau.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": [
+   {
+    "what": "主食改成沙地上的蝦蟹、軟體動物，追小魚降成偶爾（冷卻時間拉長）",
+    "why": "來源一致寫小魚只是偶爾",
+    "source": [
+     "https://www.fishbase.se/summary/Carangoides-ferdau.html",
+     "https://fishesofaustralia.net.au/home/species/4260"
+    ]
+   },
+   {
+    "what": "跟著羊魚撿食（可用現有的 ride 機制，宿主為遊戲裡的羊魚）",
+    "why": "有本種紀錄，但在夏威夷、二手來源",
+    "source": [
+     "https://en.wikipedia.org/wiki/Blue_trevally"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "f5_unicornleatherjacket",
+  "sci": "Aluterus monoceros",
+  "accepted_name": "Aluterus monoceros",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Aluterus monoceros",
+    "evidence": "WoRMS 有效，全球熱帶都有",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Aluterus%20monoceros?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "只在白天（依據：同科）",
+    "evidence": "沒查到本種日夜活動的記載",
+    "level": "none",
+    "verdict": "no-evidence",
+    "sources": [
+     "https://www.fishbase.se/summary/Aluterus-monoceros.html",
+     "https://fishesofaustralia.net.au/home/species/792"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "礁石上方約 0.6～1.7 公尺",
+    "evidence": "FishBase：成魚幼魚都很少在礁附近看到，偶爾在陡坡旁的淺水；澳洲魚類資料庫：外礁，成魚也常在外海漂流物和水母下",
+    "level": "species",
+    "verdict": "contradict",
+    "sources": [
+     "https://www.fishbase.se/summary/Aluterus-monoceros.html",
+     "https://fishesofaustralia.net.au/home/species/792"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "底棲生物",
+    "evidence": "底棲無脊椎動物；孟加拉灣的胃內容研究寫雜食，硬骨魚類占最大（優勢指數 43%）",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Aluterus-monoceros.html",
+     "https://fishesofaustralia.net.au/home/species/792",
+     "https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_journals_2608020677"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "1～80 公尺",
+    "evidence": "FishBase 1～80（單獨、成對和小群在 10 公尺以淺）；澳洲魚類資料庫 1～120",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Aluterus-monoceros.html",
+     "https://fishesofaustralia.net.au/home/species/792"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "只寫最大 76.2 公分",
+    "evidence": "最大 76.2、常見 40（TL）",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Aluterus-monoceros.html"
+    ]
+   },
+   {
+    "topic": "behaviour:單獨或成對",
+    "game": "1～2 隻",
+    "evidence": "單獨或成對，偶爾 5～6 隻；漂浮海藻下會成大群",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Aluterus-monoceros.html"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "human",
+    "from": null,
+    "to": "有吃了引起熱帶魚毒（ciguatera）的紀錄",
+    "source": "https://www.fishbase.se/summary/Aluterus-monoceros.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Aluterus-monoceros.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "size",
+    "from": "最大 76.2 公分",
+    "to": "最大 76.2 公分（全長），常見 40 公分",
+    "source": "https://www.fishbase.se/summary/Aluterus-monoceros.html",
+    "strength": "strong",
+    "changes_gameplay": true
+   },
+   {
+    "file": "info.json",
+    "field": "depth",
+    "from": "1～80 公尺",
+    "to": "1～80 公尺（FishBase）；1～120 公尺（澳洲魚類資料庫）",
+    "source": "https://fishesofaustralia.net.au/home/species/792",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "diet",
+    "from": "底棲生物",
+    "to": "底棲無脊椎動物；胃內容研究還有大量魚類",
+    "source": "https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_journals_2608020677",
+    "strength": "strong",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": [
+   {
+    "what": "在礁區降低出現機率，多數改放在開闊水域的漂流物、海藻或水母下",
+    "why": "FishBase 寫很少在礁附近看到",
+    "source": [
+     "https://www.fishbase.se/summary/Aluterus-monoceros.html",
+     "https://fishesofaustralia.net.au/home/species/792"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "f3_twostripesweetlips",
+  "sci": "Plectorhinchus albovittatus",
+  "accepted_name": "Plectorhinchus albovittatus",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Plectorhinchus albovittatus",
+    "evidence": "WoRMS 列為有效名（accepted）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Plectorhinchus%20albovittatus?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "夜行，白天看得到在休息（依據：同科）",
+    "evidence": "本種只查到白天躲在礁溝深處；追蹤過的同屬三種白天在礁上休息、夜裡離開覓食",
+    "level": "genus",
+    "verdict": "match",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Plectorhinchus_albovittatus",
+     "https://link.springer.com/article/10.1007/s00338-024-02573-x"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "白天躲岩棚、洞（依據：同科）；礁石旁",
+    "evidence": "白天躲在礁溝較深的地方（維基）；清澈潟湖和外礁坡",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Plectorhinchus_albovittatus",
+     "https://www.fishbase.se/summary/Plectorhinchus-albovittatus.html",
+     "https://australian.museum/learn/animals/fishes/giant-sweetlips-plectorhinchus-albovittatus/"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "飲食空白",
+    "evidence": "沒查到本種食性",
+    "level": "none",
+    "verdict": "no-evidence",
+    "sources": [
+     "https://www.fishbase.se/summary/Plectorhinchus-albovittatus.html",
+     "https://australian.museum/learn/animals/fishes/giant-sweetlips-plectorhinchus-albovittatus/"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "2～50 公尺",
+    "evidence": "2～50，三個來源一致；沒寫通常在幾公尺",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Plectorhinchus-albovittatus.html",
+     "https://australian.museum/learn/animals/fishes/giant-sweetlips-plectorhinchus-albovittatus/",
+     "https://reeflifesurvey.com/species/plectorhinchus-albovittatus/"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "最大 100（標準體長）",
+    "evidence": "FishBase 100 SL；澳洲博物館約 1 公尺，沒寫量法",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Plectorhinchus-albovittatus.html",
+     "https://australian.museum/learn/animals/fishes/giant-sweetlips-plectorhinchus-albovittatus/"
+    ]
+   },
+   {
+    "topic": "behaviour:單獨或成對",
+    "game": "1～2 隻",
+    "evidence": "單獨，偶爾成對",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Plectorhinchus-albovittatus.html",
+     "https://australian.museum/learn/animals/fishes/giant-sweetlips-plectorhinchus-albovittatus/",
+     "https://reeflifesurvey.com/species/plectorhinchus-albovittatus/"
+    ]
+   },
+   {
+    "topic": "behaviour:圖",
+    "game": "規則文字寫「灰色身體帶幾條暗色縱紋」",
+    "evidence": "縱紋是幼魚和中間階段；成魚是深色斑駁、身體中間一塊寬而模糊的淡色直斑，鰭有黑邊。遊戲是 1 公尺的成魚",
+    "level": "species",
+    "verdict": "contradict",
+    "sources": [
+     "https://reeflifesurvey.com/species/plectorhinchus-albovittatus/"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "human",
+    "from": null,
+    "to": "無害",
+    "source": "https://www.fishbase.se/summary/Plectorhinchus-albovittatus.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Plectorhinchus-albovittatus.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "rules",
+    "from": "1～2 隻在礁石旁慢慢游；大型、厚嘴唇；畫的是成魚：灰褐色身體、黑色的鰭、白色的嘴唇和腹部（暗色縱紋是幼魚的花紋）",
+    "to": "1～2 隻在礁石旁慢慢游；大型、深灰色斑駁身體、中間一塊模糊的淡色直斑、鰭有黑邊、厚嘴唇",
+    "source": "https://reeflifesurvey.com/species/plectorhinchus-albovittatus/",
+    "strength": "weak",
+    "changes_gameplay": false
+   },
+   {
+    "file": "sleep.json",
+    "field": "level",
+    "from": "family",
+    "to": "species",
+    "source": "https://en.wikipedia.org/wiki/Plectorhinchus_albovittatus",
+    "strength": "weak",
+    "changes_gameplay": false
+   },
+   {
+    "file": "sleep.json",
+    "field": "where",
+    "from": "白天躲在岩棚下、洞穴或珊瑚頭下，晚上出來單獨巡礁覓食",
+    "to": "白天躲在礁溝較深的地方",
+    "source": "https://en.wikipedia.org/wiki/Plectorhinchus_albovittatus",
+    "strength": "weak",
+    "changes_gameplay": false
+   },
+   {
+    "file": "sleep.json",
+    "field": "source",
+    "from": "https://www.myreefguide.com/page5/page151/page151.html",
+    "to": "https://en.wikipedia.org/wiki/Plectorhinchus_albovittatus",
+    "source": "https://en.wikipedia.org/wiki/Plectorhinchus_albovittatus",
+    "strength": "weak",
+    "changes_gameplay": false
+   },
+   {
+    "file": "sleep.json",
+    "field": "note",
+    "from": "myreefguide 石鱸科：白天在岩棚、洞穴、珊瑚頭下休息，夜間單獨覓食；本種無個別記載。",
+    "to": "維基百科：本種白天在礁上的溝（surge channel）較深處躲著；夜間覓食只查到同屬。",
+    "source": "https://en.wikipedia.org/wiki/Plectorhinchus_albovittatus",
+    "strength": "weak",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": [
+   {
+    "what": "核對圖：成魚不要有縱紋",
+    "why": "縱紋是幼魚和中間階段的樣子",
+    "source": [
+     "https://reeflifesurvey.com/species/plectorhinchus-albovittatus/"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "n32_blackdotsandperch",
+  "sci": "Parapercis millepunctata",
+  "accepted_name": "Parapercis millepunctata",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Parapercis millepunctata",
+    "evidence": "WoRMS 列為有效名（accepted）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Parapercis%20millepunctata?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "只在白天（依據：同科）",
+    "evidence": "大堡礁擬鱸的博士論文研究 9 種，全部白天活動；其中的 P. cephalopunctata 就是本種（WoRMS 列為同物異名）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://researchonline.jcu.edu.au/33041/1/33041-stroud-1982-thesis.pdf",
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Parapercis%20cephalopunctata?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "趴在珊瑚間的碎石上",
+    "evidence": "外礁珊瑚之間的碎石或平坦礁面",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Parapercis-millepunctata.html"
+    ]
+   },
+   {
+    "topic": "behaviour:睡法",
+    "game": "沒查到",
+    "evidence": "本種沒查到；同屬 P. cylindrica 夜裡停在固定的遮蔽處、體色改變",
+    "level": "genus",
+    "verdict": "gap",
+    "sources": [
+     "https://researchonline.jcu.edu.au/33041/1/33041-stroud-1982-thesis.pdf"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "飲食空白",
+    "evidence": "本種沒做食性分析；同屬吃多毛類、甲殼類，大型種也吃魚",
+    "level": "genus",
+    "verdict": "no-evidence",
+    "sources": [
+     "https://researchonline.jcu.edu.au/33041/1/33041-stroud-1982-thesis.pdf"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "3～50 公尺",
+    "evidence": "3～50；沒寫通常在幾公尺",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Parapercis-millepunctata.html"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "最大 18 公分",
+    "evidence": "18（TL），沒有常見體長",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Parapercis-millepunctata.html"
+    ]
+   },
+   {
+    "topic": "behaviour:小群",
+    "game": "1～3 隻",
+    "evidence": "單獨或小群",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Parapercis-millepunctata.html"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Parapercis-millepunctata.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "conf",
+    "from": "family",
+    "to": "high",
+    "source": "https://researchonline.jcu.edu.au/33041/1/33041-stroud-1982-thesis.pdf",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "basis",
+    "from": "FishBase 頁面沒寫日夜；擬鱸科普遍白天活動",
+    "to": "Stroud 1982 論文：研究的 9 種擬鱸全部白天活動，P. cephalopunctata 即本種的同物異名",
+    "source": "https://researchonline.jcu.edu.au/33041/1/33041-stroud-1982-thesis.pdf",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "source",
+    "from": "https://www.fishbase.de/summary/Parapercis-millepunctata.html ; https://api.taicol.tw/v2/taxon?scientific_name=Parapercis%20millepunctata",
+    "to": "https://researchonline.jcu.edu.au/33041/1/33041-stroud-1982-thesis.pdf",
+    "source": "https://researchonline.jcu.edu.au/33041/1/33041-stroud-1982-thesis.pdf",
+    "strength": "strong",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": []
+ },
+ {
+  "key": "n45_cinachyrella",
+  "sci": "Cinachyrella australiensis",
+  "accepted_name": "Cinachyrella australiensis",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Cinachyrella australiensis",
+    "evidence": "WoRMS 有效；印尼、菲律賓、新加坡、越南有紀錄，台灣有 2 件 2007 年標本（其中一件水深 18.7 公尺）。但分子資料顯示裡面可能藏著好幾個種",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Cinachyrella%20australiensis?like=false&marine_only=false",
+     "https://zenodo.org/record/1473946/files/ZK_article_27546.pdf",
+     "https://api.gbif.org/v1/occurrence/search?country=TW&limit=3&scientificName=Cinachyrella%20australiensis"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "日夜都在",
+    "evidence": "固著",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.sealifebase.se/summary/Cinachyrella-australiensis.html"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "固著在礁上；棲地空白",
+    "evidence": "珊瑚礁、紅樹林、海水湖；常被沙泥蓋住",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://zenodo.org/record/1473946/files/ZK_article_27546.pdf"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "濾食",
+    "evidence": "濾食",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.sealifebase.se/summary/Cinachyrella-australiensis.html"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "5～84 公尺",
+    "evidence": "SeaLifeBase 5～84；印尼研究 0 到至少 30。沒寫通常在幾公尺",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.sealifebase.se/summary/Cinachyrella-australiensis.html",
+     "https://zenodo.org/record/1473946/files/ZK_article_27546.pdf"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "沒有資料（形狀、配色、大小都標 Claude 訂的 ※）",
+    "evidence": "球形、直徑 4～10 公分、活的時候鮮黃色，表面有很多小凹孔。遊戲畫的黃色球剛好對，可以改寫成有依據",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://zenodo.org/record/1473946/files/ZK_article_27546.pdf"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "size",
+    "from": null,
+    "to": "最大 10 公分（直徑，一般 4～10 公分）",
+    "source": "https://zenodo.org/record/1473946/files/ZK_article_27546.pdf",
+    "strength": "strong",
+    "changes_gameplay": true
+   },
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "NE",
+    "source": "https://www.sealifebase.se/summary/Cinachyrella-australiensis.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "habitat",
+    "from": null,
+    "to": "珊瑚礁、紅樹林、海水湖；常被沙泥蓋住",
+    "source": "https://zenodo.org/record/1473946/files/ZK_article_27546.pdf",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "other",
+    "from": "外觀：頁面沒寫（沒有照片）",
+    "to": "外觀：球形、活的時候鮮黃色，表面多毛刺和小凹孔；沾了沙泥看起來偏褐，有藻類時偏綠",
+    "source": "https://zenodo.org/record/1473946/files/ZK_article_27546.pdf",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "rules",
+    "from": "一顆固著在礁區底上不動；被摸不動（大小、形狀、配色都是 Claude 訂的 ※，照中文名「球形」畫成一顆球）",
+    "to": "一顆固著在礁區底上不動；被摸不動；黃色圓球、表面有小凹孔",
+    "source": "https://zenodo.org/record/1473946/files/ZK_article_27546.pdf",
+    "strength": "strong",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": []
+ },
+ {
+  "key": "cots",
+  "sci": "Acanthaster planci",
+  "accepted_name": "Acanthaster planci",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Acanthaster planci",
+    "evidence": "WoRMS 和台灣名錄仍用 A. planci，且把 A. solaris 併入。但近年的論文把 A. planci 限定在北印度洋，太平洋和珊瑚三角（遊戲場景）寫成 A. cf. solaris，「cf.」表示還沒定案",
+    "level": "species",
+    "verdict": "contradict",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Acanthaster%20planci?like=false&marine_only=false",
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Acanthaster%20solaris?like=false&marine_only=false",
+     "https://api.taicol.tw/v2/taxon?scientific_name=Acanthaster%20planci",
+     "https://researchonline.jcu.edu.au/82105/1/82105.pdf",
+     "https://mapress.com/zt/article/download/zootaxa.5209.3.7/49079/55331"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "夜行，白天看得到（依據：習性表）",
+    "evidence": "大堡礁：早上約 14% 露在外面，夜裡約 52%；進食白天 13～27%、夜裡 65%。馬爾地夫白天也常露出，中午進食最多",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7032693",
+     "https://www.sealifebase.se/summary/Acanthaster-planci.html"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "白天整隻趴在珊瑚上啃",
+    "evidence": "大堡礁整體約七成躲著，白天更多；大隻的比較常露出",
+    "level": "species",
+    "verdict": "contradict",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7032693",
+     "https://www.sealifebase.se/summary/Acanthaster-planci.html"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "硬珊瑚等；趴在珊瑚上",
+    "evidence": "硬珊瑚為主，偏好軸孔珊瑚、避開微孔珊瑚",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.sealifebase.se/summary/Acanthaster-planci.html",
+     "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "0～65 公尺",
+    "evidence": "0～65；沒寫通常在幾公尺（大堡礁的研究樣點在 4～10）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.sealifebase.se/summary/Acanthaster-planci.html",
+     "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12383361/"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "只寫最大直徑 80 公分",
+    "evidence": "最大 80；大堡礁平均 31（10～56）、馬爾地夫平均 41；維基寫成體一般 25～35。用 80 當畫面大小會太大",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.sealifebase.se/summary/Acanthaster-planci.html",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7032693",
+     "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish"
+    ]
+   },
+   {
+    "topic": "behaviour:刺傷人",
+    "game": "摸到或碰到就刺，3 萬",
+    "evidence": "棘有毒，刺痛數小時、流血、噁心腫脹可到一週以上，斷棘可能要開刀取出",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish"
+    ]
+   },
+   {
+    "topic": "behaviour:天敵",
+    "game": "綠擬鱗魨和油彩蠟膜蝦會吃牠",
+    "evidence": "兩種都有據；另外大法螺也吃（遊戲的大法螺沒做）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish"
+    ]
+   },
+   {
+    "topic": "behaviour:大量出現",
+    "game": "一次一隻",
+    "evidence": "平常單獨；爆發時每公頃 140～1000 隻",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "size",
+    "from": "最大直徑 80 公分",
+    "to": "最大直徑 80 公分（常見 31 公分左右，大堡礁一處的平均）",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7032693",
+    "strength": "strong",
+    "changes_gameplay": true
+   },
+   {
+    "file": "info.json",
+    "field": "human",
+    "from": null,
+    "to": "棘有毒：劇痛數小時、流血、噁心、腫脹",
+    "source": "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish",
+    "strength": "weak",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "basis",
+    "from": "表「野外的習性」：習性：夜行性",
+    "to": "本種（太平洋型）大堡礁觀察：早上約 14% 露在外面、夜裡約 52%；進食夜裡 65%、白天 13～27%",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7032693",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "source",
+    "from": null,
+    "to": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7032693",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7032693",
+    "strength": "strong",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": [
+   {
+    "what": "白天多數改成躲在珊瑚下或縫裡，只有少數趴在外面；夜潛才爬出來",
+    "why": "大堡礁白天露出的比例低；馬爾地夫較高，所以不用全部藏起來",
+    "source": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7032693"
+    ]
+   },
+   {
+    "what": "學名要不要改成 Acanthaster cf. solaris，由 Ken 決定；至少在備註寫明",
+    "why": "名錄還沒改，論文已改",
+    "source": [
+     "https://researchonline.jcu.edu.au/82105/1/82105.pdf",
+     "https://mapress.com/zt/article/download/zootaxa.5209.3.7/49079/55331"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "coralbeauty",
+  "sci": "Centropyge bispinosa",
+  "accepted_name": "Centropyge bispinosa",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Centropyge bispinosa",
+    "evidence": "WoRMS 列為有效名（accepted）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Centropyge%20bispinosa?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "只在白天（依據：同科）",
+    "evidence": "本種沒查到；同屬 C. potteri 白天活動、夜裡躲在珊瑚深處",
+    "level": "genus",
+    "verdict": "match",
+    "sources": [
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "貼著珊瑚，人靠近就躲",
+    "evidence": "隱密，潟湖和珊瑚茂盛的外礁坡",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Centropyge-bispinosa.html",
+     "https://fishesofaustralia.net.au/home/species/639"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "藻類",
+    "evidence": "藻類；維基加上碎屑",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Centropyge-bispinosa.html",
+     "https://www.wikiwand.com/en/articles/Centropyge_bispinosa"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "資料空白；程式用 0～60",
+    "evidence": "FishBase 0～60；澳洲魚類資料庫 5～50，維基寫多在陡坡附近。沒有「通常」的數字",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Centropyge-bispinosa.html",
+     "https://fishesofaustralia.net.au/home/species/639",
+     "https://www.wikiwand.com/en/articles/Centropyge_bispinosa"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "最大 11.5 公分",
+    "evidence": "FishBase 11.5、澳洲魚類資料庫 10（都是 TL）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Centropyge-bispinosa.html",
+     "https://fishesofaustralia.net.au/home/species/639"
+    ]
+   },
+   {
+    "topic": "behaviour:小群",
+    "game": "3～5 隻",
+    "evidence": "一公多母的小群 3～7 隻；也有單獨的",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Centropyge-bispinosa.html",
+     "https://fishesofaustralia.net.au/home/species/639"
+    ]
+   },
+   {
+    "topic": "behaviour:被清潔",
+    "game": "沒有",
+    "evidence": "蜥蜴島有被裂唇魚清潔的照片",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://fishesofaustralia.net.au/home/species/639"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "human",
+    "from": null,
+    "to": "無害",
+    "source": "https://www.fishbase.se/summary/Centropyge-bispinosa.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Centropyge-bispinosa.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "depth",
+    "from": null,
+    "to": "0～60 公尺（FishBase）；5～50 公尺（澳洲魚類資料庫）",
+    "source": "https://www.fishbase.se/summary/Centropyge-bispinosa.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "habitat",
+    "from": null,
+    "to": "潟湖和珊瑚茂盛的外礁坡、陡坡",
+    "source": "https://www.fishbase.se/summary/Centropyge-bispinosa.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": [
+   {
+    "what": "加進裂唇魚的客人",
+    "why": "有本種被清潔的照片紀錄；遊戲的 client 只給巡游的大魚，懸停的魚要另外想",
+    "source": [
+     "https://fishesofaustralia.net.au/home/species/639"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "lamarck",
+  "sci": "Genicanthus lamarck",
+  "accepted_name": "Genicanthus lamarck",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Genicanthus lamarck",
+    "evidence": "WoRMS 列為有效名（accepted）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Genicanthus%20lamarck?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "只在白天（依據：同科）",
+    "evidence": "沒查到本種日夜活動的記載",
+    "level": "none",
+    "verdict": "no-evidence",
+    "sources": [
+     "https://www.fishbase.se/summary/Genicanthus-lamarck.html",
+     "https://fishesofaustralia.net.au/home/species/649"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "礁石上方約 1.9～3.7 公尺的中層水",
+    "evidence": "外礁坡和陡坡，在離底較高的開闊水域覓食",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Genicanthus-lamarck.html",
+     "https://fishesofaustralia.net.au/home/species/649"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "浮游生物",
+    "evidence": "浮游動物",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Genicanthus-lamarck.html",
+     "https://fishesofaustralia.net.au/home/species/649"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "10～50 公尺",
+    "evidence": "10～50；維基寫「通常 10～50」，跟範圍一樣，沒有更窄的數字",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Genicanthus-lamarck.html",
+     "https://fishesofaustralia.net.au/home/species/649",
+     "https://en.wikipedia.org/wiki/Genicanthus_lamarck"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "最大 25 公分",
+    "evidence": "25（TL），沒有常見體長",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Genicanthus-lamarck.html",
+     "https://fishesofaustralia.net.au/home/species/649"
+    ]
+   },
+   {
+    "topic": "behaviour:一雄多雌",
+    "game": "3～7 隻",
+    "evidence": "3～7 隻，一公配 2～6 母",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Genicanthus-lamarck.html",
+     "https://fishesofaustralia.net.au/home/species/649"
+    ]
+   },
+   {
+    "topic": "behaviour:雄雌外觀",
+    "game": "全部同一張圖",
+    "evidence": "雄魚頭頂有黃斑、腹鰭黑、尾鰭絲很長；雌魚和幼魚最上面那條黑紋較寬",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://fishesofaustralia.net.au/home/species/649"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "human",
+    "from": null,
+    "to": "無害",
+    "source": "https://www.fishbase.se/summary/Genicanthus-lamarck.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Genicanthus-lamarck.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": [
+   {
+    "what": "一群裡只有一隻畫成雄魚（黃頭頂、黑腹鰭、長尾絲），其他畫雌魚",
+    "why": "一雄多雌、雄雌外觀不同",
+    "source": [
+     "https://fishesofaustralia.net.au/home/species/649"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "n35_blackbelthog",
+  "sci": "Bodianus loxozonus",
+  "accepted_name": "Bodianus loxozonus",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Bodianus loxozonus",
+    "evidence": "WoRMS 列為有效名（accepted）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Bodianus%20loxozonus?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "只在白天（依據：同科）",
+    "evidence": "本種沒查到；同屬 B. bilunulatus 白天活動",
+    "level": "genus",
+    "verdict": "match",
+    "sources": [
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "礁坡；夜裡躲縫（依據同屬）",
+    "evidence": "清澈潟湖和外礁的坡、陡坡上段；夜裡沒查到本種",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Bodianus-loxozonus.html"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "貝類、甲殼類",
+    "evidence": "底棲硬殼動物",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Bodianus-loxozonus.html"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "3～100，通常 3～40",
+    "evidence": "FishBase 相同；澳洲魚類資料庫 3～40",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Bodianus-loxozonus.html",
+     "https://fishesofaustralia.net.au/home/species/214"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "最大 47 公分",
+    "evidence": "FishBase、Reef Life Survey 47；澳洲魚類資料庫 40（TL）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Bodianus-loxozonus.html",
+     "https://reeflifesurvey.com/species/bodianus-loxozonus/",
+     "https://fishesofaustralia.net.au/home/species/214"
+    ]
+   },
+   {
+    "topic": "behaviour:單獨",
+    "game": "1 隻",
+    "evidence": "單獨，樣線上平均 1 隻",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://reeflifesurvey.com/species/bodianus-loxozonus/"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Bodianus-loxozonus.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": []
+ },
+ {
+  "key": "n35_blackleopard",
+  "sci": "Macropharyngodon negrosensis",
+  "accepted_name": "Macropharyngodon negrosensis",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Macropharyngodon negrosensis",
+    "evidence": "WoRMS 列為有效名（accepted）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Macropharyngodon%20negrosensis?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "只在白天（依據：同科）",
+    "evidence": "本種沒查到；同屬 M. geoffroy 白天活動、天黑後看不到",
+    "level": "genus",
+    "verdict": "match",
+    "sources": [
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "沙和珊瑚交界；夜裡鑽沙",
+    "evidence": "棲地符合。鑽沙只有同屬：Hobson 只說「推測」在縫裡或沙裡，水族論壇說這一屬會鑽沙",
+    "level": "genus",
+    "verdict": "no-evidence",
+    "sources": [
+     "https://www.fishbase.se/summary/Macropharyngodon-negrosensis.html",
+     "https://fishesofaustralia.net.au/home/species/2303",
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+     "https://forums.reefcentral.com/threads/wrasses-which-ones-bury.1434629"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "飲食空白",
+    "evidence": "維基寫底棲小動物；同屬 M. geoffroy 主要吃小螺和有孔蟲",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Macropharyngodon_negrosensis",
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "8～32，通常 8～32",
+    "evidence": "FishBase 相同；澳洲魚類資料庫 1～32",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Macropharyngodon-negrosensis.html",
+     "https://fishesofaustralia.net.au/home/species/2303"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "最大 12 公分",
+    "evidence": "12（TL）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Macropharyngodon-negrosensis.html",
+     "https://fishesofaustralia.net.au/home/species/2303"
+    ]
+   },
+   {
+    "topic": "behaviour:小群",
+    "game": "2～4 隻貼底",
+    "evidence": "成對或鬆散小群，貼近底部",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Macropharyngodon-negrosensis.html"
+    ]
+   },
+   {
+    "topic": "behaviour:被靠近時上下擺動",
+    "game": "沒有做（資料欄有寫）",
+    "evidence": "被靠近時奇怪地上下移動，可能用來干擾掠食者",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Macropharyngodon-negrosensis.html",
+     "https://en.wikipedia.org/wiki/Macropharyngodon_negrosensis"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Macropharyngodon-negrosensis.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "diet",
+    "from": null,
+    "to": "底棲小動物",
+    "source": "https://en.wikipedia.org/wiki/Macropharyngodon_negrosensis",
+    "strength": "weak",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": [
+   {
+    "what": "人靠近時先上下擺動再游開",
+    "why": "本種有名的反應，FishBase 有寫",
+    "source": [
+     "https://www.fishbase.se/summary/Macropharyngodon-negrosensis.html"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "threadfin",
+  "sci": "Chaetodon auriga",
+  "accepted_name": "Chaetodon auriga",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Chaetodon auriga",
+    "evidence": "WoRMS 列為有效名（accepted）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20auriga?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "只在白天（依據：同科）",
+    "evidence": "ADW 和 Hobson 都直接寫本種白天活動；兩隻暗夜採到的胃裡有食物，可能入夜後還吃一點",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://animaldiversity.org/accounts/Chaetodon_auriga/",
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "夜裡停在岩棚或縫邊",
+    "evidence": "同一篇論文有本種的描述；八重山 16 隻多在桌形珊瑚屋簷下和岩石懸垂下，沒有顯著偏好",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+     "https://fra.repo.nii.ac.jp/record/2013223/files/Nanami%20%20Nocturnal%20subsrate%20associstion%20of%20four%20coral%20reef%20fish%20groups.pdf"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "多毛類、海葵、珊瑚蟲",
+    "evidence": "還有藻類；長期調查寫很少啃活珊瑚表面，主要吃多毛類等小型底棲動物",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Chaetodon-auriga.html",
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+     "https://link.springer.com/article/10.1007%2Fs00338-019-01792-x"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "資料空白；程式用 0～60",
+    "evidence": "FishBase 0～60、ADW 1～35、澳洲魚類資料庫 1～40。沒有「通常」的數字",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Chaetodon-auriga.html",
+     "https://animaldiversity.org/accounts/Chaetodon_auriga/",
+     "https://fishesofaustralia.net.au/home/species/2375"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "最大 25 公分",
+    "evidence": "FishBase 25；澳洲魚類資料庫、ADW 23（TL）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Chaetodon-auriga.html",
+     "https://fishesofaustralia.net.au/home/species/2375",
+     "https://animaldiversity.org/accounts/Chaetodon_auriga/"
+    ]
+   },
+   {
+    "topic": "behaviour:成對",
+    "game": "固定 2 隻",
+    "evidence": "通常成對、也有單獨和大群；一處長期調查開始時成對的不到一半",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Chaetodon-auriga.html",
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+     "https://link.springer.com/article/10.1007%2Fs00338-019-01792-x"
+    ]
+   },
+   {
+    "topic": "behaviour:活動範圍大",
+    "game": "比其他蝶魚大",
+    "evidence": "成群時會長距離找食物；沒查到範圍的數字",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Chaetodon-auriga.html"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "human",
+    "from": null,
+    "to": "有吃了引起熱帶魚毒（ciguatera）的紀錄",
+    "source": "https://www.fishbase.se/summary/Chaetodon-auriga.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Chaetodon-auriga.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "depth",
+    "from": null,
+    "to": "0～60 公尺（FishBase）；1～40 公尺（澳洲魚類資料庫）",
+    "source": "https://www.fishbase.se/summary/Chaetodon-auriga.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "diet",
+    "from": "多毛類、海葵、珊瑚蟲",
+    "to": "多毛類、海葵、珊瑚蟲、藻類",
+    "source": "https://www.fishbase.se/summary/Chaetodon-auriga.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "conf",
+    "from": "family",
+    "to": "high",
+    "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "basis",
+    "from": "蝴蝶魚科普遍白天活動（一般魚類學的說法）",
+    "to": "Hobson 1974、ADW：本種白天活動",
+    "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "source",
+    "from": null,
+    "to": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+    "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+    "strength": "strong",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": []
+ },
+ {
+  "key": "lemondamsel",
+  "sci": "Pomacentrus moluccensis",
+  "accepted_name": "Pomacentrus moluccensis",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Pomacentrus moluccensis",
+    "evidence": "WoRMS 列為有效名（accepted）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Pomacentrus%20moluccensis?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "只在白天（依據：同科）",
+    "evidence": "FishBase 直接寫白天活動；實驗和野外觀察：幼魚中午吃最多，晨昏減少",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Pomacentrus-moluccensis.html",
+     "https://researchonline.jcu.edu.au/37069/1/37069%20Bosiger%20and%20McCormick%20at%20al%202014.pdf"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "珊瑚旁；夜裡在遮蔽下懸停（同屬）",
+    "evidence": "住在分枝珊瑚間，偏好活珊瑚，受干擾時躲進枝間；夜裡的細節沒查到本種",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Pomacentrus-moluccensis.html",
+     "https://link.springer.com/article/10.1007%2Fs10641-018-0725-3"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "藻類、浮游甲殼類",
+    "evidence": "相同",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Pomacentrus-moluccensis.html"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "資料空白；程式用 1～60，最常在 20.5 公尺",
+    "evidence": "FishBase 1～60；Reef Life Survey 和維基只到 14，並寫淺水的珊瑚叢很多。遊戲放得偏深",
+    "level": "species",
+    "verdict": "contradict",
+    "sources": [
+     "https://www.fishbase.se/summary/Pomacentrus-moluccensis.html",
+     "https://reeflifesurvey.com/species/pomacentrus-moluccensis/",
+     "https://en.wikipedia.org/wiki/Pomacentrus_moluccensis"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "最大 9 公分",
+    "evidence": "9（TL）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Pomacentrus-moluccensis.html",
+     "https://reeflifesurvey.com/species/pomacentrus-moluccensis/"
+    ]
+   },
+   {
+    "topic": "behaviour:小群",
+    "game": "3～6 隻",
+    "evidence": "平均每叢珊瑚 5.9 隻（2～17）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://link.springer.com/article/10.1007%2Fs10641-018-0725-3",
+     "https://www.fishbase.se/summary/Pomacentrus-moluccensis.html"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "human",
+    "from": null,
+    "to": "無害",
+    "source": "https://www.fishbase.se/summary/Pomacentrus-moluccensis.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Pomacentrus-moluccensis.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "depth",
+    "from": null,
+    "to": "1～60 公尺（FishBase）；1～14 公尺（Reef Life Survey）",
+    "source": "https://www.fishbase.se/summary/Pomacentrus-moluccensis.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "conf",
+    "from": "family",
+    "to": "high",
+    "source": "https://www.fishbase.se/summary/Pomacentrus-moluccensis.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "basis",
+    "from": "雀鯛科普遍白天活動、晚上躲進珊瑚或海葵睡（一般魚類學的說法）",
+    "to": "FishBase：本種白天活動；Bosiger & McCormick 2014：幼魚中午覓食最多、晨昏減少",
+    "source": "https://www.fishbase.se/summary/Pomacentrus-moluccensis.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "source",
+    "from": null,
+    "to": "https://www.fishbase.se/summary/Pomacentrus-moluccensis.html",
+    "source": "https://www.fishbase.se/summary/Pomacentrus-moluccensis.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": [
+   {
+    "what": "最常見深度往淺處移（14 公尺以淺）",
+    "why": "兩個來源只到 14 公尺；都沒有直接寫「通常」，所以是建議",
+    "source": [
+     "https://reeflifesurvey.com/species/pomacentrus-moluccensis/",
+     "https://en.wikipedia.org/wiki/Pomacentrus_moluccensis"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "valentini",
+  "sci": "Canthigaster valentini",
+  "accepted_name": "Canthigaster valentini",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Canthigaster valentini",
+    "evidence": "WoRMS 列為有效名（accepted）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Canthigaster%20valentini?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "只在白天（依據：同科）",
+    "evidence": "維基寫本種白天活動；同屬 C. jactator 也是",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Valentin%27s_sharpnose_puffer",
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "珊瑚旁；夜裡躲縫（同屬）",
+    "evidence": "珊瑚頭和岩石間；夜裡沒查到本種",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Canthigaster-valentini.html",
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "絲狀藻",
+    "evidence": "絲狀綠藻紅藻和海鞘為主，還有少量珊瑚、苔蘚蟲、多毛類、棘皮、軟體動物",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Canthigaster-valentini.html",
+     "https://fishesofaustralia.net.au/home/species/861"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "沒有資料、不設限",
+    "evidence": "1～55，兩個來源一致；沒寫通常在幾公尺",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Canthigaster-valentini.html",
+     "https://fishesofaustralia.net.au/home/species/861"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "最大 11 公分",
+    "evidence": "11（TL）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Canthigaster-valentini.html",
+     "https://fishesofaustralia.net.au/home/species/861"
+    ]
+   },
+   {
+    "topic": "behaviour:群",
+    "game": "3～6 隻",
+    "evidence": "兩種都有據：一公多母的地盤小群，也有 10～100 多隻的大群。3～6 隻合理",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Canthigaster-valentini.html",
+     "https://fishesofaustralia.net.au/home/species/861",
+     "https://en.wikipedia.org/wiki/Valentin%27s_sharpnose_puffer"
+    ]
+   },
+   {
+    "topic": "behaviour:鼓起來",
+    "game": "被摸鼓起來 6 秒",
+    "evidence": "會吞水鼓成 3～4 倍體積；6 秒沒有來源",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Valentin%27s_sharpnose_puffer"
+    ]
+   },
+   {
+    "topic": "behaviour:有毒",
+    "game": "沒有",
+    "evidence": "皮和組織有河魨毒，吃了會中毒；吃魚的掠食者會避開牠的花色",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Valentin%27s_sharpnose_puffer",
+     "https://www.fishbase.se/summary/Canthigaster-valentini.html",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC1691296"
+    ]
+   },
+   {
+    "topic": "behaviour:跟擬態的單棘魨混群",
+    "game": "沒有",
+    "evidence": "群裡約 5% 是擬態牠的鋸尾副革單棘魨（遊戲裡有這種魚）",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Canthigaster-valentini.html",
+     "https://fishesofaustralia.net.au/home/species/861"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "human",
+    "from": null,
+    "to": "有毒，吃了會中毒",
+    "source": "https://www.fishbase.se/summary/Canthigaster-valentini.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Canthigaster-valentini.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "depth",
+    "from": null,
+    "to": "1～55 公尺",
+    "source": "https://www.fishbase.se/summary/Canthigaster-valentini.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "diet",
+    "from": "絲狀藻",
+    "to": "絲狀綠藻和紅藻、海鞘；少量珊瑚、苔蘚蟲、多毛類、棘皮動物、軟體動物",
+    "source": "https://www.fishbase.se/summary/Canthigaster-valentini.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "conf",
+    "from": "family",
+    "to": "high",
+    "source": "https://en.wikipedia.org/wiki/Valentin%27s_sharpnose_puffer",
+    "strength": "weak",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "basis",
+    "from": "四齒魨科普遍白天活動（一般魚類學的說法）",
+    "to": "維基百科：本種白天活動；同屬 C. jactator 白天活動（Hobson 1974）",
+    "source": "https://en.wikipedia.org/wiki/Valentin%27s_sharpnose_puffer",
+    "strength": "weak",
+    "changes_gameplay": false
+   },
+   {
+    "file": "diel.json",
+    "field": "source",
+    "from": null,
+    "to": "https://en.wikipedia.org/wiki/Valentin%27s_sharpnose_puffer",
+    "source": "https://en.wikipedia.org/wiki/Valentin%27s_sharpnose_puffer",
+    "strength": "weak",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": [
+   {
+    "what": "深度設成 1～55 公尺",
+    "why": "FishBase 和澳洲魚類資料庫一致",
+    "source": [
+     "https://www.fishbase.se/summary/Canthigaster-valentini.html",
+     "https://fishesofaustralia.net.au/home/species/861"
+    ]
+   },
+   {
+    "what": "偶爾讓一隻鋸尾副革單棘魨混在牠的群裡",
+    "why": "來源寫約占 5%",
+    "source": [
+     "https://www.fishbase.se/summary/Canthigaster-valentini.html"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "n32_axilhog",
+  "sci": "Bodianus axillaris",
+  "accepted_name": "Bodianus axillaris",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Bodianus axillaris",
+    "evidence": "WoRMS 列為有效名（accepted）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Bodianus%20axillaris?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "只在白天（依據：同科）",
+    "evidence": "本種沒查到；同屬 B. bilunulatus 白天活動",
+    "level": "genus",
+    "verdict": "match",
+    "sources": [
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "礁石旁；夜裡躲縫（同屬）",
+    "evidence": "清澈潟湖和外礁，常在洞和岩棚下",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Bodianus-axillaris.html",
+     "https://fishesofaustralia.net.au/home/species/210"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "硬殼底棲動物",
+    "evidence": "相同",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Bodianus-axillaris.html",
+     "https://fishesofaustralia.net.au/home/species/210"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "2～100，通常 2～40",
+    "evidence": "相同；另外寫 1～8 公尺的清澈淺水很常見，幼魚在 14～26",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Bodianus-axillaris.html",
+     "https://fishesofaustralia.net.au/home/species/210"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "最大 20 公分",
+    "evidence": "20，量的是標準體長（SL），遊戲沒註明",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Bodianus-axillaris.html",
+     "https://fishesofaustralia.net.au/home/species/210"
+    ]
+   },
+   {
+    "topic": "behaviour:單獨",
+    "game": "1 隻（標 ※）",
+    "evidence": "幼魚單獨有據；成魚只寫繁殖時成對",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Bodianus-axillaris.html"
+    ]
+   },
+   {
+    "topic": "behaviour:幼魚當清潔魚",
+    "game": "資料欄有寫，遊戲沒做；圖畫的正是幼魚和雌魚的花色",
+    "evidence": "幼魚會替別的魚清寄生蟲，成魚偶爾也會。沒查到點名的客人",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://www.fishbase.se/summary/Bodianus-axillaris.html",
+     "https://fishesofaustralia.net.au/home/species/210",
+     "https://en.wikipedia.org/wiki/Bodianus_axillaris"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Bodianus-axillaris.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "size",
+    "from": "最大 20 公分",
+    "to": "最大 20 公分（標準體長）",
+    "source": "https://www.fishbase.se/summary/Bodianus-axillaris.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": [
+   {
+    "what": "加上 cleaner（遊戲的中胸狐鯛已有）；客人名單要先查到來源",
+    "why": "本種有清潔行為；客人沒查到點名紀錄",
+    "source": [
+     "https://www.fishbase.se/summary/Bodianus-axillaris.html",
+     "https://fishesofaustralia.net.au/home/species/210"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "n33_holthuisi",
+  "sci": "Ancylomenes holthuisi",
+  "accepted_name": "Ancylomenes holthuisi",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Ancylomenes holthuisi",
+    "evidence": "WoRMS 有效；台灣名錄收在舊名 Periclimenes holthuisi 下，標有在台灣（GBIF 台灣 0 筆）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Ancylomenes%20holthuisi?like=false&marine_only=false",
+     "https://api.taicol.tw/v2/taxon?scientific_name=Periclimenes%20holthuisi",
+     "https://api.gbif.org/v1/occurrence/search?country=TW&limit=2&scientificName=Ancylomenes%20holthuisi"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "日夜都有（沒有資料）",
+    "evidence": "沒查到本種日夜活動的記載",
+    "level": "none",
+    "verdict": "no-evidence",
+    "sources": [
+     "https://www.sealifebase.se/summary/Ancylomenes-holthuisi.html",
+     "https://repository.naturalis.nl/pub/317640/ZV1983205001.pdf"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "海葵上",
+    "evidence": "主要住海葵，也在石珊瑚、倒立水母 Cassiopea andromeda 上",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.sealifebase.se/summary/Ancylomenes-holthuisi.html",
+     "https://repository.naturalis.nl/pub/802224/Horka-2018-Multiple-origins-and-strong-phenotypic-convergence-A.pdf",
+     "https://repository.naturalis.nl/pub/317640/ZV1983205001.pdf"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "飲食空白",
+    "evidence": "沒查到食性；有清潔紀錄",
+    "level": "none",
+    "verdict": "no-evidence",
+    "sources": [
+     "https://www.sealifebase.se/summary/Ancylomenes-holthuisi.html",
+     "https://repository.naturalis.nl/pub/802224/Horka-2018-Multiple-origins-and-strong-phenotypic-convergence-A.pdf"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "6～30 公尺",
+    "evidence": "SeaLifeBase 6～30；紅海亞喀巴的紀錄在 34～45。沒寫通常在幾公尺",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.sealifebase.se/summary/Ancylomenes-holthuisi.html",
+     "https://repository.naturalis.nl/pub/317640/ZV1983205001.pdf"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "沒有資料",
+    "evidence": "頭胸甲長 2.7～7 公釐（不是全長）；全長沒查到",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://decapoda.nhm.org/pdfs/23117/23117.pdf",
+     "https://repository.naturalis.nl/pub/317640/ZV1983205001.pdf"
+    ]
+   },
+   {
+    "topic": "behaviour:單獨",
+    "game": "1 隻（標 ※）",
+    "evidence": "日本的研究：通常一個海葵一隻，可以拿掉 ※。亞喀巴的水母上最多 8 隻",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://decapoda.nhm.org/pdfs/23117/23117.pdf",
+     "https://repository.naturalis.nl/pub/317640/ZV1983205001.pdf"
+    ]
+   },
+   {
+    "topic": "behaviour:清潔魚",
+    "game": "沒有",
+    "evidence": "2018 年的演化論文列為有清潔行為（有替狗母魚清潔的照片）；較早的日本研究沒親眼看到清潔",
+    "level": "species",
+    "verdict": "gap",
+    "sources": [
+     "https://repository.naturalis.nl/pub/802224/Horka-2018-Multiple-origins-and-strong-phenotypic-convergence-A.pdf",
+     "https://decapoda.nhm.org/pdfs/23117/23117.pdf"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "NE",
+    "source": "https://www.sealifebase.se/summary/Ancylomenes-holthuisi.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "social",
+    "from": null,
+    "to": "通常一個海葵一隻；水母上最多紀錄 8 隻",
+    "source": "https://decapoda.nhm.org/pdfs/23117/23117.pdf",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "rules",
+    "from": "單獨住在海葵上（單獨是 Claude 訂的 ※）；被摸會縮進海葵觸手裡一下；透明身體、背上一塊白黃 V 字斑、紫色腳尖",
+    "to": "單獨住在海葵上；被摸會縮進海葵觸手裡一下；透明身體、背上一塊白黃 V 字斑、紫色腳尖",
+    "source": "https://decapoda.nhm.org/pdfs/23117/23117.pdf",
+    "strength": "strong",
+    "changes_gameplay": false
+   }
+  ],
+  "mechanic_changes": [
+   {
+    "what": "加上 cleaner，客人只放狗母魚類（要先對到精確的種）",
+    "why": "論文照片裡的客人是 Synodus sp.，沒有到種",
+    "source": [
+     "https://repository.naturalis.nl/pub/802224/Horka-2018-Multiple-origins-and-strong-phenotypic-convergence-A.pdf"
+    ]
+   }
+  ]
+ },
+ {
+  "key": "n35_spotbackcoris",
+  "sci": "Coris dorsomacula",
+  "accepted_name": "Coris dorsomacula",
+  "items": [
+   {
+    "topic": "name",
+    "game": "Coris dorsomacula",
+    "evidence": "WoRMS 列為有效名（accepted）",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.marinespecies.org/rest/AphiaRecordsByName/Coris%20dorsomacula?like=false&marine_only=false"
+    ]
+   },
+   {
+    "topic": "activity",
+    "game": "只在白天（依據：同科）",
+    "evidence": "本種沒查到；同屬 C. gaimard 白天活動",
+    "level": "genus",
+    "verdict": "match",
+    "sources": [
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+    ]
+   },
+   {
+    "topic": "shelter",
+    "game": "礁緣碎石和沙地；夜裡鑽沙",
+    "evidence": "棲地符合。鑽沙只有同屬：Hobson 對 C. gaimard 只說「推測」鑽沙或躲縫",
+    "level": "genus",
+    "verdict": "no-evidence",
+    "sources": [
+     "https://www.fishbase.se/summary/Coris-dorsomacula.html",
+     "https://fishesofaustralia.net.au/home/species/2284",
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+    ]
+   },
+   {
+    "topic": "feeding",
+    "game": "飲食空白",
+    "evidence": "沒查到本種食性；同屬 C. gaimard 吃沙裡的軟體動物等",
+    "level": "genus",
+    "verdict": "no-evidence",
+    "sources": [
+     "https://www.fishbase.se/summary/Coris-dorsomacula.html",
+     "https://fishesofaustralia.net.au/home/species/2284",
+     "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf"
+    ]
+   },
+   {
+    "topic": "depth",
+    "game": "2～40 公尺",
+    "evidence": "FishBase、澳洲魚類資料庫 2～40；Reef Life Survey 2～45。沒寫通常在幾公尺",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Coris-dorsomacula.html",
+     "https://fishesofaustralia.net.au/home/species/2284",
+     "https://reeflifesurvey.com/species/coris-dorsomacula/"
+    ]
+   },
+   {
+    "topic": "size",
+    "game": "最大 38 公分",
+    "evidence": "FishBase、澳洲魚類資料庫 38；澳洲博物館 22、Reef Life Survey 20。差快一倍，38 很可疑",
+    "level": "species",
+    "verdict": "contradict",
+    "sources": [
+     "https://www.fishbase.se/summary/Coris-dorsomacula.html",
+     "https://fishesofaustralia.net.au/home/species/2284",
+     "https://australian.museum/learn/animals/fishes/pinklined-wrasse-coris-dorsomacula/",
+     "https://reeflifesurvey.com/species/coris-dorsomacula/"
+    ]
+   },
+   {
+    "topic": "behaviour:單獨",
+    "game": "1 隻",
+    "evidence": "單獨",
+    "level": "species",
+    "verdict": "match",
+    "sources": [
+     "https://www.fishbase.se/summary/Coris-dorsomacula.html"
+    ]
+   }
+  ],
+  "data_fixes": [
+   {
+    "file": "info.json",
+    "field": "iucn",
+    "from": null,
+    "to": "LC",
+    "source": "https://www.fishbase.se/summary/Coris-dorsomacula.html",
+    "strength": "strong",
+    "changes_gameplay": false
+   },
+   {
+    "file": "info.json",
+    "field": "size",
+    "from": "最大 38 公分",
+    "to": "最大 22 公分（澳洲博物館）；FishBase 寫 38 公分，待查",
+    "source": "https://australian.museum/learn/animals/fishes/pinklined-wrasse-coris-dorsomacula/",
+    "strength": "weak",
+    "changes_gameplay": true
+   }
+  ],
+  "mechanic_changes": []
+ }
+]
