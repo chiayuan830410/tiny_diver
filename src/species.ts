@@ -68,7 +68,7 @@ export interface Species {
   cleaner?: 'fish' | 'shrimp';  // 清潔站的主人：清潔魚｜清潔蝦
   client?: boolean | 'fish';    // 巡游時經過清潔站會停下來讓牠清；'fish' = 只找清潔魚，不找清潔蝦
   ride?: string[];              // 會吸附在這些宿主身上跟著走（䲟魚）
-  sleep?: SleepMode;            // 怎麼睡（資料在 sleep.ts，由 tools/sleep.py 產生）
+  sleep?: SleepMode;            // 怎麼睡（資料在 sleep.ts，由 tools/sleep.ts 產生）
   act?: 'day' | 'night' | 'both';   // 日夜活動：白天活動的夜潛不出現，夜行性的只在夜潛出現（資料在 diel.ts）
   contact?: boolean;            // 身體碰到就受傷（有刺、不會躲的），不只是用手摸
   guard?: { r: number; cone?: boolean };   // 護地盤：人進到範圍內就衝過來；cone = 範圍是往上張開的圓錐
