@@ -1,0 +1,383 @@
+[
+ {
+  "key": "n42_obtusecuda",
+  "form": "體側黃帶型",
+  "kind": "morphs",
+  "rows": [
+   "..gggggggg..y",
+   "geyyyyyyyyyy.",
+   "...sssssss..y"
+  ],
+  "pal": {
+   "g": "#6a9a6a",
+   "s": "#d8dee2",
+   "y": "#e8c838",
+   "e": "#000"
+  },
+  "hw": 6.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2547"
+ },
+ {
+  "key": "n42_flatheadmullet",
+  "form": "河口的橄欖褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".......f...ff.....f",
+   "...ggggggggggg...ff",
+   ".gggggggggggggggff.",
+   "sesssssssssssssssf.",
+   "sssssbpdddddddddff.",
+   ".wwwwwwwwwwwwww..ff",
+   "...wwwwwwwwwww....f",
+   "......f.....ff....."
+  ],
+  "pal": {
+   "g": "#7c7850",
+   "d": "#a09c78",
+   "s": "#d2ceb4",
+   "w": "#f0eee2",
+   "f": "#8c8664",
+   "p": "#a8a280",
+   "b": "#1e3a78",
+   "e": "#000"
+  },
+  "hw": 9.5,
+  "hh": 4,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3880"
+ },
+ {
+  "key": "n42_flatheadmullet",
+  "form": "幼魚（15 公分以下沒有縱線）",
+  "kind": "age",
+  "rows": [
+   "...f.ff..f",
+   ".gggggggf.",
+   "sesbssssf.",
+   "..wwwww..f"
+  ],
+  "pal": {
+   "g": "#8496a4",
+   "s": "#dce2e6",
+   "w": "#f2f4f4",
+   "f": "#98a4ac",
+   "b": "#1e3a78",
+   "e": "#000"
+  },
+  "hw": 5,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/mugil-cephalus",
+  "note": "照來源說的 15 公分上限算長度（10 格）"
+ },
+ {
+  "key": "n43_brownriggii",
+  "form": "深色兩條白帶型",
+  "kind": "morphs",
+  "rows": [
+   "..wnk.",
+   ".ewnwn",
+   "nywnw.",
+   ".nwnwn",
+   "..wn.."
+  ],
+  "pal": {
+   "n": "#4c463e",
+   "w": "#f2f0e6",
+   "y": "#f0b030",
+   "k": "#0c0c0c",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/21.html"
+ },
+ {
+  "key": "n43_biocellata",
+  "form": "幼魚（黃肚子、背上藍線）",
+  "kind": "age",
+  "rows": [
+   ".bbbkb.",
+   ".enbnnt",
+   "yynnnyt",
+   "..yyy.."
+  ],
+  "pal": {
+   "n": "#8a8260",
+   "b": "#3090ff",
+   "y": "#ecd060",
+   "t": "#dcc878",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/20.html",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "n43_prosopotaenia",
+  "form": "黃胸型（體側一塊黑斑）",
+  "kind": "morphs",
+  "rows": [
+   "..nnwn..",
+   ".nnnwwnt",
+   "nelkkwn.",
+   "nnlkwwn.",
+   ".yyywwnt",
+   "..yyw..."
+  ],
+  "pal": {
+   "n": "#a87c3c",
+   "l": "#5a90d8",
+   "w": "#f2eee0",
+   "y": "#f0cc3c",
+   "k": "#18161a",
+   "t": "#c0a070",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 3,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Dischistodus_prosopotaenia",
+  "note": "黑斑的位置各來源寫法不同（體側／胸鰭基部），畫在胸鰭基部上方"
+ },
+ {
+  "key": "n43_prosopotaenia",
+  "form": "幼魚（白底兩條蜜褐帶、背上眼斑）",
+  "kind": "age",
+  "rows": [
+   ".nwky",
+   "wewnw",
+   "wnwnw",
+   "..wn."
+  ],
+  "pal": {
+   "n": "#b88434",
+   "w": "#f8f6ee",
+   "k": "#111",
+   "y": "#f0c840",
+   "e": "#000"
+  },
+  "hw": 2.5,
+  "hh": 2,
+  "share": null,
+  "source": "http://www.wildsingapore.com/wildfacts/vertebrates/fish/pomacentridae/prosopotaenia.htm",
+  "note": "來源看到的幼魚約 2 公分，照這個長度算（5 格）"
+ },
+ {
+  "key": "n43_labiatus",
+  "form": "幼魚（黑色、一條螢光藍線）",
+  "kind": "age",
+  "rows": [
+   "..kkk.",
+   ".ebbbk",
+   "pkkkk.",
+   "pkkkkk",
+   "..kkk."
+  ],
+  "pal": {
+   "k": "#1c1a22",
+   "b": "#30a0ff",
+   "p": "#5a5054",
+   "e": "#d0d0d8"
+  },
+  "hw": 3,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/cheiloprion-labiatus/",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "n43_chrysurus",
+  "form": "幼魚（橘色的背、背鰭眼斑）",
+  "kind": "age",
+  "rows": [
+   "..ooko.",
+   ".eooobw",
+   "obbbbbw",
+   ".bbbbbw",
+   "..bbb.."
+  ],
+  "pal": {
+   "o": "#f0902c",
+   "b": "#7090c0",
+   "k": "#111",
+   "w": "#f2f6f6",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/pomacentrus-chrysurus/",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "n43_fasciolatus",
+  "form": "黃鰭型（西印度洋）",
+  "kind": "morphs",
+  "rows": [
+   "..kndyy.",
+   ".endndny",
+   "nmmndny.",
+   ".ndndnny",
+   "..ndyy.."
+  ],
+  "pal": {
+   "n": "#6e6258",
+   "d": "#4e443e",
+   "m": "#a07cc0",
+   "k": "#111",
+   "y": "#e4c040",
+   "e": "#f4d62c"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.hawaiisfishes.com/fish_of_month/past_fom/fom_04_03.htm"
+ },
+ {
+  "key": "n43_fasciolatus",
+  "form": "幼魚（灰色、背鰭黑點鑲黃邊）",
+  "kind": "age",
+  "rows": [
+   "..yky...",
+   ".egggggt",
+   "ggggggg.",
+   ".ggggggt",
+   "..gggg.."
+  ],
+  "pal": {
+   "g": "#8c9098",
+   "y": "#f4d83c",
+   "k": "#111",
+   "t": "#a4a8b0",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/stegastes-fasciolatus/",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "n43_sordidus",
+  "form": "幼魚（背鰭一個黃點）",
+  "kind": "age",
+  "rows": [
+   "..nwyyn..",
+   ".enwnwnkt",
+   "wnkwnwnw.",
+   ".nnwnwnwt",
+   "..nwnwn.."
+  ],
+  "pal": {
+   "n": "#74604c",
+   "w": "#d4ccb0",
+   "t": "#8c7c68",
+   "y": "#f4d83c",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.marinelifephotography.com/fishes/damselfishes/abudefduf-sordidus.htm",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "n43_sordidus",
+  "form": "繁殖期的雄魚（黑底白帶）",
+  "kind": "sex",
+  "rows": [
+   "..nwnwn..",
+   ".enwnwnkt",
+   "wnkwnwnw.",
+   ".nnwnwnwt",
+   "..nwnwn.."
+  ],
+  "pal": {
+   "n": "#242226",
+   "w": "#f2f2ee",
+   "t": "#343038",
+   "k": "#111",
+   "e": "#d0d0d0"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.marinelifephotography.com/fishes/damselfishes/abudefduf-sordidus.htm"
+ },
+ {
+  "key": "n43_maculiceps",
+  "form": "幼魚（白色、尾鰭平截）",
+  "kind": "age",
+  "rows": [
+   "...ssss...",
+   ".wwwwwws.t",
+   "wewwwwwwwt",
+   "wwwwwwwwwt",
+   ".wwwwwws.t",
+   "...ssss..."
+  ],
+  "pal": {
+   "w": "#f4f2ec",
+   "s": "#dcdad4",
+   "t": "#e4e2dc",
+   "e": "#000"
+  },
+  "hw": 5,
+  "hh": 3,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Acanthurus_maculiceps",
+  "note": "來源說約 20 公分開始變成成魚的顏色，照這個長度算（10 格）"
+ },
+ {
+  "key": "n44_kuntee",
+  "form": "銀白型",
+  "kind": "morphs",
+  "rows": [
+   "...yyyrr..",
+   "..rnrrrr.r",
+   ".eenrrrrr.",
+   "pppnppppr.",
+   ".pppppp..r",
+   "..w.wrr..."
+  ],
+  "pal": {
+   "r": "#f0b8b0",
+   "p": "#f8ecec",
+   "n": "#8a2a20",
+   "y": "#f4dc90",
+   "w": "#fbf4f0",
+   "e": "#000"
+  },
+  "hw": 5,
+  "hh": 3,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/myripristis-kuntee/",
+  "note": "來源只寫底色從亮紅到銀白都有，沒寫是固定的個體差異還是會變"
+ },
+ {
+  "key": "n41_marmoreus",
+  "form": "橘底白斑型",
+  "kind": "morphs",
+  "rows": [
+   "..kwkwkw",
+   "kwkwkwkk",
+   "..wkwkwk"
+  ],
+  "pal": {
+   "k": "#e08838",
+   "w": "#f4eee4"
+  },
+  "hw": 4,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Conus_marmoreus"
+ }
+]

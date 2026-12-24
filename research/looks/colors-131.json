@@ -1,0 +1,267 @@
+[
+ {
+  "key": "n35_argus",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "先雌後雄；雄魚暗綠色、每片鱗一個淡點、眼睛前後和下面有紅紋；雌魚橄欖綠、8～9 條淡色點狀縱帶、背鰭有眼斑；幼魚在海草裡綠色、在礁石上綠褐色",
+  "drawn": "雌魚（SPEC 寫的）",
+  "source": "https://catalog.digitalarchives.tw/item/00/42/6b/a3.html"
+ },
+ {
+  "key": "n35_thinspine",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "雄魚黃褐到紅褐、整個身體都有綠點排成縱列；雌魚黃到橙紅、綠點只在上半身；幼魚背淡黃褐、腹淡紅綠",
+  "drawn": "雄魚（SPEC 寫的）",
+  "source": "https://catalog.digitalarchives.tw/item/00/42/6b/b3.html"
+ },
+ {
+  "key": "n35_pearly",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌魚橄欖綠有白斑、腹部一塊粉紅；雄魚綠色有橘紅點、沒有白斑和粉紅塊；快成年的雄魚身側有一大塊黑（Reef Life Survey）",
+  "drawn": "雌魚（SPEC 寫的）",
+  "source": "https://fishesofaustralia.net.au/home/species/234"
+ },
+ {
+  "key": "n35_blackspottusk",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚黑點後面有一大塊白色鞍斑；先雌後雄，但來源沒寫雌雄差在哪裡",
+  "drawn": "成魚：藍綠色、一列列藍點",
+  "source": "https://fishesofaustralia.net.au/home/species/1928"
+ },
+ {
+  "key": "n35_knifewrasse",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌魚背淡綠、腹銀白、14～19 條褐色橫帶；雄魚橫帶橘紅色、胸鰭基部上方一條黑斜帶、頰部三條藍紋",
+  "drawn": "雄魚（頭後面有黑斜帶的那一種）",
+  "source": "https://catalog.digitalarchives.tw/item/00/42/6b/a0.html"
+ },
+ {
+  "key": "n35_greenlippedparrot",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "終期雄魚綠色、黃頭；初期雌魚暗淡、白牙、有淡色斑點；幼魚淺底加 4～5 條深色縱紋，約 3 公分以後變成全黑",
+  "drawn": "終期雄魚（SPEC 寫的）",
+  "source": "https://fishesofaustralia.net.au/home/species/402"
+ },
+ {
+  "key": "n36_steinitzgoby",
+  "changes": [],
+  "note": "",
+  "drawn": "白色身體、紅褐色橫帶",
+  "source": "https://australian.museum/learn/animals/fishes/steinitz-shrimp-goby-amblyeleotris-steinitzi-klausewitz-1974/"
+ },
+ {
+  "key": "n36_wardgoby",
+  "changes": [],
+  "note": "",
+  "drawn": "淡灰白色、三條褐色寬橫帶",
+  "source": "https://fishesofaustralia.net.au/home/species/180"
+ },
+ {
+  "key": "n36_shortheadfang",
+  "changes": [
+   "morphs"
+  ],
+  "note": "體色變化很大（來源沒有列出各種樣子），底色黃到偏白，縱帶有時斷成幾段",
+  "drawn": "淡黃色、縱帶完整的",
+  "source": "https://www.fishbase.se/summary/6073"
+ },
+ {
+  "key": "n36_namiyeiblenny",
+  "changes": [
+   "daynight",
+   "morphs"
+  ],
+  "note": "尾巴淡灰到黃色、頭和身體有或沒有淡色線和點，每隻不同；Reeflex 說藍色的點只有晚上看得到",
+  "drawn": "深炭灰色身體、淡灰色尾巴",
+  "source": "https://fishesofaustralia.net.au/home/species/1904"
+ },
+ {
+  "key": "n36_rippledrock",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚頭上有冠；雌魚身體後段和背鰭、臀鰭有橘褐色斑點，頭冠不一定有",
+  "drawn": "雄魚（SPEC 寫的）",
+  "source": "https://fishesofaustralia.net.au/home/species/1913"
+ },
+ {
+  "key": "n36_barredblenny",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚上半淡褐、下半白到淡紫、一條寬的深色縱帶、眼睛一條白帶；雌雄體色有差，但來源沒寫差在哪裡",
+  "drawn": "成魚：深褐色、淡灰色細橫帶",
+  "source": "https://fishesofaustralia.net.au/home/species/1901"
+ },
+ {
+  "key": "n36_linedblenny",
+  "changes": [
+   "morphs"
+  ],
+  "note": "縱帶常斷成一塊一塊，大個體更常見；上下兩條帶中間多半是黃色、有時是白色",
+  "drawn": "縱帶完整、中間黃色的",
+  "source": "https://reeflifesurvey.com/species/ecsenius-lineatus"
+ },
+ {
+  "key": "n36_ringeyedotty",
+  "changes": [
+   "sex",
+   "morphs"
+  ],
+  "note": "初期從吻到身體中段深綠褐、後段紅；終期頭上偏綠、背紅、腹淡紅；每隻顏色差很多",
+  "drawn": "終期：紅色身體、偏綠的頭",
+  "source": "https://www.museum.kagoshima-u.ac.jp/ichthy/INHFJ_2021_006_009.pdf"
+ },
+ {
+  "key": "n36_savaicard",
+  "changes": [
+   "morphs"
+  ],
+  "note": "銅色到銀色都有，有的身側有幾條不明顯的淡色橫帶；來源沒寫日夜的差別",
+  "drawn": "銅色的",
+  "source": "https://fishesofaustralia.net.au/home/species/2158"
+ },
+ {
+  "key": "n36_vaiulaecard",
+  "changes": [],
+  "note": "",
+  "drawn": "斑駁褐色、淡色細橫帶",
+  "source": "https://fishesofaustralia.net.au/home/species/4220"
+ },
+ {
+  "key": "n36_stripetriple",
+  "changes": [],
+  "note": "",
+  "drawn": "紅色身體、白色縱紋（雌雄同樣）",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/tripterygiidae/04.html"
+ },
+ {
+  "key": "n36_blackfintriple",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚粉橘色、頭下半黑、一條藍線；雌魚較淡、沒有黑面罩",
+  "drawn": "雄魚（SPEC 寫的）",
+  "source": "https://www.fishbase.se/summary/8508"
+ },
+ {
+  "key": "n36_mangrovedragonet",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚第一背鰭有複雜的斑點和條紋；雌魚第一背鰭淡褐色、後段帶黑",
+  "drawn": "第一背鰭有黑眼斑的（雄魚）",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/callionymidae/02.html"
+ },
+ {
+  "key": "n37_formosahind",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色從深褐到黃褐都有",
+  "drawn": "深褐色的",
+  "source": "https://en.wikipedia.org/wiki/Cephalopholis_formosa"
+ },
+ {
+  "key": "n37_atkinsonemp",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "幾秒內可以變成深色斑駁的樣子（35 隻裡看到 4 隻，都是成魚，多半在吃東西時）；身側黃色寬帶有或沒有、黃色多少每隻不同",
+  "drawn": "平常的淺色、身側有黃色寬帶",
+  "source": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10701182/"
+ },
+ {
+  "key": "n38_multituberculata",
+  "changes": [],
+  "note": "底色從白黃到淡黃，差別不大；以前當成同一種的橘邊個體，現在 Wikipedia 說是另一種 Mexichromis katalexis",
+  "drawn": "淡黃底、紫頂的疣、紫色邊",
+  "source": "https://www.sealifebase.ca/summary/87293"
+ },
+ {
+  "key": "n38_rufomarginata",
+  "changes": [
+   "morphs"
+  ],
+  "note": "顏色變化大：斑點有的淡有的很密，鰓有的白有的深；中國和日本的白色範圍特別寬",
+  "drawn": "白帶寬、白鰓的",
+  "source": "https://www.seaslugforum.net/showall/glosrufo"
+ },
+ {
+  "key": "n38_morosa",
+  "changes": [
+   "morphs"
+  ],
+  "note": "新南威爾斯和紐西蘭北部較冷的海域有深綠色型",
+  "drawn": "黑底藍紋",
+  "source": "https://en.wikipedia.org/wiki/Tambja_morosa"
+ },
+ {
+  "key": "n38_gracilis",
+  "changes": [
+   "morphs"
+  ],
+  "note": "縱線從黃到橘，有的偏紅，有的線不明顯或斷成點",
+  "drawn": "黃色縱線的",
+  "source": "https://www.seaslugforum.net/showall/robograc"
+ },
+ {
+  "key": "n38_hirundinina",
+  "changes": [
+   "morphs"
+  ],
+  "note": "線的顏色和數目變化大：藍、橘、有的加黃；加勒比海的橘色帶特別寬，也有綠松石色的",
+  "drawn": "黑底、頭上 T 形藍紋、橘色線",
+  "source": "https://www.seaslugforum.net/showall/chelhiru"
+ },
+ {
+  "key": "n38_stylocheilus",
+  "changes": [],
+  "note": "眼斑中心有粉紅或藍色",
+  "drawn": "淡褐色、深色縱線、藍色斑點",
+  "source": "https://www.seaslugforum.net/stylstri.htm"
+ },
+ {
+  "key": "n38_dolabrifera",
+  "changes": [
+   "morphs"
+  ],
+  "note": "多半是斑駁的綠色或淡褐色，從粉紅到深褐都有",
+  "drawn": "斑駁的綠色",
+  "source": "https://www.seaslugforum.net/doladola.htm"
+ },
+ {
+  "key": "n38_hydatina",
+  "changes": [
+   "morphs"
+  ],
+  "note": "軟體從很深的顏色到淡粉白都有",
+  "drawn": "粉紅色軟體、藍色邊",
+  "source": "https://en.seaslug.world/species/hydatina_physis"
+ },
+ {
+  "key": "n38_festiva",
+  "changes": [
+   "morphs"
+  ],
+  "note": "有兩型：有或沒有藍黑色斑點；另有一隻韓國的淡色個體，可能是異常",
+  "drawn": "沒有深色斑點的",
+  "source": "https://www.seaslugforum.net/showall/hypsfest"
+ }
+]

@@ -1,0 +1,88 @@
+[
+ {
+  "key": "n44_bluelinelongfin",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚淡褐色、頭上有偏白的點；成魚深褐到黑色。沒查到雌雄或夜裡的差別",
+  "drawn": "成魚：深褐色、背鰭棘尖橘紅、背鰭一條藍帶、尾鰭後緣橘色弧",
+  "source": "https://fishesofaustralia.net.au/home/species/4603"
+ },
+ {
+  "key": "n44_schwenkii",
+  "changes": [
+   "morphs"
+  ],
+  "note": "體色從銀灰（背上帶淡紫光澤）到銅色都有；沒查到幼魚或夜裡的差別",
+  "drawn": "成魚銀灰型：背鰭尖黑、臀鰭基部黑帶、尾鰭粉紅",
+  "source": "https://fishesofaustralia.net.au/home/species/2489"
+ },
+ {
+  "key": "n44_vanicolensis",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：銅色身體、背上綠色光澤、黃胸鰭、背鰭尖黑、臀鰭外緣黑（沒查到幼魚或夜裡的顏色）",
+  "source": "https://en.wikipedia.org/wiki/Pempheris_vanicolensis"
+ },
+ {
+  "key": "n44_hexagona",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：銀白到淡紅的鱗片帶暗紅邊、鰓蓋後一條寬鮮紅帶、淡紅的鰭（沒查到幼魚或夜裡的顏色）",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/holocentridae/01.html"
+ },
+ {
+  "key": "n44_tripletail",
+  "changes": [
+   "fast",
+   "age",
+   "morphs"
+  ],
+  "note": "同一隻能在淺色和深色之間變換；成魚背部暗褐或綠黃色；幼魚黃、褐、黑斑駁，胸鰭和尾鰭邊白色，像枯葉",
+  "drawn": "成魚暗褐型",
+  "source": "https://en.wikipedia.org/wiki/Atlantic_tripletail"
+ },
+ {
+  "key": "n44_shrimpfish",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：銀色、體側中央一條紅褐色縱帶、頭朝下直立（沒查到幼魚或夜裡的顏色）",
+  "source": "https://fishesofaustralia.net.au/home/species/1511"
+ },
+ {
+  "key": "n45_pocillopora",
+  "changes": [
+   "morphs"
+  ],
+  "note": "群體有淡褐、粉紅、偏綠、黃褐色；淺處褐色型較多，較深處粉紅型較多",
+  "drawn": "原圖沒改：淡褐色、枝端帶淡粉紅",
+  "source": "https://en.wikipedia.org/wiki/Pocillopora_damicornis"
+ },
+ {
+  "key": "n45_heliopora",
+  "changes": [
+   "morphs"
+  ],
+  "note": "活的群體是灰褐色、直立板狀、頂端白色，也有藍綠色、表面有疙瘩的團塊狀；藍色的骨骼平常被活組織蓋住",
+  "drawn": "灰褐色板狀型、頂端白色",
+  "source": "https://sealifebase.se/Summary/SpeciesSummary.php?id=45233"
+ },
+ {
+  "key": "n45_ophiocoma",
+  "changes": [
+   "morphs"
+  ],
+  "note": "背面從斑駁的黑色到淡褐色，每隻不同，腕上有不規則環紋；腹面一律較淡",
+  "drawn": "原圖沒改：黑褐色、腕上有環紋",
+  "source": "https://en.wikipedia.org/wiki/Ophiocoma_scolopendrina"
+ },
+ {
+  "key": "n45_lamprometra",
+  "changes": [
+   "morphs"
+  ],
+  "note": "腕上有深淺相間的環帶：最多的是綠白相間，也有褐白、橘白，少數紫配鏽橘",
+  "drawn": "綠白環帶型",
+  "source": "https://micronesica.org/sites/default/files/ecology_and_distrubution_of_the_shallow-water_crinoids_of_palau_and_guam_micronesica_vol._16_no._1_june_1980o.pdf"
+ }
+]

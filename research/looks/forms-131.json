@@ -1,0 +1,698 @@
+[
+ {
+  "key": "n35_argus",
+  "form": "雄魚",
+  "kind": "sex",
+  "rows": [
+   "..glgl.",
+   "rrglglg",
+   "gerlglg",
+   "..glgl."
+  ],
+  "pal": {
+   "g": "#3e6648",
+   "l": "#a4c89c",
+   "r": "#c84a34",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://catalog.digitalarchives.tw/item/00/42/6b/a3.html",
+  "note": ""
+ },
+ {
+  "key": "n35_argus",
+  "form": "幼魚（海草床的綠色）",
+  "kind": "age",
+  "rows": [
+   "..gkgg.",
+   ".eglggg",
+   "ggglglg",
+   "..ggg.."
+  ],
+  "pal": {
+   "g": "#5a9a40",
+   "l": "#a8d080",
+   "k": "#1a1a1a",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/4857",
+  "note": "來源沒寫這個樣子的體長，照成體的大小畫；礁石上的幼魚是綠褐色"
+ },
+ {
+  "key": "n35_thinspine",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..kooo.",
+   "glgogk.",
+   "oeooooo",
+   ".loooo."
+  ],
+  "pal": {
+   "o": "#e09848",
+   "g": "#4a9a60",
+   "l": "#a8dca0",
+   "k": "#1a1a1a",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://catalog.digitalarchives.tw/item/00/42/6b/b3.html",
+  "note": "黃色到橙紅色，綠點只在上半身，尾鰭基部上方一個暗斑（FishBase 6930）"
+ },
+ {
+  "key": "n35_thinspine",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..tttt.",
+   "ltttt..",
+   "tettttt",
+   ".lwww.."
+  ],
+  "pal": {
+   "l": "#a8dca0",
+   "e": "#000",
+   "t": "#d8c088",
+   "w": "#e8c8b8"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://catalog.digitalarchives.tw/item/00/42/6b/b3.html",
+  "note": "來源沒寫這個樣子的體長，照成體的大小畫；背側淡黃褐、腹側淡紅綠"
+ },
+ {
+  "key": "n35_pearly",
+  "form": "雄魚",
+  "kind": "sex",
+  "rows": [
+   "..rgrg.",
+   "rrgrgrg",
+   "gegrgrg",
+   ".rggrg."
+  ],
+  "pal": {
+   "e": "#000",
+   "g": "#4a9464",
+   "r": "#d8583c"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://catalog.digitalarchives.tw/item/00/42/6b/a8.html",
+  "note": ""
+ },
+ {
+  "key": "n35_blackspottusk",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "......ddddddwwww...",
+   "....bbbbbbbbkkwwb..",
+   "..bbbbbcbcbckwwwb.t",
+   ".bbecbbbcbcbcwwbbtc",
+   "bccccccbbcbcbcbcbtt",
+   "wbbbbbbcbcbcbcbbbtc",
+   ".byyyybbbbbbbbb...t",
+   "...yyyyyy.dddd....."
+  ],
+  "pal": {
+   "b": "#2f7488",
+   "c": "#6cc0ec",
+   "k": "#111",
+   "w": "#f0f0e4",
+   "y": "#a0a860",
+   "d": "#4a8c9c",
+   "t": "#265a6c",
+   "e": "#000"
+  },
+  "hw": 9.5,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1928",
+  "note": "來源沒寫這個樣子的體長，照成體的大小畫；來源只說黑點後面一大塊白色鞍斑，其餘照成魚"
+ },
+ {
+  "key": "n35_knifewrasse",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..gngngn.",
+   ".eggngngn",
+   "wwwwnwnwn",
+   "..wwnwn.."
+  ],
+  "pal": {
+   "g": "#c4d4b4",
+   "w": "#eceade",
+   "e": "#000",
+   "n": "#94704e"
+  },
+  "hw": 4.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://catalog.digitalarchives.tw/item/00/42/6b/a0.html",
+  "note": ""
+ },
+ {
+  "key": "n35_greenlippedparrot",
+  "form": "初期（雌魚）",
+  "kind": "sex",
+  "rows": [
+   "...nnnnn..",
+   ".nnnnnnn.n",
+   "nennlnlnn.",
+   "wnnnnlnnn.",
+   ".nnnlnnn.n",
+   "...nnn...."
+  ],
+  "pal": {
+   "e": "#000",
+   "n": "#6e5a4c",
+   "l": "#c0b09c",
+   "w": "#f0ece0"
+  },
+  "hw": 5.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/402",
+  "note": "來源只說暗淡、白牙、有些淡色斑點；底色畫成褐色是 Claude 訂的"
+ },
+ {
+  "key": "n35_greenlippedparrot",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".kkk.",
+   "ewwwk",
+   ".kkk."
+  ],
+  "pal": {
+   "e": "#000",
+   "k": "#4a4644",
+   "w": "#e4e0d8"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://journals.australian.museum/media/Uploads/Journals/17700/134_complete.pdf",
+  "note": "約 2.5 公分以前是淺底加 4～5 條深色縱紋，照 2.5 公分算是 5 像素；太小只畫得下 2 條"
+ },
+ {
+  "key": "n36_shortheadfang",
+  "form": "縱帶斷成幾段",
+  "kind": "morphs",
+  "rows": [
+   ".dddddy",
+   "yyyyyyy",
+   "kekykyk",
+   ".wwwww."
+  ],
+  "pal": {
+   "y": "#ece0a0",
+   "k": "#2a2a24",
+   "d": "#6a604a",
+   "w": "#f4f0dc",
+   "e": "#fff"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/6073",
+  "note": "來源說體色變化很大，但沒有列出各種樣子，只有「縱帶有時斷開」講得出來"
+ },
+ {
+  "key": "n36_namiyeiblenny",
+  "form": "黃尾",
+  "kind": "morphs",
+  "rows": [
+   ".kkkkk.",
+   "ekkkkbb",
+   "kkkkkbb",
+   "..kkk.."
+  ],
+  "pal": {
+   "k": "#24242e",
+   "b": "#e4cc60",
+   "e": "#f0f0f0"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1904",
+  "note": ""
+ },
+ {
+  "key": "n36_namiyeiblenny",
+  "form": "有淡色線和點",
+  "kind": "morphs",
+  "rows": [
+   ".kskks.",
+   "ekskkbb",
+   "kskskbb",
+   "..kkk.."
+  ],
+  "pal": {
+   "k": "#24242e",
+   "b": "#a4b0b8",
+   "e": "#f0f0f0",
+   "s": "#8c98a8"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1904",
+  "note": ""
+ },
+ {
+  "key": "n36_rippledrock",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..dgdod.",
+   "gedgdgog",
+   "ggdgogdg",
+   "..dgdog."
+  ],
+  "pal": {
+   "g": "#bcc2b0",
+   "d": "#7c847c",
+   "o": "#c07840",
+   "e": "#000"
+  },
+  "hw": 4.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1913",
+  "note": "畫的是沒有頭冠的雌魚（雌魚頭冠有或沒有都有）"
+ },
+ {
+  "key": "n36_barredblenny",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".wtttt.",
+   "twttttt",
+   "yekkkkk",
+   ".wvvvv."
+  ],
+  "pal": {
+   "e": "#000",
+   "t": "#c8a478",
+   "k": "#3a2c28",
+   "v": "#dcd4e8",
+   "w": "#f4f0e8",
+   "y": "#ecd040"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1901",
+  "note": "來源沒寫這個樣子的體長，照成體的大小畫；"
+ },
+ {
+  "key": "n36_linedblenny",
+  "form": "縱帶斷成方塊",
+  "kind": "morphs",
+  "rows": [
+   "..kkkk.",
+   ".yyyyy.",
+   "kekwkky",
+   ".wwwww."
+  ],
+  "pal": {
+   "w": "#d4d4cc",
+   "k": "#2a2220",
+   "y": "#ecd050",
+   "e": "#f4f0e0"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/ecsenius-lineatus",
+  "note": "大個體比較常見（FishBase 7567）"
+ },
+ {
+  "key": "n36_ringeyedotty",
+  "form": "初期（前半身深綠褐色）",
+  "kind": "sex",
+  "rows": [
+   "...gkpkp.",
+   ".ggkgkrr.",
+   "gekgkrrrr",
+   ".ygggrrrr",
+   "..gggrb.."
+  ],
+  "pal": {
+   "r": "#d8483c",
+   "p": "#e88474",
+   "g": "#46503a",
+   "y": "#d8b840",
+   "b": "#5088d0",
+   "k": "#2a1010",
+   "e": "#ff5030"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.museum.kagoshima-u.ac.jp/ichthy/INHFJ_2021_006_009.pdf",
+  "note": "早期文獻把初期當雌魚、終期當雄魚"
+ },
+ {
+  "key": "n36_ringeyedotty",
+  "form": "橘紅色、細藍縱線型",
+  "kind": "morphs",
+  "rows": [
+   "...rrrrr.",
+   ".rbbbbbr.",
+   "gekrrrrrr",
+   ".rrbbbbbr",
+   "..rrrrr.."
+  ],
+  "pal": {
+   "r": "#dc5630",
+   "g": "#4a78a0",
+   "b": "#5088d0",
+   "k": "#2a1010",
+   "e": "#ff5030"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.pierrewildlife.com/?p=52465",
+  "note": "來源說常被誤認成 L. lineatus；有些頭部偏藍，這裡畫的是有藍的"
+ },
+ {
+  "key": "n36_savaicard",
+  "form": "銀色型",
+  "kind": "morphs",
+  "rows": [
+   "..ccc..",
+   ".cccckd",
+   "cecccct",
+   ".kssss.",
+   "..sss.."
+  ],
+  "pal": {
+   "c": "#b4b0a8",
+   "s": "#e4e4e0",
+   "k": "#2a1a10",
+   "d": "#5a4634",
+   "t": "#e0d4c0",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/5764",
+  "note": ""
+ },
+ {
+  "key": "n36_blackfintriple",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..kkk",
+   "elldl",
+   "lllll"
+  ],
+  "pal": {
+   "l": "#f4c4a4",
+   "d": "#c89878",
+   "k": "#1a1a1a",
+   "e": "#000"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/8508",
+  "note": "雌魚的鰭色來源沒有分開寫，照「背鰭、臀鰭一般是深色」畫"
+ },
+ {
+  "key": "n36_mangrovedragonet",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..tk..",
+   "etdtdt",
+   "ttdtdt",
+   ".wwww."
+  ],
+  "pal": {
+   "t": "#b89468",
+   "d": "#6a5038",
+   "k": "#111",
+   "w": "#ece4d4",
+   "e": "#000"
+  },
+  "hw": 3.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/callionymidae/02.html",
+  "note": "第一背鰭淡褐色、後段帶黑，沒有雄魚的花紋"
+ },
+ {
+  "key": "n37_formosahind",
+  "form": "黃褐色型",
+  "kind": "morphs",
+  "rows": [
+   "...nbnbnb..",
+   "..nnnnnnnn.",
+   ".nebbbnbbbn",
+   "nbnnnnnnnnn",
+   ".nbbnbbbnbb",
+   "..nnnnnnnn.",
+   "...nbn.nb.."
+  ],
+  "pal": {
+   "n": "#a88444",
+   "b": "#3a70c0",
+   "e": "#000"
+  },
+  "hw": 5.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Cephalopholis_formosa",
+  "note": ""
+ },
+ {
+  "key": "n37_atkinsonemp",
+  "form": "身側沒有黃色寬帶",
+  "kind": "morphs",
+  "rows": [
+   ".....ffff....",
+   "...ggggggg..y",
+   "..ygggggggyyy",
+   ".gegggggggyy.",
+   "rggggwwwwwyy.",
+   ".rwwwwwwwwyyy",
+   "...wwwwf....y"
+  ],
+  "pal": {
+   "g": "#9aa4a4",
+   "w": "#ece8dc",
+   "y": "#e8c838",
+   "r": "#c07464",
+   "f": "#d8b080",
+   "e": "#000"
+  },
+  "hw": 6.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://www.fao.org/docrep/pdf/009/t0242e/T0242E07.pdf",
+  "note": ""
+ },
+ {
+  "key": "n38_rufomarginata",
+  "form": "深色型（斑點很密、鰓深色）",
+  "kind": "morphs",
+  "rows": [
+   ".n..r.",
+   ".rrrr.",
+   "wwwwww",
+   "nnnnnn"
+  ],
+  "pal": {
+   "w": "#f8f6f2",
+   "r": "#7e4028",
+   "n": "#8a4020"
+  },
+  "hw": 3.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/glosrufo",
+  "note": "密斑點是緬甸的紀錄、深色鰓是索羅門的紀錄，畫在一起是 Claude 訂的"
+ },
+ {
+  "key": "n38_morosa",
+  "form": "深綠色型",
+  "kind": "morphs",
+  "rows": [
+   ".k..a.",
+   "bkbkbk",
+   "bbbbbb"
+  ],
+  "pal": {
+   "k": "#1e4632",
+   "b": "#3a7ad8",
+   "a": "#3aa8a8"
+  },
+  "hw": 3.0,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Tambja_morosa",
+  "note": "只在新南威爾斯和紐西蘭北部較冷的海域"
+ },
+ {
+  "key": "n38_gracilis",
+  "form": "橘色線",
+  "kind": "morphs",
+  "rows": [
+   "b..b.",
+   "kyyyy",
+   "kkkkk"
+  ],
+  "pal": {
+   "k": "#1e2a2a",
+   "y": "#f08a28",
+   "b": "#5a90b8"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/robograc",
+  "note": ""
+ },
+ {
+  "key": "n38_hirundinina",
+  "form": "有黃線的",
+  "kind": "morphs",
+  "rows": [
+   "bkoyk",
+   "bbkk.",
+   "bkoyk"
+  ],
+  "pal": {
+   "k": "#101018",
+   "b": "#30a0f0",
+   "o": "#f09020",
+   "y": "#f0dc40"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/chelhiru",
+  "note": ""
+ },
+ {
+  "key": "n38_dolabrifera",
+  "form": "淡褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..gg.",
+   "gngdg",
+   ".ggn."
+  ],
+  "pal": {
+   "g": "#c0a478",
+   "n": "#a08860",
+   "d": "#8a7048"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.seaslugforum.net/doladola.htm",
+  "note": ""
+ },
+ {
+  "key": "n38_dolabrifera",
+  "form": "粉紅色型",
+  "kind": "morphs",
+  "rows": [
+   "..gg.",
+   "gngdg",
+   ".ggn."
+  ],
+  "pal": {
+   "g": "#dc98a0",
+   "n": "#c0707c",
+   "d": "#a85a68"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.seaslugforum.net/doladola.htm",
+  "note": ""
+ },
+ {
+  "key": "n38_dolabrifera",
+  "form": "深褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..gg.",
+   "gngdg",
+   ".ggn."
+  ],
+  "pal": {
+   "g": "#5c4434",
+   "n": "#7a6048",
+   "d": "#3e2c22"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.seaslugforum.net/doladola.htm",
+  "note": ""
+ },
+ {
+  "key": "n38_hydatina",
+  "form": "深色軟體",
+  "kind": "morphs",
+  "rows": [
+   ".wkw.",
+   "pkwkw",
+   "ppppp",
+   "bpbpb"
+  ],
+  "pal": {
+   "w": "#f4f0e8",
+   "k": "#3a2418",
+   "p": "#6a3440",
+   "b": "#5a80e0"
+  },
+  "hw": 2.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Hydatina_physis",
+  "note": "來源只說「很深」，偏紅褐的色調是 Claude 訂的"
+ },
+ {
+  "key": "n38_festiva",
+  "form": "有藍黑色斑點的",
+  "kind": "morphs",
+  "rows": [
+   "o..o.",
+   "byyyy",
+   "kbkyb",
+   "yyyyy"
+  ],
+  "pal": {
+   "b": "#2a50c0",
+   "y": "#f0d830",
+   "o": "#f08a20",
+   "k": "#101838"
+  },
+  "hw": 2.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/hypsfest",
+  "note": ""
+ }
+]
