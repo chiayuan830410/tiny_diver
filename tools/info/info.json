@@ -1166,7 +1166,7 @@
   "human": "無害",
   "iucn": "EN",
   "other": "用尾巴擊暈獵物；卵胎生，胚胎吃母體的卵",
-  "rules": "棲地與行為：少見，中層巡游；會去清潔站，只找清潔魚（給裂唇魚清有很多紀錄；給清潔蝦清沒有查到，不做）；被摸：高速游走；捕食／備註：吃小魚、烏尾鮗、傑克魚"
+  "rules": "棲地與行為：少見，背面深藍色、腹部白色，胸鰭上方沒有白色，尾巴上葉幾乎和身體一樣長；中層巡游；會去清潔站，只找清潔魚（給裂唇魚清有很多紀錄；給清潔蝦清沒有查到，不做）；被摸：高速游走；捕食／備註：吃小魚、烏尾鮗、傑克魚"
  },
  "nurse": {
   "sci": "Nebrius ferrugineus",
@@ -1479,7 +1479,7 @@
   "human": "危險（攻擊人的紀錄僅次於大白鯊）",
   "iucn": null,
   "other": "夜間覓食",
-  "rules": "稀有度 A；巡游；會獵食海龜、玳瑁、藍斑魟；被摸可能衝過來，罰 30 萬；身上有直條紋，體長約 31 像素"
+  "rules": "稀有度 A；巡游；會獵食海龜、玳瑁、藍斑魟；被摸可能衝過來，罰 30 萬；身上有直條紋，長 68 像素"
  },
  "wobbe": {
   "sci": "Eucrossorhinus dasypogon",
@@ -2142,7 +2142,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "2～5 隻在礁石上方的水層鬆散地游；黑身體、白色的背鰭臀鰭、粉紅尾巴"
+  "rules": "2～5 隻在礁石上方的水層鬆散地游；深褐近黑的身體、白色鑲黑邊的背鰭和臀鰭、偏黃的吻和胸鰭、尾巴粉紅色而基部白色"
  },
  "blackdurgon": {
   "sci": "Melichthys niger",
@@ -2207,7 +2207,7 @@
   "human": null,
   "iucn": null,
   "other": "有時游在離底很高的地方或水面正下方",
-  "rules": "單獨在中層水慢慢游（單獨是 Claude 訂的 ※）；被摸會鼓起來；體長約 14 像素",
+  "rules": "單獨在中層水慢慢游（單獨是 Claude 訂的 ※）；被摸會鼓起來；體長約 21 像素",
   "social_source": "https://en.wikipedia.org/wiki/Arothron_stellatus"
  },
  "mappuffer": {
@@ -3293,7 +3293,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "稀有度 A；單獨巡游（單獨是 Claude 訂的 ※）；會獵食藍斑魟、東方新魟、石斑；體長約 28 像素",
+  "rules": "稀有度 A；單獨巡游（單獨是 Claude 訂的 ※）；會獵食藍斑魟、東方新魟、石斑；高高的鐮刀形第一背鰭；長 56 像素",
   "social_source": "https://en.wikipedia.org/wiki/Great_hammerhead"
  },
  "blotchedray": {
@@ -3945,7 +3945,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "單獨在很淺的沙地上方游，只出現在 7 公尺以淺；銀色、圓鈍的頭、黃色的鰭"
+  "rules": "單獨在很淺的沙地上方游，只出現在 7 公尺以淺；藍灰色的背、銀白色的肚子、圓鈍的頭、暗橘色的背鰭和尾鰭、偏黃的臀鰭，鰭的前緣深色"
  },
  "bull": {
   "sci": "Carcharhinus leucas",
@@ -4876,7 +4876,7 @@
   "human": "無害",
   "iucn": null,
   "other": "雌雄同體，交配時互刺",
-  "rules": "單獨趴在礁石上不動（單獨是 Claude 訂的 ※）；黑色身體上綠色條紋、橘紅色的觸角和鰓"
+  "rules": "單獨趴在礁石上不動（單獨是 Claude 訂的 ※）；黑色身體上綠色條紋、橘紅色的觸角和鰓、腹足邊緣一圈橘紅色"
  },
  "i3_cristata": {
   "sci": "Nembrotha cristata",
@@ -4889,7 +4889,7 @@
   "human": null,
   "iucn": null,
   "other": "雌雄同體，交配時互刺決定誰當雄的",
-  "rules": "單獨趴在礁石上不動（單獨是 Claude 訂的 ※）；黑色身體、滿身亮綠色的小疣、綠色的鰓"
+  "rules": "單獨趴在礁石上不動（單獨是 Claude 訂的 ※）；黑色身體、滿身亮綠色的小疣、綠黑相間的鰓"
  },
  "i3_pustulosa": {
   "sci": "Phyllidiella pustulosa",
@@ -4941,7 +4941,7 @@
   "human": "對人無害",
   "iucn": null,
   "other": "常成對爬、一隻趴在另一隻背上；雌雄同體，交配時互刺；學名：原本是 Risbecia tryoni，WoRMS、SeaLifeBase、TaiCOL 現在的有效名是 Hypselodoris tryoni（2026-12-24 改）",
-  "rules": "成對趴在礁石上不動；淡紫褐色身體上紫色圓斑、白色鑲邊"
+  "rules": "成對趴在礁石上不動；褐色身體上有鑲淺色圈的紫色圓斑、白色的腹足、褐色觸角、半透明偏白的鰓"
  },
  "i3_funebris": {
   "sci": "Jorunna funebris",
@@ -4967,7 +4967,7 @@
   "human": null,
   "iucn": null,
   "other": "雌雄同體，交配時互刺",
-  "rules": "單獨趴在礁石上不動（單獨是 Claude 訂的 ※）；橘黃色身體、紫色斑點和鑲邊、背後一根翹起來的角"
+  "rules": "單獨趴在礁石上不動（單獨是 Claude 訂的 ※）；橘紅色身體、黃色小斑點、紫色鑲邊、背後一根翹起來的角（體色變化很大，畫的是橘紅色的）"
  },
  "i3_ianthina": {
   "sci": "Pteraeolidia ianthina",
@@ -5019,7 +5019,7 @@
   "human": null,
   "iucn": null,
   "other": "頭盾目大多是雌雄同體",
-  "rules": "單獨趴著不動（單獨是 Claude 訂的 ※；底質沒寫，放在礁石上也是 Claude 訂的）；黑色身體、亮藍色的線條鑲邊、後面兩條小尾巴"
+  "rules": "單獨趴著不動（單獨是 Claude 訂的 ※；底質沒寫，放在礁石上也是 Claude 訂的）；黑色身體、邊緣一圈亮藍色細線、後面兩條尾巴（左邊那條比較長）"
  },
  "i3_magnifica": {
   "sci": "Heteractis magnifica",
@@ -5071,7 +5071,7 @@
   "human": null,
   "iucn": null,
   "other": "體內有共生藻，白天待在淺水、日落時往下沉",
-  "rules": "單獨在靠近水面的地方漂；被摸沒反應；褐色到橄欖色的圓傘上有白點、下面幾根粗短的口腕"
+  "rules": "單獨在靠近水面的地方漂；被摸沒反應；橄欖綠色的圓傘上有白點、下面幾根粗短的口腕"
  },
  "i3_physalia": {
   "sci": "Physalia physalis",
@@ -5098,7 +5098,7 @@
   "human": null,
   "iucn": null,
   "other": "游得很快，停下來吞獵物；避開會纏住觸手的地方",
-  "rules": "單獨在靠近水面的地方游（單獨是 Claude 訂的 ※），只出現在 5 公尺以淺；被摸沒反應（頁面沒寫有毒，所以沒做螫人）；幾乎透明的方形傘、四個角拖著長觸手"
+  "rules": "單獨在靠近水面的地方游（單獨是 Claude 訂的 ※），只出現在 5 公尺以淺；被摸沒反應（頁面沒寫有毒，所以沒做螫人）；幾乎透明的方形傘、四個角各拖著一束淡藍灰色的長觸手"
  },
  "i3_sabellastarte": {
   "sci": "Sabellastarte spectabilis",
@@ -5111,7 +5111,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "單獨長在礁石上不動（單獨是 Claude 訂的 ※）；被摸沒反應；一圈褐色帶白色條紋的羽毛狀觸手、下面一根管子"
+  "rules": "單獨長在礁石上不動（單獨是 Claude 訂的 ※）；被摸沒反應；一圈深褐和淺褐相間的羽毛狀觸手、下面一根管子"
  },
  "i3_didemnum": {
   "sci": "Didemnum molle",
@@ -6565,7 +6565,7 @@
   "human": null,
   "iucn": null,
   "other": "雄魚體色很鮮豔、雌魚是素素的粉紅色",
-  "rules": "3～8 隻在 6 公尺以深的礁石上方；被摸就游開；粉紅色高身體、背鰭前端一塊紅斑"
+  "rules": "3～8 隻在 6 公尺以深的礁石上方；被摸就游開；畫的是雄魚：粉紅色高身體、腹部偏白、眼下到胸鰭一道橘色、背鰭中段（第 7～10 根硬棘）一塊紅斑"
  },
  "f5_sunsetbasslet": {
   "sci": "Serranocirrhitus latus",
@@ -6669,7 +6669,7 @@
   "human": null,
   "iucn": null,
   "other": "幼魚躲在漂流物和水母下面；成魚會配對",
-  "rules": "1～2 隻在礁石上方慢慢游；被摸就游開；灰色、又長又扁的身體、頭上一根細刺"
+  "rules": "1～2 隻在礁石上方慢慢游；被摸就游開；淺灰色帶淡淡的斑點、又長又扁的身體、頭上一根細長的刺、深色尾巴"
  },
  "f5_honeycombfilefish": {
   "sci": "Cantherhines pardalis",
@@ -6773,7 +6773,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "1～4 隻在礁石和沙地交界處；銀灰色、身上細小黃點"
+  "rules": "1～4 隻在礁石和沙地交界處；藍灰色、身上細小黃點、背鰭黑邊、腹鰭和臀鰭末端黑色"
  },
  "f3_ringtailsurgeon": {
   "sci": "Acanthurus blochii",
@@ -6799,7 +6799,7 @@
   "human": "尾柄有一根銳利的棘",
   "iucn": null,
   "other": "成對產卵；主要白天活動",
-  "rules": "1～4 隻在礁石旁，只出現在 9 公尺以深；灰褐色帶藍色細紋、眼睛後面一塊黃斑、尾柄的棘是白色"
+  "rules": "1～4 隻在礁石旁，只出現在 9 公尺以深；淡褐色帶藍色細波紋、眼睛前後一道橘黃色帶、背鰭和臀鰭黃色鑲藍邊、藍色尾巴帶深色點而基部黃色、尾柄的棘是白色"
  },
  "f3_elongatesurgeon": {
   "sci": "Acanthurus mata",
@@ -6838,7 +6838,7 @@
   "human": "無害",
   "iucn": "LC",
   "other": "印度洋的族群沒有白色尾鰭",
-  "rules": "2～6 隻在礁坡上方的水層吃浮游生物，只出現在 5 公尺以深；深褐近黑色、白色尾鰭"
+  "rules": "2～6 隻在礁坡上方的水層吃浮游生物，只出現在 5 公尺以深；深褐色、胸鰭基部後方一個小黑點、白色尾鰭"
  },
  "f3_twospotbristle": {
   "sci": "Ctenochaetus binotatus",
@@ -6851,7 +6851,7 @@
   "human": null,
   "iucn": null,
   "other": "是雪卡毒食物鏈的重要一環",
-  "rules": "單獨在珊瑚和碎石上刮食，只出現在 10 公尺以深；褐色帶藍色細線、背鰭和臀鰭後端各一個黑點、眼睛黃色"
+  "rules": "單獨在珊瑚和碎石上刮食，只出現在 10 公尺以深；橘褐色帶藍色細縱線、背鰭和臀鰭基部後端各一個黑點、眼睛藍色"
  },
  "f3_whitemarginunicorn": {
   "sci": "Naso annulatus",
@@ -6877,7 +6877,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "1～3 隻在礁石上方游；灰色、額頭前面鼓起一個圓圓的大包"
+  "rules": "1～3 隻在礁石上方游；灰色、腹部偏黃、吻端鼓起一個圓圓的大包、背上隆起處下方有黑色碎斑、尾鰭近末端一道黑帶"
  },
  "f3_barredrabbit": {
   "sci": "Siganus doliatus",
@@ -7098,7 +7098,7 @@
   "human": "有吃了引起熱帶魚毒（ciguatera）的紀錄",
   "iucn": null,
   "other": "學名：原本是 Carangoides ferdau，WoRMS 和 FishBase 現在的有效名是 Ferdauia ferdau（2026-12-24 改）",
-  "rules": "1～3 隻在礁石和沙地上方巡游；會獵食小魚；銀色、背部藍灰、身上幾條淡淡的深色橫帶（隻數上限是 Claude 訂的）"
+  "rules": "1～3 隻在礁石和沙地上方巡游；會獵食小魚；銀色、背部藍綠、身上五、六條淡淡的深色橫帶、黃綠色的鰭（隻數上限是 Claude 訂的）"
  },
  "f4_orthogrammus": {
   "sci": "Carangoides orthogrammus",
@@ -7163,7 +7163,7 @@
   "human": "游得快、具攻擊性",
   "iucn": null,
   "other": "會長距離洄游；雌魚每年繁殖，交配時會抱住",
-  "rules": "稀有度 B；單獨在中層水快速巡游；會獵食小魚、烏尾鮗和軟絲；細長、灰褐色、光滑"
+  "rules": "稀有度 B；單獨在中層水快速巡游；會獵食小魚、烏尾鮗和軟絲；細長、灰褐色、腹部白色、第一背鰭很小、胸鰭細長"
  },
  "f4_sandbar": {
   "sci": "Carcharhinus plumbeus",
@@ -8108,7 +8108,7 @@
  },
  "n32_blackdotsandperch": {
   "sci": "Parapercis millepunctata",
-  "rules": "1～3 隻趴在珊瑚之間的碎石上；被摸就游開一小段再停下；斑駁的褐色身體、尾巴一塊白斑",
+  "rules": "1～3 隻趴在珊瑚之間的碎石上；被摸就游開一小段再停下；細長、背上斑駁的褐色塊斑、眼後頭頂橘褐色、尾巴一塊白斑",
   "source": "https://www.fishbase.de/summary/Parapercis-millepunctata.html ; https://api.taicol.tw/v2/taxon?scientific_name=Parapercis%20millepunctata",
   "size": "最大 18 公分",
   "depth": "3～50 公尺",
@@ -9101,7 +9101,7 @@
  },
  "n35_redlined": {
   "sci": "Halichoeres biocellatus",
-  "rules": "2～5 隻一小群在珊瑚和沙地交界處；被摸就游開；綠色身體、幾條紅色縱線（照英文俗名和照片畫的，頁面沒寫顏色）",
+  "rules": "2～5 隻一小群在珊瑚和沙地交界處；被摸就游開；畫的是雌魚：綠色身體、幾條橘紅色縱線往後斷成斑點、背鰭兩個眼斑、尾鰭近末端帶紅色",
   "source": "https://www.fishbase.se/summary/Halichoeres-biocellatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Halichoeres%20biocellatus",
   "depth": "6～35 公尺",
   "size": "最大 12 公分",
@@ -9110,7 +9110,7 @@
   "diet": null,
   "social": "小群",
   "human": "對人無害",
-  "other": "外觀：頁面沒寫顏色（英文俗名 Red-lined wrasse）；幼魚和亞成魚背鰭有一對眼斑，長大消失"
+  "other": "外觀：雌魚綠色，前半有橘色縱紋、往後斷成斑點，背鰭一對眼斑（Australian Museum）；雄魚大致綠褐色，頭上橘綠相間的條紋往後變淡；尾鰭近末端有一道紅色寬帶（Fishes of Australia）；幼魚和亞成魚背鰭有一對眼斑，長大消失"
  },
  "n35_thinspine": {
   "sci": "Halichoeres tenuispinis",
@@ -9322,7 +9322,7 @@
  },
  "n35_ringslender": {
   "sci": "Hologymnosus annulatus",
-  "rules": "單獨在礁坡上方巡游（單獨是 Claude 訂的 ※）；會撲向很近的小鰕虎和玻璃魚（數字是 Claude 訂的）；被摸就游開；細長、綠色帶藍紅色橫紋、藍色的臉（雄魚的樣子）",
+  "rules": "單獨在礁坡上方巡游（單獨是 Claude 訂的 ※）；會撲向很近的小鰕虎和玻璃魚（數字是 Claude 訂的）；被摸就游開；細長、綠色帶藍紅色橫紋、淡紫色的頭上有藍綠色的帶（雄魚的樣子）",
   "source": "https://www.fishbase.se/summary/Hologymnosus-annulatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Hologymnosus%20annulatus ; https://en.wikipedia.org/wiki/Hologymnosus_annulatus ; https://fishesofaustralia.net.au/home/species/246",
   "depth": "8～40 公尺",
   "size": "最大 40 公分",
@@ -13092,7 +13092,7 @@
  },
  "n45_cinachyrella": {
   "sci": "Cinachyrella australiensis",
-  "rules": "一顆固著在礁區底上不動；被摸不動（大小、形狀、配色都是 Claude 訂的 ※，照中文名「球形」畫成一顆球）",
+  "rules": "一顆固著在礁區底上不動；被摸不動（大小是 Claude 訂的 ※；黃色的球、表面有圓形凹洞）",
   "source": "https://www.sealifebase.se/summary/Cinachyrella-australiensis.html ; https://api.taicol.tw/v2/taxon?taxon_group=Porifera&rank=Species",
   "depth": "5～84 公尺",
   "size": null,
@@ -13101,7 +13101,7 @@
   "diet": "濾食",
   "social": null,
   "human": "無害",
-  "other": "外觀：頁面沒寫（沒有照片）"
+  "other": "外觀：球形、黃色、表面不平有圓形凹洞（reeflex）"
  },
  "n45_ophiocoma": {
   "sci": "Ophiocoma scolopendrina",

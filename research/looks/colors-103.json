@@ -1,0 +1,258 @@
+[
+ {
+  "key": "whale",
+  "changes": [],
+  "note": "不會變色；每一隻的白點排列不一樣",
+  "drawn": "成體",
+  "source": "https://en.wikipedia.org/wiki/Whale_shark"
+ },
+ {
+  "key": "thresher",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "活體的深藍色",
+  "source": "https://en.wikipedia.org/wiki/Pelagic_thresher"
+ },
+ {
+  "key": "tiger",
+  "changes": [
+   "age"
+  ],
+  "note": "小時候的深色條紋和斑點最明顯，長大變淡",
+  "drawn": "成魚（條紋還看得到）",
+  "source": "https://en.wikipedia.org/wiki/Tiger_shark"
+ },
+ {
+  "key": "i3_chironex",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "透明的成體",
+  "source": "https://animaldiversity.org/accounts/Chironex_fleckeri/"
+ },
+ {
+  "key": "f4_silky",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚的鰭尖（第一背鰭以外）比較黑，長大變淡",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Silky_shark"
+ },
+ {
+  "key": "i3_cristata",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "黑底綠疣",
+  "source": "https://en.seaslug.world/species/nembrotha_cristata"
+ },
+ {
+  "key": "i3_bullockii",
+  "changes": [
+   "morphs"
+  ],
+  "note": "體色從淡黃白、淡紫到深紫紅都有",
+  "drawn": "淡紫色型",
+  "source": "https://www.seaslugforum.net/showall/hypsbull"
+ },
+ {
+  "key": "i3_tryoni",
+  "changes": [
+   "morphs"
+  ],
+  "note": "紫斑的大小、數量和底色深淺每隻不同",
+  "drawn": "淺褐底、小紫斑多的型",
+  "source": "https://www.seaslugforum.net/showall/risbtryo"
+ },
+ {
+  "key": "i3_trilobatum",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色從淺綠、橘紅到褐色都有，紫色鑲邊都在",
+  "drawn": "橘紅色型",
+  "source": "https://www.seaslugforum.net/find/ceratril"
+ },
+ {
+  "key": "f3_twospotbristle",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚的尾鰭是黃色，成魚是褐色",
+  "drawn": "成魚",
+  "source": "https://fishbase.org/summary/6012"
+ },
+ {
+  "key": "pinktail",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/765"
+ },
+ {
+  "key": "greathammer",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚第二背鰭尖端可能是深色，成魚的鰭沒有記號",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Great_hammerhead"
+ },
+ {
+  "key": "i3_willani",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色從深藍到半透明白都有，黑色縱線都在",
+  "drawn": "淡藍白色型",
+  "source": "https://en.wikipedia.org/wiki/Chromodoris_willani"
+ },
+ {
+  "key": "i3_kubaryana",
+  "changes": [
+   "morphs"
+  ],
+  "note": "綠色可能是縱紋或突起，也有橘粉色斑的；腹足邊緣都是橘紅色",
+  "drawn": "綠色縱紋型",
+  "source": "https://www.seaslugforum.net/showall/nembkuba"
+ },
+ {
+  "key": "i3_funebris",
+  "changes": [
+   "age"
+  ],
+  "note": "幼體只有幾個黑點，長大後黑點擴大變成黑圈",
+  "drawn": "成體",
+  "source": "https://www.seaslugforum.net/showall/jorufune"
+ },
+ {
+  "key": "f5_stocky_anthias",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚顏色鮮豔、背鰭有紅斑；雌魚淡粉紅、尾鰭紅邊",
+  "drawn": "雄魚（規格原本寫的背鰭紅斑是雄魚的特徵）",
+  "source": "https://reeflifesurvey.com/species/pseudanthias-hypselosoma/"
+ },
+ {
+  "key": "f3_eyestripesurgeon",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚灰色、尾鰭黃黑色；長大後體色變淺，波紋和臉上的花紋才出現",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Acanthurus_dussumieri"
+ },
+ {
+  "key": "i3_varians",
+  "changes": [],
+  "note": "",
+  "drawn": "黑底藍邊",
+  "source": "https://en.seaslug.world/species/chelidonura_varians"
+ },
+ {
+  "key": "i3_sabellastarte",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "深淺褐相間的觸手",
+  "source": "https://data.bishopmuseum.org/HBS/invertguide/species/sabellastarte_spectabilis.htm"
+ },
+ {
+  "key": "n35_redlined",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚橘、綠、白色縱紋；雌魚綠色帶橘紋和背鰭眼斑；雄魚綠褐色、沒有眼斑",
+  "drawn": "雌魚",
+  "source": "https://australian.museum/learn/animals/fishes/biocellate-wrasse-halichoeres-biocellatus-schultz-1960/"
+ },
+ {
+  "key": "n35_ringslender",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚褐色帶 17～19 條暗橫紋；雌魚幾乎全黑；雄魚綠色帶藍紅色橫紋",
+  "drawn": "雄魚（規格寫的）",
+  "source": "https://en.wikipedia.org/wiki/Hologymnosus_annulatus"
+ },
+ {
+  "key": "i3_mastigias",
+  "changes": [
+   "morphs"
+  ],
+  "note": "顏色差異很大，藍綠到橄欖綠都有，主要來自共生藻；不同族群長得不一樣",
+  "drawn": "橄欖綠型",
+  "source": "https://animaldiversity.org/accounts/Mastigias_papua"
+ },
+ {
+  "key": "f3_slatey",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚黑白縱紋帶黃色；長大後縱紋斷成斑點再消失",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Painted_sweetlips"
+ },
+ {
+  "key": "f3_bulbnoseunicorn",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚全身密布深色小點；成魚吻端長出大包",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2200"
+ },
+ {
+  "key": "f4_ferdau",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚的橫帶比成魚明顯",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/4260"
+ },
+ {
+  "key": "f5_unicornleatherjacket",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚有淺色線的網紋和灰色塊斑；成魚淺灰色",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/792"
+ },
+ {
+  "key": "f3_twostripesweetlips",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚褐色、三條細白帶；長大後縱紋變淡變灰",
+  "drawn": "成魚（規格寫的）",
+  "source": "https://en.wikipedia.org/wiki/Plectorhinchus_albovittatus"
+ },
+ {
+  "key": "n32_blackdotsandperch",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚鰓孔上方有一個黑眼斑，雌魚同一處只有較小的深褐點",
+  "drawn": "雌魚",
+  "source": "https://fishesofaustralia.net.au/home/species/749"
+ },
+ {
+  "key": "n45_cinachyrella",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "黃色球形",
+  "source": "https://en.reeflex.net/tiere/10186_Cinachyrella_australiensis.htm"
+ },
+ {
+  "key": "cots",
+  "changes": [
+   "morphs"
+  ],
+  "note": "依食物或地區不同：紫、紫藍、紅灰、褐色配紅刺尖，或綠色配黃刺尖",
+  "drawn": "紫色配紅刺尖",
+  "source": "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish"
+ }
+]

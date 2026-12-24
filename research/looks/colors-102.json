@@ -1,0 +1,254 @@
+[
+ {
+  "key": "shrimp",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成體",
+  "source": "https://en.wikipedia.org/wiki/Lysmata_amboinensis"
+ },
+ {
+  "key": "idol",
+  "changes": [
+   "daynight"
+  ],
+  "note": "晚上變暗、變得比較均勻：黑色的地方變淺成灰色，白色和黃色的地方變成灰褐色",
+  "drawn": "成魚，白天的樣子",
+  "source": "https://www.aquarium-larochelle.com/en/species-encyclopedia/moorish-idol/"
+ },
+ {
+  "key": "pinkskunk",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Pink_skunk_clownfish"
+ },
+ {
+  "key": "slug",
+  "changes": [
+   "age"
+  ],
+  "note": "年幼的個體側邊的黃點大多還沒有",
+  "drawn": "成體",
+  "source": "https://seaslugsofhawaii.com/species/Phyllidia-varicosa-o.html"
+ },
+ {
+  "key": "clam",
+  "changes": [
+   "morphs"
+  ],
+  "note": "外套膜的顏色每隻不同：藍、綠、褐色，多半混成斑紋",
+  "drawn": "藍色為主、夾綠褐斑的個體",
+  "source": "https://reeflifesurvey.com/species/tridacna-maxima"
+ },
+ {
+  "key": "dogtooth",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/Home/species/723"
+ },
+ {
+  "key": "snake",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成體",
+  "source": "https://animaldiversity.org/accounts/Laticauda_colubrina/"
+ },
+ {
+  "key": "bluefin",
+  "changes": [
+   "fast",
+   "age"
+  ],
+  "note": "埋伏獵食時全身變成深色；幼魚沒有亮藍色的鰭，鰭是暗色、只有胸鰭黃色；藍黑色小點長到約 16 公分以後才出現，越大越多",
+  "drawn": "成魚，平常的淺色樣子",
+  "source": "https://en.wikipedia.org/wiki/Bluefin_trevally"
+ },
+ {
+  "key": "dolphin",
+  "changes": [
+   "morphs"
+  ],
+  "note": "不同地區的亞種花紋不同：多數是深灰背、淺灰側面、白肚子三層；東太平洋的一型幾乎全身鐵灰",
+  "drawn": "最普遍的三層色型",
+  "source": "https://www.fao.org/docrep/pdf/009/t0725e/t0725e24.pdf"
+ },
+ {
+  "key": "manta",
+  "changes": [
+   "morphs"
+  ],
+  "note": "有全身偏黑和偏白的個體；另有研究記錄到水族館裡的鬼蝠魟在餵食前和互動時幾分鐘內變色，但研究的是雙吻前口蝠鱝和另一個可能的種，不是這一種，所以沒有算進「快速變色」",
+  "drawn": "一般的黑背白肚色型",
+  "source": "https://en.wikipedia.org/wiki/Manta_ray"
+ },
+ {
+  "key": "remora",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚的胸鰭和腹鰭淺色，背鰭和臀鰭前段、尾鰭外緣白色；成魚的鰭變成深色到黑色",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/Home/species/3711"
+ },
+ {
+  "key": "trumpet",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "個體能很快變色；有灰褐到紅褐帶淺色紋（最常見）、黃到綠褐色、全身黃色幾種",
+  "drawn": "最常見的褐色帶淺色紋",
+  "source": "https://fishesofaustralia.net.au/Home/species/1875"
+ },
+ {
+  "key": "bohar",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚灰褐色、背上兩個銀白點，會模仿光鰓雀鯛；長大後變紅，白點多半消失，有些成魚還留著",
+  "drawn": "大型成魚，紅色、沒有白點",
+  "source": "https://en.wikipedia.org/wiki/Lutjanus_bohar"
+ },
+ {
+  "key": "i1_sexyshrimp",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌蝦的腹肢上有白點，雄蝦沒有",
+  "drawn": "成體（圖太小，畫不出雌雄差別）",
+  "source": "https://animaldiversity.org/accounts/Thor_amboinensis/"
+ },
+ {
+  "key": "cleaner",
+  "changes": [
+   "fast",
+   "age"
+  ],
+  "note": "幼魚黑色、背上一條亮藍線；成魚淺藍、一條往後變寬的黑帶；也有會隨情緒變色的記載",
+  "drawn": "成魚",
+  "source": "https://animaldiversity.org/accounts/Labroides_dimidiatus/"
+ },
+ {
+  "key": "scorp",
+  "changes": [
+   "morphs"
+  ],
+  "note": "斑駁的花色每隻不同，紅褐底、白斑多少不一；沒查到會不會快速變色",
+  "drawn": "常見的紅褐色個體",
+  "source": "https://fishesofaustralia.net.au/Home/species/2125"
+ },
+ {
+  "key": "box",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚鮮黃色、黑點；長大後黃色變褐、黑點變少；大型成魚偏藍灰或紫褐，骨板之間黃色",
+  "drawn": "大型成魚",
+  "source": "https://fishesofaustralia.net.au/Home/species/2474"
+ },
+ {
+  "key": "lemon",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://animaldiversity.org/accounts/Negaprion_acutidens/"
+ },
+ {
+  "key": "i3_physalia",
+  "changes": [
+   "morphs"
+  ],
+  "note": "氣囊有藍、紫、粉紅色的個體",
+  "drawn": "藍紫色的個體",
+  "source": "https://oceanservice.noaa.gov/facts/portuguese-man-o-war.html"
+ },
+ {
+  "key": "jobfish",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/Home/species/1237"
+ },
+ {
+  "key": "spanish",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚是大黑橢圓點、橫帶不到 20 條；成魚 40～50 條細橫帶，越大越多",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/Home/species/728"
+ },
+ {
+  "key": "n31_lopezi",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Naso_lopezi"
+ },
+ {
+  "key": "silvertip",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Silvertip_shark"
+ },
+ {
+  "key": "n42_blacktip",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "海水因顆石藻大量繁殖變白時，會暫時幾乎褪掉全身顏色；有些大型個體的鰭幾乎沒有黑色",
+  "drawn": "一般鰭有黑色的成魚",
+  "source": "https://en.wikipedia.org/wiki/Blacktip_shark"
+ },
+ {
+  "key": "glass",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/Home/species/2482"
+ },
+ {
+  "key": "btip",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Blacktip_reef_shark"
+ },
+ {
+  "key": "angelb",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚藍黑色、細的白到藍色弧線；成魚黃褐色、亮藍斜線、白尾",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Bluering_angelfish"
+ },
+ {
+  "key": "pompano",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚銀色、鰭淺色；成魚背部藍灰，大型成魚身體帶金橘色",
+  "drawn": "成魚（還沒變金橘色的）",
+  "source": "https://fishesofaustralia.net.au/Home/species/2993"
+ },
+ {
+  "key": "starry",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚橘色、深色條紋，長大後條紋斷成點；成魚淺灰底，體型越大，黑點越小也越多",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/Home/species/852"
+ },
+ {
+  "key": "n34_wahoo",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/Home/species/716"
+ }
+]

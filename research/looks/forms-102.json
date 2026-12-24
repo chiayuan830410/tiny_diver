@@ -1,0 +1,525 @@
+[
+ {
+  "key": "slug",
+  "form": "幼體",
+  "kind": "age",
+  "rows": [
+   ".byb.",
+   "kkkky",
+   "bkbkb"
+  ],
+  "pal": {
+   "b": "#a9c4d4",
+   "y": "#ffc020",
+   "k": "#1a2028"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://seaslugsofhawaii.com/species/Phyllidia-varicosa-o.html",
+  "note": "長度照來源的 2.5 公分算；側邊的黃點大多還沒有"
+ },
+ {
+  "key": "clam",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".bb..bb..bb.",
+   "bmmbbmmbbmmb",
+   "mgmmgmnmmgmm",
+   "smmssmmssmms",
+   "ssdssdssdsss",
+   ".sdssdssdss.",
+   "...ssssss..."
+  ],
+  "pal": {
+   "b": "#c8a868",
+   "m": "#7a5230",
+   "g": "#a8783c",
+   "n": "#3f7a58",
+   "s": "#d8d0c0",
+   "d": "#a89f8c"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/tridacna-maxima",
+  "note": ""
+ },
+ {
+  "key": "clam",
+  "form": "綠色型",
+  "kind": "morphs",
+  "rows": [
+   ".bb..bb..bb.",
+   "bmmbbmmbbmmb",
+   "mgmmgmnmmgmm",
+   "smmssmmssmms",
+   "ssdssdssdsss",
+   ".sdssdssdss.",
+   "...ssssss..."
+  ],
+  "pal": {
+   "b": "#9ad8a0",
+   "m": "#2f8a5a",
+   "g": "#1f5c40",
+   "n": "#8a7a40",
+   "s": "#d8d0c0",
+   "d": "#a89f8c"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/tridacna-maxima",
+  "note": ""
+ },
+ {
+  "key": "bluefin",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...ss.k..k",
+   ".sssssskk.",
+   "sesssssskk",
+   ".wwyywwkk.",
+   "...ww.k..k"
+  ],
+  "pal": {
+   "s": "#b0b49c",
+   "w": "#eef0ee",
+   "k": "#3a4048",
+   "y": "#f0d040",
+   "e": "#000"
+  },
+  "hw": 5.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Bluefin_trevally",
+  "note": "長度照 16 公分算（來源說超過約 16 公分才開始長出藍黑色小點）"
+ },
+ {
+  "key": "dolphin",
+  "form": "東太平洋型",
+  "kind": "morphs",
+  "rows": [
+   "................d..............",
+   "...............dd..............",
+   "..............dddd............d",
+   "........ddddddddddd..........dd",
+   "......dddddddddddddddd......dd.",
+   ".....ggeggggdddddggddddddd.ddd.",
+   "dddddgggdgggggggggggggggggggg..",
+   ".wwwwwwwwdwwwwwwwwwwwwww...dd..",
+   "........wwdddwwwwww.........dd.",
+   "...........dd..................",
+   "............dd.................",
+   "..............d................"
+  ],
+  "pal": {
+   "d": "#56606c",
+   "g": "#646f7b",
+   "w": "#75808b",
+   "e": "#000"
+  },
+  "hw": 15.5,
+  "hh": 6.0,
+  "share": null,
+  "source": "https://www.fao.org/docrep/pdf/009/t0725e/t0725e24.pdf",
+  "note": "地區亞種，只在東太平洋熱帶海域；要不要跟一般色型混著出現由主控決定。生殖孔和腋下的小塊白斑沒有畫"
+ },
+ {
+  "key": "manta",
+  "form": "黑色型",
+  "kind": "morphs",
+  "rows": [
+   "......................ttt.....................",
+   ".................tttttttt.....................",
+   "...............tttttttttt.....................",
+   "...........ddddttttttttttt....................",
+   "...ddddddgggddddddddddddddt...dd..............",
+   "..dddedddddggddddddddddddddddddddddddddd......",
+   ".dddddddddddddddddddddddddddddd.........dddddd",
+   "ddd..ddddwwddddddddddddddddd..................",
+   "dd............ddddddddddddd...................",
+   "................dddddddddd....................",
+   ".....................dddddd...................",
+   ".........................dd..................."
+  ],
+  "pal": {
+   "d": "#26324a",
+   "t": "#1a2438",
+   "w": "#e8eef5",
+   "g": "#26324a",
+   "e": "#000"
+  },
+  "hw": 21.2,
+  "hh": 5.1,
+  "share": 0.11,
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6790782",
+  "note": "六個地點合起來 4,394 隻裡 476 隻（10.8%，比例是我用論文表 1 加總的）；各地差很多：四王群島 40.7%、科莫多 9.9%、珀尼達島 9.6%、日本 0.7%、莫三比克 0.1%、夏威夷 0%"
+ },
+ {
+  "key": "remora",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".ddddd....xxkkkk...",
+   "ggggggggggggggggxx.",
+   "kekkkkkkkkkkkkkkkkk",
+   ".wwwwwwwwwwwwwwwxx.",
+   "..xxx.....xxkkkk..."
+  ],
+  "pal": {
+   "k": "#30363e",
+   "d": "#a0a8b0",
+   "g": "#6e7780",
+   "w": "#ccd2d8",
+   "x": "#fff",
+   "e": "#fff"
+  },
+  "hw": 9.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/Home/species/3711",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "trumpet",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   ".............kkf..",
+   "....bebbbbbbbbbbyk",
+   "kbbbbpppppppppbbyk",
+   ".........k...kkf.."
+  ],
+  "pal": {
+   "b": "#e8d030",
+   "p": "#f4e468",
+   "f": "#f0dc60",
+   "k": "#111",
+   "y": "#f4e468",
+   "e": "#000"
+  },
+  "hw": 9.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/aulostomidae/01.html",
+  "note": ""
+ },
+ {
+  "key": "bohar",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "......dddddd.........",
+   "....rrrrrrrrdddd.....",
+   "..rkrrxlrrlrxrrdd..kk",
+   ".rrkrrlrlrlrlrrr..ddk",
+   "rrrerlrlrlrlrlrrrrdd.",
+   "rrrkrrpplrlrlrrrrrdd.",
+   ".rrklrlpplrlrlrr..ddk",
+   "..llllllplllllrdd..kk",
+   "....llllllllddd......",
+   ".....dd..dd.........."
+  ],
+  "pal": {
+   "r": "#8a7a6a",
+   "l": "#a39482",
+   "p": "#b8aa9a",
+   "d": "#6a5c50",
+   "k": "#1a1614",
+   "x": "#fff",
+   "e": "#000"
+  },
+  "hw": 10.5,
+  "hh": 5.0,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/lutjanus-bohar/",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "cleaner",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".bbbbbb.",
+   "bekkkkkb",
+   ".kkkkkk."
+  ],
+  "pal": {
+   "b": "#2f8cff",
+   "k": "#0c1020",
+   "e": "#9aa8b4"
+  },
+  "hw": 4.0,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/30.html",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "scorp",
+  "form": "橘色個體",
+  "kind": "morphs",
+  "rows": [
+   "....r.r.rr...",
+   "...rdrdrdrr..",
+   "..erwrrddrwr.",
+   ".rrdrrwrdrrrt",
+   "rrdddrrrwrdtd",
+   ".rrrdrwrrr.tt",
+   ".t.t.rr.rr..."
+  ],
+  "pal": {
+   "r": "#d8702c",
+   "d": "#94401c",
+   "w": "#e8d8cc",
+   "t": "#e89a58",
+   "e": "#ffd040"
+  },
+  "hw": 6.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Tasselled_scorpionfish",
+  "note": "花色是連續變化的，不是分明的兩型"
+ },
+ {
+  "key": "box",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...yyyyyy...",
+   "..ykyyykyy..",
+   ".yyyyyyyyyy.",
+   "yeyykyykyyyy",
+   "yyyyyyyyyyty",
+   "yyykyyykyykt",
+   "yyyyyyyyyyyt",
+   ".ykyykyyky..",
+   "..yyyyyyyy..",
+   "...yykyyy..."
+  ],
+  "pal": {
+   "y": "#ffd400",
+   "k": "#111",
+   "e": "#000",
+   "t": "#e8b800"
+  },
+  "hw": 6.0,
+  "hh": 5.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/Home/species/2474",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "i3_physalia",
+  "form": "紫色型",
+  "kind": "morphs",
+  "rows": [
+   ".pppp",
+   "ppppp",
+   ".bbb.",
+   ".b.b.",
+   "b..b.",
+   ".b..b"
+  ],
+  "pal": {
+   "p": "#b48ae0",
+   "b": "#4060d0"
+  },
+  "hw": 2.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://oceanservice.noaa.gov/facts/portuguese-man-o-war.html",
+  "note": ""
+ },
+ {
+  "key": "i3_physalia",
+  "form": "粉紅色型",
+  "kind": "morphs",
+  "rows": [
+   ".pppp",
+   "ppppp",
+   ".bbb.",
+   ".b.b.",
+   "b..b.",
+   ".b..b"
+  ],
+  "pal": {
+   "p": "#f0a8d0",
+   "b": "#4060d0"
+  },
+  "hw": 2.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://oceanservice.noaa.gov/facts/portuguese-man-o-war.html",
+  "note": ""
+ },
+ {
+  "key": "spanish",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "....kgk.g......",
+   ".sgsgkgsgkgs..f",
+   "sesskssksskssff",
+   ".wwwkwwwkww...f"
+  ],
+  "pal": {
+   "g": "#5f7f8c",
+   "s": "#b4bfc8",
+   "w": "#eef1f4",
+   "k": "#20262c",
+   "f": "#46565f",
+   "e": "#000"
+  },
+  "hw": 7.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/Home/species/728",
+  "note": "長度照 40 公分算（來源說 40 公分的魚約 20 條橫帶，幼魚更少）"
+ },
+ {
+  "key": "n42_blacktip",
+  "form": "鰭沒有黑色的個體",
+  "kind": "morphs",
+  "rows": [
+   "................k.................k",
+   "...............nk................nk",
+   "..............nnk..............nnk.",
+   "......nnnnnnnnnnnnn......nk...nnnn.",
+   "..nnnnnnnnnnnnnnnnnnnnnnnnn..nnnn..",
+   "nnnennnndnnnnnnnnnnnnwwwwnnnnnnn...",
+   "..wwwwwwdwwwwwwwwwwwwwww.nn...nn...",
+   "......wwwwnnnnwww....nn...nn..nn...",
+   "...........nnnn.......k........kk..",
+   ".............kk...................."
+  ],
+  "pal": {
+   "n": "#7a7a74",
+   "w": "#f2f0e6",
+   "k": "#7a7a74",
+   "e": "#000",
+   "d": "#5c5c58"
+  },
+  "hw": 17.5,
+  "hh": 5.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Blacktip_shark",
+  "note": "來源說是部分較大的個體"
+ },
+ {
+  "key": "angelb",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "......kbk...",
+   "...kwkbkwk..",
+   ".kbkwkbkwk..",
+   "kbkwkbkwkbtt",
+   "kkewkbkwkbtt",
+   "kbkwkbkwkbtt",
+   ".kbkwkbkwk..",
+   "...kwkbkwk..",
+   "......kbk..."
+  ],
+  "pal": {
+   "k": "#141a38",
+   "w": "#fff",
+   "b": "#4a90f0",
+   "e": "#8a93b0",
+   "t": "#c8d4e4"
+  },
+  "hw": 6.0,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://www.animaldiversity.org/accounts/Pomacanthus_annularis/",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫；尾鰭透明，用淺色表示"
+ },
+ {
+  "key": "pompano",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..........qq........",
+   "..........oq.......q",
+   ".....ssssssooq....qq",
+   "..sssssssssssoo..qq.",
+   ".sssssssssssssssqqq.",
+   "sessssssssssssssqq..",
+   "sswwwwwwwwwwwwwsqq..",
+   ".wwwwswwwwwwwwwwqqq.",
+   "..wwwwwwwwwwwoo..qq.",
+   "....wwwwwwwooq....qq",
+   "..........oq.......q",
+   "..........qq........"
+  ],
+  "pal": {
+   "s": "#c4ccd4",
+   "w": "#eef1f4",
+   "o": "#b87838",
+   "q": "#d4d8d8",
+   "e": "#000"
+  },
+  "hw": 10.0,
+  "hh": 6.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/Home/species/2993",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "pompano",
+  "form": "大型成魚",
+  "kind": "age",
+  "rows": [
+   "..........kk........",
+   "..........ok.......k",
+   ".....ssssssook....ko",
+   "..sssssssssssoo..ko.",
+   ".aassssssssssssskko.",
+   "aeasssssssssssssoo..",
+   "aaawwwwwwwwwwwwsoo..",
+   ".aawwswwwwwwwwwwkko.",
+   "..wwwwwwwwwwwyy..ko.",
+   "....wwwwwwwyyk....ko",
+   "..........yk.......k",
+   "..........kk........"
+  ],
+  "pal": {
+   "s": "#a4b0bc",
+   "w": "#e8bc68",
+   "o": "#d08a34",
+   "y": "#e8c040",
+   "k": "#4a3c30",
+   "e": "#000",
+   "a": "#e0a040"
+  },
+  "hw": 10.0,
+  "hh": 6.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/Home/species/2993",
+  "note": "來源說大型成魚「可能」帶金橘色，主要在吻部和下半身"
+ },
+ {
+  "key": "starry",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".okok.",
+   "oekoko",
+   "okokoo",
+   ".kook."
+  ],
+  "pal": {
+   "o": "#f0922c",
+   "k": "#26262a",
+   "e": "#fff"
+  },
+  "hw": 3.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://www.jungledragon.com/image/52464/juvenile_starry_puffer_-_arothron_stellatus.html",
+  "note": "長度照來源照片說明的約 3 公分算"
+ }
+]

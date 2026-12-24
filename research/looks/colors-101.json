@@ -1,0 +1,277 @@
+[
+ {
+  "key": "lion",
+  "changes": [
+   "sex"
+  ],
+  "note": "準備繁殖的雄魚變暗、顏色較均勻、條紋變淡；快產卵的雌魚變淡，腹部和嘴銀白",
+  "drawn": "成魚平常的紅白條紋",
+  "source": "https://animaldiversity.org/accounts/Pterois_volitans"
+ },
+ {
+  "key": "domino",
+  "changes": [
+   "fast",
+   "age",
+   "sex"
+  ],
+  "note": "幼魚黑色有三個白點；成魚額頭的白點消失、身側的白點縮小，體色會隨情緒很快改變；繁殖期雄魚偏灰",
+  "drawn": "成魚：暗灰褐色，只剩身側上方一個小白點",
+  "source": "https://www.monaconatureencyclopedia.com/dascyllus-trimaculatus/?lang=en"
+ },
+ {
+  "key": "octopus",
+  "changes": [
+   "fast",
+   "sex"
+  ],
+  "note": "幾乎瞬間改變顏色、花紋和皮膚質感來偽裝；雄性求偶時變暗",
+  "drawn": "成體平常的紅褐色雜斑",
+  "source": "https://en.wikipedia.org/wiki/Octopus_cyanea"
+ },
+ {
+  "key": "moray",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚淺褐色、有許多大黑斑；成魚褐色、豹紋般的斑點、鰓孔周圍一大塊黑",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2041"
+ },
+ {
+  "key": "shorse",
+  "changes": [
+   "morphs"
+  ],
+  "note": "兩種色型：灰色配紅色瘤突、黃色配橘色瘤突；單隻換宿主時會不會變色不清楚",
+  "drawn": "淺色身體配紅色瘤突的色型",
+  "source": "https://en.wikipedia.org/wiki/Hippocampus_bargibanti"
+ },
+ {
+  "key": "turtle",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "剛孵化背甲大多黑色，幼龜深褐到橄欖色，成龜褐色或有放射狀花紋；東太平洋的族群偏黑",
+  "drawn": "成龜：褐色、有放射狀花紋",
+  "source": "https://en.wikipedia.org/wiki/Green_sea_turtle"
+ },
+ {
+  "key": "jelly",
+  "changes": [
+   "morphs"
+  ],
+  "note": "傘透明無色；輻管、口腕和生殖腺有淡紫、紫、偏紅、粉紅或偏黃的",
+  "drawn": "成體：透明偏白的傘、紫色生殖腺",
+  "source": "https://www.marlin.ac.uk/species/detail/2089"
+ },
+ {
+  "key": "napo",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚偏淡到白色、鱗上有深色短紋、眼後黑線明顯；成魚橄欖到綠色、頭藍綠到藍色有黃色細紋；佛羅里達博物館寫雌魚上半身鏽紅橘色、腹部淡白，雄魚亮藍到綠",
+  "drawn": "成魚：藍綠色（雄魚的顏色）",
+  "source": "https://fishbase.se/summary/5604"
+ },
+ {
+  "key": "grey",
+  "changes": [
+   "morphs"
+  ],
+  "note": "西印度洋的第一背鰭尖常有細白邊，太平洋的通常沒有；常待在淺水的會曬黑",
+  "drawn": "成魚：太平洋的樣子（第一背鰭沒有白邊）",
+  "source": "https://en.wikipedia.org/wiki/Grey_reef_shark"
+ },
+ {
+  "key": "bump",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚暗灰色有零散白點，長大慢慢變成全身深綠；雌雄同色",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Green_humphead_parrotfish"
+ },
+ {
+  "key": "wtip",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚：灰褐色、白色鰭尖",
+  "source": "https://en.wikipedia.org/wiki/Whitetip_reef_shark"
+ },
+ {
+  "key": "gt",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "亞成魚有六條深色直紋；50 公分以上的雄魚暗灰到全黑，雌魚維持銀灰",
+  "drawn": "成魚：銀灰色（雌魚或較小的雄魚）",
+  "source": "https://en.wikipedia.org/wiki/Giant_trevally"
+ },
+ {
+  "key": "grunt",
+  "changes": [
+   "age"
+  ],
+  "note": "中小型的三條褐色縱帶最明顯，長大後變得很不明顯",
+  "drawn": "成魚：縱帶變淡但還看得到",
+  "source": "https://www.daiwa.com/jp/column/fish_field_guide/sea/007"
+ },
+ {
+  "key": "soldier",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚：紅色、鰓蓋後緣深色",
+  "source": "https://fishesofaustralia.net.au/home/species/4441"
+ },
+ {
+  "key": "ctrig",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚黑底布滿小白點；成魚只有下半身有大白斑，背上有黃色網紋",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Clown_triggerfish"
+ },
+ {
+  "key": "grouper",
+  "changes": [
+   "age"
+  ],
+  "note": "8 公分以下的幼魚頭和身體是小的六角形斑點；成魚是不規則的深褐色斑塊",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/4670"
+ },
+ {
+  "key": "bait",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚：背部銀藍、腹部銀白",
+  "source": "https://fishesofaustralia.net.au/home/species/2068"
+ },
+ {
+  "key": "bigeye",
+  "changes": [
+   "fast"
+  ],
+  "note": "能很快改變顏色：全紅、全銀，或銀色帶六條寬紅帶",
+  "drawn": "成魚：全身紅色",
+  "source": "https://en.wikipedia.org/wiki/Priacanthus_hamrur"
+ },
+ {
+  "key": "eagle",
+  "changes": [
+   "morphs"
+  ],
+  "note": "背面深綠灰，有的接近黑色或偏粉紅",
+  "drawn": "深綠灰色的背、白點",
+  "source": "https://fishesofaustralia.net.au/home/species/2034"
+ },
+ {
+  "key": "parrot",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚淺褐到灰白；初期（雌魚）黃到淺橘色、有五條藍色直紋；終期（雄魚）藍綠色、鱗緣粉紅",
+  "drawn": "終期雄魚",
+  "source": "https://redmap.org.au/species/1/168"
+ },
+ {
+  "key": "emperor",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚深藍底、亮藍和白色的圈紋；成魚黃藍條紋、黑色眼罩",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/653"
+ },
+ {
+  "key": "rtooth",
+  "changes": [
+   "fast"
+  ],
+  "note": "隨情緒、食物和水質在紫、藍、藍綠之間變化（來源沒寫多快）",
+  "drawn": "成魚：深藍色",
+  "source": "https://en.wikipedia.org/wiki/Redtoothed_triggerfish"
+ },
+ {
+  "key": "tubeworm",
+  "changes": [
+   "morphs"
+  ],
+  "note": "鰓冠顏色每隻不同，有藍、黃、橘等色型",
+  "drawn": "橘紅色的色型",
+  "source": "https://australian.museum/learn/news/blog/amri-exploring-the-diversity-of-christmas-tree-worms/"
+ },
+ {
+  "key": "f3_chocolatesurgeon",
+  "changes": [
+   "morphs"
+  ],
+  "note": "太平洋的尾鰭雪白，印度洋的族群沒有白色尾鰭",
+  "drawn": "成魚：太平洋的樣子（白色尾鰭）",
+  "source": "https://fishbase.se/summary/4734"
+ },
+ {
+  "key": "cuttle",
+  "changes": [
+   "fast",
+   "sex"
+  ],
+  "note": "偽裝時改變顏色和花紋；獵食時頭變白、深色條紋往下流過頭和腕；雄性求偶和交配時變成深褐色",
+  "drawn": "成體平常的淺褐色、白色雜斑",
+  "source": "https://en.wikipedia.org/wiki/Broadclub_cuttlefish"
+ },
+ {
+  "key": "clarkii",
+  "changes": [
+   "age",
+   "sex",
+   "morphs"
+  ],
+  "note": "幼魚橘黃色有白帶，黑色範圍隨年齡變大；有的雌魚尾鰭白、雄魚黃；顏色也隨地區和宿主海葵不同，有的幾乎全黑",
+  "drawn": "成魚：黑身、橘色吻和腹部、黃尾鰭",
+  "source": "https://en.wikipedia.org/wiki/Amphiprion_clarkii"
+ },
+ {
+  "key": "hawksbill",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "剛孵化時深色；成龜琥珀色底、深淺條紋，雄龜顏色比雌龜深",
+  "drawn": "成龜",
+  "source": "https://en.wikipedia.org/wiki/Hawksbill_sea_turtle"
+ },
+ {
+  "key": "star",
+  "changes": [
+   "morphs"
+  ],
+  "note": "藍色最常見，也有水藍、紫、橘的；有些地方粉紅色很多",
+  "drawn": "成體：最常見的藍色",
+  "source": "https://en.wikipedia.org/wiki/Linckia_laevigata"
+ },
+ {
+  "key": "urchin",
+  "changes": [
+   "morphs"
+  ],
+  "note": "棘通常黑色，有的有褐色環紋，有些個體的棘是白色",
+  "drawn": "成體：黑色的棘",
+  "source": "https://en.wikipedia.org/wiki/Diadema_setosum"
+ },
+ {
+  "key": "bfly",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚背鰭軟條後段有一個黑點，成魚沒有",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Vagabond_butterflyfish"
+ }
+]
