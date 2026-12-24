@@ -302,7 +302,7 @@ export function spawnCell(g: Game, i: number): void {
     const n = W.n ? W.n[0] + Math.floor(R() * (W.n[1] - W.n[0] + 1)) : 1;
     for (let k = 0; k < n; k++) {
       const x = F.x + 6 + k * (s.hw * 2 + 2) + rand(-2, 2), y = y0 - (k % 2) * (s.hh * 2 + 1);
-      if (s.move === 'still') still(g, s.key, x, y); else if (s.move === 'cruise') cruise(g, s.key, x + 40, y, -8, 2, 0.6); else hover(g, s.key, x, y, W.r ?? 3);
+      if (s.den) denned(g, s.key, x, y); else if (s.move === 'still') still(g, s.key, x, y); else if (s.move === 'cruise') cruise(g, s.key, x + 40, y, -8, 2, 0.6); else hover(g, s.key, x, y, W.r ?? 3);
     }
   }
   // 水層裡的：跟海床格子無關，照機率出現

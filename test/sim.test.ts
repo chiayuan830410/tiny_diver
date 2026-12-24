@@ -1201,22 +1201,24 @@ test('住在礁石洞裡的（爪哇裸胸鯙）：被摸原地縮回去；只�
 test('住在礁石洞裡的只出現在礁石的側面：尾巴那一端埋在礁石裡、露出來的那一段是空的、底下有東西托著；左右都有；岩石堆、礁棚、岩拱、平石旁都遇得到，沉船裡沒有（規格 8.3）', () => {
   terrainLab.leftBare = false;
   try {
-    const s = SPECIES[SP.moray], N = 200, where: Record<string, number> = {}; let dives = 0, right = 0, left = 0;
+    const N = 200, where: Record<string, number> = {}, kinds = new Set<string>(); let dives = 0, right = 0, left = 0;
     // 生成時每一隻還要擲深度的骰子：用固定種子的亂數，遇得到的比例才每次一樣（不固定時 200 局的比例上下會差 2～3 個百分點）
     withSeed(20261224, () => { for (let k = 0; k < N; k++) for (const night of [false, true]) {
       const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], 1 + k * 13, night); for (let i = 1; i <= R.CELLS_PER_DIVE; i++) spawnCell(g, i);
       const ms = g.cr.filter(c => c.sp === SP.moray); if (!night && ms.length) dives++;
-      const show = denOut(s, night);
-      for (const c of ms) {
+      for (const c of g.cr.filter(c => SPECIES[c.sp].den)) {   // 每一種住洞的都要符合同樣的條件；下面的統計只算爪哇裸胸鯙
+        const s = SPECIES[c.sp], show = denOut(s, night); kinds.add(s.key);
         const f = denFace(g.seed, c.x, c.y, s.hw, show), head = c.x + f * s.hw, mouth = head - f * show;   // mouth：洞口
         for (let k = 1; k < show; k += 2) assert.ok(!solidAt(g.seed, mouth + f * k, c.y, 1, s.hh), '露出來的那一段是空的');   // 每 2 像素看一次：一次看一整塊會漏掉沒對齊的小石塊
         assert.ok(denRock(g.seed, mouth - f * 2, c.y - s.hh + 1) && denRock(g.seed, mouth - f * 2, c.y + s.hh - 1), '洞口後面整個身體的高度都是礁石');
         assert.ok(floorGap(g.seed, mouth + f * 3, c.y + s.hh, 4) <= 1, '露出來的那一段底下有東西托著');
+        if (c.sp !== SP.moray) continue;
         if (f > 0) right++; else left++;
         const L = lmAt(g.seed, c.x); where[L ? L.type : 'flat'] = (where[L ? L.type : 'flat'] || 0) + 1;
       }
     } });
     assert.ok(right > 20 && left > 20, `頭朝右 ${right}、朝左 ${left}`);
+    for (const k of ['honeycomb', 'whitemouth', 'yellowedge', 'f1_fimbriatedmoray', 'f2_undulatedmoray', 'n34_zebramoray', 'n34_leopardmoray', 'n40_bandedmoray']) assert.ok(kinds.has(k), `${SPECIES[SP[k]].name} 也住在礁石側面，${N} 局裡至少出現過`);
     for (const k of ['rocks', 'reef', 'cave', 'flat']) assert.ok(where[k] > 20, `${k} 旁有 ${where[k]} 隻`);
     assert.ok(!where.wreck && !where.plane, '沉船和飛機裡沒有 ' + JSON.stringify(where));
     // 這條機制不能讓牠生不出來：自帶石頭的時候船潛白天 97% 的局遇得到；改成住在礁石側面後約 91%；身體照曲線變大（36×10 像素、夜潛露出 20 像素）後約 86%（矮的平石旁放不下，岩石堆的石腳前面常有礁石擋著）
@@ -1224,7 +1226,7 @@ test('住在礁石洞裡的只出現在礁石的側面：尾巴那一端埋在�
     // 平石旁的那一隻找洞口時會找到旁邊的沉船裡（這兩局身體變大之後真的發生過）：船殼不是礁石
     for (const seed of [7008, 7671]) {
       const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed, false); for (let i = 1; i <= R.CELLS_PER_DIVE; i++) spawnCell(g, i);
-      for (const c of g.cr) if (c.sp === SP.moray) { const L = lmAt(g.seed, c.x + denFace(g.seed, c.x, c.y, s.hw, denOut(s, false)) * (s.hw - denOut(s, false))); assert.ok(!L || (L.type !== 'wreck' && L.type !== 'plane'), `種子 ${seed}：洞口在${L?.type}裡`); }
+      for (const c of g.cr) if (c.sp === SP.moray) { const s = SPECIES[c.sp], L = lmAt(g.seed, c.x + denFace(g.seed, c.x, c.y, s.hw, denOut(s, false)) * (s.hw - denOut(s, false))); assert.ok(!L || (L.type !== 'wreck' && L.type !== 'plane'), `種子 ${seed}：洞口在${L?.type}裡`); }
     }
   } finally { terrainLab.leftBare = true; }
 });
