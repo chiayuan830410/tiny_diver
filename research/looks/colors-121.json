@@ -1,0 +1,261 @@
+[
+ {
+  "key": "n37_redearemp",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：橄欖綠底、鱗片中間淡色、鰓蓋後緣紅、鰭帶橘色",
+  "source": "https://fishesofaustralia.net.au/home/species/2752"
+ },
+ {
+  "key": "n45_anneissia",
+  "changes": [
+   "morphs"
+  ],
+  "note": "顏色很多變：亮黃、橘、橘褐、黑（亮黃配黑）、褐、紫",
+  "drawn": "黃色型",
+  "source": "https://museum.wa.gov.au/online-collections/names/Anneissia-bennetti"
+ },
+ {
+  "key": "f2_orangestripeemp",
+  "changes": [
+   "fast"
+  ],
+  "note": "橘色縱帶可以「關掉」，也會很快變成斑駁的褐色塊",
+  "drawn": "平常的樣子：橘色縱帶看得見",
+  "source": "https://reeflifesurvey.com/species/lethrinus-obsoletus/"
+ },
+ {
+  "key": "n36_broadstripecard",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：白底、深褐色縱帶、尾柄黑點、淡紅色的鰭",
+  "source": "https://fishesofaustralia.net.au/home/species/4464"
+ },
+ {
+  "key": "n37_monomonocle",
+  "changes": [
+   "morphs"
+  ],
+  "note": "體側縱帶從黑到金，有時非常淡（來源沒說是個體差異還是同一隻會變）",
+  "drawn": "成魚、縱帶明顯的",
+  "source": "https://reeflifesurvey.com/species/scolopsis-monogramma/"
+ },
+ {
+  "key": "n37_yellowfinbream",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：淡灰底、金色細紋、黃色的腹鰭臀鰭尾鰭、尾鰭深色邊",
+  "source": "https://en.wikipedia.org/wiki/Acanthopagrus_latus"
+ },
+ {
+  "key": "n39_vittata",
+  "changes": [],
+  "note": "紅色細縱紋的濃淡會不一樣（差別小，沒有另外畫）",
+  "drawn": "半透明身體、紅色細縱紋",
+  "source": "https://invasions.si.edu/nemesis/species_summary/96907"
+ },
+ {
+  "key": "n33_ramosus",
+  "changes": [],
+  "note": "",
+  "drawn": "白到淡褐色的殼、葉狀棘、殼口粉紅",
+  "source": "https://en.wikipedia.org/wiki/Chicoreus_ramosus"
+ },
+ {
+  "key": "n37_yellowtailmonocle",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚體側一條黑褐色縱帶、背上兩條暗褐縱帶；長大後變成黃色縱帶、黃尾",
+  "drawn": "成魚：銀白底、黃色縱帶、黃尾",
+  "source": "https://en.wikipedia.org/wiki/Scolopsis_affinis"
+ },
+ {
+  "key": "n40_roundbellycow",
+  "changes": [
+   "age"
+  ],
+  "note": "大洋表層的幼魚半透明；成魚淡綠灰色帶褐色斑",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/838"
+ },
+ {
+  "key": "n41_striatus",
+  "changes": [],
+  "note": "",
+  "drawn": "粉白底、栗褐色雲斑",
+  "source": "https://en.wikipedia.org/wiki/Conus_striatus"
+ },
+ {
+  "key": "bigeyebream",
+  "changes": [
+   "fast",
+   "age"
+  ],
+  "note": "成魚能很快變出四條寬的黑橫帶；幼魚有三條黑鞍斑、黃尾，黑色隨年紀往背上縮",
+  "drawn": "成魚：銀灰底、背上還有黑帶夾白帶",
+  "source": "https://www.fishbase.se/summary/1869"
+ },
+ {
+  "key": "bicolorblenny",
+  "changes": [
+   "morphs"
+  ],
+  "note": "四種色型：前藍灰後橘、深色背加寬白縱帶、褐身黃頭、全身深灰褐",
+  "drawn": "前藍灰後橘的",
+  "source": "https://fishesofaustralia.net.au/home/species/1903"
+ },
+ {
+  "key": "forktailrabbit",
+  "changes": [
+   "fast",
+   "daynight"
+  ],
+  "note": "睡覺或受驚時變成深淺褐色斑駁、體側七道斜的深色區",
+  "drawn": "平常的藍灰背、銀腹、淡黃細點",
+  "source": "https://fishesofaustralia.net.au/home/species/2214"
+ },
+ {
+  "key": "n37_yellowstripegoat",
+  "changes": [
+   "fast"
+  ],
+  "note": "黑斑會因為變色而變得很淡（來源沒寫多快）",
+  "drawn": "平常的樣子：黃色縱帶、黑斑明顯",
+  "source": "https://fishesofaustralia.net.au/home/species/583"
+ },
+ {
+  "key": "i1_emperorshrimp",
+  "changes": [
+   "daynight",
+   "morphs"
+  ],
+  "note": "顏色常跟寄主一樣：橘紅、紅、黃（很少見），白色從背上一條帶到蓋住大半個背；白天白色素會擴張",
+  "drawn": "橘紅底、背上白帶",
+  "source": "https://en.wikipedia.org/wiki/Zenopontonia_rex"
+ },
+ {
+  "key": "i2_graeffei",
+  "changes": [
+   "age"
+  ],
+  "note": "幼體白、藍黑色帶大的黃色突起，像有毒的多彩葉海蛞蝓；長大後變成淡褐底黑點",
+  "drawn": "成體",
+  "source": "https://en.wikipedia.org/wiki/Pearsonothuria"
+ },
+ {
+  "key": "f5_orangedashgoby",
+  "changes": [
+   "morphs"
+  ],
+  "note": "地區差異：太平洋型體側一排橘色大斑，印度洋型是橘色橫紋連到下方橘帶",
+  "drawn": "太平洋型：上排橘色短線、下方一條橘帶",
+  "source": "https://www.fishbase.se/summary/7246"
+ },
+ {
+  "key": "n36_duskydotty",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "幼魚灰到淡褐；標準體長約 4.3 公分以上變成鮮黃型或深褐型，黃的移到別處會變成褐的",
+  "drawn": "成魚深褐型",
+  "source": "https://fishesofaustralia.net.au/home/species/3456"
+ },
+ {
+  "key": "n42_spottail",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：灰褐背、白腹、體側深色帶、胸鰭第二背鰭尾鰭下葉黑尖",
+  "source": "https://www.fishbase.se/summary/Carcharhinus-sorrah.html"
+ },
+ {
+  "key": "f1_strawberryhind",
+  "changes": [
+   "morphs"
+  ],
+  "note": "葛摩群島有些個體尾巴偏黃",
+  "drawn": "平常的橘紅底、深紅斑、淡色點",
+  "source": "https://en.wikipedia.org/wiki/Cephalopholis_spiloparaea"
+ },
+ {
+  "key": "n32_twostripegoby",
+  "changes": [
+   "morphs"
+  ],
+  "note": "兩條縱帶可以是黑、偏紅或褐橘色",
+  "drawn": "成魚、黑色縱帶",
+  "source": "https://fishesofaustralia.net.au/home/species/173"
+ },
+ {
+  "key": "n40_ambonscorp",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "顏色和花紋能大幅改變來配合環境（來源沒寫多快）",
+  "drawn": "常見的黑褐和紅褐雜斑",
+  "source": "https://en.wikipedia.org/wiki/Pteroidichthys_amboinensis"
+ },
+ {
+  "key": "n42_hardyhead",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：綠灰背、銀色縱帶、上緣一條亮藍線",
+  "source": "https://fishesofaustralia.net.au/home/species/4630"
+ },
+ {
+  "key": "n43_cyanomos",
+  "changes": [
+   "morphs"
+  ],
+  "note": "地區差異：背鰭後段和尾鰭內側有的透明、有的黃",
+  "drawn": "深灰褐色、背鰭後端白、尾鰭黃帶黑邊",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/30.html"
+ },
+ {
+  "key": "cornet",
+  "changes": [
+   "daynight"
+  ],
+  "note": "夜裡變成一段一段的寬橫帶",
+  "drawn": "白天的綠背、藍點線、銀腹",
+  "source": "https://www.fishbase.se/summary/5444"
+ },
+ {
+  "key": "n44_solorjaw",
+  "changes": [
+   "morphs"
+  ],
+  "note": "大多是黃褐、紅褐雜斑；偶爾有幾乎全黃的個體",
+  "drawn": "常見的雜斑型",
+  "source": "https://mapress.com/zt/article/download/zootaxa.4196.2.6/9427/9438"
+ },
+ {
+  "key": "falsecleaner",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "幼魚黑色、背上一條藍線；體色也會跟著當地的裂唇魚不同（來源沒說是哪些顏色，沒有另外畫）",
+  "drawn": "成魚：前白後藍、一條黑縱帶",
+  "source": "https://en.wikipedia.org/wiki/False_cleanerfish"
+ },
+ {
+  "key": "n37_sidespotgoat",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：粉紅灰、黑斑後接白斑、第二背鰭基部黑",
+  "source": "https://fishesofaustralia.net.au/home/species/593"
+ },
+ {
+  "key": "n37_bandtailgoat",
+  "changes": [
+   "daynight",
+   "morphs"
+  ],
+  "note": "顏色非常多變，可以帶紅色或不規則斑塊；褐到紅的雜斑夜裡特別明顯",
+  "drawn": "白天的樣子：灰褐背、深色縱帶",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/mullidae/11.html"
+ }
+]
