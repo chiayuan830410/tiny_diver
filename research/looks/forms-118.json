@@ -1,0 +1,686 @@
+[
+ {
+  "key": "oriental",
+  "form": "幼魚（背鰭後端有黑眼斑）",
+  "kind": "age",
+  "rows": [
+   "...yyyy..",
+   "..kwnnkk.",
+   ".skwyykky",
+   "ssewnnnky",
+   ".skwyyyky",
+   "..kwnnnyy",
+   "...wyyyy.",
+   "...yyyy.."
+  ],
+  "pal": {
+   "y": "#f0c020",
+   "n": "#a8741c",
+   "w": "#f4f4ec",
+   "k": "#111",
+   "s": "#a8b4c0",
+   "e": "#8a96a4"
+  },
+  "hw": 4.5,
+  "hh": 4,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Chaetodon_auripes",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "i2_fireurchin",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "w.w.w.",
+   "rrrbrr",
+   ".rrrr."
+  ],
+  "pal": {
+   "r": "#7a4a2c",
+   "w": "#f0f0f0",
+   "b": "#3a60c0"
+  },
+  "hw": 3,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Asthenosoma_varium",
+  "note": "來源只說體色有橘、紅、褐、紫，偶爾米色或綠色，沒有比例"
+ },
+ {
+  "key": "i2_fireurchin",
+  "form": "紫色型",
+  "kind": "morphs",
+  "rows": [
+   "w.w.w.",
+   "rrrbrr",
+   ".rrrr."
+  ],
+  "pal": {
+   "r": "#6a3070",
+   "w": "#f0f0f0",
+   "b": "#3a60c0"
+  },
+  "hw": 3,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Asthenosoma_varium",
+  "note": "同上"
+ },
+ {
+  "key": "i2_fireurchin",
+  "form": "橘色型",
+  "kind": "morphs",
+  "rows": [
+   "w.w.w.",
+   "rrrbrr",
+   ".rrrr."
+  ],
+  "pal": {
+   "r": "#e0702c",
+   "w": "#f0f0f0",
+   "b": "#3a60c0"
+  },
+  "hw": 3,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Asthenosoma_varium",
+  "note": "同上"
+ },
+ {
+  "key": "n41_lopha",
+  "form": "淺紫型",
+  "kind": "morphs",
+  "rows": [
+   "l.l.l.l.",
+   "dldldldl",
+   ".p.p.p.p"
+  ],
+  "pal": {
+   "l": "#c8a4d4",
+   "p": "#a078b4",
+   "d": "#4a2a58"
+  },
+  "hw": 4,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Lopha_cristagalli",
+  "note": "來源說殼從深紫到淺紫"
+ },
+ {
+  "key": "n41_lopha",
+  "form": "長滿紅色海綿的",
+  "kind": "morphs",
+  "rows": [
+   "l.l.l.l.",
+   "dldldldl",
+   ".p.p.p.p"
+  ],
+  "pal": {
+   "l": "#d8503a",
+   "p": "#a8302a",
+   "d": "#3a1a30"
+  },
+  "hw": 4,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://picture-worl.org/mollusque-nouvelle-caledonie-lopha-cristagalli-linnaeus-1758.html",
+  "note": "紅色是殼上附生的海綿，不是殼本身的顏色"
+ },
+ {
+  "key": "n38_tenue",
+  "form": "白底淡紫斑型（澳洲西北）",
+  "kind": "morphs",
+  "rows": [
+   ".r.goo.",
+   "oolooll",
+   "pypopyp",
+   ".opopop"
+  ],
+  "pal": {
+   "o": "#f0ece4",
+   "p": "#7a2a9a",
+   "r": "#e88a3a",
+   "g": "#f0ece0",
+   "l": "#c8b0dc",
+   "y": "#f08a28"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.seaslug.world/species/ceratosoma_tenue",
+  "note": ""
+ },
+ {
+  "key": "n38_tenue",
+  "form": "黃綠型（坦尚尼亞）",
+  "kind": "morphs",
+  "rows": [
+   ".r.goo.",
+   "oyoobyo",
+   "popopop",
+   ".yoyoyo"
+  ],
+  "pal": {
+   "o": "#a8b048",
+   "p": "#7a2a9a",
+   "r": "#8a3a50",
+   "g": "#8a2a40",
+   "y": "#e8dc58",
+   "b": "#3ab8b0"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.seaslug.world/species/ceratosoma_tenue",
+  "note": ""
+ },
+ {
+  "key": "n38_tenue",
+  "form": "橘褐底白斑型（澳洲東岸）",
+  "kind": "morphs",
+  "rows": [
+   ".r.gwo.",
+   "ooowowo",
+   "popopop",
+   ".wwwwww"
+  ],
+  "pal": {
+   "o": "#a8683c",
+   "w": "#f4efe2",
+   "p": "#7a2a9a",
+   "r": "#a03a80",
+   "g": "#f0ece0"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.seaslug.world/species/ceratosoma_tenue",
+  "note": ""
+ },
+ {
+  "key": "n38_gardineri",
+  "form": "深褐色型",
+  "kind": "morphs",
+  "rows": [
+   "bkkkb",
+   "kkbkk"
+  ],
+  "pal": {
+   "k": "#3a2618",
+   "b": "#4a90f0"
+  },
+  "hw": 2.5,
+  "hh": 1,
+  "share": null,
+  "source": "https://en.seaslug.world/species/tubulophilinopsis_gardineri",
+  "note": ""
+ },
+ {
+  "key": "n38_gardineri",
+  "form": "頭楯有白斑型",
+  "kind": "morphs",
+  "rows": [
+   "bwkkb",
+   "kkbkk"
+  ],
+  "pal": {
+   "k": "#121420",
+   "b": "#4a90f0",
+   "w": "#f0f0ec"
+  },
+  "hw": 2.5,
+  "hh": 1,
+  "share": null,
+  "source": "https://en.seaslug.world/species/tubulophilinopsis_gardineri",
+  "note": ""
+ },
+ {
+  "key": "catfish",
+  "form": "大型成魚（條紋變淡）",
+  "kind": "age",
+  "rows": [
+   ".kkkkkkk....",
+   "kyyyyyyyykk.",
+   "bekkkkkkkkkk",
+   ".wyyyyyy...."
+  ],
+  "pal": {
+   "k": "#5a4a3c",
+   "y": "#8c7a5c",
+   "w": "#c8bca8",
+   "b": "#d8c8a0",
+   "e": "#fff"
+  },
+  "hw": 6,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2766",
+  "note": "主圖是遊戲裡「鯰球」的幼魚：條紋鮮明。大型成魚單獨或約 20 尾小群"
+ },
+ {
+  "key": "harlequinsweet",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".bwb.w",
+   "bebwbn",
+   "wbwbb.",
+   ".bbw.w"
+  ],
+  "pal": {
+   "w": "#f6eed8",
+   "n": "#7a4a28",
+   "e": "#000",
+   "b": "#7a4a28"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/haemulidae/02.html",
+  "note": "照來源照片裡 2.7 公分（標準體長）的幼魚算大小"
+ },
+ {
+  "key": "leopardray",
+  "form": "幼魚（黃底、分開的深色斑點）",
+  "kind": "age",
+  "rows": [
+   "......nmn...................",
+   "....nnmnnmn.................",
+   "..nemnnmnnmnn...............",
+   ".nnmnnmnnmnnmnnmkwkkwkkwkkwk",
+   ".nnnmnnmnnmn................"
+  ],
+  "pal": {
+   "n": "#d8c070",
+   "m": "#4a3220",
+   "k": "#1e1814",
+   "w": "#e4dccc",
+   "e": "#000"
+  },
+  "hw": 14,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Reticulate_whipray",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "longlongnose",
+  "form": "全黑型",
+  "kind": "morphs",
+  "rows": [
+   "....yyyy.",
+   "...kkyyy.",
+   "sssekyyyt",
+   "...wwyyyt",
+   "....wyyk.",
+   ".....yy.."
+  ],
+  "pal": {
+   "y": "#241f1c",
+   "k": "#141210",
+   "w": "#2c2724",
+   "s": "#4a4642",
+   "t": "#5a5650",
+   "e": "#8a8a86"
+  },
+  "hw": 4.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/425",
+  "note": "來源說很少見，沒有比例"
+ },
+ {
+  "key": "longlongnose",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "....yyyy.",
+   "...kkyyy.",
+   "sssekyyyt",
+   "...wwyyyt",
+   "....wyyk.",
+   ".....yy.."
+  ],
+  "pal": {
+   "y": "#7a5a28",
+   "k": "#2a2a2a",
+   "w": "#eceeec",
+   "s": "#aab2ba",
+   "t": "#e8eef0",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Forcipiger_longirostris",
+  "note": "來源說黃色有時是褐色，沒有比例"
+ },
+ {
+  "key": "n41_sarcophyton",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".gggggg.",
+   "gpgpgpgg",
+   "...ss...",
+   "...ss..."
+  ],
+  "pal": {
+   "g": "#8a6a48",
+   "p": "#e8dcb8",
+   "s": "#a89070"
+  },
+  "hw": 4,
+  "hh": 2,
+  "share": null,
+  "source": "https://aquarium.org/animals/sarcophyton-coral/",
+  "note": "來源講的是肉質軟珊瑚屬：褐、米、黃、綠、奶油色"
+ },
+ {
+  "key": "n41_sarcophyton",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   ".gggggg.",
+   "gpgpgpgg",
+   "...ss...",
+   "...ss..."
+  ],
+  "pal": {
+   "g": "#c8b048",
+   "p": "#f0e4a0",
+   "s": "#c0ac78"
+  },
+  "hw": 4,
+  "hh": 2,
+  "share": null,
+  "source": "https://aquarium.org/animals/sarcophyton-coral/",
+  "note": "同上"
+ },
+ {
+  "key": "pixyhawk",
+  "form": "橘紅斑型",
+  "kind": "morphs",
+  "rows": [
+   "..nwnwn.",
+   "wewrwrwr",
+   ".wnwnwnw"
+  ],
+  "pal": {
+   "w": "#f4e8dc",
+   "n": "#e05a28",
+   "r": "#f08850",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/437",
+  "note": ""
+ },
+ {
+  "key": "pixyhawk",
+  "form": "灰褐斑型",
+  "kind": "morphs",
+  "rows": [
+   "..nwnwn.",
+   "wewrwrwr",
+   ".wnwnwnw"
+  ],
+  "pal": {
+   "w": "#f4e8dc",
+   "n": "#6a5e54",
+   "r": "#a09080",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/437",
+  "note": ""
+ },
+ {
+  "key": "n34_yellowspotjack",
+  "form": "幼魚（銀灰、金點很少）",
+  "kind": "age",
+  "rows": [
+   "..sss..t",
+   ".syssst.",
+   "sessyst.",
+   ".wwwwst.",
+   "...w...t"
+  ],
+  "pal": {
+   "y": "#f0c030",
+   "s": "#bccaca",
+   "w": "#e8ecee",
+   "t": "#a8b0b0",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4261",
+  "note": "來源：10～12 公分以下全身銀灰、只有幾個金點；照 11 公分算大小"
+ },
+ {
+  "key": "n44_brassychub",
+  "form": "幼魚（深淺斑駁）",
+  "kind": "age",
+  "rows": [
+   "....ffffff.....",
+   "..bdbbdbbdbb..f",
+   ".dbbdbbdbbdbbff",
+   "bebdbbdbbdbbdf.",
+   "gbbbdbbdbbdbbff",
+   ".wwdwwdwwdww..f",
+   "....ff.ffff...."
+  ],
+  "pal": {
+   "b": "#8a9294",
+   "g": "#b8964a",
+   "w": "#c8ccc8",
+   "f": "#6a7480",
+   "e": "#000",
+   "d": "#5a6062"
+  },
+  "hw": 7.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/kyphosus-vaigiensis/",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "n32_yellowbarparrot",
+  "form": "終期相雄魚",
+  "kind": "sex",
+  "rows": [
+   "...aaaaaaa..",
+   ".bagggggga.t",
+   "bevvvgpgpggt",
+   "blllgpgpgggt",
+   "bbbbpgpgpggt",
+   "..ggggggga.t",
+   "....aa.aa..."
+  ],
+  "pal": {
+   "t": "#2f7ab0",
+   "e": "#000",
+   "b": "#3a80d0",
+   "v": "#5a3a9a",
+   "l": "#a8e0d8",
+   "g": "#3aa898",
+   "p": "#c89a90",
+   "a": "#2f8ac0"
+  },
+  "hw": 6,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/scarus-dimidiatus/",
+  "note": "有來源的是：吻部藍、眼後一條紫藍帶、帶子下面一條淺色。身體藍綠色和鰭的顏色來源沒寫，是 Claude 照一般印象畫的 ※"
+ },
+ {
+  "key": "n38_pacifica",
+  "form": "身上有黑線藍心的",
+  "kind": "morphs",
+  "rows": [
+   "k..kb",
+   "okoo.",
+   "obkob"
+  ],
+  "pal": {
+   "o": "#f4923a",
+   "k": "#111111",
+   "b": "#7ab0f0"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Thecacera_pacifica",
+  "note": "來源說「有些個體」，沒有比例"
+ },
+ {
+  "key": "n38_ocellatus",
+  "form": "淡綠色型",
+  "kind": "morphs",
+  "rows": [
+   "pcbcc",
+   "cocco",
+   "pccbc"
+  ],
+  "pal": {
+   "c": "#b4cc98",
+   "o": "#4a7a40",
+   "b": "#5a86c0",
+   "p": "#8a4a98"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.seaslug.world/species/plakobranchus_ocellatus",
+  "note": ""
+ },
+ {
+  "key": "n38_ocellatus",
+  "form": "淡褐色型",
+  "kind": "morphs",
+  "rows": [
+   "pcbcc",
+   "cocco",
+   "pccbc"
+  ],
+  "pal": {
+   "c": "#c0a078",
+   "o": "#6a9a50",
+   "b": "#5a86c0",
+   "p": "#8a4a98"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.seaslug.world/species/plakobranchus_ocellatus",
+  "note": ""
+ },
+ {
+  "key": "n43_amboinensis",
+  "form": "幼魚（背鰭後段藍邊黑眼斑）",
+  "kind": "age",
+  "rows": [
+   "..yyyb.",
+   ".eyybkb",
+   "ymydyb.",
+   ".yydyyy",
+   "..yyy.."
+  ],
+  "pal": {
+   "y": "#f0d458",
+   "d": "#d0ac3c",
+   "k": "#18182c",
+   "m": "#b48cc0",
+   "e": "#000",
+   "b": "#5a90e0"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2336",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫；有些成年雄魚也留著眼斑"
+ },
+ {
+  "key": "n43_amboinensis",
+  "form": "淡紫色型",
+  "kind": "morphs",
+  "rows": [
+   "..yyyy.",
+   ".eykyyy",
+   "ymydyd.",
+   ".yydyyy",
+   "..yyy.."
+  ],
+  "pal": {
+   "y": "#c8b4d0",
+   "d": "#a08cb0",
+   "k": "#4a3a50",
+   "m": "#7a60a8",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2336",
+  "note": ""
+ },
+ {
+  "key": "bullethead",
+  "form": "初期相（雌魚）",
+  "kind": "sex",
+  "rows": [
+   "...ddddddd..",
+   ".rrrrrddddwt",
+   "rerrrdvddwwt",
+   "rrrrddddwkwt",
+   "rrrrrdvddwwt",
+   ".rrrrddddd.t",
+   "...ddddddd.."
+  ],
+  "pal": {
+   "t": "#7a4a3c",
+   "e": "#000",
+   "r": "#a8745c",
+   "d": "#5e3a30",
+   "v": "#f0ece4",
+   "w": "#ece4d8",
+   "k": "#18100e"
+  },
+  "hw": 6,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/396",
+  "note": "尾柄的白塊「常常有」，也有全身一色的"
+ },
+ {
+  "key": "bullethead",
+  "form": "幼魚（深褐和白的縱紋）",
+  "kind": "age",
+  "rows": [
+   "...ddddddd..",
+   ".wwwwwwwww.d",
+   "dedddddddddd",
+   "wwwwwwwwwwwd",
+   "dddddddddddd",
+   ".wwwwwwwww.d",
+   "...ddddddd.."
+  ],
+  "pal": {
+   "e": "#000",
+   "d": "#4a3020",
+   "w": "#f0e8da"
+  },
+  "hw": 6,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/396",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ }
+]

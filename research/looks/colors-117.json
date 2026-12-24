@@ -1,0 +1,252 @@
+[
+ {
+  "key": "n36_fingereddragonet",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚第一背鰭的棘有長絲，雌魚的短；顏色沒寫有不同",
+  "drawn": "成魚、背鰭絲短的（雌魚）",
+  "source": "https://www.fao.org/4/y0870e/y0870e23.pdf"
+ },
+ {
+  "key": "sailfinsnap",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚灰白色、體側中間一條鑲白邊的黑色寬縱帶從吻到尾端，背鰭臀鰭有黃色長絲；成魚黃底藍縱線",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/578"
+ },
+ {
+  "key": "cowfish",
+  "changes": [
+   "morphs"
+  ],
+  "note": "體色從綠、橄欖綠到淡黃、橘色都有，帶藍或白點；幼魚有沒有不同：unknown",
+  "drawn": "黃色型",
+  "source": "https://fishesofaustralia.net.au/home/species/837"
+ },
+ {
+  "key": "n31_ferrugata",
+  "changes": [],
+  "note": "unknown（成魚只查到一種樣子；幼魚、雌雄的差別沒查到）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Centropyge_ferrugata"
+ },
+ {
+  "key": "pectoralcleaner",
+  "changes": [
+   "morphs"
+  ],
+  "note": "前半身通常黃或紅，會變；幼魚的樣子沒查到（unknown）",
+  "drawn": "成魚、前半身黃色型",
+  "source": "https://reeflifesurvey.com/species/labroides-pectoralis/"
+ },
+ {
+  "key": "n34_leopardmoray",
+  "changes": [],
+  "note": "unknown（成魚只查到一種樣子；幼魚沒查到）",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/4926"
+ },
+ {
+  "key": "meyeri",
+  "changes": [],
+  "note": "unknown（成魚只查到一種樣子；來源有幼魚照片但沒有文字描述）",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/chaetodon-meyeri/"
+ },
+ {
+  "key": "checkerboard",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "雌魚黑白格紋、黃頭帶粉紅線、背上兩塊黃斑和一塊黑斑、黃尾；雄魚綠底深藍格紋、藍尾、背上一塊黃斑；幼魚是黑白塊斑、背鰭有黃圈眼斑",
+  "drawn": "雌魚（初期相）",
+  "source": "https://reeflifesurvey.com/species/halichoeres-hortulanus/"
+ },
+ {
+  "key": "goldtrigger",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚臉頰一塊藍色、鰭黃邊；雌魚沒有藍臉頰、鰭邊褐色",
+  "drawn": "雄魚",
+  "source": "https://en.wikipedia.org/wiki/Gilded_triggerfish"
+ },
+ {
+  "key": "n34_longspineporc",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚在外海漂的時候腹面有深色點，移到近岸後消失",
+  "drawn": "成魚",
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/balloonfish"
+ },
+ {
+  "key": "n37_brownstripesnap",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚和亞成魚的縱帶比成魚寬、比較黑",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/569"
+ },
+ {
+  "key": "ribbon",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚黑色、黃背鰭；雄魚藍色、黃吻黃背鰭（65～94 公分）；雌魚全黃或後段帶藍（到約 130 公分）",
+  "drawn": "雄魚（SPEC 指定）",
+  "source": "https://en.wikipedia.org/wiki/Ribbon_eel"
+ },
+ {
+  "key": "canarywrasse",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚背鰭兩個黑點、尾柄再一個；成熟雌魚和年輕雄魚只剩背鰭兩個；成熟雄魚只剩前面一個、臉上有淡綠到粉紅紋",
+  "drawn": "成熟雌魚（背鰭兩個黑點）",
+  "source": "https://en.wikipedia.org/wiki/Halichoeres_chrysus"
+ },
+ {
+  "key": "f1_peacocksole",
+  "changes": [],
+  "note": "unknown（只查到一種樣子，底色從紅褐到淡褐；會不會隨底質變色沒查到）",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/4721"
+ },
+ {
+  "key": "f4_macarellus",
+  "changes": [],
+  "note": "unknown（只查到一種樣子；其他變化沒查到）",
+  "drawn": "成魚",
+  "source": "https://fishbase.se/summary/993"
+ },
+ {
+  "key": "n37_lessonsweet",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚三條寬黑縱帶、中間夾黃白色窄帶；成魚白底、上半身四條深褐縱帶",
+  "drawn": "成魚",
+  "source": "https://picture-worl.org/actinopterygien-nouvelle-caledonie-4a-plectorhinchus-lessonii-cuvier-1830.html"
+ },
+ {
+  "key": "n42_yellowstripescad",
+  "changes": [],
+  "note": "unknown（只查到一種樣子；幼魚沒查到）",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2989"
+ },
+ {
+  "key": "pshrimp",
+  "changes": [
+   "morphs"
+  ],
+  "note": "黃白底，花紋從淺褐到紫褐、橘褐都有",
+  "drawn": "橘褐色型",
+  "source": "https://en.wikipedia.org/wiki/Tiger_pistol_shrimp"
+ },
+ {
+  "key": "n44_vittata",
+  "changes": [],
+  "note": "unknown（只查到一種樣子；晚上會不會變色沒查到）",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/myripristis-vittata/"
+ },
+ {
+  "key": "mirror",
+  "changes": [],
+  "note": "unknown（成魚只查到一種樣子；幼魚沒查到）",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/chaetodon-speculum/"
+ },
+ {
+  "key": "i1_anemonehermit",
+  "changes": [],
+  "note": "來源說雌雄外觀相同；幼體沒查到（unknown）",
+  "drawn": "成體",
+  "source": "https://en.wikipedia.org/wiki/Dardanus_pedunculatus"
+ },
+ {
+  "key": "f3_exquisitefairy",
+  "changes": [
+   "sex",
+   "morphs",
+   "fast"
+  ],
+  "note": "雌魚和幼魚偏紅、吻端白點；雄魚橄欖綠背、頭上藍線、鰭帶紅。太平洋和印度洋的個體顏色不同，但來源沒寫差在哪，所以沒畫地區型；雄魚求偶時會顯出紫色花紋",
+  "drawn": "雌魚（SPEC 指定）",
+  "source": "https://animaldiversity.org/accounts/Cirrhilabrus_exquisitus"
+ },
+ {
+  "key": "thicklip",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "雌魚前銀後黑、中間白色斜帶；雄魚綠色、頭上粉紅花紋；幼魚同雌魚但尾鰭黃（維基寫橘）",
+  "drawn": "雌魚（初期相）",
+  "source": "https://reeflifesurvey.com/species/hemigymnus-melapterus/"
+ },
+ {
+  "key": "n35_tanfaceparrot",
+  "changes": [
+   "age"
+  ],
+  "note": "尾柄淡綠斑約 15 公分以上就有，臉上黃褐色約 20 公分以上才有；雌雄同色（FAO），更小的幼魚沒查到",
+  "drawn": "成魚",
+  "source": "https://www.wikiwand.com/en/articles/Chlorurus_frontalis"
+ },
+ {
+  "key": "n37_goldbandfus",
+  "changes": [],
+  "note": "unknown（只查到一種樣子；晚上會不會變色沒查到）",
+  "drawn": "成魚",
+  "source": "https://www.fao.org/docrep/pdf/009/t0046e/T0046E08.pdf"
+ },
+ {
+  "key": "n42_torpedoscad",
+  "changes": [],
+  "note": "unknown（只查到一種樣子；幼魚沒查到）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Torpedo_scad"
+ },
+ {
+  "key": "n31_wiebeli",
+  "changes": [],
+  "note": "unknown（成魚只查到一種樣子；幼魚沒查到）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Chaetodon_wiebeli"
+ },
+ {
+  "key": "macolor",
+  "changes": [
+   "age"
+  ],
+  "note": "約 20 公分以下的幼魚上黑下白、背上有白斑、體側一條黑帶；成魚全身黑",
+  "drawn": "成魚",
+  "source": "https://www.fao.org/docrep/pdf/009/ac481e/ac481e34.pdf"
+ },
+ {
+  "key": "n38_speciosa",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色從淡褐到近黑、白點大小不一，側足邊緣有黑、藍、橘黃的花紋，每隻不一定都有",
+  "drawn": "深褐色型（SPEC 指定）",
+  "source": "https://www.seaslugforum.net/showall/philspec"
+ },
+ {
+  "key": "runner",
+  "changes": [],
+  "note": "unknown（只查到一種樣子；幼魚沒查到）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Rainbow_runner"
+ }
+]
