@@ -1,0 +1,491 @@
+[
+ {
+  "key": "n39_heraldica",
+  "form": "雄蟹（身體是細長的三角形）",
+  "kind": "sex",
+  "rows": [
+   "...l.",
+   ".eg..",
+   "ggwgg",
+   ".eg..",
+   "...l."
+  ],
+  "pal": {
+   "g": "#4a9a40",
+   "w": "#e8f0d8",
+   "l": "#3a7a30",
+   "e": "#111111"
+  },
+  "share": null,
+  "source": "https://crabs-japan.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=33603",
+  "hw": 2.5,
+  "hh": 2.5
+ },
+ {
+  "key": "n39_heraldica",
+  "form": "偏黃的型",
+  "kind": "morphs",
+  "rows": [
+   "..l.l",
+   ".egg.",
+   "ggwgg",
+   ".egg.",
+   "..l.l"
+  ],
+  "pal": {
+   "g": "#b0a840",
+   "w": "#f0ecc8",
+   "l": "#8a8230",
+   "e": "#111111"
+  },
+  "share": null,
+  "source": "https://www.jungledragon.com/image/45075/halimeda_decorator_crab_-_huenia_heraldica.html",
+  "hw": 2.5,
+  "hh": 2.5
+ },
+ {
+  "key": "n43_selene",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...yyyy.",
+   ".kwwkkk.",
+   ".kwwwkky",
+   "wewwwwky",
+   ".kwwwwky",
+   ".kwwwwk.",
+   "..yyyy.."
+  ],
+  "pal": {
+   "w": "#f8f8f4",
+   "y": "#f0a830",
+   "k": "#101010",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://koreascience.kr/article/JAKO202427157678858.pdf",
+  "hw": 4.0,
+  "hh": 3.5
+ },
+ {
+  "key": "n43_nippon",
+  "form": "幼魚（背鰭後半有眼斑）",
+  "kind": "age",
+  "rows": [
+   "..nnnwk.",
+   ".cccccn.",
+   ".ceccccn",
+   "ccccccnn",
+   ".cccccnn",
+   ".ccccnn.",
+   "..nnnn.."
+  ],
+  "pal": {
+   "c": "#d8c8a4",
+   "n": "#6a4c34",
+   "k": "#101010",
+   "w": "#f4f0e4",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Chaetodon_nippon",
+  "note": "來源沒寫幼魚多長，用成魚的大小畫",
+  "hw": 4.0,
+  "hh": 3.5
+ },
+ {
+  "key": "epaulette",
+  "form": "幼鯊（深淺相間的橫帶）",
+  "kind": "age",
+  "rows": [
+   ".n..n....",
+   "nekwknkwk",
+   "..n..n..."
+  ],
+  "pal": {
+   "n": "#e8dcc0",
+   "k": "#3a2a20",
+   "w": "#f4f0e8",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Epaulette_shark",
+  "note": "剛孵化 14～16 公分，照 15 公分算是 9 像素；胸鰭後的眼斑在這個大小畫不出來",
+  "hw": 4.5,
+  "hh": 1.5
+ },
+ {
+  "key": "swallowtail",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..yyyy.k",
+   ".yyyyybk",
+   "wewwwwb.",
+   ".wwwwwbk",
+   "..www..k"
+  ],
+  "pal": {
+   "y": "#f0d030",
+   "w": "#dce6ee",
+   "b": "#9ac4e0",
+   "k": "#1a1a1a",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/650",
+  "hw": 4.0,
+  "hh": 2.5
+ },
+ {
+  "key": "highfin",
+  "form": "幼魚（黃褐底、黑點、大塊白斑）",
+  "kind": "age",
+  "rows": [
+   "..nwwn.",
+   ".nkwnn.",
+   "enwnnwk",
+   ".nnnwn.",
+   "..n.k.."
+  ],
+  "pal": {
+   "n": "#a88848",
+   "k": "#141210",
+   "w": "#f8f6f0",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fao.org/docrep/pdf/009/t0540e/t0540e27.pdf",
+  "note": "來源給的幼魚體長是 4～8 公分（標準長），用 7 公分算是 7 像素",
+  "hw": 3.5,
+  "hh": 2.5
+ },
+ {
+  "key": "f3_peacockrazor",
+  "form": "幼魚（枯葉色、背鰭前端像旗子）",
+  "kind": "age",
+  "rows": [
+   "..n.........",
+   ".nn.........",
+   ".nnnnnnnn...",
+   ".nnnwkwwkwn.",
+   "nenrnnrnnrnt",
+   "nnnrnnrnnrnt",
+   ".nnrnnrnnrn.",
+   "..nnnnnnnn..",
+   "...kkkkkk..."
+  ],
+  "pal": {
+   "n": "#8a5c34",
+   "r": "#6a4224",
+   "w": "#f4ecd8",
+   "k": "#141010",
+   "t": "#d8c8a0",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/296",
+  "note": "來源沒寫幼魚多長，用成魚的大小畫；也有白底深色橫帶的幼魚",
+  "hw": 6.0,
+  "hh": 4.5
+ },
+ {
+  "key": "n33_trapezia",
+  "form": "粉紅底橘點型",
+  "kind": "morphs",
+  "rows": [
+   "gwrg",
+   "rwrw"
+  ],
+  "pal": {
+   "w": "#f4b8b0",
+   "r": "#e87028",
+   "g": "#40a060"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Trapezia_rufopunctata",
+  "hw": 2.0,
+  "hh": 1
+ },
+ {
+  "key": "n36_mossambgoby",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".err.",
+   "rrrrp",
+   ".ppp."
+  ],
+  "pal": {
+   "r": "#8a5a38",
+   "p": "#b08a64",
+   "e": "#a82014"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2268",
+  "hw": 2.5,
+  "hh": 1.5
+ },
+ {
+  "key": "n36_mossambgoby",
+  "form": "偏綠色型",
+  "kind": "morphs",
+  "rows": [
+   ".err.",
+   "rrrrp",
+   ".ppp."
+  ],
+  "pal": {
+   "r": "#7a9a58",
+   "p": "#b0c090",
+   "e": "#a82014"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2268",
+  "hw": 2.5,
+  "hh": 1.5
+ },
+ {
+  "key": "n37_bigspotgr",
+  "form": "幼魚（斑點又大又少、尾鰭黑）",
+  "kind": "age",
+  "rows": [
+   "..ngwn.",
+   ".gnngg.",
+   "eggwgkk",
+   ".nggnnk",
+   "..g.g.."
+  ],
+  "pal": {
+   "n": "#4a3022",
+   "g": "#ccc6b8",
+   "w": "#fbfbf6",
+   "k": "#1a1614",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fao.org/docrep/pdf/009/t0540e/t0540e27.pdf",
+  "note": "來源給的幼魚體長是 5～7 公分（標準長），用 7 公分算是 7 像素",
+  "hw": 3.5,
+  "hh": 2.5
+ },
+ {
+  "key": "n38_rubrolineata",
+  "form": "全紫型",
+  "kind": "morphs",
+  "rows": [
+   "v.pvp",
+   "vvvvp"
+  ],
+  "pal": {
+   "v": "#a058c0",
+   "p": "#d8a8e0"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Coryphellina_rubrolineata",
+  "hw": 2.5,
+  "hh": 1
+ },
+ {
+  "key": "mahi",
+  "form": "雌魚（額頭比較圓、比較低）",
+  "kind": "sex",
+  "rows": [
+   "......bBbbBbbBbbBb......",
+   "...bbbbbbbbbbbbbbbbbb..y",
+   ".ggggggggggggggggggggbyy",
+   "ggegcggggcgggcggcggggyy.",
+   ".gggggcyggggcgggcgggyyy.",
+   "..yyyyyyycyyyyyyyyy...yy",
+   "....yyyyyyyyyyy........y",
+   ".....cc..yyyyyyyy......."
+  ],
+  "pal": {
+   "b": "#2a6ab0",
+   "B": "#1e4e90",
+   "g": "#5ab068",
+   "c": "#2a90b8",
+   "y": "#e8d040",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dolphinfish",
+  "hw": 12.0,
+  "hh": 4.0
+ },
+ {
+  "key": "honeycomb",
+  "form": "黑底細白網紋（小隻的、濁水裡的）",
+  "kind": "morphs",
+  "rows": [
+   "..............ffffffffffffffffffffff",
+   ".............fkkwkkkwkkkwkkkwwkkkwkk",
+   "..........wkwwwwwwwwkwwwkwwwkkwkwwww",
+   "........kwkkkwkkkwkkkkwkkkwkkkkwkkkw",
+   "......kkkwkkkwkkkwkkkkwkkkwkkkkwkkkw",
+   "....wwkkkwkkkwkkkwwkkwwkkkwwkkwwkkww",
+   "..wwieiwwkwwwwwwwkkwwkkwwwkkwwwkwwwk",
+   ".kwkkkkwkkkwkkkwkkkkwkkkwkkkkwkkkwkk",
+   "kkwkkkkwkkkwkkkkwkkkwkkkwkkkkwkkkwkk",
+   "kwwwkkwwkkkwwkkwwkkwwkkkwwkkwwwkwwww",
+   "mmmmmmmmwwwkkwwwkwwkkwwwkkwwkkwwkkkw",
+   "wkkkwkkkkwkkkkwkkkwkkkwkkkwkkkkwkkkw",
+   ".kkkwkkkkwkkkwkkkkwkkkwkkkkwkkkwkkkw",
+   "......kkwwwkwwwkkwwkkwwkkkwwwkwwwkww",
+   "..........kwkkkwwkkwwkkwwwkkkwkkkwkk",
+   "............kkkkkkkkwkkkwkkkkwkkkwkk",
+   ".............kkwkkkkwkkkwkkkkwkkkwkk",
+   "...............wwwkwwwkwwwwwwwkkwwwk"
+  ],
+  "pal": {
+   "w": "#f0ecd8",
+   "k": "#1a1a1a",
+   "f": "#8a8878",
+   "m": "#8a5a50",
+   "e": "#000",
+   "i": "#e8e0c0"
+  },
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/gymnothorax-favagineus/",
+  "hw": 18.0,
+  "hh": 9.0
+ },
+ {
+  "key": "yellowedge",
+  "form": "幼魚（鮮黃底、褐色大斑）",
+  "kind": "age",
+  "rows": [
+   "............fffffffffffffffffff",
+   ".........nnnnnnnmmmmmmnnnnmmmnm",
+   ".......mmnnnnnnnmmnnnmmmnmmmnnn",
+   ".....nmmmmmmmmmnmmmnnmmmnmmmnmm",
+   "...nnnnnnmmmmmmnmmnnnnnnnmmnnmm",
+   "..noeomnnnmmmmnnnnmmmnnnnnnnnnn",
+   ".nnnnnnnmmnmmmnnmmmmmnnmmmnnnnn",
+   "nnnnnnnmmmnmmmnmmmmmnnnmmmmmmnn",
+   "nnnnnnnnmmnkknnmmmnnnnnnmnmmmnn",
+   "dddddddnnnnkkmmnnmnnnmmnnmmmmnn",
+   ".nmnnnnnmmnnnmmnmmmnmmmnnmmmnmn",
+   ".....nnnmmmnnnnnmmmnnmmnnmmnmmm",
+   "........mmnnnnmmnnnnmnnnnnnnmmm",
+   "..........nnmnmmmnnmmmnmmnmnnnn",
+   "...........mmmmmmnnmmnmmmmmmnmm",
+   ".............mnnmmnnnnnmmmmmnmm"
+  ],
+  "pal": {
+   "n": "#f0cc38",
+   "m": "#7a4a20",
+   "f": "#f4e070",
+   "d": "#5a4438",
+   "k": "#111",
+   "o": "#e87030",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/Home/species/2039",
+  "note": "來源沒寫幼魚多長，用成魚的大小畫",
+  "hw": 15.5,
+  "hh": 8.0
+ },
+ {
+  "key": "giantgr",
+  "form": "亞成魚（黑底、不規則的白黃斑）",
+  "kind": "age",
+  "rows": [
+   "...........fffkff..ffkf..........",
+   ".........kfcccaacccaaffk.........",
+   "........aaaacaaacccaaaaffk.......",
+   "......aaaaaaaaaccaaaacccfff..ff..",
+   ".....aaaaccaaaccccaaacccaac.ffkf.",
+   "...aaeaaccccaaaccaaaaaaaaaaafffff",
+   "..caaaaaaccaaaaaaccaaaaaaaaafffkf",
+   ".ccaaaaaaaaaaaaaccccaaaaaaaakffff",
+   "cccaaaaaaafffccaaccaaaacccaaffffk",
+   "kkkkacccaafkffcaaaaaaaacccaafkfff",
+   ".aaaacccaaffkfaaaaaaaaaaaaa.ffff.",
+   "..acccaaaacffaacccaaaaaa.....fk..",
+   "....ccaaacccaaacccaaaffkf........",
+   "..........ccaaaacaaafkff.........",
+   ".........fkff........fkf........."
+  ],
+  "pal": {
+   "a": "#2a2622",
+   "c": "#e0d090",
+   "f": "#d8b848",
+   "k": "#141210",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4672",
+  "hw": 16.5,
+  "hh": 7.5
+ },
+ {
+  "key": "giantgr",
+  "form": "幼魚（黃底、三塊黑斑）",
+  "kind": "age",
+  "rows": [
+   ".kkkykk..",
+   "kyykyykyk",
+   "yekkyykky",
+   ".kkkyykyk",
+   "..k.yy..."
+  ],
+  "pal": {
+   "y": "#f4c820",
+   "k": "#1a1612",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4672",
+  "hw": 4.5,
+  "hh": 2.5
+ },
+ {
+  "key": "n43_multifasciata",
+  "form": "幼魚（背鰭後半有黑斑、橫帶比較淡）",
+  "kind": "age",
+  "rows": [
+   "..wbwK.",
+   ".bwbwK.",
+   "yewbwbt",
+   ".bwbwbt",
+   ".byybyy",
+   "..yyyy."
+  ],
+  "pal": {
+   "w": "#f4f4ec",
+   "b": "#8a807a",
+   "K": "#101010",
+   "y": "#f0c830",
+   "t": "#c8d4d8",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Paracentropyge_multifasciata",
+  "note": "來源沒寫幼魚多長，用成魚的大小畫",
+  "hw": 3.5,
+  "hh": 3.0
+ },
+ {
+  "key": "mahi",
+  "form": "幼魚（深淺相間的橫帶）",
+  "kind": "age",
+  "rows": [
+   ".bgbg.",
+   "ebgbgw",
+   ".bgbg."
+  ],
+  "pal": {
+   "b": "#2a4a6a",
+   "g": "#8ab8a0",
+   "w": "#f4f4f0",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dolphinfish",
+  "note": "來源的幼魚照片約 5 公分，算出來是 6 像素",
+  "hw": 3.0,
+  "hh": 1.5
+ }
+]

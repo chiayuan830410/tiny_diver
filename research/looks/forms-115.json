@@ -1,0 +1,662 @@
+[
+ {
+  "key": "n42_squaretailmullet",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "....n..nn.....",
+   ".nnnnnnnnn..yy",
+   "nennnnnnnnnyyy",
+   "ssskkkdsdsdyyy",
+   ".ssskksssssyyy",
+   "....l..ll....."
+  ],
+  "pal": {
+   "n": "#7a6a48",
+   "s": "#e0e0d8",
+   "d": "#b4b4a4",
+   "l": "#d8d0a0",
+   "k": "#1a1a1a",
+   "y": "#e8c830",
+   "e": "#000"
+  },
+  "hw": 7.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4420",
+  "note": "來源沒有給幼魚的長度，所以畫成和成魚一樣大；胸鰭全黑"
+ },
+ {
+  "key": "n44_onestripeanthias",
+  "form": "幼魚（沒有紅色縱帶）",
+  "kind": "age",
+  "rows": [
+   "...ooo..o",
+   ".oooooooo",
+   "peooooooo",
+   ".ppoooooo",
+   ".oooooooo",
+   "...oo...o"
+  ],
+  "pal": {
+   "o": "#f8a040",
+   "p": "#b868a8",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4392",
+  "note": "來源沒有給幼魚的長度，所以畫成和成魚一樣大"
+ },
+ {
+  "key": "n44_onestripeanthias",
+  "form": "雄魚（尾鰭延長成絲）",
+  "kind": "sex",
+  "rows": [
+   "...oooo.o",
+   ".ooooooo.",
+   "peolllll.",
+   ".pprrrrr.",
+   ".ooooooo.",
+   "..oo..o.o"
+  ],
+  "pal": {
+   "o": "#f8a040",
+   "l": "#fcd0b0",
+   "p": "#b868a8",
+   "r": "#d82828",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4392",
+  "note": "來源只寫尾鰭彎月形、尾鰭和腹鰭末端成絲，沒有寫顏色和雌魚不同"
+ },
+ {
+  "key": "spangled",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".....ddddddd.....",
+   "...gggggggggg..tt",
+   "..ggbggkkggbkk.tt",
+   ".geggkkggkkggttt.",
+   "gggggggggggggg.tt",
+   "..yyyywyyyywy..tt",
+   ".....ww...ww....."
+  ],
+  "pal": {
+   "g": "#b8a468",
+   "b": "#a0d0ec",
+   "k": "#7a6a44",
+   "d": "#b88060",
+   "w": "#ece6cc",
+   "t": "#f0cc30",
+   "e": "#000",
+   "y": "#e8cc48"
+  },
+  "hw": 8.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/lethrinus-nebulosus/",
+  "note": "來源沒有給幼魚的長度，所以畫成和成魚一樣大；黃尾和腹部黃線出自 RLS，斑塊出自 Fishes of Australia"
+ },
+ {
+  "key": "ghostpipe",
+  "form": "黑色型（帶紅白斑）",
+  "kind": "morphs",
+  "rows": [
+   "..r..wr",
+   "..wr.rw",
+   "..rwkr.",
+   ".erwrw.",
+   ".w.rkr.",
+   "r...wr."
+  ],
+  "pal": {
+   "r": "#241c20",
+   "w": "#f4f0e0",
+   "k": "#c83030",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3165"
+ },
+ {
+  "key": "ghostpipe",
+  "form": "半透明型（紅黃白斑）",
+  "kind": "morphs",
+  "rows": [
+   "..r..wr",
+   "..wr.rw",
+   "..rwkr.",
+   ".erwrw.",
+   ".w.rkr.",
+   "r...wr."
+  ],
+  "pal": {
+   "r": "#c8b8a0",
+   "w": "#f0d040",
+   "k": "#d03838",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3165",
+  "note": "半透明用淡米色代替"
+ },
+ {
+  "key": "pinnatus",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".......okkko",
+   ".....okkko..",
+   "...okkkko...",
+   "..okkkko....",
+   ".okekkkko...",
+   "okkkkkkko...",
+   ".okkkkkko...",
+   "...okkkko...",
+   ".....okkko..",
+   ".......okkko"
+  ],
+  "pal": {
+   "k": "#1a1614",
+   "e": "#000",
+   "o": "#f08020"
+  },
+  "hw": 6.0,
+  "hh": 5.0,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/platax-pinnatus/ ; https://en.wikipedia.org/wiki/Platax_pinnatus",
+  "note": "來源沒有給幼魚的長度，所以畫成和成魚一樣大"
+ },
+ {
+  "key": "onespot",
+  "form": "幼魚（圓黑斑）",
+  "kind": "age",
+  "rows": [
+   ".....yyyyyyy....",
+   "...dddddkkddd..y",
+   ".dddddddkkddd.yy",
+   "sesssssssssssyy.",
+   ".ssssssssssss.yy",
+   "..wwwwwwwwww...y",
+   ".....yy...yy...."
+  ],
+  "pal": {
+   "d": "#a8a49c",
+   "s": "#ccc8c0",
+   "w": "#ece6e0",
+   "y": "#ecd038",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 8.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Lutjanus_monostigma ; https://fishbase.se/summary/166",
+  "note": "來源沒有給幼魚的長度，所以畫成和成魚一樣大"
+ },
+ {
+  "key": "blacktipgr",
+  "form": "鮮紅色型",
+  "kind": "morphs",
+  "rows": [
+   "...kkkkk...",
+   "..rrprprpr.",
+   ".rerprprprp",
+   "ppppprprprp",
+   ".pppprprpp.",
+   "...p...p..."
+  ],
+  "pal": {
+   "p": "#e04a34",
+   "r": "#a82a1e",
+   "k": "#1a1a1a",
+   "e": "#000"
+  },
+  "hw": 5.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Blacktip_grouper",
+  "note": "同一隻也會在幾乎一瞬間變色（RLS），不一定要當成固定的個體差異"
+ },
+ {
+  "key": "blacktipgr",
+  "form": "淡灰綠色型",
+  "kind": "morphs",
+  "rows": [
+   "...kkkkk...",
+   "..rrprprpr.",
+   ".rerprprprp",
+   "ppppprprprp",
+   ".pppprprpp.",
+   "...p...p..."
+  ],
+  "pal": {
+   "p": "#c4c8b0",
+   "r": "#949a80",
+   "k": "#1a1a1a",
+   "e": "#000"
+  },
+  "hw": 5.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Blacktip_grouper",
+  "note": "同上，也可能只是當下的顏色"
+ },
+ {
+  "key": "bamboo",
+  "form": "幼鯊（30 公分以下）",
+  "kind": "age",
+  "rows": [
+   "......m..m...",
+   ".ndnndndnndnd",
+   "nennddnndnddn",
+   "...n..n......"
+  ],
+  "pal": {
+   "n": "#e0d0ac",
+   "m": "#3a2a20",
+   "e": "#000",
+   "d": "#3a2a20"
+  },
+  "hw": 6.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3264",
+  "note": "長度取來源說的有帶紋的上限 30 公分（孵化時 13～17 公分）；約 10 條帶，圖畫得下的比較少"
+ },
+ {
+  "key": "i3_magnifica",
+  "form": "白色柱身",
+  "kind": "morphs",
+  "rows": [
+   ".y..y.y..y.y..y.",
+   "yt.yt.tyty.ty.ty",
+   "tttttttttttttttt",
+   ".tdttdttdttdttd.",
+   "..mmmmmmmmmmmm..",
+   "..mpmmpmmpmmpm..",
+   "...mmmmmmmmmm...",
+   "...mmmmmmmmmm..."
+  ],
+  "pal": {
+   "t": "#c4ac70",
+   "y": "#e4e89a",
+   "d": "#94804e",
+   "m": "#e4dcd4",
+   "p": "#c8bcb4"
+  },
+  "hw": 8.0,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://www.wildsingapore.com/wildfacts/cnidaria/actiniaria/magnifica.htm"
+ },
+ {
+  "key": "i3_magnifica",
+  "form": "暗紅色柱身",
+  "kind": "morphs",
+  "rows": [
+   ".y..y.y..y.y..y.",
+   "yt.yt.tyty.ty.ty",
+   "tttttttttttttttt",
+   ".tdttdttdttdttd.",
+   "..mmmmmmmmmmmm..",
+   "..mpmmpmmpmmpm..",
+   "...mmmmmmmmmm...",
+   "...mmmmmmmmmm..."
+  ],
+  "pal": {
+   "t": "#c4ac70",
+   "y": "#e4e89a",
+   "d": "#94804e",
+   "m": "#8a2034",
+   "p": "#b04858"
+  },
+  "hw": 8.0,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://www.wildsingapore.com/wildfacts/cnidaria/actiniaria/magnifica.htm"
+ },
+ {
+  "key": "i3_magnifica",
+  "form": "藍色柱身",
+  "kind": "morphs",
+  "rows": [
+   ".y..y.y..y.y..y.",
+   "yt.yt.tyty.ty.ty",
+   "tttttttttttttttt",
+   ".tdttdttdttdttd.",
+   "..mmmmmmmmmmmm..",
+   "..mpmmpmmpmmpm..",
+   "...mmmmmmmmmm...",
+   "...mmmmmmmmmm..."
+  ],
+  "pal": {
+   "t": "#c4ac70",
+   "y": "#e4e89a",
+   "d": "#94804e",
+   "m": "#2a5ad0",
+   "p": "#5a88ec"
+  },
+  "hw": 8.0,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Heteractis_magnifica"
+ },
+ {
+  "key": "i3_magnifica",
+  "form": "綠色柱身",
+  "kind": "morphs",
+  "rows": [
+   ".y..y.y..y.y..y.",
+   "yt.yt.tyty.ty.ty",
+   "tttttttttttttttt",
+   ".tdttdttdttdttd.",
+   "..mmmmmmmmmmmm..",
+   "..mpmmpmmpmmpm..",
+   "...mmmmmmmmmm...",
+   "...mmmmmmmmmm..."
+  ],
+  "pal": {
+   "t": "#c4ac70",
+   "y": "#e4e89a",
+   "d": "#94804e",
+   "m": "#4a8a4a",
+   "p": "#78b070"
+  },
+  "hw": 8.0,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Heteractis_magnifica"
+ },
+ {
+  "key": "f1_fimbriatedmoray",
+  "form": "淡綠底色型",
+  "kind": "morphs",
+  "rows": [
+   "..yykgkggkgggkgg..",
+   "yyeygggkgggkggkggk",
+   "wyykykggkggggkgggg",
+   "....ggggggkggg...."
+  ],
+  "pal": {
+   "y": "#c0c850",
+   "g": "#bccc98",
+   "k": "#1a1a10",
+   "w": "#fffcf0",
+   "e": "#000"
+  },
+  "hw": 9.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/gymnothorax-fimbriatus/"
+ },
+ {
+  "key": "f1_orangespotgr",
+  "form": "幼魚（斑點較大較少）",
+  "kind": "age",
+  "rows": [
+   "......gdggddggd......",
+   "....gdggggddggdggo...",
+   "..googggdggggddgg.ggg",
+   "ggeoogggdoogggdoogggg",
+   ".oogggoodoogdgooggogg",
+   "..wwwwoowwwwwwww.....",
+   ".....ww...www........"
+  ],
+  "pal": {
+   "g": "#b09a7c",
+   "o": "#d87828",
+   "d": "#6a5644",
+   "w": "#e6dcc8",
+   "e": "#000"
+  },
+  "hw": 10.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/epinephelus-coioides/ ; https://en.wikipedia.org/wiki/Orange-spotted_grouper",
+  "note": "來源沒有給幼魚的長度，所以畫成和成魚一樣大"
+ },
+ {
+  "key": "f3_harryhotlips",
+  "form": "幼魚（像枯葉）",
+  "kind": "age",
+  "rows": [
+   ".....ggggggg....",
+   "...gggmggggggg.t",
+   "..gegggmgggmgg.t",
+   "ggggggmggggmgttt",
+   ".gggmgggmggggg.t",
+   "..ggggmggggggg.t",
+   "....gg...ggg...."
+  ],
+  "pal": {
+   "g": "#7a5636",
+   "m": "#5c3e26",
+   "e": "#000",
+   "t": "#c8a8a8"
+  },
+  "hw": 8.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Plectorhinchus_gibbosus",
+  "note": "來源沒有給幼魚的長度，所以畫成和成魚一樣大；尾鰭粉紅或透明，用淡粉灰畫"
+ },
+ {
+  "key": "f4_seamoth",
+  "form": "雄魚（胸鰭鑲藍白寬邊）",
+  "kind": "sex",
+  "rows": [
+   ".wwwb..",
+   ".ebmb..",
+   "bbmbmbm",
+   ".ebmb..",
+   ".wwwb.."
+  ],
+  "pal": {
+   "b": "#94805c",
+   "m": "#54442e",
+   "w": "#b8dcf8",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3201",
+  "note": "雄魚比雌魚窄，藍白邊有時才亮出來"
+ },
+ {
+  "key": "f4_seamoth",
+  "form": "深褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..wwb..",
+   ".ebmb..",
+   "bbmbmbm",
+   ".ebmb..",
+   "..wwb.."
+  ],
+  "pal": {
+   "b": "#5e4630",
+   "m": "#2e2016",
+   "w": "#e8dcc0",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3201",
+  "note": "來源只說顏色變化很大、常偏褐色；FishBase 說淡褐到深褐"
+ },
+ {
+  "key": "n31_richardsoni",
+  "form": "黃頭黃背型",
+  "kind": "morphs",
+  "rows": [
+   ".yyy.k",
+   "yeywk.",
+   ".sssk.",
+   "..m..k"
+  ],
+  "pal": {
+   "s": "#dce4e8",
+   "w": "#ffffff",
+   "k": "#1a1a1a",
+   "m": "#4a5058",
+   "e": "#000",
+   "y": "#e8cc40"
+  },
+  "hw": 3.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/pomachromis-richardsoni/"
+ },
+ {
+  "key": "n35_geoanampses",
+  "form": "雄魚",
+  "kind": "sex",
+  "rows": [
+   "..mmmmmm..",
+   "bebnbnbnmt",
+   "nbnbnbnbmt",
+   "..mmmmmm.."
+  ],
+  "pal": {
+   "n": "#7a342a",
+   "m": "#54221c",
+   "t": "#a89890",
+   "e": "#000",
+   "b": "#4a90e0"
+  },
+  "hw": 5.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/anampses-geographicus/ ; https://www.surg.org.au/species/anampses-geographicus-valenciennes-1840/",
+  "note": "很少看到"
+ },
+ {
+  "key": "n35_yellowfinparrot",
+  "form": "終期相（綠色雄魚）",
+  "kind": "sex",
+  "rows": [
+   "..rnrnrnr...r",
+   ".rernrnrnr.rr",
+   "rrrnrnrnrrrr.",
+   ".rrrnrnrnr.rr",
+   "..rnrnrnr...r"
+  ],
+  "pal": {
+   "r": "#4aa890",
+   "n": "#2f8070",
+   "e": "#000"
+  },
+  "hw": 6.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://underwaterkwaj.com/uw-misc/parrot/Scarus-xanthopleura.htm",
+  "note": "來源只說變成綠色，細節花紋沒寫，所以只換底色"
+ },
+ {
+  "key": "n37_whitespotgr",
+  "form": "幼魚（25 公分以下）",
+  "kind": "age",
+  "rows": [
+   "....kkkkk...",
+   "..kwkkwkkk..",
+   ".kekkwkkwkkk",
+   "kkwkkkwkkwkk",
+   ".kkkwkkkwkkk",
+   "..kwkkwkkk..",
+   "....kk.kk..."
+  ],
+  "pal": {
+   "w": "#f0ece0",
+   "k": "#2c2a2e",
+   "e": "#000"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishbase.se/summary/6440",
+  "note": "長度取來源說的上限 25 公分"
+ },
+ {
+  "key": "n40_papuanscorp",
+  "form": "幼魚（眼睛上方長觸角往前伸）",
+  "kind": "age",
+  "rows": [
+   ".m.rmp...",
+   "m.rmrpprr",
+   ".mrmrmrm.",
+   "mermrrmrr",
+   "mrrmrmrmr",
+   ".m.r..r.."
+  ],
+  "pal": {
+   "r": "#b0543c",
+   "m": "#6e3a2a",
+   "p": "#4a2050",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2127 ; https://en.wikipedia.org/wiki/Scorpaenopsis_papuensis",
+  "note": "來源沒有給幼魚的長度，所以畫成和成魚一樣大"
+ },
+ {
+  "key": "n40_pepperedmoray",
+  "form": "幼魚（偏黃、中空斑點）",
+  "kind": "age",
+  "rows": [
+   "..yykyyykyyykyyykyyy..",
+   "yeykwkykwkykwkykwkykyy",
+   ".yyykyyykyyykyyyky...."
+  ],
+  "pal": {
+   "w": "#f8f0c8",
+   "k": "#5a4628",
+   "e": "#000",
+   "y": "#e0c870"
+  },
+  "hw": 11.0,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3819",
+  "note": "來源沒有給幼魚的長度，所以畫成和成魚一樣大；維基百科說幼魚淡紫、沒有斑點，和這個來源不合"
+ },
+ {
+  "key": "n34_whitespeckgr",
+  "form": "幼魚（分開的白點）",
+  "kind": "age",
+  "rows": [
+   "...kkkkkkk..",
+   "..nnwnnwnnn.",
+   ".nennnwnnwnk",
+   "nnnwnnnwnnnk",
+   ".nwnnwnnwnnk",
+   "..nnwnnwnn..",
+   "....n..kk..."
+  ],
+  "pal": {
+   "n": "#46301f",
+   "w": "#f4f0e4",
+   "k": "#1c120c",
+   "e": "#000"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Epinephelus_ongus ; https://reeflifesurvey.com/species/epinephelus-ongus/",
+  "note": "來源沒有給幼魚的長度，所以畫成和成魚一樣大"
+ }
+]

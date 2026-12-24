@@ -1,0 +1,831 @@
+[
+ {
+  "key": "n34_orangefinemp",
+  "form": "黃鰭型（印度洋）",
+  "kind": "morphs",
+  "rows": [
+   "....ddoooo.....",
+   "..bnnnnnnnn..oo",
+   ".bbbnsnnsnnnnoo",
+   "bbebnnsnnsnnnoo",
+   ".bbonsnnsnn.ooo",
+   "..bnnnnnnn...oo",
+   "....o..ooo....."
+  ],
+  "pal": {
+   "n": "#5e544c",
+   "s": "#86786a",
+   "b": "#7a8494",
+   "d": "#8a6a4a",
+   "o": "#e8d060",
+   "e": "#000"
+  },
+  "hw": 7.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Lethrinus_erythracanthus",
+  "note": ""
+ },
+ {
+  "key": "n34_orangefinemp",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "....ddoooo.....",
+   "..bnnnnnnnn..oo",
+   ".bbbwwnwwnwnnoo",
+   "bbebnnnnnnnnoo.",
+   ".bbowwnwwnn.oo.",
+   "..bnnnnnnn...oo",
+   "....o..ooo....."
+  ],
+  "pal": {
+   "n": "#c0a040",
+   "b": "#8a8a90",
+   "d": "#b09040",
+   "o": "#f0a030",
+   "e": "#000",
+   "w": "#f0ead0"
+  },
+  "hw": 7.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2458",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "n34_goldspotsweet",
+  "form": "幼魚（橘色縱線）",
+  "kind": "age",
+  "rows": [
+   "....yyyyyy....",
+   "..yyyyyyyyyy.y",
+   ".ygggggggggggg",
+   "leyyyyyyyyyyg.",
+   ".lgggggggg...g",
+   "....y..yy....."
+  ],
+  "pal": {
+   "g": "#7489a4",
+   "y": "#f0a830",
+   "l": "#c0a498",
+   "e": "#000"
+  },
+  "hw": 7.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/454",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "n34_schultzpipe",
+  "form": "深色橫帶明顯型",
+  "kind": "morphs",
+  "rows": [
+   "wennwnnw"
+  ],
+  "pal": {
+   "w": "#f0e8d8",
+   "n": "#7a5040",
+   "e": "#000"
+  },
+  "hw": 4.0,
+  "hh": 1,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1523",
+  "note": "來源只說體色隨地區不同、有的個體橫帶很明顯，沒說各佔多少"
+ },
+ {
+  "key": "n37_starsnap",
+  "form": "幼魚（黃底藍線）",
+  "kind": "age",
+  "rows": [
+   "....yyyyy....",
+   ".bbbbbkwkb..y",
+   "yyeyyyykyyyyy",
+   ".bbbbbbbbb.y.",
+   "..yyyyyyyy..y",
+   "....y..yy...."
+  ],
+  "pal": {
+   "b": "#4aa0e0",
+   "w": "#ffffff",
+   "e": "#000",
+   "y": "#e8d060",
+   "k": "#1a1a1a"
+  },
+  "hw": 6.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://www.fao.org/docrep/pdf/009/ac481e/ac481e32.pdf",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫；FAO 那一頁的種名在前一個檔案，是用白點的位置和分布（日本南部到香港）對出來的"
+ },
+ {
+  "key": "n37_manylinesweet",
+  "form": "幼魚（黑白縱紋）",
+  "kind": "age",
+  "rows": [
+   "....yyyyyy...",
+   "..kkkkkkkkk.y",
+   ".ywwwwwwwwwyy",
+   "yekkkkkkkkkk.",
+   ".ywwwwwwwwwyy",
+   "..kkkkkkkkk.y",
+   "....y..yy...."
+  ],
+  "pal": {
+   "w": "#ecebe0",
+   "y": "#f4cc30",
+   "e": "#000",
+   "k": "#3a2418"
+  },
+  "hw": 6.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/plectorhinchus-polytaenia/",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫；維基寫的是橘褐底、紋較少、中間一條黑帶最明顯"
+ },
+ {
+  "key": "n39_maximus",
+  "form": "紅色型",
+  "kind": "morphs",
+  "rows": [
+   "..sSsS.",
+   "eysSsSs",
+   "oyysSsd",
+   "yoyydsd",
+   "w.y.w.."
+  ],
+  "pal": {
+   "y": "#d8381c",
+   "o": "#8e1c14",
+   "w": "#fff6dc",
+   "s": "#a58462",
+   "S": "#cbb08e",
+   "d": "#6e543c",
+   "e": "#111111"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Aniculus_maximus",
+  "note": ""
+ },
+ {
+  "key": "n42_needlescaly",
+  "form": "幼魚（沒有斑）",
+  "kind": "age",
+  "rows": [
+   "......kb.....g",
+   "..bbbbbbbbb.gg",
+   "besksksksksgg.",
+   ".ssksksksks.gg",
+   "..wwwwwwww...g",
+   "......wb......"
+  ],
+  "pal": {
+   "b": "#4a6e94",
+   "s": "#c4ced8",
+   "w": "#eef1f4",
+   "k": "#b4c0cc",
+   "g": "#6e7e8c",
+   "e": "#000"
+  },
+  "hw": 7.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Scomberoides_tol",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "n43_melanosoma",
+  "form": "幼魚（黑底黃帶）",
+  "kind": "age",
+  "rows": [
+   "..kyykky.",
+   ".kkykkk..",
+   "kekykkkyy",
+   "kkkykkkyy",
+   ".kkykkkyy",
+   "..kykkk..",
+   "...kkkky."
+  ],
+  "pal": {
+   "k": "#16161c",
+   "y": "#f4d430",
+   "e": "#ffffff"
+  },
+  "hw": 4.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://monaconatureencyclopedia.com/chaetodontoplus-melanosoma/?lang=en",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "mola",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "........................ddd........",
+   ".......................dddd........",
+   "......................ddddd........",
+   ".....................dddddd........",
+   ".....................dddddd........",
+   "....................ddddddd........",
+   "....................ddddddd........",
+   "....................ddddddd........",
+   "...................ddddddddd.......",
+   "............dddddddddddddddd.......",
+   "........dddddddddddddddddddddl.....",
+   "......dddddddggggggggggggggggll....",
+   "....gggggggggmmgggggggggggggglll...",
+   "...ggggggmgggggggggmgggggggmglll...",
+   "..gggggggggmggggggggmggggggggllll..",
+   ".gggggggggggggggggggggggmmgggllll..",
+   ".ggggmmgggggggddgmgggggggggggllll..",
+   "gggggkeggggggdddgggggggggggggllll..",
+   "mmgggmmgggkgdddgggggggmmggggglllll.",
+   "kgggggggggkgdddgggggggggggggglllll.",
+   "mmggggggggggggmgggggmggggggmglllll.",
+   ".ggggggggggggggggggmmmmmmmmmmlll...",
+   ".mmmmmmmmmmmmmmmmmmmmmmmmmmmmllll..",
+   "..mmmmmmmmmmmmmmmmmmmmmgmmmmmllll..",
+   "...mmmmmmmmmmmmmmmmmmmmmmmmmmllll..",
+   "....mmmmmmmmgwwwwwwwwwwwwwwwwll....",
+   "......wwwwwwwwwwwwwwgwwwwgwwwll....",
+   "........wwwwwwgwwwwwwwwwwwwwwl.....",
+   "............wwwwwwwwwwdddddd.......",
+   "....................dddddddd.......",
+   "....................dddddddd.......",
+   ".....................ddddddd.......",
+   ".....................ddddddd.......",
+   ".....................ddddddd.......",
+   "......................dddddd.......",
+   "......................ddddd........",
+   ".......................dddd........",
+   "........................ddd........"
+  ],
+  "pal": {
+   "g": "#8a7a6a",
+   "m": "#a89888",
+   "w": "#d8d0c4",
+   "d": "#64564a",
+   "l": "#76685a",
+   "k": "#4a525c",
+   "e": "#000"
+  },
+  "hw": 17.5,
+  "hh": 19.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Ocean_sunfish",
+  "note": ""
+ },
+ {
+  "key": "blotchedray",
+  "form": "灰褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".........ggggggggg....................",
+   ".....gggkkggwggggkggg.................",
+   "..ggggkkkkggggkkggwgggk...............",
+   ".geegwgkkggwgkkkkggggkkgg.............",
+   "gggeggggggkkggkkgwgkgggkgddd..........",
+   "ggkkggwggkkkkgggggkkkggggdddkkkkkkk...",
+   ".dggggkkggkkgwggkkkkggggd...kkkkkkkkkk",
+   "...ddddggggggggggggggddd......kkkkkk..",
+   ".......dddddddddddddd................."
+  ],
+  "pal": {
+   "g": "#968474",
+   "d": "#6e5e50",
+   "k": "#33333a",
+   "w": "#ccc0b2",
+   "e": "#000"
+  },
+  "hw": 19.0,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Round_ribbontail_ray",
+  "note": ""
+ },
+ {
+  "key": "blotchedray",
+  "form": "幼魚（沒什麼斑）",
+  "kind": "age",
+  "rows": [
+   ".........ggggggggg....................",
+   ".....gggkkggwggggkggg.................",
+   "..ggggkkkkggggkkggwgggk...............",
+   ".geegwgkkggwgkkkkggggkkgg.............",
+   "gggeggggggkkggkkgwgkgggkgddd..........",
+   "ggkkggwggkkkkgggggkkkggggdddttttttt...",
+   ".dggggkkggkkgwggkkkkggggd...tttttttttt",
+   "...ddddggggggggggggggddd......tttttt..",
+   ".......dddddddddddddd................."
+  ],
+  "pal": {
+   "g": "#8a8a90",
+   "d": "#66666e",
+   "k": "#828288",
+   "w": "#8a8a90",
+   "e": "#000",
+   "t": "#33333a"
+  },
+  "hw": 19.0,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Round_ribbontail_ray",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "mono",
+  "form": "幼魚（偏黃、兩條黑帶）",
+  "kind": "age",
+  "rows": [
+   ".....k....",
+   "....yy....",
+   "...kyyy...",
+   "..kyksyy..",
+   ".wekssysyy",
+   "sswkssssyy",
+   ".wskssss.y",
+   "..wkssyy..",
+   "...sssy...",
+   "....yy...."
+  ],
+  "pal": {
+   "s": "#e0d8a0",
+   "w": "#f0ead0",
+   "k": "#222",
+   "y": "#ffd400",
+   "e": "#000"
+  },
+  "hw": 5.0,
+  "hh": 5.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Monodactylus_argenteus",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "camogr",
+  "form": "小型個體（全身密點）",
+  "kind": "age",
+  "rows": [
+   "....mnmnmnmnm....",
+   "..nmnmnmnmnm..nn.",
+   ".nmnmnmnmnmnkknmn",
+   "nenmnmnmnmnmnknnm",
+   "nnmnmnmnmnmnmnnmn",
+   ".nmnmnmnmnmn..nn.",
+   "...nn....nnm....."
+  ],
+  "pal": {
+   "n": "#a08a6a",
+   "m": "#5a4630",
+   "k": "#1a1a1a",
+   "e": "#000"
+  },
+  "hw": 8.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/epinephelus-polyphekadion/",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "redmouth",
+  "form": "幼魚（白尾緣）",
+  "kind": "age",
+  "rows": [
+   "....oookkkw...",
+   "...kkkkkkkkw..",
+   "..kkkkkkkkkk.w",
+   ".kekkkkkkkkkkw",
+   "kkkkkkkkkkkkkw",
+   ".kkkkkkkkkkkkw",
+   "..kkkkkkkkkk.w",
+   "...kkkkkkkkk..",
+   "....kk...kk..."
+  ],
+  "pal": {
+   "k": "#2a2420",
+   "o": "#7a3a1c",
+   "e": "#e0b030",
+   "w": "#f4f0ea"
+  },
+  "hw": 7.0,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Aethaloperca",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "maskedgr",
+  "form": "幼魚（紫色紅邊）",
+  "kind": "age",
+  "rows": [
+   "...rrrrrrr..",
+   ".vvvvvvvvv.r",
+   "vevvvvvvvvvv",
+   ".vvvvvvvvvvv",
+   "..vrrrrrr..r"
+  ],
+  "pal": {
+   "e": "#000",
+   "v": "#9a6ab8",
+   "r": "#e0402c"
+  },
+  "hw": 6.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Gracila_albomarginata",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "twobandsoap",
+  "form": "黑色型",
+  "kind": "morphs",
+  "rows": [
+   "..kk.yyy.",
+   ".kkkkkk.y",
+   "kkkkkkkyy",
+   "kekkkkkyy",
+   ".kkkkkk.y",
+   "..yy.yyy."
+  ],
+  "pal": {
+   "y": "#f2dc38",
+   "k": "#1c1a1c",
+   "e": "#fff"
+  },
+  "hw": 4.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Diploprion_bifasciatum",
+  "note": "來源說的是大型的成魚"
+ },
+ {
+  "key": "twobandsoap",
+  "form": "幼魚（前藍後黃）",
+  "kind": "age",
+  "rows": [
+   "..kk.yyy.",
+   ".bbbbyy.y",
+   "bbbbyyyyy",
+   "bebbyyyyy",
+   ".bbbbyy.y",
+   "..yy.yyy."
+  ],
+  "pal": {
+   "y": "#f2dc38",
+   "k": "#1c1a1c",
+   "e": "#000",
+   "b": "#7c9cc4"
+  },
+  "hw": 4.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Diploprion_bifasciatum",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "i3_quadricolor",
+  "form": "紅色型",
+  "kind": "morphs",
+  "rows": [
+   ".p..p..p..p.",
+   ".w.pw.pwp.w.",
+   "pg.wg.wgwpgp",
+   "wggpgggpgggw",
+   "gggwgggwgggg",
+   ".gggggggggg.",
+   "...rrrrrr..."
+  ],
+  "pal": {
+   "p": "#e0608a",
+   "w": "#e8b0a0",
+   "g": "#b83c3c",
+   "r": "#8a2c38"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Bubble-tip_anemone",
+  "note": ""
+ },
+ {
+  "key": "i3_quadricolor",
+  "form": "橘色型",
+  "kind": "morphs",
+  "rows": [
+   ".p..p..p..p.",
+   ".w.pw.pwp.w.",
+   "pg.wg.wgwpgp",
+   "wggpgggpgggw",
+   "gggwgggwgggg",
+   ".gggggggggg.",
+   "...rrrrrr..."
+  ],
+  "pal": {
+   "p": "#e8609a",
+   "w": "#f0d0a0",
+   "g": "#d87838",
+   "r": "#a84038"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Bubble-tip_anemone",
+  "note": ""
+ },
+ {
+  "key": "i3_quadricolor",
+  "form": "綠色型",
+  "kind": "morphs",
+  "rows": [
+   ".p..p..p..p.",
+   ".w.pw.pwp.w.",
+   "pg.wg.wgwpgp",
+   "wggpgggpgggw",
+   "gggwgggwgggg",
+   ".gggggggggg.",
+   "...rrrrrr..."
+  ],
+  "pal": {
+   "p": "#d868a8",
+   "w": "#c8e0b0",
+   "g": "#5a9a48",
+   "r": "#b04048"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Bubble-tip_anemone",
+  "note": ""
+ },
+ {
+  "key": "f2_bluelinesnap",
+  "form": "幼魚（橫帶、白點）",
+  "kind": "age",
+  "rows": [
+   ".....yyyyyyy.....",
+   "....ndnndnndn....",
+   "..nndnndnndkkk..y",
+   ".nnndnndnnkwwk.yy",
+   "nnendnndkkkwwkdyy",
+   "lnnndnndkkndkndyy",
+   ".lnndnndnndnnd.yy",
+   "..nndnndnndnn...y",
+   ".....yy...yyy...."
+  ],
+  "pal": {
+   "n": "#a87e64",
+   "w": "#ffffff",
+   "y": "#ecc440",
+   "l": "#b48a7c",
+   "e": "#000",
+   "d": "#6a4434",
+   "k": "#181414"
+  },
+  "hw": 8.5,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/564",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "f3_forstenparrot",
+  "form": "初期相（雌）",
+  "kind": "sex",
+  "rows": [
+   "....rrrrrrr..",
+   "..sssssssss.r",
+   ".ssssswsssrr.",
+   "sebbbobbosrr.",
+   "rsssobbboorr.",
+   "..ssooooos..r",
+   "....r.rrr...."
+  ],
+  "pal": {
+   "e": "#000",
+   "s": "#b4aca4",
+   "o": "#a88448",
+   "b": "#3a90a8",
+   "w": "#f6f4ee",
+   "r": "#b07868"
+  },
+  "hw": 6.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/400",
+  "note": "來源給的是雌魚的描述"
+ },
+ {
+  "key": "f3_forstenparrot",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".nwn.",
+   "enwnn",
+   ".nwn."
+  ],
+  "pal": {
+   "e": "#000",
+   "n": "#8a6848",
+   "w": "#f0e8d8"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/400",
+  "note": "體長照 2.5 公分算（來源寫 2.5 公分以下有四條褐紋），只有 5 像素，紋路簡化了"
+ },
+ {
+  "key": "f4_selar",
+  "form": "沒有黃線型",
+  "kind": "morphs",
+  "rows": [
+   "....b...b......",
+   "..bbbbbbbbbb..d",
+   ".eebbbbbbbbbbd.",
+   "seheyyyyyyyyyd.",
+   ".eewsssssssssd.",
+   "..swwwwwwwww..d"
+  ],
+  "pal": {
+   "b": "#4c7f94",
+   "s": "#c8d0d4",
+   "y": "#a8c0c8",
+   "w": "#f4f8f8",
+   "d": "#5e6c74",
+   "h": "#f8f8f8",
+   "e": "#000"
+  },
+  "hw": 7.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Bigeye_scad",
+  "note": "來源只寫黃線「可能有」"
+ },
+ {
+  "key": "n31_coradion",
+  "form": "幼魚（中間兩帶合成 V 形）",
+  "kind": "age",
+  "rows": [
+   "...nwno.",
+   "..wnwno.",
+   ".nwnwno.",
+   "wewnwnkt",
+   ".nwwnnkt",
+   "..wwnwo.",
+   "...wnwo."
+  ],
+  "pal": {
+   "n": "#a06a24",
+   "o": "#d09c4c",
+   "w": "#f4f0e4",
+   "k": "#1a1a1a",
+   "t": "#e4e2da",
+   "e": "#000"
+  },
+  "hw": 4.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/coradion-altivelis/",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "n32_bluespotanampses",
+  "form": "終期相（雄）",
+  "kind": "sex",
+  "rows": [
+   "....dddddd..",
+   "..dbdbdbdb..",
+   ".blgddbdbddt",
+   "dedgbdbdbddt",
+   ".ddgddbdbddt",
+   "..dgdbdbdd..",
+   "....d.ddd..."
+  ],
+  "pal": {
+   "b": "#4a92b0",
+   "t": "#4a88a0",
+   "e": "#000",
+   "d": "#2a5e6a",
+   "g": "#90d080",
+   "l": "#90c8f0"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/anampses-caeruleopunctatus/",
+  "note": ""
+ },
+ {
+  "key": "n32_bluespotanampses",
+  "form": "小幼魚（橄欖色）",
+  "kind": "age",
+  "rows": [
+   "....gggggg..",
+   "..nngngngn..",
+   ".gggggggggtt",
+   "gennngnnggtt",
+   ".ggggggggggt",
+   "..nngngngn..",
+   "....g.ggg..."
+  ],
+  "pal": {
+   "n": "#6a4e2c",
+   "t": "#c8ccb0",
+   "e": "#000",
+   "g": "#8a8c48"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/anampses-caeruleopunctatus/",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "n35_yellowbreastanampses",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...nnk..",
+   ".nbnbnnt",
+   "nenbnnnt",
+   ".nbnnnnt",
+   "..n.nk.."
+  ],
+  "pal": {
+   "n": "#b89878",
+   "b": "#6aa0d8",
+   "t": "#e0b8a8",
+   "k": "#0e0e16",
+   "e": "#000"
+  },
+  "hw": 4.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/anampses-twistii/",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "n35_tripletail",
+  "form": "幼魚（體側黑點、橫帶明顯）",
+  "kind": "age",
+  "rows": [
+   "...yyyyyy...",
+   "..gnggngg...",
+   ".ggnggngg...",
+   ".rgnggngggg.",
+   "gernkgnkgkgm",
+   ".rgnggngggg.",
+   ".ggnggngg...",
+   "..gnggngg...",
+   "....y.yyy..."
+  ],
+  "pal": {
+   "g": "#6e8c54",
+   "m": "#8e4a72",
+   "r": "#c86050",
+   "y": "#b0ac50",
+   "e": "#000",
+   "n": "#3c4426",
+   "k": "#14140e"
+  },
+  "hw": 6.0,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2961",
+  "note": "來源沒有給幼魚的長度，先照成體大小畫"
+ },
+ {
+  "key": "n35_tripletail",
+  "form": "尾鰭沒有三葉的（雌魚和小型雄魚）",
+  "kind": "sex",
+  "rows": [
+   "...ymymym...",
+   "..gdggdgg...",
+   ".rgdmgdgg...",
+   ".grdggdggggm",
+   "gerdggdgdggm",
+   ".rgdgmdggggm",
+   ".grdmgdgg...",
+   "..gdggdgg...",
+   "....y.ymy..."
+  ],
+  "pal": {
+   "g": "#6e8c54",
+   "d": "#4e5a36",
+   "m": "#8e4a72",
+   "r": "#d04440",
+   "y": "#b0ac50",
+   "e": "#000"
+  },
+  "hw": 6.0,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/cheilinus-trilobatus/",
+  "note": "來源只說大型雄魚才有三葉；雌魚的顏色沒有另外寫，沿用主圖"
+ }
+]

@@ -1,0 +1,262 @@
+[
+ {
+  "key": "n37_bengalsnap",
+  "changes": [],
+  "note": "unknown（來源只寫一種樣子，沒提幼魚）",
+  "drawn": "成魚：黃背、藍縱線、白肚子",
+  "source": "https://fishesofaustralia.net.au/home/species/5764"
+ },
+ {
+  "key": "n37_onestripefus",
+  "changes": [
+   "daynight"
+  ],
+  "note": "烏尾鮗科夜裡常變成帶紅色的斑駁底色，白天的花紋通常還看得出來（依據：同科）",
+  "drawn": "成魚白天的樣子",
+  "source": "https://www.fao.org/docrep/pdf/009/t0046e/T0046E03.pdf"
+ },
+ {
+  "key": "n39_heraldica",
+  "changes": [
+   "sex",
+   "morphs"
+  ],
+  "note": "雄蟹身體細長三角形、雌蟹比較寬；多半綠色，有的偏黃，接近牠住的仙掌藻",
+  "drawn": "雌蟹、綠色型",
+  "source": "https://crabs-japan.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=33603"
+ },
+ {
+  "key": "n43_selene",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚黑帶更明顯、身上還沒有斜排的點；長大後黑帶變淡變褐、後面那條帶沿著背鰭往前延伸",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Yellow-dotted_butterflyfish"
+ },
+ {
+  "key": "n43_nippon",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚背鰭軟條部有眼斑，長大消失",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Chaetodon_nippon"
+ },
+ {
+  "key": "n43_multifasciata",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚橫帶比較不明顯；背鰭後半的黑斑隨年齡變淡",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Paracentropyge_multifasciata"
+ },
+ {
+  "key": "pcuda",
+  "changes": [],
+  "note": "unknown（來源只描述深色橫斑和黃尾巴；維基把約 20 條波浪橫斑寫在幼魚，FishBase 沒分年齡）",
+  "drawn": "成魚",
+  "source": "https://www.fishbase.se/summary/sphyraena-jello"
+ },
+ {
+  "key": "giantgr",
+  "changes": [
+   "age"
+  ],
+  "note": "15 公分以下幼魚黃底三塊黑斑；25～60 公分亞成魚黑底帶不規則白黃斑、鰭上有黑點；90～165 公分深褐色、淡淡的斑駁、鰭上很多小黑點；更大的灰褐到深褐、鰭更深",
+  "drawn": "成魚（深褐色）",
+  "source": "https://fishesofaustralia.net.au/home/species/4672"
+ },
+ {
+  "key": "bicolorangel",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（幼魚顏色也差不多）",
+  "source": "https://reeflifesurvey.com/species/centropyge-bicolor/"
+ },
+ {
+  "key": "honeycomb",
+  "changes": [
+   "morphs",
+   "age"
+  ],
+  "note": "每隻斑紋不同：小隻的是黑底細白網紋，大隻的斑點比較分開、多半圓形；清澈礁區的比混濁水裡的黑色少，有的幾乎全黑",
+  "drawn": "成魚、清澈礁區：白底、分開的黑斑",
+  "source": "https://reeflifesurvey.com/species/gymnothorax-favagineus/"
+ },
+ {
+  "key": "mullet",
+  "changes": [],
+  "note": "unknown（來源只寫一種樣子）",
+  "drawn": "成魚",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/mugilidae/03.html"
+ },
+ {
+  "key": "mahi",
+  "changes": [
+   "fast",
+   "sex",
+   "age"
+  ],
+  "note": "離水後很快變色，最後變銀灰；成熟雄魚額頭高高隆起，雌魚額頭圓；幼魚身上有深淺相間的橫帶，長大消失",
+  "drawn": "成熟雄魚",
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dolphinfish"
+ },
+ {
+  "key": "checkered",
+  "changes": [],
+  "note": "unknown（來源只寫一種樣子，沒提幼魚）",
+  "drawn": "成魚",
+  "source": "https://www.fao.org/4/y0770e/y0770e10.pdf"
+ },
+ {
+  "key": "yellowedge",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚鮮黃底帶褐色斑塊",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/Home/species/2039"
+ },
+ {
+  "key": "epaulette",
+  "changes": [
+   "age"
+  ],
+  "note": "幼鯊全身深淺相間的橫帶，長大散開成褐色斑點",
+  "drawn": "成鯊",
+  "source": "https://en.wikipedia.org/wiki/Epaulette_shark"
+ },
+ {
+  "key": "swallowtail",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚淡藍白色帶很多黑橫帶；雌魚上半黃、下半淡藍白、尾鰭上下緣黑",
+  "drawn": "雄魚（SPEC 寫的橫帶就是雄魚）",
+  "source": "https://en.wikipedia.org/wiki/Genicanthus_melanospilos"
+ },
+ {
+  "key": "highfin",
+  "changes": [
+   "fast",
+   "age"
+  ],
+  "note": "休息時變成大塊深淺斑駁，淡色區的黑點變成白色小圈；4～8 公分的幼魚黃褐底、分散的小黑點、大塊白斑",
+  "drawn": "成魚平常的樣子",
+  "source": "https://fao.org/docrep/pdf/009/t0540e/t0540e27.pdf"
+ },
+ {
+  "key": "f1_malabargr",
+  "changes": [],
+  "note": "unknown（來源沒寫幼魚的顏色）",
+  "drawn": "成魚",
+  "source": "https://www.fishbase.se/summary/6439"
+ },
+ {
+  "key": "f1_greasygr",
+  "changes": [
+   "age"
+  ],
+  "note": "只有鰭不同：幼魚鰭上的黑點很密，中間剩白色網紋。這個大小看不出差別，沒有另外畫。五條深色橫帶有的個體有",
+  "drawn": "成魚",
+  "source": "https://fishbase.se/summary/4461"
+ },
+ {
+  "key": "f2_redfinemp",
+  "changes": [
+   "morphs"
+  ],
+  "note": "身體褐色到鏽紅色；有的尾柄有兩條淡色橫帶、有的沒有。差別很小，沒有另外畫。龍占魚科的調查裡這一種 31 隻都是同一個樣子，沒看到變色",
+  "drawn": "成魚、褐色、尾柄有兩條淡色帶",
+  "source": "https://fishesofaustralia.net.au/home/species/2459"
+ },
+ {
+  "key": "f5_diademdottyback",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "雄魚的紫紅帶多半延伸到下巴、雌魚停在嘴唇附近（這個大小看不出來）；剛落腳的幼魚淡灰色（只有維基寫），太小，沒有另外畫",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Pictichromis_diadema"
+ },
+ {
+  "key": "f3_peacockrazor",
+  "changes": [
+   "fast",
+   "age"
+  ],
+  "note": "身上的深色橫帶可以隨時顯出來或收掉；幼魚從白底黑帶到全身褐色都有，背鰭前端像旗子、有眼斑，擬態枯葉。偶爾有全黑的個體，但來源說可能是別種，沒有另外畫",
+  "drawn": "成魚、橫帶顯出來",
+  "source": "https://reeflifesurvey.com/species/iniistius-pavo/"
+ },
+ {
+  "key": "n33_trapezia",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色白或粉紅、斑點紅或橘，每隻不同",
+  "drawn": "白底紅點型",
+  "source": "https://en.wikipedia.org/wiki/Trapezia_rufopunctata"
+ },
+ {
+  "key": "n36_mossambgoby",
+  "changes": [
+   "morphs"
+  ],
+  "note": "偏綠、褐色到半透明紅褐都有，隨附著的宿主不同",
+  "drawn": "淡紅色半透明型",
+  "source": "https://fishesofaustralia.net.au/home/species/2268"
+ },
+ {
+  "key": "n37_bigspotgr",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "5～7 公分的幼魚斑點比較大比較少、尾鰭大半黑色；太平洋的斑點分開，印度洋的斑點很密、排成網紋（沒有另外畫，因為遊戲照太平洋的樣子）",
+  "drawn": "成魚、太平洋型",
+  "source": "https://fao.org/docrep/pdf/009/t0540e/t0540e27.pdf"
+ },
+ {
+  "key": "n38_rubrolineata",
+  "changes": [
+   "morphs"
+  ],
+  "note": "常見的是白色半透明帶紅紫色線、背突有紫環橘尖；另一型全身紫色、沒有紅線；還有很多其他變化，可能不只一種",
+  "drawn": "白底紅紫線型",
+  "source": "https://en.wikipedia.org/wiki/Coryphellina_rubrolineata"
+ },
+ {
+  "key": "n38_dolabella",
+  "changes": [
+   "morphs"
+  ],
+  "note": "深淺變化不小，但都是綠色和褐色的斑駁，沒有分得開的型，沒有另外畫",
+  "drawn": "綠褐斑駁",
+  "source": "https://www.seaslugforum.net/dolaauri.htm"
+ },
+ {
+  "key": "n39_dormia",
+  "changes": [],
+  "note": "unknown（這次開得到的頁面都沒寫顏色；背的海綿會因個體不同）",
+  "drawn": "成體背著黃色海綿",
+  "source": "https://en.wikipedia.org/wiki/Tumidodromia_dormia"
+ },
+ {
+  "key": "n42_bluespotmullet",
+  "changes": [],
+  "note": "unknown（來源只寫一種樣子）",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/Home/species/4474"
+ },
+ {
+  "key": "n42_fringelipmullet",
+  "changes": [],
+  "note": "unknown（這次找不到寫這一種顏色的頁面，沿用 SPEC 記的 FishBase 說法）",
+  "drawn": "成魚",
+  "source": ""
+ }
+]
