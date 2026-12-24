@@ -1,0 +1,642 @@
+[
+ {
+  "key": "n38_goslineri",
+  "form": "中線黃條型",
+  "kind": "morphs",
+  "rows": [
+   ".vcpv.",
+   "cpyypv",
+   "vyycyp",
+   ".pvcv."
+  ],
+  "pal": {
+   "c": "#f4e8c8",
+   "p": "#e060a0",
+   "v": "#8a3aa0",
+   "y": "#f0d040"
+  },
+  "hw": 3.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://it.reeflex.net/tiere/6938_Pseudoceros_goslineri.htm",
+  "note": ""
+ },
+ {
+  "key": "n41_savignyi",
+  "form": "幼體（棘有橫帶）",
+  "kind": "age",
+  "rows": [
+   "l..l.l..l",
+   ".k.kkk.k.",
+   "..kbkbk..",
+   "lklkbklkl",
+   "..kkkkk..",
+   ".l.l.l.l."
+  ],
+  "pal": {
+   "k": "#18121e",
+   "b": "#3a78d0",
+   "l": "#e0d8cc"
+  },
+  "hw": 4.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Diadema_savignyi",
+  "note": "資料沒有寫幼魚體長，先照成體大小畫"
+ },
+ {
+  "key": "n41_savignyi",
+  "form": "灰褐色棘",
+  "kind": "morphs",
+  "rows": [
+   "s..s.s..s",
+   ".s.sks.s.",
+   "..kbkbk..",
+   "ssskbksss",
+   "..skkks..",
+   ".s.s.s.s."
+  ],
+  "pal": {
+   "k": "#18121e",
+   "b": "#3a78d0",
+   "s": "#7a6a62"
+  },
+  "hw": 4.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Diadema_savignyi",
+  "note": ""
+ },
+ {
+  "key": "n41_milleporella",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".r.",
+   "rkr",
+   "r.r"
+  ],
+  "pal": {
+   "r": "#8a5030",
+   "k": "#301818"
+  },
+  "hw": 1.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://belombrepedia.belombre.com/en/content/sea-star",
+  "note": ""
+ },
+ {
+  "key": "titan",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".lkl.l",
+   "elllkl",
+   "llklll",
+   ".lll.l"
+  ],
+  "pal": {
+   "l": "#ece6d0",
+   "k": "#20242c",
+   "e": "#000"
+  },
+  "hw": 3.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://monaconatureencyclopedia.com/balistoides-viridescens/?lang=en",
+  "note": "照 4.1 公分的幼魚照片（https://fishesofaustralia.net.au/home/species/762）換算成 6 像素"
+ },
+ {
+  "key": "wobbe",
+  "form": "灰色型",
+  "kind": "morphs",
+  "rows": [
+   ".....................aa............",
+   "........aabaa.......aabb..aa.......",
+   "...aaaaababaaabaaa.bbaaa..bab......",
+   "f.aaaaeaaaaabaabaabaaaaa.aaaa..aaba",
+   ".ababaaaaabbaaaabaaababaaaaabbaaaab",
+   "fabaaaabbaaaaababaaabaaaabbaaaaaba.",
+   ".fabaabaaaaabaaaaabattaabaaaaa.....",
+   "f.fafafaftttbttabbttbtt....tt......",
+   ".f.f.f.f..ttttbt...tttb............"
+  ],
+  "pal": {
+   "a": "#98958c",
+   "b": "#4a463f",
+   "f": "#d4d0c4",
+   "t": "#827f76",
+   "e": "#000"
+  },
+  "hw": 17.5,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Tasselled_wobbegong",
+  "note": ""
+ },
+ {
+  "key": "n33_ocellata",
+  "form": "黑背黃疣型",
+  "kind": "morphs",
+  "rows": [
+   "kykkyk",
+   "kkykky",
+   "kykkyk"
+  ],
+  "pal": {
+   "y": "#e09a20",
+   "k": "#111"
+  },
+  "hw": 3.0,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.seaslugforum.net/find/phylocel",
+  "note": "泰國南部的標本"
+ },
+ {
+  "key": "n38_sinuata",
+  "form": "紫褐色型",
+  "kind": "morphs",
+  "rows": [
+   "h...hh",
+   "ggyggy",
+   "ygbygg",
+   ".gygyg"
+  ],
+  "pal": {
+   "g": "#6a4a58",
+   "y": "#e8d040",
+   "b": "#50c8c0",
+   "h": "#a08890"
+  },
+  "hw": 3.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://seaslugforum.net/find/cerasinu",
+  "note": ""
+ },
+ {
+  "key": "n38_chamberlaini",
+  "form": "綠色型",
+  "kind": "morphs",
+  "rows": [
+   "r..rr.",
+   "wkwkkr",
+   "uuuuuu"
+  ],
+  "pal": {
+   "r": "#d8202c",
+   "w": "#8ac060",
+   "k": "#2a1c1c",
+   "u": "#7a5ac8"
+  },
+  "hw": 3.0,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/nembcham",
+  "note": ""
+ },
+ {
+  "key": "n38_chamberlaini",
+  "form": "紅褐色背型",
+  "kind": "morphs",
+  "rows": [
+   "r..rr.",
+   "wkwkkr",
+   "uuuuuu"
+  ],
+  "pal": {
+   "r": "#d8202c",
+   "w": "#f0ece0",
+   "k": "#7a3a28",
+   "u": "#7a5ac8"
+  },
+  "hw": 3.0,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/nembcham",
+  "note": ""
+ },
+ {
+  "key": "hammer",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".....ss.......s",
+   "xe..sss..t...s.",
+   "xsssssssssssss.",
+   "xssxsssssssss..",
+   "xwwwddwwww..t..",
+   ".....tt........"
+  ],
+  "pal": {
+   "s": "#958a7c",
+   "w": "#efece0",
+   "x": "#6e6558",
+   "d": "#80766a",
+   "t": "#3e3832",
+   "e": "#000"
+  },
+  "hw": 7.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scalloped-hammerhead/",
+  "note": "出生 31～57 公分，取中間 44 公分換算成 15 像素"
+ },
+ {
+  "key": "reticulated",
+  "form": "只有前面一條黑帶",
+  "kind": "morphs",
+  "rows": [
+   "..kkkb.",
+   ".tkgrgb",
+   "tekrgrw",
+   "ggkgrgw",
+   ".gkrgrb",
+   "..kkk.."
+  ],
+  "pal": {
+   "g": "#d8d4c8",
+   "r": "#a8a294",
+   "k": "#2a2826",
+   "t": "#8a9a78",
+   "w": "#f4f4f0",
+   "b": "#8ab0d0",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://www.reeflifesurvey.com/species/dascyllus-reticulatus",
+  "note": ""
+ },
+ {
+  "key": "n36_tigercard",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..gg.g..",
+   ".nnnny.g",
+   "gegggkyg",
+   ".nnnny.g",
+   "..g..g.."
+  ],
+  "pal": {
+   "g": "#d8d0d8",
+   "n": "#9a4a30",
+   "k": "#1a1414",
+   "e": "#000",
+   "y": "#e8b830"
+  },
+  "hw": 4.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/Cheilodipterus-artus.html",
+  "note": "資料沒有寫幼魚體長，先照成體大小畫"
+ },
+ {
+  "key": "geel",
+  "form": "幼魚（全黑）",
+  "kind": "age",
+  "rows": [
+   ".ek",
+   "kk.",
+   "k..",
+   "k..",
+   "k..",
+   "k..",
+   ".k.",
+   ".k.",
+   ".k.",
+   ".k.",
+   ".k.",
+   ".k."
+  ],
+  "pal": {
+   "k": "#1e1e1e",
+   "e": "#c8c8c0"
+  },
+  "hw": 1.5,
+  "hh": 5.3,
+  "share": null,
+  "source": "https://australian.museum/learn/animals/fishes/spotted-garden-eel-heteroconger-hassi-klausewitz-eibl-eibesfeldt-1959/",
+  "note": "資料沒有寫幼魚體長，先照成體大小畫"
+ },
+ {
+  "key": "zebra",
+  "form": "幼魚（深褐底黃橫紋）",
+  "kind": "age",
+  "rows": [
+   ".....kk..k......",
+   ".kkykkykkykkykk.",
+   "kekykkykkykkykkk",
+   ".yyyyyyy..yy...."
+  ],
+  "pal": {
+   "k": "#4a3420",
+   "e": "#000",
+   "y": "#e8cc60"
+  },
+  "hw": 8.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Zebra_shark",
+  "note": "花紋約在 50～90 公分變掉，取 50 公分換算成 16 像素"
+ },
+ {
+  "key": "nurse",
+  "form": "紅褐色",
+  "kind": "morphs",
+  "rows": [
+   ".......................kkk.................",
+   "......................kkkk.................",
+   ".....................kkkkk....kkk.....kkkkk",
+   "...sssssssssssssssssssskkk...kkkk..kkkkkkk.",
+   ".ssssssssssssssssssssssssssssskkkkkkkkkkk..",
+   "ssssesssgsgssssssssssssssssssssssskkkkk....",
+   "ssssssssgsgssssssssssssssssssssssskkk......",
+   "ssswwwwwwkkkkwwwwwwwwwwwsssssskk...........",
+   ".kwwwwwwwwkkkkwwwww...kkkk....kkk..........",
+   "...........kkkk........kkk.................",
+   ".............kkk..........................."
+  ],
+  "pal": {
+   "s": "#a5694e",
+   "w": "#e0cdbc",
+   "k": "#844e3a",
+   "g": "#6c3e2e",
+   "e": "#000"
+  },
+  "hw": 21.5,
+  "hh": 5.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Tawny_nurse_shark",
+  "note": ""
+ },
+ {
+  "key": "nurse",
+  "form": "灰褐色",
+  "kind": "morphs",
+  "rows": [
+   ".......................kkk.................",
+   "......................kkkk.................",
+   ".....................kkkkk....kkk.....kkkkk",
+   "...sssssssssssssssssssskkk...kkkk..kkkkkkk.",
+   ".ssssssssssssssssssssssssssssskkkkkkkkkkk..",
+   "ssssesssgsgssssssssssssssssssssssskkkkk....",
+   "ssssssssgsgssssssssssssssssssssssskkk......",
+   "ssswwwwwwkkkkwwwwwwwwwwwsssssskk...........",
+   ".kwwwwwwwwkkkkwwwww...kkkk....kkk..........",
+   "...........kkkk........kkk.................",
+   ".............kkk..........................."
+  ],
+  "pal": {
+   "s": "#86807a",
+   "w": "#d8d4cc",
+   "k": "#68635e",
+   "g": "#544f4a",
+   "e": "#000"
+  },
+  "hw": 21.5,
+  "hh": 5.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Tawny_nurse_shark",
+  "note": ""
+ },
+ {
+  "key": "brushtail",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...nnnnnn...",
+   "..ynynnnkk..",
+   ".nynynnnkkk.",
+   ".pynynnnkk.k",
+   "ppeynynnkkkk",
+   "ppynynnnkwkk",
+   ".pynynnnkk.k",
+   ".nynynnnkkk.",
+   "..ynynnnkk..",
+   "....nnnnn..."
+  ],
+  "pal": {
+   "p": "#c8b898",
+   "n": "#a08a64",
+   "k": "#5a4c3e",
+   "w": "#f4f4f0",
+   "e": "#000",
+   "y": "#e0cc60"
+  },
+  "hw": 6.0,
+  "hh": 5.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Zebrasoma_scopas",
+  "note": "資料沒有寫幼魚體長，先照成體大小畫"
+ },
+ {
+  "key": "bluetang",
+  "form": "幼魚（黑紋沒連起來）",
+  "kind": "age",
+  "rows": [
+   "...bbbbb..",
+   "..kkkkkk.k",
+   ".ekbbbbkyy",
+   "bbbbbbkkyy",
+   ".bbybbbb.k",
+   "...bbbb..."
+  ],
+  "pal": {
+   "b": "#2f6fe0",
+   "k": "#101830",
+   "y": "#ffd400",
+   "e": "#000"
+  },
+  "hw": 5.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Paracanthurus",
+  "note": "資料沒有寫幼魚體長，先照成體大小畫"
+ },
+ {
+  "key": "bluetang",
+  "form": "印度洋型（下半身黃）",
+  "kind": "morphs",
+  "rows": [
+   "...bbbbb..",
+   "..kkkkkk.k",
+   ".ekbbbkkyy",
+   "bbbkkkkkyy",
+   ".byyllll.k",
+   "...llll..."
+  ],
+  "pal": {
+   "b": "#2f6fe0",
+   "k": "#101830",
+   "y": "#ffd400",
+   "e": "#000",
+   "l": "#e8dc78"
+  },
+  "hw": 5.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Paracanthurus",
+  "note": ""
+ },
+ {
+  "key": "f5_bicoloranthias",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..ooo..",
+   ".oooo.y",
+   "oeoooy.",
+   ".vvvvv.",
+   "..vv..y"
+  ],
+  "pal": {
+   "y": "#f8dc40",
+   "o": "#f0b030",
+   "v": "#cdb0e4",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Pseudanthias_bicolor",
+  "note": ""
+ },
+ {
+  "key": "seaapple",
+  "form": "紅色型",
+  "kind": "morphs",
+  "rows": [
+   "w.v.w",
+   ".wvw.",
+   "prprp",
+   "prprp",
+   ".rpr."
+  ],
+  "pal": {
+   "p": "#d83038",
+   "r": "#ffd400",
+   "v": "#b81c30",
+   "w": "#f08078"
+  },
+  "hw": 2.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.pierrewildlife.com/?p=31731",
+  "note": ""
+ },
+ {
+  "key": "seaapple",
+  "form": "藍色型",
+  "kind": "morphs",
+  "rows": [
+   "w.v.w",
+   ".wvw.",
+   "prprp",
+   "prprp",
+   ".rpr."
+  ],
+  "pal": {
+   "p": "#3a3cb0",
+   "r": "#ffd400",
+   "v": "#d02838",
+   "w": "#f08078"
+  },
+  "hw": 2.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.pierrewildlife.com/?p=31731",
+  "note": ""
+ },
+ {
+  "key": "blackspotted",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "....ggggg..",
+   "..gggkgggg.",
+   ".wdegggggkg",
+   "ddggkggggtt",
+   "dggggggkgtt",
+   ".lllklllg..",
+   "..lllllkl..",
+   "....llll..."
+  ],
+  "pal": {
+   "g": "#a08468",
+   "d": "#54402f",
+   "k": "#111",
+   "w": "#d8d8d0",
+   "l": "#e0d4bc",
+   "t": "#806850",
+   "e": "#000"
+  },
+  "hw": 5.5,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Blackspotted_puffer",
+  "note": ""
+ },
+ {
+  "key": "blackspotted",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   "....ggggg..",
+   "..gggkgggg.",
+   ".wdegggggkg",
+   "ddggkggggtt",
+   "dggggggkgtt",
+   ".lllklllg..",
+   "..lllllkl..",
+   "....llll..."
+  ],
+  "pal": {
+   "g": "#f4cc28",
+   "d": "#8a7428",
+   "k": "#111",
+   "w": "#d8d8d0",
+   "l": "#f8e070",
+   "t": "#dcae18",
+   "e": "#000"
+  },
+  "hw": 5.5,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Blackspotted_puffer",
+  "note": ""
+ },
+ {
+  "key": "blackspotted",
+  "form": "藍灰配黃型",
+  "kind": "morphs",
+  "rows": [
+   "....ggggg..",
+   "..gggkgggg.",
+   ".wdegggggkg",
+   "ddggkggggtt",
+   "dggggggkgtt",
+   ".lllklllg..",
+   "..lllllkl..",
+   "....llll..."
+  ],
+  "pal": {
+   "g": "#6c86a8",
+   "d": "#3a465a",
+   "k": "#111",
+   "w": "#d8d8d0",
+   "l": "#f4cc40",
+   "t": "#56708f",
+   "e": "#000"
+  },
+  "hw": 5.5,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Blackspotted_puffer",
+  "note": ""
+ }
+]

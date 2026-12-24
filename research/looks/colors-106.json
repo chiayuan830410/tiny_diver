@@ -1,0 +1,266 @@
+[
+ {
+  "key": "f2_whitebelly",
+  "changes": [
+   "morphs"
+  ],
+  "note": "體色因地區不同",
+  "drawn": "成魚：銀灰色身體、淡黃色肚子",
+  "source": "https://www.fishbase.se/summary/5691"
+ },
+ {
+  "key": "f4_sargassumfish",
+  "changes": [
+   "fast"
+  ],
+  "note": "會很快改變顏色配合周圍的海藻，從淡乳黃、黃綠到深褐都有",
+  "drawn": "黃褐色帶深褐斑",
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sargassumfish"
+ },
+ {
+  "key": "n33_atromarginata",
+  "changes": [
+   "morphs"
+  ],
+  "note": "個體從乳白、黃到淡褐都有",
+  "drawn": "乳黃色",
+  "source": "https://en.wikipedia.org/wiki/Doriprismatica_atromarginata"
+ },
+ {
+  "key": "n35_pointedhead",
+  "changes": [
+   "morphs"
+  ],
+  "note": "個體從紅色到綠褐色都有",
+  "drawn": "成魚：紅褐色帶白點",
+  "source": "https://fishesofaustralia.net.au/home/species/2960"
+ },
+ {
+  "key": "n39_elegans",
+  "changes": [
+   "morphs"
+  ],
+  "note": "個體有暗紅、黑紫、橘、褐單色，更常見的是帶縱條紋",
+  "drawn": "黑紫色帶黃色縱紋",
+  "source": "https://en.wikipedia.org/wiki/Allogalathea_elegans"
+ },
+ {
+  "key": "mobula",
+  "changes": [],
+  "note": "unknown：查到的頁面只寫一種樣子，沒提幼體、雌雄、夜間有沒有不同",
+  "drawn": "成體：背深褐、腹白、背鰭尖白色",
+  "source": "https://fishesofaustralia.net.au/home/species/5778"
+ },
+ {
+  "key": "threespot",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚沒有黑點，有一條穿過眼睛的細黑帶和身側金色橫帶",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/637"
+ },
+ {
+  "key": "ornate",
+  "changes": [
+   "daynight"
+  ],
+  "note": "夜間顏色變暗，橘色斜帶變褐色、帶黑邊；幼魚花紋和成魚一樣",
+  "drawn": "成魚、白天",
+  "source": "https://www.monaconatureencyclopedia.com/chaetodon-ornatissimus/?lang=en"
+ },
+ {
+  "key": "pennant",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚臀鰭有一個橘黃邊的黑點",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Heniochus_chrysostomus"
+ },
+ {
+  "key": "frecklehawk",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "幼魚背部金綠或紅色；成魚花色變化很大，有褐紅配黃的型",
+  "drawn": "成魚常見型：頭部紅點、後半身黑帶、偏黃",
+  "source": "https://www.fishbase.se/summary/paracirrhites-forsteri"
+ },
+ {
+  "key": "f3_twotonewrasse",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚頭和身側有四條黑縱帶",
+  "drawn": "成魚（雌雄相似）",
+  "source": "https://fishesofaustralia.net.au/home/species/239"
+ },
+ {
+  "key": "f3_yellowbackwrasse",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚和雌魚深紫黑色帶細藍線、背黃色；雄魚深色、鱗片有黃點、嘴唇黃、尾巴有 V 形紋",
+  "drawn": "雌魚的樣子（規格寫的藍線、黃背）",
+  "source": "https://reeflifesurvey.com/species/labropsis-xanthonota/"
+ },
+ {
+  "key": "n33_lagopodes",
+  "changes": [
+   "morphs"
+  ],
+  "note": "有紅色和黑色兩型",
+  "drawn": "紅色型",
+  "source": "https://www.surg.org.au/species/dardanus-lagopodes-forsskal-1775/"
+ },
+ {
+  "key": "n40_blackheadfile",
+  "changes": [],
+  "note": "unknown：查到的頁面只寫一種樣子，沒提幼體、雌雄、夜間有沒有不同",
+  "drawn": "成魚",
+  "source": "https://www.fishbase.se/summary/Pervagor-melanocephalus.html"
+ },
+ {
+  "key": "regal",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "幼魚背鰭後方有一個大眼斑；各地顏色略有不同，偶爾有沒有藍色的黃色型",
+  "drawn": "成魚",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacanthidae/09.html"
+ },
+ {
+  "key": "f1_schlegelparrot",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "雌魚（初期相）深褐色、4～5 條淡色橫帶；雄魚（終期相）藍紫色；幼魚顏色較深",
+  "drawn": "雄魚（終期相）",
+  "source": "https://fishesofaustralia.net.au/home/species/401"
+ },
+ {
+  "key": "orangelined",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚長大後吻部的橘線消失，其他相同（差別太小，不另外畫）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Orange-lined_triggerfish"
+ },
+ {
+  "key": "i3_annaslug",
+  "changes": [
+   "morphs"
+  ],
+  "note": "藍色深淺不一，有的灰藍；橘色邊有的很淡或幾乎沒有，黑線可能斷開",
+  "drawn": "藍色、橘邊明顯的常見型",
+  "source": "https://www.seaslugforum.net/showall/chroanna"
+ },
+ {
+  "key": "i1_whipcrab",
+  "changes": [
+   "morphs"
+  ],
+  "note": "同屬的顏色從褐、黑、綠到紅、橘都有，多半有一條白色中線",
+  "drawn": "白底帶橘色和褐色花紋",
+  "source": "https://museum.wa.gov.au/online-collections/names/Xenocarcinus-tuberculatus"
+ },
+ {
+  "key": "i1_softcoralcrab",
+  "changes": [
+   "morphs"
+  ],
+  "note": "顏色跟住的軟珊瑚一樣：白、粉紅、黃、紅",
+  "drawn": "粉紅色型",
+  "source": "https://en.wikipedia.org/wiki/Hoplophrys"
+ },
+ {
+  "key": "i2_granulstar",
+  "changes": [
+   "morphs"
+  ],
+  "note": "最常見淡粉紅，也有灰、黃、紅",
+  "drawn": "淡粉紅色型",
+  "source": "https://en.wikipedia.org/wiki/Choriaster"
+ },
+ {
+  "key": "i2_purplebrittle",
+  "changes": [
+   "morphs"
+  ],
+  "note": "紫色為主，照片說明也有粉紅、紅色的（依據薄弱）",
+  "drawn": "紫色",
+  "source": "https://reeflings.com/species/ophiothrix-purpurea"
+ },
+ {
+  "key": "n32_railwaygoby",
+  "changes": [],
+  "note": "unknown：查到的頁面只寫一種樣子，沒提幼體、雌雄、夜間有沒有不同",
+  "drawn": "成魚",
+  "source": "https://www.monaconatureencyclopedia.com/koumansetta-rainfordi/?lang=en"
+ },
+ {
+  "key": "n41_drupella",
+  "changes": [],
+  "note": "unknown：查到的頁面只寫一種樣子，沒提幼體、雌雄、夜間有沒有不同",
+  "drawn": "成體",
+  "source": "https://en.wikipedia.org/wiki/Drupella_cornus"
+ },
+ {
+  "key": "n44_luzonanthias",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚粉紅、黃縱線、背鰭紅斑；雌魚橘粉色、黃紋較淡",
+  "drawn": "雄魚",
+  "source": "https://www.qualitymarine.com/quality-marine/fish/anthias/pseudanthias/luzon-11057/"
+ },
+ {
+  "key": "fivelinecard",
+  "changes": [],
+  "note": "unknown：查到的頁面只寫一種樣子，沒提幼體、雌雄、夜間有沒有不同",
+  "drawn": "成魚",
+  "source": "https://www.fishbase.se/summary/5482"
+ },
+ {
+  "key": "f1_princessdamsel",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "幼魚上半鮮黃、下半深藍，背鰭眼斑隨年齡變小；成魚身體有深藍、偏紫、金褐",
+  "drawn": "成魚偏紫型",
+  "source": "https://fishesofaustralia.net.au/home/species/2354"
+ },
+ {
+  "key": "f5_forktailblenny",
+  "changes": [],
+  "note": "unknown：查到的頁面只寫一種樣子，沒提幼體、雌雄、夜間有沒有不同",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/1916"
+ },
+ {
+  "key": "f3_paintedsweetlips",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚上黑下白、白吻、背上白色鞍斑；成魚灰色滿身褐點",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/460"
+ },
+ {
+  "key": "n32_bluestripedfang",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "會很快變色：扮成裂唇魚幼魚（黑底藍紋）或混進魚群；有藍、橘、黑等型",
+  "drawn": "黑底兩條藍縱帶",
+  "source": "https://fishesofaustralia.net.au/home/species/4757"
+ }
+]

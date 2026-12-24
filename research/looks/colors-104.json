@@ -1,0 +1,262 @@
+[
+ {
+  "key": "coralbeauty",
+  "changes": [
+   "morphs"
+  ],
+  "note": "藍紫和橘色的比例每隻不同；少見的有全橘、全藍，深水的有黃橘或淡奶油色",
+  "drawn": "最常見的藍紫底橘色橫紋成魚",
+  "source": "https://reefbuilders.com/2012/03/07/diversity-forms-centropyge-bispinosa"
+ },
+ {
+  "key": "lamarck",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚頭頂黃斑、腹鰭黑、尾端很長；雌魚和幼魚最上面的縱線較寬。雄魚不見時，帶頭的雌魚 2～3 週內變性並換成雄魚的花紋",
+  "drawn": "雌魚（一群一雄配 2～6 隻雌魚，最常看到）",
+  "source": "https://fishesofaustralia.net.au/home/species/649"
+ },
+ {
+  "key": "n35_blackbelthog",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚和成魚相似，後段顏色更深",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/214"
+ },
+ {
+  "key": "n35_blackleopard",
+  "changes": [
+   "fast",
+   "sex"
+  ],
+  "note": "雄魚黑底藍綠色閃點、鱗片淡綠邊、尾巴上下兩端黑；雌魚是淡色小點；雄魚求偶時短暫亮出金屬綠",
+  "drawn": "雄魚平常的樣子",
+  "source": "https://fishesofaustralia.net.au/home/species/2303"
+ },
+ {
+  "key": "threadfin",
+  "changes": [
+   "morphs"
+  ],
+  "note": "紅海的族群背鰭後段沒有黑眼斑；夜間是否變色沒查到這一種的資料",
+  "drawn": "有黑眼斑的成魚（紅海以外）",
+  "source": "https://en.wikipedia.org/wiki/Threadfin_butterflyfish"
+ },
+ {
+  "key": "lemondamsel",
+  "changes": [
+   "morphs"
+  ],
+  "note": "一致的黃色，胸鰭基部有一個小斑，菲律賓的沒有",
+  "drawn": "一般的黃色成魚",
+  "source": "https://en.wikipedia.org/wiki/Pomacentrus_moluccensis"
+ },
+ {
+  "key": "valentini",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚眼睛周圍有放射狀藍線",
+  "drawn": "成魚（圖太小，藍線沒畫，雌雄看不出差別）",
+  "source": "https://www.surg.org.au/species/canthigaster-valentini-bleeker-1853/"
+ },
+ {
+  "key": "n32_axilhog",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚和雌魚黑底大白斑；雄魚前半紅褐、後半白，胸鰭基部和背鰭、臀鰭有黑斑",
+  "drawn": "雌魚／幼魚的樣子（SPEC 指定）",
+  "source": "https://fishesofaustralia.net.au/home/species/210"
+ },
+ {
+  "key": "n33_holthuisi",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "透明身體、背上白黃斑",
+  "source": "https://www.sealifebase.ca/summary/19331"
+ },
+ {
+  "key": "n35_spotbackcoris",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚淡色、一條深色寬縱帶被白色細橫紋切過；雄魚背鰭前端多一個黃黑斑；縱線隨年齡變短、變斷",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2284"
+ },
+ {
+  "key": "n36_pianofang",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "背部灰褐、腹部白的成魚",
+  "source": "https://reeflifesurvey.com/species/plagiotremus-tapeinosoma/"
+ },
+ {
+  "key": "n45_diploastrea",
+  "changes": [
+   "morphs"
+  ],
+  "note": "奶油色或灰褐色，有時帶綠",
+  "drawn": "灰褐色",
+  "source": "https://en.wikipedia.org/wiki/Diploastrea_heliopora"
+ },
+ {
+  "key": "i3_pustulosa",
+  "changes": [
+   "morphs"
+  ],
+  "note": "疣從粉紅、綠到白都有，深淺可能跟食物和多久沒吃有關",
+  "drawn": "最常見的粉紅疣",
+  "source": "https://en.wikipedia.org/wiki/Phyllidiella_pustulosa"
+ },
+ {
+  "key": "i2_squamosa",
+  "changes": [
+   "morphs"
+  ],
+  "note": "外套膜有褐、紫、綠、黃等顏色和不同斑紋",
+  "drawn": "黃褐色外套膜（SPEC 指定）",
+  "source": "https://en.wikipedia.org/wiki/Tridacna_squamosa"
+ },
+ {
+  "key": "f4_sandbar",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "灰褐色成魚",
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sandbar-shark/"
+ },
+ {
+  "key": "n32_sunsetwrasse",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚背綠腹白、中間一條黑縱帶；初期相黃色帶橘紅細橫紋；終期相頭和胸有橘紅波浪線、後面藍綠色",
+  "drawn": "初期相成魚（SPEC 指定）",
+  "source": "https://fishesofaustralia.net.au/home/species/287"
+ },
+ {
+  "key": "n33_tripneustes",
+  "changes": [
+   "morphs"
+  ],
+  "note": "殼從橘色到深紫色；棘有全白、橘尖、全橘",
+  "drawn": "深紫殼、白棘",
+  "source": "https://reeflifesurvey.com/species/tripneustes-gratilla/"
+ },
+ {
+  "key": "n33_echinaster",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "紅到深褐色都有；同一隻會在紅和褐之間變換，可能跟光線有關（變多快沒寫）",
+  "drawn": "紅褐色",
+  "source": "https://en.wikipedia.org/wiki/Echinaster_luzonicus"
+ },
+ {
+  "key": "n42_oceanicmanta",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "有幾乎全黑的黑色型（各地 0.7～16.4%，PMC6790782）；圈養的蝠鱝在餵食前和互動時幾分鐘內肩斑等白色部分會明顯變化（Ari 2014，部分個體種別未定）",
+  "drawn": "一般型：背黑、肩上白斑",
+  "source": "https://marineinfo.org/id/publication/240469"
+ },
+ {
+  "key": "n45_turbinaria",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "黃綠色",
+  "source": "https://en.wikipedia.org/wiki/Turbinaria_reniformis"
+ },
+ {
+  "key": "n45_acropora",
+  "changes": [
+   "morphs"
+  ],
+  "note": "有奶油、灰、褐、綠色",
+  "drawn": "褐色",
+  "source": "https://marinelifephotography.com/corals/rice/acropora-hyacinthus.htm"
+ },
+ {
+  "key": "n38_coelestis",
+  "changes": [],
+  "note": "",
+  "drawn": "成體",
+  "source": "https://www.seaslugforum.net/showall/phylcoel"
+ },
+ {
+  "key": "n45_plerogyra",
+  "changes": [
+   "morphs"
+  ],
+  "note": "氣泡奶油色或帶藍，也有帶綠、帶粉紅或褐色的",
+  "drawn": "奶油色帶藍",
+  "source": "https://www.tfhmagazine.com/articles/saltwater/plerogyra-sinuosa"
+ },
+ {
+  "key": "n45_ophiarachnella",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "綠色（照中文名訂的，沒有查到顏色資料）",
+  "source": ""
+ },
+ {
+  "key": "n33_magnifica",
+  "changes": [
+   "morphs"
+  ],
+  "note": "變化大：中央從白到很藍，黑線可多條，偶爾是橘或褐線；觸角和鰓從橘到鮮紅",
+  "drawn": "典型型：黑色縱線、靠近邊緣一圈橘帶、白邊",
+  "source": "https://www.seaslugforum.net/showall/chrmag"
+ },
+ {
+  "key": "n38_kuniei",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "奶油黃褐底、紫斑、紫邊",
+  "source": "https://www.surg.org.au/species/goniobranchus-kuniei-pruvot-fol-1930/"
+ },
+ {
+  "key": "n38_parva",
+  "changes": [
+   "morphs"
+  ],
+  "note": "有黃、白、綠三種色型，都帶黑色小突起；是不是同一種還有爭議",
+  "drawn": "白色型（SPEC 指定）",
+  "source": "https://www.wikiwand.com/en/articles/Jorunna_parva"
+ },
+ {
+  "key": "n38_maculosa",
+  "changes": [
+   "morphs"
+  ],
+  "note": "變化很大：白線會斷成短線、紫斑可多可少、橘色邊可淡可窄、觸角有一到三圈橘環",
+  "drawn": "奶油色底、白線、紫斑",
+  "source": "https://www.seaslugforum.net/showall/hypmacu"
+ },
+ {
+  "key": "n38_ceylonica",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "半透明白底橘紅點",
+  "source": "https://en.seaslug.world/species/gymnodoris_ceylonica"
+ },
+ {
+  "key": "n38_krempfi",
+  "changes": [
+   "morphs"
+  ],
+  "note": "粉紅深淺不同；兩條主要黑線之外，其他黑色短線的多少和位置每隻不同",
+  "drawn": "粉紅底、兩條黑縱線",
+  "source": "https://www.seaslugforum.net/showall/phylkrem"
+ }
+]
