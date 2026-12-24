@@ -1,0 +1,71 @@
+// 產生 SPEC.md 8.5 的物種清單表（<!-- species:start --> 到 <!-- species:end --> 之間）。執行：npm run table
+// 每一欄只有一個來源，要改就改來源再重跑，不要手改表：
+//   順序、中文名、金額、暫時不出現  ← src/species.ts、src/parked.ts
+//   學名、體型、深度、棲地、食物、群性、對人、其他習性、遊戲裡的規則  ← tools/info/info.json
+//   日夜  ← tools/diel/diel.json      睡覺方式、睡覺時間  ← tools/sleep/sleep.json
+//   顏色變化  ← research/looks/colors-*.json（重畫時逐種查的）
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { lookup, num, readJson } from './format.ts';
+
+type Text = string | null | undefined;
+type Info = Partial<Record<'sci' | 'size' | 'depth' | 'depth_usual' | 'habitat' | 'diet' | 'social' | 'human' | 'other' | 'raw' | 'iucn' | 'rules', string | null>>;
+type Diel = { key: string; act: string; conf?: string; day_visible?: boolean | null };
+type Sleep = { mode: string; time?: Text; where?: Text; level?: Text };
+type Look = { key: string; changes: string[]; note?: Text; drawn?: Text };
+const byKey = <T extends { key: string }>(list: T[]) => new Map(list.map(x => [x.key, x]));
+
+const INFO = readJson('tools/info/info.json') as Record<string, Info>;
+const DIEL = byKey(readJson('tools/diel/diel.json') as Diel[]);
+const SLEEP = readJson('tools/sleep/sleep.json') as Record<string, Sleep>;
+const LOOKS = byKey(readdirSync('research/looks').filter(f => /^colors-.*\.json$/.test(f)).sort().flatMap(f => readJson('research/looks/' + f) as Look[]));
+const PARKED = new Set([...readFileSync('src/parked.ts', 'utf8').split('new Set')[1].matchAll(/"(\w+)"/g)].map(m => m[1]));
+const SP = [...readFileSync('src/species.ts', 'utf8').matchAll(/^\s*\{ key: '([^']+)',[^\n]*?name: '([^']+)',[^\n]*?fine: ([\d.]+)/gm)].map(([, key, name, fine]) => ({ key, name, fine: +fine }));
+
+const CHANGE = { fast: '很快變色', daynight: '白天和晚上不同', age: '幼體和成體不同', sex: '雌雄不同', morphs: '有不同的體色型' };
+const CONF: Record<string, string> = { high: '資料有寫', family: '照科的習性', low: '沒有資料' };
+const MODE = { rest: '貼著礁石或海床', crevice: '鑽進洞或縫隙', cocoon: '包黏液繭', bury: '鑽進沙裡', swim: '不停下來，一直游', attached: '固著不動', unknown: '沒查到' };
+const TIME: Record<string, string> = { night: '晚上', day: '白天', none: '不睡', unknown: '沒查到' };
+const LEVEL: Record<string, string> = { species: '這一種', genus: '同屬', family: '同科' };
+
+function diel(key: string): string {
+  const x = DIEL.get(key);
+  if (!x) return '沒有資料';
+  const when = x.act === 'night' ? (x.day_visible === true ? '日夜都有（夜行性，白天看得到在休息）' : '只在夜潛（夜行性）') : x.act === 'day' ? '只在白天' : '日夜都有';
+  return when + '｜' + (CONF[x.conf ?? ''] ?? '');
+}
+
+function sleep(key: string): [string, string] {
+  const x = SLEEP[key];
+  if (!x) return ['沒查到', '沒查到'];
+  const level = LEVEL[x.level ?? ''];
+  const basis = level ? `（依據：${level}）` : x.mode !== 'unknown' ? '（還沒逐種查證）' : '';
+  return [lookup(MODE, x.mode) + (x.where ? '：' + x.where : '') + basis, TIME[x.time ?? ''] ?? '沒查到'];
+}
+
+// 會怎麼變｜查到的內容｜圖畫的是哪一個樣子。沒有任何一種變化的，照查到的內容寫（多半是「沒查到」，不寫成不會變）
+function looks(key: string): string {
+  const x = LOOKS.get(key);
+  if (!x) return '還沒查';
+  const kinds = x.changes.map(c => lookup(CHANGE, c)).join('、') || '沒查到會變';
+  return [kinds, x.note, x.drawn && '圖：' + x.drawn].filter(Boolean).join('｜');
+}
+
+const cell = (v: Text) => (v || '—').replace(/\|/g, '／').replace(/\n/g, ' ');
+
+const HEAD = ['編號', '生物', '學名', '體型', '深度', '棲地', '食物', '群性', '對人', '日夜', '睡覺方式', '睡覺時間', '其他習性', '顏色變化', '遊戲裡的規則', '金額（萬）'];
+const rows = SP.map(({ key, name, fine }, n) => {
+  const i = INFO[key] ?? {};
+  const depth = i.depth_usual ? (i.depth ? i.depth + '；' : '') + '通常 ' + i.depth_usual : cell(i.depth);
+  const other = [i.other || i.raw, i.iucn && 'IUCN：' + i.iucn].filter(Boolean).join('；');
+  return [String(n + 1).padStart(3, '0'), name + (PARKED.has(key) ? '（暫時不出現）' : ''), cell(i.sci), cell(i.size), depth, cell(i.habitat), cell(i.diet), cell(i.social), cell(i.human),
+    diel(key), ...sleep(key), cell(other), cell(looks(key)), cell(i.rules), num(fine / 10)];
+});
+const table = [`| ${HEAD.join(' | ')} |`, '|' + '---|'.repeat(HEAD.length), ...rows.map(r => `| ${r.join(' | ')} |`)].join('\n');
+
+const parked = SP.filter(s => PARKED.has(s.key)).length;
+const spec = readFileSync('SPEC.md', 'utf8')
+  .replace(/## 8\. 生物（[^）]*）/, `## 8. 生物（${SP.length} 種，其中 ${parked} 種暫時不出現，圖鑑 ${SP.length - parked} 種；目標補到 1000 種）`);
+const START = '<!-- species:start -->', a = spec.indexOf(START), b = spec.indexOf('<!-- species:end -->');
+if (a < 0 || b < 0) throw new Error('SPEC.md 裡找不到 species 標記');
+writeFileSync('SPEC.md', spec.slice(0, a) + START + '\n' + table + '\n' + spec.slice(b));
+console.log('table', SP.length, 'no info', SP.filter(s => !INFO[s.key]).map(s => s.key).slice(0, 10));
