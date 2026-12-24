@@ -1,0 +1,762 @@
+[
+ {
+  "key": "redbreast",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...obonn....",
+   "..wnnwnnwn.n",
+   ".newnnwnnwnn",
+   "nnnwnnwnnwnn",
+   ".nnwnnwnnwnn",
+   "..nwnnwnnw.n",
+   "....nn.nn..."
+  ],
+  "pal": {
+   "n": "#7a5236",
+   "b": "#26407a",
+   "o": "#f08a28",
+   "w": "#f4efe2",
+   "e": "#000"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1918",
+  "note": "來源沒有給幼魚的體長，先照成魚的大小畫"
+ },
+ {
+  "key": "redbreast",
+  "form": "雌魚（橘色較少）",
+  "kind": "sex",
+  "rows": [
+   "...gggwkk...",
+   "..ggowkkwk.k",
+   ".geoowkkwkwk",
+   "ggggowkkwkwk",
+   ".ggggwkkwkwk",
+   "..gggwkkwk.k",
+   "....gg.kk..."
+  ],
+  "pal": {
+   "g": "#8a8c4c",
+   "o": "#e08038",
+   "k": "#1a1a1a",
+   "w": "#f0ece0",
+   "e": "#000"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1918"
+ },
+ {
+  "key": "kleinii",
+  "form": "一條淺色帶（西印度洋型）",
+  "kind": "morphs",
+  "rows": [
+   "...yyyy.",
+   "..bwyyy.",
+   ".wewyyyy",
+   "kwbwyyyy",
+   "..bwyyyy",
+   "..ywyyy.",
+   "...kyy.."
+  ],
+  "pal": {
+   "y": "#c89a34",
+   "w": "#f0e2bc",
+   "b": "#2c3a70",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 4.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Chaetodon_kleinii"
+ },
+ {
+  "key": "midas",
+  "form": "灰色型",
+  "kind": "morphs",
+  "rows": [
+   "..ddd.y",
+   "yeyyyy.",
+   "yyyyyy.",
+   "..yk..y"
+  ],
+  "pal": {
+   "y": "#8f98a4",
+   "d": "#565e6a",
+   "k": "#1a1a1a",
+   "e": "#2060d0"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1065"
+ },
+ {
+  "key": "midas",
+  "form": "綠色型",
+  "kind": "morphs",
+  "rows": [
+   "..ddd.y",
+   "yeyyyy.",
+   "yyyyyy.",
+   "..yk..y"
+  ],
+  "pal": {
+   "y": "#93a45a",
+   "d": "#56662e",
+   "k": "#1a1a1a",
+   "e": "#2060d0"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1065"
+ },
+ {
+  "key": "f2_emperorsnap",
+  "form": "大型成魚（全身粉紅）",
+  "kind": "age",
+  "rows": [
+   ".......rrrrrrr......",
+   ".....ppppppprrr.....",
+   "....ppppppppppprrr..",
+   "...pppppppppppppp..r",
+   "..pepppppppppppppprr",
+   ".ppppppppppppppppprr",
+   "pplllllllllllllppprr",
+   "plllllllllllllppp.rr",
+   "..llllllllllllp...rr",
+   "....llllllllrrr...rr",
+   ".......rrr..rr......"
+  ],
+  "pal": {
+   "p": "#e07a78",
+   "l": "#f0a8a4",
+   "r": "#c84848",
+   "e": "#000"
+  },
+  "hw": 10.0,
+  "hh": 5.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/lutjanus-sebae/"
+ },
+ {
+  "key": "f2_emperorsnap",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".......rrrrrrr......",
+   ".....rrrpprrrrrr....",
+   "....rrpppprrrprrrr..",
+   "...rrppppprrrpprr..r",
+   "..rerppppprrrppprrrr",
+   ".rrwwwwwwwrrrwwwwrrr",
+   "rrwwwwwwwrrrwwwwwwrr",
+   "rwwwwwwwwrrrwwwww.rr",
+   "..wwwwwwrrrwwwww..rr",
+   "....wwwwrrrwrrr...rr",
+   ".......rrr..rr......"
+  ],
+  "pal": {
+   "p": "#f4ece8",
+   "w": "#f4ece8",
+   "r": "#4a1418",
+   "e": "#e8b040"
+  },
+  "hw": 10.0,
+  "hh": 5.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/lutjanus-sebae/",
+  "note": "來源沒有給幼魚的體長，先照成魚的大小畫"
+ },
+ {
+  "key": "n35_nebulous",
+  "form": "雄魚",
+  "kind": "sex",
+  "rows": [
+   "..nnkn.",
+   "gegndnt",
+   "gppynnt",
+   "..gnn.."
+  ],
+  "pal": {
+   "n": "#7e7e4a",
+   "d": "#4e4428",
+   "g": "#5fa860",
+   "y": "#e8c840",
+   "p": "#f0709a",
+   "k": "#111",
+   "t": "#b0a878",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/Halichoeres-nebulosus.html"
+ },
+ {
+  "key": "n35_chiseltooth",
+  "form": "幼魚（像清潔魚）",
+  "kind": "age",
+  "rows": [
+   "...bbbb...",
+   "..bbbbbb.b",
+   "ekkkkkkkkk",
+   "bkkkkkkkkk",
+   "..bbbbbb.b",
+   "...bbbb..."
+  ],
+  "pal": {
+   "b": "#a8d0f0",
+   "k": "#1c2436",
+   "e": "#f4f8ff"
+  },
+  "hw": 5.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Pseudodax",
+  "note": "來源沒有給幼魚的體長，先照成魚的大小畫"
+ },
+ {
+  "key": "bristletooth",
+  "form": "幼魚和小型成魚（背鰭後端基部有黑點）",
+  "kind": "age",
+  "rows": [
+   "...nnnk...",
+   "..nnbbkn.t",
+   ".oennnbbnt",
+   "noobbnnnn.",
+   ".onnnbbnnt",
+   "..nbbnnn.t",
+   "...nnnn..."
+  ],
+  "pal": {
+   "n": "#6e6a3e",
+   "b": "#5a94b8",
+   "o": "#e07a28",
+   "t": "#46402a",
+   "k": "#0e0c0a",
+   "e": "#000"
+  },
+  "hw": 5.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://www.fao.org/4/y0870e/y0870e30.pdf",
+  "note": "來源沒有給幼魚的體長，先照成魚的大小畫"
+ },
+ {
+  "key": "mimicsurgeon",
+  "form": "幼魚（黃色型）",
+  "kind": "age",
+  "rows": [
+   "...yyyyy..",
+   "..yyyyyyyy",
+   ".yeyyyyyyy",
+   "yyyyyyyyyy",
+   ".yyyyyyyyy",
+   "..yyyyyyyy",
+   "...yyyy..."
+  ],
+  "pal": {
+   "y": "#ffd820",
+   "e": "#000"
+  },
+  "hw": 5.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://www.fao.org/4/y0870e/y0870e30.pdf",
+  "note": "來源沒有給幼魚的體長，先照成魚的大小畫"
+ },
+ {
+  "key": "mimicsurgeon",
+  "form": "幼魚（擬福氏刺尻魚型）",
+  "kind": "age",
+  "rows": [
+   "...gggkk..",
+   "..ggggkkkk",
+   ".geggggkkk",
+   "gggggnkkkk",
+   ".ggggnkkkk",
+   "..gggnkkkk",
+   "...ggkk..."
+  ],
+  "pal": {
+   "g": "#b4bca4",
+   "n": "#6c7068",
+   "k": "#1a1a1a",
+   "e": "#000"
+  },
+  "hw": 5.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://www.fao.org/4/y0870e/y0870e30.pdf",
+  "note": "來源沒有給幼魚的體長，先照成魚的大小畫"
+ },
+ {
+  "key": "slingjaw",
+  "form": "雌魚（黃色型）",
+  "kind": "sex",
+  "rows": [
+   "....yyyyyy...",
+   "...yydydyyy.y",
+   "..yyyyyyyyyyy",
+   "yyeyydydydyyy",
+   "yyyyyyyyyyyyy",
+   "..yyydydydy.y",
+   "...yyyyyyyy.y",
+   "....yyyyyy..."
+  ],
+  "pal": {
+   "y": "#f4cc20",
+   "d": "#d8a818",
+   "e": "#000"
+  },
+  "hw": 6.5,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Sling-jaw_wrasse"
+ },
+ {
+  "key": "slingjaw",
+  "form": "雌魚（褐色型）",
+  "kind": "sex",
+  "rows": [
+   "....nnynnn...",
+   "...nndndnnn.n",
+   "..nnnnnnnnnnn",
+   "nnenndndndnnn",
+   "nnnnnnnnnnnnn",
+   "..nnndndndn.n",
+   "...nnnnnnnn.n",
+   "....nnnnnn..."
+  ],
+  "pal": {
+   "n": "#5e4028",
+   "d": "#402a1a",
+   "y": "#f0cc30",
+   "e": "#000"
+  },
+  "hw": 6.5,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/epibulus-insidiator/"
+ },
+ {
+  "key": "slingjaw",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "....nynnyn...",
+   "...nnwnnwnn.n",
+   "..wnnwnnwnnnn",
+   "nnennwnnwnnnn",
+   "nwnwnwnnwnnnn",
+   "..nnnwnnwnn.n",
+   "...nnwnnwnn.n",
+   "....nwnnwn..."
+  ],
+  "pal": {
+   "n": "#6a4830",
+   "w": "#f0ece0",
+   "y": "#f0cc30",
+   "e": "#000"
+  },
+  "hw": 6.5,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/epibulus-insidiator/",
+  "note": "來源沒有給幼魚的體長，先照成魚的大小畫"
+ },
+ {
+  "key": "saddlegr",
+  "form": "灰色型",
+  "kind": "morphs",
+  "rows": [
+   ".....gggg..gggg......",
+   "..kkddkkddkkddkkd..kk",
+   ".kkkgdkkdgkkdgkkdgkkk",
+   "kkekbgggbggggbggggkkk",
+   "kkkkggbggggbggggbgkkk",
+   ".kkgggggbggggbgg...kk",
+   ".....ggg.gg..gg......"
+  ],
+  "pal": {
+   "g": "#8f8478",
+   "d": "#7a6e64",
+   "k": "#453a36",
+   "b": "#6ab0f0",
+   "e": "#e0b030"
+  },
+  "hw": 10.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4517"
+ },
+ {
+  "key": "f4_stripedfrog",
+  "form": "黑色型",
+  "kind": "morphs",
+  "rows": [
+   "w..yky...",
+   ".kyykyyk.",
+   ".yekyykyy",
+   "ykyykyyky",
+   ".yykyyky.",
+   "..yy..yy."
+  ],
+  "pal": {
+   "y": "#17151a",
+   "k": "#2c2830",
+   "w": "#e8e0d0",
+   "e": "#c8a050"
+  },
+  "hw": 4.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Striated_frogfish"
+ },
+ {
+  "key": "f4_stripedfrog",
+  "form": "灰白底條紋型",
+  "kind": "morphs",
+  "rows": [
+   "w..yky...",
+   ".kyykyyk.",
+   ".yekyykyy",
+   "ykyykyyky",
+   ".yykyyky.",
+   "..yy..yy."
+  ],
+  "pal": {
+   "y": "#d8d2c6",
+   "k": "#4a4240",
+   "w": "#f4e8d0",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Striated_frogfish"
+ },
+ {
+  "key": "f4_stripedfrog",
+  "form": "橘褐色型",
+  "kind": "morphs",
+  "rows": [
+   "w..yky...",
+   ".kyykyyk.",
+   ".yekyykyy",
+   "ykyykyyky",
+   ".yykyyky.",
+   "..yy..yy."
+  ],
+  "pal": {
+   "y": "#cc7030",
+   "k": "#5c2a14",
+   "w": "#f4e8d0",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Striated_frogfish"
+ },
+ {
+  "key": "bcuda",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".............d......dd....dd",
+   "....dgdddgdddgdddgdddd...dd.",
+   "..ddegdgdddgdddgdddgddddddd.",
+   "sskkkkkkkkssskkksskkkskkddd.",
+   ".wwwwwwwwwwwwwwwwwwwwww..dd.",
+   "........ww...w......dd....dd"
+  ],
+  "pal": {
+   "d": "#7c7a5c",
+   "g": "#c4c09c",
+   "s": "#d4d8cc",
+   "w": "#eef1ea",
+   "k": "#2e2c28",
+   "e": "#000"
+  },
+  "hw": 14.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda",
+  "note": "來源沒有給幼魚的體長，先照成魚的大小畫"
+ },
+ {
+  "key": "koran",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..nwnn.",
+   ".nwnwbn",
+   "newnnwb",
+   ".nwnwbn",
+   "..nwnn."
+  ],
+  "pal": {
+   "n": "#121a48",
+   "w": "#f0f4ff",
+   "b": "#5aa0ff",
+   "e": "#8ab4ff"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Pomacanthus_semicirculatus",
+  "note": "長度用來源說開始換成魚色的 8 公分（7 像素）"
+ },
+ {
+  "key": "jewel",
+  "form": "淺黃褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..nbn..",
+   ".ennb.t",
+   "nnbnnnt",
+   ".nnnb.t",
+   "..bnn.."
+  ],
+  "pal": {
+   "n": "#b08a4c",
+   "b": "#58b4ff",
+   "t": "#f0e6b8",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/plectroglyphidodon-lacrymatus/"
+ },
+ {
+  "key": "jewel",
+  "form": "老成魚（尾巴變暗）",
+  "kind": "age",
+  "rows": [
+   "..nbn..",
+   ".ennb.t",
+   "nnbnnnt",
+   ".nnnb.t",
+   "..bnn.."
+  ],
+  "pal": {
+   "n": "#4e3a2c",
+   "b": "#3aa0ff",
+   "t": "#7a6c56",
+   "e": "#f0c830"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/plectroglyphidodon-lacrymatus/"
+ },
+ {
+  "key": "halfmoon",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...nnnnn..",
+   ".nnnnnn.kk",
+   "nnennnnwwk",
+   "wwwwwwwwwk",
+   ".wwwwww.kk",
+   "...www...."
+  ],
+  "pal": {
+   "n": "#4a3220",
+   "w": "#f2f0ea",
+   "k": "#241a14",
+   "e": "#000"
+  },
+  "hw": 5.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/773",
+  "note": "來源沒有給幼魚的體長，先照成魚的大小畫"
+ },
+ {
+  "key": "halfmoon",
+  "form": "後半身黃色型",
+  "kind": "morphs",
+  "rows": [
+   "...nnzzz..",
+   ".nnennz.ww",
+   "nnnnynzttw",
+   "bbnnyzzttw",
+   ".bbnnz..ww",
+   "...nzzzz.."
+  ],
+  "pal": {
+   "n": "#94744a",
+   "z": "#d8ac38",
+   "b": "#7a8ad0",
+   "y": "#f4e8a0",
+   "t": "#d09a28",
+   "w": "#f4f4f4",
+   "e": "#000"
+  },
+  "hw": 5.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://fishbase.se/summary/5842"
+ },
+ {
+  "key": "blacktail",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "....kkkkk...",
+   "..nnnnnnnd.d",
+   ".neyyyyyyddw",
+   "nnnnnnnnnddw",
+   "nnyyyyyyyddw",
+   ".nnnnnnnn.dd",
+   "...yyyyy...d",
+   "...yy.yyy..."
+  ],
+  "pal": {
+   "n": "#ece2c4",
+   "k": "#111",
+   "d": "#3a1a1c",
+   "y": "#f0c020",
+   "w": "#f4f0e8",
+   "e": "#000"
+  },
+  "hw": 6.0,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Lutjanus_fulvus",
+  "note": "來源沒有給幼魚的體長，先照成魚的大小畫"
+ },
+ {
+  "key": "blacktail",
+  "form": "橘褐色型",
+  "kind": "morphs",
+  "rows": [
+   "....ddddd...",
+   "..ynnnnnnd.d",
+   ".nennnnnnddw",
+   "nnnnnnnnnddw",
+   "nnnyynnnnddw",
+   ".nnnnnnnn.dd",
+   "...nnnnn...d",
+   "...yy.yyy..."
+  ],
+  "pal": {
+   "n": "#b87a44",
+   "d": "#3a1a1c",
+   "y": "#ffd400",
+   "w": "#f4f0e8",
+   "e": "#000"
+  },
+  "hw": 6.0,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Lutjanus_fulvus"
+ },
+ {
+  "key": "f4_eschmeyer",
+  "form": "米白色型",
+  "kind": "morphs",
+  "rows": [
+   "..rrrrr..",
+   ".rrrrrrkr",
+   ".eorrrrr.",
+   "rrrrorr.r",
+   "rrroorrrr",
+   ".rroorr.r",
+   ".o.rr.r.."
+  ],
+  "pal": {
+   "r": "#ece4d4",
+   "o": "#d0bfa4",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2006-Rhinopias%20review.pdf"
+ },
+ {
+  "key": "f4_eschmeyer",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..rrrrr..",
+   ".rrrrrrkr",
+   ".eorrrrr.",
+   "rrrrorr.r",
+   "rrroorrrr",
+   ".rroorr.r",
+   ".o.rr.r.."
+  ],
+  "pal": {
+   "r": "#84583e",
+   "o": "#a87c5c",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2006-Rhinopias%20review.pdf"
+ },
+ {
+  "key": "f4_eschmeyer",
+  "form": "橘色型",
+  "kind": "morphs",
+  "rows": [
+   "..rrrrr..",
+   ".rrrrrrkr",
+   ".eorrrrr.",
+   "rrrrorr.r",
+   "rrroorrrr",
+   ".rroorr.r",
+   ".o.rr.r.."
+  ],
+  "pal": {
+   "r": "#f08a30",
+   "o": "#f8b468",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2006-Rhinopias%20review.pdf"
+ },
+ {
+  "key": "f4_eschmeyer",
+  "form": "鮮紅色型",
+  "kind": "morphs",
+  "rows": [
+   "..rrrrr..",
+   ".rrrrrrkr",
+   ".eorrrrr.",
+   "rrrrorr.r",
+   "rrroorrrr",
+   ".rroorr.r",
+   ".o.rr.r.."
+  ],
+  "pal": {
+   "r": "#d02428",
+   "o": "#ec6058",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2006-Rhinopias%20review.pdf"
+ }
+]

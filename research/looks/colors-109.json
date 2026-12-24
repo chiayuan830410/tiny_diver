@@ -1,0 +1,271 @@
+[
+ {
+  "key": "n31_watanabei",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚下半身有黑色縱紋；雌魚全身淡藍、額頭有黑帶",
+  "drawn": "雄魚",
+  "source": "https://en.wikipedia.org/wiki/Genicanthus_watanabei"
+ },
+ {
+  "key": "n33_multifora",
+  "changes": [
+   "morphs"
+  ],
+  "note": "個體顏色不同：褐、粉紅、紅到灰，常帶紅色小點",
+  "drawn": "紅褐色型",
+  "source": "https://en.wikipedia.org/wiki/Linckia_multifora"
+ },
+ {
+  "key": "n35_seagrassparrot",
+  "changes": [
+   "sex"
+  ],
+  "note": "終端相雄魚眼睛到嘴有兩條粉紅線、背鰭前端有黑點；來源沒說整體底色差多少，所以沒有另外畫",
+  "drawn": "成魚平常的綠褐色斑駁",
+  "source": "https://www.fao.org/4/y0870e/y0870e11.pdf"
+ },
+ {
+  "key": "n36_blackstripecard",
+  "changes": [
+   "morphs"
+  ],
+  "note": "黑縱帶之間的細帶有的偏黃、有的偏白；可能包含不只一種",
+  "drawn": "黃色細帶型",
+  "source": "https://reeflifesurvey.com/species/ostorhinchus-nigrofasciatus/"
+ },
+ {
+  "key": "n37_diamondgoat",
+  "changes": [
+   "fast"
+  ],
+  "note": "可以變成全身紅色，這時臉上的線和尾柄的斑幾乎看不見（來源沒說多快）",
+  "drawn": "成魚平常的紅褐色",
+  "source": "https://redmap.org.au/species/1/217"
+ },
+ {
+  "key": "n39_laevimanus",
+  "changes": [],
+  "note": "",
+  "drawn": "成體",
+  "source": "https://en.wikipedia.org/wiki/Calcinus_laevimanus"
+ },
+ {
+  "key": "n41_sinularia",
+  "changes": [
+   "morphs"
+  ],
+  "note": "黃、褐到綠，看共生藻多少",
+  "drawn": "黃褐色型",
+  "source": "https://en.wikipedia.org/wiki/Sinularia_flexibilis"
+ },
+ {
+  "key": "bicolor",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚白色帶橘色頭帶；雌魚紫褐色、背上一大片淡黃；雄魚綠色鑲粉紅",
+  "drawn": "雄魚（終端相，沿用原本的圖）",
+  "source": "https://fishesofaustralia.net.au/home/species/390"
+ },
+ {
+  "key": "coris",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚橘紅色帶黑邊白斑；雄魚身體深藍綠、身側一條淡綠橫帶；雌魚身體偏紅、藍點較疏",
+  "drawn": "成魚（偏紅的雌魚樣子，照 SPEC 的橘紅色）",
+  "source": "https://reeflifesurvey.com/species/coris-gaimard/"
+ },
+ {
+  "key": "sabre",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://www.fishbase.se/summary/6507"
+ },
+ {
+  "key": "zebralion",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/3210"
+ },
+ {
+  "key": "f1_paeonybulleye",
+  "changes": [
+   "fast"
+  ],
+  "note": "可以很快從紅色變成銀白色帶紅斑或紅橫帶",
+  "drawn": "紅色的樣子",
+  "source": "https://fishesofaustralia.net.au/home/species/1833"
+ },
+ {
+  "key": "f5_bluespotpuffer",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（底色從藍灰、偏黃到褐，畫褐色）",
+  "source": "https://fishesofaustralia.net.au/home/species/1287"
+ },
+ {
+  "key": "f5_spotburrfish",
+  "changes": [
+   "age"
+  ],
+  "note": "大洋漂游期的幼魚是藍色、深色點一直到肚子；成魚灰褐色",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/777"
+ },
+ {
+  "key": "n43_punctatissimus",
+  "changes": [
+   "fast",
+   "daynight"
+  ],
+  "note": "籃子魚科：晚上或受威脅時顏色變淡、出現深色斑塊（依科推，不是這一種的紀錄）",
+  "drawn": "成魚白天的樣子",
+  "source": "https://animaldiversity.org/accounts/Siganidae/"
+ },
+ {
+  "key": "orangespine",
+  "changes": [
+   "fast",
+   "age"
+  ],
+  "note": "體色隨情緒很快改變，在清潔站會變成淡灰藍色；幼魚綠褐色帶白斑",
+  "drawn": "成魚平常的灰褐色",
+  "source": "https://www.monaconatureencyclopedia.com/naso-lituratus-2/?lang=en"
+ },
+ {
+  "key": "linedsweet",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚是橫著的深褐色縱帶，長大後斷開、變成斜紋",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Plectorhinchus_lineatus"
+ },
+ {
+  "key": "ringedpipe",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://www.monaconatureencyclopedia.com/dunckerocampus-dactyliophorus/?lang=en"
+ },
+ {
+  "key": "n41_vulgaris",
+  "changes": [
+   "fast"
+  ],
+  "note": "隨環境改變顏色來偽裝，灰、黃、褐、綠都有",
+  "drawn": "褐色斑駁的樣子",
+  "source": "https://www.marlin.ac.uk/species/detail/1117"
+ },
+ {
+  "key": "n45_tubastraea",
+  "changes": [
+   "daynight",
+   "morphs"
+  ],
+  "note": "橘、玫瑰紅到粉紅都有；黃色觸手多在晚上伸出來",
+  "drawn": "橘紅色型，帶黃色觸手（沿用原本的圖）",
+  "source": "https://coralpedia.bio.warwick.ac.uk/en/corals/tubastraea_coccinea"
+ },
+ {
+  "key": "n45_lobophyllia",
+  "changes": [
+   "morphs"
+  ],
+  "note": "多半是深淺不同的褐色、中間常較淡；陰暗處有的帶螢光紅或綠；也有灰、粉紅、紫",
+  "drawn": "褐色、中間淡色型",
+  "source": "https://www.marinelifephotography.com/corals/lobophylliidae/lobophyllia-hemprichii.htm"
+ },
+ {
+  "key": "sailfin",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚黃黑直條相間、黃色較多；成魚灰褐寬帶夾黃色窄帶",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2205"
+ },
+ {
+  "key": "yellowback",
+  "changes": [
+   "daynight"
+  ],
+  "note": "晚上會變成紅色（依維基的照片說明）",
+  "drawn": "成魚白天的樣子",
+  "source": "https://en.wikipedia.org/wiki/Caesio_teres"
+ },
+ {
+  "key": "foxface",
+  "changes": [
+   "fast",
+   "daynight"
+  ],
+  "note": "受威脅時很快變成深褐色；籃子魚科晚上顏色變淡、出現深色斑塊（晚上這一項依科推）",
+  "drawn": "成魚白天的黃色",
+  "source": "https://en.wikipedia.org/wiki/Foxface_rabbitfish"
+ },
+ {
+  "key": "f2_twospotsnap",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚背和肚子偏白、中間一條深褐色縱帶；成魚深褐或灰色的背、一條寬白帶、肚子偏黃",
+  "drawn": "成魚",
+  "source": "https://media.eol.org/pages/46580760/articles"
+ },
+ {
+  "key": "f3_duskywrasse",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚黑褐色帶淡黃細縱紋；雌魚褐色帶深色縱紋、背鰭中間一個黑斑；雄魚綠褐色帶藍點",
+  "drawn": "雄魚（終端相，沿用原本的圖）",
+  "source": "https://fishesofaustralia.net.au/home/species/2291"
+ },
+ {
+  "key": "f3_filamentflasher",
+  "changes": [
+   "fast",
+   "sex"
+  ],
+  "note": "雄魚求偶時閃現霓虹藍、第一背鰭變亮黃；雌魚橘紅色、體側有較深的紅縱紋",
+  "drawn": "雄魚平常的樣子",
+  "source": "https://fishesofaustralia.net.au/home/species/2307"
+ },
+ {
+  "key": "n32_pencilwrasse",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚白色帶三條細的橘紅縱帶；雌魚淡色帶 20～23 條橘褐色橫帶；雄魚藍綠色帶紫色橫帶",
+  "drawn": "雄魚（SPEC 指定）",
+  "source": "https://fishesofaustralia.net.au/home/species/247"
+ },
+ {
+  "key": "n32_redbeltanthias",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚有寬紅橫帶、後段黃色；雌魚紅粉色、沒有橫帶",
+  "drawn": "雄魚（SPEC 指定）",
+  "source": "https://fishesofaustralia.net.au/home/species/4400"
+ },
+ {
+  "key": "n37_russellsnap",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚白色帶四條褐到黑色縱帶和明顯的黑斑；成魚粉銀色、黑斑淡",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Lutjanus_russellii"
+ }
+]
