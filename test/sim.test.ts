@@ -410,6 +410,18 @@ test('清潔站：巡游的大魚經過會停下來給裂唇魚清，停著時�
   run(g, 12); assert.equal(napo.st, 'cruise'); assert.ok(napo.ccd > 20, '短時間內不會再去');
 });
 
+test('清潔站和吸附只留有文獻的：汙翅真鯊不去清潔站、長印魚不吸牠；淺海狐鯊只找清潔魚，不找清潔蝦（規格 8.4）', () => {
+  assert.ok(!SPECIES[SP.btip].client, '汙翅真鯊不是客人'); assert.ok(!SPECIES[SP.remora].ride!.includes('btip'), '長印魚的宿主沒有汙翅真鯊');
+  const visit = (client: string, host: string) => { const g = mk(); const d = me(g); d.x = -200; d.y = S - 30; g.coach.x = -260;
+    addCreature(g, host, 0, 120, { home: { x: 0, y: 120, r: 3 } });
+    const c = addCreature(g, client, 60, 125, { cruise: { vx: -7, amp: 2, wf: 0.5, by: 125 }, vx: -7 });
+    let n = 0; run(g, 12, () => { if (c.st === 'clean') n++; }); return n; };
+  assert.equal(visit('btip', 'cleaner'), 0, '汙翅真鯊經過裂唇魚不停');
+  assert.equal(visit('thresher', 'shrimp'), 0, '淺海狐鯊經過清潔蝦不停');
+  assert.ok(visit('thresher', 'cleaner') > 60, '淺海狐鯊會停下來給裂唇魚清');
+  assert.ok(visit('napo', 'shrimp') > 60, '曲紋唇魚照舊會給清潔蝦清');
+});
+
 test('生物畫多大：長邊照身長的直線公式，豆丁海馬 5 像素、大翅鯨 150 像素；群體生物和沒有體長的不動', async () => {
   const { SIZES } = await import('../dist/js/sizes.js' + V) as typeof import('../src/sizes.js');
   const { bodyPx } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
