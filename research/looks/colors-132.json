@@ -1,0 +1,263 @@
+[
+ {
+  "key": "n38_ferrugineus",
+  "changes": [],
+  "note": "unknown（同一頁兩種說法：桃紅或深紅的背、有沒有紅橘兩圈邊；沒寫是不是個體差異）",
+  "drawn": "成體：桃紅底、白點、紅橘色邊",
+  "source": "https://en.wikipedia.org/wiki/Pseudoceros_ferrugineus"
+ },
+ {
+  "key": "n39_tenuirostris",
+  "changes": [],
+  "note": "unknown（查了外觀的資料，沒有找到變色或不同樣子的記載）",
+  "drawn": "成體：紫色頭胸和腳、紅白黃帶紋的螯和腹部",
+  "source": "https://reefbuilders.com/2015/04/15/photographic-identification-guide-stenopus-shrimp"
+ },
+ {
+  "key": "n39_randalli",
+  "changes": [],
+  "note": "unknown（查了外觀的資料，沒有找到變色或不同樣子的記載）",
+  "drawn": "成體：白底紅帶、淡黃綠的腳",
+  "source": "https://en.wikipedia.org/wiki/Alpheus_randalli"
+ },
+ {
+  "key": "n39_penicillatus",
+  "changes": [
+   "morphs"
+  ],
+  "note": "體色從黃綠、褐綠到藍黑或深紅褐",
+  "drawn": "成體、褐綠色型",
+  "source": "https://marine-lobsters.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=27996"
+ },
+ {
+  "key": "n39_splendidus",
+  "changes": [
+   "morphs"
+  ],
+  "note": "多半是紅色，也有偏褐色的",
+  "drawn": "成體、紅色型",
+  "source": "https://www.underwaterkwaj.com/uw-misc/crab/Etisus-splendidus.htm"
+ },
+ {
+  "key": "n39_hepatica",
+  "changes": [
+   "morphs"
+  ],
+  "note": "灰褐色雜斑，也有淡橄欖到橄欖灰、橄欖黃的",
+  "drawn": "成體、灰褐色型",
+  "source": "https://collections.qm.qld.gov.au/topics/109/common-box-crab"
+ },
+ {
+  "key": "n39_planissimum",
+  "changes": [],
+  "note": "unknown（查了外觀的資料，沒有找到變色或不同樣子的記載）",
+  "drawn": "成體：紅褐和淡粉雜斑、背中央淡藍縱線",
+  "source": "https://www.fishipedia.fr/fr/crustacea/percnon-planissimum"
+ },
+ {
+  "key": "n39_pelagicus",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄蟹鮮藍色帶白斑、螯長；雌蟹暗綠或褐色、殼比較圓",
+  "drawn": "雄蟹",
+  "source": "https://australian.museum/learn/animals/crustaceans/blue-swimmer-crab/"
+ },
+ {
+  "key": "n39_ciliata",
+  "changes": [
+   "morphs"
+  ],
+  "note": "綠、黃、褐、黑、奶油色都有，素色、背上一條縱紋或雜斑；顏色會配合環境，要幾個月、脫一次以上的殼才會換",
+  "drawn": "成體、綠色型",
+  "source": "https://www.keyapa.com/mantis/pics/yellow_pseudosquilla_collage.htm"
+ },
+ {
+  "key": "n39_neglectus",
+  "changes": [
+   "daynight",
+   "morphs"
+  ],
+  "note": "白、褐、綠相間的大理石紋，深淺不一；掃帚蝦屬晚上的顏色常和白天不同，有時偏紅（來源寫的是整個屬）",
+  "drawn": "成體、白天的綠褐色大理石紋",
+  "source": "https://reefbuilders.com/2024/06/10/an-identification-guide-to-the-saron-shrimps"
+ },
+ {
+  "key": "n39_homarus",
+  "changes": [
+   "morphs"
+  ],
+  "note": "大多深綠色，也有紅色或紅褐色的",
+  "drawn": "成體、深綠色型",
+  "source": "https://en.wikipedia.org/wiki/Panulirus_homarus"
+ },
+ {
+  "key": "n40_shortfinlion",
+  "changes": [
+   "morphs",
+   "sex"
+  ],
+  "note": "褐色型最常見，紅色型較少，黃色型很少；雄魚頭較大、胸鰭較長、胸鰭帶紋 6～10 條（雌魚 4～6 條），這個大小畫不出差別",
+  "drawn": "成魚、紅褐色型（SPEC 寫的偏紅色）",
+  "source": "https://fishprofiles.com/profiles/marine/OthersSW/Dendrochirus_brachypterus"
+ },
+ {
+  "key": "n40_mozscorp",
+  "changes": [
+   "morphs"
+  ],
+  "note": "斑駁的紅色到褐色",
+  "drawn": "成魚、紅褐色型",
+  "source": "https://fishesofaustralia.net.au/home/species/3135"
+ },
+ {
+  "key": "n40_samariscus",
+  "changes": [],
+  "note": "unknown（查了外觀的資料，沒有找到變色或不同樣子的記載）",
+  "drawn": "成魚：斑駁褐色、三個眼斑、黑色胸鰭",
+  "source": "https://fishesofaustralia.net.au/home/species/1001"
+ },
+ {
+  "key": "n40_bandedsole",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色從白到紅褐色",
+  "drawn": "成魚、淡褐色底",
+  "source": "https://fishesofaustralia.net.au/home/species/4725"
+ },
+ {
+  "key": "n40_alligatorpipe",
+  "changes": [
+   "morphs",
+   "sex"
+  ],
+  "note": "綠褐、褐或灰色，隨棲地而不同（沒寫同一隻變多快）；雌魚腹面常有偏藍的深色斑，可能有白色鋸齒線",
+  "drawn": "成魚、綠褐色型",
+  "source": "https://fishesofaustralia.net.au/home/species/3195"
+ },
+ {
+  "key": "n40_bristletailfile",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "能很快改變顏色、花紋和皮膚質感；底色從綠到褐",
+  "drawn": "成魚、綠褐色型",
+  "source": "https://en.wikipedia.org/wiki/Acreichthys_tomentosus"
+ },
+ {
+  "key": "n40_ambontoby",
+  "changes": [],
+  "note": "unknown（查了外觀的資料，沒有找到變色或不同樣子的記載）",
+  "drawn": "成魚：深褐底、淡藍小點",
+  "source": "https://en.wikipedia.org/wiki/Canthigaster_amboinensis"
+ },
+ {
+  "key": "n40_bandedmoray",
+  "changes": [
+   "age"
+  ],
+  "note": "長大後深色橫帶變模糊",
+  "drawn": "成魚、橫帶清楚的樣子",
+  "source": "https://fishesofaustralia.net.au/home/species/3817"
+ },
+ {
+  "key": "n40_crocsnakeeel",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "白到淡褐色，有的頭偏紅；大個體身側上方有小斑點",
+  "drawn": "成魚、頭和身體同色、身側上方有小斑點",
+  "source": "https://fishesofaustralia.net.au/home/species/2890"
+ },
+ {
+  "key": "n40_napoleonsnakeeel",
+  "changes": [],
+  "note": "unknown（有一個來源寫成黑白寬帶，沒說是不是另一種色型）",
+  "drawn": "成魚：奶油黃底深褐鞍斑、橙色頭",
+  "source": "https://fishbase.se/summary/15686"
+ },
+ {
+  "key": "n40_twospotlizard",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "年長後背鰭前面變淡、頭後面的鞍斑消失；有的頭偏紅",
+  "drawn": "成魚、鞍斑清楚的樣子",
+  "source": "https://marinelifephotography.com/fishes/lizardfishes/synodus-binotatus.htm"
+ },
+ {
+  "key": "n40_gracilelizard",
+  "changes": [],
+  "note": "unknown（查了外觀的資料，沒有找到變色或不同樣子的記載）",
+  "drawn": "成魚：灰色雜斑、後半身三條深色帶",
+  "source": "https://fishesofaustralia.net.au/home/species/4008"
+ },
+ {
+  "key": "n41_echinothrix",
+  "changes": [
+   "age"
+  ],
+  "note": "幼體的棘可以有深淺相間的環紋，成體全是黑或藍黑色",
+  "drawn": "成體",
+  "source": "https://en.wikipedia.org/wiki/Echinothrix_diadema"
+ },
+ {
+  "key": "n41_astropyga",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "幼體的棘有環紋、顏色較淺（有的成體還留著）；成體紅褐、紫、深褐到近黑，也有橘色和很少見的白色",
+  "drawn": "成體、紅褐色型",
+  "source": "https://en.wikipedia.org/wiki/Astropyga_radiata"
+ },
+ {
+  "key": "n41_mespilia",
+  "changes": [
+   "morphs"
+  ],
+  "note": "棘有紅、褐、綠或深色；無棘的帶多半鮮藍色，也有綠色",
+  "drawn": "成體、紅褐色棘、藍色帶",
+  "source": "https://www.surg.org.au/species/mespilia-globulus-linnaeus-1758/"
+ },
+ {
+  "key": "n41_hilla",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色粉紅、金黃到褐色，疣都是奶油白",
+  "drawn": "成體、褐色型",
+  "source": "https://en.wikipedia.org/wiki/Holothuria_hilla"
+ },
+ {
+  "key": "n41_marmorata",
+  "changes": [
+   "morphs"
+  ],
+  "note": "奶油、黃到褐色；通常是小褐點，有時是大塊有稜角的深色斑",
+  "drawn": "成體、小褐點為主",
+  "source": "https://sea-cucumbers.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=28113"
+ },
+ {
+  "key": "n41_horrens",
+  "changes": [
+   "morphs"
+  ],
+  "note": "灰色到綠黑色，常有深色斑塊",
+  "drawn": "成體、灰色帶褐斑",
+  "source": "https://sea-cucumbers.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=28153"
+ },
+ {
+  "key": "n41_echinites",
+  "changes": [
+   "morphs"
+  ],
+  "note": "背面褐色，個體間深淺不同",
+  "drawn": "成體、深褐色",
+  "source": "https://www.sealifebase.ca/summary/49455"
+ }
+]

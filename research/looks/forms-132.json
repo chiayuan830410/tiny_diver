@@ -1,0 +1,749 @@
+[
+ {
+  "key": "n39_penicillatus",
+  "form": "鏽褐色型",
+  "kind": "morphs",
+  "rows": [
+   "aa..........",
+   "..aagggggg..",
+   "aaaeggsggsgg",
+   "....gggggggt",
+   "...y.y.y..tt"
+  ],
+  "pal": {
+   "a": "#a08848",
+   "g": "#8a4a2c",
+   "s": "#c8d0b4",
+   "y": "#e0c040",
+   "t": "#6e3622",
+   "e": "#111111"
+  },
+  "hw": 6.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://marine-lobsters.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=27996",
+  "note": ""
+ },
+ {
+  "key": "n39_penicillatus",
+  "form": "藍黑色型",
+  "kind": "morphs",
+  "rows": [
+   "aa..........",
+   "..aagggggg..",
+   "aaaeggsggsgg",
+   "....gggggggt",
+   "...y.y.y..tt"
+  ],
+  "pal": {
+   "a": "#a08848",
+   "g": "#2c3a54",
+   "s": "#c8d0b4",
+   "y": "#e0c040",
+   "t": "#222e44",
+   "e": "#111111"
+  },
+  "hw": 6.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://marine-lobsters.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=27996",
+  "note": ""
+ },
+ {
+  "key": "n39_splendidus",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "k......k",
+   "rderredr",
+   ".rrhhrr.",
+   "drrrrrrd",
+   "d.d..d.d"
+  ],
+  "pal": {
+   "r": "#8a4a30",
+   "d": "#5c2e1e",
+   "h": "#a8664a",
+   "k": "#1a1a1a",
+   "e": "#111111"
+  },
+  "hw": 4.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.underwaterkwaj.com/uw-misc/crab/Etisus-splendidus.htm",
+  "note": ""
+ },
+ {
+  "key": "n39_hepatica",
+  "form": "橄欖色型",
+  "kind": "morphs",
+  "rows": [
+   ".gbgb.",
+   "egbgbg",
+   "bgbgbg"
+  ],
+  "pal": {
+   "g": "#a09a68",
+   "b": "#6c6844",
+   "e": "#111111"
+  },
+  "hw": 3.0,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://collections.qm.qld.gov.au/topics/109/common-box-crab",
+  "note": ""
+ },
+ {
+  "key": "n39_pelagicus",
+  "form": "雌蟹",
+  "kind": "sex",
+  "rows": [
+   "pb.....bp",
+   ".bbewebb.",
+   "wbwbbbwbw",
+   "c.b.b.b.c"
+  ],
+  "pal": {
+   "b": "#74704a",
+   "p": "#7a5a48",
+   "c": "#948c60",
+   "w": "#d8d2b4",
+   "e": "#111111"
+  },
+  "hw": 4.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://australian.museum/learn/animals/crustaceans/blue-swimmer-crab/",
+  "note": "顏色暗綠到褐色；螯畫得比雄蟹短"
+ },
+ {
+  "key": "n39_ciliata",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   ".gggkg.",
+   "egtggkt",
+   ".t.t.tt"
+  ],
+  "pal": {
+   "g": "#e8c83c",
+   "k": "#8a6a20",
+   "t": "#c8a028",
+   "e": "#f4f0d0"
+  },
+  "hw": 3.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.keyapa.com/mantis/pics/yellow_pseudosquilla_collage.htm",
+  "note": "來源寫「常常是黃色」，沒有比例"
+ },
+ {
+  "key": "n39_ciliata",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".gggkg.",
+   "egtggkt",
+   ".t.t.tt"
+  ],
+  "pal": {
+   "g": "#8a6240",
+   "k": "#3a2418",
+   "t": "#6a4830",
+   "e": "#e0e040"
+  },
+  "hw": 3.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.keyapa.com/mantis/pics/yellow_pseudosquilla_collage.htm",
+  "note": ""
+ },
+ {
+  "key": "n39_ciliata",
+  "form": "背上有條紋的",
+  "kind": "morphs",
+  "rows": [
+   ".ggggg.",
+   "ekkkkkt",
+   ".t.t.tt"
+  ],
+  "pal": {
+   "g": "#7a5438",
+   "k": "#f0e6d0",
+   "t": "#5a3c28",
+   "e": "#e0e040"
+  },
+  "hw": 3.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.keyapa.com/mantis/pics/yellow_pseudosquilla_collage.htm",
+  "note": "褐底、背上一條白色縱紋"
+ },
+ {
+  "key": "n39_neglectus",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..hwh.",
+   "wkgngn",
+   ".eghog",
+   "..ngnw",
+   ".d.h.d"
+  ],
+  "pal": {
+   "g": "#a87c44",
+   "n": "#6a4024",
+   "h": "#d8b47c",
+   "w": "#eceadc",
+   "k": "#1c1a18",
+   "o": "#1a1410",
+   "d": "#3f7a3c",
+   "e": "#111111"
+  },
+  "hw": 3.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflings.com/species/saron-neglectus",
+  "note": "腳上的綠色帶不變"
+ },
+ {
+  "key": "n39_homarus",
+  "form": "紅色型",
+  "kind": "morphs",
+  "rows": [
+   "aa........",
+   "..aagggg..",
+   "aaegsggsgt",
+   "...g.g.gtt"
+  ],
+  "pal": {
+   "a": "#a86a48",
+   "g": "#8a3424",
+   "s": "#e8c0a8",
+   "t": "#6a261c",
+   "e": "#111111"
+  },
+  "hw": 5.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Panulirus_homarus",
+  "note": "維基：紅色的是阿拉伯南部和非洲東南部的亞種；龍蝦圖鑑只寫深綠或紅褐"
+ },
+ {
+  "key": "n40_shortfinlion",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..s.s.s.",
+   ".rkrkrs.",
+   "rerkrkrs",
+   ".rwkwrk.",
+   "..wkw.s."
+  ],
+  "pal": {
+   "r": "#8a684a",
+   "k": "#46301f",
+   "w": "#e6d8c0",
+   "s": "#b89a78",
+   "e": "#000"
+  },
+  "hw": 4.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishprofiles.com/profiles/marine/OthersSW/Dendrochirus_brachypterus",
+  "note": "來源寫三種顏色裡褐色最常見，沒有比例"
+ },
+ {
+  "key": "n40_shortfinlion",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   "..s.s.s.",
+   ".rkrkrs.",
+   "rerkrkrs",
+   ".rwkwrk.",
+   "..wkw.s."
+  ],
+  "pal": {
+   "r": "#e8c030",
+   "k": "#a87a18",
+   "w": "#f8eca8",
+   "s": "#f0d870",
+   "e": "#000"
+  },
+  "hw": 4.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishprofiles.com/profiles/marine/OthersSW/Dendrochirus_brachypterus",
+  "note": "來源寫很少見，只在印尼藍碧海峽"
+ },
+ {
+  "key": "n40_mozscorp",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".t.m.m.",
+   ".ermrm.",
+   "rmrprrm",
+   "mrmrmrp",
+   ".pmp.m."
+  ],
+  "pal": {
+   "r": "#8a6e50",
+   "m": "#4a3a2a",
+   "p": "#c4ac88",
+   "t": "#d4c09c",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3135",
+  "note": ""
+ },
+ {
+  "key": "n40_bandedsole",
+  "form": "白底型",
+  "kind": "morphs",
+  "rows": [
+   ".uwuwuw.",
+   "ebnbnbnk",
+   "nbnbnbnk",
+   ".uwuwuw."
+  ],
+  "pal": {
+   "n": "#f0e8dc",
+   "b": "#4a2e22",
+   "u": "#28304c",
+   "w": "#f4f0ea",
+   "k": "#18161a",
+   "e": "#000"
+  },
+  "hw": 4.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4725",
+  "note": ""
+ },
+ {
+  "key": "n40_bandedsole",
+  "form": "紅褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".uwuwuw.",
+   "ebnbnbnk",
+   "nbnbnbnk",
+   ".uwuwuw."
+  ],
+  "pal": {
+   "n": "#b0694a",
+   "b": "#4c2418",
+   "u": "#28304c",
+   "w": "#f4f0ea",
+   "k": "#18161a",
+   "e": "#000"
+  },
+  "hw": 4.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4725",
+  "note": ""
+ },
+ {
+  "key": "n40_alligatorpipe",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..enggn...",
+   "ggngngngtt"
+  ],
+  "pal": {
+   "g": "#94724a",
+   "n": "#644a2e",
+   "t": "#7a5c3a",
+   "e": "#000"
+  },
+  "hw": 5.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3195",
+  "note": ""
+ },
+ {
+  "key": "n40_alligatorpipe",
+  "form": "灰色型",
+  "kind": "morphs",
+  "rows": [
+   "..enggn...",
+   "ggngngngtt"
+  ],
+  "pal": {
+   "g": "#9a9a8e",
+   "n": "#6a6a62",
+   "t": "#82827a",
+   "e": "#000"
+  },
+  "hw": 5.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3195",
+  "note": ""
+ },
+ {
+  "key": "n40_alligatorpipe",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..enggn...",
+   "ggwuwuwgtt"
+  ],
+  "pal": {
+   "g": "#7a8a3a",
+   "n": "#56622c",
+   "t": "#6a6430",
+   "e": "#000",
+   "w": "#ecead8",
+   "u": "#34486a"
+  },
+  "hw": 5.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3195",
+  "note": "腹部有白色鋸齒線和偏藍的深色斑"
+ },
+ {
+  "key": "n40_bristletailfile",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..s.....",
+   "..smgmg.",
+   ".gwgwmg.",
+   ".ewmwwgt",
+   "gwgmgwgt",
+   ".gwgmgg.",
+   "..mgmg.."
+  ],
+  "pal": {
+   "g": "#94744c",
+   "m": "#5a402a",
+   "w": "#e4e4cc",
+   "s": "#6e5236",
+   "t": "#b09468",
+   "e": "#000"
+  },
+  "hw": 4.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/791",
+  "note": "同一隻也會很快改變顏色和花紋"
+ },
+ {
+  "key": "n40_bandedmoray",
+  "form": "大型個體（橫帶變淡）",
+  "kind": "age",
+  "rows": [
+   ".yy....kgkg.....",
+   "yeykgkgkgkgkgk..",
+   "gmgkgkgkgkgkgkgk",
+   "...kgkgk........"
+  ],
+  "pal": {
+   "g": "#b8ac98",
+   "k": "#94856f",
+   "y": "#c8b058",
+   "m": "#4a2a18",
+   "e": "#000"
+  },
+  "hw": 8.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3817",
+  "note": "長大後橫帶變模糊"
+ },
+ {
+  "key": "n40_crocsnakeeel",
+  "form": "紅頭型",
+  "kind": "morphs",
+  "rows": [
+   "errrnsnnsnnsnnsnnsnn.",
+   "krrwkwwkwwkwwkwwkwwww"
+  ],
+  "pal": {
+   "n": "#d8c09a",
+   "s": "#b89870",
+   "w": "#f0e4cc",
+   "k": "#6a4c34",
+   "e": "#000",
+   "r": "#c0644a"
+  },
+  "hw": 10.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2890",
+  "note": ""
+ },
+ {
+  "key": "n40_twospotlizard",
+  "form": "年長個體（前段變淡）",
+  "kind": "age",
+  "rows": [
+   "..lllnmn.t",
+   "kellnnnnmt",
+   ".wwwmwmwt."
+  ],
+  "pal": {
+   "n": "#b89a5c",
+   "m": "#66603a",
+   "w": "#ece4cc",
+   "t": "#cbb888",
+   "k": "#111",
+   "e": "#000",
+   "l": "#dccfa4"
+  },
+  "hw": 5.0,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://marinelifephotography.com/fishes/lizardfishes/synodus-binotatus.htm",
+  "note": "背鰭前面變淡、頭後面的鞍斑消失"
+ },
+ {
+  "key": "n40_twospotlizard",
+  "form": "紅頭型",
+  "kind": "morphs",
+  "rows": [
+   "..rnmnmn.t",
+   "kernnnnnmt",
+   ".wmwmwmwt."
+  ],
+  "pal": {
+   "n": "#b89a5c",
+   "m": "#66603a",
+   "w": "#ece4cc",
+   "t": "#cbb888",
+   "k": "#111",
+   "e": "#000",
+   "r": "#b85a40"
+  },
+  "hw": 5.0,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://marinelifephotography.com/fishes/lizardfishes/synodus-binotatus.htm",
+  "note": ""
+ },
+ {
+  "key": "n41_echinothrix",
+  "form": "幼體",
+  "kind": "age",
+  "rows": [
+   "w..w.w..w",
+   ".k.k.k.k.",
+   "..kkbkk..",
+   "wkkkkkkkw",
+   "k.kkbkk.k",
+   ".kkkkkkk.",
+   "w.k.k.k.w"
+  ],
+  "pal": {
+   "k": "#141420",
+   "b": "#3050a0",
+   "w": "#e8e4d8"
+  },
+  "hw": 4.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Echinothrix_diadema",
+  "note": "棘有深淺相間的環紋；來源沒有幼體大小，先照成體大小畫"
+ },
+ {
+  "key": "n41_astropyga",
+  "form": "幼體",
+  "kind": "age",
+  "rows": [
+   "w.w..w.w",
+   ".nrbbrn.",
+   "wnbrrbnw",
+   ".nnrrnn.",
+   "w.w..w.w"
+  ],
+  "pal": {
+   "n": "#a05a50",
+   "r": "#d0342c",
+   "b": "#48a8ff",
+   "w": "#f0dcc8"
+  },
+  "hw": 4.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Astropyga_radiata",
+  "note": "棘有環紋、顏色較淺；來源沒有幼體大小，先照成體大小畫"
+ },
+ {
+  "key": "n41_astropyga",
+  "form": "橘色型",
+  "kind": "morphs",
+  "rows": [
+   "n.n..n.n",
+   ".nrbbrn.",
+   "nnbrrbnn",
+   ".nnrrnn.",
+   "n.n..n.n"
+  ],
+  "pal": {
+   "n": "#d87828",
+   "r": "#e84a28",
+   "b": "#48a8ff"
+  },
+  "hw": 4.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Astropyga_radiata",
+  "note": "來源只記錄肯亞和菲律賓有"
+ },
+ {
+  "key": "n41_astropyga",
+  "form": "近黑色型",
+  "kind": "morphs",
+  "rows": [
+   "n.n..n.n",
+   ".nrbbrn.",
+   "nnbrrbnn",
+   ".nnrrnn.",
+   "n.n..n.n"
+  ],
+  "pal": {
+   "n": "#1e1418",
+   "r": "#a82a2a",
+   "b": "#48a8ff"
+  },
+  "hw": 4.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Astropyga_radiata",
+  "note": ""
+ },
+ {
+  "key": "n41_mespilia",
+  "form": "褐刺綠帶型",
+  "kind": "morphs",
+  "rows": [
+   ".sggs.",
+   "gsggsg",
+   "gsggsg",
+   ".sggs."
+  ],
+  "pal": {
+   "s": "#6a4a2e",
+   "g": "#2e9a68"
+  },
+  "hw": 3.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://www.surg.org.au/species/mespilia-globulus-linnaeus-1758/",
+  "note": ""
+ },
+ {
+  "key": "n41_hilla",
+  "form": "粉褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".nynnyny.",
+   "tnnnynnnn",
+   ".ynnynny."
+  ],
+  "pal": {
+   "n": "#b87a6a",
+   "y": "#f2e4c4",
+   "t": "#dcb860"
+  },
+  "hw": 4.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Holothuria_hilla",
+  "note": ""
+ },
+ {
+  "key": "n41_hilla",
+  "form": "金褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".nynnyny.",
+   "tnnnynnnn",
+   ".ynnynny."
+  ],
+  "pal": {
+   "n": "#bc8a3c",
+   "y": "#f2e4c4",
+   "t": "#dcb860"
+  },
+  "hw": 4.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Holothuria_hilla",
+  "note": ""
+ },
+ {
+  "key": "n41_marmorata",
+  "form": "大塊深色斑型",
+  "kind": "morphs",
+  "rows": [
+   ".fnnffnnnff.",
+   "fnnnffnnnffn",
+   ".wwwwwwwwww."
+  ],
+  "pal": {
+   "f": "#dcb888",
+   "n": "#5e3c22",
+   "w": "#f0e2c8"
+  },
+  "hw": 6.0,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://sea-cucumbers.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=28113",
+  "note": "來源寫通常是小褐點、有時是大塊有稜角的深色斑"
+ },
+ {
+  "key": "n41_horrens",
+  "form": "綠黑色型",
+  "kind": "morphs",
+  "rows": [
+   "..p..p.p..p...",
+   ".gggkgggkkgpg.",
+   "pgkggggngggkgg",
+   ".wwgwwwgwwgww."
+  ],
+  "pal": {
+   "g": "#4c5844",
+   "k": "#1e2420",
+   "n": "#30382c",
+   "p": "#7a8468",
+   "w": "#6c765e"
+  },
+  "hw": 7.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://sea-cucumbers.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=28153",
+  "note": ""
+ },
+ {
+  "key": "n41_echinites",
+  "form": "淺褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..nmnnmn..",
+   "nmnnnmnnmn",
+   ".yfyfyfyf."
+  ],
+  "pal": {
+   "n": "#b08458",
+   "m": "#8a6240",
+   "f": "#d89050",
+   "y": "#f0d040"
+  },
+  "hw": 5.0,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.sealifebase.ca/summary/49455",
+  "note": ""
+ }
+]

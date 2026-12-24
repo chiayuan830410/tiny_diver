@@ -1,0 +1,254 @@
+[
+ {
+  "key": "n31_rex",
+  "changes": [
+   "morphs"
+  ],
+  "note": "各地顏色不同：帛琉的白身藍頭；其他地方頭灰、身體和鰭偏黃到粉橘",
+  "drawn": "粉橘色型（帛琉以外）",
+  "source": "https://en.wikipedia.org/wiki/Chrysiptera_rex"
+ },
+ {
+  "key": "n31_notatus",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/02.html"
+ },
+ {
+  "key": "n31_japonicus",
+  "changes": [
+   "fast"
+  ],
+  "note": "身體褐色的深淺會隨情緒變，有時帶藍或接近黃色；幼魚的樣子沒查到",
+  "drawn": "成魚平常的深色",
+  "source": "https://en.wikipedia.org/wiki/Acanthurus_japonicus"
+ },
+ {
+  "key": "n31_nigricauda",
+  "changes": [
+   "fast",
+   "age"
+  ],
+  "note": "能很快從深褐變成淡紫灰；幼魚深褐色、黃尾巴、還沒有眼後的黑條",
+  "drawn": "成魚的深褐色",
+  "source": "https://www.fao.org/4/y0870e/y0870e29.pdf"
+ },
+ {
+  "key": "n31_spinus",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/1886"
+ },
+ {
+  "key": "n31_javus",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/4735"
+ },
+ {
+  "key": "n32_threespotwrasse",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "終端相雄魚頭上粉紅和綠色花紋更明顯、背鰭前段下方多一個黑斑；幼魚沒有鰓蓋後的黑點和黃尾巴",
+  "drawn": "初期相成魚",
+  "source": "https://australian.museum/learn/animals/fishes/threespot-wrasse-halichoeres-trimaculatus/"
+ },
+ {
+  "key": "n32_marbledparrot",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚體側一條淡色縱帶、頭身和背鰭臀鰭有藍色小點；雌魚褐白雜斑",
+  "drawn": "雌魚",
+  "source": "https://en.wikipedia.org/wiki/Marbled_parrotfish"
+ },
+ {
+  "key": "n32_wheelergoby",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/amblyeleotris-wheeleri"
+ },
+ {
+  "key": "n32_spotshrimpgoby2",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/1334"
+ },
+ {
+  "key": "n32_bandedcoris",
+  "changes": [
+   "fast",
+   "sex",
+   "age"
+  ],
+  "note": "在白沙上顏色會變很淡；雄魚較綠、大雄魚背鰭的眼斑消失；幼魚上綠下白、有橘點、背鰭三個眼斑",
+  "drawn": "雌魚（成魚）",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/11.html"
+ },
+ {
+  "key": "n32_yaeyamablenny",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/1905"
+ },
+ {
+  "key": "n32_orbiccard",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Sphaeramia_orbicularis"
+ },
+ {
+  "key": "n32_sevenstripecard",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://fishbase.se/summary/5768"
+ },
+ {
+  "key": "n33_brevicarpalis",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌蝦比雄蝦大、白斑也比較多",
+  "drawn": "雌蝦",
+  "source": "https://en.wikipedia.org/wiki/Periclimenes_brevicarpalis"
+ },
+ {
+  "key": "n33_zosimus",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成體",
+  "source": "https://en.wikipedia.org/wiki/Zosimus_aeneus"
+ },
+ {
+  "key": "n33_atergatis",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色有深綠也有褐色",
+  "drawn": "綠色型",
+  "source": "https://museum.wa.gov.au/online-collections/names/atergatis-floridus"
+ },
+ {
+  "key": "n33_calcinus",
+  "changes": [
+   "morphs"
+  ],
+  "note": "夏威夷的腳環是橘色，印度太平洋其他地方是藍色",
+  "drawn": "藍色環（印度太平洋）",
+  "source": "https://en.wikipedia.org/wiki/Calcinus_elegans"
+ },
+ {
+  "key": "n33_ciliopagurus",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成體",
+  "source": "https://en.wikipedia.org/wiki/Halloween_hermit_crab"
+ },
+ {
+  "key": "n33_echinometra",
+  "changes": [
+   "morphs"
+  ],
+  "note": "棘有黑、紫、褐、綠四種顏色（馬達加斯加 345 隻裡黑色占 68.4%）",
+  "drawn": "紫色型（照 SPEC 寫的紫褐色）",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124065"
+ },
+ {
+  "key": "n33_leucospilota",
+  "changes": [
+   "morphs"
+  ],
+  "note": "一般是炭灰到紅黑色；非洲沿岸有褐底白斑的",
+  "drawn": "黑色型",
+  "source": "https://en.wikipedia.org/wiki/Holothuria_leucospilota"
+ },
+ {
+  "key": "n33_ornatus",
+  "changes": [
+   "fast"
+  ],
+  "note": "章魚類會變色；這一種怎麼變沒查到（查到的頁面都沒寫）",
+  "drawn": "夜間活動時的紅底白紋",
+  "source": "https://en.wikipedia.org/wiki/Callistoctopus_ornatus"
+ },
+ {
+  "key": "n33_arabica",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成體的殼",
+  "source": "https://wikiwand.com/en/Mauritia_arabica"
+ },
+ {
+  "key": "n33_mauritiana",
+  "changes": [
+   "morphs"
+  ],
+  "note": "背面有深褐也有橘色，白斑時有時無",
+  "drawn": "深褐色帶白斑型",
+  "source": "https://en.wikipedia.org/wiki/Actinopyga_mauritiana"
+ },
+ {
+  "key": "n33_astropecten",
+  "changes": [
+   "morphs"
+  ],
+  "note": "綠藍、褐灰到暗紅褐都有",
+  "drawn": "褐灰色型",
+  "source": "https://sealifebase.org/Summary/SpeciesSummary.php?id=86687"
+ },
+ {
+  "key": "n34_zebramoray",
+  "changes": [],
+  "note": "unknown",
+  "drawn": "成魚",
+  "source": "https://australian.museum/learn/animals/fishes/zebra-moray-gymnomuraena-zebra/"
+ },
+ {
+  "key": "n34_yellowspotscorp",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色從灰到紅都有",
+  "drawn": "紅色型",
+  "source": "https://reeflifesurvey.com/species/sebastapistes-cyanostigma/"
+ },
+ {
+  "key": "n34_wartyfrog",
+  "changes": [
+   "fast",
+   "age",
+   "morphs"
+  ],
+  "note": "幾個星期內能換顏色和花紋；個體有奶油、黃、褐到黑；小幼魚常是白底、紅褐鞍斑、鰭邊橘色",
+  "drawn": "奶油黃色型成魚",
+  "source": "https://en.wikipedia.org/wiki/Warty_frogfish"
+ },
+ {
+  "key": "n35_surgewrasse",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌魚和初期相綠色；終端相雄魚藍綠色、體側兩條亮紅色縱紋、頭上粉紫色花紋",
+  "drawn": "雌魚（初期相）",
+  "source": "https://en.wikipedia.org/wiki/Surge_wrasse"
+ },
+ {
+  "key": "n35_christmaswrasse",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌魚和初期相灰綠；終端相雄魚鮭粉紅到橘色、體側兩排綠色方塊",
+  "drawn": "雌魚（初期相）",
+  "source": "https://en.wikipedia.org/wiki/Christmas_wrasse"
+ }
+]
