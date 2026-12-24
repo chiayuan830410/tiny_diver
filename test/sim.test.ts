@@ -1198,6 +1198,22 @@ test('住在礁石洞裡的（爪哇裸胸鯙）：被摸原地縮回去；只�
   assert.ok(q.dead, '吃到了'); assert.ok(out > 4, '有離開洞 ' + out); assert.equal(c.st, 'idle'); assert.ok(Math.hypot(c.x - x0, c.y - y0) < 1.5, '回到洞口');
 });
 
+test('其他裸胸鯙什麼時候獵食照各自的來源：七種只在夜潛，白口和黃邊鰭白天也會；吃完回到自己的洞（規格 8.4 捕食）', () => {
+  const hunts = (key: string, night: boolean) => {
+    const g = mk(); const d = me(g); d.x = -400; d.y = S - 60; g.coach.x = -900; g.night = night;
+    const s = SPECIES[SP[key]], c = addCreature(g, key, -180, S - Math.ceil(s.hh)), x0 = c.x, y0 = c.y; run(g, 0.1);
+    const q = addCreature(g, s.prey!.keys[0], x0 + (s.left ? -1 : 1) * (s.hw + s.prey!.reach * 0.6), S - 6);
+    c.pcd = 0; run(g, 8, () => { d.x = c.x - 220; d.y = S - 60; if (!q.dead) { q.x = x0 + (s.left ? -1 : 1) * (s.hw + s.prey!.reach * 0.6); q.y = S - 6; q.vx = q.vy = 0; } });
+    return { ate: !!q.dead, home: c.st === 'idle' && Math.hypot(c.x - x0, c.y - y0) < 1.5 };
+  };
+  for (const key of ['honeycomb', 'f1_greyfacemoray', 'f1_fimbriatedmoray', 'f2_undulatedmoray', 'n34_zebramoray', 'n34_leopardmoray', 'n40_bandedmoray']) {
+    const name = SPECIES[SP[key]].name;
+    assert.ok(!hunts(key, false).ate, name + '：白天不獵食');
+    const n = hunts(key, true); assert.ok(n.ate, name + '：夜潛會獵食'); assert.ok(n.home, name + '：吃完回到洞口');
+  }
+  for (const key of ['whitemouth', 'yellowedge']) { const r = hunts(key, false); assert.ok(r.ate, SPECIES[SP[key]].name + '：白天也獵食'); assert.ok(r.home, SPECIES[SP[key]].name + '：吃完回到洞口'); }
+});
+
 test('住在礁石洞裡的只出現在礁石的側面：尾巴那一端埋在礁石裡、露出來的那一段是空的、底下有東西托著；左右都有；岩石堆、礁棚、岩拱、平石旁都遇得到，沉船裡沒有（規格 8.3）', () => {
   terrainLab.leftBare = false;
   try {
