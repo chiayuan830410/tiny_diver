@@ -12,7 +12,7 @@
 //   7. 待在自己喜歡的深度
 import { SPECIES } from '../species.js';
 import { floorGap, roofGap, sandY } from '../terrain.js';
-import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_WITH_R, SCARE_T } from '../rules.js';
+import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_WITH_R, SCARE_T, ESCORT_BIG } from '../rules.js';
 import { clamp, randIn, rnd, useRng } from '../util.js';
 import { Game, Creature, Diver, PH } from './types.js';
 import { tryMove, tooShallow, depthBand, bodyRoom } from './creatures.js';
@@ -35,7 +35,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     const R = SPECIES[c.sp].school!.sense, k = Math.floor(c.x / R) * 64 + Math.floor((c.y + 64) / R);
     const l = gr.get(k); if (l) l.push(c); else gr.set(k, [c]);
   }
-  const bigs = active.filter(q => !q.dead && SPECIES[q.sp].hw >= 9 && q.st !== 'hide');   // 大型生物：無齒鰺會貼著游
+  const bigs = active.filter(q => !q.dead && SPECIES[q.sp].hw * 2 >= ESCORT_BIG && q.st !== 'hide');   // 大型生物：無齒鰺、海鱺會貼著游
   const eaters = new Map<number, Creature[]>();   // 每種魚：會吃牠的掠食者（一拍只整理一次）
   const eatersOf = (sp: number) => { let l = eaters.get(sp); if (!l) { const key = SPECIES[sp].key; eaters.set(sp, l = predators.filter(p => SPECIES[p.sp].prey!.keys.includes(key))); } return l; };
   const n = fish.length, ax = new Float32Array(n), ay = new Float32Array(n), du = new Float32Array(n);
@@ -77,7 +77,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     if (P.escort) {   // 貼著最近的潛水員或大型生物游，而且不怕人
       let bx = 0, by = 0, bd = 150;
       for (const d of divers) { const dd = Math.hypot(d.x - c.x, d.y - c.y); if (dd < bd) { bd = dd; bx = d.x; by = d.y + 9; } }
-      for (const q of bigs) { const dd = Math.hypot(q.x - c.x, q.y - c.y); if (dd < bd) { bd = dd; bx = q.x; by = q.y + SPECIES[q.sp].hh + 4; } }
+      for (const q of bigs) { if (q.sp === c.sp) continue; const dd = Math.hypot(q.x - c.x, q.y - c.y); if (dd < bd) { bd = dd; bx = q.x; by = q.y + SPECIES[q.sp].hh + 4; } }   // 同種的不算：牠自己的身體也夠大，不排除的話離自己最近的永遠是自己
       if (bd < 150) { fx += clamp((bx - c.x) * 1.2, -50, 50); fy += clamp((by - c.y) * 1.2, -50, 50); fear = 5; }
     }
     if (feeding && !s.prey && Math.abs(c.x - g.coach.x) < 220) {

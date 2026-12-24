@@ -233,6 +233,17 @@ test('淺海狐鯊很少跳：一局海底的時間內最多跳一次（規格 8
   assert.ok(R.BOTTOM_T / every[1] < 0.3, '整局都在，看到牠跳的機會不到三成');
 });
 
+test('會貼著人游的（無齒鰺、海鱺）：附近有潛水員就游過去貼在他下方，不會把同種的同伴當成大型生物（規格 8.4）', () => {
+  for (const key of ['golden', 'cobia']) {
+    const g = mk(), d = me(g); d.x = -200; d.y = 100; g.coach.x = -120; g.coach.y = 100;
+    school(g, key, d.x + 70, 140, 3);
+    const fish = g.cr.filter(c => c.sp === SP[key]);
+    const far = () => fish.reduce((a, c) => a + Math.hypot(c.x - d.x, c.y - (d.y + 9)), 0) / fish.length;
+    const before = far(); run(g, 8);
+    assert.ok(far() < 30 && far() < before / 2, `${SPECIES[SP[key]].name}：原本離 ${before.toFixed(0)}，8 秒後離 ${far().toFixed(0)} 像素`);
+  }
+});
+
 test('汙翅真鯊膽小：被摸多半逃走，只有一成會反擊；鈍吻真鯊還是六成（規格 8.5 物種表）', () => {
   const touched = (key: string, roll: number) => { const g = mk(), d = me(g); d.x = -200; g.coach.x = -80; const sh = addCreature(g, key, d.x + 22, d.y); withRandom(roll, () => reach(g, 1.05)); return sh.st; };
   assert.equal(touched('btip', 0.2), 'flee', '擲到 0.2：逃走');
