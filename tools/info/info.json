@@ -1038,7 +1038,7 @@
   "rules": "棲地與行為：沙地上 ※；被摸：被螫，醫藥費 20萬；捕食／備註：只有用手摸才罰"
  },
  "cots": {
-  "sci": "Acanthaster planci",
+  "sci": "Acanthaster cf. solaris",
   "size": "最大直徑 80 公分",
   "depth": "0～65 公尺",
   "depth_usual": null,
@@ -1047,7 +1047,7 @@
   "social": "多數單獨；繁殖期聚集產卵，爆發時大量出現",
   "human": null,
   "iucn": "NE",
-  "other": "夜行性",
+  "other": "夜行性；學名：2017 年的一篇分類論文把太平洋的棘冠海星歸為 Acanthaster solaris，A. planci 只指北印度洋的；太平島的論文寫成 A. cf. solaris。WoRMS 和台灣物種名錄還用 A. planci（2026-12-24 Ken 決定用新的寫法）",
   "rules": "棲地與行為：趴在珊瑚上啃珊瑚，全身毒棘；被摸：被刺，醫藥費 3萬；捕食／備註：身體碰到也罰",
   "social_source": "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish"
  },
@@ -4931,7 +4931,7 @@
   "rules": "單獨趴在礁石上不動（單獨是 Claude 訂的 ※），只出現在 5～10 公尺；褐色身體、裙邊一圈藍、黑、白的環紋"
  },
  "i3_tryoni": {
-  "sci": "Risbecia tryoni",
+  "sci": "Hypselodoris tryoni",
   "size": "最大 10 公分",
   "depth": null,
   "depth_usual": null,
@@ -4940,7 +4940,7 @@
   "social": "常成對",
   "human": "對人無害",
   "iucn": null,
-  "other": "常成對爬、一隻趴在另一隻背上；雌雄同體，交配時互刺",
+  "other": "常成對爬、一隻趴在另一隻背上；雌雄同體，交配時互刺；學名：原本是 Risbecia tryoni，WoRMS、SeaLifeBase、TaiCOL 現在的有效名是 Hypselodoris tryoni（2026-12-24 改）",
   "rules": "成對趴在礁石上不動；淡紫褐色身體上紫色圓斑、白色鑲邊"
  },
  "i3_funebris": {
@@ -7088,7 +7088,7 @@
   "rules": "1～4 隻在珊瑚上刮食，只出現在 5～25 公尺；綠色身體、鱗片粉紅邊、腹部偏粉紅、頰部一大塊白色（雄魚的樣子）"
  },
  "f4_ferdau": {
-  "sci": "Carangoides ferdau",
+  "sci": "Ferdauia ferdau",
   "size": "最大 70 公分",
   "depth": "0～60 公尺",
   "depth_usual": null,
@@ -7097,7 +7097,7 @@
   "social": "單獨或小群",
   "human": "有吃了引起熱帶魚毒（ciguatera）的紀錄",
   "iucn": null,
-  "other": null,
+  "other": "學名：原本是 Carangoides ferdau，WoRMS 和 FishBase 現在的有效名是 Ferdauia ferdau（2026-12-24 改）",
   "rules": "1～3 隻在礁石和沙地上方巡游；會獵食小魚；銀色、背部藍灰、身上幾條淡淡的深色橫帶（隻數上限是 Claude 訂的）"
  },
  "f4_orthogrammus": {
