@@ -328,7 +328,9 @@ test('魚群是一隻一隻的：傑克魚自己繞成球，人游進去會散�
   assert.equal(g.cr.length, 36);
 }));
 
-test('梭魚：海流強時排成一群同方向前進；魚群自己想移動時不受 SCHOOL_HOME_R 限制（規格 8.4）', () => {
+// 魚群的游動用 Math.random：同一局跑 150 次有 2 次 20 秒內只前進 168～175 像素、差一點到門檻（GitHub 上也遇過 1 次）。
+// 那是亂數的起伏，不是被拉回去，所以固定亂數種子，每次跑的都是同一局
+test('梭魚：海流強時排成一群同方向前進；魚群自己想移動時不受 SCHOOL_HOME_R 限制（規格 8.4）', () => withSeed(1, () => {
   const g = mk(); const d = me(g); g.time = 0; g.seed = 0;   // flow 從 0.5 往上升
   school(g, 'cuda', 0, 100, 24); g.time = 12;
   const mean = () => g.cr.reduce((a, c) => a + c.x, 0) / 24, x0 = mean();
@@ -337,7 +339,7 @@ test('梭魚：海流強時排成一群同方向前進；魚群自己想移動�
   let t = 0, p = 0, far = 0; while (t < 20) { const mx = mean(); d.x = mx; d.y = S - 6; g.coach.x = mx; run(g, DT); t += DT; if (!p && mean() < x0 - 100) p = pol(); far = Math.max(far, x0 - mean()); }
   assert.ok(p > 0.85, '同方向 ' + p.toFixed(2));
   assert.ok(far > R.SCHOOL_HOME_R + 30, `沒人趕：頂流前進不會被拉回，整群往前游 ${far.toFixed(0)}px（SCHOOL_HOME_R ${R.SCHOOL_HOME_R}）`);
-});
+}));
 
 test('魚群被人或掠食者趕：活動中心不跟著移動，人離開後整群回到原本的地方附近（不超過 SCHOOL_HOME_R 多一點，規格 8.4）', () => {
   const g = mk(); const d = me(g); g.coach.x = -900;
