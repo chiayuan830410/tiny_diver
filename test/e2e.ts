@@ -39,7 +39,17 @@ try {
   check('一鍵複製邀請連結', link.includes('room=' + code), link);
 
   await guest.goto(URL0 + '&room=' + code);
-  check('邀請連結會自動填好房間碼', (await guest.inputValue('#inCode')) === code);
+  // ---- 打開邀請連結（規格第 1 節）：沒取過名字的人先取名 ----
+  check('邀請連結：沒名字的人看到邀請的畫面', (await guest.textContent('#inviteCode')) === code && await guest.isVisible('#invite') && await guest.isVisible('#btnMenu'));
+  check('邀請連結：不顯示開房間、房間碼、單機練習', !(await guest.isVisible('#btnHost')) && !(await guest.isVisible('#inCode')) && !(await guest.isVisible('#btnSolo')));
+  await guest.setViewportSize({ width: 1280, height: 720 });
+  check('邀請連結：電腦版的加入按鈕跟名字那一格一樣寬', await guest.evaluate(() => { const w = (id: string) => Math.round(document.getElementById(id)!.getBoundingClientRect().width); return w('btnJoin') === w('inName'); }));
+  await guest.setViewportSize({ width: 740, height: 360 });
+  await guest.click('#btnMenu');
+  check('邀請連結：可以回主選單，房間碼還填著', await guest.isVisible('#btnHost') && !(await guest.isVisible('#invite')) && (await guest.inputValue('#inCode')) === code);
+  await guest.reload();
+  await guest.click('#btnJoin');
+  check('邀請連結：名字空著不會加入', (await guest.textContent('#menuMsg')) === '先取個名字' && await guest.isVisible('#invite') && (await host.$$('#lobbyList li')).length === 1);
   await guest.fill('#inName', 'yy'); await guest.click('#btnJoin');
   await guest.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
   await host.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
@@ -63,6 +73,13 @@ try {
   check('房主改名：兩邊的名單都更新', await sees(host, '房主A,yy') && await sees(guest, '房主A,yy'), await names(guest));
 
   const bad = await open('bad', { width: 800, height: 450 });
+  await bad.goto(URL0 + '&room=ZZZ9'); await bad.fill('#inName', '迷路'); await bad.click('#btnJoin');
+  const lost = () => bad.waitForFunction(() => document.querySelector('#menuMsg')!.textContent.includes('找不到'), null, { timeout: 15000 }).then(() => true, () => false);
+  check('邀請連結：房間不存在，回到主選單寫出原因', await lost() && await bad.isVisible('#btnHost') && !(await bad.isVisible('#invite')));
+  await bad.reload();
+  check('邀請連結：取過名字的人直接加入，房間不存在也寫出原因', await lost() && await bad.isVisible('#btnHost'));
+  await bad.goto(URL0 + '&room=AB');
+  check('邀請連結：房間碼不是 4 個字，當成一般打開', await bad.isVisible('#btnHost') && !(await bad.isVisible('#invite')) && (await bad.textContent('#menuMsg')) === '');
   await bad.goto(URL0); await bad.fill('#inCode', 'ZZZ9'); await bad.click('#btnJoin');
   await bad.waitForFunction(() => document.querySelector('#menuMsg')!.textContent.includes('找不到'), null, { timeout: 15000 }).catch(() => {});
   check('不存在的房間會顯示找不到', (await bad.textContent('#menuMsg'))!.includes('找不到'));
@@ -176,7 +193,8 @@ try {
   await host.click('#btnCopy2');
   check('結算的複製連結', (await host.evaluate(() => navigator.clipboard.readText())) === link);
   const late = await open('late', { width: 740, height: 360 });
-  await late.goto(URL0 + '&room=' + code); await late.fill('#inName', '小花'); await late.click('#btnJoin');
+  await late.addInitScript(() => localStorage.setItem('dtg-name', '小花'));   // 取過名字的人：打開連結就進房間，什麼都不用按
+  await late.goto(URL0 + '&room=' + code);
   await late.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
   const told = (p: typeof host, want: string) => p.waitForFunction((w: string) => document.getElementById('resJoin')!.textContent === w, want, { timeout: 5000 }).then(() => true, () => false);
   check('結算時有人加入：看結算的人都看到是誰，而且留在結算', await told(host, '小花 加入了，下一支一起潛') && await told(guest, '小花 加入了，下一支一起潛') && await host.isVisible('#scrResult') && await guest.isVisible('#scrResult'));

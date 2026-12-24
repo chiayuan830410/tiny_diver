@@ -17,7 +17,7 @@ export function updateTouchUI(): void { $('touch').classList.toggle('hidden', !(
 export function showScreen(id: Screen): void {
   $('panel').classList.toggle('hidden', !id); $('panel').classList.toggle('res', id === 'scrResult');
   if (id !== 'scrResult') RES.on = false;
-  if (id === 'scrMenu') $('lobbyList').innerHTML = '';   // 改名改到一半就離開：不要留到下一個房間
+  if (id === 'scrMenu') { $('lobbyList').innerHTML = ''; $('scrMenu').classList.remove('invited'); }   // 改名改到一半就離開：不要留到下一個房間；加入失敗也回到一般的主選單，才能開房間或改房間碼
   for (const s of ['scrMenu', 'scrLobby', 'scrResult']) $(s).classList.toggle('hidden', s !== id);
   $('hud').classList.toggle('hidden', !!id); $('btnSnd').classList.toggle('hidden', !!id);
   updateTouchUI(); resize();
@@ -54,7 +54,10 @@ export function showCount(n: number, code: string, isHost: boolean): void {
   S.cd = n; showLobby(code, isHost); sfx.count();
 }
 
-/** 給朋友的連結，打開就填好房間碼 */
+/** 沒取過名字的人從邀請連結進來：先取名，房主才認得出是誰 */
+export function showInvite(code: string): void { $('inviteCode').textContent = code; $('scrMenu').classList.add('invited'); }
+
+/** 給朋友的連結，打開就加入房間 */
 export const inviteUrl = (code: string): string => location.origin + location.pathname + '?room=' + code;
 /** 房間名單。正在改名的那一格不重畫：重畫會打斷輸入法，打到一半的字就不見了 */
 function renderRoster(): void {
