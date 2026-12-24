@@ -1,0 +1,531 @@
+[
+ {
+  "key": "n31_watanabei",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..kkkk.k",
+   ".kbbbbb.",
+   "kebbbbb.",
+   ".bbbbbb.",
+   "..kkkk.k"
+  ],
+  "pal": {
+   "b": "#9ac0e0",
+   "k": "#1a1a2a",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Genicanthus_watanabei",
+  "hw": 4.0,
+  "hh": 2.5
+ },
+ {
+  "key": "n33_multifora",
+  "form": "灰色帶紅點型",
+  "kind": "morphs",
+  "rows": [
+   ".m.",
+   "mdm",
+   "m.m"
+  ],
+  "pal": {
+   "m": "#a09890",
+   "d": "#b04a40"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Linckia_multifora",
+  "hw": 1.5,
+  "hh": 1.5
+ },
+ {
+  "key": "n36_blackstripecard",
+  "form": "白底型",
+  "kind": "morphs",
+  "rows": [
+   ".kkkk.p",
+   "ewwwwkp",
+   ".kkkkkp",
+   "..pwp.p"
+  ],
+  "pal": {
+   "k": "#1e1a18",
+   "w": "#f8f8f0",
+   "p": "#e8a8a8",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://www.fishbase.se/summary/Ostorhinchus-nigrofasciatus.html",
+  "hw": 3.5,
+  "hh": 2.0
+ },
+ {
+  "key": "n41_sinularia",
+  "form": "綠色型",
+  "kind": "morphs",
+  "rows": [
+   "y.y.y.y",
+   "yyyyyyy",
+   ".bbbbb."
+  ],
+  "pal": {
+   "y": "#8aa858",
+   "b": "#5a7040"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Sinularia_flexibilis",
+  "hw": 3.5,
+  "hh": 1.5
+ },
+ {
+  "key": "n41_sinularia",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "y.y.y.y",
+   "yyyyyyy",
+   ".bbbbb."
+  ],
+  "pal": {
+   "y": "#9a7048",
+   "b": "#6a4a30"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Sinularia_flexibilis",
+  "hw": 3.5,
+  "hh": 1.5
+ },
+ {
+  "key": "bicolor",
+  "form": "雌魚（初期相）",
+  "kind": "sex",
+  "rows": [
+   "....rrrrrrrrr...",
+   "..hyyyyyyyyy.rr.",
+   ".hhyyyyyyyyyyrwr",
+   "hhehyyyyyyyyyrwr",
+   "whhhhgkgkgkggrw.",
+   ".hkhhkgkgkgkgrwr",
+   "..hkhgkgkgkg.rwr",
+   "...hggkgkgg..rr.",
+   ".....r..rrrr...."
+  ],
+  "pal": {
+   "h": "#5a3040",
+   "r": "#7a3a34",
+   "y": "#dcd0a0",
+   "g": "#7a8a98",
+   "k": "#1e1a20",
+   "w": "#e8e4d8",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Cetoscarus_ocellatus",
+  "hw": 8.0,
+  "hh": 4.5
+ },
+ {
+  "key": "bicolor",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "....wwkkwwwww...",
+   "..owwkkwwwww.wo.",
+   ".wooowwwwwwwwwow",
+   "wwoeowwwwwwwwwow",
+   "wwooowwwwwwwwwo.",
+   ".wooowwwwwwwwwow",
+   "..owwwwwwwww.wow",
+   "...wwwwwwww..wo.",
+   ".....w..wwww...."
+  ],
+  "pal": {
+   "w": "#f4f2ea",
+   "o": "#f08030",
+   "k": "#141414",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/390",
+  "note": "來源沒寫幼魚體長，先照成魚的大小畫",
+  "hw": 8.0,
+  "hh": 4.5
+ },
+ {
+  "key": "coris",
+  "form": "雄魚",
+  "kind": "sex",
+  "rows": [
+   "..rrrrrrr.",
+   "gegolbdbyy",
+   "pgpdldbdyy",
+   "...rrrrr.."
+  ],
+  "pal": {
+   "r": "#d8502a",
+   "p": "#d08878",
+   "g": "#4aa878",
+   "o": "#24485a",
+   "d": "#1e3e54",
+   "l": "#8ad0a0",
+   "b": "#3aa0ff",
+   "y": "#ffd400",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/coris-gaimard/",
+  "hw": 5.0,
+  "hh": 2.0
+ },
+ {
+  "key": "coris",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".kwkkwkkw.",
+   "wewokwkokw",
+   "ooooooooww",
+   "..ooooooo."
+  ],
+  "pal": {
+   "o": "#f06020",
+   "w": "#f8f8f0",
+   "k": "#141414",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/coris-gaimard/",
+  "note": "來源沒寫幼魚體長，先照成魚的大小畫",
+  "hw": 5.0,
+  "hh": 2.0
+ },
+ {
+  "key": "f5_spotburrfish",
+  "form": "漂游期幼魚",
+  "kind": "age",
+  "rows": [
+   "...s..s..s.....",
+   "..bbkbbkbbbkb..",
+   ".bebbkbbkbbbkbk",
+   "kbbkbbbkbbkbbbb",
+   ".bbbkbbbkbbkbb.",
+   "..llkllkllkl...",
+   "...s..s..s....."
+  ],
+  "pal": {
+   "b": "#3a6ab8",
+   "l": "#7aa4dc",
+   "k": "#14203a",
+   "s": "#28508a",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/777",
+  "note": "來源沒寫幼魚體長，先照成魚的大小畫；漂游在大洋表層，礁區很少見",
+  "hw": 7.5,
+  "hh": 3.5
+ },
+ {
+  "key": "orangespine",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...ggggggg..",
+   "..wwggwggg.g",
+   "..weggggwgg.",
+   "wgggwggggggg",
+   ".ggggggwggg.",
+   "..ggwggg...g",
+   "...ggggg...."
+  ],
+  "pal": {
+   "g": "#5e6440",
+   "w": "#eef0e4",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://www.monaconatureencyclopedia.com/naso-lituratus-2/?lang=en",
+  "note": "來源沒寫幼魚體長，先照成魚的大小畫",
+  "hw": 6.0,
+  "hh": 3.5
+ },
+ {
+  "key": "linedsweet",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "....kykkykk....",
+   "..wwwwwwwwww.kk",
+   ".kkkkkkkkkkk.yk",
+   "wewwwwwwwwwwyyk",
+   "ykkkkkkkkkkkkyk",
+   ".wwwwwwwwwww.yk",
+   "..kkkkkkkkk..kk",
+   "....yk..yk....."
+  ],
+  "pal": {
+   "k": "#3a2418",
+   "w": "#f0ece0",
+   "y": "#ffd400",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Plectorhinchus_lineatus",
+  "note": "來源沒寫幼魚體長，先照成魚的大小畫",
+  "hw": 7.5,
+  "hh": 4.0
+ },
+ {
+  "key": "n45_tubastraea",
+  "form": "玫瑰紅型",
+  "kind": "morphs",
+  "rows": [
+   ".y.y.y.",
+   "rorooro",
+   "oorrroo",
+   ".ooroo."
+  ],
+  "pal": {
+   "o": "#e06880",
+   "r": "#b83858",
+   "y": "#ffd040"
+  },
+  "share": null,
+  "source": "https://www.sealifebase.se/summary/Tubastraea-coccinea.html",
+  "hw": 3.5,
+  "hh": 2.0
+ },
+ {
+  "key": "n45_lobophyllia",
+  "form": "綠邊紅心型",
+  "kind": "morphs",
+  "rows": [
+   "..bbbbbb..",
+   ".bppbbppb.",
+   "bbppbbppbb",
+   "bpbbppbbpb",
+   ".ss.ss.ss."
+  ],
+  "pal": {
+   "b": "#6a9a60",
+   "p": "#b04a50",
+   "s": "#7a7468"
+  },
+  "share": null,
+  "source": "https://www.marinelifephotography.com/corals/lobophylliidae/lobophyllia-hemprichii.htm",
+  "note": "來源說螢光紅或綠多在陰暗處",
+  "hw": 5.0,
+  "hh": 2.5
+ },
+ {
+  "key": "sailfin",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".....kkykky.",
+   "....ykkykky.",
+   "....ykkykkyk",
+   "...kykkykky.",
+   "..kykkykkykk",
+   ".yeykkykkyyy",
+   "yyykykkykyyy",
+   "..kykkykkyyy",
+   "...kykkykky.",
+   "....ykkykkyk",
+   ".....kkykky.",
+   "......kykk.."
+  ],
+  "pal": {
+   "k": "#2a2218",
+   "y": "#f0cc30",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2205",
+  "note": "來源沒寫幼魚體長，先照成魚的大小畫",
+  "hw": 6.0,
+  "hh": 6.0
+ },
+ {
+  "key": "f2_twospotsnap",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".ggwgwg.w",
+   "gerrrrrrw",
+   "wwwwwwwww",
+   ".wwwwww.w",
+   "..w.ww..."
+  ],
+  "pal": {
+   "g": "#9a9490",
+   "r": "#4a2a20",
+   "w": "#f4f0e8",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/549",
+  "note": "來源沒寫幼魚體長，先照成魚的大小畫",
+  "hw": 4.5,
+  "hh": 2.5
+ },
+ {
+  "key": "f3_duskywrasse",
+  "form": "雌魚（初期相）",
+  "kind": "sex",
+  "rows": [
+   "..ddkdd.",
+   ".dsdsdwg",
+   "dedddddg",
+   ".sdsdswg",
+   "..dddd.."
+  ],
+  "pal": {
+   "d": "#4a3626",
+   "s": "#7a6248",
+   "k": "#1c2c70",
+   "w": "#e4e0d0",
+   "g": "#8ac0a0",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2291",
+  "hw": 4.0,
+  "hh": 2.5
+ },
+ {
+  "key": "f3_duskywrasse",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..dkddd.",
+   ".yyyyywd",
+   "dedddddd",
+   ".yyyyywd",
+   "..dddd.."
+  ],
+  "pal": {
+   "d": "#2e2018",
+   "y": "#ece0a8",
+   "k": "#2a50b0",
+   "w": "#f4f0e0",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/21.html",
+  "note": "來源沒寫幼魚體長，先照成魚的大小畫",
+  "hw": 4.0,
+  "hh": 2.5
+ },
+ {
+  "key": "f3_filamentflasher",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..ooooo.",
+   ".rrrrr.o",
+   "oeooooo.",
+   ".rrrrro.",
+   ".oooooo.",
+   "..ooo..o"
+  ],
+  "pal": {
+   "o": "#ec7a48",
+   "r": "#c04030",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2307",
+  "hw": 4.0,
+  "hh": 3.0
+ },
+ {
+  "key": "n32_pencilwrasse",
+  "form": "雌魚（初期相）",
+  "kind": "sex",
+  "rows": [
+   ".gggogogogo.g",
+   "gegkogogogogg",
+   ".gggogogogo.g"
+  ],
+  "pal": {
+   "g": "#c4d4cc",
+   "o": "#c07a40",
+   "k": "#141414",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/247",
+  "hw": 6.5,
+  "hh": 1.5
+ },
+ {
+  "key": "n32_pencilwrasse",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".ooooooooooo.",
+   "wewwwwwwwwwww",
+   ".ooooooooooow"
+  ],
+  "pal": {
+   "o": "#e05a30",
+   "w": "#f8f4ec",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/247",
+  "note": "來源沒寫幼魚體長，先照成魚的大小畫；真的有三條縱帶，三格高只畫得下兩條",
+  "hw": 6.5,
+  "hh": 1.5
+ },
+ {
+  "key": "n32_redbeltanthias",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..ppp.r",
+   ".pdpdpp",
+   "pepdpp.",
+   ".vpppsp",
+   "..sss.r"
+  ],
+  "pal": {
+   "p": "#ee7a78",
+   "d": "#c04a50",
+   "s": "#f8b4a8",
+   "v": "#a060c8",
+   "r": "#d83030",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Pseudanthias_rubrizonatus",
+  "hw": 3.5,
+  "hh": 2.5
+ },
+ {
+  "key": "n37_russellsnap",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "....wwwwww...",
+   "..ddddddddd.w",
+   ".wwwwwkkkww.w",
+   "wedddddkkddww",
+   ".wwwwwwwwww.w",
+   "..ddddddddd.w",
+   "...ww..ww...."
+  ],
+  "pal": {
+   "d": "#5a3a28",
+   "k": "#101010",
+   "w": "#f4f0e8",
+   "e": "#000"
+  },
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Lutjanus_russellii",
+  "note": "來源沒寫幼魚體長，先照成魚的大小畫；真的有四條縱帶，這個高度畫得下三條",
+  "hw": 6.5,
+  "hh": 3.5
+ }
+]

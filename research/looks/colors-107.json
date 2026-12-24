@@ -1,0 +1,262 @@
+[
+ {
+  "key": "n35_eightline",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚、白天的樣子",
+  "source": "https://en.wikipedia.org/wiki/Pseudocheilinus_octotaenia"
+ },
+ {
+  "key": "raccoon",
+  "changes": [
+   "daynight",
+   "age"
+  ],
+  "note": "晚上身上出現斑塊狀的夜間體色；幼魚背鰭後段有一個黑色眼斑",
+  "drawn": "成魚、白天",
+  "source": "https://w.underwaterkwaj.com/uw-misc/butterfly/Chaetodon-lunula.htm ; https://reeflifesurvey.com/species/chaetodon-lunula/"
+ },
+ {
+  "key": "goldendamsel",
+  "changes": [
+   "morphs"
+  ],
+  "note": "多半是全身亮黃；少數個體是淡灰色，只有腹鰭、臀鰭、尾鰭黃色",
+  "drawn": "成魚、常見的黃色型",
+  "source": "https://fishesofaustralia.net.au/home/species/312"
+ },
+ {
+  "key": "sixbar",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚藍黑色帶很多白色細橫帶，長大變成黃褐色帶深色橫帶",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Pomacanthus_sexstriatus"
+ },
+ {
+  "key": "lizardfish",
+  "changes": [
+   "morphs"
+  ],
+  "note": "個體的底色和斑塊從灰到紅都有；沒有找到會快速變色的記載",
+  "drawn": "成魚、灰白底帶紅褐色斑塊的樣子",
+  "source": "https://en.wikipedia.org/wiki/Variegated_lizardfish ; https://fishesofaustralia.net.au/home/species/2780"
+ },
+ {
+  "key": "sweeper",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2488"
+ },
+ {
+  "key": "f5_purplefirefish",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2942 ; https://en.wikipedia.org/wiki/Elegant_firefish"
+ },
+ {
+  "key": "f4_thornyhorse",
+  "changes": [
+   "morphs"
+  ],
+  "note": "個體顏色差很多：灰、米白、亮黃、綠、紅、褐都有；沒有找到變色多快的記載",
+  "drawn": "成魚、黃色型（規格寫的黃色）",
+  "source": "https://en.wikipedia.org/wiki/Hippocampus_histrix"
+ },
+ {
+  "key": "n31_semifasciatus",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌魚背灰褐或黃、腹部白，沒有橫紋；會由雌變雄，雄魚頭黃、背上有深色細橫紋",
+  "drawn": "雄魚（規格寫的）",
+  "source": "https://en.wikipedia.org/wiki/Genicanthus_semifasciatus"
+ },
+ {
+  "key": "n32_blackspotpurple",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "初期（雌魚）灰色帶密密的白點、尾鰭基部兩個小黑眼斑；終期雄魚橄欖褐色帶幾條藍色細線、臉頰黃；幼魚背鰭後段也有小眼斑",
+  "drawn": "初期（雌魚，規格寫的）",
+  "source": "https://fishesofaustralia.net.au/home/species/276"
+ },
+ {
+  "key": "n32_redbaranthias",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌魚和幼魚背紅、往下轉橘黃到淡粉紅，沒有紅色橫帶；雄魚身側有不完整的深紅橫帶、臀鰭黃色",
+  "drawn": "雄魚（規格寫的橫帶是雄魚的）",
+  "source": "https://fishesofaustralia.net.au/home/species/4389"
+ },
+ {
+  "key": "n36_okinawapygmy",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/168"
+ },
+ {
+  "key": "n39_cymodoce",
+  "changes": [
+   "morphs"
+  ],
+  "note": "有橘紅色和紫色的個體",
+  "drawn": "橘紅色型",
+  "source": "https://crabs-japan.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=34170 ; https://museum.wa.gov.au/online-collections/node/107741"
+ },
+ {
+  "key": "n43_punctatus",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚的斑點比較大、比較少，成魚的又小又密；夜間體色沒有查到",
+  "drawn": "成魚、白天",
+  "source": "https://fishesofaustralia.net.au/home/species/1885"
+ },
+ {
+  "key": "bluewhale",
+  "changes": [],
+  "note": "",
+  "drawn": "成體",
+  "source": "https://en.wikipedia.org/wiki/Blue_whale"
+ },
+ {
+  "key": "mantis",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄的顏色比雌的鮮豔",
+  "drawn": "成體、鮮豔的樣子",
+  "source": "https://animaldiversity.org/accounts/Odontodactylus_scyllarus"
+ },
+ {
+  "key": "sperm",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成體",
+  "source": "https://en.wikipedia.org/wiki/Sperm_whale"
+ },
+ {
+  "key": "orca",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "剛出生的白色部分偏黃或橘；南極的族群背部可以是淡灰到近白色",
+  "drawn": "成體、常見的黑白型",
+  "source": "https://en.wikipedia.org/wiki/Orca"
+ },
+ {
+  "key": "hind",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚橘到黃色、藍點少而淡；成魚橘紅到紅褐色，有時身側有較淡的斜帶（沒有找到這條帶多快出現的記載）",
+  "drawn": "成魚、沒有斜帶的樣子",
+  "source": "https://fishesofaustralia.net.au/home/species/4414"
+ },
+ {
+  "key": "orangeband",
+  "changes": [
+   "fast",
+   "age"
+  ],
+  "note": "能很快在淺色和深色之間變換，也會前半身淺、後半身深；幼魚全身亮黃",
+  "drawn": "成魚、前淺後深的樣子",
+  "source": "https://underwaterkwaj.com/uw-misc/tang/Acanthurus-olivaceus.htm ; https://fishesofaustralia.net.au/Home/species/1029"
+ },
+ {
+  "key": "whitecheek",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Acanthurus_nigricans"
+ },
+ {
+  "key": "scythe",
+  "changes": [
+   "fast"
+  ],
+  "note": "看心情變：眼後的兩道斑可以是黃、深褐或黑，身體也會從淡色變深褐；來源沒寫變多快",
+  "drawn": "成魚、淡色身體配黃色斑",
+  "source": "https://en.wikipedia.org/wiki/Sufflamen_bursa"
+ },
+ {
+  "key": "harlequinfile",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚藍綠色稍深、腹部皮瓣有鮮橘色；雌魚的橘色較淡、較小或沒有",
+  "drawn": "成魚（這個大小雌雄看不出差別）",
+  "source": "https://en.wikipedia.org/wiki/Oxymonacanthus_longirostris"
+ },
+ {
+  "key": "goldsaddle",
+  "changes": [
+   "fast",
+   "age",
+   "morphs"
+  ],
+  "note": "有藍灰和全黃兩種，中間的顏色也有；吃完東西背部會轉粉紅、尾柄的黃斑變亮；幼魚褐色帶藍線",
+  "drawn": "成魚、藍灰型（尾柄有黃斑）",
+  "source": "https://en.wikipedia.org/wiki/Parupeneus_cyclostomus ; https://reeflifesurvey.com/species/parupeneus-cyclostomus/ ; https://fishesofaustralia.net.au/Home/species/589"
+ },
+ {
+  "key": "blackjack",
+  "changes": [
+   "morphs"
+  ],
+  "note": "背部從橄欖、褐、灰到黑都有；沒有找到變色的記載",
+  "drawn": "成魚、灰黑色的樣子（規格寫的）",
+  "source": "https://en.wikipedia.org/wiki/Caranx_lugubris"
+ },
+ {
+  "key": "i1_dancing",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成體",
+  "source": "https://en.wikipedia.org/wiki/Rhynchocinetes_durbanensis"
+ },
+ {
+  "key": "f4_bluepipe",
+  "changes": [
+   "morphs"
+  ],
+  "note": "三個亞種的配色不同（來源沒寫差在哪）；沒有找到會變色的記載",
+  "drawn": "成魚、橘黃色帶藍縱帶",
+  "source": "https://fishesofaustralia.net.au/home/species/1525"
+ },
+ {
+  "key": "n34_midnightsnap",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚黑白分明、背上約 5 個白點；亞成魚白點更多；成魚深灰褐、頭和腹部轉黃",
+  "drawn": "成魚（規格寫的）",
+  "source": "https://en.wikipedia.org/wiki/Macolor_macularis"
+ },
+ {
+  "key": "n43_interrupta",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚背鰭後段有一個鑲藍邊的黑色眼斑，長大消失",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Japanese_angelfish"
+ },
+ {
+  "key": "humpback",
+  "changes": [
+   "morphs"
+  ],
+  "note": "背部黑色，腹部和胸鰭從全黑到全白、每隻不同（南半球的通常比較白）",
+  "drawn": "成體、黑背白腹",
+  "source": "https://en.wikipedia.org/wiki/Humpback_whale"
+ }
+]

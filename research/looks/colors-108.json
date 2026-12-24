@@ -1,0 +1,261 @@
+[
+ {
+  "key": "redbreast",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚褐色帶五條白帶；雌魚頭橄欖綠、橘色較少；雄魚橘色更亮、範圍更大",
+  "drawn": "雄魚（成魚）",
+  "source": "https://fishesofaustralia.net.au/home/species/1918"
+ },
+ {
+  "key": "kleinii",
+  "changes": [
+   "morphs"
+  ],
+  "note": "西邊的個體多半一條米色帶，東邊的兩條白帶",
+  "drawn": "成魚，兩條淺色帶",
+  "source": "https://en.wikipedia.org/wiki/Chaetodon_kleinii"
+ },
+ {
+  "key": "longnosehawk",
+  "changes": [],
+  "note": "unknown（查過，來源沒提到會變色）",
+  "drawn": "成魚，白底紅格",
+  "source": "https://en.wikipedia.org/wiki/Oxycirrhites"
+ },
+ {
+  "key": "bull",
+  "changes": [],
+  "note": "unknown（查過，來源沒提到會變色）",
+  "drawn": "成魚，上灰下白",
+  "source": "https://en.wikipedia.org/wiki/Bull_shark"
+ },
+ {
+  "key": "midas",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "會變色配合混在一起的魚；有金黃、偏灰、偏綠幾種（變多快來源沒寫）",
+  "drawn": "成魚，金黃色型",
+  "source": "https://en.wikipedia.org/wiki/Ecsenius_midas"
+ },
+ {
+  "key": "f2_emperorsnap",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚的帶子深紅或黑色；長大後三條紅帶；大型成魚全身粉紅、多在較深處",
+  "drawn": "三條紅帶（SPEC 寫的樣子）",
+  "source": "https://reeflifesurvey.com/species/lutjanus-sebae/"
+ },
+ {
+  "key": "n35_nebulous",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚眼下一條斜的粉紅帶；雌魚腹部一塊鮮粉紅",
+  "drawn": "雌魚（SPEC 寫的樣子）",
+  "source": "https://www.fishbase.se/summary/Halichoeres-nebulosus.html"
+ },
+ {
+  "key": "n35_chiseltooth",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚淡藍色、側面一條寬縱帶，像清潔魚；亞成魚尾基有黃帶；成魚灰褐到紅褐",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Pseudodax"
+ },
+ {
+  "key": "n43_nox",
+  "changes": [],
+  "note": "unknown（查過，來源沒提到會變色）",
+  "drawn": "成魚，藍黑色、鰓蓋後一塊黃",
+  "source": "https://en.wikipedia.org/wiki/Centropyge_nox"
+ },
+ {
+  "key": "bristletooth",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚和小型成魚背鰭後端基部有一個小黑點，長大後消失",
+  "drawn": "成魚",
+  "source": "https://www.fao.org/4/y0870e/y0870e30.pdf"
+ },
+ {
+  "key": "mimicsurgeon",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚有四種顏色，其中三種擬態刺尻魚（全黃、黃帶藍、前灰後黑等）；成魚黃褐色",
+  "drawn": "成魚",
+  "source": "https://www.fao.org/4/y0870e/y0870e30.pdf"
+ },
+ {
+  "key": "slingjaw",
+  "changes": [
+   "age",
+   "sex",
+   "morphs",
+   "fast"
+  ],
+  "note": "幼魚褐色帶白線；雌魚有黃色和褐色兩型；雄魚白臉、眼睛一條黑紋，求偶時顏色變濃、受威脅時恢復",
+  "drawn": "雄魚",
+  "source": "https://en.wikipedia.org/wiki/Sling-jaw_wrasse"
+ },
+ {
+  "key": "masked",
+  "changes": [],
+  "note": "unknown（查過，來源沒提到會變色）",
+  "drawn": "成魚",
+  "source": "https://www.fao.org/4/y0870e/y0870e27.pdf"
+ },
+ {
+  "key": "longface",
+  "changes": [
+   "fast"
+  ],
+  "note": "淺銀色和深色斑駁之間快速變換，多半在覓食時變深；成魚幼魚都會",
+  "drawn": "成魚，橄欖灰帶深色斑",
+  "source": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10701182/"
+ },
+ {
+  "key": "queenfish",
+  "changes": [],
+  "note": "unknown（查過，來源沒提到會變色）",
+  "drawn": "成魚，兩排深色斑",
+  "source": "https://reeflifesurvey.com/species/scomberoides-lysan/"
+ },
+ {
+  "key": "saddlegr",
+  "changes": [
+   "morphs"
+  ],
+  "note": "兩型：白底黑鞍斑黃鰭，和灰色帶藍點、深色頭；幼魚擬態瓦氏尖鼻魨（顏色來源沒細寫，沒另外畫）",
+  "drawn": "白底黑鞍斑型（SPEC 寫的樣子）",
+  "source": "https://fishesofaustralia.net.au/home/species/4517"
+ },
+ {
+  "key": "i1_bandedcoral",
+  "changes": [],
+  "note": "unknown（查過，來源沒提到會變色）",
+  "drawn": "成體，紅白相間",
+  "source": "https://en.wikipedia.org/wiki/Stenopus_hispidus"
+ },
+ {
+  "key": "f2_talbot",
+  "changes": [],
+  "note": "unknown（查過，來源沒提到會變色）",
+  "drawn": "成魚，黃頭、珍珠灰帶粉紅的身體",
+  "source": "https://reeflifesurvey.com/species/chrysiptera-talboti/"
+ },
+ {
+  "key": "f4_stripedfrog",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "幾個星期內可以變成跟環境一樣的顏色；黃、橘褐、綠、灰、近白、全黑都有",
+  "drawn": "黃底深色條紋型（SPEC 寫的樣子）",
+  "source": "https://en.wikipedia.org/wiki/Striated_frogfish"
+ },
+ {
+  "key": "n32_sawcheekcard",
+  "changes": [
+   "daynight"
+  ],
+  "note": "尾柄的黑點夜裡和深水常消失，下午常變淡",
+  "drawn": "白天，有尾柄黑點",
+  "source": "https://www.fishbase.se/summary/Pristiapogon-fraenatus.html"
+ },
+ {
+  "key": "n40_possscorp",
+  "changes": [],
+  "note": "unknown（查過，來源沒提到會變色）",
+  "drawn": "成魚；眼下白斑和深色三角有來源，身體底色來源沒寫",
+  "source": "https://reeflifesurvey.com/species/scorpaenopsis-possi/"
+ },
+ {
+  "key": "n42_barcheekjack",
+  "changes": [],
+  "note": "深色斜帶有時看得到、有時沒有；大型成魚偶爾有小黃點；是不是會變色 unknown",
+  "drawn": "成魚，淡淡的斜帶",
+  "source": "https://en.wikipedia.org/wiki/Barcheek_trevally"
+ },
+ {
+  "key": "bcuda",
+  "changes": [
+   "fast",
+   "age"
+  ],
+  "note": "休息或背景雜亂時身上會出現 18～23 條深色橫帶；幼魚背上淺色網紋、側面一條深色縱帶，長大後裂成斑點，也會變色配合環境",
+  "drawn": "成魚，淡淡的橫帶",
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda"
+ },
+ {
+  "key": "koran",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚藍黑色帶白色細紋，8～16 公分時逐漸換成成魚色",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Pomacanthus_semicirculatus"
+ },
+ {
+  "key": "jewel",
+  "changes": [
+   "morphs",
+   "age"
+  ],
+  "note": "多半深色，也有淺黃褐色的，中間色都有；尾巴隨年紀變暗",
+  "drawn": "成魚，深色型、淺色尾巴",
+  "source": "https://reeflifesurvey.com/species/plectroglyphidodon-lacrymatus/"
+ },
+ {
+  "key": "halfmoon",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "幼魚上半深褐、下半白、尾巴有深色馬蹄形；成魚顏色不一，有的後半身偏黃",
+  "drawn": "成魚，黃褐色型",
+  "source": "https://fishesofaustralia.net.au/home/species/773"
+ },
+ {
+  "key": "pearlscale",
+  "changes": [],
+  "note": "unknown（查過，來源沒提到會變色）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Centropyge_vrolikii"
+ },
+ {
+  "key": "blacktail",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "幼魚有黃色縱紋、背鰭邊緣下一條黑帶；成魚從橘褐、褐到淡黃、偏白都有",
+  "drawn": "成魚，淡黃褐色型",
+  "source": "https://en.wikipedia.org/wiki/Lutjanus_fulvus"
+ },
+ {
+  "key": "i3_triton",
+  "changes": [],
+  "note": "unknown（查過，來源沒提到會變色）",
+  "drawn": "成體的殼",
+  "source": ""
+ },
+ {
+  "key": "f4_eschmeyer",
+  "changes": [
+   "morphs",
+   "fast"
+  ],
+  "note": "個體間底色差很多：白、米、紅褐、褐、粉紅、橘、鮮紅；會隨環境稍微變色（變多快來源沒寫）",
+  "drawn": "粉紅色型（SPEC 寫的樣子）",
+  "source": "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2006-Rhinopias%20review.pdf"
+ }
+]
