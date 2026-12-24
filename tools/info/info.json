@@ -7644,7 +7644,7 @@
  },
  "n31_rex": {
   "sci": "Chrysiptera rex",
-  "rules": "1～3 隻在淺礁邊緣；淡粉黃色身體、頭上幾條藍線、尾鰭黃色（外觀照常見照片畫的 ※）",
+  "rules": "1～3 隻在淺礁邊緣；粉橘色身體、灰色的頭上有藍紫色細線和小點、鰭偏黃",
   "source": "https://www.fishbase.de/summary/Chrysiptera-rex.html ; https://api.taicol.tw/v2/taxon?scientific_name=Chrysiptera%20rex",
   "size": "最大 7 公分",
   "depth": "1～20 公尺",
@@ -7686,7 +7686,7 @@
  },
  "n31_notatus": {
   "sci": "Abudefduf notatus",
-  "rules": "3～6 隻一小群在淺礁上方游來游去（群的大小是 Claude 訂的）；深褐色身體、幾條淡色細橫帶、尾鰭黃色（外觀照常見照片畫的 ※）",
+  "rules": "3～6 隻一小群在淺礁上方游來游去（群的大小是 Claude 訂的）；深綠灰色身體、五條淡色細橫帶、尾鰭黃色",
   "source": "https://www.fishbase.de/summary/Abudefduf-notatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Abudefduf%20notatus",
   "size": "最大 17 公分",
   "depth": "1～12 公尺",
@@ -7700,7 +7700,7 @@
  },
  "n31_japonicus": {
   "sci": "Acanthurus japonicus",
-  "rules": "一群在淺礁上方啃藻類（群的大小 5～20 隻是 Claude 訂的）；深色身體、臉上一條白帶、背鰭橘色帶、尾柄黃色",
+  "rules": "一群在淺礁上方啃藻類（群的大小 5～20 隻是 Claude 訂的）；深色身體、臉上一條白帶、背鰭後半外側橘色帶、胸鰭基部和尾柄黃色",
   "source": "https://www.fishbase.se/summary/Acanthurus-japonicus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Acanthurus%20japonicus",
   "size": "最大 23 公分",
   "depth": "1～20 公尺",
@@ -7784,7 +7784,7 @@
  },
  "n31_javus": {
   "sci": "Siganus javus",
-  "rules": "4～10 隻一小群在淺礁上方啃藻類；摸牠三成機率被毒棘刺到，罰 2 萬（數字照其他籃子魚）；青銅色背上有白色小點、體側下半有波浪狀細紋、白色腹部、臉頰黃色、尾鰭大半黑色、身體大",
+  "rules": "4～10 隻一小群在淺礁上方啃藻類；摸牠三成機率被毒棘刺到，罰 2 萬（數字照其他籃子魚）；青銅色背上有白色小點、體側下半有波浪狀細紋、白色腹部、臉頰和嘴唇黃色、背鰭和臀鰭金黃色、尾鰭大半黑色、身體大",
   "source": "https://www.fishbase.se/summary/Siganus-javus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Siganus%20javus",
   "size": "最大 53 公分",
   "depth": "0～20 公尺",
@@ -7897,7 +7897,7 @@
  },
  "n32_threespotwrasse": {
   "sci": "Halichoeres trimaculatus",
-  "rules": "單獨貼著沙地找食物（單獨是 Claude 訂的 ※）；被摸就游開；淡綠色、腹部白、尾柄上一個黑點",
+  "rules": "單獨貼著沙地找食物（單獨是 Claude 訂的 ※）；被摸就游開；淡黃綠色、鱗片鑲粉紅邊、腹部白、胸鰭基部一個小黑點、尾柄上方一個大黑點、尾鰭黃色",
   "source": "https://www.fishbase.se/summary/Halichoeres-trimaculatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Halichoeres%20trimaculatus",
   "size": "最大 27 公分",
   "depth": "2～30 公尺",
@@ -7939,7 +7939,7 @@
  },
  "n32_marbledparrot": {
   "sci": "Leptoscarus vaigiensis",
-  "rules": "2～5 隻一小群在淺處長藻類的礁石上啃食；被摸就游開；橄欖褐色帶雜斑",
+  "rules": "2～5 隻一小群在淺處長藻類的礁石上啃食；被摸就游開；橄欖褐色帶雜斑、腹部偏黃（圖畫的是雌魚）",
   "source": "https://www.fishbase.se/summary/Leptoscarus-vaigiensis.html ; https://api.taicol.tw/v2/taxon?scientific_name=Leptoscarus%20vaigiensis",
   "size": "最大 35 公分",
   "depth": "1～15 公尺",
@@ -7953,7 +7953,7 @@
  },
  "n32_wheelergoby": {
   "sci": "Amblyeleotris wheeleri",
-  "rules": "單獨守在碎石間槍蝦的洞口（單獨是 Claude 訂的 ※），人一靠近就鑽回洞裡；白色身體、紅褐色橫帶",
+  "rules": "單獨守在碎石間槍蝦的洞口（單獨是 Claude 訂的 ※），人一靠近就鑽回洞裡；白到淡黃色身體、寬的紅色橫帶、身上藍色小點",
   "source": "https://www.fishbase.se/summary/Amblyeleotris-wheeleri.html ; https://api.taicol.tw/v2/taxon?scientific_name=Amblyeleotris%20wheeleri",
   "size": "最大 10 公分",
   "depth": "5～40 公尺",
@@ -7967,7 +7967,7 @@
  },
  "n32_spotshrimpgoby2": {
   "sci": "Ctenogobiops pomastictus",
-  "rules": "單獨趴在細沙上槍蝦的洞口（單獨是 Claude 訂的 ※），人一靠近就鑽回洞裡；淡灰色、一排排深褐色點",
+  "rules": "單獨趴在細沙上槍蝦的洞口（單獨是 Claude 訂的 ※），人一靠近就鑽回洞裡；淡灰色、一排排深褐色點、點之間有橘色小斑、胸鰭基部一個白點",
   "source": "https://www.fishbase.se/summary/Ctenogobiops-pomastictus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Ctenogobiops%20pomastictus",
   "size": "最大 8 公分",
   "depth": "0～15 公尺（文字寫可到 20 公尺以深）",
@@ -8023,7 +8023,7 @@
  },
  "n32_bandedcoris": {
   "sci": "Coris batuensis",
-  "rules": "1～3 隻在礁石旁的沙和碎石上找小蟹和螺；被摸就游開；綠色身體帶粉紅斑紋",
+  "rules": "1～3 隻在礁石旁的沙和碎石上找小蟹和螺；被摸就游開；淡綠到白色身體、背上幾塊不規則黑斑、臉上粉紅色紋、胸鰭基部一條黑紋、背鰭中間一個黑色眼斑（圖畫的是雌魚）",
   "source": "https://www.fishbase.de/summary/Coris-batuensis.html ; https://api.taicol.tw/v2/taxon?scientific_name=Coris%20batuensis",
   "size": "最大 17 公分",
   "depth": "2～30 公尺",
@@ -8206,7 +8206,7 @@
  },
  "n32_sevenstripecard": {
   "sci": "Ostorhinchus novemfasciatus",
-  "rules": "一對在很淺的岩石旁游，不離遮蔽物太遠；人靠近就躲進縫裡；白色身體、幾條深褐色細縱線",
+  "rules": "一對在很淺的岩石旁游，不離遮蔽物太遠；人靠近就躲進縫裡；白色身體、幾條深褐色縱帶、中間那條延伸到尾鰭",
   "source": "https://www.fishbase.de/summary/Ostorhinchus-novemfasciatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Ostorhinchus%20novemfasciatus",
   "size": "最大 10 公分",
   "depth": "1～4 公尺",
@@ -8290,7 +8290,7 @@
  },
  "n33_atergatis": {
   "sci": "Atergatis floridus",
-  "rules": "單獨在很淺的礁石上（單獨是 Claude 訂的 ※）；被摸會躲回石縫；綠褐色殼上白色網紋、黑色螯尖（底色是 Claude 訂的 ※）",
+  "rules": "單獨在很淺的礁石上（單獨是 Claude 訂的 ※）；被摸會躲回石縫；綠褐色殼上白色網紋、黑色螯尖",
   "source": "https://www.sealifebase.se/summary/Atergatis-floridus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Atergatis%20floridus",
   "size": "最大頭胸甲寬 10 公分",
   "depth": "0～6 公尺（潮間帶到亞潮帶）",
@@ -8304,7 +8304,7 @@
  },
  "n33_calcinus": {
   "sci": "Calcinus elegans",
-  "rules": "單獨在淺處的礁石上，背著螺殼（單獨是 Claude 訂的 ※）；被摸會縮進殼裡；藍黑色的腳上有亮藍色環、橘色觸角（配色是 Claude 訂的 ※）",
+  "rules": "單獨在淺處的礁石上，背著螺殼（單獨是 Claude 訂的 ※）；被摸會縮進殼裡；黑色的腳上有亮藍色環、橄欖綠的螯尖端白色、藍色眼柄、橘色觸角",
   "source": "https://www.sealifebase.se/summary/Calcinus-elegans.html ; https://api.taicol.tw/v2/taxon?scientific_name=Calcinus%20elegans",
   "size": null,
   "depth": "潮間帶～10 公尺",
@@ -8346,7 +8346,7 @@
  },
  "n33_ciliopagurus": {
   "sci": "Ciliopagurus strigatus",
-  "rules": "單獨在礁石上背著螺殼（單獨是 Claude 訂的 ※）；被摸會縮進殼裡；紅橘色的腳上一圈圈細黃紋（配色是 Claude 訂的 ※）",
+  "rules": "單獨在礁石上背著螺殼（單獨是 Claude 訂的 ※）；被摸會縮進殼裡；腳和螯紅黃相間的環紋、橘色眼柄",
   "source": "https://www.sealifebase.se/summary/Ciliopagurus-strigatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Ciliopagurus%20strigatus",
   "size": null,
   "depth": "0～90 公尺（潮間帶）",
@@ -8389,7 +8389,7 @@
  },
  "n33_echinometra": {
   "sci": "Echinometra mathaei",
-  "rules": "單獨卡在礁石的小洞裡不動（單獨是 Claude 訂的 ※）；被摸不動；橢圓形的殼、紫褐色的短粗棘、棘的根部有白環（配色是 Claude 訂的 ※）",
+  "rules": "單獨卡在礁石的小洞裡不動（單獨是 Claude 訂的 ※）；被摸不動；橢圓形的殼、紫色的短粗棘、棘的根部有白環",
   "source": "https://www.sealifebase.se/summary/Echinometra-mathaei.html ; https://api.taicol.tw/v2/taxon?scientific_name=Echinometra%20mathaei",
   "size": "最大殼徑 8 公分",
   "depth": "0～139 公尺",
@@ -8909,7 +8909,7 @@
  },
  "n34_yellowspotscorp": {
   "sci": "Sebastapistes cyanostigma",
-  "rules": "1～2 隻躲在珊瑚的枝條之間不動；身體碰到或用手摸都會被毒棘刺到，罰 2 萬（數字是 Claude 訂的）；摸了沒有分；紅褐色小魚、身上黃色和白色斑點",
+  "rules": "1～2 隻躲在珊瑚的枝條之間不動；身體碰到或用手摸都會被毒棘刺到，罰 2 萬（數字是 Claude 訂的）；摸了沒有分；粉紅到紅色的小魚、身上大塊黃斑和很多白色小點、鰭偏黃",
   "source": "https://www.fishbase.se/summary/Sebastapistes-cyanostigma.html ; https://api.taicol.tw/v2/taxon?scientific_name=Sebastapistes%20cyanostigma",
   "size": "最大 10 公分",
   "depth": "2～30 公尺",
@@ -9049,7 +9049,7 @@
  },
  "n35_surgewrasse": {
   "sci": "Thalassoma purpureum",
-  "rules": "2～5 隻雌魚在淺處的岩礁上分散著游；被摸就游開；綠色身體、粉紅色縱紋、吻部 V 字紋（身體顏色是 Claude 依照片畫的，頁面只寫頭部花紋）",
+  "rules": "2～5 隻雌魚在淺處的岩礁上分散著游；被摸就游開；綠色身體、兩條暗紅褐色縱紋、吻部暗紅色 V 字紋",
   "source": "https://www.fishbase.se/summary/Thalassoma-purpureum.html ; https://api.taicol.tw/v2/taxon?scientific_name=Thalassoma%20purpureum",
   "depth": "0～10 公尺",
   "size": "最大 46 公分",
@@ -10622,7 +10622,7 @@
  },
  "n39_tenuirostris": {
   "sci": "Stenopus tenuirostris",
-  "rules": "一對躲在淺處礁石的裂縫裡；很害羞，人一靠近就縮進去；紫色的頭胸、紅白帶紋的大螯",
+  "rules": "一對躲在淺處礁石的裂縫裡；很害羞，人一靠近就縮進去；紫色的頭胸和腳、紅白黃帶紋的大螯和腹部",
   "source": "https://www.sealifebase.se/summary/Stenopus-tenuirostris.html ; https://api.taicol.tw/v2/taxon?scientific_name=Stenopus%20tenuirostris ; https://lembehresort.com/critter-log/critter/stenopus-tenuirostris",
   "depth": "0～15 公尺",
   "size": null,
@@ -10631,11 +10631,11 @@
   "diet": null,
   "social": "通常成對",
   "human": "無害",
-  "other": "外觀：身體中段到頭部紫色，黃色底配紅白帶紋；非常害羞"
+  "other": "外觀：頭胸和腳紫色，螯和腹部有紅、白、黃帶紋，觸角紅色；非常害羞"
  },
  "n39_randalli": {
   "sci": "Alpheus randalli",
-  "rules": "單獨在淺處沙地的洞口挖沙；只要人靠近就馬上縮回洞裡；晚上封洞不出來；白色透明身體、紅色帶紋",
+  "rules": "單獨在淺處沙地的洞口挖沙；只要人靠近就馬上縮回洞裡；晚上封洞不出來；白色透明身體、紅色帶紋、淡黃綠色的腳",
   "source": "https://www.sealifebase.se/summary/Alpheus-randalli.html ; https://api.taicol.tw/v2/taxon?scientific_name=Alpheus%20randalli ; https://en.wikipedia.org/wiki/Alpheus_randalli",
   "depth": "1～5 公尺",
   "size": "約 3 公分",
@@ -10908,7 +10908,7 @@
  },
  "n39_neglectus": {
   "sci": "Saron neglectus",
-  "rules": "夜潛時單獨在礁石上（單獨是 Claude 訂的 ※）；被摸會躲進縫裡；綠褐色大理石紋、背上一撮毛",
+  "rules": "夜潛時單獨在礁石上（單獨是 Claude 訂的 ※）；被摸會躲進縫裡；綠褐色和白色的大理石紋、額角黑白相間、腹部兩側各一個眼斑、腳上綠色帶",
   "source": "https://www.sealifebase.se/summary/Saron-neglectus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Saron%20neglectus ; https://www.whatsthatfish.com/fish/coral-marbled-shrimp/2919",
   "depth": "1～20 公尺",
   "size": "最大 5 公分",
@@ -11103,7 +11103,7 @@
  },
  "n40_bandedsole": {
   "sci": "Soleichthys heterorhinos",
-  "rules": "單獨埋在淺沙地裡、只露出眼睛（單獨是 Claude 訂的 ※）；被摸就極快地游走；顏色頁面沒寫，圖是 Claude 畫的淺褐色細長的鰨",
+  "rules": "單獨埋在淺沙地裡、只露出眼睛（單獨是 Claude 訂的 ※）；被摸就極快地游走；淺褐色身體、許多深褐色細橫紋，背鰭臀鰭藍黑色帶白邊、尾鰭黑邊",
   "source": "https://www.fishbase.se/summary/Soleichthys-heterorhinos.html ; https://en.wikipedia.org/wiki/Soleichthys_heterorhinos ; https://api.taicol.tw/v2/taxon?scientific_name=Soleichthys%20heterorhinos",
   "depth": "0～10 公尺",
   "size": "最大 18 公分（標準體長）",
@@ -11246,7 +11246,7 @@
  },
  "n40_ambontoby": {
   "sci": "Canthigaster amboinensis",
-  "rules": "單獨在浪大的淺礁台啃藻類（單獨是 Claude 訂的 ※）；被摸會鼓起來（鼓氣是這一科的習性，FishBase 物種頁沒寫）；顏色頁面沒寫，圖是 Claude 畫的褐色身體、淺色小點",
+  "rules": "單獨在浪大的淺礁台啃藻類（單獨是 Claude 訂的 ※）；被摸會鼓起來（鼓氣是這一科的習性，FishBase 物種頁沒寫）；深褐色身體、許多淡藍色小點",
   "source": "https://www.fishbase.se/summary/Canthigaster-amboinensis.html ; https://seafriends.org.nz/indepth/sleeping_fish.htm ; https://api.taicol.tw/v2/taxon?taxon_group=Tetraodontidae&rank=Species&limit=200",
   "depth": "1～16 公尺",
   "size": "最大 15 公分",
@@ -11324,7 +11324,7 @@
  },
  "n40_crocsnakeeel": {
   "sci": "Brachysomophis crocodilinus",
-  "rules": "稀有度 C；單獨埋在很淺的沙地裡、只露出眼睛（單獨是 Claude 訂的 ※）；小魚游太近就被一口咬走；被摸就鑽回沙裡；淺褐色的頭、深色小點",
+  "rules": "稀有度 C；單獨埋在很淺的沙地裡、只露出眼睛（單獨是 Claude 訂的 ※）；小魚游太近就被一口咬走；被摸就鑽回沙裡；白到淡褐色的身體、側線上一排深色小點",
   "source": "https://www.fishbase.se/summary/Brachysomophis-crocodilinus.html ; https://api.taicol.tw/v2/taxon?taxon_group=Ophichthidae&rank=Species&limit=200",
   "depth": "0～30 公尺",
   "size": "最大 120 公分",
@@ -11350,7 +11350,7 @@
  },
  "n40_twospotlizard": {
   "sci": "Synodus binotatus",
-  "rules": "單獨停在礁石上不動（有時頭朝下趴在陡坡上）；小魚或小蝦游太近就被一口咬走；被摸就游走；褐色斑駁（底色是 Claude 畫的）、吻端一對黑點",
+  "rules": "單獨停在礁石上不動（有時頭朝下趴在陡坡上）；小魚或小蝦游太近就被一口咬走；被摸就游走；黃銅色身體、背上綠褐色鞍斑、腹側一排深色斑、吻端一對黑點",
   "source": "https://www.fishbase.se/summary/Synodus-binotatus.html ; https://api.taicol.tw/v2/taxon?taxon_group=Synodontidae&rank=Species&limit=200",
   "depth": "1～88 公尺",
   "size": "最大 27.6 公分（叉長）",
@@ -11376,7 +11376,7 @@
  },
  "n40_gracilelizard": {
   "sci": "Saurida gracilis",
-  "rules": "單獨停在淺沙地上不動（夜行性，晚上獵食）；小魚游太近就被一口咬走；被摸就游走；淺褐色（底色是 Claude 畫的）、身體後段黑斑",
+  "rules": "單獨停在淺沙地上不動（夜行性，晚上獵食）；小魚游太近就被一口咬走；被摸就游走；灰色雜斑、身體後半三條深色帶（背鰭後面那條最大）",
   "source": "https://www.fishbase.de/summary/Saurida-gracilis.html ; https://api.taicol.tw/v2/taxon?taxon_group=Synodontidae&rank=Species&limit=200",
   "depth": "0～135 公尺",
   "size": "最大 32 公分（標準體長）",
@@ -11428,7 +11428,7 @@
  },
  "n41_mespilia": {
   "sci": "Mespilia globulus",
-  "rules": "夜潛時單獨在礁石上（單獨是 Claude 訂的 ※），白天躲在珊瑚裡看不到；身上黏著碎屑、要靠很近才看得清楚；被摸不動；紅褐色小球、一條條藍綠色的帶",
+  "rules": "夜潛時單獨在礁石上（單獨是 Claude 訂的 ※），白天躲在珊瑚裡看不到；身上黏著碎屑、要靠很近才看得清楚；被摸不動；紅褐色小球、一條條鮮藍色的寬帶",
   "source": "https://www.sealifebase.se/summary/Mespilia-globulus.html ; https://en.wikipedia.org/wiki/Mespilia_globulus ; https://api.taicol.tw/v2/taxon?scientific_name=Mespilia%20globulus",
   "depth": "0～80 公尺",
   "size": "最大殼寬 5 公分",
@@ -11441,7 +11441,7 @@
  },
  "n41_hilla": {
   "sci": "Holothuria hilla",
-  "rules": "夜潛時單獨躺在 10 公尺以深的碎石沙地上（單獨是 Claude 訂的 ※）；被摸不動；褐色長條、身上一顆顆淺色的疣（配色是 Claude 訂的 ※）",
+  "rules": "夜潛時單獨躺在 10 公尺以深的碎石沙地上（單獨是 Claude 訂的 ※）；被摸不動；褐色長條、往尾端變細、身上一顆顆奶油白的疣",
   "source": "https://www.sealifebase.se/summary/Holothuria-hilla.html ; https://api.taicol.tw/v2/taxon?taxon_group=Holothuriidae",
   "depth": "0～220 公尺",
   "size": "最大 25 公分",
@@ -11454,7 +11454,7 @@
  },
  "n41_marmorata": {
   "sci": "Bohadschia marmorata",
-  "rules": "夜潛時單獨躺在淺處沙地上（單獨是 Claude 訂的 ※），白天埋在沙裡看不到；被摸不動；奶油色到淡橙褐色身上深褐色斑塊",
+  "rules": "夜潛時單獨躺在淺處沙地上（單獨是 Claude 訂的 ※），白天埋在沙裡看不到；被摸不動；奶油色到淡橙褐色身上許多深褐色小斑點、腹面較淺",
   "source": "https://www.sealifebase.se/summary/Bohadschia-marmorata.html ; https://api.taicol.tw/v2/taxon?taxon_group=Holothuriidae",
   "depth": "0～20 公尺",
   "size": "最大 40 公分",
@@ -11467,7 +11467,7 @@
  },
  "n41_horrens": {
   "sci": "Stichopus horrens",
-  "rules": "夜潛時單獨躺在淺處沙地或碎石上（單獨是 Claude 訂的 ※），很少見；被摸不動；灰白身體上不規則褐點、背上一排排肉刺",
+  "rules": "夜潛時單獨躺在淺處沙地或碎石上（單獨是 Claude 訂的 ※），很少見；被摸不動；灰色身體上不規則深色斑、背上大小不一的肉刺",
   "source": "https://www.sealifebase.se/summary/Stichopus-horrens.html ; https://api.taicol.tw/v2/taxon?taxon_group=Stichopodidae",
   "depth": "0～25 公尺",
   "size": "最大 90 公分（常見 35 公分）",

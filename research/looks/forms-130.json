@@ -1,0 +1,521 @@
+[
+ {
+  "key": "n31_rex",
+  "form": "帛琉型（白身藍頭）",
+  "kind": "morphs",
+  "rows": [
+   "..aaa.",
+   "gbaa.y",
+   "geoaay",
+   ".gaa.y",
+   "..aaa."
+  ],
+  "pal": {
+   "a": "#f0eee8",
+   "g": "#6a90c8",
+   "b": "#5a5ac0",
+   "o": "#f0eee8",
+   "y": "#f0eee8",
+   "e": "#000"
+  },
+  "hw": 3.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Chrysiptera_rex"
+ },
+ {
+  "key": "n31_nigricauda",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".nnnn.",
+   "nennny",
+   "nnnnny",
+   ".nnnn."
+  ],
+  "pal": {
+   "n": "#4a3426",
+   "y": "#f0d050",
+   "e": "#e0d0b0"
+  },
+  "hw": 3.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Acanthurus_nigricauda",
+  "note": "來源寫 5～10 公分時變色，照 5 公分算大小"
+ },
+ {
+  "key": "n32_threespotwrasse",
+  "form": "終端相雄魚",
+  "kind": "sex",
+  "rows": [
+   "..gkgggg..",
+   "pepgpgkkyy",
+   "qpkpgpgyyy",
+   "..wwwwww.."
+  ],
+  "pal": {
+   "g": "#c4d498",
+   "p": "#e87a94",
+   "k": "#111",
+   "w": "#f4f4ea",
+   "y": "#f0dc50",
+   "e": "#000",
+   "q": "#70b078"
+  },
+  "hw": 5.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://australian.museum/learn/animals/fishes/threespot-wrasse-halichoeres-trimaculatus/"
+ },
+ {
+  "key": "n32_threespotwrasse",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..wwwwww..",
+   "wegwgwgkww",
+   "gwwwwwwyww",
+   "..wwwwww.."
+  ],
+  "pal": {
+   "g": "#c4d498",
+   "k": "#111",
+   "w": "#f0f2e4",
+   "y": "#f0dc50",
+   "e": "#000"
+  },
+  "hw": 5.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/halichoeres-trimaculatus/",
+  "note": "來源沒有寫幼魚的體長，照成魚的大小畫"
+ },
+ {
+  "key": "n32_marbledparrot",
+  "form": "雄魚",
+  "kind": "sex",
+  "rows": [
+   "..gobogbg..",
+   ".bogogbgo.o",
+   "oebogobgooo",
+   "wwwwwwwwwwo",
+   ".glglglgl.o",
+   "...llll...."
+  ],
+  "pal": {
+   "o": "#5e6238",
+   "g": "#8c9458",
+   "l": "#c8c084",
+   "w": "#e8e4cc",
+   "e": "#000",
+   "b": "#6ab0e8"
+  },
+  "hw": 5.5,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Marbled_parrotfish"
+ },
+ {
+  "key": "n32_bandedcoris",
+  "form": "雄魚",
+  "kind": "sex",
+  "rows": [
+   "..ggggg.",
+   "gegnnngg",
+   "pgkpppgg",
+   ".wwnnww."
+  ],
+  "pal": {
+   "g": "#7cb880",
+   "n": "#4c5a48",
+   "k": "#181818",
+   "p": "#e8a8b8",
+   "w": "#eef2e6",
+   "e": "#000"
+  },
+  "hw": 4.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/11.html"
+ },
+ {
+  "key": "n32_bandedcoris",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..owowo.",
+   "negwgwgg",
+   "rwrwrwwg",
+   ".wwwwww."
+  ],
+  "pal": {
+   "g": "#7e8c50",
+   "n": "#4a3020",
+   "o": "#101010",
+   "w": "#eef2e6",
+   "e": "#000",
+   "r": "#f08030"
+  },
+  "hw": 4.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://australian.museum/learn/animals/fishes/variegated-wrasse-coris-batuensis/",
+  "note": "來源沒有寫幼魚的體長，照成魚的大小畫"
+ },
+ {
+  "key": "n33_brevicarpalis",
+  "form": "雄蝦（白斑較少）",
+  "kind": "sex",
+  "rows": [
+   "b.ccwc",
+   "ecwcco",
+   ".bcbck"
+  ],
+  "pal": {
+   "w": "#ffffff",
+   "c": "#a8ccdc",
+   "o": "#f08030",
+   "b": "#6a58d0",
+   "k": "#1a1a1a",
+   "e": "#111111"
+  },
+  "hw": 3.0,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Periclimenes_brevicarpalis",
+  "note": "雄蝦比雌蝦小，但來源沒有寫雄蝦的長度，照原本的大小畫"
+ },
+ {
+  "key": "n33_atergatis",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "kg...gk",
+   "gwewewg",
+   "gwgwgwg",
+   ".l.l.l."
+  ],
+  "pal": {
+   "g": "#7a5638",
+   "w": "#e8e8c8",
+   "l": "#8a7c98",
+   "k": "#111111",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://museum.wa.gov.au/online-collections/names/atergatis-floridus"
+ },
+ {
+  "key": "n33_calcinus",
+  "form": "夏威夷型（橘色環）",
+  "kind": "morphs",
+  "rows": [
+   "ovsss",
+   "ggsss",
+   "wkoks"
+  ],
+  "pal": {
+   "s": "#c8a878",
+   "v": "#3aa0f0",
+   "k": "#14141c",
+   "g": "#6a7a3a",
+   "w": "#f4f4ec",
+   "o": "#f08020"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Calcinus_elegans"
+ },
+ {
+  "key": "n33_echinometra",
+  "form": "黑色型",
+  "kind": "morphs",
+  "rows": [
+   "s.ss.s",
+   ".wttw.",
+   "stwwts",
+   "s.ss.s"
+  ],
+  "pal": {
+   "s": "#2c2630",
+   "t": "#141016",
+   "w": "#e8e0e8"
+  },
+  "hw": 3.0,
+  "hh": 2.0,
+  "share": 0.684,
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124065"
+ },
+ {
+  "key": "n33_echinometra",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "s.ss.s",
+   ".wttw.",
+   "stwwts",
+   "s.ss.s"
+  ],
+  "pal": {
+   "s": "#8a6444",
+   "t": "#3a281c",
+   "w": "#e8e0e8"
+  },
+  "hw": 3.0,
+  "hh": 2.0,
+  "share": 0.101,
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124065"
+ },
+ {
+  "key": "n33_echinometra",
+  "form": "綠色型",
+  "kind": "morphs",
+  "rows": [
+   "s.ss.s",
+   ".wttw.",
+   "stwwts",
+   "s.ss.s"
+  ],
+  "pal": {
+   "s": "#6a8a58",
+   "t": "#28301e",
+   "w": "#e8e0e8"
+  },
+  "hw": 3.0,
+  "hh": 2.0,
+  "share": 0.099,
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124065"
+ },
+ {
+  "key": "n33_leucospilota",
+  "form": "褐底白斑型（非洲沿岸）",
+  "kind": "morphs",
+  "rows": [
+   "..kkwkkk......",
+   "tkkwkkkwkkkw..",
+   "tkkkkkwkkwwkww",
+   ".kkkkk..kkwkk."
+  ],
+  "pal": {
+   "k": "#6a4a30",
+   "t": "#4a3424",
+   "w": "#ece4d6"
+  },
+  "hw": 7.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Holothuria_leucospilota"
+ },
+ {
+  "key": "n33_mauritiana",
+  "form": "橘色型",
+  "kind": "morphs",
+  "rows": [
+   "..nnwnnnn..",
+   ".nwnnnnwnn.",
+   "nnnnwnnnnwn",
+   ".ccccccccc."
+  ],
+  "pal": {
+   "n": "#b8682c",
+   "w": "#e8e0d0",
+   "c": "#e4ddd0"
+  },
+  "hw": 5.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Actinopyga_mauritiana"
+ },
+ {
+  "key": "n33_astropecten",
+  "form": "暗紅褐型",
+  "kind": "morphs",
+  "rows": [
+   "..wgw..",
+   "gggnggg",
+   ".wgngw.",
+   ".ggwgg.",
+   "gw...wg"
+  ],
+  "pal": {
+   "g": "#7a3a30",
+   "n": "#4e221e",
+   "w": "#e8e0d0"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://sealifebase.org/Summary/SpeciesSummary.php?id=86687"
+ },
+ {
+  "key": "n33_astropecten",
+  "form": "綠藍型",
+  "kind": "morphs",
+  "rows": [
+   "..wgw..",
+   "gggnggg",
+   ".wgngw.",
+   ".ggwgg.",
+   "gw...wg"
+  ],
+  "pal": {
+   "g": "#4a8088",
+   "n": "#2e565e",
+   "w": "#e8e0d0"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://sealifebase.org/Summary/SpeciesSummary.php?id=86687"
+ },
+ {
+  "key": "n34_yellowspotscorp",
+  "form": "灰色型",
+  "kind": "morphs",
+  "rows": [
+   "..frfr.",
+   "rewyyrf",
+   "rwryywf",
+   ".frrfr."
+  ],
+  "pal": {
+   "r": "#8c8482",
+   "y": "#f4d020",
+   "f": "#e0b068",
+   "w": "#f8f0ec",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/sebastapistes-cyanostigma/"
+ },
+ {
+  "key": "n34_wartyfrog",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..l.rr..",
+   ".yrykyyr",
+   "yeyyykyr",
+   "nnkyyyyr",
+   "yyyykyy.",
+   ".ry..ry."
+  ],
+  "pal": {
+   "y": "#7a4a2c",
+   "k": "#3a2014",
+   "r": "#e05a30",
+   "n": "#50301c",
+   "l": "#d88a80",
+   "e": "#000"
+  },
+  "hw": 4.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3833"
+ },
+ {
+  "key": "n34_wartyfrog",
+  "form": "黑色型",
+  "kind": "morphs",
+  "rows": [
+   "..l.rr..",
+   ".yrykyyr",
+   "yeyyykyr",
+   "nnkyyyyr",
+   "yyyykyy.",
+   ".ry..ry."
+  ],
+  "pal": {
+   "y": "#2c2826",
+   "k": "#100e0e",
+   "r": "#e05a30",
+   "n": "#4a4440",
+   "l": "#d88a80",
+   "e": "#e8e0d0"
+  },
+  "hw": 4.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3833"
+ },
+ {
+  "key": "n34_wartyfrog",
+  "form": "幼魚（白底紅褐鞍斑）",
+  "kind": "age",
+  "rows": [
+   "..l.oo..",
+   ".yokkyyo",
+   "yekkyyko",
+   "nnkkykko",
+   "yyykykk.",
+   ".oy..oy."
+  ],
+  "pal": {
+   "y": "#f4f0e8",
+   "k": "#b04a28",
+   "n": "#d8c8b8",
+   "l": "#d88a80",
+   "e": "#000",
+   "o": "#f08030"
+  },
+  "hw": 4.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3833",
+  "note": "來源沒有寫幼魚的體長，照成魚的大小畫"
+ },
+ {
+  "key": "n35_surgewrasse",
+  "form": "終端相雄魚",
+  "kind": "sex",
+  "rows": [
+   "...ggggggg..",
+   ".pggggggg..t",
+   "pgerrrrrrrtt",
+   "gppgggggggtt",
+   "pggrrrrrrrtt",
+   ".pgggggg...t",
+   "...ggggg...."
+  ],
+  "pal": {
+   "g": "#2e9a9c",
+   "r": "#e04a5c",
+   "t": "#3a80c0",
+   "e": "#000",
+   "p": "#c86ab0"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Surge_wrasse"
+ },
+ {
+  "key": "n35_christmaswrasse",
+  "form": "終端相雄魚",
+  "kind": "sex",
+  "rows": [
+   "..ooGooo..",
+   ".ooGoGoG.t",
+   "oeoooooott",
+   "oooGoGoGot",
+   ".ooooooo.t",
+   "..oooo...."
+  ],
+  "pal": {
+   "t": "#9a9a88",
+   "e": "#000",
+   "o": "#ee8060",
+   "G": "#3aa884"
+  },
+  "hw": 5.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Christmas_wrasse"
+ }
+]
