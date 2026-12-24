@@ -1,8 +1,8 @@
 // 生物在哪裡出現：跟著棲地（海床每 40px 一格的小地形、每 480px 一處的大地形）生成，每格只生成一次。
 // 魚群不是一個東西：school() 只是在同一個地方放下很多隻單獨的魚，之後怎麼游由每隻自己決定（見 boids.ts）。
-import { SPECIES, SP } from '../species.js';
-import { RARITY, CELLS_PER_DIVE, FLOOR_SHIFT, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P, DEN_OUT_PX, DEN_WALL, DEN_SEARCH } from '../rules.js';
-import { feature, lmAt, groundY, ZONE, roofGap, floorGap, solidAt, sandY, coralAt, floorY, denRock } from '../terrain.js';
+import { SPECIES, SP, denOut } from '../species.js';
+import { RARITY, CELLS_PER_DIVE, FLOOR_SHIFT, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P, DEN_WALL, DEN_SEARCH } from '../rules.js';
+import { feature, lmAt, groundY, ZONE, roofGap, floorGap, solidAt, sandY, coralAt, floorY, denRock, denFace } from '../terrain.js';
 import { hash, rnd } from '../util.js';
 import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
@@ -48,18 +48,22 @@ const still = (g: Game, key: string, x: number, y: number, init: Partial<Creatur
  *  洞口的條件：後面的礁石夠厚、整個身體的高度都是實心；前面夜潛會露出來的那一段是空的；露出來的那一段底下有東西托著。
  *  朝哪邊不用另外記：畫的時候用 terrain.ts 的 denFace 從地形看出來 */
 export function denSpot(g: Game, key: string, cx: number, cy: number): { x: number; y: number } | null {
-  const s = SPECIES[SP[key]], hh = s.hh, out = DEN_OUT_PX.night, rock = (x: number, y: number) => denRock(g.seed, x, y);
-  const show = g.night ? DEN_OUT_PX.night : DEN_OUT_PX.day;
+  const s = SPECIES[SP[key]], hh = s.hh, out = denOut(s, true), rock = (x: number, y: number) => denRock(g.seed, x, y);
+  const show = denOut(s, g.night);
+  /** 露出來的那一段有沒有東西擋著：每 2 像素看一次。solidAt 一次看一整塊時每 6 像素才取一點，會漏掉沒對齊的小石塊邊緣（白天和夜潛的寬度不同，取到的點也不同，會一個說空、一個說擋住） */
+  const blocked = (x0: number, y: number, f: number): boolean => { for (let k = 1; k < out; k += 2) if (solidAt(g.seed, x0 + f * k, y, 1, hh)) return true; return false; };
   let best: { x: number; y: number } | null = null, bd = Infinity;
   for (let dx = -DEN_SEARCH[0]; dx <= DEN_SEARCH[0]; dx++) for (let dy = -DEN_SEARCH[1]; dy <= DEN_SEARCH[1]; dy++) {
     const d = Math.hypot(dx, dy); if (d >= bd) continue;
     const x0 = Math.round(cx + dx), y = Math.round(cy + dy);   // x0：洞口（礁石的邊）
     if (y - hh < SURFACE_Y + 4) continue;
     for (const f of [1, -1]) {   // f：頭朝哪邊（1 = 右）
-      if (solidAt(g.seed, x0 + f * out / 2, y, out / 2, hh)) continue;
-      if (floorGap(g.seed, x0 + f * 3, y + hh, 4) > 1) continue;
       if ([1, DEN_WALL / 2, DEN_WALL].some(k => !rock(x0 - f * k, y - hh + 1) || !rock(x0 - f * k, y + hh - 1))) continue;
-      best = { x: x0 + f * (show - s.hw), y }; bd = d; break;
+      if (floorGap(g.seed, x0 + f * 3, y + hh, 4) > 1) continue;
+      if (blocked(x0, y, f)) continue;
+      const x = x0 + f * (show - s.hw);
+      if (denFace(g.seed, x, y, s.hw, show) !== f) continue;   // 畫面是用 denFace 從地形看頭朝哪邊的：礁石比牠藏起來的那一段還窄的時候會看反，這種地方不放
+      best = { x, y }; bd = d; break;
     }
   }
   return best;
@@ -154,8 +158,9 @@ export function screenSchools(seed: number, seg: number): number {
 function spawnLandmark(g: Game, type: string, X: number, r: number): void {
   const S = floorY(g.seed);   // 大地形站在這一局的平底上（岸潛每一局深度不一樣）
   if (type === 'rocks') {
-    still(g, 'octopus', X + 58, S - 61); still(g, 'slug', X + 34, S - 60); denned(g, 'moray', X + 44, S - 19); hover(g, 'puffer', X + 76, S - 23, 2);
-    still(g, 'urchin', X + 2, S - 3); still(g, 'urchin', X + 124, S - 3); still(g, 'star', X + 64, S - 18); still(g, 'lobster', X + 92, S - 19); hover(g, 'grouper', X + 60, S - 23, 1);
+    still(g, 'octopus', X + 58, S - 61); still(g, 'slug', X + 34, S - 60); hover(g, 'puffer', X + 76, S - 23, 2);
+    denned(g, 'moray', X + 124, S - 3);   // 右邊的石腳（下層石頭的側面，高 10 像素）：整堆石頭只有兩邊的石腳夠高、前面又有沙地托著；左邊的石腳是夜潛時章魚睡覺的地方
+    still(g, 'urchin', X + 2, S - 3); still(g, 'urchin', X + 150, S - 3);   // 右邊那一顆離石腳遠一點：石腳前面 20 像素是裸胸鯙夜潛探出來的地方 still(g, 'star', X + 64, S - 18); still(g, 'lobster', X + 92, S - 19); hover(g, 'grouper', X + 60, S - 23, 1);
     for (let k = 0; k < 6; k++) hover(g, 'rtooth', X + rand(20, 100), S - rand(72, 100), 3);
     school(g, 'glass', X + 62, S - 23, 10, 3);   // 擠在石頭中間的洞裡（洞只有 1.5 公尺高，放少一點）
     still(g, 'shrimp', X + 50, S - 19); hover(g, 'emperor', X + 112, S - 40, 4); still(g, 'crinoid', X + 60, S - 65); still(g, 'scorp', X + 90, S - 61);

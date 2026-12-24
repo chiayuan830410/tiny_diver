@@ -9,13 +9,13 @@ import type { Landmark } from '../src/terrain.js';
 // 網址是執行時才組出來的，TypeScript 不知道是哪個檔案，所以標明型別來自同名的 src/
 const V = '?v=' + JSON.parse(readFileSync(new URL('../dist/js/version.json', import.meta.url), 'utf8')).version;
 const { newGame, stepGame, randomWay } = await import('../dist/js/sim/game.js' + V) as typeof import('../src/sim/game.js');
-const { addCreature, onTouched, depthFit } = await import('../dist/js/sim/creatures.js' + V) as typeof import('../src/sim/creatures.js');
+const { addCreature, onTouched, depthFit, restY } = await import('../dist/js/sim/creatures.js' + V) as typeof import('../src/sim/creatures.js');
 const { school: school0, spawnCell, zoneSchools, screenSchools, feedArrivals } = await import('../dist/js/sim/spawn.js' + V) as typeof import('../src/sim/spawn.js');
 const { coachSees, coachDist, chaseMult, coachGo } = await import('../dist/js/sim/coach.js' + V) as typeof import('../src/sim/coach.js');
 const { results } = await import('../dist/js/sim/dive.js' + V) as typeof import('../src/sim/dive.js');
 const { makeSnap, snapFor, LOOK } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
 const { PH } = await import('../dist/js/sim/types.js' + V) as typeof import('../src/sim/types.js');
-const { SPECIES, SP } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
+const { SPECIES, SP, denOut } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
 const { solidAt, landmark, LM_SOLID, groundY, lineBlocked, gh, feature, coralAt, terrainLab, ZONE, floorY, floorGap, lmAt, denFace, denRock } = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
 const R = await import('../dist/js/rules.js' + V) as typeof import('../src/rules.js');
 const { bonusMult, fmt, rngLab, useRng, rnd } = await import('../dist/js/util.js' + V) as typeof import('../src/util.js');
@@ -169,8 +169,9 @@ test('不能隔牆摸', () => {
   assert.ok(L, '找得到岩拱');
   const g = mk(1, seed), d = me(g); g.coach.x = L.x - 150;
   d.x = L.x - 10; d.y = S - 50;                       // 在岩拱的實心頂外面
-  addCreature(g, 'star', L.x + 6, S - 50);            // 生物塞在實心裡面（測試用）
-  assert.equal(lineBlocked(seed, d.x, d.y, L.x + 6, S - 50), true);
+  const sx = L.x + SPECIES[SP.star].hw + 3;           // 生物整隻塞在實心裡面（測試用）：左緣在牆面裡 3 像素，位置跟著牠的大小算
+  addCreature(g, 'star', sx, S - 50);
+  assert.equal(lineBlocked(seed, d.x, d.y, sx, S - 50), true);
   reach(g); assert.equal(d.score, 0);
 });
 
@@ -195,10 +196,10 @@ test('被摸的反應：躲起來、噴墨、鼓起來、上水面再回來', ()
   run(g2, 8);
   assert.equal(oct.st, 'idle'); assert.ok(!solidAt(7, oct.x, oct.y, 3.5, 2.5) && groundY(7, oct.x) - oct.y < 14, '章魚逃開後停在海床上 y=' + oct.y);
   const g3 = mk(); const d3 = me(g3); d3.x = -300; g3.coach.x = -180; d3.y = S - 6;
-  const tur = addCreature(g3, 'turtle', d3.x + 22, S - 5);
+  const T = SPECIES[SP.turtle], tur = addCreature(g3, 'turtle', d3.x + 22, restY(g3, 'turtle', d3.x + 22));   // 趴在沙地上（高度跟著牠的大小算，寫死會陷進沙裡、上不了水面）
   reach(g3); assert.equal(tur.st, 'surface');
   let top = 999; run(g3, 36, () => { top = Math.min(top, tur.y); d3.x = tur.x - 60; });   // 人跟著（離太遠的生物不計算）
-  assert.ok(top <= 7.5, '海龜游到水面'); assert.equal(tur.st, 'idle', '換完氣回到海床'); assert.ok(!solidAt(7, tur.x, tur.y, 7.5, 3.5) && groundY(7, tur.x) - tur.y < 30, 'y=' + tur.y);
+  assert.ok(top <= 7.5, '海龜游到水面'); assert.equal(tur.st, 'idle', '換完氣回到海床'); assert.ok(!solidAt(7, tur.x, tur.y, T.hw, T.hh) && groundY(7, tur.x) - tur.y < 30, 'y=' + tur.y);
 });
 
 test('礁鯊反擊：鎖定被摸當下的位置，閃開就咬不到', () => {
@@ -336,7 +337,8 @@ test('梭魚：海流強時排成一群同方向前進；魚群自己想移動�
   const mean = () => g.cr.reduce((a, c) => a + c.x, 0) / 24, x0 = mean();
   const pol = () => { let px = 0, py = 0; for (const c of g.cr) { const v = Math.hypot(c.vx, c.vy) || 1; px += c.vx / v; py += c.vy / v; } return Math.hypot(px, py) / 24; };
   // 人跟在整群正下方遠處（要在附近生物才會動），不去趕牠們
-  let t = 0, p = 0, far = 0; while (t < 20) { const mx = mean(); d.x = mx; d.y = S - 6; g.coach.x = mx; run(g, DT); t += DT; if (!p && mean() < x0 - 100) p = pol(); far = Math.max(far, x0 - mean()); }
+  let t = 0, p = 0, far = 0; while (t < 30) {   // 30 秒：一開始整群在原地繞，要 0～10 秒才排成同方向開始前進（每秒約 14 像素）；只看 20 秒時，起步晚的還沒游過 SCHOOL_HOME_R + 30，1500 次有 11 次不過，30 秒是 0 次（最少游 214 像素）
+    const mx = mean(); d.x = mx; d.y = S - 6; g.coach.x = mx; run(g, DT); t += DT; if (!p && mean() < x0 - 100) p = pol(); far = Math.max(far, x0 - mean()); }
   assert.ok(p > 0.85, '同方向 ' + p.toFixed(2));
   assert.ok(far > R.SCHOOL_HOME_R + 30, `沒人趕：頂流前進不會被拉回，整群往前游 ${far.toFixed(0)}px（SCHOOL_HOME_R ${R.SCHOOL_HOME_R}）`);
 }));
@@ -424,13 +426,15 @@ test('清潔站和吸附只留有文獻的：汙翅真鯊不去清潔站、長�
   assert.ok(visit('napo', 'shrimp') > 60, '曲紋唇魚照舊會給清潔蝦清');
 });
 
-test('生物畫多大：長邊照身長的直線公式，豆丁海馬 5 像素、大翅鯨 150 像素；群體生物和沒有體長的不動', async () => {
+test('生物畫多大：長邊照身長的曲線，豆丁海馬 5 像素、曲紋唇魚 18、隆頭鸚哥魚 20 像素、大翅鯨 150 像素；群體生物和沒有體長的不動', async () => {
   const { SIZES } = await import('../dist/js/sizes.js' + V) as typeof import('../src/sizes.js');
   const { bodyPx } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
   const INFO = JSON.parse(readFileSync(new URL('../tools/info/info.json', import.meta.url), 'utf8')) as Record<string, { sci: string }>;   // 用學名找物種，不用中文名
   const long = (k: string) => { const s = SPECIES[SP[k]]; return Math.max(s.rows.length, ...s.rows.map(r => r.length)); };
   const key = (sci: string) => { const hit = Object.entries(INFO).find(([, v]) => v.sci === sci); assert.ok(hit, sci); return hit[0]; };
   assert.equal(long(key('Hippocampus bargibanti')), 5, '豆丁海馬'); assert.equal(long(key('Megaptera novaeangliae')), 150, '大翅鯨');
+  assert.equal(long(key('Bolbometopon muricatum')), 20, '隆頭鸚哥魚'); assert.equal(long(key('Cheilinus undulatus')), 18, '曲紋唇魚');
+  assert.ok(Math.abs(bodyPx(65) - 19) < 0.01, '中間的基準點：65 公分 19 像素');
   let n = 0;
   for (const s of SPECIES) {
     const z = SIZES[s.key]; if (!z || z[1] === 'colony') continue; n++;
@@ -446,8 +450,9 @@ test('䲟魚貼著宿主走，被摸會鬆開，之後再貼回去', () => {
   const g = mk(); const d = me(g); d.x = -200; g.coach.x = -80; d.y = 100;
   const whale = addCreature(g, 'whale', 0, 60, { cruise: { vx: -9, amp: 0, wf: 0.4, by: 60 }, vx: -9 });
   const rem = addCreature(g, 'remora', 40, 80, { cruise: { vx: -10, amp: 1, wf: 0.8, by: 80 }, vx: -10 });
-  run(g, 3, () => { d.x = whale.x; }); assert.equal(rem.st, 'ride'); assert.ok(Math.abs(rem.x - whale.x) < 20 && rem.y > whale.y, '貼在鯨鯊肚子下');
-  const x0 = whale.x; run(g, 3, () => { d.x = whale.x; }); assert.ok(whale.x < x0 - 20 && Math.abs(rem.x - whale.x) < 20, '跟著走');
+  const under = SPECIES[SP.whale].hw / 2;   // 貼的位置是宿主中心前後 0.4 個半身長內（每隻不一樣）：用宿主的大小算，不寫死像素
+  run(g, 3, () => { d.x = whale.x; }); assert.equal(rem.st, 'ride'); assert.ok(Math.abs(rem.x - whale.x) < under && rem.y > whale.y, '貼在鯨鯊肚子下');
+  const x0 = whale.x; run(g, 3, () => { d.x = whale.x; }); assert.ok(whale.x < x0 - 20 && Math.abs(rem.x - whale.x) < under, '跟著走');
   d.x = rem.x - 20; d.y = rem.y + 3; d.face = 1; g.coach.x = d.x + 120; g.coach.y = d.y; reach(g);
   assert.ok(d.score === 20 || d.score === 320, '摸到䲟魚（牠貼在鯨鯊肚子下，手同時碰到鯨鯊也算，那就是 20 + 300）：' + d.score); assert.notEqual(rem.st, 'ride', '鬆開了');
   run(g, 10, () => { d.x = whale.x; d.y = 150; }); assert.equal(rem.st, 'ride', '又貼回去');
@@ -563,7 +568,7 @@ test('教練會帶去看稀有生物：游向牠、靠近停下來介紹，然�
 
 test('用肺呼吸的要上水面換氣再下來：海龜回海床、鯨回原本的深度、海豚回到群裡', () => {
   const g = mk(); const d = me(g); d.x = -240; d.y = S - 30; g.coach.x = -260;
-  const tur = addCreature(g, 'turtle', -220, S - 5); tur.air = 3;
+  const tur = addCreature(g, 'turtle', -220, restY(g, 'turtle', -220)); tur.air = 3;
   let top = 999, breathed = 0; run(g, 48, () => { top = Math.min(top, tur.y); if (tur.st === 'surface' && tur.y <= 7.01) breathed++; });
   assert.ok(top <= 7.5, '海龜游到水面'); assert.ok(breathed > 60, '在水面換氣約 2.5 秒'); assert.equal(tur.st, 'idle'); assert.ok(groundY(7, tur.x) - tur.y < 14, '回到海床');
   assert.ok(tur.air > 20, '重新計時'); assert.equal(evs(g, 'b').length, 0, '海龜不噴水氣（規格 8.4 換氣）');
@@ -881,8 +886,8 @@ test('上水面的路線是連續函式：換氣和每一種跳法，位置、�
   const cases: [string, (g: Game) => Creature][] = [   // [說明, 怎麼放、怎麼開始]
     ['換氣 大翅鯨', g => { const c = cruiser(g, 'humpback', 120); beginBreath(g, c); return c; }],
     ['換氣 藍鯨', g => { const c = cruiser(g, 'bluewhale', 60); beginBreath(g, c); return c; }],
-    ['換氣 綠蠵龜', g => { const c = addCreature(g, 'turtle', -40, S - 5); beginBreath(g, c); return c; }],
-    ['換氣 綠蠵龜被摸', g => { const c = addCreature(g, 'turtle', -40, S - 5); beginBreath(g, c, true, 1); return c; }],
+    ['換氣 綠蠵龜', g => { const c = addCreature(g, 'turtle', -40, restY(g, 'turtle', -40)); beginBreath(g, c); return c; }],
+    ['換氣 綠蠵龜被摸', g => { const c = addCreature(g, 'turtle', -40, restY(g, 'turtle', -40)); beginBreath(g, c, true, 1); return c; }],
     ['換氣 鯨鯊', g => { const c = cruiser(g, 'whale', 40); beginBreath(g, c); return c; }],
     ['躍身 大翅鯨', g => { const c = cruiser(g, 'humpback', 120); beginLeap(g, c); return c; }],
     ['躍身 淺海狐鯊', g => { const c = cruiser(g, 'thresher', 200, -14); beginLeap(g, c); return c; }],
@@ -1131,7 +1136,7 @@ test('巡游的生物迎面游向教練：往左帶的那一局左右相反（�
 
 test('住在礁石洞裡的（爪哇裸胸鯙）：被摸原地縮回去；只在夜潛獵食，吃完就算旁邊有人也回到自己的洞（規格 8.4「躲起來」）', () => {
   const g = mk(); const d = me(g); d.x = -200; d.y = S - 20; g.coach.x = -900;
-  const c = addCreature(g, 'moray', -180, S - 3), x0 = c.x, y0 = c.y; run(g, 0.1);
+  const c = addCreature(g, 'moray', -180, S - Math.ceil(SPECIES[SP.moray].hh)), x0 = c.x, y0 = c.y; run(g, 0.1);   // 肚子貼著沙地（高度跟著牠的大小算）
   onTouched(g, c, d); assert.equal(c.st, 'hide'); assert.equal(c.x, x0); run(g, SPECIES[c.sp].hideT! + 0.2); assert.equal(c.st, 'idle');
   assert.equal(SPECIES[c.sp].bite!.cost, 100, '咬人 10 萬');
   // 白天：獵物就在旁邊也不動
@@ -1148,24 +1153,63 @@ test('住在礁石洞裡的只出現在礁石的側面：尾巴那一端埋在�
   terrainLab.leftBare = false;
   try {
     const s = SPECIES[SP.moray], N = 200, where: Record<string, number> = {}; let dives = 0, right = 0, left = 0;
-    for (let k = 0; k < N; k++) for (const night of [false, true]) {
+    // 生成時每一隻還要擲深度的骰子：用固定種子的亂數，遇得到的比例才每次一樣（不固定時 200 局的比例上下會差 2～3 個百分點）
+    withSeed(20261224, () => { for (let k = 0; k < N; k++) for (const night of [false, true]) {
       const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], 1 + k * 13, night); for (let i = 1; i <= R.CELLS_PER_DIVE; i++) spawnCell(g, i);
       const ms = g.cr.filter(c => c.sp === SP.moray); if (!night && ms.length) dives++;
-      const show = night ? R.DEN_OUT_PX.night : R.DEN_OUT_PX.day;
+      const show = denOut(s, night);
       for (const c of ms) {
         const f = denFace(g.seed, c.x, c.y, s.hw, show), head = c.x + f * s.hw, mouth = head - f * show;   // mouth：洞口
-        assert.ok(!solidAt(g.seed, head - f * show / 2, c.y, show / 2, s.hh), '露出來的那一段是空的');
+        for (let k = 1; k < show; k += 2) assert.ok(!solidAt(g.seed, mouth + f * k, c.y, 1, s.hh), '露出來的那一段是空的');   // 每 2 像素看一次：一次看一整塊會漏掉沒對齊的小石塊
         assert.ok(denRock(g.seed, mouth - f * 2, c.y - s.hh + 1) && denRock(g.seed, mouth - f * 2, c.y + s.hh - 1), '洞口後面整個身體的高度都是礁石');
         assert.ok(floorGap(g.seed, mouth + f * 3, c.y + s.hh, 4) <= 1, '露出來的那一段底下有東西托著');
         if (f > 0) right++; else left++;
         const L = lmAt(g.seed, c.x); where[L ? L.type : 'flat'] = (where[L ? L.type : 'flat'] || 0) + 1;
       }
-    }
+    } });
     assert.ok(right > 20 && left > 20, `頭朝右 ${right}、朝左 ${left}`);
     for (const k of ['rocks', 'reef', 'cave', 'flat']) assert.ok(where[k] > 20, `${k} 旁有 ${where[k]} 隻`);
     assert.ok(!where.wreck && !where.plane, '沉船和飛機裡沒有 ' + JSON.stringify(where));
-    // 這條機制不能讓牠生不出來：改之前船潛白天 97% 的局遇得到，現在量到約 91%
+    // 這條機制不能讓牠生不出來：自帶石頭的時候船潛白天 97% 的局遇得到；改成住在礁石側面後約 91%；身體照曲線變大（36×10 像素、夜潛露出 20 像素）後約 86%（矮的平石旁放不下，岩石堆的石腳前面常有礁石擋著）
     assert.ok(dives / N > 0.8, `船潛白天 ${(dives / N * 100).toFixed(0)}% 的局遇得到`);
+    // 平石旁的那一隻找洞口時會找到旁邊的沉船裡（這兩局身體變大之後真的發生過）：船殼不是礁石
+    for (const seed of [7008, 7671]) {
+      const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed, false); for (let i = 1; i <= R.CELLS_PER_DIVE; i++) spawnCell(g, i);
+      for (const c of g.cr) if (c.sp === SP.moray) { const L = lmAt(g.seed, c.x + denFace(g.seed, c.x, c.y, s.hw, denOut(s, false)) * (s.hw - denOut(s, false))); assert.ok(!L || (L.type !== 'wreck' && L.type !== 'plane'), `種子 ${seed}：洞口在${L?.type}裡`); }
+    }
+  } finally { terrainLab.leftBare = true; }
+});
+
+test('住在礁石洞裡的在真的礁石上也出得去、回得來：夜潛咬得到頭前面的獵物，吃完回到原本的洞，不會被擠到礁石頂上；隔著礁石的不咬（規格 8.4「躲起來」「大魚吃小魚」）', () => {
+  terrainLab.leftBare = false;
+  try {
+    const s = SPECIES[SP.moray], P = s.prey!, seen: Record<string, number> = {};
+    const lab = (seed: number) => { const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed, true); g.noSpawn = true; g.ph = PH.BOTTOM; g.gt = 1e9; g.coach.stop = 1e9; g.coach.timer = 1e9; me(g).lock = 0; return g; };
+    const HABITATS = ['rocks', 'reef', 'cave', 'flat'], EACH = 6;   // 四種地方各測 6 隻
+    withSeed(20261224, () => { for (let k = 0; k < 400 && HABITATS.some(h => (seen[h] || 0) < EACH); k++) {
+      const seed = 1 + k * 13, g0 = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed, true); for (let i = 1; i <= R.CELLS_PER_DIVE; i++) spawnCell(g0, i);
+      for (const m of g0.cr.filter(c => c.sp === SP.moray)) {
+        const L = lmAt(seed, m.x), where = L ? L.type : 'flat'; if ((seen[where] || 0) >= EACH) continue;
+        const f = denFace(seed, m.x, m.y, s.hw, denOut(s, true)), head = m.x + f * s.hw;
+        const reach = P.range - s.hw;   // 鼻子前面多遠內的會去咬
+        assert.ok(reach >= 5, '鼻子前面至少 5 像素內的獵物咬得到（找獵物的距離從身體中心量，身體變長要跟著加） ' + reach.toFixed(1));
+        const px = head + f * (reach - 2), py = m.y - 1; if (solidAt(seed, px, py, 4, 4)) continue;   // 頭前面剛好有別的礁石：這一隻不測
+        const g = lab(seed), d = me(g), c = addCreature(g, 'moray', m.x, m.y), q = addCreature(g, 'domino', px, py);
+        const stay = () => { d.x = m.x + f * 70; d.y = m.y - 40; g.coach.x = d.x; g.coach.y = d.y; if (!q.dead) { q.x = px; q.y = py; q.st = 'idle'; } };
+        c.pcd = 0; let out = 0; run(g, 5, () => { stay(); if (q.dead) c.pcd = 99; out = Math.max(out, Math.hypot(c.x - m.x, c.y - m.y)); });
+        const tag = `種子 ${seed} ${where}`;
+        assert.ok(q.dead, tag + '：咬到頭前面的獵物'); assert.ok(out > 4, tag + '：有離開洞'); assert.equal(c.st, 'idle', tag);
+        assert.ok(Math.hypot(c.x - m.x, c.y - m.y) < 1.5, `${tag}：回到原本的洞（差 ${(c.x - m.x).toFixed(1)}, ${(c.y - m.y).toFixed(1)}）`);
+        // 獵物在洞口後面的礁石裡（中間隔著礁石）：距離夠近也不咬
+        const g2 = lab(seed), d2 = me(g2), c2 = addCreature(g2, 'moray', m.x, m.y), bx = m.x - f * 4, q2 = addCreature(g2, 'domino', bx, m.y);
+        if (lineBlocked(seed, head, m.y, bx, m.y)) {
+          c2.pcd = 0; let out2 = 0; run(g2, 3, () => { d2.x = m.x + f * 70; d2.y = m.y - 40; g2.coach.x = d2.x; g2.coach.y = d2.y; q2.x = bx; q2.y = m.y; q2.st = 'idle'; c2.pcd = Math.min(c2.pcd, 0); out2 = Math.max(out2, Math.hypot(c2.x - m.x, c2.y - m.y)); });
+          assert.ok(!q2.dead && out2 === 0, tag + '：隔著礁石的不咬');
+        }
+        seen[where] = (seen[where] || 0) + 1;
+      }
+    } });
+    for (const k of HABITATS) assert.equal(seen[k], EACH, `${k} 測了 ${seen[k]} 隻`);
   } finally { terrainLab.leftBare = true; }
 });
 

@@ -1,7 +1,7 @@
-// 生物的行為：每隻同一時間只在一個狀態（見 types.ts 的 CState），所有移動都經過 tryMove，所以不會穿牆。
-import { SPECIES, SP, Species, NIGHT_OF } from '../species.js';
+// 生物的行為：每隻同一時間只在一個狀態（見 types.ts 的 CState），所有移動都經過 tryMove，所以不會穿牆（住在礁石洞裡的進出自己的洞例外，見 denMove）。
+import { SPECIES, SP, Species, NIGHT_OF, denOut } from '../species.js';
 import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, LEAP_RETRY } from '../rules.js';
-import { solidAt, groundY, roofGap, sandY, feature } from '../terrain.js';
+import { solidAt, groundY, roofGap, sandY, feature, denFace, lineBlocked } from '../terrain.js';
 import { rand, randIn, clamp, r1, rnd, useRng } from '../util.js';
 import { Game, Creature, Diver, CState, PH } from './types.js';
 import { stepSchools } from './boids.js';
@@ -153,7 +153,7 @@ export function calm(g: Game, c: Creature): void {
   c.st = 'return'; c.rs = CALM_SPEED;
 }
 export function settle(g: Game, c: Creature, x: number, y: number): void {
-  if (SPECIES[c.sp].move === 'still') y = freeY(g, SPECIES[c.sp].key, x, y);   // 趴著的生物：整個身體都要在石頭外面
+  if (SPECIES[c.sp].move === 'still' && !SPECIES[c.sp].den) y = freeY(g, SPECIES[c.sp].key, x, y);   // 趴著的生物：整個身體都要在石頭外面（住在礁石洞裡的本來就藏在石頭裡，推出去會跑到礁石頂上）
   c.x = x; c.y = y; c.home = { x, y, r: c.home ? c.home.r : 0 }; c.st = c.asleep ? 'sleep' : 'idle'; c.vx = 0; c.vy = 0;
 }
 
@@ -209,6 +209,17 @@ function preyOf(g: Game, keys: string[]): Creature[] {
   const out: Creature[] = []; for (const k of keys) { const l = idx.get(k); if (l) for (const q of l) out.push(q); }
   return out;
 }
+/** 住在礁石洞裡的（den）出門獵食、回洞：身體後段本來就在礁石裡，照 tryMove 走會被自己的洞擋住（出不去，或回不來、被往上擠到礁石頂），所以這兩段直接走 */
+function denMove(g: Game, c: Creature, s: Species, nx: number, ny: number, dt: number): boolean {
+  if (!s.den) return tryMove(g, c, nx, ny, dt);
+  c.x = nx; c.y = ny;
+  return true;
+}
+/** 住在礁石洞裡的咬不咬得到這隻：從露在洞外的頭到獵物中間不能隔著礁石（牠的身體中心在礁石裡，只量距離會選到礁石另一邊的） */
+function denSees(g: Game, c: Creature, s: Species, q: Creature): boolean {
+  const head = c.x + denFace(g.seed, c.x, c.y, s.hw, denOut(s, g.night)) * s.hw;
+  return !lineBlocked(g.seed, head, c.y, q.x, q.y);
+}
 function tryHunt(g: Game, c: Creature, s: Species): void {
   if (s.prey!.night && !g.night) return;   // 只在夜潛獵食的
   const P = s.prey!;
@@ -218,7 +229,7 @@ function tryHunt(g: Game, c: Creature, s: Species): void {
   for (const q of preyOf(g, P.keys)) {
     if (q.dead || q.st === 'hide' || q.st === 'dive' || q.st === 'leap') continue;
     const dd = Math.hypot(q.x - c.x, q.y - c.y);
-    if (dd < best) { best = dd; prey = q; }
+    if (dd < best && (!s.den || denSees(g, c, s, q))) { best = dd; prey = q; }
   }
   if (!prey) { c.pcd = 1; return; }
   c.st = 'hunt'; c.target = prey.id; c.t = 1.4;
@@ -231,7 +242,7 @@ function stepHunt(g: Game, c: Creature, s: Species, dt: number): void {
     const dx = q.x - c.x, dy = q.y - c.y, m = Math.hypot(dx, dy) || 1;
     c.vx = dx / m * P.speed; c.vy = dy / m * P.speed;
     if (m < 5) { q.dead = true; done = true; g.ev.push(['e', 0, r1(q.x), r1(q.y)]); scare(g, q, c.x); }   // 吃到了，旁邊的同類嚇到
-    else if (!tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) done = true;
+    else if (!denMove(g, c, s, c.x + c.vx * dt, c.y + c.vy * dt, dt)) done = true;
   }
   if (done) { c.pcd = randIn(P.cd); calm(g, c); }
 }
@@ -316,7 +327,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       const dx = c.tx - c.x, dy = c.ty - c.y, m = Math.hypot(dx, dy);
       if (m < 2.5) { settle(g, c, c.tx, c.ty); break; }
       c.vx = dx / m * c.rs; c.vy = dy / m * c.rs;
-      if (!tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) settle(g, c, c.x, c.y);   // 被擋住回不去，就在這裡停下
+      if (!denMove(g, c, s, c.x + c.vx * dt, c.y + c.vy * dt, dt)) settle(g, c, c.x, c.y);   // 被擋住回不去，就在這裡停下
       break;
     }
     case 'hide':
