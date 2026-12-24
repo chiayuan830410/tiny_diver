@@ -1,6 +1,7 @@
 // 輸入：鍵盤（WASD／方向鍵＋空白鍵）和手機（左邊拖曳搖桿、右邊「摸」鍵）。
 import { $ } from './dom.js';
 import { clamp } from '../util.js';
+import { ZOOMED_SCALE } from '../rules.js';
 
 const keys = new Set<string>();
 const joy = { id: null as number | null, ox: 0, oy: 0, dx: 0, dy: 0 };
@@ -16,6 +17,22 @@ export function getInput(): { dx: number; dy: number; k: number } {
   return { dx: clamp(dx, -1, 1), dy: clamp(dy, -1, 1), k: keys.has('Space') || touchHeld ? 1 : 0 };
 }
 
+/**
+ * 不讓瀏覽器把連點當成放大。iPhone 的 Safari 不理會網頁的禁止縮放設定，touch-action 對絕對定位的元件也擋不住連點
+ * （WebKit bug 218015），只能把觸控事件收下。已經被放大時放手，讓兩指捏合縮得回來。
+ */
+function blockPageZoom(): void {
+  const vv = window.visualViewport, zoomed = () => !!vv && vv.scale > ZOOMED_SCALE;
+  vv?.addEventListener('resize', () => document.documentElement.classList.toggle('zoomed', zoomed()));
+  const keep = (e: TouchEvent) => {
+    if (zoomed() || !e.cancelable) return;
+    e.preventDefault();
+    // 收下觸控後瀏覽器就不會送出 click，喇叭要自己補按
+    if (e.type === 'touchend') (e.target as Element).closest<HTMLElement>('#btnSnd')?.click();
+  };
+  for (const type of ['touchstart', 'touchend'] as const) $('stage').addEventListener(type, keep, { passive: false });
+}
+
 /** onTouchDevice：第一次偵測到觸控時通知畫面顯示搖桿 */
 export function initInput(onTouchDevice: () => void): void {
   addEventListener('keydown', e => {
@@ -28,6 +45,8 @@ export function initInput(onTouchDevice: () => void): void {
   addEventListener('blur', () => { keys.clear(); touchHeld = false; });
   addEventListener('touchstart', () => { if (!isTouch) { isTouch = true; onTouchDevice(); } }, { passive: true });
   addEventListener('contextmenu', e => e.preventDefault());
+
+  blockPageZoom();
 
   const jz = $('joyzone'), jb = $('joybase'), jk = $('joyknob');
   jz.addEventListener('pointerdown', e => {

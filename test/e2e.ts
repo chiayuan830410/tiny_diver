@@ -303,6 +303,29 @@ try {
   await touch('touchStart', 150, 200); await touch('touchMove', 200, 200); await m.waitForTimeout(700);
   check('手機：左邊拖曳搖桿，潛水員會游', await m.evaluate(() => __dtg.HOST.g.divers.get('H')!.x) - jx > 15);
   await touch('touchEnd', 200, 200);
+  // Chrome 不會像 iPhone 的 Safari 那樣連點放大，所以測「觸控有沒有被遊戲收下」：收下了，瀏覽器就不會拿去縮放
+  await m.evaluate(() => { const w = window as any; w.__taps = []; for (const t of ['touchstart', 'touchend']) addEventListener(t, e => w.__taps.push(e.defaultPrevented)); });
+  const tapped = async (x: number, y: number) => { await m.evaluate(() => { (window as any).__taps = []; }); for (let i = 0; i < 2; i++) { await touch('touchStart', x, y); await touch('touchEnd', x, y); } return m.evaluate(() => (window as any).__taps.join()); };
+  const midOf = (id: string) => m.evaluate(id => { const r = document.getElementById(id)!.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, id);
+  const sb = await midOf('btnSnd'), snd = () => m.getAttribute('#btnSnd', 'data-on');
+  const kept = [await tapped(150, 200), await tapped(bb[0], bb[1]), await tapped(600, 100)];
+  check('手機：連點搖桿區、「摸」鍵、畫面空白處，都不會交給瀏覽器放大', kept.every(k => k === 'true,true,true,true'), JSON.stringify(kept));
+  const snd0 = await snd(), sndKept = await tapped(sb[0], sb[1]), snd2 = await snd();
+  await touch('touchStart', sb[0], sb[1]); await touch('touchEnd', sb[0], sb[1]); const snd3 = await snd();
+  check('手機：連點喇叭也不會放大，而且每點一下都有切換', sndKept === 'true,true,true,true' && snd2 === snd0 && snd3 !== snd0, JSON.stringify([sndKept, snd0, snd2, snd3]));
+  await touch('touchStart', sb[0], sb[1]); await touch('touchEnd', sb[0], sb[1]);
+  // iPhone 不理會網頁寫的「最大 1 倍」，也沒有網頁全螢幕：測試裡把這兩個拿掉，才模擬得出被放大
+  await m.evaluate(async () => { if (document.fullscreenElement) await document.exitFullscreen(); document.querySelector<HTMLMetaElement>('meta[name=viewport]')!.content = 'width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=5'; }); await m.waitForTimeout(400);
+  const zoom = () => m.evaluate(() => visualViewport!.scale);
+  const pinch = async (from: number, to: number) => {
+    const two = (type: 'touchStart' | 'touchMove', d: number) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: [{ x: 390 - d, y: 180, id: 0 }, { x: 390 + d, y: 180, id: 1 }] });
+    await two('touchStart', from); for (let i = 1; i <= 10; i++) await two('touchMove', from + (to - from) * i / 10);
+    await touch('touchEnd', 0, 0); await m.waitForTimeout(400); return zoom();
+  };
+  const spread = await pinch(40, 160);
+  await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 }); await m.waitForTimeout(400);
+  const z2 = await zoom(), back = await pinch(200, 40), spread2 = await pinch(40, 160);
+  check('手機：兩指張開不會放大；萬一被放大，兩指捏合縮得回來', spread === 1 && z2 === 2 && back === 1 && spread2 === 1, JSON.stringify([spread, z2, back, spread2]));
   await m.setViewportSize({ width: 390, height: 844 }); await m.waitForTimeout(400);
   const pt = await m.evaluate(() => { const r = document.getElementById('stage')!.getBoundingClientRect(), b = document.getElementById('btnTouch')!.getBoundingClientRect(), c = document.getElementById('cv') as HTMLCanvasElement; return { rot: !!document.getElementById('rotate'), top: r.top, w: r.width, h: r.height, cw: c.width, ch: c.height, by: b.bottom }; });
   check('手機直放：沒有黑幕，畫面鋪滿、看深度（390×844 → 135×292）', !pt.rot && pt.top === 0 && pt.w >= 388 && pt.h >= 840 && pt.cw === 135 && pt.ch === 292, JSON.stringify(pt));
