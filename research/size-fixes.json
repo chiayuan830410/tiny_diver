@@ -1,0 +1,265 @@
+[
+ {
+  "key": "n42_pinkray",
+  "name": "費氏窄尾魟",
+  "sci": "Pateobatis fai",
+  "oldText": "最大全長 183 公分",
+  "newText": "盤寬最大 184 公分；全長超過 500 公分",
+  "oldCm": 183,
+  "newCm": 184,
+  "kind": "max",
+  "oldPx": 26,
+  "newPx": 26,
+  "sources": [
+   "https://fishesofaustralia.net.au/home/species/3528",
+   "https://www.fishbase.se/summary/Pateobatis-fai.html",
+   "https://en.wikipedia.org/wiki/Pink_whipray",
+   "https://fish.gov.au/docs/SharkReport/2023_FRDC_Pateobatis_fai_Final.pdf"
+  ],
+  "note": "魟類多數記體盤寬，照同樣做法。Fishes of Australia：盤寬至少 184、全長超過 500；FishBase 寫 183 TL（應是盤寬標錯，推測）；FRDC 寫最大盤寬 146、全長超過 308。像素不變"
+ },
+ {
+  "key": "n41_pardalis",
+  "name": "豹斑海參",
+  "sci": "Holothuria pardalis",
+  "oldText": "最大 25 公分",
+  "newText": "最大 25 公分",
+  "oldCm": 25,
+  "newCm": 25,
+  "kind": "max",
+  "oldPx": 9,
+  "newPx": 9,
+  "sources": [
+   "https://www.fao.org/docrep/017/i1918e/i1918e.pdf",
+   "https://www.sealifebase.se/summary/Holothuria-pardalis.html",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6477819",
+   "https://sea-cucumbers.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=28145",
+   "https://mexican-fish.com/leopard-sea-cucumber"
+  ],
+  "note": "不改：SeaLifeBase 最大 25，FAO 平均約 12～25，支持現有數字；ZooKeys 2019 檢索表寫最大 12、Naturalis 寫小於 10、mexican-fish 寫 12～13，來源不一致"
+ },
+ {
+  "key": "n31_fuscescens",
+  "name": "褐籃子魚",
+  "sci": "Siganus fuscescens",
+  "oldText": "最大 40 公分",
+  "newText": "最大 40 公分，常見 25 公分（全長）",
+  "oldCm": 40,
+  "newCm": 25,
+  "kind": "common",
+  "oldPx": 12,
+  "newPx": 12,
+  "sources": [
+   "https://www.fishbase.se/summary/Siganus-fuscescens.html"
+  ],
+  "note": "加上常見 25（TL）；像素剛好不變"
+ },
+ {
+  "key": "clowncoris",
+  "name": "鰓斑盔魚",
+  "sci": "Coris aygula",
+  "oldText": "最大 120 公分",
+  "newText": "最大 120 公分",
+  "oldCm": 120,
+  "newCm": 120,
+  "kind": "max",
+  "oldPx": 21,
+  "newPx": 21,
+  "sources": [
+   "https://www.fishbase.se/summary/Coris-aygula.html",
+   "https://reeflifesurvey.com/species/coris-aygula/",
+   "https://en.wikipedia.org/wiki/Clown_coris",
+   "https://animaldiversity.org/accounts/Coris_aygula",
+   "https://fishesofaustralia.net.au/Home/species/2282",
+   "https://marinewise.com.au/fish-species/redblotched-wrasse"
+  ],
+  "note": "不改：FishBase、RLS、ADW、維基都寫最大 120；只有 Fishes of Australia 寫 60、marinewise 寫 80；FishBase 沒有常見體長"
+ },
+ {
+  "key": "n33_lissocarcinus",
+  "name": "光滑光背蟹",
+  "sci": "Lissocarcinus laevis",
+  "oldText": null,
+  "newText": "標本頭胸甲寬最大 1.13 公分",
+  "oldCm": null,
+  "newCm": 1.13,
+  "kind": "max",
+  "oldPx": 3,
+  "newPx": 5,
+  "sources": [
+   "https://zenodo.org/records/5477168",
+   "https://crabs-japan.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=33775",
+   "https://new.reefguide.org/indopac/lissocarcinuslaevis.html",
+   "https://en.reeflex.net/tiere/2486_Lissocarcinus_laevis.htm",
+   "https://www.jungledragon.com/image/35381/harlequin_crab_lissocarcinus_laevis.html"
+  ],
+  "note": "採用論文標本（Zenodo／MNHN，馬克薩斯，5 隻）：最大 8.9×11.3 公釐，來源沒標哪個是寬，因為本種殼寬大於長所以取 11.3。業餘網站互相矛盾：reefguide 1.5、reeflex 3、jungledragon 頭胸甲長 4；1.13～4 公分算出來都是 5 像素。SeaLifeBase 沒有"
+ },
+ {
+  "key": "cots",
+  "name": "棘冠海星",
+  "sci": "Acanthaster cf. solaris",
+  "oldText": "最大直徑 80 公分",
+  "newText": "最大直徑 80 公分，常見 31 公分（大堡礁的平均直徑）",
+  "oldCm": 80,
+  "newCm": 31,
+  "kind": "common",
+  "oldPx": 16,
+  "newPx": 13,
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7032693",
+   "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish",
+   "https://www.sealifebase.se/summary/Acanthaster-planci"
+  ],
+  "note": "大堡礁 Rib Reef 平均 31.01（10～56）；維基成體 25～35；最大 80 是 SeaLifeBase 的 A. planci"
+ },
+ {
+  "key": "n42_blacktip",
+  "name": "黑邊鰭真鯊",
+  "sci": "Carcharhinus limbatus",
+  "oldText": "最大 286 公分",
+  "newText": "最大 286 公分，常見 150 公分（全長）",
+  "oldCm": 286,
+  "newCm": 150,
+  "kind": "common",
+  "oldPx": 35,
+  "newPx": 31,
+  "sources": [
+   "https://www.fishbase.se/summary/Carcharhinus-limbatus.html"
+  ],
+  "note": "常見 150 TL"
+ },
+ {
+  "key": "pompano",
+  "name": "布氏鯧鰺",
+  "sci": "Trachinotus blochii",
+  "oldText": "最大 110 公分",
+  "newText": "最大 110 公分（尾叉長），常見 40 公分（全長）",
+  "oldCm": 110,
+  "newCm": 40,
+  "kind": "common",
+  "oldPx": 20,
+  "newPx": 15,
+  "sources": [
+   "https://www.fishbase.se/summary/Trachinotus-blochii.html"
+  ],
+  "note": "常見 40 TL；最大 110 是 FL"
+ },
+ {
+  "key": "starry",
+  "name": "星斑叉鼻魨",
+  "sci": "Arothron stellatus",
+  "oldText": "最大 120 公分",
+  "newText": "最大 120 公分，常見 54 公分（全長）",
+  "oldCm": 120,
+  "newCm": 54,
+  "kind": "common",
+  "oldPx": 21,
+  "newPx": 17,
+  "sources": [
+   "https://www.fishbase.se/summary/Arothron-stellatus.html"
+  ],
+  "note": "常見 54 TL。info.json 的 rules 還寫「體長約 21 像素」，要改成 17"
+ },
+ {
+  "key": "n34_wahoo",
+  "name": "棘鰆",
+  "sci": "Acanthocybium solandri",
+  "oldText": "最大 250 公分",
+  "newText": "最大 250 公分（全長），常見 170 公分（尾叉長）",
+  "oldCm": 250,
+  "newCm": 170,
+  "kind": "common",
+  "oldPx": 32,
+  "newPx": 34,
+  "sources": [
+   "https://www.fishbase.se/summary/Acanthocybium-solandri.html"
+  ],
+  "note": "常見 170 是 FL（最大 250 是 TL）"
+ },
+ {
+  "key": "f4_silky",
+  "name": "平滑白眼鮫",
+  "sci": "Carcharhinus falciformis",
+  "oldText": "最大 350 公分",
+  "newText": "最大 350 公分，常見 250 公分（全長）",
+  "oldCm": 350,
+  "newCm": 250,
+  "kind": "common",
+  "oldPx": 39,
+  "newPx": 43,
+  "sources": [
+   "https://www.fishbase.se/summary/Carcharhinus-falciformis.html"
+  ],
+  "note": "常見 250 TL；圖變大"
+ },
+ {
+  "key": "greathammer",
+  "name": "無溝雙髻鯊",
+  "sci": "Sphyrna mokarran",
+  "oldText": "最大 610 公分",
+  "newText": "最大 610 公分，常見 370 公分（全長）",
+  "oldCm": 610,
+  "newCm": 370,
+  "kind": "common",
+  "oldPx": 56,
+  "newPx": 56,
+  "sources": [
+   "https://www.fishbase.se/summary/Sphyrna-mokarran.html"
+  ],
+  "note": "常見 370 TL；像素不變"
+ },
+ {
+  "key": "honeycomb",
+  "name": "大斑裸胸鯙",
+  "sci": "Gymnothorax favagineus",
+  "oldText": "最大 3 公尺",
+  "newText": "最大 3 公尺",
+  "oldCm": 300,
+  "newCm": 300,
+  "kind": "max",
+  "oldPx": 36,
+  "newPx": 36,
+  "sources": [
+   "https://nausicaa.fr/en/my-visit/animals/leopard-moray-eel",
+   "https://fishi-pedia.com/fishes/gymnothorax-favagineus",
+   "https://australian.museum/tessellate-moray-gymnothorax-favagineus",
+   "https://www.fishbase.se/summary/Gymnothorax-favagineus.html"
+  ],
+  "note": "不改：平均 2 公尺只有水族館和 Fishipedia；澳洲博物館寫只長到 1.8 公尺、3 公尺未證實；FishBase 沒有常見體長。若採用 200，36 → 37 像素"
+ },
+ {
+  "key": "f1_greyfacemoray",
+  "name": "密點裸胸鯙",
+  "sci": "Gymnothorax thyrsoideus",
+  "oldText": "最大 73 公分",
+  "newText": "最大 73 公分，常見 40 公分（全長）",
+  "oldCm": 73,
+  "newCm": 40,
+  "kind": "common",
+  "oldPx": 16,
+  "newPx": 15,
+  "sources": [
+   "https://www.fishbase.se/summary/Gymnothorax-thyrsoideus.html"
+  ],
+  "note": "常見 40 TL"
+ },
+ {
+  "key": "f2_undulatedmoray",
+  "name": "波紋裸胸鯙",
+  "sci": "Gymnothorax undulatus",
+  "oldText": "最大 150 公分",
+  "newText": "最大 150 公分",
+  "oldCm": 150,
+  "newCm": 150,
+  "kind": "max",
+  "oldPx": 23,
+  "newPx": 23,
+  "sources": [
+   "https://fishi-pedia.com/fishes/gymnothorax-undulatus",
+   "https://www.fishbase.se/summary/Gymnothorax-undulatus.html",
+   "https://fishesofaustralia.net.au/home/species/3818"
+  ],
+  "note": "不改：平均 120 只有 Fishipedia；FishBase 沒有常見體長。若採用 120，23 → 27 像素"
+ }
+]
