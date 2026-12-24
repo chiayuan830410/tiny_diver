@@ -5296,7 +5296,7 @@
   "human": null,
   "iucn": null,
   "other": null,
-  "rules": "單獨在 20 公尺以淺的礁石上（單獨是 Claude 訂的 ※），會慢慢去吃附近的海星和棘冠海星；被摸就躲；白底、紫藍色大斑、扁扁的大螯",
+  "rules": "單獨在 20 公尺以淺的礁石上（單獨是 Claude 訂的 ※），會慢慢去吃附近的海星和棘冠海星；被摸就躲；白到乳白底、粉紫色大斑、扁扁的大螯",
   "social_source": "https://en.wikipedia.org/wiki/Hymenocera"
  },
  "i1_zebramantis": {
@@ -6097,7 +6097,7 @@
   "human": null,
   "iucn": null,
   "other": "領域性很強，雄魚守護並搧動卵",
-  "rules": "單獨在淺處礁石旁（單獨是 Claude 訂的 ※），只出現在 20 公尺以淺；被摸就逃；灰褐色、七條深色寬橫帶"
+  "rules": "單獨在淺處礁石旁（單獨是 Claude 訂的 ※），只出現在 20 公尺以淺；被摸就逃；淡色到近白的身體、六條比間隔還寬的深色橫帶，頭頂再一條"
  },
  "f2_talbot": {
   "sci": "Chrysiptera talboti",
@@ -7475,7 +7475,7 @@
  },
  "n31_argentatus": {
   "sci": "Chaetodon argentatus",
-  "rules": "2～4 隻在礁石旁；銀白色身體上深色的網狀鱗紋、身體後半和背鰭黑色、尾鰭黃色（外觀照常見照片畫的 ※）",
+  "rules": "2～4 隻在礁石旁；銀白色身體上深色的網狀鱗紋、三條黑色寬橫帶（頭上那條常不明顯，最後一條從背鰭連到臀鰭）、尾鰭透明、基部一條新月形黑帶",
   "source": "https://www.fishbase.de/summary/Chaetodon-argentatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Chaetodon%20argentatus",
   "size": "最大 20 公分",
   "depth": "5～20 公尺",
@@ -7883,7 +7883,7 @@
  },
  "n32_tubelipwrasse": {
   "sci": "Labrichthys unilineatus",
-  "rules": "單獨在分枝珊瑚旁啄珊瑚蟲（單獨是 Claude 訂的 ※）；被摸就游開；深色身體、黃色厚嘴唇、胸鰭旁一塊黃色（雄魚的樣子）",
+  "rules": "單獨在分枝珊瑚旁啄珊瑚蟲（單獨是 Claude 訂的 ※）；被摸就游開；黃褐色身體、身側有亮藍色細縱紋、黃色厚嘴唇、胸鰭旁一塊黃色（雄魚的樣子）",
   "source": "https://www.fishbase.se/summary/Labrichthys-unilineatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Labrichthys%20unilineatus",
   "size": "最大 17.5 公分",
   "depth": "0～20 公尺",
@@ -11272,7 +11272,7 @@
  },
  "n40_reticpuffer": {
   "sci": "Arothron reticularis",
-  "rules": "單獨停在沙泥地上休息（白天）；被摸會鼓起來（鼓氣是這一科的習性，FishBase 物種頁沒寫）；身體顏色頁面沒寫，圖是 Claude 畫的褐色身體加上白色網紋、眼睛周圍白環",
+  "rules": "單獨停在沙泥地上休息（白天）；被摸會鼓起來（鼓氣是這一科的習性，FishBase 物種頁沒寫）；背面綠褐色、有很多白色的線、點和網紋，眼睛周圍白環，腹面白色，胸鰭基部黑色",
   "source": "https://www.fishbase.de/summary/Arothron-reticularis.html ; https://api.taicol.tw/v2/taxon?scientific_name=Arothron%20reticularis",
   "depth": "1～25 公尺",
   "size": "最大 45 公分（標準體長）",
@@ -11532,7 +11532,7 @@
  },
  "n41_ophiarachna": {
   "sci": "Ophiarachna incrassata",
-  "rules": "單獨躲在淺處碎石邊（單獨是 Claude 訂的 ※）；被摸不動；綠色的盤、五條長腕上一節節黃色斑（配色是 Claude 訂的 ※）",
+  "rules": "單獨躲在淺處碎石邊（單獨是 Claude 訂的 ※）；被摸不動；草綠到黃色的盤、上面有鑲深邊的白點，五條綠色長腕的兩側排著偏白到偏黃的棘",
   "source": "https://www.sealifebase.se/summary/Ophiarachna-incrassata.html ; https://api.taicol.tw/v2/taxon?scientific_name=Ophiarachna%20incrassata",
   "depth": "1～20 公尺",
   "size": "最大盤徑 5.5 公分",
@@ -12676,7 +12676,7 @@
  },
  "n44_goldhawk": {
   "sci": "Cirrhitichthys aureus",
-  "rules": "單獨停在岩石上不動；被摸就游走；全身鮮黃色",
+  "rules": "單獨停在岩石上不動；被摸就游走；鮮黃色、背上有幾塊界線模糊的暗褐色大斑",
   "source": "https://www.fishbase.se/summary/Cirrhitichthys-aureus.html ; https://api.taicol.tw/v2/taxon?taxon_group=Cirrhitidae&rank=Species&limit=100",
   "depth": "5～20 公尺",
   "size": "最大 14 公分",
