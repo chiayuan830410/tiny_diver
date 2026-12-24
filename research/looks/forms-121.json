@@ -1,0 +1,559 @@
+[
+ {
+  "key": "n45_anneissia",
+  "form": "亮黃配黑型",
+  "kind": "morphs",
+  "rows": [
+   "l.l.ll.l.l",
+   "y.yl..ly.y",
+   "ly.yyyy.yl",
+   ".yylyylyy.",
+   "l.yyyyyy.l",
+   ".ly.bb.yl.",
+   "...b..b..."
+  ],
+  "pal": {
+   "y": "#262220",
+   "l": "#f4d428",
+   "b": "#4a4238"
+  },
+  "hw": 5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://museum.wa.gov.au/online-collections/names/Anneissia-bennetti",
+  "note": "來源沒有比例"
+ },
+ {
+  "key": "n45_anneissia",
+  "form": "橘色型",
+  "kind": "morphs",
+  "rows": [
+   "l.l.ll.l.l",
+   "y.yl..ly.y",
+   "ly.yyyy.yl",
+   ".yylyylyy.",
+   "l.yyyyyy.l",
+   ".ly.bb.yl.",
+   "...b..b..."
+  ],
+  "pal": {
+   "y": "#d8702a",
+   "l": "#f4a860",
+   "b": "#7a4a2a"
+  },
+  "hw": 5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://museum.wa.gov.au/online-collections/names/Anneissia-bennetti",
+  "note": "來源沒有比例"
+ },
+ {
+  "key": "n45_anneissia",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "l.l.ll.l.l",
+   "y.yl..ly.y",
+   "ly.yyyy.yl",
+   ".yylyylyy.",
+   "l.yyyyyy.l",
+   ".ly.bb.yl.",
+   "...b..b..."
+  ],
+  "pal": {
+   "y": "#7a5234",
+   "l": "#c8a070",
+   "b": "#4a3222"
+  },
+  "hw": 5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Oxycomanthus_bennetti",
+  "note": "來源沒有比例"
+ },
+ {
+  "key": "n45_anneissia",
+  "form": "紫色型",
+  "kind": "morphs",
+  "rows": [
+   "l.l.ll.l.l",
+   "y.yl..ly.y",
+   "ly.yyyy.yl",
+   ".yylyylyy.",
+   "l.yyyyyy.l",
+   ".ly.bb.yl.",
+   "...b..b..."
+  ],
+  "pal": {
+   "y": "#6a3a78",
+   "l": "#b48ac4",
+   "b": "#4a3040"
+  },
+  "hw": 5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Oxycomanthus_bennetti",
+  "note": "來源沒有比例"
+ },
+ {
+  "key": "n37_monomonocle",
+  "form": "體側縱帶很淡的",
+  "kind": "morphs",
+  "rows": [
+   "...gyygy..b",
+   ".bggsssggyb",
+   "bebgssssyy.",
+   "wbwwwwwwgyb",
+   "..wwwywy..b"
+  ],
+  "pal": {
+   "g": "#a8a8a0",
+   "b": "#4a90e0",
+   "s": "#b4ae98",
+   "w": "#ecece4",
+   "y": "#e4d88c",
+   "e": "#000"
+  },
+  "hw": 5.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/scolopsis-monogramma/",
+  "note": "來源說縱帶有時非常淡，沒有比例，也沒說會不會快速改變"
+ },
+ {
+  "key": "n37_yellowtailmonocle",
+  "form": "幼魚（一條黑色縱帶）",
+  "kind": "age",
+  "rows": [
+   "..ddddd.s",
+   ".ggggggss",
+   "gekkkkkk.",
+   "wwsssssss",
+   "..ssss..s"
+  ],
+  "pal": {
+   "g": "#d4d8d8",
+   "s": "#dde3e7",
+   "w": "#ffffff",
+   "e": "#000",
+   "d": "#6a5a4a",
+   "k": "#2e2620"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/scolopsis-affinis/",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫；背上另外兩條暗褐色縱帶只畫得下一條（維基百科）"
+ },
+ {
+  "key": "n40_roundbellycow",
+  "form": "大洋裡的大型幼魚（半透明）",
+  "kind": "age",
+  "rows": [
+   "..h.h...",
+   ".gcggg..",
+   "gecgcgg.",
+   "gcgcggtt",
+   ".wwwwh.."
+  ],
+  "pal": {
+   "g": "#c4dcd4",
+   "c": "#a4c0bc",
+   "w": "#e4f0ec",
+   "h": "#90a8a4",
+   "t": "#dcece8",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/838",
+  "note": "來源：大洋表層的幼魚可長到 10 公分，照 10 公分算大小。只說半透明，沒說顏色；牠住在大洋表層，在礁區不一定該出現"
+ },
+ {
+  "key": "bigeyebream",
+  "form": "幼魚（三條黑鞍斑、黃尾）",
+  "kind": "age",
+  "rows": [
+   "....kkrkkr....",
+   "..kskkwkkwk..o",
+   ".seekkwkkwkyyy",
+   ".seekkwkkwky..",
+   "sskskkwkkwkyyy",
+   "..wwwwwwwww..o",
+   "....ww..ww...."
+  ],
+  "pal": {
+   "k": "#2e2824",
+   "s": "#b8bec4",
+   "w": "#eef0f0",
+   "y": "#e8c838",
+   "r": "#f0f0ec",
+   "e": "#000",
+   "o": "#e87838"
+  },
+  "hw": 7,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2756",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "bicolorblenny",
+  "form": "縱帶型（中間一條寬白帶）",
+  "kind": "morphs",
+  "rows": [
+   ".kkkkk.",
+   "ewpwwww",
+   "ggggggg"
+  ],
+  "pal": {
+   "k": "#3a2c26",
+   "p": "#e8988c",
+   "e": "#fff",
+   "w": "#f0ece4",
+   "g": "#9a9a96"
+  },
+  "hw": 3.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1903",
+  "note": "來源沒有比例"
+ },
+ {
+  "key": "bicolorblenny",
+  "form": "全身深褐型",
+  "kind": "morphs",
+  "rows": [
+   ".kkkoo.",
+   "ekpkooo",
+   "kkkkoo."
+  ],
+  "pal": {
+   "k": "#4a3a32",
+   "p": "#e8988c",
+   "o": "#4a3a32",
+   "e": "#fff"
+  },
+  "hw": 3.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1903",
+  "note": "來源沒有比例"
+ },
+ {
+  "key": "bicolorblenny",
+  "form": "黃頭型",
+  "kind": "morphs",
+  "rows": [
+   ".yykkk.",
+   "eypkkkk",
+   "yyykkk."
+  ],
+  "pal": {
+   "k": "#7a6a5a",
+   "p": "#e8988c",
+   "e": "#000",
+   "y": "#e0c048"
+  },
+  "hw": 3.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1903",
+  "note": "來源沒有比例"
+ },
+ {
+  "key": "i1_emperorshrimp",
+  "form": "背上大片白的",
+  "kind": "morphs",
+  "rows": [
+   "www",
+   "ewo"
+  ],
+  "pal": {
+   "o": "#e05a28",
+   "w": "#fff0e0",
+   "e": "#000"
+  },
+  "hw": 1.5,
+  "hh": 1,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Zenopontonia_rex",
+  "note": "來源說白色素可以擴張到蓋住大半個背；沒有比例"
+ },
+ {
+  "key": "i1_emperorshrimp",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   "owo",
+   "eoo"
+  ],
+  "pal": {
+   "o": "#ecc030",
+   "w": "#fff0e0",
+   "e": "#000"
+  },
+  "hw": 1.5,
+  "hh": 1,
+  "share": null,
+  "source": "https://eng.reeflex.net/tiere/834_Zenopontonia_rex.htm",
+  "note": "來源說非常少見"
+ },
+ {
+  "key": "i2_graeffei",
+  "form": "幼體（像多彩葉海蛞蝓）",
+  "kind": "age",
+  "rows": [
+   ".ywkywkywky.",
+   "wkwbkwbkwbkw",
+   ".wwkbwkbwkw."
+  ],
+  "pal": {
+   "k": "#16161e",
+   "w": "#eef2f4",
+   "y": "#f0c820",
+   "b": "#6a94c8"
+  },
+  "hw": 6,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Pearsonothuria",
+  "note": "來源沒有幼體的身長（只說長得比那種海蛞蝓大以後就變色），先照成體的大小畫，會偏大很多"
+ },
+ {
+  "key": "f5_orangedashgoby",
+  "form": "印度洋型（體側橘色橫紋連到下方橘帶）",
+  "kind": "morphs",
+  "rows": [
+   "..f.ffff.",
+   ".wowowowf",
+   "ebwowowof",
+   "wooooooo."
+  ],
+  "pal": {
+   "w": "#c8d0d4",
+   "o": "#f08a30",
+   "b": "#7ab4e0",
+   "f": "#ece8e0",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/7246",
+  "note": "地區差異：主圖是太平洋型，印度洋才是這一型"
+ },
+ {
+  "key": "n36_duskydotty",
+  "form": "鮮黃色型",
+  "kind": "morphs",
+  "rows": [
+   "..bbbb.",
+   "nendndt",
+   "nndndnt",
+   "..nnnn."
+  ],
+  "pal": {
+   "n": "#f0cc30",
+   "d": "#d8ac20",
+   "b": "#6aa0c8",
+   "t": "#f4dc60",
+   "e": "#1a1a1a"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3456",
+  "note": "兩型都常見（Reef Life Survey），沒有比例；黃色型在活珊瑚多的地方"
+ },
+ {
+  "key": "n36_duskydotty",
+  "form": "幼魚（灰到淡褐）",
+  "kind": "age",
+  "rows": [
+   "..aaa.",
+   "nennnt",
+   ".nnnn."
+  ],
+  "pal": {
+   "n": "#a09080",
+   "t": "#b8ac9c",
+   "e": "#000",
+   "a": "#b0a294"
+  },
+  "hw": 3,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://cob.silverchair.com/jeb/article-pdf/219/16/2545/1918282/jeb139501.pdf",
+  "note": "來源：標準體長約 4.3 公分以下是幼魚，照 4 公分算大小"
+ },
+ {
+  "key": "f1_strawberryhind",
+  "form": "黃尾型（葛摩群島）",
+  "kind": "morphs",
+  "rows": [
+   "...ororo..",
+   ".oododod.b",
+   "oeorporoyy",
+   "orporopoyy",
+   ".oorporo.b",
+   "...o..bb.."
+  ],
+  "pal": {
+   "o": "#ee8a68",
+   "r": "#c84a34",
+   "d": "#96301f",
+   "p": "#f8c8b0",
+   "b": "#a8d0f0",
+   "e": "#000",
+   "y": "#ecc850"
+  },
+  "hw": 5,
+  "hh": 3,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Cephalopholis_spiloparaea",
+  "note": "來源只說葛摩群島有些個體尾巴偏黃；別的地方不一定該出現"
+ },
+ {
+  "key": "n32_twostripegoby",
+  "form": "紅褐色縱帶型",
+  "kind": "morphs",
+  "rows": [
+   "..wkkwgg.",
+   ".egggggg.",
+   "rrrrrrrrr",
+   "wwwwwwww.",
+   ".rrrrrrrr"
+  ],
+  "pal": {
+   "g": "#c0c0b8",
+   "k": "#2a2a2a",
+   "w": "#f8f8f4",
+   "e": "#000",
+   "r": "#9a5230"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/173",
+  "note": "來源說兩條縱帶是黑、偏紅或褐橘色，沒有比例"
+ },
+ {
+  "key": "n40_ambonscorp",
+  "form": "褐色為主的",
+  "kind": "morphs",
+  "rows": [
+   ".t..t..",
+   ".trnrnt",
+   "renrnr.",
+   "nnrnrnr",
+   "trnrnr.",
+   "t..t.t."
+  ],
+  "pal": {
+   "n": "#5a4632",
+   "r": "#8a6a48",
+   "t": "#b09470",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://www.jungledragon.com/specie/7581/ambon-scorpionfish.html",
+  "note": "來源的一張照片說明寫「大部分是褐色」，沒有比例"
+ },
+ {
+  "key": "n43_cyanomos",
+  "form": "背鰭後端和尾鰭透明的",
+  "kind": "morphs",
+  "rows": [
+   "..nnnwk",
+   "enknnny",
+   "nnnnnny",
+   "..nnn.k"
+  ],
+  "pal": {
+   "n": "#4a4448",
+   "k": "#121014",
+   "w": "#f0f0f0",
+   "y": "#a8c0cc",
+   "e": "#fff"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.reeflifesurvey.com/species/neopomacentrus-cyanomos",
+  "note": "地區差異：尾鰭內緣有的透明、有的黃；沒說哪裡是哪一型"
+ },
+ {
+  "key": "n44_solorjaw",
+  "form": "幾乎全黃型",
+  "kind": "morphs",
+  "rows": [
+   ".nkndn",
+   "enwdwn",
+   "yndnd."
+  ],
+  "pal": {
+   "n": "#ecc838",
+   "d": "#d8ac28",
+   "w": "#f4e490",
+   "k": "#3a3010",
+   "y": "#e4b840",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://mapress.com/zt/article/download/zootaxa.4196.2.6/9427/9438",
+  "note": "來源說偶爾才有（少數），沒有比例"
+ },
+ {
+  "key": "falsecleaner",
+  "form": "幼魚（黑色、背上一條藍線）",
+  "kind": "age",
+  "rows": [
+   ".bbbbbb",
+   "ekkkkkk",
+   ".kkkkk."
+  ],
+  "pal": {
+   "b": "#2f7af0",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/False_cleanerfish",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "n37_bandtailgoat",
+  "form": "全身紅斑的",
+  "kind": "morphs",
+  "rows": [
+   "....kk.k..",
+   ".gsgsgsg.k",
+   "nennnnnnn.",
+   "wwwswwwwwk",
+   ".ywwwsww.w",
+   ".y..k..k.."
+  ],
+  "pal": {
+   "g": "#cc7a64",
+   "s": "#a03426",
+   "n": "#8c3a2a",
+   "k": "#4a2018",
+   "w": "#f0c8b8",
+   "y": "#f0d030",
+   "e": "#000"
+  },
+  "hw": 5,
+  "hh": 3,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/mullidae/11.html",
+  "note": "來源說顏色非常多變，身上可以是紅色或不規則的點和斑；紅褐斑在夜裡特別明顯（Fishes of Australia），所以也可能是同一隻魚會變"
+ }
+]

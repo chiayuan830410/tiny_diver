@@ -1,0 +1,571 @@
+[
+ {
+  "key": "yface",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..kwkk.",
+   ".kbkwkb",
+   "kewkbkw",
+   "kkbkwkb",
+   ".kwkbk."
+  ],
+  "pal": {
+   "k": "#141a34",
+   "w": "#f4f8ff",
+   "b": "#4a8ae8",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Pomacanthus_xanthometopon",
+  "note": "來源說長到約 7～12 公分後才開始變色，照 7 公分的大小畫；底色近黑、藍白相間的細直紋依 https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacanthidae/08.html"
+ },
+ {
+  "key": "convict",
+  "form": "夏威夷型（胸鰭下一條斜黑紋）",
+  "kind": "morphs",
+  "rows": [
+   "..gkgkgk..",
+   ".kgkgkgk.t",
+   "gegkgkgkgt",
+   "gkkkwkwkgt",
+   ".wkkwkwk.t",
+   "..wkwkwk.."
+  ],
+  "pal": {
+   "g": "#ccd2b8",
+   "w": "#f2f2ea",
+   "k": "#2c2c28",
+   "t": "#b4baa2",
+   "e": "#000"
+  },
+  "hw": 5.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://marinelifephotography.com/fishes/surgeonfishes/acanthurus-triostegus.htm",
+  "note": "只有夏威夷的族群是這樣，其他地方胸鰭基部只有一兩個點"
+ },
+ {
+  "key": "convict",
+  "form": "剛沉降的幼魚（還沒有直紋）",
+  "kind": "age",
+  "rows": [
+   ".gggt",
+   "eggg.",
+   ".wwgt"
+  ],
+  "pal": {
+   "g": "#ccd2c4",
+   "w": "#f0f2ee",
+   "t": "#b4baa8",
+   "e": "#000"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://animaldiversity.org/accounts/Acanthurus_triostegus/",
+  "note": "只說幼魚一開始沒有直紋；大小照 Fishes of Australia 照片說明的 2 公分剛沉降個體畫，銀白的底色是 Claude 訂的"
+ },
+ {
+  "key": "longnoseparrot",
+  "form": "終期雄魚",
+  "kind": "sex",
+  "rows": [
+   "....bbbbbbb...",
+   "..gogogogogg.b",
+   ".ggegogogogobb",
+   "ogogogogogogbb",
+   "..gggggggg...b"
+  ],
+  "pal": {
+   "g": "#a4d0bc",
+   "o": "#e8b080",
+   "b": "#6cb8cc",
+   "e": "#000"
+  },
+  "hw": 7.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/397"
+ },
+ {
+  "key": "longnoseparrot",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "....wwwwwww...",
+   "..wwwwwwwwww.w",
+   ".ooeooooooookw",
+   "wooooooooooowk",
+   "..wwwwwwww...w"
+  ],
+  "pal": {
+   "w": "#e8e0d0",
+   "o": "#ec8a34",
+   "k": "#141414",
+   "e": "#000"
+  },
+  "hw": 7.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/397",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "n37_spanishflag",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...wwwwww...",
+   "..kkkkkkk..w",
+   ".wwwwwwwww.w",
+   "kekkkkkkkkww",
+   "wwwwwwwwwwww",
+   ".kkkkkkkkk.w",
+   "...ww..ww..."
+  ],
+  "pal": {
+   "k": "#3a2a20",
+   "w": "#f2f0ea",
+   "e": "#000"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/552",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "i2_chocchip",
+  "form": "紅褐色型",
+  "kind": "morphs",
+  "rows": [
+   "....cc....",
+   "....kc....",
+   "ckcccckckc",
+   ".ccckcccc.",
+   "..cckkcc..",
+   ".ckc..ckc.",
+   ".cc....cc."
+  ],
+  "pal": {
+   "c": "#b04a30",
+   "k": "#20120e"
+  },
+  "hw": 5.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Protoreaster_nodosus",
+  "note": "來源說通常是紅或褐色的，主圖的淡黃褐色是「有些」"
+ },
+ {
+  "key": "i2_chocchip",
+  "form": "橘色型",
+  "kind": "morphs",
+  "rows": [
+   "....cc....",
+   "....kc....",
+   "ckcccckckc",
+   ".ccckcccc.",
+   "..cckkcc..",
+   ".ckc..ckc.",
+   ".cc....cc."
+  ],
+  "pal": {
+   "c": "#ec8c54",
+   "k": "#3a2018"
+  },
+  "hw": 5.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://www.nparks.gov.sg/florafaunaweb/fauna/4/3/435"
+ },
+ {
+  "key": "duskyparrot",
+  "form": "初期（雌魚）",
+  "kind": "sex",
+  "rows": [
+   "...rrrrrrr..",
+   "..rrwkkwwk.r",
+   ".grrkwwkkwwr",
+   "gegrwkkwwkrr",
+   "grrrkwwkkwwr",
+   "..rrrrrrrr.r",
+   "....rrrrr..."
+  ],
+  "pal": {
+   "r": "#a04438",
+   "g": "#2a6048",
+   "k": "#3a2620",
+   "w": "#d8ccc0",
+   "e": "#000"
+  },
+  "hw": 6.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/926"
+ },
+ {
+  "key": "duskyparrot",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".gogo.",
+   "egogkw",
+   "kdkdkw",
+   ".kkk.."
+  ],
+  "pal": {
+   "g": "#7c8450",
+   "o": "#5c6238",
+   "k": "#2c201c",
+   "d": "#e8e4d0",
+   "w": "#f4f0e4",
+   "e": "#000"
+  },
+  "hw": 3.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/926",
+  "note": "來源寫 1～4 公分的幼魚是這個樣子，照 3 公分的大小畫"
+ },
+ {
+  "key": "anthias",
+  "form": "雄魚",
+  "kind": "sex",
+  "rows": [
+   "..rmmm.m",
+   "memmmmm.",
+   ".mooamm.",
+   "..mbb..m"
+  ],
+  "pal": {
+   "m": "#d85a9c",
+   "o": "#ff9a5c",
+   "a": "#d02838",
+   "b": "#5a78d8",
+   "r": "#e87ab4",
+   "e": "#000"
+  },
+  "hw": 4.0,
+  "hh": 2.0,
+  "share": 0.12,
+  "source": "https://en.wikipedia.org/wiki/Sea_goldie",
+  "note": "一隻雄魚帶約 5～10 隻雌魚，換算雄魚約佔 9%～17%；第一根長的是背鰭第 3 棘"
+ },
+ {
+  "key": "f4_shrimpfish",
+  "form": "海草型（黃綠色、縱線模糊）",
+  "kind": "morphs",
+  "rows": [
+   ".t.",
+   "fkb",
+   "skb",
+   "skb",
+   "skb",
+   ".eb",
+   ".k.",
+   ".s."
+  ],
+  "pal": {
+   "s": "#c8cc84",
+   "b": "#96a04c",
+   "f": "#b0b470",
+   "t": "#74803c",
+   "k": "#7a7a3a",
+   "e": "#000"
+  },
+  "hw": 1.5,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3163",
+  "note": "住在海草床的個體"
+ },
+ {
+  "key": "n35_fivefingerrazor",
+  "form": "初期（雌魚）",
+  "kind": "sex",
+  "rows": [
+   ".ggggggg.",
+   "geggggggt",
+   "ggwrwrgtt",
+   "glwwrwllt",
+   "..lllll.."
+  ],
+  "pal": {
+   "g": "#aaa8a8",
+   "l": "#d8d4d2",
+   "w": "#fafafa",
+   "r": "#dc8078",
+   "t": "#c4c0be",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/297",
+  "note": "來源說一隻雄魚的地盤裡有很多雌魚，所以雌魚比雄魚多，但沒有比例"
+ },
+ {
+  "key": "dashdot",
+  "form": "深水紅色型",
+  "kind": "morphs",
+  "rows": [
+   "...yyyyyyy...w",
+   "..yyyyyyyyy.ww",
+   ".kekkkkkkkywkw",
+   "kwwwwwwwwwwwww",
+   ".b.wwwwwwww..w"
+  ],
+  "pal": {
+   "y": "#e8c890",
+   "k": "#c03428",
+   "w": "#f4e8e0",
+   "b": "#e8dca8",
+   "e": "#fff"
+  },
+  "hw": 7.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/586",
+  "note": "住得比較深的個體縱帶和圓點是紅色"
+ },
+ {
+  "key": "f1_paletailchromis",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..dsdy.y",
+   "sekskdy.",
+   "sskskdw.",
+   ".sksdsy.",
+   "..dsdy.y"
+  ],
+  "pal": {
+   "d": "#46546a",
+   "s": "#7c8ea4",
+   "k": "#15181e",
+   "w": "#dfe4e2",
+   "y": "#f0d048",
+   "e": "#000"
+  },
+  "hw": 4.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/331",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "f1_paletailchromis",
+  "form": "深色尾巴型",
+  "kind": "morphs",
+  "rows": [
+   "..dsds.w",
+   "sekskdww",
+   "sskskdw.",
+   ".sksdsww",
+   "..dsd..w"
+  ],
+  "pal": {
+   "d": "#46546a",
+   "s": "#66788f",
+   "k": "#15181e",
+   "w": "#1c2028",
+   "e": "#000"
+  },
+  "hw": 4.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/331",
+  "note": "有些成魚尾巴是黑的"
+ },
+ {
+  "key": "n31_johnstonianus",
+  "form": "夏威夷型（橄欖綠、沒有黑寬帶）",
+  "kind": "morphs",
+  "rows": [
+   "..yyygg.",
+   ".yyygggd",
+   "yeyygggd",
+   ".yyygggd",
+   "..yyygg."
+  ],
+  "pal": {
+   "y": "#98a060",
+   "g": "#74784e",
+   "d": "#56564a",
+   "e": "#1c46b0"
+  },
+  "hw": 4.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://marinelifephotography.com/fishes/damselfishes/plectroglyphidodon-johnstonianus.htm",
+  "note": "夏威夷的個體後段常常沒有黑寬帶（https://scuba.spanglers.com/species/plectroglyphidodon-johnstonianus）"
+ },
+ {
+  "key": "n31_johnstonianus",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..bbbbb.",
+   ".yyyyyyy",
+   "yeybyyyy",
+   ".yyyyyyy",
+   "..bbbbb."
+  ],
+  "pal": {
+   "y": "#dce08c",
+   "b": "#5cb0f0",
+   "e": "#1c46b0"
+  },
+  "hw": 4.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://marinelifephotography.com/fishes/damselfishes/plectroglyphidodon-johnstonianus.htm",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "n32_amethystanthias",
+  "form": "雄魚",
+  "kind": "sex",
+  "rows": [
+   "..vvvrr.v",
+   ".vvovkvv.",
+   "veooovvv.",
+   ".lkllovv.",
+   "...vvv..v"
+  ],
+  "pal": {
+   "v": "#8c50cc",
+   "l": "#a47cdc",
+   "r": "#d83a5c",
+   "o": "#f09048",
+   "k": "#4a2a7c",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reefbuilders.com/2015/03/18/awesome-fish-spotlight-tuka-pascalus",
+  "note": "背鰭後段紅色、眼後橘色紋另見 https://qualitymarine.com/quality-marine/fish/anthias/mirolabrichthys/pascalus-purple-11050"
+ },
+ {
+  "key": "n32_amethystanthias",
+  "form": "日本黃尾型雄魚",
+  "kind": "morphs",
+  "rows": [
+   "..vvvrr.y",
+   ".vvvvvvy.",
+   "veooovvy.",
+   ".lllllvy.",
+   "...vvv..y"
+  ],
+  "pal": {
+   "v": "#8c50cc",
+   "l": "#a47cdc",
+   "r": "#d83a5c",
+   "o": "#f09048",
+   "y": "#f4d048",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reefbuilders.com/2015/03/18/awesome-fish-spotlight-tuka-pascalus",
+  "note": "主要在琉球一帶"
+ },
+ {
+  "key": "mappuffer",
+  "form": "深色型",
+  "kind": "morphs",
+  "rows": [
+   "....gkggkgg....",
+   "..kggkgkggkgg..",
+   ".gkgkgkgkgkgkg.",
+   "ggkekgkkgkggkgt",
+   "gkgkgkkkkgkggkt",
+   ".ggkgkkkgkgkg.t",
+   ".wwwwwkwwkwww..",
+   "..wwkwwwkkwww..",
+   "....wwwwwww...."
+  ],
+  "pal": {
+   "g": "#6e6858",
+   "k": "#16140f",
+   "w": "#c8c0a4",
+   "t": "#4c483c",
+   "e": "#fff"
+  },
+  "hw": 7.5,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/848",
+  "note": "來源只寫底色從黃灰到深色，沒有比例"
+ },
+ {
+  "key": "n41_pardalis",
+  "form": "沒有深色斑的",
+  "kind": "morphs",
+  "rows": [
+   ".bdbbdbb.",
+   "bwbbwbdbb",
+   ".bbwbbwb."
+  ],
+  "pal": {
+   "b": "#b8a888",
+   "w": "#e2dccc",
+   "d": "#a08e70"
+  },
+  "hw": 4.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://mexican-fish.com/leopard-sea-cucumber",
+  "note": "來源說大部分有成對的深色斑，少數沒有"
+ },
+ {
+  "key": "purpleanthias",
+  "form": "雄魚",
+  "kind": "sex",
+  "rows": [
+   "..ppk.p",
+   "yepppp.",
+   ".ypppp.",
+   "..pp..p"
+  ],
+  "pal": {
+   "p": "#c048cc",
+   "y": "#f0d070",
+   "k": "#5a1a78",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4403"
+ },
+ {
+  "key": "needle",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "......kkk.",
+   "jjjebbbbkt",
+   ".jjsssss.t"
+  ],
+  "pal": {
+   "j": "#8aa0a8",
+   "b": "#1e4460",
+   "s": "#dce6ec",
+   "t": "#28506c",
+   "k": "#101418",
+   "e": "#000"
+  },
+  "hw": 5.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/977",
+  "note": "約 20 公分以下背鰭後段有一片黑色高起，長大就不見；照 20 公分的大小畫"
+ }
+]

@@ -1,0 +1,260 @@
+[
+ {
+  "key": "yface",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚近黑色、有很多藍白細直紋，長到約 7～12 公分後慢慢變成成魚的樣子",
+  "drawn": "成魚：黃邊藍鱗、黃色眼罩、藍色下臉",
+  "source": "https://en.wikipedia.org/wiki/Pomacanthus_xanthometopon"
+ },
+ {
+  "key": "convict",
+  "changes": [
+   "daynight",
+   "age",
+   "morphs"
+  ],
+  "note": "有研究記錄幼魚夜裡是另一種花紋（只查到文獻標題，沒查到細節）；剛沉降的幼魚還沒有直紋；夏威夷族群胸鰭下是一條斜黑紋，別處是一兩個點；繁殖時也有另一種體色（只有照片說明）",
+  "drawn": "成魚白天：淺綠灰底黑直紋",
+  "source": "https://animaldiversity.org/accounts/Acanthurus_triostegus/"
+ },
+ {
+  "key": "longnoseparrot",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "初期（雌魚）淺灰到淺褐、黃尾；終期雄魚淡藍綠、鱗片邊緣橘色；幼魚偏白、一條寬橘色縱帶、尾柄一個黑點",
+  "drawn": "初期（SPEC 寫的淺灰、黃尾）",
+  "source": "https://fishesofaustralia.net.au/home/species/397"
+ },
+ {
+  "key": "n33_lissocarcinus",
+  "changes": [],
+  "note": "",
+  "drawn": "成體：紅褐色殼帶大塊白斑",
+  "source": "https://eng.reeflex.net/tiere/2486_Lissocarcinus_laevis.htm"
+ },
+ {
+  "key": "n37_spanishflag",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚中間一條白色寬縱帶，上下是深褐到黑色的縱帶",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/552"
+ },
+ {
+  "key": "n42_pinkray",
+  "changes": [],
+  "note": "",
+  "drawn": "成體：灰褐到褐粉紅色，尾刺之後的尾巴深灰到黑色",
+  "source": "https://en.wikipedia.org/wiki/Pink_whipray"
+ },
+ {
+  "key": "n43_canaliculatus",
+  "changes": [
+   "fast"
+  ],
+  "note": "受驚或受傷時變成深淺褐色和米色的斑駁、6～7 條斜的暗區",
+  "drawn": "成魚平常的綠灰色帶淡藍白點",
+  "source": "https://fishbase.se/summary/4456"
+ },
+ {
+  "key": "n32_orangelinedcard",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/4210"
+ },
+ {
+  "key": "n43_xanthopterus",
+  "changes": [
+   "fast"
+  ],
+  "note": "能很快從均勻的紫灰色變成深黃灰和淡藍灰交錯的不規則縱帶；另有資料說體色會隨年齡改變，但沒寫幼魚的樣子，所以沒有另外畫",
+  "drawn": "成魚均勻的紫灰色",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/acanthuridae/08.html"
+ },
+ {
+  "key": "i2_chocchip",
+  "changes": [
+   "morphs"
+  ],
+  "note": "個體顏色不同：通常紅或褐色，也有淡黃褐、橘、粉紅、米色；沒查到幼體的顏色",
+  "drawn": "淡黃褐色型（SPEC 寫的）",
+  "source": "https://en.wikipedia.org/wiki/Protoreaster_nodosus"
+ },
+ {
+  "key": "f2_ringtailcard",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：銅金色、臉上藍線、尾柄一圈黑環",
+  "source": "https://fishesofaustralia.net.au/home/species/4466"
+ },
+ {
+  "key": "duskyparrot",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "雄魚前半深紫紅、後半偏綠；雌魚頭、腹和鰭偏紅，身側有波浪狀深淺條紋；幼魚下半深色帶白點、上半橄欖綠雜斑、尾鰭基部白色",
+  "drawn": "終期雄魚（SPEC 寫的）",
+  "source": "https://fishesofaustralia.net.au/home/species/926"
+ },
+ {
+  "key": "f1_blacktailhumbug",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2325"
+ },
+ {
+  "key": "n31_fuscescens",
+  "changes": [
+   "fast",
+   "daynight"
+  ],
+  "note": "夜裡和受威脅時變成斑駁花紋",
+  "drawn": "成魚白天平常的樣子",
+  "source": "https://fishesofaustralia.net.au/home/species/4734"
+ },
+ {
+  "key": "n39_thenus",
+  "changes": [],
+  "note": "",
+  "drawn": "成體",
+  "source": "https://enature.qa/specie/thenus-orientalis"
+ },
+ {
+  "key": "hermit",
+  "changes": [],
+  "note": "",
+  "drawn": "成體：鮮紅色、黑圈白點",
+  "source": "https://en.wikipedia.org/wiki/Dardanus_megistos"
+ },
+ {
+  "key": "anthias",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌魚金橘色、眼下一條紫紋；雄魚紫紅到桃紅色、胸鰭一塊紅斑、背鰭第 3 棘很長。雌魚會變成雄魚",
+  "drawn": "雌魚（一群裡佔多數）",
+  "source": "https://fishesofaustralia.net.au/home/species/4402"
+ },
+ {
+  "key": "f1_ternatechromis",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/327"
+ },
+ {
+  "key": "f4_shrimpfish",
+  "changes": [
+   "morphs"
+  ],
+  "note": "住海草床的偏黃綠色、縱線模糊；住沙地碎石的較淡、縱線黑色",
+  "drawn": "淡色、黑色縱線的樣子",
+  "source": "https://fishesofaustralia.net.au/home/species/3163"
+ },
+ {
+  "key": "n35_fivefingerrazor",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚頭後有幾個相疊的紅點；雌魚沒有，體側下方一大塊白色、鱗片邊緣紅色",
+  "drawn": "雄魚（SPEC 寫的）",
+  "source": "https://fishesofaustralia.net.au/home/species/297"
+ },
+ {
+  "key": "dashdot",
+  "changes": [
+   "morphs"
+  ],
+  "note": "住得較深的個體縱帶和圓點是紅色",
+  "drawn": "淺水的黑色縱帶型",
+  "source": "https://fishesofaustralia.net.au/home/species/586"
+ },
+ {
+  "key": "f1_paletailchromis",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "幼魚尾鰭上下葉和背鰭、臀鰭後端黃色；有些成魚尾巴是黑色",
+  "drawn": "白尾成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/331"
+ },
+ {
+  "key": "n31_johnstonianus",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "印度太平洋的成魚黃色帶黑寬帶；夏威夷的橄欖綠、常沒有黑寬帶；幼魚淡黃綠色帶亮藍紋",
+  "drawn": "印度太平洋的成魚",
+  "source": "https://marinelifephotography.com/fishes/damselfishes/plectroglyphidodon-johnstonianus.htm"
+ },
+ {
+  "key": "n31_leucopareius",
+  "changes": [],
+  "note": "unknown：查過的頁面只寫頭後的白橫帶，沒有寫幼魚或其他體色",
+  "drawn": "成魚",
+  "source": "https://www.fishbase.se/summary/SpeciesSummary.php?id=4737"
+ },
+ {
+  "key": "n32_amethystanthias",
+  "changes": [
+   "sex",
+   "morphs"
+  ],
+  "note": "雌魚整隻紫色；雄魚背鰭後段帶紅色、眼後有橘紋，尾鰭有長絲；日本（琉球）有黃尾的",
+  "drawn": "雌魚",
+  "source": "https://reefbuilders.com/2015/03/18/awesome-fish-spotlight-tuka-pascalus"
+ },
+ {
+  "key": "mappuffer",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色從黃灰到深色都有；沒查到幼魚的樣子",
+  "drawn": "淺灰色型的成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/848"
+ },
+ {
+  "key": "n41_pardalis",
+  "changes": [
+   "morphs"
+  ],
+  "note": "大部分背上有成對的深色斑，少數沒有",
+  "drawn": "有兩排深色斑的",
+  "source": "https://mexican-fish.com/leopard-sea-cucumber"
+ },
+ {
+  "key": "purpleanthias",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌魚背上一條黃帶延伸到尾鰭上下葉；雄魚沒有黃帶，吻和下巴偏黃、背鰭後段一塊深色斑",
+  "drawn": "雌魚",
+  "source": "https://fishesofaustralia.net.au/home/species/4403"
+ },
+ {
+  "key": "needle",
+  "changes": [
+   "age"
+  ],
+  "note": "約 20 公分以下的幼魚背鰭後段有一片黑色高起，長大就不見",
+  "drawn": "成魚",
+  "source": "https://www.fishbase.se/summary/977"
+ },
+ {
+  "key": "n42_flatneedle",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：深藍背、銀白腹、體側 12～14 條黑橫斑",
+  "source": "https://www.fishbase.se/summary/972"
+ }
+]

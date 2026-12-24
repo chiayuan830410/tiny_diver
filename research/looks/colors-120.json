@@ -1,0 +1,256 @@
+[
+ {
+  "key": "n44_stripey",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色通常是黃色，有時是白色",
+  "drawn": "成魚：鮮黃底、斜的黑縱紋",
+  "source": "https://fishesofaustralia.net.au/home/species/525"
+ },
+ {
+  "key": "n34_almaco",
+  "changes": [
+   "age"
+  ],
+  "note": "20 公分以下的幼魚身上有七條深色橫帶；眼睛到背鰭的深色斜帶隨年齡變淡",
+  "drawn": "成魚：橄欖藍綠色背、銀白腹、眼睛到背鰭一條深色斜帶",
+  "source": "https://fishesofaustralia.net.au/home/species/1663"
+ },
+ {
+  "key": "clowncoris",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚白底、背上兩塊橘紅斑和眼斑；雌魚前半淺灰帶深紅小點、後半深灰、中間一條白帶；雄魚深綠",
+  "drawn": "雄魚（終期相）：深藍綠色、額頭隆起、胸鰭後一條淺綠帶",
+  "source": "https://fishesofaustralia.net.au/home/species/2282"
+ },
+ {
+  "key": "twoline",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚上半身黑黃縱紋（斐濟的幼魚全身黃），模仿有毒牙的䲁",
+  "drawn": "成魚：深灰頭背、鑲黑邊的白色斜帶、黃色背鰭前段",
+  "source": "https://fishbase.se/summary/5885"
+ },
+ {
+  "key": "waspfish",
+  "changes": [
+   "morphs"
+  ],
+  "note": "體色從奶油色到深褐，帶紅或黃的色調，常有白斑；額頭和吻常是白的",
+  "drawn": "褐色、白臉的成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/3205"
+ },
+ {
+  "key": "n33_archaster",
+  "changes": [
+   "morphs"
+  ],
+  "note": "灰色或褐色、有深淺塊斑，有的排成人字形",
+  "drawn": "灰褐色、中間較深",
+  "source": "https://en.wikipedia.org/wiki/Archaster_typicus"
+ },
+ {
+  "key": "n34_dorysnap",
+  "changes": [
+   "morphs"
+  ],
+  "note": "有些個體上半身和尾巴是鮮黃色",
+  "drawn": "成魚：淺色底、黃色細縱紋、側線上一塊方形黑斑",
+  "source": "https://en.wikipedia.org/wiki/Lutjanus_fulviflamma"
+ },
+ {
+  "key": "n36_ocellateddragonet",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚第一背鰭高、有 3～4 個眼斑、基部橘色；雌魚第一背鰭低、黑色白邊",
+  "drawn": "雄魚：褐色斑駁、帆一樣的高背鰭",
+  "source": "https://media.eol.org/pages/222970/articles"
+ },
+ {
+  "key": "n39_orbicularis",
+  "changes": [
+   "morphs"
+  ],
+  "note": "兩種色型：紅褐底白斑、白或淡黃底紅褐斑；底色通常跟寄主海參一樣；脫殼時顏色和花紋會變",
+  "drawn": "紅褐底白斑",
+  "source": "https://en.wikipedia.org/wiki/Lissocarcinus_orbicularis"
+ },
+ {
+  "key": "n42_redray",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：褐色、眼前和體盤邊緣橘黃色、尾巴後段近黑",
+  "source": "https://en.wikipedia.org/wiki/Hemitrygon_akajei"
+ },
+ {
+  "key": "n45_galaxea",
+  "changes": [
+   "morphs"
+  ],
+  "note": "群體從綠、灰到紅褐色；觸手尖端多半白色",
+  "drawn": "綠色型、觸手尖端白色",
+  "source": "https://en.wikipedia.org/wiki/Galaxea_fascicularis"
+ },
+ {
+  "key": "n42_skipjack",
+  "changes": [
+   "fast"
+  ],
+  "note": "會短暫出現直的深色橫帶（來源沒寫出現的時機和多快消失）",
+  "drawn": "平常的樣子：深紫藍色背、銀色腹部上斷續的深色縱帶",
+  "source": "https://archive.org/download/biostor-234610/biostor-234610.pdf"
+ },
+ {
+  "key": "n40_shorttailpipe",
+  "changes": [
+   "morphs"
+  ],
+  "note": "從偏白、綠、灰、褐到黑，一色或帶斑點、斑塊、橫帶，常跟周圍很像",
+  "drawn": "褐色、背上幾塊淺色鞍斑、頭抬起來",
+  "source": "https://fishesofaustralia.net.au/home/species/3196"
+ },
+ {
+  "key": "snakeeel",
+  "changes": [
+   "age"
+  ],
+  "note": "年紀大的成魚在環紋之間常多出圓黑斑",
+  "drawn": "成魚：米白底、25～32 條黑環（圖上只畫得下 6 條）",
+  "source": "https://fishesofaustralia.net.au/home/species/2898"
+ },
+ {
+  "key": "cowtail",
+  "changes": [],
+  "note": "",
+  "drawn": "灰褐色、尾巴下一片黑色寬皮褶（來源說體色從灰褐到黑，沒有寫成分開的色型）",
+  "source": "https://en.wikipedia.org/wiki/Cowtail_stingray"
+ },
+ {
+  "key": "i2_helmet",
+  "changes": [],
+  "note": "",
+  "drawn": "淡橘色殼、角狀瘤、鮮橘色殼底",
+  "source": "https://en.wikipedia.org/wiki/Cassis_cornuta"
+ },
+ {
+  "key": "n40_yellowbandpipe",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚會有橘色紋和亮藍色小點；求偶時肛環腹面一塊深藍或黑斑",
+  "drawn": "黃褐相間的橫紋、紅色吻",
+  "source": "https://en.wikipedia.org/wiki/Corythoichthys_flavofasciatus"
+ },
+ {
+  "key": "stonefish",
+  "changes": [
+   "morphs"
+  ],
+  "note": "從淺褐到深褐、橘、粉紅，常混雜黃、橘、紅色塊",
+  "drawn": "灰褐色帶紅、黃斑塊",
+  "source": "https://fishesofaustralia.net.au/home/species/3341"
+ },
+ {
+  "key": "n34_bridledtrigger",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚沙色、很多黑細縱紋；雄魚從嘴往後一條黃帶，雌魚只有下唇黃",
+  "drawn": "雄魚：深褐色、嘴往後一條黃帶、背鰭和臀鰭黑邊",
+  "source": "https://fishesofaustralia.net.au/home/species/774"
+ },
+ {
+  "key": "n37_snoutspotgr",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：淺色底、密的褐色多邊形斑、背上和尾柄共四塊黑鞍斑",
+  "source": "https://en.wikipedia.org/wiki/Epinephelus_spilotoceps"
+ },
+ {
+  "key": "sgt",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚求偶期變金色，護卵時退掉",
+  "drawn": "成魚平常的樣子：銀白底、黑橫帶、尾鰭上下葉各一條黑帶",
+  "source": "https://en.wikipedia.org/wiki/Abudefduf_sexfasciatus"
+ },
+ {
+  "key": "n39_harpax",
+  "changes": [],
+  "note": "",
+  "drawn": "淡黃褐色、每節後緣深褐、尾節一對深色斑",
+  "source": "https://www.eol.org/pages/4289984/articles"
+ },
+ {
+  "key": "paddletail",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "成魚有紅色也有灰色；幼魚灰色、尾柄一塊大黑斑、尾鰭黃色",
+  "drawn": "紅色的成魚、深色的槳狀尾巴",
+  "source": "https://fishesofaustralia.net.au/home/species/557"
+ },
+ {
+  "key": "n34_japwobbe",
+  "changes": [],
+  "note": "",
+  "drawn": "淺褐底、深褐鞍斑、淺色小點、嘴邊皮瓣",
+  "source": "https://www.sharksandrays.com/japanese-wobbegong"
+ },
+ {
+  "key": "radiallion",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：深紅褐色寬帶、白色細線、尾柄兩條白色橫線",
+  "source": "https://reeflifesurvey.com/species/pterois-radiata/"
+ },
+ {
+  "key": "copperband",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（幼魚跟成魚很像）：白底、橘色帶、背鰭眼斑、尾柄黑帶",
+  "source": "https://en.wikipedia.org/wiki/Copperband_butterflyfish"
+ },
+ {
+  "key": "n37_hexagr",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：褐色六角形斑、白點、背上黑鞍斑",
+  "source": "https://reeflifesurvey.com/species/epinephelus-hexagonatus/"
+ },
+ {
+  "key": "flying",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚淺色、有深色橫帶",
+  "drawn": "成魚：深藍背、銀白腹、灰色的胸鰭和尾鰭",
+  "source": "https://fishesofaustralia.net.au/home/species/4081"
+ },
+ {
+  "key": "saddle",
+  "changes": [
+   "morphs",
+   "fast"
+  ],
+  "note": "從深褐到橘黃，跟寄主海葵有關；水族箱裡換寄主後幾小時內會變深或變淺",
+  "drawn": "深褐色、兩條白帶（後一條是斜的鞍斑）",
+  "source": "https://en.wikipedia.org/wiki/Amphiprion_polymnus"
+ },
+ {
+  "key": "mimicfile",
+  "changes": [],
+  "note": "",
+  "drawn": "白底、黑色鞍斑、黃尾巴",
+  "source": "https://en.wikipedia.org/wiki/Paraluteres_prionurus"
+ }
+]

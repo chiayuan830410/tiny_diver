@@ -1,0 +1,703 @@
+[
+ {
+  "key": "n44_stripey",
+  "form": "白底黑紋型",
+  "kind": "morphs",
+  "rows": [
+   "..kyyk..",
+   ".yykkyyk",
+   "ekyyykky",
+   ".kkyyyky",
+   "..ykky.."
+  ],
+  "pal": {
+   "y": "#f0efe4",
+   "k": "#1a1a1a",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Microcanthus_strigatus",
+  "note": "來源說黑黃斜紋「有時是白的」，來源沒有寫比例"
+ },
+ {
+  "key": "n34_almaco",
+  "form": "幼魚（七條深色橫帶）",
+  "kind": "age",
+  "rows": [
+   "....ff....",
+   ".bkbkbkb.t",
+   "bekbkbkbt.",
+   ".kskskss.t",
+   "....ff...."
+  ],
+  "pal": {
+   "b": "#a8a464",
+   "f": "#3e5450",
+   "k": "#4a4c34",
+   "s": "#d8d8bc",
+   "t": "#46605c",
+   "e": "#000"
+  },
+  "hw": 5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1663",
+  "note": "來源：20 公分以下的幼魚有七條深色橫帶（10 像素寬畫不下七條，畫三條）；照 20 公分算大小。底色來源沒寫，偏黃是 Claude 訂的 ※"
+ },
+ {
+  "key": "clowncoris",
+  "form": "雌魚（初期相）",
+  "kind": "sex",
+  "rows": [
+   "......ssssdddddddd...",
+   "...wwswwwsldddddddd..",
+   ".wwswwswwwllddddddddt",
+   "wwwewwwswwllddddddddt",
+   "wwswwswwswllddddddddt",
+   ".wwwwwwwwwllddddddddt",
+   "..wwswwswwldddddddddt",
+   "...wwwwwwwldddddddd..",
+   "......ww...dddddd...."
+  ],
+  "pal": {
+   "d": "#4a5052",
+   "l": "#f4f4ee",
+   "t": "#5c6668",
+   "e": "#d08020",
+   "w": "#cfd0c4",
+   "s": "#7a2c28"
+  },
+  "hw": 10.5,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2282",
+  "note": ""
+ },
+ {
+  "key": "clowncoris",
+  "form": "幼魚（白底、背上兩塊橘紅斑）",
+  "kind": "age",
+  "rows": [
+   "......wkwwwwwkww.....",
+   "...wwwwkwwwwwkwwww...",
+   ".wwkwwooowwwooowwww..",
+   "wwwekwwoowwwwoowwwwww",
+   "wwkwwkwwwwwwwwwwwkwww",
+   "wwwwkwwwwwwwwwwwwwwww",
+   "..wwwwwwwwwwwwwwwww..",
+   "....wwwwwwwwwwwww....",
+   "......ww...wwwww....."
+  ],
+  "pal": {
+   "e": "#000",
+   "w": "#f2efe6",
+   "k": "#1a1a1a",
+   "o": "#f0702c"
+  },
+  "hw": 10.5,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2282",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫（實際上小很多）"
+ },
+ {
+  "key": "twoline",
+  "form": "幼魚（黑黃縱紋）",
+  "kind": "age",
+  "rows": [
+   "...kkkk..",
+   ".yyyyyykt",
+   "kekkkkkk.",
+   ".yyyyyyyt",
+   ".wwwwwwwt",
+   "...w.w..."
+  ],
+  "pal": {
+   "y": "#f0d030",
+   "k": "#1a1a1a",
+   "w": "#f4f4f0",
+   "t": "#e8e4d0",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/618",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "twoline",
+  "form": "斐濟的幼魚（全身黃）",
+  "kind": "age",
+  "rows": [
+   "...yyyy..",
+   ".yyyyyyyy",
+   "yeyyyyyy.",
+   ".yyyyyyyy",
+   ".yyyyyyyy",
+   "...y.y..."
+  ],
+  "pal": {
+   "y": "#f0d030",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Scolopsis_bilineata",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫；只在斐濟"
+ },
+ {
+  "key": "waspfish",
+  "form": "奶油色型",
+  "kind": "morphs",
+  "rows": [
+   ".nknn...",
+   "wnnnknk.",
+   "wennnnnt",
+   "wnnwknnt",
+   "..nn.k.."
+  ],
+  "pal": {
+   "n": "#d8c49c",
+   "k": "#a8804c",
+   "w": "#f8f4e8",
+   "t": "#c0a878",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Ablabys_taenianotus",
+  "note": "來源說體色從奶油色到深褐，來源沒有寫比例"
+ },
+ {
+  "key": "waspfish",
+  "form": "深褐色、有白斑型",
+  "kind": "morphs",
+  "rows": [
+   ".nknn...",
+   "wnnnknk.",
+   "wennwnnt",
+   "wnnnknwt",
+   "..nn.k.."
+  ],
+  "pal": {
+   "n": "#5a3820",
+   "k": "#3a2214",
+   "w": "#f0e8d8",
+   "t": "#4a2e1a",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3205",
+  "note": "來源沒有寫比例"
+ },
+ {
+  "key": "n33_archaster",
+  "form": "褐色、深淺塊斑型",
+  "kind": "morphs",
+  "rows": [
+   "..n..",
+   "gngng",
+   ".g.n."
+  ],
+  "pal": {
+   "g": "#b89870",
+   "n": "#5e4028"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Archaster_typicus",
+  "note": "來源說灰色或褐色、有深淺塊斑（有時排成人字形），來源沒有寫比例"
+ },
+ {
+  "key": "n34_dorysnap",
+  "form": "上半身和尾巴鮮黃型",
+  "kind": "morphs",
+  "rows": [
+   "....yyyyyy...",
+   "..yyyyyyyy..y",
+   ".yyyyyykkyyyy",
+   "yeyyyyykkyyy.",
+   "wwwwwwwwwwwyy",
+   ".yyyyyyyyy..y",
+   "...yy..yy...."
+  ],
+  "pal": {
+   "y": "#f8d428",
+   "k": "#111",
+   "w": "#f4eedc",
+   "e": "#000"
+  },
+  "hw": 6.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Lutjanus_fulviflamma",
+  "note": "來源說「有些個體」，來源沒有寫比例"
+ },
+ {
+  "key": "n36_ocellateddragonet",
+  "form": "雌魚（第一背鰭低、黑色白邊）",
+  "kind": "sex",
+  "rows": [
+   "..www..",
+   "..kkkdd",
+   ".ennwnt",
+   "nnwnmnt",
+   ".pp.n.."
+  ],
+  "pal": {
+   "n": "#8a6a48",
+   "m": "#5e4228",
+   "w": "#f0e8c8",
+   "k": "#1c1a30",
+   "d": "#b89468",
+   "p": "#c8a070",
+   "t": "#a88860",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://media.eol.org/pages/222970/articles",
+  "note": ""
+ },
+ {
+  "key": "n39_orbicularis",
+  "form": "白底紅褐斑型",
+  "kind": "morphs",
+  "rows": [
+   ".rwr.",
+   "erwrw",
+   ".r.r."
+  ],
+  "pal": {
+   "r": "#f0e8d0",
+   "w": "#9a3a28",
+   "e": "#111111"
+  },
+  "hw": 2.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Lissocarcinus_orbicularis",
+  "note": "底色通常跟寄主海參一樣，來源沒有寫比例"
+ },
+ {
+  "key": "n45_galaxea",
+  "form": "灰色型",
+  "kind": "morphs",
+  "rows": [
+   ".g.w.g.w.g.w.",
+   "gwgwgwgwgwgwg",
+   "wgwgwgwgwgwgw",
+   "bbbbbbbbbbbbb"
+  ],
+  "pal": {
+   "g": "#8c9290",
+   "w": "#e8f0e0",
+   "b": "#8a8070"
+  },
+  "hw": 6.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Galaxea_fascicularis",
+  "note": "來源沒有寫比例"
+ },
+ {
+  "key": "n45_galaxea",
+  "form": "紅褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".g.w.g.w.g.w.",
+   "gwgwgwgwgwgwg",
+   "wgwgwgwgwgwgw",
+   "bbbbbbbbbbbbb"
+  ],
+  "pal": {
+   "g": "#9a5a40",
+   "w": "#e8f0e0",
+   "b": "#8a8070"
+  },
+  "hw": 6.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Galaxea_fascicularis",
+  "note": "來源沒有寫比例"
+ },
+ {
+  "key": "n40_shorttailpipe",
+  "form": "黑色型",
+  "kind": "morphs",
+  "rows": [
+   "nen.........",
+   "..nnnwnnwnkw"
+  ],
+  "pal": {
+   "n": "#2a2624",
+   "k": "#141210",
+   "w": "#6a645c",
+   "e": "#c8c0a8"
+  },
+  "hw": 6,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3196",
+  "note": "來源沒有寫比例"
+ },
+ {
+  "key": "n40_shorttailpipe",
+  "form": "偏白型",
+  "kind": "morphs",
+  "rows": [
+   "nen.........",
+   "..nnnwnnwnkw"
+  ],
+  "pal": {
+   "n": "#dcd6c4",
+   "k": "#a89c84",
+   "w": "#f4f0e4",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3196",
+  "note": "來源沒有寫比例"
+ },
+ {
+  "key": "n40_shorttailpipe",
+  "form": "綠色型",
+  "kind": "morphs",
+  "rows": [
+   "nen.........",
+   "..nnnwnnwnkw"
+  ],
+  "pal": {
+   "n": "#7a8a48",
+   "k": "#4a5a2c",
+   "w": "#bcc890",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3196",
+  "note": "來源沒有寫比例"
+ },
+ {
+  "key": "n40_shorttailpipe",
+  "form": "灰色型",
+  "kind": "morphs",
+  "rows": [
+   "nen.........",
+   "..nnnwnnwnkw"
+  ],
+  "pal": {
+   "n": "#8a8a86",
+   "k": "#54544f",
+   "w": "#c4c4be",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3196",
+  "note": "來源沒有寫比例"
+ },
+ {
+  "key": "snakeeel",
+  "form": "年紀較大的成魚（環紋之間多了黑斑）",
+  "kind": "age",
+  "rows": [
+   "...........swkw...",
+   "wkwsw.....w....s..",
+   ".....k...k......wk",
+   "......wsw........."
+  ],
+  "pal": {
+   "w": "#f4f0e4",
+   "k": "#1a1a1a",
+   "s": "#6e6a62"
+  },
+  "hw": 9,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2898",
+  "note": "來源：斑點隨年齡長出來，雌雄都有；身體只有 1 像素高，斑點畫成淺色段中間一格深灰"
+ },
+ {
+  "key": "n40_yellowbandpipe",
+  "form": "雄魚（橘紋、亮藍點）",
+  "kind": "sex",
+  "rows": [
+   "reobobk"
+  ],
+  "pal": {
+   "r": "#d0503c",
+   "k": "#6a4a28",
+   "e": "#000",
+   "o": "#f08a30",
+   "b": "#70c8f0"
+  },
+  "hw": 3.5,
+  "hh": 1,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Corythoichthys_flavofasciatus",
+  "note": ""
+ },
+ {
+  "key": "stonefish",
+  "form": "橘色型",
+  "kind": "morphs",
+  "rows": [
+   "....m.nn.m..",
+   ".enmnnynnmn.",
+   "mnnnmnnnmnnt",
+   "nmnffnnynnmt",
+   "..nfff.nnm.."
+  ],
+  "pal": {
+   "n": "#b8683a",
+   "m": "#8a4428",
+   "y": "#e0a050",
+   "f": "#c88850",
+   "t": "#94502c",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3341",
+  "note": "來源沒有寫比例"
+ },
+ {
+  "key": "stonefish",
+  "form": "粉紅色型",
+  "kind": "morphs",
+  "rows": [
+   "....m.nn.m..",
+   ".enmnnynnmn.",
+   "mnnnmnnnmnnt",
+   "nmnffnnynnmt",
+   "..nfff.nnm.."
+  ],
+  "pal": {
+   "n": "#b87880",
+   "m": "#8a4c58",
+   "y": "#dca8a4",
+   "f": "#c89494",
+   "t": "#945c66",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3341",
+  "note": "來源沒有寫比例"
+ },
+ {
+  "key": "stonefish",
+  "form": "深褐色型",
+  "kind": "morphs",
+  "rows": [
+   "....m.nn.m..",
+   ".enmnnynnmn.",
+   "mnnnmnnnmnnt",
+   "nmnffnnynnmt",
+   "..nfff.nnm.."
+  ],
+  "pal": {
+   "n": "#4e3c30",
+   "m": "#33251c",
+   "y": "#7a5e40",
+   "f": "#64503e",
+   "t": "#3c2c22",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/3341",
+  "note": "來源沒有寫比例"
+ },
+ {
+  "key": "n34_bridledtrigger",
+  "form": "雌魚（只有下唇黃）",
+  "kind": "sex",
+  "rows": [
+   "...n.kkkk..",
+   "..nnnnnnn.t",
+   ".nennnnnntt",
+   "unnnnnnnntt",
+   ".ynnnnnnn.t",
+   "....nkkkk.."
+  ],
+  "pal": {
+   "n": "#857050",
+   "t": "#8f785c",
+   "k": "#2a211a",
+   "y": "#f0d040",
+   "u": "#5a7ab0",
+   "e": "#000"
+  },
+  "hw": 5.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/774",
+  "note": ""
+ },
+ {
+  "key": "n34_bridledtrigger",
+  "form": "幼魚（沙色、黑細縱紋、尾巴前端白）",
+  "kind": "age",
+  "rows": [
+   "...s.ssss..",
+   "..skskskw.t",
+   ".sessssswtt",
+   "sskskskswtt",
+   ".ssssssss.t",
+   "....sssss.."
+  ],
+  "pal": {
+   "t": "#cbb888",
+   "k": "#4a4030",
+   "e": "#000",
+   "s": "#dccba0",
+   "w": "#f8f6ec"
+  },
+  "hw": 5.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/Sufflamen-fraenatum.html",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫；尾巴前端的白帶來自 Reef Life Survey"
+ },
+ {
+  "key": "sgt",
+  "form": "求偶期的雄魚（金色）",
+  "kind": "sex",
+  "rows": [
+   "..wkwk..",
+   ".kwkwkwk",
+   "ekwkwkw.",
+   ".kwkwkwk",
+   "..wkwk.."
+  ],
+  "pal": {
+   "w": "#e8c040",
+   "k": "#20242c",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Abudefduf_sexfasciatus",
+  "note": "只在交配期，護卵時就退掉；不是固定的個體差異"
+ },
+ {
+  "key": "paddletail",
+  "form": "灰色型",
+  "kind": "morphs",
+  "rows": [
+   "......ddd.....",
+   "....rrrrrdd..d",
+   "..rrrrrrrrd.dd",
+   ".rerrrrrrrrddd",
+   "rrroorrrrrrdd.",
+   ".rroorrrrrrddd",
+   "..rrrrrrrrd.dd",
+   "....rrrrrdd..d",
+   ".....rr..d...."
+  ],
+  "pal": {
+   "r": "#8c8488",
+   "d": "#3a2c30",
+   "o": "#f08a3c",
+   "e": "#000"
+  },
+  "hw": 7,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Lutjanus_gibbus",
+  "note": "來源說身體紅色或灰色，來源沒有寫比例"
+ },
+ {
+  "key": "paddletail",
+  "form": "幼魚（灰色、尾柄大黑斑、黃邊尾鰭）",
+  "kind": "age",
+  "rows": [
+   "......ddd.....",
+   "....rrrrrdd..y",
+   "..kkrrrrrrr.yy",
+   ".rekrrrrrrkkky",
+   "rrrkrrrrrkkkk.",
+   ".rrkrrrrrrkkky",
+   "..rrrrrrrrr.yy",
+   "....rrrrrdd..y",
+   ".....rr..d...."
+  ],
+  "pal": {
+   "r": "#a8a4a4",
+   "d": "#4a4448",
+   "e": "#000",
+   "k": "#1c1a1c",
+   "y": "#e8c83c"
+  },
+  "hw": 7,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/lutjanus-gibbus/",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "flying",
+  "form": "幼魚（淺色、深色橫帶）",
+  "kind": "age",
+  "rows": [
+   "...gkgg..t",
+   "esksskskt.",
+   "ssksskskst",
+   "..ssks..tt"
+  ],
+  "pal": {
+   "s": "#dce4ea",
+   "g": "#c4ccd4",
+   "t": "#8a98ac",
+   "e": "#000",
+   "k": "#3a3c48"
+  },
+  "hw": 5,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4081",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "saddle",
+  "form": "橘黃色型",
+  "kind": "morphs",
+  "rows": [
+   "..kkwk.",
+   ".owowkw",
+   "oewowkk",
+   ".owoo.w",
+   "..ook.."
+  ],
+  "pal": {
+   "k": "#33261f",
+   "w": "#fff",
+   "o": "#f08a20",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Amphiprion_polymnus",
+  "note": "來源：體色從深褐到橘黃；跟著 Stichodactyla haddoni 的比跟著 Heteractis crispa 的淺，來源沒有寫比例"
+ }
+]
