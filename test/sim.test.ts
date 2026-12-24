@@ -1191,8 +1191,8 @@ test('住在礁石洞裡的在真的礁石上也出得去、回得來：夜潛�
       for (const m of g0.cr.filter(c => c.sp === SP.moray)) {
         const L = lmAt(seed, m.x), where = L ? L.type : 'flat'; if ((seen[where] || 0) >= EACH) continue;
         const f = denFace(seed, m.x, m.y, s.hw, denOut(s, true)), head = m.x + f * s.hw;
-        const reach = P.range - s.hw;   // 鼻子前面多遠內的會去咬
-        assert.ok(reach >= 5, '鼻子前面至少 5 像素內的獵物咬得到（找獵物的距離從身體中心量，身體變長要跟著加） ' + reach.toFixed(1));
+        const reach = P.reach;   // 鼻子前面多遠內的會去咬
+        assert.ok(reach >= 5, '鼻子前面至少 5 像素內的獵物咬得到 ' + reach.toFixed(1));
         const px = head + f * (reach - 2), py = m.y - 1; if (solidAt(seed, px, py, 4, 4)) continue;   // 頭前面剛好有別的礁石：這一隻不測
         const g = lab(seed), d = me(g), c = addCreature(g, 'moray', m.x, m.y), q = addCreature(g, 'domino', px, py);
         const stay = () => { d.x = m.x + f * 70; d.y = m.y - 40; g.coach.x = d.x; g.coach.y = d.y; if (!q.dead) { q.x = px; q.y = py; q.st = 'idle'; } };
