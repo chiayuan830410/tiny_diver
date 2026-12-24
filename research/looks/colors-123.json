@@ -1,0 +1,266 @@
+[
+ {
+  "key": "f2_stripedmonocle",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚白色、上半身三條黑帶像棋盤；成魚上半身橄欖褐、三條黃白色縱線",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/1206"
+ },
+ {
+  "key": "n39_prymna",
+  "changes": [
+   "morphs"
+  ],
+  "note": "黃褐、綠褐到藍褐都有，棘是藍色；背甲常有兩個大黑點",
+  "drawn": "綠色、背甲兩個黑點",
+  "source": "https://tidechaser.blogspot.com/2013/07/swimming-crabs-portunidae-singapore.html"
+ },
+ {
+  "key": "f4_giantguitar",
+  "changes": [],
+  "note": "unknown（來源寫灰褐到黃褐、吻較淡，沒提到會不會變；幼魚只有照片沒有文字）",
+  "drawn": "成魚：黃褐色、吻較淡",
+  "source": "https://en.wikipedia.org/wiki/Common_shovelnose_ray"
+ },
+ {
+  "key": "n42_dussumierhb",
+  "changes": [],
+  "note": "unknown（查得到的頁面都沒寫這一種的顏色）",
+  "drawn": "成魚：照鱵科的通則畫，背綠藍、側面和腹面銀白",
+  "source": "https://www.fao.org/4/ad468e/ad468eEN.pdf"
+ },
+ {
+  "key": "f4_bowmouth",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚顏色鮮明；成魚偏褐、花紋變淡、白點相對變小",
+  "drawn": "成魚：灰褐色、小白點",
+  "source": "https://en.wikipedia.org/wiki/Rhina_ancylostoma"
+ },
+ {
+  "key": "mousegr",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚淡灰色、黑圓點大而少；成魚淡綠到綠褐、黑點小而多、有暗色大斑塊",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/4661"
+ },
+ {
+  "key": "squarespot",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚深粉紅帶橘、身側一塊近方形的紫斑；雌魚和幼魚黃色、鱗緣橘色、兩條紫縱線",
+  "drawn": "雄魚（SPEC 寫的方形斑）",
+  "source": "https://fishesofaustralia.net.au/home/species/4399"
+ },
+ {
+  "key": "immaculate",
+  "changes": [
+   "morphs"
+  ],
+  "note": "有的個體身上斑駁",
+  "drawn": "沒有斑駁的成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/846"
+ },
+ {
+  "key": "f2_ochrecard",
+  "changes": [
+   "age"
+  ],
+  "note": "小幼魚黃色尾柄中間一個黑點；成魚黃色消失，尾柄基部 3～4 個褐點",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/3248"
+ },
+ {
+  "key": "n34_bandedhound",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚的鞍狀橫斑和黑點很明顯，隨年齡變淡",
+  "drawn": "成魚：斑還看得到但較淡",
+  "source": "https://en.wikipedia.org/wiki/Banded_houndshark"
+ },
+ {
+  "key": "puffer",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色從淡灰到綠褐；有的個體頭和身體帶黃色；大型個體眼圈和腹部的線可能消失",
+  "drawn": "綠褐色、滿身白點的成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/845"
+ },
+ {
+  "key": "thornback",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "顏色會配合環境改變（來源沒寫多快）；底色有綠、黃、褐",
+  "drawn": "淡黃褐色",
+  "source": "https://en.wikipedia.org/wiki/Thornback_cowfish"
+ },
+ {
+  "key": "i1_mimicoctopus",
+  "changes": [
+   "fast"
+  ],
+  "note": "平常淺褐色、覓食時單調的褐色；游動、受威脅或模仿別的動物時換成褐白橫紋",
+  "drawn": "褐白橫紋（SPEC 指定）",
+  "source": "https://en.wikipedia.org/wiki/Mimic_octopus"
+ },
+ {
+  "key": "n34_javacownose",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫背褐腹白）",
+  "source": "https://www.shark-references.com/species/view/Rhinoptera-javanica"
+ },
+ {
+  "key": "n35_japanparrot",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌魚全身深褐、尾巴紅；雄魚前半紫褐、頰黃，斜分界到後半淡黃。幼魚的樣子查不到",
+  "drawn": "雌魚（SPEC 指定）",
+  "source": "https://fishesofaustralia.net.au/home/species/393"
+ },
+ {
+  "key": "n40_tasselfile",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）",
+  "source": "https://fishesofaustralia.net.au/home/species/800"
+ },
+ {
+  "key": "vermiculated",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）；幼魚查不到文字描述",
+  "source": "https://fishesofaustralia.net.au/home/species/647"
+ },
+ {
+  "key": "chub",
+  "changes": [
+   "morphs",
+   "sex"
+  ],
+  "note": "藍灰、褐到黑都有；有繁殖期的體色（來源只有照片說明，沒寫樣子，所以沒有畫）",
+  "drawn": "銀灰色的成魚",
+  "source": "https://en.wikipedia.org/wiki/Kyphosus_cinerascens"
+ },
+ {
+  "key": "n40_raggyscorp",
+  "changes": [
+   "morphs",
+   "age"
+  ],
+  "note": "斑駁的深灰到褐色，配合周圍的顏色；小幼魚背上三個白點",
+  "drawn": "褐色斑駁的成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2126"
+ },
+ {
+  "key": "n35_cutribbon",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚綠色、頭橘黃、藍縱線、背鰭鮮紅、尾鰭黃；雌魚灰綠褐帶白點、一條粉橘縱線、腹白",
+  "drawn": "雄魚（SPEC 指定）",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/40.html"
+ },
+ {
+  "key": "f2_whitestreakmonocle",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）",
+  "source": "https://en.wikipedia.org/wiki/Scolopsis_ciliata"
+ },
+ {
+  "key": "f3_doublebarrabbit",
+  "changes": [
+   "daynight"
+  ],
+  "note": "同科的魚夜裡體色轉灰斑駁（這一種沒查到直接的描述）",
+  "drawn": "白天的成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/1889"
+ },
+ {
+  "key": "leopardwrasse",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "雌魚白底黑斑、鰭上有橘點；雄魚紅橘色帶綠點、肩上一塊黃黑斑；幼魚斑駁，背鰭和臀鰭後方各一個眼斑",
+  "drawn": "雌魚（SPEC 指定的白底黑斑）",
+  "source": "https://www.reeflifesurvey.com/species/macropharyngodon-meleagris"
+ },
+ {
+  "key": "n37_indiangoat",
+  "changes": [
+   "daynight"
+  ],
+  "note": "有夜間的體色（來源只有照片說明，沒寫怎麼變）",
+  "drawn": "白天的成魚",
+  "source": "https://reeflifesurvey.com/species/parupeneus-indicus/"
+ },
+ {
+  "key": "n31_nigroris",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "幼魚黃色帶兩條黑縱線；成魚在安達曼海到日本一帶是黑色型，西太平洋是前半褐、後半黃，兩型在峇里島附近重疊",
+  "drawn": "前半褐、後半黃的成魚（SPEC 指定）",
+  "source": "https://en.wikipedia.org/wiki/Neoglyphidodon_nigroris"
+ },
+ {
+  "key": "n38_bursatella",
+  "changes": [
+   "morphs"
+  ],
+  "note": "隨底質從綠、綠褐到淺褐、深褐",
+  "drawn": "灰綠色",
+  "source": "https://www.surg.org.au/species/bursatella-leachii-blainville-1817/"
+ },
+ {
+  "key": "f3_darkcapparrot",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "雄魚藍綠色、頭頂到背一片深藍；雌魚頭頂暗色、背上有黃色和深色斜帶；5 公分以下的幼魚黃底、背上四條深灰斜帶",
+  "drawn": "雄魚（SPEC 指定）",
+  "source": "https://www.fishbase.se/summary/Scarus-oviceps.html"
+ },
+ {
+  "key": "moonwrasse",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚背綠腹藍白、背鰭中間和尾柄各一個黑斑；雌雄成魚很像，雄魚藍色多一些（差別小，沒有另外畫）",
+  "drawn": "成魚",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/42.html"
+ },
+ {
+  "key": "f3_greenthroatparrot",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "雌魚暗紅色帶白點、頭橘紅、尾柄淡；雄魚暗綠帶橘色鱗緣、頰鮮藍綠；幼魚灰褐帶白點、尾巴白（依近緣種的描述）",
+  "drawn": "雄魚（SPEC 指定的鮮綠喉部）",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/scaridae/10.html"
+ },
+ {
+  "key": "fiveline",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）",
+  "source": "https://fishesofaustralia.net.au/home/species/563"
+ }
+]

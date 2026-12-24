@@ -1,0 +1,789 @@
+[
+ {
+  "key": "n45_tubipora",
+  "form": "綠色",
+  "kind": "morphs",
+  "rows": [
+   "..wgwgw..",
+   ".wgwgwgw.",
+   "wgwgwgwgw",
+   "rdrdrdrdr"
+  ],
+  "pal": {
+   "w": "#a8d490",
+   "g": "#74a868",
+   "r": "#b02020",
+   "d": "#7a1414"
+  },
+  "hw": 4.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Organ_pipe_coral"
+ },
+ {
+  "key": "n45_tubipora",
+  "form": "藍色",
+  "kind": "morphs",
+  "rows": [
+   "..wgwgw..",
+   ".wgwgwgw.",
+   "wgwgwgwgw",
+   "rdrdrdrdr"
+  ],
+  "pal": {
+   "w": "#a0c4e8",
+   "g": "#6c94c4",
+   "r": "#b02020",
+   "d": "#7a1414"
+  },
+  "hw": 4.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Organ_pipe_coral"
+ },
+ {
+  "key": "n45_tubipora",
+  "form": "紫色",
+  "kind": "morphs",
+  "rows": [
+   "..wgwgw..",
+   ".wgwgwgw.",
+   "wgwgwgwgw",
+   "rdrdrdrdr"
+  ],
+  "pal": {
+   "w": "#c8a8dc",
+   "g": "#9474b0",
+   "r": "#b02020",
+   "d": "#7a1414"
+  },
+  "hw": 4.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Organ_pipe_coral"
+ },
+ {
+  "key": "porc",
+  "form": "幼魚（大洋漂游）",
+  "kind": "age",
+  "rows": [
+   "..bbkbb...",
+   ".bbkbbbb.b",
+   "beybkbbkbb",
+   "bbbbobbbkb",
+   ".wkwwkwb.b",
+   "..wwkww..."
+  ],
+  "pal": {
+   "b": "#8a7c4c",
+   "o": "#a89a68",
+   "w": "#e8e0c4",
+   "k": "#2a2418",
+   "y": "#e0d0a0",
+   "e": "#000"
+  },
+  "hw": 5,
+  "hh": 3,
+  "share": null,
+  "source": "https://animaldiversity.org/accounts/Diodon_hystrix",
+  "note": "照 20 公分（開始靠岸、底棲的大小）算長邊 10 像素；更小的在大洋漂游，礁區看不到"
+ },
+ {
+  "key": "f5_honeycombfilefish",
+  "form": "褐色型（鰭偏黃）",
+  "kind": "morphs",
+  "rows": [
+   "..k..nnn.",
+   ".bbngngw.",
+   "behgngnbt",
+   "yhgngngbt",
+   ".bbngng.t",
+   "....bbb.."
+  ],
+  "pal": {
+   "b": "#8c6a48",
+   "g": "#a88860",
+   "n": "#54361e",
+   "h": "#a08050",
+   "y": "#b8a068",
+   "w": "#fff",
+   "t": "#d0a840",
+   "k": "#3a3028",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/798"
+ },
+ {
+  "key": "f5_honeycombfilefish",
+  "form": "灰色雜斑型",
+  "kind": "morphs",
+  "rows": [
+   "..k..ggg.",
+   ".ggngggw.",
+   "gegngnggt",
+   "yggggngnt",
+   ".ggnggg.t",
+   "....ggg.."
+  ],
+  "pal": {
+   "g": "#a4a6a4",
+   "n": "#6e706e",
+   "y": "#bcb8a8",
+   "w": "#fff",
+   "t": "#7c7e7c",
+   "k": "#3a3a38",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/798"
+ },
+ {
+  "key": "bicolorcleaner",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   ".gggggw.",
+   "gekkkgwk",
+   ".gggggw."
+  ],
+  "pal": {
+   "g": "#a8b0b4",
+   "k": "#1a1a1e",
+   "w": "#e8e8dc",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Labroides_bicolor",
+  "note": "來源只寫「灰色帶黑色花紋」，黑色花紋的位置照成魚共同的黑色縱帶畫；EOL 引 IUCN 說雌雄相近"
+ },
+ {
+  "key": "bicolorcleaner",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".yyyyyy.",
+   "yekkkkkk",
+   ".kkkkkk."
+  ],
+  "pal": {
+   "k": "#14141c",
+   "y": "#ffe030",
+   "e": "#7a7a80"
+  },
+  "hw": 4,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/29.html",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "i2_cushion",
+  "form": "綠褐色型",
+  "kind": "morphs",
+  "rows": [
+   "....oyoo....",
+   "..yoobooyo..",
+   ".obooyooboo.",
+   "yooyooboooyo",
+   "oboooyooybob",
+   "oooboooboooo",
+   ".dd.dddd.dd."
+  ],
+  "pal": {
+   "o": "#7c8a4c",
+   "y": "#c4c880",
+   "b": "#56502c",
+   "d": "#66683c"
+  },
+  "hw": 6,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Culcita_novaeguineae"
+ },
+ {
+  "key": "i2_cushion",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   "....oyoo....",
+   "..yoobooyo..",
+   ".obooyooboo.",
+   "yooyooboooyo",
+   "oboooyooybob",
+   "oooboooboooo",
+   ".dd.dddd.dd."
+  ],
+  "pal": {
+   "o": "#d8b048",
+   "y": "#f4e098",
+   "b": "#a07028",
+   "d": "#b08a3c"
+  },
+  "hw": 6,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Culcita_novaeguineae"
+ },
+ {
+  "key": "i2_cushion",
+  "form": "淺褐色型",
+  "kind": "morphs",
+  "rows": [
+   "....oyoo....",
+   "..yoobooyo..",
+   ".obooyooboo.",
+   "yooyooboooyo",
+   "oboooyooybob",
+   "oooboooboooo",
+   ".dd.dddd.dd."
+  ],
+  "pal": {
+   "o": "#a88a68",
+   "y": "#dcc8a4",
+   "b": "#6a4e38",
+   "d": "#84684c"
+  },
+  "hw": 6,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Culcita_novaeguineae"
+ },
+ {
+  "key": "i2_cushion",
+  "form": "幼體（扁平的五角星形）",
+  "kind": "age",
+  "rows": [
+   ".....oo.....",
+   "....oyyo....",
+   "ooooybbyoooo",
+   ".ooyyooyyoo.",
+   "..oobyyboo..",
+   "..ooooyooo..",
+   ".ooo....ooo."
+  ],
+  "pal": {
+   "o": "#c8763a",
+   "y": "#ecb865",
+   "b": "#8a4a24"
+  },
+  "hw": 6,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Culcita_novaeguineae",
+  "note": "來源沒有幼體的大小和顏色，先照成體的大小和顏色畫"
+ },
+ {
+  "key": "n32_tubelipwrasse",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..nnnnb.",
+   ".nnnnnnb",
+   "yellllll",
+   ".nnnnnnb",
+   "..llllb."
+  ],
+  "pal": {
+   "n": "#94803c",
+   "l": "#a8b8b0",
+   "y": "#f0c830",
+   "b": "#88a8c0",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/28.html"
+ },
+ {
+  "key": "n32_tubelipwrasse",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..kkkkk.",
+   ".kkkkkkk",
+   "yewwwwww",
+   ".kkkkkkk",
+   "..wwwkk."
+  ],
+  "pal": {
+   "k": "#2e2218",
+   "w": "#dcecf4",
+   "y": "#c8a040",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/249",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "n41_ophiarachna",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   "..yg..",
+   "y.dgdy",
+   "ggwdwg",
+   ".dgdg.",
+   "yg..gy"
+  ],
+  "pal": {
+   "d": "#a89c34",
+   "g": "#ccc050",
+   "w": "#fafae8",
+   "y": "#f2ecc0"
+  },
+  "hw": 3,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.surg.org.au/species/ophiarachna-incrassata-lamarck-1816/"
+ },
+ {
+  "key": "n31_hemiglyph",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...nbyy.",
+   ".nbnnyy.",
+   "nebnnyyy",
+   "bnnbyyyy",
+   ".yyyyyy.",
+   "...yyy.."
+  ],
+  "pal": {
+   "n": "#2c3a68",
+   "b": "#38a0ff",
+   "y": "#f4c430",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/356",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "n41_crocea",
+  "form": "綠色",
+  "kind": "morphs",
+  "rows": [
+   ".bc..bc.",
+   "ckbccbkb",
+   "wswwswws"
+  ],
+  "pal": {
+   "b": "#2f9a58",
+   "c": "#90e080",
+   "k": "#1a4428",
+   "w": "#d8d4c8",
+   "s": "#a8a498"
+  },
+  "hw": 4,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Tridacna_crocea"
+ },
+ {
+  "key": "n41_crocea",
+  "form": "紫色",
+  "kind": "morphs",
+  "rows": [
+   ".bc..bc.",
+   "ckbccbkb",
+   "wswwswws"
+  ],
+  "pal": {
+   "b": "#7038b8",
+   "c": "#b888f0",
+   "k": "#301850",
+   "w": "#d8d4c8",
+   "s": "#a8a498"
+  },
+  "hw": 4,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Tridacna_crocea"
+ },
+ {
+  "key": "n41_crocea",
+  "form": "褐色",
+  "kind": "morphs",
+  "rows": [
+   ".bc..bc.",
+   "ckbccbkb",
+   "wswwswws"
+  ],
+  "pal": {
+   "b": "#7a5230",
+   "c": "#b89058",
+   "k": "#3a2614",
+   "w": "#d8d4c8",
+   "s": "#a8a498"
+  },
+  "hw": 4,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Tridacna_crocea"
+ },
+ {
+  "key": "n41_crocea",
+  "form": "金橘色",
+  "kind": "morphs",
+  "rows": [
+   ".bc..bc.",
+   "ckbccbkb",
+   "wswwswws"
+  ],
+  "pal": {
+   "b": "#d08a28",
+   "c": "#f4c850",
+   "k": "#6a4010",
+   "w": "#d8d4c8",
+   "s": "#a8a498"
+  },
+  "hw": 4,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Tridacna_crocea"
+ },
+ {
+  "key": "leopardhind",
+  "form": "淡綠灰底",
+  "kind": "morphs",
+  "rows": [
+   "...nnonn.",
+   ".nonnnnkd",
+   "nenonnonr",
+   "onnnonnor",
+   "...on.nn."
+  ],
+  "pal": {
+   "n": "#8c927a",
+   "o": "#cc6a50",
+   "k": "#1e1210",
+   "d": "#5a2418",
+   "r": "#c8705a",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Cephalopholis_leopardus"
+ },
+ {
+  "key": "i1_boxer",
+  "form": "白底橘斑",
+  "kind": "morphs",
+  "rows": [
+   "wpw",
+   "ynp"
+  ],
+  "pal": {
+   "w": "#fbf8f0",
+   "p": "#f08a38",
+   "n": "#4a2c20",
+   "y": "#f6efe4"
+  },
+  "hw": 1.5,
+  "hh": 1,
+  "share": null,
+  "source": "https://www.surg.org.au/species/lybia-tessellata-latreille-1812/"
+ },
+ {
+  "key": "i2_eggcowrie",
+  "form": "幼貝（像葉海牛）",
+  "kind": "age",
+  "rows": [
+   "..wkw..",
+   ".kkokk.",
+   "wkokwko",
+   "kwkokwk"
+  ],
+  "pal": {
+   "w": "#fafaf4",
+   "k": "#1a1a1a",
+   "o": "#ff9a28"
+  },
+  "hw": 3.5,
+  "hh": 2,
+  "share": null,
+  "source": "https://underwaterkwaj.com/shell/ovulid/Ovula-ovum.htm",
+  "note": "來源沒有幼貝的大小，先照成貝的大小畫"
+ },
+ {
+  "key": "n32_blackcombtooth",
+  "form": "尾巴褐黃的成魚",
+  "kind": "morphs",
+  "rows": [
+   ".n.nnnnn",
+   "kekkkktt",
+   "kkkkkktt",
+   "..nnnnn."
+  ],
+  "pal": {
+   "k": "#2a201a",
+   "n": "#46362a",
+   "t": "#b08a34",
+   "e": "#e0d0a0"
+  },
+  "hw": 4,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1893"
+ },
+ {
+  "key": "n32_blackcombtooth",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".n.nnnnn",
+   "kekkkkkn",
+   "kkkkkkkn",
+   "..nnnnn."
+  ],
+  "pal": {
+   "k": "#f4cc28",
+   "n": "#e0b020",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1893",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "n34_squaretailgr",
+  "form": "褐底黑點型",
+  "kind": "morphs",
+  "rows": [
+   "....gddggddg....",
+   "..gbgdbgdbgdbgkw",
+   "gegbgbgbgbgbgbkw",
+   "bgbgbwbwbgbgbgkw",
+   "....wwgwww.gg..."
+  ],
+  "pal": {
+   "g": "#8c6448",
+   "d": "#5c3c2a",
+   "b": "#1e1612",
+   "w": "#b89880",
+   "k": "#3a3a40",
+   "e": "#000"
+  },
+  "hw": 8,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/plectropomus-areolatus/"
+ },
+ {
+  "key": "n34_squaretailgr",
+  "form": "變成近黑色的雌魚",
+  "kind": "sex",
+  "rows": [
+   "....gddggddg....",
+   "..gbgdbgdbgdbgkw",
+   "gegbgbgbgbgbgbkw",
+   "bgbgbwbwbgbgbgkw",
+   "....wwgwww.gg..."
+  ],
+  "pal": {
+   "g": "#3c3a3a",
+   "d": "#242224",
+   "b": "#3a78d8",
+   "w": "#585452",
+   "k": "#141414",
+   "e": "#000"
+  },
+  "hw": 8,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.scrfa.org/aggregations/aggregating-species/plectropomus-areolatus-squaretailed-coral-grouper/",
+  "note": "來源寫雌魚能變成黑色或偏黃，雄魚淺色或有條紋；藍點照這一種共同的特徵畫"
+ },
+ {
+  "key": "n35_quoyparrot",
+  "form": "雌魚／幼魚（初期相）",
+  "kind": "sex",
+  "rows": [
+   "...ddddddd..",
+   "..nnwnnwnn.d",
+   ".nnnwnnwnndd",
+   "nennwnnwnnd.",
+   "nnnnwnnwnndd",
+   ".wwwwwwww..d",
+   "...ddd.dd..."
+  ],
+  "pal": {
+   "n": "#a0948a",
+   "w": "#d8d0c6",
+   "d": "#867a70",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://australian.museum/learn/animals/fishes/greenblotch-parrotfish-scarus-quoyi/"
+ },
+ {
+  "key": "sergeant",
+  "form": "繁殖時變藍的雄魚",
+  "kind": "sex",
+  "rows": [
+   "..kykyk..",
+   "yykykwkwt",
+   "wekwkwkw.",
+   "wwkwkwkwt",
+   "...wkwk.."
+  ],
+  "pal": {
+   "y": "#6ea4d8",
+   "k": "#142040",
+   "w": "#8cc0ec",
+   "t": "#5c84b0",
+   "e": "#000"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Indo-Pacific_sergeant"
+ },
+ {
+  "key": "mandarin",
+  "form": "雌魚（第一背鰭不高）",
+  "kind": "sex",
+  "rows": [
+   ".bobob",
+   "gebobo",
+   ".ogob."
+  ],
+  "pal": {
+   "b": "#2458e8",
+   "o": "#ff8a1e",
+   "g": "#2fa890",
+   "e": "#c02020"
+  },
+  "hw": 3,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Synchiropus_splendidus"
+ },
+ {
+  "key": "mandarin",
+  "form": "紅色型",
+  "kind": "morphs",
+  "rows": [
+   "..oo..",
+   ".bobob",
+   "gebobo",
+   ".ogob."
+  ],
+  "pal": {
+   "b": "#2458e8",
+   "o": "#e03028",
+   "g": "#2fa890",
+   "e": "#c02020"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Synchiropus_splendidus"
+ },
+ {
+  "key": "barredmoray",
+  "form": "幼魚（一圈圈清楚的褐色橫帶）",
+  "kind": "age",
+  "rows": [
+   ".........nwnn...",
+   ".yynn..nwnnwnnw.",
+   "yewnnwnnwnnwnnwn",
+   "ywnnwnnwnnw..nwn",
+   "..nnwnnwn......n"
+  ],
+  "pal": {
+   "n": "#4a3020",
+   "w": "#f4ecdc",
+   "y": "#d8c890",
+   "e": "#000"
+  },
+  "hw": 8,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishbase.se/summary/5389",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "i1_harlequin",
+  "form": "紅斑型",
+  "kind": "morphs",
+  "rows": [
+   "a..wp.",
+   "pwewwp",
+   "wppwpw",
+   ".l.l.w"
+  ],
+  "pal": {
+   "p": "#d03a38",
+   "w": "#f8f4f0",
+   "a": "#e88878",
+   "l": "#c04848",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Hymenocera"
+ },
+ {
+  "key": "i1_harlequin",
+  "form": "褐斑藍邊型（印度洋、西太平洋）",
+  "kind": "morphs",
+  "rows": [
+   "a..wp.",
+   "pwewwp",
+   "wppwpw",
+   ".l.l.w"
+  ],
+  "pal": {
+   "p": "#94604c",
+   "w": "#f8f4f0",
+   "a": "#5a8cd8",
+   "l": "#4a70c8",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Hymenocera"
+ },
+ {
+  "key": "n33_nilotica",
+  "form": "紫色條紋",
+  "kind": "morphs",
+  "rows": [
+   "...ww...",
+   "..rwrw..",
+   "..rwwrw.",
+   ".rwrwwr.",
+   ".rwwrwrw",
+   "rwwrwwrr"
+  ],
+  "pal": {
+   "w": "#f0e8e0",
+   "r": "#7c4484"
+  },
+  "hw": 4,
+  "hh": 3,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Rochia_nilotica"
+ }
+]

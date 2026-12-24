@@ -1,0 +1,904 @@
+[
+ {
+  "key": "n37_vosmermonocle",
+  "form": "沒有白縱帶的個體",
+  "kind": "morphs",
+  "rows": [
+   "..rrrr..",
+   ".nwnknwt",
+   "newknkww",
+   ".nwkknwt",
+   "..rr.r.."
+  ],
+  "pal": {
+   "n": "#9a5240",
+   "k": "#5a2c24",
+   "w": "#f4f4f0",
+   "r": "#c83a2c",
+   "t": "#d8b0a0",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Scolopsis_vosmeri"
+ },
+ {
+  "key": "n37_vosmermonocle",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..gggg..",
+   ".nnnnnng",
+   "ewwwwwwg",
+   ".kkkkkkg",
+   "..ppgp.."
+  ],
+  "pal": {
+   "g": "#b8a8b4",
+   "n": "#8a4a3a",
+   "w": "#f4f4f0",
+   "k": "#4a2420",
+   "p": "#f0d4cc",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://zenodo.org/records/6343773",
+  "note": "來源沒寫幼魚多大時是這個樣子，先照成魚的大小畫"
+ },
+ {
+  "key": "n44_yellowbarsand",
+  "form": "雄魚（臉頰黃底白斜線）",
+  "kind": "sex",
+  "rows": [
+   "...fffff.",
+   ".eybnbnbt",
+   "ywowwwwww",
+   ".wybsbsbt",
+   "...ffff.."
+  ],
+  "pal": {
+   "n": "#b08a68",
+   "b": "#6e4a34",
+   "o": "#f09020",
+   "w": "#fafafa",
+   "s": "#e4d6c4",
+   "f": "#d0c0a8",
+   "t": "#c8b090",
+   "e": "#000",
+   "y": "#f0b830"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/755"
+ },
+ {
+  "key": "frog",
+  "form": "幼魚（鮮黃色）",
+  "kind": "age",
+  "rows": [
+   "l....oo.....",
+   ".b..ooo.do..",
+   "..boooooood.",
+   "..oeodooooo.",
+   ".ooooooodooo",
+   "mmoodooooodt",
+   ".oooooodoott",
+   "..odooooo.tt",
+   "..oo..ooo...",
+   ".oo....oo..."
+  ],
+  "pal": {
+   "o": "#ffd820",
+   "d": "#f0b818",
+   "b": "#d8a020",
+   "l": "#f4d0c0",
+   "m": "#a87818",
+   "t": "#f8cc20",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 5,
+  "share": null,
+  "source": "https://www.marinelifephotography.com/fishes/frogfishes/antennarius-commerson.htm",
+  "note": "來源沒寫幼魚多大時是這個樣子，先照成魚的大小畫"
+ },
+ {
+  "key": "frog",
+  "form": "橘色型",
+  "kind": "morphs",
+  "rows": [
+   "l....oo.....",
+   ".b..ooo.do..",
+   "..boooooood.",
+   "..oeodooooo.",
+   ".ooooooodooo",
+   "mmoodooooodt",
+   ".oooooodoott",
+   "..odooooo.tt",
+   "..oo..ooo...",
+   ".oo....oo..."
+  ],
+  "pal": {
+   "o": "#e8883a",
+   "d": "#c05a20",
+   "b": "#a04a1c",
+   "l": "#f4d0c0",
+   "m": "#7a3414",
+   "t": "#d87430",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 5,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/7293"
+ },
+ {
+  "key": "frog",
+  "form": "紅色型",
+  "kind": "morphs",
+  "rows": [
+   "l....oo.....",
+   ".b..ooo.do..",
+   "..boooooood.",
+   "..oeodooooo.",
+   ".ooooooodooo",
+   "mmoodooooodt",
+   ".oooooodoott",
+   "..odooooo.tt",
+   "..oo..ooo...",
+   ".oo....oo..."
+  ],
+  "pal": {
+   "o": "#c8443a",
+   "d": "#8e2a28",
+   "b": "#7a2422",
+   "l": "#f4d0c0",
+   "m": "#5a1a1a",
+   "t": "#b03a34",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2846"
+ },
+ {
+  "key": "frog",
+  "form": "綠色型",
+  "kind": "morphs",
+  "rows": [
+   "l....oo.....",
+   ".b..ooo.do..",
+   "..boooooood.",
+   "..oeodooooo.",
+   ".ooooooodooo",
+   "mmoodooooodt",
+   ".oooooodoott",
+   "..odooooo.tt",
+   "..oo..ooo...",
+   ".oo....oo..."
+  ],
+  "pal": {
+   "o": "#7e9450",
+   "d": "#566a34",
+   "b": "#4a5a30",
+   "l": "#f4d0c0",
+   "m": "#38442a",
+   "t": "#6c8246",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2846"
+ },
+ {
+  "key": "frog",
+  "form": "黑色型",
+  "kind": "morphs",
+  "rows": [
+   "l....oo.....",
+   ".b..ooo.do..",
+   "..boooooood.",
+   "..oeodooooo.",
+   ".ooooooodooo",
+   "mmoodooooodt",
+   ".oooooodoott",
+   "..odooooo.tt",
+   "..oo..ooo...",
+   ".oo....oo..."
+  ],
+  "pal": {
+   "o": "#34302e",
+   "d": "#1c1a1a",
+   "b": "#4a4442",
+   "l": "#f4d0c0",
+   "m": "#121010",
+   "t": "#2a2624",
+   "e": "#e0c060"
+  },
+  "hw": 6,
+  "hh": 5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2846"
+ },
+ {
+  "key": "wedgetail",
+  "form": "幼魚（V 字線是白色）",
+  "kind": "age",
+  "rows": [
+   "....nffff.",
+   "..nennnynt",
+   ".nnkknykkt",
+   "bwwrkkykkt",
+   "..wwwkkynt",
+   "....wkkf.."
+  ],
+  "pal": {
+   "n": "#b89c70",
+   "k": "#111",
+   "w": "#ece8dc",
+   "y": "#fbfaf2",
+   "f": "#e4dcc4",
+   "b": "#6a98c8",
+   "r": "#d04a38",
+   "t": "#c8b080",
+   "e": "#000"
+  },
+  "hw": 5,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/770",
+  "note": "來源沒寫幼魚多大時是這個樣子，先照成魚的大小畫"
+ },
+ {
+  "key": "scrawled",
+  "form": "幼魚（黃底黑點）",
+  "kind": "age",
+  "rows": [
+   "..yyyy.",
+   "yekykyt",
+   "..ykyy."
+  ],
+  "pal": {
+   "y": "#e8c838",
+   "k": "#2a2418",
+   "t": "#d0b030",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.monaconatureencyclopedia.com/aluterus-scriptus/?lang=en",
+  "note": "來源寫大約 7 公分時黃色開始退掉，照 7 公分算長邊 7 像素"
+ },
+ {
+  "key": "i2_synapta",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   "........nnnnn.........nnn...",
+   "w.w...nnyyynnnn.....nnyynnn.",
+   ".wnnnnnyynnnnyynnnnnnyynnnyn",
+   "w.wnyynn.....nnnyyynnn....nn"
+  ],
+  "pal": {
+   "w": "#f4f0e8",
+   "n": "#dcc068",
+   "y": "#8a6c30"
+  },
+  "hw": 14,
+  "hh": 2,
+  "share": null,
+  "source": "https://sea-cucumbers.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=28104"
+ },
+ {
+  "key": "barredthicklip",
+  "form": "雄魚（終期相）",
+  "kind": "sex",
+  "rows": [
+   "...kkkkk..",
+   ".ggwkwkwyy",
+   "gerwkwkwkk",
+   "ppkwkwkwkk",
+   ".ywwkwkwky",
+   "...gwkkk.."
+  ],
+  "pal": {
+   "k": "#16221e",
+   "w": "#c4e4cc",
+   "g": "#2f9a78",
+   "y": "#e8d048",
+   "p": "#f07898",
+   "r": "#5a1418",
+   "e": "#000"
+  },
+  "hw": 5,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/244"
+ },
+ {
+  "key": "barredthicklip",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...wnwnn..",
+   ".yywnwnwnn",
+   "newwnwnwnw",
+   "wnynwnwnwn",
+   ".nnwnwnwnn",
+   "...wnwnn.."
+  ],
+  "pal": {
+   "n": "#5a3c28",
+   "w": "#f4f0e4",
+   "y": "#dcd090",
+   "e": "#000"
+  },
+  "hw": 5,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/244",
+  "note": "來源沒寫幼魚多大時是這個樣子，先照成魚的大小畫"
+ },
+ {
+  "key": "n32_citrongoby",
+  "form": "深褐色型",
+  "kind": "morphs",
+  "rows": [
+   ".yyyy.",
+   "bebbby",
+   "ybykyy",
+   "..yyy."
+  ],
+  "pal": {
+   "y": "#5a4030",
+   "b": "#6ab0ec",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Gobiodon_citrinus"
+ },
+ {
+  "key": "n32_citrongoby",
+  "form": "黃綠色型",
+  "kind": "morphs",
+  "rows": [
+   ".yyyy.",
+   "bebbby",
+   "ybykyy",
+   "..yyy."
+  ],
+  "pal": {
+   "y": "#b4c840",
+   "b": "#6ab0ec",
+   "k": "#111",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/131"
+ },
+ {
+  "key": "n31_philippinus",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..bby.",
+   ".ebbyy",
+   "bbbbyy",
+   "..bby."
+  ],
+  "pal": {
+   "b": "#7088a4",
+   "y": "#ffd830",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/5727",
+  "note": "來源寫幼魚是標準體長 3 公分以下，照 3 公分算長邊 6 像素"
+ },
+ {
+  "key": "n31_philippinus",
+  "form": "全身黑褐色的個體",
+  "kind": "morphs",
+  "rows": [
+   "..kkko.",
+   ".ekgkgo",
+   "gkgpkoo",
+   ".gkgkgo",
+   "..okko."
+  ],
+  "pal": {
+   "g": "#4a3c36",
+   "k": "#241c1a",
+   "p": "#050505",
+   "o": "#f08a20",
+   "e": "#fff"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/5727",
+  "note": "來源只寫有些成魚整體是黑到深褐色，沒寫尾巴有沒有跟著變，這裡尾巴維持橘色"
+ },
+ {
+  "key": "n44_whitespothawk",
+  "form": "深色型（灰底深褐點、體側一塊白斑）",
+  "kind": "morphs",
+  "rows": [
+   "....f.f...",
+   "..nknknkf.",
+   ".nenknknkt",
+   "nnnkwwknkt",
+   "nknknknknt",
+   ".nnknknk..",
+   "..ff.ff..."
+  ],
+  "pal": {
+   "n": "#8a8480",
+   "k": "#3a241c",
+   "w": "#f8ece8",
+   "f": "#746c68",
+   "t": "#746c68",
+   "e": "#000"
+  },
+  "hw": 5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://australian.museum/learn/animals/fishes/ornate-hawkfish-paracirrhites-hemistictus/"
+ },
+ {
+  "key": "n34_robustghost",
+  "form": "綠色型（海草床）",
+  "kind": "morphs",
+  "rows": [
+   "....k.nt",
+   "nnenwntt",
+   "...nnwnt",
+   "...tnn.."
+  ],
+  "pal": {
+   "n": "#6aa83c",
+   "w": "#f0ece0",
+   "k": "#16203a",
+   "t": "#4a7c2c",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1512"
+ },
+ {
+  "key": "n34_robustghost",
+  "form": "紅褐色型（較深的礁）",
+  "kind": "morphs",
+  "rows": [
+   "....k.nt",
+   "nnenwntt",
+   "...nnwnt",
+   "...tnn.."
+  ],
+  "pal": {
+   "n": "#a04838",
+   "w": "#f0ece0",
+   "k": "#16203a",
+   "t": "#742e28",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1512"
+ },
+ {
+  "key": "n34_robustghost",
+  "form": "粉紅色型",
+  "kind": "morphs",
+  "rows": [
+   "....k.nt",
+   "nnenwntt",
+   "...nnwnt",
+   "...tnn.."
+  ],
+  "pal": {
+   "n": "#d88a9c",
+   "w": "#f0ece0",
+   "k": "#16203a",
+   "t": "#b8687c",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Robust_ghost_pipefish"
+ },
+ {
+  "key": "n34_robustghost",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   "....k.nt",
+   "nnenwntt",
+   "...nnwnt",
+   "...tnn.."
+  ],
+  "pal": {
+   "n": "#d8b83c",
+   "w": "#f0ece0",
+   "k": "#16203a",
+   "t": "#b0902c",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Robust_ghost_pipefish"
+ },
+ {
+  "key": "f2_pearlymonocle",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...ffkff..",
+   ".ggggggg.w",
+   "ekkkkkkkkw",
+   ".yyyyyyy.w",
+   "...yy.y..."
+  ],
+  "pal": {
+   "f": "#e4e0d4",
+   "g": "#b0a88c",
+   "k": "#1a1a1a",
+   "y": "#f0dc60",
+   "w": "#f0ece0",
+   "e": "#c8d4dc"
+  },
+  "hw": 5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://australian.museum/learn/animals/fishes/pearly-monocle-bream-scolopsis-margaritifer/",
+  "note": "來源沒寫幼魚多大時是這個樣子，先照成魚的大小畫"
+ },
+ {
+  "key": "n33_chiragra",
+  "form": "雄螺（殼口顏色較鮮豔）",
+  "kind": "sex",
+  "rows": [
+   "w...w...w.",
+   ".wnwwnwwn.",
+   "..nwwnwnww",
+   ".wwpppww..",
+   "w...w....w"
+  ],
+  "pal": {
+   "n": "#7a5236",
+   "w": "#ece4d4",
+   "p": "#e8604c"
+  },
+  "hw": 5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.naplesseashellcompany.com/product-page/chiragra-spider-conch",
+  "note": "雌螺通常比雄螺大很多；來源沒寫雄螺多大，先照同一個大小畫"
+ },
+ {
+  "key": "n36_starrygoby",
+  "form": "黃褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..dnn.",
+   "endnbt",
+   "nbndnt",
+   "..n.n."
+  ],
+  "pal": {
+   "n": "#b89468",
+   "d": "#6a4a30",
+   "b": "#8ac4f0",
+   "t": "#ccae84",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1307"
+ },
+ {
+  "key": "leaf",
+  "form": "白色型",
+  "kind": "morphs",
+  "rows": [
+   "..yyd.",
+   ".dyyyy",
+   "yeydyy",
+   "dyyyyd",
+   ".yydyt",
+   "..yy.t",
+   "..y..."
+  ],
+  "pal": {
+   "y": "#f0ece4",
+   "d": "#c8c0b4",
+   "t": "#dcd6cc",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Taenianotus"
+ },
+ {
+  "key": "leaf",
+  "form": "粉紅色型",
+  "kind": "morphs",
+  "rows": [
+   "..yyd.",
+   ".dyyyy",
+   "yeydyy",
+   "dyyyyd",
+   ".yydyt",
+   "..yy.t",
+   "..y..."
+  ],
+  "pal": {
+   "y": "#e89ab0",
+   "d": "#c06a88",
+   "t": "#d8849c",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Taenianotus"
+ },
+ {
+  "key": "leaf",
+  "form": "紅色型",
+  "kind": "morphs",
+  "rows": [
+   "..yyd.",
+   ".dyyyy",
+   "yeydyy",
+   "dyyyyd",
+   ".yydyt",
+   "..yy.t",
+   "..y..."
+  ],
+  "pal": {
+   "y": "#c0403c",
+   "d": "#842828",
+   "t": "#a83634",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Taenianotus"
+ },
+ {
+  "key": "leaf",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..yyd.",
+   ".dyyyy",
+   "yeydyy",
+   "dyyyyd",
+   ".yydyt",
+   "..yy.t",
+   "..y..."
+  ],
+  "pal": {
+   "y": "#7e5a3c",
+   "d": "#523824",
+   "t": "#6c4c32",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Taenianotus"
+ },
+ {
+  "key": "leaf",
+  "form": "綠色型",
+  "kind": "morphs",
+  "rows": [
+   "..yyd.",
+   ".dyyyy",
+   "yeydyy",
+   "dyyyyd",
+   ".yydyt",
+   "..yy.t",
+   "..y..."
+  ],
+  "pal": {
+   "y": "#8a9c50",
+   "d": "#5e6e34",
+   "t": "#788a46",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Taenianotus"
+ },
+ {
+  "key": "i2_spider",
+  "form": "雄螺（前面三根棘短、向後彎）",
+  "kind": "sex",
+  "rows": [
+   ".....w.w.w",
+   ".wwwwnwwn.",
+   "wnwnwwnww.",
+   "n.pppppw.."
+  ],
+  "pal": {
+   "w": "#ece0c8",
+   "n": "#8e6038",
+   "p": "#f0a080"
+  },
+  "hw": 5,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Lambis_lambis"
+ },
+ {
+  "key": "i2_spider",
+  "form": "藍黑色斑的個體",
+  "kind": "morphs",
+  "rows": [
+   ".w.w.w.w.w",
+   "wwnwwnwwn.",
+   ".nwnwwnww.",
+   "n.pppppw.."
+  ],
+  "pal": {
+   "w": "#ece0c8",
+   "n": "#4a4656",
+   "p": "#f0a080"
+  },
+  "hw": 5,
+  "hh": 2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Lambis_lambis"
+ },
+ {
+  "key": "n40_longsnoutpipe",
+  "form": "淡褐色型（沙地）",
+  "kind": "morphs",
+  "rows": [
+   "...f..f.",
+   "rrernrnr",
+   "....f..."
+  ],
+  "pal": {
+   "r": "#c8a878",
+   "n": "#94724c",
+   "f": "#dcc49c",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1529"
+ },
+ {
+  "key": "n40_longsnoutpipe",
+  "form": "深褐色型",
+  "kind": "morphs",
+  "rows": [
+   "...f..f.",
+   "rrernrnr",
+   "....f..."
+  ],
+  "pal": {
+   "r": "#5e4430",
+   "n": "#947050",
+   "f": "#7a5c42",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1529"
+ },
+ {
+  "key": "n40_longsnoutpipe",
+  "form": "幼魚（背上有成對的大葉狀皮瓣）",
+  "kind": "age",
+  "rows": [
+   "..f.f.f",
+   "rernrnr",
+   "..f.f.f"
+  ],
+  "pal": {
+   "r": "#b05a3a",
+   "n": "#d8b070",
+   "f": "#d89070",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/1529",
+  "note": "來源寫幼魚標準體長約 7～10 公分，照 7 公分算長邊 7 像素"
+ },
+ {
+  "key": "n43_octofasciatus",
+  "form": "黃色型（混濁、靠近河口的水）",
+  "kind": "morphs",
+  "rows": [
+   "..wkkk.",
+   ".kwkwk.",
+   "kewkwkf",
+   ".kwkwk.",
+   "..fkkk."
+  ],
+  "pal": {
+   "w": "#f4d848",
+   "f": "#f0c830",
+   "k": "#151515",
+   "e": "#fff"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Eightband_butterflyfish"
+ },
+ {
+  "key": "n45_fungia",
+  "form": "紫色型",
+  "kind": "morphs",
+  "rows": [
+   "..bnbbnb..",
+   "bnbnmmnbnb",
+   "nbnbnnbnbn",
+   "..llllll.."
+  ],
+  "pal": {
+   "n": "#a878a8",
+   "b": "#7c4c84",
+   "m": "#4a2850",
+   "l": "#c8a4c4"
+  },
+  "hw": 5,
+  "hh": 2,
+  "share": null,
+  "source": "https://indo-malayan-reef-corals.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=27670"
+ },
+ {
+  "key": "n45_fungia",
+  "form": "綠色型",
+  "kind": "morphs",
+  "rows": [
+   "..bnbbnb..",
+   "bnbnmmnbnb",
+   "nbnbnnbnbn",
+   "..llllll.."
+  ],
+  "pal": {
+   "n": "#8aa468",
+   "b": "#5e7c44",
+   "m": "#36482a",
+   "l": "#b0c490"
+  },
+  "hw": 5,
+  "hh": 2,
+  "share": null,
+  "source": "https://indo-malayan-reef-corals.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=27670"
+ }
+]

@@ -1,0 +1,269 @@
+[
+ {
+  "key": "n45_tubipora",
+  "changes": [
+   "morphs"
+  ],
+  "note": "活的群體看起來多半是綠、藍或紫色，通常一叢一個顏色；受驚時珊瑚蟲縮回、露出紅色骨骼（形狀的變化，不是變色）",
+  "drawn": "白色珊瑚蟲伸開的樣子（SPEC 指定）",
+  "source": "https://en.wikipedia.org/wiki/Organ_pipe_coral"
+ },
+ {
+  "key": "porc",
+  "changes": [
+   "age"
+  ],
+  "note": "約 20 公分以下在大洋漂游，橄欖色到褐色、腹側有深色斑；成魚淡灰褐色、全身小黑點、白肚",
+  "drawn": "成魚、沒有鼓起來的樣子",
+  "source": "https://animaldiversity.org/accounts/Diodon_hystrix"
+ },
+ {
+  "key": "f5_honeycombfilefish",
+  "changes": [
+   "morphs"
+  ],
+  "note": "三種基本花紋：灰色、灰色雜斑、深褐到淡褐；體側多半有蜂巢紋，有的有五條往尾柄收攏的深帶；褐色的個體鰭可能偏黃",
+  "drawn": "藍灰底、褐色蜂巢斑的成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/798"
+ },
+ {
+  "key": "n42_sawtoothcuda",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒提到夜間或幼魚）",
+  "source": "https://fishesofaustralia.net.au/home/species/2552"
+ },
+ {
+  "key": "bluering",
+  "changes": [
+   "fast"
+  ],
+  "note": "平常深褐到深黃的保護色、藍環藏起來；受威脅時變亮黃，藍環在三分之一秒內閃出來",
+  "drawn": "亮出藍環的警戒樣子（跟原圖同一個樣子，也是人靠近時的樣子）",
+  "source": "https://en.wikipedia.org/wiki/Blue-ringed_octopus"
+ },
+ {
+  "key": "bicolorcleaner",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚黑色、背上一條亮黃縱帶；雌魚灰色帶黑紋；雄魚頭深藍、前半黑、後半淡黃（EOL 引 IUCN 說雌雄相近）",
+  "drawn": "雄魚／一般成魚",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/29.html"
+ },
+ {
+  "key": "i2_cushion",
+  "changes": [
+   "morphs",
+   "age"
+  ],
+  "note": "顏色變化很大：淺褐、褐、橘、黃、綠的深淺斑駁；幼體是扁平、有五條短腕的星形，長大才鼓成麵包狀",
+  "drawn": "橘褐色成體（SPEC 指定）",
+  "source": "https://en.wikipedia.org/wiki/Culcita_novaeguineae"
+ },
+ {
+  "key": "f2_sevenbar",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒查到幼魚或繁殖時的顏色）",
+  "source": "https://fishesofaustralia.net.au/home/species/307"
+ },
+ {
+  "key": "n32_tubelipwrasse",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚深褐到黑、體側一條藍白縱帶（長大會消失）和下方一條較細的；雌魚黃褐、條紋淡；雄魚深橄欖色、亮藍縱紋、胸鰭一大塊黃",
+  "drawn": "雄魚（SPEC 指定）",
+  "source": "https://fishesofaustralia.net.au/home/species/249"
+ },
+ {
+  "key": "n41_ophiarachna",
+  "changes": [
+   "morphs"
+  ],
+  "note": "從草綠到黃色都有",
+  "drawn": "草綠色",
+  "source": "https://www.surg.org.au/species/ophiarachna-incrassata-lamarck-1816/"
+ },
+ {
+  "key": "merra",
+  "changes": [],
+  "note": "個體的花紋差很多，有的斑點連成約五條較深的斜帶（差別小，沒有另外畫）；沒查到會變色的說法",
+  "drawn": "蜂巢斑的成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/3848"
+ },
+ {
+  "key": "n31_dickii",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒有幼魚的描述）",
+  "source": "https://fishesofaustralia.net.au/home/species/370"
+ },
+ {
+  "key": "n31_hemiglyph",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚前半深藍到褐、後半和腹部黃，頭上有藍線和藍點、背鰭有大藍眼斑；成魚褐色",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/356"
+ },
+ {
+  "key": "n33_pinctada",
+  "changes": [],
+  "note": "殼外面灰褐、綠到近黑，常有白點；沒查到成體有分明的色型（來源只說約 48 天大的幼貝殼是白的，潛水看不到）",
+  "drawn": "成體",
+  "source": "https://en.wikipedia.org/wiki/Black-lip_oyster"
+ },
+ {
+  "key": "n41_crocea",
+  "changes": [
+   "morphs"
+  ],
+  "note": "外套膜有藍、綠、紫、金、橘、褐，常有點或條紋；每隻不同",
+  "drawn": "藍色（SPEC 指定）",
+  "source": "https://en.wikipedia.org/wiki/Tridacna_crocea"
+ },
+ {
+  "key": "fangblenny",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）",
+  "source": "https://fishesofaustralia.net.au/home/species/4738"
+ },
+ {
+  "key": "sandperch",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚體側下方 3～4 個眼斑加很多黑褐點、臉頰有 M 形紋；雌魚和幼魚 6～7 個眼斑（差別小，3 像素高的圖畫不出來，沒有另外畫）",
+  "drawn": "雌雄共同的樣子",
+  "source": "https://fishesofaustralia.net.au/home/species/2593"
+ },
+ {
+  "key": "leopardhind",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色有淡褐、偏紅、淡綠灰",
+  "drawn": "紅褐色（SPEC 指定）",
+  "source": "https://en.wikipedia.org/wiki/Cephalopholis_leopardus"
+ },
+ {
+  "key": "i1_boxer",
+  "changes": [
+   "morphs"
+  ],
+  "note": "殼上的多角形色塊有黃、粉紅、褐，也有白底橘斑的",
+  "drawn": "黃、粉紅、褐色的（SPEC 指定的粉紅和褐色）",
+  "source": "https://aquariumofpacific.org/onlinelearningcenter/species/pom_pom_crab"
+ },
+ {
+  "key": "i2_eggcowrie",
+  "changes": [
+   "age"
+  ],
+  "note": "很小的幼貝外套膜黑色、有橘色尖端的白突起，像葉海牛；長大後變成黑底小白點",
+  "drawn": "成貝、外套膜包住半個白殼",
+  "source": "https://underwaterkwaj.com/shell/ovulid/Ovula-ovum.htm"
+ },
+ {
+  "key": "n32_blackcombtooth",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "幼魚全黃；成魚深褐到黑，有的尾巴褐黃",
+  "drawn": "全黑褐色的成魚（SPEC 指定）",
+  "source": "https://fishesofaustralia.net.au/home/species/1893"
+ },
+ {
+  "key": "n34_squaretailgr",
+  "changes": [
+   "fast",
+   "sex",
+   "morphs"
+  ],
+  "note": "會換很多種顏色：雌魚能變成黑色或偏黃，雄魚變淺色或有條紋；底色從灰白、綠灰到紅褐，也有褐底黑點的",
+  "drawn": "淺灰底、藍點、背上深色鞍斑的成魚",
+  "source": "https://www.scrfa.org/aggregations/aggregating-species/plectropomus-areolatus-squaretailed-coral-grouper/"
+ },
+ {
+  "key": "n34_broomfile",
+  "changes": [
+   "sex"
+  ],
+  "note": "顏色一樣；尾柄前雄魚是 5～6 根長棘、雌魚是一叢刷毛（圖上只有一兩個像素，沒有另外畫）",
+  "drawn": "雌雄共同的樣子",
+  "source": "https://fishesofaustralia.net.au/home/species/794"
+ },
+ {
+  "key": "n35_quoyparrot",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "雌魚和幼魚淡灰褐色、五六條淡橫帶、腹部三條淡縱帶；雄魚藍綠加粉紫",
+  "drawn": "雄魚（終期相，SPEC 描述的樣子）",
+  "source": "https://australian.museum/learn/animals/fishes/greenblotch-parrotfish-scarus-quoyi/"
+ },
+ {
+  "key": "sergeant",
+  "changes": [
+   "fast",
+   "sex"
+  ],
+  "note": "能很快從近黑或藍色（靠近礁石時）變回平常的條紋（在水層中時）；雄魚繁殖時變得更藍",
+  "drawn": "在水層中的平常樣子",
+  "source": "https://reeflifesurvey.com/species/abudefduf-vaigiensis/"
+ },
+ {
+  "key": "mandarin",
+  "changes": [
+   "sex",
+   "morphs",
+   "age"
+  ],
+  "note": "雄魚第一背鰭很高；有紅色型（橘色的地方變紅），少數全紅帶黑紋；約 1～1.5 公分以前還沒有成魚的花紋（太小，沒有另外畫）",
+  "drawn": "橘藍色的雄魚",
+  "source": "https://en.wikipedia.org/wiki/Synchiropus_splendidus"
+ },
+ {
+  "key": "barredmoray",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚 25～30 條深褐橫帶、中間夾細白；長大後橫帶變模糊，成魚灰褐色帶細淡紋，只有尾部還清楚",
+  "drawn": "成魚",
+  "source": "https://fishbase.se/summary/5389"
+ },
+ {
+  "key": "i1_harlequin",
+  "changes": [
+   "morphs",
+   "sex"
+  ],
+  "note": "斑點有紅、粉紫、紫，或褐斑藍邊（印度洋和西太平洋，有人分成另一種）；雌的腹部側板有顏色、雄的沒有（太小，沒有另外畫）",
+  "drawn": "粉紫色斑（SPEC 指定）",
+  "source": "https://en.wikipedia.org/wiki/Hymenocera"
+ },
+ {
+  "key": "n33_nilotica",
+  "changes": [
+   "morphs"
+  ],
+  "note": "白殼上的條紋有深紅、紫、紅褐；上層螺層的褐黃殼皮常磨掉",
+  "drawn": "紅色條紋（SPEC 指定）",
+  "source": "https://en.wikipedia.org/wiki/Rochia_nilotica"
+ },
+ {
+  "key": "n40_reticpuffer",
+  "changes": [],
+  "note": "來源寫法不同：綠褐底白點白網紋，或褐底很多深褐縱線；沒有來源說是不同色型或年齡差異",
+  "drawn": "綠褐底、白點白線的成魚（SPEC 指定）",
+  "source": "https://fishesofaustralia.net.au/home/species/851"
+ }
+]
