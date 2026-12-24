@@ -1,0 +1,612 @@
+[
+ {
+  "key": "tiger",
+  "form": "幼鯊",
+  "kind": "age",
+  "rows": [
+   ".....s.............",
+   "....ss...........s.",
+   "...sss....s.....ss.",
+   "ssskskskskskss.ss..",
+   "seskskskskskskss...",
+   "wwwsskskskskss.ss..",
+   "..wwwww.s......ss..",
+   "....ss..........s.."
+  ],
+  "pal": {
+   "s": "#869a98",
+   "w": "#f0f0e4",
+   "k": "#2e393c",
+   "e": "#000"
+  },
+  "hw": 9.2,
+  "hh": 3.7,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Tiger_shark",
+  "note": "長度照剛出生 51～76 公分的中間值 63.5 公分算"
+ },
+ {
+  "key": "f3_twospotbristle",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..nnnn...",
+   ".nbbbbk.y",
+   "nennnnny.",
+   ".nbbbbk.y",
+   "..nnnn..."
+  ],
+  "pal": {
+   "b": "#5a90d0",
+   "n": "#7a4a28",
+   "k": "#111",
+   "e": "#1e4fd8",
+   "y": "#f0cc30"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishbase.org/summary/6012",
+  "note": "沒有來源寫幼魚多長，先畫成成魚的大小"
+ },
+ {
+  "key": "f3_eyestripesurgeon",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...gggggg...y.",
+   "..ggggggggg.yk",
+   ".gggggggggg.y.",
+   "ggegggggggggyk",
+   "ggggggggggggyk",
+   "..ggggggggg.yk",
+   "...gggggg...y."
+  ],
+  "pal": {
+   "g": "#8a8c8c",
+   "y": "#e8c840",
+   "k": "#1a1a1a",
+   "e": "#000"
+  },
+  "hw": 7.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Acanthurus_dussumieri",
+  "note": "沒有來源寫幼魚多長，先畫成成魚的大小"
+ },
+ {
+  "key": "f3_slatey",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "....ykykyy.......",
+   "..kkkkkkkkkyk..yk",
+   ".wwwwwwwwwwwkky..",
+   "kkekkkkkkkkkkkyy.",
+   ".wwwwwwwwwwwwky..",
+   "..yykkkkkkk.yy.yk",
+   "....yy.yy........"
+  ],
+  "pal": {
+   "k": "#1c1c1e",
+   "w": "#f2f0e8",
+   "y": "#f0cc48",
+   "e": "#fff"
+  },
+  "hw": 8.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Painted_sweetlips",
+  "note": "沒有來源寫幼魚多長，先畫成成魚的大小"
+ },
+ {
+  "key": "f3_twostripesweetlips",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".....ccccww........",
+   "...wwwwwwwwwwwk...w",
+   "..bbbbbbbbbbbww..ww",
+   ".wwebbbbbbbbbbwwwwk",
+   "bbbwwwwwwwwwwwwbbk.",
+   "bbbbbbbbbbbbbbb.bbb",
+   ".lllllllllllb....bb",
+   "....llbb..bbb......"
+  ],
+  "pal": {
+   "b": "#5a3c28",
+   "w": "#f4ecd8",
+   "l": "#a88868",
+   "c": "#d8c098",
+   "k": "#2e1e14",
+   "e": "#000"
+  },
+  "hw": 9.5,
+  "hh": 4.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Plectorhinchus_albovittatus",
+  "note": "沒有來源寫幼魚多長，先畫成成魚的大小"
+ },
+ {
+  "key": "f3_bulbnoseunicorn",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "....dddddddd..",
+   "...gkgkgkgg..t",
+   "..gkgkgkgkg.tk",
+   "gkegkgkgkgkgtk",
+   ".gkgkgkgkgkg.k",
+   "...ykykykyy.tk",
+   "....dddddd...t"
+  ],
+  "pal": {
+   "g": "#a09e98",
+   "d": "#4c5058",
+   "y": "#c0b890",
+   "t": "#8a8c8e",
+   "k": "#3a3c42",
+   "e": "#000"
+  },
+  "hw": 7.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2200",
+  "note": "沒有來源寫幼魚多長，先畫成成魚的大小；幼魚沒有吻端的大包"
+ },
+ {
+  "key": "f4_ferdau",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "......yy.......",
+   "...bnbnbyyyy..d",
+   "..nbnbnbnbnb.y.",
+   "sbensnsnsnsnyy.",
+   "sssnsnsnsnss.y.",
+   "..sssnsnsyyy..d",
+   "......yyyy....."
+  ],
+  "pal": {
+   "b": "#6fa8a4",
+   "s": "#d4dde0",
+   "n": "#3f5058",
+   "y": "#b4c070",
+   "d": "#5a6440",
+   "e": "#000"
+  },
+  "hw": 7.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4260",
+  "note": "沒有來源寫幼魚多長，先畫成成魚的大小"
+ },
+ {
+  "key": "f5_unicornleatherjacket",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "....kk..........",
+   "..ggpgpyyyyy....",
+   ".gpgpegpgpgpgttt",
+   "gpgnnpgpnngptttt",
+   "gggpgpgnnpgpgttt",
+   "..gpgnpgpgp.....",
+   ".......yyyyy...."
+  ],
+  "pal": {
+   "g": "#a8a090",
+   "n": "#6e6658",
+   "y": "#d0c48c",
+   "k": "#3a3a3a",
+   "t": "#40362e",
+   "p": "#e4dcc4",
+   "e": "#000"
+  },
+  "hw": 8.0,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/792",
+  "note": "沒有來源寫幼魚多長，先畫成成魚的大小"
+ },
+ {
+  "key": "n35_redlined",
+  "form": "雄魚",
+  "kind": "sex",
+  "rows": [
+   "..ggggg",
+   "oeoggrw",
+   "gogogrw",
+   ".ooog.."
+  ],
+  "pal": {
+   "g": "#7d8c58",
+   "o": "#ee7038",
+   "r": "#d02c30",
+   "w": "#c8c89c",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2289",
+  "note": ""
+ },
+ {
+  "key": "n35_redlined",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..gkgk.",
+   "oeooook",
+   "wwwwwrw",
+   ".ggoo.."
+  ],
+  "pal": {
+   "g": "#6e9a62",
+   "o": "#f08038",
+   "w": "#f4f0e4",
+   "r": "#d02c30",
+   "k": "#1a1a1a",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2289",
+  "note": "沒有來源寫幼魚多長，先畫成成魚的大小"
+ },
+ {
+  "key": "n35_ringslender",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "...kkkkkkk.t",
+   "kkekkkkkkkt.",
+   "kkkkkkkkkkt.",
+   "...kkkkkk..t"
+  ],
+  "pal": {
+   "k": "#241e20",
+   "t": "#3a3034",
+   "e": "#d8c8a0"
+  },
+  "hw": 6.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Hologymnosus_annulatus",
+  "note": ""
+ },
+ {
+  "key": "n35_ringslender",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...bdbdbdb.d",
+   "bbebdbdbdbw.",
+   "bkbcdbdbdbw.",
+   "...bdbdbd..d"
+  ],
+  "pal": {
+   "b": "#9a8450",
+   "d": "#4a3420",
+   "w": "#f2eee0",
+   "k": "#141414",
+   "c": "#3f7ad0",
+   "e": "#000"
+  },
+  "hw": 6.0,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/246",
+  "note": "沒有來源寫幼魚多長，先畫成成魚的大小"
+ },
+ {
+  "key": "f5_stocky_anthias",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..pppp.r",
+   "peppppp.",
+   "ppppppp.",
+   ".lllll.r",
+   "..p.p..."
+  ],
+  "pal": {
+   "p": "#f4a8b8",
+   "l": "#fbe4ea",
+   "r": "#e02838",
+   "e": "#6a30c0"
+  },
+  "hw": 4.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/pseudanthias-hypselosoma/",
+  "note": ""
+ },
+ {
+  "key": "n32_blackdotsandperch",
+  "form": "雄魚",
+  "kind": "sex",
+  "rows": [
+   ".oknbnb.",
+   "neobnbbw",
+   ".wbwbw.."
+  ],
+  "pal": {
+   "n": "#7a4a30",
+   "b": "#c8a880",
+   "o": "#e08030",
+   "w": "#ffffff",
+   "k": "#0a0a0a",
+   "e": "#000"
+  },
+  "hw": 4.0,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/749",
+  "note": "鰓孔上方一個黑眼斑，其他和雌魚一樣"
+ },
+ {
+  "key": "i3_funebris",
+  "form": "幼體",
+  "kind": "age",
+  "rows": [
+   ".k..kk",
+   ".wwww.",
+   "wwkwww",
+   "wwwwkw",
+   ".wwww."
+  ],
+  "pal": {
+   "w": "#f8f4e4",
+   "k": "#2a201c"
+  },
+  "hw": 3.0,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/jorufune",
+  "note": "只有幾個黑點，還沒長成黑圈；沒有可用的長度，先畫成成體的大小"
+ },
+ {
+  "key": "i3_bullockii",
+  "form": "白色型",
+  "kind": "morphs",
+  "rows": [
+   "y..y.",
+   "mmmyy",
+   "mmmmm",
+   "wwwww"
+  ],
+  "pal": {
+   "y": "#f0a020",
+   "m": "#f0e8d4",
+   "w": "#ffffff"
+  },
+  "hw": 2.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/hypsbull",
+  "note": ""
+ },
+ {
+  "key": "i3_bullockii",
+  "form": "深紫紅型",
+  "kind": "morphs",
+  "rows": [
+   "y..y.",
+   "mmmyy",
+   "mmmmm",
+   "wwwww"
+  ],
+  "pal": {
+   "y": "#f0a020",
+   "m": "#b04890",
+   "w": "#fae8fa"
+  },
+  "hw": 2.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/hypsbull",
+  "note": ""
+ },
+ {
+  "key": "i3_willani",
+  "form": "深藍型",
+  "kind": "morphs",
+  "rows": [
+   "w..w.",
+   "lllll",
+   "kkkkk",
+   "lllll"
+  ],
+  "pal": {
+   "w": "#ffffff",
+   "l": "#2c58b8",
+   "k": "#10101c"
+  },
+  "hw": 2.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Chromodoris_willani",
+  "note": ""
+ },
+ {
+  "key": "i3_trilobatum",
+  "form": "淺綠型",
+  "kind": "morphs",
+  "rows": [
+   "...oop.",
+   "p.poy..",
+   "ooyooyo",
+   ".ppppp."
+  ],
+  "pal": {
+   "o": "#a8c890",
+   "p": "#8a40b0",
+   "y": "#f8d040"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://www.seaslugforum.net/find/ceratril",
+  "note": ""
+ },
+ {
+  "key": "i3_trilobatum",
+  "form": "褐色型",
+  "kind": "morphs",
+  "rows": [
+   "...oop.",
+   "p.poy..",
+   "ooyooyo",
+   ".ppppp."
+  ],
+  "pal": {
+   "o": "#8a5a38",
+   "p": "#8a40b0",
+   "y": "#f8d040"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://www.seaslugforum.net/find/ceratril",
+  "note": ""
+ },
+ {
+  "key": "i3_kubaryana",
+  "form": "綠色突起型",
+  "kind": "morphs",
+  "rows": [
+   ".r..rr",
+   "gkgkgk",
+   "rrrrr."
+  ],
+  "pal": {
+   "r": "#f0561c",
+   "k": "#141414",
+   "g": "#3ad070"
+  },
+  "hw": 3.0,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/nembkuba",
+  "note": ""
+ },
+ {
+  "key": "i3_kubaryana",
+  "form": "橘粉斑型",
+  "kind": "morphs",
+  "rows": [
+   ".r..rr",
+   "kppkpp",
+   "rrrrr."
+  ],
+  "pal": {
+   "r": "#f0561c",
+   "k": "#141414",
+   "p": "#f49a80"
+  },
+  "hw": 3.0,
+  "hh": 1.5,
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/nembkuba",
+  "note": ""
+ },
+ {
+  "key": "i3_tryoni",
+  "form": "大斑深色型",
+  "kind": "morphs",
+  "rows": [
+   ".n..tt.",
+   "nppbppn",
+   "nppnppn",
+   ".wwwww."
+  ],
+  "pal": {
+   "n": "#7a5a40",
+   "p": "#4a2478",
+   "b": "#e4d2b4",
+   "w": "#f4f0f4",
+   "t": "#e8dccc"
+  },
+  "hw": 3.5,
+  "hh": 2.0,
+  "share": null,
+  "source": "https://www.seaslugforum.net/showall/risbtryo",
+  "note": ""
+ },
+ {
+  "key": "i3_mastigias",
+  "form": "藍綠型",
+  "kind": "morphs",
+  "rows": [
+   ".nwnn.",
+   "nnnwnn",
+   "wnwnnw",
+   ".aaaa.",
+   "a.a.aa",
+   "a.a..a"
+  ],
+  "pal": {
+   "n": "#5c9a94",
+   "w": "#f8f6e4",
+   "a": "#cfc89c"
+  },
+  "hw": 3.0,
+  "hh": 3.0,
+  "share": null,
+  "source": "https://animaldiversity.org/accounts/Mastigias_papua",
+  "note": ""
+ },
+ {
+  "key": "cots",
+  "form": "綠色黃刺型",
+  "kind": "morphs",
+  "rows": [
+   "...r..r..r..r...",
+   ".r.pp.p..p.pp.r.",
+   "..pprppprppprp..",
+   "r.pppprppppppp.r",
+   "rprppppprpprpppr",
+   "r.ppprppppprpp.r",
+   "..prppprpppprp..",
+   ".r.pp.p..p.pp.r.",
+   "...r..r..r..r..."
+  ],
+  "pal": {
+   "r": "#e8cc40",
+   "p": "#6a8a4c"
+  },
+  "hw": 8.0,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish",
+  "note": ""
+ },
+ {
+  "key": "cots",
+  "form": "紅灰型",
+  "kind": "morphs",
+  "rows": [
+   "...r..r..r..r...",
+   ".r.pp.p..p.pp.r.",
+   "..pprppprppprp..",
+   "r.pppprppppppp.r",
+   "rprppppprpprpppr",
+   "r.ppprppppprpp.r",
+   "..prppprpppprp..",
+   ".r.pp.p..p.pp.r.",
+   "...r..r..r..r..."
+  ],
+  "pal": {
+   "r": "#d83c28",
+   "p": "#a08480"
+  },
+  "hw": 8.0,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish",
+  "note": ""
+ }
+]

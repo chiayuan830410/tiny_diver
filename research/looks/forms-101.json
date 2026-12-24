@@ -1,0 +1,781 @@
+[
+ {
+  "key": "domino",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..kkkk..",
+   ".kkkwkk.",
+   ".wkkkkk.",
+   "kkegkgkt",
+   "kkgkgkkt",
+   "kkkgkgkt",
+   ".kkkkkk.",
+   "..kk.k.."
+  ],
+  "pal": {
+   "k": "#121214",
+   "g": "#202024",
+   "w": "#fff",
+   "t": "#0c0c0e",
+   "e": "#8f8f98"
+  },
+  "hw": 4,
+  "hh": 4,
+  "share": null,
+  "source": "https://www.monaconatureencyclopedia.com/dascyllus-trimaculatus/?lang=en",
+  "note": "三個白點：額頭一個、兩側各一個，側面看得到兩個。來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "moray",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "........................yyyyyy......",
+   "..........yyyyyy....yyyyykkyyykk....",
+   "......yyyykkyyyykkyyyyyyykkyyykkyyy.",
+   "..yyyykkyykkyyyykkyyykkyyyyykkyyyeyy",
+   "yyykkykkyyyyykkyyyyyykkyyyyykkyyyyyy",
+   ".yykkyyyykkyykkyyykkyyyykkyyyyyywww.",
+   "....yyyyykkyyyyyyykkyyyykkyyyyywww..",
+   ".........yyyyyyy....yyyyyyyyy......."
+  ],
+  "pal": {
+   "y": "#c8a870",
+   "k": "#1e1408",
+   "e": "#000",
+   "w": "#e0cfa8"
+  },
+  "hw": 18,
+  "hh": 4,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2041",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "shorse",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   ".r.",
+   "wkw",
+   "rw.",
+   "wwr",
+   ".w."
+  ],
+  "pal": {
+   "w": "#f2d24a",
+   "r": "#f08a28",
+   "k": "#000"
+  },
+  "hw": 1.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Hippocampus_bargibanti",
+  "note": "住在另一種柳珊瑚（Muricella paraplectana）上（Fishes of Australia）"
+ },
+ {
+  "key": "turtle",
+  "form": "幼龜",
+  "kind": "age",
+  "rows": [
+   "....dddddd......",
+   "..ddgdggdgdd....",
+   ".dgggdggdgggd...",
+   "dddddddddddddsss",
+   "yyyyyyyyyyyyysse",
+   ".sys.yyyyyysss..",
+   ".ss.....sys.....",
+   ".......ss......."
+  ],
+  "pal": {
+   "d": "#33291a",
+   "g": "#574a2c",
+   "s": "#4a3c28",
+   "y": "#e2d596",
+   "e": "#000"
+  },
+  "hw": 8,
+  "hh": 4,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Green_sea_turtle",
+  "note": "大小用台灣近海量到最多的 35～55 公分取中間 45 公分（擱淺和誤捕的紀錄，不是潛水看到的比例，PMC6971529）"
+ },
+ {
+  "key": "turtle",
+  "form": "東太平洋偏黑型",
+  "kind": "morphs",
+  "rows": [
+   "......dddddddd.........",
+   "....ddgbgdgbgddd.......",
+   "...dgbggdgbggdgbdd.....",
+   "..dbggdbggdbggdbggd....",
+   ".dggbgdggbgdggbgdgg.ss.",
+   ".ddddddddddddddddddsses",
+   "yygggggggggggggggysyssb",
+   ".yyyyyyyyyyyyyyyyyyyyy.",
+   "..sys..yyyyyyyyyssys...",
+   ".syss........ssyssys...",
+   ".ss.........ssyss......",
+   "...........ssss........"
+  ],
+  "pal": {
+   "d": "#17150f",
+   "g": "#2c2a22",
+   "b": "#3d3a2e",
+   "s": "#2a2822",
+   "y": "#b8b090",
+   "e": "#000"
+  },
+  "hw": 11.5,
+  "hh": 6,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Green_sea_turtle",
+  "note": "地區型：東太平洋、加拉巴哥"
+ },
+ {
+  "key": "jelly",
+  "form": "粉紅色調",
+  "kind": "morphs",
+  "rows": [
+   "....jjjjj....",
+   "..jjjjjjjjj..",
+   ".jjgggjgggjj.",
+   "jjjgjgjgjgjjj",
+   "jjjjjjjjjjjjj",
+   "bjbjbjbjbjbjb",
+   "t.ta.ata.at.t",
+   "...a.a.a.a...",
+   "....a...a...."
+  ],
+  "pal": {
+   "j": "#eef0f4",
+   "b": "#b4cbe6",
+   "g": "#e08aa8",
+   "a": "#f0c0cc",
+   "t": "#c4d8ee"
+  },
+  "hw": 5.6,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://www.marlin.ac.uk/species/detail/2089",
+  "note": "傘還是透明的，只有生殖腺和口腕的顏色不同"
+ },
+ {
+  "key": "napo",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "........ttttttt...",
+   "..hhhbbbbbbbbbbt..",
+   ".hhhhbgbgbgbgbbb..",
+   ".hhhehkkgbgbgbgbtt",
+   "lhhhhhhbgbgbgbgttt",
+   ".hhhkkhgbgbgbgbttt",
+   "..hhhhbgbgbgbgbbtt",
+   "...hhbbbbbbbbbbt..",
+   "......tt.tttttt..."
+  ],
+  "pal": {
+   "h": "#dfe6d4",
+   "b": "#d8e2cc",
+   "g": "#5e6e58",
+   "k": "#141a14",
+   "l": "#eef0e4",
+   "t": "#b8c8ac",
+   "e": "#000"
+  },
+  "hw": 9,
+  "hh": 5,
+  "share": null,
+  "source": "https://fishbase.se/summary/5604",
+  "note": "還沒有額頭的隆起。來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "napo",
+  "form": "雌魚",
+  "kind": "sex",
+  "rows": [
+   "..hhhh..ttttttt...",
+   ".hhhhhbbbbbbbbbt..",
+   ".hhhhygbgbgbgbbb..",
+   ".hhyehkkgbgbgbgbtt",
+   "llhhyhhbgbgbgbgttt",
+   "llhhkkhgbgbgbgbttt",
+   "..wwywwwwwwwwwwwtt",
+   "...wwwwwwwwwwwwt..",
+   "......tt.tttttt..."
+  ],
+  "pal": {
+   "h": "#c4683a",
+   "b": "#c8744a",
+   "g": "#9a5030",
+   "y": "#e8b060",
+   "k": "#12242c",
+   "l": "#e8c0a0",
+   "t": "#a85a38",
+   "e": "#000",
+   "w": "#f0dccc"
+  },
+  "hw": 9,
+  "hh": 5,
+  "share": null,
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/humphead-wrasse",
+  "note": "上半身鏽紅橘色、腹部淡色到白；FishBase 沒寫雌雄差異"
+ },
+ {
+  "key": "grey",
+  "form": "第一背鰭白邊型",
+  "kind": "morphs",
+  "rows": [
+   "..............sw..............sk",
+   ".............ssw.............sk.",
+   "............sssw............ssk.",
+   ".....sssssssssssss....kk...ssk..",
+   "..sssssssssssssssssssssk..ssk...",
+   ".ssesssgsgssssssssssssssssssk...",
+   "sssssssgsgsssssssssssssssssk....",
+   ".wwwwwwwwwwwwwwwwsssssss.sssk...",
+   "...wwwwwssswwwwwwwwww......sk...",
+   "........ssss....sk..sk......k...",
+   ".........ssss....k...k..........",
+   "..........ssk...................",
+   "............k..................."
+  ],
+  "pal": {
+   "s": "#7a8086",
+   "g": "#555b62",
+   "w": "#eef1f3",
+   "k": "#1e2227",
+   "e": "#000"
+  },
+  "hw": 16,
+  "hh": 5.9,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Grey_reef_shark",
+  "note": "地區型：西印度洋"
+ },
+ {
+  "key": "bump",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "........ttttttt.....",
+   "...gggggggggggggt...",
+   "ppggwgwggwggwggwgg..",
+   "ppggggggggggggggggtt",
+   "ppgewgwggwggwggwgttt",
+   "ppgggggggggggggggttt",
+   ".pggwgwtgwggwggwgttt",
+   "wwggggtttgggggggggtt",
+   "wwggwgwtgwggwggwgg..",
+   "..gggggggggggggg....",
+   "......tt.ttttt......"
+  ],
+  "pal": {
+   "g": "#77786a",
+   "p": "#8a8b7c",
+   "w": "#f2f0e4",
+   "t": "#5c5d52",
+   "e": "#000"
+  },
+  "hw": 10,
+  "hh": 6.1,
+  "share": null,
+  "source": "https://www.fishbase.se/summary/5537",
+  "note": "五排偏白的斑點；額頭還沒隆起（25 公分左右才明顯）。來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "gt",
+  "form": "深色雄魚",
+  "kind": "sex",
+  "rows": [
+   "...........kk...........",
+   "......ssssskkk........kk",
+   "...ssssssssssskkkk...kk.",
+   "..ssssssssssssssssk.kk..",
+   ".sssssdsssdssssssssskk..",
+   ".sesssssssssdsssssscck..",
+   "ssssssmsssssssscccccck..",
+   ".mmsssmpppppwwwwwwsskk..",
+   "..wwwwwwppppwwwwk...kk..",
+   "...wwwwwwwppwwkkk....kk.",
+   ".....wwwwwwkk.........kk",
+   "......ww...kk..........."
+  ],
+  "pal": {
+   "s": "#2e3238",
+   "w": "#4a5058",
+   "p": "#1c1f24",
+   "k": "#101216",
+   "d": "#15171b",
+   "m": "#17191d",
+   "c": "#5c646c",
+   "e": "#c8c8c0"
+  },
+  "hw": 12,
+  "hh": 6,
+  "share": 0.42,
+  "source": "https://en.wikipedia.org/wiki/Giant_trevally",
+  "note": "50 公分以上的雄魚暗灰到全黑。比例用夏威夷的雄雌比 1:1.39 換算（雄 42%），這是上限：不是每隻雄魚都這麼黑"
+ },
+ {
+  "key": "gt",
+  "form": "亞成魚",
+  "kind": "age",
+  "rows": [
+   "...........kk...........",
+   "......ssssskkk........kk",
+   "...sbssbssbssbkkkk...kk.",
+   "..ssbssbssbssbssbsk.kk..",
+   ".sssbssbssbssbssbsbskk..",
+   ".sesbssbssbssbssbsbcck..",
+   "ssssbsmbssbssbscbcbcck..",
+   ".mmsbsmbppbpwbwwbwbskk..",
+   "..wwbwwbppbpwbwwk...kk..",
+   "...wwwwwwwppwwkkk....kk.",
+   ".....wwwwwwkk.........kk",
+   "......ww...kk..........."
+  ],
+  "pal": {
+   "s": "#c0c9d2",
+   "w": "#dfe5ea",
+   "p": "#6c7680",
+   "k": "#454c54",
+   "m": "#5e6872",
+   "c": "#c2cbd3",
+   "e": "#000",
+   "b": "#59626c"
+  },
+  "hw": 12,
+  "hh": 6,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Giant_trevally",
+  "note": "六條深色直紋；來源沒寫幾公分時消失。來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "grunt",
+  "form": "中小型的魚",
+  "kind": "age",
+  "rows": [
+   "....nnnnn...",
+   "..bddddddn.t",
+   ".yyyyyyyy.tt",
+   "beddddddddt.",
+   "yyyyyyyyyyt.",
+   ".dddddddd.tt",
+   "...ssnsnn..."
+  ],
+  "pal": {
+   "b": "#a8904e",
+   "d": "#6a4a20",
+   "s": "#d6d0b4",
+   "n": "#a89450",
+   "t": "#9a8440",
+   "e": "#000",
+   "y": "#d8bc6a"
+  },
+  "hw": 5.1,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://www.daiwa.com/jp/column/fish_field_guide/sea/007",
+  "note": "三條褐色縱帶很明顯。來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "ctrig",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   ".....kk......",
+   "...kkyykkww..",
+   "..kwkyywkkwk.",
+   ".kekkwkkwkkkk",
+   "yykwkkwkkwkkk",
+   "yykkwkkwkkwkk",
+   ".kkwkkwkkwkkk",
+   "....kkwkwww.."
+  ],
+  "pal": {
+   "k": "#141414",
+   "w": "#fff",
+   "y": "#e8c838",
+   "e": "#c8c8c8"
+  },
+  "hw": 6.5,
+  "hh": 4,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/761",
+  "note": "黑底、全身白斑、黃吻、背中央一塊黃。來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "grouper",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..dbd..",
+   "bebdbdb",
+   "bdbdbdd",
+   "..dbd.."
+  ],
+  "pal": {
+   "b": "#c4ac80",
+   "d": "#6e5036",
+   "e": "#000"
+  },
+  "hw": 3.3,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/4670",
+  "note": "來源寫 8 公分以下，用上限 8 公分算"
+ },
+ {
+  "key": "eagle",
+  "form": "接近黑色的",
+  "kind": "morphs",
+  "rows": [
+   ".........aaa.......................",
+   "........abaa.......................",
+   ".....aaaaabaab.....................",
+   "..aaaabaabaabaaa...................",
+   "aaeaaaabaabaabaattttttttttttttttttt",
+   "cccccaabaabaabaa...................",
+   "..cccccccaabaa.....................",
+   "........ccabaa.....................",
+   "..........caaa....................."
+  ],
+  "pal": {
+   "a": "#1c2020",
+   "b": "#eef4f2",
+   "c": "#f4f8f8",
+   "t": "#101212",
+   "e": "#6a7070"
+  },
+  "hw": 15.9,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/2034",
+  "note": "來源只說「有時接近黑色或偏粉紅」"
+ },
+ {
+  "key": "parrot",
+  "form": "初期（雌魚）",
+  "kind": "sex",
+  "rows": [
+   "...cccccccc..",
+   "y.bybybybyyy.",
+   "yybybybybyyec",
+   ".ybybybybyyyy",
+   ".ybybybybyycw",
+   "yybybybybyycw",
+   "y..ybybybyyy.",
+   "....cccc.c..."
+  ],
+  "pal": {
+   "c": "#58a8e0",
+   "w": "#f4ecd8",
+   "e": "#000",
+   "y": "#e8bc58",
+   "b": "#6a94c0"
+  },
+  "hw": 6.5,
+  "hh": 4,
+  "share": null,
+  "source": "https://redmap.org.au/species/1/168",
+  "note": "黃到淺橘色、直的藍紋（13 像素放得下 4 條）。有一篇印尼研究說這種魚從外觀分不出雌雄"
+ },
+ {
+  "key": "parrot",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "...nnnnnnnn..",
+   "n.llllllllll.",
+   "nnnnnnnnnnnel",
+   ".llllllllllll",
+   ".nnnnnnnnnnnw",
+   "nllllllllllll",
+   "n..lllllllll.",
+   "....nnnn.n..."
+  ],
+  "pal": {
+   "w": "#f4ecd8",
+   "e": "#000",
+   "l": "#ece4d4",
+   "n": "#cdbd9e"
+  },
+  "hw": 6.5,
+  "hh": 4,
+  "share": null,
+  "source": "https://redmap.org.au/species/1/168",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "emperor",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..nnnnn..",
+   ".nbnwwwn.",
+   "nbnwnnnwn",
+   "enbwnbnwn",
+   "nbnwnnnwn",
+   ".nbnwwwn.",
+   "..nnnnn.."
+  ],
+  "pal": {
+   "b": "#4a8cf0",
+   "n": "#101c54",
+   "w": "#f4f8ff",
+   "e": "#7a90c8"
+  },
+  "hw": 4.5,
+  "hh": 3.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/653",
+  "note": "大約 12 公分開始變成成魚的顏色（Practical Fishkeeping），用 12 公分算"
+ },
+ {
+  "key": "tubeworm",
+  "form": "藍色型",
+  "kind": "morphs",
+  "rows": [
+   "..r...r..",
+   ".rrr.rrr.",
+   "..w...w..",
+   "rrrr.rrrr",
+   "..ww.ww..",
+   "rrrr.rrrr",
+   "...wkw...",
+   "...kkk...",
+   "..kkkkk.."
+  ],
+  "pal": {
+   "r": "#3f6ce8",
+   "w": "#cfe0ff",
+   "k": "#a89a88"
+  },
+  "hw": 4.5,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://australian.museum/learn/news/blog/amri-exploring-the-diversity-of-christmas-tree-worms/",
+  "note": "澳洲蜥蜴島的例子"
+ },
+ {
+  "key": "tubeworm",
+  "form": "黃色型",
+  "kind": "morphs",
+  "rows": [
+   "..r...r..",
+   ".rrr.rrr.",
+   "..w...w..",
+   "rrrr.rrrr",
+   "..ww.ww..",
+   "rrrr.rrrr",
+   "...wkw...",
+   "...kkk...",
+   "..kkkkk.."
+  ],
+  "pal": {
+   "r": "#f4c832",
+   "w": "#fff2c0",
+   "k": "#a89a88"
+  },
+  "hw": 4.5,
+  "hh": 4.5,
+  "share": null,
+  "source": "https://australian.museum/learn/news/blog/amri-exploring-the-diversity-of-christmas-tree-worms/",
+  "note": "菲律賓雷伊泰的例子"
+ },
+ {
+  "key": "f3_chocolatesurgeon",
+  "form": "沒有白尾的",
+  "kind": "morphs",
+  "rows": [
+   "...nnnnn.w",
+   ".ennnnnnw.",
+   "nnnknnnnw.",
+   "..nnnnnn.w"
+  ],
+  "pal": {
+   "n": "#4a362a",
+   "k": "#120c0a",
+   "w": "#5e4636",
+   "e": "#c8b89c"
+  },
+  "hw": 5,
+  "hh": 2,
+  "share": null,
+  "source": "https://fishbase.se/summary/4734",
+  "note": "地區型：印度洋"
+ },
+ {
+  "key": "clarkii",
+  "form": "幼魚",
+  "kind": "age",
+  "rows": [
+   "..wkwk..",
+   ".owkwkwy",
+   "oewkwkwy",
+   ".owkwowy",
+   "..oooo.."
+  ],
+  "pal": {
+   "k": "#f0a22c",
+   "w": "#fff",
+   "o": "#f6b43c",
+   "y": "#ffcf30",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Amphiprion_clarkii",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "clarkii",
+  "form": "接近全黑的",
+  "kind": "morphs",
+  "rows": [
+   "..wkwk..",
+   ".owkwkwy",
+   "oewkwkwy",
+   ".kwkwkwy",
+   "..kkkk.."
+  ],
+  "pal": {
+   "k": "#241812",
+   "w": "#fff",
+   "o": "#f08a20",
+   "y": "#ffcf30",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Amphiprion_clarkii",
+  "note": "住在平展列指海葵（Mertens' carpet anemone）的常是這樣"
+ },
+ {
+  "key": "clarkii",
+  "form": "白尾雌魚",
+  "kind": "sex",
+  "rows": [
+   "..wkwk..",
+   ".owkwkwy",
+   "oewkwkwy",
+   ".owkwowy",
+   "..oooo.."
+  ],
+  "pal": {
+   "k": "#241812",
+   "w": "#fff",
+   "o": "#f08a20",
+   "y": "#fbf6ea",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Amphiprion_clarkii",
+  "note": "來源說雌魚「可能」是白尾"
+ },
+ {
+  "key": "star",
+  "form": "橘色型",
+  "kind": "morphs",
+  "rows": [
+   ".....bb.....",
+   ".....lb.....",
+   ".....lb.....",
+   "bblllbbllllb",
+   ".bbbblbbbbb.",
+   "...bblbbb...",
+   "...blbblb...",
+   "..blb..blb..",
+   ".bbb....bbb.",
+   ".bb......bb."
+  ],
+  "pal": {
+   "b": "#e8742c",
+   "l": "#ffc080"
+  },
+  "hw": 5.1,
+  "hh": 5,
+  "share": 0.2,
+  "source": "https://www.researchsquare.com/article/rs-10280560/v1",
+  "note": "有記錄顏色的 304 個標本裡 61 個全橘（各地差很多：巴拉望 0.9%、卡拉延群島 29%）；沒寫是不是隨機採的，不等於潛水看到的比例。預印本"
+ },
+ {
+  "key": "star",
+  "form": "背面灰色型",
+  "kind": "morphs",
+  "rows": [
+   ".....bb.....",
+   ".....lb.....",
+   ".....lb.....",
+   "bblllbbllllb",
+   ".bbbblbbbbb.",
+   "...bblbbb...",
+   "...blbblb...",
+   "..blb..blb..",
+   ".bbb....bbb.",
+   ".bb......bb."
+  ],
+  "pal": {
+   "b": "#8a8078",
+   "l": "#c0b4a4"
+  },
+  "hw": 5.1,
+  "hh": 5,
+  "share": 0.14,
+  "source": "https://www.researchsquare.com/article/rs-10280560/v1",
+  "note": "304 個標本裡 42 個背面灰或橘、腹面橘，兩種沒分開算，所以是上限；同一篇預印本"
+ },
+ {
+  "key": "urchin",
+  "form": "白棘型",
+  "kind": "morphs",
+  "rows": [
+   "s..s..s",
+   ".kkokk.",
+   "swkkkws",
+   ".kkkkk.",
+   "s.s.s.s"
+  ],
+  "pal": {
+   "k": "#15121c",
+   "w": "#f4f4f4",
+   "o": "#ff8a1e",
+   "s": "#ecebe4"
+  },
+  "hw": 3,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Diadema_setosum",
+  "note": "少數個體"
+ },
+ {
+  "key": "urchin",
+  "form": "環紋棘型",
+  "kind": "morphs",
+  "rows": [
+   "s..s..s",
+   ".kkokk.",
+   "kwkkkwk",
+   ".kkkkk.",
+   "s.k.k.s"
+  ],
+  "pal": {
+   "k": "#15121c",
+   "w": "#f4f4f4",
+   "o": "#ff8a1e",
+   "s": "#8a5e3c"
+  },
+  "hw": 3,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Diadema_setosum",
+  "note": "棘上有褐色環紋"
+ }
+]
