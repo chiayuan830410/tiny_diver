@@ -1,0 +1,911 @@
+[
+ {
+  "key": "f2_whitebelly",
+  "sci": "Amblyglyphidodon leucogaster",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚：銀灰色身體、淡黃色肚子",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "太平洋型（肚子銀灰）",
+    "kind": "morphs",
+    "share": null,
+    "words": "地區型：來源只寫大堡礁看到的是太平洋型",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "太平洋（大堡礁）",
+    "source": "https://australian.museum/learn/animals/fishes/white-belly-damsel-amblyglyphidodon-leucogaster-bleeker-1847/",
+    "strength": "museum"
+   }
+  ],
+  "juvenile": null,
+  "note": "黃肚子的主圖在哪些海域，來源沒寫；FishBase 只寫全種肚子黃色，沒有分地區。"
+ },
+ {
+  "key": "n33_atromarginata",
+  "sci": "Doriprismatica atromarginata",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "乳黃色",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "淡褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "維基只寫從乳白、黃到淡褐都有，沒有比例。"
+ },
+ {
+  "key": "n35_pointedhead",
+  "sci": "Cheilinus oxycephalus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚：紅褐色帶白點",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "綠褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "來源只寫從紅到綠褐色，沒有比例。"
+ },
+ {
+  "key": "n39_elegans",
+  "sci": "Allogalathea elegans",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "黑紫色帶黃色縱紋",
+    "share": null,
+    "words": "一般看到的是有縱條紋的",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Allogalathea_elegans",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "暗紅單色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "橘色單色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "褐色單色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "單色的三型都沒有比例；維基說顏色和宿主海羊齒只大致相符。"
+ },
+ {
+  "key": "threespot",
+  "sci": "Apolemichthys trimaculatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "躲在縫隙裡，通常在 25 公尺以下；成魚在外礁坡和陡壁，也在潟湖和較淺的礁",
+   "seenWithAdults": null,
+   "source": "https://fishesofaustralia.net.au/home/species/637"
+  },
+  "note": "體長未查到。來源衝突：澳洲魚類網說幼魚沒有黑點，Reef Life Survey 說幼魚背鰭後段下方另有一個黑點。"
+ },
+ {
+  "key": "pennant",
+  "sci": "Heniochus chrysostomus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "潟湖和河口，單獨活動",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/Heniochus_chrysostomus"
+  },
+  "note": "體長未查到。"
+ },
+ {
+  "key": "frecklehawk",
+  "sci": "Paracirrhites forsteri",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚常見型：頭部紅點、後半身黑帶、偏黃",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（大洋洲：背金綠、肚白）",
+    "kind": "age",
+    "share": null,
+    "words": "地區型",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "大洋洲",
+    "source": "https://www.fishbase.se/summary/paracirrhites-forsteri",
+    "strength": "database"
+   },
+   {
+    "form": "幼魚（亞洲大陸沿岸：背紅）",
+    "kind": "age",
+    "share": null,
+    "words": "地區型（來源寫「可能」是紅背）",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "亞洲大陸沿岸",
+    "source": "https://www.fishbase.se/summary/paracirrhites-forsteri",
+    "strength": "database"
+   },
+   {
+    "form": "褐紅配黃型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://www.fishbase.se/summary/paracirrhites-forsteri"
+  },
+  "note": "幼魚體長未查到。紅海中部的論文（https://pmc.ncbi.nlm.nih.gov/articles/PMC7520180）分四種色型，第 1、2 型最多，但我讀到的文字沒有寫各型的顏色，對不上圖，所以不填數字。"
+ },
+ {
+  "key": "f3_twotonewrasse",
+  "sci": "Halichoeres prosopeion",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚（雌雄相似）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    4.2,
+    4.2
+   ],
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://ir.kagoshima-u.ac.jp/record/14160/files/9784905464136_6.pdf"
+  },
+  "note": "出自鹿兒島大學的奄美群島魚類圖鑑（標準長）；標本沒有標「幼魚」，是我依體長和同頁的幼魚描述推的。只有 4.2 公分一隻；幾公分變色未查到。"
+ },
+ {
+  "key": "f3_yellowbackwrasse",
+  "sci": "Labropsis xanthonota",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雌魚的樣子（規格寫的藍線、黃背）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "雄魚",
+    "kind": "sex",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "沒有雌雄比。Reef Life Survey 只寫全種在 6.2% 的測點出現。"
+ },
+ {
+  "key": "n33_lagopodes",
+  "sci": "Dardanus lagopodes",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "紅色型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "黑色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "來源只說有紅、黑兩型，沒說哪個多。"
+ },
+ {
+  "key": "regal",
+  "sci": "Pygoplites diacanthus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "黃色型（沒有藍色，偶爾見到）",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "躲在礁縫和裂隙",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/Royal_angelfish"
+  },
+  "note": "體長未查到；黃色型的比例未查到。"
+ },
+ {
+  "key": "f1_schlegelparrot",
+  "sci": "Scarus schlegeli",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雄魚（終期相）",
+    "share": 0.172,
+    "words": "終期雄魚 58／337",
+    "basis": "species",
+    "where": "大堡礁蜥蜴島，1988–1991",
+    "n": 337,
+    "region": "",
+    "source": "https://researchonline.jcu.edu.au/24115/2/02whole.pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "初期相（雌魚）",
+    "kind": "sex",
+    "share": 0.828,
+    "words": "初期相 279／337（雌魚 208＋初期相雄魚 71）",
+    "basis": "species",
+    "where": "大堡礁蜥蜴島，1988–1991",
+    "n": 337,
+    "region": "",
+    "source": "https://researchonline.jcu.edu.au/24115/2/02whole.pdf",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": null,
+  "note": "樣本共 343 隻，扣掉 6 隻正在變性的。是捕捉的樣本，不是潛水計數。初期相裡約四分之一是雄魚。同屬的 Scarus frenatus 在大堡礁目視計數是初期相 1.6–2.1 比終期相 1（https://researchonline.jcu.edu.au/13858/1/13858_Gust_2004.pdf），終期相比較多。"
+ },
+ {
+  "key": "i3_annaslug",
+  "sci": "Chromodoris annae",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "藍色、橘邊明顯的常見型",
+    "share": null,
+    "words": "一般的樣子",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.seaslugforum.net/showall/chroanna",
+    "strength": "guide"
+   },
+   {
+    "form": "灰藍色型（橘邊很淡）",
+    "kind": "morphs",
+    "share": null,
+    "words": "論壇只有個別個體的紀錄：灰色的一隻、橘邊很淡的幾隻；沒有頻率",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.seaslugforum.net/showall/chroanna",
+    "strength": "guide"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "i1_whipcrab",
+  "sci": "Xenocarcinus tuberculatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "白底帶橘色和褐色花紋",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "綠色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紅色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "沒有查到比例。西澳博物館的頁面只描述白底帶橘褐花紋，沒有提到別的顏色。"
+ },
+ {
+  "key": "i1_softcoralcrab",
+  "sci": "Hoplophrys oatesi",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "粉紅色型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "白色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "黃色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紅色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "顏色跟著住的軟珊瑚走，沒有比例。"
+ },
+ {
+  "key": "i2_granulstar",
+  "sci": "Choriaster granulatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "淡粉紅色型",
+    "share": null,
+    "words": "最常見的顏色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Choriaster",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "灰色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "黃色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紅色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "灰、黃、紅只寫「也有」，沒有頻率。"
+ },
+ {
+  "key": "i2_purplebrittle",
+  "sci": "Ophiothrix purpurea",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "紫色",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紅色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "沒有比例；紅色只出現在來源的照片說明。"
+ },
+ {
+  "key": "n44_luzonanthias",
+  "sci": "Pseudanthias luzonensis",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雄魚",
+    "share": 0.12,
+    "words": "推算：同屬的金擬花鮨一雄配 5–10 雌（雄魚 9–17%），取一雄配 7.5 雌",
+    "basis": "genus",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Sea_goldie",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "雌魚",
+    "kind": "sex",
+    "share": 0.88,
+    "words": "推算：0.83–0.91",
+    "basis": "genus",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Sea_goldie",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "本種的來源（https://reeflings.com/species/pseudanthias-luzonensis）只寫一隻主導雄魚帶一群雌魚，沒有數字。"
+ },
+ {
+  "key": "f1_princessdamsel",
+  "sci": "Pomacentrus vaiuli",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚偏紫型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "深藍色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "金褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://fishesofaustralia.net.au/home/species/2354"
+  },
+  "note": "體長未查到；深藍和金褐型沒有比例。"
+ },
+ {
+  "key": "f3_paintedsweetlips",
+  "sci": "Plectorhinchus picus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    2,
+    2
+   ],
+   "changesAtCm": null,
+   "habitat": "淺水潟湖；成魚躲在洞穴或珊瑚頭下",
+   "seenWithAdults": null,
+   "source": "https://www.surg.org.au/?p=4176"
+  },
+  "note": "2 公分是一隻小幼魚；幾公分變色未查到。"
+ },
+ {
+  "key": "n32_bluestripedfang",
+  "sci": "Plagiotremus rhinorhynchos",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "黑底兩條藍縱帶",
+    "share": 0.32,
+    "words": "黑底藍紋（擬態裂唇魚）56／175",
+    "basis": "species",
+    "where": "大堡礁蜥蜴島 10 個小礁，2004–2006",
+    "n": 175,
+    "region": "",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2596177",
+    "strength": "paper"
+   },
+   {
+    "form": "藍色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "橘色型",
+    "kind": "morphs",
+    "share": 0.023,
+    "words": "最少：4／175",
+    "basis": "species",
+    "where": "大堡礁蜥蜴島 10 個小礁，2004–2006",
+    "n": 175,
+    "region": "",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2596177",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": null,
+  "note": "最多的是橄欖色 46.3%（81 隻），褐色 19.4%（34 隻），這兩型遊戲裡都沒有圖。藍色型不在這份計數的分類裡，所以留空。同一隻魚會變色：34 隻裡 22 隻被抓後 60 分鐘內變了色。"
+ }
+]

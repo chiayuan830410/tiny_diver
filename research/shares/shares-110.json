@@ -1,0 +1,503 @@
+[
+ {
+  "key": "n39_smithii",
+  "sci": "Gonodactylus smithii",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成體、常見的綠色型",
+    "share": null,
+    "words": "通常是綠到深綠",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://animaldiversity.org/accounts/Gonodactylus_smithii",
+    "strength": "database"
+   },
+   {
+    "form": "紫褐色型（10 公尺以深）",
+    "kind": "morphs",
+    "share": null,
+    "words": "10 公尺以深的個體常是紫褐色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://animaldiversity.org/accounts/Gonodactylus_smithii",
+    "strength": "database"
+   }
+  ],
+  "juvenile": null,
+  "note": "可以直接用深度決定，不必用比例。"
+ },
+ {
+  "key": "jack",
+  "sci": "Caranx sexfasciatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "成魚、群游時的銀色",
+    "share": 0.97,
+    "words": "推算：產卵群裡其餘的魚",
+    "basis": "species",
+    "where": "墨西哥加利福尼亞灣，1998–2000 年 7–9 月",
+    "n": null,
+    "region": "",
+    "source": "https://sedarweb.org/documents/s23rd21-spawning-aggregations-and-reproductive-behavior-of-reef-fishes-in-the-gulf-of-california",
+    "strength": "paper"
+   },
+   {
+    "form": "求偶時的黑色雄魚",
+    "kind": "sex",
+    "share": 0.03,
+    "words": "推算：500–1,500 隻的產卵群同時約有 30 對，每對一隻變黑（2–6%），取 1,000 隻；只在產卵季，平常接近 0",
+    "basis": "species",
+    "where": "墨西哥加利福尼亞灣，1998–2000 年 7–9 月",
+    "n": null,
+    "region": "",
+    "source": "https://sedarweb.org/documents/s23rd21-spawning-aggregations-and-reproductive-behavior-of-reef-fishes-in-the-gulf-of-california",
+    "strength": "paper"
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "近岸淺水、潟湖、紅樹林、河口，有的進河川",
+   "seenWithAdults": false,
+   "source": "https://en.wikipedia.org/wiki/Bigeye_trevally"
+  },
+  "note": "幼魚體長未查到；約 42 公分成熟。變黑不到一秒，是暫時的。加利福尼亞灣的報告沒說變黑的是雄是雌，Reef Life Survey 說是雄魚。比例不含幼魚。"
+ },
+ {
+  "key": "spottedwrasse",
+  "sci": "Anampses meleagrides",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雌魚（規格寫的）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "雄魚",
+    "kind": "sex",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "沒有查到雌雄比。"
+ },
+ {
+  "key": "spottedunicorn",
+  "sci": "Naso brevirostris",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚、帶深色直線",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "亞成魚（全身小斑點、角還是一個小凸起）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "前身淡色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    10,
+    25
+   ],
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/Naso_brevirostris"
+  },
+  "note": "推的：約 10 公分額頭開始有凸起，約 25 公分成熟，亞成魚介於中間；來源沒有直接寫斑點花色的體長。前身淡色型沒有比例。"
+ },
+ {
+  "key": "manybar",
+  "sci": "Parupeneus multifasciatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚、褐紅色型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "灰色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "從淺灰到褐紅，沒有比例。"
+ },
+ {
+  "key": "doublewhip",
+  "sci": "Pentapodus emeryii",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://www.fishbase.se/summary/5868"
+  },
+  "note": "體長未查到。"
+ },
+ {
+  "key": "reticbfly",
+  "sci": "Chaetodon reticulatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（尾鰭透明）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "比成魚更有遮蔽的水域",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/Mailed_butterflyfish"
+  },
+  "note": "幼魚體長未查到。漂游期仔魚的標本最大 2.3 公分（標準長，https://archimer.ifremer.fr/doc/00946/105768/118639.pdf），幼魚應該比這大。"
+ },
+ {
+  "key": "f1_largetoothcard",
+  "sci": "Cheilodipterus macrodon",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    2.5,
+    4.4
+   ],
+   "changesAtCm": null,
+   "habitat": "洞穴和礁架下，單獨或成小群，和成魚同樣的地方",
+   "seenWithAdults": true,
+   "source": "https://ir.kagoshima-u.ac.jp/record/14160/files/9784905464136_3.pdf"
+  },
+  "note": "2.52 和 4.41 公分（標準長）是奄美的兩隻標本，頁面沒標「幼魚」，排版也讓標本和種名的對應不完全確定，用之前要核對。FishBase：約 8 公分起成熟；棲地也出自 FishBase。"
+ },
+ {
+  "key": "f1_speckleddamsel",
+  "sci": "Pomacentrus bankanensis",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚（頭上留幾點藍，照規格）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "較有遮蔽的礁和海灣",
+   "seenWithAdults": null,
+   "source": "https://www.surg.org.au/?p=4208"
+  },
+  "note": "體長未查到；眼斑和臉上的藍線隨年紀變淡。"
+ },
+ {
+  "key": "f3_brownsurgeon",
+  "sci": "Acanthurus nigrofuscus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚、沒有細線的褐色型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "帶藍色細線型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "FishBase 只寫藍灰細線有的有、有的沒有。"
+ },
+ {
+  "key": "n31_singularius",
+  "sci": "Heniochus singularius",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚（旗較短）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（白色的旗比較長）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "淺水潟湖；也在較深處的洞穴附近",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/Heniochus_singularius"
+  },
+  "note": "體長未查到。"
+ },
+ {
+  "key": "n34_orangespotjack",
+  "sci": "Carangoides bajad",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚、一般的銀灰帶橘點",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "全黃型",
+    "kind": "morphs",
+    "share": null,
+    "words": "只寫「有報告過」，沒有頻率；可能很快在兩色之間變換",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Orangespotted_trevally",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "n36_bicolorfang",
+  "sci": "Plagiotremus laudandus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚、後半黃色",
+    "share": null,
+    "words": "後半身「常常」較淡或黃色",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishbase.se/summary/6070",
+    "strength": "database"
+   },
+   {
+    "form": "全身藍灰型（後半淡藍）",
+    "kind": "morphs",
+    "share": null,
+    "words": "後半身「常常」較淡或黃色，兩種沒有分開",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishbase.se/summary/6070",
+    "strength": "database"
+   }
+  ],
+  "juvenile": null,
+  "note": "斐濟和東加另有亞種 P. l. flavus。"
+ }
+]
