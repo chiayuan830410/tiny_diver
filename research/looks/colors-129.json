@@ -1,0 +1,244 @@
+[
+ {
+  "key": "f1_birdbeakburr",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚在大洋漂游、全身滿布黑點；成魚淡褐色、散著深褐圓點、白肚；受驚會鼓成球（形狀的變化，不是變色）",
+  "drawn": "成魚、沒有鼓起來的樣子",
+  "source": "https://fishesofaustralia.net.au/home/species/779"
+ },
+ {
+  "key": "f1_sandlizard",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（雌雄只差腹鰭上的黃紋，雄魚較明顯，畫不出來；沒查到會變色的說法）",
+  "source": "https://fishesofaustralia.net.au/home/species/4002"
+ },
+ {
+  "key": "f1_greyfacemoray",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（底色深淺每隻不同，沒有分明的色型；沒查到幼魚的描述）",
+  "source": "https://en.wikipedia.org/wiki/Greyface_moray_eel"
+ },
+ {
+  "key": "f1_arrowheadsoap",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（底色從藍灰、褐到近黑，來源沒說是分明的色型；沒查到幼魚的描述）",
+  "source": "https://fishesofaustralia.net.au/home/species/3865"
+ },
+ {
+  "key": "f1_pogonoperca",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚深褐底、很多大白點；長大後多出很多小白點、大白點變得不明顯",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/5114"
+ },
+ {
+  "key": "f1_neondamsel",
+  "changes": [
+   "morphs"
+  ],
+  "note": "腹鰭和臀鰭有的黃、有的藍；幼魚和成魚同色（澳洲博物館）",
+  "drawn": "腹部和臀鰭黃色的（SPEC 指定）",
+  "source": "https://fishesofaustralia.net.au/home/species/2341"
+ },
+ {
+  "key": "f2_curacao",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚淡銀色；成魚從淡綠、偏黃到銀色都有，三條寬橫帶常常很淡或斷成點",
+  "drawn": "淡綠色、三條橫帶的成魚",
+  "source": "https://reeflifesurvey.com/species/amblyglyphidodon-curacao/"
+ },
+ {
+  "key": "f2_yellowtaildamsel",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）",
+  "source": "https://eol.org/pages/46572559/articles"
+ },
+ {
+  "key": "f2_yellowstripecard",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒寫幼魚的顏色）",
+  "source": "https://fishesofaustralia.net.au/home/species/3249"
+ },
+ {
+  "key": "f2_threadfincard",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）",
+  "source": "https://fishesofaustralia.net.au/home/species/3481"
+ },
+ {
+  "key": "f2_blackspotsnap",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒寫幼魚的顏色）",
+  "source": "https://fishesofaustralia.net.au/home/species/554"
+ },
+ {
+  "key": "f2_thumbprint",
+  "changes": [],
+  "note": "這一種沒查到變色的說法；有研究說龍占魚科 16 種裡有 7 種會很快變色（覓食時出現斑駁花紋），摘要沒寫是哪幾種",
+  "drawn": "成魚、平常的樣子",
+  "source": "https://fishesofaustralia.net.au/home/species/2751"
+ },
+ {
+  "key": "f2_bluespotbfly",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚身上沒有藍斑",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Blueblotch_butterflyfish"
+ },
+ {
+  "key": "f5_decoratedgoby",
+  "changes": [],
+  "note": "顏色深淺變化很大（來源沒有分成幾種型）；雌雄只差鰭的形狀",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/3055"
+ },
+ {
+  "key": "f5_blacktaildart",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒寫幼魚的顏色）",
+  "source": "https://fishesofaustralia.net.au/home/species/194"
+ },
+ {
+  "key": "f5_chestnutblenny",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚深褐色、紅褐橫帶、頭上紅線；雌魚頭和身體是橄欖灰的蜂巢紋",
+  "drawn": "雄魚（SPEC 描述的樣子）",
+  "source": "https://fishesofaustralia.net.au/home/species/1899"
+ },
+ {
+  "key": "f5_leopardblenny",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "雄魚頭上褐點、身上紅點、背鰭和尾鰭偏紅；雌魚和幼魚全身褐點（兩者同一種花紋，只畫一張）",
+  "drawn": "雄魚（SPEC 指定）",
+  "source": "https://fishesofaustralia.net.au/home/species/1911"
+ },
+ {
+  "key": "f5_royaldottyback",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒寫雌雄或幼魚的差別）",
+  "source": "https://en.wikipedia.org/wiki/Pictichromis_paccagnellorum"
+ },
+ {
+  "key": "f5_bennettstoby",
+  "changes": [
+   "daynight"
+  ],
+  "note": "夜裡顏色幾乎褪光；平常的深淺會隨環境變",
+  "drawn": "白天的成魚",
+  "source": "https://www.monaconatureencyclopedia.com/canthigaster-bennetti/?lang=en"
+ },
+ {
+  "key": "f3_ringtailsurgeon",
+  "changes": [],
+  "note": "尾柄的白環深淺不一、有時沒有（來源沒說是快速變色還是個體差異）",
+  "drawn": "有白環的成魚（SPEC 指定）",
+  "source": "https://fishesofaustralia.net.au/home/species/1022"
+ },
+ {
+  "key": "f3_barredrabbit",
+  "changes": [],
+  "note": "這一種沒查到變色的說法；同屬有幾種受驚時會變成深淺褐色斑駁（FAO）",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/1049"
+ },
+ {
+  "key": "f3_richmondwrasse",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚藍綠底、橘色縱紋、背鰭中間和尾柄上方各一個黑眼斑；雌魚黃藍縱紋、橘色臀鰭；雄魚綠色、鏈狀藍線",
+  "drawn": "雄魚（SPEC 描述的樣子）",
+  "source": "https://reeflifesurvey.com/species/halichoeres-richmondi/"
+ },
+ {
+  "key": "f3_jansenwrasse",
+  "changes": [
+   "sex"
+  ],
+  "note": "初期相黑帶之間是白色，終期雄魚是黃色；花紋一輩子差不多（FishBase）",
+  "drawn": "終期雄魚（SPEC 寫的黑黃相間）",
+  "source": "https://en.wikipedia.org/wiki/Jansen%27s_wrasse"
+ },
+ {
+  "key": "f3_fivestripewrasse",
+  "changes": [
+   "fast",
+   "age"
+  ],
+  "note": "終期雄魚在白天漲潮求偶時體側變亮黃、頭上條紋變深，持續一小時以上；初期相和終期相平常很像；幼魚背鰭前、中、後和尾基有眼斑",
+  "drawn": "平常的成魚",
+  "source": "https://hawaiisfishes.com/fish_of_month/past_fom/fish_3_03.htm"
+ },
+ {
+  "key": "f4_sanddiver",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚背鰭前三、四根棘拉成長絲、背鰭高，沒有黑斑；雌魚沒有長絲、背鰭前端一塊黑斑",
+  "drawn": "雄魚（SPEC 寫的長絲）",
+  "source": "https://picture-worl.org/actinopterygien-nouvelle-caledonie-22-trichonotus-setiger-bloch-schneider-1801.html"
+ },
+ {
+  "key": "f4_okinawagoby",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚偏白、體內一條深色縱帶、頭和尾有斑；成魚全身亮黃、有的臉頰有一塊淡色",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2231"
+ },
+ {
+  "key": "n31_quadrimac",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒查到幼魚的描述）",
+  "source": "https://reeflifesurvey.com/species/chaetodon-quadrimaculatus/"
+ },
+ {
+  "key": "n31_septentrionalis",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚黑色、頭後一道黃帶、鰭有黃邊，長大慢慢長出藍線；雌魚藍線貫穿全身，雄魚身上的線較暗、臉上有藍線",
+  "drawn": "雌魚／一般成魚",
+  "source": "https://en.wikipedia.org/wiki/Chaetodontoplus_septentrionalis"
+ },
+ {
+  "key": "n31_bengalensis",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子，沒寫幼魚的顏色）",
+  "source": "https://fishesofaustralia.net.au/home/species/306"
+ },
+ {
+  "key": "n31_unimaculata",
+  "changes": [],
+  "note": "unknown：成魚只查到一種樣子（有的背鰭上多一個眼斑）；FishBase 另放了幼魚照片但沒有文字，幼魚的顏色查不到",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/chrysiptera-unimaculata/"
+ }
+]

@@ -1,0 +1,265 @@
+[
+ {
+  "key": "twinspotlion",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：紅褐底、三條淡色橫帶、背鰭後段兩個黑圓斑",
+  "source": "https://fishesofaustralia.net.au/home/species/3211"
+ },
+ {
+  "key": "paintedfrog",
+  "changes": [
+   "fast",
+   "age",
+   "morphs"
+  ],
+  "note": "幾週內能換顏色和花紋；個體有黃、橘、紅、粉紅、褐、白、黑等色；幼魚多為黑底帶黃或橘色點、鰭緣藍色",
+  "drawn": "成魚橘色型（沿用原本的顏色）",
+  "source": "https://fishesofaustralia.net.au/home/species/3831"
+ },
+ {
+  "key": "tailspot",
+  "changes": [
+   "fast",
+   "sex"
+  ],
+  "note": "雄魚靠近雌魚時顏色會瞬間變亮；雌魚是橘黃和藍色細縱線、背鰭中間和尾柄上方有黑眼斑；幼魚跟雌魚相近",
+  "drawn": "雄魚（SPEC 指定）",
+  "source": "https://aquarium.org/animals/tail-spot-wrasse/"
+ },
+ {
+  "key": "stripedpuffer",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：淡灰綠底、深褐細縱線、胸鰭基部黑斑（縱線有時很淡；沒查到幼魚的顏色）",
+  "source": "https://fishesofaustralia.net.au/home/species/847"
+ },
+ {
+  "key": "reticbox",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚藍灰到黑色、背上淡藍細線、體側白點；雌魚黃褐色帶黑網紋；沒查到幼魚的顏色",
+  "drawn": "雄魚（沿用 SPEC 的描述）",
+  "source": "https://fishesofaustralia.net.au/home/species/2476"
+ },
+ {
+  "key": "gurnard",
+  "changes": [],
+  "note": "顏色個體間略有深淺；大洋漂游的幼魚胸鰭較短，沒查到幼魚的顏色",
+  "drawn": "成魚：張開胸鰭、從上面看",
+  "source": "https://fishesofaustralia.net.au/home/species/4640"
+ },
+ {
+  "key": "comet",
+  "changes": [
+   "age"
+  ],
+  "note": "人工繁殖的幼魚約 2～7 個月時頭黑有白點、身體白色，之後全身變黑褐；成魚越大白點越小越多",
+  "drawn": "成魚：黑褐底、白點、背鰭後方一個藍圈黑眼斑、黃色胸鰭",
+  "source": "https://www.fishbase.se/summary/12655"
+ },
+ {
+  "key": "spottedsnakeeel",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚背上是一排黑色鞍斑，成魚是大小不一的黑圓斑",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2899"
+ },
+ {
+  "key": "whitedamsel",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚有兩條黑橫帶，成魚是背上三塊黑斑",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/dischistodus-perspicillatus/"
+ },
+ {
+  "key": "zigzag",
+  "changes": [
+   "sex"
+  ],
+  "note": "初期相白底、背部淡黃綠、一條黑色鋸齒縱帶；終期相雄魚綠色、鋸齒帶變粉紫色",
+  "drawn": "初期相（SPEC 描述的白底黑鋸齒）",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/23.html"
+ },
+ {
+  "key": "stockyhawk",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚：褐底、白斑、紅褐點、頭部橘色線、尾柄上方深色鞍斑（沒查到幼魚的樣子）",
+  "source": "https://en.wikipedia.org/wiki/Cirrhitus_pinnulatus"
+ },
+ {
+  "key": "sixlinesoap",
+  "changes": [
+   "age"
+  ],
+  "note": "約 1.75 公分以下是黃點，約 5 公分三條線，8 公分以上六條線，很大的成魚線會斷成點",
+  "drawn": "成魚（六條線在這個大小只放得下三條）",
+  "source": "https://en.wikipedia.org/wiki/Goldenstriped_soapfish"
+ },
+ {
+  "key": "steephead",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "8 公分以下黑底白縱線，約 20 公分以下深綠褐色，越大越藍綠；少數個體全身黃褐色",
+  "drawn": "成魚：藍綠色、嘴角後一道亮藍",
+  "source": "https://fishbase.se/summary/60479"
+ },
+ {
+  "key": "i3_cincta",
+  "changes": [],
+  "note": "",
+  "drawn": "成體：黃褐底、藍白小點、細灰線、深藍外緣（這個名字以前混用在好幾個相似種上）",
+  "source": "https://en.wikipedia.org/wiki/Glossodoris_cincta"
+ },
+ {
+  "key": "i3_ianthina",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "體色隨體內共生藻的多寡變：一般成體是褐色，也有藍紫、淡紫、金褐；1～2 公分的幼體是白色",
+  "drawn": "藍紫色型（SPEC 指定）",
+  "source": "https://www.seaslugforum.net/showall/pteriant"
+ },
+ {
+  "key": "i3_cassiopea",
+  "changes": [
+   "morphs"
+  ],
+  "note": "顏色隨共生藻不同，從白、褐到紫都有",
+  "drawn": "褐色型：黃褐色傘、褐綠色口腕",
+  "source": "https://invasions.si.edu/nemesis/species_summary/51760"
+ },
+ {
+  "key": "i3_didemnum",
+  "changes": [
+   "morphs"
+  ],
+  "note": "淺處的群體小而亮白，深處的較大、灰色或褐色",
+  "drawn": "淺處的白色型",
+  "source": "https://en.wikipedia.org/wiki/Didemnum_molle"
+ },
+ {
+  "key": "i1_wunderpus",
+  "changes": [
+   "fast",
+   "age"
+  ],
+  "note": "受驚時能很快改變顏色和形狀，但白斑的位置固定；剛孵化的幼體身上有明顯的色素點（漂在水中，潛水員看不到，沒有另外畫）",
+  "drawn": "成體平常的樣子：鏽褐底、白斑和白橫紋",
+  "source": "https://en.wikipedia.org/wiki/Wunderpus"
+ },
+ {
+  "key": "i1_bobtail",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌雄只差大小（雄 3 公分、雌 5 公分），顏色一樣，沒有另外畫",
+  "drawn": "成體：半透明身體、深色、藍色、綠色小點",
+  "source": "https://en.wikipedia.org/wiki/Euprymna_berryi"
+ },
+ {
+  "key": "i1_nautilus",
+  "changes": [],
+  "note": "條紋的樣子每隻不同；沒查到幼體和成體的差別",
+  "drawn": "成體：殼上方紅褐條紋、下方白色",
+  "source": "https://australian.museum/learn/animals/molluscs/nautilus-pompilius/"
+ },
+ {
+  "key": "i1_ornate",
+  "changes": [
+   "morphs"
+  ],
+  "note": "體色從藍綠到紅褐，個體不同",
+  "drawn": "藍綠色型",
+  "source": "https://www.dpi.nsw.gov.au/fishing/fish-species/species-list/ornate-rock-lobster"
+ },
+ {
+  "key": "i1_zebramantis",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄性捕肢較大，顏色沒查到差別，沒有另外畫",
+  "drawn": "成體：淡黃底、深褐橫紋",
+  "source": "https://www.lamar.edu/arts-sciences/biology/study-abroad-belize/marine-critters/marine-critters-3/mantis-shrimp.html"
+ },
+ {
+  "key": "i1_boxcrab",
+  "changes": [
+   "morphs"
+  ],
+  "note": "有兩型：全身黃褐色，和滿身紅到暗紅色斑點",
+  "drawn": "全身黃褐色型",
+  "source": "https://sealifebase.ca/Summary/SpeciesSummary.php?id=21135"
+ },
+ {
+  "key": "i1_porcelain",
+  "changes": [
+   "morphs"
+  ],
+  "note": "白底上的斑點有紅色和紫紅色，大小疏密也不同，跟雌雄無關",
+  "drawn": "原圖沒改：紅斑型",
+  "source": "https://www.esrec.shimane-u.ac.jp/_files/00184748/Osawa-2014.pdf"
+ },
+ {
+  "key": "i1_marbled",
+  "changes": [
+   "fast",
+   "daynight",
+   "sex",
+   "morphs"
+  ],
+  "note": "底色有紅、藍、褐，帶褐或綠色大理石紋；晚上變成以紅色為主；雄性第一對腳特別長，雌性毛叢較密",
+  "drawn": "白天的綠褐色型",
+  "source": "https://en.wikipedia.org/wiki/Saron_marmoratus"
+ },
+ {
+  "key": "i2_bandurchin",
+  "changes": [
+   "morphs"
+  ],
+  "note": "長刺多為深淺相間的環紋，也有全白或全深色的；印度洋有很深色的型",
+  "drawn": "環紋刺的型",
+  "source": "https://en.wikipedia.org/wiki/Echinothrix_calamaris"
+ },
+ {
+  "key": "i2_pinkfish",
+  "changes": [
+   "morphs"
+  ],
+  "note": "背面多為深紅黑色，也有灰色或深褐色；堡礁的個體背褐腹白",
+  "drawn": "黑背粉紅腹的型",
+  "source": "https://www.sealifebase.se/summary/83486"
+ },
+ {
+  "key": "i2_argus",
+  "changes": [],
+  "note": "",
+  "drawn": "成體：灰褐底、黃圈深色眼斑、腹面較淡",
+  "source": "https://en.wikipedia.org/wiki/Bohadschia_argus"
+ },
+ {
+  "key": "i2_greenfish",
+  "changes": [
+   "morphs"
+  ],
+  "note": "多為深墨綠色，有些個體偏藍；肉刺尖黃色或紅色",
+  "drawn": "深墨綠色型",
+  "source": "https://en.wikipedia.org/wiki/Stichopus_chloronotus"
+ },
+ {
+  "key": "i2_textcone",
+  "changes": [],
+  "note": "花紋每顆不同；有幾個變種的名字，來源沒寫樣子差在哪",
+  "drawn": "成體：黃褐底、深褐線、白色三角",
+  "source": "https://en.wikipedia.org/wiki/Conus_textile"
+ }
+]

@@ -1,0 +1,656 @@
+[
+ {
+  "key": "ray",
+  "form": "灰褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..esbs.....",
+   ".sbssbsbbbt",
+   "sssbssbs..."
+  ],
+  "pal": {
+   "s": "#8c8880",
+   "b": "#3d8bff",
+   "e": "#ffe640",
+   "t": "#6a665e"
+  },
+  "hw": 4.1,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bluespotted-ribbontail-ray"
+ },
+ {
+  "key": "ray",
+  "form": "橄欖綠色型",
+  "kind": "morphs",
+  "rows": [
+   "..esbs.....",
+   ".sbssbsbbbt",
+   "sssbssbs..."
+  ],
+  "pal": {
+   "s": "#7c8450",
+   "b": "#3d8bff",
+   "e": "#ffe640",
+   "t": "#5e643a"
+  },
+  "hw": 4.1,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bluespotted-ribbontail-ray"
+ },
+ {
+  "key": "ray",
+  "form": "紅褐色型",
+  "kind": "morphs",
+  "rows": [
+   "..esbs.....",
+   ".sbssbsbbbt",
+   "sssbssbs..."
+  ],
+  "pal": {
+   "s": "#96583c",
+   "b": "#3d8bff",
+   "e": "#ffe640",
+   "t": "#70402c"
+  },
+  "hw": 4.1,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bluespotted-ribbontail-ray"
+ },
+ {
+  "key": "f1_yellowprawngoby",
+  "form": "淺底褐帶型",
+  "kind": "morphs",
+  "rows": [
+   ".bylyly",
+   "eyylyly"
+  ],
+  "pal": {
+   "y": "#e2d8c0",
+   "l": "#8a6440",
+   "b": "#4090e0",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 1,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/98"
+ },
+ {
+  "key": "n41_luhuanus",
+  "form": "全褐色的殼",
+  "kind": "morphs",
+  "rows": [
+   ".nwnww",
+   "rrkwnw"
+  ],
+  "pal": {
+   "w": "#9a6a42",
+   "n": "#7e5230",
+   "r": "#e8502c",
+   "k": "#2c1814"
+  },
+  "hw": 3,
+  "hh": 1,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Conomurex_luhuanus"
+ },
+ {
+  "key": "n41_luhuanus",
+  "form": "全白的殼",
+  "kind": "morphs",
+  "rows": [
+   ".nwnww",
+   "rrkwnw"
+  ],
+  "pal": {
+   "w": "#f0e8d8",
+   "n": "#e4dac8",
+   "r": "#e8502c",
+   "k": "#2c1814"
+  },
+  "hw": 3,
+  "hh": 1,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Conomurex_luhuanus"
+ },
+ {
+  "key": "n44_goldhawk",
+  "form": "橘色的個體",
+  "kind": "morphs",
+  "rows": [
+   "..oyoyo.",
+   ".ynnyny.",
+   "yeyynyyy",
+   "yyyyyyyy",
+   "..oy.o.."
+  ],
+  "pal": {
+   "y": "#f09a28",
+   "o": "#d87c20",
+   "n": "#94541c",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Cirrhitichthys_aureus",
+  "note": "來源寫整體從黃到橘；橘的深淺是 Claude 訂的 ※"
+ },
+ {
+  "key": "clown",
+  "form": "黑色型（黑底白帶）",
+  "kind": "morphs",
+  "rows": [
+   "..kooo.",
+   "o.owow.",
+   "kwowowe",
+   "owowowo",
+   "k.owow.",
+   "..kook."
+  ],
+  "pal": {
+   "o": "#26222a",
+   "w": "#fff",
+   "k": "#0c0c0e",
+   "e": "#a0a0a8"
+  },
+  "hw": 3.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Common_clownfish",
+  "note": "地區型：來源寫澳洲北領地的部分海域等地；眼睛畫成灰色是為了看得見"
+ },
+ {
+  "key": "lobster",
+  "form": "幼體（亮藍色、白線、觸角基部白色）",
+  "kind": "age",
+  "rows": [
+   "w..w........",
+   ".w..w.kk....",
+   "..w.pkwkgwk.",
+   "...ppewkgwkg",
+   "....pkwkgwkt",
+   "...sws.sws.t",
+   "..s.s.w.s.tt"
+  ],
+  "pal": {
+   "w": "#f4f4f0",
+   "p": "#f4f4f0",
+   "k": "#1c48b0",
+   "g": "#2f74e0",
+   "s": "#2a3f88",
+   "t": "#2f74e0",
+   "e": "#000"
+  },
+  "hw": 6,
+  "hh": 4.2,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Panulirus_versicolor",
+  "note": "來源沒有幼體的身長，先照成體的大小畫"
+ },
+ {
+  "key": "tang",
+  "form": "幼魚（近透明的淡灰、尾鰭基部一條白帶）",
+  "kind": "age",
+  "rows": [
+   ".fff..",
+   "bebbwt",
+   "bbbbwt",
+   ".fff.."
+  ],
+  "pal": {
+   "b": "#a8acac",
+   "f": "#8c9292",
+   "w": "#fff",
+   "t": "#c4d4dc",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.asahi-net.or.jp/~tj6m-etu/fphoto/niza.htm",
+  "note": "來源照片的幼魚 3～4.5 公分，照 4.5 公分算長邊 6 像素；底色來源寫幾乎透明、不顯眼，淡灰是 Claude 訂的 ※"
+ },
+ {
+  "key": "crinoid",
+  "form": "淡褐色型",
+  "kind": "morphs",
+  "rows": [
+   "y.y.y.y",
+   ".y.y.y.",
+   "y.yyy.y",
+   ".yyyyy.",
+   "..yyy..",
+   "...k..."
+  ],
+  "pal": {
+   "y": "#b89870",
+   "k": "#333"
+  },
+  "hw": 3.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Comaster_schlegelii"
+ },
+ {
+  "key": "crinoid",
+  "form": "黑色型",
+  "kind": "morphs",
+  "rows": [
+   "y.y.y.y",
+   ".y.y.y.",
+   "y.yyy.y",
+   ".yyyyy.",
+   "..yyy..",
+   "...k..."
+  ],
+  "pal": {
+   "y": "#26242a",
+   "k": "#555"
+  },
+  "hw": 3.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Comaster_schlegelii"
+ },
+ {
+  "key": "crinoid",
+  "form": "多色型（綠色，腕上有橘、白、黑的環帶）",
+  "kind": "morphs",
+  "rows": [
+   "w.w.w.w",
+   ".o.o.o.",
+   "g.kgk.g",
+   ".ggggg.",
+   "..ggg..",
+   "...k..."
+  ],
+  "pal": {
+   "g": "#4c9a4a",
+   "o": "#f08a28",
+   "w": "#f4f4ec",
+   "k": "#222"
+  },
+  "hw": 3.5,
+  "hh": 3,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Comaster_schlegelii"
+ },
+ {
+  "key": "farmer",
+  "form": "求偶的雄魚（身體中間一條寬白帶）",
+  "kind": "sex",
+  "rows": [
+   "...dwwd.",
+   ".bbbwwk.",
+   "bebbwwbt",
+   "wwwbwwbt",
+   ".bbbwwb.",
+   "..dd.d.."
+  ],
+  "pal": {
+   "b": "#7a5e48",
+   "d": "#4e3a2e",
+   "k": "#181210",
+   "t": "#5e4838",
+   "e": "#000",
+   "w": "#ece6da"
+  },
+  "hw": 4,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/385"
+ },
+ {
+  "key": "farmer",
+  "form": "幼魚（黃到橘褐、頭頂褐色、背鰭前段黑）",
+  "kind": "age",
+  "rows": [
+   "...kkyy.",
+   ".nnyyyy.",
+   "neyyyyyt",
+   "yyyyyyyt",
+   ".yyyyyy.",
+   "..yy.y.."
+  ],
+  "pal": {
+   "y": "#d89a3c",
+   "n": "#7a5434",
+   "k": "#1c1614",
+   "t": "#e4b050",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 3,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/385",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "sweetlips",
+  "form": "幼魚（黑底、鑲橘邊的大白斑）",
+  "kind": "age",
+  "rows": [
+   "....kkwwkkk....",
+   "..kkkowwokkk.kk",
+   ".kekkkookkkkkkw",
+   "kwwokkkkkkowwkk",
+   "kwwokkkkkkowwkw",
+   ".kookowwokkookk",
+   "..kkkowwokkkk.k",
+   "....kk...kk...."
+  ],
+  "pal": {
+   "k": "#2a1c18",
+   "w": "#f6f2e8",
+   "o": "#e08a30",
+   "e": "#c8c0b0"
+  },
+  "hw": 7.5,
+  "hh": 4,
+  "share": null,
+  "source": "https://reeflifesurvey.com/species/plectorhinchus-vittatus/",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫；Fishes of Australia 寫幼魚黃頭、不規則寬黑縱紋，可能是大一點的幼魚；眼睛畫淺色是為了看得見"
+ },
+ {
+  "key": "seahare",
+  "form": "沒有環紋的個體",
+  "kind": "morphs",
+  "rows": [
+   ".b...vv.....",
+   "b.b.vbbbvv..",
+   ".bbbbbbbbbv.",
+   "bbbbbwbbbbbb",
+   ".bbbbbbbwbbb",
+   "..bbbbbbbbb."
+  ],
+  "pal": {
+   "b": "#98907c",
+   "w": "#e4e0d0",
+   "v": "#b0a0c0"
+  },
+  "hw": 6,
+  "hh": 3,
+  "share": null,
+  "source": "https://seaslugsofhawaii.com/species/Aplysia-argus-a.html",
+  "note": "環紋隨年齡變淡，大隻的可能沒有；各地比例不同"
+ },
+ {
+  "key": "dancer",
+  "form": "全身鮮紅型",
+  "kind": "morphs",
+  "rows": [
+   ".gg......",
+   "ggrrwrrhh",
+   "rrwrrrwrr",
+   "rwrrwrrrw",
+   ".pwp.pwp."
+  ],
+  "pal": {
+   "r": "#d81c1c",
+   "w": "#e02020",
+   "p": "#f04030",
+   "g": "#e83c28",
+   "h": "#e83c28"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://eol.org/pages/46450522/articles"
+ },
+ {
+  "key": "dancer",
+  "form": "黃底紅斑型",
+  "kind": "morphs",
+  "rows": [
+   ".gg......",
+   "ggrrwrrhh",
+   "rrwrrrwrr",
+   "rwrrwrrrw",
+   ".pwp.pwp."
+  ],
+  "pal": {
+   "r": "#f0c040",
+   "w": "#d83020",
+   "p": "#f4d470",
+   "g": "#f0a040",
+   "h": "#f0a040"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://eol.org/pages/46450522/articles"
+ },
+ {
+  "key": "dancer",
+  "form": "幼體（白到淡黃底、紫斑、橘色的鰓和觸角）",
+  "kind": "age",
+  "rows": [
+   ".gg......",
+   "ggrrwrrhh",
+   "rrwrrrwrr",
+   "rwrrwrrrw",
+   ".pwp.pwp."
+  ],
+  "pal": {
+   "r": "#f4ecd0",
+   "w": "#8a4aa0",
+   "p": "#fbf6e4",
+   "g": "#f08a28",
+   "h": "#f08a28"
+  },
+  "hw": 4.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://eol.org/pages/46450522/articles",
+  "note": "來源沒有幼體的身長，先照成體的大小畫"
+ },
+ {
+  "key": "cowrie",
+  "form": "深色型（接近全黑）",
+  "kind": "morphs",
+  "rows": [
+   "..wkww..",
+   ".kwwnwk.",
+   "wwkwwkww",
+   "kwnwkwnw",
+   ".bbbbbb."
+  ],
+  "pal": {
+   "w": "#3c2a24",
+   "k": "#16100e",
+   "n": "#5a3c2c",
+   "b": "#d8ccbc"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://w.underwaterkwaj.com/shell/cowry/Cypraea-tigris.htm"
+ },
+ {
+  "key": "cowrie",
+  "form": "淡色型（接近全白）",
+  "kind": "morphs",
+  "rows": [
+   "..wkww..",
+   ".kwwnwk.",
+   "wwkwwkww",
+   "kwnwkwnw",
+   ".bbbbbb."
+  ],
+  "pal": {
+   "w": "#f0eae0",
+   "k": "#c8b49c",
+   "n": "#f0eae0",
+   "b": "#fffaf0"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://w.underwaterkwaj.com/shell/cowry/Cypraea-tigris.htm"
+ },
+ {
+  "key": "tomato",
+  "form": "雌魚（身側黑）",
+  "kind": "sex",
+  "rows": [
+   "...rrrr.",
+   ".rwkddr.",
+   "rewkdddr",
+   "rrwkdddr",
+   ".rwkddr.",
+   "..rr.rr."
+  ],
+  "pal": {
+   "r": "#e04a1e",
+   "w": "#fff",
+   "k": "#1a1210",
+   "e": "#000",
+   "d": "#3a1c18"
+  },
+  "hw": 4,
+  "hh": 3,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Tomato_clownfish",
+  "note": "雌魚比雄魚大很多，大小差異沒畫"
+ },
+ {
+  "key": "tomato",
+  "form": "幼魚（兩到三條白帶）",
+  "kind": "age",
+  "rows": [
+   "...rrwr.",
+   ".rwrwrw.",
+   "rewrwrwr",
+   "rrwrwrwr",
+   ".rwrwrw.",
+   "..rr.rr."
+  ],
+  "pal": {
+   "r": "#b8341c",
+   "w": "#fff",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 3,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Tomato_clownfish",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ },
+ {
+  "key": "maroon",
+  "form": "雄魚／幼魚（鮮橘紅色）",
+  "kind": "sex",
+  "rows": [
+   "..wmwm..",
+   ".mwmwmwm",
+   "mewmwmwm",
+   "mmwmwmwm",
+   "..wmwm.."
+  ],
+  "pal": {
+   "m": "#e4401c",
+   "w": "#fff",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Maroon_clownfish",
+  "note": "照規則跟成魚同大小；來源寫雄魚通常只有 6～7 公分（照公式長邊 7 像素），要不要縮小由 Ken 決定"
+ },
+ {
+  "key": "maroon",
+  "form": "黃帶型（蘇門答臘、安達曼、尼科巴）",
+  "kind": "morphs",
+  "rows": [
+   "..wmwm..",
+   ".mwmwmwm",
+   "mewmwmwm",
+   "mmwmwmwm",
+   "..wmwm.."
+  ],
+  "pal": {
+   "m": "#8a1e28",
+   "w": "#f4c838",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Maroon_clownfish"
+ },
+ {
+  "key": "greenchromis",
+  "form": "繁殖時變黃的雄魚",
+  "kind": "sex",
+  "rows": [
+   "..bbb..",
+   ".bgggbt",
+   "gegggb.",
+   ".lggggt",
+   "..ll..."
+  ],
+  "pal": {
+   "g": "#f0cc38",
+   "b": "#d8a428",
+   "l": "#f8e480",
+   "t": "#e0b030",
+   "e": "#000"
+  },
+  "hw": 3.5,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://en.wikipedia.org/wiki/Chromis_viridis"
+ },
+ {
+  "key": "bluedevil",
+  "form": "雄魚（橘色尾巴、黃色吻部）",
+  "kind": "sex",
+  "rows": [
+   "..bbb.",
+   "yebbbo",
+   ".bbbbo",
+   "..bb.."
+  ],
+  "pal": {
+   "b": "#2f6fff",
+   "y": "#ffd040",
+   "o": "#ff9a20",
+   "e": "#000"
+  },
+  "hw": 3,
+  "hh": 2,
+  "share": null,
+  "source": "https://www.reeflifesurvey.com/species/Chrysiptera-cyanea",
+  "note": "一群裡一隻雄魚帶幾隻雌魚或幼魚（FishBase），沒有精確比例"
+ },
+ {
+  "key": "blackdamsel",
+  "form": "幼魚（淡藍白、背黃）",
+  "kind": "age",
+  "rows": [
+   "..yyyyy.",
+   ".yyyyy.y",
+   "lelllllt",
+   ".lllll.y",
+   "..kb.kb."
+  ],
+  "pal": {
+   "y": "#f4d030",
+   "l": "#dce8f4",
+   "b": "#a8ccf0",
+   "t": "#e8f0f4",
+   "k": "#1a1a1a",
+   "e": "#000"
+  },
+  "hw": 4,
+  "hh": 2.5,
+  "share": null,
+  "source": "https://fishesofaustralia.net.au/home/species/359",
+  "note": "來源沒有幼魚的身長，先照成魚的大小畫"
+ }
+]

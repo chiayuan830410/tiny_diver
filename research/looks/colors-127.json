@@ -1,0 +1,265 @@
+[
+ {
+  "key": "linedsurgeon",
+  "changes": [
+   "fast",
+   "daynight"
+  ],
+  "note": "激動或攻擊時顏色變深變亮，尾鰭會從黑變白；晚上顏色變淡",
+  "drawn": "白天平常的成魚",
+  "source": "https://www.animaldiversity.org/accounts/Acanthurus_lineatus/"
+ },
+ {
+  "key": "picasso",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）",
+  "source": "https://fishesofaustralia.net.au/home/species/769"
+ },
+ {
+  "key": "blotchedporc",
+  "changes": [],
+  "note": "",
+  "drawn": "沒有鼓起來的成魚（查到的來源只寫一種樣子）",
+  "source": "https://fishesofaustralia.net.au/home/species/920"
+ },
+ {
+  "key": "axilspot",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚深紫色、兩排亮黃點；約 5～6 公分時幾個星期內變成成魚的樣子",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/215"
+ },
+ {
+  "key": "peacock",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "有些個體（多半是體型大的）身體後半有 4～6 條淡色橫帶；雄魚爭地盤時身體變深、橫帶在深淺之間來回切換，輸的變淡；求偶時變深、身體中間一塊白",
+  "drawn": "後半有淡色橫帶的成魚",
+  "source": "https://en.wikipedia.org/wiki/Cephalopholis_argus"
+ },
+ {
+  "key": "blackback",
+  "changes": [
+   "fast",
+   "daynight"
+  ],
+  "note": "晚上或受驚時背部整片變黑，只留兩個白點；幼魚的樣子跟成魚一樣，只是比較圓",
+  "drawn": "白天的成魚",
+  "source": "https://www.monaconatureencyclopedia.com/chaetodon-melannotus/?lang=en"
+ },
+ {
+  "key": "chevron",
+  "changes": [
+   "age",
+   "daynight"
+  ],
+  "note": "幼魚身體後段一條黑色寬帶、尾巴黃色；晚上有另一種顏色（來源只有照片，沒寫怎麼變）",
+  "drawn": "白天的成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2402"
+ },
+ {
+  "key": "latticed",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚背鰭後方多一個黑點",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Latticed_butterflyfish"
+ },
+ {
+  "key": "dartfish",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚全身較淡、尾巴基部下方一個大黑斑；長大後身體後半變黑",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/192"
+ },
+ {
+  "key": "sleepergoby",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）",
+  "source": "https://reeflifesurvey.com/species/valenciennea-strigata/"
+ },
+ {
+  "key": "jewelledblenny",
+  "changes": [
+   "fast"
+  ],
+  "note": "會改變顏色融入周圍環境",
+  "drawn": "橄欖褐色、深色橫帶、白點的樣子",
+  "source": "https://en.wikipedia.org/wiki/Salarias_fasciatus"
+ },
+ {
+  "key": "royaldotty",
+  "changes": [],
+  "note": "",
+  "drawn": "前紫後黃的樣子（查到的來源只寫一種樣子）",
+  "source": "https://reeflifesurvey.com/species/pictichromis-paccagnellae/"
+ },
+ {
+  "key": "banggai",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（來源寫雌雄外觀一樣）",
+  "source": "https://en.wikipedia.org/wiki/Banggai_cardinalfish"
+ },
+ {
+  "key": "spotfinlion",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚；大的成魚胸鰭基部有藍黑色斑，圖上有畫",
+  "source": "https://en.wikipedia.org/wiki/Pterois_antennata"
+ },
+ {
+  "key": "rockmover",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚完全不同：頭上兩根長鰭條、一排排白斑，西太平洋的酒紅到褐色、夏威夷的多半綠色",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Novaculichthys"
+ },
+ {
+  "key": "snowflake",
+  "changes": [
+   "age"
+  ],
+  "note": "隨年紀增加，黑斑之間的小黑點會連成不規則的線",
+  "drawn": "成魚（黑斑之間有灰線）",
+  "source": "https://fishesofaustralia.net.au/home/species/3089"
+ },
+ {
+  "key": "kuda",
+  "changes": [
+   "fast",
+   "sex",
+   "morphs"
+  ],
+  "note": "常見的是深色、有顆粒感；也有黃色、乳白、偏紅帶深色斑的；會暫時變色融入環境；雄魚求偶時變色（平常雌雄差在育兒袋，不在顏色）",
+  "drawn": "深褐色型（來源寫「常常是深色」）",
+  "source": "https://en.wikipedia.org/wiki/Hippocampus_kuda"
+ },
+ {
+  "key": "redfinpipe",
+  "changes": [
+   "sex",
+   "morphs"
+  ],
+  "note": "花紋會變化，但來源沒寫有哪幾種；雄魚胸部腹面有幾個斑點和亮藍、橘色條紋，從側面幾乎看不到",
+  "drawn": "一般成魚的側面",
+  "source": "https://fishesofaustralia.net.au/home/species/3173"
+ },
+ {
+  "key": "weedy",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "紅、橘、黃、紫、粉紅、褐、綠、黑都有；會變成接近周圍環境的顏色",
+  "drawn": "粉紫色型（跟原圖同一型）",
+  "source": "https://en.wikipedia.org/wiki/Rhinopias_frondosa"
+ },
+ {
+  "key": "bigscale",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）",
+  "source": "https://fishesofaustralia.net.au/home/species/1404"
+ },
+ {
+  "key": "crocodile",
+  "changes": [
+   "fast",
+   "age",
+   "morphs"
+  ],
+  "note": "幼魚大致全黑、幾個白點、頭後一條白線；成魚米色到褐色的碎斑，有的偏綠到灰；深淺會隨環境變",
+  "drawn": "米褐色型的成魚",
+  "source": "https://en.wikipedia.org/wiki/De_Beaufort%27s_flathead"
+ },
+ {
+  "key": "goldspotted",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）",
+  "source": "https://en.wikipedia.org/wiki/Orange-spotted_spinefoot"
+ },
+ {
+  "key": "hardwicke",
+  "changes": [
+   "sex"
+  ],
+  "note": "初期相淡綠色、橫帶黑中帶紅；終期相雄魚背綠腹藍、橫帶全黑、體側中間一條粉紅縱帶，顏色更鮮豔",
+  "drawn": "初期相的成魚",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/41.html"
+ },
+ {
+  "key": "bluntwrasse",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚和雌魚都有一條從吻到尾的黑色寬縱帶（圖上這個大小畫不出兩者差別）；雄魚頭藍綠、頸部黃、身體紅底帶綠色短橫紋",
+  "drawn": "雌魚／初期相",
+  "source": "https://media.eol.org/pages/46571697/articles"
+ },
+ {
+  "key": "fairywrasse",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "雌魚褐色、有淡藍小點、肚子淡；幼魚紅褐色、吻尖白、尾柄上方一個黑點；雄魚頭藍綠、胸鰭後面一片紫藍、後半偏紅",
+  "drawn": "雄魚",
+  "source": "https://fishesofaustralia.net.au/home/species/1931"
+ },
+ {
+  "key": "redfinanthias",
+  "changes": [
+   "sex"
+  ],
+  "note": "雄魚鮮紅色背鰭、粉紫色的頭；雌魚整隻橘色、尾巴偏黃、頭下半較淡",
+  "drawn": "雄魚",
+  "source": "https://www.jungledragon.com/specie/7717/redfin-anthias.html"
+ },
+ {
+  "key": "speckled",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）",
+  "source": "https://fishesofaustralia.net.au/home/species/2378"
+ },
+ {
+  "key": "flagtail",
+  "changes": [
+   "morphs"
+  ],
+  "note": "身體從紅褐到淡灰褐都有，越往尾巴越深",
+  "drawn": "紅褐色型的成魚",
+  "source": "https://en.wikipedia.org/wiki/Cephalopholis_urodeta"
+ },
+ {
+  "key": "dwarfhawk",
+  "changes": [],
+  "note": "",
+  "drawn": "成魚（查到的來源只寫一種樣子）",
+  "source": "https://fishesofaustralia.net.au/home/species/2426"
+ },
+ {
+  "key": "blackbarfile",
+  "changes": [
+   "sex",
+   "morphs"
+  ],
+  "note": "身體顏色變化大：深褐、黑褐、綠褐、橘褐、淡褐都有，前半通常比後半深；雄魚吻側和頭下方有一塊藍、鰭上有藍點（圖上這個大小分不太出來）",
+  "drawn": "頭和前半偏藍、後半綠褐的成魚",
+  "source": "https://media.eol.org/ar/pages/46570839/articles"
+ }
+]
