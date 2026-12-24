@@ -6240,7 +6240,7 @@
   "human": null,
   "iucn": null,
   "other": "會進淡水覓食；背上有一個圓黑斑",
-  "rules": "20～50 隻一群在礁石和沙地交界上方，只出現在 5～20 公尺；被摸就散開；銀灰色、幾條細黃縱線、側線上一個圓黑斑"
+  "rules": "20～50 隻一群在礁石和沙地交界上方，只出現在 5～20 公尺；被摸就散開；背部深褐色、下半身銀白色，側線以下 4～5 條細黃縱線、側線上一個圓黑斑"
  },
  "f2_mangrovejack": {
   "sci": "Lutjanus argentimaculatus",
@@ -6292,7 +6292,7 @@
   "human": null,
   "iucn": null,
   "other": "全年產卵；在帛琉主要在農曆每月前五天大群產卵",
-  "rules": "1～3 隻在沙地上方找食物，只出現在 20 公尺以淺；被摸就逃；橄欖灰色、身體中間一塊橢圓大黑斑"
+  "rules": "1～3 隻在沙地上方找食物，只出現在 20 公尺以淺；被摸就逃；橄欖綠色、腹部較淡，側線下方一塊鑲黃邊的橢圓大黑斑、尾鰭偏紅橘色"
  },
  "f2_orangestripeemp": {
   "sci": "Lethrinus obsoletus",
@@ -6422,7 +6422,7 @@
   "human": null,
   "iucn": null,
   "other": "雌雄的臀鰭、腹鰭、第二背鰭不同",
-  "rules": "單獨貼著 18 公尺以淺的沙地；被摸就游開；淡色身體、一排深色斑點"
+  "rules": "單獨貼著 18 公尺以淺的沙地；被摸就游開；上半身褐色、下半身白色，體側中間一排深褐色斑點"
  },
  "f5_crabeyegoby": {
   "sci": "Signigobius biocellatus",
@@ -6448,7 +6448,7 @@
   "human": null,
   "iucn": null,
   "other": "共用碎石或珊瑚板下的洞；一夫一妻，成對一起吃、彼此不離開 1～2 公尺",
-  "rules": "成對在 5～15 公尺的礁石底旁懸停；被摸就一起鑽回洞；淡藍色細長身體、尾鰭一個黑斑"
+  "rules": "成對在 5～15 公尺的礁石底旁懸停；被摸就一起鑽回洞；淡藍色細長身體、尾鰭偏黃、中間一塊大黑斑"
  },
  "f5_purplefirefish": {
   "sci": "Nemateleotris decora",
@@ -6500,7 +6500,7 @@
   "human": null,
   "iucn": null,
   "other": "卵生、明顯配對；雄魚把一塊珊瑚啃乾淨當產卵場",
-  "rules": "單獨待在 3～8 公尺的珊瑚上（單獨是 Claude 訂的 ※）；被摸就游開；白底、密密的紅色斑點"
+  "rules": "單獨待在 3～8 公尺的珊瑚上（單獨是 Claude 訂的 ※）；被摸就游開；白底、密密的紅色斑點、頭上的斑點是褐色、背鰭和尾鰭偏紅（雄魚的樣子）"
  },
  "f5_picturedragonet": {
   "sci": "Synchiropus picturatus",
@@ -6617,7 +6617,7 @@
   "human": null,
   "iucn": null,
   "other": "一夫一妻",
-  "rules": "1～3 隻在 15 公尺以淺的礁石旁；被摸就游開；褐色身體、藍色細線、背鰭基部一個黑點"
+  "rules": "1～3 隻在 15 公尺以淺的礁石旁；被摸就游開；上半身綠褐色、下半身偏白、眼睛周圍有藍綠色細線、背鰭基部一個大黑斑"
  },
  "f5_spotfintoby": {
   "sci": "Canthigaster janthinoptera",
@@ -6968,7 +6968,7 @@
   "human": null,
   "iucn": null,
   "other": "雄魚會展示鮮豔的顏色；幼魚躲在淺溝裡",
-  "rules": "2～4 隻貼近礁台的海底游，只出現在 5 公尺以淺；綠色身體、粉紅色縱帶"
+  "rules": "2～4 隻貼近礁台的海底游，只出現在 5 公尺以淺；綠色身體、紅紫色縱帶、頭部洋紅色"
  },
  "f3_exquisitefairy": {
   "sci": "Cirrhilabrus exquisitus",
@@ -7503,7 +7503,7 @@
  },
  "n31_septentrionalis": {
   "sci": "Chaetodontoplus septentrionalis",
-  "rules": "單獨在礁石旁啄海綿；黃褐色身體上很多彎彎的藍色細線、尾鰭黃色（外觀照常見照片畫的 ※）",
+  "rules": "單獨在礁石旁啄海綿；黃到黃褐色的身體上有一條條鮮藍色縱線、尾鰭黃色",
   "source": "https://www.fishbase.de/summary/Chaetodontoplus-septentrionalis.html ; https://api.taicol.tw/v2/taxon?scientific_name=Chaetodontoplus%20septentrionalis",
   "size": "最大 22 公分",
   "depth": "5～15 公尺",
@@ -7545,7 +7545,7 @@
  },
  "n31_bengalensis": {
   "sci": "Abudefduf bengalensis",
-  "rules": "1～4 隻在很淺的礁石旁；灰白色身體六、七條細黑橫帶、尾鰭圓（外觀照常見照片畫的 ※）",
+  "rules": "1～4 隻在很淺的礁石旁；灰白色身體六、七條細黑橫帶、尾鰭兩葉的末端圓",
   "source": "https://www.fishbase.de/summary/Abudefduf-bengalensis.html ; https://api.taicol.tw/v2/taxon?scientific_name=Abudefduf%20bengalensis",
   "size": "最大 17 公分",
   "depth": "1～6 公尺",
@@ -7714,7 +7714,7 @@
  },
  "n31_nigricauda": {
   "sci": "Acanthurus nigricauda",
-  "rules": "1～3 隻在沙地上的孤立珊瑚頭旁游；深褐色、沒有花紋、尾柄前一道黑色長條、尾鰭邊緣白色（黑條和白邊照常見照片畫的 ※）",
+  "rules": "1～3 隻在沙地上的孤立珊瑚頭旁游；深褐色、眼睛後面一道黑色粗條、尾柄的棘前面一條細黑線、尾鰭基部白色",
   "source": "https://www.fishbase.de/summary/Acanthurus-nigricauda.html ; https://api.taicol.tw/v2/taxon?scientific_name=Acanthurus%20nigricauda",
   "size": "最大 45.3 公分（叉長）",
   "depth": "0～30 公尺",
@@ -7784,7 +7784,7 @@
  },
  "n31_javus": {
   "sci": "Siganus javus",
-  "rules": "4～10 隻一小群在淺礁上方啃藻類；摸牠三成機率被毒棘刺到，罰 2 萬（數字照其他籃子魚）；青銅色背、白色腹部、身體大",
+  "rules": "4～10 隻一小群在淺礁上方啃藻類；摸牠三成機率被毒棘刺到，罰 2 萬（數字照其他籃子魚）；青銅色背上有白色小點、體側下半有波浪狀細紋、白色腹部、臉頰黃色、尾鰭大半黑色、身體大",
   "source": "https://www.fishbase.se/summary/Siganus-javus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Siganus%20javus",
   "size": "最大 53 公分",
   "depth": "0～20 公尺",
@@ -8066,7 +8066,7 @@
  },
  "n32_yaeyamablenny": {
   "sci": "Ecsenius yaeyamaensis",
-  "rules": "1～3 隻停在淺處的礁石上；被摸就鑽進礁石的小洞；淡褐色、胸鰭旁一個深色 Y 形記號（顏色是 Claude 依照片畫的，頁面沒寫）",
+  "rules": "1～3 隻停在淺處的礁石上；被摸就鑽進礁石的小洞；半透明的淡灰色、身上有白點、胸鰭基部一個黑色 Y 形記號",
   "source": "https://www.fishbase.de/summary/Ecsenius-yaeyamaensis.html ; https://api.taicol.tw/v2/taxon?scientific_name=Ecsenius%20yaeyamaensis",
   "size": "最大 6 公分",
   "depth": "0～15 公尺",
@@ -8248,7 +8248,7 @@
  },
  "n33_zosimus": {
   "sci": "Zosimus aeneus",
-  "rules": "夜潛時單獨在礁石上慢慢爬，白天躲在石頭下看不到（單獨是 Claude 訂的 ※）；被摸會躲回石縫；殼上一塊塊巧克力褐色圓斑和圓瘤（底色是 Claude 訂的 ※）",
+  "rules": "夜潛時單獨在礁石上慢慢爬，白天躲在石頭下看不到（單獨是 Claude 訂的 ※）；被摸會躲回石縫；淡褐到米白色的底，殼、腳和螯上都有一塊塊紅褐色的斑，殼上有圓瘤",
   "source": "https://www.sealifebase.se/summary/Zosimus-aeneus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Zosimus%20aeneus",
   "size": "最大頭胸甲 10 公分",
   "depth": "0～10 公尺（潮間帶到亞潮帶）",
@@ -8473,7 +8473,7 @@
  },
  "n33_ornatus": {
   "sci": "Callistoctopus ornatus",
-  "rules": "夜潛時單獨在淺處的沙礫上爬，白天躲在碎石裡看不到（單獨是 Claude 訂的 ※）；被摸會躲；會抓附近的螃蟹；紅褐色身體上白色縱紋和白點、腕很長（配色是 Claude 訂的 ※）",
+  "rules": "夜潛時單獨在淺處的沙礫上爬，白天躲在碎石裡看不到（單獨是 Claude 訂的 ※）；被摸會躲；會抓附近的螃蟹；紅色身體、外套膜上有白色短縱紋、腕上有成對的白點、腕很長",
   "source": "https://www.sealifebase.se/summary/Callistoctopus-ornatus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Callistoctopus%20ornatus",
   "size": "最大全長 120 公分（外套長 7 公分以下）",
   "depth": "0～10 公尺",
@@ -9062,7 +9062,7 @@
  },
  "n35_christmaswrasse": {
   "sci": "Thalassoma trilobatum",
-  "rules": "1～3 隻在很淺的岩礁上游來游去；被摸就游開；灰綠色、背上 5～6 個暗色鞍斑（雌魚的樣子）",
+  "rules": "1～3 隻在很淺的岩礁上游來游去；被摸就游開；灰綠色、背上 5～6 個暗色鞍斑、體側有淡淡的暗色縱紋、眼睛前下方一道紅色 C 形紋（雌魚的樣子）",
   "source": "https://www.fishbase.se/summary/Thalassoma-trilobatum.html ; https://api.taicol.tw/v2/taxon?scientific_name=Thalassoma%20trilobatum",
   "depth": "0～10 公尺",
   "size": "最大 30 公分",
@@ -9075,7 +9075,7 @@
  },
  "n35_argus": {
   "sci": "Halichoeres argus",
-  "rules": "3～6 隻一小群貼著淺處的礁石和沙地找食物；被摸就游開；綠褐色、背上黑點",
+  "rules": "3～6 隻一小群貼著淺處的礁石和沙地找食物；被摸就游開；橄欖綠色、背上黑點、體側 8～9 條淡色點連成的縱帶、眼睛後面有紅紋（雌魚的樣子）",
   "source": "https://www.fishbase.se/summary/Halichoeres-argus.html ; https://api.taicol.tw/v2/taxon?scientific_name=Halichoeres%20argus",
   "depth": "1～15 公尺",
   "size": "最大 12 公分",
@@ -9114,7 +9114,7 @@
  },
  "n35_thinspine": {
   "sci": "Halichoeres tenuispinis",
-  "rules": "單獨在很淺的岩礁上找小甲殼類（單獨是 Claude 訂的 ※）；被摸就游開；綠色身體、頭上幾條橘紅細紋（顏色是 Claude 依照片畫的，頁面沒寫）",
+  "rules": "單獨在很淺的岩礁上找小甲殼類（單獨是 Claude 訂的 ※）；被摸就游開；黃褐到紅褐色身體、每片鱗一個綠點排成縱列、眼睛上下各一條淡綠色縱線、背鰭前段黑色（雄魚的樣子）",
   "source": "https://www.fishbase.se/summary/Halichoeres-tenuispinis.html ; https://api.taicol.tw/v2/taxon?scientific_name=Halichoeres%20tenuispinis",
   "depth": "0～4 公尺",
   "size": "最大 13.6 公分（標準體長）",
