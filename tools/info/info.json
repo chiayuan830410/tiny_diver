@@ -3633,7 +3633,7 @@
   "human": null,
   "iucn": null,
   "other": "覓食時常混在別種魚的群裡",
-  "rules": "單獨在淺處礁石上啃食，只出現在 25 公尺以淺；綠色身體、後半身藍綠色、臉上橘色網紋"
+  "rules": "單獨在淺處礁石上啃食，只出現在 25 公尺以淺；雄魚的樣子：綠色身體、頭的上半和身體前三分之二有橘色花紋、後段顏色較淡、藍綠色尾鰭上一塊橘色弧形"
  },
  "longnoseparrot": {
   "sci": "Hipposcarus longiceps",
@@ -5589,7 +5589,7 @@
   "human": "無毒",
   "iucn": null,
   "other": "被惹急了會射出居維氏管",
-  "rules": "單獨趴在珊瑚上（單獨是 Claude 訂的 ※），只出現在 25 公尺以淺；淺色底上滿身深色斑點、頭端黃色"
+  "rules": "單獨趴在珊瑚上（單獨是 Claude 訂的 ※），只出現在 25 公尺以淺；淡褐和白色的底上滿身黑色斑點，口邊一圈觸手上面黑、下面白"
  },
  "i2_synapta": {
   "sci": "Synapta maculata",
@@ -6435,7 +6435,7 @@
   "human": null,
   "iucn": null,
   "other": "共用沙中的洞；篩沙進食；一夫一妻",
-  "rules": "1～2 隻貼著沙地篩沙；被摸就鑽回洞；褐色身體、兩片背鰭上各一個黑色眼斑"
+  "rules": "1～2 隻貼著沙地篩沙；被摸就鑽回洞；灰白色身體帶褐色斑塊、兩片背鰭上各一個黑色眼斑、腹鰭和臀鰭深色帶藍點"
  },
  "f5_blacktaildart": {
   "sci": "Ptereleotris heteroptera",
@@ -10921,7 +10921,7 @@
  },
  "n39_harpax": {
   "sci": "Harpiosquilla harpax",
-  "rules": "單獨待在沙地的洞裡（單獨是 Claude 訂的 ※）；被摸會縮回洞裡；細長、淡色帶深色細橫紋（配色是 Claude 訂的 ※）",
+  "rules": "單獨待在沙地的洞裡（單獨是 Claude 訂的 ※）；被摸會縮回洞裡；細長、淡黃褐色，每一節後緣一條褐色橫紋，尾肢黃色帶深褐色",
   "source": "https://www.sealifebase.se/summary/Harpiosquilla-harpax.html ; https://api.taicol.tw/v2/taxon?scientific_name=Harpiosquilla%20harpax ; https://ranong.myspecies.info/taxonomy/term/432/descriptions",
   "depth": "0～100 公尺",
   "size": "最大 26 公分",
@@ -10930,7 +10930,7 @@
   "diet": null,
   "social": null,
   "human": "無害",
-  "other": "在海底沉積物裡挖洞住；外觀：頁面沒寫"
+  "other": "在海底沉積物裡挖洞住；外觀：活體淡黃褐色、各節後緣褐色，眼睛帶綠的銀色，尾節有一對深褐色橢圓斑，尾肢外側黃、內側深褐（大阪市立自然史博物館的論文，記的是一隻雄蝦蛄）"
  },
  "n39_homarus": {
   "sci": "Panulirus homarus",
@@ -11064,7 +11064,7 @@
  },
  "n40_ambonscorp": {
   "sci": "Pteroidichthys amboinensis",
-  "rules": "稀有度 C；單獨趴在沙泥底的藻叢旁不動、有偽裝；被摸就慢慢挪開；顏色頁面沒寫，圖是 Claude 畫的褐色身體加上很多皮瓣",
+  "rules": "稀有度 C；單獨趴在沙泥底的藻叢旁不動、有偽裝；被摸就慢慢挪開；多半是黑褐和紅褐的雜斑（顏色和花紋變化很大），眼上有長皮瓣、身體和鰭上也有很多皮瓣",
   "source": "https://www.fishbase.se/summary/Pteroidichthys-amboinensis.html ; https://api.taicol.tw/v2/taxon?scientific_name=Pteroidichthys%20amboinensis",
   "depth": "3～43 公尺",
   "size": "最大 12 公分",
@@ -11285,7 +11285,7 @@
  },
  "n40_roundbellycow": {
   "sci": "Lactoria diaphana",
-  "rules": "單獨在礁旁的沙地上方慢慢游（單獨是 Claude 訂的 ※）；被摸就游走（有毒沒做成會受傷的規則）；顏色頁面沒寫，圖是 Claude 畫的淡黃褐色箱形身體、頭上兩根角",
+  "rules": "單獨在礁旁的沙地上方慢慢游（單獨是 Claude 訂的 ※）；被摸就游走（有毒沒做成會受傷的規則）；淡灰綠色的箱形身體、蜂巢狀網紋和褐色斑塊，兩眼上方各一根短棘、背中央一根小棘",
   "source": "https://www.fishbase.de/summary/Lactoria-diaphana.html ; https://api.taicol.tw/v2/taxon?scientific_name=Lactoria%20diaphana",
   "depth": "8～50 公尺",
   "size": "最大 34 公分",
@@ -11792,7 +11792,7 @@
  },
  "n42_spottail": {
   "sci": "Carcharhinus sorrah",
-  "rules": "單獨在沙地上方幾公尺慢慢巡游（單獨是 Claude 訂的 ※）；被摸就游走；灰或灰褐色、白肚子、體側一條白色長紋、胸鰭和第二背鰭和尾鰭下葉尖端黑色",
+  "rules": "單獨在沙地上方幾公尺慢慢巡游（單獨是 Claude 訂的 ※）；被摸就游走；灰或灰褐色、白肚子、體側到腹鰭一條深色帶、胸鰭和第二背鰭和尾鰭下葉尖端黑色",
   "source": "https://www.fishbase.se/summary/Carcharhinus-sorrah.html ; https://en.wikipedia.org/wiki/Spot-tail_shark ; https://api.taicol.tw/v2/taxon?taxon_group=Carcharhinidae&rank=Species",
   "depth": "0～140 公尺",
   "size": "最大 160 公分",
