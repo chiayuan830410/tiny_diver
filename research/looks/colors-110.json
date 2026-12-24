@@ -1,0 +1,254 @@
+[
+ {
+  "key": "n39_smithii",
+  "changes": [
+   "morphs"
+  ],
+  "note": "體色從綠到深綠；10 公尺以深的個體常是紫褐色（來源也說雌的比較鮮豔，沒寫細節）",
+  "drawn": "成體、常見的綠色型",
+  "source": "https://animaldiversity.org/accounts/Gonodactylus_smithii"
+ },
+ {
+  "key": "goat",
+  "changes": [
+   "fast",
+   "daynight"
+  ],
+  "note": "可以變出不規則的寬紅色斑塊，晚上特別常見；印度洋的個體還會變成黃底藍線，模仿藍帶笛鯛",
+  "drawn": "成魚、白天的樣子",
+  "source": "https://www.fao.org/4/y0770e/y0770e39.pdf"
+ },
+ {
+  "key": "cuda",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://australian.museum/learn/animals/fishes/blackfin-barracuda-sphyraena-qenie/"
+ },
+ {
+  "key": "jack",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "和雌魚成對游的雄魚常常全黑；幼魚身上有深色直帶，成魚沒有",
+  "drawn": "成魚、群游時的銀色",
+  "source": "https://reeflifesurvey.com/species/Caranx-sexfasciatus ; https://en.wikipedia.org/wiki/Bigeye_trevally"
+ },
+ {
+  "key": "squid",
+  "changes": [
+   "fast"
+  ],
+  "note": "自己控制色素細胞，很快變換顏色和花紋；求偶時外套膜變深",
+  "drawn": "成體、平常的淡色帶褐斑",
+  "source": "https://en.wikipedia.org/wiki/Bigfin_reef_squid"
+ },
+ {
+  "key": "ecuda",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://fao.org/docrep/pdf/009/y0870e/y0870e32.pdf"
+ },
+ {
+  "key": "sleekunicorn",
+  "changes": [
+   "fast"
+  ],
+  "note": "展示或被清潔時很快變色，在深色和淡色之間切換（深褐到淡藍灰）",
+  "drawn": "成魚、背藍灰、下半偏黃",
+  "source": "https://underwaterkwaj.com/uw-misc/tang/Naso-hexacanthus.htm ; https://www.fishbase.org/summary/1263"
+ },
+ {
+  "key": "spottedwrasse",
+  "changes": [
+   "sex"
+  ],
+  "note": "雌魚深褐色帶淡黃小點、黃尾巴；雄魚深紫色帶藍點和藍線",
+  "drawn": "雌魚（規格寫的）",
+  "source": "https://fishesofaustralia.net.au/home/species/1222"
+ },
+ {
+  "key": "manybar",
+  "changes": [
+   "morphs"
+  ],
+  "note": "底色從淡灰到褐紅、紫紅都有；沒有找到變色多快的記載",
+  "drawn": "成魚、褐紅色型",
+  "source": "https://www.reef.org/node/6574 ; https://reeflifesurvey.com/species/parupeneus-multifasciatus/"
+ },
+ {
+  "key": "doublewhip",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚深藍到紫色帶兩條黃線；成魚背藍腹白、尾鰭拖長絲",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/pentapodus-emeryii/ ; https://www.jungledragon.com/image/52985/juvenile_double_whiptail_-_pentapodus_emeryii.html"
+ },
+ {
+  "key": "spottedunicorn",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "亞成魚全身小斑點、角只是小凸起，成魚是深色直線和長角；另有前段明顯較淡、或花紋很淡的體色",
+  "drawn": "成魚、帶深色直線",
+  "source": "https://fishesofaustralia.net.au/home/species/2195 ; https://fishbase.se/summary/6021"
+ },
+ {
+  "key": "spotband",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2395"
+ },
+ {
+  "key": "reticbfly",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚尾鰭透明，其他地方沒有找到差別",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Mailed_butterflyfish"
+ },
+ {
+  "key": "papuantoby",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/859"
+ },
+ {
+  "key": "linedbfly",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/chaetodon-lineolatus/"
+ },
+ {
+  "key": "bennett",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Chaetodon_bennetti"
+ },
+ {
+  "key": "doublesaddle",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Chaetodon_ulietensis"
+ },
+ {
+  "key": "crosshatch",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Chaetodon_xanthurus"
+ },
+ {
+  "key": "f1_largetoothcard",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚頭黃色、縱線較細較淡、尾柄黑點更明顯",
+  "drawn": "成魚",
+  "source": "https://reeflifesurvey.com/species/cheilodipterus-macrodon/"
+ },
+ {
+  "key": "f1_speckleddamsel",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚灰褐色、頭橘色帶亮藍線，長大後褪掉",
+  "drawn": "成魚（頭上留幾點藍，照規格）",
+  "source": "https://reeflifesurvey.com/species/pomacentrus-bankanensis/"
+ },
+ {
+  "key": "f2_pisangfus",
+  "changes": [
+   "daynight"
+  ],
+  "note": "晚上粉紅色的部分變成鮮紅",
+  "drawn": "成魚、白天",
+  "source": "https://reeflifesurvey.com/species/pterocaesio-pisang/"
+ },
+ {
+  "key": "f3_brownsurgeon",
+  "changes": [
+   "morphs"
+  ],
+  "note": "褐色、紫褐或藍褐色；身上的藍灰細縱線有的有、有的沒有",
+  "drawn": "成魚、沒有細線的褐色型",
+  "source": "https://fishbase.se/summary/4739 ; https://en.wikipedia.org/wiki/Acanthurus_nigrofuscus"
+ },
+ {
+  "key": "f4_whipgoby",
+  "changes": [
+   "morphs"
+  ],
+  "note": "頭從紅褐到紫色，配合所住的珊瑚；差別太小，5 像素的圖看不出來，沒有另外畫",
+  "drawn": "成魚、紅褐色頭",
+  "source": "https://en.wikipedia.org/wiki/Bryaninops_yongei"
+ },
+ {
+  "key": "n31_lunulatus",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/2385"
+ },
+ {
+  "key": "n31_semeion",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Chaetodon_semeion"
+ },
+ {
+  "key": "n31_singularius",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚的白旗比成魚長",
+  "drawn": "成魚（旗較短）",
+  "source": "https://en.wikipedia.org/wiki/Heniochus_singularius"
+ },
+ {
+  "key": "n34_orangespotjack",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "有的全身黃色；似乎能很快在一般色和黃色之間變換",
+  "drawn": "成魚、一般的銀灰帶橘點",
+  "source": "https://en.wikipedia.org/wiki/Orangespotted_trevally"
+ },
+ {
+  "key": "n36_bicolorfang",
+  "changes": [
+   "morphs"
+  ],
+  "note": "顏色多變：前半藍灰，後半黃色或較淡的藍色",
+  "drawn": "成魚、後半黃色",
+  "source": "https://fishesofaustralia.net.au/home/species/4756"
+ },
+ {
+  "key": "n39_marsupialis",
+  "changes": [],
+  "note": "unknown（查了沒有找到變色的記載）",
+  "drawn": "雌蟹（配色沒有來源）",
+  "source": ""
+ },
+ {
+  "key": "sail",
+  "changes": [
+   "fast"
+  ],
+  "note": "捕食時體色和花紋快速變化，比條紋四鰭旗魚更明顯；興奮程度不同，顏色也不同",
+  "drawn": "成魚、平常巡游的樣子",
+  "source": "https://sciencedaily.com/releases/2024/02/240226114549.htm ; https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sailfish"
+ }
+]

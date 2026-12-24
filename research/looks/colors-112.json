@@ -1,0 +1,267 @@
+[
+ {
+  "key": "coraltrout",
+  "changes": [
+   "fast",
+   "morphs"
+  ],
+  "note": "能很快變色，獵食時常變成雜斑；底色從橄欖、灰、褐到橘紅、紅都有",
+  "drawn": "成魚橘紅色、滿身藍點",
+  "source": "https://fishesofaustralia.net.au/home/species/4518"
+ },
+ {
+  "key": "cheeklined",
+  "changes": [
+   "fast",
+   "sex",
+   "age"
+  ],
+  "note": "顏色多變、能很快改變，會學海緋鯉的顏色；雌魚有雜斑和兩條寬紅帶；幼魚體側有橘褐色縱帶",
+  "drawn": "成魚綠灰色（雄魚的樣子）",
+  "source": "https://reeflifesurvey.com/species/oxycheilinus-digramma/"
+ },
+ {
+  "key": "i2_flowerurchin",
+  "changes": [
+   "morphs"
+  ],
+  "note": "叉棘粉白到黃白；殼多半深紅帶灰，少數綠或淡紫；身上常蓋碎石和海藻",
+  "drawn": "粉白色叉棘、紫色中心，沒蓋東西",
+  "source": "https://en.wikipedia.org/wiki/Toxopneustes_pileolus"
+ },
+ {
+  "key": "f1_bluespothind",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚深褐色、鰭鮮黃、藍點不明顯；成魚紅褐色、滿身藍點",
+  "drawn": "成魚",
+  "source": "https://fao.org/docrep/pdf/009/t0540e/t0540e07.pdf"
+ },
+ {
+  "key": "n32_ringtailmaori",
+  "changes": [
+   "sex"
+  ],
+  "note": "顏色多變；雄魚鰓蓋上有鑲橘邊的淡色帶、臉頰有細斜線，其他差別來源沒寫；幼魚只有照片沒有文字",
+  "drawn": "成魚（帶雄魚的眼後淡色帶）",
+  "source": "https://fishesofaustralia.net.au/home/species/264"
+ },
+ {
+  "key": "n32_palenoseparrot",
+  "changes": [
+   "sex",
+   "fast"
+  ],
+  "note": "雌魚和初期相紅褐到灰、吻淡色；終相雄魚綠色帶鮭粉紅鱗緣；求偶時雄魚身體變鮮黃",
+  "drawn": "初期相（雌魚）",
+  "source": "https://www.fishbase.se/summary/5553"
+ },
+ {
+  "key": "n33_gnathophyllum",
+  "changes": [],
+  "note": "unknown：只查到深色橫帶和腳有環紋，沒查到會不會變色",
+  "drawn": "成體：深褐和奶油色橫帶",
+  "source": "https://museumsvictoria.com.au/media/4038/60_2_ahyong.pdf"
+ },
+ {
+  "key": "n34_guineafowlpuffer",
+  "changes": [
+   "morphs",
+   "age"
+  ],
+  "note": "黑色型 79%、黃色型 10%、中間型 11%（博物館標本）；幼魚黑底、點比較大",
+  "drawn": "黑色型成魚",
+  "source": "https://en.wikipedia.org/wiki/Arothron_meleagris"
+ },
+ {
+  "key": "n36_threespotcard",
+  "changes": [
+   "age",
+   "daynight"
+  ],
+  "note": "幼魚淺底、斑紋很深；成魚整隻偏暗；夜裡頭、背會有一點綠色亮光",
+  "drawn": "成魚",
+  "source": "https://picture-worl.org/actinopterygien-nouvelle-caledonie-22-pristicon-trimaculatus-cuvier-1828.html"
+ },
+ {
+  "key": "n39_convexus",
+  "changes": [
+   "morphs"
+  ],
+  "note": "紅到紅褐色，也有黃褐色的，都帶不規則褐斑",
+  "drawn": "紅褐色型",
+  "source": "https://en.wikipedia.org/wiki/Carpilius_convexus"
+ },
+ {
+  "key": "n42_spinner",
+  "changes": [
+   "age"
+  ],
+  "note": "幼鯊的鰭尖沒有黑色；亞成體和成體除了腹鰭都有黑尖",
+  "drawn": "成體",
+  "source": "https://fishesofaustralia.net.au/home/species/2884"
+ },
+ {
+  "key": "n42_talang",
+  "changes": [],
+  "note": "unknown：只查到幼魚臀鰭和腹鰭偏白，沒查到其他變化",
+  "drawn": "成魚",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/carangidae/26.html"
+ },
+ {
+  "key": "n42_amberjack",
+  "changes": [
+   "age",
+   "fast"
+  ],
+  "note": "幼魚有五條不規則深色橫帶、尾柄再一條；成魚獵食或興奮時頭上的深色斜帶更明顯",
+  "drawn": "成魚",
+  "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/greater-amberjack"
+ },
+ {
+  "key": "n42_doublelinemack",
+  "changes": [],
+  "note": "unknown：來源只描述一種樣子，沒寫幼魚",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/722"
+ },
+ {
+  "key": "n42_stripedbonito",
+  "changes": [],
+  "note": "unknown：來源只描述一種樣子，沒寫幼魚",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/727"
+ },
+ {
+  "key": "n42_silverstripe",
+  "changes": [],
+  "note": "unknown：來源只描述一種樣子",
+  "drawn": "成魚",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/clupeidae/09.html"
+ },
+ {
+  "key": "n43_thynnoides",
+  "changes": [
+   "daynight"
+  ],
+  "note": "夜裡睡覺時身上變成斑駁花紋",
+  "drawn": "成魚白天的樣子",
+  "source": "https://www.fishbase.se/summary/Naso-thynnoides.html"
+ },
+ {
+  "key": "fusilier",
+  "changes": [],
+  "note": "unknown：來源只描述一種樣子，沒寫幼魚和夜裡",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Caesio_cuning"
+ },
+ {
+  "key": "golden",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚亮黃色、7～11 條黑橫帶；長大慢慢變成銀灰到銀金色，橫帶變淡、出現黑斑，鰭還是黃的",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Golden_trevally"
+ },
+ {
+  "key": "birdwrasse",
+  "changes": [
+   "sex",
+   "age"
+  ],
+  "note": "雄魚綠色；雌魚前半白、後半黑、紅吻；幼魚背綠、兩條黑縱線、吻短",
+  "drawn": "雄魚（終相）",
+  "source": "https://reeflifesurvey.com/species/gomphosus-varius/"
+ },
+ {
+  "key": "horned",
+  "changes": [
+   "age"
+  ],
+  "note": "成魚頭上才有角和隆起；幼魚的顏色來源沒寫，所以沒畫幼魚",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/428"
+ },
+ {
+  "key": "honeyfile",
+  "changes": [
+   "age",
+   "sex"
+  ],
+  "note": "幼魚深灰色、滿身白點、黃鰭；雄魚尾柄的刺和尾鰭比雌魚更橘，差別小",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/796"
+ },
+ {
+  "key": "heraldi",
+  "changes": [
+   "morphs"
+  ],
+  "note": "有黑背鰭邊的地區型（萬那杜），也有帶黑斑的個體",
+  "drawn": "全黃的一般型",
+  "source": "https://reefbuilders.com/2014/12/05/black-tailed-centropyge-heraldi-numerous-confusing-variations"
+ },
+ {
+  "key": "keyhole",
+  "changes": [
+   "age"
+  ],
+  "note": "幼魚是一整條直的白帶，長大縮成中間一塊；白斑大小每隻不同",
+  "drawn": "成魚",
+  "source": "https://en.wikipedia.org/wiki/Centropyge_tibicen"
+ },
+ {
+  "key": "whiteedge",
+  "changes": [
+   "morphs"
+  ],
+  "note": "顏色多變，大多粉紅到橘色，也有偏紅的；幼魚的顏色來源沒寫",
+  "drawn": "偏紅的成魚",
+  "source": "https://reeflifesurvey.com/species/variola-albimarginata/"
+ },
+ {
+  "key": "orangebanded",
+  "changes": [
+   "age"
+  ],
+  "note": "只查到尾柄的帶子幼魚偏黑或褐、成魚褐到黑，差別很小，沒另外畫",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/424"
+ },
+ {
+  "key": "falsestone",
+  "changes": [
+   "morphs",
+   "fast"
+  ],
+  "note": "雜斑偏紅、偏藍或偏灰，每隻不同；受威脅時張開胸鰭露出橘黃色內側",
+  "drawn": "偏灰的成魚",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/scorpaenidae/12.html"
+ },
+ {
+  "key": "i1_reeflobster",
+  "changes": [],
+  "note": "unknown：只查到紅或橘色、白斑、黃毛，沒查到會不會變色",
+  "drawn": "成體",
+  "source": "https://en.wikipedia.org/wiki/Enoplometopus_occidentalis"
+ },
+ {
+  "key": "f2_mangrovejack",
+  "changes": [
+   "age",
+   "morphs"
+  ],
+  "note": "幼魚約八條白橫帶、臉頰一兩條藍線；深水的個體整隻偏紅",
+  "drawn": "成魚綠褐到偏紅的樣子",
+  "source": "https://fishesofaustralia.net.au/home/species/548"
+ },
+ {
+  "key": "f5_sunsetbasslet",
+  "changes": [],
+  "note": "unknown：會由雌變雄，但來源沒寫顏色有差",
+  "drawn": "成魚",
+  "source": "https://fishesofaustralia.net.au/home/species/1723"
+ }
+]
