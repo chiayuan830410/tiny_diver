@@ -299,7 +299,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       if (tick && (s.client || s.ride)) {
         if (c.ccd > 0) c.ccd -= 0.25;
         else if (s.client) {   // 經過清潔站：游過去讓清潔魚清一下
-          const k = g.cr.find(q => SPECIES[q.sp].cleaner && !q.dead && q.st !== 'hide' && Math.hypot(q.x - c.x, q.y - c.y) < 56);
+          const k = g.cr.find(q => SPECIES[q.sp].cleaner && (s.client === true || SPECIES[q.sp].cleaner === 'fish') && !q.dead && q.st !== 'hide' && Math.hypot(q.x - c.x, q.y - c.y) < 56);
           if (k) { c.st = 'clean'; c.t = -1; c.tx = k.x + (c.x < k.x ? -1 : 1) * (s.hw + 3); c.ty = k.y - Math.min(s.hh, 5); }
         } else {               // 䲟魚：附近有宿主就貼上去
           const h = g.cr.find(q => s.ride!.includes(SPECIES[q.sp].key) && !q.dead && Math.hypot(q.x - c.x, q.y - c.y) < 170);

@@ -65,8 +65,8 @@ export interface Species {
   blow?: { h: number; w: number; lean?: number };   // 換氣時噴水氣（鯨豚）：高、寬（像素）、每升高 1 像素往前偏多少
   skim?: boolean;               // 上水面是為了濾食（鯨鯊）：在水面往前游一段，不噴氣
   camo?: boolean;               // 偽裝：平常幾乎看不到，靠很近才看得清楚
-  cleaner?: boolean;            // 清潔站的主人
-  client?: boolean;             // 巡游時經過清潔站會停下來讓牠清
+  cleaner?: 'fish' | 'shrimp';  // 清潔站的主人：清潔魚｜清潔蝦
+  client?: boolean | 'fish';    // 巡游時經過清潔站會停下來讓牠清；'fish' = 只找清潔魚，不找清潔蝦
   ride?: string[];              // 會吸附在這些宿主身上跟著走（䲟魚）
   sleep?: SleepMode;            // 怎麼睡（資料在 sleep.ts，由 tools/sleep.py 產生）
   act?: 'day' | 'night' | 'both';   // 日夜活動：白天活動的夜潛不出現，夜行性的只在夜潛出現（資料在 diel.ts）
@@ -159,7 +159,7 @@ export const SPECIES: Species[] = [
     rows: ['..nnnnn.t', '.nnnnnntt', 'rnennnnt.', 'rnnnnnnt.', '.nnnnnntt', '..nnnnn.t'], pal: { n: '#27408b', r: '#e03a3a', e: '#9cf', t: '#1b2d66' } },
   { key: 'cuke', name: '黑海參', fine: 5, hw: 3.5, hh: 1.5, move: 'still', react: 'stay',
     rows: ['.kkskk.', 'kskkksk', '.kkkkk.'], pal: { k: '#1e1a1a', s: '#b8a078' } },
-  { key: 'btip', rare: 'C', client: true, name: '汙翅真鯊', fine: 100, hw: 8, hh: 3.1, left: true, move: 'cruise', react: 'attack', attack: SHARK_ATTACK, prey: SHARK_PREY,
+  { key: 'btip', rare: 'C', name: '汙翅真鯊', fine: 100, hw: 8, hh: 3.1, left: true, move: 'cruise', react: 'attack', attack: SHARK_ATTACK, prey: SHARK_PREY,
     rows: ['.......x.......x', '......ss......sx', '.sssssssss.x.ss.', 'sessssssssssss..', '.wwwwwwwwsss.ss.', '...ss.....x...x.', '....x...........'], pal: { s: '#7d8794', w: '#e9edf1', e: '#000', x: '#111' } },
   { key: 'wtip', rare: 'C', name: '灰三齒鯊', fine: 100, hw: 9.5, hh: 3.6, left: true, move: 'still', react: 'attack', attack: SHARK_ATTACK, bottom: true,
     rows: ['..........x.......x', '.........ss......sx', '........sss.x...ss.', '..ssssssssssss.sss.', '.sessssssssssssss..', 'ssswwwwwwwwsss.ss..', '....ss...ss.....s..', '.....s.............'], pal: { s: '#8a8f86', w: '#e9edf1', e: '#000', x: '#fff' } },
@@ -286,9 +286,9 @@ export const SPECIES: Species[] = [
     school: { n: [6, 10], sense: 40, sepR: 7, speed: 16, sep: 40, ali: 1.4, coh: 0.7, fear: 34, travel: 8, urge: 0.7, stay: 0 },
     rows: ['..ww...', 'ebbbbbt', '.sss..t'], pal: { b: '#3f6fb5', s: '#e6eef5', w: '#bfd6f0', e: '#000', t: '#2d4f85' } },
   /* ---------- 第二批（規則見 SPEC.md 第 8 節） ---------- */
-  { key: 'cleaner', name: '裂唇魚', fine: 10, hw: 3.5, hh: 1, left: true, move: 'hover', react: 'flee', cleaner: true,
+  { key: 'cleaner', name: '裂唇魚', fine: 10, hw: 3.5, hh: 1, left: true, move: 'hover', react: 'flee', cleaner: 'fish',
     rows: ['ewwkkkb', '.wwwbb.'], pal: { w: '#eaf4ff', k: '#111', b: '#3aa0ff', e: '#000' } },
-  { key: 'remora', name: '長印魚', fine: 20, hw: 5.5, hh: 1.5, left: true, move: 'cruise', react: 'flee', ride: ['whale', 'bluewhale', 'manta', 'turtle', 'btip', 'grey', 'mola', 'zebra'],
+  { key: 'remora', name: '長印魚', fine: 20, hw: 5.5, hh: 1.5, left: true, move: 'cruise', react: 'flee', ride: ['whale', 'bluewhale', 'manta', 'turtle', 'grey', 'mola', 'zebra'],
     rows: ['.dddkkkk..t', 'kekkkkkkkt.', '.wwwwwww..t'], pal: { k: '#3a4048', d: '#8a939c', w: '#d8dde2', t: '#3a4048', e: '#fff' } },
   { key: 'flounder', name: '凹吻鮃', fine: 20, hw: 5, hh: 1.5, left: true, move: 'still', react: 'flee', bottom: true, camo: true,
     rows: ['..ssssss..', 'essdssdsst', '..ssssss..'], pal: { s: '#c2a877', d: '#9a8257', e: '#000', t: '#b39a66' } },
@@ -320,7 +320,7 @@ export const SPECIES: Species[] = [
     rows: ['.rrrr.', 'ekrrrt', 'rrrrrt', '.rrr..'], pal: { r: '#e03a3a', k: '#111', e: '#fff', t: '#ff8a8a' } },
   { key: 'bigeye', name: '寶石大眼鯛', fine: 10, hw: 3.5, hh: 2.5, left: true, move: 'hover', react: 'flee',
     rows: ['..rrrr.', '.rrrrrt', 'ekkrrrt', '.rrrrrt', '..rrrr.'], pal: { r: '#c8322a', k: '#111', e: '#fff', t: '#e86a5a' } },
-  { key: 'shrimp', name: '安波鞭腕蝦', fine: 10, hw: 3, hh: 1.5, left: true, move: 'still', react: 'stay', cleaner: true,
+  { key: 'shrimp', name: '安波鞭腕蝦', fine: 10, hw: 3, hh: 1.5, left: true, move: 'still', react: 'stay', cleaner: 'shrimp',
     rows: ['w.....', 'wrwrwr', '.r.r..'], pal: { r: '#e03a3a', w: '#fff' } },
   { key: 'zebra', rare: 'B', name: '大尾虎鯊', fine: 100, hw: 12, hh: 3, left: true, move: 'still', react: 'flee', bite: { p: 0.2, cost: 30, text: '被大尾虎鯊咬' }, fleeSpeed: 30, bottom: true,
     rows: ['......ss................', '..ssssssssssss..........', '.sekskssksskssssss......', 'ssssskssksskssssssssssss', '..wwwwwwwwwww...ssssssss', '....s...s...............'],
@@ -394,7 +394,7 @@ export const SPECIES: Species[] = [
     rows: ['......ss........', '....ssssss....k.', '..sssssssssss.kk', '.sesssssssssskk.', 'sssssssssssssk..', '.swwwwwwwwwss.kk', '...wwwwwww....k.', '.....s..........'], pal: { s: '#aab4c0', w: '#e9edf1', k: '#3a4048', e: '#000' } },
   { key: 'hawksbill', breath: [50, 80], rare: 'C', name: '玳瑁', fine: 300, hw: 6, hh: 3, isProtected: true, move: 'still', react: 'surface',
     rows: ['...gdggdg...', '.ggdggdggdll', 'gdggdggdglel', '.ggdggdgg..l', '..l....lll..', '.ll...lll...'], pal: { g: '#a8793f', d: '#5e3a1a', l: '#e8c98a', e: '#000' } },
-  { key: 'thresher', leap: 'breach', leapEvery: [30, 60], rare: 'A', name: '淺海狐鯊', fine: 150, hw: 15, hh: 4.5, left: true, move: 'cruise', react: 'flee', fleeSpeed: 100, client: true,
+  { key: 'thresher', leap: 'breach', leapEvery: [30, 60], rare: 'A', name: '淺海狐鯊', fine: 150, hw: 15, hh: 4.5, left: true, move: 'cruise', react: 'flee', fleeSpeed: 100, client: 'fish',
     prey: { keys: ['bait', 'fusilier', 'jack'], range: 90, speed: 140, cd: [9, 16], seek: 130 },
     rows: ['..........x.................kk', '.........xs...............kkk.', '........sss.............kkk...', '..ssssssssssssss......kkk.....', '.sesssssssssssssssskkkk.......', 'sssswwwwwwwwwssssss...........', '..wwwwwwwwwww....ss...........', '......xs..........s...........', '.......x......................'],
     pal: { s: '#5f6f86', w: '#e9edf1', e: '#000', x: '#48566a', k: '#5f6f86' } },
@@ -701,7 +701,7 @@ export const SPECIES: Species[] = [
     rows: ['.gyky.', 'geswsy', '.pwsw.'], pal: { g: '#4a9a6a', w: '#eef2e6', s: '#2f5a78', p: '#f088a8', y: '#ffd400', k: '#1a1a1a', e: '#000' } },
   { key: 'birdwrasse', name: '雜色尖嘴魚', fine: 10, hw: 3.5, hh: 1.5, left: true, move: 'hover', react: 'flee', spawn: { at: 'coral', p: 0.04, n: [1, 1], r: 7 },
     rows: ['..bgg.c', 'bbeyggc', '..bgg.c'], pal: { g: '#1f7a6a', b: '#2a5a8a', y: '#8ac860', c: '#3a9ae8', e: '#000' } },
-  { key: 'axilspot', name: '中胸狐鯛', fine: 10, hw: 3, hh: 1.5, left: true, move: 'hover', react: 'flee', cleaner: true, spawn: { at: 'rock', p: 0.03, n: [1, 1], r: 4 },
+  { key: 'axilspot', name: '中胸狐鯛', fine: 10, hw: 3, hh: 1.5, left: true, move: 'hover', react: 'flee', cleaner: 'fish', spawn: { at: 'rock', p: 0.03, n: [1, 1], r: 4 },
     rows: ['.nnkk.', 'nenkwy', '.nkwy.'], pal: { n: '#7a3a62', k: '#111', w: '#f4ecd0', y: '#f8d040', e: '#000' } },
   { key: 'spottedwrasse', name: '黃尾阿南魚', fine: 10, hw: 3, hh: 1, left: true, move: 'hover', react: 'flee', spawn: { at: 'rock', p: 0.03, n: [1, 1], r: 6, minY: 47 },
     rows: ['kekwky', '.kwkwy'], pal: { k: '#2a1c18', w: '#f0e8b0', y: '#ffd400', e: '#fff' } },
@@ -796,7 +796,7 @@ export const SPECIES: Species[] = [
   { key: 'zebralion', name: '斑馬短鰭蓑鮋', fine: 20, hw: 3, hh: 2.5, left: true, move: 'hover', react: 'stay', venom: { cost: 30, text: '被短鰭蓑鮋刺到' }, contact: true, spawn: { at: 'rock', p: 0.03, n: [2, 3], r: 1, dy: [2, 5] },
     rows: ['..n.n.', '.enwnt', 'nwkwnt', '.nwnw.', '..n.n.'], pal: { n: '#8a3a2a', w: '#f0e0d0', k: '#1a1210', t: '#d8bca8', e: '#000' } },
   // ---- 第十一批生物：裂唇魚、新隆魚、鯙、蛇鰻、海馬海龍、毒鮋、躄魚、吻鮋、尖吻魨（習性查證見 SPEC） ----
-  { key: 'bicolorcleaner', name: '雙色裂唇魚', fine: 10, hw: 3.5, hh: 1.5, left: true, move: 'hover', react: 'flee', cleaner: true, spawn: { at: 'rock', p: 0.03, n: [1, 1], r: 12, maxY: 188 },
+  { key: 'bicolorcleaner', name: '雙色裂唇魚', fine: 10, hw: 3.5, hh: 1.5, left: true, move: 'hover', react: 'flee', cleaner: 'fish', spawn: { at: 'rock', p: 0.03, n: [1, 1], r: 12, maxY: 188 },
     rows: ['.kkkwww', 'ekkkwyy', '.bbbww.'], pal: { k: '#111', b: '#2a5fe0', w: '#f4f0d8', y: '#ffd400', e: '#000' } },
   { key: 'rockmover', name: '帶尾新隆魚', fine: 10, hw: 3.5, hh: 1.5, left: true, move: 'hover', react: 'flee', spawn: { at: 'sand', p: 0.1, n: [2, 2], r: 6, dy: [2, 5] },
     rows: ['.gnsnw.', 'gesnswk', '.gnsnw.'], pal: { g: '#8c98a0', n: '#4a4a38', s: '#c4c4b4', w: '#f4f4f0', k: '#111', e: '#c02020' } },
@@ -1104,7 +1104,7 @@ export const SPECIES: Species[] = [
   { key: 'longlongnose', name: '長吻鑷口魚', fine: 50, hw: 3, hh: 2, left: true, move: 'hover', react: 'flee', spawn: { at: 'reef', p: 0.02, n: [2, 2], r: 5, dy: [3, 8], minY: 254 },
     rows: ['..kyy.', 'ssekyy', '..wyy.', '...yk.'], pal: { y: '#ffd820', k: '#1a1a1a', w: '#f0f0ec', s: '#c4ccd4', e: '#000' } },
   // ---- 第二十一批生物：裂唇魚、帆鰭鮋、蛇鯙、石斑（這一輪只查到 4 種）（習性查證見 SPEC） ----
-  { key: 'pectoralcleaner', name: '胸斑裂唇魚', fine: 10, hw: 2.5, hh: 1.5, left: true, move: 'hover', react: 'flee', cleaner: true, spawn: { at: 'coral', p: 0.02, n: [1, 2], r: 5 },
+  { key: 'pectoralcleaner', name: '胸斑裂唇魚', fine: 10, hw: 2.5, hh: 1.5, left: true, move: 'hover', react: 'flee', cleaner: 'fish', spawn: { at: 'coral', p: 0.02, n: [1, 2], r: 5 },
     rows: ['.yyk.', 'kekkb', 'wkyk.'], pal: { y: '#f0d030', k: '#111', w: '#f4f4f0', b: '#a8d8f8', e: '#fff' } },
   { key: 'waspfish', name: '背帶帆鰭鮋', fine: 30, hw: 3, hh: 2, left: true, move: 'still', react: 'flee', contact: true, venom: { cost: 20, text: '被背帶帆鰭鮋的毒棘刺到' }, fleeSpeed: 8, camo: true, bottom: true, spawn: { at: 'sand', p: 0.06, n: [1, 2], dy: [1, 2] },
     rows: ['wnknk.', 'wnnnkn', 'wenwnt', '.nnn..'], pal: { n: '#8a5a34', k: '#4e2e18', w: '#f0e8d8', t: '#6a4020', e: '#000' } },
@@ -1181,7 +1181,7 @@ export const SPECIES: Species[] = [
     rows: ['.yyyyy.', 'eydydyt', 'ydydydt'], pal: { y: '#c8a868', d: '#6a4a2a', t: '#a8884a', e: '#000' } },
   { key: 'i1_reeflobster', name: '東方礁螯蝦', fine: 30, hw: 3.5, hh: 1.5, left: true, move: 'still', react: 'hide', hideT: 5, spawn: { at: 'rock', p: 0.02, n: [1, 1], dy: [1, 2], minY: 94 },
     rows: ['rr.....', 'erwrrrt', 'rr.r.r.'], pal: { r: '#d03028', w: '#fff', t: '#a82020', e: '#000' } },
-  { key: 'i1_bandedcoral', name: '猬蝦', fine: 10, hw: 3.5, hh: 1.5, left: true, move: 'still', react: 'stay', cleaner: true, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [1, 3] },
+  { key: 'i1_bandedcoral', name: '猬蝦', fine: 10, hw: 3.5, hh: 1.5, left: true, move: 'still', react: 'stay', cleaner: 'shrimp', spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [1, 3] },
     rows: ['ww.....', '.rwrwrt', 'ew.w.w.'], pal: { w: '#f8f8f8', r: '#c82828', t: '#f8f8f8', e: '#000' } },
   { key: 'i1_dancing', name: '德班氏活額蝦', fine: 5, hw: 2.5, hh: 1.5, left: true, move: 'still', react: 'hide', hideT: 3, spawn: { at: 'rock', p: 0.04, n: [6, 12], r: 3, dy: [1, 3] },
     rows: ['.rwr.', 'rewrw', '.r..r'], pal: { r: '#c83828', w: '#f8f0f0', e: '#000' } },
@@ -1991,7 +1991,7 @@ export const SPECIES: Species[] = [
     rows: ['rmwmr', 'mwmwm', 'rmmmr'], pal: { m: '#b02a70', w: '#f4e8f0', r: '#e86020' } },
   { key: 'n38_goslineri', name: '柯氏偽角扁蟲', fine: 20, hw: 2.5, hh: 1.5, left: true, move: 'still', react: 'stay', bottom: true, spawn: { at: 'reef', p: 0.03, n: [1, 1], dy: [1, 2] },
     rows: ['vcocv', 'copoc', 'vcocv'], pal: { c: '#f4e8c8', o: '#f0a040', p: '#e060a0', v: '#8a3aa0' } },
-  { key: 'n39_debelius', name: '模里西斯鞭腕蝦', fine: 15, hw: 2.5, hh: 2, left: true, move: 'still', react: 'hide', hideT: 3, cleaner: true, spawn: { at: 'rock', p: 0.02, n: [1, 1], dy: [1, 3] },
+  { key: 'n39_debelius', name: '模里西斯鞭腕蝦', fine: 15, hw: 2.5, hh: 2, left: true, move: 'still', react: 'hide', hideT: 3, cleaner: 'shrimp', spawn: { at: 'rock', p: 0.02, n: [1, 1], dy: [1, 3] },
     rows: ['w....', '.rrwr', 'errrr', '.w.w.'], pal: { r: '#d01a20', w: '#f8f8f8', e: '#111111' } },
   { key: 'n39_tenuirostris', name: '細額猬蝦', fine: 15, hw: 3.5, hh: 2, left: true, move: 'still', react: 'hide', hideT: 5, shy: { r: 20, into: 'hide' }, spawn: { at: 'rock', p: 0.03, n: [2, 2], dy: [1, 3] },
     rows: ['rwrw...', '..vvvyy', '.evvvy.', '.y.y.y.'], pal: { r: '#d02828', w: '#f8f8f8', v: '#6a40b8', y: '#f0d040', e: '#111111' } },
@@ -2069,7 +2069,7 @@ export const SPECIES: Species[] = [
     rows: ['.nwnkw.', 'nenwnkt', '.wknwn.'], pal: { n: '#a08a6c', k: '#4a3a2a', w: '#e0d8c4', t: '#8a765a', e: '#000' } },
   { key: 'n40_bandedsole', name: '異吻長鼻鰨', fine: 30, hw: 2.5, hh: 1, left: true, move: 'still', react: 'flee', fleeSpeed: 40, bottom: true, camo: true, spawn: { at: 'sand', p: 0.08, n: [1, 1], dy: [1, 1] },
     rows: ['.nknk', 'enknk'], pal: { n: '#c8b08a', k: '#5a4430', e: '#000' } },
-  { key: 'n40_janssipipe', name: '強氏矛吻海龍', fine: 20, hw: 3.5, hh: 1, left: true, move: 'hover', react: 'hide', hideT: 4, cleaner: true, spawn: { at: 'rock', p: 0.02, n: [1, 2], r: 2, dy: [2, 4] },
+  { key: 'n40_janssipipe', name: '強氏矛吻海龍', fine: 20, hw: 3.5, hh: 1, left: true, move: 'hover', react: 'hide', hideT: 4, cleaner: 'fish', spawn: { at: 'rock', p: 0.02, n: [1, 2], r: 2, dy: [2, 4] },
     rows: ['eoooook', '.......'], pal: { o: '#e07a30', k: '#2a2a2a', e: '#000' } },
   { key: 'n40_longsnoutpipe', name: '大吻海蠋魚', fine: 20, hw: 3, hh: 1, left: true, move: 'still', react: 'flee', fleeSpeed: 5, bottom: true, camo: true, spawn: { at: 'sand', p: 0.06, n: [1, 2], dy: [1, 1] },
     rows: ['ernrnr', '......'], pal: { r: '#b05a3a', n: '#d8b070', e: '#000' } },
