@@ -36,9 +36,9 @@ export interface School {
   anchor?: number;       // 有的魚永遠守著一個地方（礁石上方），這是拉回去的強度
 }
 
-/** 一個樣子：art.ts 的圖，加上從圖算出來的大小。cell：這張圖一格幾像素；w、h：整張圖的像素；hw、hh：身體的半寬、半高（像素，bodyBox）；
+/** 一個樣子：art.ts 的圖，加上從圖算出來的大小。w、h：整張圖的像素；hw、hh：身體的半寬、半高（像素，bodyBox）；
  *  ox、oy：整張圖的中心在身體中心的右邊、下面幾像素（朝右時；朝左時 ox 反過來）。生物的位置 (x, y) 是身體的中心 */
-export interface Look extends LookArt { cell: number; w: number; h: number; hw: number; hh: number; ox: number; oy: number }
+export interface Look extends LookArt { w: number; h: number; hw: number; hh: number; ox: number; oy: number }
 
 export interface Species {
   key: string;
@@ -375,12 +375,12 @@ export function bodyBox(rows: string[]): [number, number, number, number] {
   return [Math.max(0, x0 - grow), Math.max(0, y0 - grow), Math.min(W, x1 + grow), Math.min(H, y1 + grow)];
 }
 function makeLook(a: LookArt): Look {
-  const W = a.rows[0].length, H = a.rows.length, [x0, y0, x1, y1] = bodyBox(a.rows), cell = a.cellPx ?? ART_CELL;   // 每個樣子自己一格幾像素（很大的動物格子比較粗）
-  return { ...a, cell, w: W * cell, h: H * cell, hw: (x1 - x0) * cell / 2, hh: (y1 - y0) * cell / 2, ox: (W - x0 - x1) * cell / 2, oy: (H - y0 - y1) * cell / 2 };
+  const W = a.rows[0].length, H = a.rows.length, [x0, y0, x1, y1] = bodyBox(a.rows);
+  return { ...a, w: W * ART_CELL, h: H * ART_CELL, hw: (x1 - x0) * ART_CELL / 2, hh: (y1 - y0) * ART_CELL / 2, ox: (W - x0 - x1) * ART_CELL / 2, oy: (H - y0 - y1) * ART_CELL / 2 };
 }
 /** 圖上這一點有沒有畫東西。lx、ly：從身體中心算的像素（朝右時；朝左的先把 lx 反過來再問） */
 export function lookSolid(L: Look, lx: number, ly: number): boolean {
-  const cx = Math.floor((lx + L.w / 2 - L.ox) / L.cell), cy = Math.floor((ly + L.h / 2 - L.oy) / L.cell);
+  const cx = Math.floor((lx + L.w / 2 - L.ox) / ART_CELL), cy = Math.floor((ly + L.h / 2 - L.oy) / ART_CELL);
   return cy >= 0 && cy < L.rows.length && cx >= 0 && cx < L.rows[0].length && L.rows[cy][cx] !== '.';
 }
 
