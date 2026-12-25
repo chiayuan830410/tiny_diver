@@ -1,7 +1,8 @@
 // 把畫好的圖整理成遊戲載入的資料。執行：npm run art（換了 tools/art/ 裡的圖，或改了 tools/looks/looks.json 之後要重跑）
 //   tools/art/creatures/<key>.json  每一種生物的圖（一種一個檔，可以有好幾個樣子；欄位說明在同一個資料夾的 README.md）
 //   tools/art/diver3.json、stand2.json  潛水員和教練：游泳兩格、站姿兩個、皇冠、泡泡
-//   tools/looks/looks.json  每個樣子是哪一類、什麼時候出現、佔多少（規格 8.5「同一種有好幾個樣子」）
+//   research/looks-nature/looks-table.json  查證整理好的樣子表：每個樣子是哪一類、什麼時候出現、佔多少（規格 8.5）
+//   → tools/looks/looks.json  遊戲實際用的那一份（這個工具產生的，不要手改）
 // 產生 src/art.ts（生物）和 src/client/diverart.ts（潛水員）。兩個檔都不要手改。
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 
@@ -12,18 +13,35 @@ interface SrcSpecies { key: string; looks: SrcLook[] }
 /** 一個樣子怎麼出現：type 哪一類；share 生成時抽到的比例；when 只在這種潛水出現；state 是暫時的狀態，生成時不抽 */
 /** 樣子表一筆。type：主要的樣子｜雌雄｜年齡｜同時存在的體色型｜地區型｜暫時的狀態｜跟體型有關的。遊戲用到的是 share、when、state；
  *  condition（在哪種棲地、地區才有）、trigger（什麼情況下變成這個樣子）、source（依據）先記著，等對應的行為做了才用，不會寫進 art.ts */
-interface LookRule { type: 'main' | 'sex' | 'age' | 'morph' | 'region' | 'state' | 'size'; share?: number; when?: 'night'; state?: boolean; condition?: string; trigger?: string; source?: string }
+interface LookRule { type: 'main' | 'sex' | 'age' | 'morph' | 'region' | 'state' | 'size'; share?: number; when?: 'night'; state?: boolean; condition?: string; trigger?: string; source?: string; note?: string }
 
 const DIR = 'tools/art/creatures', RULES = 'tools/looks/looks.json';
 const species = readdirSync(DIR).filter(f => f.endsWith('.json')).sort().map(f => JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8')) as SrcSpecies);
 
-// 第一次：照圖檔裡已經有的資料起一份樣子表（只填查得到來源的比例；晚上的樣子、受驚的樣子照圖檔的分類）。之後這份表由查證的結果補，不再從圖檔覆蓋
-const TYPE: Record<string, LookRule['type']> = { main: 'main', morphs: 'morph', age: 'age', sex: 'sex', night: 'state', alarm: 'state' };
-const seed = (l: SrcLook): LookRule => ({ type: TYPE[l.kind], ...(l.kind === 'night' ? { when: 'night' as const } : l.kind === 'alarm' ? { state: true } : l.share !== null ? { share: l.share } : {}) });
-const rules: Record<string, Record<string, LookRule>> = existsSync(RULES) ? JSON.parse(readFileSync(RULES, 'utf8')) : {};
-for (const s of species) { const r = rules[s.key] ??= {}; for (const l of s.looks) r[l.id] ??= seed(l); }
-for (const s of species) for (const id of Object.keys(rules[s.key])) if (!s.looks.some(l => l.id === id)) throw new Error(`${RULES}：${s.key} 沒有 ${id} 這個樣子的圖`);
-writeFileSync(RULES, JSON.stringify(Object.fromEntries(species.map(s => [s.key, rules[s.key]])), null, 1) + '\n');
+// 樣子表：每個樣子怎麼出現。來源照順序：① 查證整理好的表（research/looks-nature/looks-table.json：spawn.weights 是「白天、台灣一帶礁區」每個樣子的比例，
+// 已經套完規則：別的海域的、住在別的棲地的幼魚、暫時的狀態都是 0，沒有數字的不出現、剩下的算給主要的樣子）；② 表上沒有這一種、或這一種是「照規則」不逐隻抽的，
+// 用圖檔自己帶的比例（有來源才有）；③ 都沒有：只出現主要的樣子。結果寫到 tools/looks/looks.json（遊戲實際用的那一份，給人看和給測試對，不要手改）
+const TABLE = 'research/looks-nature/looks-table.json';
+interface Researched { type: string; rule?: string; condition?: Record<string, unknown> | null; trigger?: unknown; basis?: string }
+interface ResearchedSpecies { looks: Record<string, Researched>; spawn: { weights?: Record<string, number>; byRule?: string } }
+const table: Record<string, ResearchedSpecies> = existsSync(TABLE) ? JSON.parse(readFileSync(TABLE, 'utf8')) : {};
+const TYPE: Record<string, LookRule['type']> = { main: 'main', morphs: 'morph', morph: 'morph', age: 'age', sex: 'sex', region: 'region', night: 'state', alarm: 'state', state: 'state', sizeLinked: 'size' };
+const text = (v: unknown): string | undefined => (v == null ? undefined : typeof v === 'string' ? v : Object.entries(v as object).map(([k, x]) => `${k}：${typeof x === 'string' ? x : JSON.stringify(x)}`).join('；'));
+const unmatched: string[] = [];
+function ruleOf(key: string, l: SrcLook, first: boolean): LookRule {
+  const sp = table[key]?.looks ? table[key] : undefined, r = sp?.looks[l.id], w = sp?.spawn?.weights;
+  const night = r ? r.condition?.timeOfDay === '夜' : l.kind === 'night', type = first ? 'main' : TYPE[r?.type ?? l.kind];
+  if (!type) throw new Error(`${key}/${l.id}：不認得的分類 ${r?.type ?? l.kind}`);
+  if (sp && !r) unmatched.push(`${key}/${l.id}`);
+  const share = w ? w[l.id] ?? 0 : l.share ?? undefined;
+  const state = !night && TYPE[r?.type ?? l.kind] === 'state' && !(share! > 0);   // 暫時的狀態（受驚、求偶…）：生成時不抽。表上給了比例的例外（平常就是那個樣子）；晚上的樣子另外算
+  return { type, ...(night ? { when: 'night' as const } : state && !first ? { state: true } : share !== undefined ? { share } : {}),
+    condition: text(r?.condition), trigger: text(r?.trigger), source: r ? [r.basis, r.rule].filter(Boolean).join('｜') : undefined, note: first ? sp?.spawn?.byRule : undefined };
+}
+const rules: Record<string, Record<string, LookRule>> = {};
+for (const s of species) rules[s.key] = Object.fromEntries(s.looks.map((l, i) => [l.id, ruleOf(s.key, l, i === 0)]));
+for (const [key, sp] of Object.entries(table)) if (sp?.looks && rules[key]) for (const id of Object.keys(sp.looks)) if (!rules[key][id]) unmatched.push(`${key}/${id}（表上有、沒有圖）`);
+writeFileSync(RULES, JSON.stringify(rules, null, 1) + '\n');
 
 const check = (key: string, id: string, rows: Rows, pal: Record<string, string>): void => {
   if (!rows.length || rows.some(r => r.length !== rows[0].length)) throw new Error(`${key}/${id}：每一列要一樣長`);
@@ -64,3 +82,4 @@ writeFileSync('src/client/diverart.ts', `// 由 tools/art.ts 產生（npm run ar
 export const DIVER_ART = ${JSON.stringify(diver)} as const;
 `);
 console.log(`art：${species.length} 種、${species.reduce((n, s) => n + s.looks.length, 0)} 個樣子`);
+if (unmatched.length) console.log(`樣子表和圖對不上的 ${unmatched.length} 個（圖有、表上沒有的只在沒有比例時不出現）：${unmatched.join('、')}`);

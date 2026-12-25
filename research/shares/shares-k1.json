@@ -1,0 +1,1469 @@
+[
+ {
+  "key": "mola",
+  "sci": "Mola mola",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚、銀灰色型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "維基只寫成魚從褐色到銀灰、白色都有，花紋各地不同；沒有比例。"
+ },
+ {
+  "key": "ray",
+  "sci": "Taeniura lymma",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "黃褐底、亮藍圓點、尾巴兩側藍色縱線",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "灰褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "橄欖綠色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "紅褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "來源只列出四種底色，沒寫哪一種多。"
+ },
+ {
+  "key": "blotchedray",
+  "sci": "Taeniurops meyeni",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚、灰底黑斑型",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "灰褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（沒什麼斑）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    33,
+    35
+   ],
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/Round_ribbontail_ray"
+  },
+  "note": "灰褐色型沒有比例。 33–35 公分是剛出生的盤寬（全長 67 公分），也就是最小的幼魚；幾公分長出斑未查到。雄魚成熟盤寬：維基寫 100–110 公分；佛羅里達博物館同樣的數字寫成全長，兩邊不一致。"
+ },
+ {
+  "key": "mahi",
+  "sci": "Coryphaena hippurus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "成熟雄魚",
+    "share": 0.347,
+    "words": "雄魚 271／782（雌雄 1.9：1）；不分大小的雄魚都算，還沒長出高額頭的也在內，所以是上限",
+    "basis": "species",
+    "where": "巴西聖彼得聖保羅群島，2007–2011 手釣漁獲",
+    "n": 782,
+    "region": "",
+    "source": "https://scientiamarina.revistas.csic.es/index.php/scientiamarina/article/download/1549/1761/2141",
+    "strength": "paper"
+   },
+   {
+    "form": "雌魚（額頭比較圓、比較低）",
+    "kind": "sex",
+    "share": 0.653,
+    "words": "雌魚 511／782",
+    "basis": "species",
+    "where": "巴西聖彼得聖保羅群島，2007–2011 手釣漁獲",
+    "n": 782,
+    "region": "",
+    "source": "https://scientiamarina.revistas.csic.es/index.php/scientiamarina/article/download/1549/1761/2141",
+    "strength": "paper"
+   },
+   {
+    "form": "幼魚（深淺相間的橫帶）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    1,
+    2
+   ],
+   "changesAtCm": null,
+   "habitat": "外海漂浮物、馬尾藻下（整個物種的棲地，沒有專寫幼魚）",
+   "seenWithAdults": null,
+   "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dolphinfish"
+  },
+  "note": "主圖畫的是雄魚，但漁獲裡雌魚比較多。這是漁獲，不是潛水目擊；比例不含幼魚。 1–2 公分有深淺相間的橫帶，之後慢慢變淡，幾公分消失來源沒寫。"
+ },
+ {
+  "key": "golden",
+  "sci": "Gnathanodon speciosus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    12,
+    12
+   ],
+   "changesAtCm": null,
+   "habitat": "沙底淺海；跟著鯊魚、大魚、水母；小幼魚在水母觸手之間。成魚在深潟湖和外礁",
+   "seenWithAdults": null,
+   "source": "https://lkcnhm.nus.edu.sg/wp-content/uploads/sites/10/2022/02/NIS-2022-0018.pdf"
+  },
+  "note": "12 公分（全長）是新加坡一隻幼魚的紀錄，不是範圍。日本國立科學博物館一隻 37.7 公分（標準長）的還有橫帶；幾公分變色未查到。維基：幼魚成較大的群，成魚單獨或小群。"
+ },
+ {
+  "key": "cobia",
+  "sci": "Rachycentron canadum",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（黑白分明、圓尾）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    2.9,
+    12
+   ],
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://www.st.nmfs.noaa.gov/spo/SPO/tr82.pdf"
+  },
+  "note": "30 天大、約 2.9 公分已有黑白帶；另有 10.8 和 12 公分（全長）的幼魚紀錄，黑帶上下鑲白邊。12 公分是有紀錄的最大一隻，不是帶子消失的體長；消失的體長未查到。"
+ },
+ {
+  "key": "flying",
+  "sci": "Exocoetus volitans",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚：深藍背、銀白腹、灰色的胸鰭和尾鰭",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（淺色、深色橫帶）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://fishesofaustralia.net.au/home/species/4081"
+  },
+  "note": "體長範圍未查到。澳洲魚類網寫標準長 14 公分以下未成熟，沒說橫帶幾公分消失。NAFO 仔稚魚圖鑑只寫幼魚身上約 4 條深色帶，也沒有給長度。"
+ },
+ {
+  "key": "honeycomb",
+  "sci": "Gymnothorax favagineus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚、清澈礁區：白底、分開的黑斑",
+    "share": null,
+    "words": "成魚的花紋；清澈礁區的黑色比較少",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://reeflifesurvey.com/species/gymnothorax-favagineus/",
+    "strength": "database"
+   },
+   {
+    "form": "黑底細白網紋（小隻的、濁水裡的）",
+    "kind": "morphs",
+    "share": null,
+    "words": "小隻的個體；混濁水裡的黑色比較多，有的幾乎全黑",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishbase.org/summary/5391",
+    "strength": "database"
+   }
+  ],
+  "juvenile": null,
+  "note": "花紋跟體型和水質有關，不是隨機的色型；沒有比例，也沒有「小隻」是幾公分。"
+ },
+ {
+  "key": "yellowedge",
+  "sci": "Gymnothorax flavimarginatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（鮮黃底、褐色大斑）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://fishesofaustralia.net.au/home/species/2039"
+  },
+  "note": "體長未查到。澳洲魚類網寫的是幼魚「可能」有褐斑黃底，不是每隻幼魚都這樣。"
+ },
+ {
+  "key": "snowflake",
+  "sci": "Echidna nebulosa",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚（黑斑之間有灰線）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "年輕的個體（黑斑之間是小點、還沒連成線）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://fishesofaustralia.net.au/home/species/3089"
+  },
+  "note": "體長未查到。"
+ },
+ {
+  "key": "ribbon",
+  "sci": "Rhinomuraena quaesita",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "雄魚（SPEC 指定）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（黑色、黃背鰭）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "雌魚（黃色）",
+    "kind": "sex",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": 65,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/Ribbon_eel"
+  },
+  "note": "65 公分是推的：藍色雄魚 65–94 公分，所以黑色幼魚大約在 65 公分以下；來源沒有直接寫幼魚體長。三種顏色的比例都沒查到。摩納哥自然百科寫約 90 公分變成雌魚；維基寫水族箱裡的顏色差異和成熟或性別無關。"
+ },
+ {
+  "key": "f2_undulatedmoray",
+  "sci": "Gymnothorax undulatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "深褐色斑塊、淡色細線的成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "淺底型（灰白底深斑）",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（鏈狀花紋更清楚）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    7.5,
+    7.5
+   ],
+   "changesAtCm": null,
+   "habitat": "潮池（夏威夷大島 Honaunau）；那裡成魚也常見於岸邊淺水",
+   "seenWithAdults": null,
+   "source": "https://www.hawaiisfishes.com/fishes/neatfish/Gymnothorax_undulatus_juvenile.htm"
+  },
+  "note": "底色從黃褐、褐、灰到白，沒有比例。 7.5 公分是一筆目擊（約 3 吋），不是範圍；作者說這種小隻的似乎很常見、顏色變化大。"
+ },
+ {
+  "key": "giantgr",
+  "sci": "Epinephelus lanceolatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚（深褐色）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "亞成魚（黑底、不規則的白黃斑）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（黃底、三塊黑斑）",
+    "kind": "age",
+    "share": null,
+    "words": "躲在礁石裡，很少看到",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishbase.se/summary/6468",
+    "strength": "database"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": 15,
+   "habitat": "躲在礁石裡",
+   "seenWithAdults": null,
+   "source": "https://fishesofaustralia.net.au/home/species/4672"
+  },
+  "note": "15 公分（標準長）以下是黃底黑斑的幼魚，沒有下限；亞成魚 25–60 公分；成魚 90–165 公分。FishBase 寫 129 公分起成熟。"
+ },
+ {
+  "key": "coraltrout",
+  "sci": "Plectropomus leopardus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚橘紅色、滿身藍點",
+    "share": null,
+    "words": "越深越鮮紅；沒有比例",
+    "basis": "species",
+    "where": "沖繩島周邊",
+    "n": null,
+    "region": "",
+    "source": "https://www.pref.okinawa.jp/fish/kenkyu/jigyohokoku-data/jihour01/R01_14.pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "橄欖褐型",
+    "kind": "morphs",
+    "share": null,
+    "words": "沒有比例；淺水的偏暗（來源寫暗紅黑色，沒提橄欖褐）",
+    "basis": "species",
+    "where": "沖繩島周邊",
+    "n": null,
+    "region": "",
+    "source": "https://www.pref.okinawa.jp/fish/kenkyu/jigyohokoku-data/jihour01/R01_14.pdf",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": null,
+  "note": "顏色跟深度有關。"
+ },
+ {
+  "key": "peacock",
+  "sci": "Cephalopholis argus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "後半有淡色橫帶的成魚",
+    "share": null,
+    "words": "常常有 5–6 條淡色橫帶（FAO）；體型大的才有時會有（維基）",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.fao.org/docrep/pdf/009/t0540e/t0540e06.pdf",
+    "strength": "guide"
+   },
+   {
+    "form": "沒有淡色橫帶",
+    "kind": "morphs",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": null,
+  "note": "有沒有橫帶多常見，兩個來源說法不同，都沒有數字。維基寫雄魚爭鬥時橫帶會在深淺之間切換，所以不是固定的個體差異。"
+ },
+ {
+  "key": "mousegr",
+  "sci": "Cromileptes altivelis",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（斑點大而少）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "淺水，包括潮池",
+   "seenWithAdults": null,
+   "source": "https://fishesofaustralia.net.au/home/species/4661"
+  },
+  "note": "體長未查到。"
+ },
+ {
+  "key": "bullethead",
+  "sci": "Chlorurus sordidus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "終期相雄魚（原本就畫這個）",
+    "share": 0.23,
+    "words": "推算的上限：中陸棚約 14%、外陸棚約 31%，按隻數平均；由成熟雌雄比 4.75：1 和 1.48：1，扣掉初期相雄魚 4.0% 和 12.9%",
+    "basis": "genus",
+    "where": "大堡礁（論文寫 C. sordidus，太平洋的現在歸 C. spilurus）",
+    "n": 653,
+    "region": "",
+    "source": "https://researchonline.jcu.edu.au/13858/1/13858_Gust_2004.pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "初期相（雌魚）",
+    "kind": "sex",
+    "share": 0.77,
+    "words": "推算：中陸棚約 86%、外陸棚約 69%（含少數初期相的雄魚）",
+    "basis": "genus",
+    "where": "大堡礁（同上）",
+    "n": 653,
+    "region": "",
+    "source": "https://researchonline.jcu.edu.au/13858/1/13858_Gust_2004.pdf",
+    "strength": "paper"
+   },
+   {
+    "form": "幼魚（深褐和白的縱紋）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    1.2,
+    6
+   ],
+   "changesAtCm": 6,
+   "habitat": "各種底質都有（開闊沙地除外），1–14 公尺；蜥蜴島潟湖裡特別多，長到約 9 公分才離開加入大群",
+   "seenWithAdults": null,
+   "source": "https://journals.australian.museum/media/Uploads/Journals/17700/134_complete.pdf"
+  },
+  "note": "學名問題：澳洲魚類網寫 C. sordidus 只在印度洋和紅海，太平洋的是姊妹種 C. spilurus（ https://fishesofaustralia.net.au/home/species/5300 ）。主圖是終期相雄魚，實際是少數。只算成熟的魚、變性又比變色早，所以終期相實際會更少；外陸棚終期相約是中陸棚的 3 倍（論文文字）。比例不含幼魚。 標準長。約 1.2 公分條紋開始連成線、2.1 公分全部連好；3.2 公分以上有的已全黑；6 公分以上基本上是初期相。大堡礁的資料。"
+ },
+ {
+  "key": "moonwrasse",
+  "sci": "Thalassoma lunare",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/42.html"
+  },
+  "note": "體長未查到。"
+ },
+ {
+  "key": "birdwrasse",
+  "sci": "Gomphosus varius",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雄魚（終相）",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "雌魚（初期）",
+    "kind": "sex",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://reeflifesurvey.com/species/gomphosus-varius/"
+  },
+  "note": "關島的研究只記錄雌魚和終期相雄魚配對產卵，沒有數量；不知道有沒有初期相的雄魚。 體長未查到；FishBase 只寫小幼魚吻不長。"
+ },
+ {
+  "key": "lyretail",
+  "sci": "Variola louti",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚、偏紅的",
+    "share": null,
+    "words": "深水的比較紅；沒有比例",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishbase.se/summary/5354",
+    "strength": "database"
+   },
+   {
+    "form": "幼魚（10～25 公分）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "黃褐色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "沒有比例；同一種從黃褐到橘紅連續變化，越深越紅",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishbase.se/summary/5354",
+    "strength": "database"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    10,
+    25
+   ],
+   "changesAtCm": null,
+   "habitat": "",
+   "seenWithAdults": null,
+   "source": "https://fishbase.se/summary/5354"
+  },
+  "note": "標準長。來源衝突：FishBase 寫有黑帶的大幼魚 10–25 公分，FAO 寫 8–18 公分；兩邊都寫 7 公分以下的小幼魚沒有黑帶。"
+ },
+ {
+  "key": "anthias",
+  "sci": "Pseudanthias squamipinnis",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雌魚（一群裡佔多數）",
+    "share": 0.865,
+    "words": "一群裡成年雌魚 32 隻",
+    "basis": "species",
+    "where": "一群魚（摘要沒寫地點）",
+    "n": 37,
+    "region": "",
+    "source": "https://www.sciencedirect.com/science/article/abs/pii/S0003347286800720",
+    "strength": "paper"
+   },
+   {
+    "form": "雄魚",
+    "kind": "sex",
+    "share": 0.135,
+    "words": "一群裡雄魚 5 隻",
+    "basis": "species",
+    "where": "一群魚（摘要沒寫地點）",
+    "n": 37,
+    "region": "",
+    "source": "https://www.sciencedirect.com/science/article/abs/pii/S0003347286800720",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": null,
+  "note": "只有一群的數字。其他來源接近：印度 CMFRI 約 1 雄 8 雌（11%）、維基 1 雄 5–10 雌（9–17%），遊戲現在的 0.12 也在範圍內。"
+ },
+ {
+  "key": "purpleanthias",
+  "sci": "Pseudanthias tuka",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雌魚",
+    "share": 0.88,
+    "words": "推算：同屬的金擬花鮨 1 雄 5–10 雌；這一種只寫「一隻強勢雄魚帶一群雌魚和幼魚」",
+    "basis": "genus",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Sea_goldie",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "雄魚",
+    "kind": "sex",
+    "share": 0.12,
+    "words": "推算：9–17%，取 1 雄 7.5 雌",
+    "basis": "genus",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Sea_goldie",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "這一種沒有數字。澳洲魚類網現在把它放在 Mirolabrichthys 屬，所以「同屬」是照遊戲現在的學名。"
+ },
+ {
+  "key": "clown",
+  "sci": "Amphiprion ocellaris",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "橘色三條白帶的成魚",
+    "share": null,
+    "words": "達爾文以外的地方都是這型；達爾文一帶沒找到橘色的紀錄",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://www.coralmagazine.com/?p=112178",
+    "strength": "guide"
+   },
+   {
+    "form": "黑色型（黑底白帶）",
+    "kind": "morphs",
+    "share": null,
+    "words": "地區型，據說只在達爾文一帶",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "澳洲北領地達爾文",
+    "source": "https://www.coralmagazine.com/?p=112178",
+    "strength": "guide"
+   }
+  ],
+  "juvenile": null,
+  "note": "來源衝突：維基列了很多有黑色型的地方（連夏威夷北部都有），CORAL 雜誌的作者說達爾文以外沒有可信的證據。黑色型幼魚也可能帶橘色。"
+ },
+ {
+  "key": "tomato",
+  "sci": "Amphiprion frenatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "橘紅色成魚、眼後一條鑲黑邊的白帶",
+    "share": null,
+    "words": "同一群裡的雄魚也是約三分之一；另外三分之一是不繁殖的，來源沒寫牠是什麼顏色",
+    "basis": "species",
+    "where": "石垣島",
+    "n": null,
+    "region": "",
+    "source": "https://link.springer.com/doi/10.1007/s10228-005-0305-3",
+    "strength": "paper"
+   },
+   {
+    "form": "雌魚（身側黑）",
+    "kind": "sex",
+    "share": 0.333,
+    "words": "推算：單獨一個海葵通常住 1 雌、1 雄、1 隻不繁殖的",
+    "basis": "species",
+    "where": "石垣島",
+    "n": null,
+    "region": "",
+    "source": "https://link.springer.com/doi/10.1007/s10228-005-0305-3",
+    "strength": "paper"
+   },
+   {
+    "form": "幼魚（兩到三條白帶）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "同一個海葵或附近的海葵上；一群通常只有 1–2 隻幼魚",
+   "seenWithAdults": true,
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12919797"
+  },
+  "note": "海葵連成一片時：157 個海葵有 6 對加 14 隻不繁殖的，雌魚約 23%。 野外幾公分失去多的白帶，來源沒寫。人工養的 1.4–2.8 公分（標準長）是實驗時的大小，養在一起的要 5–6 個月才褪完。單獨的幼魚白帶多，和同種住在一起的比較像成魚。"
+ },
+ {
+  "key": "saddle",
+  "sci": "Amphiprion polymnus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "深褐色、兩條白帶（後一條是斜的鞍斑）",
+    "share": null,
+    "words": "黑化型佔 25%，但來源頁沒定義黑化型長什麼樣，不確定對應主圖",
+    "basis": "species",
+    "where": "巴布亞紐幾內亞 Kavieng",
+    "n": null,
+    "region": "",
+    "source": "https://researchonline.jcu.edu.au/47126",
+    "strength": "paper"
+   },
+   {
+    "form": "橘黃色型",
+    "kind": "morphs",
+    "share": null,
+    "words": "非黑化的佔 75%，同樣不確定是不是都算橘黃色型",
+    "basis": "species",
+    "where": "巴布亞紐幾內亞 Kavieng",
+    "n": null,
+    "region": "",
+    "source": "https://researchonline.jcu.edu.au/47126",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": null,
+  "note": "來源衝突：這篇說黑化型多半跟 Stichodactyla 屬的海葵在一起；維基（遊戲資料的依據）說跟 Stichodactyla haddoni 的比較淺。這一種的顏色和宿主有關這點一致，方向相反。"
+ },
+ {
+  "key": "maroon",
+  "sci": "Premnas biaculeatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雌魚：暗紅、三條細白帶（跟原圖同一型）",
+    "share": 0.5,
+    "words": "推算：通常只有一對，一雌一雄",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Maroon_clownfish",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "雄魚／幼魚（鮮橘紅色）",
+    "kind": "sex",
+    "share": 0.5,
+    "words": "推算：一對裡的雄魚；另外還有不繁殖的個體時會更多",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Maroon_clownfish",
+    "strength": "encyclopedia"
+   },
+   {
+    "form": "黃帶型（蘇門答臘、安達曼、尼科巴）",
+    "kind": "morphs",
+    "share": null,
+    "words": "地區型；雌雄都是黃帶",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "蘇門答臘、安達曼、尼科巴",
+    "source": "https://en.wikipedia.org/wiki/Maroon_clownfish",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "來源衝突：維基寫通常只有一對；Animal Diversity Web 寫一對之外還有 0–4 隻不繁殖的。雄魚通常 6–7 公分，雌魚到 17 公分。比例不含黃帶型。"
+ },
+ {
+  "key": "sgt",
+  "sci": "Abudefduf sexfasciatus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "成魚平常的樣子：銀白底、黑橫帶、尾鰭上下葉各一條黑帶",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "求偶期的雄魚（金色）",
+    "kind": "sex",
+    "share": null,
+    "words": "短時間的變色：雄魚交配期約 2–3 天是金色，接著護卵 4–5 天就退掉；沒有雌雄比例",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Abudefduf_sexfasciatus",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "金色只在繁殖期、只有雄魚、一輪裡不到一半的天數，比預設的 30% 少的可能性高（推測，沒有數字）。"
+ },
+ {
+  "key": "sergeant",
+  "sci": "Abudefduf vaigiensis",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "在水層中的平常樣子",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "繁殖時變藍的雄魚",
+    "kind": "sex",
+    "share": null,
+    "words": "產卵時的短時間變色；沒有比例",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Indo-Pacific_sergeant",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "日本的飼養實驗（屋久島的幼魚）雌雄約各半，但野外同時變藍的有多少沒有資料。"
+ },
+ {
+  "key": "greenchromis",
+  "sci": "Chromis viridis",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "平常的成魚：藍綠色",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "繁殖時變黃的雄魚",
+    "kind": "sex",
+    "share": null,
+    "words": "只有繁殖時的雄魚；一個巢由一隻雄魚和幾隻雌魚共用，沒有數字",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://en.wikipedia.org/wiki/Chromis_viridis",
+    "strength": "encyclopedia"
+   }
+  ],
+  "juvenile": null,
+  "note": "未查到比例。"
+ },
+ {
+  "key": "bluedevil",
+  "sci": "Chrysiptera cyanea",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "雌魚（一群裡雌魚和幼魚比雄魚多；幼魚跟雌魚同一個樣子，所以沒另外畫）",
+    "share": null,
+    "words": "一群裡雌魚比雄魚多；沒有數字",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11711634",
+    "strength": "paper"
+   },
+   {
+    "form": "雄魚（橘色尾巴、黃色吻部）",
+    "kind": "sex",
+    "share": null,
+    "words": "一群裡一隻或幾隻雄魚；橘黃尾巴不是每個地方都有",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "沖繩以外的印度太平洋",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11711634",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": null,
+  "note": "和遊戲資料不同：沖繩的雄魚尾巴是不透明的藍色，不是橘色；雌魚尾鰭透明。台灣是哪一型沒查。"
+ },
+ {
+  "key": "farmer",
+  "sci": "Stegastes nigricans",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "sex",
+    "desc": "平常的成魚：褐色、背鰭後方下面一塊黑斑、頭上淡紫",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "求偶的雄魚（身體中間一條寬白帶）",
+    "kind": "sex",
+    "share": null,
+    "words": "求偶時的短時間變色；沒有比例",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishesofaustralia.net.au/home/species/385",
+    "strength": "database"
+   },
+   {
+    "form": "幼魚（黃到橘褐、頭頂褐色、背鰭前段黑）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": null,
+   "habitat": "成魚的群落裡、單獨，偶爾自成幼魚群落",
+   "seenWithAdults": true,
+   "source": "https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_journals_224669313"
+  },
+  "note": "體長未查到。"
+ },
+ {
+  "key": "yface",
+  "sci": "Pomacanthus xanthometopon",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚：黃邊藍鱗、黃色眼罩、藍色下臉",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": 7,
+   "habitat": "很淺的沿岸洞穴，有藻類的地方",
+   "seenWithAdults": null,
+   "source": "https://en.wikipedia.org/wiki/Pomacanthus_xanthometopon"
+  },
+  "note": "約 7–12 公分開始變色，7 是下限；沒有幼魚的體長範圍。棲地另見 FishBase。"
+ },
+ {
+  "key": "unicorn",
+  "sci": "Naso unicornis",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "age",
+    "desc": "成魚、白天的灰綠色",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "幼魚（還沒長角）",
+    "kind": "age",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   }
+  ],
+  "juvenile": {
+   "lengthCm": null,
+   "changesAtCm": 12,
+   "habitat": "有遮蔽的淺海灣和港口；成魚在水道、潟湖和浪大的外礁",
+   "seenWithAdults": false,
+   "source": "https://fishbase.se/summary/1265"
+  },
+  "note": "約 12 公分額頭才開始鼓起，沒有下限。"
+ },
+ {
+  "key": "convict",
+  "sci": "Acanthurus triostegus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "成魚白天：淺綠灰底黑直紋",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "夏威夷型（胸鰭下一條斜黑紋）",
+    "kind": "morphs",
+    "share": null,
+    "words": "地區型：夏威夷的族群",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "夏威夷",
+    "source": "https://marinelifephotography.com/fishes/surgeonfishes/acanthurus-triostegus.htm",
+    "strength": "guide"
+   },
+   {
+    "form": "剛沉降的幼魚（還沒有直紋）",
+    "kind": "age",
+    "share": null,
+    "words": "只有很短的時間：沉降後第一個白天直紋就變深褐色",
+    "basis": "species",
+    "where": "夏威夷",
+    "n": null,
+    "region": "",
+    "source": "https://archive.org/download/biostor-234038/biostor-234038.pdf",
+    "strength": "paper"
+   }
+  ],
+  "juvenile": {
+   "lengthCm": [
+    2.2,
+    2.95
+   ],
+   "changesAtCm": null,
+   "habitat": "潮池和很淺的水；長大慢慢往外移",
+   "seenWithAdults": null,
+   "source": "https://archive.org/download/biostor-234038/biostor-234038.pdf"
+  },
+  "note": "標準長，是變態第一天的個體；沉降時平均 2.6 公分。沒有直紋的樣子只維持不到一天左右，之後就有直紋，所以潛水員幾乎看不到（推論）。"
+ },
+ {
+  "key": "puffer",
+  "sci": "Arothron hispidus",
+  "looks": [
+   {
+    "form": "主圖",
+    "kind": "morphs",
+    "desc": "綠褐色、滿身白點的成魚",
+    "share": null,
+    "words": "",
+    "basis": "none",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "",
+    "strength": ""
+   },
+   {
+    "form": "頭和身體帶黃色的個體",
+    "kind": "morphs",
+    "share": null,
+    "words": "有時候才有",
+    "basis": "species",
+    "where": "",
+    "n": null,
+    "region": "",
+    "source": "https://fishesofaustralia.net.au/home/species/845",
+    "strength": "database"
+   }
+  ],
+  "juvenile": null,
+  "note": "來源只寫「有時」頭和身體帶不等量的黃色，沒有比例。"
+ }
+]

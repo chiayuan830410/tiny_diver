@@ -2,6 +2,7 @@
 import nodeTest, { type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { readSize } from '../tools/size-text.ts';
 import type { Creature, Game } from '../src/sim/types.js';
 import type { Species } from '../src/species.js';
 import type { Landmark } from '../src/terrain.js';
@@ -510,6 +511,21 @@ test('生物畫多大：畫面上的大小就是圖的格數 × ART_CELL；大�
   }
 });
 
+test('體型文字的讀法：常見的說法都認得、範圍取中間、部位的數字不會蓋過整隻的', () => {
+  const read = (text: string) => { const { common, max } = readSize(text); return common != null ? [common, 'common'] : [max, 'max']; };
+  assert.deepEqual(read('最大 60 公分，平均 40 公分'), [40, 'common'], '平均');
+  assert.deepEqual(read('一般 35～40 公分，最大 60 公分'), [37.5, 'common'], '一般，範圍取中間');
+  assert.deepEqual(read('常見 25～38 公分'), [31.5, 'common'], '只寫範圍，不會退回去抓 38 當最大');
+  assert.deepEqual(read('常見 1.5-2 公尺'), [175, 'common'], '範圍的單位兩個數字共用');
+  assert.deepEqual(read('最大約 40 公分，平均不到 30 公分'), [40, 'max'], '「不到」是上限，不是平均');
+  assert.deepEqual(read('最大全長 70 公分；盤寬常見 30 公分'), [70, 'max'], '整隻的寫在前面，後面的盤寬不讀');
+  assert.deepEqual(read('最大 330 公分（全長，含尾巴），盤寬平均 180 公分'), [330, 'max'], '逗號隔開的也一樣');
+  assert.deepEqual(read('最大全長 82 公分；外套膜最長 50 公分，常見 30 公分'), [82, 'max'], '部位後面接著的常見值也是在講部位');
+  assert.deepEqual(read('背甲最大 105 公分，常見 90 公分'), [90, 'common'], '整句只有部位的，照舊讀');
+  assert.deepEqual(read('最大 10 公分（殼長），常見 8 公分'), [8, 'common'], '括號裡只是註明量法，後面的常見值照讀');
+  assert.deepEqual(readSize(''), { common: null, max: null }, '沒有資料');
+});
+
 test('（先只列出、不擋）圖的長邊跟物種表的體長照規則算出來的不一樣的：體長資料還在改，改完、圖重畫後這一條要改成一定要一樣（規格 8.5）', async t => {
   const { bodySizes } = await import('../tools/sizes.ts');
   const Z = bodySizes(), off: string[] = [], none: string[] = [];
@@ -531,12 +547,13 @@ test('身體的範圍：從圖算出來，細的鰭和尾巴不算；大型生�
     assert.ok(Math.abs(L.ox) + L.hw <= L.w / 2 + 1e-9 && Math.abs(L.oy) + L.hh <= L.h / 2 + 1e-9, `${s.key}/${L.id} 的身體框沒有超出圖`);
     assert.ok(lookSolid(L, 0, 0) || L.rows.some(r => r.includes('.')), `${s.key}/${L.id}`);
   }
-  // 六種最大的和幾種翅膀、鰭很大的：身體的框明顯比整張圖小（圖四周有大片空的）
-  for (const k of ['humpback', 'bluewhale', 'sperm', 'whale', 'orca', 'n42_oceanicmanta', 'manta', 'eagle', 'sail', 'thresher', 'mola']) {
-    const L = SPECIES[SP[k]].looks[0], share = (L.hw * 2 * L.hh * 2) / (L.w * L.h);
-    assert.ok(share < 0.9, `${k} 的身體框佔整張圖 ${share.toFixed(2)}`);
-    assert.ok(L.hw * 2 >= L.w * 0.3, `${k} 的身體框不會小到剩一點（寬 ${L.hw * 2}／${L.w}）`);
+  // 翅膀、鰭、尾巴很長的：框不會小到只剩一點，也不會超出圖；圖四周空的地方摸不摸得到另外有一條測試（照圖一格一格看）
+  for (const k of ['humpback', 'bluewhale', 'sperm', 'whale', 'orca', 'n42_oceanicmanta', 'manta', 'eagle', 'sail', 'thresher', 'mola']) for (const L of SPECIES[SP[k]].looks) {
+    assert.ok(L.hw * 2 >= L.w * 0.3 && L.hh * 2 >= L.h * 0.25, `${k}/${L.id} 的身體框不會小到剩一點（${L.hw * 2}×${L.hh * 2}／${L.w}×${L.h}）`);
   }
+  // 規則本身：一條很長的細鰭（比身體最厚處的 BODY_CORE 成還細）不算進身體
+  const fin = ['....................', '######..............', '######..............', '######..............', '######..............', '######..............', '####################'];
+  assert.deepEqual(bodyBox(fin), [0, 1, 6, 7], '身體 6×6，旁邊一格高的長鰭不算');
   for (const k of ['clown', 'bfly', 'cuda', 'snake', 'geel']) { const L = SPECIES[SP[k]].looks[0]; assert.ok(L.hw * 2 >= L.w * 0.85 && L.hh * 2 >= L.h * 0.6, k + ' 這種小魚、細長的：框差不多就是整張圖'); }
 });
 

@@ -1,0 +1,2082 @@
+[
+ {
+  "key": "anthias",
+  "name": "絲鰭擬花鮨",
+  "sci": "Pseudanthias squamipinnis",
+  "looks": [
+   {
+    "name": "雌魚",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 1,
+    "rule": "雌多雄少，一群裡雄魚只佔一小部分",
+    "numbers": "32／37",
+    "sources": [
+     {
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0003347286800720",
+      "says": "一群 5 隻雄魚、32 隻成年雌魚（摘要沒寫地點）"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Sea_goldie",
+      "says": "一隻雄魚帶 5～10 隻雌魚"
+     }
+    ],
+    "confidence": "measured",
+    "recommended": 0.865,
+    "reasoning": "37 隻實數，落在 1 雄 5～10 雌（雄 9～17%）裡面",
+    "typeName": "性別"
+   },
+   {
+    "name": "雄魚",
+    "gameShareNow": 0.12,
+    "id": "male",
+    "type": 1,
+    "rule": "一隻雄魚配 5～10 隻雌魚",
+    "numbers": "5／37 = 13.5%",
+    "sources": [
+     {
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0003347286800720",
+      "says": "一群 5 隻雄魚、32 隻成年雌魚（摘要沒寫地點）"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Sea_goldie",
+      "says": "一隻雄魚帶 5～10 隻雌魚"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Pseudanthias%20squamipinnis&facet=sex",
+      "says": "不分紀錄類型時有標性別的是雄 265、雌 191（58% 雄），證明照片會把雄魚放大"
+     }
+    ],
+    "confidence": "measured",
+    "recommended": 0.135,
+    "reasoning": "遊戲現在的 0.12 也在範圍內；換成 0.135 是因為有實數",
+    "typeName": "性別"
+   }
+  ]
+ },
+ {
+  "key": "bcuda",
+  "name": "巴拉金梭魚",
+  "sci": "Sphyraena barracuda",
+  "looks": [
+   {
+    "name": "成魚",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 2,
+    "rule": "礁區看到的是離開育幼場的魚",
+    "numbers": "標準長約 30 公分以上（佛羅里達）",
+    "sources": [
+     {
+      "url": "https://nsuworks.nova.edu/occ_stuetd/32",
+      "says": "幼魚住紅樹林和海草床，成魚住外海礁"
+     },
+     {
+      "url": "https://core.ac.uk/download/19540469.pdf",
+      "says": "標準長約 30 公分、約 3 歲以前留在近岸海草和紅樹林"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": 1,
+    "reasoning": "幼魚不在礁區",
+    "typeName": "年齡"
+   },
+   {
+    "name": "幼魚（一條深色縱帶）",
+    "gameShareNow": null,
+    "id": "juvenile",
+    "type": 2,
+    "rule": "幼魚住紅樹林、海草床",
+    "numbers": "標準長約 30 公分以下；花紋幾公分消失沒查到",
+    "sources": [
+     {
+      "url": "https://nsuworks.nova.edu/occ_stuetd/32",
+      "says": "幼魚住紅樹林和海草床，成魚住外海礁"
+     },
+     {
+      "url": "https://core.ac.uk/download/19540469.pdf",
+      "says": "標準長約 30 公分、約 3 歲以前留在近岸海草和紅樹林"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": 0,
+    "reasoning": "礁區潛水是 0；這個樣子屬於紅樹林、海草床的場景。資料來自大西洋，太平洋沒查到",
+    "habitat": "mangrove/seagrass",
+    "typeName": "年齡"
+   }
+  ]
+ },
+ {
+  "key": "bicolor",
+  "name": "斑點鯨鸚哥魚",
+  "sci": "Cetoscarus ocellatus",
+  "looks": [
+   {
+    "name": "雄魚（終期）",
+    "gameShareNow": 0.29,
+    "id": "main",
+    "type": 1,
+    "rule": "一雄多雌，先雌後雄",
+    "numbers": "14／47 = 30%",
+    "sources": [
+     {
+      "url": "https://researchonline.jcu.edu.au/41171/1/41171-taylor-2015-thesis.pdf",
+      "says": "密克羅尼西亞採樣 47 隻：雌 33、雄 14；一半變性在尾叉長 37.5 公分、雌魚一半成熟在 32.3 公分。論文用 C. bicolor 這個名字"
+     },
+     {
+      "url": "https://fishesofaustralia.net.au/home/species/390",
+      "says": "一雄多雌；幼魚躲在茂密珊瑚、碎石和藻類裡"
+     }
+    ],
+    "confidence": "measured",
+    "recommended": 0.285,
+    "reasoning": "0.30 ×（1 − 幼魚 0.05）",
+    "typeName": "性別"
+   },
+   {
+    "name": "雌魚（初期）",
+    "gameShareNow": 0.71,
+    "id": "initial-female",
+    "type": 1,
+    "rule": "同上",
+    "numbers": "33／47 = 70%",
+    "sources": [
+     {
+      "url": "https://researchonline.jcu.edu.au/41171/1/41171-taylor-2015-thesis.pdf",
+      "says": "密克羅尼西亞採樣 47 隻：雌 33、雄 14；一半變性在尾叉長 37.5 公分、雌魚一半成熟在 32.3 公分。論文用 C. bicolor 這個名字"
+     },
+     {
+      "url": "https://fishesofaustralia.net.au/home/species/390",
+      "says": "一雄多雌；幼魚躲在茂密珊瑚、碎石和藻類裡"
+     }
+    ],
+    "confidence": "measured",
+    "recommended": 0.665,
+    "reasoning": "0.70 ×（1 − 幼魚 0.05）；性別是漁獲與採樣的，不是水下數的",
+    "typeName": "性別"
+   },
+   {
+    "name": "幼魚（白底橘頭帶）",
+    "gameShareNow": null,
+    "id": "juvenile",
+    "type": 2,
+    "rule": "和成魚同在珊瑚礁，但躲在茂密珊瑚和碎石間",
+    "numbers": "下限 207／4,112 = 5.0%；上限 207／299 = 69%",
+    "sources": [
+     {
+      "url": "https://fishesofaustralia.net.au/home/species/390",
+      "says": "一雄多雌；幼魚躲在茂密珊瑚、碎石和藻類裡"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Cetoscarus%20ocellatus&facet=lifeStage",
+      "says": "4,112 筆：標幼魚 207、標成魚 92"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.05,
+    "reasoning": "只有少數紀錄有標年齡，標的人偏愛標幼魚；沒標的全當成魚就是下限，只看有標的就是上限。照片樣本偏向顯眼的樣子。取下限。幾公分變色沒查到",
+    "typeName": "年齡"
+   }
+  ]
+ },
+ {
+  "key": "birdwrasse",
+  "name": "雜色尖嘴魚",
+  "sci": "Gomphosus varius",
+  "looks": [
+   {
+    "name": "雄魚（終相）",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 1,
+    "rule": "先雌後雄，雄魚佔領域、雌魚在領域間走動",
+    "numbers": "照片：雄 66%（GBIF）、44%（FishPix 成魚 18 隻）；校正後約 18%",
+    "sources": [
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=Gomphosus+varius",
+      "says": "日本 FishPix 前 20 筆我看縮圖：終相 8、初期相 10、小幼魚 2"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Gomphosus%20varius&facet=sex",
+      "says": "雄 243、雌 123"
+     },
+     {
+      "url": "https://www.uog.edu/_resources/files/ml/theses/MLThesis_GillA.G.pdf",
+      "says": "關島 2018 年 1～5 月：8 個雄魚領域聚在一處求偶，雌魚來來去去；沒有數雌雄比"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.18,
+    "reasoning": "沒有野外計數。用絲鰭擬花鮨校正：照片雄雌比是實數的 8.9 倍（265／191 ÷ 5／32），把 243／123 除以 8.9 得到 18%。這是推算，誤差大",
+    "typeName": "性別"
+   },
+   {
+    "name": "雌魚（初期）",
+    "gameShareNow": null,
+    "id": "female",
+    "type": 1,
+    "rule": "同上",
+    "numbers": "同上",
+    "sources": [
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=Gomphosus+varius",
+      "says": "日本 FishPix 前 20 筆我看縮圖：終相 8、初期相 10、小幼魚 2"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Gomphosus%20varius&facet=sex",
+      "says": "雄 243、雌 123"
+     },
+     {
+      "url": "https://www.uog.edu/_resources/files/ml/theses/MLThesis_GillA.G.pdf",
+      "says": "關島 2018 年 1～5 月：8 個雄魚領域聚在一處求偶，雌魚來來去去；沒有數雌雄比"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.82,
+    "reasoning": "1 − 0.18",
+    "typeName": "性別"
+   }
+  ]
+ },
+ {
+  "key": "blotchedray",
+  "name": "邁氏擬條尾魟",
+  "sci": "Taeniurops meyeni",
+  "looks": [
+   {
+    "name": "灰底黑斑型",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 3,
+    "rule": "底色連續變化，不是兩種分開的型",
+    "numbers": "7／8",
+    "sources": [
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=meyeni",
+      "says": "前 20 筆：看得出背面顏色的 8 隻，灰黑底斑紋 7、褐色 1（褐色那隻在水槽裡）"
+     },
+     {
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/blotched-fantail-ray/",
+      "says": "底色從褐、灰到偏紫，都有黑白灰的斑"
+     },
+     {
+      "url": "https://australian.museum/learn/animals/fishes/blotched-fantail-ray-taeniura-meyeni-muller-henle-1841/",
+      "says": "只描述成黑白斑駁"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.88,
+    "reasoning": "樣本只有 8 隻",
+    "typeName": "個體色型"
+   },
+   {
+    "name": "灰褐色型",
+    "gameShareNow": null,
+    "id": "grey-brown",
+    "type": 3,
+    "rule": "同上",
+    "numbers": "1／8 = 12%（95% 範圍約 0～53%）",
+    "sources": [
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=meyeni",
+      "says": "前 20 筆：看得出背面顏色的 8 隻，灰黑底斑紋 7、褐色 1（褐色那隻在水槽裡）"
+     },
+     {
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/blotched-fantail-ray/",
+      "says": "底色從褐、灰到偏紫，都有黑白灰的斑"
+     },
+     {
+      "url": "https://australian.museum/learn/animals/fishes/blotched-fantail-ray-taeniura-meyeni-muller-henle-1841/",
+      "says": "只描述成黑白斑駁"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.12,
+    "reasoning": "樣本只有 8 隻而且那隻是水槽裡的，數字很弱",
+    "typeName": "個體色型"
+   }
+  ]
+ },
+ {
+  "key": "bluedevil",
+  "name": "圓尾金翅雀鯛",
+  "sci": "Chrysiptera cyanea",
+  "looks": [
+   {
+    "name": "雌魚（背鰭後方一個黑點）",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 1,
+    "rule": "一雄或少數雄魚配幾隻雌魚",
+    "numbers": "8／10 有標性別的照片",
+    "sources": [
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11711634",
+      "says": "一群通常一隻或幾隻雄魚配幾隻雌魚；沖繩雄魚尾巴是不透明的藍色，其他印度太平洋地區才是黃到橘"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Chrysiptera%20cyanea&facet=sex",
+      "says": "857 筆裡只有 10 筆標性別：雌 8、雄 2"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.8,
+    "reasoning": "和群的組成一致；樣本只有 10 筆",
+    "typeName": "性別"
+   },
+   {
+    "name": "雄魚（橘尾、黃吻）",
+    "gameShareNow": null,
+    "id": "male",
+    "type": 1,
+    "rule": "雄魚少數；尾巴顏色看地區",
+    "numbers": "2／10；沖繩橘尾 0／19",
+    "sources": [
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11711634",
+      "says": "一群通常一隻或幾隻雄魚配幾隻雌魚；沖繩雄魚尾巴是不透明的藍色，其他印度太平洋地區才是黃到橘"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Chrysiptera%20cyanea&facet=sex",
+      "says": "857 筆裡只有 10 筆標性別：雌 8、雄 2"
+     },
+     {
+      "url": "https://www.museum.kagoshima-u.ac.jp/ichthy/INHFJ_2022_022_005.pdf",
+      "says": "日本海域的雄魚除了胸鰭都是鈷藍色，尾緣黑"
+     },
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=Chrysiptera+cyanea&LOCALITY=Okinawa",
+      "says": "沖繩前 20 筆，活魚 19 筆，橘尾 0"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.2,
+    "reasoning": "比例 0.2。圖要改：琉球的雄魚是藍尾，橘尾是別的地區。台灣是哪一型沒有文獻確認",
+    "region": {
+     "台灣–琉球–菲律賓": "琉球藍尾；台灣、菲律賓未查到",
+     "珊瑚三角": "來源只說沖繩以外是黃到橘尾",
+     "大堡礁": "同左",
+     "印度洋": "同左",
+     "中東太平洋": "未查到"
+    },
+    "typeName": "性別"
+   }
+  ]
+ },
+ {
+  "key": "bluefin",
+  "name": "藍鰭鰺",
+  "sci": "Caranx melampygus",
+  "looks": [
+   {
+    "name": "成魚",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 2,
+    "rule": "長大才往較深的礁移",
+    "numbers": "約 16 公分以上",
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Bluefin_trevally",
+      "says": "幼魚在海灣、潟湖、淺礁，有的進河口；超過約 16 公分長出藍黑點；暗鰭、黃胸鰭"
+     },
+     {
+      "url": "https://pubs.usgs.gov/publication/70024322",
+      "says": "夏威夷哈納雷河口的兩種鰺幼魚尾叉長 8～31 公分（兩種合計）"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Caranx%20melampygus&facet=lifeStage",
+      "says": "13,508 筆：幼魚 19、成魚 129"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": 1,
+    "reasoning": "幼魚在別的棲地",
+    "typeName": "年齡"
+   },
+   {
+    "name": "幼魚（暗鰭、黃胸鰭）",
+    "gameShareNow": null,
+    "id": "juvenile",
+    "type": 2,
+    "rule": "住海灣、潟湖、河口和淺礁",
+    "numbers": "16 公分以下；照片下限 0.14%、上限 13%",
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Bluefin_trevally",
+      "says": "幼魚在海灣、潟湖、淺礁，有的進河口；超過約 16 公分長出藍黑點；暗鰭、黃胸鰭"
+     },
+     {
+      "url": "https://pubs.usgs.gov/publication/70024322",
+      "says": "夏威夷哈納雷河口的兩種鰺幼魚尾叉長 8～31 公分（兩種合計）"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Caranx%20melampygus&facet=lifeStage",
+      "says": "13,508 筆：幼魚 19、成魚 129"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": 0,
+    "reasoning": "一般礁區潛水取 0；很淺的岸邊場景才出現",
+    "habitat": "bay/lagoon/estuary",
+    "typeName": "年齡"
+   }
+  ]
+ },
+ {
+  "key": "bluering",
+  "name": "大藍環章魚",
+  "sci": "Hapalochlaena lunulata",
+  "looks": [
+   {
+    "name": "平常的保護色（藍環藏著）",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 5,
+    "rule": "沒被打擾時環藏著",
+    "numbers": "平常狀態",
+    "sources": [
+     {
+      "url": "https://cob.silverchair.com/jeb/article-pdf/215/21/3752/1912461/3752.pdf",
+      "says": "平常環被肌肉遮住；受騷擾時完整亮出最快 0.3 秒、有時約 0.5 秒；也看過交配前短暫閃一下"
+     },
+     {
+      "url": "https://animaldiversity.org/accounts/Hapalochlaena_lunulata",
+      "says": "平常深褐到深黃；激動時亮藍環"
+     },
+     {
+      "url": "https://dan.org/?p=47459",
+      "says": "受威脅先靜止偽裝，被識破才讓環閃動"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": 1,
+    "reasoning": "預設樣子",
+    "typeName": "暫時狀態"
+   },
+   {
+    "name": "受驚亮出藍環",
+    "gameShareNow": null,
+    "id": "alarm",
+    "type": 5,
+    "rule": "被打擾才亮：先靜止偽裝，被識破才亮環",
+    "numbers": "亮起 0.3～0.5 秒；亮多久沒查到",
+    "sources": [
+     {
+      "url": "https://cob.silverchair.com/jeb/article-pdf/215/21/3752/1912461/3752.pdf",
+      "says": "平常環被肌肉遮住；受騷擾時完整亮出最快 0.3 秒、有時約 0.5 秒；也看過交配前短暫閃一下"
+     },
+     {
+      "url": "https://animaldiversity.org/accounts/Hapalochlaena_lunulata",
+      "says": "平常深褐到深黃；激動時亮藍環"
+     },
+     {
+      "url": "https://dan.org/?p=47459",
+      "says": "受威脅先靜止偽裝，被識破才讓環閃動"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": 0,
+    "reasoning": "不抽籤，做成行為：玩家太近或摸到才觸發",
+    "state": {
+     "trigger": "被靠近、碰觸；也有交配前短暫閃現",
+     "duration": "亮起 0.3–0.5 秒，持續時間未查到",
+     "timeOfDay": "未查到",
+     "season": "未查到",
+     "sex": "未查到",
+     "fractionOfDayDive": "沒被打擾時接近 0；沒有時間預算研究"
+    },
+    "typeName": "暫時狀態"
+   }
+  ]
+ },
+ {
+  "key": "bluetang",
+  "name": "擬刺尾鯛",
+  "sci": "Paracanthurus hepatus",
+  "looks": [
+   {
+    "name": "成魚（白天，太平洋型）",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 2,
+    "rule": "白天的太平洋型成魚",
+    "numbers": "其餘",
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Regal_tang",
+      "says": "印度洋中西部的下半身黃，太平洋的偏藍；晚上略淡；產卵時由深藍變淡藍；黑紋到成熟（14.9 公分）才連起來；幼魚成群躲軸孔珊瑚"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Paracanthurus%20hepatus&facet=lifeStage",
+      "says": "1,290 筆：幼魚 18、成魚 59"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.986,
+    "reasoning": "1 − 幼魚下限",
+    "typeName": "年齡"
+   },
+   {
+    "name": "印度洋型（下半身黃）",
+    "gameShareNow": null,
+    "id": "indian-ocean",
+    "type": 4,
+    "rule": "只在印度洋中西部",
+    "numbers": "看地區有沒有",
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Regal_tang",
+      "says": "印度洋中西部的下半身黃，太平洋的偏藍；晚上略淡；產卵時由深藍變淡藍；黑紋到成熟（14.9 公分）才連起來；幼魚成群躲軸孔珊瑚"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Paracanthurus%20hepatus&facet=lifeStage",
+      "says": "1,290 筆：幼魚 18、成魚 59"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": 0,
+    "reasoning": "台灣是太平洋，0",
+    "region": {
+     "台灣–琉球–菲律賓": "沒有",
+     "珊瑚三角": "來源沒細分，歸太平洋型",
+     "大堡礁": "沒有",
+     "印度洋": "中西部有",
+     "中東太平洋": "沒有"
+    },
+    "typeName": "地區型"
+   },
+   {
+    "name": "幼魚（黑紋沒連起來）",
+    "gameShareNow": null,
+    "id": "juvenile",
+    "type": 2,
+    "rule": "成群躲在枝狀珊瑚，和成魚同在礁區",
+    "numbers": "14.9 公分以下；下限 1.4%、上限 18／77 = 23%",
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Regal_tang",
+      "says": "印度洋中西部的下半身黃，太平洋的偏藍；晚上略淡；產卵時由深藍變淡藍；黑紋到成熟（14.9 公分）才連起來；幼魚成群躲軸孔珊瑚"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Paracanthurus%20hepatus&facet=lifeStage",
+      "says": "1,290 筆：幼魚 18、成魚 59"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.014,
+    "reasoning": "只有少數紀錄有標年齡，標的人偏愛標幼魚；沒標的全當成魚就是下限，只看有標的就是上限。照片樣本偏向顯眼的樣子。取下限",
+    "habitat": "branching coral",
+    "typeName": "年齡"
+   },
+   {
+    "name": "晚上（藍色變淡）",
+    "gameShareNow": null,
+    "id": "night",
+    "type": 5,
+    "rule": "天黑後藍色變淡",
+    "numbers": "每晚一次；變淡幅度「略」",
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Regal_tang",
+      "says": "印度洋中西部的下半身黃，太平洋的偏藍；晚上略淡；產卵時由深藍變淡藍；黑紋到成熟（14.9 公分）才連起來；幼魚成群躲軸孔珊瑚"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Paracanthurus%20hepatus&facet=lifeStage",
+      "says": "1,290 筆：幼魚 18、成魚 59"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": 0,
+    "reasoning": "白天 0、晚上全部",
+    "state": {
+     "trigger": "光線變暗、褪黑激素",
+     "duration": "整晚",
+     "timeOfDay": "夜",
+     "season": "無",
+     "sex": "雌雄都會",
+     "fractionOfDayDive": "0"
+    },
+    "typeName": "暫時狀態"
+   }
+  ]
+ },
+ {
+  "key": "bohar",
+  "name": "白斑笛鯛",
+  "sci": "Lutjanus bohar",
+  "looks": [
+   {
+    "name": "成魚",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 2,
+    "rule": "長大後離開淺水",
+    "numbers": "其餘",
+    "sources": [
+     {
+      "url": "https://open.uct.ac.za/bitstreams/a2dee11e-283a-4a2e-be36-d61d9b1decb8/download",
+      "says": "東非：約 10 公分幼魚在 9 公尺以淺的珊瑚旁，約 15 公分的在淺而有遮蔽的水；白點隨長大變小，很大的可能沒有。854 尾漁獲中 443 尾未成熟（15～43.9 公分）"
+     },
+     {
+      "url": "https://reeflifesurvey.com/species/lutjanus-bohar/",
+      "says": "幼魚褐灰、兩個白點；沒給體長"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Lutjanus%20bohar&facet=lifeStage",
+      "says": "15,178 筆：幼魚 85、成魚 262"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.994,
+    "reasoning": "1 − 幼魚下限",
+    "typeName": "年齡"
+   },
+   {
+    "name": "幼魚（兩個銀白點）",
+    "gameShareNow": null,
+    "id": "juvenile",
+    "type": 2,
+    "rule": "幼魚在 9 公尺以淺、有遮蔽的珊瑚旁",
+    "numbers": "10～15 公分有紀錄；下限 0.56%、上限 24%",
+    "sources": [
+     {
+      "url": "https://open.uct.ac.za/bitstreams/a2dee11e-283a-4a2e-be36-d61d9b1decb8/download",
+      "says": "東非：約 10 公分幼魚在 9 公尺以淺的珊瑚旁，約 15 公分的在淺而有遮蔽的水；白點隨長大變小，很大的可能沒有。854 尾漁獲中 443 尾未成熟（15～43.9 公分）"
+     },
+     {
+      "url": "https://reeflifesurvey.com/species/lutjanus-bohar/",
+      "says": "幼魚褐灰、兩個白點；沒給體長"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Lutjanus%20bohar&facet=lifeStage",
+      "says": "15,178 筆：幼魚 85、成魚 262"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.006,
+    "reasoning": "只有少數紀錄有標年齡，標的人偏愛標幼魚；沒標的全當成魚就是下限，只看有標的就是上限。照片樣本偏向顯眼的樣子。取下限，建議只放在約 9 公尺以淺",
+    "depth": "≤9 m",
+    "typeName": "年齡"
+   }
+  ]
+ },
+ {
+  "key": "bullethead",
+  "name": "藍頭綠鸚哥魚",
+  "sci": "Chlorurus sordidus",
+  "looks": [
+   {
+    "name": "終期相雄魚",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 1,
+    "rule": "先雌後雄；終期相是少數，外側的礁較多",
+    "numbers": "推算終期相：中陸棚 14%、外陸棚 31%，按隻數加權 26%",
+    "sources": [
+     {
+      "url": "https://researchonline.jcu.edu.au/13858/1/13858_Gust_2004.pdf",
+      "says": "大堡礁 1996–1997：成熟雌雄比中陸棚 4.75、外陸棚 1.48；初期相裡的雄魚 4.0% 和 12.9%；每 1,620 平方公尺 9 和 18 隻"
+     },
+     {
+      "url": "https://researchonline.jcu.edu.au/41171/1/41171-taylor-2015-thesis.pdf",
+      "says": "密克羅尼西亞採樣 347 隻（C. spilurus）：雌 211、雄 136；一半變性在尾叉長 20.7 公分"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": 0.25,
+    "reasoning": "由雌雄比扣掉初期相雄魚推算，把初期相都當成熟所以偏高。主圖現在是少數那一型",
+    "typeName": "性別"
+   },
+   {
+    "name": "初期相（雌魚）",
+    "gameShareNow": null,
+    "id": "initial",
+    "type": 1,
+    "rule": "同上（含少數初期相雄魚）",
+    "numbers": "推算 74%",
+    "sources": [
+     {
+      "url": "https://researchonline.jcu.edu.au/13858/1/13858_Gust_2004.pdf",
+      "says": "大堡礁 1996–1997：成熟雌雄比中陸棚 4.75、外陸棚 1.48；初期相裡的雄魚 4.0% 和 12.9%；每 1,620 平方公尺 9 和 18 隻"
+     },
+     {
+      "url": "https://researchonline.jcu.edu.au/41171/1/41171-taylor-2015-thesis.pdf",
+      "says": "密克羅尼西亞採樣 347 隻（C. spilurus）：雌 211、雄 136；一半變性在尾叉長 20.7 公分"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": 0.75,
+    "reasoning": "1 − 0.25。密克羅尼西亞採樣的雄魚 39% 含初期相雄魚，而且是採樣不是普查，沒採用",
+    "typeName": "性別"
+   }
+  ]
+ },
+ {
+  "key": "bump",
+  "name": "隆頭鸚哥魚",
+  "sci": "Bolbometopon muricatum",
+  "looks": [
+   {
+    "name": "成魚",
+    "gameShareNow": 0.994,
+    "id": "main",
+    "type": 2,
+    "rule": "外礁幾乎都是成魚",
+    "numbers": "629／633",
+    "sources": [
+     {
+      "url": "https://link.springer.com/doi/10.1007/s00338-011-0738-2",
+      "says": "大堡礁 633 隻只有 4 隻幼魚"
+     },
+     {
+      "url": "https://researchonline.jcu.edu.au/70584/1/70584.pdf",
+      "says": "所羅門幼魚 5.5～64.2 公分，育幼場是有遮蔽的潟湖礁；10～40 公分的常睡在軸孔珊瑚裡"
+     },
+     {
+      "url": "https://www.fishbase.se/summary/5537",
+      "says": "幼魚在潟湖，成魚在外潟湖和外礁；五排白點"
+     }
+    ],
+    "confidence": "measured",
+    "recommended": 0.994,
+    "reasoning": "水下普查",
+    "typeName": "年齡"
+   },
+   {
+    "name": "幼魚（五排白點）",
+    "gameShareNow": 0.006,
+    "id": "juvenile",
+    "type": 2,
+    "rule": "育幼場在潟湖",
+    "numbers": "4／633 = 0.6%",
+    "sources": [
+     {
+      "url": "https://link.springer.com/doi/10.1007/s00338-011-0738-2",
+      "says": "大堡礁 633 隻只有 4 隻幼魚"
+     },
+     {
+      "url": "https://researchonline.jcu.edu.au/70584/1/70584.pdf",
+      "says": "所羅門幼魚 5.5～64.2 公分，育幼場是有遮蔽的潟湖礁；10～40 公分的常睡在軸孔珊瑚裡"
+     },
+     {
+      "url": "https://www.fishbase.se/summary/5537",
+      "says": "幼魚在潟湖，成魚在外潟湖和外礁；五排白點"
+     }
+    ],
+    "confidence": "measured",
+    "recommended": 0.006,
+    "reasoning": "外礁用 0.006；沒有潟湖的地點用 0。白點幾公分消失沒查到",
+    "habitat": "sheltered lagoon",
+    "typeName": "年齡"
+   }
+  ]
+ },
+ {
+  "key": "catfish",
+  "name": "線紋鰻鯰",
+  "sci": "Plotosus lineatus",
+  "looks": [
+   {
+    "name": "條紋鮮明的樣子（遊戲裡的鯰球）",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 6,
+    "rule": "成球的是幼魚，條紋鮮明",
+    "numbers": "每球約 100、可到數百；小於 16.9 公分",
+    "sources": [
+     {
+      "url": "https://fishbase.se/summary/4706",
+      "says": "幼魚約 100 隻一球；成魚單獨或約 20 隻，白天躲在岩棚下；成熟 16.9 公分，常見 25 公分"
+     },
+     {
+      "url": "https://fishesofaustralia.net.au/home/species/2766",
+      "says": "大型成魚的條紋較不明顯；幼魚球可到數百隻"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": 1,
+    "reasoning": "鯰球裡全部是這個樣子。遊戲把球裡的魚畫成 25 公分，和來源衝突",
+    "typeName": "大小／深度"
+   },
+   {
+    "name": "大型成魚（條紋變淡）",
+    "gameShareNow": null,
+    "id": "large-adult",
+    "type": 6,
+    "rule": "大隻的條紋變淡，單獨或小群，白天躲岩棚下",
+    "numbers": "大於 16.9 公分才是成魚；幾公分開始淡沒查到",
+    "sources": [
+     {
+      "url": "https://fishbase.se/summary/4706",
+      "says": "幼魚約 100 隻一球；成魚單獨或約 20 隻，白天躲在岩棚下；成熟 16.9 公分，常見 25 公分"
+     },
+     {
+      "url": "https://fishesofaustralia.net.au/home/species/2766",
+      "says": "大型成魚的條紋較不明顯；幼魚球可到數百隻"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": 0,
+    "reasoning": "鯰球裡 0。要出現就另外放：岩棚下、1～20 隻",
+    "typeName": "大小／深度"
+   }
+  ]
+ },
+ {
+  "key": "clam",
+  "name": "長硨磲蛤",
+  "sci": "Tridacna maxima",
+  "looks": [
+   {
+    "name": "藍色為主",
+    "gameShareNow": 0.31,
+    "id": "main",
+    "type": 6,
+    "rule": "藍色隨大小和深度變：小的、較深的多，10 公分以上沒有",
+    "numbers": "約 39／127 = 31%；10 公分以下 39／112 = 35%；10 公分以上 0／15",
+    "sources": [
+     {
+      "url": "https://escholarship.org/content/qt5xs7j02h/qt5xs7j02h.pdf?t=mg9kn5",
+      "says": "茉莉亞島 2009 年 127 個：5 公分以下 42 個約 40.5% 藍、5.1～10 公分 70 個約 31.4% 藍、10 公分以上 0% 藍；藍的平均較深；卡其 39 個最多"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": 0.31,
+    "reasoning": "只適用 10 公分以下；遊戲畫 25 公分，照這份資料藍色應該是 0。台灣沒查到計數",
+    "typeName": "大小／深度"
+   },
+   {
+    "name": "褐色型",
+    "gameShareNow": 0.69,
+    "id": "brown",
+    "type": 6,
+    "rule": "同上",
+    "numbers": "約 88／127 = 69%；10 公分以上 15／15",
+    "sources": [
+     {
+      "url": "https://escholarship.org/content/qt5xs7j02h/qt5xs7j02h.pdf?t=mg9kn5",
+      "says": "茉莉亞島 2009 年 127 個：5 公分以下 42 個約 40.5% 藍、5.1～10 公分 70 個約 31.4% 藍、10 公分以上 0% 藍；藍的平均較深；卡其 39 個最多"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": 0.69,
+    "reasoning": "由大小級比例回推，論文沒直接寫總數；綠的也算在這裡",
+    "typeName": "大小／深度"
+   },
+   {
+    "name": "綠色型",
+    "gameShareNow": null,
+    "id": "green",
+    "type": 3,
+    "rule": "論文把綠色併在褐色類",
+    "numbers": "沒有單獨數字",
+    "sources": [
+     {
+      "url": "https://escholarship.org/content/qt5xs7j02h/qt5xs7j02h.pdf?t=mg9kn5",
+      "says": "茉莉亞島 2009 年 127 個：5 公分以下 42 個約 40.5% 藍、5.1～10 公分 70 個約 31.4% 藍、10 公分以上 0% 藍；藍的平均較深；卡其 39 個最多"
+     }
+    ],
+    "confidence": "none",
+    "recommended": null,
+    "reasoning": "沒有依據，不給數字",
+    "typeName": "個體色型"
+   }
+  ]
+ },
+ {
+  "key": "clarkii",
+  "name": "克氏雙鋸魚",
+  "sci": "Amphiprion clarkii",
+  "looks": [
+   {
+    "name": "成魚",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 3,
+    "rule": "橘腹黑背；看海葵種類",
+    "numbers": "71%；沖繩照片 8／12",
+    "sources": [
+     {
+      "url": "https://researchonline.jcu.edu.au/47126",
+      "says": "巴布亞紐幾內亞 Kavieng：黑化型 29%，多和 Stichodactyla 屬海葵在一起；摘要沒給隻數"
+     },
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=Amphiprion+clarkii&LOCALITY=Okinawa",
+      "says": "沖繩前 20 筆：可判斷 12 隻，黑 4（其中 2～3 隻是小魚）、橘腹 8"
+     },
+     {
+      "url": "https://www.jstage.jst.go.jp/article/jji1950/23/1/23_1_12/_article/-char/en",
+      "says": "Moyer 1976：沖繩雄魚尾巴有橘邊、雌魚全黃；三宅島強勢雌魚淡黃；沖繩和三宅島住 Stichodactyla haddoni（當時叫 Stoichactis）的是深色型；八重山變異最大"
+     }
+    ],
+    "confidence": "measured",
+    "recommended": 0.71,
+    "reasoning": "1 − 0.29",
+    "typeName": "個體色型"
+   },
+   {
+    "name": "接近全黑的",
+    "gameShareNow": 0.29,
+    "id": "dark",
+    "type": 3,
+    "rule": "跟海葵走：地毯海葵屬（Stichodactyla）的魚多半是黑的",
+    "numbers": "29%；沖繩照片 4／12 = 33%",
+    "sources": [
+     {
+      "url": "https://researchonline.jcu.edu.au/47126",
+      "says": "巴布亞紐幾內亞 Kavieng：黑化型 29%，多和 Stichodactyla 屬海葵在一起；摘要沒給隻數"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Clark%27s_anemonefish",
+      "says": "住 Stichodactyla mertensii 的常是黑色；雌魚可能白尾、雄魚黃尾；一群只有一雌一雄繁殖"
+     },
+     {
+      "url": "https://www.jstage.jst.go.jp/article/jji1950/23/1/23_1_12/_article/-char/en",
+      "says": "Moyer 1976：沖繩雄魚尾巴有橘邊、雌魚全黃；三宅島強勢雌魚淡黃；沖繩和三宅島住 Stichodactyla haddoni（當時叫 Stoichactis）的是深色型；八重山變異最大"
+     },
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=Amphiprion+clarkii&LOCALITY=Okinawa",
+      "says": "沖繩前 20 筆：可判斷 12 隻，黑 4（其中 2～3 隻是小魚）、橘腹 8"
+     }
+    ],
+    "confidence": "measured",
+    "recommended": 0.29,
+    "reasoning": "兩個樣本接近。照自然的做法是由海葵決定；0.29 是不分海葵的平均",
+    "typeName": "個體色型"
+   },
+   {
+    "name": "白尾雌魚",
+    "gameShareNow": null,
+    "id": "whitetail",
+    "type": 1,
+    "rule": "一個海葵群只有最大的一隻是雌魚；尾色看地區",
+    "numbers": "一對成魚裡 1 隻；沖繩文獻是黃尾，照片裡偏白 2、黃 3",
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Clark%27s_anemonefish",
+      "says": "住 Stichodactyla mertensii 的常是黑色；雌魚可能白尾、雄魚黃尾；一群只有一雌一雄繁殖"
+     },
+     {
+      "url": "https://www.jstage.jst.go.jp/article/jji1950/23/1/23_1_12/_article/-char/en",
+      "says": "Moyer 1976：沖繩雄魚尾巴有橘邊、雌魚全黃；三宅島強勢雌魚淡黃；沖繩和三宅島住 Stichodactyla haddoni（當時叫 Stoichactis）的是深色型；八重山變異最大"
+     },
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=Amphiprion+clarkii&LOCALITY=Okinawa",
+      "says": "沖繩前 20 筆：可判斷 12 隻，黑 4（其中 2～3 隻是小魚）、橘腹 8"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": null,
+    "reasoning": "每群最大那隻是雌魚有依據，但台灣的雌魚是白尾還是黃尾互相矛盾，不給數字",
+    "region": {
+     "台灣–琉球–菲律賓": "沖繩文獻黃尾；台灣、菲律賓未查到",
+     "其他": "未查到"
+    },
+    "typeName": "性別"
+   }
+  ]
+ },
+ {
+  "key": "cleaner",
+  "name": "裂唇魚",
+  "sci": "Labroides dimidiatus",
+  "looks": [
+   {
+    "name": "成魚",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 2,
+    "rule": "成魚成對或一雄多雌",
+    "numbers": "其餘",
+    "sources": [
+     {
+      "url": "https://doris.ffessm.fr/Especes/Labroides-dimidiatus-Labre-nettoyeur-commun-2269",
+      "says": "一雄配 3～6 雌加幾隻幼魚，更常見成對；幼魚黑底藍帶，住在成魚群裡，也有自己的領域"
+     },
+     {
+      "url": "https://www.jstage.jst.go.jp/article/jji/66/2/66_19-001/_article/-char/en",
+      "says": "館山灣兩處：2 雄 4 雌、1 雄 5 雌；沒提幼魚"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Labroides%20dimidiatus&facet=lifeStage",
+      "says": "21,269 筆：幼魚 171、成魚 806"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.992,
+    "reasoning": "1 − 幼魚下限",
+    "typeName": "年齡"
+   },
+   {
+    "name": "幼魚",
+    "gameShareNow": null,
+    "id": "juv",
+    "type": 2,
+    "rule": "和成魚同一塊礁",
+    "numbers": "下限 0.8%、上限 171／977 = 17.5%；變色體長沒查到",
+    "sources": [
+     {
+      "url": "https://doris.ffessm.fr/Especes/Labroides-dimidiatus-Labre-nettoyeur-commun-2269",
+      "says": "一雄配 3～6 雌加幾隻幼魚，更常見成對；幼魚黑底藍帶，住在成魚群裡，也有自己的領域"
+     },
+     {
+      "url": "https://www.jstage.jst.go.jp/article/jji/66/2/66_19-001/_article/-char/en",
+      "says": "館山灣兩處：2 雄 4 雌、1 雄 5 雌；沒提幼魚"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Labroides%20dimidiatus&facet=lifeStage",
+      "says": "21,269 筆：幼魚 171、成魚 806"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.008,
+    "reasoning": "只有少數紀錄有標年齡，標的人偏愛標幼魚；沒標的全當成魚就是下限，只看有標的就是上限。照片樣本偏向顯眼的樣子。取下限；一群「幾隻幼魚」的描述顯示真值比下限高",
+    "typeName": "年齡"
+   }
+  ]
+ },
+ {
+  "key": "clown",
+  "name": "眼斑雙鋸魚",
+  "sci": "Amphiprion ocellaris",
+  "looks": [
+   {
+    "name": "橘色三條白帶",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 4,
+    "rule": "達爾文以外都是橘色",
+    "numbers": "地區決定",
+    "sources": [
+     {
+      "url": "https://coralmagazine.com/?p=112178",
+      "says": "黑色型只有達爾文一帶的可信紀錄，那裡也沒找到橘色的；黑色型小時候會帶橘"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": 1,
+    "reasoning": "台灣全是橘色",
+    "typeName": "地區型"
+   },
+   {
+    "name": "黑色型（黑底白帶）",
+    "gameShareNow": null,
+    "id": "black",
+    "type": 4,
+    "rule": "只在澳洲達爾文一帶",
+    "numbers": "地區決定",
+    "sources": [
+     {
+      "url": "https://coralmagazine.com/?p=112178",
+      "says": "黑色型只有達爾文一帶的可信紀錄，那裡也沒找到橘色的；黑色型小時候會帶橘"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": 0,
+    "reasoning": "台灣 0",
+    "region": {
+     "台灣–琉球–菲律賓": "沒有",
+     "珊瑚三角": "沒有可信紀錄",
+     "大堡礁／澳洲": "只有達爾文一帶",
+     "印度洋": "沒有",
+     "中東太平洋": "沒有"
+    },
+    "typeName": "地區型"
+   }
+  ]
+ },
+ {
+  "key": "cobia",
+  "name": "海鱺",
+  "sci": "Rachycentron canadum",
+  "looks": [
+   {
+    "name": "成魚",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 2,
+    "rule": "礁區看到大魚",
+    "numbers": "其餘",
+    "sources": [
+     {
+      "url": "https://www.st.nmfs.noaa.gov/spo/SPO/tr82.pdf",
+      "says": "卵和仔魚在外海；4.5～14 公分的幼魚多在近岸、河口、海灣；10.8～12 公分還是圓尾；黑帶在成魚變不明顯，沒給體長"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": 1,
+    "reasoning": "幼魚在別的棲地",
+    "typeName": "年齡"
+   },
+   {
+    "name": "幼魚（黑白分明、圓尾）",
+    "gameShareNow": null,
+    "id": "juvenile",
+    "type": 2,
+    "rule": "小幼魚在外海，4.5～14 公分的在近岸和河口",
+    "numbers": "4.5～14 公分",
+    "sources": [
+     {
+      "url": "https://www.st.nmfs.noaa.gov/spo/SPO/tr82.pdf",
+      "says": "卵和仔魚在外海；4.5～14 公分的幼魚多在近岸、河口、海灣；10.8～12 公分還是圓尾；黑帶在成魚變不明顯，沒給體長"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": 0,
+    "reasoning": "礁區 0。墨西哥灣和大西洋的資料",
+    "habitat": "offshore then inshore/estuary",
+    "typeName": "年齡"
+   }
+  ]
+ },
+ {
+  "key": "convict",
+  "name": "綠刺尾鯛",
+  "sci": "Acanthurus triostegus",
+  "looks": [
+   {
+    "name": "成魚（白天）",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 4,
+    "rule": "夏威夷以外的型",
+    "numbers": "地區決定",
+    "sources": [
+     {
+      "url": "https://archive.org/download/biostor-234038/biostor-234038.pdf",
+      "says": "【這次打不開，沿用上一輪】夏威夷：沉降體長 2.2～2.95 公分，直紋第一個白天就變深；幼魚在潮池"
+     },
+     {
+      "url": "https://marinelifephotography.com/fishes/surgeonfishes/acanthurus-triostegus.htm",
+      "says": "【沿用上一輪，這次沒重開】斜黑紋是夏威夷族群"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": 1,
+    "reasoning": "台灣全是這型",
+    "typeName": "地區型"
+   },
+   {
+    "name": "夏威夷型（胸鰭下一條斜黑紋）",
+    "gameShareNow": null,
+    "id": "hawaii",
+    "type": 4,
+    "rule": "只在夏威夷",
+    "numbers": "地區決定",
+    "sources": [
+     {
+      "url": "https://marinelifephotography.com/fishes/surgeonfishes/acanthurus-triostegus.htm",
+      "says": "【沿用上一輪，這次沒重開】斜黑紋是夏威夷族群"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": 0,
+    "reasoning": "台灣 0",
+    "region": {
+     "台灣–琉球–菲律賓": "沒有",
+     "珊瑚三角": "沒有",
+     "大堡礁": "沒有",
+     "印度洋": "沒有",
+     "夏威夷": "有"
+    },
+    "typeName": "地區型"
+   },
+   {
+    "name": "剛沉降的幼魚（還沒有直紋）",
+    "gameShareNow": null,
+    "id": "settler",
+    "type": 2,
+    "rule": "只維持不到一天，而且在潮池和很淺的水",
+    "numbers": "2.2～2.95 公分；不到 1 天",
+    "sources": [
+     {
+      "url": "https://archive.org/download/biostor-234038/biostor-234038.pdf",
+      "says": "【這次打不開，沿用上一輪】夏威夷：沉降體長 2.2～2.95 公分，直紋第一個白天就變深；幼魚在潮池"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": 0,
+    "reasoning": "時間短、棲地也不同",
+    "habitat": "tide pool",
+    "typeName": "年齡"
+   }
+  ]
+ },
+ {
+  "key": "coralbeauty",
+  "name": "雙棘刺尻魚",
+  "sci": "Centropyge bispinosa",
+  "looks": [
+   {
+    "name": "藍紫底橘紋",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 3,
+    "rule": "橘紋連續變化",
+    "numbers": "13／18 = 72%",
+    "sources": [
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=Centropyge+bispinosa",
+      "says": "前 20 筆：可判斷 18 隻，橘或黃底有紋 13、幾乎全藍或紋很淡 5"
+     },
+     {
+      "url": "https://reefbuilders.com/2012/03/07/diversity-forms-centropyge-bispinosa",
+      "says": "橘和深藍混合是最常見的；全藍無紋只見過幾次；深水的常整隻黃橘或淡色"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.72,
+    "reasoning": "日本照片庫",
+    "typeName": "個體色型"
+   },
+   {
+    "name": "橘紋淡的",
+    "gameShareNow": null,
+    "id": "faint",
+    "type": 3,
+    "rule": "橘紋由濃到淡連續",
+    "numbers": "5／18 = 28%（95% 約 10～53%）",
+    "sources": [
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=Centropyge+bispinosa",
+      "says": "前 20 筆：可判斷 18 隻，橘或黃底有紋 13、幾乎全藍或紋很淡 5"
+     },
+     {
+      "url": "https://reefbuilders.com/2012/03/07/diversity-forms-centropyge-bispinosa",
+      "says": "橘和深藍混合是最常見的；全藍無紋只見過幾次；深水的常整隻黃橘或淡色"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.28,
+    "reasoning": "有些可能是光線造成的，偏高",
+    "typeName": "個體色型"
+   }
+  ]
+ },
+ {
+  "key": "coraltrout",
+  "name": "花斑刺鰓鮨",
+  "sci": "Plectropomus leopardus",
+  "looks": [
+   {
+    "name": "橘紅色、滿身藍點",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 6,
+    "rule": "越深越紅；而且能很快變色",
+    "numbers": "1／18 = 6%（95% 約 0～27%）",
+    "sources": [
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=21&SPECIES=Plectropomus+leopardus",
+      "says": "第 21～40 筆：水下 18 隻，鮮紅橘 1，其餘褐、灰、橄欖、暗 17（3 隻偏紅褐）"
+     },
+     {
+      "url": "https://www.pref.okinawa.jp/fish/kenkyu/jigyohokoku-data/jihour01/R01_14.pdf",
+      "says": "沖繩：淺的偏暗紅黑，深的偏鮮紅；沒有隻數"
+     },
+     {
+      "url": "https://fishesofaustralia.net.au/home/species/4518",
+      "says": "橄欖綠到紅褐、橘紅；能很快變色，獵食時常變斑駁"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.06,
+    "reasoning": "淺水潛水很少鮮紅。水下照片沒打光會少掉紅色，所以偏低",
+    "depth": "變色深度未查到",
+    "typeName": "大小／深度"
+   },
+   {
+    "name": "橄欖褐型",
+    "gameShareNow": null,
+    "id": "olive-brown",
+    "type": 6,
+    "rule": "淺水的偏暗",
+    "numbers": "17／18 = 94%",
+    "sources": [
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=21&SPECIES=Plectropomus+leopardus",
+      "says": "第 21～40 筆：水下 18 隻，鮮紅橘 1，其餘褐、灰、橄欖、暗 17（3 隻偏紅褐）"
+     },
+     {
+      "url": "https://www.pref.okinawa.jp/fish/kenkyu/jigyohokoku-data/jihour01/R01_14.pdf",
+      "says": "沖繩：淺的偏暗紅黑，深的偏鮮紅；沒有隻數"
+     },
+     {
+      "url": "https://fishesofaustralia.net.au/home/species/4518",
+      "says": "橄欖綠到紅褐、橘紅；能很快變色，獵食時常變斑駁"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.94,
+    "reasoning": "主圖應該換成這一型；含暗紅褐和灰的",
+    "typeName": "大小／深度"
+   }
+  ]
+ },
+ {
+  "key": "cornet",
+  "name": "康氏馬鞭魚",
+  "sci": "Fistularia commersonii",
+  "looks": [
+   {
+    "name": "成魚（白天）",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 5,
+    "rule": "白天的樣子",
+    "numbers": "白天",
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Bluespotted_cornetfish",
+      "says": "晚上由藍綠灰換成寬橫帶當偽裝"
+     },
+     {
+      "url": "https://fishesofaustralia.net.au/home/species/1507",
+      "says": "晚上變寬橫帶"
+     },
+     {
+      "url": "https://marinelifephotography.com/fishes/trumpetfishes/fistularia-commersonii.htm",
+      "says": "能隨意在銀色和綠橫帶之間變"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": 1,
+    "reasoning": "白天 1、晚上 0",
+    "typeName": "暫時狀態"
+   },
+   {
+    "name": "夜裡（寬橫帶）",
+    "gameShareNow": null,
+    "id": "night",
+    "type": 5,
+    "rule": "天黑後換成寬橫帶",
+    "numbers": "整晚；能隨意變",
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Bluespotted_cornetfish",
+      "says": "晚上由藍綠灰換成寬橫帶當偽裝"
+     },
+     {
+      "url": "https://fishesofaustralia.net.au/home/species/1507",
+      "says": "晚上變寬橫帶"
+     },
+     {
+      "url": "https://marinelifephotography.com/fishes/trumpetfishes/fistularia-commersonii.htm",
+      "says": "能隨意在銀色和綠橫帶之間變"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": 0,
+    "reasoning": "白天 0、晚上 1；白天偶爾也會，多常沒查到",
+    "state": {
+     "trigger": "天黑；也能隨意變",
+     "duration": "整晚；單次多久未查到",
+     "timeOfDay": "夜",
+     "season": "無",
+     "sex": "未查到",
+     "fractionOfDayDive": "未查到，接近 0"
+    },
+    "typeName": "暫時狀態"
+   }
+  ]
+ },
+ {
+  "key": "cots",
+  "name": "棘冠海星",
+  "sci": "Acanthaster cf. solaris",
+  "looks": [
+   {
+    "name": "紫色配紅刺尖",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 4,
+    "rule": "隨食物或地區，同一地方各多少沒有資料",
+    "numbers": "沒有計數",
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish",
+      "says": "顏色隨食物或地區：紫、紫藍、紅灰或褐配紅刺尖、綠配黃刺尖；沒有對應到地區"
+     },
+     {
+      "url": "https://philjournalsci.dost.gov.ph/morphological-and-molecular-analysis-of-western-pacific-crown-of-thorns-starfish-acanthaster-cf-solaris-schreber-1793-in-southern-negros-island-the-philippines",
+      "says": "菲律賓南內格羅斯只描述一種：灰藍底、暗紅黑斑"
+     },
+     {
+      "url": "https://researchonline.jcu.edu.au/82105/1/82105.pdf",
+      "says": "亮藍是北印度洋另一種 A. planci；太平洋種沒寫顏色"
+     }
+    ],
+    "confidence": "none",
+    "recommended": null,
+    "reasoning": "沒有依據。離台灣最近的描述是灰藍底暗紅斑，三張圖都不完全一樣",
+    "typeName": "地區型"
+   },
+   {
+    "name": "綠色黃刺型",
+    "gameShareNow": null,
+    "id": "green-yellow",
+    "type": 4,
+    "rule": "隨食物或地區，同一地方各多少沒有資料",
+    "numbers": "沒有計數",
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish",
+      "says": "顏色隨食物或地區：紫、紫藍、紅灰或褐配紅刺尖、綠配黃刺尖；沒有對應到地區"
+     },
+     {
+      "url": "https://philjournalsci.dost.gov.ph/morphological-and-molecular-analysis-of-western-pacific-crown-of-thorns-starfish-acanthaster-cf-solaris-schreber-1793-in-southern-negros-island-the-philippines",
+      "says": "菲律賓南內格羅斯只描述一種：灰藍底、暗紅黑斑"
+     },
+     {
+      "url": "https://researchonline.jcu.edu.au/82105/1/82105.pdf",
+      "says": "亮藍是北印度洋另一種 A. planci；太平洋種沒寫顏色"
+     }
+    ],
+    "confidence": "none",
+    "recommended": null,
+    "reasoning": "沒有依據。離台灣最近的描述是灰藍底暗紅斑，三張圖都不完全一樣",
+    "typeName": "地區型"
+   },
+   {
+    "name": "紅灰型",
+    "gameShareNow": null,
+    "id": "red-grey",
+    "type": 4,
+    "rule": "隨食物或地區，同一地方各多少沒有資料",
+    "numbers": "沒有計數",
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish",
+      "says": "顏色隨食物或地區：紫、紫藍、紅灰或褐配紅刺尖、綠配黃刺尖；沒有對應到地區"
+     },
+     {
+      "url": "https://philjournalsci.dost.gov.ph/morphological-and-molecular-analysis-of-western-pacific-crown-of-thorns-starfish-acanthaster-cf-solaris-schreber-1793-in-southern-negros-island-the-philippines",
+      "says": "菲律賓南內格羅斯只描述一種：灰藍底、暗紅黑斑"
+     },
+     {
+      "url": "https://researchonline.jcu.edu.au/82105/1/82105.pdf",
+      "says": "亮藍是北印度洋另一種 A. planci；太平洋種沒寫顏色"
+     }
+    ],
+    "confidence": "none",
+    "recommended": null,
+    "reasoning": "沒有依據。離台灣最近的描述是灰藍底暗紅斑，三張圖都不完全一樣",
+    "typeName": "地區型"
+   }
+  ]
+ },
+ {
+  "key": "cowfish",
+  "name": "角箱魨",
+  "sci": "Lactoria cornuta",
+  "looks": [
+   {
+    "name": "黃色型",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 3,
+    "rule": "黃到橄欖連續變化",
+    "numbers": "4／10",
+    "sources": [
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=Lactoria+cornuta",
+      "says": "前 20 筆：可判斷 10 隻，黃 4、橄欖或綠 5、橘 1（排除標本、偏色和小幼魚）"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.4,
+    "reasoning": "樣本只有 10 隻",
+    "typeName": "個體色型"
+   },
+   {
+    "name": "橄欖綠型",
+    "gameShareNow": null,
+    "id": "olive",
+    "type": 3,
+    "rule": "同上",
+    "numbers": "5／10",
+    "sources": [
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=Lactoria+cornuta",
+      "says": "前 20 筆：可判斷 10 隻，黃 4、橄欖或綠 5、橘 1（排除標本、偏色和小幼魚）"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.5,
+    "reasoning": "樣本只有 10 隻",
+    "typeName": "個體色型"
+   },
+   {
+    "name": "橘色型",
+    "gameShareNow": null,
+    "id": "orange",
+    "type": 3,
+    "rule": "同上",
+    "numbers": "1／10",
+    "sources": [
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=Lactoria+cornuta",
+      "says": "前 20 筆：可判斷 10 隻，黃 4、橄欖或綠 5、橘 1（排除標本、偏色和小幼魚）"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.1,
+    "reasoning": "樣本只有 10 隻（95% 約 0～45%）",
+    "typeName": "個體色型"
+   }
+  ]
+ },
+ {
+  "key": "cowrie",
+  "name": "黑星寶螺",
+  "sci": "Cypraea tigris",
+  "looks": [
+   {
+    "name": "夜裡外套膜包住殼",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 5,
+    "rule": "晚上活動時外套膜包住殼",
+    "numbers": "夜間",
+    "sources": [
+     {
+      "url": "https://w.underwaterkwaj.com/shell/cowry/Cypraea-tigris.htm",
+      "says": "白天常在外面但縮著不動；晚上外套膜伸出、出來啃食。常見是白底深斑，兩端接近全白、全黑"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": 0,
+    "reasoning": "晚上 1、白天 0",
+    "state": {
+     "trigger": "夜間活動；被碰會縮回（維基）",
+     "duration": "夜間活動期",
+     "timeOfDay": "夜",
+     "season": "無",
+     "sex": "未查到",
+     "fractionOfDayDive": "接近 0"
+    },
+    "typeName": "暫時狀態"
+   },
+   {
+    "name": "外套膜縮著、露出斑點殼",
+    "gameShareNow": null,
+    "id": "shell",
+    "type": 5,
+    "rule": "白天縮著露出殼",
+    "numbers": "日間",
+    "sources": [
+     {
+      "url": "https://w.underwaterkwaj.com/shell/cowry/Cypraea-tigris.htm",
+      "says": "白天常在外面但縮著不動；晚上外套膜伸出、出來啃食。常見是白底深斑，兩端接近全白、全黑"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": 1,
+    "reasoning": "白天 1、晚上 0。這是狀態，不是色型",
+    "typeName": "暫時狀態"
+   },
+   {
+    "name": "深色殼（接近全黑）",
+    "gameShareNow": null,
+    "id": "dark",
+    "type": 3,
+    "rule": "斑點殼的一個極端",
+    "numbers": "沒有計數",
+    "sources": [
+     {
+      "url": "https://w.underwaterkwaj.com/shell/cowry/Cypraea-tigris.htm",
+      "says": "白天常在外面但縮著不動；晚上外套膜伸出、出來啃食。常見是白底深斑，兩端接近全白、全黑"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": null,
+    "reasoning": "只說有，不給數字；也只在露殼時看得到",
+    "typeName": "個體色型"
+   },
+   {
+    "name": "淡色殼（接近全白）",
+    "gameShareNow": null,
+    "id": "pale",
+    "type": 3,
+    "rule": "同上",
+    "numbers": "沒有計數",
+    "sources": [
+     {
+      "url": "https://w.underwaterkwaj.com/shell/cowry/Cypraea-tigris.htm",
+      "says": "白天常在外面但縮著不動；晚上外套膜伸出、出來啃食。常見是白底深斑，兩端接近全白、全黑"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": null,
+    "reasoning": "同上",
+    "typeName": "個體色型"
+   }
+  ]
+ },
+ {
+  "key": "crinoid",
+  "name": "許氏大羽花",
+  "sci": "Comaster schlegelii",
+  "looks": [
+   {
+    "name": "金黃色型（夜裡張開腕）",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 3,
+    "rule": "同一地方有多種顏色",
+    "numbers": "2／8 張",
+    "sources": [
+     {
+      "url": "https://commons.wikimedia.org/wiki/Category:Comaster_schlegelii",
+      "says": "31 張只看到前 8 張：黃 2、綠黑多色 4、淡色 2、黑 0（多為澳洲，同一地點可能重複）"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Comaster_schlegelii",
+      "says": "只列出金黃、淡褐、黑、多色，沒寫哪個多"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": null,
+    "reasoning": "8 張太少、地點也可能重複，不當比例用；四型都有文字依據",
+    "typeName": "個體色型"
+   },
+   {
+    "name": "淡褐色型",
+    "gameShareNow": null,
+    "id": "pale",
+    "type": 3,
+    "rule": "同一地方有多種顏色",
+    "numbers": "2／8 張",
+    "sources": [
+     {
+      "url": "https://commons.wikimedia.org/wiki/Category:Comaster_schlegelii",
+      "says": "31 張只看到前 8 張：黃 2、綠黑多色 4、淡色 2、黑 0（多為澳洲，同一地點可能重複）"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Comaster_schlegelii",
+      "says": "只列出金黃、淡褐、黑、多色，沒寫哪個多"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": null,
+    "reasoning": "8 張太少、地點也可能重複，不當比例用；四型都有文字依據",
+    "typeName": "個體色型"
+   },
+   {
+    "name": "黑色型",
+    "gameShareNow": null,
+    "id": "black",
+    "type": 3,
+    "rule": "同一地方有多種顏色",
+    "numbers": "0／8 張",
+    "sources": [
+     {
+      "url": "https://commons.wikimedia.org/wiki/Category:Comaster_schlegelii",
+      "says": "31 張只看到前 8 張：黃 2、綠黑多色 4、淡色 2、黑 0（多為澳洲，同一地點可能重複）"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Comaster_schlegelii",
+      "says": "只列出金黃、淡褐、黑、多色，沒寫哪個多"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": null,
+    "reasoning": "8 張太少、地點也可能重複，不當比例用；四型都有文字依據",
+    "typeName": "個體色型"
+   },
+   {
+    "name": "多色型（綠底，橘白黑環帶）",
+    "gameShareNow": null,
+    "id": "multi",
+    "type": 3,
+    "rule": "同一地方有多種顏色",
+    "numbers": "4／8 張",
+    "sources": [
+     {
+      "url": "https://commons.wikimedia.org/wiki/Category:Comaster_schlegelii",
+      "says": "31 張只看到前 8 張：黃 2、綠黑多色 4、淡色 2、黑 0（多為澳洲，同一地點可能重複）"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Comaster_schlegelii",
+      "says": "只列出金黃、淡褐、黑、多色，沒寫哪個多"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": null,
+    "reasoning": "8 張太少、地點也可能重複，不當比例用；四型都有文字依據",
+    "typeName": "個體色型"
+   }
+  ]
+ },
+ {
+  "key": "crocodile",
+  "name": "博氏孔鯒",
+  "sci": "Cymbacephalus beauforti",
+  "looks": [
+   {
+    "name": "米褐色型",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 3,
+    "rule": "米褐為主",
+    "numbers": "成魚 7／7",
+    "sources": [
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=Cymbacephalus+beauforti",
+      "says": "前 20 筆：米褐 7、灰綠 0、黑色小魚型 5，其餘不可判斷"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/De_Beaufort%27s_flathead",
+      "says": "【沿用上一輪】米到褐為主，有時偏綠到灰"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 1,
+    "reasoning": "樣本 7 隻",
+    "typeName": "個體色型"
+   },
+   {
+    "name": "灰綠型",
+    "gameShareNow": null,
+    "id": "grey-green",
+    "type": 3,
+    "rule": "文字說「有時」",
+    "numbers": "0／7（95% 上限約 35–41%）",
+    "sources": [
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=Cymbacephalus+beauforti",
+      "says": "前 20 筆：米褐 7、灰綠 0、黑色小魚型 5，其餘不可判斷"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/De_Beaufort%27s_flathead",
+      "says": "【沿用上一輪】米到褐為主，有時偏綠到灰"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0,
+    "reasoning": "樣本裡沒有；文字說有時會有，所以不是真的 0，要不要留由 Ken 決定",
+    "typeName": "個體色型"
+   }
+  ]
+ },
+ {
+  "key": "dancer",
+  "name": "血紅六鰓海牛",
+  "sci": "Hexabranchus sanguineus",
+  "looks": [
+   {
+    "name": "橘紅底白點、外套膜捲著（夜裡）",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 3,
+    "rule": "紅白斑駁，深淺連續",
+    "numbers": "沒有計數",
+    "sources": [
+     {
+      "url": "https://en.seaslug.world/species/hexabranchus_lacer",
+      "says": "H. lacer：淡黃到紅、紅紫，多有紅白斑；日本、印度西太平洋、紅海、夏威夷都有"
+     },
+     {
+      "url": "https://en.seaslug.world/species/hexabranchus_sanguineus",
+      "says": "H. sanguineus 模式產地紅海，深紅、外套膜白邊；廣泛的紀錄其實是好幾種；游泳多在夜潛看到，休息時捲著"
+     },
+     {
+      "url": "https://agris.fao.org/search/en/records/67488e137625988a371d79b9",
+      "says": "2023 年把這群拆成五種"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": null,
+    "reasoning": "學名要先決定，才談比例",
+    "typeName": "個體色型"
+   },
+   {
+    "name": "全身鮮紅型",
+    "gameShareNow": null,
+    "id": "red",
+    "type": 4,
+    "rule": "深紅白邊是紅海的 H. sanguineus",
+    "numbers": "沒有計數",
+    "sources": [
+     {
+      "url": "https://en.seaslug.world/species/hexabranchus_lacer",
+      "says": "H. lacer：淡黃到紅、紅紫，多有紅白斑；日本、印度西太平洋、紅海、夏威夷都有"
+     },
+     {
+      "url": "https://en.seaslug.world/species/hexabranchus_sanguineus",
+      "says": "H. sanguineus 模式產地紅海，深紅、外套膜白邊；廣泛的紀錄其實是好幾種；游泳多在夜潛看到，休息時捲著"
+     },
+     {
+      "url": "https://agris.fao.org/search/en/records/67488e137625988a371d79b9",
+      "says": "2023 年把這群拆成五種"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": null,
+    "reasoning": "可能是另一種；台灣有沒有沒查到",
+    "region": {
+     "紅海": "模式產地",
+     "日本": "紀錄到的是 H. lacer",
+     "台灣": "未查到"
+    },
+    "typeName": "地區型"
+   },
+   {
+    "name": "黃底紅斑型",
+    "gameShareNow": null,
+    "id": "yellow",
+    "type": 3,
+    "rule": "H. lacer 從淡黃到紅連續",
+    "numbers": "沒有計數",
+    "sources": [
+     {
+      "url": "https://en.seaslug.world/species/hexabranchus_lacer",
+      "says": "H. lacer：淡黃到紅、紅紫，多有紅白斑；日本、印度西太平洋、紅海、夏威夷都有"
+     },
+     {
+      "url": "https://en.seaslug.world/species/hexabranchus_sanguineus",
+      "says": "H. sanguineus 模式產地紅海，深紅、外套膜白邊；廣泛的紀錄其實是好幾種；游泳多在夜潛看到，休息時捲著"
+     },
+     {
+      "url": "https://agris.fao.org/search/en/records/67488e137625988a371d79b9",
+      "says": "2023 年把這群拆成五種"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": null,
+    "reasoning": "同上",
+    "typeName": "個體色型"
+   }
+  ]
+ },
+ {
+  "key": "dolphin",
+  "name": "長吻飛旋海豚",
+  "sci": "Stenella longirostris",
+  "looks": [
+   {
+    "name": "最普遍的三層色型",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 4,
+    "rule": "東太平洋以外",
+    "numbers": "地區決定",
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Spinner_dolphin",
+      "says": "orientalis 只在熱帶東太平洋；longirostris 在太平洋中部等；roseiventris 在東南亞"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": 1,
+    "reasoning": "台灣是哪個亞種沒查到",
+    "typeName": "地區型"
+   },
+   {
+    "name": "東太平洋型（全身鐵灰）",
+    "gameShareNow": null,
+    "id": "eastern",
+    "type": 4,
+    "rule": "只在熱帶東太平洋",
+    "numbers": "地區決定",
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Spinner_dolphin",
+      "says": "orientalis 只在熱帶東太平洋；longirostris 在太平洋中部等；roseiventris 在東南亞"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": 0,
+    "reasoning": "台灣 0",
+    "region": {
+     "台灣–琉球–菲律賓": "沒有",
+     "珊瑚三角": "沒有",
+     "大堡礁": "沒有",
+     "印度洋": "沒有",
+     "東太平洋": "有"
+    },
+    "typeName": "地區型"
+   }
+  ]
+ },
+ {
+  "key": "domino",
+  "name": "三斑圓雀鯛",
+  "sci": "Dascyllus trimaculatus",
+  "looks": [
+   {
+    "name": "成魚",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 2,
+    "rule": "成魚離開海葵，小群在大珊瑚旁",
+    "numbers": "推算約 52% 以下；照片 59%",
+    "sources": [
+     {
+      "url": "https://mcr.lternet.edu/node/749",
+      "says": "茉莉亞島：幼魚住海葵約一年，成熟後離開；成魚一年損失約 60%"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Threespot_dascyllus",
+      "says": "幼魚住海葵或海膽、枝狀珊瑚旁；成魚小群在大珊瑚頭旁"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Dascyllus%20trimaculatus&facet=lifeStage",
+      "says": "8,168 筆：幼魚 312、成魚 453"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": 0.52,
+    "reasoning": "1 − 0.48",
+    "typeName": "年齡"
+   },
+   {
+    "name": "幼魚",
+    "gameShareNow": null,
+    "id": "juv",
+    "type": 2,
+    "rule": "幼魚住海葵",
+    "numbers": "推算至少 48%；照片上限 312／765 = 41%、下限 3.8%",
+    "sources": [
+     {
+      "url": "https://mcr.lternet.edu/node/749",
+      "says": "茉莉亞島：幼魚住海葵約一年，成熟後離開；成魚一年損失約 60%"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Threespot_dascyllus",
+      "says": "幼魚住海葵或海膽、枝狀珊瑚旁；成魚小群在大珊瑚頭旁"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Dascyllus%20trimaculatus&facet=lifeStage",
+      "says": "8,168 筆：幼魚 312、成魚 453"
+     }
+    ],
+    "confidence": "derived",
+    "recommended": 0.48,
+    "reasoning": "幼魚期約 1 年，成魚平均再活 1／−ln(0.4) = 1.09 年，所以整體至少 1／2.09。放法要跟海葵：海葵上全是幼魚，珊瑚頭旁全是成魚",
+    "habitat": "anemone",
+    "typeName": "年齡"
+   }
+  ]
+ },
+ {
+  "key": "eagle",
+  "name": "眼斑鷂鱝",
+  "sci": "Aetobatus ocellatus",
+  "looks": [
+   {
+    "name": "深綠灰色、白點",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 3,
+    "rule": "深綠灰為主",
+    "numbers": "沒有計數",
+    "sources": [
+     {
+      "url": "https://fishesofaustralia.net.au/home/species/2034",
+      "says": "背面深綠灰，有些幾乎黑或帶粉紅；沒有比例"
+     },
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=Aetobatus+ocellatus",
+      "says": "前 20 筆：水下的都偏藍或只看到腹面，背色判斷不了"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": null,
+    "reasoning": "只有文字",
+    "typeName": "個體色型"
+   },
+   {
+    "name": "接近黑色的",
+    "gameShareNow": null,
+    "id": "blackish",
+    "type": 3,
+    "rule": "「有些」接近黑",
+    "numbers": "沒有計數",
+    "sources": [
+     {
+      "url": "https://fishesofaustralia.net.au/home/species/2034",
+      "says": "背面深綠灰，有些幾乎黑或帶粉紅；沒有比例"
+     },
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=Aetobatus+ocellatus",
+      "says": "前 20 筆：水下的都偏藍或只看到腹面，背色判斷不了"
+     }
+    ],
+    "confidence": "wording",
+    "recommended": null,
+    "reasoning": "只有文字，照片也判斷不了",
+    "typeName": "個體色型"
+   }
+  ]
+ },
+ {
+  "key": "emperor",
+  "name": "背紋蓋刺魚",
+  "sci": "Pomacanthus imperator",
+  "looks": [
+   {
+    "name": "成魚",
+    "gameShareNow": null,
+    "id": "main",
+    "type": 2,
+    "rule": "8～12 公分以上",
+    "numbers": "其餘",
+    "sources": [
+     {
+      "url": "https://aquarium.org/?p=22368",
+      "says": "約 8～12 公分換成成魚花紋"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Emperor_angelfish",
+      "says": "幼魚在岩棚下、礁洞、半遮蔽的水道和外礁平台"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Pomacanthus%20imperator&facet=lifeStage",
+      "says": "5,930 筆：幼魚 389、成魚 260"
+     },
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=Pomacanthus+imperator",
+      "says": "前 20 筆：幼魚花紋 9、成魚 10、不確定 1，照片明顯偏愛幼魚"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.934,
+    "reasoning": "1 − 幼魚下限",
+    "typeName": "年齡"
+   },
+   {
+    "name": "幼魚（藍底白圈紋）",
+    "gameShareNow": null,
+    "id": "juvenile",
+    "type": 2,
+    "rule": "同一片礁，但躲在岩棚下和洞裡",
+    "numbers": "8～12 公分以下；下限 6.6%、上限 60%",
+    "sources": [
+     {
+      "url": "https://aquarium.org/?p=22368",
+      "says": "約 8～12 公分換成成魚花紋"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Emperor_angelfish",
+      "says": "幼魚在岩棚下、礁洞、半遮蔽的水道和外礁平台"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=0&scientificName=Pomacanthus%20imperator&facet=lifeStage",
+      "says": "5,930 筆：幼魚 389、成魚 260"
+     },
+     {
+      "url": "https://fishpix.kahaku.go.jp/fishimage-e/search?START=1&SPECIES=Pomacanthus+imperator",
+      "says": "前 20 筆：幼魚花紋 9、成魚 10、不確定 1，照片明顯偏愛幼魚"
+     }
+    ],
+    "confidence": "photo",
+    "recommended": 0.066,
+    "reasoning": "只有少數紀錄有標年齡，標的人偏愛標幼魚；沒標的全當成魚就是下限，只看有標的就是上限。照片樣本偏向顯眼的樣子。取下限",
+    "habitat": "ledges and holes",
+    "typeName": "年齡"
+   }
+  ]
+ }
+]

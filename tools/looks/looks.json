@@ -6,11 +6,14 @@
  },
  "anthias": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.865,
+   "source": "measured｜雌多雄少，一群裡雄魚只佔一小部分。"
   },
   "male": {
    "type": "sex",
-   "share": 0.12
+   "share": 0.135,
+   "source": "measured｜一隻雄魚配 5～10 隻雌魚。"
   }
  },
  "bait": {
@@ -35,10 +38,15 @@
  },
  "bcuda": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "derived｜礁區看到的是離開育幼場的魚。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：紅樹林、海草床；lengthCm：標準體長約 30 以下",
+   "source": "derived｜幼魚住紅樹林、海草床。"
   }
  },
  "bfly": {
@@ -49,14 +57,19 @@
  "bicolor": {
   "main": {
    "type": "main",
-   "share": 0.29
+   "share": 0.285,
+   "source": "measured｜一雄多雌，先雌後雄。"
   },
   "initial-female": {
    "type": "sex",
-   "share": 0.71
+   "share": 0.665,
+   "source": "measured｜一雄多雌，先雌後雄。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0.05,
+   "condition": "habitat：茂密珊瑚、碎石和藻類間",
+   "source": "photo｜和成魚同在珊瑚礁，但躲在茂密珊瑚和碎石間。"
   }
  },
  "bicolorangel": {
@@ -71,58 +84,90 @@
  },
  "birdwrasse": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.18,
+   "source": "photo｜先雌後雄，雄魚佔領域、雌魚在領域間走動。"
   },
   "female": {
-   "type": "sex"
+   "type": "sex",
+   "share": 0.82,
+   "source": "photo｜先雌後雄，雄魚佔領域、雌魚在領域間走動。"
   }
  },
  "blotchedray": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.88,
+   "source": "photo｜底色連續變化，不是兩種分開的型。"
   },
   "grey-brown": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.12,
+   "source": "photo｜底色連續變化，不是兩種分開的型。"
   }
  },
  "bluedevil": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.8,
+   "source": "photo｜一雄或少數雄魚配幾隻雌魚。"
   },
   "male": {
-   "type": "sex"
+   "type": "sex",
+   "share": 0.2,
+   "source": "photo｜雄魚少數；尾巴顏色看地區。"
   }
  },
  "bluefin": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "derived｜長大才往較深的礁移。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：海灣、潟湖、河口；lengthCm：16 以下",
+   "source": "derived｜住海灣、潟湖、河口和淺礁。"
   }
  },
  "bluering": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "derived｜沒被打擾時環藏著。"
   },
   "alarm": {
    "type": "state",
-   "state": true
+   "state": true,
+   "trigger": "trigger：被靠近或碰觸；先不動偽裝，被識破才亮環；duration：0.3–0.5 秒亮起，亮多久沒查到；who：雌雄沒查到",
+   "source": "derived｜被打擾才亮：先靜止偽裝，被識破才亮環。"
   }
  },
  "bluetang": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.986,
+   "source": "photo｜白天的太平洋型成魚。"
   },
   "indian-ocean": {
-   "type": "morph"
+   "type": "region",
+   "share": 0,
+   "condition": "region：印度洋中西部",
+   "source": "wording｜只在印度洋中西部。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0.014,
+   "condition": "habitat：枝狀珊瑚間",
+   "source": "photo｜成群躲在枝狀珊瑚，和成魚同在礁區。"
   },
   "night": {
    "type": "state",
-   "when": "night"
+   "when": "night",
+   "condition": "timeOfDay：夜",
+   "trigger": "trigger：天黑；duration：整晚；who：雌雄都會",
+   "source": "wording｜天黑後藍色變淡。"
   }
  },
  "bluewhale": {
@@ -132,10 +177,15 @@
  },
  "bohar": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.994,
+   "source": "photo｜長大後離開淺水。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0.006,
+   "condition": "depthM：9 以淺，有遮蔽的珊瑚旁",
+   "source": "photo｜幼魚在 9 公尺以淺、有遮蔽的珊瑚旁。"
   }
  },
  "box": {
@@ -155,20 +205,27 @@
  },
  "bullethead": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.25,
+   "source": "derived｜先雌後雄；終期相是少數，外側的礁較多。"
   },
   "initial": {
-   "type": "sex"
+   "type": "sex",
+   "share": 0.75,
+   "source": "derived｜先雌後雄；終期相是少數，外側的礁較多（含少數初期相雄魚）。"
   }
  },
  "bump": {
   "main": {
    "type": "main",
-   "share": 0.994
+   "share": 0.994,
+   "source": "measured｜外礁幾乎都是成魚。"
   },
   "juvenile": {
    "type": "age",
-   "share": 0.006
+   "share": 0.006,
+   "condition": "habitat：有遮蔽的潟湖；外礁用 0.6%",
+   "source": "measured｜育幼場在潟湖。"
   }
  },
  "cardinal": {
@@ -178,59 +235,91 @@
  },
  "catfish": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "condition": "lengthCm：16.9 以下，成球",
+   "source": "derived｜成球的是幼魚，條紋鮮明。"
   },
   "large-adult": {
-   "type": "age"
+   "type": "size",
+   "share": 0,
+   "condition": "lengthCm：大於 16.9；單獨或小群，白天在岩棚下",
+   "source": "derived｜大隻的條紋變淡，單獨或小群，白天躲岩棚下。"
   }
  },
  "clam": {
   "main": {
    "type": "main",
-   "share": 0.31
+   "share": 0.31,
+   "condition": "lengthCm：10 以下；10 以上 0／15",
+   "source": "derived｜藍色隨大小和深度變：小的、較深的多，10 公分以上沒有。",
+   "note": "照身長：10 公分以下藍 31%、褐 69%，10 公分以上全是褐色型"
   },
   "brown": {
-   "type": "morph",
-   "share": 0.69
+   "type": "size",
+   "share": 0.69,
+   "condition": "lengthCm：10 以下 0.69；10 以上全部",
+   "source": "derived｜藍色隨大小和深度變：小的、較深的多，10 公分以上沒有。"
   },
   "green": {
-   "type": "morph"
+   "type": "morph",
+   "source": "none｜論文把綠色併在褐色類，沒有單獨的數字。"
   }
  },
  "clarkii": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.71,
+   "source": "measured｜橘腹黑背；看海葵種類。"
   },
   "dark": {
    "type": "morph",
-   "share": 0.29
+   "share": 0.29,
+   "condition": "host：多和地毯海葵屬（Stichodactyla）在一起；0.29 是不分海葵的平均",
+   "source": "measured｜跟海葵走：地毯海葵屬（Stichodactyla）的魚多半是黑的。"
   },
   "whitetail": {
-   "type": "sex"
+   "type": "sex",
+   "share": 0,
+   "source": "derived｜一個海葵群只有最大的一隻是雌魚；尾色看地區。"
   }
  },
  "cleaner": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.992,
+   "source": "photo｜成魚成對或一雄多雌。"
   },
   "juv": {
-   "type": "age"
+   "type": "age",
+   "share": 0.008,
+   "source": "photo｜和成魚同一塊礁。"
   }
  },
  "clown": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜達爾文以外都是橘色。"
   },
   "black": {
-   "type": "morph"
+   "type": "region",
+   "share": 0,
+   "condition": "region：澳洲達爾文一帶",
+   "source": "wording｜只在澳洲達爾文一帶。"
   }
  },
  "cobia": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "derived｜礁區看到大魚。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：外海，之後近岸和河口；lengthCm：4.5–14",
+   "source": "derived｜小幼魚在外海，4.5～14 公分的在近岸和河口。"
   }
  },
  "cone": {
@@ -240,74 +329,119 @@
  },
  "convict": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜夏威夷以外的型。"
   },
   "hawaii": {
-   "type": "morph"
+   "type": "region",
+   "share": 0,
+   "condition": "region：夏威夷",
+   "source": "wording｜只在夏威夷。"
   },
   "settler": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：潮池和很淺的水；lengthCm：2.2–2.95，不到 1 天",
+   "source": "derived｜只維持不到一天，而且在潮池和很淺的水。"
   }
  },
  "coralbeauty": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.72,
+   "source": "photo｜橘紋連續變化。"
   },
   "faint": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.28,
+   "source": "photo｜橘紋由濃到淡連續。"
   }
  },
  "coraltrout": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.06,
+   "condition": "depthM：越深越紅；從幾公尺開始沒查到",
+   "source": "photo｜越深越紅；而且能很快變色。"
   },
   "olive-brown": {
-   "type": "morph"
+   "type": "size",
+   "share": 0.94,
+   "condition": "depthM：淺水",
+   "source": "photo｜淺水的偏暗。"
   }
  },
  "cornet": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜白天的樣子。"
   },
   "night": {
    "type": "state",
-   "when": "night"
+   "when": "night",
+   "condition": "timeOfDay：夜",
+   "trigger": "trigger：天黑；白天也能隨意變，多常沒查到；duration：整晚；who：沒查到",
+   "source": "wording｜天黑後換成寬橫帶。"
   }
  },
  "cots": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "none｜隨食物或地區，同一地方各多少沒有資料。"
   },
   "green-yellow": {
-   "type": "morph"
+   "type": "region",
+   "share": 0,
+   "source": "none｜隨食物或地區，同一地方各多少沒有資料。"
   },
   "red-grey": {
-   "type": "morph"
+   "type": "region",
+   "share": 0,
+   "source": "none｜隨食物或地區，同一地方各多少沒有資料。"
   }
  },
  "cowfish": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.4,
+   "source": "photo｜黃到橄欖連續變化。"
   },
   "olive": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.5,
+   "source": "photo｜黃到橄欖連續變化。"
   },
   "orange": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.1,
+   "source": "photo｜黃到橄欖連續變化。"
   }
  },
  "cowrie": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0,
+   "trigger": "trigger：夜間活動時外套膜伸出來包住殼；被碰會縮回；duration：夜間活動期；who：沒查到",
+   "source": "wording｜晚上活動時外套膜包住殼。"
   },
   "shell": {
-   "type": "morph"
+   "type": "state",
+   "share": 1,
+   "trigger": "trigger：白天，或被碰到時外套膜縮回；duration：白天；who：沒查到",
+   "source": "wording｜白天縮著露出殼。"
   },
   "dark": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "wording｜斑點殼的一個極端。"
   },
   "pale": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "wording｜斑點殼的一個極端。"
   }
  },
  "crab": {
@@ -317,24 +451,36 @@
  },
  "crinoid": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜同一地方有多種顏色。"
   },
   "pale": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "wording｜同一地方有多種顏色。"
   },
   "black": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "wording｜同一地方有多種顏色。"
   },
   "multi": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "wording｜同一地方有多種顏色。"
   }
  },
  "crocodile": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "photo｜米褐為主。"
   },
   "grey-green": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "photo｜文字說「有時」。"
   }
  },
  "ctrig": {
@@ -359,13 +505,20 @@
  },
  "dancer": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜紅白斑駁，深淺連續。"
   },
   "red": {
-   "type": "morph"
+   "type": "region",
+   "share": 0,
+   "condition": "region：紅海是模式產地；台灣有沒有沒查到",
+   "source": "wording｜深紅白邊是紅海的 H. sanguineus。"
   },
   "yellow": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "wording｜H. lacer 從淡黃到紅連續。"
   }
  },
  "dogtooth": {
@@ -375,42 +528,66 @@
  },
  "dolphin": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜東太平洋以外。"
   },
   "eastern": {
-   "type": "morph"
+   "type": "region",
+   "share": 0,
+   "condition": "region：熱帶東太平洋",
+   "source": "wording｜只在熱帶東太平洋。"
   }
  },
  "domino": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.52,
+   "condition": "habitat：大珊瑚頭旁",
+   "source": "derived｜成魚離開海葵，小群在大珊瑚旁。"
   },
   "juv": {
-   "type": "age"
+   "type": "age",
+   "share": 0.48,
+   "condition": "habitat：海葵上（也在海膽、枝狀珊瑚旁）",
+   "source": "derived｜幼魚住海葵。"
   }
  },
  "eagle": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜深綠灰為主。"
   },
   "blackish": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "wording｜「有些」接近黑。"
   }
  },
  "emperor": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.934,
+   "source": "photo｜8～12 公分以上。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0.066,
+   "condition": "habitat：岩棚下和洞裡",
+   "source": "photo｜同一片礁，但躲在岩棚下和洞裡。"
   }
  },
  "f2_undulatedmoray": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.91,
+   "source": "photo｜每隻本來就不同，這一型是：深底、淡色細網紋。"
   },
   "pale": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.09,
+   "source": "photo｜每隻本來就不同，這一型是：淺底型；唯一一筆只拍到頭，偏黃綠。"
   }
  },
  "falsecleaner": {
@@ -420,10 +597,15 @@
  },
  "farmer": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜平常的樣子；公母都一樣。"
   },
   "court": {
-   "type": "sex"
+   "type": "state",
+   "state": true,
+   "trigger": "trigger：產卵期清晨雌魚來產卵；當天早上和前一天早晚求偶較多；duration：每次多久沒查到；who：雄魚",
+   "source": "wording｜只有求偶的公魚，短時間。母魚清晨到公魚的領域產卵，公魚在當天早上、前一天早晚求偶較多，之後護卵到孵化。"
   }
  },
  "firegoby": {
@@ -448,28 +630,47 @@
  },
  "foxface": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜白天平常的樣子。"
   },
   "alarm": {
    "type": "state",
-   "state": true
+   "state": true,
+   "trigger": "trigger：受威脅；duration：很快變深褐，維持多久、多近會變沒查到；who：全部",
+   "source": "wording｜受威脅時很快變成深褐色。"
   }
  },
  "frog": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "trigger": "trigger：停在同色的背景（海綿、珊瑚）上；duration：幾天到幾週慢慢變；who：全部",
+   "source": "photo｜體色跟著停的背景走，換了背景幾天到幾週才變，不是固定的個體色型。",
+   "note": "照背景：停在什麼顏色上就慢慢變成什麼顏色；背景還不能決定顏色之前只出主要樣子"
   },
   "orange": {
-   "type": "morph"
+   "type": "state",
+   "state": true,
+   "trigger": "trigger：停在同色的背景（海綿、珊瑚）上；duration：幾天到幾週慢慢變；who：全部",
+   "source": "photo｜體色跟著停的背景走，換了背景幾天到幾週才變，不是固定的個體色型。"
   },
   "red": {
-   "type": "morph"
+   "type": "state",
+   "state": true,
+   "trigger": "trigger：停在同色的背景（海綿、珊瑚）上；duration：幾天到幾週慢慢變；who：全部",
+   "source": "photo｜體色跟著停的背景走，換了背景幾天到幾週才變，不是固定的個體色型。"
   },
   "green": {
-   "type": "morph"
+   "type": "state",
+   "state": true,
+   "trigger": "trigger：停在同色的背景（海綿、珊瑚）上；duration：幾天到幾週慢慢變；who：全部",
+   "source": "photo｜體色跟著停的背景走，換了背景幾天到幾週才變，不是固定的個體色型。"
   },
   "black": {
-   "type": "morph"
+   "type": "state",
+   "state": true,
+   "trigger": "trigger：停在同色的背景（海綿、珊瑚）上；duration：幾天到幾週慢慢變；who：全部",
+   "source": "photo｜體色跟著停的背景走，換了背景幾天到幾週才變，不是固定的個體色型。"
   }
  },
  "fusilier": {
@@ -484,24 +685,39 @@
  },
  "ghostpipe": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.79,
+   "source": "photo｜每隻本來就不同，這一型是：紅白相間。"
   },
   "black": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.14,
+   "source": "photo｜每隻本來就不同，這一型是：黑色型。"
   },
   "clear": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.07,
+   "source": "photo｜每隻本來就不同，這一型是：半透明偏黃。"
   }
  },
  "giantgr": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "condition": "lengthCm：標準體長 90 以上",
+   "source": "wording｜90–165 公分（標準體長）深褐；180–250 灰褐到深褐。"
   },
   "subadult": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "lengthCm：標準體長 25–60",
+   "source": "none｜25–60 公分（標準體長）：黑底加白黃斑。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：礁石縫裡；lengthCm：標準體長 15 以下",
+   "source": "wording｜15 公分（標準體長）以下：黃底三塊黑；躲在礁石裡，很少看到。"
   }
  },
  "glass": {
@@ -511,14 +727,22 @@
  },
  "goat": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜白天的樣子；白天成大群休息。"
   },
   "night": {
    "type": "state",
-   "when": "night"
+   "when": "night",
+   "condition": "timeOfDay：夜",
+   "trigger": "trigger：天黑；duration：整晚；夜裡佔幾成沒查到；who：全部",
+   "source": "wording｜不規則寬紅斑，晚上特別常見；夜裡散到沙地覓食。"
   },
   "indian-mimic": {
-   "type": "morph"
+   "type": "region",
+   "share": 0,
+   "condition": "region：印度洋",
+   "source": "wording｜印度洋（紅海到莫三比克、模里西斯）的個體能變成黃底藍線，模仿四線笛鯛。"
   }
  },
  "goby": {
@@ -528,10 +752,15 @@
  },
  "golden": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "photo｜成魚銀色、橫帶淡掉。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：跟著鯊魚、大魚、水母（研究的建議，不是量到的比例）；lengthCm：12–37.7 的標本都有橫帶",
+   "source": "photo｜亮黃底黑橫帶，常跟著大魚；12 公分到 37.7 公分的標本都有帶。"
   }
  },
  "greathammer": {
@@ -541,86 +770,127 @@
  },
  "greenchromis": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜平常的藍綠色。"
   },
   "breeding": {
-   "type": "sex"
+   "type": "state",
+   "state": true,
+   "trigger": "trigger：求偶跳（signal jump），同一群同時產卵；duration：護卵 2–3 天；護卵期間是不是一直黃沒查到；who：佔巢的雄魚",
+   "source": "wording｜公魚在求偶跳（signal jump）時變黃，胸鰭出現黑區；一個巢有幾隻母魚產卵；公魚護卵 2–3 天到孵化；同一群同時產卵。"
   }
  },
  "grey": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜太平洋的樣子：第一背鰭沒有明顯白邊。"
   },
   "white-dorsal-edge": {
-   "type": "morph"
+   "type": "region",
+   "share": 0,
+   "condition": "region：西印度洋、紅海",
+   "source": "wording｜西印度洋、紅海的族群。"
   }
  },
  "grouper": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜成魚：潟湖尖礁、水道、外礁坡。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：海草床；lengthCm：8 以下",
+   "source": "wording｜約 8 公分以下，住海草床。"
   }
  },
  "gt": {
   "main": {
    "type": "main",
-   "share": 0.58
+   "share": 0.58,
+   "source": "measured｜母魚，加上沒變黑的公魚。"
   },
   "dark-male": {
    "type": "sex",
-   "share": 0.42
+   "share": 0.42,
+   "condition": "lengthCm：50 以上",
+   "source": "measured｜50 公分以上的公魚暗灰到全黑。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：河口、混濁內灣、有遮蔽的潟湖",
+   "source": "wording｜河口、混濁內灣；塞席爾的 60 公分以下待在有遮蔽的環礁內。"
   }
  },
  "gurnard": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜胸鰭平常貼著身體。"
   },
   "spread": {
    "type": "state",
-   "state": true
+   "state": true,
+   "trigger": "trigger：受擾（潛水員靠近）；duration：很快張開，常在游走前收回；距離和秒數沒查到；who：全部",
+   "source": "wording｜受擾時很快張開，常再收起來、快速游走。"
   }
  },
  "hammer": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "derived｜台灣東北部：公 198、母 210 公分（全長）成熟。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：近岸淺水育幼場",
+   "source": "wording｜出生 31–57 公分，頭兩年在近岸淺水育幼場。"
   }
  },
  "harlequinsweet": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.79,
+   "condition": "habitat：潟湖、淺礁用這個比例；外礁坡用 1",
+   "source": "photo｜成魚：白底密斑；較深，在岩棚下、洞裡。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0.21,
+   "condition": "habitat：潟湖、淺礁；外礁坡 0",
+   "source": "photo｜褐底大白斑；7–8 公分以下，住潟湖。"
   }
  },
  "hawksbill": {
   "main": {
    "type": "main",
-   "share": 0.33
+   "share": 0.096,
+   "source": "photo｜每隻本來就不同，這一型是：琥珀放射紋。"
   },
   "black-speckled": {
    "type": "morph",
-   "share": 0.25
+   "share": 0.576,
+   "source": "photo｜每隻本來就不同，這一型是：深底、淡斑或淡條紋。"
   },
   "red-brown-cloud": {
    "type": "morph",
-   "share": 0.2
+   "share": 0,
+   "source": "photo｜每隻本來就不同，這一型是：紅褐雲斑。"
   },
   "red-algae": {
    "type": "morph",
-   "share": 0.1
+   "share": 0.288,
+   "source": "photo｜每隻本來就不同，這一型是：殼上長藻。巴布亞紐幾內亞查過的 9 隻全部有大片紅藻。"
   },
   "adult-dark": {
    "type": "age",
-   "share": 0.12
+   "share": 0.04,
+   "source": "measured｜成龜：外礁覓食場幾乎都是未成熟。"
   }
  },
  "hermit": {
@@ -630,10 +900,16 @@
  },
  "honeycomb": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.5,
+   "condition": "habitat：清澈的礁區只出這個；不分水質時 0.5",
+   "source": "photo｜白底黑斑；清澈礁區黑色比較少。"
   },
   "dark-net": {
-   "type": "morph"
+   "type": "size",
+   "share": 0.5,
+   "condition": "habitat：混濁的水、較小的個體",
+   "source": "photo｜黑底白網；混濁水裡黑色比較多，花紋也隨體型變。"
   }
  },
  "humbug": {
@@ -643,10 +919,14 @@
  },
  "humpback": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.08,
+   "source": "measured｜腹面有較多白的（第 2、3 級）在琉球是少數。"
   },
   "black": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.92,
+   "source": "measured｜琉球的鯨九成二是同一級（第 1 級）；「第 1 級最深」是推論，原書圖 19 還沒看到。"
   }
  },
  "i1_bandedcoral": {
@@ -656,10 +936,14 @@
  },
  "i1_boxer": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.11,
+   "source": "photo｜每隻本來就不同，這一型是：褐／紅褐色塊。"
   },
   "orange": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.89,
+   "source": "photo｜每隻本來就不同，這一型是：白／奶油底橘斑。"
   }
  },
  "i1_coconutoctopus": {
@@ -669,41 +953,62 @@
  },
  "i1_emperorshrimp": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.5,
+   "source": "photo｜每隻本來就不同，這一型是：橘紅底，白帶或小塊白。"
   },
   "white": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.5,
+   "source": "photo｜每隻本來就不同，這一型是：整個背都白；有來源說白色素白天會擴張。"
   },
   "yellow": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "photo｜每隻本來就不同，這一型是：黃色型：非常少見。"
   }
  },
  "i1_flamboyant": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜野外幾乎一直是保護色。"
   },
   "alarm": {
    "type": "state",
-   "state": true
+   "state": true,
+   "trigger": "trigger：潛水員靠太近、求偶、雄的互鬥；duration：約 0.7 秒變完；求偶一次 6–52 分鐘；who：雌雄沒分",
+   "source": "wording｜求偶、公的互鬥、有東西（像潛水員）靠太近時亮出；約 0.7 秒變完；求偶一次 6–52 分鐘。"
   }
  },
  "i1_harlequin": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.2,
+   "source": "photo｜粉紫斑、黃邊的主要在太平洋中部和東部，台灣照片裡是少數。"
   },
   "red": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.1,
+   "source": "photo｜每隻本來就不同，這一型是：紅斑。"
   },
   "brown": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.7,
+   "source": "photo｜褐斑藍邊的主要在印度洋和西太平洋，台灣照片裡最多。"
   }
  },
  "i1_mimicoctopus": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0,
+   "trigger": "trigger：遇到威脅，模仿有毒的動物；duration：沒查到；who：全部",
+   "source": "wording｜褐白橫紋：模仿、威嚇時。"
   },
   "plain-brown": {
-   "type": "morph"
+   "type": "state",
+   "share": 1,
+   "source": "wording｜平常淺褐色。"
   }
  },
  "i1_nautilus": {
@@ -713,80 +1018,125 @@
  },
  "i1_porcelain": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.82,
+   "source": "photo｜每隻本來就不同，這一型是：紅斑。"
   },
   "purple": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.18,
+   "source": "photo｜每隻本來就不同，這一型是：深褐到紫的斑。"
   }
  },
  "i2_chocchip": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.23,
+   "source": "photo｜每隻本來就不同，這一型是：紅褐。"
   },
   "tan": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.54,
+   "source": "photo｜每隻本來就不同，這一型是：淡黃褐、米白、淡粉。"
   },
   "orange": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.23,
+   "source": "photo｜每隻本來就不同，這一型是：橘到橘紅。"
   }
  },
  "i2_cushion": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.36,
+   "source": "photo｜體色每隻不同；台灣照片裡橘到紅褐的比綠褐的少。"
   },
   "green-brown": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.64,
+   "source": "photo｜每隻本來就不同，這一型是：綠到綠褐。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：石頭下、潮間帶、夜裡；lengthCm：直徑約 9 以下",
+   "source": "wording｜扁平星形；直徑約 9 公分變成墊子形。隱蔽、多半夜裡活動；關島找了兩年只偶爾看到。"
   }
  },
  "i2_fireurchin": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.58,
+   "source": "photo｜每隻本來就不同，這一型是：紅。"
   },
   "brown": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.25,
+   "source": "photo｜每隻本來就不同，這一型是：褐。"
   },
   "purple": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "photo｜每隻本來就不同，這一型是：紫（底色）。"
   },
   "orange": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.17,
+   "source": "photo｜每隻本來就不同，這一型是：橘。"
   }
  },
  "i2_giantclam": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.4,
+   "source": "photo｜每隻本來就不同，這一型是：金褐／黃褐。"
   },
   "green": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.2,
+   "source": "photo｜每隻本來就不同，這一型是：綠。"
   },
   "blue-purple": {
-   "type": "morph"
+   "type": "size",
+   "share": 0.4,
+   "condition": "lengthCm：大型個體；幾公分沒查到",
+   "source": "photo｜個體越大、亮點越多，看起來越藍紫。"
   }
  },
  "i2_slatepencil": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.55,
+   "source": "photo｜每隻本來就不同，這一型是：紅。"
   },
   "brown": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.18,
+   "source": "photo｜每隻本來就不同，這一型是：褐／橘褐。"
   },
   "purple": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.27,
+   "source": "photo｜每隻本來就不同，這一型是：紫到近黑。"
   },
   "night": {
    "type": "state",
-   "when": "night"
+   "when": "night",
+   "condition": "timeOfDay：夜",
+   "trigger": "trigger：天黑；duration：整晚；who：紅色型",
+   "source": "wording｜紅刺夜裡變成粉白色。"
   }
  },
  "i3_annaslug": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "photo｜每隻本來就不同，這一型是：藍底、橘黃邊明顯。"
   },
   "grey": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "photo｜每隻本來就不同，這一型是：灰藍、橘邊很淡。"
   }
  },
  "i3_chironex": {
@@ -796,57 +1146,88 @@
  },
  "i3_kubaryana": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.82,
+   "source": "photo｜每隻本來就不同，這一型是：綠色縱紋（含斷續的紋）。"
   },
   "bumps": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.18,
+   "source": "photo｜每隻本來就不同，這一型是：綠點／突起。"
   },
   "pink": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "photo｜每隻本來就不同，這一型是：橘粉斑。"
   }
  },
  "i3_magnifica": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.78,
+   "source": "photo｜每隻本來就不同，這一型是：紫。"
   },
   "white": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "photo｜每隻本來就不同，這一型是：白。"
   },
   "darkred": {
-   "type": "morph"
+   "type": "region",
+   "share": 0,
+   "condition": "region：紅海、亞丁灣",
+   "source": "wording｜暗紅：紅海、亞丁灣通常是這色。"
   },
   "blue": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "photo｜每隻本來就不同，這一型是：藍。"
   },
   "green": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.22,
+   "source": "photo｜每隻本來就不同，這一型是：淡綠到灰綠。"
   }
  },
  "i3_mastigias": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "photo｜體色主要來自共生藻，每隻不同；看得清的照片都是金褐到橘褐，沒有橄欖綠。"
   },
   "blue": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "photo｜體色主要來自共生藻，每隻不同；照片裡沒看到藍綠的。"
   }
  },
  "i3_physalia": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.83,
+   "source": "photo｜每隻本來就不同，這一型是：浮囊透明、邊緣和觸手藍色。"
   },
   "purple": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.17,
+   "source": "photo｜每隻本來就不同，這一型是：浮囊淡淡的紫色。"
   },
   "pink": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "photo｜每隻本來就不同，這一型是：粉紅。"
   }
  },
  "i3_quadricolor": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.92,
+   "source": "photo｜每隻本來就不同，這一型是：褐、綠、米白都算這一型。"
   },
   "red": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.08,
+   "source": "photo｜每隻本來就不同，這一型是：整叢鮮橘紅。"
   }
  },
  "i3_triton": {
@@ -856,71 +1237,108 @@
  },
  "idol": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "derived｜白天的顏色。"
   },
   "night": {
    "type": "state",
-   "when": "night"
+   "when": "night",
+   "condition": "timeOfDay：夜",
+   "trigger": "trigger：天黑，日落後約 15 分鐘起；duration：到日出前約 25 分鐘；who：全部",
+   "source": "derived｜天黑後變色，貼著岩石或珊瑚停著、保持警覺；同一隻每天都變，不是個體差異。"
   }
  },
  "jack": {
   "main": {
    "type": "main",
-   "share": 0.97
+   "share": 1,
+   "source": "derived｜平常的銀色。"
   },
   "courting-male": {
-   "type": "sex",
-   "share": 0.03
+   "type": "state",
+   "state": true,
+   "trigger": "trigger：大群聚集產卵，成對離開魚群時；duration：不到 1 秒變黑，產完歸隊；維持多久沒查到；who：成對裡下面那隻雄魚；season：滿月到下弦；台灣的月份沒查到；extent：產卵群裡同時約 2–6%",
+   "source": "derived｜產卵群裡成對離開魚群時，下面那隻不到 1 秒全身變黑，產完歸隊。"
   }
  },
  "jelly": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "photo｜生殖腺顏色每隻不同，紫色的在照片裡是少數，多數是白色或透明。"
   },
   "pink": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "photo｜每隻本來就不同，這一型是：粉紅。"
   }
  },
  "koran": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜成魚在珊瑚多的沿岸礁。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：岸邊淺而有遮蔽的地方；lengthCm：8–16 之間換色",
+   "source": "wording｜幼魚在淺而有遮蔽的地方，8–16 公分之間慢慢換成成魚色。"
   }
  },
  "kuda": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.73,
+   "source": "photo｜每隻本來就不同，這一型是：深褐、灰褐。"
   },
   "yellow": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.19,
+   "source": "photo｜每隻本來就不同，這一型是：黃到橘黃。"
   },
   "cream": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.04,
+   "source": "photo｜每隻本來就不同，這一型是：乳白帶斑。"
   },
   "reddish": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.04,
+   "source": "photo｜每隻本來就不同，這一型是：紅。"
   }
  },
  "leaf": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.52,
+   "source": "photo｜每隻本來就不同，這一型是：黃（含黃褐）。"
   },
   "white": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.3,
+   "source": "photo｜每隻本來就不同，這一型是：白到奶油色，有些帶一點粉。"
   },
   "pink": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "photo｜每隻本來就不同，這一型是：明顯粉紅。"
   },
   "red": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.03,
+   "source": "photo｜每隻本來就不同，這一型是：紅。"
   },
   "brown": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.09,
+   "source": "photo｜每隻本來就不同，這一型是：褐到近黑。"
   },
   "green": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.06,
+   "source": "photo｜每隻本來就不同，這一型是：黃綠。"
   }
  },
  "lemon": {
@@ -930,15 +1348,22 @@
  },
  "linedsurgeon": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "derived｜平常的顏色。"
   },
   "excited": {
    "type": "state",
-   "state": true
+   "state": true,
+   "trigger": "trigger：別的魚進入地盤，追趕時；duration：單次多久沒查到；守地盤最多佔白天 10%；who：佔地盤的個體",
+   "source": "derived｜趕走入侵者時顏色變深、尾鰭由黑變白。"
   },
   "night": {
    "type": "state",
-   "when": "night"
+   "when": "night",
+   "condition": "timeOfDay：夜",
+   "trigger": "trigger：天黑，躲進縫裡睡；duration：整晚；who：全部",
+   "source": "wording｜夜裡顏色變淡，躲進深的縫裡睡。"
   }
  },
  "lion": {
@@ -963,45 +1388,69 @@
  },
  "lyretail": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.62,
+   "condition": "depthM：越深越紅；從幾公尺開始沒查到",
+   "source": "photo｜越深越紅。"
   },
   "yellow-brown": {
-   "type": "morph"
+   "type": "size",
+   "share": 0.16,
+   "condition": "depthM：淺水",
+   "source": "photo｜淺水的偏褐，和紅色是連續變化。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0.22,
+   "condition": "lengthCm：標準體長約 10–25",
+   "source": "photo｜標準長約 10–25 公分身上有黑帶；7 公分以下沒有。"
   }
  },
  "mahi": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.35,
+   "source": "measured｜雌雄比由漁獲數出來，雄魚約三分之一；包含還沒長出高額頭的小隻，所以是高額頭雄魚的上限。"
   },
   "female": {
-   "type": "sex"
+   "type": "sex",
+   "share": 0.65,
+   "source": "measured｜雌雄比由漁獲數出來，雌魚約三分之二。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：外海漂流物下；lengthCm：約 1–2 公分時橫帶明顯，之後變淡",
+   "source": "wording｜約 1–2 公分有深淺橫帶，之後變淡；在外海漂流物下。"
   }
  },
  "mandarin": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.447,
+   "source": "measured｜傍晚的產卵點上，雄魚比雌魚略少。"
   },
   "female": {
-   "type": "sex"
+   "type": "sex",
+   "share": 0.553,
+   "source": "measured｜傍晚的產卵點上，雌魚比雄魚略多，體型較小。"
   },
   "red": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "photo｜每隻本來就不同，這一型是：紅色型。"
   }
  },
  "manta": {
   "main": {
    "type": "main",
-   "share": 0.892
+   "share": 0.993,
+   "source": "measured｜黑色型的多寡看海域，日本幾乎都是一般型。"
   },
   "black": {
    "type": "morph",
-   "share": 0.108
+   "share": 0.007,
+   "source": "measured｜黑色型的多寡看海域，日本 0.7%。"
   }
  },
  "mantis": {
@@ -1011,21 +1460,30 @@
  },
  "mappuffer": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.92,
+   "source": "photo｜每隻本來就不同，這一型是：淺底深紋。"
   },
   "dark": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.08,
+   "source": "photo｜每隻本來就不同，這一型是：深橄欖底、淺紋。"
   }
  },
  "maroon": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "source": "derived｜一個海葵一對，最大的那一隻是雌魚。",
+   "note": "照組生成：一個海葵一雌一雄，不逐隻抽"
   },
   "male": {
-   "type": "sex"
+   "type": "sex",
+   "source": "derived｜一個海葵一對，較小的是雄魚。"
   },
   "yellowbar": {
-   "type": "morph"
+   "type": "region",
+   "condition": "region：蘇門答臘、安達曼、尼科巴",
+   "source": "wording｜只在蘇門答臘、安達曼、尼科巴。"
   }
  },
  "mobula": {
@@ -1035,10 +1493,16 @@
  },
  "mola": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "trigger": "trigger：進食或被碰時花紋會變；哪個情況是哪個顏色沒查到；duration：不到 1 分鐘；who：全部",
+   "source": "none｜同一隻的顏色和花紋會變。"
   },
   "brown": {
-   "type": "morph"
+   "type": "state",
+   "state": true,
+   "trigger": "trigger：進食或被碰時花紋會變；哪個情況是哪個顏色沒查到；duration：不到 1 分鐘；who：全部",
+   "source": "none｜同一隻的顏色和花紋會變。"
   }
  },
  "moonwrasse": {
@@ -1048,10 +1512,15 @@
  },
  "moray": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜成魚住礁洞。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：潮間帶礁台",
+   "source": "wording｜幼魚躲在潮間帶礁台，很隱密。"
   }
  },
  "mousegr": {
@@ -1062,41 +1531,64 @@
  "n42_oceanicmanta": {
   "main": {
    "type": "main",
-   "share": 0.986
+   "share": 0.986,
+   "source": "measured｜每隻本來就不同，這一型是：一般型。"
   },
   "black": {
    "type": "morph",
-   "share": 0.014
+   "share": 0.014,
+   "source": "measured｜每隻本來就不同，這一型是：多寡看海域。"
   }
  },
  "napo": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "condition": "lengthCm：70–100 兩性都有（比例沒查到），100 以上",
+   "source": "derived｜體長決定：約 70 公分以上才開始有雄魚，100 公分以上主要是雄魚。",
+   "note": "照身長：70 公分以下的成魚用雌魚，70–100 公分兩性都有（比例沒查到），100 公分以上用雄魚；現在畫 60 公分，所以都是雌魚"
   },
   "female": {
-   "type": "sex"
+   "type": "size",
+   "condition": "lengthCm：約 55–100；70 以下的成魚都是",
+   "source": "derived｜體長決定：70 公分以下的成魚都是雌魚，很少超過 100 公分。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "condition": "lengthCm：15 以下；habitat：矮分枝珊瑚夾大型藻的潟湖",
+   "source": "wording｜小於 15 公分的幼魚住在矮分枝珊瑚夾大型藻的地方，一般礁區潛水不出現。"
   }
  },
  "needle": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜成魚。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "lengthCm：約 20 以下",
+   "source": "wording｜約 20 公分以下背鰭後段有黑色高起，長大消失。"
   }
  },
  "nurse": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "trigger": "trigger：配合所在的底質慢慢變；哪種底質對哪個顏色沒查到；duration：多快沒查到；who：全部",
+   "source": "none｜會慢慢變色配合周圍。"
   },
   "red-brown": {
-   "type": "morph"
+   "type": "state",
+   "state": true,
+   "trigger": "trigger：配合所在的底質慢慢變；哪種底質對哪個顏色沒查到；duration：多快沒查到；who：全部",
+   "source": "none｜會慢慢變色配合周圍。"
   },
   "grey-brown": {
-   "type": "morph"
+   "type": "state",
+   "state": true,
+   "trigger": "trigger：配合所在的底質慢慢變；哪種底質對哪個顏色沒查到；duration：多快沒查到；who：全部",
+   "source": "none｜會慢慢變色配合周圍。"
   }
  },
  "octopus": {
@@ -1112,53 +1604,98 @@
  "orca": {
   "main": {
    "type": "main",
-   "share": 0.964
+   "share": 0.2,
+   "source": "measured｜一群以母鯨和她的孩子為核心，成年公鯨約佔兩成，小群最多一兩隻，也可以沒有。",
+   "note": "照群組成：成年公 20%、成年母 33%、亞成 14%、少年 30%、一歲內 3%"
+  },
+  "female": {
+   "type": "sex",
+   "share": 0.33
+  },
+  "subadult": {
+   "type": "age",
+   "share": 0.14
+  },
+  "juvenile": {
+   "type": "age",
+   "share": 0.3
   },
   "calf": {
    "type": "age",
-   "share": 0.036
+   "share": 0.03,
+   "source": "derived｜白色部分偏橘的只有一歲以內的幼鯨，之後變白。"
   }
  },
  "ornate": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "derived｜白天。"
   },
   "night": {
    "type": "state",
-   "when": "night"
+   "when": "night",
+   "condition": "timeOfDay：夜",
+   "trigger": "trigger：天黑，日落後約 10–15 分鐘起；duration：到日出前後；who：全部",
+   "source": "derived｜天黑後變色，在礁石遮蔽處休息但保持警覺。"
   }
  },
  "paintedfrog": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.6,
+   "trigger": "trigger：停在同色的背景上；duration：幾天到幾週慢慢變；who：全部",
+   "source": "photo｜體色跟著停的背景走，幾天到幾週才變；背景還不能決定顏色之前，用照片的比例。"
   },
   "green": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "trigger": "trigger：停在同色的背景上；duration：幾天到幾週慢慢變；who：全部",
+   "source": "photo｜體色跟著停的背景走，幾天到幾週才變；背景還不能決定顏色之前，用照片的比例。"
   },
   "white": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.07,
+   "trigger": "trigger：停在同色的背景上；duration：幾天到幾週慢慢變；who：全部",
+   "source": "photo｜體色跟著停的背景走，幾天到幾週才變；背景還不能決定顏色之前，用照片的比例。"
   },
   "red": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.2,
+   "trigger": "trigger：停在同色的背景上；duration：幾天到幾週慢慢變；who：全部",
+   "source": "photo｜體色跟著停的背景走，幾天到幾週才變；背景還不能決定顏色之前，用照片的比例。"
   },
   "black": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.13,
+   "trigger": "trigger：停在同色的背景上；duration：幾天到幾週慢慢變；who：全部",
+   "source": "photo｜體色跟著停的背景走，幾天到幾週才變；背景還不能決定顏色之前，用照片的比例。"
   }
  },
  "parrot": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.2,
+   "source": "measured｜先雌後雄，雄魚約兩成；有些雄魚還是初期體色，所以是終期色的上限。"
   },
   "initial-female": {
-   "type": "sex"
+   "type": "sex",
+   "share": 0.8,
+   "source": "measured｜先雌後雄，多數是初期體色的雌魚。"
   }
  },
  "peacock": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.9,
+   "condition": "lengthCm：大隻；幾公分開始沒查到",
+   "source": "photo｜大隻的後半身有淡色橫帶。"
   },
   "no-bars": {
-   "type": "morph"
+   "type": "size",
+   "share": 0.1,
+   "condition": "lengthCm：小隻",
+   "source": "photo｜小隻是全深褐藍點，大隻也能隨時收起淡色橫帶。"
   }
  },
  "pennant": {
@@ -1178,45 +1715,70 @@
  },
  "pinnatus": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "condition": "habitat：外礁陡坡的岩簷下；depthM：20 以深",
+   "source": "wording｜成魚在外礁陡坡的岩簷下，20 公尺以深。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：紅樹林、內側有遮蔽的礁洞",
+   "source": "wording｜幼魚在紅樹林和內側有遮蔽的礁洞。"
   }
  },
  "porc": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "derived｜約 20 公分以上才到礁區。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：外海漂游；lengthCm：20 以下",
+   "source": "derived｜約 20 公分以下在大洋漂游。"
   }
  },
  "pshrimp": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "photo｜每隻本來就不同，這一型是：橘褐到紅褐底、白斑。"
   },
   "purple": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "photo｜每隻本來就不同，這一型是：紫褐。"
   },
   "pale": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "photo｜每隻本來就不同，這一型是：淺褐。"
   }
  },
  "puffer": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.91,
+   "source": "photo｜每隻本來就不同，這一型是：沒有明顯黃色。"
   },
   "yellow": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.09,
+   "source": "photo｜每隻本來就不同，這一型是：頭或肚子帶黃。"
   }
  },
  "purpleanthias": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.83,
+   "source": "photo｜一隻強勢雄魚帶一群雌魚和幼魚，雌魚佔多數。"
   },
   "male": {
-   "type": "sex"
+   "type": "sex",
+   "share": 0.17,
+   "source": "photo｜一隻強勢雄魚帶一群雌魚和幼魚；各群差很多，用整體比例，不固定一群一雄。"
   }
  },
  "pyramid": {
@@ -1226,26 +1788,39 @@
  },
  "raccoon": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜成魚是礁區潛水看到的主體。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：內礁平台的石塊間和潮池（成魚在淺礁平台到 30 公尺以上）",
+   "source": "wording｜幼魚住的地方和成魚不同：內礁平台的石塊間和潮池（成魚在淺礁平台到 30 公尺以上）。只在那種地方出現，比例用照片紀錄推估。"
   }
  },
  "ray": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "none｜來源只列出有黃褐、灰褐、橄欖綠、紅褐幾種底色，沒有人數過，也沒查到底色跟地區或大小的關係。"
   },
   "grey-brown": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "none｜來源只列出有黃褐、灰褐、橄欖綠、紅褐幾種底色，沒有人數過，也沒查到底色跟地區或大小的關係。"
   }
  },
  "regal": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜一般的樣子。另外有地區型：太平洋是灰胸，印度洋和紅海是黃胸。台灣屬太平洋型。"
   },
   "yellow": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "wording｜缺藍色的個體，圖鑑只寫「偶爾」。"
   }
  },
  "remora": {
@@ -1255,13 +1830,19 @@
  },
  "ribbon": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.44,
+   "source": "photo｜同一條依序變色：黑（幼魚）→藍（雄）→黃（雌），藍色是中間階段。"
   },
   "female": {
-   "type": "sex"
+   "type": "sex",
+   "share": 0.04,
+   "source": "photo｜雌魚是最後、最大的階段，所以最少。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0.52,
+   "source": "photo｜照片裡黑色和藍色的數量差不多，潛水員常看到黑色的；沒查到幼魚住在別處的說法。"
   }
  },
  "ringedpipe": {
@@ -1276,10 +1857,15 @@
  },
  "saddle": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.75,
+   "source": "measured｜深淺和住哪種海葵有關，同一座海葵上的應該同色；兩個來源對「哪一種海葵比較深」說法相反。"
   },
   "dark": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.25,
+   "condition": "host：同一座海葵上應該同色；哪種海葵較深，兩個來源說法相反",
+   "source": "measured｜深淺和住哪種海葵有關，同一座海葵上的應該同色；兩個來源對「哪一種海葵比較深」說法相反。"
   }
  },
  "saddlebfly": {
@@ -1294,53 +1880,85 @@
  },
  "sailfin": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜成魚是礁區潛水看到的主體。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：淺而有遮蔽、有時混濁的礁，單獨躲在石頭或珊瑚間（成魚在潟湖和外礁，2～30 公尺）",
+   "source": "wording｜幼魚住的地方和成魚不同：淺而有遮蔽、有時混濁的礁，單獨躲在石頭或珊瑚間（成魚在潟湖和外礁，2～30 公尺）。只在那種地方出現，比例用照片紀錄推估。"
   }
  },
  "scorp": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "none｜底色是暗紅到褐的斑駁，連續變化，不是兩個分開的型。"
   },
   "orange": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "none｜底色是暗紅到褐的斑駁，連續變化，不是兩個分開的型。"
   }
  },
  "seaapple": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜紫身紅足在來源裡是寫澳洲那一種，不是清楚寫 P. violaceus。"
   },
   "red": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "none｜P. violaceus 的顏色很多，沒有頻率。"
   },
   "blue": {
-   "type": "morph"
+   "type": "region",
+   "share": 0,
+   "condition": "region：澳洲北方（另一種 P. axiologus）",
+   "source": "wording｜藍身紅足現在算另一種 P. axiologus，只在澳洲北方。"
   }
  },
  "sergeant": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "derived｜平常的樣子；非繁殖期全部、繁殖期裡所有沒有在產卵或護巢的魚。"
   },
   "breeding-male": {
-   "type": "sex"
+   "type": "state",
+   "state": true,
+   "trigger": "trigger：佔巢並開始有雌魚來產卵；duration：產卵那幾天，之後護卵到孵化；who：佔巢的雄魚；season：北台灣 5–10 月，高峰 5、7 月；和月相無關；季節裡約 34% 的日子有產卵",
+   "source": "derived｜不是個體比例，是狀態。觸發：雄魚佔巢並開始有雌魚來產卵；只有雄魚；地點：礁石或岩壁上的巢；季節：5～10 月（高峰 5、7 月）；和月相無關；維持到產卵那幾天，之後護卵到孵化。"
   }
  },
  "sgt": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "derived｜平常和護卵時的樣子。"
   },
   "courting": {
-   "type": "sex"
+   "type": "state",
+   "state": true,
+   "trigger": "trigger：雄魚進入交配期；duration：金色 2–3 天，接著護卵 4–5 天時退色，再重來；who：佔巢的雄魚；season：台灣的季節沒查到",
+   "source": "derived｜不是個體比例，是狀態。觸發：雄魚進入交配期；金色 2～3 天，接著護卵 4～5 天時已退色，循環。"
   }
  },
  "shorse": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "condition": "host：柳珊瑚 Muricella plectana",
+   "source": "wording｜由宿主決定：住 Muricella plectana 的是灰紫底紅瘤突。同一座柳珊瑚上的全部同一色。"
   },
   "yellow": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "condition": "host：柳珊瑚 Muricella paraplectana",
+   "source": "wording｜由宿主決定：住 M. paraplectana 的是黃底橘瘤突。"
   }
  },
  "shrimp": {
@@ -1355,18 +1973,27 @@
  },
  "sixbar": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜成魚是礁區潛水看到的主體。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "lengthCm：8 開始變色、15 變完；habitat：有遮蔽的內礁，很會躲（成魚在潟湖和外礁坡）",
+   "source": "wording｜幼魚住的地方和成魚不同：有遮蔽的內礁，很會躲（成魚在潟湖和外礁坡）。只在那種地方出現，比例用照片紀錄推估。"
   }
  },
  "slug": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "none｜沒有查到幼體住在別處，也沒有體長分布；「幼體」的樣子只靠一張 2.5 公分的照片。"
   },
   "juv": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "source": "none｜沒有查到幼體住在別處，也沒有體長分布；「幼體」的樣子只靠一張 2.5 公分的照片。"
   }
  },
  "snake": {
@@ -1391,10 +2018,15 @@
  },
  "spanish": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "measured｜大洋性，成群追小魚；漁獲以 95 公分左右最多。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：台灣海峽中部的開放水域",
+   "source": "derived｜幼魚在台灣海峽中部的開放水域，不在珊瑚礁。"
   }
  },
  "sperm": {
@@ -1415,31 +2047,43 @@
  "star": {
   "main": {
    "type": "main",
-   "share": 0.405
+   "share": 0.853,
+   "source": "measured｜西太平洋以藍色為主，印度洋以橘色為主。"
   },
   "orange": {
    "type": "morph",
-   "share": 0.2
+   "share": 0.009,
+   "source": "measured｜橘色集中在南沙外海礁和印度洋，菲律賓沿岸很少。"
   },
   "grey": {
    "type": "morph",
-   "share": 0.138
+   "share": 0.138,
+   "source": "derived｜背面灰或橘、腹面橘的混色，來源沒把灰和橘分開。"
   }
  },
  "starry": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜成魚是礁區潛水看到的主體。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：內灣的沙泥底、雜草區和河口（成魚在清澈的潟湖、外礁坡，3～58 公尺）",
+   "source": "wording｜幼魚住的地方和成魚不同：內灣的沙泥底、雜草區和河口（成魚在清澈的潟湖、外礁坡，3～58 公尺）。只在那種地方出現，比例用照片紀錄推估。"
   }
  },
  "stonefish": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "none｜顏色從淡褐到深褐、橘、粉紅，是偽裝；沒有查到頻率，也沒查到顏色由什麼決定。"
   },
   "orange": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "none｜顏色從淡褐到深褐、橘、粉紅，是偽裝；沒有查到頻率，也沒查到顏色由什麼決定。"
   }
  },
  "sweetlips": {
@@ -1449,10 +2093,15 @@
  },
  "threadfin": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜紅海以外都是有眼斑的。"
   },
   "redsea": {
-   "type": "morph"
+   "type": "region",
+   "share": 0,
+   "condition": "region：紅海",
+   "source": "wording｜只在紅海。"
   }
  },
  "thresher": {
@@ -1462,50 +2111,72 @@
  },
  "tiger": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "condition": "lengthCm：200 以上",
+   "source": "measured｜條紋隨體長變淡，成鯊變得不明顯。",
+   "note": "照身長：100–200 公分的佔 29.5%，用條紋清楚的樣子；200 公分以上 70.5%，用成魚；剛出生的大小（現在的圖）不出現，圖改大之前都用成魚"
   },
   "juvenile": {
-   "type": "age"
+   "type": "size",
+   "condition": "lengthCm：200 以下（條紋清楚的切點是研究訂的）；剛出生的大小 0",
+   "source": "measured｜條紋清楚的小鯊。現在畫的 63.5 公分是剛出生的大小。"
   }
  },
  "titan": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜成魚是礁區潛水看到的主體。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：淺、有遮蔽的沙地上孤立的枝狀珊瑚或碎石堆（成魚在深潟湖或外礁坡）",
+   "source": "wording｜幼魚住的地方和成魚不同：淺、有遮蔽的沙地上孤立的枝狀珊瑚或碎石堆（成魚在深潟湖或外礁坡）。只在那種地方出現，比例用照片紀錄推估。"
   }
  },
  "tomato": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "source": "derived｜一個海葵一組：一雌、一雄、一隻不繁殖的；雄魚和不繁殖的都是橘紅色。",
+   "note": "照組生成：一個海葵一雌、一雄、一隻不繁殖的，不逐隻抽"
   },
   "female": {
-   "type": "sex"
+   "type": "sex",
+   "source": "derived｜一個海葵一組，最大的那一隻是唯一的雌魚。"
   },
   "juv": {
-   "type": "age"
+   "type": "age",
+   "source": "photo｜同一個海葵裡不繁殖的那一隻，很小的時候還留著兩到三條白帶。"
   }
  },
  "trumpet": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.88,
+   "source": "photo｜褐色、灰、帶條紋的個體。"
   },
   "yellow": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0.12,
+   "source": "photo｜黃色個體，比較少；近親的樣線調查也是黃色最少。"
   }
  },
  "tubeworm": {
   "main": {
    "type": "main",
-   "share": 0.256
+   "share": 0.905,
+   "source": "measured｜同一座珊瑚上各種顏色混著長。"
   },
   "blue": {
    "type": "morph",
-   "share": 0.095
+   "share": 0.095,
+   "source": "measured｜同一座珊瑚上各種顏色混著長。（。）。"
   },
   "yellow": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "none｜確實有黃色這一類，但沒人寫出數字。"
   }
  },
  "tuna": {
@@ -1516,46 +2187,64 @@
  "turtle": {
   "main": {
    "type": "main",
-   "share": 0.45
+   "share": 0.4,
+   "source": "measured｜覓食場以小的未成熟龜為主。"
   },
   "juv-amber": {
    "type": "age",
-   "share": 0.23
+   "share": 0.2,
+   "source": "measured｜覓食場以小的未成熟龜為主。（另一種幼龜花色。）。"
   },
   "subadult-olive": {
    "type": "age",
-   "share": 0.17
+   "share": 0.36,
+   "source": "measured｜55 公分以上、還沒成熟的。"
   },
   "adult-camo": {
    "type": "age",
-   "share": 0.08
+   "share": 0.025,
+   "source": "measured｜成龜在覓食場很少；繁殖季的產卵沙灘附近會多。"
   },
   "adult-plain": {
    "type": "age",
-   "share": 0.04
+   "share": 0.015,
+   "source": "measured｜成龜在覓食場很少；繁殖季的產卵沙灘附近會多。（。）。"
   },
   "black": {
-   "type": "morph",
-   "share": 0.03
+   "type": "region",
+   "share": 0,
+   "condition": "region：東太平洋為主；日本（含沖繩、八重山）有紀錄，台灣沒查到",
+   "source": "derived｜東太平洋的型；日本（含八重山、西表）也有記錄，台灣沒查到。"
   }
  },
  "unicorn": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜成魚是礁區潛水看到的主體。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：礁後的淺潟湖、有遮蔽的海灣（成魚在水道、外礁）",
+   "source": "wording｜幼魚住的地方和成魚不同：礁後的淺潟湖、有遮蔽的海灣（成魚在水道、外礁）。只在那種地方出現，比例用照片紀錄推估。"
   }
  },
  "urchin": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "wording｜最常見的樣子。"
   },
   "white": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "none｜只知道有這種個體。"
   },
   "banded": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "wording｜「有時」有環紋。是不是只有小隻的才有，沒查到。"
   }
  },
  "valentini": {
@@ -1565,19 +2254,29 @@
  },
  "weedy": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "none｜一種多色，沒有人數過；主圖的「夜裡」只代表遊戲讓牠在夜潛出現；沒查到牠夜裡會變色。"
   },
   "yellow": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "none｜一種多色，沒有人數過。"
   },
   "red": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "none｜一種多色，沒有人數過。"
   },
   "orange": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "none｜一種多色，沒有人數過。"
   },
   "brown": {
-   "type": "morph"
+   "type": "morph",
+   "share": 0,
+   "source": "none｜一種多色，沒有人數過。"
   }
  },
  "whale": {
@@ -1602,18 +2301,28 @@
  },
  "yface": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 1,
+   "source": "photo｜5～30 公尺的礁區看到的都是成魚。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0,
+   "condition": "habitat：很淺、長藻的近岸洞穴；lengthCm：7–12 開始變色",
+   "source": "photo｜幼魚只在很淺的近岸藻洞；7～12 公分開始變色。"
   }
  },
  "zebra": {
   "main": {
-   "type": "main"
+   "type": "main",
+   "share": 0.98,
+   "source": "measured｜潛水點的聚集全是成鯊。"
   },
   "juvenile": {
-   "type": "age"
+   "type": "age",
+   "share": 0.02,
+   "condition": "lengthCm：約 70 以下；成鯊聚集的地方 0",
+   "source": "photo｜70 公分以下才是條紋；幼鯊住哪裡沒有定論，成鯊聚集處沒有。"
   }
  },
  "zebralion": {

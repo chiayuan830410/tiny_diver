@@ -1,0 +1,2475 @@
+[
+ {
+  "key": "raccoon",
+  "name": "月斑蝴蝶魚",
+  "sci": "Chaetodon lunula",
+  "looks": [
+   {
+    "id": "main",
+    "name": "成魚（白天）",
+    "type": 2,
+    "rule": "成魚是礁區潛水看到的主體。",
+    "numbers": {
+     "photoSample": {
+      "juvenile": 105,
+      "adult": 93,
+      "records": 3618,
+      "low": 0.029,
+      "high": 0.53,
+      "region": "全球",
+      "note": "iNaturalist 照片（經 GBIF），全球；只有一部分紀錄有人標年齡，而且幼魚比較會被標，所以「幼魚÷全部」是偏低的估計，「幼魚÷有標的」是偏高的估計"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Chaetodon%20lunula&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "lifeStage：Juvenile 105、Adult 93，共 3618 筆"
+     },
+     {
+      "url": "https://fishbase.se/summary/5565",
+      "says": "幼魚住內礁平台石塊間和潮池；成魚成對或小群"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.971,
+     "reason": "等於 1 減幼魚比例。"
+    }
+   },
+   {
+    "id": "juvenile",
+    "name": "幼魚（背鰭後段有眼斑）",
+    "type": 2,
+    "rule": "幼魚住的地方和成魚不同：內礁平台的石塊間和潮池（成魚在淺礁平台到 30 公尺以上）。只在那種地方出現，比例用照片紀錄推估。",
+    "numbers": {
+     "photoSample": {
+      "juvenile": 105,
+      "adult": 93,
+      "records": 3618,
+      "low": 0.029,
+      "high": 0.53,
+      "region": "全球",
+      "note": "iNaturalist 照片（經 GBIF），全球；只有一部分紀錄有人標年齡，而且幼魚比較會被標，所以「幼魚÷全部」是偏低的估計，「幼魚÷有標的」是偏高的估計"
+     },
+     "juvenileLength": "先前查到的個體 2.2～6 公分；眼斑幾公分消失沒查到"
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Chaetodon%20lunula&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "lifeStage：Juvenile 105、Adult 93，共 3618 筆"
+     },
+     {
+      "url": "https://fishbase.se/summary/5565",
+      "says": "幼魚住內礁平台石塊間和潮池；成魚成對或小群"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.029,
+     "reason": "取偏低的一端 105/3618；高的一端是 53%，真值在中間某處，沒有實地普查。離開幼魚棲地的一般礁區潛水當作 0。"
+    },
+    "habitat": "內礁平台的石塊間和潮池（成魚在淺礁平台到 30 公尺以上）"
+   }
+  ]
+ },
+ {
+  "key": "ray",
+  "name": "藍斑條尾魟",
+  "sci": "Taeniura lymma",
+  "looks": [
+   {
+    "id": "main",
+    "name": "黃褐色型",
+    "type": 3,
+    "rule": "來源只列出有黃褐、灰褐、橄欖綠、紅褐幾種底色，沒有人數過，也沒查到底色跟地區或大小的關係。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bluespotted-ribbontail-ray",
+      "says": "（前一輪查的）列出幾種底色，沒有頻率"
+     }
+    ],
+    "confidence": "no basis",
+    "recommended": {
+     "value": null,
+     "reason": "沒有依據，不給數字。"
+    }
+   },
+   {
+    "id": "grey-brown",
+    "name": "灰褐色型",
+    "type": 3,
+    "rule": "來源只列出有黃褐、灰褐、橄欖綠、紅褐幾種底色，沒有人數過，也沒查到底色跟地區或大小的關係。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bluespotted-ribbontail-ray",
+      "says": "（前一輪查的）列出幾種底色，沒有頻率"
+     }
+    ],
+    "confidence": "no basis",
+    "recommended": {
+     "value": null,
+     "reason": "沒有依據，不給數字。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "regal",
+  "name": "雙棘甲尻魚",
+  "sci": "Pygoplites diacanthus",
+  "looks": [
+   {
+    "id": "main",
+    "name": "成魚",
+    "type": 3,
+    "rule": "一般的樣子。另外有地區型：太平洋是灰胸，印度洋和紅海是黃胸。台灣屬太平洋型。",
+    "numbers": {
+     "regions": {
+      "台灣－琉球－菲律賓": "灰胸（依「太平洋型」推）",
+      "珊瑚大三角": "太平洋型；聖誕島兩個譜系都有",
+      "大堡礁": "灰胸（太平洋型）",
+      "印度洋／紅海": "黃胸，被建議為亞種 P. d. flavescens",
+      "中東太平洋": "灰胸（法屬玻里尼西亞）"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://repository.library.noaa.gov/view/noaa/33093",
+      "says": "Coleman 等 2016：太平洋型和印度洋／紅海型顏色不同，建議分成兩個亞種"
+     },
+     {
+      "url": "https://reefs.com/new-subspecies-angelfish-indian-ocean/",
+      "says": "印度洋胸部鮮黃，太平洋灰"
+     }
+    ],
+    "confidence": "wording only",
+    "recommended": {
+     "value": null,
+     "reason": "黃色型沒有頻率，所以主圖也算不出數字；台灣用灰胸的太平洋型。"
+    }
+   },
+   {
+    "id": "yellow",
+    "name": "黃色型（沒有藍色）",
+    "type": 3,
+    "rule": "缺藍色的個體，圖鑑只寫「偶爾」。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://reeflifesurvey.com/species/pygoplites-diacanthus/",
+      "says": "偶爾有沒有藍色的黃色型"
+     }
+    ],
+    "confidence": "wording only",
+    "recommended": {
+     "value": null,
+     "reason": "只有「偶爾」兩個字，換不成數字。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "ribbon",
+  "name": "黑身管鼻鯙",
+  "sci": "Rhinomuraena quaesita",
+  "looks": [
+   {
+    "id": "main",
+    "name": "雄魚（藍色）",
+    "type": 1,
+    "rule": "同一條魚依序變：黑（幼魚）→藍（雄）→黃（雌）。",
+    "numbers": {
+     "taiwanJapanPhilippines": {
+      "black": 64,
+      "blue": 55,
+      "yellow": 5,
+      "n": 124,
+      "records": 199
+     },
+     "world": {
+      "black": 313,
+      "blue": 274,
+      "yellow": 33,
+      "n": 620,
+      "records": 1126
+     },
+     "note": "標註的人是看顏色判斷的，所以等於顏色比例；藍色 55＝成魚 60 減雌魚 5，假設 5 尾雌魚都算在成魚裡；世界的 11 尾成魚沒標性別，沒算進來"
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Rhinomuraena%20quaesita&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0&country=PH&country=TW&country=JP",
+      "says": "台日菲 199 筆：Juvenile 64、Adult 60"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Rhinomuraena%20quaesita&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=sex&limit=0&country=PH&country=TW&country=JP",
+      "says": "台日菲：Male 112、Female 5"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Rhinomuraena%20quaesita&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=sex&limit=0&lifeStage=Adult",
+      "says": "全球成魚 318：Male 274、Female 33；幼魚另有 313"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Ribbon_eel",
+      "says": "黑色是幼魚和亞成魚；藍色雄魚約 65～94 公分；黃色雌魚可到約 130 公分；一般認為先雄後雌"
+     },
+     {
+      "url": "https://www.museum.kagoshima-u.ac.jp/ichthy/INHFJ_2026_068_005.pdf",
+      "says": "一尾 62.25 公分的黑色個體，判定未成熟"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.44,
+     "reason": "台日菲 55/124；全球 274/620 也是 44%。"
+    }
+   },
+   {
+    "id": "female",
+    "name": "雌魚（黃色）",
+    "type": 1,
+    "rule": "雌魚是最後、最大的階段，所以最少。",
+    "numbers": {
+     "taiwanJapanPhilippines": {
+      "black": 64,
+      "blue": 55,
+      "yellow": 5,
+      "n": 124,
+      "records": 199
+     },
+     "world": {
+      "black": 313,
+      "blue": 274,
+      "yellow": 33,
+      "n": 620,
+      "records": 1126
+     },
+     "note": "標註的人是看顏色判斷的，所以等於顏色比例；藍色 55＝成魚 60 減雌魚 5，假設 5 尾雌魚都算在成魚裡；世界的 11 尾成魚沒標性別，沒算進來",
+     "length": "可到約 130 公分"
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Rhinomuraena%20quaesita&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0&country=PH&country=TW&country=JP",
+      "says": "台日菲 199 筆：Juvenile 64、Adult 60"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Rhinomuraena%20quaesita&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=sex&limit=0&country=PH&country=TW&country=JP",
+      "says": "台日菲：Male 112、Female 5"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Rhinomuraena%20quaesita&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=sex&limit=0&lifeStage=Adult",
+      "says": "全球成魚 318：Male 274、Female 33；幼魚另有 313"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Ribbon_eel",
+      "says": "黑色是幼魚和亞成魚；藍色雄魚約 65～94 公分；黃色雌魚可到約 130 公分；一般認為先雄後雌"
+     },
+     {
+      "url": "https://www.museum.kagoshima-u.ac.jp/ichthy/INHFJ_2026_068_005.pdf",
+      "says": "一尾 62.25 公分的黑色個體，判定未成熟"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.04,
+     "reason": "台日菲 5/124（全球 33/620＝5%）。"
+    }
+   },
+   {
+    "id": "juvenile",
+    "name": "幼魚（黑色、黃背鰭）",
+    "type": 2,
+    "rule": "照片裡黑色和藍色的數量差不多，潛水員常看到黑色的；沒查到幼魚住在別處的說法。",
+    "numbers": {
+     "taiwanJapanPhilippines": {
+      "black": 64,
+      "blue": 55,
+      "yellow": 5,
+      "n": 124,
+      "records": 199
+     },
+     "world": {
+      "black": 313,
+      "blue": 274,
+      "yellow": 33,
+      "n": 620,
+      "records": 1126
+     },
+     "note": "標註的人是看顏色判斷的，所以等於顏色比例；藍色 55＝成魚 60 減雌魚 5，假設 5 尾雌魚都算在成魚裡；世界的 11 尾成魚沒標性別，沒算進來",
+     "length": "一尾 62.25 公分；藍色從約 65 公分開始"
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Rhinomuraena%20quaesita&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0&country=PH&country=TW&country=JP",
+      "says": "台日菲 199 筆：Juvenile 64、Adult 60"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Rhinomuraena%20quaesita&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=sex&limit=0&country=PH&country=TW&country=JP",
+      "says": "台日菲：Male 112、Female 5"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Rhinomuraena%20quaesita&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=sex&limit=0&lifeStage=Adult",
+      "says": "全球成魚 318：Male 274、Female 33；幼魚另有 313"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Ribbon_eel",
+      "says": "黑色是幼魚和亞成魚；藍色雄魚約 65～94 公分；黃色雌魚可到約 130 公分；一般認為先雄後雌"
+     },
+     {
+      "url": "https://www.museum.kagoshima-u.ac.jp/ichthy/INHFJ_2026_068_005.pdf",
+      "says": "一尾 62.25 公分的黑色個體，判定未成熟"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.52,
+     "reason": "台日菲 64/124（全球 313/620＝50%）。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "saddle",
+  "name": "鞍斑雙鋸魚",
+  "sci": "Amphiprion polymnus",
+  "looks": [
+   {
+    "id": "main",
+    "name": "鏽橘色型",
+    "type": 3,
+    "rule": "深淺和住哪種海葵有關，同一座海葵上的應該同色；兩個來源對「哪一種海葵比較深」說法相反。",
+    "numbers": {
+     "melanistic": 0.25,
+     "n": null,
+     "place": "巴布亞紐幾內亞 Kavieng"
+    },
+    "sources": [
+     {
+      "url": "https://researchonline.jcu.edu.au/47126",
+      "says": "巴布亞紐幾內亞 Kavieng 潟湖：黑化個體佔 25%；九種小丑魚的黑化型大多跟 Stichodactyla 屬海葵在一起"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Saddleback_clownfish",
+      "says": "跟 Heteractis crispa 的偏深；水族箱裡換海葵後幾小時內可變深或變淺"
+     }
+    ],
+    "confidence": "measured count",
+    "recommended": {
+     "value": 0.75,
+     "reason": "Kavieng 的野外比例；沒有台灣或琉球的數字。摘要沒寫樣本數，也沒定義黑化型，把它對到「深褐色型」是我的推論。"
+    }
+   },
+   {
+    "id": "dark",
+    "name": "深褐色型",
+    "type": 3,
+    "rule": "深淺和住哪種海葵有關，同一座海葵上的應該同色；兩個來源對「哪一種海葵比較深」說法相反。",
+    "numbers": {
+     "melanistic": 0.25,
+     "n": null,
+     "place": "巴布亞紐幾內亞 Kavieng"
+    },
+    "sources": [
+     {
+      "url": "https://researchonline.jcu.edu.au/47126",
+      "says": "巴布亞紐幾內亞 Kavieng 潟湖：黑化個體佔 25%；九種小丑魚的黑化型大多跟 Stichodactyla 屬海葵在一起"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Saddleback_clownfish",
+      "says": "跟 Heteractis crispa 的偏深；水族箱裡換海葵後幾小時內可變深或變淺"
+     }
+    ],
+    "confidence": "measured count",
+    "recommended": {
+     "value": 0.25,
+     "reason": "Kavieng 的野外比例；沒有台灣或琉球的數字。摘要沒寫樣本數，也沒定義黑化型，把它對到「深褐色型」是我的推論。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "sailfin",
+  "name": "高鰭刺尾鯛",
+  "sci": "Zebrasoma velifer",
+  "looks": [
+   {
+    "id": "main",
+    "name": "成魚",
+    "type": 2,
+    "rule": "成魚是礁區潛水看到的主體。",
+    "numbers": {
+     "photoSample": {
+      "juvenile": 117,
+      "adult": 129,
+      "records": 3021,
+      "low": 0.039,
+      "high": 0.476,
+      "region": "全球",
+      "note": "iNaturalist 照片（經 GBIF），全球；只有一部分紀錄有人標年齡，而且幼魚比較會被標，所以「幼魚÷全部」是偏低的估計，「幼魚÷有標的」是偏高的估計"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Zebrasoma%20velifer&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "lifeStage：Juvenile 117、Adult 129，共 3021 筆"
+     },
+     {
+      "url": "https://fishbase.se/summary/1266",
+      "says": "小幼魚黃黑相間、單獨，住淺而有遮蔽的礁"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.961,
+     "reason": "等於 1 減幼魚比例。"
+    }
+   },
+   {
+    "id": "juvenile",
+    "name": "幼魚（黃黑直條）",
+    "type": 2,
+    "rule": "幼魚住的地方和成魚不同：淺而有遮蔽、有時混濁的礁，單獨躲在石頭或珊瑚間（成魚在潟湖和外礁，2～30 公尺）。只在那種地方出現，比例用照片紀錄推估。",
+    "numbers": {
+     "photoSample": {
+      "juvenile": 117,
+      "adult": 129,
+      "records": 3021,
+      "low": 0.039,
+      "high": 0.476,
+      "region": "全球",
+      "note": "iNaturalist 照片（經 GBIF），全球；只有一部分紀錄有人標年齡，而且幼魚比較會被標，所以「幼魚÷全部」是偏低的估計，「幼魚÷有標的」是偏高的估計"
+     },
+     "juvenileLength": "新加坡一隻 5.72 公分；幾公分變色沒查到"
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Zebrasoma%20velifer&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "lifeStage：Juvenile 117、Adult 129，共 3021 筆"
+     },
+     {
+      "url": "https://fishbase.se/summary/1266",
+      "says": "小幼魚黃黑相間、單獨，住淺而有遮蔽的礁"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.039,
+     "reason": "取偏低的一端 117/3021；高的一端是 48%，真值在中間某處，沒有實地普查。離開幼魚棲地的一般礁區潛水當作 0。"
+    },
+    "habitat": "淺而有遮蔽、有時混濁的礁，單獨躲在石頭或珊瑚間（成魚在潟湖和外礁，2～30 公尺）"
+   }
+  ]
+ },
+ {
+  "key": "scorp",
+  "name": "尖頭擬鮋",
+  "sci": "Scorpaenopsis oxycephala",
+  "looks": [
+   {
+    "id": "main",
+    "name": "紅褐色",
+    "type": 3,
+    "rule": "底色是暗紅到褐的斑駁，連續變化，不是兩個分開的型。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/scorpaenidae/14.html",
+      "says": "體色多變，暗紅到褐的斑塊；淺礁到約 43 公尺"
+     }
+    ],
+    "confidence": "no basis",
+    "recommended": {
+     "value": null,
+     "reason": "沒有人數過橘色的有多少。"
+    }
+   },
+   {
+    "id": "orange",
+    "name": "橘色個體",
+    "type": 3,
+    "rule": "底色是暗紅到褐的斑駁，連續變化，不是兩個分開的型。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/scorpaenidae/14.html",
+      "says": "體色多變，暗紅到褐的斑塊；淺礁到約 43 公尺"
+     }
+    ],
+    "confidence": "no basis",
+    "recommended": {
+     "value": null,
+     "reason": "沒有人數過橘色的有多少。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "seaapple",
+  "name": "紫偽翼手參",
+  "sci": "Pseudocolochirus violaceus",
+  "looks": [
+   {
+    "id": "main",
+    "name": "紫色型",
+    "type": 4,
+    "rule": "紫身紅足在來源裡是寫澳洲那一種，不是清楚寫 P. violaceus。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Pseudocolochirus_axiologus",
+      "says": "藍身、紅管足，分布在澳洲北方海域"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Sea_apple",
+      "says": "紫身、紅管足、紫白觸手寫的是澳洲種；其他種只說顏色很多"
+     }
+    ],
+    "confidence": "wording only",
+    "recommended": {
+     "value": null,
+     "reason": "P. violaceus 在台灣－菲律賓是哪種顏色為主沒查到。"
+    }
+   },
+   {
+    "id": "red",
+    "name": "紅色型",
+    "type": 3,
+    "rule": "P. violaceus 的顏色很多，沒有頻率。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Pseudocolochirus_axiologus",
+      "says": "藍身、紅管足，分布在澳洲北方海域"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Sea_apple",
+      "says": "紫身、紅管足、紫白觸手寫的是澳洲種；其他種只說顏色很多"
+     }
+    ],
+    "confidence": "no basis",
+    "recommended": {
+     "value": null,
+     "reason": "沒有依據。"
+    }
+   },
+   {
+    "id": "blue",
+    "name": "藍色型",
+    "type": 4,
+    "rule": "藍身紅足現在算另一種 P. axiologus，只在澳洲北方。",
+    "numbers": {
+     "regions": {
+      "台灣－琉球－菲律賓": "無",
+      "大堡礁／澳洲": "有（P. axiologus）",
+      "其他": "沒查到"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Pseudocolochirus_axiologus",
+      "says": "藍身、紅管足，分布在澳洲北方海域"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Sea_apple",
+      "says": "紫身、紅管足、紫白觸手寫的是澳洲種；其他種只說顏色很多"
+     }
+    ],
+    "confidence": "wording only",
+    "recommended": {
+     "value": 0,
+     "reason": "台灣沒有這一種，所以是 0；要留就移到澳洲海域、改學名。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "sergeant",
+  "name": "條紋豆娘魚",
+  "sci": "Abudefduf vaigiensis",
+  "looks": [
+   {
+    "id": "main",
+    "name": "平常的樣子",
+    "type": 5,
+    "rule": "平常的樣子；非繁殖期全部、繁殖期裡所有沒有在產卵或護巢的魚。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://zoolstud.sinica.edu.tw/Journals/31.4/290.pdf",
+      "says": "北台灣 1986 年：5/1～10/16 的 169 天裡有 58 天看到產卵；高峰 5 月和 7 月；和月相沒有顯著關係"
+     },
+     {
+      "url": "https://zoolstud.sinica.edu.tw/Journals/23.2/159.pdf",
+      "says": "北台灣：4 月開始，5～8 月最多；孵化前護卵的雄魚大多待在巢邊"
+     },
+     {
+      "url": "https://koreascience.kr/article/JAKO201333959964257.pdf",
+      "says": "人工環境：27°C 約 53 小時孵化；產卵時雌雄都變成暗褐黑色"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Indo-Pacific_sergeant",
+      "says": "雄魚產卵時變得更藍"
+     },
+     {
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10414026/",
+      "says": "近親 A. troschelii：雄魚繁殖開始時變暗、偏藍；接受產卵期平均 3.67 天；4～5 天後夜裡孵化"
+     },
+     {
+      "url": "https://fishbase.se/summary/6630",
+      "says": "背部的黃色在求偶和護巢時更明顯"
+     }
+    ],
+    "confidence": "derived from group structure",
+    "recommended": {
+     "value": 1.0,
+     "reason": "以「不在繁殖狀態」為前提是 100%。"
+    }
+   },
+   {
+    "id": "breeding-male",
+    "name": "繁殖時變藍的雄魚",
+    "type": 5,
+    "rule": "不是個體比例，是狀態。觸發：雄魚佔巢並開始有雌魚來產卵；只有雄魚；地點：礁石或岩壁上的巢；季節：5～10 月（高峰 5、7 月）；和月相無關；維持到產卵那幾天，之後護卵到孵化。",
+    "numbers": {
+     "spawnDays": "58/169（34%）",
+     "season": "5/1～10/16",
+     "peak": "5、7 月",
+     "lunar": "無顯著關係",
+     "hatchHours": "約 53（27°C，人工環境）",
+     "colourConflict": "變藍（維基、近親論文）／變暗褐黑且雌雄都變（韓國養殖）／背黃更明顯（FishBase）"
+    },
+    "sources": [
+     {
+      "url": "https://zoolstud.sinica.edu.tw/Journals/31.4/290.pdf",
+      "says": "北台灣 1986 年：5/1～10/16 的 169 天裡有 58 天看到產卵；高峰 5 月和 7 月；和月相沒有顯著關係"
+     },
+     {
+      "url": "https://zoolstud.sinica.edu.tw/Journals/23.2/159.pdf",
+      "says": "北台灣：4 月開始，5～8 月最多；孵化前護卵的雄魚大多待在巢邊"
+     },
+     {
+      "url": "https://koreascience.kr/article/JAKO201333959964257.pdf",
+      "says": "人工環境：27°C 約 53 小時孵化；產卵時雌雄都變成暗褐黑色"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Indo-Pacific_sergeant",
+      "says": "雄魚產卵時變得更藍"
+     },
+     {
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10414026/",
+      "says": "近親 A. troschelii：雄魚繁殖開始時變暗、偏藍；接受產卵期平均 3.67 天；4～5 天後夜裡孵化"
+     },
+     {
+      "url": "https://fishbase.se/summary/6630",
+      "says": "背部的黃色在求偶和護巢時更明顯"
+     }
+    ],
+    "confidence": "derived from group structure",
+    "recommended": {
+     "value": null,
+     "reason": "做法建議：只在 5～10 月；繁殖季裡約 34% 的日子有產卵（58/169）；那天有巢的雄魚才變色。同一時間多少比例的雄魚有巢沒查到。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "sgt",
+  "name": "六線豆娘魚",
+  "sci": "Abudefduf sexfasciatus",
+  "looks": [
+   {
+    "id": "main",
+    "name": "成魚",
+    "type": 5,
+    "rule": "平常和護卵時的樣子。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Scissortail_sergeant",
+      "says": "雄魚交配期 2～3 天變金色並展示，之後退色，護卵 4～5 天到孵化，再重來"
+     }
+    ],
+    "confidence": "derived from group structure",
+    "recommended": {
+     "value": 1.0,
+     "reason": "以「不在求偶狀態」為前提是 100%。"
+    }
+   },
+   {
+    "id": "courting",
+    "name": "求偶期的雄魚（金色）",
+    "type": 5,
+    "rule": "不是個體比例，是狀態。觸發：雄魚進入交配期；金色 2～3 天，接著護卵 4～5 天時已退色，循環。",
+    "numbers": {
+     "goldDays": "2～3",
+     "guardDays": "4～5",
+     "goldFractionOfCycle": 0.36,
+     "sourceQuality": "只有維基一個來源"
+    },
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Scissortail_sergeant",
+      "says": "雄魚交配期 2～3 天變金色並展示，之後退色，護卵 4～5 天到孵化，再重來"
+     }
+    ],
+    "confidence": "derived from group structure",
+    "recommended": {
+     "value": null,
+     "reason": "做法建議：只給正在繁殖循環的佔巢雄魚，一輪約 7 天裡約 2.5 天是金色（約 36%；範圍 2/7～3/7＝29～43%）。台灣的季節、有多少雄魚在繁殖都沒查到。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "shorse",
+  "name": "巴氏海馬",
+  "sci": "Hippocampus bargibanti",
+  "looks": [
+   {
+    "id": "main",
+    "name": "灰底紅瘤突",
+    "type": 3,
+    "rule": "由宿主決定：住 Muricella plectana 的是灰紫底紅瘤突。同一座柳珊瑚上的全部同一色。",
+    "numbers": {
+     "perFan": "1～10 隻",
+     "occupancy": "13.7%（20/146 左右，印尼）"
+    },
+    "sources": [
+     {
+      "url": "https://fishesofaustralia.net.au/home/species/1540",
+      "says": "在 Muricella plectana 上是灰或紫底、粉紅或紅瘤突；在 M. paraplectana 上是黃底、橘黃瘤突"
+     },
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6828823",
+      "says": "台灣最早的記錄是 2004 年墾丁；照片（綠島）的個體描述為紫色"
+     },
+     {
+      "url": "https://link.springer.com/article/10.1007/s00338-020-01913-x",
+      "says": "印尼：146 座 Muricella 有 13.7% 有海馬，共 64 隻，一座 1～10 隻"
+     },
+     {
+      "url": "https://int-res.com/abstracts/meps/v444/p195-206",
+      "says": "只住 Muricella；密度約 0.34 隻／200 平方公尺"
+     }
+    ],
+    "confidence": "wording only",
+    "recommended": {
+     "value": null,
+     "reason": "規則是「先決定柳珊瑚是哪一種，海馬跟著變」。兩種柳珊瑚各佔多少沒查到；台灣只查到紫紅色的照片，台灣可先只用這一型（建議）。"
+    }
+   },
+   {
+    "id": "yellow",
+    "name": "黃底橘瘤突",
+    "type": 3,
+    "rule": "由宿主決定：住 M. paraplectana 的是黃底橘瘤突。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://fishesofaustralia.net.au/home/species/1540",
+      "says": "在 Muricella plectana 上是灰或紫底、粉紅或紅瘤突；在 M. paraplectana 上是黃底、橘黃瘤突"
+     },
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6828823",
+      "says": "台灣最早的記錄是 2004 年墾丁；照片（綠島）的個體描述為紫色"
+     },
+     {
+      "url": "https://link.springer.com/article/10.1007/s00338-020-01913-x",
+      "says": "印尼：146 座 Muricella 有 13.7% 有海馬，共 64 隻，一座 1～10 隻"
+     },
+     {
+      "url": "https://int-res.com/abstracts/meps/v444/p195-206",
+      "says": "只住 Muricella；密度約 0.34 隻／200 平方公尺"
+     }
+    ],
+    "confidence": "wording only",
+    "recommended": {
+     "value": null,
+     "reason": "只在黃色那種柳珊瑚上出現；沒有頻率，也沒查到台灣記錄。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "sixbar",
+  "name": "六帶蓋刺魚",
+  "sci": "Pomacanthus sexstriatus",
+  "looks": [
+   {
+    "id": "main",
+    "name": "成魚",
+    "type": 2,
+    "rule": "成魚是礁區潛水看到的主體。",
+    "numbers": {
+     "photoSample": {
+      "juvenile": 24,
+      "adult": 179,
+      "records": 2092,
+      "low": 0.011,
+      "high": 0.118,
+      "region": "全球",
+      "note": "iNaturalist 照片（經 GBIF），全球；只有一部分紀錄有人標年齡，而且幼魚比較會被標，所以「幼魚÷全部」是偏低的估計，「幼魚÷有標的」是偏高的估計"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Pomacanthus%20sexstriatus&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "lifeStage：Juvenile 24、Adult 179，共 2092 筆"
+     },
+     {
+      "url": "https://researchonline.jcu.edu.au/1280/2/02whole.pdf",
+      "says": "（前一輪查的）8～15 公分變成成魚色"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.989,
+     "reason": "等於 1 減幼魚比例。"
+    }
+   },
+   {
+    "id": "juvenile",
+    "name": "幼魚（藍黑底白帶）",
+    "type": 2,
+    "rule": "幼魚住的地方和成魚不同：有遮蔽的內礁，很會躲（成魚在潟湖和外礁坡）。只在那種地方出現，比例用照片紀錄推估。",
+    "numbers": {
+     "photoSample": {
+      "juvenile": 24,
+      "adult": 179,
+      "records": 2092,
+      "low": 0.011,
+      "high": 0.118,
+      "region": "全球",
+      "note": "iNaturalist 照片（經 GBIF），全球；只有一部分紀錄有人標年齡，而且幼魚比較會被標，所以「幼魚÷全部」是偏低的估計，「幼魚÷有標的」是偏高的估計"
+     },
+     "juvenileLength": "開始變色 8、變完 15 公分"
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Pomacanthus%20sexstriatus&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "lifeStage：Juvenile 24、Adult 179，共 2092 筆"
+     },
+     {
+      "url": "https://researchonline.jcu.edu.au/1280/2/02whole.pdf",
+      "says": "（前一輪查的）8～15 公分變成成魚色"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.011,
+     "reason": "取偏低的一端 24/2092；高的一端是 12%，真值在中間某處，沒有實地普查。離開幼魚棲地的一般礁區潛水當作 0。"
+    },
+    "habitat": "有遮蔽的內礁，很會躲（成魚在潟湖和外礁坡）"
+   }
+  ]
+ },
+ {
+  "key": "slug",
+  "name": "腫紋葉海牛",
+  "sci": "Phyllidia varicosa",
+  "looks": [
+   {
+    "id": "main",
+    "name": "成體",
+    "type": 2,
+    "rule": "沒有查到幼體住在別處，也沒有體長分布；「幼體」的樣子只靠一張 2.5 公分的照片。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Phyllidia%20varicosa&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "3,136 筆裡有標年齡的 30 筆，全是 Adult"
+     },
+     {
+      "url": "https://koreascience.kr/article/JAKO202331857629395.pdf",
+      "says": "濟州一隻 59 公釐的個體"
+     },
+     {
+      "url": "https://seaslugsofhawaii.com/species/Phyllidia-varicosa-o.html",
+      "says": "（前一輪查的）2.5 公分的幼體照片"
+     }
+    ],
+    "confidence": "no basis",
+    "recommended": {
+     "value": null,
+     "reason": "沒有依據。"
+    }
+   },
+   {
+    "id": "juv",
+    "name": "幼體",
+    "type": 2,
+    "rule": "沒有查到幼體住在別處，也沒有體長分布；「幼體」的樣子只靠一張 2.5 公分的照片。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Phyllidia%20varicosa&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "3,136 筆裡有標年齡的 30 筆，全是 Adult"
+     },
+     {
+      "url": "https://koreascience.kr/article/JAKO202331857629395.pdf",
+      "says": "濟州一隻 59 公釐的個體"
+     },
+     {
+      "url": "https://seaslugsofhawaii.com/species/Phyllidia-varicosa-o.html",
+      "says": "（前一輪查的）2.5 公分的幼體照片"
+     }
+    ],
+    "confidence": "no basis",
+    "recommended": {
+     "value": null,
+     "reason": "沒有依據。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "spanish",
+  "name": "康氏馬加鰆",
+  "sci": "Scomberomorus commerson",
+  "looks": [
+   {
+    "id": "main",
+    "name": "成魚",
+    "type": 2,
+    "rule": "大洋性，成群追小魚；漁獲以 95 公分左右最多。",
+    "numbers": {
+     "n": 16133,
+     "modeFL": 95
+    },
+    "sources": [
+     {
+      "url": "https://mdpi.com/2077-1312/9/12/1346",
+      "says": "台灣海峽 2018/6～2021/6：上岸 16,133 尾，最多的是尾叉長 95 公分左右；看耳石的 654 尾裡 8 尾小於 35 公分；幼魚是台灣海峽中部的燈火漁船抓到的"
+     },
+     {
+      "url": "https://fishesofaustralia.net.au/Home/species/728",
+      "says": "（前一輪查的）40 公分約 20 條橫帶，更小的比較少"
+     }
+    ],
+    "confidence": "measured count",
+    "recommended": {
+     "value": 1.0,
+     "reason": "礁區潛水只會遇到較大的魚；體長建議看 95 公分（現在 120 公分是偏大的）。"
+    }
+   },
+   {
+    "id": "juvenile",
+    "name": "幼魚（粗橫帶）",
+    "type": 2,
+    "rule": "幼魚在台灣海峽中部的開放水域，不在珊瑚礁。",
+    "numbers": {
+     "under35cm": "8/654（耳石樣本，刻意挑大小）"
+    },
+    "sources": [
+     {
+      "url": "https://mdpi.com/2077-1312/9/12/1346",
+      "says": "台灣海峽 2018/6～2021/6：上岸 16,133 尾，最多的是尾叉長 95 公分左右；看耳石的 654 尾裡 8 尾小於 35 公分；幼魚是台灣海峽中部的燈火漁船抓到的"
+     },
+     {
+      "url": "https://fishesofaustralia.net.au/Home/species/728",
+      "says": "（前一輪查的）40 公分約 20 條橫帶，更小的比較少"
+     }
+    ],
+    "confidence": "derived from group structure",
+    "recommended": {
+     "value": 0,
+     "reason": "礁區潛水是 0；屬於海峽中部水層。漁獲會漏掉小魚，所以 8/654 不能當作野外比例。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "star",
+  "name": "藍指海星",
+  "sci": "Linckia laevigata",
+  "looks": [
+   {
+    "id": "main",
+    "name": "藍色",
+    "type": 4,
+    "rule": "顏色看地區：西太平洋以藍色為主，印度洋以橘色為主。",
+    "numbers": {
+     "palawan": {
+      "blue": 67,
+      "orange": 1,
+      "mixed": 45,
+      "n": 113
+     },
+     "regions": {
+      "台灣－琉球－菲律賓": "藍色為主",
+      "珊瑚大三角": "藍色為主，南沙一帶橘色和混色多",
+      "大堡礁": "藍色（西太平洋）",
+      "印度洋": "橘色為主",
+      "中東太平洋": "沒查到"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://www.researchsquare.com/article/rs-10280560",
+      "says": "各點藍／橘／混色：巴拉望四點 67／1／45（113 隻）；卡拉延（南沙）四點 17／60／114。預印本，潛水採集，沒說是否隨機"
+     },
+     {
+      "url": "https://link.springer.com/article/10.1007/s10750-022-05044-y",
+      "says": "引 Williams & Benzie 1998：印度洋以橘色為主，西太平洋以藍色為主"
+     },
+     {
+      "url": "https://commons.wikimedia.org/wiki/Category:Linckia_laevigata",
+      "says": "我看了檔名是 iNaturalist 編號的 8 張縮圖，8 張都是藍色"
+     }
+    ],
+    "confidence": "measured count",
+    "recommended": {
+     "value": 0.853,
+     "reason": "台灣的數目沒有；用最近的沿岸族群（巴拉望）的橘色 0.9% 和灰色上限 13.8%，剩下算藍色。"
+    }
+   },
+   {
+    "id": "orange",
+    "name": "橘色型",
+    "type": 4,
+    "rule": "同上；橘色集中在南沙的外海礁和印度洋。",
+    "numbers": {
+     "palawan": "1/113",
+     "kalayaan": "60/191（有記顏色的）",
+     "regions": {
+      "台灣－琉球－菲律賓": "藍色為主",
+      "珊瑚大三角": "藍色為主，南沙一帶橘色和混色多",
+      "大堡礁": "藍色（西太平洋）",
+      "印度洋": "橘色為主",
+      "中東太平洋": "沒查到"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://www.researchsquare.com/article/rs-10280560",
+      "says": "各點藍／橘／混色：巴拉望四點 67／1／45（113 隻）；卡拉延（南沙）四點 17／60／114。預印本，潛水採集，沒說是否隨機"
+     },
+     {
+      "url": "https://link.springer.com/article/10.1007/s10750-022-05044-y",
+      "says": "引 Williams & Benzie 1998：印度洋以橘色為主，西太平洋以藍色為主"
+     },
+     {
+      "url": "https://commons.wikimedia.org/wiki/Category:Linckia_laevigata",
+      "says": "我看了檔名是 iNaturalist 編號的 8 張縮圖，8 張都是藍色"
+     }
+    ],
+    "confidence": "measured count",
+    "recommended": {
+     "value": 0.009,
+     "reason": "巴拉望 1/113。原本的 20% 是把南沙的 60 隻橘色算進去的平均（61/304），不適合台灣。"
+    }
+   },
+   {
+    "id": "grey",
+    "name": "背面灰色型",
+    "type": 3,
+    "rule": "背面灰或橘、腹面橘的混色，來源沒把灰和橘分開。",
+    "numbers": {
+     "upperBound": "42/304"
+    },
+    "sources": [
+     {
+      "url": "https://www.researchsquare.com/article/rs-10280560",
+      "says": "各點藍／橘／混色：巴拉望四點 67／1／45（113 隻）；卡拉延（南沙）四點 17／60／114。預印本，潛水採集，沒說是否隨機"
+     },
+     {
+      "url": "https://link.springer.com/article/10.1007/s10750-022-05044-y",
+      "says": "引 Williams & Benzie 1998：印度洋以橘色為主，西太平洋以藍色為主"
+     },
+     {
+      "url": "https://commons.wikimedia.org/wiki/Category:Linckia_laevigata",
+      "says": "我看了檔名是 iNaturalist 編號的 8 張縮圖，8 張都是藍色"
+     }
+    ],
+    "confidence": "derived from group structure",
+    "recommended": {
+     "value": 0.138,
+     "reason": "沿用 42/304，是上限，而且多數混色來自南沙，台灣很可能更低。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "starry",
+  "name": "星斑叉鼻魨",
+  "sci": "Arothron stellatus",
+  "looks": [
+   {
+    "id": "main",
+    "name": "成魚（沒鼓起來）",
+    "type": 2,
+    "rule": "成魚是礁區潛水看到的主體。",
+    "numbers": {
+     "photoSample": {
+      "juvenile": 95,
+      "adult": 82,
+      "records": 1919,
+      "low": 0.05,
+      "high": 0.537,
+      "region": "全球",
+      "note": "iNaturalist 照片（經 GBIF），全球；只有一部分紀錄有人標年齡，而且幼魚比較會被標，所以「幼魚÷全部」是偏低的估計，「幼魚÷有標的」是偏高的估計"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Arothron%20stellatus&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "lifeStage：Juvenile 95、Adult 82，共 1919 筆"
+     },
+     {
+      "url": "https://www.fishbase.se/summary/6526",
+      "says": "幼魚在近岸沙底、雜草的內礁，多在泥底，常見於河口；常見體長 54 公分"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.95,
+     "reason": "等於 1 減幼魚比例。"
+    }
+   },
+   {
+    "id": "juvenile",
+    "name": "幼魚（橘底黑紋）",
+    "type": 2,
+    "rule": "幼魚住的地方和成魚不同：內灣的沙泥底、雜草區和河口（成魚在清澈的潟湖、外礁坡，3～58 公尺）。只在那種地方出現，比例用照片紀錄推估。",
+    "numbers": {
+     "photoSample": {
+      "juvenile": 95,
+      "adult": 82,
+      "records": 1919,
+      "low": 0.05,
+      "high": 0.537,
+      "region": "全球",
+      "note": "iNaturalist 照片（經 GBIF），全球；只有一部分紀錄有人標年齡，而且幼魚比較會被標，所以「幼魚÷全部」是偏低的估計，「幼魚÷有標的」是偏高的估計"
+     },
+     "juvenileLength": "一張照片約 3 公分；幾公分變色沒查到"
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Arothron%20stellatus&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "lifeStage：Juvenile 95、Adult 82，共 1919 筆"
+     },
+     {
+      "url": "https://www.fishbase.se/summary/6526",
+      "says": "幼魚在近岸沙底、雜草的內礁，多在泥底，常見於河口；常見體長 54 公分"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.05,
+     "reason": "取偏低的一端 95/1919；高的一端是 54%，真值在中間某處，沒有實地普查。離開幼魚棲地的一般礁區潛水當作 0。"
+    },
+    "habitat": "內灣的沙泥底、雜草區和河口（成魚在清澈的潟湖、外礁坡，3～58 公尺）"
+   }
+  ]
+ },
+ {
+  "key": "stonefish",
+  "name": "玫瑰毒鮋",
+  "sci": "Synanceia verrucosa",
+  "looks": [
+   {
+    "id": "main",
+    "name": "灰褐色型",
+    "type": 3,
+    "rule": "顏色從淡褐到深褐、橘、粉紅，是偽裝；沒有查到頻率，也沒查到顏色由什麼決定。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://fishesofaustralia.net.au/home/species/3341",
+      "says": "顏色多變：淡到深褐、橘或粉紅"
+     }
+    ],
+    "confidence": "no basis",
+    "recommended": {
+     "value": null,
+     "reason": "沒有依據。"
+    }
+   },
+   {
+    "id": "orange",
+    "name": "橘色型",
+    "type": 3,
+    "rule": "顏色從淡褐到深褐、橘、粉紅，是偽裝；沒有查到頻率，也沒查到顏色由什麼決定。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://fishesofaustralia.net.au/home/species/3341",
+      "says": "顏色多變：淡到深褐、橘或粉紅"
+     }
+    ],
+    "confidence": "no basis",
+    "recommended": {
+     "value": null,
+     "reason": "沒有依據。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "threadfin",
+  "name": "揚旛蝴蝶魚",
+  "sci": "Chaetodon auriga",
+  "looks": [
+   {
+    "id": "main",
+    "name": "成魚（有眼斑）",
+    "type": 4,
+    "rule": "紅海以外都是有眼斑的。",
+    "numbers": {
+     "regions": {
+      "台灣－琉球－菲律賓": "有眼斑",
+      "珊瑚大三角": "有眼斑",
+      "大堡礁": "有眼斑",
+      "印度洋": "有眼斑",
+      "紅海": "沒有眼斑",
+      "中東太平洋（夏威夷等）": "有眼斑"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Threadfin_butterflyfish",
+      "says": "沒有眼斑的是紅海的 C. a. auriga；有眼斑的 C. a. setifer 在紅海以外，從東非到夏威夷、北到日本南部"
+     }
+    ],
+    "confidence": "wording only",
+    "recommended": {
+     "value": 1.0,
+     "reason": "有或沒有看地區，不是機率。"
+    }
+   },
+   {
+    "id": "redsea",
+    "name": "紅海型（沒有眼斑）",
+    "type": 4,
+    "rule": "只在紅海。",
+    "numbers": {
+     "regions": {
+      "台灣－琉球－菲律賓": "有眼斑",
+      "珊瑚大三角": "有眼斑",
+      "大堡礁": "有眼斑",
+      "印度洋": "有眼斑",
+      "紅海": "沒有眼斑",
+      "中東太平洋（夏威夷等）": "有眼斑"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Threadfin_butterflyfish",
+      "says": "沒有眼斑的是紅海的 C. a. auriga；有眼斑的 C. a. setifer 在紅海以外，從東非到夏威夷、北到日本南部"
+     }
+    ],
+    "confidence": "wording only",
+    "recommended": {
+     "value": 0,
+     "reason": "台灣 0；紅海場景 100%。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "tiger",
+  "name": "鼬鯊",
+  "sci": "Galeocerdo cuvier",
+  "looks": [
+   {
+    "id": "main",
+    "name": "成魚（條紋還看得到）",
+    "type": 6,
+    "rule": "條紋隨體長變淡，成鯊變得不明顯。",
+    "numbers": {
+     "n": 234,
+     "lt200": 69,
+     "m200to300": 69,
+     "ge300": 96
+    },
+    "sources": [
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5541554",
+      "says": "有體長的 234 隻（多為澳洲）：200 公分以下 69、200～300 公分 69、300 公分以上 96"
+     },
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3885620",
+      "says": "夏威夷 1993～2013 捕 420 隻：88～464 公分；雌平均 297、雄 249；450 公分以上只有 2 隻"
+     },
+     {
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tiger-shark/",
+      "says": "出生 51～76 公分；條紋隨成長變淡；成熟：雄 226～290、雌 250～325 公分"
+     }
+    ],
+    "confidence": "measured count",
+    "recommended": {
+     "value": 0.705,
+     "reason": "200 公分以上佔 165/234。體長應改：現在的 500 公分幾乎不存在，成鯊約 300～350 公分。"
+    }
+   },
+   {
+    "id": "juvenile",
+    "name": "幼鯊（條紋很明顯）",
+    "type": 6,
+    "rule": "條紋清楚的小鯊。現在畫的 63.5 公分是剛出生的大小。",
+    "numbers": {
+     "n": 234,
+     "lt200": 69,
+     "birth": "51～76 公分"
+    },
+    "sources": [
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5541554",
+      "says": "有體長的 234 隻（多為澳洲）：200 公分以下 69、200～300 公分 69、300 公分以上 96"
+     },
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3885620",
+      "says": "夏威夷 1993～2013 捕 420 隻：88～464 公分；雌平均 297、雄 249；450 公分以上只有 2 隻"
+     },
+     {
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tiger-shark/",
+      "says": "出生 51～76 公分；條紋隨成長變淡；成熟：雄 226～290、雌 250～325 公分"
+     }
+    ],
+    "confidence": "measured count",
+    "recommended": {
+     "value": 0.295,
+     "reason": "200 公分以下佔 69/234（刻意採樣，不是潛水普查）。這個比例要配 100～200 公分的體長；剛出生的 63.5 公分在夏威夷 420 隻裡一隻都沒有（最小 88 公分），一般潛水當作 0。條紋「200 公分以下算清楚」是我的切法，來源沒給變淡的體長。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "titan",
+  "name": "綠擬鱗魨",
+  "sci": "Balistoides viridescens",
+  "looks": [
+   {
+    "id": "main",
+    "name": "成魚",
+    "type": 2,
+    "rule": "成魚是礁區潛水看到的主體。",
+    "numbers": {
+     "photoSample": {
+      "juvenile": 60,
+      "adult": 276,
+      "records": 3503,
+      "low": 0.017,
+      "high": 0.179,
+      "region": "全球",
+      "note": "iNaturalist 照片（經 GBIF），全球；只有一部分紀錄有人標年齡，而且幼魚比較會被標，所以「幼魚÷全部」是偏低的估計，「幼魚÷有標的」是偏高的估計"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Balistoides%20viridescens&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "lifeStage：Juvenile 60、Adult 276，共 3503 筆"
+     },
+     {
+      "url": "https://fishbase.se/summary/6026",
+      "says": "幼魚在淺而有遮蔽的沙地，孤立的枝狀珊瑚或碎石旁"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.983,
+     "reason": "等於 1 減幼魚比例。"
+    }
+   },
+   {
+    "id": "juvenile",
+    "name": "幼魚（淡底黑點）",
+    "type": 2,
+    "rule": "幼魚住的地方和成魚不同：淺、有遮蔽的沙地上孤立的枝狀珊瑚或碎石堆（成魚在深潟湖或外礁坡）。只在那種地方出現，比例用照片紀錄推估。",
+    "numbers": {
+     "photoSample": {
+      "juvenile": 60,
+      "adult": 276,
+      "records": 3503,
+      "low": 0.017,
+      "high": 0.179,
+      "region": "全球",
+      "note": "iNaturalist 照片（經 GBIF），全球；只有一部分紀錄有人標年齡，而且幼魚比較會被標，所以「幼魚÷全部」是偏低的估計，「幼魚÷有標的」是偏高的估計"
+     },
+     "juvenileLength": "一尾標本 4.1 公分；幾公分變色沒查到"
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Balistoides%20viridescens&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "lifeStage：Juvenile 60、Adult 276，共 3503 筆"
+     },
+     {
+      "url": "https://fishbase.se/summary/6026",
+      "says": "幼魚在淺而有遮蔽的沙地，孤立的枝狀珊瑚或碎石旁"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.017,
+     "reason": "取偏低的一端 60/3503；高的一端是 18%，真值在中間某處，沒有實地普查。離開幼魚棲地的一般礁區潛水當作 0。"
+    },
+    "habitat": "淺、有遮蔽的沙地上孤立的枝狀珊瑚或碎石堆（成魚在深潟湖或外礁坡）"
+   }
+  ]
+ },
+ {
+  "key": "tomato",
+  "name": "白條雙鋸魚",
+  "sci": "Amphiprion frenatus",
+  "looks": [
+   {
+    "id": "main",
+    "name": "橘紅色成魚",
+    "type": 1,
+    "rule": "雄魚和不繁殖的亞成魚都是橘紅色。",
+    "numbers": {
+     "singleAnemone": "1 雌：1 雄：1 不繁殖",
+     "colony": "6 雌：6 雄：14 不繁殖（雌 23%）",
+     "photo": {
+      "juvenile": 8,
+      "adult": 37,
+      "records": 1075,
+      "low": 0.007,
+      "high": 0.178,
+      "region": "全球",
+      "note": "iNaturalist 照片（經 GBIF），全球；只有一部分紀錄有人標年齡，而且幼魚比較會被標，所以「幼魚÷全部」是偏低的估計，「幼魚÷有標的」是偏高的估計"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://link.springer.com/doi/10.1007/s10228-005-0305-3",
+      "says": "石垣島：單獨的海葵通常住 1 大雌、1 小雄、1 更小的不繁殖個體；157 個海葵連成一片時有 6 對加 14 隻不繁殖的"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Tomato_clownfish",
+      "says": "雌魚身側黑或有黑斑；雄魚全紅、小很多；幼魚兩到三條白帶"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Amphiprion%20frenatus&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "1,075 筆：Juvenile 8、Adult 37"
+     }
+    ],
+    "confidence": "derived from group structure",
+    "recommended": {
+     "value": 0.66,
+     "reason": "剩下的比例。"
+    }
+   },
+   {
+    "id": "female",
+    "name": "雌魚（身側黑）",
+    "type": 1,
+    "rule": "一個海葵只有一隻最大的雌魚。",
+    "numbers": {
+     "singleAnemone": "1 雌：1 雄：1 不繁殖",
+     "colony": "6 雌：6 雄：14 不繁殖（雌 23%）",
+     "photo": {
+      "juvenile": 8,
+      "adult": 37,
+      "records": 1075,
+      "low": 0.007,
+      "high": 0.178,
+      "region": "全球",
+      "note": "iNaturalist 照片（經 GBIF），全球；只有一部分紀錄有人標年齡，而且幼魚比較會被標，所以「幼魚÷全部」是偏低的估計，「幼魚÷有標的」是偏高的估計"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://link.springer.com/doi/10.1007/s10228-005-0305-3",
+      "says": "石垣島：單獨的海葵通常住 1 大雌、1 小雄、1 更小的不繁殖個體；157 個海葵連成一片時有 6 對加 14 隻不繁殖的"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Tomato_clownfish",
+      "says": "雌魚身側黑或有黑斑；雄魚全紅、小很多；幼魚兩到三條白帶"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Amphiprion%20frenatus&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "1,075 筆：Juvenile 8、Adult 37"
+     }
+    ],
+    "confidence": "derived from group structure",
+    "recommended": {
+     "value": 0.33,
+     "reason": "單獨的海葵 1/3；海葵連成一片時 6/26＝23%。體長要比雄魚大很多，現在兩者一樣長。"
+    }
+   },
+   {
+    "id": "juv",
+    "name": "幼魚（兩到三條白帶）",
+    "type": 2,
+    "rule": "和成魚住同一個海葵；屬於「不繁殖」那三分之一裡最小的，和同伴住久了多的白帶會退掉。",
+    "numbers": {
+     "singleAnemone": "1 雌：1 雄：1 不繁殖",
+     "colony": "6 雌：6 雄：14 不繁殖（雌 23%）",
+     "photo": {
+      "juvenile": 8,
+      "adult": 37,
+      "records": 1075,
+      "low": 0.007,
+      "high": 0.178,
+      "region": "全球",
+      "note": "iNaturalist 照片（經 GBIF），全球；只有一部分紀錄有人標年齡，而且幼魚比較會被標，所以「幼魚÷全部」是偏低的估計，「幼魚÷有標的」是偏高的估計"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://link.springer.com/doi/10.1007/s10228-005-0305-3",
+      "says": "石垣島：單獨的海葵通常住 1 大雌、1 小雄、1 更小的不繁殖個體；157 個海葵連成一片時有 6 對加 14 隻不繁殖的"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Tomato_clownfish",
+      "says": "雌魚身側黑或有黑斑；雄魚全紅、小很多；幼魚兩到三條白帶"
+     },
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Amphiprion%20frenatus&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "1,075 筆：Juvenile 8、Adult 37"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.01,
+     "reason": "照片 8/1075＝0.7%（偏低）；上限是不繁殖者的 1/3。最好照群組生：1 雌＋1 雄＋1 不繁殖，小於約 3 公分的才畫多條白帶（3 公分是建議，來自前一輪查到的 1.4～2.8 公分實驗魚）。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "trumpet",
+  "name": "中國管口魚",
+  "sci": "Aulostomus chinensis",
+  "looks": [
+   {
+    "id": "main",
+    "name": "褐色帶淺色紋",
+    "type": 3,
+    "rule": "褐色、灰、帶條紋的個體。",
+    "numbers": {
+     "photoSample": {
+      "yellow": 6,
+      "notYellow": 44,
+      "unclear": 2,
+      "n": 50,
+      "share": 0.12,
+      "ci95": "約 5～24%",
+      "region": "全球"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://commons.wikimedia.org/wiki/Category:Aulostomus_chinensis",
+      "says": "我用縮圖逐張看檔名是 iNaturalist 編號的照片，連號算同一筆：黃 6、不是黃 44、看不清 2；部分縮圖沒載入"
+     },
+     {
+      "url": "https://ora.ox.ac.uk/objects/uuid:377dcabc-3fc2-4ba9-b730-2d1a6eb82a4a/files/rvd66w252f",
+      "says": "大西洋近親 A. maculatus，古拉索 158 條樣線：黃色比褐色、藍色都少；作者認為不會變來變去"
+     },
+     {
+      "url": "https://www.surg.org.au/?p=2704",
+      "says": "黃色型在有些地方常見；看起來能很快變色"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.88,
+     "reason": "44/50。"
+    }
+   },
+   {
+    "id": "yellow",
+    "name": "黃色型",
+    "type": 3,
+    "rule": "黃色個體，比較少；近親的樣線調查也是黃色最少。",
+    "numbers": {
+     "photoSample": {
+      "yellow": 6,
+      "notYellow": 44,
+      "unclear": 2,
+      "n": 50,
+      "share": 0.12,
+      "ci95": "約 5～24%",
+      "region": "全球"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://commons.wikimedia.org/wiki/Category:Aulostomus_chinensis",
+      "says": "我用縮圖逐張看檔名是 iNaturalist 編號的照片，連號算同一筆：黃 6、不是黃 44、看不清 2；部分縮圖沒載入"
+     },
+     {
+      "url": "https://ora.ox.ac.uk/objects/uuid:377dcabc-3fc2-4ba9-b730-2d1a6eb82a4a/files/rvd66w252f",
+      "says": "大西洋近親 A. maculatus，古拉索 158 條樣線：黃色比褐色、藍色都少；作者認為不會變來變去"
+     },
+     {
+      "url": "https://www.surg.org.au/?p=2704",
+      "says": "黃色型在有些地方常見；看起來能很快變色"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.12,
+     "reason": "6/50；黃色醒目，照片可能高估，當上限看比較安全。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "tubeworm",
+  "name": "旋鰓蟲",
+  "sci": "Spirobranchus corniculatus",
+  "looks": [
+   {
+    "id": "main",
+    "name": "橘紅色型",
+    "type": 3,
+    "rule": "同一座珊瑚上各種顏色混著長。",
+    "numbers": {
+     "n": 558,
+     "orange": 143,
+     "brown": 151
+    },
+    "sources": [
+     {
+      "url": "https://escholarship.org/content/qt305555sk/qt305555sk.pdf",
+      "says": "茉莉亞島 558 隻：褐 151、橘 143；藍和紫最少"
+     },
+     {
+      "url": "https://escholarship.org/uc/item/12t2697d",
+      "says": "茉莉亞島：白 24.0% 最多、藍 9.5% 最少"
+     },
+     {
+      "url": "https://escholarship.org/content/qt81n4d12v/qt81n4d12v.pdf",
+      "says": "茉莉亞島 2024 年約 249 隻，10 種顏色含黃色，紫條紋和褐條紋最多、綠最少；沒寫黃色的數字"
+     }
+    ],
+    "confidence": "measured count",
+    "recommended": {
+     "value": 0.256,
+     "reason": "143/558，同屬（報告寫 S. giganteus），法屬玻里尼西亞。"
+    }
+   },
+   {
+    "id": "blue",
+    "name": "藍色型",
+    "type": 3,
+    "rule": "同上。",
+    "numbers": {
+     "blue": 0.095,
+     "white": 0.24
+    },
+    "sources": [
+     {
+      "url": "https://escholarship.org/content/qt305555sk/qt305555sk.pdf",
+      "says": "茉莉亞島 558 隻：褐 151、橘 143；藍和紫最少"
+     },
+     {
+      "url": "https://escholarship.org/uc/item/12t2697d",
+      "says": "茉莉亞島：白 24.0% 最多、藍 9.5% 最少"
+     },
+     {
+      "url": "https://escholarship.org/content/qt81n4d12v/qt81n4d12v.pdf",
+      "says": "茉莉亞島 2024 年約 249 隻，10 種顏色含黃色，紫條紋和褐條紋最多、綠最少；沒寫黃色的數字"
+     }
+    ],
+    "confidence": "measured count",
+    "recommended": {
+     "value": 0.095,
+     "reason": "另一份報告的 9.5%；和橘色不是同一次調查。"
+    }
+   },
+   {
+    "id": "yellow",
+    "name": "黃色型",
+    "type": 3,
+    "rule": "確實有黃色這一類，但沒人寫出數字。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://escholarship.org/content/qt305555sk/qt305555sk.pdf",
+      "says": "茉莉亞島 558 隻：褐 151、橘 143；藍和紫最少"
+     },
+     {
+      "url": "https://escholarship.org/uc/item/12t2697d",
+      "says": "茉莉亞島：白 24.0% 最多、藍 9.5% 最少"
+     },
+     {
+      "url": "https://escholarship.org/content/qt81n4d12v/qt81n4d12v.pdf",
+      "says": "茉莉亞島 2024 年約 249 隻，10 種顏色含黃色，紫條紋和褐條紋最多、綠最少；沒寫黃色的數字"
+     }
+    ],
+    "confidence": "no basis",
+    "recommended": {
+     "value": null,
+     "reason": "沒有依據。缺的圖是褐色（27%）和白色（24%），兩種加起來約一半。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "turtle",
+  "name": "綠蠵龜",
+  "sci": "Chelonia mydas",
+  "looks": [
+   {
+    "id": "main",
+    "name": "幼龜・褐底放射紋",
+    "type": 2,
+    "rule": "覓食場以小的未成熟龜為主。",
+    "numbers": {
+     "yaeyama": {
+      "n": 103,
+      "under55": 62,
+      "over55": 41,
+      "adults": "4/104"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://int-res.com/articles/meps2023/716/m716p093.pdf",
+      "says": "八重山 2016～2018：有體長的 103 隻，背甲直線長 55 公分以下 62、以上 41；最多的是 45～50 公分；（前一輪）成熟體型 4/104"
+     },
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6971529",
+      "says": "台灣：綠蠵龜多數 35～55 公分（背甲曲線長）；定置網有 35～45 和 75～85 公分兩個高峰；沒提到黑色型"
+     },
+     {
+      "url": "https://zoolstud.sinica.edu.tw/Journals/58/58-18.html",
+      "says": "小琉球 2011～2017 估 432 隻，是未成熟龜的暫時覓食場，約九成待一年以內"
+     },
+     {
+      "url": "https://georgehbalazs.com/wp-content/uploads/2020/02/Okamoto-and-Kamezaki2014-Morphological-variation-of-Chelonia-mydas-in-Japan.pdf",
+      "says": "日本標本：黑色型 18、普通型 109；其中沖繩 8 對 22"
+     }
+    ],
+    "confidence": "measured count",
+    "recommended": {
+     "value": 0.4,
+     "reason": "55 公分以下 60%，照原本 45：23 的比例分給兩種幼龜圖；這個 45：23 沒有來源。"
+    }
+   },
+   {
+    "id": "juv-amber",
+    "name": "幼龜・紅褐琥珀紋",
+    "type": 2,
+    "rule": "同上，另一種幼龜花色。",
+    "numbers": {
+     "yaeyama": {
+      "n": 103,
+      "under55": 62,
+      "over55": 41,
+      "adults": "4/104"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://int-res.com/articles/meps2023/716/m716p093.pdf",
+      "says": "八重山 2016～2018：有體長的 103 隻，背甲直線長 55 公分以下 62、以上 41；最多的是 45～50 公分；（前一輪）成熟體型 4/104"
+     },
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6971529",
+      "says": "台灣：綠蠵龜多數 35～55 公分（背甲曲線長）；定置網有 35～45 和 75～85 公分兩個高峰；沒提到黑色型"
+     },
+     {
+      "url": "https://zoolstud.sinica.edu.tw/Journals/58/58-18.html",
+      "says": "小琉球 2011～2017 估 432 隻，是未成熟龜的暫時覓食場，約九成待一年以內"
+     },
+     {
+      "url": "https://georgehbalazs.com/wp-content/uploads/2020/02/Okamoto-and-Kamezaki2014-Morphological-variation-of-Chelonia-mydas-in-Japan.pdf",
+      "says": "日本標本：黑色型 18、普通型 109；其中沖繩 8 對 22"
+     }
+    ],
+    "confidence": "measured count",
+    "recommended": {
+     "value": 0.2,
+     "reason": "兩種幼龜合計 60% 有依據，彼此怎麼分沒有依據。"
+    }
+   },
+   {
+    "id": "subadult-olive",
+    "name": "亞成龜・橄欖雜色",
+    "type": 2,
+    "rule": "55 公分以上、還沒成熟的。",
+    "numbers": {
+     "yaeyama": {
+      "n": 103,
+      "under55": 62,
+      "over55": 41,
+      "adults": "4/104"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://int-res.com/articles/meps2023/716/m716p093.pdf",
+      "says": "八重山 2016～2018：有體長的 103 隻，背甲直線長 55 公分以下 62、以上 41；最多的是 45～50 公分；（前一輪）成熟體型 4/104"
+     },
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6971529",
+      "says": "台灣：綠蠵龜多數 35～55 公分（背甲曲線長）；定置網有 35～45 和 75～85 公分兩個高峰；沒提到黑色型"
+     },
+     {
+      "url": "https://zoolstud.sinica.edu.tw/Journals/58/58-18.html",
+      "says": "小琉球 2011～2017 估 432 隻，是未成熟龜的暫時覓食場，約九成待一年以內"
+     },
+     {
+      "url": "https://georgehbalazs.com/wp-content/uploads/2020/02/Okamoto-and-Kamezaki2014-Morphological-variation-of-Chelonia-mydas-in-Japan.pdf",
+      "says": "日本標本：黑色型 18、普通型 109；其中沖繩 8 對 22"
+     }
+    ],
+    "confidence": "measured count",
+    "recommended": {
+     "value": 0.36,
+     "reason": "41 隻裡扣掉 4 隻成龜，37/103。現在的 17% 太低。"
+    }
+   },
+   {
+    "id": "adult-camo",
+    "name": "成龜・迷彩斑駁",
+    "type": 2,
+    "rule": "成龜在覓食場很少；繁殖季的產卵沙灘附近會多。",
+    "numbers": {
+     "yaeyama": {
+      "n": 103,
+      "under55": 62,
+      "over55": 41,
+      "adults": "4/104"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://int-res.com/articles/meps2023/716/m716p093.pdf",
+      "says": "八重山 2016～2018：有體長的 103 隻，背甲直線長 55 公分以下 62、以上 41；最多的是 45～50 公分；（前一輪）成熟體型 4/104"
+     },
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6971529",
+      "says": "台灣：綠蠵龜多數 35～55 公分（背甲曲線長）；定置網有 35～45 和 75～85 公分兩個高峰；沒提到黑色型"
+     },
+     {
+      "url": "https://zoolstud.sinica.edu.tw/Journals/58/58-18.html",
+      "says": "小琉球 2011～2017 估 432 隻，是未成熟龜的暫時覓食場，約九成待一年以內"
+     },
+     {
+      "url": "https://georgehbalazs.com/wp-content/uploads/2020/02/Okamoto-and-Kamezaki2014-Morphological-variation-of-Chelonia-mydas-in-Japan.pdf",
+      "says": "日本標本：黑色型 18、普通型 109；其中沖繩 8 對 22"
+     }
+    ],
+    "confidence": "measured count",
+    "recommended": {
+     "value": 0.025,
+     "reason": "成龜合計 4/104＝4%，不是現在的 12%；照原本 2：1 分，沒有來源。"
+    }
+   },
+   {
+    "id": "adult-plain",
+    "name": "成龜・素深褐",
+    "type": 2,
+    "rule": "同上。",
+    "numbers": {
+     "yaeyama": {
+      "n": 103,
+      "under55": 62,
+      "over55": 41,
+      "adults": "4/104"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://int-res.com/articles/meps2023/716/m716p093.pdf",
+      "says": "八重山 2016～2018：有體長的 103 隻，背甲直線長 55 公分以下 62、以上 41；最多的是 45～50 公分；（前一輪）成熟體型 4/104"
+     },
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6971529",
+      "says": "台灣：綠蠵龜多數 35～55 公分（背甲曲線長）；定置網有 35～45 和 75～85 公分兩個高峰；沒提到黑色型"
+     },
+     {
+      "url": "https://zoolstud.sinica.edu.tw/Journals/58/58-18.html",
+      "says": "小琉球 2011～2017 估 432 隻，是未成熟龜的暫時覓食場，約九成待一年以內"
+     },
+     {
+      "url": "https://georgehbalazs.com/wp-content/uploads/2020/02/Okamoto-and-Kamezaki2014-Morphological-variation-of-Chelonia-mydas-in-Japan.pdf",
+      "says": "日本標本：黑色型 18、普通型 109；其中沖繩 8 對 22"
+     }
+    ],
+    "confidence": "measured count",
+    "recommended": {
+     "value": 0.015,
+     "reason": "同上。"
+    }
+   },
+   {
+    "id": "black",
+    "name": "黑色型",
+    "type": 4,
+    "rule": "東太平洋的型；日本（含八重山、西表）也有記錄，台灣沒查到。",
+    "numbers": {
+     "regions": {
+      "台灣": "沒查到",
+      "琉球／日本": "有",
+      "東太平洋": "主要分布",
+      "其他": "沒查到"
+     },
+     "museum": "沖繩 8 黑／22 普通；日本 18／109"
+    },
+    "sources": [
+     {
+      "url": "https://int-res.com/articles/meps2023/716/m716p093.pdf",
+      "says": "八重山 2016～2018：有體長的 103 隻，背甲直線長 55 公分以下 62、以上 41；最多的是 45～50 公分；（前一輪）成熟體型 4/104"
+     },
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6971529",
+      "says": "台灣：綠蠵龜多數 35～55 公分（背甲曲線長）；定置網有 35～45 和 75～85 公分兩個高峰；沒提到黑色型"
+     },
+     {
+      "url": "https://zoolstud.sinica.edu.tw/Journals/58/58-18.html",
+      "says": "小琉球 2011～2017 估 432 隻，是未成熟龜的暫時覓食場，約九成待一年以內"
+     },
+     {
+      "url": "https://georgehbalazs.com/wp-content/uploads/2020/02/Okamoto-and-Kamezaki2014-Morphological-variation-of-Chelonia-mydas-in-Japan.pdf",
+      "says": "日本標本：黑色型 18、普通型 109；其中沖繩 8 對 22"
+     }
+    ],
+    "confidence": "derived from group structure",
+    "recommended": {
+     "value": 0,
+     "reason": "台灣 0。沖繩標本 8/30、全日本 18/127 是博物館和刻意收集的標本，不能當出現率。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "unicorn",
+  "name": "單角鼻魚",
+  "sci": "Naso unicornis",
+  "looks": [
+   {
+    "id": "main",
+    "name": "成魚",
+    "type": 2,
+    "rule": "成魚是礁區潛水看到的主體。",
+    "numbers": {
+     "photoSample": {
+      "juvenile": 173,
+      "adult": 134,
+      "records": 3359,
+      "low": 0.052,
+      "high": 0.564,
+      "region": "全球",
+      "note": "iNaturalist 照片（經 GBIF），全球；只有一部分紀錄有人標年齡，而且幼魚比較會被標，所以「幼魚÷全部」是偏低的估計，「幼魚÷有標的」是偏高的估計"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Naso%20unicornis&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "lifeStage：Juvenile 173、Adult 134，共 3359 筆"
+     },
+     {
+      "url": "https://agris.fao.org/search/en/providers/122535/records/65dfa23163b8185d9cadaac8",
+      "says": "茉莉亞島：仔魚夜裡進到礁後潟湖，約 61% 第一晚就沒了，之後每天死 9～20%"
+     },
+     {
+      "url": "https://www.doi.org/10.1007/S10228-014-0393-Z",
+      "says": "一半成熟的尾叉長：雄 30.1、雌 35.5 公分"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.948,
+     "reason": "等於 1 減幼魚比例。"
+    }
+   },
+   {
+    "id": "juvenile",
+    "name": "幼魚（還沒長角）",
+    "type": 2,
+    "rule": "幼魚住的地方和成魚不同：礁後的淺潟湖、有遮蔽的海灣（成魚在水道、外礁）。只在那種地方出現，比例用照片紀錄推估。",
+    "numbers": {
+     "photoSample": {
+      "juvenile": 173,
+      "adult": 134,
+      "records": 3359,
+      "low": 0.052,
+      "high": 0.564,
+      "region": "全球",
+      "note": "iNaturalist 照片（經 GBIF），全球；只有一部分紀錄有人標年齡，而且幼魚比較會被標，所以「幼魚÷全部」是偏低的估計，「幼魚÷有標的」是偏高的估計"
+     },
+     "juvenileLength": "約 12 公分額頭開始鼓（前一輪，FishBase）"
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Naso%20unicornis&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "lifeStage：Juvenile 173、Adult 134，共 3359 筆"
+     },
+     {
+      "url": "https://agris.fao.org/search/en/providers/122535/records/65dfa23163b8185d9cadaac8",
+      "says": "茉莉亞島：仔魚夜裡進到礁後潟湖，約 61% 第一晚就沒了，之後每天死 9～20%"
+     },
+     {
+      "url": "https://www.doi.org/10.1007/S10228-014-0393-Z",
+      "says": "一半成熟的尾叉長：雄 30.1、雌 35.5 公分"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.052,
+     "reason": "取偏低的一端 173/3359；高的一端是 56%，真值在中間某處，沒有實地普查。離開幼魚棲地的一般礁區潛水當作 0。"
+    },
+    "habitat": "礁後的淺潟湖、有遮蔽的海灣（成魚在水道、外礁）"
+   }
+  ]
+ },
+ {
+  "key": "urchin",
+  "name": "刺冠海膽",
+  "sci": "Diadema setosum",
+  "looks": [
+   {
+    "id": "main",
+    "name": "黑棘型",
+    "type": 3,
+    "rule": "最常見的樣子。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Diadema_setosum",
+      "says": "棘常為黑色，有時有褐色環紋；一張白棘標本的照片"
+     }
+    ],
+    "confidence": "wording only",
+    "recommended": {
+     "value": null,
+     "reason": "只有「常」，沒有數字。"
+    }
+   },
+   {
+    "id": "white",
+    "name": "白棘型",
+    "type": 3,
+    "rule": "只知道有這種個體。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Diadema_setosum",
+      "says": "棘常為黑色，有時有褐色環紋；一張白棘標本的照片"
+     }
+    ],
+    "confidence": "no basis",
+    "recommended": {
+     "value": null,
+     "reason": "沒有依據。"
+    }
+   },
+   {
+    "id": "banded",
+    "name": "環紋棘型",
+    "type": 3,
+    "rule": "「有時」有環紋。是不是只有小隻的才有，沒查到。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Diadema_setosum",
+      "says": "棘常為黑色，有時有褐色環紋；一張白棘標本的照片"
+     }
+    ],
+    "confidence": "wording only",
+    "recommended": {
+     "value": null,
+     "reason": "只有「有時」。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "weedy",
+  "name": "前鰭吻鮋",
+  "sci": "Rhinopias frondosa",
+  "looks": [
+   {
+    "id": "main",
+    "name": "粉紫色型（夜裡）",
+    "type": 3,
+    "rule": "一種多色，沒有人數過；主圖的「夜裡」只代表遊戲讓牠在夜潛出現；沒查到牠夜裡會變色。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2006-Rhinopias%20review.pdf",
+      "says": "2006 年分類回顧：體色多變，沒有各色數目；會變色的說法是針對另一種 R. eschmeyeri；記錄深度 54、100 公尺"
+     }
+    ],
+    "confidence": "no basis",
+    "recommended": {
+     "value": null,
+     "reason": "沒有依據。"
+    }
+   },
+   {
+    "id": "yellow",
+    "name": "黃色型",
+    "type": 3,
+    "rule": "一種多色，沒有人數過。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2006-Rhinopias%20review.pdf",
+      "says": "2006 年分類回顧：體色多變，沒有各色數目；會變色的說法是針對另一種 R. eschmeyeri；記錄深度 54、100 公尺"
+     }
+    ],
+    "confidence": "no basis",
+    "recommended": {
+     "value": null,
+     "reason": "沒有依據。"
+    }
+   },
+   {
+    "id": "red",
+    "name": "紅色型",
+    "type": 3,
+    "rule": "一種多色，沒有人數過。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2006-Rhinopias%20review.pdf",
+      "says": "2006 年分類回顧：體色多變，沒有各色數目；會變色的說法是針對另一種 R. eschmeyeri；記錄深度 54、100 公尺"
+     }
+    ],
+    "confidence": "no basis",
+    "recommended": {
+     "value": null,
+     "reason": "沒有依據。"
+    }
+   },
+   {
+    "id": "orange",
+    "name": "橘色型",
+    "type": 3,
+    "rule": "一種多色，沒有人數過。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2006-Rhinopias%20review.pdf",
+      "says": "2006 年分類回顧：體色多變，沒有各色數目；會變色的說法是針對另一種 R. eschmeyeri；記錄深度 54、100 公尺"
+     }
+    ],
+    "confidence": "no basis",
+    "recommended": {
+     "value": null,
+     "reason": "沒有依據。"
+    }
+   },
+   {
+    "id": "brown",
+    "name": "褐色型",
+    "type": 3,
+    "rule": "一種多色，沒有人數過。",
+    "numbers": {},
+    "sources": [
+     {
+      "url": "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2006-Rhinopias%20review.pdf",
+      "says": "2006 年分類回顧：體色多變，沒有各色數目；會變色的說法是針對另一種 R. eschmeyeri；記錄深度 54、100 公尺"
+     }
+    ],
+    "confidence": "no basis",
+    "recommended": {
+     "value": null,
+     "reason": "沒有依據。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "yface",
+  "name": "黃顱蓋刺魚",
+  "sci": "Pomacanthus xanthometopon",
+  "looks": [
+   {
+    "id": "main",
+    "name": "成魚",
+    "type": 2,
+    "rule": "5～30 公尺的礁區看到的都是成魚。",
+    "numbers": {
+     "photoSample": {
+      "juvenile": 0,
+      "adult": 27,
+      "records": 625
+     }
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Pomacanthus%20xanthometopon&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "625 筆：Adult 27、Juvenile 0"
+     },
+     {
+      "url": "https://www.fishbase.se/summary/pomacanthus-xanthometopon",
+      "says": "幼魚沉降在很淺、長藻的近岸洞穴；成魚 5～30 公尺；北到八重山"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 1.0,
+     "reason": "照片裡沒有一筆標成幼魚。"
+    }
+   },
+   {
+    "id": "juvenile",
+    "name": "幼魚（近黑色、藍白直紋）",
+    "type": 2,
+    "rule": "幼魚只在很淺的近岸藻洞；7～12 公分開始變色。",
+    "numbers": {
+     "photoSample": {
+      "juvenile": 0,
+      "adult": 27,
+      "records": 625
+     },
+     "change": "7～12 公分"
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Pomacanthus%20xanthometopon&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "625 筆：Adult 27、Juvenile 0"
+     },
+     {
+      "url": "https://www.fishbase.se/summary/pomacanthus-xanthometopon",
+      "says": "幼魚沉降在很淺、長藻的近岸洞穴；成魚 5～30 公尺；北到八重山"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0,
+     "reason": "礁區潛水 0；要放就只放很淺的近岸洞穴。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "zebra",
+  "name": "大尾虎鯊",
+  "sci": "Stegostoma tigrinum",
+  "looks": [
+   {
+    "id": "main",
+    "name": "成魚（淡底深色斑點）",
+    "type": 2,
+    "rule": "潛水點的聚集全是成鯊。",
+    "numbers": {
+     "aggregation": "327/327 大於 180 公分",
+     "photoSample": {
+      "juvenile": 14,
+      "adult": 166,
+      "records": 618,
+      "low": 0.023,
+      "high": 0.078,
+      "region": "全球",
+      "note": "iNaturalist 照片（經 GBIF），全球；只有一部分紀錄有人標年齡，而且幼魚比較會被標，所以「幼魚÷全部」是偏低的估計，「幼魚÷有標的」是偏高的估計"
+     }
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Stegostoma%20fasciatum&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "662 筆（舊學名）：Adult 166、Egg 44、Juvenile 14"
+     },
+     {
+      "url": "https://int-res.com/abstracts/meps/v368/p269-281",
+      "says": "澳洲昆士蘭東南 2003～2006：327 隻的夏季聚集全是 180 公分以上的成鯊，雌雄 3.8：1"
+     },
+     {
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/zebra-shark/",
+      "says": "孵化 20～36 公分；70 公分以下深色帶淺色條紋和斑點"
+     }
+    ],
+    "confidence": "measured count",
+    "recommended": {
+     "value": 0.98,
+     "reason": "昆士蘭 327/327 是成鯊；照片紀錄 98% 不是幼鯊。"
+    }
+   },
+   {
+    "id": "juvenile",
+    "name": "幼魚（深褐底黃橫紋）",
+    "type": 2,
+    "rule": "70 公分以下才是條紋；幼鯊住哪裡沒有定論，成鯊聚集處沒有。",
+    "numbers": {
+     "photoSample": {
+      "juvenile": 14,
+      "adult": 166,
+      "records": 618,
+      "low": 0.023,
+      "high": 0.078,
+      "region": "全球",
+      "note": "iNaturalist 照片（經 GBIF），全球；只有一部分紀錄有人標年齡，而且幼魚比較會被標，所以「幼魚÷全部」是偏低的估計，「幼魚÷有標的」是偏高的估計"
+     },
+     "length": "孵化 20～36；約 50～90 公分間變斑點"
+    },
+    "sources": [
+     {
+      "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Stegostoma%20fasciatum&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7&facet=lifeStage&limit=0",
+      "says": "662 筆（舊學名）：Adult 166、Egg 44、Juvenile 14"
+     },
+     {
+      "url": "https://int-res.com/abstracts/meps/v368/p269-281",
+      "says": "澳洲昆士蘭東南 2003～2006：327 隻的夏季聚集全是 180 公分以上的成鯊，雌雄 3.8：1"
+     },
+     {
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/zebra-shark/",
+      "says": "孵化 20～36 公分；70 公分以下深色帶淺色條紋和斑點"
+     }
+    ],
+    "confidence": "photo sample",
+    "recommended": {
+     "value": 0.02,
+     "reason": "14/618＝2.3%（標過年齡的裡是 7.8%）；成鯊聚集的地方是 0。"
+    }
+   }
+  ]
+ },
+ {
+  "key": "orca",
+  "name": "虎鯨",
+  "sci": "Orcinus orca",
+  "appended": true,
+  "podComposition": {
+   "observed": {
+    "northernResident1973_96": {
+     "adultMale": 0.22,
+     "adultFemale": 0.32,
+     "immature": 0.46
+    },
+    "northernResident1996_2004model": {
+     "adultMale": 0.18,
+     "adultFemale": 0.35,
+     "immature": 0.47
+    },
+    "biggsAgeClasses": {
+     "adultMale": 23,
+     "adultFemale": 47,
+     "subadult10_15": 22,
+     "juvenile3_10": 44,
+     "calf0_3": 17,
+     "sum": 153,
+     "shares": [
+      0.15,
+      0.307,
+      0.144,
+      0.288,
+      0.111
+     ],
+     "note": "跨年重複列入、是空拍有拍到的，不是普查"
+    },
+    "offshoreEasternPacific": {
+     "adultMale": 14,
+     "femaleOrSubadultMale": 33,
+     "juvenile": 14,
+     "calf": 2,
+     "sum": 63
+    },
+    "northernKurils": {
+     "male": 21,
+     "female": 8,
+     "juvenile": 3,
+     "calf": 7,
+     "unclassified": 17,
+     "sum": 56
+    }
+   },
+   "recommended": [
+    {
+     "id": "adult-male",
+     "name": "成年公鯨（高直背鰭）",
+     "share": 0.2,
+     "lengthM": 7.0,
+     "range": "6.3～8.3",
+     "status": "遊戲已有",
+     "why": "北方居留型 18～22%、外海 22%、Bigg’s 15%"
+    },
+    {
+     "id": "adult-female",
+     "name": "成年母鯨（短彎背鰭）",
+     "share": 0.33,
+     "lengthM": 6.2,
+     "range": "5.5～7.1",
+     "status": "缺",
+     "why": "北方居留型 32～35%、Bigg’s 31%"
+    },
+    {
+     "id": "subadult",
+     "name": "亞成（10～15 歲，短彎背鰭，和母鯨很難分）",
+     "share": 0.14,
+     "lengthM": 6.03,
+     "range": "4.5～7.4（15 隻）",
+     "status": "缺，可和母鯨共用圖、縮小",
+     "why": "Bigg’s 22/153"
+    },
+    {
+     "id": "juvenile",
+     "name": "少年（約 1～10 歲，短彎背鰭、白色）",
+     "share": 0.3,
+     "lengthM": 4.69,
+     "range": "3.9～5.6（3～10 歲 23 隻）",
+     "status": "缺",
+     "why": "未成年總數約 47%，扣掉亞成 14% 和新生 3%"
+    },
+    {
+     "id": "newborn",
+     "name": "一歲內幼鯨（橘色）",
+     "share": 0.03,
+     "lengthM": 2.7,
+     "range": "2.4～2.9",
+     "status": "遊戲已有",
+     "why": "每年出生 9/341＝2.6%、12/332＝3.6%"
+    }
+   ],
+   "groupRule": "一群至少有一隻成年母鯨，以她和她的孩子為核心；公鯨可以沒有，小群最多一兩隻。台灣唯一查到組成的一次是 1 公 1 母 2 幼。過客型常見是母鯨帶一兩隻孩子，克羅澤平均 4 隻。",
+   "confidence": "成年雄、成年雌、未成年三大類：逐隻辨識的普查；亞成和少年的拆分：年齡組資料推算；新生：出生數推算"
+  },
+  "sources": [
+   {
+    "url": "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/324059.pdf",
+    "says": "加拿大卑詩北方居留型，每年逐隻辨識。1973～96 平均：未成年 46%、可生育雌 21%、停經雌 11%、成年雄 22%；1996～2004 模型：47／24／11／18"
+   },
+   {
+    "url": "https://escholarship.org/content/qt5sr6482f/qt5sr6482f.pdf?t=qdgoq2",
+    "says": "捕食哺乳類的 Bigg’s 型，空拍量體長（不同的約 91 隻，跨年重複列入）：幼仔 0～3 歲 17、少年 3～10 歲 44、亞成 10～15 歲 22、成年雌 42＋老年雌 5、成年雄 23"
+   },
+   {
+    "url": "https://mmru.ubc.ca/wp-content/pdfs/McInnes%20et%20al%202024a.pdf",
+    "says": "北美西岸外海 9 次目擊（表 1 相加，我算的）：雄 14、雌或亞成雄 33、少年 14、幼仔 2；兩次的分類數少於群體大小"
+   },
+   {
+    "url": "https://media.rufford.org/media/project_reports/2-17.06.06%20Detailed%20Final%20Report.pdf",
+    "says": "北千島 56 隻：雄 21、雌 8、少年 3、幼仔 7、未分類 17"
+   },
+   {
+    "url": "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41198402.pdf",
+    "says": "2022 年 341 隻、生 9 隻；公鯨約 18.4 歲背鰭長完"
+   },
+   {
+    "url": "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41076680.pdf",
+    "says": "2021 年 332 隻、生 12 隻"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8668809",
+    "says": "挪威 1988～2019 辨識 1,236 隻：雄 719、雌 241、未定 276；沒有明顯記號的幼仔不算，所以不能當組成"
+   },
+   {
+    "url": "https://eprints.soton.ac.uk/453566/1/wlb.00732.pdf",
+    "says": "馬里恩島約 54 隻；每年見 20～42 隻，其中可生育雌 7～16；生 0～4；群最常見 3 隻"
+   },
+   {
+    "url": "https://figshare.com/articles/preprint/Killer_whales_of_the_Crozet_Archipelago_and_adjacent_waters_photo-identification_catalogue_population_status_and_distribution_in_2020_/13677145",
+    "says": "克羅澤 23 個母系群，平均 4±3 隻；成年雌和少年是最多的兩類"
+   },
+   {
+    "url": "https://int-res.com/abstracts/esr/v13/n3/p173-180",
+    "says": "南方居留型：成年雄 6.9（6.5～7.2）、成年雌 6.0（5.5～6.4）、初生 2.7 公尺"
+   },
+   {
+    "url": "https://repository.library.noaa.gov/view/noaa/65253/noaa_65253_DS1.pdf",
+    "says": "北方居留型：20～40 歲雌 5.85、雄 6.70，40 歲以上 6.28、7.14；0.5 歲 2.90、1.5 歲 3.45 和 3.92 公尺"
+   },
+   {
+    "url": "https://ocean.org/blog/newborn-killer-whales-spotted-off-b-c-coast",
+    "says": "橘色通常在一歲內變白"
+   },
+   {
+    "url": "https://news.pts.org.tw/article/363821",
+    "says": "花蓮 2017/7/4：4 隻，一公一母加兩隻幼鯨，其中一隻剛出生；公的約 8 公尺（目測）"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Orca",
+    "says": "公鯨背鰭約 1.8 公尺、比母鯨高一倍以上；母鯨的彎；過客型常是一隻母鯨帶一兩隻孩子"
+   }
+  ]
+ }
+]
