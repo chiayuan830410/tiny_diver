@@ -145,8 +145,7 @@ const DATA: SpeciesData[] = [
   { key: 'bait', name: '鏽眼銀帶鯡', fine: 5, move: 'school', react: 'flee',
     school: { n: [16, 26], sense: 26, sepR: 5, speed: 14, sep: 60, ali: 1.2, coh: 0.6, fear: 26, travel: 6, urge: 0.35, stay: 0.5 } },
   { key: 'dolphin', blow: { h: 4, w: 2 }, leap: 'arc', leapWith: 2, leapEvery: [20, 45], breath: [14, 22], rare: 'B', name: '長吻飛旋海豚', fine: 300, isProtected: true, move: 'school', react: 'flee',
-    school: { n: [3, 5], sense: 70, sepR: 16, speed: 22, sep: 30, ali: 1.5, coh: 0.8, fear: 24, travel: 12, urge: 0.9, stay: 0 },
-    prey: { keys: ['bait', 'flying', 'sgt'], reach: 75, speed: 145, cd: [8, 14] } },
+    school: { n: [3, 5], sense: 70, sepR: 16, speed: 22, sep: 30, ali: 1.5, coh: 0.8, fear: 24, travel: 12, urge: 0.9, stay: 0 } },
   { key: 'bluewhale', fluke: 0.2, blow: { h: 38, w: 3 }, breath: [30, 45], rare: 'S', name: '藍鯨', fine: 300, isProtected: true, move: 'cruise', react: 'stay' },
   // 旗魚：大洋性，單獨在上層快速巡游，會繞著小魚群打轉再衝進去
   { key: 'sail', leap: 'jump', leapEvery: [20, 40], rare: 'A', name: '雨傘旗魚', fine: 100, move: 'cruise', react: 'flee', fleeSpeed: 90,
