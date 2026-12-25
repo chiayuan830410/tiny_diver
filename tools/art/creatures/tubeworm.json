@@ -5,7 +5,7 @@
  "lengthCm": 12.4,
  "lengthKind": "max×0.62",
  "lengthStated": 20,
- "targetLong": 5,
+ "targetLong": 8,
  "left": false,
  "view": "side",
  "depth": {
@@ -128,6 +128,80 @@
    "shareBasis": "none",
    "region": "",
    "note": ""
+  },
+  {
+   "id": "brown",
+   "name": "褐色型",
+   "kind": "morphs",
+   "lengthCm": 12.4,
+   "rows": [
+    ".r......",
+    "rrd...r.",
+    ".w...rrd",
+    "rrrd..w.",
+    ".ww..rrd",
+    "rrrd..w.",
+    ".kk..kk.",
+    ".kkkkkk."
+   ],
+   "pal": {
+    "r": "#9a6034",
+    "d": "#5e3418",
+    "w": "#e6c8a0",
+    "k": "#a89a88"
+   },
+   "share": 0.27,
+   "shareBasis": "measured",
+   "region": "",
+   "note": "茉莉亞島 558 隻裡 151 隻，那次最多；報告寫 S. giganteus，是同屬證據",
+   "cells": [
+    8,
+    8
+   ],
+   "gamePx": [
+    24,
+    24
+   ],
+   "hw": 12.0,
+   "hh": 12.0,
+   "floored": true
+  },
+  {
+   "id": "white",
+   "name": "白色型",
+   "kind": "morphs",
+   "lengthCm": 12.4,
+   "rows": [
+    ".r......",
+    "rrd...r.",
+    ".w...rrd",
+    "rrrd..w.",
+    ".ww..rrd",
+    "rrrd..w.",
+    ".kk..kk.",
+    ".kkkkkk."
+   ],
+   "pal": {
+    "r": "#faf7f0",
+    "d": "#c6bcb4",
+    "w": "#e2d6cc",
+    "k": "#a89a88"
+   },
+   "share": 0.24,
+   "shareBasis": "measured",
+   "region": "",
+   "note": "茉莉亞島另一份報告 24.0%，那次最多；同屬證據，和褐色不是同一次調查，不能相加",
+   "cells": [
+    8,
+    8
+   ],
+   "gamePx": [
+    24,
+    24
+   ],
+   "hw": 12.0,
+   "hh": 12.0,
+   "floored": true
   }
  ],
  "skipped": [],
@@ -136,6 +210,6 @@
   "https://en.wikipedia.org/wiki/Christmas_tree_worm",
   "https://australian.museum/learn/news/blog/amri-exploring-the-diversity-of-christmas-tree-worms/"
  ],
- "changed": "兩座小聖誕樹並排、各兩層，底下是管口。",
- "unsure": "20 公分是管長，管埋在珊瑚裡，蟲體約 3.8～4.5 公分；看得到的鰓冠多大沒查到。照規則算 5.2 格，如果改用看得到的部分也是保底 5 格，所以圖不受影響。比例數字是同屬的學生報告，兩個數字出自不同研究，不能相加。"
+ "changed": "兩座小聖誕樹並排、各兩層，底下是管口。｜2026-12-25：補上茉莉亞島兩次調查裡最多的褐色和白色。",
+ "unsure": "20 公分是管長，管埋在珊瑚裡，蟲體約 3.8～4.5 公分；看得到的鰓冠多大沒查到。算出 5 格，用保底 8 格。比例數字是同屬的學生報告，出自不同研究，不能相加。"
 }

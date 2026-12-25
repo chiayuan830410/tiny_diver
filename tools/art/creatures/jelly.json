@@ -2,9 +2,9 @@
  "key": "jelly",
  "name": "海月水母",
  "sci": "Aurelia aurita",
- "lengthCm": 31.0,
- "lengthKind": "max",
- "targetLong": 13,
+ "lengthCm": 25,
+ "lengthKind": "common",
+ "targetLong": 10,
  "targetUnit": "cells（1 格 = 3 遊戲像素）",
  "left": false,
  "depth": {
@@ -15,29 +15,64 @@
   "level": "species",
   "source": "https://dimensions.com/element/moon-jellyfish-aurelia-aurita"
  },
- "drawnBody": [
-  8,
-  13
- ],
  "looks": [
+  {
+   "id": "white",
+   "name": "白色或透明生殖腺",
+   "kind": "main",
+   "lengthCm": 25,
+   "rows": [
+    "...jjjj...",
+    ".jwwjjjjj.",
+    ".jjjjjjjj.",
+    "jjggjjggjj",
+    "jgbbggbbgj",
+    "jjjjjjjjjj",
+    "bjbjbbjbjb",
+    "t..aaaa..t",
+    "...aaaa...",
+    "...a..a..."
+   ],
+   "pal": {
+    "j": "#c2d6ee",
+    "w": "#ffffff",
+    "b": "#94b6dc",
+    "g": "#ffffff",
+    "a": "#e8eef8",
+    "t": "#a8c4e4"
+   },
+   "share": 0.82,
+   "shareBasis": "photo",
+   "region": "",
+   "note": "日本、澳洲看得清的照片 11 張裡 9 張生殖腺是白色或透明",
+   "cells": [
+    10,
+    10
+   ],
+   "gamePx": [
+    30,
+    30
+   ],
+   "hw": 15.0,
+   "hh": 15.0,
+   "floored": false
+  },
   {
    "id": "main",
    "name": "紫色生殖腺",
-   "kind": "main",
-   "lengthCm": 31.0,
+   "kind": "morphs",
+   "lengthCm": 25,
    "rows": [
-    ".....jjj.....",
-    "...jjjjjjj...",
-    "..jwwjjjjjj..",
-    ".jwjjjjjjjjj.",
-    ".jjgggjgggjj.",
-    "jjjgjgjgjgjjj",
-    "jjjjjjjjjjjjj",
-    "bjbjbjbjbjbjb",
-    "t.t.aaaaa.t.t",
-    "....a.a.a....",
-    "....a.a.a....",
-    ".....a.a....."
+    "...jjjj...",
+    ".jwwjjjjj.",
+    ".jwjjjjjj.",
+    "jjggjjggjj",
+    "jgjjggjjgj",
+    "jjjjjjjjjj",
+    "bjbjbbjbjb",
+    "t..aaaa..t",
+    "...aaaa...",
+    "...a..a..."
    ],
    "pal": {
     "j": "#dce8f6",
@@ -52,35 +87,33 @@
    "region": "",
    "note": "",
    "cells": [
-    13,
-    12
+    10,
+    10
    ],
    "gamePx": [
-    39,
-    36
+    30,
+    30
    ],
-   "hw": 19.5,
-   "hh": 18.0,
+   "hw": 15.0,
+   "hh": 15.0,
    "floored": false
   },
   {
    "id": "pink",
    "name": "粉紅色調",
    "kind": "morphs",
-   "lengthCm": 31.0,
+   "lengthCm": 25,
    "rows": [
-    ".....jjj.....",
-    "...jjjjjjj...",
-    "..jwwjjjjjj..",
-    ".jwjjjjjjjjj.",
-    ".jjgggjgggjj.",
-    "jjjgjgjgjgjjj",
-    "jjjjjjjjjjjjj",
-    "bjbjbjbjbjbjb",
-    "t.t.aaaaa.t.t",
-    "....a.a.a....",
-    "....a.a.a....",
-    ".....a.a....."
+    "...jjjj...",
+    ".jwwjjjjj.",
+    ".jwjjjjjj.",
+    "jjggjjggjj",
+    "jgjjggjjgj",
+    "jjjjjjjjjj",
+    "bjbjbbjbjb",
+    "t..aaaa..t",
+    "...aaaa...",
+    "...a..a..."
    ],
    "pal": {
     "j": "#dce8f6",
@@ -95,15 +128,15 @@
    "region": "",
    "note": "傘一樣是透明偏白，只有生殖腺和口腕的顏色不同",
    "cells": [
-    13,
-    12
+    10,
+    10
    ],
    "gamePx": [
-    39,
-    36
+    30,
+    30
    ],
-   "hw": 19.5,
-   "hh": 18.0,
+   "hw": 15.0,
+   "hh": 15.0,
    "floored": false
   }
  ],
@@ -111,7 +144,7 @@
   "https://dimensions.com/element/moon-jellyfish-aurelia-aurita",
   "https://www.marlin.ac.uk/species/detail/2089"
  ],
- "changed": "重畫：傘變高變圓，生殖腺畫成馬蹄形，下面口腕和觸手。",
+ "changed": "體長修正後重畫：31.0 公分／13 格 → 25 公分／10 格。改用來源寫的常見傘徑 25（原本是最大 × 0.62）；口腕改短。（前一版的說明：重畫：傘變高變圓，生殖腺畫成馬蹄形，下面口腕和觸手。）｜2026-12-25：主要樣子換成最常見的「白色或透明生殖腺」，原本的「紫色生殖腺」改成次要樣子（morphs）；白色型照 25 公分、10 格的新傘重畫，樣子的 id 不變。",
  "unsure": "傘高的來源是一般尺寸網站，不是學術資料；多數照片的傘比較扁。",
  "skipped": []
 }

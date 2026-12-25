@@ -2,9 +2,9 @@
  "key": "scorp",
  "name": "尖頭擬鮋",
  "sci": "Scorpaenopsis oxycephala",
- "lengthCm": 30.0,
+ "lengthCm": 27,
  "lengthKind": "common",
- "targetLong": 13,
+ "targetLong": 11,
  "targetUnit": "cells（1 格 = 3 遊戲像素）",
  "left": false,
  "depth": {
@@ -15,24 +15,19 @@
   "level": "genus",
   "source": "https://www.museum.kagoshima-u.ac.jp/ichthy/INHFJ_2023_034_001.pdf"
  },
- "drawnBody": [
-  4,
-  11
- ],
  "looks": [
   {
    "id": "main",
    "name": "紅褐色",
    "kind": "main",
-   "lengthCm": 30.0,
+   "lengthCm": 27,
    "rows": [
-    "...rr.r.r....",
-    "..rrdrdrdr...",
-    "ttrdrwrrrky..",
-    "tdrrdrrwdkkr.",
-    "ttwrrdrrrddrr",
-    "..rrrrwrdwrw.",
-    "...tt..tt.t.."
+    "...r.r.rr..",
+    "..rrdrrdky.",
+    "ttrwrrdrrrr",
+    "tdrrdrttdrd",
+    "tt.rwrttrw.",
+    "...tt.t..w."
    ],
    "pal": {
     "r": "#b8583e",
@@ -47,30 +42,29 @@
    "region": "",
    "note": "",
    "cells": [
-    13,
-    7
+    11,
+    6
    ],
    "gamePx": [
-    39,
-    21
+    33,
+    18
    ],
-   "hw": 19.5,
-   "hh": 10.5,
+   "hw": 16.5,
+   "hh": 9.0,
    "floored": false
   },
   {
    "id": "orange",
    "name": "橘色個體",
    "kind": "morphs",
-   "lengthCm": 30.0,
+   "lengthCm": 27,
    "rows": [
-    "...rr.r.r....",
-    "..rrdrdrdr...",
-    "ttrdrwrrrky..",
-    "tdrrdrrwdkkr.",
-    "ttwrrdrrrddrr",
-    "..rrrrwrdwrw.",
-    "...tt..tt.t.."
+    "...r.r.rr..",
+    "..rrdrrdky.",
+    "ttrwrrdrrrr",
+    "tdrrdrttdrd",
+    "tt.rwrttrw.",
+    "...tt.t..w."
    ],
    "pal": {
     "r": "#ec8034",
@@ -85,15 +79,15 @@
    "region": "",
    "note": "花色是連續變化的，不是分明的兩型",
    "cells": [
-    13,
-    7
+    11,
+    6
    ],
    "gamePx": [
-    39,
-    21
+    33,
+    18
    ],
-   "hw": 19.5,
-   "hh": 10.5,
+   "hw": 16.5,
+   "hh": 9.0,
    "floored": false
   }
  ],
@@ -101,7 +95,7 @@
   "https://www.museum.kagoshima-u.ac.jp/ichthy/INHFJ_2023_034_001.pdf",
   "https://en.wikipedia.org/wiki/Tasselled_scorpionfish"
  ],
- "changed": "重畫：身體變瘦長，保留斑駁花色、下巴的鬚、背上的棘。",
- "unsure": "體高用同屬另一種的數字，這一種寫比較細長。常見 30 公分是標準長，照規則直接用。",
+ "changed": "體長修正後重畫：30.0 公分／13 格 → 27 公分／11 格。常見 30 改成實測 9 尾的平均全長 27。（前一版的說明：重畫：身體變瘦長，保留斑駁花色、下巴的鬚、背上的棘。）",
+ "unsure": "體高用同屬另一種的數字，這一種寫比較細長。",
  "skipped": []
 }

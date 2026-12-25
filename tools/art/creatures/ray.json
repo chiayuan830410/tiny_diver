@@ -2,9 +2,9 @@
  "key": "ray",
  "name": "藍斑條尾魟",
  "sci": "Taeniura lymma",
- "lengthCm": 21.7,
+ "lengthCm": 43.4,
  "lengthKind": "max×0.62",
- "targetLong": 9,
+ "targetLong": 18,
  "targetUnit": "cells（1 格 = 3 遊戲像素）",
  "left": false,
  "depth": {
@@ -20,11 +20,13 @@
    "id": "main",
    "name": "黃褐色型",
    "kind": "main",
-   "lengthCm": 21.7,
+   "lengthCm": 43.4,
    "rows": [
-    "......ek.",
-    "....ssbs.",
-    "tbbsbsbss"
+    ".............ek...",
+    "..........sbssbss.",
+    ".....ttttsssbsssbs",
+    ".tbbbbbbbsbsssbsss",
+    "tttttt...tttttttt."
    ],
    "pal": {
     "s": "#b0945c",
@@ -34,15 +36,15 @@
     "k": "#101010"
    },
    "cells": [
-    9,
-    3
+    18,
+    5
    ],
    "gamePx": [
-    27,
-    9
+    54,
+    15
    ],
-   "hw": 13.5,
-   "hh": 4.5,
+   "hw": 27.0,
+   "hh": 7.5,
    "floored": false,
    "share": null,
    "shareBasis": "none",
@@ -53,11 +55,13 @@
    "id": "grey-brown",
    "name": "灰褐色型",
    "kind": "morphs",
-   "lengthCm": 21.7,
+   "lengthCm": 43.4,
    "rows": [
-    "......ek.",
-    "....ssbs.",
-    "tbbsbsbss"
+    ".............ek...",
+    "..........sbssbss.",
+    ".....ttttsssbsssbs",
+    ".tbbbbbbbsbsssbsss",
+    "tttttt...tttttttt."
    ],
    "pal": {
     "s": "#948e84",
@@ -67,15 +71,15 @@
     "k": "#101010"
    },
    "cells": [
-    9,
-    3
+    18,
+    5
    ],
    "gamePx": [
-    27,
-    9
+    54,
+    15
    ],
-   "hw": 13.5,
-   "hh": 4.5,
+   "hw": 27.0,
+   "hh": 7.5,
    "floored": false,
    "share": null,
    "shareBasis": "none",
@@ -89,6 +93,6 @@
   "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bluespotted-ribbontail-ray",
   "https://www.fishbase.se/summary/Taeniura-lymma.html"
  ],
- "changed": "改成趴在沙上的側面：扁盤、亮藍圓點、凸起的黃眼睛、尾巴有藍色縱線。",
- "unsure": "最需要 Ken 看的一種：大小檔用的 35 公分是盤寬，不含尾巴；全長資料是約 70 公分。照規則整張圖 9 格，等於畫成實際的一半。用全長算是 70×0.62＝43 公分＝18 格。尾巴照資料要約盤長的 1.5 倍，這裡只有 4 格。另外還有橄欖綠、紅褐底色，清單沒列，沒畫。"
+ "changed": "體長修正後重畫：21.7 公分／9 格 → 43.4 公分／18 格。盤寬改成含尾巴的全長（最大 70 公分 × 0.62）；盤約佔一半，尾巴補到一半長。（前一版的說明：改成趴在沙上的側面：扁盤、亮藍圓點、凸起的黃眼睛、尾巴有藍色縱線。）",
+ "unsure": "盤厚是估計。尾巴照資料要約盤長的 1.5 倍，這裡畫得比較短。另外還有橄欖綠、紅褐底色，清單沒列，沒畫。"
 }

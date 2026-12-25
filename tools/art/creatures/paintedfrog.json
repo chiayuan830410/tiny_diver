@@ -207,6 +207,44 @@
    "shareBasis": "none",
    "region": "",
    "note": ""
+  },
+  {
+   "id": "grey-brown",
+   "name": "灰褐色型",
+   "kind": "morphs",
+   "lengthCm": 18.6,
+   "rows": [
+    "..oooo.w",
+    ".ooooon.",
+    "doosooko",
+    "soooooom",
+    ".doosoo.",
+    "..d.dd.."
+   ],
+   "pal": {
+    "o": "#94867a",
+    "d": "#6e6258",
+    "s": "#54483e",
+    "k": "#120e0c",
+    "n": "#5e5248",
+    "m": "#54483e",
+    "w": "#fff4e0"
+   },
+   "share": 0.06,
+   "shareBasis": "photo",
+   "region": "",
+   "note": "照片 32 張裡 2 張（台灣 2 張裡 1 張是），不醒目所以會低估",
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "hw": 12.0,
+   "hh": 9.0,
+   "floored": false
   }
  ],
  "skipped": [
@@ -217,6 +255,6 @@
   "https://fishesofaustralia.net.au/home/species/3831",
   "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/antennariidae/04.html"
  ],
- "changed": "改成圓球形，左上有釣餌，往下撇的嘴，腳一樣的胸鰭；眼睛和身上的斑用不同顏色，不會看成好幾隻眼。",
- "unsure": "體高只有同科一隻標本。最大體長 30、21、16 公分三種說法。哪一種顏色最常見沒查到，主圖沿用橘色。"
+ "changed": "改成圓球形，左上有釣餌，往下撇的嘴，腳一樣的胸鰭；眼睛和身上的斑用不同顏色，不會看成好幾隻眼。｜2026-12-25：補上灰褐色型。",
+ "unsure": "體高只有同科一隻標本。最大體長 30、21、16 公分三種說法。顏色跟著背景走；照片裡橘色最多，但橘和紅醒目，會高估。"
 }

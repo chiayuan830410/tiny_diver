@@ -2,9 +2,9 @@
  "key": "i2_giantclam",
  "name": "巨硨磲蛤",
  "sci": "Tridacna gigas",
- "lengthCm": 84.94,
- "lengthKind": "max",
- "targetLong": 35,
+ "lengthCm": 80,
+ "lengthKind": "common",
+ "targetLong": 33,
  "targetUnit": "cells（1 格 = 3 遊戲像素）",
  "left": false,
  "depth": {
@@ -15,35 +15,30 @@
   "level": "estimate",
   "source": "https://animaldiversity.org/accounts/Tridacna_gigas"
  },
- "drawnBody": [
-  18,
-  35
- ],
  "looks": [
   {
    "id": "main",
    "name": "金褐色外套膜",
    "kind": "main",
-   "lengthCm": 84.94,
+   "lengthCm": 80,
    "rows": [
-    "..mg......mm......mm......mg.......",
-    "..mmm....gmmm....mgmm....mmmm.....m",
-    ".mnnmm..mmnngm..mmnnmg..mmnnmm..mgm",
-    "mmssnmmmmnssnmmgmnssnmmmgnssnmmmmmn",
-    "gnsssngmnssssnmmnssssnmmnssssngmnns",
-    "nsssssnnssssssnnssssssnnssssssnnsss",
-    "ssasssisssasssisssasssisssasssisssa",
-    "ssasssisssasssissassssissasssisssas",
-    "sssasssissasssissassssissasssissass",
-    "sssasssissasssissasssissasssissasss",
-    "dsssasssissassissasssissasssissassd",
-    ".dsssasssssasssssassssssasssssassd.",
-    "..dssasssssasssssasssssasssssassd..",
-    "...dsaassssaasssaassssaassssaasd...",
-    "....ddaasssaasssaassssaasssaadd....",
-    "......ddsssaasssaasssaasssadd......",
-    "........ddddaassaasssaadddd........",
-    "............ddddddddddd............"
+    "...........mm......mm............",
+    "...mm.....mmmg....mmgm.....mm....",
+    "..mgmm...mmgnmm..mmnnmg...mmmg...",
+    ".mmnnmm.gmnssnmmmmnssnmg.mmnnmm..",
+    "mgnssnmmmnssssnmgnssssnmmmnssnmgm",
+    "mnssssnmnssssssnnssssssnmnssssnmn",
+    "nssssssnassiissaassiissanssssssna",
+    "assiissaassiissaassiissaassiissaa",
+    "asaiiasaasaiiasaasaiiasaasaiiasaa",
+    "dasiisaaaasiisaaaasiisaaaasiisaad",
+    ".dsiissaassiissaassiissaassiissd.",
+    "..diissaassiissaassiissaassiisd..",
+    "...diasaasaiiasaasaiiasaasaiid...",
+    ".....ddaaasiisaaaasiisaaaadd.....",
+    ".......ddssiissaassiissadd.......",
+    "..........ddissaassiidd..........",
+    ".............ddddddd............."
    ],
    "pal": {
     "s": "#ece6d8",
@@ -59,41 +54,40 @@
    "region": "",
    "note": "",
    "cells": [
-    35,
-    18
+    33,
+    17
    ],
    "gamePx": [
-    105,
-    54
+    99,
+    51
    ],
-   "hw": 52.5,
-   "hh": 27.0,
+   "hw": 49.5,
+   "hh": 25.5,
    "floored": false
   },
   {
    "id": "green",
    "name": "綠色外套膜",
    "kind": "morphs",
-   "lengthCm": 84.94,
+   "lengthCm": 80,
    "rows": [
-    "..mg......mm......mm......mg.......",
-    "..mmm....gmmm....mgmm....mmmm.....m",
-    ".mnnmm..mmnngm..mmnnmg..mmnnmm..mgm",
-    "mmssnmmmmnssnmmgmnssnmmmgnssnmmmmmn",
-    "gnsssngmnssssnmmnssssnmmnssssngmnns",
-    "nsssssnnssssssnnssssssnnssssssnnsss",
-    "ssasssisssasssisssasssisssasssisssa",
-    "ssasssisssasssissassssissasssisssas",
-    "sssasssissasssissassssissasssissass",
-    "sssasssissasssissasssissasssissasss",
-    "dsssasssissassissasssissasssissassd",
-    ".dsssasssssasssssassssssasssssassd.",
-    "..dssasssssasssssasssssasssssassd..",
-    "...dsaassssaasssaassssaassssaasd...",
-    "....ddaasssaasssaassssaasssaadd....",
-    "......ddsssaasssaasssaasssadd......",
-    "........ddddaassaasssaadddd........",
-    "............ddddddddddd............"
+    "...........mm......mm............",
+    "...mm.....mmmg....mmgm.....mm....",
+    "..mgmm...mmgnmm..mmnnmg...mmmg...",
+    ".mmnnmm.gmnssnmmmmnssnmg.mmnnmm..",
+    "mgnssnmmmnssssnmgnssssnmmmnssnmgm",
+    "mnssssnmnssssssnnssssssnmnssssnmn",
+    "nssssssnassiissaassiissanssssssna",
+    "assiissaassiissaassiissaassiissaa",
+    "asaiiasaasaiiasaasaiiasaasaiiasaa",
+    "dasiisaaaasiisaaaasiisaaaasiisaad",
+    ".dsiissaassiissaassiissaassiissd.",
+    "..diissaassiissaassiissaassiisd..",
+    "...diasaasaiiasaasaiiasaasaiid...",
+    ".....ddaaasiisaaaasiisaaaadd.....",
+    ".......ddssiissaassiissadd.......",
+    "..........ddissaassiidd..........",
+    ".............ddddddd............."
    ],
    "pal": {
     "s": "#ece6d8",
@@ -109,41 +103,40 @@
    "region": "",
    "note": "",
    "cells": [
-    35,
-    18
+    33,
+    17
    ],
    "gamePx": [
-    105,
-    54
+    99,
+    51
    ],
-   "hw": 52.5,
-   "hh": 27.0,
+   "hw": 49.5,
+   "hh": 25.5,
    "floored": false
   },
   {
    "id": "blue-purple",
    "name": "藍紫色外套膜",
    "kind": "morphs",
-   "lengthCm": 84.94,
+   "lengthCm": 80,
    "rows": [
-    "..mg......mm......mm......mg.......",
-    "..mmm....gmmm....mgmm....mmmm.....m",
-    ".mnnmm..mmnngm..mmnnmg..mmnnmm..mgm",
-    "mmssnmmmmnssnmmgmnssnmmmgnssnmmmmmn",
-    "gnsssngmnssssnmmnssssnmmnssssngmnns",
-    "nsssssnnssssssnnssssssnnssssssnnsss",
-    "ssasssisssasssisssasssisssasssisssa",
-    "ssasssisssasssissassssissasssisssas",
-    "sssasssissasssissassssissasssissass",
-    "sssasssissasssissasssissasssissasss",
-    "dsssasssissassissasssissasssissassd",
-    ".dsssasssssasssssassssssasssssassd.",
-    "..dssasssssasssssasssssasssssassd..",
-    "...dsaassssaasssaassssaassssaasd...",
-    "....ddaasssaasssaassssaasssaadd....",
-    "......ddsssaasssaasssaasssadd......",
-    "........ddddaassaasssaadddd........",
-    "............ddddddddddd............"
+    "...........mm......mm............",
+    "...mm.....mmmg....mmgm.....mm....",
+    "..mgmm...mmgnmm..mmnnmg...mmmg...",
+    ".mmnnmm.gmnssnmmmmnssnmg.mmnnmm..",
+    "mgnssnmmmnssssnmgnssssnmmmnssnmgm",
+    "mnssssnmnssssssnnssssssnmnssssnmn",
+    "nssssssnassiissaassiissanssssssna",
+    "assiissaassiissaassiissaassiissaa",
+    "asaiiasaasaiiasaasaiiasaasaiiasaa",
+    "dasiisaaaasiisaaaasiisaaaasiisaad",
+    ".dsiissaassiissaassiissaassiissd.",
+    "..diissaassiissaassiissaassiisd..",
+    "...diasaasaiiasaasaiiasaasaiid...",
+    ".....ddaaasiisaaaasiisaaaadd.....",
+    ".......ddssiissaassiissadd.......",
+    "..........ddissaassiidd..........",
+    ".............ddddddd............."
    ],
    "pal": {
     "s": "#ece6d8",
@@ -159,15 +152,15 @@
    "region": "",
    "note": "大型個體的亮點多到看起來整片藍紫",
    "cells": [
-    35,
-    18
+    33,
+    17
    ],
    "gamePx": [
-    105,
-    54
+    99,
+    51
    ],
-   "hw": 52.5,
-   "hh": 27.0,
+   "hw": 49.5,
+   "hh": 25.5,
    "floored": false
   }
  ],
@@ -175,7 +168,7 @@
   "https://animaldiversity.org/accounts/Tridacna_gigas",
   "https://en.wikipedia.org/wiki/Giant_clam"
  ],
- "changed": "重畫：四個大波浪、外套膜滿出殼口。",
- "unsure": "137 公分是殼長，圖的寬就是殼長；殼高是估計。",
+ "changed": "體長修正後重畫：84.94 公分／35 格 → 80 公分／33 格。改用來源寫的常見殼長 80（原本是最大 × 0.62）。（前一版的說明：重畫：四個大波浪、外套膜滿出殼口。）",
+ "unsure": "80 公分是殼長，圖的寬就是殼長；殼高是估計。",
  "skipped": []
 }

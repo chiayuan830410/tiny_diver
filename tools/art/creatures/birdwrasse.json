@@ -19,9 +19,41 @@
  },
  "looks": [
   {
+   "id": "female",
+   "name": "雌魚（初期）",
+   "kind": "main",
+   "lengthCm": 18.6,
+   "rows": [
+    "k.kk....",
+    "kkkgkrrr",
+    "k.kww..."
+   ],
+   "pal": {
+    "g": "#c0c4c0",
+    "w": "#f8f6ee",
+    "k": "#2a2a30",
+    "r": "#ec5c3c"
+   },
+   "cells": [
+    8,
+    3
+   ],
+   "gamePx": [
+    24,
+    9
+   ],
+   "floored": false,
+   "hw": 12.0,
+   "hh": 4.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "比雄魚小，但沒有數字"
+  },
+  {
    "id": "main",
    "name": "雄魚（終相）",
-   "kind": "main",
+   "kind": "sex",
    "lengthCm": 18.6,
    "rows": [
     "c.gg....",
@@ -50,38 +82,6 @@
    "shareBasis": "none",
    "region": "",
    "note": ""
-  },
-  {
-   "id": "female",
-   "name": "雌魚（初期）",
-   "kind": "sex",
-   "lengthCm": 18.6,
-   "rows": [
-    "k.kk....",
-    "kkkgkrrr",
-    "k.kww..."
-   ],
-   "pal": {
-    "g": "#c0c4c0",
-    "w": "#f8f6ee",
-    "k": "#2a2a30",
-    "r": "#ec5c3c"
-   },
-   "cells": [
-    8,
-    3
-   ],
-   "gamePx": [
-    24,
-    9
-   ],
-   "floored": false,
-   "hw": 12.0,
-   "hh": 4.5,
-   "share": null,
-   "shareBasis": "none",
-   "region": "",
-   "note": "比雄魚小，但沒有數字"
   }
  ],
  "skipped": [
@@ -93,6 +93,6 @@
   "https://reeflifesurvey.com/species/gomphosus-varius/",
   "https://www.fishbase.se/physiology/Gomphosus_varius"
  ],
- "changed": "吻改成 1 格粗的直管；雄魚胸鰭後有亮綠的直斑，雌魚前白後黑、紅吻。",
+ "changed": "吻改成 1 格粗的直管；雄魚胸鰭後有亮綠的直斑，雌魚前白後黑、紅吻。｜2026-12-25：主要樣子換成最常見的「雌魚（初期）」，原本的「雄魚（終相）」改成次要樣子（sex）；圖沒有重畫，樣子的 id 不變。",
  "unsure": "體高是估計。來源說雌魚比雄魚小，但沒有數字，照同樣大小畫。最大體長有 28、30、32 公分三種說法。"
 }

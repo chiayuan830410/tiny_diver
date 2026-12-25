@@ -17,9 +17,44 @@
  },
  "looks": [
   {
+   "id": "initial",
+   "name": "初期相（雌魚）",
+   "kind": "main",
+   "lengthCm": 24.8,
+   "rows": [
+    "..ddddd...",
+    "t.vdvdvrr.",
+    "tvkdddrrkr",
+    "t.vdvdvrrr",
+    "...dddd..."
+   ],
+   "pal": {
+    "r": "#b07c62",
+    "d": "#5e3a30",
+    "v": "#f4ece4",
+    "t": "#7a4a3c",
+    "k": "#18100e"
+   },
+   "cells": [
+    10,
+    5
+   ],
+   "gamePx": [
+    30,
+    15
+   ],
+   "hw": 15.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
    "id": "main",
    "name": "終期相雄魚",
-   "kind": "main",
+   "kind": "sex",
    "lengthCm": 24.8,
    "rows": [
     "..aaaaa...",
@@ -53,41 +88,6 @@
    "shareBasis": "none",
    "region": "",
    "note": ""
-  },
-  {
-   "id": "initial",
-   "name": "初期相（雌魚）",
-   "kind": "sex",
-   "lengthCm": 24.8,
-   "rows": [
-    "..ddddd...",
-    "t.vdvdvrr.",
-    "tvkdddrrkr",
-    "t.vdvdvrrr",
-    "...dddd..."
-   ],
-   "pal": {
-    "r": "#b07c62",
-    "d": "#5e3a30",
-    "v": "#f4ece4",
-    "t": "#7a4a3c",
-    "k": "#18100e"
-   },
-   "cells": [
-    10,
-    5
-   ],
-   "gamePx": [
-    30,
-    15
-   ],
-   "hw": 15.0,
-   "hh": 7.5,
-   "floored": false,
-   "share": null,
-   "shareBasis": "none",
-   "region": "",
-   "note": ""
   }
  ],
  "skipped": [
@@ -101,6 +101,6 @@
   "https://fishesofaustralia.net.au/home/species/396",
   "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/scaridae/05.html"
  ],
- "changed": "雄魚：綠底粉紅鱗、藍紫頭、尾柄淺綠。雌魚：前紅褐後深褐、兩排白點、尾柄白塊加黑點。",
+ "changed": "雄魚：綠底粉紅鱗、藍紫頭、尾柄淺綠。雌魚：前紅褐後深褐、兩排白點、尾柄白塊加黑點。｜2026-12-25：主要樣子換成最常見的「初期相（雌魚）」，原本的「終期相雄魚」改成次要樣子（sex）；圖沒有重畫，樣子的 id 不變。",
  "unsure": "體高是估計。"
 }

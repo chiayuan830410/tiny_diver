@@ -229,6 +229,48 @@
    "hw": 31.5,
    "hh": 16.5,
    "floored": false
+  },
+  {
+   "id": "yellow",
+   "name": "黃色柱身",
+   "kind": "morphs",
+   "lengthCm": 50.0,
+   "rows": [
+    "..y..y..y..y..y..y...",
+    ".y.t.ty.yt.ty.ty.t.y.",
+    "t.ytytdtyttytydtytyt.",
+    "ttdttttdttttdtttttdty",
+    "ttttdtttttdtttttdtttt",
+    ".tdttdttdttdttdttdtd.",
+    "..dmmmpmmpmmpmmpmmd..",
+    "...nmmpmmpmmpmmpm....",
+    "...nmmpmmpmmpmmpm....",
+    "....nmpmmpmmpmmm.....",
+    "....nnmmmmmmmmmn....."
+   ],
+   "pal": {
+    "t": "#c8b070",
+    "y": "#eef0a4",
+    "d": "#98824c",
+    "m": "#e8b422",
+    "p": "#fbdc5c",
+    "n": "#a87414"
+   },
+   "share": 0.1,
+   "shareBasis": "photo",
+   "region": "",
+   "note": "西太平洋看得到柱身的照片 10 張裡 1 張",
+   "cells": [
+    21,
+    11
+   ],
+   "gamePx": [
+    63,
+    33
+   ],
+   "hw": 31.5,
+   "hh": 16.5,
+   "floored": false
   }
  ],
  "sources": [
@@ -236,7 +278,7 @@
   "https://www.wildsingapore.com/wildfacts/cnidaria/actiniaria/magnifica.htm",
   "https://en.wikipedia.org/wiki/Heteractis_magnifica"
  ],
- "changed": "重畫：維持從旁邊看的角度，觸手在上、柱身在下。",
+ "changed": "重畫：維持從旁邊看的角度，觸手在上、柱身在下。｜2026-12-25：補上黃色柱身。",
  "unsure": "50 公分是口盤直徑，就是圖的寬；柱身高度是估計。",
  "skipped": []
 }

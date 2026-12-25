@@ -2,9 +2,9 @@
  "key": "bump",
  "name": "隆頭鸚哥魚",
  "sci": "Bolbometopon muricatum",
- "lengthCm": 70,
+ "lengthCm": 82.5,
  "lengthKind": "common",
- "targetLong": 29,
+ "targetLong": 34,
  "left": false,
  "depth": {
   "ratio": 0.45,
@@ -19,22 +19,24 @@
    "id": "main",
    "name": "成魚",
    "kind": "main",
-   "lengthCm": 70,
+   "lengthCm": 82.5,
    "rows": [
-    "..........DDDDDDDDD..........",
-    "........DDDDDDDDDDDDD.gggg...",
-    "......DDDDgggggggggggggggqp..",
-    "D....DDgggggggggggggggggqppp.",
-    "DDD...gggDgggDgggDggggggqppp.",
-    "DDDDDggggggggggggggggkwgqppp.",
-    ".DDDDDgggggDgggDgggDgkkgqpppp",
-    ".DDDDDggggggggggggggggggqpppp",
-    ".DDDDDgggDgggDgggDGGGggggqwww",
-    ".DDDDDggggggggggggGGGggggqkkk",
-    "DDDD..gggggDgggDgggDggggGGGww",
-    "D......DDDDgggggggggggGGGGG..",
-    "........DDDDDGGGGGGGGGGGGG...",
-    "...........DDDD...DD........."
+    "............DDDDDDDDDDD...........",
+    ".........DDDDDDDDDDDDDDDD.gggg....",
+    ".......DDDDDggggggggggggggggggqp..",
+    "D.....DDgggggggggggggggggggggqppp.",
+    "DDD..DgggDgggDgggDgggDgggggggqppp.",
+    "DDDDggggggggggggggggggggggkwgqpppp",
+    ".DDDDDgggggDgggDgggDgggDggkkgqpppp",
+    ".DDDDDggggggggggggggggggggkkgqpppp",
+    ".DDDDDgggDgggDgggDgggDgGGgggggqppp",
+    ".DDDDDgggggggggggggggGGGGGggggqwww",
+    ".DDDDDgggggDgggDgggDgGGGGGggggqkkk",
+    "DDDDggggggggggggggggggGGGGggggGwww",
+    "DDD....DgDgggDgggDgggDgggggggGGww.",
+    "D.......DDDDggggggggggggggGGGGG...",
+    "..........DDDDDDGGGGGGGGGGGG......",
+    ".............DDDDD...DDD.........."
    ],
    "pal": {
     "g": "#3f8a70",
@@ -50,22 +52,22 @@
    "region": "",
    "note": "大堡礁 629／633",
    "cells": [
-    29,
-    14
+    34,
+    16
    ],
    "gamePx": [
-    87,
-    42
+    102,
+    48
    ],
-   "hw": 43.5,
-   "hh": 21.0,
+   "hw": 51.0,
+   "hh": 24.0,
    "floored": false
   },
   {
    "id": "juvenile",
    "name": "幼魚（五排白點）",
    "kind": "age",
-   "lengthCm": 15.25,
+   "lengthCm": 17.96,
    "rows": [
     "..tttt..",
     "t.wggwg.",
@@ -82,7 +84,7 @@
    "share": 0.006,
    "shareBasis": "sourced",
    "region": "",
-   "note": "大堡礁 4／633。長度取 5.5 公分（來源最小的幼魚）和 25 公分（額頭開始隆起）的中間",
+   "note": "大堡礁 4／633。長度取 5.5 公分（來源最小的幼魚）和 25 公分（額頭開始隆起）的中間，再 × 1.178",
    "cells": [
     8,
     5
@@ -102,8 +104,8 @@
   "https://www.fao.org/4/y0870e/y0870e11.pdf",
   "https://link.springer.com/doi/10.1007/s00338-011-0738-2"
  ],
- "changed": "主圖沿用 Ken 看過、同意的 C 版，一格沒改。幼魚重畫成 8×5 格（身體 3 格高，另加背鰭腹鰭）：褐綠底、錯開的白點。",
- "unsure": "來源寫五排白點，3 格高只放得下錯開的三排。70 公分是標準長（不含尾鰭），照規則直接當長邊。幼魚長度 15.25 公分是兩個來源數字取中間，換算 6 格，用保底 8 格。",
+ "changed": "體長修正後重畫：70 公分／29 格 → 82.5 公分／34 格。標準體長 70 換成全長 82.5（×1.178）；幼魚用同一個係數，15.25→17.96 公分，還是最小 8 格，圖沿用。（前一版的說明：主圖沿用 Ken 看過、同意的 C 版，一格沒改。幼魚重畫成 8×5 格（身體 3 格高，另加背鰭腹鰭）：褐綠底、錯開的白點。）",
+ "unsure": "來源寫五排白點，3 格高只放得下錯開的三排。幼魚長度是兩個來源數字取中間再 × 1.178，沒確認那兩個數字是不是標準體長；算出 7 格，用保底 8 格。",
  "targetUnit": "cells（1 格 = 3 遊戲像素）",
  "skipped": []
 }

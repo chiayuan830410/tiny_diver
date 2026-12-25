@@ -2,10 +2,10 @@
  "key": "i1_nautilus",
  "name": "鸚鵡螺",
  "sci": "Nautilus pompilius",
- "lengthCm": 13.764,
- "lengthKind": "max×0.62",
- "lengthStated": 22.2,
- "targetLong": 6,
+ "lengthCm": 21,
+ "lengthKind": "common",
+ "lengthStated": 21,
+ "targetLong": 9,
  "left": false,
  "view": "side",
  "depth": {
@@ -14,22 +14,21 @@
   "measuredAt": "殼高",
   "lengthMeasure": "殼徑",
   "level": "estimate",
-  "source": "https://peerj.com/articles/8849",
-  "drawnBodyCells": 5
+  "source": "https://peerj.com/articles/8849"
  },
  "looks": [
   {
    "id": "main",
    "name": "成體（夜裡）",
    "kind": "main",
-   "lengthCm": 13.764,
+   "lengthCm": 21,
    "rows": [
-    "..nwnn..",
-    ".nwnwnh.",
-    "nwnwnwhh",
-    "wnwwwwkt",
-    "wwwwwwtt",
-    ".wwww.t."
+    "..nwnw...",
+    ".wnwnwhh.",
+    "nwnwnwhhh",
+    "nwwnwwhkt",
+    "wwwwwwwtt",
+    ".wwwww.t."
    ],
    "pal": {
     "n": "#b0522a",
@@ -39,15 +38,15 @@
     "k": "#140c08"
    },
    "cells": [
-    8,
+    9,
     6
    ],
    "gamePx": [
-    24,
+    27,
     18
    ],
-   "floored": true,
-   "hw": 12.0,
+   "floored": false,
+   "hw": 13.5,
    "hh": 9.0,
    "share": null,
    "shareBasis": "none",
@@ -61,6 +60,6 @@
   "https://australian.museum/learn/animals/molluscs/nautilus-pompilius/",
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3037366"
  ],
- "changed": "殼加高（舊圖偏扁）；上半紅褐條紋、下半白，左邊是頭罩、眼和觸手。",
- "unsure": "殼高比例是用螺旋算的估計。有些族群殼徑只有 13 公分左右。"
+ "changed": "體長修正後重畫：13.764 公分／8 格 → 21 公分／9 格。殼徑改成含觸手的 21。（前一版的說明：殼加高（舊圖偏扁）；上半紅褐條紋、下半白，左邊是頭罩、眼和觸手。）",
+ "unsure": "殼高比例是用螺旋算的估計。21 公分是殼徑平均 17.4 × 1.2 推算的（含觸手）；有些族群殼徑只有 13 公分左右。"
 }

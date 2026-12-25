@@ -85,6 +85,40 @@
    "note": ""
   },
   {
+   "id": "grey-brown",
+   "name": "灰褐色型",
+   "kind": "morphs",
+   "lengthCm": 24.8,
+   "rows": [
+    "...ooyo...",
+    ".oyooboyo.",
+    "obooyooboo",
+    "oyoooboooy",
+    ".dd.dd.dd."
+   ],
+   "pal": {
+    "o": "#96867e",
+    "y": "#d2c6ba",
+    "b": "#5e4c4c",
+    "d": "#786862"
+   },
+   "share": 0.27,
+   "shareBasis": "photo",
+   "region": "",
+   "note": "台灣照片 15 張裡 4 張是淺褐、灰褐或紫褐，這裡合起來畫灰褐；4／15 是三種顏色的合計",
+   "cells": [
+    10,
+    5
+   ],
+   "gamePx": [
+    30,
+    15
+   ],
+   "hw": 15.0,
+   "hh": 7.5,
+   "floored": false
+  },
+  {
    "id": "juvenile",
    "name": "幼體（扁平、五角星形）",
    "kind": "age",
@@ -122,6 +156,6 @@
   "https://www.vliz.be/imisdocs/publications/ocrd/122554.pdf",
   "https://echinoblog.blogspot.com/2009/02/cushion-star-culcita-novaeguineae.html"
  ],
- "changed": "側面的圓麵包：深淺斑駁，底下一排管足的影子。幼體重畫成 8×4 格的扁五角星；為了看得出五隻腕，是稍微從上面斜看，不是正側面。",
+ "changed": "側面的圓麵包：深淺斑駁，底下一排管足的影子。幼體重畫成 8×4 格的扁五角星；為了看得出五隻腕，是稍微從上面斜看，不是正側面。｜2026-12-25：補上灰褐色型（代表淺褐、灰褐、紫褐）。",
  "unsure": "高度是估計。幼體只有 1 公分多，保底 8 格比真實大很多；幼體的顏色沒查到，先用成體的橘褐。"
 }

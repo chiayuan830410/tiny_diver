@@ -2,36 +2,37 @@
  "key": "octopus",
  "name": "藍章",
  "sci": "Octopus cyanea",
- "lengthCm": 13.64,
- "lengthKind": "max×0.62",
- "lengthStated": 22,
- "targetLong": 6,
+ "lengthCm": 30,
+ "lengthKind": "common",
+ "lengthStated": 30,
+ "targetLong": 13,
  "left": false,
  "view": "side",
  "depth": {
   "ratio": null,
-  "wording": "只查到外套膜長到 160 毫米、腕長是外套膜的 3～5 倍；沒有坐著時的高度，圖的高寬是估計的",
+  "wording": "外套膜長到 160 毫米、腕長是外套膜的 3～5 倍；坐著時的高度沒查到，圖的高寬是估計",
   "measuredAt": "",
   "lengthMeasure": "外套膜長",
   "level": "estimate",
-  "source": "https://calico-prod.museumsvictoria.com.au/media/4926/jmmv19925314.pdf",
-  "drawnBodyCells": 6
+  "source": "https://calico-prod.museumsvictoria.com.au/media/4926/jmmv19925314.pdf"
  },
  "looks": [
   {
    "id": "main",
    "name": "成體",
    "kind": "main",
-   "lengthCm": 13.64,
+   "lengthCm": 30,
    "rows": [
-    ".bbb....",
-    "bpbbb...",
-    "bbdbbwk.",
-    ".dbbbbb.",
-    "..bbpb..",
-    ".bdbbdb.",
-    "bb.bb.bb",
-    "b..d..b."
+    "..bbbbb......",
+    ".bbpbbbb.bb..",
+    ".bbbbbpbbwkb.",
+    ".bpbbbbbbkkb.",
+    ".dbbbpbbbbbb.",
+    "..dbbbbbbbd..",
+    "..bbbdbbdbbb.",
+    "bbbbdbbbdbbbb",
+    "bdbpdbpdbpbdb",
+    "bb.bpb.bpb.bb"
    ],
    "pal": {
     "b": "#a0603e",
@@ -41,16 +42,16 @@
     "k": "#0c0808"
    },
    "cells": [
-    8,
-    8
+    13,
+    10
    ],
    "gamePx": [
-    24,
-    24
+    39,
+    30
    ],
-   "floored": true,
-   "hw": 12.0,
-   "hh": 12.0,
+   "floored": false,
+   "hw": 19.5,
+   "hh": 15.0,
    "share": null,
    "shareBasis": "none",
    "region": "",
@@ -65,6 +66,6 @@
   "https://animaldiversity.org/accounts/Octopus_cyanea/",
   "https://en.wikipedia.org/wiki/Octopus_cyanea"
  ],
- "changed": "外套膜在左上、頭和眼在右、腕往下捲。",
- "unsure": "用的 22 公分是外套膜長，不是整隻：動物多樣性網寫成體平均 80 公分，外套膜 16 公分。照規則畫成 6 格會比真實小很多；如果用 80 公分會是 33 格，要換大小規則才畫得到，請決定。"
+ "changed": "體長修正後重畫：13.64 公分／8 格 → 30 公分／13 格。外套膜長改成整隻坐著的寬度 30；姿勢改成白天坐在洞口、腕捲在身體下面和兩旁。（前一版的說明：外套膜在左上、頭和眼在右、腕往下捲。）",
+ "unsure": "30 公分是整隻坐著、腕捲著的寬度，從外套膜推算的，倍數只有目測；坐姿的高度沒有來源。"
 }

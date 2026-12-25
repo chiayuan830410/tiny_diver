@@ -124,6 +124,40 @@
    "shareBasis": "none",
    "region": "",
    "note": ""
+  },
+  {
+   "id": "olive",
+   "name": "橄欖褐型",
+   "kind": "morphs",
+   "lengthCm": 2.48,
+   "rows": [
+    ".......r",
+    ".wowo.r.",
+    "wowowk..",
+    "wowowwoo",
+    "o.w.w.ow"
+   ],
+   "pal": {
+    "w": "#f6ecc0",
+    "o": "#747030",
+    "r": "#e03c30",
+    "k": "#15151c"
+   },
+   "share": 0.36,
+   "shareBasis": "photo",
+   "region": "",
+   "note": "照片 11 張裡 4 張是褐到橄欖褐（印尼、菲律賓、澳洲、日本）",
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "hw": 12.0,
+   "hh": 7.5,
+   "floored": true
   }
  ],
  "sources": [
@@ -132,7 +166,7 @@
  "repoSources": [
   "https://en.wikipedia.org/wiki/Tiger_pistol_shrimp"
  ],
- "changed": "黃白底直條花紋、紅觸角、前面一隻大螯。",
+ "changed": "黃白底直條花紋、紅觸角、前面一隻大螯。｜2026-12-25：補上橄欖褐型。",
  "unsure": "厚度是估計；不規則的花紋簡化成直條。",
  "skipped": []
 }

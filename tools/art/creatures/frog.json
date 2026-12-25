@@ -239,6 +239,50 @@
    "hw": 18.0,
    "hh": 16.5,
    "floored": false
+  },
+  {
+   "id": "pale",
+   "name": "白、灰、淡紫型",
+   "kind": "morphs",
+   "lengthCm": 27.9,
+   "rows": [
+    "...........l",
+    "....oo....b.",
+    "..oodoo..b..",
+    ".oooooooob..",
+    "todoodookwo.",
+    "ttooooookko.",
+    "dtoooodoooom",
+    ".todoooooomm",
+    "...ooooodoo.",
+    "...ood.ooo..",
+    "..oooo..ooo."
+   ],
+   "pal": {
+    "o": "#e0d8e6",
+    "d": "#a492b4",
+    "b": "#8c7c98",
+    "l": "#fbe0d0",
+    "m": "#6c5a7c",
+    "t": "#c2b4d0",
+    "k": "#0c0a08",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "photo",
+   "region": "",
+   "note": "西太平洋照片 14 張裡 9 張（多張像同一片淡紫海綿上的魚，可能重複）；體色跟著背景走，所以不給個體比例",
+   "cells": [
+    12,
+    11
+   ],
+   "gamePx": [
+    36,
+    33
+   ],
+   "hw": 18.0,
+   "hh": 16.5,
+   "floored": false
   }
  ],
  "sources": [
@@ -246,8 +290,8 @@
   "https://www.fishbase.se/summary/7293",
   "https://fishesofaustralia.net.au/home/species/2846"
  ],
- "changed": "重畫：圓滾滾、頭上一根釣竿、往上的嘴、像腳的鰭。四種顏色同一個外形。",
- "unsure": "體高用同科另一屬的數字。",
+ "changed": "重畫：圓滾滾、頭上一根釣竿、往上的嘴、像腳的鰭。四種顏色同一個外形。｜2026-12-25：補上照片裡最多的白、灰、淡紫型。",
+ "unsure": "體高用同科另一屬的數字。淡色型的比例沒有給：體色跟著背景走。",
  "skipped": [
   {
    "look": "幼魚（鮮黃色）",

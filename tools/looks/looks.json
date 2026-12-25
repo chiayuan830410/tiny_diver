@@ -83,14 +83,14 @@
   }
  },
  "birdwrasse": {
-  "main": {
+  "female": {
    "type": "main",
-   "share": 0.18,
+   "share": 0.82,
    "source": "photo｜先雌後雄，雄魚佔領域、雌魚在領域間走動。"
   },
-  "female": {
+  "main": {
    "type": "sex",
-   "share": 0.82,
+   "share": 0.18,
    "source": "photo｜先雌後雄，雄魚佔領域、雌魚在領域間走動。"
   }
  },
@@ -112,10 +112,17 @@
    "share": 0.8,
    "source": "photo｜一雄或少數雄魚配幾隻雌魚。"
   },
-  "male": {
+  "male-blue": {
    "type": "sex",
    "share": 0.2,
-   "source": "photo｜雄魚少數；尾巴顏色看地區。"
+   "condition": "region：琉球；台灣是哪一型沒有文獻",
+   "source": "photo｜雄魚少數；琉球的雄魚全身鈷藍、尾緣黑，尾巴不是橘色。"
+  },
+  "male": {
+   "type": "region",
+   "share": 0,
+   "condition": "region：沖繩以外的印度太平洋",
+   "source": "wording｜地區型：沖繩以外的雄魚尾巴是黃到橘。"
   }
  },
  "bluefin": {
@@ -204,15 +211,15 @@
   }
  },
  "bullethead": {
-  "main": {
-   "type": "main",
-   "share": 0.25,
-   "source": "derived｜先雌後雄；終期相是少數，外側的礁較多。"
-  },
   "initial": {
-   "type": "sex",
+   "type": "main",
    "share": 0.75,
    "source": "derived｜先雌後雄；終期相是少數，外側的礁較多（含少數初期相雄魚）。"
+  },
+  "main": {
+   "type": "sex",
+   "share": 0.25,
+   "source": "derived｜先雌後雄；終期相是少數，外側的礁較多。"
   }
  },
  "bump": {
@@ -250,14 +257,12 @@
  "clam": {
   "main": {
    "type": "main",
-   "share": 0.31,
    "condition": "lengthCm：10 以下；10 以上 0／15",
    "source": "derived｜藍色隨大小和深度變：小的、較深的多，10 公分以上沒有。",
    "note": "照身長：10 公分以下藍 31%、褐 69%，10 公分以上全是褐色型"
   },
   "brown": {
    "type": "size",
-   "share": 0.69,
    "condition": "lengthCm：10 以下 0.69；10 以上全部",
    "source": "derived｜藍色隨大小和深度變：小的、較深的多，10 公分以上沒有。"
   },
@@ -359,17 +364,17 @@
   }
  },
  "coraltrout": {
-  "main": {
-   "type": "main",
-   "share": 0.06,
-   "condition": "depthM：越深越紅；從幾公尺開始沒查到",
-   "source": "photo｜越深越紅；而且能很快變色。"
-  },
   "olive-brown": {
-   "type": "size",
+   "type": "main",
    "share": 0.94,
    "condition": "depthM：淺水",
    "source": "photo｜淺水的偏暗。"
+  },
+  "main": {
+   "type": "size",
+   "share": 0.06,
+   "condition": "depthM：越深越紅；從幾公尺開始沒查到",
+   "source": "photo｜越深越紅；而且能很快變色。"
   }
  },
  "cornet": {
@@ -401,6 +406,12 @@
    "type": "region",
    "share": 0,
    "source": "none｜隨食物或地區，同一地方各多少沒有資料。"
+  },
+  "grey-blue": {
+   "type": "region",
+   "share": 0,
+   "condition": "region：菲律賓南內格羅斯的描述",
+   "source": "wording｜菲律賓南內格羅斯只描述這一種：灰藍底、暗紅黑斑。"
   }
  },
  "cowfish": {
@@ -671,6 +682,12 @@
    "state": true,
    "trigger": "trigger：停在同色的背景（海綿、珊瑚）上；duration：幾天到幾週慢慢變；who：全部",
    "source": "photo｜體色跟著停的背景走，換了背景幾天到幾週才變，不是固定的個體色型。"
+  },
+  "pale": {
+   "type": "state",
+   "state": true,
+   "trigger": "trigger：停在同色的背景（海綿、珊瑚）上；duration：幾天到幾週慢慢變；who：全部",
+   "source": "photo｜體色跟著停的背景走，換了背景幾天到幾週才變，不是固定的個體色型。"
   }
  },
  "fusilier": {
@@ -935,15 +952,15 @@
   }
  },
  "i1_boxer": {
-  "main": {
-   "type": "main",
-   "share": 0.11,
-   "source": "photo｜每隻本來就不同，這一型是：褐／紅褐色塊。"
-  },
   "orange": {
-   "type": "morph",
+   "type": "main",
    "share": 0.89,
    "source": "photo｜每隻本來就不同，這一型是：白／奶油底橘斑。"
+  },
+  "main": {
+   "type": "morph",
+   "share": 0.11,
+   "source": "photo｜每隻本來就不同，這一型是：褐／紅褐色塊。"
   }
  },
  "i1_coconutoctopus": {
@@ -982,8 +999,13 @@
   }
  },
  "i1_harlequin": {
-  "main": {
+  "brown": {
    "type": "main",
+   "share": 0.7,
+   "source": "photo｜褐斑藍邊的主要在印度洋和西太平洋，台灣照片裡最多。"
+  },
+  "main": {
+   "type": "morph",
    "share": 0.2,
    "source": "photo｜粉紫斑、黃邊的主要在太平洋中部和東部，台灣照片裡是少數。"
   },
@@ -991,24 +1013,19 @@
    "type": "morph",
    "share": 0.1,
    "source": "photo｜每隻本來就不同，這一型是：紅斑。"
-  },
-  "brown": {
-   "type": "morph",
-   "share": 0.7,
-   "source": "photo｜褐斑藍邊的主要在印度洋和西太平洋，台灣照片裡最多。"
   }
  },
  "i1_mimicoctopus": {
-  "main": {
-   "type": "main",
-   "share": 0,
-   "trigger": "trigger：遇到威脅，模仿有毒的動物；duration：沒查到；who：全部",
-   "source": "wording｜褐白橫紋：模仿、威嚇時。"
-  },
   "plain-brown": {
-   "type": "state",
+   "type": "main",
    "share": 1,
    "source": "wording｜平常淺褐色。"
+  },
+  "main": {
+   "type": "state",
+   "state": true,
+   "trigger": "trigger：遇到威脅，模仿有毒的動物；duration：沒查到；who：全部",
+   "source": "wording｜褐白橫紋：模仿、威嚇時。"
   }
  },
  "i1_nautilus": {
@@ -1029,15 +1046,15 @@
   }
  },
  "i2_chocchip": {
-  "main": {
-   "type": "main",
-   "share": 0.23,
-   "source": "photo｜每隻本來就不同，這一型是：紅褐。"
-  },
   "tan": {
-   "type": "morph",
+   "type": "main",
    "share": 0.54,
    "source": "photo｜每隻本來就不同，這一型是：淡黃褐、米白、淡粉。"
+  },
+  "main": {
+   "type": "morph",
+   "share": 0.23,
+   "source": "photo｜每隻本來就不同，這一型是：紅褐。"
   },
   "orange": {
    "type": "morph",
@@ -1048,13 +1065,18 @@
  "i2_cushion": {
   "main": {
    "type": "main",
-   "share": 0.36,
+   "share": 0.26,
    "source": "photo｜體色每隻不同；台灣照片裡橘到紅褐的比綠褐的少。"
   },
   "green-brown": {
    "type": "morph",
-   "share": 0.64,
+   "share": 0.47,
    "source": "photo｜每隻本來就不同，這一型是：綠到綠褐。"
+  },
+  "grey-brown": {
+   "type": "morph",
+   "share": 0.27,
+   "source": "photo｜每隻本來就不同，這一型是：淺褐、灰褐、紫褐（合計，圖畫的是灰褐）。"
   },
   "juvenile": {
    "type": "age",
@@ -1164,7 +1186,7 @@
  "i3_magnifica": {
   "main": {
    "type": "main",
-   "share": 0.78,
+   "share": 0.7,
    "source": "photo｜每隻本來就不同，這一型是：紫。"
   },
   "white": {
@@ -1185,14 +1207,24 @@
   },
   "green": {
    "type": "morph",
-   "share": 0.22,
+   "share": 0.2,
    "source": "photo｜每隻本來就不同，這一型是：淡綠到灰綠。"
+  },
+  "yellow": {
+   "type": "morph",
+   "share": 0.1,
+   "source": "photo｜每隻本來就不同，這一型是：黃。"
   }
  },
  "i3_mastigias": {
-  "main": {
+  "golden": {
    "type": "main",
    "share": 1,
+   "source": "photo｜體色主要來自共生藻，每隻不同；看得清的照片都是金褐到橘褐。"
+  },
+  "main": {
+   "type": "morph",
+   "share": 0,
    "source": "photo｜體色主要來自共生藻，每隻不同；看得清的照片都是金褐到橘褐，沒有橄欖綠。"
   },
   "blue": {
@@ -1263,10 +1295,15 @@
   }
  },
  "jelly": {
-  "main": {
+  "white": {
    "type": "main",
-   "share": 1,
-   "source": "photo｜生殖腺顏色每隻不同，紫色的在照片裡是少數，多數是白色或透明。"
+   "share": 0.91,
+   "source": "photo｜生殖腺顏色每隻不同，照片裡多數是白色或透明。"
+  },
+  "main": {
+   "type": "morph",
+   "share": 0.09,
+   "source": "photo｜生殖腺顏色每隻不同，紫色的在照片裡是少數。"
   },
   "pink": {
    "type": "morph",
@@ -1407,15 +1444,15 @@
   }
  },
  "mahi": {
-  "main": {
-   "type": "main",
-   "share": 0.35,
-   "source": "measured｜雌雄比由漁獲數出來，雄魚約三分之一；包含還沒長出高額頭的小隻，所以是高額頭雄魚的上限。"
-  },
   "female": {
-   "type": "sex",
+   "type": "main",
    "share": 0.65,
    "source": "measured｜雌雄比由漁獲數出來，雌魚約三分之二。"
+  },
+  "main": {
+   "type": "sex",
+   "share": 0.35,
+   "source": "measured｜雌雄比由漁獲數出來，雄魚約三分之一；包含還沒長出高額頭的小隻，所以是高額頭雄魚的上限。"
   },
   "juvenile": {
    "type": "age",
@@ -1543,9 +1580,8 @@
  "napo": {
   "main": {
    "type": "main",
-   "condition": "lengthCm：70–100 兩性都有（比例沒查到），100 以上",
-   "source": "derived｜體長決定：約 70 公分以上才開始有雄魚，100 公分以上主要是雄魚。",
-   "note": "照身長：70 公分以下的成魚用雌魚，70–100 公分兩性都有（比例沒查到），100 公分以上用雄魚；現在畫 60 公分，所以都是雌魚"
+   "source": "derived｜藍綠色的成魚，畫 60 公分。照體長規則，70 公分以下的成魚都是雌魚。",
+   "note": "照身長：70 公分以下的成魚用雌魚，70–100 公分兩性都有（比例沒查到），100 公分以上用雄魚；雌魚圖 60 公分、雄魚圖 100 公分，兩種大小各出多少沒有數字"
   },
   "female": {
    "type": "size",
@@ -1556,6 +1592,11 @@
    "type": "age",
    "condition": "lengthCm：15 以下；habitat：矮分枝珊瑚夾大型藻的潟湖",
    "source": "wording｜小於 15 公分的幼魚住在矮分枝珊瑚夾大型藻的地方，一般礁區潛水不出現。"
+  },
+  "male": {
+   "type": "size",
+   "condition": "lengthCm：70–100 兩性都有（比例沒查到），100 以上",
+   "source": "derived｜體長決定：約 70 公分以上才開始有雄魚，100 公分以上主要是雄魚。"
   }
  },
  "needle": {
@@ -1610,15 +1651,18 @@
   },
   "female": {
    "type": "sex",
-   "share": 0.33
+   "share": 0.33,
+   "source": "measured｜一群以母鯨和她的孩子為核心，至少有一隻成年母鯨。"
   },
   "subadult": {
    "type": "age",
-   "share": 0.14
+   "share": 0.14,
+   "source": "measured｜10～15 歲，短彎背鰭，和母鯨很難分。"
   },
   "juvenile": {
    "type": "age",
-   "share": 0.3
+   "share": 0.3,
+   "source": "derived｜約 1～10 歲，短彎背鰭，白色部分是白的。"
   },
   "calf": {
    "type": "age",
@@ -1643,7 +1687,7 @@
  "paintedfrog": {
   "main": {
    "type": "main",
-   "share": 0.6,
+   "share": 0.56,
    "trigger": "trigger：停在同色的背景上；duration：幾天到幾週慢慢變；who：全部",
    "source": "photo｜體色跟著停的背景走，幾天到幾週才變；背景還不能決定顏色之前，用照片的比例。"
   },
@@ -1655,19 +1699,25 @@
   },
   "white": {
    "type": "morph",
-   "share": 0.07,
+   "share": 0.06,
    "trigger": "trigger：停在同色的背景上；duration：幾天到幾週慢慢變；who：全部",
    "source": "photo｜體色跟著停的背景走，幾天到幾週才變；背景還不能決定顏色之前，用照片的比例。"
   },
   "red": {
    "type": "morph",
-   "share": 0.2,
+   "share": 0.19,
    "trigger": "trigger：停在同色的背景上；duration：幾天到幾週慢慢變；who：全部",
    "source": "photo｜體色跟著停的背景走，幾天到幾週才變；背景還不能決定顏色之前，用照片的比例。"
   },
   "black": {
    "type": "morph",
    "share": 0.13,
+   "trigger": "trigger：停在同色的背景上；duration：幾天到幾週慢慢變；who：全部",
+   "source": "photo｜體色跟著停的背景走，幾天到幾週才變；背景還不能決定顏色之前，用照片的比例。"
+  },
+  "grey-brown": {
+   "type": "morph",
+   "share": 0.06,
    "trigger": "trigger：停在同色的背景上；duration：幾天到幾週慢慢變；who：全部",
    "source": "photo｜體色跟著停的背景走，幾天到幾週才變；背景還不能決定顏色之前，用照片的比例。"
   }
@@ -1743,7 +1793,7 @@
  "pshrimp": {
   "main": {
    "type": "main",
-   "share": 1,
+   "share": 0.64,
    "source": "photo｜每隻本來就不同，這一型是：橘褐到紅褐底、白斑。"
   },
   "purple": {
@@ -1755,6 +1805,11 @@
    "type": "morph",
    "share": 0,
    "source": "photo｜每隻本來就不同，這一型是：淺褐。"
+  },
+  "olive": {
+   "type": "morph",
+   "share": 0.36,
+   "source": "photo｜每隻本來就不同，這一型是：褐到橄欖褐。"
   }
  },
  "puffer": {
@@ -2112,14 +2167,16 @@
  "tiger": {
   "main": {
    "type": "main",
+   "share": 0.705,
    "condition": "lengthCm：200 以上",
    "source": "measured｜條紋隨體長變淡，成鯊變得不明顯。",
-   "note": "照身長：100–200 公分的佔 29.5%，用條紋清楚的樣子；200 公分以上 70.5%，用成魚；剛出生的大小（現在的圖）不出現，圖改大之前都用成魚"
+   "note": "照身長：100–200 公分的佔 29.5%，用條紋清楚的幼鯊圖（150 公分）；200 公分以上 70.5%，用成魚；剛出生的大小不出現"
   },
   "juvenile": {
    "type": "size",
+   "share": 0.295,
    "condition": "lengthCm：200 以下（條紋清楚的切點是研究訂的）；剛出生的大小 0",
-   "source": "measured｜條紋清楚的小鯊。現在畫的 63.5 公分是剛出生的大小。"
+   "source": "measured｜條紋清楚的小鯊，畫 150 公分。"
   }
  },
  "titan": {
@@ -2165,7 +2222,7 @@
  "tubeworm": {
   "main": {
    "type": "main",
-   "share": 0.905,
+   "share": 0.395,
    "source": "measured｜同一座珊瑚上各種顏色混著長。"
   },
   "blue": {
@@ -2177,6 +2234,16 @@
    "type": "morph",
    "share": 0,
    "source": "none｜確實有黃色這一類，但沒人寫出數字。"
+  },
+  "brown": {
+   "type": "morph",
+   "share": 0.27,
+   "source": "measured｜同一座珊瑚上各種顏色混著長。"
+  },
+  "white": {
+   "type": "morph",
+   "share": 0.24,
+   "source": "measured｜同一座珊瑚上各種顏色混著長。"
   }
  },
  "tuna": {

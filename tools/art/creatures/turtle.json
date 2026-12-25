@@ -50,10 +50,10 @@
     "p": "#c8b078",
     "f": "#54482c"
    },
-   "share": 0.45,
-   "shareBasis": "none",
+   "share": 0.4,
+   "shareBasis": "measured",
    "region": "",
-   "note": "estimate；背甲長 51 公分（範圍中間），全長 = 背甲 × 1.200",
+   "note": "背甲長 51 公分（範圍中間），全長 = 背甲 × 1.200",
    "carapaceCm": 51,
    "cells": [
     26,
@@ -244,10 +244,10 @@
     "p": "#d8bd84",
     "f": "#46301f"
    },
-   "share": 0.23,
-   "shareBasis": "none",
+   "share": 0.2,
+   "shareBasis": "measured",
    "region": "",
-   "note": "estimate；背甲長 47.5 公分（範圍中間），全長 = 背甲 × 1.200",
+   "note": "背甲長 47.5 公分（範圍中間），全長 = 背甲 × 1.200",
    "carapaceCm": 47.5,
    "cells": [
     24,
@@ -443,10 +443,10 @@
     "s": "#6a5c42",
     "p": "#c8b080"
    },
-   "share": 0.17,
-   "shareBasis": "none",
+   "share": 0.36,
+   "shareBasis": "measured",
    "region": "",
-   "note": "estimate；背甲長 72.5 公分（範圍中間），全長 = 背甲 × 1.200",
+   "note": "背甲長 72.5 公分（範圍中間），全長 = 背甲 × 1.200",
    "carapaceCm": 72.5,
    "cells": [
     36,
@@ -670,10 +670,10 @@
     "s": "#625a44",
     "p": "#948868"
    },
-   "share": 0.08,
-   "shareBasis": "none",
+   "share": 0.025,
+   "shareBasis": "measured",
    "region": "",
-   "note": "estimate；背甲長 93.5 公分（範圍中間），全長 = 背甲 × 1.200",
+   "note": "背甲長 93.5 公分（範圍中間），全長 = 背甲 × 1.200",
    "carapaceCm": 93.5,
    "cells": [
     47,
@@ -917,10 +917,10 @@
     "p": "#83725a",
     "f": "#332a1e"
    },
-   "share": 0.04,
-   "shareBasis": "none",
+   "share": 0.015,
+   "shareBasis": "measured",
    "region": "",
-   "note": "estimate；背甲長 93.5 公分（範圍中間），全長 = 背甲 × 1.200",
+   "note": "背甲長 93.5 公分（範圍中間），全長 = 背甲 × 1.200",
    "carapaceCm": 93.5,
    "cells": [
     47,
@@ -1155,10 +1155,10 @@
     "s": "#3c3a34",
     "f": "#1a1814"
    },
-   "share": 0.03,
-   "shareBasis": "none",
+   "share": 0,
+   "shareBasis": "derived",
    "region": "日本（含琉球、八重山）、東太平洋",
-   "note": "estimate；背甲長 68 公分（範圍中間），全長 = 背甲 × 1.200",
+   "note": "背甲長 68 公分（範圍中間），全長 = 背甲 × 1.200",
    "carapaceCm": 68,
    "cells": [
     34,
@@ -1332,8 +1332,8 @@
  "sources": [
   "research/turtles.md"
  ],
- "changed": "全部款式改用 Ken 同意的新畫法（殼前高後低、寬弧形槳狀前肢、圓頭），每款都有 A 滑翔、B 划水・上、C 划水・下三格；舊的單一姿勢圖不再使用。身長、出現機率、地區都沒改。",
- "unsure": "出現機率都是估計。長邊 = 背甲 × 1.20（頭長算進去，脖子沒算）。大隻的格子多、花紋比較細，跟小隻放在一起風格要請 Ken 看一下。",
+ "changed": "全部款式改用 Ken 同意的新畫法（殼前高後低、寬弧形槳狀前肢、圓頭），每款都有 A 滑翔、B 划水・上、C 划水・下三格；舊的單一姿勢圖不再使用。身長、出現機率、地區都沒改。 2026-12-25：出現機率改成 looks-table.json 查到的數字，成龜合計 4%。長度和圖沒動：每個樣子的 lengthCm 本來就已經是背甲長 × 1.2（頭加殼），再乘一次會重複。",
+ "unsure": "兩種幼龜之間、兩種成龜之間的比例怎麼分沒有來源。長邊 = 背甲 × 1.20（頭長算進去，脖子沒算）。",
  "targetUnit": "cells（1 格 = 3 遊戲像素）",
  "skipped": []
 }

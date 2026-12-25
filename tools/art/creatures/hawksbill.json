@@ -48,10 +48,10 @@
     "h": "#6e4a2e",
     "q": "#d0a858"
    },
-   "share": 0.33,
-   "shareBasis": "none",
+   "share": 0.096,
+   "shareBasis": "photo",
    "region": "",
-   "note": "estimate；背甲長 50 公分（範圍中間），全長 = 背甲 × 1.276",
+   "note": "背甲長 50 公分（範圍中間），全長 = 背甲 × 1.276",
    "carapaceCm": 50,
    "cells": [
     27,
@@ -237,10 +237,10 @@
     "h": "#3a3028",
     "q": "#c8a050"
    },
-   "share": 0.25,
-   "shareBasis": "none",
+   "share": 0.576,
+   "shareBasis": "photo",
    "region": "",
-   "note": "estimate；背甲長 48 公分（範圍中間），全長 = 背甲 × 1.276",
+   "note": "背甲長 48 公分（範圍中間），全長 = 背甲 × 1.276",
    "carapaceCm": 48,
    "cells": [
     26,
@@ -426,10 +426,10 @@
     "h": "#5a3e2c",
     "q": "#c8a050"
    },
-   "share": 0.2,
-   "shareBasis": "none",
+   "share": 0,
+   "shareBasis": "photo",
    "region": "",
-   "note": "estimate；背甲長 52.5 公分（範圍中間），全長 = 背甲 × 1.276",
+   "note": "背甲長 52.5 公分（範圍中間），全長 = 背甲 × 1.276",
    "carapaceCm": 52.5,
    "cells": [
     28,
@@ -618,10 +618,10 @@
     "h": "#524034",
     "q": "#d8bc78"
    },
-   "share": 0.1,
-   "shareBasis": "none",
+   "share": 0.288,
+   "shareBasis": "photo",
    "region": "",
-   "note": "estimate；背甲長 48 公分（範圍中間），全長 = 背甲 × 1.276",
+   "note": "背甲長 48 公分（範圍中間），全長 = 背甲 × 1.276",
    "carapaceCm": 48,
    "cells": [
     26,
@@ -820,10 +820,10 @@
     "q": "#c0a050",
     "p": "#a88c58"
    },
-   "share": 0.12,
-   "shareBasis": "none",
+   "share": 0.04,
+   "shareBasis": "measured",
    "region": "",
-   "note": "estimate；背甲長 82.5 公分（範圍中間），全長 = 背甲 × 1.276",
+   "note": "背甲長 82.5 公分（範圍中間），全長 = 背甲 × 1.276",
    "carapaceCm": 82.5,
    "cells": [
     44,
@@ -1013,8 +1013,8 @@
  "sources": [
   "research/turtles.md"
  ],
- "changed": "全部款式改用 Ken 同意的新畫法（殼前高後低、寬弧形槳狀前肢、圓頭），每款都有 A 滑翔、B 划水・上、C 划水・下三格；舊的單一姿勢圖不再使用。身長、出現機率、地區都沒改。",
- "unsure": "出現機率都是估計。長邊 = 背甲 × 1.276。體高比例是大西洋的個體。",
+ "changed": "全部款式改用 Ken 同意的新畫法（殼前高後低、寬弧形槳狀前肢、圓頭），每款都有 A 滑翔、B 划水・上、C 划水・下三格；舊的單一姿勢圖不再使用。身長、出現機率、地區都沒改。 2026-12-25：出現機率改成 looks-table.json 查到的數字，成龜合計 4%。長度和圖沒動：每個樣子的 lengthCm 本來就已經是背甲長 × 1.276（頭加殼），再乘一次會重複。",
+ "unsure": "花色的比例只來自 13 張照片，是量級參考。長邊 = 背甲 × 1.276。體高比例是大西洋的個體。",
  "targetUnit": "cells（1 格 = 3 遊戲像素）",
  "skipped": []
 }

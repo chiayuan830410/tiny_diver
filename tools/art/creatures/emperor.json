@@ -2,9 +2,9 @@
  "key": "emperor",
  "name": "背紋蓋刺魚",
  "sci": "Pomacanthus imperator",
- "lengthCm": 24.8,
- "lengthKind": "max×0.62",
- "targetLong": 10,
+ "lengthCm": 33,
+ "lengthKind": "common",
+ "targetLong": 14,
  "targetUnit": "cells（1 格 = 3 遊戲像素）",
  "left": false,
  "depth": {
@@ -20,15 +20,17 @@
    "id": "main",
    "name": "成魚",
    "kind": "main",
-   "lengthCm": 24.8,
+   "lengthCm": 33,
    "rows": [
-    ".bbbbbb...",
-    ".byyyyyy..",
-    ".bbbbbbnw.",
-    "ooyyyyyenw",
-    "oobbbbnnww",
-    ".byyyynww.",
-    ".bbbbbb..."
+    "...bbbbbbb....",
+    "..yyyyyyyyyy..",
+    "..bbbbbbbbynn.",
+    "ooyyyyyyyynenw",
+    "oobbbbbnnynnww",
+    "ooyyyyynneewww",
+    "..bbbbbnnewww.",
+    "..yyyyyynnw...",
+    "...bbbbbb....."
    ],
    "pal": {
     "y": "#f2d23a",
@@ -39,15 +41,15 @@
     "e": "#6fb0ff"
    },
    "cells": [
-    10,
-    7
+    14,
+    9
    ],
    "gamePx": [
-    30,
-    21
+    42,
+    27
    ],
-   "hw": 15.0,
-   "hh": 10.5,
+   "hw": 21.0,
+   "hh": 13.5,
    "floored": false,
    "share": null,
    "shareBasis": "none",
@@ -97,6 +99,6 @@
   "https://fishesofaustralia.net.au/home/species/653",
   "https://doris.ffessm.fr/Especes/Pomacanthus-imperator-Poisson-ange-empereur-768"
  ],
- "changed": "黃藍橫條各一格寬、淺藍嘴、黑眼罩、橘黃尾。幼魚的白圈畫成一個圈；幼魚 8×6 格，直接用小魚比較圖裡「最小 8 格」那一張。",
- "unsure": "最大 40 公分是標準長（不含尾鰭），照用沒換算。幼魚保底 8 格。"
+ "changed": "體長修正後重畫：24.8 公分／10 格 → 33 公分／14 格。改用實測的成魚平均全長 33；幼魚有自己的長度來源，不動。（前一版的說明：黃藍橫條各一格寬、淺藍嘴、黑眼罩、橘黃尾。幼魚的白圈畫成一個圈；幼魚 8×6 格，直接用小魚比較圖裡「最小 8 格」那一張。）",
+ "unsure": "33 公分是西印度洋實測的平均。幼魚保底 8 格。"
 }

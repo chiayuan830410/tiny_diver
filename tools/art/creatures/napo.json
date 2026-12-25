@@ -138,6 +138,60 @@
    "hw": 12.0,
    "hh": 7.5,
    "floored": true
+  },
+  {
+   "id": "male",
+   "name": "雄魚（額頭隆起、臉上黃紋）",
+   "kind": "sex",
+   "lengthCm": 100,
+   "rows": [
+    "...........tttttttttttttt......HHHHHH.....",
+    ".........ttttttttttttttttttthHHHHHHHHHH...",
+    "........tttttttgggggggggggghhhhHHHHHHHHH..",
+    ".........ttttgggggggggggggghyyhhyyHHHHHH..",
+    "...tttt....ggdgggdgggdgggdghhhyyhhyyHHHH..",
+    ".tttttt..ggggggggggggggggghhhhhhhhhhhhhh..",
+    "ytttttt.gggdgggdgggdgggdgghhkkhhhkkwhhyh..",
+    "ytgggtgggggggggggggggggggghhhhkkhkkkhyhh..",
+    "ytttttgggdgggdgggdgggdgggghhhhhhhkkkhhyhh.",
+    "ytgggtggggggggggggggggtttthhhhkkhhhhhhhhll",
+    "ytttttgggggdgggdggggtttttthhkkhhhhhhyyhkkl",
+    "ytgggtggggggggggggggtttttghhhhyyhhyyhhhlll",
+    "ytttttt.gdgggdgggdgggtttggbbyybbyybbbbbbb.",
+    ".tttttt..gllllllllllllllllbbbbbbbbbbbbbb..",
+    "...tttt....llllllllllllllllbbbbbbbbbbbb...",
+    ".........ttttllllllllllllllbbbbbbbbbb.....",
+    "........tttttttllllllllllllbbbbbbb........",
+    ".........ttttttttttttt....ttt.............",
+    "..........ttttttt........tt..............."
+   ],
+   "pal": {
+    "h": "#2f7fc4",
+    "H": "#54b0ee",
+    "b": "#62b4cc",
+    "g": "#5aa684",
+    "d": "#2f7468",
+    "l": "#a4d4a8",
+    "y": "#e4d860",
+    "t": "#327484",
+    "k": "#10161c",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "derived",
+   "region": "",
+   "note": "雄魚亮藍到綠，額頭隆起和臉上的彎紋隨年紀變明顯（佛羅里達博物館）；約 70 公分（大堡礁）到 90 公分（馬爾地夫）起才有雄魚，100 公分以上主要是雄魚。照身長決定，沒有比例",
+   "cells": [
+    42,
+    19
+   ],
+   "gamePx": [
+    126,
+    57
+   ],
+   "hw": 63.0,
+   "hh": 28.5,
+   "floored": false
   }
  ],
  "sources": [
@@ -146,8 +200,8 @@
   "https://fishbase.se/summary/5604",
   "https://digitalarchive.worldfishcenter.org/bitstream/handle/20.500.12348/1606/702.pdf"
  ],
- "changed": "主圖沿用 Ken 看過、同意的 C 版，一格沒改。新畫雌魚（鏽紅橘、淡白腹，外形跟主圖一樣）。幼魚重畫成 8×5 格：淡色、眼後黑紋、鱗上深色短紋。",
- "unsure": "幼魚 7.9 公分約 3 格，用保底 8 格；身體 3 格高、含鰭 5 格。60 公分的成魚多半是雌魚或橄欖綠，主圖照 FAO 的成魚顏色。雌雄比例沒有數字。",
+ "changed": "主圖沿用 Ken 看過、同意的 C 版，一格沒改。新畫雌魚（鏽紅橘、淡白腹，外形跟主圖一樣）。幼魚重畫成 8×5 格：淡色、眼後黑紋、鱗上深色短紋。｜2026-12-25：補上約 100 公分的雄魚，42 格，重畫了額頭的隆起、臉上的彎紋和厚唇。主要樣子沒有動。",
+ "unsure": "幼魚 7.9 公分約 3 格，用保底 8 格；身體 3 格高、含鰭 5 格。60 公分的成魚多半是雌魚或橄欖綠，主圖照 FAO 的成魚顏色。雌雄比例沒有數字。雄魚臉上彎紋的走向是示意。",
  "targetUnit": "cells（1 格 = 3 遊戲像素）",
  "skipped": []
 }

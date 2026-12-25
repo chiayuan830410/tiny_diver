@@ -2,9 +2,9 @@
  "key": "cowfish",
  "name": "角箱魨",
  "sci": "Lactoria cornuta",
- "lengthCm": 28.52,
- "lengthKind": "max",
- "targetLong": 12,
+ "lengthCm": 40,
+ "lengthKind": "common",
+ "targetLong": 17,
  "targetUnit": "cells（1 格 = 3 遊戲像素）",
  "left": false,
  "depth": {
@@ -15,23 +15,20 @@
   "level": "estimate",
   "source": "https://nrm-fishbaselinux01.nrm.se/physiology/Lactoria_cornuta"
  },
- "drawnBody": [
-  5,
-  9
- ],
  "looks": [
   {
    "id": "main",
    "name": "黃色型",
    "kind": "main",
-   "lengthCm": 28.52,
+   "lengthCm": 40,
    "rows": [
-    "..........hh",
-    "....yyyyyh..",
-    "...byybykwy.",
-    "tttyyyyykky.",
-    "tt.byybyybym",
-    "..hhllllll.."
+    "..............hhh",
+    ".......yyyyyyyhh.",
+    "......yybyybyykw.",
+    "tttt.yyyyyyyyykky",
+    "tttttyybyyybyyyym",
+    "tttt.yyyybyyybyym",
+    "..hhhttlllllll..."
    ],
    "pal": {
     "y": "#ecd048",
@@ -48,29 +45,30 @@
    "region": "",
    "note": "",
    "cells": [
-    12,
-    6
+    17,
+    7
    ],
    "gamePx": [
-    36,
-    18
+    51,
+    21
    ],
-   "hw": 18.0,
-   "hh": 9.0,
+   "hw": 25.5,
+   "hh": 10.5,
    "floored": false
   },
   {
    "id": "olive",
    "name": "橄欖綠型",
    "kind": "morphs",
-   "lengthCm": 28.52,
+   "lengthCm": 40,
    "rows": [
-    "..........hh",
-    "....yyyyyh..",
-    "...byybykwy.",
-    "tttyyyyykky.",
-    "tt.byybyybym",
-    "..hhllllll.."
+    "..............hhh",
+    ".......yyyyyyyhh.",
+    "......yybyybyykw.",
+    "tttt.yyyyyyyyykky",
+    "tttttyybyyybyyyym",
+    "tttt.yyyybyyybyym",
+    "..hhhttlllllll..."
    ],
    "pal": {
     "y": "#96a04c",
@@ -87,29 +85,30 @@
    "region": "",
    "note": "",
    "cells": [
-    12,
-    6
+    17,
+    7
    ],
    "gamePx": [
-    36,
-    18
+    51,
+    21
    ],
-   "hw": 18.0,
-   "hh": 9.0,
+   "hw": 25.5,
+   "hh": 10.5,
    "floored": false
   },
   {
    "id": "orange",
    "name": "橘色型",
    "kind": "morphs",
-   "lengthCm": 28.52,
+   "lengthCm": 40,
    "rows": [
-    "..........hh",
-    "....yyyyyh..",
-    "...byybykwy.",
-    "tttyyyyykky.",
-    "tt.byybyybym",
-    "..hhllllll.."
+    "..............hhh",
+    ".......yyyyyyyhh.",
+    "......yybyybyykw.",
+    "tttt.yyyyyyyyykky",
+    "tttttyybyyybyyyym",
+    "tttt.yyyybyyybyym",
+    "..hhhttlllllll..."
    ],
    "pal": {
     "y": "#f0a040",
@@ -126,15 +125,15 @@
    "region": "",
    "note": "",
    "cells": [
-    12,
-    6
+    17,
+    7
    ],
    "gamePx": [
-    36,
-    18
+    51,
+    21
    ],
-   "hw": 18.0,
-   "hh": 9.0,
+   "hw": 25.5,
+   "hh": 10.5,
    "floored": false
   }
  ],
@@ -142,7 +141,7 @@
   "https://nrm-fishbaselinux01.nrm.se/physiology/Lactoria_cornuta",
   "https://fishesofaustralia.net.au/home/species/837"
  ],
- "changed": "重畫：頭前兩根角、屁股後面的角、很長的尾鰭、淡藍點。",
- "unsure": "體高是估計。FishBase 另外寫常見 40 公分，但專案用的是最大 46 × 0.62 = 28.52 公分；改用 40 公分會是 17 格，要不要改由你們決定。",
+ "changed": "體長修正後重畫：28.52 公分／12 格 → 40 公分／17 格。改用來源寫的常見全長 40（原本是最大 × 0.62）。（前一版的說明：重畫：頭前兩根角、屁股後面的角、很長的尾鰭、淡藍點。）",
+ "unsure": "體高是估計。",
  "skipped": []
 }

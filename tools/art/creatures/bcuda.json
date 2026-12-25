@@ -2,9 +2,9 @@
  "key": "bcuda",
  "name": "巴拉金梭魚",
  "sci": "Sphyraena barracuda",
- "lengthCm": 124.0,
- "lengthKind": "max×0.62",
- "targetLong": 52,
+ "lengthCm": 140,
+ "lengthKind": "common",
+ "targetLong": 58,
  "targetUnit": "cells（1 格 = 3 遊戲像素）",
  "left": false,
  "depth": {
@@ -20,20 +20,22 @@
    "id": "main",
    "name": "成魚",
    "kind": "main",
-   "lengthCm": 124.0,
+   "lengthCm": 140,
    "rows": [
-    "w...................................................",
-    ".w.............dd.............d.....................",
-    ".KKK..........ddd............ddd....................",
-    "..KKK.........ddd..ggdggdggdggdggdggdggdg...........",
-    "...KKKKK..ggdggdggdggdggdggdggdggdggdggdggggke......",
-    "...KKggggdssdssdssdsdssdssdssdssdssdssdssgsskkgggg..",
-    "...KKggggdsdKsdKKdKKssssssssssssssssssdssssssskkwkwk",
-    "...KKKKK...wwwwwwwwwwKKwwKKwwwwwwwwdddwwwwwwwwwwwww.",
-    "..KKK.........ddd...wwwwwwwwwwwwwwwwwwwwww..........",
-    ".KKK..........ddd..............d....................",
-    ".w.............w....................................",
-    "w..................................................."
+    "ww........................................................",
+    ".wKKK...........ddd..............dd.......................",
+    "..KKKKK........dddd.............dddd......................",
+    "....KKKKK.......dddd..dggdggdggdggdggdggdgg...............",
+    ".....KKKKK.......ggdggdggdggdggdggdggdggdggdggkee.........",
+    "......KKKggggdggdggdggdggdggdggdggdggdggdggdggkkeggggg....",
+    "......KKKssssdssdssdKssssssssssssssssssssssdsskkkgggssggg.",
+    "......KKKssssKKsdssssssKKssssssssssssdddddsdssssskkwkwkwkw",
+    "......KKKwwwwwwwwwKKKwwwwwwKKwwwwKwwwwdddwwwwwwwwwwwwwwwws",
+    ".....KKKKK......wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww......",
+    "....KKKKK.......dddd...........ddd........................",
+    "..KKKKK........dddd.............dd........................",
+    ".wKKK..........www........................................",
+    "ww........................................................"
    ],
    "pal": {
     "g": "#84989c",
@@ -45,15 +47,15 @@
     "k": "#0c1012"
    },
    "cells": [
-    52,
-    12
+    58,
+    14
    ],
    "gamePx": [
-    156,
-    36
+    174,
+    42
    ],
-   "hw": 78.0,
-   "hh": 18.0,
+   "hw": 87.0,
+   "hh": 21.0,
    "floored": false,
    "share": null,
    "shareBasis": "none",
@@ -106,6 +108,6 @@
   "https://www.fishbase.se/summary/Sphyraena-barracuda.html",
   "https://www.asahi-net.or.jp/~tj6m-etu/fphoto/onikamasu.htm"
  ],
- "changed": "整隻重畫。長下顎露牙、背上淡橫帶、後腹黑斑、黑尾白尖。",
- "unsure": "FishBase 有常見體長 140 公分，大小檔用的是最大 200 × 0.62 ＝ 124。幼魚 8 格是保底，比真實大；離開河口的體長來源互相衝突。"
+ "changed": "整隻重畫。長下顎露牙、背上淡橫帶、後腹黑斑、黑尾白尖。 2026-12-25 改體長：成魚 124 → 140 公分（最大 × 0.62 改成來源寫的常見體長），52 → 58 格，成魚整隻重畫；幼魚維持自己查到的長度，沒動。",
+ "unsure": "幼魚 8 格是保底，比真實大；離開河口的體長來源互相衝突。"
 }

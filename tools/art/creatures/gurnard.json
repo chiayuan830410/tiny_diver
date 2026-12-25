@@ -2,9 +2,9 @@
  "key": "gurnard",
  "name": "東方飛角魚",
  "sci": "Dactyloptena orientalis",
- "lengthCm": 24.8,
- "lengthKind": "max×0.62",
- "targetLong": 10,
+ "lengthCm": 20,
+ "lengthKind": "common",
+ "targetLong": 8,
  "targetUnit": "cells（1 格 = 3 遊戲像素）",
  "left": false,
  "depth": {
@@ -20,13 +20,13 @@
    "id": "main",
    "name": "胸鰭收著、在沙上爬",
    "kind": "main",
-   "lengthCm": 24.8,
+   "lengthCm": 20,
    "rows": [
-    "....n..n..",
-    "d.ndnndnn.",
-    "dnndnndnkn",
-    "d.bofofow.",
-    "..bbbbb..."
+    "...n.n..",
+    "d.ndnnn.",
+    "nnnndnkn",
+    "d.bofofw",
+    "..bbbb.."
    ],
    "pal": {
     "n": "#c8b898",
@@ -38,14 +38,14 @@
     "k": "#100c08"
    },
    "cells": [
-    10,
+    8,
     5
    ],
    "gamePx": [
-    30,
+    24,
     15
    ],
-   "hw": 15.0,
+   "hw": 12.0,
    "hh": 7.5,
    "floored": false,
    "share": null,
@@ -57,16 +57,15 @@
    "id": "spread",
    "name": "受驚張開胸鰭",
    "kind": "alarm",
-   "lengthCm": 24.8,
+   "lengthCm": 20,
    "rows": [
-    "..bbb.....",
-    ".bfofb....",
-    ".bofof.n..",
-    "d.bfffdnn.",
-    "nnndnndnkn",
-    "d.bofffww.",
-    ".bofob.n..",
-    "..bbb....."
+    ".bbb....",
+    ".bofbn..",
+    "d.bfonn.",
+    "nnndnnkn",
+    "d.bfoww.",
+    ".bofb...",
+    ".bbb...."
    ],
    "pal": {
     "n": "#c8b898",
@@ -78,15 +77,15 @@
     "k": "#100c08"
    },
    "cells": [
-    10,
-    8
+    8,
+    7
    ],
    "gamePx": [
-    30,
-    24
+    24,
+    21
    ],
-   "hw": 15.0,
-   "hh": 12.0,
+   "hw": 12.0,
+   "hh": 10.5,
    "floored": false,
    "share": null,
    "shareBasis": "none",
@@ -100,6 +99,6 @@
   "https://www.fishbase.se/summary/Dactyloptena-orientalis.html",
   "https://fishesofaustralia.net.au/home/species/4640"
  ],
- "changed": "舊圖是從上面看，這次改成側面：平常胸鰭收在身側、露出藍邊，背上有分開的硬棘；另外畫一張張開胸鰭的。",
+ "changed": "體長修正後重畫：24.8 公分／10 格 → 20 公分／8 格。改用來源寫的常見全長 20（原本是最大 × 0.62）；張開胸鰭的樣子一起縮。（前一版的說明：舊圖是從上面看，這次改成側面：平常胸鰭收在身側、露出藍邊，背上有分開的硬棘；另外畫一張張開胸鰭的。）",
  "unsure": "體高是估計。張開的那張為了看得出兩片翅膀，畫成上下都有，不是嚴格的側面。平常是不是半張著胸鰭，沒查到。"
 }

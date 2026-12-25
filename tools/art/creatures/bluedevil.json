@@ -57,6 +57,40 @@
    "note": ""
   },
   {
+   "id": "male-blue",
+   "name": "雄魚（琉球型，藍尾）",
+   "kind": "sex",
+   "lengthCm": 5.27,
+   "rows": [
+    "..bbb...",
+    "n.bbbbl.",
+    "bbbbbnkn",
+    "n.bbbbb.",
+    "..b.b..."
+   ],
+   "pal": {
+    "b": "#2c74ff",
+    "l": "#6cb0ff",
+    "k": "#101428",
+    "n": "#101c50"
+   },
+   "share": 0.2,
+   "shareBasis": "photo",
+   "region": "琉球",
+   "note": "日本海域的雄魚全身鈷藍、尾緣黑、吻端經眼睛到鰓蓋一條黑帶（鹿兒島大學博物館）；沖繩照片橘尾 0／19。台灣是哪一型沒有文獻",
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "hw": 12.0,
+   "hh": 7.5,
+   "floored": true
+  },
+  {
    "id": "male",
    "name": "雄魚（橘尾、黃吻）",
    "kind": "sex",
@@ -88,8 +122,8 @@
    "hh": 7.5,
    "share": null,
    "shareBasis": "none",
-   "region": "",
-   "note": ""
+   "region": "沖繩以外的印度太平洋",
+   "note": "地區型：來源寫沖繩以外的雄魚尾巴是黃到橘；沖繩照片 0／19"
   }
  ],
  "sources": [
@@ -100,7 +134,7 @@
   "https://en.wikipedia.org/wiki/Chrysiptera_cyanea",
   "https://www.reeflifesurvey.com/species/Chrysiptera-cyanea"
  ],
- "changed": "雌魚全藍、背鰭後端一個黑點；雄魚黃吻、橘尾、沒有黑點。",
+ "changed": "雌魚全藍、背鰭後端一個黑點；雄魚黃吻、橘尾、沒有黑點。｜2026-12-25：補上琉球型的藍尾雄魚，當這一帶的雄魚；橘尾雄魚留著，標成別的地區。",
  "unsure": "雄魚尾巴有的族群是黃色，這裡畫橘色。",
  "skipped": []
 }

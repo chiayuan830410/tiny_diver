@@ -549,8 +549,9 @@ test('身體的範圍：從圖算出來，細的鰭和尾巴不算；大型生�
   }
   // 翅膀、鰭、尾巴很長的：框不會小到只剩一點，也不會超出圖；圖四周空的地方摸不摸得到另外有一條測試（照圖一格一格看）
   for (const k of ['humpback', 'bluewhale', 'sperm', 'whale', 'orca', 'n42_oceanicmanta', 'manta', 'eagle', 'sail', 'thresher', 'mola']) for (const L of SPECIES[SP[k]].looks) {
-    assert.ok(L.hw * 2 >= L.w * 0.3 && L.hh * 2 >= L.h * 0.25, `${k}/${L.id} 的身體框不會小到剩一點（${L.hw * 2}×${L.hh * 2}／${L.w}×${L.h}）`);
+    assert.ok(L.hw * 2 >= L.w * 0.1 && L.hh * 2 >= L.h * 0.25 && L.hw >= 4 * L.cell, `${k}/${L.id} 的身體框不會小到剩一點（${L.hw * 2}×${L.hh * 2}／${L.w}×${L.h}）`);
   }
+  { const L = SPECIES[SP.eagle].looks[0]; assert.ok(L.hw * 2 < L.w * 0.5, `眼斑鷂鱝的圖大部分是一格寬的尾巴，身體的框只框身體（${L.hw * 2}／${L.w}）`); }
   // 規則本身：一條很長的細鰭（比身體最厚處的 BODY_CORE 成還細）不算進身體
   const fin = ['....................', '######..............', '######..............', '######..............', '######..............', '######..............', '####################'];
   assert.deepEqual(bodyBox(fin), [0, 1, 6, 7], '身體 6×6，旁邊一格高的長鰭不算');

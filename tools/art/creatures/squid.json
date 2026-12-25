@@ -2,9 +2,9 @@
  "key": "squid",
  "name": "萊氏擬烏賊",
  "sci": "Sepioteuthis lessoniana",
- "lengthCm": 24.862,
- "lengthKind": "max×0.62",
- "targetLong": 10,
+ "lengthCm": 33,
+ "lengthKind": "common",
+ "targetLong": 14,
  "targetUnit": "cells（1 格 = 3 遊戲像素）",
  "left": false,
  "depth": {
@@ -20,13 +20,14 @@
    "id": "main",
    "name": "平常的淡色帶褐斑",
    "kind": "main",
-   "lengthCm": 24.862,
+   "lengthCm": 33,
    "rows": [
-    "..dcd.....",
-    ".ccdcdc.tt",
-    "ccdcccckt.",
-    "ffffffcgtt",
-    "..fff....."
+    "..cdccdc......",
+    "ccccdccccccc..",
+    "cdcccccdckkttt",
+    "cffcffccdgkttt",
+    "ffffffffc.ctt.",
+    ".ff.fff......."
    ],
    "pal": {
     "c": "#f0e6d8",
@@ -37,15 +38,15 @@
     "k": "#0c0c10"
    },
    "cells": [
-    10,
-    5
+    14,
+    6
    ],
    "gamePx": [
-    30,
-    15
+    42,
+    18
    ],
-   "hw": 15.0,
-   "hh": 7.5,
+   "hw": 21.0,
+   "hh": 9.0,
    "floored": false,
    "share": null,
    "shareBasis": "none",
@@ -64,6 +65,6 @@
   "https://animaldiversity.org/accounts/Sepioteuthis_lessoniana",
   "https://en.wikipedia.org/wiki/Bigfin_reef_squid"
  ],
- "changed": "改成側面：腕往前、大黑眼睛帶一格藍綠、幾乎跟身體一樣長的波浪鰭在下緣。",
- "unsure": "40.1 公分是胴長，不含頭和腕。照規則整張 10 格，等於把腕也算進去，實際應該更大一些。"
+ "changed": "體長修正後重畫：24.862 公分／10 格 → 33 公分／14 格。外套膜長改成含腕的 33；懸停、腕併攏往前，鰭沿著外套膜。（前一版的說明：改成側面：腕往前、大黑眼睛帶一格藍綠、幾乎跟身體一樣長的波浪鰭在下緣。）",
+ "unsure": "33 公分含腕，是用外套膜平均 20.4 × 1.6 推算的；倍數只量了一張照片。"
 }

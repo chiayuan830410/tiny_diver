@@ -130,12 +130,49 @@
    "hw": 19.5,
    "hh": 13.5,
    "floored": false
+  },
+  {
+   "id": "grey-blue",
+   "name": "灰藍底、暗紅黑斑",
+   "kind": "morphs",
+   "lengthCm": 31.0,
+   "rows": [
+    "....r...r....",
+    ".r..p.r.p..r.",
+    "..p.pmppp.p..",
+    "r.pmppmpmpp.r",
+    ".pppmmpppmpp.",
+    "r.pppmpmmpp.r",
+    "..p.mpppp.p..",
+    ".r..p.p.p..r.",
+    "....r.r.r...."
+   ],
+   "pal": {
+    "r": "#64809c",
+    "p": "#8ea4bc",
+    "m": "#5a1420"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "菲律賓（南內格羅斯）",
+   "note": "菲律賓南內格羅斯的描述：灰藍色身體、中央盤有黑紅色斑；沒有計數。棘的顏色來源沒寫，畫成深一點的灰藍",
+   "cells": [
+    13,
+    9
+   ],
+   "gamePx": [
+    39,
+    27
+   ],
+   "hw": 19.5,
+   "hh": 13.5,
+   "floored": false
   }
  ],
  "sources": [
   "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish"
  ],
- "changed": "保留原本斜著往下看的角度，重畫成紅刺尖、短胖的腕。白天也看得到，所以主圖用一般樣子。",
+ "changed": "保留原本斜著往下看的角度，重畫成紅刺尖、短胖的腕。白天也看得到，所以主圖用一般樣子。｜2026-12-25：補上離台灣最近的描述：灰藍底、暗紅黑斑。",
  "unsure": "沒查到身體厚度，高度照原本的角度畫。最多 21 條腕，畫不下全部。",
  "skipped": []
 }

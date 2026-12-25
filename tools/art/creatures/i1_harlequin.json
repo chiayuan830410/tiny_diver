@@ -24,9 +24,45 @@
  },
  "looks": [
   {
+   "id": "brown",
+   "name": "褐斑藍邊型",
+   "kind": "main",
+   "lengthCm": 3.1,
+   "rows": [
+    ".....a.a",
+    ".ppw..a.",
+    "wpwwk.pp",
+    "wwppwpwp",
+    "pwwwwpp.",
+    ".l.l.l.."
+   ],
+   "pal": {
+    "p": "#9c6448",
+    "w": "#fbf6f0",
+    "a": "#5a94e4",
+    "l": "#4a74d0",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "印度洋、西太平洋",
+   "note": ""
+  },
+  {
    "id": "main",
    "name": "粉紫斑型",
-   "kind": "main",
+   "kind": "morphs",
    "lengthCm": 3.1,
    "rows": [
     ".....a.a",
@@ -94,42 +130,6 @@
    "shareBasis": "none",
    "region": "",
    "note": ""
-  },
-  {
-   "id": "brown",
-   "name": "褐斑藍邊型",
-   "kind": "morphs",
-   "lengthCm": 3.1,
-   "rows": [
-    ".....a.a",
-    ".ppw..a.",
-    "wpwwk.pp",
-    "wwppwpwp",
-    "pwwwwpp.",
-    ".l.l.l.."
-   ],
-   "pal": {
-    "p": "#9c6448",
-    "w": "#fbf6f0",
-    "a": "#5a94e4",
-    "l": "#4a74d0",
-    "k": "#15151c"
-   },
-   "cells": [
-    8,
-    6
-   ],
-   "gamePx": [
-    24,
-    18
-   ],
-   "floored": true,
-   "hw": 12.0,
-   "hh": 9.0,
-   "share": null,
-   "shareBasis": "none",
-   "region": "印度洋、西太平洋",
-   "note": ""
   }
  ],
  "sources": [
@@ -138,8 +138,8 @@
  "repoSources": [
   "https://en.wikipedia.org/wiki/Hymenocera"
  ],
- "changed": "白底大色斑、前面一對寬扁的大螯、花瓣狀觸角。三種斑色同一個外形。",
- "unsure": "厚度是估計。褐斑藍邊型在維基裡可能是另一種（H. elegans，印度洋和西太平洋），台灣在西太平洋，主圖要不要換請決定。斑的藍邊、黃邊畫不下，藍色用在觸角和腳。",
+ "changed": "白底大色斑、前面一對寬扁的大螯、花瓣狀觸角。三種斑色同一個外形。｜2026-12-25：主要樣子換成最常見的「褐斑藍邊型」，原本的「粉紫斑型」改成次要樣子（morphs）；圖沒有重畫，樣子的 id 不變。",
+ "unsure": "厚度是估計。褐斑藍邊型在維基裡可能是另一種（H. elegans，印度洋和西太平洋）。斑的藍邊、黃邊畫不下，藍色用在觸角和腳。",
  "skipped": [
   "雌蝦（腹側有顏色）：太小，看不出來"
  ]

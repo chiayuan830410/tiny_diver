@@ -19,11 +19,11 @@ const DIR = 'tools/art/creatures', RULES = 'tools/looks/looks.json';
 const species = readdirSync(DIR).filter(f => f.endsWith('.json')).sort().map(f => JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8')) as SrcSpecies);
 
 // 樣子表：每個樣子怎麼出現。來源照順序：① 查證整理好的表（research/looks-nature/looks-table.json：spawn.weights 是「白天、台灣一帶礁區」每個樣子的比例，
-// 已經套完規則：別的海域的、住在別的棲地的幼魚、暫時的狀態都是 0，沒有數字的不出現、剩下的算給主要的樣子）；② 表上沒有這一種、或這一種是「照規則」不逐隻抽的，
-// 用圖檔自己帶的比例（有來源才有）；③ 都沒有：只出現主要的樣子。結果寫到 tools/looks/looks.json（遊戲實際用的那一份，給人看和給測試對，不要手改）
+// 已經套完規則：別的海域的、住在別的棲地的幼魚、暫時的狀態都是 0，沒有數字的不出現、剩下的算給主要的樣子；只有文字規則、不逐隻抽的沒有 weights，只出現主要的樣子）；
+// ② 表上沒有這一種：用圖檔自己帶的比例（有來源才有）；③ 都沒有：只出現主要的樣子。結果寫到 tools/looks/looks.json（遊戲實際用的那一份，給人看和給測試對，不要手改）
 const TABLE = 'research/looks-nature/looks-table.json';
 interface Researched { type: string; rule?: string; condition?: Record<string, unknown> | null; trigger?: unknown; basis?: string }
-interface ResearchedSpecies { looks: Record<string, Researched>; spawn: { weights?: Record<string, number>; byRule?: string } }
+interface ResearchedSpecies { mainLook?: string; looks: Record<string, Researched>; spawn: { weights?: Record<string, number>; byRule?: string } }
 const table: Record<string, ResearchedSpecies> = existsSync(TABLE) ? JSON.parse(readFileSync(TABLE, 'utf8')) : {};
 const TYPE: Record<string, LookRule['type']> = { main: 'main', morphs: 'morph', morph: 'morph', age: 'age', sex: 'sex', region: 'region', night: 'state', alarm: 'state', state: 'state', sizeLinked: 'size' };
 const text = (v: unknown): string | undefined => (v == null ? undefined : typeof v === 'string' ? v : Object.entries(v as object).map(([k, x]) => `${k}：${typeof x === 'string' ? x : JSON.stringify(x)}`).join('；'));
@@ -33,12 +33,14 @@ function ruleOf(key: string, l: SrcLook, first: boolean): LookRule {
   const night = r ? r.condition?.timeOfDay === '夜' : l.kind === 'night', type = first ? 'main' : TYPE[r?.type ?? l.kind];
   if (!type) throw new Error(`${key}/${l.id}：不認得的分類 ${r?.type ?? l.kind}`);
   if (sp && !r) unmatched.push(`${key}/${l.id}`);
-  const share = w ? w[l.id] ?? 0 : l.share ?? undefined;
+  const share = sp ? (w ? w[l.id] ?? 0 : undefined) : l.share ?? undefined;   // 表上有這一種：照表（只有文字規則、沒有比例的不抽）；表上沒有：用圖檔帶的
   const state = !night && TYPE[r?.type ?? l.kind] === 'state' && !(share! > 0);   // 暫時的狀態（受驚、求偶…）：生成時不抽。表上給了比例的例外（平常就是那個樣子）；晚上的樣子另外算
   return { type, ...(night ? { when: 'night' as const } : state && !first ? { state: true } : share !== undefined ? { share } : {}),
     condition: text(r?.condition), trigger: text(r?.trigger), source: r ? [r.basis, r.rule].filter(Boolean).join('｜') : undefined, note: first ? sp?.spawn?.byRule : undefined };
 }
 const rules: Record<string, Record<string, LookRule>> = {};
+// 主要的樣子是圖檔裡的第一個（不看 id 是不是叫 main：有幾種換過主圖，叫 main 的變成第二個）；跟樣子表寫的要一致
+for (const s of species) { const m = table[s.key]?.mainLook; if (m && m !== s.looks[0].id) throw new Error(`${s.key}：樣子表的主要樣子是 ${m}，圖檔的第一個是 ${s.looks[0].id}`); }
 for (const s of species) rules[s.key] = Object.fromEntries(s.looks.map((l, i) => [l.id, ruleOf(s.key, l, i === 0)]));
 for (const [key, sp] of Object.entries(table)) if (sp?.looks && rules[key]) for (const id of Object.keys(sp.looks)) if (!rules[key][id]) unmatched.push(`${key}/${id}（表上有、沒有圖）`);
 writeFileSync(RULES, JSON.stringify(rules, null, 1) + '\n');
