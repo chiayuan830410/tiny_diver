@@ -10,7 +10,7 @@ const T = OLD_PX;
 const px = (a: number[]): number[] => a.map(v => v * T);
 
 export type LandmarkType = 'rocks' | 'reef' | 'cave' | 'wreck' | 'plane';
-export interface Landmark { type: LandmarkType; x: number; w: number; z: number; v: number }
+export interface Landmark { type: LandmarkType; x: number; y: number; w: number; z: number; v: number }   // x 左邊、y 站的沙地高度：畫圖和實心判定都從這裡算，兩邊才不會不一樣
 export type FeatureKind = 'sand' | 'rock' | 'anem' | 'grass' | 'flat' | 'coral' | 'fan' | 'eels' | 'lm';
 export interface Feature { k: FeatureKind; x: number; hgt: number; v: number; gy: number; g0: number }   // g0 = 底下的礁石高度（0 = 沙地）
 
@@ -48,7 +48,7 @@ export const LM_SOLID: Record<LandmarkType, number[][]> = {
   rocks: [[6, -16, 120, 0], [2, -10, 124, 0], [22, -58, 104, -30], [28, -62, 94, -58], [18, -52, 108, -34]].map(px),                                   // 上下兩層石頭，中間夾一條橫向的洞
   reef: [[6, -22, 52, 0], [2, -10, 52, 0], [36, -40, 114, -22], [30, -34, 40, -22]].map(px),                                      // 珊瑚礁：左邊是礁體，右邊伸出一大片礁棚，底下是可以鑽進去的凹洞
   cave: [[0, -72, 130, -36], [12, -78, 116, -72]].map(px),                                                        // 岩拱：頂是實心的，底下是通道
-  wreck: [[0, -36, 66, -30], [84, -36, 150, -30], [4, -6, 146, 0], [0, -30, 6, -6], [-6, -40, 4, -30]].map(px), // 沉船：甲板（中間有艙口）、船底、船頭；船尾破了
+  wreck: [[0, -36, 66, -30], [84, -36, 150, -30], [4, -6, 146, 0], [0, -30, 6, -6], [-6, -40, 4, -34], [-2, -34, 4, -30]].map(px), // 沉船：甲板（中間有艙口）、船底、船頭（兩塊，下面那塊窄）；船尾破了
   plane: [[12, -24, 94, -13], [4, -38, 13, -24], [2, -21, 12, -15]].map(px),                 // 飛機：機身架高，底下可以鑽
 };
 
@@ -64,7 +64,7 @@ export function landmark(seed: number, z: number): Landmark | null {
   const type = LM_TYPES[pick], w = LM_W[type];
   const lx = z * ZONE + (150 + Math.floor(h2 * (ZONE / T - 190 - w / T))) * T;
   if (seed < 0 && (lx - 70 * T < SHORE_SLOPE || floorY(seed) - LM_TOP[type] < SHORE_MIN)) return null;   // 岸潛：大地形只放在平底，而且頂端要在水面下 2 公尺以深（水淺的那幾局放不下高的）
-  return { type, w, z, v: h2, x: lx };
+  return { type, w, z, v: h2, x: lx, y: floorY(seed) };
 }
 export function lmAt(seed: number, x: number): Landmark | null {
   const L = landmark(seed, Math.floor(x / ZONE));
@@ -132,7 +132,7 @@ export function solidAt(seed: number, x: number, y: number, hw: number, hh: numb
   const L = lmAt(seed, x);
   if (!L) return false;
   for (const b of LM_SOLID[L.type]) {
-    if (x + hw > L.x + b[0] && x - hw < L.x + b[2] && y + hh > floorY(seed) + b[1] && y - hh < floorY(seed) + b[3]) return true;
+    if (x + hw > L.x + b[0] && x - hw < L.x + b[2] && y + hh > L.y + b[1] && y - hh < L.y + b[3]) return true;
   }
   return false;
 }
@@ -143,10 +143,10 @@ const LM_DEN: Partial<Record<LandmarkType, number[][]>> = { cave: [[0, -10, 18, 
 const LM_NOT_ROCK: LandmarkType[] = ['wreck', 'plane'];
 /** 這一點對住洞的生物來說是不是礁石：實心的地形（沉船和飛機不算），加上 LM_DEN 的石頭 */
 export function denRock(seed: number, x: number, y: number): boolean {
-  const L = lmAt(seed, x), F = floorY(seed);
+  const L = lmAt(seed, x);
   if (L && LM_NOT_ROCK.includes(L.type)) return false;   // 平石旁的那一隻找洞口時，找的範圍會伸進旁邊的沉船：船殼不能當洞
   if (solidAt(seed, x, y, EDGE, 0)) return true;
-  return !!L && (LM_DEN[L.type] ?? []).some(b => x >= L.x + b[0] && x < L.x + b[2] && y > F + b[1] && y <= F + b[3]);
+  return !!L && (LM_DEN[L.type] ?? []).some(b => x >= L.x + b[0] && x < L.x + b[2] && y > L.y + b[1] && y <= L.y + b[3]);
 }
 const DEN_PROBE = 2 * T;   // 洞口前後各看多遠
 /** 住在礁石洞裡的頭朝哪邊（1 = 右、-1 = 左）：洞口後面是礁石、前面是空的那一邊。x, y 是身體中心，hw 是半個身長，out 是露在外面幾像素。

@@ -821,6 +821,18 @@ test('岸潛的地形：每一局平底的水深在 8～18 公尺之間、各局
   assert.equal(floorY(21), R.SAND_Y, '船潛不變，還是 30 公尺');
 });
 
+test('大地形站在沙面上：整個底座底下都是平的沙地，不懸空、不埋進斜坡或礁石；船潛、岸潛都一樣（規格 3b「岸潛的地形」、第 9 節）', () => {
+  const seen = { boat: new Set<string>(), shore: new Set<string>() };
+  for (let s = 1; s <= 300; s++) for (const seed of [s, -s]) for (let z = -3; z <= 5; z++) {
+    const L = landmark(seed, z);
+    if (!L) continue;
+    seen[seed < 0 ? 'shore' : 'boat'].add(L.type);
+    assert.equal(L.y, floorY(seed));
+    for (let x = L.x - o(6); x <= L.x + L.w + o(6); x += o(3)) assert.equal(groundY(seed, x), L.y, `種子 ${seed} 的 ${L.type}：站在 ${L.y}，沙地在 ${groundY(seed, x)}`);
+  }
+  assert.deepEqual([seen.boat.size, seen.shore.size], [5, 5], '五種都要量到');
+});
+
 test('岸潛：走進水裡 → 下潛 126 秒（200→130 bar）→ 回頭 → 游回岸邊 144 秒（130→50 bar）→ 岸邊等 10 秒 → 上岸；生物不在海床裡、不露出水面、離常出現的深度遠的很少、魚群不貼地', () => {
   let n = 0, sky: Record<string, number> = {}, out: Record<string, number> = {}, nOut = 0, nD = 0, rock: Record<string, number> = {}, pinned = 0, schoolN = 0, coachRock = 0;
   for (const seed of [-3, -21, -77]) {

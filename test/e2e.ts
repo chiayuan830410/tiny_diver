@@ -395,6 +395,30 @@ try {
   const c0 = await wantOf(m, 0), c1 = await wantOf(m, 1);
   check('手機日誌：點生物名字打開圖鑑，再點一次、點別的地方、捲動都會收起來', tapsSeen.join('|') === [c0, c1, '', c0, '', c0, ''].join('|'), tapsSeen.join('|') + ' 應為 ' + c0 + ' ' + c1);
   await mctx.close();
+  // ---- 大地形畫的位置就是擋路的位置（規格第 9 節）：每一種在船潛、岸潛各找一個，實心的地方在畫面上都要有東西，不能還是海水 ----
+  {
+    const { landmark, LM_SOLID, floorY } = await import('../dist/js/terrain.js?v=' + JSON.parse(fs.readFileSync(path.join(ROOT, 'js/version.json'), 'utf8')).version) as typeof import('../src/terrain.js');
+    const p = await open('landmarks', { width: 1000, height: 563 }); await p.goto(URL0); await p.fill('#inName', '地形'); await p.click('#btnSolo');
+    await p.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
+    for (const way of [1, -1]) for (const type of Object.keys(LM_SOLID) as (keyof typeof LM_SOLID)[]) {
+      let seed = way, z = 1, L = landmark(seed, z);
+      while (L?.type !== type) { if (++z > 8) { z = 1; seed += way; } L = landmark(seed, z); }
+      const F = floorY(seed), at = { x: L.x - o(20), y: F - o(35) };   // 人停在地形左邊，不擋到要看的地方
+      await p.evaluate(([seed, at, far, BOTTOM]) => {
+        const g = __dtg.HOST.g, d = [...g.divers.values()][0]; g.noSpawn = true; g.cr = []; g.seed = seed; g.ph = BOTTOM; g.gt = 1e9;
+        g.coach.x = at.x - far; g.coach.y = at.y; g.coach.stop = g.coach.timer = 1e9; d.lock = 0; d.x = at.x; d.y = at.y;
+      }, [seed, at, o(400), PH.BOTTOM] as const);
+      await p.waitForFunction(([seed, x]) => __dtg.S.seed === seed && !__dtg.S.cr.length && Math.abs(__dtg.S.divers.get(__dtg.S.myId)!.rx - x) < 2, [seed, at.x] as const, { timeout: 5000 });
+      await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+      const pts = LM_SOLID[type].flatMap(b => [0.15, 0.5, 0.85].flatMap(u => [0.15, 0.5, 0.85].map(v => [L.x + b[0] + (b[2] - b[0]) * u, F + b[1] + (b[3] - b[1]) * v])));
+      const water = await p.evaluate(pts => {
+        const { view } = __dtg, c = document.getElementById('cv') as HTMLCanvasElement, k = view.res;
+        return pts.filter(([x, y]) => { const [r, , b] = c.getContext('2d')!.getImageData(Math.floor((x - view.camX) * k), Math.floor((y - view.camY) * k), 1, 1).data; return b - r > 80; }).length;   // 海水的藍比紅多 90 以上，石頭、鐵殼都不到 30
+      }, pts);
+      check(`大地形畫的位置就是擋路的位置：${way > 0 ? '船潛' : '岸潛'}的 ${type}`, water === 0, `種子 ${seed}：${pts.length} 個實心的點有 ${water} 個還是海水`);
+    }
+    await p.context().close();
+  }
   const ictx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
   const ip = await ictx.newPage(); ip.on('pageerror', e => errors.push('iphone: ' + e)); await ip.goto(URL0);
   check('iPhone 的瀏覽器：主選單有「加入主畫面」的提示', await ip.isVisible('#a2hs'));
