@@ -1,0 +1,255 @@
+{
+ "key": "leaf",
+ "name": "三棘帶鮋",
+ "sci": "Taenianotus triacanthus",
+ "lengthCm": 6.2,
+ "lengthKind": "max",
+ "sizeTableCm": 10,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.447,
+  "wording": "FishBase 照片量測（1 隻）：體高是全長的 44.7%",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://www.fishbase.se/physiology/MorphMetSummaryV2.php?picname=Tatri_u8.jpg&genusname=Taenianotus&speciesname=triacanthus&id=5824",
+  "targetCells": 2.2,
+  "drawnCells": 2
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "黃色型",
+   "kind": "main",
+   "lengthCm": 6.2,
+   "rows": [
+    "..lylyl.",
+    ".yyyyyy.",
+    "tyydyyky",
+    "tydyttyy",
+    ".tyyttd.",
+    "...d.d.."
+   ],
+   "pal": {
+    "y": "#e8c440",
+    "d": "#a87c28",
+    "t": "#c8a040",
+    "l": "#f8e080",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "white",
+   "name": "白色型",
+   "kind": "morphs",
+   "lengthCm": 6.2,
+   "rows": [
+    "..lylyl.",
+    ".yyyyyy.",
+    "tyydyyky",
+    "tydyttyy",
+    ".tyyttd.",
+    "...d.d.."
+   ],
+   "pal": {
+    "y": "#f4f0e8",
+    "d": "#b8b0a4",
+    "t": "#d8d0c4",
+    "l": "#ffffff",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "pink",
+   "name": "粉紅色型",
+   "kind": "morphs",
+   "lengthCm": 6.2,
+   "rows": [
+    "..lylyl.",
+    ".yyyyyy.",
+    "tyydyyky",
+    "tydyttyy",
+    ".tyyttd.",
+    "...d.d.."
+   ],
+   "pal": {
+    "y": "#f09cb8",
+    "d": "#b85c80",
+    "t": "#d87c9c",
+    "l": "#ffc4d4",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "red",
+   "name": "紅色型",
+   "kind": "morphs",
+   "lengthCm": 6.2,
+   "rows": [
+    "..lylyl.",
+    ".yyyyyy.",
+    "tyydyyky",
+    "tydyttyy",
+    ".tyyttd.",
+    "...d.d.."
+   ],
+   "pal": {
+    "y": "#d04440",
+    "d": "#842828",
+    "t": "#a83634",
+    "l": "#f07864",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "brown",
+   "name": "褐色型",
+   "kind": "morphs",
+   "lengthCm": 6.2,
+   "rows": [
+    "..lylyl.",
+    ".yyyyyy.",
+    "tyydyyky",
+    "tydyttyy",
+    ".tyyttd.",
+    "...d.d.."
+   ],
+   "pal": {
+    "y": "#94683f",
+    "d": "#543622",
+    "t": "#74502f",
+    "l": "#bc8c58",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "green",
+   "name": "綠色型",
+   "kind": "morphs",
+   "lengthCm": 6.2,
+   "rows": [
+    "..lylyl.",
+    ".yyyyyy.",
+    "tyydyyky",
+    "tydyttyy",
+    ".tyyttd.",
+    "...d.d.."
+   ],
+   "pal": {
+    "y": "#94ac4c",
+    "d": "#566830",
+    "t": "#748c3c",
+    "l": "#bccc74",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/physiology/MorphMetSummaryV2.php?picname=Tatri_u8.jpg&genusname=Taenianotus&speciesname=triacanthus&id=5824",
+  "https://www.fishbase.se/summary/Taenianotus-triacanthus.html"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Taenianotus"
+ ],
+ "changed": "身體改成 2 格高，上面加一排高帆狀的背鰭；舊圖連鰭 7 格高，比長還高。六種顏色都重畫。",
+ "unsure": "各顏色的比例沒有來源。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 3.5,
+  "depthDrawnCells": 4,
+  "changed": "背上一整排鋸齒狀的帆形背鰭，從眼睛上方開始；身體有深斑，下面兩支腹鰭。六色同一個形狀，靠顏色分。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

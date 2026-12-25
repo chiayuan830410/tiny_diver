@@ -1,0 +1,101 @@
+{
+ "key": "slug",
+ "name": "腫紋葉海牛",
+ "sci": "Phyllidia varicosa",
+ "lengthCm": 4.34,
+ "lengthKind": "max",
+ "lengthSource": "src/sizes.ts",
+ "lengthNote": "最大 7 公分 × 0.62",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.3,
+  "wording": "沒有數字；估計（扁扁的）",
+  "measuredAt": "max",
+  "lengthMeasure": "體長",
+  "level": "estimate",
+  "source": ""
+ },
+ "drawnBody": {
+  "height": 3,
+  "length": 8,
+  "ratio": 0.38
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成體",
+   "kind": "main",
+   "lengthCm": 4.34,
+   "rows": [
+    ".y.y.y.y",
+    "bbybybby",
+    "kkkkkkkk",
+    "bybbybyb"
+   ],
+   "pal": {
+    "b": "#a9c4d4",
+    "y": "#ffc020",
+    "k": "#1a2028"
+   },
+   "cells": [
+    8,
+    4
+   ],
+   "gamePx": [
+    24,
+    12
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 6.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "juv",
+   "name": "幼體",
+   "kind": "age",
+   "lengthCm": 2.5,
+   "rows": [
+    "...y..y.",
+    ".bbbbbby",
+    "kkkkkkkk",
+    ".bbbbbb."
+   ],
+   "pal": {
+    "b": "#a9c4d4",
+    "y": "#ffc020",
+    "k": "#1a2028"
+   },
+   "cells": [
+    8,
+    4
+   ],
+   "gamePx": [
+    24,
+    12
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 6.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "長度是單一標本（約 2.5 公分）"
+  }
+ ],
+ "sources": [
+  "https://seaslugsofhawaii.com/species/Phyllidia-varicosa-o.html",
+  "https://en.wikipedia.org/wiki/Phyllidia_varicosa"
+ ],
+ "repoSources": [
+  "https://seaslugsofhawaii.com/species/Phyllidia-varicosa-o.html"
+ ],
+ "changed": "藍灰色縱脊、脊上黃色突起、中間黑溝。幼體側邊沒有黃點。",
+ "unsure": "厚度是估計。最大長度有衝突：專案 7 公分，維基寫至少 11.5 公分（換成 11.5 還是 8 格）。",
+ "skipped": []
+}

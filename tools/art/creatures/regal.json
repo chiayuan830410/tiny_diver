@@ -1,0 +1,108 @@
+{
+ "key": "regal",
+ "name": "雙棘甲尻魚",
+ "sci": "Pygoplites diacanthus",
+ "lengthCm": 15.5,
+ "lengthKind": "max×0.62",
+ "lengthStated": 25,
+ "targetLong": 6,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.541,
+  "wording": "體高是標準體長的 1/1.7～1/2.0",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/physiology/Pygoplites_diacanthus",
+  "drawnBodyCells": 3
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 15.5,
+   "rows": [
+    "..bbno..",
+    "yownowo.",
+    "yownowko",
+    "yownowyy",
+    "y.wnowy.",
+    "..ooo..."
+   ],
+   "pal": {
+    "o": "#ff9a1e",
+    "n": "#2448c0",
+    "b": "#2f62e8",
+    "w": "#f0f4ff",
+    "y": "#ffd21e",
+    "k": "#101018"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "yellow",
+   "name": "黃色型（沒有藍色）",
+   "kind": "morphs",
+   "lengthCm": 15.5,
+   "rows": [
+    "..bbno..",
+    "yownowo.",
+    "yownowko",
+    "yownowyy",
+    "y.wnowy.",
+    "..ooo..."
+   ],
+   "pal": {
+    "o": "#ff9a1e",
+    "n": "#d07a10",
+    "b": "#e8a020",
+    "w": "#fff0c0",
+    "y": "#ffd21e",
+    "k": "#101018"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "沒有藍色之後條紋的顏色是推測"
+  }
+ ],
+ "skipped": [
+  "幼魚（背鰭眼斑）：沒查到體長"
+ ],
+ "sources": [
+  "https://www.fishbase.se/physiology/Pygoplites_diacanthus",
+  "https://fishesofaustralia.net.au/home/species/658",
+  "https://en.wikipedia.org/wiki/Royal_angelfish",
+  "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacanthidae/09.html",
+  "https://reeflifesurvey.com/species/pygoplites-diacanthus/"
+ ],
+ "changed": "橘白相間、藍邊的直紋，黃尾；照原本兩個樣子重畫。",
+ "unsure": "體長資料寫標準體長 25 公分，Fishes of Australia 寫全長 25 公分。黃色型條紋的顏色是推測。"
+}

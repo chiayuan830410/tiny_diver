@@ -1,0 +1,140 @@
+{
+ "key": "i1_emperorshrimp",
+ "name": "象鼻岩蝦",
+ "sci": "Periclimenes imperator",
+ "lengthCm": 1.24,
+ "lengthKind": "estimate",
+ "lengthSource": "https://www.reefguide.org/emperorshrimp.html",
+ "lengthNote": "沿用 research/missing-sizes.md 的最大 2 公分 × 0.62（這次沒有重抓 reefguide）；維基同頁有 3 和 1.9 公分兩個數字",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.35,
+  "wording": "只寫 robust（粗壯）；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "體長",
+  "level": "estimate",
+  "source": ""
+ },
+ "drawnBody": {
+  "height": 3,
+  "length": 7,
+  "ratio": 0.43
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "橘紅底、背上白帶",
+   "kind": "main",
+   "lengthCm": 1.24,
+   "rows": [
+    "..www...",
+    ".wwwwo.p",
+    "oowwookp",
+    "poooooo.",
+    "p.p.p.p."
+   ],
+   "pal": {
+    "o": "#e8602c",
+    "w": "#fff4e4",
+    "p": "#8c4cb0",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "white",
+   "name": "背上大片白的",
+   "kind": "morphs",
+   "lengthCm": 1.24,
+   "rows": [
+    "..www...",
+    ".wwwww.p",
+    "wwwwwwkp",
+    "pwoowwo.",
+    "p.p.p.p."
+   ],
+   "pal": {
+    "o": "#e8602c",
+    "w": "#fff4e4",
+    "p": "#8c4cb0",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "yellow",
+   "name": "黃色型",
+   "kind": "morphs",
+   "lengthCm": 1.24,
+   "rows": [
+    "..www...",
+    ".wwwwo.p",
+    "oowwookp",
+    "poooooo.",
+    "p.p.p.p."
+   ],
+   "pal": {
+    "o": "#f0c430",
+    "w": "#fff4e4",
+    "p": "#8c4cb0",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Zenopontonia_rex",
+  "https://repository.naturalis.nl/pub/317640/ZV1983205001.pdf"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Zenopontonia_rex",
+  "https://eng.reeflex.net/tiere/834_Zenopontonia_rex.htm"
+ ],
+ "changed": "粗壯的橘色小蝦，背上白帶，頭前的板狀觸角、螯和腳改成紫色（舊圖沒有）。",
+ "unsure": "身體厚度是估計。維基用的有效學名是 Zenopontonia rex。",
+ "skipped": []
+}

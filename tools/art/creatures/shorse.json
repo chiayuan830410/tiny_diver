@@ -1,0 +1,98 @@
+{
+ "key": "shorse",
+ "name": "巴氏海馬",
+ "sci": "Hippocampus bargibanti",
+ "lengthCm": 1.488,
+ "lengthKind": "max×0.62",
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.13,
+  "wording": "trunk depth（第 9～10 環）約 13% SL；頭長 17%、軀幹 28%、尾 56%（8 隻標本）",
+  "measuredAt": "軀幹第 9～10 環",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.vliz.be/imisdocs/publications/ocrd/133108.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "灰底紅瘤突",
+   "kind": "main",
+   "lengthCm": 1.488,
+   "rows": [
+    ".r...",
+    ".wkw.",
+    "rw...",
+    ".wr..",
+    "rw...",
+    ".w...",
+    ".wr.w",
+    "..ww."
+   ],
+   "pal": {
+    "w": "#e4d4d8",
+    "r": "#e0485c",
+    "k": "#101010"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    5,
+    8
+   ],
+   "gamePx": [
+    15,
+    24
+   ],
+   "hw": 7.5,
+   "hh": 12.0,
+   "floored": true
+  },
+  {
+   "id": "yellow",
+   "name": "黃底橘瘤突",
+   "kind": "morphs",
+   "lengthCm": 1.488,
+   "rows": [
+    ".r...",
+    ".wkw.",
+    "rw...",
+    ".wr..",
+    "rw...",
+    ".w...",
+    ".wr.w",
+    "..ww."
+   ],
+   "pal": {
+    "w": "#f6d64a",
+    "r": "#f08020",
+    "k": "#101010"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "住在另一種柳珊瑚（Muricella paraplectana）上",
+   "cells": [
+    5,
+    8
+   ],
+   "gamePx": [
+    15,
+    24
+   ],
+   "hw": 7.5,
+   "hh": 12.0,
+   "floored": true
+  }
+ ],
+ "sources": [
+  "https://www.vliz.be/imisdocs/publications/ocrd/133108.pdf"
+ ],
+ "changed": "重畫成 5×8 格：身體 1 格粗、瘤突各 1 格、左右錯開，尾巴往前捲。",
+ "unsure": "真實約 1.5 公分，換算不到 1 格，用保底 8 格，所以在遊戲裡比真實大很多。體高 13% 的來源表格欄位有點錯亂，可能有誤差。",
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "skipped": []
+}

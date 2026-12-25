@@ -18,11 +18,17 @@ export type CState =
   | 'clean'     // 停在清潔站讓清潔魚清
   | 'ride';     // 吸附在宿主身上跟著走（䲟魚）
 
+/** 有大小的東西（物種、樣子、一隻生物都算）：身體的半寬、半高（像素） */
+export interface Box { hw: number; hh: number }
+
 export interface Creature {
   rng: number;             // 牠自己那一條亂數的狀態（util.ts 的 useRng／rnd）
   fx?: number; fy?: number;   // 群游：上一次算出來要往哪游（魚很多時輪流算）
   id: number;
   sp: number;              // species.ts 裡 SPECIES 的索引
+  look: number;            // 牠是這一種的哪個樣子（species.ts 的 looks 的索引）；生成時抽一次，之後不變，跟著快照傳給每個玩家
+  hw: number; hh: number;  // 這一隻身體的半寬、半高（像素；照牠的樣子，幼體比較小）
+  vw: number; vh: number;  // 這一隻的圖離身體中心最遠到哪（像素，左右、上下）：量「離人多遠」「在不在畫面裡」從圖的邊緣算，很長的鯨魚才不會露出半身卻還沒開始動、還沒傳給玩家
   x: number; y: number;
   vx: number; vy: number;
   st: CState;

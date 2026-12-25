@@ -1,0 +1,107 @@
+{
+ "key": "scorp",
+ "name": "尖頭擬鮋",
+ "sci": "Scorpaenopsis oxycephala",
+ "lengthCm": 30.0,
+ "lengthKind": "common",
+ "targetLong": 13,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.39,
+  "wording": "同屬 S. cotticeps 36.1–41.2% SL；這一種寫 body elongate",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "genus",
+  "source": "https://www.museum.kagoshima-u.ac.jp/ichthy/INHFJ_2023_034_001.pdf"
+ },
+ "drawnBody": [
+  4,
+  11
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "紅褐色",
+   "kind": "main",
+   "lengthCm": 30.0,
+   "rows": [
+    "...rr.r.r....",
+    "..rrdrdrdr...",
+    "ttrdrwrrrky..",
+    "tdrrdrrwdkkr.",
+    "ttwrrdrrrddrr",
+    "..rrrrwrdwrw.",
+    "...tt..tt.t.."
+   ],
+   "pal": {
+    "r": "#b8583e",
+    "d": "#6c3428",
+    "w": "#f0dccc",
+    "t": "#e09c78",
+    "y": "#ffd84c",
+    "k": "#0c0808"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    13,
+    7
+   ],
+   "gamePx": [
+    39,
+    21
+   ],
+   "hw": 19.5,
+   "hh": 10.5,
+   "floored": false
+  },
+  {
+   "id": "orange",
+   "name": "橘色個體",
+   "kind": "morphs",
+   "lengthCm": 30.0,
+   "rows": [
+    "...rr.r.r....",
+    "..rrdrdrdr...",
+    "ttrdrwrrrky..",
+    "tdrrdrrwdkkr.",
+    "ttwrrdrrrddrr",
+    "..rrrrwrdwrw.",
+    "...tt..tt.t.."
+   ],
+   "pal": {
+    "r": "#ec8034",
+    "d": "#a84c20",
+    "w": "#f0dccc",
+    "t": "#fbb468",
+    "y": "#ffd84c",
+    "k": "#0c0808"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "花色是連續變化的，不是分明的兩型",
+   "cells": [
+    13,
+    7
+   ],
+   "gamePx": [
+    39,
+    21
+   ],
+   "hw": 19.5,
+   "hh": 10.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.museum.kagoshima-u.ac.jp/ichthy/INHFJ_2023_034_001.pdf",
+  "https://en.wikipedia.org/wiki/Tasselled_scorpionfish"
+ ],
+ "changed": "重畫：身體變瘦長，保留斑駁花色、下巴的鬚、背上的棘。",
+ "unsure": "體高用同屬另一種的數字，這一種寫比較細長。常見 30 公分是標準長，照規則直接用。",
+ "skipped": []
+}

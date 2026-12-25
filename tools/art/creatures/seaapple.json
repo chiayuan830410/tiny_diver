@@ -1,0 +1,152 @@
+{
+ "key": "seaapple",
+ "name": "紫偽翼手參",
+ "sci": "Pseudocolochirus violaceus",
+ "lengthCm": 11.16,
+ "lengthKind": "estimate",
+ "lengthSource": "https://nausicaa.fr/en/my-visit/animals/sea-apple",
+ "lengthNote": "10～18 公分，取最大 18 × 0.62；沒說含不含觸手",
+ "targetLong": 8,
+ "left": false,
+ "view": "沿用原本直立、觸手朝上的視角",
+ "depth": {
+  "ratio": 0.75,
+  "wording": "只寫 ovate、somewhat round（蛋形、有點圓）；估計",
+  "measuredAt": "最寬處",
+  "lengthMeasure": "體長（不含觸手）",
+  "level": "estimate",
+  "source": "https://en.wikipedia.org/wiki/Sea_apple"
+ },
+ "drawnBody": {
+  "height": 7,
+  "length": 6,
+  "ratio": 1.17
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "紫色型",
+   "kind": "main",
+   "lengthCm": 11.16,
+   "rows": [
+    "w.v.v.w",
+    "vwvwvwv",
+    ".wvwvw.",
+    ".prprp.",
+    "prpPprp",
+    "prpPprp",
+    "prpPprp",
+    ".prprp."
+   ],
+   "pal": {
+    "p": "#7c40a4",
+    "P": "#9c60c4",
+    "r": "#e84040",
+    "v": "#b87ae0",
+    "w": "#f4eef8"
+   },
+   "cells": [
+    7,
+    8
+   ],
+   "gamePx": [
+    21,
+    24
+   ],
+   "floored": true,
+   "hw": 10.5,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "red",
+   "name": "紅色型",
+   "kind": "morphs",
+   "lengthCm": 11.16,
+   "rows": [
+    "w.v.v.w",
+    "vwvwvwv",
+    ".wvwvw.",
+    ".prprp.",
+    "prpPprp",
+    "prpPprp",
+    "prpPprp",
+    ".prprp."
+   ],
+   "pal": {
+    "p": "#d83038",
+    "P": "#f05c58",
+    "r": "#ffd428",
+    "v": "#b81c30",
+    "w": "#f49088"
+   },
+   "cells": [
+    7,
+    8
+   ],
+   "gamePx": [
+    21,
+    24
+   ],
+   "floored": true,
+   "hw": 10.5,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "blue",
+   "name": "藍色型",
+   "kind": "morphs",
+   "lengthCm": 11.16,
+   "rows": [
+    "w.v.v.w",
+    "vwvwvwv",
+    ".wvwvw.",
+    ".prprp.",
+    "prpPprp",
+    "prpPprp",
+    "prpPprp",
+    ".prprp."
+   ],
+   "pal": {
+    "p": "#3a40b8",
+    "P": "#5c68dc",
+    "r": "#ffd428",
+    "v": "#d02838",
+    "w": "#f49088"
+   },
+   "cells": [
+    7,
+    8
+   ],
+   "gamePx": [
+    21,
+    24
+   ],
+   "floored": true,
+   "hw": 10.5,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Sea_apple",
+  "https://nausicaa.fr/en/my-visit/animals/sea-apple",
+  "https://en.wikipedia.org/wiki/Pseudocolochirus_axiologus"
+ ],
+ "repoSources": [
+  "https://www.pierrewildlife.com/?p=31731"
+ ],
+ "changed": "直立的蛋形身體，一排排管足，上面一圈羽毛狀觸手。",
+ "unsure": "寬度是估計。圖上身體不含觸手高 6 格、寬 7 格，比估計的胖。",
+ "skipped": []
+}

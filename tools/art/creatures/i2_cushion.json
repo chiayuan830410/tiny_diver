@@ -1,0 +1,127 @@
+{
+ "key": "i2_cushion",
+ "name": "麵包海星",
+ "sci": "Culcita novaeguineae",
+ "lengthCm": 24.8,
+ "lengthKind": "max×0.62",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": null,
+  "wording": "inflated and subglobose，沒有高度的數字；高約直徑一半是估計",
+  "measuredAt": "max",
+  "lengthMeasure": "直徑",
+  "level": "estimate",
+  "source": "https://en.wikipedia.org/wiki/Culcita_novaeguineae"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "橘褐色成體",
+   "kind": "main",
+   "lengthCm": 24.8,
+   "rows": [
+    "...ooyo...",
+    ".oyooboyo.",
+    "obooyooboo",
+    "oyoooboooy",
+    ".dd.dd.dd."
+   ],
+   "pal": {
+    "o": "#c8763a",
+    "y": "#ecb865",
+    "b": "#8a4a24",
+    "d": "#a45c30"
+   },
+   "cells": [
+    10,
+    5
+   ],
+   "gamePx": [
+    30,
+    15
+   ],
+   "hw": 15.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "green-brown",
+   "name": "綠褐色型",
+   "kind": "morphs",
+   "lengthCm": 24.8,
+   "rows": [
+    "...ooyo...",
+    ".oyooboyo.",
+    "obooyooboo",
+    "oyoooboooy",
+    ".dd.dd.dd."
+   ],
+   "pal": {
+    "o": "#7c8a4c",
+    "y": "#c4c880",
+    "b": "#56502c",
+    "d": "#66683c"
+   },
+   "cells": [
+    10,
+    5
+   ],
+   "gamePx": [
+    30,
+    15
+   ],
+   "hw": 15.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "juvenile",
+   "name": "幼體（扁平、五角星形）",
+   "kind": "age",
+   "lengthCm": 1.34,
+   "rows": [
+    "...yo...",
+    "ooyyyyoo",
+    "..oyyo..",
+    ".oo..oo."
+   ],
+   "pal": {
+    "o": "#c8763a",
+    "y": "#ecb865"
+   },
+   "cells": [
+    8,
+    4
+   ],
+   "gamePx": [
+    24,
+    12
+   ],
+   "hw": 12.0,
+   "hh": 6.0,
+   "floored": true,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "中心到腕間邊緣 3.4～10 mm 是星形，直徑約 0.7～2 公分，取中間"
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Culcita_novaeguineae",
+  "https://www.vliz.be/imisdocs/publications/ocrd/122554.pdf",
+  "https://echinoblog.blogspot.com/2009/02/cushion-star-culcita-novaeguineae.html"
+ ],
+ "changed": "側面的圓麵包：深淺斑駁，底下一排管足的影子。幼體重畫成 8×4 格的扁五角星；為了看得出五隻腕，是稍微從上面斜看，不是正側面。",
+ "unsure": "高度是估計。幼體只有 1 公分多，保底 8 格比真實大很多；幼體的顏色沒查到，先用成體的橘褐。"
+}

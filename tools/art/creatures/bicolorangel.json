@@ -1,0 +1,72 @@
+{
+ "key": "bicolorangel",
+ "name": "二色刺尻魚",
+ "sci": "Centropyge bicolor",
+ "lengthCm": 9.3,
+ "lengthKind": "max",
+ "sizeTableCm": 15,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.405,
+  "wording": "FishBase 照片量測（1 隻）：體高是全長的 40.5%",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://www.fishbase.se/physiology/MorphMetSummaryV2.php?picname=Cebic_u3.jpg&genusname=Centropyge&speciesname=bicolor&id=5454",
+  "targetCells": 2.0,
+  "drawnCells": 2
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 9.3,
+   "rows": [
+    "...bbb..",
+    "y.bbbyb.",
+    "yybbbyky",
+    "yybbbyyy",
+    "y.bbbyy.",
+    "...bb..."
+   ],
+   "pal": {
+    "y": "#ffd820",
+    "b": "#2c48d0",
+    "k": "#141c58"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/physiology/MorphMetSummaryV2.php?picname=Cebic_u3.jpg&genusname=Centropyge&speciesname=bicolor&id=5454"
+ ],
+ "repoSources": [
+  "https://reeflifesurvey.com/species/centropyge-bicolor/"
+ ],
+ "changed": "前半黃、後半藍、黃尾。上下各加一排鰭。",
+ "unsure": "眼上的藍斑和眼睛合成一格深藍。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 3.2,
+  "depthDrawnCells": 4,
+  "changed": "前半黃、後半藍、黃尾，眼睛上面一塊藍。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

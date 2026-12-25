@@ -1,0 +1,106 @@
+{
+ "key": "trumpet",
+ "name": "中國管口魚",
+ "sci": "Aulostomus chinensis",
+ "lengthCm": 60.0,
+ "lengthKind": "common",
+ "targetLong": 25,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.09,
+  "wording": "沒有數字，只寫 elongated、compressed；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "estimate",
+  "source": "https://fishbase.se/physiology/Aulostomus_chinensis"
+ },
+ "drawnBody": [
+  2,
+  23
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "褐色帶淺色紋",
+   "kind": "main",
+   "lengthCm": 60.0,
+   "rows": [
+    "....ff...d.d.d.d.........",
+    "kybbbbbbbbbbbbbbbeh......",
+    "yybppppppppppppppeebbbbbd",
+    "ky..ff..................b"
+   ],
+   "pal": {
+    "b": "#a06c48",
+    "p": "#ecd0ac",
+    "d": "#6c4428",
+    "f": "#d0a888",
+    "k": "#141010",
+    "y": "#ecdca4",
+    "e": "#080808",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    25,
+    4
+   ],
+   "gamePx": [
+    75,
+    12
+   ],
+   "hw": 37.5,
+   "hh": 6.0,
+   "floored": false
+  },
+  {
+   "id": "yellow",
+   "name": "黃色型",
+   "kind": "morphs",
+   "lengthCm": 60.0,
+   "rows": [
+    "....ff...d.d.d.d.........",
+    "kybbbbbbbbbbbbbbbeh......",
+    "yybppppppppppppppeebbbbbd",
+    "ky..ff..................b"
+   ],
+   "pal": {
+    "b": "#f4d020",
+    "p": "#fcee80",
+    "d": "#c89c14",
+    "f": "#f8e460",
+    "k": "#141010",
+    "y": "#fcee80",
+    "e": "#080808",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    25,
+    4
+   ],
+   "gamePx": [
+    75,
+    12
+   ],
+   "hw": 37.5,
+   "hh": 6.0,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://fishbase.se/physiology/Aulostomus_chinensis",
+  "https://www.fao.org/docrep/pdf/009/ad468e/ad468eBA.pdf",
+  "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/aulostomidae/01.html"
+ ],
+ "changed": "重畫：身體只剩 2 格高，長管嘴、背上一排短棘。",
+ "unsure": "體高是估計。FAO 寫常見約 40 公分，FishBase 寫 60。",
+ "skipped": []
+}

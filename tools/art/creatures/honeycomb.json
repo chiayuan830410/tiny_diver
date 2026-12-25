@@ -1,0 +1,110 @@
+{
+ "key": "honeycomb",
+ "name": "大斑裸胸鯙",
+ "sci": "Gymnothorax favagineus",
+ "lengthCm": 186,
+ "lengthKind": "max×0.62",
+ "targetLong": 78,
+ "left": false,
+ "depth": {
+  "ratio": 0.067,
+  "wording": "body depth 13-17 in length（不含鰭的最大體高）",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://vliz.be/imisdocs/publications/320547.pdf",
+  "atAnus": {
+   "ratio": 0.048,
+   "wording": "沒查到；照爪哇裸胸鯙往肛門變細的程度估",
+   "source": ""
+  }
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚：白底、密集大黑斑",
+   "kind": "main",
+   "lengthCm": 186,
+   "rows": [
+    ".....................kwwkkwkkkwwk.............................................",
+    "............kkwwkkwkkkwwwwwkkkwwwkwkkkwwk................................www..",
+    ".......wkkwkkkwwwwwkkwwwkwwwkwwwwwwkkkwwwkwkkkwwkkw...............wwwwwwwkwww.",
+    "...wwwwwwwwkkwwwkwwwwwwkkkwwwwwwkwwwkwwwwwwkkkwwwwwkkkwwkkwkkkwwkkwwwwkwwwwwww",
+    ".wwwwwwkkkwwwwwkkkwwkkwkkkwwkkwkkkwwwwwwkwwwkwwwkwwkkkwwwwwkkkwwwwwkkwwwwwkkkk",
+    "wwwwwwwkkkwwkkwkkkw............kkkwwkkwkkkwwwwwkkwwwkwwwkwwwkwwwkwwwwwwkwwwww.",
+    ".......................................kkkwwkkwkkkwwwwwkkkwwwwwkkkwwwwwwww....",
+    ".................................................kwwkkwkkkwwkkwkkkww.........."
+   ],
+   "pal": {
+    "w": "#f8f2de",
+    "k": "#1e1c26"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    78,
+    8
+   ],
+   "gamePx": [
+    234,
+    24
+   ],
+   "hw": 117.0,
+   "hh": 12.0,
+   "floored": false,
+   "mouth": [
+    76,
+    4
+   ]
+  },
+  {
+   "id": "dark-net",
+   "name": "黑底細白網紋（混濁水域、較小的個體）",
+   "kind": "morphs",
+   "lengthCm": 186,
+   "rows": [
+    ".....................kkwkkkkkwkkk.............................................",
+    "............kkkkkwkkkkkwkkkkkwkkkkkwkkkkk................................kkk..",
+    ".......kkkkwkkkkkwkkkkwkwkkkwkwkkkkwkkkkkwkkkkkwkkk...............kkkkkkwkwkk.",
+    "...kkwkkkkkwwkkkwkwkkwkkkwwwkkkwwkwkwkkkwwkkkkkwkkkkkwkkkkkwkkkkkwkkkkkwkkkkkk",
+    ".kkkkwkkkkwkkwwwkkkwwkkkkkwkkkkkwwkkkwwwkkwkkkwkwkkkkwkkkkkwkkkkkwwkkwkkkkkwww",
+    "kkkkwkwwwwkkkkwkkkk............kwkkkkkwkkkkwwwkkkwwkwkwkkkwkwkkkwkkwkkwkwkkkk.",
+    ".......................................kkkkkwkkkkkwwkkkwwwkkkwwwkkkkwkkkkk....",
+    ".................................................kwkkkkkwkkkkkwkkkkk.........."
+   ],
+   "pal": {
+    "w": "#f8f2de",
+    "k": "#1e1c26"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "這個樣子的體長沒查到，先跟主圖一樣大",
+   "cells": [
+    78,
+    8
+   ],
+   "gamePx": [
+    234,
+    24
+   ],
+   "hw": 117.0,
+   "hh": 12.0,
+   "floored": false,
+   "mouth": [
+    76,
+    4
+   ]
+  }
+ ],
+ "sources": [
+  "https://vliz.be/imisdocs/publications/320547.pdf",
+  "https://reeflifesurvey.com/species/gymnothorax-favagineus/"
+ ],
+ "changed": "主圖沿用 Ken 看過、同意的 C 版，一格沒改。新畫黑底細白網：同一條輪廓，黑底、1 格寬的白線接成蜂巢，頭上幾個白點。",
+ "unsure": "兩個來源對大小和花紋的說法相反（小隻黑底白網，或越大隻斑越多越小）。這個樣子的體長沒查到，先跟主圖一樣大。",
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "skipped": []
+}

@@ -1,0 +1,104 @@
+{
+ "key": "crocodile",
+ "name": "博氏孔鯒",
+ "sci": "Cymbacephalus beauforti",
+ "lengthCm": 31.0,
+ "lengthKind": "max",
+ "targetLong": 13,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.12,
+  "wording": "來源沒有體高數字，只寫 elongated；頭長 2.3–2.8 in SL（原始描述）；體高是估計",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "estimate",
+  "source": "https://dn720001.ca.archive.org/0/items/biostor-66287/biostor-66287.pdf"
+ },
+ "drawnBody": [
+  2,
+  12
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "米褐色型",
+   "kind": "main",
+   "lengthCm": 31.0,
+   "rows": [
+    "...nbn..kw...",
+    "tgbngbgnkkbg.",
+    "tngbggngbggng"
+   ],
+   "pal": {
+    "g": "#a09468",
+    "n": "#5a4a30",
+    "b": "#dccca0",
+    "t": "#746444",
+    "k": "#0c0a08",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    13,
+    3
+   ],
+   "gamePx": [
+    39,
+    9
+   ],
+   "hw": 19.5,
+   "hh": 4.5,
+   "floored": false
+  },
+  {
+   "id": "grey-green",
+   "name": "灰綠型",
+   "kind": "morphs",
+   "lengthCm": 31.0,
+   "rows": [
+    "...nbn..kw...",
+    "tgbngbgnkkbg.",
+    "tngbggngbggng"
+   ],
+   "pal": {
+    "g": "#7c9474",
+    "n": "#42543e",
+    "b": "#bccab4",
+    "t": "#566a50",
+    "k": "#0c0a08",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    13,
+    3
+   ],
+   "gamePx": [
+    39,
+    9
+   ],
+   "hw": 19.5,
+   "hh": 4.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://dn720001.ca.archive.org/0/items/biostor-66287/biostor-66287.pdf",
+  "https://en.wikipedia.org/wiki/De_Beaufort%27s_flathead"
+ ],
+ "changed": "重畫：扁平長身、眼睛凸在頭上，3 格高含眼睛。",
+ "unsure": "體高是估計。FishBase 另外寫常見 35 公分，專案用的是最大 50 × 0.62 = 31 公分；改用 35 會是 15 格，由你們決定。",
+ "skipped": [
+  {
+   "look": "幼魚",
+   "reason": "查到的頁面都沒有寫幼魚多長，照規則不畫"
+  }
+ ]
+}

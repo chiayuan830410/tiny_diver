@@ -1,0 +1,123 @@
+{
+ "key": "dolphin",
+ "name": "長吻飛旋海豚",
+ "sci": "Stenella longirostris",
+ "lengthCm": 148.8,
+ "lengthKind": "max×0.62",
+ "targetLong": 62,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.15,
+  "wording": "沒有體高，用胸圍換算：成年雄 75.6 公分圍、全長 161.7 公分 → 直徑 ÷ 全長約 0.149（換算是我算的，假設斷面是圓）；背鰭高 16.7、吻 15.4 公分",
+  "measuredAt": "axilla",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://mbai.org.in/uploads/manuscripts/42-47-K.S.S.M. Yousuf.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "最普遍的三層色型",
+   "kind": "main",
+   "lengthCm": 148.8,
+   "rows": [
+    "...............................dd.............................",
+    "...............................dd.............................",
+    "...............................ddd............................",
+    "...............................dddd...........................",
+    "..............................dddddd..........................",
+    "..............................dddddd..........................",
+    ".d...........................dddddddddddddddddddd.............",
+    ".dd....................dddddddddddddddddddddddddddddd.........",
+    ".dddd............ddddddddddddddddddddddddddddddddddddkw.......",
+    "..dddddd..ddddddddddddddddddddddddddddddddddgggggggggkkd......",
+    "...ddddddddddgggggggggggggggggggggggggggggggggggggggdggddddddd",
+    ".dddd........ggggggggggggggggggggggggggggggggggggggddgwwwwww..",
+    ".ddd..............wwwwwwgggggggggggggggggggggwwwwwwwwww.......",
+    "dd.....................wwwwwwwwwwwwwwwwwwwwwdddddwwww.........",
+    "............................wwwwwwwwwwwwwwwwddddw.............",
+    "...........................................dddd...............",
+    "...........................................ddd................",
+    "..........................................dd.................."
+   ],
+   "pal": {
+    "g": "#a2aeb8",
+    "d": "#4c5866",
+    "w": "#f2f5f7",
+    "k": "#0c1016"
+   },
+   "cells": [
+    62,
+    18
+   ],
+   "gamePx": [
+    186,
+    54
+   ],
+   "hw": 93.0,
+   "hh": 27.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "eastern",
+   "name": "東太平洋型（全身鐵灰）",
+   "kind": "morphs",
+   "lengthCm": 148.8,
+   "rows": [
+    "................................d.............................",
+    "...............................ddd............................",
+    "...............................dddd...........................",
+    "...............................dddd...........................",
+    "..............................dddddd..........................",
+    "..............................dddddd..........................",
+    ".d...........................dddddddddddddddddddd.............",
+    ".dd....................dddddddddddddddddddddddddddddd.........",
+    ".dddd............ddddddddddddggggggggggggggggggggddddkw.......",
+    "..dddddd..dddddddddddddggggggggggggggggggggggggggggggkkd......",
+    "...ddddddddddgggggggggggggggggggggggggggggggggggggggdggddddddd",
+    ".dddd........ggggggggggggggggggggggggggggggggggggggddggggggg..",
+    ".ddd.............gggggggggggggggggggggggggggggggggddggg.......",
+    "dd.................gggggggggggggggggggggggggdddddddgg.........",
+    ".............................gggggggggggggggddddg.............",
+    "...........................................dddd...............",
+    "...........................................ddd................",
+    "..........................................dd.................."
+   ],
+   "pal": {
+    "g": "#6e7a86",
+    "d": "#525e6a",
+    "w": "#ffffff",
+    "k": "#0c1016"
+   },
+   "cells": [
+    62,
+    18
+   ],
+   "gamePx": [
+    186,
+    54
+   ],
+   "hw": 93.0,
+   "hh": 27.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "東太平洋熱帶",
+   "note": "地區亞種；來源寫牠比較小，但沒有給長度，先跟主圖一樣大。背鰭畫成直立三角",
+   "source": "https://www.fao.org/docrep/pdf/009/t0725e/t0725e24.pdf"
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://mbai.org.in/uploads/manuscripts/42-47-K.S.S.M. Yousuf.pdf",
+  "https://www.fao.org/docrep/pdf/009/t0725e/t0725e24.pdf"
+ ],
+ "changed": "整隻重畫。長細嘴、直立背鰭、深灰背罩、淺灰側、白肚、眼到胸鰭的深色帶。",
+ "unsure": "240 是雄性最大；來源的成體平均只有約 162 公分。尾鰭本來是水平的，這裡稍微轉一點才看得到。"
+}

@@ -1,0 +1,72 @@
+{
+ "key": "remora",
+ "name": "長印魚",
+ "sci": "Echeneis naucrates",
+ "lengthCm": 66.0,
+ "lengthKind": "common",
+ "targetLong": 28,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.1,
+  "wording": "體高 7–13% SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://fishesofaustralia.net.au/home/species/3711"
+ },
+ "drawnBody": [
+  3,
+  25
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 66.0,
+   "rows": [
+    "......fffffff......dgdgdgd..",
+    "ff..ggggggggggggggggggggggg.",
+    ".ffkkkkkkkkkkkkkkkkkkkkkehgg",
+    "ff...wwwwwwwwwwwwwwwwffwwww.",
+    "......fffffff.......ff......"
+   ],
+   "pal": {
+    "k": "#2c3440",
+    "g": "#78848e",
+    "w": "#e4e8ec",
+    "d": "#b4bcc4",
+    "f": "#1c222a",
+    "e": "#080808",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    28,
+    5
+   ],
+   "gamePx": [
+    84,
+    15
+   ],
+   "hw": 42.0,
+   "hh": 7.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://fishesofaustralia.net.au/home/species/3711"
+ ],
+ "changed": "重畫：頭頂吸盤、黑色縱帶上下各一條淺色。",
+ "unsure": "長度是標準體長（不含尾鰭），圖把尾鰭也算在裡面，所以會比真實小一點。",
+ "skipped": [
+  {
+   "look": "幼魚（白鰭尖）",
+   "reason": "沒查到這個樣子是多長，照規則不畫"
+  }
+ ]
+}

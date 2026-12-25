@@ -1,0 +1,74 @@
+{
+ "key": "glass",
+ "name": "雷氏充金眼鯛",
+ "sci": "Parapriacanthus ransonneti",
+ "lengthCm": 7.5,
+ "lengthKind": "max",
+ "sizeTableCm": 12.1,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.323,
+  "wording": "體高 2.9～3.3 in SL（取中間值換算 0.32）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://fishesofaustralia.net.au/home/species/2482",
+  "targetCells": 1.3,
+  "drawnCells": 2
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 7.5,
+   "rows": [
+    "t..ddd..",
+    ".tpppgkg",
+    ".tpswpg.",
+    "t..t...."
+   ],
+   "pal": {
+    "g": "#c8c858",
+    "d": "#8c6c68",
+    "p": "#f8d4cc",
+    "s": "#e8b8b0",
+    "w": "#ffffff",
+    "t": "#e8b8b0",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    4
+   ],
+   "gamePx": [
+    24,
+    12
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 6.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://fishesofaustralia.net.au/home/species/2482"
+ ],
+ "repoSources": [
+  "https://fishesofaustralia.net.au/Home/species/2482"
+ ],
+ "changed": "頭改成綠金色、身體銀粉紅、背側一條深色紋，尾巴分叉。",
+ "unsure": "半透明用淺粉紅代替。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 2.1,
+  "depthDrawnCells": 2,
+  "changed": "綠金色頭、大眼、銀粉紅身體、背鰭深色、分叉尾。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

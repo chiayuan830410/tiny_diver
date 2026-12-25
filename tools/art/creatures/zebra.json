@@ -1,0 +1,118 @@
+{
+ "key": "zebra",
+ "name": "大尾虎鯊",
+ "sci": "Stegostoma tigrinum",
+ "lengthCm": 219.48,
+ "lengthKind": "max×0.62",
+ "targetLong": 91,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.137,
+  "wording": "205 公分的一隻，最大體高 28.0 公分（＝13.7% TL）；尾鰭 84 公分",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://www.mbai.org.in/uploads/manuscripts/Article 28 (195-197)25170646.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚（淡底深色斑點）",
+   "kind": "main",
+   "lengthCm": 219.48,
+   "rows": [
+    "...........................................................kgg.............................",
+    "...........................................................gggggg..........................",
+    "...........................................................kkggggk...d.....................",
+    "..........................................................ggggdddddddgddddddddddd..........",
+    ".................................................kggg.....kddkkggggkgggkkggkkggggkdd.......",
+    "................................................ggggggddddggggggggggggggggggggggggggddd....",
+    "................................................gdddkkggkkggggkggkkggkkggggkdgdkdggggggdd..",
+    "....gggggggggggggggggggggggggggggggggggggddddddddgggggggggggggggggggggggggggdgdgdggggkwggd.",
+    ".gggkkggggkggkkddddkkdddkdddkkddkkdddkdddkkgggkkgddkggddkkddkkddddkddkkddkkdddkdgggggkkgggd",
+    ".ggggggddddddddgggggggggggggggggggggggggggggdddddgggddggggggggggggggggggggggggggggggggggggg",
+    "gggkggkkgggkkggggkggkkggggkkgggkgggkkggkkgggkgggkkgggkkgggkggggkkggkkggggkggkkggkgggggggggg",
+    ".gg..gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwkkkw",
+    ".....gkggkkgggkkggggkggkkggggkkgggkgggkkg.....gkggggwwwwwwwwwwwwwwwwwwwwwwggkggwwwwwwwwwww.",
+    "......ggggggggggggggg..........................ggggg.....ggwwwwwwwwwwwggggggggwwwwwwww.....",
+    "...............................................gggk.......gkkgg..wwwwkkggkkggwww...........",
+    "..........................................................ggggg.....gggggggg...............",
+    "...................................................................kgggkgggg...............",
+    "..................................................................ggggggggg................",
+    "..................................................................ggkkggg..................",
+    "..................................................................gggggg...................",
+    ".................................................................ggkggg...................."
+   ],
+   "pal": {
+    "g": "#dcc488",
+    "d": "#bca064",
+    "w": "#f4ead0",
+    "k": "#4c3620"
+   },
+   "cells": [
+    91,
+    21
+   ],
+   "gamePx": [
+    273,
+    63
+   ],
+   "hw": 136.5,
+   "hh": 31.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（深褐底黃橫紋）",
+   "kind": "age",
+   "lengthCm": 35,
+   "rows": [
+    ".......b.b.....",
+    ".....bbybybbyb.",
+    "bybbybbybybbykb",
+    ".bbyb..b.bbyccc",
+    "..........bb..."
+   ],
+   "pal": {
+    "b": "#4a3220",
+    "y": "#f0d468",
+    "c": "#f8ecc0",
+    "k": "#120a04"
+   },
+   "cells": [
+    15,
+    5
+   ],
+   "gamePx": [
+    45,
+    15
+   ],
+   "hw": 22.5,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "孵化 20 公分起、50 公分開始變花紋，取中間 35",
+   "source": "https://en.wikipedia.org/wiki/Zebra_shark"
+  }
+ ],
+ "skipped": [
+  {
+   "look": "沙褐色無斑型",
+   "reason": "少見，樣子清單沒有列"
+  }
+ ],
+ "sources": [
+  "https://www.mbai.org.in/uploads/manuscripts/Article 28 (195-197)25170646.pdf",
+  "https://en.wikipedia.org/wiki/Zebra_shark"
+ ],
+ "changed": "整隻重畫。尾鰭快佔一半、背上和體側有稜、深斑錯開。",
+ "unsure": "真的斑點更密。尾鰭來源說法從四成到將近一半，畫一半。"
+}

@@ -1,0 +1,70 @@
+{
+ "key": "pinkskunk",
+ "name": "粉紅雙鋸魚",
+ "sci": "Amphiprion perideraion",
+ "lengthCm": 6.2,
+ "lengthKind": "max",
+ "lengthSource": "src/sizes.ts",
+ "lengthNote": "最大 10 公分 × 0.62",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.42,
+  "wording": "Body depth 2.1-2.7 in SL（取中間值）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://nrm-fishbaselinux01.nrm.se/physiology/Amphiprion_perideraion"
+ },
+ "drawnBody": {
+  "height": 3,
+  "length": 7,
+  "ratio": 0.43
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 6.2,
+   "rows": [
+    "..wwww..",
+    "wwppwpw.",
+    "wpppwpkp",
+    ".pppwpp.",
+    "..p..p.."
+   ],
+   "pal": {
+    "p": "#f8a088",
+    "w": "#ffffff",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://nrm-fishbaselinux01.nrm.se/physiology/Amphiprion_perideraion",
+  "https://animaldiversity.org/accounts/Amphiprion_perideraion/"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Pink_skunk_clownfish"
+ ],
+ "changed": "粉橘身體、背上一條白線、鰓蓋一條白帶、淡色尾巴。",
+ "unsure": "沒有。",
+ "skipped": []
+}

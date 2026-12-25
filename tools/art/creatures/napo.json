@@ -1,0 +1,153 @@
+{
+ "key": "napo",
+ "name": "曲紋唇魚",
+ "sci": "Cheilinus undulatus",
+ "lengthCm": 60,
+ "lengthKind": "common",
+ "targetLong": 25,
+ "left": false,
+ "depth": {
+  "ratio": 0.41,
+  "wording": "body depth 2.2 to 2.7 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fao.org/4/y0870e/y0870e04.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚（藍綠色）",
+   "kind": "main",
+   "lengthCm": 60,
+   "rows": [
+    ".......ttttttttt..hhhh...",
+    ".....tttttttttttthhhhhh..",
+    ".....ttgggdgggdgyhhhhhhh.",
+    ".ttttgggggggggggyhhhhhhh.",
+    "ytttggggdgggdgggyhhhkwhhh",
+    "yttttgggggggggggyhhhkkhhh",
+    "ytttggdgggdgggdgyhhyyhhbd",
+    ".ttttgggggggggggyhhhhybbb",
+    ".....ttggggllllllhbbbbbb.",
+    "......ttttlllllllbbbbb...",
+    ".........tttt.tt........."
+   ],
+   "pal": {
+    "h": "#3a8cb0",
+    "b": "#62b4cc",
+    "g": "#5aa684",
+    "d": "#2f7468",
+    "l": "#a4d4a8",
+    "y": "#e4d860",
+    "t": "#327484",
+    "k": "#10161c",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    25,
+    11
+   ],
+   "gamePx": [
+    75,
+    33
+   ],
+   "hw": 37.5,
+   "hh": 16.5,
+   "floored": false
+  },
+  {
+   "id": "female",
+   "name": "雌魚（鏽紅橘、腹部淡白）",
+   "kind": "sex",
+   "lengthCm": 60,
+   "rows": [
+    ".......ttttttttt..hhhh...",
+    ".....tttttttttttthhhhhh..",
+    ".....ttgggdgggdgyhhhhhhh.",
+    ".ttttgggggggggggyhhhhhhh.",
+    "ytttggggdgggdgggyhhhkwhhh",
+    "yttttgggggggggggyhhhkkhhh",
+    "ytttggdgggdgggdgyhhyyhhbd",
+    ".ttttgggggggggggyhhhhybbb",
+    ".....ttggggllllllhbbbbbb.",
+    "......ttttlllllllbbbbb...",
+    ".........tttt.tt........."
+   ],
+   "pal": {
+    "h": "#c0603a",
+    "b": "#f0d8c4",
+    "g": "#cc7448",
+    "d": "#96462a",
+    "l": "#f4e4d4",
+    "y": "#f0c07a",
+    "t": "#a04e30",
+    "k": "#10161c",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "佛羅里達博物館寫雌魚通常約 60 公分",
+   "cells": [
+    25,
+    11
+   ],
+   "gamePx": [
+    75,
+    33
+   ],
+   "hw": 37.5,
+   "hh": 16.5,
+   "floored": false
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚",
+   "kind": "age",
+   "lengthCm": 7.9,
+   "rows": [
+    "..tttt..",
+    "t.wgwgw.",
+    "ttgwwkkw",
+    "t.wgwgw.",
+    "...t.t.."
+   ],
+   "pal": {
+    "w": "#e8eedc",
+    "g": "#6a7c62",
+    "k": "#141a14",
+    "t": "#b8c8ac"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "來源的幼魚範圍 0.8～15 公分取中間；15 公分是調查定義的上限，不是變色的體長",
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "hw": 12.0,
+   "hh": 7.5,
+   "floored": true
+  }
+ ],
+ "sources": [
+  "https://www.fao.org/4/y0870e/y0870e04.pdf",
+  "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/humphead-wrasse",
+  "https://fishbase.se/summary/5604",
+  "https://digitalarchive.worldfishcenter.org/bitstream/handle/20.500.12348/1606/702.pdf"
+ ],
+ "changed": "主圖沿用 Ken 看過、同意的 C 版，一格沒改。新畫雌魚（鏽紅橘、淡白腹，外形跟主圖一樣）。幼魚重畫成 8×5 格：淡色、眼後黑紋、鱗上深色短紋。",
+ "unsure": "幼魚 7.9 公分約 3 格，用保底 8 格；身體 3 格高、含鰭 5 格。60 公分的成魚多半是雌魚或橄欖綠，主圖照 FAO 的成魚顏色。雌雄比例沒有數字。",
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "skipped": []
+}

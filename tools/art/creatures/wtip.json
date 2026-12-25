@@ -1,0 +1,74 @@
+{
+ "key": "wtip",
+ "name": "灰三齒鯊",
+ "sci": "Triaenodon obesus",
+ "lengthCm": 160.0,
+ "lengthKind": "common",
+ "targetLong": 67,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.12,
+  "wording": "沒有數字，只寫 slim, slender body；估計（比同科一般的 0.13 細）",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "estimate",
+  "source": "https://en.wikipedia.org/wiki/Whitetip_reef_shark"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 160.0,
+   "rows": [
+    "W...................................W..............................",
+    "WWWgg...............................WW.............................",
+    "..Wggg..............................Wgg............................",
+    "...ggggg..............W.............gggg...........................",
+    "....gggggg............ggg...........ggggg..........................",
+    "......gggggg..........ggg.......ddddddddddddddddddddddddddd........",
+    ".......ggggggg.......ggggdddddddgggggggggggggggggggggdgdgdgddddd...",
+    "........gggggggggddddddddggggggggggggggggggggggggggggdgdgdggggkwdd.",
+    ".........gggggggggggggggggggggggggggggggggggggggggggggggggggggkkggg",
+    "..........ggggggggggwwwwwwwggggggggwwwwwwwwwwwwwwwwwwwwwwwwwwdddddw",
+    "..........ggggggg...wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwggwwwwwwwwwww..",
+    "..........gggg........ggg...wwwwwwwwwwwwwwwwwwwwwggggwwwwwww.......",
+    ".........gggg.........gg......gggg...wwwwwwwwwwwggggg..............",
+    ".........gg...........g.......ggg...............gggg...............",
+    "..............................gg...............gggg................",
+    "...............................................ggg.................",
+    "..............................................ggg.................."
+   ],
+   "pal": {
+    "g": "#948c80",
+    "d": "#746c60",
+    "w": "#ece8dc",
+    "W": "#ffffff",
+    "k": "#14120f"
+   },
+   "cells": [
+    67,
+    17
+   ],
+   "gamePx": [
+    201,
+    51
+   ],
+   "hw": 100.5,
+   "hh": 25.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Whitetip_reef_shark"
+ ],
+ "changed": "整隻重畫。細長、第一背鰭靠後、第二背鰭大、第一背鰭和尾鰭上葉白尖。",
+ "unsure": "體高是估計。遊戲裡牠白天趴著，這張是一般側面，趴著也用同一張。"
+}

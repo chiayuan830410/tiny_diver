@@ -1,0 +1,117 @@
+{
+ "key": "jelly",
+ "name": "海月水母",
+ "sci": "Aurelia aurita",
+ "lengthCm": 31.0,
+ "lengthKind": "max",
+ "targetLong": 13,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.67,
+  "wording": "傘高 10–23 公分、傘徑 15–35 公分（一般尺寸網站，弱）",
+  "measuredAt": "bell height",
+  "lengthMeasure": "bell diameter",
+  "level": "species",
+  "source": "https://dimensions.com/element/moon-jellyfish-aurelia-aurita"
+ },
+ "drawnBody": [
+  8,
+  13
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "紫色生殖腺",
+   "kind": "main",
+   "lengthCm": 31.0,
+   "rows": [
+    ".....jjj.....",
+    "...jjjjjjj...",
+    "..jwwjjjjjj..",
+    ".jwjjjjjjjjj.",
+    ".jjgggjgggjj.",
+    "jjjgjgjgjgjjj",
+    "jjjjjjjjjjjjj",
+    "bjbjbjbjbjbjb",
+    "t.t.aaaaa.t.t",
+    "....a.a.a....",
+    "....a.a.a....",
+    ".....a.a....."
+   ],
+   "pal": {
+    "j": "#dce8f6",
+    "w": "#ffffff",
+    "b": "#b0cbea",
+    "g": "#a474cc",
+    "a": "#ccb8e4",
+    "t": "#c4d8f0"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    13,
+    12
+   ],
+   "gamePx": [
+    39,
+    36
+   ],
+   "hw": 19.5,
+   "hh": 18.0,
+   "floored": false
+  },
+  {
+   "id": "pink",
+   "name": "粉紅色調",
+   "kind": "morphs",
+   "lengthCm": 31.0,
+   "rows": [
+    ".....jjj.....",
+    "...jjjjjjj...",
+    "..jwwjjjjjj..",
+    ".jwjjjjjjjjj.",
+    ".jjgggjgggjj.",
+    "jjjgjgjgjgjjj",
+    "jjjjjjjjjjjjj",
+    "bjbjbjbjbjbjb",
+    "t.t.aaaaa.t.t",
+    "....a.a.a....",
+    "....a.a.a....",
+    ".....a.a....."
+   ],
+   "pal": {
+    "j": "#dce8f6",
+    "w": "#ffffff",
+    "b": "#b0cbea",
+    "g": "#e8789c",
+    "a": "#f4bccc",
+    "t": "#c4d8f0"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "傘一樣是透明偏白，只有生殖腺和口腕的顏色不同",
+   "cells": [
+    13,
+    12
+   ],
+   "gamePx": [
+    39,
+    36
+   ],
+   "hw": 19.5,
+   "hh": 18.0,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://dimensions.com/element/moon-jellyfish-aurelia-aurita",
+  "https://www.marlin.ac.uk/species/detail/2089"
+ ],
+ "changed": "重畫：傘變高變圓，生殖腺畫成馬蹄形，下面口腕和觸手。",
+ "unsure": "傘高的來源是一般尺寸網站，不是學術資料；多數照片的傘比較扁。",
+ "skipped": []
+}

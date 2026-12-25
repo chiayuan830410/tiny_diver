@@ -1,0 +1,115 @@
+{
+ "key": "bohar",
+ "name": "白斑笛鯛",
+ "sci": "Lutjanus bohar",
+ "lengthCm": 76.0,
+ "lengthKind": "common",
+ "targetLong": 32,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.38,
+  "wording": "最大體高 2.4–2.9 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fao.org/docrep/pdf/009/ac481e/ac481e17.pdf"
+ },
+ "drawnBody": [
+  10,
+  27
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 76.0,
+   "rows": [
+    "................ddddd...........",
+    "............ddddddddddd.........",
+    "dd......dddd...bbbbbbbb.........",
+    "ddd...ddd...bbbrrrrrrrrbb.......",
+    ".ddd.....bbbrrlrrrlrrrlrrbb.....",
+    "..ddddbbbrrrlrrrlrrrlrrrrrrbb...",
+    "...dddrrrrlrrrlrrrlrrrlrrrehrb..",
+    "...dddrrlrrrlrrrlrrrlrrrrreerrb.",
+    "..ddddrrrrlrrrlrrrlrrpprrrrrrrrb",
+    ".ddd.rrrlllrlrrrlrrrppprrrrrlddd",
+    "ddd.....ppplllllllllppllllllppp.",
+    "dd........dddppppppppppppppp....",
+    "...........dddd.....dd..........",
+    "...................dd..........."
+   ],
+   "pal": {
+    "r": "#b04030",
+    "l": "#dc8070",
+    "d": "#5c2020",
+    "b": "#883028",
+    "p": "#f0b0a4",
+    "e": "#080606",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    32,
+    14
+   ],
+   "gamePx": [
+    96,
+    42
+   ],
+   "hw": 48.0,
+   "hh": 21.0,
+   "floored": false
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（兩個銀白點）",
+   "kind": "age",
+   "lengthCm": 12.5,
+   "rows": [
+    "..ddd...",
+    "kkwrrwr.",
+    "drrrrrer",
+    ".drlllrr",
+    "kkrrlll.",
+    "..d.d..."
+   ],
+   "pal": {
+    "r": "#9c8c7a",
+    "l": "#c4b8a4",
+    "d": "#544840",
+    "k": "#1c1816",
+    "w": "#ffffff",
+    "e": "#080606"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "約 10 和 15 公分取中間。換算不到 8 格，用保底。",
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "hw": 12.0,
+   "hh": 9.0,
+   "floored": true
+  }
+ ],
+ "sources": [
+  "https://www.fao.org/docrep/pdf/009/ac481e/ac481e17.pdf",
+  "https://www.fishbase.se/summary/Lutjanus-bohar.html",
+  "https://open.uct.ac.za/bitstreams/a2dee11e-283a-4a2e-be36-d61d9b1decb8/download"
+ ],
+ "changed": "重畫：紅色、鱗片淡點、深色鰭。",
+ "unsure": "長度是標準體長（不含尾鰭），圖把尾鰭也算在裡面，所以會比真實小一點。FAO 寫常見到 50 公分，FishBase 寫 76（SL），差很多。FAO 寫背部偏深褐黑，畫的是偏紅的大型成魚。",
+ "skipped": []
+}

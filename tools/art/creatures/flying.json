@@ -1,0 +1,68 @@
+{
+ "key": "flying",
+ "name": "大頭飛魚",
+ "sci": "Exocoetus volitans",
+ "lengthCm": 20,
+ "lengthKind": "common",
+ "targetLong": 8,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.14,
+  "wording": "Exocoetus 兩種都在 body depth greater than 14.0 %SL 這一組（只有下限）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "genus",
+  "source": "https://www.nafo.int/Portals/0/PDFs/fahay/p776-823.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 20,
+   "rows": [
+    "t.......",
+    ".tbbbbkb",
+    ".tggggss",
+    "tt......"
+   ],
+   "pal": {
+    "b": "#2f4f98",
+    "k": "#0c1020",
+    "s": "#f0f5fa",
+    "g": "#8c9cb8",
+    "t": "#8a98ac"
+   },
+   "cells": [
+    8,
+    4
+   ],
+   "gamePx": [
+    24,
+    12
+   ],
+   "hw": 12.0,
+   "hh": 6.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [
+  {
+   "look": "幼魚（淺色、深色橫帶）",
+   "reason": "沒查到幼魚的身長；FAO 只寫飛魚科 10 公分以下常有斑和橫帶，不是講這一種"
+  }
+ ],
+ "sources": [
+  "https://www.nafo.int/Portals/0/PDFs/fahay/p776-823.pdf",
+  "https://fishesofaustralia.net.au/home/species/4081",
+  "https://www.fishbase.se/summary/Exocoetus-volitans.html",
+  "https://www.fao.org/4/x2400e/x2400e10.pdf"
+ ],
+ "changed": "身體從舊圖的 4 層變成 2 格；胸鰭收在身側、長到快到尾巴；尾鰭下葉比較長。",
+ "unsure": "體高只查到下限（大於 14%）。滑翔時張開胸鰭的樣子沒有畫（清單裡沒有這個樣子）。"
+}

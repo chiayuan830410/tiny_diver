@@ -1,0 +1,144 @@
+{
+ "key": "hammer",
+ "name": "路易氏雙髻鯊",
+ "sci": "Sphyrna lewini",
+ "lengthCm": 360.0,
+ "lengthKind": "common",
+ "targetLong": 150,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.125,
+  "wording": "沒有數字，只寫 elongate and laterally compressed；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "estimate",
+  "source": "https://www.fao.org/4/y4160e/y4160e34.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 360.0,
+   "rows": [
+    ".................................................................................................g....................................................",
+    ".................................................................................................ggg..................................................",
+    ".................................................................................................gggg.................................................",
+    "gggg.............................................................................................gggg.................................................",
+    "gggggggg.........................................................................................ggggg................................................",
+    "gggggggggg.......................................................................................gggggg...............................................",
+    ".gggggggggg......................................................................................gggggg...............................................",
+    "..ggggggggggg....................................................................................ggggggg..............................................",
+    "...ggggggggggg...................................................................................gggggggg.............................................",
+    "....ggggggggggg.................................................................................ggggggggg.............................................",
+    ".....gggggggggggg...............................................................................gggggggggg............................................",
+    ".....ggggggggggggg.............................................................................ggggggggggg............................................",
+    ".......ggggggggggggg...........................................................................gggggggggggg...........................................",
+    ".........gggggggggggg..........................................................................ggggggggggggg..........................................",
+    "..........ggggggggggggg.......................................................................gggggggggggggg..........................................",
+    "...........gggggggggggggg.....................................................................ggggggggddddddg.................................hhhkkww.",
+    "............gggggggggggggg..................................................................ddddddddddddddddddddddddddddd.....................hhhkkkw.",
+    ".............ggggggggggggggg........................................................ddddddddddddddddddggggggddddddddddddddddddd...............hhhkkkk.",
+    "..............ggggggggggggggg.................................................ddddddddddddddgggggggggggggggggggggggggggggdddddddddd...........hhhhhhh.",
+    "...............gggggggggggggggg........................................dddddddddddddgggggggggggggggggggggggggggggggggggggggggggdddddddd.......hhhhhhh.",
+    "................ggggggggggggggggg.................ggggg.........ddddddddddddddgggggggggggggggggggggggggggggggggggggggggggggggggggggdddddd.....hhhhhhh.",
+    ".................ggggggggggggggggg..............gggggggg.ddddddddddddddgggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdggggggddddd..hhhhhhhh",
+    "..................ggggggggggggggggggggg........gddddddddddddddddggggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdggggggggdddddhhhhhhhh",
+    "..................ggggggggggggggggggdddddddddddddddddddddgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdgggggggggggddhhhhhhhh",
+    "...................gggggggggggddddddddddddddddddggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdggggggggggggghhhhhhh.",
+    "....................ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdggggggggggggghhhhhhhh",
+    ".....................gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwhhhhhhhh",
+    ".....................ggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwhhhhhhh.",
+    ".....................ggggggggggggggggggggg...wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwddddddhhhhhhhh",
+    ".....................gggggggggggggggg.............gggggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww..hhhhhhhh",
+    ".....................gggggggggggg...................gggggggg.......wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwgwwwwwwwwwwwwww......hhhhhhh.",
+    ".....................ggggggggggg.....................gggggg.............gggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwggggggggggwwwwwwwwwww..........hhhhhhh.",
+    ".....................ggggggggg.......................ggggg..............ggggggggg..wwwwwwwwwwwwwwwwwwwwwwwwwwwggggggggggwwwwwww................hhhhhh.",
+    ".....................gggggggg........................gggg...............gggggggg.............wwwwwwwwwwwwwwwwggggggggggww......................hhhhh..",
+    ".....................ggggggg.........................ggg.................ggggggg.............................ggggggggg.........................hhhhh..",
+    "....................ggggggg..............................................gggggg.............................ggggggggg.................................",
+    "....................ggggg................................................ggggg.............................ggggggggg..................................",
+    "....................ggg....................................................................................gggggggg...................................",
+    "..........................................................................................................gggggggg....................................",
+    "..........................................................................................................ggggggg.....................................",
+    ".........................................................................................................ggggggg......................................",
+    ".........................................................................................................Tggggg.......................................",
+    ".........................................................................................................TTgg.........................................",
+    "........................................................................................................TTTT..........................................",
+    "........................................................................................................T............................................."
+   ],
+   "pal": {
+    "g": "#9a8c78",
+    "d": "#786c5c",
+    "h": "#6a5f50",
+    "w": "#f2eee0",
+    "T": "#4a4238",
+    "k": "#12100c"
+   },
+   "cells": [
+    150,
+    45
+   ],
+   "gamePx": [
+    450,
+    135
+   ],
+   "hw": 225.0,
+   "hh": 67.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（鰭尖深色）",
+   "kind": "age",
+   "lengthCm": 44,
+   "rows": [
+    "g.........gg......",
+    ".g........ggg...hh",
+    ".gg...T...gggg..hk",
+    ".ggggggggggggggghh",
+    "..gggggwwwwwwwwghh",
+    "..g..g..w..gg...hh",
+    "..T........g....hh",
+    "..........T......."
+   ],
+   "pal": {
+    "g": "#a29480",
+    "h": "#6a5f50",
+    "w": "#f2eee0",
+    "T": "#3a332a",
+    "k": "#12100c"
+   },
+   "cells": [
+    18,
+    8
+   ],
+   "gamePx": [
+    54,
+    24
+   ],
+   "hw": 27.0,
+   "hh": 12.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "接近出生的 31～57 公分，取中間",
+   "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scalloped-hammerhead/"
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.fao.org/4/y4160e/y4160e34.pdf",
+  "https://zenodo.org/record/6162983",
+  "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scalloped-hammerhead/"
+ ],
+ "changed": "整隻重畫。頭畫成一片直板、眼睛在板子一端、前緣有缺刻。",
+ "unsure": "從正側面看，頭只是薄薄一片，看不出是雙髻鯊；這裡假設牠稍微側身，頭板畫 13～14% 身長（真的頭寬約 25～30%）。體高是估計。"
+}

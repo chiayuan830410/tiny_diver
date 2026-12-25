@@ -1,0 +1,216 @@
+{
+ "key": "weedy",
+ "name": "前鰭吻鮋",
+ "sci": "Rhinopias frondosa",
+ "lengthCm": 14.26,
+ "lengthKind": "max×0.62",
+ "lengthStated": 23,
+ "targetLong": 6,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.472,
+  "wording": "體高平均 47.2% 標準體長（43.2～51.1%）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2006-Rhinopias%20review.pdf",
+  "drawnBodyCells": 3
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "粉紫色型（夜裡）",
+   "kind": "main",
+   "lengthCm": 14.26,
+   "rows": [
+    "..d.d.d.",
+    "...ppd.p",
+    "t.pwppkp",
+    "tpppwppp",
+    "tpwpppp.",
+    ".d.pwd..",
+    "..d..d.."
+   ],
+   "pal": {
+    "p": "#c85ea4",
+    "w": "#f8cce8",
+    "d": "#8a3470",
+    "t": "#b04c90",
+    "k": "#140812"
+   },
+   "cells": [
+    8,
+    7
+   ],
+   "gamePx": [
+    24,
+    21
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 10.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "yellow",
+   "name": "黃色型",
+   "kind": "morphs",
+   "lengthCm": 14.26,
+   "rows": [
+    "..d.d.d.",
+    "...ppd.p",
+    "t.pwppkp",
+    "tpppwppp",
+    "tpwpppp.",
+    ".d.pwd..",
+    "..d..d.."
+   ],
+   "pal": {
+    "p": "#e8bc34",
+    "w": "#fbf0b8",
+    "d": "#a07818",
+    "t": "#cc9c24",
+    "k": "#140812"
+   },
+   "cells": [
+    8,
+    7
+   ],
+   "gamePx": [
+    24,
+    21
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 10.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "red",
+   "name": "紅色型",
+   "kind": "morphs",
+   "lengthCm": 14.26,
+   "rows": [
+    "..d.d.d.",
+    "...ppd.p",
+    "t.pwppkp",
+    "tpppwppp",
+    "tpwpppp.",
+    ".d.pwd..",
+    "..d..d.."
+   ],
+   "pal": {
+    "p": "#d0403a",
+    "w": "#f8c4b4",
+    "d": "#841c1c",
+    "t": "#ac2c2a",
+    "k": "#140812"
+   },
+   "cells": [
+    8,
+    7
+   ],
+   "gamePx": [
+    24,
+    21
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 10.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "orange",
+   "name": "橘色型",
+   "kind": "morphs",
+   "lengthCm": 14.26,
+   "rows": [
+    "..d.d.d.",
+    "...ppd.p",
+    "t.pwppkp",
+    "tpppwppp",
+    "tpwpppp.",
+    ".d.pwd..",
+    "..d..d.."
+   ],
+   "pal": {
+    "p": "#ee8230",
+    "w": "#fde0b8",
+    "d": "#a84c14",
+    "t": "#d46c20",
+    "k": "#140812"
+   },
+   "cells": [
+    8,
+    7
+   ],
+   "gamePx": [
+    24,
+    21
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 10.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "brown",
+   "name": "褐色型",
+   "kind": "morphs",
+   "lengthCm": 14.26,
+   "rows": [
+    "..d.d.d.",
+    "...ppd.p",
+    "t.pwppkp",
+    "tpppwppp",
+    "tpwpppp.",
+    ".d.pwd..",
+    "..d..d.."
+   ],
+   "pal": {
+    "p": "#946e4c",
+    "w": "#e6d2b4",
+    "d": "#4c3424",
+    "t": "#785840",
+    "k": "#140812"
+   },
+   "cells": [
+    8,
+    7
+   ],
+   "gamePx": [
+    24,
+    21
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 10.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2006-Rhinopias%20review.pdf",
+  "https://blog.wcs.org/photo/2021/11/15/colorful-camouflage-scorpionfish/",
+  "https://www.aquariumofpacific.org/onlinelearningcenter/species/weedy_scorpionfish",
+  "https://en.wikipedia.org/wiki/Rhinopias_frondosa"
+ ],
+ "changed": "身體改成 3 格高；背上和腹下的皮瓣留空隙，看得出是破碎的輪廓。",
+ "unsure": "哪一種顏色最常見沒查到，主圖沿用粉紫色。來源說身上有很多深邊的圓斑，這個大小畫不出來。"
+}

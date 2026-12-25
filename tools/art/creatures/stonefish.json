@@ -1,0 +1,101 @@
+{
+ "key": "stonefish",
+ "name": "玫瑰毒鮋",
+ "sci": "Synanceia verrucosa",
+ "lengthCm": 24.8,
+ "lengthKind": "max×0.62",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.428,
+  "wording": "body depth 40.6-43.0% SL，平均 42.8%（3 隻）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://ejournal.brin.go.id/berita_biologi/article/download/8943/10455/37388"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "灰褐色型",
+   "kind": "main",
+   "lengthCm": 24.8,
+   "rows": [
+    "...n.m.n..",
+    ".nmnnnmnk.",
+    "tnnmnynnnm",
+    "tnmnnnffnt",
+    "..nmnfffn."
+   ],
+   "pal": {
+    "n": "#7a6a5a",
+    "m": "#a85a4a",
+    "y": "#d0a450",
+    "f": "#a08c74",
+    "t": "#54463a",
+    "k": "#0c0808"
+   },
+   "cells": [
+    10,
+    5
+   ],
+   "gamePx": [
+    30,
+    15
+   ],
+   "hw": 15.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "orange",
+   "name": "橘色型",
+   "kind": "morphs",
+   "lengthCm": 24.8,
+   "rows": [
+    "...n.m.n..",
+    ".nmnnnmnk.",
+    "tnnmnynnnm",
+    "tnmnnnffnt",
+    "..nmnfffn."
+   ],
+   "pal": {
+    "n": "#c0703c",
+    "m": "#8a4428",
+    "y": "#eab058",
+    "f": "#d8985c",
+    "t": "#94502c",
+    "k": "#0c0808"
+   },
+   "cells": [
+    10,
+    5
+   ],
+   "gamePx": [
+    30,
+    15
+   ],
+   "hw": 15.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://ejournal.brin.go.id/berita_biologi/article/download/8943/10455/37388",
+  "https://fishbase.se/physiology/Synanceia_verrucosa",
+  "https://www.fishbase.se/summary/Synanceia-verrucosa.html",
+  "https://fishesofaustralia.net.au/home/species/3341"
+ ],
+ "changed": "一團凹凸不平的石頭：背上三根短棘、眼睛在頭頂、大扇形胸鰭貼地。",
+ "unsure": "最大 40 公分是標準長，照用。FishBase 另有常見體長 27 公分（全長），用它會是 11 格；大小檔用 24.8 公分，照大小檔畫 10 格。"
+}

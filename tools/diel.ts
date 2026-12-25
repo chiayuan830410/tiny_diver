@@ -4,9 +4,10 @@
 //   night 夜行性、白天看不到（或不確定看不看得到）→ 只在夜潛出現
 //   both  日夜都看得到 → 都出現。夜行性但白天看得到在休息的（躲在洞口的金鱗魚、白天成群的笛鯛…）也算這一類
 import { writeFileSync } from 'node:fs';
-import { jsonLine, readJson } from './format.ts';
+import { jsonLine, readJson, keepGroups } from './format.ts';
 
-const D = readJson('tools/diel/diel.json') as { key: string; act: string; day_visible?: boolean | null }[];
+const KEEP = keepGroups();   // 只寫遊戲裡有的物種；沒留下的資料還在 diel.json
+const D = (readJson('tools/diel/diel.json') as { key: string; act: string; day_visible?: boolean | null }[]).filter(x => KEEP.has(x.key));
 const out: Record<string, 'day' | 'night'> = {};
 for (const x of D) {
   if (x.act === 'day') out[x.key] = 'day';

@@ -1,0 +1,110 @@
+{
+ "key": "peacock",
+ "name": "斑點九刺鮨",
+ "sci": "Cephalopholis argus",
+ "lengthCm": 37.2,
+ "lengthKind": "max",
+ "targetLong": 16,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.33,
+  "wording": "greatest body depth 2.7–3.3 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Cephalopholis-argus.html"
+ },
+ "drawnBody": [
+  5,
+  14
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "後半有淡色橫帶",
+   "kind": "main",
+   "lengthCm": 37.2,
+   "rows": [
+    "...dddddddd.....",
+    "..dnpbpnbnnbn...",
+    "mdnbpnpnnnbnkwn.",
+    "mdnnpbpnbnnnkknn",
+    "mdbnpnpnccnbnnbn",
+    "..dnpnpbnccbnn..",
+    "...dddddd..n...."
+   ],
+   "pal": {
+    "n": "#5c3e32",
+    "b": "#48a8fc",
+    "p": "#a08674",
+    "c": "#ccb8a4",
+    "d": "#2c2c44",
+    "m": "#e4ecf0",
+    "k": "#0c0808",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    16,
+    7
+   ],
+   "gamePx": [
+    48,
+    21
+   ],
+   "hw": 24.0,
+   "hh": 10.5,
+   "floored": false
+  },
+  {
+   "id": "no-bars",
+   "name": "沒有淡色橫帶",
+   "kind": "morphs",
+   "lengthCm": 37.2,
+   "rows": [
+    "...dddddddd.....",
+    "..dnnbnnbnnbn...",
+    "mdnbnnnnnnbnkwn.",
+    "mdnnnbnnbnnnkknn",
+    "mdbnnnnnccnbnnbn",
+    "..dnnnnbnccbnn..",
+    "...dddddd..n...."
+   ],
+   "pal": {
+    "n": "#5c3e32",
+    "b": "#48a8fc",
+    "c": "#ccb8a4",
+    "d": "#2c2c44",
+    "m": "#e4ecf0",
+    "k": "#0c0808",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "淡色橫帶有些個體才有，體型大的較常見",
+   "cells": [
+    16,
+    7
+   ],
+   "gamePx": [
+    48,
+    21
+   ],
+   "hw": 24.0,
+   "hh": 10.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Cephalopholis-argus.html",
+  "https://fishesofaustralia.net.au/home/species/3844"
+ ],
+ "changed": "重畫：深褐底藍點、後半淡色橫帶、胸前淡斑、白邊尾鰭。另一個樣子拿掉橫帶。",
+ "unsure": "FishBase 另外寫常見 40 公分，專案用的是最大 60 × 0.62 = 37.2 公分；改用 40 會是 17 格，由你們決定。",
+ "skipped": []
+}

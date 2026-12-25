@@ -1,0 +1,95 @@
+{
+ "key": "clown",
+ "name": "眼斑雙鋸魚",
+ "sci": "Amphiprion ocellaris",
+ "lengthCm": 6.82,
+ "lengthKind": "max×0.62",
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.44,
+  "wording": "Body depth 2.1-2.4 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/physiology/Amphiprion_ocellaris"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "橘色三條白帶",
+   "kind": "main",
+   "lengthCm": 6.82,
+   "rows": [
+    "..kwoo..",
+    "kwowowo.",
+    "owowowko",
+    "kwowowo.",
+    "..k.k..."
+   ],
+   "pal": {
+    "o": "#ff7a1a",
+    "w": "#ffffff",
+    "k": "#1a1a1a"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "hw": 12.0,
+   "hh": 7.5,
+   "floored": true
+  },
+  {
+   "id": "black",
+   "name": "黑色型（黑底白帶）",
+   "kind": "morphs",
+   "lengthCm": 6.82,
+   "rows": [
+    "..kwbb..",
+    "kwbwbwb.",
+    "bwbwbweb",
+    "kwbwbwb.",
+    "..k.k..."
+   ],
+   "pal": {
+    "b": "#34303a",
+    "w": "#ffffff",
+    "k": "#0c0c0e",
+    "e": "#b0a8b0"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "澳洲北領地部分海域",
+   "note": "眼睛畫成灰色是為了看得見",
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "hw": 12.0,
+   "hh": 7.5,
+   "floored": true
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/physiology/Amphiprion_ocellaris",
+  "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/11.html",
+  "https://en.wikipedia.org/wiki/Common_clownfish"
+ ],
+ "changed": "主圖和黑色型都從 5 格重畫成 8×5 格（Ken 之前同意的 C 版是 5 格，這次換掉了）：三條白帶各 1 格，鰭緣黑。黑色型外形一樣，眼睛是灰的才看得見。",
+ "unsure": "換算 3 格，用保底 8 格。身體 3 格高、含鰭 5 格。8 格寬裡白帶和橘色一樣寬，真魚的橘色比較寬。",
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "skipped": []
+}

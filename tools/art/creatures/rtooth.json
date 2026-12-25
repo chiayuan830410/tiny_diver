@@ -1,0 +1,68 @@
+{
+ "key": "rtooth",
+ "name": "紅牙鱗魨",
+ "sci": "Odonus niger",
+ "lengthCm": 30.0,
+ "lengthKind": "common",
+ "targetLong": 13,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.48,
+  "wording": "來源沒有這一種的數字，只寫 short and/or deep（同科別屬 Xanthichthys 2.5–3.4 in SL，比較瘦長）；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "estimate",
+  "source": "https://www.fishbase.se/summary/Odonus-niger.html"
+ },
+ "drawnBody": [
+  5,
+  11
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 30.0,
+   "rows": [
+    "cc..ccc......",
+    ".cnnnnnnnn...",
+    ".cnnnnnnnkwh.",
+    ".cnnnnnnnhhhr",
+    ".cnnnnnnnnhh.",
+    ".c.nnnnnnn...",
+    "cc..ccc......"
+   ],
+   "pal": {
+    "n": "#3440a8",
+    "h": "#6ca4e0",
+    "c": "#88d0f4",
+    "r": "#e83c30",
+    "k": "#080818",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    13,
+    7
+   ],
+   "gamePx": [
+    39,
+    21
+   ],
+   "hw": 19.5,
+   "hh": 10.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Odonus-niger.html"
+ ],
+ "changed": "重畫：深藍、淺藍臉、一格紅牙、上下尾葉拉長的尾鰭。",
+ "unsure": "體高是估計。",
+ "skipped": []
+}

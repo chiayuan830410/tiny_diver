@@ -1,0 +1,85 @@
+{
+ "key": "bat",
+ "name": "尖翅燕魚",
+ "sci": "Platax teira",
+ "lengthCm": 43.4,
+ "lengthKind": "max",
+ "targetLong": 18,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.95,
+  "wording": "body depth 0.9–1.2 times in SL; orbicular, strongly compressed",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Platax-teira.html"
+ },
+ "drawnBody": [
+  14,
+  15
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 43.4,
+   "rows": [
+    "....fff...........",
+    "...kfffff.........",
+    "...kkffffss.......",
+    "...kfffssssds.....",
+    "...ssssssssdss....",
+    "..ssssssssdssds...",
+    "f.ssssssssdsssds..",
+    "fffsssssssdsssds..",
+    "kffsssssssdsssews.",
+    "kffsssssssdsssees.",
+    "fffsssssssdssssdss",
+    "f.sssssssssdsssds.",
+    "...ssssssssdssdss.",
+    "....sssssskkssss..",
+    "....kfsssskssss...",
+    "...kfffffssssy....",
+    "....kfffff...yy...",
+    ".....ffff.....yy.."
+   ],
+   "pal": {
+    "s": "#dcdcd4",
+    "f": "#b0a888",
+    "d": "#8c8a7c",
+    "k": "#34302e",
+    "e": "#080808",
+    "w": "#ffffff",
+    "y": "#ecc840"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    18,
+    18
+   ],
+   "gamePx": [
+    54,
+    54
+   ],
+   "hw": 27.0,
+   "hh": 27.0,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Platax-teira.html"
+ ],
+ "changed": "重畫：接近圓形、額頭幾乎垂直、過眼和過胸鰭的兩條暗帶、胸鰭下黑斑、背臀鰭後緣黑。",
+ "unsure": "身體加上背鰭臀鰭後高和長一樣，都是 18 格。",
+ "skipped": [
+  {
+   "look": "幼魚（鰭很長）",
+   "reason": "查到的頁面都沒有寫幼魚多長，照規則不畫"
+  }
+ ]
+}

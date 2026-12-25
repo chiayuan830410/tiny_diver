@@ -1,0 +1,66 @@
+{
+ "key": "saddlebfly",
+ "name": "鞍斑蝴蝶魚",
+ "sci": "Chaetodon ephippium",
+ "lengthCm": 18.6,
+ "lengthKind": "max×0.62",
+ "lengthStated": 30,
+ "targetLong": 8,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.588,
+  "wording": "體高是標準體長的 1/1.6～1/1.8",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/physiology/Chaetodon_ephippium",
+  "drawnBodyCells": 4
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 18.6,
+   "rows": [
+    ".ykkg...",
+    ".kkkgg..",
+    "okwwggk.",
+    "ogggggky",
+    ".ygbggo.",
+    "..yyo..."
+   ],
+   "pal": {
+    "g": "#c0c6cc",
+    "k": "#141414",
+    "w": "#ffffff",
+    "o": "#ff9a1e",
+    "y": "#ffd21e",
+    "b": "#4a78c8"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": false,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.fishbase.se/physiology/Chaetodon_ephippium",
+  "https://fishesofaustralia.net.au/home/species/2380"
+ ],
+ "changed": "黑鞍斑加白邊，橘色的吻和胸腹，藍線留一格。",
+ "unsure": "背鰭後面的長絲太細，沒畫。"
+}

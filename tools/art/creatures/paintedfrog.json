@@ -1,0 +1,222 @@
+{
+ "key": "paintedfrog",
+ "name": "白斑躄魚",
+ "sci": "Antennarius pictus",
+ "lengthCm": 18.6,
+ "lengthKind": "max×0.62",
+ "lengthStated": 30,
+ "targetLong": 8,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.676,
+  "wording": "同科的 Fowlerichthys scriptissimus：體高 67.6% 標準體長（1 隻）；本種只寫「球形、側扁」",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "family",
+  "source": "https://koreascience.kr/article/JAKO201718155360333.pdf",
+  "drawnBodyCells": 5
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "橘色型",
+   "kind": "main",
+   "lengthCm": 18.6,
+   "rows": [
+    "..oooo.w",
+    ".ooooon.",
+    "doosooko",
+    "soooooom",
+    ".doosoo.",
+    "..d.dd.."
+   ],
+   "pal": {
+    "o": "#ea9444",
+    "d": "#c06a2c",
+    "s": "#a85420",
+    "k": "#1c0e08",
+    "n": "#a85a28",
+    "m": "#8a4420",
+    "w": "#fff4e0"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": false,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "green",
+   "name": "黃綠色型（黑斑）",
+   "kind": "morphs",
+   "lengthCm": 18.6,
+   "rows": [
+    "..oooo.w",
+    ".ooooon.",
+    "doosooko",
+    "soooooom",
+    ".doosoo.",
+    "..d.dd.."
+   ],
+   "pal": {
+    "o": "#ccd04c",
+    "d": "#a0a034",
+    "s": "#4c4a20",
+    "k": "#14120a",
+    "n": "#8a8c30",
+    "m": "#8a8c30",
+    "w": "#fff4e0"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": false,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "white",
+   "name": "白色型",
+   "kind": "morphs",
+   "lengthCm": 18.6,
+   "rows": [
+    "..oooo.w",
+    ".ooooon.",
+    "doosooko",
+    "soooooom",
+    ".doosoo.",
+    "..d.dd.."
+   ],
+   "pal": {
+    "o": "#f0e8da",
+    "d": "#cdc0aa",
+    "s": "#ac8a72",
+    "k": "#1c1410",
+    "n": "#b8a890",
+    "m": "#b8a890",
+    "w": "#fff4e0"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": false,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "red",
+   "name": "紅色型",
+   "kind": "morphs",
+   "lengthCm": 18.6,
+   "rows": [
+    "..oooo.w",
+    ".ooooon.",
+    "doosooko",
+    "soooooom",
+    ".doosoo.",
+    "..d.dd.."
+   ],
+   "pal": {
+    "o": "#c84634",
+    "d": "#943020",
+    "s": "#84281c",
+    "k": "#1a0806",
+    "n": "#7a281c",
+    "m": "#7a281c",
+    "w": "#fff4e0"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": false,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "black",
+   "name": "黑色型",
+   "kind": "morphs",
+   "lengthCm": 18.6,
+   "rows": [
+    "..oooo.w",
+    ".ooooon.",
+    "doosooko",
+    "soooooom",
+    ".doosoo.",
+    "..d.dd.."
+   ],
+   "pal": {
+    "o": "#34302f",
+    "d": "#1e1a1a",
+    "s": "#5c5052",
+    "k": "#e8d090",
+    "n": "#54484a",
+    "m": "#54484a",
+    "w": "#fff4e0"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": false,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [
+  "幼魚（黑底黃點、藍鰭緣）：沒查到體長"
+ ],
+ "sources": [
+  "https://koreascience.kr/article/JAKO201718155360333.pdf",
+  "https://fishesofaustralia.net.au/home/species/3831",
+  "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/antennariidae/04.html"
+ ],
+ "changed": "改成圓球形，左上有釣餌，往下撇的嘴，腳一樣的胸鰭；眼睛和身上的斑用不同顏色，不會看成好幾隻眼。",
+ "unsure": "體高只有同科一隻標本。最大體長 30、21、16 公分三種說法。哪一種顏色最常見沒查到，主圖沿用橘色。"
+}

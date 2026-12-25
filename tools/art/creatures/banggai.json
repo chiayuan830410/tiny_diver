@@ -1,0 +1,72 @@
+{
+ "key": "banggai",
+ "name": "考氏鰭天竺鯛",
+ "sci": "Pterapogon kauderni",
+ "lengthCm": 5.33,
+ "lengthKind": "max",
+ "lengthSource": "src/sizes.ts",
+ "lengthNote": "最大 8.6 公分 × 0.62",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.45,
+  "wording": "沒有數字，只寫 short and/or deep；0.45 是估計",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "estimate",
+  "source": "https://nrm-fishbaselinux01.nrm.se/physiology/Pterapogon_kauderni"
+ },
+ "drawnBody": {
+  "height": 3,
+  "length": 6,
+  "ratio": 0.5
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 5.33,
+   "rows": [
+    ".k..k...",
+    "..k.k...",
+    "k.ksksk.",
+    ".kkskses",
+    "k.ksksk.",
+    "..k.kk..",
+    ".k..k..."
+   ],
+   "pal": {
+    "k": "#1a1a20",
+    "s": "#d4dae0",
+    "e": "#ffffff"
+   },
+   "cells": [
+    8,
+    7
+   ],
+   "gamePx": [
+    24,
+    21
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 10.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://nrm-fishbaselinux01.nrm.se/physiology/Pterapogon_kauderni",
+  "https://en.wikipedia.org/wiki/Banggai_cardinalfish"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Banggai_cardinalfish"
+ ],
+ "changed": "身體縮成 3 格高，黑色長背鰭、臀鰭和深叉尾往外伸，三條黑帶（一條過眼睛）。",
+ "unsure": "體高是估計。鰭邊的白點畫不下。",
+ "skipped": []
+}

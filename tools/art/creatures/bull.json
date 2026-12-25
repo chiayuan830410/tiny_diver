@@ -1,0 +1,91 @@
+{
+ "key": "bull",
+ "name": "低鰭真鯊",
+ "sci": "Carcharhinus leucas",
+ "lengthCm": 223.2,
+ "lengthKind": "max×0.62",
+ "targetLong": 93,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.17,
+  "wording": "沒有數字，只寫 stout、比同科一樣長的鯊魚寬又重；從同屬 0.13 往上估",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "estimate",
+  "source": "https://en.wikipedia.org/wiki/Bull_shark"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 223.2,
+   "rows": [
+    ".........................................................gg..................................",
+    ".........................................................ggg.................................",
+    ".........................................................gggg................................",
+    "gg.......................................................ggggg...............................",
+    "ggggg....................................................gggggg..............................",
+    ".gggggg..................................................gggggg..............................",
+    "..gggggg................................................gggggggg.............................",
+    "...ggggggg..............................................ggggggggg............................",
+    "...gggggggg............................................gggggggggg............................",
+    "....ggggggggg..........................................ggggggggggg...........................",
+    "......gggggggg.......................................dddddddddddddddddddddddddd..............",
+    ".......ggggggggg..............gg...............dddddddddddddddddddddddddddddddddddd..........",
+    "........ggggggggg.............ggg.........dddddddddddggggggggggggggggggggggggggdddddddd......",
+    ".........gggggggggg...........gggg...ddddddddddggggggggggggggggggggggggggggggggggggddddddd...",
+    "..........gggggggggg.........gggddddddddddgggggggggggggggggggggggggggggdgdgdgdgdgggggggdddd..",
+    "...........ggggggggggg....dddddddddddggggggggggggggggggggggggggggggggggdgdgdgdgdggggggkwwgdd.",
+    "............gggggggdddddddddddddgggggggggggggggggggggggggggggggggggggggdgdgdgdgdggggggkkwggdd",
+    "............gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdggggggkkkgggg",
+    ".............ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdgwwwwwwwwwwww",
+    ".............gggggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwddddddww",
+    ".............gggggggg........wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdwwwww..",
+    ".............ggggggg..........gggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.....",
+    ".............gggggg............gggg.....wwwwwwwwwwwwwwwwwwwwwwwwwwggggggggwwwwwwwwww.........",
+    ".............ggggg.............ggg........ggggwwwwwwwwwwwwwwwwwwwwgggggggwwwwwww.............",
+    ".............gggg..............gg.........gggggg....wwwwwwwwwwwwwgggggggww...................",
+    ".............ggg..............gg..........ggggg..................ggggggg.....................",
+    "............gg............................gggg..................ggggggg......................",
+    "...........................................gg...................gggggg.......................",
+    "...............................................................ggggggg.......................",
+    "...............................................................ggggg.........................",
+    "..............................................................ggggg..........................",
+    "..............................................................gggg...........................",
+    ".............................................................gggg............................",
+    ".............................................................ddg.............................",
+    "............................................................ddd.............................."
+   ],
+   "pal": {
+    "g": "#8c949a",
+    "d": "#6a7278",
+    "w": "#f2f3f1",
+    "k": "#14181c"
+   },
+   "cells": [
+    93,
+    35
+   ],
+   "gamePx": [
+    279,
+    105
+   ],
+   "hw": 139.5,
+   "hh": 52.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Bull_shark"
+ ],
+ "changed": "整隻重畫。粗壯、短圓吻、大三角背鰭、灰背白肚。",
+ "unsure": "體高 0.17 是估計。"
+}

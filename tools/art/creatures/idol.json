@@ -1,0 +1,107 @@
+{
+ "key": "idol",
+ "name": "角蝶魚",
+ "sci": "Zanclus cornutus",
+ "lengthCm": 21,
+ "lengthKind": "common",
+ "targetLong": 9,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.83,
+  "wording": "body depth 1 to 1.4 times in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fao.org/4/y0870e/y0870e29.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚（白天）",
+   "kind": "main",
+   "lengthCm": 21,
+   "rows": [
+    "ww.......",
+    "..ww.....",
+    "..kwwk...",
+    "k.kywwk..",
+    "wkkywweko",
+    "wkkywwkw.",
+    "k.kywwk..",
+    "..kkww...",
+    "...w....."
+   ],
+   "pal": {
+    "k": "#15151a",
+    "w": "#ffffff",
+    "y": "#ffd84a",
+    "o": "#ff8a00",
+    "e": "#b8a888"
+   },
+   "cells": [
+    9,
+    9
+   ],
+   "gamePx": [
+    27,
+    27
+   ],
+   "hw": 13.5,
+   "hh": 13.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "night",
+   "name": "晚上（黑變灰、白和黃變灰褐）",
+   "kind": "night",
+   "lengthCm": 21,
+   "rows": [
+    "ww.......",
+    "..ww.....",
+    "..kwwk...",
+    "k.kywwk..",
+    "wkkywweko",
+    "wkkywwkw.",
+    "k.kywwk..",
+    "..kkww...",
+    "...w....."
+   ],
+   "pal": {
+    "k": "#7c7c80",
+    "w": "#b4a48c",
+    "y": "#a89468",
+    "o": "#a8784c",
+    "e": "#26262a"
+   },
+   "cells": [
+    9,
+    9
+   ],
+   "gamePx": [
+    27,
+    27
+   ],
+   "hw": 13.5,
+   "hh": 13.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.fao.org/4/y0870e/y0870e29.pdf",
+  "https://www.fishbase.se/summary/Zanclus-cornutus.html",
+  "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/zanclidae/01.html",
+  "https://www.aquarium-larochelle.com/en/species-encyclopedia/moorish-idol/"
+ ],
+ "changed": "兩條黑帶、白、黃的順序照資料排，嘴尖一格橘；背鰭絲往後飄。眼睛在黑帶裡，用一格淺色表示。新增晚上的樣子。",
+ "unsure": "背鰭絲通常比身體還長，這裡縮短了，不然會超過 9 格。身長 21 公分在 FishBase 標的量法不清楚。"
+}

@@ -1,0 +1,120 @@
+{
+ "key": "f2_undulatedmoray",
+ "name": "波紋裸胸鯙",
+ "sci": "Gymnothorax undulatus",
+ "lengthCm": 93.0,
+ "lengthKind": "max",
+ "targetLong": 39,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.069,
+  "wording": "體高 10–19 in TL（取中間 14.5）",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://vliz.be/imisdocs/publications/320547.pdf"
+ },
+ "drawnBody": [
+  3,
+  39
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "深褐色型",
+   "kind": "main",
+   "lengthCm": 93.0,
+   "rows": [
+    "....nnnnwn.............................",
+    "..wnwnnnnnnnnn................nyyyy....",
+    "nnnnnwwnnnwnnnwnnnn.....nnwnnnnyyyehy..",
+    "..........nwwnnnwnnnwnnnnnnnwnyyyyeeyyy",
+    "..............nnnwwnnnwnwnnnnwdyyyyymmm",
+    "...................nnnnw........yyyyyy."
+   ],
+   "pal": {
+    "y": "#c8bc50",
+    "n": "#54381f",
+    "w": "#e4d4a4",
+    "d": "#38240f",
+    "e": "#080808",
+    "h": "#ffffff",
+    "m": "#8c8238"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    39,
+    6
+   ],
+   "gamePx": [
+    117,
+    18
+   ],
+   "hw": 58.5,
+   "hh": 9.0,
+   "floored": false,
+   "mouth": [
+    37,
+    4
+   ]
+  },
+  {
+   "id": "pale",
+   "name": "淺底型",
+   "kind": "morphs",
+   "lengthCm": 93.0,
+   "rows": [
+    "....nnnnwn.............................",
+    "..wnwnnnnnnnnn................nyyyy....",
+    "nnnnnwwnnnwnnnwnnnn.....nnwnnnnyyyehy..",
+    "..........nwwnnnwnnnwnnnnnnnwnyyyyeeyyy",
+    "..............nnnwwnnnwnwnnnnwdyyyyymmm",
+    "...................nnnnw........yyyyyy."
+   ],
+   "pal": {
+    "y": "#d4c868",
+    "n": "#8c7c68",
+    "w": "#f8f2e2",
+    "d": "#5c5040",
+    "e": "#080808",
+    "h": "#ffffff",
+    "m": "#9c9048"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    39,
+    6
+   ],
+   "gamePx": [
+    117,
+    18
+   ],
+   "hw": 58.5,
+   "hh": 9.0,
+   "floored": false,
+   "mouth": [
+    37,
+    4
+   ]
+  }
+ ],
+ "sources": [
+  "https://vliz.be/imisdocs/publications/320547.pdf",
+  "https://mexican-fish.com/undulated-moray/"
+ ],
+ "changed": "重畫：身體大幅變瘦，黃綠頭、褐底淡色波紋。",
+ "unsure": "頭故意畫大一點（5 格高）。紅海鯙類的文獻寫最大 100 公分，資料表是 150。",
+ "skipped": [
+  {
+   "look": "幼魚（鏈狀花紋較清楚）",
+   "reason": "沒查到這個樣子是多長，照規則不畫"
+  }
+ ]
+}

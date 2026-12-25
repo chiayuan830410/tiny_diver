@@ -1,0 +1,105 @@
+{
+ "key": "needle",
+ "name": "鱷形叉尾鶴鱵",
+ "sci": "Tylosurus crocodilus",
+ "lengthCm": 90.0,
+ "lengthKind": "common",
+ "targetLong": 38,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.08,
+  "wording": "體高 7.4–8.6% SL；頭長 30–34%、吻長 18% SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://fishesoftexas.org/taxa/tylosurus-crocodilus"
+ },
+ "drawnBody": [
+  3,
+  34
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 90.0,
+   "rows": [
+    "..t.....ttt...........................",
+    "..tt..ttbbbbbbbbbbbbbbbbbbbbeh........",
+    "..tttkggggggggggggggggggggggeejjjjjjjj",
+    "..tttkssssssssssssssssssssssssjjjjjj..",
+    ".ttt..ttss............................",
+    "ttt.....tt............................"
+   ],
+   "pal": {
+    "j": "#9cb4bc",
+    "b": "#24587c",
+    "s": "#e4eef4",
+    "t": "#38688c",
+    "k": "#101418",
+    "e": "#080808",
+    "h": "#ffffff",
+    "g": "#5c94b4"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    38,
+    6
+   ],
+   "gamePx": [
+    114,
+    18
+   ],
+   "hw": 57.0,
+   "hh": 9.0,
+   "floored": false
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（背鰭後段黑色高起）",
+   "kind": "age",
+   "lengthCm": 20,
+   "rows": [
+    ".kk.....",
+    "tkbbbejj",
+    ".tssssj.",
+    "tt......"
+   ],
+   "pal": {
+    "t": "#5c94b4",
+    "j": "#9cb4bc",
+    "b": "#24587c",
+    "s": "#e4eef4",
+    "k": "#101418",
+    "e": "#080808"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "約 20 公分以下有這片黑色，用上限 20 公分；換算剛好 8 格",
+   "cells": [
+    8,
+    4
+   ],
+   "gamePx": [
+    24,
+    12
+   ],
+   "hw": 12.0,
+   "hh": 6.0,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://fishesoftexas.org/taxa/tylosurus-crocodilus",
+  "https://www.fishbase.se/summary/977"
+ ],
+ "changed": "重畫：長嘴、細身體、下葉較長的叉尾。",
+ "unsure": "長度是標準體長（不含尾鰭），圖把尾鰭也算在裡面，所以會比真實小一點。",
+ "skipped": []
+}

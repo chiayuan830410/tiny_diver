@@ -1,0 +1,69 @@
+{
+ "key": "i1_coconutoctopus",
+ "name": "條紋蛸",
+ "sci": "Amphioctopus marginatus",
+ "lengthCm": 18.6,
+ "lengthKind": "max×0.62",
+ "lengthStated": 30,
+ "targetLong": 8,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": null,
+  "wording": "外套膜 10 公分、全長 30 公分（外套膜佔 1/3）；沒有坐著時的高度，圖的高寬是估計的",
+  "measuredAt": "",
+  "lengthMeasure": "TL",
+  "level": "estimate",
+  "source": "https://www.sealifebase.se/summary/Amphioctopus-marginatus.html",
+  "drawnBodyCells": 5
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "平常的褐色帶深色脈紋",
+   "kind": "main",
+   "lengthCm": 18.6,
+   "rows": [
+    "....nn..",
+    "ss.nnvn.",
+    "sssnvnkw",
+    "sssnnvnn",
+    ".mm.cn.c"
+   ],
+   "pal": {
+    "n": "#a0683e",
+    "v": "#44261a",
+    "c": "#d4e8f6",
+    "w": "#ffffff",
+    "k": "#0c0808",
+    "s": "#ecdcb4",
+    "m": "#a8916a"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": false,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [
+  "其他體色：來源沒寫樣子"
+ ],
+ "sources": [
+  "https://www.sealifebase.se/summary/Amphioctopus-marginatus.html",
+  "https://en.wikipedia.org/wiki/Amphioctopus_marginatus",
+  "https://en.wikipedia.org/wiki/Veined_octopus"
+ ],
+ "changed": "抱著一片貝殼，深色脈紋，腕下淺藍的吸盤。",
+ "unsure": "圖的長度包含抱著的貝殼。"
+}

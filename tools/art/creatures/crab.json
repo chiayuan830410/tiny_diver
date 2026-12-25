@@ -1,0 +1,73 @@
+{
+ "key": "crab",
+ "name": "紅斑瓢蟹",
+ "sci": "Carpilius maculatus",
+ "lengthCm": 11.16,
+ "lengthKind": "max",
+ "sizeTableCm": 18,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.73,
+  "wording": "頭胸甲長 45～90、寬 62.8～122 公釐，長÷寬約 0.72～0.74（這是從上面看的）；側面高度沒有來源",
+  "measuredAt": "頭胸甲長",
+  "lengthMeasure": "頭胸甲寬",
+  "level": "species",
+  "source": "https://crabs-japan.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=33874",
+  "targetCells": null,
+  "drawnCells": 2
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成體",
+   "kind": "main",
+   "lengthCm": 11.16,
+   "rows": [
+    "..k..k..",
+    ".crccrc.",
+    "rccrrccr",
+    "ccrccrcc",
+    "bbccccbb",
+    "b.b..b.b"
+   ],
+   "pal": {
+    "c": "#f4dcb4",
+    "r": "#d83028",
+    "b": "#d0a070",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://crabs-japan.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=33874"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Carpilius_maculatus"
+ ],
+ "changed": "正面看的螃蟹（沿用原本的視角）：奶油色底、紅斑、眼睛在上、腳在下。",
+ "unsure": "側面高度是估計。11 個斑只畫得下 3 個。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": null,
+  "depthDrawnCells": 3,
+  "changed": "正面看：黑眼睛、紅斑、兩邊的螯和腳。畫了 7 處紅斑（共 8 格），真的有 11 個。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "key": "flounder",
+ "name": "凹吻鮃",
+ "sci": "Bothus mancus",
+ "lengthCm": 31.62,
+ "lengthKind": "max",
+ "targetLong": 13,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.15,
+  "wording": "趴在沙上從旁邊看到的是身體厚度，沒有來源，估計。來源的體高 1.6–2 in SL 是從正上方看的寬度",
+  "measuredAt": "thickness",
+  "lengthMeasure": "SL",
+  "level": "estimate",
+  "source": "https://fao.org/4/y0870e/y0870e45.pdf"
+ },
+ "drawnBody": [
+  2,
+  13
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 31.62,
+   "rows": [
+    "......kw.kw..",
+    ".tdsbsdsssss.",
+    "tsbsdssbssbsd"
+   ],
+   "pal": {
+    "s": "#c8a878",
+    "d": "#806440",
+    "b": "#74b4e4",
+    "k": "#0c0a08",
+    "w": "#ffffff",
+    "t": "#a88c5c"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    13,
+    3
+   ],
+   "gamePx": [
+    39,
+    9
+   ],
+   "hw": 19.5,
+   "hh": 4.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://fao.org/4/y0870e/y0870e45.pdf"
+ ],
+ "changed": "從斜上方改成側面：薄薄一片貼著沙，兩隻眼睛凸在上面。",
+ "unsure": "厚度沒有來源，是估計。這樣畫很薄，可能不容易看見。雄魚長長的胸鰭絲沒畫。",
+ "skipped": []
+}

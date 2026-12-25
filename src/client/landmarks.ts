@@ -1,8 +1,8 @@
-// 大地形怎麼畫。每個地形分兩層：後層在潛水員後面，前層蓋在潛水員前面（游到後面就像鑽進去）。
+// 大地形怎麼畫（圖還沒照新的解析度重畫：這裡的座標是上一版的像素，畫在 oldart.ts 的小畫布上）。每個地形分兩層：後層在潛水員後面，前層蓋在潛水員前面（游到後面就像鑽進去）。
 // 實心範圍定義在 terrain.ts 的 LM_SOLID，改形狀時兩邊要一起改。
 import { Landmark } from '../terrain.js';
 import { hash } from '../util.js';
-import { ctx } from './view.js';
+import { ctx } from './oldart.js';
 
 export function drawLandmark(L: Landmark, front: boolean, cx: number, sy: number, t: number): void {
   const ox = L.x - cx;

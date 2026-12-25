@@ -1,0 +1,116 @@
+{
+ "key": "cobia",
+ "name": "海鱺",
+ "sci": "Rachycentron canadum",
+ "lengthCm": 124.0,
+ "lengthKind": "max×0.62",
+ "targetLong": 52,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.17,
+  "wording": "body depth 17–18% SL；日本國立科學博物館寫 5.6–8.0 in SL（＝12.5～18%）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://fishesoftexas.org/taxa/rachycentron-canadum"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 124.0,
+   "rows": [
+    "..........................nn........................",
+    ".nn......................nnnn.......................",
+    "..nn.................nnnnnnnn..n.n.n..n.............",
+    "..nnn..........nnnnnnnnnnnnnnnnnnnnnnnn.............",
+    "...nnnn.....nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.......",
+    "...nnnnnn..nnnnnnnnbbbbbbbbbbbbbbbbbbbbbbbbnnnnnnn..",
+    "....nnnnnbbbbbsssssssssssssssssssssssssssssssskennnn",
+    "....nnnnnbbnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnkkbbbb",
+    "...nnnnnn...wwwwwwbbbbbbbbbnnnnnnnnbnnnnnbbbbbbbnnn.",
+    "..nnnn.......nnnnnwwwwwwwwwwwwwwwwnnnnnwwwwwwww.....",
+    "..nn............nnnnnnnnwwwwwwwwwwwwwww.............",
+    ".n.................nnnnn............................",
+    "n....................nn............................."
+   ],
+   "pal": {
+    "b": "#6e5646",
+    "n": "#3e2e26",
+    "s": "#dcd6cc",
+    "w": "#f0ece2",
+    "e": "#ffffff",
+    "k": "#0c0806"
+   },
+   "cells": [
+    52,
+    13
+   ],
+   "gamePx": [
+    156,
+    39
+   ],
+   "hw": 78.0,
+   "hh": 19.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（黑白分明、圓尾）",
+   "kind": "age",
+   "lengthCm": 9.8,
+   "rows": [
+    "s.nnn...",
+    "nnwwwww.",
+    "nnnnnekn",
+    "nnwwwww.",
+    "s..nn..."
+   ],
+   "pal": {
+    "n": "#1c1512",
+    "w": "#f8eec8",
+    "s": "#f6e08c",
+    "k": "#000000",
+    "e": "#ffffff"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "hw": 12.0,
+   "hh": 7.5,
+   "floored": true,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "孵化 59 天的幼魚平均 9.8 公分（6.9～12），黑底、兩條白金色帶、尾鰭邊淡黃",
+   "source": "https://www.st.nmfs.noaa.gov/spo/SPO/tr82.pdf"
+  }
+ ],
+ "skipped": [
+  {
+   "look": "產卵時的淺色縱紋",
+   "reason": "會快速變的體色，樣子清單沒有列"
+  }
+ ],
+ "sources": [
+  "https://fishesoftexas.org/taxa/rachycentron-canadum",
+  "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/rachycentridae/01.html",
+  "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/cobia/",
+  "https://www.fishbase.se/summary/Rachycentron-canadum.html",
+  "https://www.st.nmfs.noaa.gov/spo/SPO/tr82.pdf"
+ ],
+ "changed": "整隻重畫。扁頭、一排短背棘、體側一條淺帶夾在深色帶中間、彎月尾。補畫幼魚。",
+ "unsure": "FishBase 有常見體長 110 公分，大小檔用的是最大 200 × 0.62 ＝ 124。"
+}

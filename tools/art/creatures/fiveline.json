@@ -1,0 +1,60 @@
+{
+ "key": "fiveline",
+ "name": "五線笛鯛",
+ "sci": "Lutjanus quinquelineatus",
+ "lengthCm": 23.56,
+ "lengthKind": "max×0.62",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.385,
+  "wording": "greatest body depth 2.3 to 2.9 times in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fao.org/docrep/pdf/009/ac481e/ac481e29.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 23.56,
+   "rows": [
+    "..yyyyy...",
+    "y.bbbbbbb.",
+    "yyykyyyyky",
+    "y.bbbbbbb.",
+    "...y.yyy.."
+   ],
+   "pal": {
+    "y": "#ffd400",
+    "b": "#4ab4ff",
+    "k": "#101018"
+   },
+   "cells": [
+    10,
+    5
+   ],
+   "gamePx": [
+    30,
+    15
+   ],
+   "hw": 15.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.fao.org/docrep/pdf/009/ac481e/ac481e29.pdf",
+  "https://fishesofaustralia.net.au/home/species/563"
+ ],
+ "changed": "黃底、藍縱線、後上方一格黑斑、黃肚子。跟四線笛鯛的差別：有黑斑、肚子是黃的。",
+ "unsure": "五條藍線在 3 格高的身體上只放得下兩條。FAO 寫肚子亮黃，遊戲規則寫腹部淡色，兩邊不合，照 FAO 畫黃色。"
+}

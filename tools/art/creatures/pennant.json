@@ -1,0 +1,76 @@
+{
+ "key": "pennant",
+ "name": "金口馬夫魚",
+ "sci": "Heniochus chrysostomus",
+ "lengthCm": 11.16,
+ "lengthKind": "max",
+ "sizeTableCm": 18,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.645,
+  "wording": "體高 1.5～1.6 in SL（取中間值換算 0.65）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.org/physiology/Heniochus_chrysostomus",
+  "targetCells": 2.6,
+  "drawnCells": 3
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 11.16,
+   "rows": [
+    ".ww.....",
+    "...ww...",
+    "..ywnwn.",
+    "y.nwnwky",
+    "yynwnwn.",
+    "..wnwn..",
+    "...nn..."
+   ],
+   "pal": {
+    "n": "#5a3824",
+    "w": "#ffffff",
+    "y": "#ffcc28",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    7
+   ],
+   "gamePx": [
+    24,
+    21
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 10.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.org/physiology/Heniochus_chrysostomus"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Heniochus_chrysostomus"
+ ],
+ "changed": "白底、斜的深褐帶、黃吻黃尾、白色長背鰭。",
+ "unsure": "三條斜帶在 5 格裡只能用錯開的褐色格表示。",
+ "skipped": [
+  "幼魚：沒有查到身長"
+ ],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 4.2,
+  "depthDrawnCells": 4,
+  "changed": "三條深褐帶、黃吻黃尾、往後飄的白色長背鰭。帶子只在最下面往後錯一格，斜度比真的小。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

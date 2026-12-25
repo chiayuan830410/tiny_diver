@@ -1,0 +1,57 @@
+{
+ "key": "cuke",
+ "name": "黑海參",
+ "sci": "Holothuria atra",
+ "lengthCm": 20,
+ "lengthKind": "common",
+ "targetLong": 8,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": null,
+  "wording": "來源只寫 cylindrical, elongate, with rounded ends；畫成約長的 1/4，是估計",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "estimate",
+  "source": "https://www.sealifebase.se/summary/Holothuria-atra.html"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成體（背上沾沙）",
+   "kind": "main",
+   "lengthCm": 20,
+   "rows": [
+    ".kskhsk.",
+    "kkkkkkkk"
+   ],
+   "pal": {
+    "k": "#1e1a1a",
+    "s": "#b8a078",
+    "h": "#443c3a"
+   },
+   "cells": [
+    8,
+    2
+   ],
+   "gamePx": [
+    24,
+    6
+   ],
+   "hw": 12.0,
+   "hh": 3.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.sealifebase.se/summary/Holothuria-atra.html",
+  "https://sea-cucumbers.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=28119"
+ ],
+ "changed": "從 4 層變成 2 格高的長條，背上幾塊沾的沙。",
+ "unsure": "粗細沒有可靠的數字：SeaLifeBase 寫寬 10 公分，沒說是多長的個體，也跟長條形的描述對不上，沒有採用。"
+}

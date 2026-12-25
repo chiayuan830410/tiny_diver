@@ -1,0 +1,73 @@
+{
+ "key": "firegoby",
+ "name": "絲鰭線塘鱧",
+ "sci": "Nemateleotris magnifica",
+ "lengthCm": 5.58,
+ "lengthKind": "max",
+ "lengthSource": "src/sizes.ts",
+ "lengthNote": "最大 9 公分 × 0.62",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.215,
+  "wording": "depth of body 4.4-4.9 in SL（取中間值）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://fishbase.se/physiology/Nemateleotris_magnifica"
+ },
+ "drawnBody": {
+  "height": 2,
+  "length": 7,
+  "ratio": 0.29
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 5.58,
+   "rows": [
+    "......w.",
+    "......w.",
+    ".ro..w..",
+    "rroowww.",
+    "rroowwky",
+    ".ro....."
+   ],
+   "pal": {
+    "w": "#fbf6e8",
+    "y": "#f8dc58",
+    "o": "#ff8c3c",
+    "r": "#c82c30",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://fishbase.se/physiology/Nemateleotris_magnifica",
+  "https://fishesofaustralia.net.au/home/species/2943"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Nemateleotris_magnifica"
+ ],
+ "changed": "身體細長，前半白、後半橘到紅，第一背鰭一根長絲豎起來。",
+ "unsure": "資料換算是 1.5 格，畫 2 格。背鰭長絲真的可以到標準長的 1.4 倍，這裡畫短了。",
+ "skipped": []
+}

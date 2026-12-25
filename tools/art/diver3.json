@@ -1,0 +1,216 @@
+{
+ "cell": 3,
+ "suitChars": [
+  "b",
+  "B"
+ ],
+ "pal": {
+  "b": "#e04040",
+  "B": "#a82c2c",
+  "k": "#14141c",
+  "m": "#6cc8f4",
+  "w": "#ffffff",
+  "s": "#f4c090",
+  "h": "#26222c",
+  "v": "#3a3c4c",
+  "t": "#8e96a6",
+  "T": "#d8dce6",
+  "f": "#f4f6fa",
+  "F": "#a4b0c4"
+ },
+ "swim": [
+  [
+   "ffff.............................",
+   "fffffff..........................",
+   "..fffffkbb...............hhhhh...",
+   "......fkbbb.....ttttttt.hhhhhhh..",
+   "FFFF...bbbb..tttTTTTTTkkhhhhhhhh.",
+   "FFFFFFF.bbbb.TTTTTTttt.khhhkkkkkk",
+   "...FFFFkBbbb.tttttvvvv.khsskwmmmk",
+   ".......kBBbbbbvvvvbbvvbkhsskmmkmk",
+   "........BBBbbbvvbbbbvvbbksskmmmkk",
+   "..........BBbbvvbbbbvvbbkssskkkk.",
+   "............BBvvbbbbvvbbbkkkkTk..",
+   "..............BvvvvvvBbbb.ssskk..",
+   "....................BBbbbbbvsss..",
+   "......................BBBBBvsss.."
+  ],
+  [
+   ".................................",
+   ".................................",
+   ".........................hhhhh...",
+   "................ttttttt.hhhhhhh..",
+   ".............tttTTTTTTkkhhhhhhhh.",
+   ".............TTTTTTttt.khhhkkkkkk",
+   ".............tttttvvvv.khsskwmmmk",
+   "FFFF......bbbbvvvvbbvvbkhsskmmkmk",
+   "FFFFFFFkBbbbbbvvbbbbvvbbksskmmmkk",
+   "..ffffFkbbbbbbvvbbbbvvbbkssskkkk.",
+   "fffffffkbbbBBBvvbbbbvvbbbkkkkTk..",
+   "ffff..BBBB....BvvvvvvBbbb.ssskk..",
+   "....................BBbbbbbvsss..",
+   "......................BBBBBvsss.."
+  ]
+ ],
+ "stand": [
+  ".........hhhhh.......",
+  "........hhhhhhh......",
+  ".......khhhhhhhh.....",
+  ".......khhhkkkkkk....",
+  ".......khsskwmmmk....",
+  ".......khsskmmkmk....",
+  "........ksskmmmkk....",
+  "..kk....kssskkkk.....",
+  ".tttkkkkkkkkkTk......",
+  "tTTttbbbbbssskk......",
+  "tTTttvvbbbbbvv.......",
+  "tTTttvvBbbbbbvv......",
+  "tTTttvbBbbbbbbvsss...",
+  "tTTttvbBbbbbbbvsss...",
+  "tTTttvbBBBBBBBvsss...",
+  "tTTttvvbbbbbbvv......",
+  "tTTttvvbbbbbbvv......",
+  "tTTttvvvvvvvvvv......",
+  ".ttt.bbbbbbbbbb......",
+  ".....BBBBBbbbbb......",
+  ".....BBBBBbbbbb......",
+  ".....BBBB.bbbbb......",
+  ".....BBBB..bbbb......",
+  ".....BBBB..bbbb......",
+  ".....BBBB..bbbb......",
+  ".....kkkk..kkkk......",
+  ".....FFFF..ffff......",
+  ".....FFFFF.fffff.....",
+  "....FFFFFFFfffffffff.",
+  "....FFFFFFFffffffffff"
+ ],
+ "bubbles": [
+  "....mm.",
+  "....wm.",
+  ".......",
+  "..mm...",
+  "..wm...",
+  ".......",
+  ".m....."
+ ],
+ "bubblesOffset": [
+  26,
+  -6
+ ],
+ "bubblesOffsetWithCrown": [
+  31,
+  -7
+ ],
+ "crown": {
+  "rows": [
+   "y..y..y",
+   "yy.y.yy",
+   "yyyryyy",
+   "YYYYYYY"
+  ],
+  "pal": {
+   "y": "#ffd83c",
+   "Y": "#c8901c",
+   "r": "#e8344c"
+  },
+  "offsetSwim": [
+   24,
+   -2
+  ],
+  "offsetStand": [
+   8,
+   -4
+  ]
+ },
+ "coach": {
+  "pal": {
+   "b": "#ffd400",
+   "B": "#c08a00",
+   "t": "#a82430",
+   "T": "#e23b3b",
+   "f": "#14141c",
+   "F": "#5a5e74"
+  },
+  "swim": [
+   [
+    "ffff.............................",
+    "fffffff..........................",
+    "..fffffkbb...............hhhhh...",
+    "......fkbbb.....ttttttt.hhhhhhh..",
+    "FFFF...bbbb..tttTTTTTTkkhhhhhhhh.",
+    "FFFFFFF.bbbb.TTTTTTttt.khhhkkkkkk",
+    "...FFFFkBbbb.tttttvvvv.khsskwmmmk",
+    ".......kBBbbbbvvvvbbvvbkhsskmmkmk",
+    "........BBBbbbvvbbbbvvbbksskmmmkk",
+    "..........BBbbvvbbbbvvbbkssskkkk.",
+    "............BBvvbbbbvvbbbkkkkTk..",
+    "..............wwwwwTvBbbb.ssskk..",
+    "..............wkkkwTBBbbbbbvsss..",
+    "..............wwwwwk..BBBBBvsss.."
+   ],
+   [
+    ".................................",
+    ".................................",
+    ".........................hhhhh...",
+    "................ttttttt.hhhhhhh..",
+    ".............tttTTTTTTkkhhhhhhhh.",
+    ".............TTTTTTttt.khhhkkkkkk",
+    ".............tttttvvvv.khsskwmmmk",
+    "FFFF......bbbbvvvvbbvvbkhsskmmkmk",
+    "FFFFFFFkBbbbbbvvbbbbvvbbksskmmmkk",
+    "..ffffFkbbbbbbvvbbbbvvbbkssskkkk.",
+    "fffffffkbbbBBBvvbbbbvvbbbkkkkTk..",
+    "ffff..BBBB....wwwwwTvBbbb.ssskk..",
+    "..............wkkkwTBBbbbbbvsss..",
+    "..............wwwwwk..BBBBBvsss.."
+   ]
+  ],
+  "stand": [
+   ".........hhhhh.......",
+   "........hhhhhhh......",
+   ".......khhhhhhhh.....",
+   ".......khhhkkkkkk....",
+   ".......khsskwmmmk....",
+   ".......khsskmmkmk....",
+   "........ksskmmmkk....",
+   "..kk....kssskkkk.....",
+   ".tttkkkkkkkkkTk......",
+   "tTTttbbbbbssskkwwwwwT",
+   "tTTttvvbbbbbvv.wkkkwT",
+   "tTTttvvBbbbbbvvwwwwwT",
+   "tTTttvbBbbbbbbvsskkwk",
+   "tTTttvbBbbbbbbvsssww.",
+   "tTTttvbBBBBBBBvsssww.",
+   "tTTttvvbbbbbbvv......",
+   "tTTttvvbbbbbbvv......",
+   "tTTttvvvvvvvvvv......",
+   ".ttt.bbbbbbbbbb......",
+   ".....BBBBBbbbbb......",
+   ".....BBBBBbbbbb......",
+   ".....BBBB.bbbbb......",
+   ".....BBBB..bbbb......",
+   ".....BBBB..bbbb......",
+   ".....BBBB..bbbb......",
+   ".....kkkk..kkkk......",
+   ".....FFFF..ffff......",
+   ".....FFFFF.fffff.....",
+   "....FFFFFFFfffffffff.",
+   "....FFFFFFFffffffffff"
+  ]
+ },
+ "colours": [
+  "#ff5b5b",
+  "#4fc3ff",
+  "#7be36b",
+  "#ffb347",
+  "#d78bff",
+  "#ffffff"
+ ],
+ "notes": [
+  "所有圖面朝右；面朝左時整張鏡像，疊圖的 x 要換成「身體寬 − x − 疊圖寬」。offset 都是疊圖左上角相對身體左上角的格數。",
+  "衣服陰影 B = 衣服色每個色版 × 0.6；教練的陰影固定用 coach.pal 的值。coach.pal 只列和 pal 不同的字母。",
+  "和原本第 3 款相比只換了幾格顏色、輪廓沒動：腳踝加黑色束帶（白蛙鞋對白衣）、手腕加深色袖口（膚色對橘衣）。",
+  "有皇冠時泡泡改用 bubblesOffsetWithCrown，才不會和皇冠疊在一起。",
+  "教練的形狀差異：寫字板附紅筆，游泳時掛腰下，站著時拿在手上。"
+ ]
+}

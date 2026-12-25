@@ -1,0 +1,102 @@
+{
+ "key": "emperor",
+ "name": "背紋蓋刺魚",
+ "sci": "Pomacanthus imperator",
+ "lengthCm": 24.8,
+ "lengthKind": "max×0.62",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.59,
+  "wording": "Body depth 1.6-1.8 in standard length",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://fao.org/docrep/pdf/006/ad471e/ad471e39.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 24.8,
+   "rows": [
+    ".bbbbbb...",
+    ".byyyyyy..",
+    ".bbbbbbnw.",
+    "ooyyyyyenw",
+    "oobbbbnnww",
+    ".byyyynww.",
+    ".bbbbbb..."
+   ],
+   "pal": {
+    "y": "#f2d23a",
+    "b": "#3346b4",
+    "n": "#0e0f26",
+    "w": "#cfe0f2",
+    "o": "#ffa218",
+    "e": "#6fb0ff"
+   },
+   "cells": [
+    10,
+    7
+   ],
+   "gamePx": [
+    30,
+    21
+   ],
+   "hw": 15.0,
+   "hh": 10.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（藍底白圈紋）",
+   "kind": "age",
+   "lengthCm": 6.5,
+   "rows": [
+    "..nnnn..",
+    "bnwwwnb.",
+    "bwnnnwkb",
+    "bwnbnwnb",
+    "bnwwwnb.",
+    "..nnnn.."
+   ],
+   "pal": {
+    "n": "#101c54",
+    "w": "#f4f8ff",
+    "b": "#4a8cf0",
+    "k": "#05060f"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "hw": 12.0,
+   "hh": 9.0,
+   "floored": true,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "來源寫 1～12 公分，取中間"
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://fao.org/docrep/pdf/006/ad471e/ad471e39.pdf",
+  "https://www.fishbase.se/summary/Pomacanthus-imperator.html",
+  "https://fishesofaustralia.net.au/home/species/653",
+  "https://doris.ffessm.fr/Especes/Pomacanthus-imperator-Poisson-ange-empereur-768"
+ ],
+ "changed": "黃藍橫條各一格寬、淺藍嘴、黑眼罩、橘黃尾。幼魚的白圈畫成一個圈；幼魚 8×6 格，直接用小魚比較圖裡「最小 8 格」那一張。",
+ "unsure": "最大 40 公分是標準長（不含尾鰭），照用沒換算。幼魚保底 8 格。"
+}

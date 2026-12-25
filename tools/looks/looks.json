@@ -1,0 +1,1624 @@
+{
+ "angelb": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "anthias": {
+  "main": {
+   "type": "main"
+  },
+  "male": {
+   "type": "sex",
+   "share": 0.12
+  }
+ },
+ "bait": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "banggai": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "banner": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "bat": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "bcuda": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "bfly": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "bicolor": {
+  "main": {
+   "type": "main",
+   "share": 0.29
+  },
+  "initial-female": {
+   "type": "sex",
+   "share": 0.71
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "bicolorangel": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "bigeye": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "birdwrasse": {
+  "main": {
+   "type": "main"
+  },
+  "female": {
+   "type": "sex"
+  }
+ },
+ "blotchedray": {
+  "main": {
+   "type": "main"
+  },
+  "grey-brown": {
+   "type": "morph"
+  }
+ },
+ "bluedevil": {
+  "main": {
+   "type": "main"
+  },
+  "male": {
+   "type": "sex"
+  }
+ },
+ "bluefin": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "bluering": {
+  "main": {
+   "type": "main"
+  },
+  "alarm": {
+   "type": "state",
+   "state": true
+  }
+ },
+ "bluetang": {
+  "main": {
+   "type": "main"
+  },
+  "indian-ocean": {
+   "type": "morph"
+  },
+  "juvenile": {
+   "type": "age"
+  },
+  "night": {
+   "type": "state",
+   "when": "night"
+  }
+ },
+ "bluewhale": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "bohar": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "box": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "btip": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "bull": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "bullethead": {
+  "main": {
+   "type": "main"
+  },
+  "initial": {
+   "type": "sex"
+  }
+ },
+ "bump": {
+  "main": {
+   "type": "main",
+   "share": 0.994
+  },
+  "juvenile": {
+   "type": "age",
+   "share": 0.006
+  }
+ },
+ "cardinal": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "catfish": {
+  "main": {
+   "type": "main"
+  },
+  "large-adult": {
+   "type": "age"
+  }
+ },
+ "clam": {
+  "main": {
+   "type": "main",
+   "share": 0.31
+  },
+  "brown": {
+   "type": "morph",
+   "share": 0.69
+  },
+  "green": {
+   "type": "morph"
+  }
+ },
+ "clarkii": {
+  "main": {
+   "type": "main"
+  },
+  "dark": {
+   "type": "morph",
+   "share": 0.29
+  },
+  "whitetail": {
+   "type": "sex"
+  }
+ },
+ "cleaner": {
+  "main": {
+   "type": "main"
+  },
+  "juv": {
+   "type": "age"
+  }
+ },
+ "clown": {
+  "main": {
+   "type": "main"
+  },
+  "black": {
+   "type": "morph"
+  }
+ },
+ "cobia": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "cone": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "convict": {
+  "main": {
+   "type": "main"
+  },
+  "hawaii": {
+   "type": "morph"
+  },
+  "settler": {
+   "type": "age"
+  }
+ },
+ "coralbeauty": {
+  "main": {
+   "type": "main"
+  },
+  "faint": {
+   "type": "morph"
+  }
+ },
+ "coraltrout": {
+  "main": {
+   "type": "main"
+  },
+  "olive-brown": {
+   "type": "morph"
+  }
+ },
+ "cornet": {
+  "main": {
+   "type": "main"
+  },
+  "night": {
+   "type": "state",
+   "when": "night"
+  }
+ },
+ "cots": {
+  "main": {
+   "type": "main"
+  },
+  "green-yellow": {
+   "type": "morph"
+  },
+  "red-grey": {
+   "type": "morph"
+  }
+ },
+ "cowfish": {
+  "main": {
+   "type": "main"
+  },
+  "olive": {
+   "type": "morph"
+  },
+  "orange": {
+   "type": "morph"
+  }
+ },
+ "cowrie": {
+  "main": {
+   "type": "main"
+  },
+  "shell": {
+   "type": "morph"
+  },
+  "dark": {
+   "type": "morph"
+  },
+  "pale": {
+   "type": "morph"
+  }
+ },
+ "crab": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "crinoid": {
+  "main": {
+   "type": "main"
+  },
+  "pale": {
+   "type": "morph"
+  },
+  "black": {
+   "type": "morph"
+  },
+  "multi": {
+   "type": "morph"
+  }
+ },
+ "crocodile": {
+  "main": {
+   "type": "main"
+  },
+  "grey-green": {
+   "type": "morph"
+  }
+ },
+ "ctrig": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "cuda": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "cuke": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "cuttle": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "dancer": {
+  "main": {
+   "type": "main"
+  },
+  "red": {
+   "type": "morph"
+  },
+  "yellow": {
+   "type": "morph"
+  }
+ },
+ "dogtooth": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "dolphin": {
+  "main": {
+   "type": "main"
+  },
+  "eastern": {
+   "type": "morph"
+  }
+ },
+ "domino": {
+  "main": {
+   "type": "main"
+  },
+  "juv": {
+   "type": "age"
+  }
+ },
+ "eagle": {
+  "main": {
+   "type": "main"
+  },
+  "blackish": {
+   "type": "morph"
+  }
+ },
+ "emperor": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "f2_undulatedmoray": {
+  "main": {
+   "type": "main"
+  },
+  "pale": {
+   "type": "morph"
+  }
+ },
+ "falsecleaner": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "farmer": {
+  "main": {
+   "type": "main"
+  },
+  "court": {
+   "type": "sex"
+  }
+ },
+ "firegoby": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "fiveline": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "flounder": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "flying": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "foxface": {
+  "main": {
+   "type": "main"
+  },
+  "alarm": {
+   "type": "state",
+   "state": true
+  }
+ },
+ "frog": {
+  "main": {
+   "type": "main"
+  },
+  "orange": {
+   "type": "morph"
+  },
+  "red": {
+   "type": "morph"
+  },
+  "green": {
+   "type": "morph"
+  },
+  "black": {
+   "type": "morph"
+  }
+ },
+ "fusilier": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "geel": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "ghostpipe": {
+  "main": {
+   "type": "main"
+  },
+  "black": {
+   "type": "morph"
+  },
+  "clear": {
+   "type": "morph"
+  }
+ },
+ "giantgr": {
+  "main": {
+   "type": "main"
+  },
+  "subadult": {
+   "type": "age"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "glass": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "goat": {
+  "main": {
+   "type": "main"
+  },
+  "night": {
+   "type": "state",
+   "when": "night"
+  },
+  "indian-mimic": {
+   "type": "morph"
+  }
+ },
+ "goby": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "golden": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "greathammer": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "greenchromis": {
+  "main": {
+   "type": "main"
+  },
+  "breeding": {
+   "type": "sex"
+  }
+ },
+ "grey": {
+  "main": {
+   "type": "main"
+  },
+  "white-dorsal-edge": {
+   "type": "morph"
+  }
+ },
+ "grouper": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "gt": {
+  "main": {
+   "type": "main",
+   "share": 0.58
+  },
+  "dark-male": {
+   "type": "sex",
+   "share": 0.42
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "gurnard": {
+  "main": {
+   "type": "main"
+  },
+  "spread": {
+   "type": "state",
+   "state": true
+  }
+ },
+ "hammer": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "harlequinsweet": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "hawksbill": {
+  "main": {
+   "type": "main",
+   "share": 0.33
+  },
+  "black-speckled": {
+   "type": "morph",
+   "share": 0.25
+  },
+  "red-brown-cloud": {
+   "type": "morph",
+   "share": 0.2
+  },
+  "red-algae": {
+   "type": "morph",
+   "share": 0.1
+  },
+  "adult-dark": {
+   "type": "age",
+   "share": 0.12
+  }
+ },
+ "hermit": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "honeycomb": {
+  "main": {
+   "type": "main"
+  },
+  "dark-net": {
+   "type": "morph"
+  }
+ },
+ "humbug": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "humpback": {
+  "main": {
+   "type": "main"
+  },
+  "black": {
+   "type": "morph"
+  }
+ },
+ "i1_bandedcoral": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "i1_boxer": {
+  "main": {
+   "type": "main"
+  },
+  "orange": {
+   "type": "morph"
+  }
+ },
+ "i1_coconutoctopus": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "i1_emperorshrimp": {
+  "main": {
+   "type": "main"
+  },
+  "white": {
+   "type": "morph"
+  },
+  "yellow": {
+   "type": "morph"
+  }
+ },
+ "i1_flamboyant": {
+  "main": {
+   "type": "main"
+  },
+  "alarm": {
+   "type": "state",
+   "state": true
+  }
+ },
+ "i1_harlequin": {
+  "main": {
+   "type": "main"
+  },
+  "red": {
+   "type": "morph"
+  },
+  "brown": {
+   "type": "morph"
+  }
+ },
+ "i1_mimicoctopus": {
+  "main": {
+   "type": "main"
+  },
+  "plain-brown": {
+   "type": "morph"
+  }
+ },
+ "i1_nautilus": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "i1_porcelain": {
+  "main": {
+   "type": "main"
+  },
+  "purple": {
+   "type": "morph"
+  }
+ },
+ "i2_chocchip": {
+  "main": {
+   "type": "main"
+  },
+  "tan": {
+   "type": "morph"
+  },
+  "orange": {
+   "type": "morph"
+  }
+ },
+ "i2_cushion": {
+  "main": {
+   "type": "main"
+  },
+  "green-brown": {
+   "type": "morph"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "i2_fireurchin": {
+  "main": {
+   "type": "main"
+  },
+  "brown": {
+   "type": "morph"
+  },
+  "purple": {
+   "type": "morph"
+  },
+  "orange": {
+   "type": "morph"
+  }
+ },
+ "i2_giantclam": {
+  "main": {
+   "type": "main"
+  },
+  "green": {
+   "type": "morph"
+  },
+  "blue-purple": {
+   "type": "morph"
+  }
+ },
+ "i2_slatepencil": {
+  "main": {
+   "type": "main"
+  },
+  "brown": {
+   "type": "morph"
+  },
+  "purple": {
+   "type": "morph"
+  },
+  "night": {
+   "type": "state",
+   "when": "night"
+  }
+ },
+ "i3_annaslug": {
+  "main": {
+   "type": "main"
+  },
+  "grey": {
+   "type": "morph"
+  }
+ },
+ "i3_chironex": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "i3_kubaryana": {
+  "main": {
+   "type": "main"
+  },
+  "bumps": {
+   "type": "morph"
+  },
+  "pink": {
+   "type": "morph"
+  }
+ },
+ "i3_magnifica": {
+  "main": {
+   "type": "main"
+  },
+  "white": {
+   "type": "morph"
+  },
+  "darkred": {
+   "type": "morph"
+  },
+  "blue": {
+   "type": "morph"
+  },
+  "green": {
+   "type": "morph"
+  }
+ },
+ "i3_mastigias": {
+  "main": {
+   "type": "main"
+  },
+  "blue": {
+   "type": "morph"
+  }
+ },
+ "i3_physalia": {
+  "main": {
+   "type": "main"
+  },
+  "purple": {
+   "type": "morph"
+  },
+  "pink": {
+   "type": "morph"
+  }
+ },
+ "i3_quadricolor": {
+  "main": {
+   "type": "main"
+  },
+  "red": {
+   "type": "morph"
+  }
+ },
+ "i3_triton": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "idol": {
+  "main": {
+   "type": "main"
+  },
+  "night": {
+   "type": "state",
+   "when": "night"
+  }
+ },
+ "jack": {
+  "main": {
+   "type": "main",
+   "share": 0.97
+  },
+  "courting-male": {
+   "type": "sex",
+   "share": 0.03
+  }
+ },
+ "jelly": {
+  "main": {
+   "type": "main"
+  },
+  "pink": {
+   "type": "morph"
+  }
+ },
+ "koran": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "kuda": {
+  "main": {
+   "type": "main"
+  },
+  "yellow": {
+   "type": "morph"
+  },
+  "cream": {
+   "type": "morph"
+  },
+  "reddish": {
+   "type": "morph"
+  }
+ },
+ "leaf": {
+  "main": {
+   "type": "main"
+  },
+  "white": {
+   "type": "morph"
+  },
+  "pink": {
+   "type": "morph"
+  },
+  "red": {
+   "type": "morph"
+  },
+  "brown": {
+   "type": "morph"
+  },
+  "green": {
+   "type": "morph"
+  }
+ },
+ "lemon": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "linedsurgeon": {
+  "main": {
+   "type": "main"
+  },
+  "excited": {
+   "type": "state",
+   "state": true
+  },
+  "night": {
+   "type": "state",
+   "when": "night"
+  }
+ },
+ "lion": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "lobster": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "longnose": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "longnosehawk": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "lyretail": {
+  "main": {
+   "type": "main"
+  },
+  "yellow-brown": {
+   "type": "morph"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "mahi": {
+  "main": {
+   "type": "main"
+  },
+  "female": {
+   "type": "sex"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "mandarin": {
+  "main": {
+   "type": "main"
+  },
+  "female": {
+   "type": "sex"
+  },
+  "red": {
+   "type": "morph"
+  }
+ },
+ "manta": {
+  "main": {
+   "type": "main",
+   "share": 0.892
+  },
+  "black": {
+   "type": "morph",
+   "share": 0.108
+  }
+ },
+ "mantis": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "mappuffer": {
+  "main": {
+   "type": "main"
+  },
+  "dark": {
+   "type": "morph"
+  }
+ },
+ "maroon": {
+  "main": {
+   "type": "main"
+  },
+  "male": {
+   "type": "sex"
+  },
+  "yellowbar": {
+   "type": "morph"
+  }
+ },
+ "mobula": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "mola": {
+  "main": {
+   "type": "main"
+  },
+  "brown": {
+   "type": "morph"
+  }
+ },
+ "moonwrasse": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "moray": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "mousegr": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "n42_oceanicmanta": {
+  "main": {
+   "type": "main",
+   "share": 0.986
+  },
+  "black": {
+   "type": "morph",
+   "share": 0.014
+  }
+ },
+ "napo": {
+  "main": {
+   "type": "main"
+  },
+  "female": {
+   "type": "sex"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "needle": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "nurse": {
+  "main": {
+   "type": "main"
+  },
+  "red-brown": {
+   "type": "morph"
+  },
+  "grey-brown": {
+   "type": "morph"
+  }
+ },
+ "octopus": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "orangespine": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "orca": {
+  "main": {
+   "type": "main",
+   "share": 0.964
+  },
+  "calf": {
+   "type": "age",
+   "share": 0.036
+  }
+ },
+ "ornate": {
+  "main": {
+   "type": "main"
+  },
+  "night": {
+   "type": "state",
+   "when": "night"
+  }
+ },
+ "paintedfrog": {
+  "main": {
+   "type": "main"
+  },
+  "green": {
+   "type": "morph"
+  },
+  "white": {
+   "type": "morph"
+  },
+  "red": {
+   "type": "morph"
+  },
+  "black": {
+   "type": "morph"
+  }
+ },
+ "parrot": {
+  "main": {
+   "type": "main"
+  },
+  "initial-female": {
+   "type": "sex"
+  }
+ },
+ "peacock": {
+  "main": {
+   "type": "main"
+  },
+  "no-bars": {
+   "type": "morph"
+  }
+ },
+ "pennant": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "picasso": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "pinkskunk": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "pinnatus": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "porc": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "pshrimp": {
+  "main": {
+   "type": "main"
+  },
+  "purple": {
+   "type": "morph"
+  },
+  "pale": {
+   "type": "morph"
+  }
+ },
+ "puffer": {
+  "main": {
+   "type": "main"
+  },
+  "yellow": {
+   "type": "morph"
+  }
+ },
+ "purpleanthias": {
+  "main": {
+   "type": "main"
+  },
+  "male": {
+   "type": "sex"
+  }
+ },
+ "pyramid": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "raccoon": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "ray": {
+  "main": {
+   "type": "main"
+  },
+  "grey-brown": {
+   "type": "morph"
+  }
+ },
+ "regal": {
+  "main": {
+   "type": "main"
+  },
+  "yellow": {
+   "type": "morph"
+  }
+ },
+ "remora": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "ribbon": {
+  "main": {
+   "type": "main"
+  },
+  "female": {
+   "type": "sex"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "ringedpipe": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "rtooth": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "saddle": {
+  "main": {
+   "type": "main"
+  },
+  "dark": {
+   "type": "morph"
+  }
+ },
+ "saddlebfly": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "sail": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "sailfin": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "scorp": {
+  "main": {
+   "type": "main"
+  },
+  "orange": {
+   "type": "morph"
+  }
+ },
+ "seaapple": {
+  "main": {
+   "type": "main"
+  },
+  "red": {
+   "type": "morph"
+  },
+  "blue": {
+   "type": "morph"
+  }
+ },
+ "sergeant": {
+  "main": {
+   "type": "main"
+  },
+  "breeding-male": {
+   "type": "sex"
+  }
+ },
+ "sgt": {
+  "main": {
+   "type": "main"
+  },
+  "courting": {
+   "type": "sex"
+  }
+ },
+ "shorse": {
+  "main": {
+   "type": "main"
+  },
+  "yellow": {
+   "type": "morph"
+  }
+ },
+ "shrimp": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "silvertip": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "sixbar": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "slug": {
+  "main": {
+   "type": "main"
+  },
+  "juv": {
+   "type": "age"
+  }
+ },
+ "snake": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "snapper": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "snowflake": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "soldier": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "spanish": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "sperm": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "spotfinlion": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "squid": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "star": {
+  "main": {
+   "type": "main",
+   "share": 0.405
+  },
+  "orange": {
+   "type": "morph",
+   "share": 0.2
+  },
+  "grey": {
+   "type": "morph",
+   "share": 0.138
+  }
+ },
+ "starry": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "stonefish": {
+  "main": {
+   "type": "main"
+  },
+  "orange": {
+   "type": "morph"
+  }
+ },
+ "sweetlips": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "threadfin": {
+  "main": {
+   "type": "main"
+  },
+  "redsea": {
+   "type": "morph"
+  }
+ },
+ "thresher": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "tiger": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "titan": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "tomato": {
+  "main": {
+   "type": "main"
+  },
+  "female": {
+   "type": "sex"
+  },
+  "juv": {
+   "type": "age"
+  }
+ },
+ "trumpet": {
+  "main": {
+   "type": "main"
+  },
+  "yellow": {
+   "type": "morph"
+  }
+ },
+ "tubeworm": {
+  "main": {
+   "type": "main",
+   "share": 0.256
+  },
+  "blue": {
+   "type": "morph",
+   "share": 0.095
+  },
+  "yellow": {
+   "type": "morph"
+  }
+ },
+ "tuna": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "turtle": {
+  "main": {
+   "type": "main",
+   "share": 0.45
+  },
+  "juv-amber": {
+   "type": "age",
+   "share": 0.23
+  },
+  "subadult-olive": {
+   "type": "age",
+   "share": 0.17
+  },
+  "adult-camo": {
+   "type": "age",
+   "share": 0.08
+  },
+  "adult-plain": {
+   "type": "age",
+   "share": 0.04
+  },
+  "black": {
+   "type": "morph",
+   "share": 0.03
+  }
+ },
+ "unicorn": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "urchin": {
+  "main": {
+   "type": "main"
+  },
+  "white": {
+   "type": "morph"
+  },
+  "banded": {
+   "type": "morph"
+  }
+ },
+ "valentini": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "weedy": {
+  "main": {
+   "type": "main"
+  },
+  "yellow": {
+   "type": "morph"
+  },
+  "red": {
+   "type": "morph"
+  },
+  "orange": {
+   "type": "morph"
+  },
+  "brown": {
+   "type": "morph"
+  }
+ },
+ "whale": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "whitemouth": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "wtip": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "yellowedge": {
+  "main": {
+   "type": "main"
+  }
+ },
+ "yface": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "zebra": {
+  "main": {
+   "type": "main"
+  },
+  "juvenile": {
+   "type": "age"
+  }
+ },
+ "zebralion": {
+  "main": {
+   "type": "main"
+  }
+ }
+}

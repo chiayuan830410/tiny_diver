@@ -1,0 +1,96 @@
+{
+ "key": "raccoon",
+ "name": "月斑蝴蝶魚",
+ "sci": "Chaetodon lunula",
+ "lengthCm": 12.4,
+ "lengthKind": "max×0.62",
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.65,
+  "wording": "同屬 4 種 body depth 1.4-1.8 in SL；這一種查到的只有 short and/or deep",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "genus",
+  "source": "https://www.fao.org/4/y4162e/y4162e33.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚（白天）",
+   "kind": "main",
+   "lengthCm": 12.4,
+   "rows": [
+    "..dkky..",
+    "y.ddkwk.",
+    "ykyydwky",
+    "ykyyywyy",
+    "y.yyywy.",
+    "..yyyy.."
+   ],
+   "pal": {
+    "y": "#ffd21e",
+    "k": "#151515",
+    "w": "#ffffff",
+    "d": "#8a6420"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "hw": 12.0,
+   "hh": 9.0,
+   "floored": true
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（背鰭後段有眼斑）",
+   "kind": "age",
+   "lengthCm": 5.4,
+   "rows": [
+    "..yyyy..",
+    "y.kyywk.",
+    "yyyyywky",
+    "y.yyywy.",
+    "..yyyy.."
+   ],
+   "pal": {
+    "y": "#ffd21e",
+    "k": "#151515",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "5.4 公分是日本潮池採集者量到的三隻（2.2、5.4、6 公分）的中間那隻",
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "hw": 12.0,
+   "hh": 7.5,
+   "floored": true
+  }
+ ],
+ "sources": [
+  "https://fishbase.se/summary/5565",
+  "https://www.fao.org/4/y4162e/y4162e33.pdf",
+  "https://reeflifesurvey.com/species/chaetodon-lunula/"
+ ],
+ "changed": "主圖和幼魚都從 5 格重畫成 8 格（Ken 之前同意的 C 版是 5 格，這次換掉了）。主圖 8×6：黑眼罩、白帶、肩上往後的黑斑、背部褐色、尾柄一格黑。幼魚 8×5：沒有背上的黑帶和褐色，背鰭後段一格黑眼斑。",
+ "unsure": "成魚換算 5 格、幼魚 2 格多，都用保底 8 格，所以畫面上一樣長，只靠花紋和高度分。體高用同屬大西洋 4 種的數字。眼斑幾公分消失沒查到。",
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "skipped": []
+}

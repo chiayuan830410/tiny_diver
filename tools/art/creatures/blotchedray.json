@@ -1,0 +1,111 @@
+{
+ "key": "blotchedray",
+ "name": "邁氏擬條尾魟",
+ "sci": "Taeniurops meyeni",
+ "lengthCm": 204.6,
+ "lengthKind": "max×0.62",
+ "targetLong": 85,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": null,
+  "wording": "沒查到厚度，只寫 thick, rounded disc；尾巴不超過盤寬；厚度是估計（約全長的 8.5%）",
+  "measuredAt": "disc thickness",
+  "lengthMeasure": "TL",
+  "level": "estimate",
+  "source": "https://en.wikipedia.org/wiki/Round_ribbontail_ray"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "灰底黑斑型",
+   "kind": "main",
+   "lengthCm": 204.6,
+   "rows": [
+    "..........................................................kkggkkkkgggkkk....gg.......",
+    ".......................................................gggkkwgggggwggkkgggggkeg......",
+    "....................................................gkkgggggggggggggggggwgggkkg......",
+    ".........................dddddddd..........gggggggggkkkwgkkggkkgggggkkgggggdgggg.....",
+    ".................kkkkkkkkkkkkkggggggggggggggggggggkkgggggggggkkkgggkkkggggddkkgwkkg..",
+    "...kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkgggggggggggggggwgkggggggwgggkkggggggkggggggggggg",
+    "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk............ggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+    "........kkkkkkkkkkkkkkkkkkkkkkk......................................................"
+   ],
+   "pal": {
+    "g": "#9a9aa2",
+    "d": "#70707a",
+    "k": "#2c2c34",
+    "w": "#d8d8de",
+    "e": "#ffffff"
+   },
+   "cells": [
+    85,
+    8
+   ],
+   "gamePx": [
+    255,
+    24
+   ],
+   "hw": 127.5,
+   "hh": 12.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "grey-brown",
+   "name": "灰褐色型",
+   "kind": "morphs",
+   "lengthCm": 204.6,
+   "rows": [
+    "..........................................................kkggkkkkgggkkk....gg.......",
+    ".......................................................gggkkwgggggwggkkgggggkeg......",
+    "....................................................gkkgggggggggggggggggwgggkkg......",
+    ".........................dddddddd..........gggggggggkkkwgkkggkkgggggkkgggggdgggg.....",
+    ".................kkkkkkkkkkkkkggggggggggggggggggggkkgggggggggkkkgggkkkggggddkkgwkkg..",
+    "...kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkgggggggggggggggwgkggggggwgggkkggggggkggggggggggg",
+    "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk............ggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+    "........kkkkkkkkkkkkkkkkkkkkkkk......................................................"
+   ],
+   "pal": {
+    "g": "#a89482",
+    "d": "#7a6656",
+    "k": "#33292a",
+    "w": "#dccfc0",
+    "e": "#ffffff"
+   },
+   "cells": [
+    85,
+    8
+   ],
+   "gamePx": [
+    255,
+    24
+   ],
+   "hw": 127.5,
+   "hh": 12.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": "https://en.wikipedia.org/wiki/Round_ribbontail_ray"
+  }
+ ],
+ "skipped": [
+  {
+   "look": "幼魚（花紋少）",
+   "reason": "樣子清單沒有列；初生全長 67 公分有來源（維基），要的話可以補"
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Round_ribbontail_ray",
+  "https://www.fishbase.se/summary/Taeniurops-meyeni.html",
+  "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/blotched-fantail-ray/"
+ ],
+ "changed": "整隻重畫。趴在沙上的側面：圓盤隆起、眼睛凸起、黑斑、白盤緣、尾刺以後全黑。",
+ "unsure": "330 公分當全長用（FishBase 標全長；維基寫盤寬 1.8、長 3.3 公尺，但 FishBase 也寫盤寬可超過 3 公尺，互相衝突）。盤長約佔一半是照維基換算，厚度是估計。"
+}

@@ -1,0 +1,110 @@
+{
+ "key": "coraltrout",
+ "name": "花斑刺鰓鮨",
+ "sci": "Plectropomus leopardus",
+ "lengthCm": 35.0,
+ "lengthKind": "common",
+ "targetLong": 15,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.31,
+  "wording": "greatest body depth 2.9–3.6 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Plectropomus-leopardus.html"
+ },
+ "drawnBody": [
+  4,
+  13
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "橘紅色、滿身藍點",
+   "kind": "main",
+   "lengthCm": 35.0,
+   "rows": [
+    "....dddddd.....",
+    "dd.baabaaaba...",
+    "daaabaaabaakwa.",
+    "daabaaabaaakkaa",
+    "dd.abaaaballll.",
+    "....dd...dd...."
+   ],
+   "pal": {
+    "a": "#e4543a",
+    "d": "#b03824",
+    "b": "#58b4ff",
+    "l": "#f4a890",
+    "k": "#0c0808",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    15,
+    6
+   ],
+   "gamePx": [
+    45,
+    18
+   ],
+   "hw": 22.5,
+   "hh": 9.0,
+   "floored": false
+  },
+  {
+   "id": "olive-brown",
+   "name": "橄欖褐型",
+   "kind": "morphs",
+   "lengthCm": 35.0,
+   "rows": [
+    "....dddddd.....",
+    "dd.baabaaaba...",
+    "daaabaaabaakwa.",
+    "daabaaabaaakkaa",
+    "dd.abaaaballll.",
+    "....dd...dd...."
+   ],
+   "pal": {
+    "a": "#8c8854",
+    "d": "#625e3a",
+    "b": "#58b4ff",
+    "l": "#c4bc98",
+    "k": "#0c0808",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    15,
+    6
+   ],
+   "gamePx": [
+    45,
+    18
+   ],
+   "hw": 22.5,
+   "hh": 9.0,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Plectropomus-leopardus.html",
+  "https://fishesofaustralia.net.au/home/species/4518"
+ ],
+ "changed": "重畫：身體瘦長、藍點錯開、淡色下巴。",
+ "unsure": "常見 35 公分是標準長，照規則直接用。藍點真實很小，一格已經偏大。",
+ "skipped": [
+  {
+   "look": "幼魚（褐色、一條白縱帶）",
+   "reason": "樣子清單沒有列。FishBase 寫 5 公分以下是這個樣子，要的話可以補"
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "key": "threadfin",
+ "name": "揚旛蝴蝶魚",
+ "sci": "Chaetodon auriga",
+ "lengthCm": 15.5,
+ "lengthKind": "max×0.62",
+ "lengthStated": 25,
+ "targetLong": 6,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.588,
+  "wording": "體高是標準體長的 1/1.6～1/1.8",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/physiology/Chaetodon_auriga",
+  "drawnBodyCells": 3
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚（有眼斑）",
+   "kind": "main",
+   "lengthCm": 15.5,
+   "rows": [
+    "y..yyw..",
+    ".ykywgn.",
+    ".yywgwn.",
+    "yyygwwkw",
+    ".yywgwn.",
+    "..yyww.."
+   ],
+   "pal": {
+    "w": "#f8f8f8",
+    "g": "#a8acb0",
+    "k": "#141414",
+    "y": "#ffd21e",
+    "n": "#4c4a54"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "redsea",
+   "name": "紅海型（沒有眼斑）",
+   "kind": "morphs",
+   "lengthCm": 15.5,
+   "rows": [
+    "y..yyw..",
+    ".yyywgn.",
+    ".yywgwn.",
+    "yyygwwkw",
+    ".yywgwn.",
+    "..yyww.."
+   ],
+   "pal": {
+    "w": "#f8f8f8",
+    "g": "#a8acb0",
+    "k": "#141414",
+    "y": "#ffd21e",
+    "n": "#4c4a54"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "紅海",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.fishbase.se/physiology/Chaetodon_auriga",
+  "https://en.wikipedia.org/wiki/Threadfin_butterflyfish"
+ ],
+ "changed": "白底灰斜紋、後半黃、背鰭眼斑。加畫沒有眼斑的紅海型。",
+ "unsure": "紅海型的依據是維基，這次沒重抓，沿用 repo 的紀錄。"
+}

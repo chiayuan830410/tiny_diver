@@ -1,0 +1,110 @@
+{
+ "key": "domino",
+ "name": "三斑圓雀鯛",
+ "sci": "Dascyllus trimaculatus",
+ "lengthCm": 8.68,
+ "lengthKind": "max",
+ "sizeTableCm": 14,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.667,
+  "wording": "體高 1.4～1.6（標準長的倍數，取中間值換算 0.67）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://fishesofaustralia.net.au/home/species/349",
+  "targetCells": 2.7,
+  "drawnCells": 3
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 8.68,
+   "rows": [
+    "...ttt..",
+    "t.gwggg.",
+    "ttggggkg",
+    "ttgggggg",
+    "t.ggggg.",
+    "...tt..."
+   ],
+   "pal": {
+    "g": "#7a746e",
+    "w": "#ffffff",
+    "t": "#45403e",
+    "k": "#0c0c10"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "juv",
+   "name": "幼魚",
+   "kind": "age",
+   "lengthCm": 3.8,
+   "rows": [
+    "...kkk..",
+    "k.kwwkw.",
+    "kkkkkkek",
+    "kkkkkkkk",
+    "k.kkkkk.",
+    "...kk..."
+   ],
+   "pal": {
+    "k": "#1c1c26",
+    "w": "#ffffff",
+    "e": "#8c94b0"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://fishesofaustralia.net.au/home/species/349",
+  "https://escholarship.org/content/qt6xr1r1w0/qt6xr1r1w0.pdf?t=rxhu81",
+  "https://lkcnhm.nus.edu.sg/wp-content/uploads/sites/10/2023/12/NIS-2023-0121.pdf",
+  "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/26.html"
+ ],
+ "repoSources": [
+  "https://www.monaconatureencyclopedia.com/dascyllus-trimaculatus/?lang=en"
+ ],
+ "changed": "成魚深灰、身側上方一個白點；幼魚黑色，額頭和身側各一個白點。從 8×8 的圓改成 5×4。",
+ "unsure": "幼魚身長用單一標本：3.8 公分全長（水族買的）；另一隻新加坡的是 4.2 公分標準長。上下各一排含鰭。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 4.3,
+  "depthDrawnCells": 4,
+  "changed": "成魚灰色、只剩背側一個小白點；幼魚黑色，身側大白斑加額頭白點。成魚灰色比 b3 調亮，眼睛才看得到。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

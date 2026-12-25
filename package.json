@@ -12,12 +12,11 @@
     "test": "node build.ts && node --test test/sim.test.ts",
     "e2e": "node build.ts && node test/e2e.ts",
     "stats": "node build.ts && node tools/spawn-stats.ts",
-    "sizes": "node tools/sizes.ts",
+    "art": "node tools/art.ts",
     "depths": "node build.ts && node tools/depths.ts",
     "diel": "node tools/diel.ts",
     "sleep": "node tools/sleep.ts",
-    "table": "node tools/table.ts",
-    "add-species": "node tools/add_species.ts"
+    "table": "node tools/table.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

@@ -1,0 +1,112 @@
+{
+ "key": "titan",
+ "name": "綠擬鱗魨",
+ "sci": "Balistoides viridescens",
+ "lengthCm": 46.5,
+ "lengthKind": "max",
+ "targetLong": 19,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.5,
+  "wording": "沒有數字，只寫 short and/or deep；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "estimate",
+  "source": "https://fishbase.se/physiology/Balistoides_viridescens"
+ },
+ "drawnBody": [
+  8,
+  16
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 46.5,
+   "rows": [
+    "...........kk......",
+    ".....kkkk.kkdd.....",
+    ".k..kyyyygdgggd....",
+    ".ky.gggdggggehgd...",
+    "kyywgdgggggdeeggd..",
+    "kyyggggggdggggggdg.",
+    "kyygggdggggdggddmmm",
+    "kyywggggdgggggmmlll",
+    ".ky.gdgggggdggglll.",
+    ".k..kyyyygggggg....",
+    ".....kkkk.kkg......"
+   ],
+   "pal": {
+    "g": "#949c84",
+    "d": "#5e6a5a",
+    "y": "#e8c040",
+    "k": "#242830",
+    "m": "#30383a",
+    "l": "#e4dcc0",
+    "w": "#f0ecdc",
+    "e": "#080808",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    19,
+    11
+   ],
+   "gamePx": [
+    57,
+    33
+   ],
+   "hw": 28.5,
+   "hh": 16.5,
+   "floored": false
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（淡底黑點）",
+   "kind": "age",
+   "lengthCm": 4.1,
+   "rows": [
+    "...yk...",
+    "c.yckc..",
+    "ccckcce.",
+    "ckcckccc",
+    "cckccck.",
+    "c.yckc..",
+    "...y...."
+   ],
+   "pal": {
+    "c": "#f2ecd4",
+    "k": "#24262c",
+    "y": "#e8c858",
+    "e": "#080808"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "4.1 公分（SL）是單一標本。換算不到 8 格，用保底。",
+   "cells": [
+    8,
+    7
+   ],
+   "gamePx": [
+    24,
+    21
+   ],
+   "hw": 12.0,
+   "hh": 10.5,
+   "floored": true
+  }
+ ],
+ "sources": [
+  "https://fishbase.se/physiology/Balistoides_viridescens",
+  "https://fishesofaustralia.net.au/home/species/762"
+ ],
+ "changed": "重畫：嘴上的深色鬍子、綠灰底、黃色鰭鑲黑邊。",
+ "unsure": "體高是估計。",
+ "skipped": []
+}

@@ -1,0 +1,146 @@
+{
+ "key": "tomato",
+ "name": "白條雙鋸魚",
+ "sci": "Amphiprion frenatus",
+ "lengthCm": 8.68,
+ "lengthKind": "max",
+ "sizeTableCm": 14,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.54,
+  "wording": "體高 1.7～2.0 in SL（取中間值換算 0.54）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://nrm-fishbaselinux01.nrm.se/physiology/Amphiprion_frenatus",
+  "targetCells": 2.1,
+  "drawnCells": 2
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "橘紅色成魚",
+   "kind": "main",
+   "lengthCm": 8.68,
+   "rows": [
+    "...ddd..",
+    "d.oorwr.",
+    "drrrrwkr",
+    "drrrrwrr",
+    "d.rrrwr.",
+    "...d.d.."
+   ],
+   "pal": {
+    "r": "#f0501e",
+    "o": "#ff7a3c",
+    "d": "#d03c14",
+    "w": "#ffffff",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "female",
+   "name": "雌魚（身側黑）",
+   "kind": "sex",
+   "lengthCm": 8.68,
+   "rows": [
+    "...ddd..",
+    "d.nnnwr.",
+    "dnnnnwkr",
+    "dnnnnwrr",
+    "d.rrrwr.",
+    "...d.d.."
+   ],
+   "pal": {
+    "r": "#f0501e",
+    "d": "#d03c14",
+    "n": "#46201c",
+    "w": "#ffffff",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "juv",
+   "name": "幼魚（兩到三條白帶）",
+   "kind": "age",
+   "lengthCm": 2.1,
+   "rows": [
+    "...ddd..",
+    "d.wrrwr.",
+    "drwrrwkr",
+    "drwrrwrr",
+    "d.wrrwr.",
+    "...d.d.."
+   ],
+   "pal": {
+    "r": "#c03820",
+    "d": "#8c2414",
+    "w": "#ffffff",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://nrm-fishbaselinux01.nrm.se/physiology/Amphiprion_frenatus",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC12919797"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Tomato_clownfish"
+ ],
+ "changed": "眼睛後面一條白帶。雌魚白帶後面改黑。幼魚暗紅、兩條白帶。",
+ "unsure": "白帶的黑邊畫不下。幼魚 2.1 公分是養殖實驗裡標準長 1.38～2.82 公分的中間值，不是野外量的；太小所以也是 5 格。雌魚的黑色範圍只畫得下一格寬。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 3.4,
+  "depthDrawnCells": 4,
+  "changed": "主圖沿用 8 格參考圖；雌魚白帶後面整片黑；幼魚暗紅、兩條白帶。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

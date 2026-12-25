@@ -1,0 +1,71 @@
+{
+ "key": "lobster",
+ "name": "雜色龍蝦",
+ "sci": "Panulirus versicolor",
+ "lengthCm": 24.8,
+ "lengthKind": "max×0.62",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": null,
+  "wording": "沒查到體高或頭胸甲比例的數字，只寫 carapace cylindrical；約 0.3 是估計",
+  "measuredAt": "頭胸甲",
+  "lengthMeasure": "TL",
+  "level": "estimate",
+  "source": "https://en.wikipedia.org/wiki/Panulirus_versicolor"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成體",
+   "kind": "main",
+   "lengthCm": 24.8,
+   "rows": [
+    "........w.",
+    "...kk..w..",
+    ".ggkwkw..w",
+    "wggwkwkpw.",
+    "ggwkwkwp..",
+    "tw.s.s.s..",
+    "tt..s.s.s."
+   ],
+   "pal": {
+    "w": "#f4f4f0",
+    "p": "#f070a0",
+    "k": "#1c2438",
+    "g": "#4c9a5c",
+    "s": "#4a68c8",
+    "t": "#2aa0b0"
+   },
+   "cells": [
+    10,
+    7
+   ],
+   "gamePx": [
+    30,
+    21
+   ],
+   "hw": 15.0,
+   "hh": 10.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [
+  {
+   "look": "幼體（亮藍色、白線）",
+   "reason": "查到顏色，沒查到身長"
+  }
+ ],
+ "sources": [
+  "https://marine-lobsters.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=27999",
+  "https://en.wikipedia.org/wiki/Panulirus_versicolor",
+  "https://museum.wa.gov.au/online-collections/names/panulirus-versicolor"
+ ],
+ "changed": "黑白頭胸甲、綠腹部帶白橫帶、粉紅觸角基部、藍腳、藍綠尾扇，白觸角縮短。",
+ "unsure": "體高是估計。觸角實際很長，這裡只畫短短幾格，才不會把身體擠小。眼睛太小，跟黑白花紋混在一起。"
+}

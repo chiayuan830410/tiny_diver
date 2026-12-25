@@ -1,0 +1,152 @@
+{
+ "key": "ghostpipe",
+ "name": "剃刀魚",
+ "sci": "Solenostomus paradoxus",
+ "lengthCm": 7.44,
+ "lengthKind": "max",
+ "sizeTableCm": 12,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.2,
+  "wording": "沒有查到數字；FAO 寫側扁、最高處在第一背鰭和腹鰭之間、後面縮得很細，頭約標準長 44%。0.2 是估計",
+  "measuredAt": "第一背鰭處",
+  "lengthMeasure": "SL",
+  "level": "estimate",
+  "source": "https://www.fao.org/4/x2400e/x2400e18.pdf",
+  "targetCells": 1,
+  "drawnCells": 2
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "紅白帶黑斑",
+   "kind": "main",
+   "lengthCm": 7.44,
+   "rows": [
+    "r.w..",
+    "rrr..",
+    ".w...",
+    "rrrw.",
+    ".kkrr",
+    ".wer.",
+    ".r...",
+    ".w..."
+   ],
+   "pal": {
+    "r": "#e03834",
+    "w": "#fbf4e4",
+    "k": "#2a1414",
+    "e": "#2a1414"
+   },
+   "cells": [
+    5,
+    8
+   ],
+   "gamePx": [
+    15,
+    24
+   ],
+   "floored": true,
+   "hw": 7.5,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "black",
+   "name": "黑色型（帶紅白斑）",
+   "kind": "morphs",
+   "lengthCm": 7.44,
+   "rows": [
+    "r.w..",
+    "rrr..",
+    ".w...",
+    "rrrw.",
+    ".kkrr",
+    ".wer.",
+    ".r...",
+    ".w..."
+   ],
+   "pal": {
+    "r": "#2c2228",
+    "w": "#fbf4e4",
+    "k": "#e03834",
+    "e": "#000000"
+   },
+   "cells": [
+    5,
+    8
+   ],
+   "gamePx": [
+    15,
+    24
+   ],
+   "floored": true,
+   "hw": 7.5,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "clear",
+   "name": "半透明型（紅黃白斑）",
+   "kind": "morphs",
+   "lengthCm": 7.44,
+   "rows": [
+    "r.w..",
+    "rrr..",
+    ".w...",
+    "rrrw.",
+    ".kkrr",
+    ".wer.",
+    ".r...",
+    ".w..."
+   ],
+   "pal": {
+    "r": "#dccfb8",
+    "w": "#f8d848",
+    "k": "#e04040",
+    "e": "#2a1414"
+   },
+   "cells": [
+    5,
+    8
+   ],
+   "gamePx": [
+    15,
+    24
+   ],
+   "floored": true,
+   "hw": 7.5,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://www.fao.org/4/x2400e/x2400e18.pdf",
+  "https://wickeddiving.com/wd-marine-life/ornate-ghost-pipefish/",
+  "https://www.animaldiversity.org/accounts/Solenostomus_paradoxus/"
+ ],
+ "repoSources": [
+  "https://fishesofaustralia.net.au/home/species/3165",
+  "https://www.monaconatureencyclopedia.com/solenostomus-paradoxus/?lang=en"
+ ],
+ "changed": "改成頭朝下、直立的姿勢（來源寫常倒著漂、嘴朝下），所以長邊是高度。中間最寬的一排含鰭。",
+ "unsure": "體高比例是估計。半透明型用淡米色代替。各顏色比例沒有來源。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 1.6,
+  "depthDrawnCells": 2,
+  "changed": "頭朝下直立：上面是尾鰭，中間左邊背鰭、右邊大腹鰭，下面長吻有紅白環。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

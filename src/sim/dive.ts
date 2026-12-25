@@ -3,6 +3,7 @@ import {
   BOTTOM_T, AIR_START, AIR_MID, AIR_END, DEPLOY_T, STOP_DEPTH, STOP_T, SURF_T, ASCENT_SPEED, SURFACE_Y, ENTRY_T,
   GATHER_GAP, GATHER_WARN, GATHER_T, RING_M, RING_FINE, MID_FINE, MUSTER_MAX, FREE_GRACE, BOARD_M, PXM,
   SHORE_ENTRY_T, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, COACH_SPEED,
+  BOAT_X, DECK_Y, DECK_LINE, ENTRY_LAND, ENTRY_GAP, ENTRY_WAIT, COACH_DESCENT, SHORE_LINE, GATHER_AIR,
 } from '../rules.js';
 import { coachY, coachTargetY, sandY, solidAt, shoreStartX, shoreStopX, shoreExitX } from '../terrain.js';
 import { randIn, r1, hash } from '../util.js';
@@ -10,9 +11,9 @@ import { Game, Diver, PH, Player, Result } from './types.js';
 import { coachDist, coachGo, chasing, mustering } from './coach.js';
 import { feedArrivals } from './spawn.js';
 
-export const BOAT_X = -30, DECK_Y = -9;        // 船的位置、甲板高度
-export const COACH_DESCENT = 34;               // 教練入水後下潛的速度
-export const ENTRY_GAP = 0.45;                 // 一個接一個跳，間隔幾秒
+/** 岸潛：第 i 個人在沙灘上排隊的位置；船潛：站在甲板上的位置 */
+export const beachX = (i: number): number => SHORE_LINE.x0 - i * SHORE_LINE.gap;
+export const deckX = (i: number): number => BOAT_X + DECK_LINE.x0 + i * DECK_LINE.gap;
 
 function fine(g: Game, d: Diver, amount: number, why: number): void {
   d.score -= amount; d.log.follow += amount;
@@ -28,18 +29,18 @@ export function stepEntry(g: Game, d: Diver, i: number, dt: number): void {
   if (d.lock <= 0) return;
   d.lock -= dt;
   if (g.seed < 0) {   // 岸潛：從沙灘走進水裡，走到水深約 2 公尺才能操作
-    const sx = -34 - i * 9, t = SHORE_ENTRY_T - d.lock;
-    if (t <= 0) { d.x = sx; d.y = sandY(g.seed, sx) - 5; return; }
-    const u = Math.min(1, t / SHORE_ENTRY_T), ex = shoreStartX(g.seed) - i * 8;
-    d.x = sx + (ex - sx) * u; d.y = sandY(g.seed, d.x) - 5; d.face = 1;
+    const sx = beachX(i), t = SHORE_ENTRY_T - d.lock;
+    if (t <= 0) { d.x = sx; d.y = sandY(g.seed, sx) - SHORE_LINE.up; return; }
+    const u = Math.min(1, t / SHORE_ENTRY_T), ex = shoreStartX(g.seed) - i * SHORE_LINE.spread;
+    d.x = sx + (ex - sx) * u; d.y = sandY(g.seed, d.x) - SHORE_LINE.up; d.face = 1;
     if (d.lock <= 0) g.ev.push(['s', d.id, r1(d.x), r1(d.y)]);
     return;
   }
-  const deckX = BOAT_X - 26 + i * 9, t = ENTRY_T - d.lock;   // t < 0：還在甲板上等
-  if (t <= 0) { d.x = deckX; d.y = DECK_Y; return; }
-  const u = Math.min(1, t / ENTRY_T), land = BOAT_X + 34 + i * 4;
-  d.x = deckX + (land - deckX) * u;
-  d.y = DECK_Y + (SURFACE_Y + 9 - DECK_Y) * u * u - Math.sin(u * Math.PI) * 7;   // 往前跨一步，落進水裡
+  const x0 = deckX(i), t = ENTRY_T - d.lock;   // t < 0：還在甲板上等
+  if (t <= 0) { d.x = x0; d.y = DECK_Y; return; }
+  const u = Math.min(1, t / ENTRY_T), land = BOAT_X + ENTRY_LAND.x0 + i * ENTRY_LAND.gap;
+  d.x = x0 + (land - x0) * u;
+  d.y = DECK_Y + (SURFACE_Y + ENTRY_LAND.y - DECK_Y) * u * u - Math.sin(u * Math.PI) * ENTRY_LAND.hop;   // 往前跨一步，落進水裡
   if (d.lock <= 0) g.ev.push(['s', d.id, r1(d.x), r1(d.y)]);
 }
 
@@ -47,14 +48,14 @@ export function stepDive(g: Game, dt: number): void {
   const c = g.coach;
   if (g.ph === PH.ENTRY) {   // 教練先入水、下到海底；到了海底才開始算海底時間
     g.pt += dt;
-    if (g.seed < 0) { if (g.pt > SHORE_ENTRY_T + 0.8 + (g.divers.size - 1) * ENTRY_GAP) g.ph = PH.BOTTOM; }   // 岸潛：等大家都走進水裡
+    if (g.seed < 0) { if (g.pt > SHORE_ENTRY_T + ENTRY_WAIT + (g.divers.size - 1) * ENTRY_GAP) g.ph = PH.BOTTOM; }   // 岸潛：等大家都走進水裡
     else if (g.pt > ENTRY_T) { c.y = Math.min(coachY(g.seed, 0), c.y + COACH_DESCENT * dt); if (c.y >= coachY(g.seed, 0)) g.ph = PH.BOTTOM; }
   } else if (g.ph === PH.BOTTOM) {
     // 不定時集合：搖鈴 → 10 秒後開始 → 集合 3 秒
     if (chasing(g.coach)) { if (g.gw > 0 || g.ga > 0) { g.gw = 0; g.ga = 0; g.gt = randIn(GATHER_GAP); } }   // 教練在追人：不集合，正在搖的取消、重新計時
     else if (g.gw > 0) { g.gw -= dt; if (g.gw <= 0) { g.gw = 0; g.ga = GATHER_T; } }
     else if (g.ga > 0) { g.ga -= dt; if (g.ga <= 0) { g.ga = 0; g.gt = randIn(GATHER_GAP); } }
-    else if (g.air > AIR_MID + 14) { g.gt -= dt; if (g.gt <= 0) g.gw = GATHER_WARN; }
+    else if (g.air > AIR_MID + GATHER_AIR) { g.gt -= dt; if (g.gt <= 0) g.gw = GATHER_WARN; }
     g.tl -= dt;
     g.air = Math.max(0, AIR_MID + (AIR_START - AIR_MID) * g.tl / BOTTOM_T);   // 等教練把人抓齊的時候（tl 小於 0）照樣繼續掉
     if (g.seed < 0) g.air = SHORE_TURN_AIR + (AIR_START - SHORE_TURN_AIR) * Math.max(g.tl, 0) / SHORE_GO_T;
@@ -74,7 +75,7 @@ export function stepDive(g: Game, dt: number): void {
     if (g.seed < 0) {   // 岸潛的回岸：游到 5 公尺處 → 安全停留 → 游到岸邊 → 走上岸
       const swim = (toX: number) => {
         const step = COACH_SPEED * dt, nx = Math.abs(toX - c.x) <= step ? toX : c.x + Math.sign(toX - c.x) * step;
-        coachGo(g, c.x + Math.sign(nx - c.x) * 1e4, coachTargetY(g.seed, c.x, -1, c.y), Math.abs(nx - c.x), dt);
+        coachGo(g, c.x + Math.sign(nx - c.x) * 1e6, coachTargetY(g.seed, c.x, -1, c.y), Math.abs(nx - c.x), dt);
         return c.x === toX;
       };
       if (g.ph === PH.DEPLOY) {   // 回程：130 → 50 bar。教練在 coach.ts 照進度表游；50 bar 還沒到岸邊就直接游過去

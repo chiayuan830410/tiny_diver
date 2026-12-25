@@ -1,0 +1,115 @@
+{
+ "key": "golden",
+ "name": "無齒鰺",
+ "sci": "Gnathanodon speciosus",
+ "lengthCm": 75.0,
+ "lengthKind": "common",
+ "targetLong": 31,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.38,
+  "wording": "沒有數字，只寫 oblong, somewhat deep；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "FL",
+  "level": "estimate",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/carangidae/23.html"
+ },
+ "drawnBody": [
+  11,
+  29
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 75.0,
+   "rows": [
+    ".................y.............",
+    "k...............yy.............",
+    "ky...........yyyygggg..........",
+    ".yy.......yyygsssssssggg.......",
+    ".yyy....yysssssssssskkssgg.....",
+    "..yy...ssssssssssskkssssssgg...",
+    "..yyyyssskksssssssskssssssehs..",
+    "...yyyssssssskkssssssssssseess.",
+    "..yyyysssssssskssssssyyssssssss",
+    "..yy..sssssssssssssyyysssssssgg",
+    ".yyy....lllllllkklllllllllllll.",
+    ".yy.....yyyyylllllllllllllll...",
+    "ky.........yyyyylllllllll......",
+    "k..............yy.............."
+   ],
+   "pal": {
+    "s": "#d0d4c4",
+    "g": "#acb4a0",
+    "l": "#f0f0e4",
+    "y": "#f0cc28",
+    "k": "#34342e",
+    "e": "#080808",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    31,
+    14
+   ],
+   "gamePx": [
+    93,
+    42
+   ],
+   "hw": 46.5,
+   "hh": 21.0,
+   "floored": false
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（黃底黑橫帶）",
+   "kind": "age",
+   "lengthCm": 37.7,
+   "rows": [
+    "k.......yy......",
+    "ky...kyykyyk....",
+    ".yy.ykykyykyyk..",
+    ".yyyykyykykehky.",
+    "..yyykyykykeekyy",
+    ".yyyykyykykyykyy",
+    ".yy.ykykyykyyk..",
+    "ky...kyykyyk....",
+    "k.......yy......"
+   ],
+   "pal": {
+    "y": "#fcd420",
+    "k": "#28241c",
+    "e": "#080808",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "37.7 公分（SL）是單一標本，身上還有橫帶；來源寫幼魚和年輕成魚都有 7–11 條。更小的幼魚沒畫",
+   "cells": [
+    16,
+    9
+   ],
+   "gamePx": [
+    48,
+    27
+   ],
+   "hw": 24.0,
+   "hh": 13.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/carangidae/23.html",
+  "https://www.fishbase.se/summary/4464"
+ ],
+ "changed": "重畫：銀灰底、幾塊黑斑、黃鰭、尾巴兩端黑。",
+ "unsure": "體高是估計。長度是尾叉長。",
+ "skipped": []
+}

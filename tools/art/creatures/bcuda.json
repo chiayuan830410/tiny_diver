@@ -1,0 +1,111 @@
+{
+ "key": "bcuda",
+ "name": "巴拉金梭魚",
+ "sci": "Sphyraena barracuda",
+ "lengthCm": 124.0,
+ "lengthKind": "max×0.62",
+ "targetLong": 52,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.14,
+  "wording": "body depth 6.0–8.2 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Sphyraena-barracuda.html"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 124.0,
+   "rows": [
+    "w...................................................",
+    ".w.............dd.............d.....................",
+    ".KKK..........ddd............ddd....................",
+    "..KKK.........ddd..ggdggdggdggdggdggdggdg...........",
+    "...KKKKK..ggdggdggdggdggdggdggdggdggdggdggggke......",
+    "...KKggggdssdssdssdsdssdssdssdssdssdssdssgsskkgggg..",
+    "...KKggggdsdKsdKKdKKssssssssssssssssssdssssssskkwkwk",
+    "...KKKKK...wwwwwwwwwwKKwwKKwwwwwwwwdddwwwwwwwwwwwww.",
+    "..KKK.........ddd...wwwwwwwwwwwwwwwwwwwwww..........",
+    ".KKK..........ddd..............d....................",
+    ".w.............w....................................",
+    "w..................................................."
+   ],
+   "pal": {
+    "g": "#84989c",
+    "d": "#566a70",
+    "s": "#ccd8da",
+    "w": "#f4f8f7",
+    "K": "#22282c",
+    "e": "#ffffff",
+    "k": "#0c1012"
+   },
+   "cells": [
+    52,
+    12
+   ],
+   "gamePx": [
+    156,
+    36
+   ],
+   "hw": 78.0,
+   "hh": 18.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（一條深色縱帶）",
+   "kind": "age",
+   "lengthCm": 7,
+   "rows": [
+    ".g..g...",
+    "g.ggggg.",
+    "gkkskkws",
+    ".w..w..."
+   ],
+   "pal": {
+    "g": "#a8a478",
+    "s": "#dcdcc0",
+    "w": "#f2f2e4",
+    "k": "#2e2a22"
+   },
+   "cells": [
+    8,
+    4
+   ],
+   "gamePx": [
+    24,
+    12
+   ],
+   "hw": 12.0,
+   "hh": 6.0,
+   "floored": true,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "日本潮池和淺灘看到的 3～11 公分，取中間；是個人網站",
+   "source": "https://www.asahi-net.or.jp/~tj6m-etu/fphoto/onikamasu.htm"
+  }
+ ],
+ "skipped": [
+  {
+   "look": "休息時 18～23 條深色橫帶",
+   "reason": "會快速變的體色，樣子清單沒有列；主圖已有淡淡的橫帶"
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Sphyraena-barracuda.html",
+  "https://www.asahi-net.or.jp/~tj6m-etu/fphoto/onikamasu.htm"
+ ],
+ "changed": "整隻重畫。長下顎露牙、背上淡橫帶、後腹黑斑、黑尾白尖。",
+ "unsure": "FishBase 有常見體長 140 公分，大小檔用的是最大 200 × 0.62 ＝ 124。幼魚 8 格是保底，比真實大；離開河口的體長來源互相衝突。"
+}

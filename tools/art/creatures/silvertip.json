@@ -1,0 +1,85 @@
+{
+ "key": "silvertip",
+ "name": "白邊鰭真鯊",
+ "sci": "Carcharhinus albimarginatus",
+ "lengthCm": 200.0,
+ "lengthKind": "common",
+ "targetLong": 83,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.13,
+  "wording": "這一種沒查到數字（只寫 robust and streamlined）。同屬 C. obsolerus 軀幹高 12.5～13.0% TL；這裡畫 0.14",
+  "measuredAt": "trunk",
+  "lengthMeasure": "TL",
+  "level": "genus",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6314596"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 200.0,
+   "rows": [
+    "..................................................WW...............................",
+    "WWWWg.............................................WWW..............................",
+    ".WWggg............................................WWWg.............................",
+    "..Wggggg..........................................Wgggg............................",
+    "...Wggggg.........................................Wggggg...........................",
+    "...Wggggggg......................................Wgggggg...........................",
+    ".....Wgggggg.....................................gggggggg..........................",
+    "......Wggggggg................................ddddddddddddddddddddddd..............",
+    ".......Wgggggggg.......................ddddddddddddddddddddddddddddddddddd.........",
+    "........Wgggggggg...........gg...dddddddddddddgggggggggggggggggggggggdddddddd......",
+    ".........Wggggggggg........ddddddddddddggggggggggggggggggggggggdgdgdgdggggddkwdd...",
+    "..........ggggggggggdddddddddddddggggggggggggggggggggggggggggggdgdgdgdggggggkkdddd.",
+    "...........ggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdggggggggggggg",
+    "............ggggggggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwgdgdgdwdwwwwwwwwwwwww",
+    "............ggggggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwddddd...",
+    "............gggggg.........gggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww......",
+    "............ggggg...........ggg......wwwwwwwwwwwwwwwwwwwwwwwggggggwwwwwww..........",
+    "............gggg............Wg........ggggg..wwwwwwwwwwwwwwwgggggwww...............",
+    "...........Wggg.............W.........gggg.................ggggg...................",
+    "...........WWg........................WWW.................ggggg....................",
+    ".......................................W..................ggggg....................",
+    ".........................................................Wgggg.....................",
+    ".........................................................Wggg......................",
+    "........................................................Wggg.......................",
+    "........................................................Wgg........................",
+    ".......................................................WWg.........................",
+    ".......................................................WW.........................."
+   ],
+   "pal": {
+    "g": "#7e8a94",
+    "d": "#5c6872",
+    "w": "#e6ebee",
+    "W": "#ffffff",
+    "k": "#12161a"
+   },
+   "cells": [
+    83,
+    27
+   ],
+   "gamePx": [
+    249,
+    81
+   ],
+   "hw": 124.5,
+   "hh": 40.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6314596",
+  "https://en.wikipedia.org/wiki/Silvertip_shark"
+ ],
+ "changed": "整隻重畫。全部鰭都有白尖或白後緣。",
+ "unsure": "體高用同屬另一種的數字。"
+}

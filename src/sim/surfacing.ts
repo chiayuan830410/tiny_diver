@@ -3,14 +3,15 @@
 import {
   SURFACE_Y, BREATH_T, BREATH_V, BREATH_V_FAST, REST_DRIFT, SKIM_T, LEAPS, LEAP_AGAIN, LEAP_ROOM, LEAP_RETRY, CLEAR_DT, LEAP_RUN_MIN,
   POSE_DT, POSE_EDGE, BEND_MAX, BREATH_FOLLOW, FLUKE_TILT, FLUKE_PART, FLAP_DEPTH, BREACH_ARCH, SPLASH_BODY, SPLASH_MAX, SPLASH_OUT,
+  WATER_LINE, BREATH_TOP, BREATH_OUT, TRIP_MIN_V, TRIP_MIN_T, VX_STILL,
 } from '../rules.js';
 import { SPECIES, Species } from '../species.js';
 import { groundY, solidAt } from '../terrain.js';
 import { clamp, randIn, r1, rnd } from '../util.js';
 import { Game, Creature, Trip, BreathTrip, LeapTrip } from './types.js';
-import { restY, settle, tooShallow } from './creatures.js';
+import { restY, settle, tooShallow, terrainBox } from './creatures.js';
 
-const Y_WATER = SURFACE_Y + 2;   // 水面線：身體中心過這條線算出水、入水
+const Y_WATER = SURFACE_Y + WATER_LINE;   // 水面線：身體中心過這條線算出水、入水
 
 /** 平滑階梯：0 → 1，頭尾的斜率都是 0 */
 const S = (s: number): number => (1 - Math.cos(Math.PI * clamp(s, 0, 1))) / 2;
@@ -50,7 +51,7 @@ export function tripAt(tr: Trip, t: number): [number, number, number, number] {
 function heading(tr: Trip, t: number): number {
   if (t <= 0 || t >= total(tr)) return 0;
   const [, , fv, vy] = tripAt(tr, t);
-  return Math.atan2(vy, Math.max(fv, 1));
+  return Math.atan2(vy, Math.max(fv, TRIP_MIN_V));
 }
 
 /** 身體的姿勢 [斜幾弧度（正的＝頭朝下）, 翻面（1 正、-1 肚子朝上）, 彎多少（正的＝拱背）] */
@@ -74,10 +75,10 @@ export function tripPose(s: Species, tr: Trip): [number, number, number] {
 }
 
 /** 這條路線走得通嗎：水裡的每一小段都不進礁石，終點不在太淺的地方 */
-function clear(g: Game, s: Species, tr: Trip): boolean {
-  const T = total(tr), hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8);
+function clear(g: Game, c: Creature, tr: Trip): boolean {
+  const T = total(tr), [hw, hh] = terrainBox(c);
   for (let u = CLEAR_DT; u <= T; u += CLEAR_DT) { const [x, y] = tripAt(tr, u); if (y > Y_WATER + hh && solidAt(g.seed, x, y, hw, hh)) return false; }   // 每隔一小段時間看一點
-  return !tooShallow(g, s, tr.x0, tripAt(tr, T)[0]);
+  return !tooShallow(g, c, tr.x0, tripAt(tr, T)[0]);
 }
 
 /** 牠現在往哪邊、往前多快（成群的用群游的速度，停著的是 0） */
@@ -86,15 +87,15 @@ const motion = (c: Creature, s: Species): { dir: number; v0: number } =>
 
 /** 開始上水面換氣；fast：被摸到的（游得快）。走不通回傳 false */
 export function beginBreath(g: Game, c: Creature, fast = false, toward?: number): boolean {
-  const s = SPECIES[c.sp], m = motion(c, s), dir = toward ?? m.dir, top = Math.max(7, Math.min(s.hh, 12) - 2);   // 大型的只有背部露出水面
-  const tu = Math.max(0.6, (c.y - top) / (fast ? BREATH_V_FAST : BREATH_V)), hold = s.skim ? SKIM_T : s.fluke !== undefined ? 0 : BREATH_T;
+  const s = SPECIES[c.sp], m = motion(c, s), dir = toward ?? m.dir, top = Math.max(BREATH_TOP, c.hh - BREATH_OUT);   // 大型的只有背部露出水面
+  const tu = Math.max(TRIP_MIN_T, (c.y - top) / (fast ? BREATH_V_FAST : BREATH_V)), hold = s.skim ? SKIM_T : s.fluke !== undefined ? 0 : BREATH_T;
   const fluke = rnd() < (s.fluke ?? 0), rests = m.v0 === 0;
   const make = (d: number, v0: number, drift: number): BreathTrip => {
-    const y1 = rests ? restY(g, s.key, c.x + d * drift) : c.y;   // 停著的回到那裡的海床；在游的回到原本的深度
-    return { kind: 'breath', t: 0, x0: c.x, y0: c.y, dir: d, v0, top, y1, tu, hold, td: Math.max(0.6, (y1 - top) / BREATH_V), drift, fluke };
+    const y1 = rests ? restY(g, c, c.x + d * drift) : c.y;   // 停著的回到那裡的海床；在游的回到原本的深度
+    return { kind: 'breath', t: 0, x0: c.x, y0: c.y, dir: d, v0, top, y1, tu, hold, td: Math.max(TRIP_MIN_T, (y1 - top) / BREATH_V), drift, fluke };
   };
   const drift = rests ? REST_DRIFT * (2 * tu + hold) : 0;
-  const tr = [make(dir, m.v0, drift), make(-dir, m.v0, drift), make(dir, 0, 0)].find(k => clear(g, s, k));   // 這一邊、另一邊、直上直下
+  const tr = [make(dir, m.v0, drift), make(-dir, m.v0, drift), make(dir, 0, 0)].find(k => clear(g, c, k));   // 這一邊、另一邊、直上直下
   if (!tr) return false;
   c.trip = tr; c.st = 'surface'; c.pose = 0;
   return true;
@@ -104,11 +105,11 @@ export function beginBreath(g: Game, c: Creature, fast = false, toward?: number)
 export const airborne = (c: Creature): boolean => c.st === 'leap' && c.y < Y_WATER;
 /** 開始跳出水面：從現在的深度走整條跳的路線。走不通回傳 false */
 export function beginLeap(g: Game, c: Creature): boolean {
-  const s = SPECIES[c.sp], L = LEAPS[s.leap!], m = motion(c, s), depth = Math.max(c.y - Y_WATER, 1);
+  const s = SPECIES[c.sp], L = LEAPS[s.leap!], m = motion(c, s), depth = Math.max(c.y - Y_WATER, TRIP_MIN_V);
   const tw = Math.max(3 * depth * L.T / (4 * L.h), LEAP_RUN_MIN), u = 3 * depth / tw;   // 助跑至少要這麼久；離水面太近就衝不到全速，跳得比較低
   if (c.cruise && (g.seed < 0 || groundY(g.seed, c.x) <= c.y + LEAP_ROOM)) return false;   // 單獨巡游的：岸潛不跳，腳下的水要夠深
   const make = (dir: number): LeapTrip => ({ kind: 'leap', t: 0, x0: c.x, y0: c.y, dir, v0: m.v0, V: L.vx, u, grav: 2 * u / L.T, depth, tw, T: L.T });
-  const tr = [make(m.dir), make(-m.dir)].find(k => clear(g, s, k));
+  const tr = [make(m.dir), make(-m.dir)].find(k => clear(g, c, k));
   if (!tr) return false;
   c.trip = tr; c.st = 'leap';
   return true;
@@ -128,7 +129,7 @@ export function leapNow(g: Game, c: Creature, dt: number): boolean {
 }
 
 /** 這一種用這種跳法落水的水花大小（潛水員入水是 1） */
-const splashSize = (s: Species): number => Math.min(Math.sqrt(s.hw * s.hh) / SPLASH_BODY * LEAPS[s.leap!].splash, SPLASH_MAX);
+const splashSize = (c: Creature): number => Math.min(Math.sqrt(c.hw * c.hh) / SPLASH_BODY * LEAPS[SPECIES[c.sp].leap!].splash, SPLASH_MAX);
 
 /** 沿著路線走一拍；經過路線上的時刻就發生對應的事（噴氣、重新計時、水花）；走完回到原本的游動 */
 export function stepTrip(g: Game, c: Creature, dt: number): void {
@@ -137,12 +138,12 @@ export function stepTrip(g: Game, c: Creature, dt: number): void {
     if (passed(tr.tu) && s.blow) g.ev.push(['b', 0, r1(c.x), 0, c.sp, tr.dir]);
     if (passed(tr.tu + tr.hold) && s.breath) c.air = randIn(s.breath);
   } else {
-    if (passed(tr.tw)) g.ev.push(['s', 0, r1(c.x), 0, r1(splashSize(s) * SPLASH_OUT)]);
-    if (passed(tr.tw + tr.T)) g.ev.push(['s', 0, r1(c.x), 0, r1(splashSize(s))]);
+    if (passed(tr.tw)) g.ev.push(['s', 0, r1(c.x), 0, r1(splashSize(c) * SPLASH_OUT)]);
+    if (passed(tr.tw + tr.T)) g.ev.push(['s', 0, r1(c.x), 0, r1(splashSize(c))]);
   }
   tr.t += dt;
   const [x, y, fv] = tripAt(tr, tr.t);
-  c.x = x; c.y = y; c.vx = tr.dir * Math.max(fv, 0.6);
+  c.x = x; c.y = y; c.vx = tr.dir * Math.max(fv, 2 * VX_STILL);
   const over = tr.t - total(tr);
   if (over < 0) return;
   c.trip = undefined; c.x += tr.dir * tr.v0 * over;   // 這一拍剩下的時間照原本的速度往前，速度才接得上

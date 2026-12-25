@@ -1,0 +1,71 @@
+{
+ "key": "cone",
+ "name": "殺手芋螺",
+ "sci": "Conus geographus",
+ "lengthCm": 10.29,
+ "lengthKind": "max",
+ "sizeTableCm": 16.6,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.525,
+  "wording": "相對直徑（最大直徑 ÷ 殼口高）成體 0.49～0.56",
+  "measuredAt": "最大直徑",
+  "lengthMeasure": "殼口高（接近殼長）",
+  "level": "species",
+  "source": "https://ummz-mollusks-conus.apps.gnosis.lsa.umich.edu/recordview/Conus_geographus_1197l1l_21111111.html",
+  "targetCells": 2.6,
+  "drawnCells": 3
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成體（殼）",
+   "kind": "main",
+   "lengthCm": 10.29,
+   "rows": [
+    ".nwwn...",
+    "bwnwwnw.",
+    "bwwnwwnw",
+    ".nwppp.."
+   ],
+   "pal": {
+    "p": "#f0a8a0",
+    "w": "#f8e8dc",
+    "n": "#a86038",
+    "b": "#d49870"
+   },
+   "cells": [
+    8,
+    4
+   ],
+   "gamePx": [
+    24,
+    12
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 6.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://ummz-mollusks-conus.apps.gnosis.lsa.umich.edu/recordview/Conus_geographus_1197l1l_21111111.html"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Geography_cone"
+ ],
+ "changed": "淡粉白底、褐色斑。殼頂那邊寬、往右（殼口前端）收窄。",
+ "unsure": "沒有畫伸出來的水管和足，5 格放不下。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 4.2,
+  "depthDrawnCells": 4,
+  "changed": "左邊殼頂、肩部最寬、往右收窄，褐色斑，下緣粉紅殼口。粉紅色是推測的，b3 沒有記錄殼口顏色。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

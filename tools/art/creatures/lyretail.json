@@ -1,0 +1,146 @@
+{
+ "key": "lyretail",
+ "name": "星鱠",
+ "sci": "Variola louti",
+ "lengthCm": 51.46,
+ "lengthKind": "max",
+ "targetLong": 21,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.33,
+  "wording": "體高約 2.8–3.3 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Variola-louti.html"
+ },
+ "drawnBody": [
+  6,
+  17
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "偏紅的成魚",
+   "kind": "main",
+   "lengthCm": 51.46,
+   "rows": [
+    "yr...yydddddddd......",
+    ".yrr.rrrprrprrprr....",
+    "..yrrrrrrrrrrrrrrrr..",
+    "..yrrprrprrprrprehrr.",
+    "..yrrrrrrrrrrrrreeprr",
+    "..yrrprrprrprryrrlll.",
+    ".yrr..rrrrrlllllll...",
+    "yr..yydddd...dd......"
+   ],
+   "pal": {
+    "r": "#dc4038",
+    "p": "#ffa8c8",
+    "y": "#ffd820",
+    "l": "#f08070",
+    "d": "#a82828",
+    "e": "#080606",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    21,
+    8
+   ],
+   "gamePx": [
+    63,
+    24
+   ],
+   "hw": 31.5,
+   "hh": 12.0,
+   "floored": false
+  },
+  {
+   "id": "yellow-brown",
+   "name": "黃褐色型",
+   "kind": "morphs",
+   "lengthCm": 51.46,
+   "rows": [
+    "yr...yydddddddd......",
+    ".yrr.rrrprrprrprr....",
+    "..yrrrrrrrrrrrrrrrr..",
+    "..yrrprrprrprrprehrr.",
+    "..yrrrrrrrrrrrrreeprr",
+    "..yrrprrprrprryrrlll.",
+    ".yrr..rrrrrlllllll...",
+    "yr..yydddd...dd......"
+   ],
+   "pal": {
+    "r": "#c08440",
+    "p": "#ffa8c8",
+    "y": "#ffd820",
+    "l": "#dcb078",
+    "d": "#8c5828",
+    "e": "#080606",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    21,
+    8
+   ],
+   "gamePx": [
+    63,
+    24
+   ],
+   "hw": 31.5,
+   "hh": 12.0,
+   "floored": false
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（身上一條黑帶）",
+   "kind": "age",
+   "lengthCm": 17.5,
+   "rows": [
+    "y.yrrr..",
+    "ykkkkkw.",
+    ".rrrrkew",
+    "yrprprrr",
+    "y.yrrr.."
+   ],
+   "pal": {
+    "r": "#dc4038",
+    "p": "#ffa8c8",
+    "y": "#ffd820",
+    "k": "#181014",
+    "w": "#f8f0cc",
+    "e": "#080606"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "10–25 公分（SL）取中間；底色來源沒寫，沿用紅色。換算不到 8 格，用保底。",
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "hw": 12.0,
+   "hh": 7.5,
+   "floored": true
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Variola-louti.html"
+ ],
+ "changed": "重畫：身體變瘦，月牙尾鑲黃邊、粉紅點。",
+ "unsure": "FishBase 另外寫常見 75 公分（全長），資料表只收了最大 83；用常見的話是 31 格，現在是 21 格。",
+ "skipped": []
+}

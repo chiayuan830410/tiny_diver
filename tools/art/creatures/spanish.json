@@ -1,0 +1,110 @@
+{
+ "key": "spanish",
+ "name": "康氏馬加鰆",
+ "sci": "Scomberomorus commerson",
+ "lengthCm": 120.0,
+ "lengthKind": "common",
+ "targetLong": 50,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.19,
+  "wording": "body depth 4.8–5.6 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Scomberomorus-commerson.html"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 120.0,
+   "rows": [
+    ".d................................................",
+    ".dd..................g............................",
+    ".ddd.................gg..........dddd.............",
+    "..ddd............d...gggggggggggggggggggg.........",
+    "..dddd.......d.d.gggggggggggggggggggggggggggg.....",
+    "...ddddd.d.dggggggggggsBssBssBssBssBssBssggggke...",
+    "...ddgggggggssssBsssBssBssBssBssBssBssBssBssskkgs.",
+    "...ddgggggggssssBssBssBssBssBssBssBsdddddsssssdddd",
+    "...dddd...d.dwwwwsssssBssBssBssBssBssBssBsssswww..",
+    "..dddd........d.d.wwwwBwwwwsBsssssBwwwwwwwww......",
+    "..dd................ss.wwwwwwwwwwwwwwww...........",
+    ".dd.................s.............................",
+    ".d................................................",
+    "d................................................."
+   ],
+   "pal": {
+    "g": "#5c8494",
+    "d": "#3c5866",
+    "s": "#ccd8de",
+    "w": "#f4f7f8",
+    "B": "#8aa0ac",
+    "e": "#ffffff",
+    "k": "#0e161a"
+   },
+   "cells": [
+    50,
+    14
+   ],
+   "gamePx": [
+    150,
+    42
+   ],
+   "hw": 75.0,
+   "hh": 21.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（粗橫帶）",
+   "kind": "age",
+   "lengthCm": 40,
+   "rows": [
+    "g......g..dd.....",
+    ".g.d.dggggggggg..",
+    "..ggskskskkskskkg",
+    ".g..wwwkwwkwkwws.",
+    "g......w........."
+   ],
+   "pal": {
+    "g": "#6a90a0",
+    "d": "#46626e",
+    "s": "#ccd8de",
+    "w": "#f4f7f8",
+    "k": "#1c242a"
+   },
+   "cells": [
+    17,
+    5
+   ],
+   "gamePx": [
+    51,
+    15
+   ],
+   "hw": 25.5,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "來源寫 40 公分的魚約 20 條橫帶、幼魚更少；取這個有寫明的長度。17 格畫不下 20 條",
+   "source": "https://fishesofaustralia.net.au/Home/species/728"
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.fishbase.se/summary/Scomberomorus-commerson.html",
+  "https://fishesofaustralia.net.au/Home/species/728"
+ ],
+ "changed": "整隻重畫。修長的身體、三格一條的細橫帶、離鰭、彎月尾。",
+ "unsure": "真的有 40～50 條橫帶，這裡約 11 條。常見 120 是全長、最大 240 是叉長。"
+}

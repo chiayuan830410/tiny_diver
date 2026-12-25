@@ -1,0 +1,71 @@
+{
+ "key": "goby",
+ "name": "尾斑鈍鰕虎",
+ "sci": "Amblygobius phalaena",
+ "lengthCm": 9.3,
+ "lengthKind": "max",
+ "sizeTableCm": 15,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.214,
+  "wording": "FishBase 照片量測（1 隻）：體高是全長的 21.4%",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://fishbase.se/physiology/MorphMetSummaryV2.php?picname=Ampha_u1.jpg&genusname=Amblygobius&speciesname=phalaena&id=7198",
+  "targetCells": 1.1,
+  "drawnCells": 1
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 9.3,
+   "rows": [
+    ".hh.kh..",
+    "hkgbgbkg",
+    "hggwgwgg"
+   ],
+   "pal": {
+    "g": "#b0b880",
+    "h": "#8c9464",
+    "b": "#5c5034",
+    "w": "#f4f4e0",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    3
+   ],
+   "gamePx": [
+    24,
+    9
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 4.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://fishbase.se/physiology/MorphMetSummaryV2.php?picname=Ampha_u1.jpg&genusname=Amblygobius&speciesname=phalaena&id=7198"
+ ],
+ "repoSources": [
+  "https://reeflifesurvey.com/species/amblygobius-phalaena/"
+ ],
+ "changed": "身體從 2～3 排改成 1 排，上面兩格是背鰭（前一格是黑點），尾鰭基部一個黑點。",
+ "unsure": "白點和大部分橫帶畫不下，只留一道。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 1.8,
+  "depthDrawnCells": 2,
+  "changed": "兩個背鰭，前一個有黑點；尾鰭基部黑點；體側橫帶和白點各兩個。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

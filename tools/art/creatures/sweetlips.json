@@ -1,0 +1,73 @@
+{
+ "key": "sweetlips",
+ "name": "條斑胡椒鯛",
+ "sci": "Plectorhinchus vittatus",
+ "lengthCm": 44.64,
+ "lengthKind": "max",
+ "targetLong": 19,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.36,
+  "wording": "體高 2.6–2.9 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Plectorhinchus-vittatus.html"
+ },
+ "drawnBody": [
+  6,
+  16
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 44.64,
+   "rows": [
+    ".....kyykyyky......",
+    "....kkkkkkkkkkky...",
+    "ky.wwwwwwwwwwwwyy..",
+    "ykykkkkkkkkkkkyehyy",
+    "yyywwwwwwwwwwwyeeyy",
+    "ykykkkkkkkkyykkkyyy",
+    "ky..wwwwwwwywwwwy..",
+    ".....yky....ky....."
+   ],
+   "pal": {
+    "y": "#f6cc30",
+    "k": "#201c20",
+    "w": "#f4f4ee",
+    "e": "#0a0a0a",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    19,
+    8
+   ],
+   "gamePx": [
+    57,
+    24
+   ],
+   "hw": 28.5,
+   "hh": 12.0,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Plectorhinchus-vittatus.html"
+ ],
+ "changed": "重畫：黑白橫線、黃嘴黃鰭，身體比舊圖瘦。",
+ "unsure": "長度是標準體長（不含尾鰭），圖把尾鰭也算在裡面，所以會比真實小一點。",
+ "skipped": [
+  {
+   "look": "幼魚（黑底大白斑）",
+   "reason": "沒查到這個樣子是多長，照規則不畫"
+  }
+ ]
+}

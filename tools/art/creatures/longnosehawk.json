@@ -1,0 +1,69 @@
+{
+ "key": "longnosehawk",
+ "name": "尖吻䱵",
+ "sci": "Oxycirrhites typus",
+ "lengthCm": 8.06,
+ "lengthKind": "max",
+ "sizeTableCm": 13,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.222,
+  "wording": "體高 4.4～4.6 in SL（取中間值換算 0.22）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fao.org/docrep/pdf/006/ad471e/ad471e43.pdf",
+  "targetCells": 0.9,
+  "drawnCells": 2
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 8.06,
+   "rows": [
+    "..r.rr..",
+    "r.wrwk..",
+    "rrrwrwrr"
+   ],
+   "pal": {
+    "r": "#e83038",
+    "w": "#ffffff",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    3
+   ],
+   "gamePx": [
+    24,
+    9
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 4.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://www.fao.org/docrep/pdf/006/ad471e/ad471e43.pdf"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Oxycirrhites"
+ ],
+ "changed": "長吻改成單獨兩格紅色伸在前面，後面才是紅白格子。",
+ "unsure": "格子花紋要 2 排才看得出來，比資料的 0.9 格厚（多的一排當背鰭）。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 1.4,
+  "depthDrawnCells": 2,
+  "changed": "紅白格子、背鰭分兩段、長吻伸在眼睛前面兩格。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "key": "mantis",
+ "name": "蟬形齒指蝦蛄",
+ "sci": "Odontodactylus scyllarus",
+ "lengthCm": 10.54,
+ "lengthKind": "max",
+ "sizeTableCm": 17,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.14,
+  "wording": "圖鑑網站：高 0.8～2.5 公分、長 5.1～17.8 公分（取最大值相除 0.14）",
+  "measuredAt": "身體高",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://dimensions.com/element/peacock-mantis-shrimp-odontodactylus-scyllarus",
+  "targetCells": 0.7,
+  "drawnCells": 1
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成體",
+   "kind": "main",
+   "lengthCm": 10.54,
+   "rows": [
+    ".....b.b",
+    "rdgdgggo",
+    "rrgdgdgo",
+    "..o.orr."
+   ],
+   "pal": {
+    "b": "#74c4ff",
+    "g": "#48a850",
+    "d": "#2c6c40",
+    "o": "#ff9430",
+    "r": "#e83c3c"
+   },
+   "cells": [
+    8,
+    4
+   ],
+   "gamePx": [
+    24,
+    12
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 6.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://dimensions.com/element/peacock-mantis-shrimp-odontodactylus-scyllarus",
+  "https://animaldiversity.org/accounts/Odontodactylus_scyllarus"
+ ],
+ "repoSources": [
+  "https://animaldiversity.org/accounts/Odontodactylus_scyllarus"
+ ],
+ "changed": "身體 1 排綠色，藍眼睛舉在上面，前面橘色觸角片、下面紅色捕肢和橘色腳、尾巴紅。",
+ "unsure": "舊圖的眼睛畫在左邊，但程式沒有寫 left，遊戲會當成頭朝右；新圖把頭畫在右邊，請合併的人確認。比例來源是圖鑑網站，沒交代出處。腿節的豹紋畫不下。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 1.1,
+  "depthDrawnCells": 2,
+  "changed": "綠色分節身體、紅尾扇、橘色觸角片、藍眼睛舉起、下面紅色捕肢和橘腳。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

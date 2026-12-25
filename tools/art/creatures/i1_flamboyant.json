@@ -1,0 +1,109 @@
+{
+ "key": "i1_flamboyant",
+ "name": "火焰烏賊",
+ "sci": "Metasepia pfefferi",
+ "lengthCm": 3.72,
+ "lengthKind": "max",
+ "lengthSource": "src/sizes.ts",
+ "lengthNote": "最大 6 公分 × 0.62",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": null,
+  "wording": "只寫外套膜橢圓、very broad，沒有寬度數字",
+  "measuredAt": "",
+  "lengthMeasure": "",
+  "level": "estimate",
+  "source": "https://www.fao.org/3/a0150e/a0150e05.pdf"
+ },
+ "drawnBody": {
+  "height": 4,
+  "length": 6,
+  "ratio": 0.67
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "平常的深褐保護色",
+   "kind": "main",
+   "lengthCm": 3.72,
+   "rows": [
+    "..b.....",
+    "nbnnn...",
+    "nnnbnkw.",
+    "bbnnnnnn",
+    ".lll.nnn",
+    ".....n.n"
+   ],
+   "pal": {
+    "n": "#7c5444",
+    "b": "#583828",
+    "l": "#a8846c",
+    "w": "#f0e4d0",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "alarm",
+   "name": "受驚亮出的顏色",
+   "kind": "alarm",
+   "lengthCm": 3.72,
+   "rows": [
+    "..y.....",
+    "ynwwn...",
+    "nwwnykw.",
+    "ynnwwnnn",
+    ".yyy.rnr",
+    ".....r.r"
+   ],
+   "pal": {
+    "n": "#4c2430",
+    "w": "#fbf4f0",
+    "y": "#ffd83c",
+    "r": "#f03454",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://www.fao.org/3/a0150e/a0150e05.pdf",
+  "https://en.wikipedia.org/wiki/Ascarosepion_pfefferi"
+ ],
+ "repoSources": [
+  "https://www.sciencedaily.com/releases/2020/08/200819170221.htm"
+ ],
+ "changed": "主圖改成平常的深褐保護色；黑褐白黃加紅腕尖改成「受驚」的樣子。",
+ "unsure": "長度是外套膜長，不是整隻；厚度是估計。最大外套膜長有 6 和 8 公分兩種說法。",
+ "skipped": []
+}

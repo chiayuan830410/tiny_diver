@@ -1,0 +1,132 @@
+{
+ "key": "i2_chocchip",
+ "name": "瘤海星",
+ "sci": "Protoreaster nodosus",
+ "lengthCm": 18.6,
+ "lengthKind": "max×0.62",
+ "lengthStated": 30,
+ "targetLong": 8,
+ "left": false,
+ "view": "top",
+ "depth": {
+  "ratio": null,
+  "wording": "俯視的星形，不適用體高。輻長是盤半徑的 2.5～3.1 倍（帛琉 4 隻，其中 3.1 那隻的數字可能是掃描讀錯）",
+  "measuredAt": "",
+  "lengthMeasure": "輻長",
+  "level": "species",
+  "source": "https://micronesica.org/sites/default/files/coral_reef_asteroids_of_palau_caroline_islands.-micronesica_vol._13_no._2_dec._1977o.pdf",
+  "drawnBodyCells": 7
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "紅褐色型",
+   "kind": "main",
+   "lengthCm": 18.6,
+   "rows": [
+    "...cc...",
+    "...kc...",
+    "ckckcckc",
+    ".ccckcc.",
+    "..ckcc..",
+    ".ckcckc.",
+    ".cc..cc."
+   ],
+   "pal": {
+    "c": "#b8523a",
+    "k": "#2a120c"
+   },
+   "cells": [
+    8,
+    7
+   ],
+   "gamePx": [
+    24,
+    21
+   ],
+   "floored": false,
+   "hw": 12.0,
+   "hh": 10.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "tan",
+   "name": "淡黃褐色型",
+   "kind": "morphs",
+   "lengthCm": 18.6,
+   "rows": [
+    "...cc...",
+    "...kc...",
+    "ckckcckc",
+    ".ccckcc.",
+    "..ckcc..",
+    ".ckcckc.",
+    ".cc..cc."
+   ],
+   "pal": {
+    "c": "#e4c48c",
+    "k": "#3a2418"
+   },
+   "cells": [
+    8,
+    7
+   ],
+   "gamePx": [
+    24,
+    21
+   ],
+   "floored": false,
+   "hw": 12.0,
+   "hh": 10.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "orange",
+   "name": "橘色型",
+   "kind": "morphs",
+   "lengthCm": 18.6,
+   "rows": [
+    "...cc...",
+    "...kc...",
+    "ckckcckc",
+    ".ccckcc.",
+    "..ckcc..",
+    ".ckcckc.",
+    ".cc..cc."
+   ],
+   "pal": {
+    "c": "#f0945c",
+    "k": "#3a2018"
+   },
+   "cells": [
+    8,
+    7
+   ],
+   "gamePx": [
+    24,
+    21
+   ],
+   "floored": false,
+   "hw": 12.0,
+   "hh": 10.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://micronesica.org/sites/default/files/coral_reef_asteroids_of_palau_caroline_islands.-micronesica_vol._13_no._2_dec._1977o.pdf",
+  "https://en.wikipedia.org/wiki/Protoreaster_nodosus",
+  "https://www.nparks.gov.sg/florafaunaweb/fauna/4/3/435"
+ ],
+ "changed": "主圖從淡黃褐改成紅褐色（來源寫通常是紅或褐色，淡黃褐只是「有些」）；維持俯看的星形。",
+ "unsure": "主圖換顏色請確認；SPEC 目前寫淡黃褐。帛琉的標本是米白或橘色，紅褐色是維基的說法。"
+}

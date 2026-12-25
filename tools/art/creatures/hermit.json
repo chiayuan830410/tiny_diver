@@ -1,0 +1,68 @@
+{
+ "key": "hermit",
+ "name": "斑點真寄居蟹",
+ "sci": "Dardanus megistos",
+ "lengthCm": 12.4,
+ "lengthKind": "max×0.62",
+ "lengthStated": 20,
+ "targetLong": 5,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": null,
+  "wording": "沒有來源寫比例（身體大半藏在螺殼裡）；圖是估計的：殼和身體合起來寬高差不多",
+  "measuredAt": "",
+  "lengthMeasure": "全長",
+  "level": "estimate",
+  "source": "",
+  "drawnBodyCells": 5
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成體",
+   "kind": "main",
+   "lengthCm": 12.4,
+   "rows": [
+    "...ss...",
+    ".sssde.e",
+    "ssddso.o",
+    "sdsssrrr",
+    "sdsdsrwr",
+    ".sddrrrw",
+    "..rwr.rr",
+    ".r.r.r.."
+   ],
+   "pal": {
+    "s": "#ecdcb8",
+    "d": "#a88a5c",
+    "r": "#d63020",
+    "w": "#ffffff",
+    "e": "#1c1c18",
+    "o": "#f08a4a"
+   },
+   "cells": [
+    8,
+    8
+   ],
+   "gamePx": [
+    24,
+    24
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://museum.wa.gov.au/online-collections/node/76267",
+  "https://en.wikipedia.org/wiki/Dardanus_megistos"
+ ],
+ "changed": "殼改成有螺紋的深淺格，紅底白點的腳和螯，一根眼柄。",
+ "unsure": "體型資料 20 公分；西澳博物館寫到 30 公分。比例是估計。"
+}

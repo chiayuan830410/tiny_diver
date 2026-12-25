@@ -1,0 +1,106 @@
+{
+ "key": "bluedevil",
+ "name": "圓尾金翅雀鯛",
+ "sci": "Chrysiptera cyanea",
+ "lengthCm": 5.27,
+ "lengthKind": "max",
+ "lengthSource": "src/sizes.ts",
+ "lengthNote": "最大 8.5 公分 × 0.62",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.435,
+  "wording": "Body depth 2.2-2.4 in SL（取中間值）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/physiology/Chrysiptera_cyanea"
+ },
+ "drawnBody": {
+  "height": 3,
+  "length": 6,
+  "ratio": 0.5
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "雌魚（背鰭後方一個黑點）",
+   "kind": "main",
+   "lengthCm": 5.27,
+   "rows": [
+    "..kbb...",
+    "b.bbbbl.",
+    "bbbbbbkb",
+    "b.bbbbb.",
+    "..b.b..."
+   ],
+   "pal": {
+    "b": "#2c74ff",
+    "l": "#6cb0ff",
+    "k": "#101428"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "male",
+   "name": "雄魚（橘尾、黃吻）",
+   "kind": "sex",
+   "lengthCm": 5.27,
+   "rows": [
+    "..bbb...",
+    "o.bbbbl.",
+    "oobbbbky",
+    "o.bbbby.",
+    "..b.b..."
+   ],
+   "pal": {
+    "b": "#2c74ff",
+    "l": "#6cb0ff",
+    "y": "#ffd040",
+    "o": "#ff9a20",
+    "k": "#101428"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/physiology/Chrysiptera_cyanea",
+  "https://en.wikipedia.org/wiki/Chrysiptera_cyanea"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Chrysiptera_cyanea",
+  "https://www.reeflifesurvey.com/species/Chrysiptera-cyanea"
+ ],
+ "changed": "雌魚全藍、背鰭後端一個黑點；雄魚黃吻、橘尾、沒有黑點。",
+ "unsure": "雄魚尾巴有的族群是黃色，這裡畫橘色。",
+ "skipped": []
+}

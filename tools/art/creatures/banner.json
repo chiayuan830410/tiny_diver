@@ -1,0 +1,67 @@
+{
+ "key": "banner",
+ "name": "白吻雙帶立旗鯛",
+ "sci": "Heniochus acuminatus",
+ "lengthCm": 15,
+ "lengthKind": "common",
+ "lengthStated": 15,
+ "targetLong": 6,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.741,
+  "wording": "體高是標準體長的 1/1.2～1/1.5",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/physiology/Heniochus_acuminatus",
+  "drawnBodyCells": 4
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 15,
+   "rows": [
+    ".www....",
+    "w..ww...",
+    "..ywkw..",
+    ".ykwkww.",
+    "yykwkwkw",
+    "yykwkwww",
+    ".kkwkw..",
+    ".k..k..."
+   ],
+   "pal": {
+    "k": "#1c1c22",
+    "w": "#ffffff",
+    "y": "#ffd21e"
+   },
+   "cells": [
+    8,
+    8
+   ],
+   "gamePx": [
+    24,
+    24
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [
+  "幼魚：沒有體長，而且這個大小看不出差別"
+ ],
+ "sources": [
+  "https://www.fishbase.se/physiology/Heniochus_acuminatus",
+  "https://animaldiversity.org/accounts/Heniochus_acuminatus"
+ ],
+ "changed": "身體加高到 4 格；背鰭白絲往後飄，兩條黑帶、黃色尾部。",
+ "unsure": "幼魚只差白絲較短，沒有體長，沒畫。"
+}

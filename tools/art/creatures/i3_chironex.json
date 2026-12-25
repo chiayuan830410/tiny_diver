@@ -1,0 +1,64 @@
+{
+ "key": "i3_chironex",
+ "name": "澳洲箱形水母",
+ "sci": "Chironex fleckeri",
+ "lengthCm": 18.6,
+ "lengthKind": "max×0.62",
+ "targetLong": 8,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 1.0,
+  "wording": "沒查到傘高的數字；ADW 只寫傘是方盒形、直徑約 16-24 公分。傘高＝傘寬是估計",
+  "measuredAt": "傘高",
+  "lengthMeasure": "傘徑",
+  "level": "estimate",
+  "source": "https://animaldiversity.org/accounts/Chironex_fleckeri"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成體",
+   "kind": "main",
+   "lengthCm": 18.6,
+   "rows": [
+    ".ccc.",
+    "cccwc",
+    "cccwc",
+    "ccccc",
+    "p.p.p",
+    "t.t.t",
+    "tt.tt",
+    ".t.t."
+   ],
+   "pal": {
+    "c": "#dceef4",
+    "w": "#ffffff",
+    "p": "#a8ccdc",
+    "t": "#8fb0c4"
+   },
+   "cells": [
+    5,
+    8
+   ],
+   "gamePx": [
+    15,
+    24
+   ],
+   "hw": 7.5,
+   "hh": 12.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://animaldiversity.org/accounts/Chironex_fleckeri",
+  "https://en.wikipedia.org/wiki/Chironex_fleckeri"
+ ],
+ "changed": "方盒形的傘變高、變窄，加一條亮反光；四個角的觸手縮成短短幾束（游泳時觸手會縮到約 15 公分）。",
+ "unsure": "30 公分是傘的大小，不含觸手。照規則把整張圖（傘＋觸手）畫成 8 格，傘就只剩 4 格高，比真實比例小大約一半。要傘本身 8 格的話，整張約 14 格（傘 18.6＋游泳時觸手 15 公分）。這要由 Ken 決定。"
+}

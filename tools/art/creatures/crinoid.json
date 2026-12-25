@@ -1,0 +1,181 @@
+{
+ "key": "crinoid",
+ "name": "許氏大羽花",
+ "sci": "Comaster schlegelii",
+ "lengthCm": 14.7,
+ "lengthKind": "estimate",
+ "lengthSource": "research/missing-sizes.md",
+ "lengthNote": "兩側腕張開的寬，是推算的：論文標本腕長 6.2～8.5 公分，取中間值 7.35 × 2（這次沒有重抓那篇）",
+ "targetLong": 8,
+ "left": false,
+ "view": "沿用原本張開腕的視角",
+ "depth": {
+  "ratio": null,
+  "wording": "沒有整隻的高寬數字",
+  "measuredAt": "",
+  "lengthMeasure": "",
+  "level": "estimate",
+  "source": ""
+ },
+ "drawnBody": {
+  "height": 8,
+  "length": 7,
+  "ratio": 1.14
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "金黃色型（夜裡張開腕）",
+   "kind": "main",
+   "lengthCm": 14.7,
+   "rows": [
+    "t..t..t",
+    ".t.y.t.",
+    "t.y.y.t",
+    ".y.y.y.",
+    "t.yyy.t",
+    ".yyyyy.",
+    "..yyy..",
+    "..k.k.."
+   ],
+   "pal": {
+    "y": "#f0b820",
+    "t": "#ffe460",
+    "k": "#6c5020"
+   },
+   "cells": [
+    7,
+    8
+   ],
+   "gamePx": [
+    21,
+    24
+   ],
+   "floored": true,
+   "hw": 10.5,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "pale",
+   "name": "淡褐色型",
+   "kind": "morphs",
+   "lengthCm": 14.7,
+   "rows": [
+    "t..t..t",
+    ".t.y.t.",
+    "t.y.y.t",
+    ".y.y.y.",
+    "t.yyy.t",
+    ".yyyyy.",
+    "..yyy..",
+    "..k.k.."
+   ],
+   "pal": {
+    "y": "#a88860",
+    "t": "#d4bc94",
+    "k": "#5c4830"
+   },
+   "cells": [
+    7,
+    8
+   ],
+   "gamePx": [
+    21,
+    24
+   ],
+   "floored": true,
+   "hw": 10.5,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "black",
+   "name": "黑色型",
+   "kind": "morphs",
+   "lengthCm": 14.7,
+   "rows": [
+    "t..t..t",
+    ".t.y.t.",
+    "t.y.y.t",
+    ".y.y.y.",
+    "t.yyy.t",
+    ".yyyyy.",
+    "..yyy..",
+    "..k.k.."
+   ],
+   "pal": {
+    "y": "#26242e",
+    "t": "#4c4858",
+    "k": "#6c6878"
+   },
+   "cells": [
+    7,
+    8
+   ],
+   "gamePx": [
+    21,
+    24
+   ],
+   "floored": true,
+   "hw": 10.5,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "multi",
+   "name": "多色型（綠底，橘白黑環帶）",
+   "kind": "morphs",
+   "lengthCm": 14.7,
+   "rows": [
+    "w..w..w",
+    ".o.o.o.",
+    "w.k.k.w",
+    ".g.o.g.",
+    "w.ggg.w",
+    ".ogggo.",
+    "..ggg..",
+    "..k.k.."
+   ],
+   "pal": {
+    "g": "#4c9a4a",
+    "o": "#f08a28",
+    "w": "#f4f4ec",
+    "k": "#26242a"
+   },
+   "cells": [
+    7,
+    8
+   ],
+   "gamePx": [
+    21,
+    24
+   ],
+   "floored": true,
+   "hw": 10.5,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Comaster_schlegelii"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Comaster_schlegelii"
+ ],
+ "changed": "夜裡張開腕的樣子（遊戲只在夜潛出現），扇形的腕、淡色腕尖、下面兩根捲枝。",
+ "unsure": "整隻大小是用腕長推算的。",
+ "skipped": []
+}

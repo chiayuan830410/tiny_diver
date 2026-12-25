@@ -1,0 +1,105 @@
+{
+ "key": "gurnard",
+ "name": "東方飛角魚",
+ "sci": "Dactyloptena orientalis",
+ "lengthCm": 24.8,
+ "lengthKind": "max×0.62",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": null,
+  "wording": "FAO：body moderately elongate, squarish in cross section，沒有數字；畫成約 0.25-0.3 是估計",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "estimate",
+  "source": "https://www.fao.org/docrep/pdf/009/ad468e/ad468eDI.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "胸鰭收著、在沙上爬",
+   "kind": "main",
+   "lengthCm": 24.8,
+   "rows": [
+    "....n..n..",
+    "d.ndnndnn.",
+    "dnndnndnkn",
+    "d.bofofow.",
+    "..bbbbb..."
+   ],
+   "pal": {
+    "n": "#c8b898",
+    "d": "#7a5632",
+    "o": "#b8682c",
+    "b": "#3f82e8",
+    "f": "#a08c64",
+    "w": "#f0e6d4",
+    "k": "#100c08"
+   },
+   "cells": [
+    10,
+    5
+   ],
+   "gamePx": [
+    30,
+    15
+   ],
+   "hw": 15.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "spread",
+   "name": "受驚張開胸鰭",
+   "kind": "alarm",
+   "lengthCm": 24.8,
+   "rows": [
+    "..bbb.....",
+    ".bfofb....",
+    ".bofof.n..",
+    "d.bfffdnn.",
+    "nnndnndnkn",
+    "d.bofffww.",
+    ".bofob.n..",
+    "..bbb....."
+   ],
+   "pal": {
+    "n": "#c8b898",
+    "d": "#7a5632",
+    "o": "#b8682c",
+    "b": "#3f82e8",
+    "f": "#a08c64",
+    "w": "#f0e6d4",
+    "k": "#100c08"
+   },
+   "cells": [
+    10,
+    8
+   ],
+   "gamePx": [
+    30,
+    24
+   ],
+   "hw": 15.0,
+   "hh": 12.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.fao.org/docrep/pdf/009/ad468e/ad468eDI.pdf",
+  "https://www.fishbase.se/summary/Dactyloptena-orientalis.html",
+  "https://fishesofaustralia.net.au/home/species/4640"
+ ],
+ "changed": "舊圖是從上面看，這次改成側面：平常胸鰭收在身側、露出藍邊，背上有分開的硬棘；另外畫一張張開胸鰭的。",
+ "unsure": "體高是估計。張開的那張為了看得出兩片翅膀，畫成上下都有，不是嚴格的側面。平常是不是半張著胸鰭，沒查到。"
+}

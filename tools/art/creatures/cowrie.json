@@ -1,0 +1,175 @@
+{
+ "key": "cowrie",
+ "name": "黑星寶螺",
+ "sci": "Cypraea tigris",
+ "lengthCm": 9,
+ "lengthKind": "common",
+ "sizeTableCm": 9,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.537,
+  "wording": "奧塔哥博物館標本：高 44、長 82、寬 58 公釐",
+  "measuredAt": "殼高",
+  "lengthMeasure": "殼長",
+  "level": "species",
+  "source": "https://www.otagomuseum.nz/collections/search-the-collection/IV43322",
+  "targetCells": 2.7,
+  "drawnCells": 3
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "夜裡外套膜包住殼",
+   "kind": "main",
+   "lengthCm": 9,
+   "rows": [
+    "..w.w.w.",
+    ".ggwggg.",
+    "gwgggwgg",
+    "ggwggggw",
+    "ffffffff"
+   ],
+   "pal": {
+    "g": "#8c8a90",
+    "w": "#f8f8f4",
+    "f": "#5c5a64"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "shell",
+   "name": "外套膜縮著、露出斑點殼",
+   "kind": "morphs",
+   "lengthCm": 9,
+   "rows": [
+    "..wwww..",
+    ".wkwnkw.",
+    "wkwkwwkw",
+    "wwkwkwww",
+    ".bbbbbb."
+   ],
+   "pal": {
+    "w": "#f4ecdc",
+    "k": "#3a2418",
+    "n": "#b87840",
+    "b": "#fffaf0"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "外套膜縮著的樣子（白天，或被摸縮起來時），不是體色型"
+  },
+  {
+   "id": "dark",
+   "name": "深色殼（接近全黑）",
+   "kind": "morphs",
+   "lengthCm": 9,
+   "rows": [
+    "..wwww..",
+    ".wkwnkw.",
+    "wkwkwwkw",
+    "wwkwkwww",
+    ".bbbbbb."
+   ],
+   "pal": {
+    "w": "#4c342a",
+    "k": "#1a1210",
+    "n": "#7a4c34",
+    "b": "#dccfbc"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "pale",
+   "name": "淡色殼（接近全白）",
+   "kind": "morphs",
+   "lengthCm": 9,
+   "rows": [
+    "..wwww..",
+    ".wkwnkw.",
+    "wkwkwwkw",
+    "wwkwkwww",
+    ".bbbbbb."
+   ],
+   "pal": {
+    "w": "#f8f4ea",
+    "k": "#d4bc98",
+    "n": "#e8d8bc",
+    "b": "#ffffff"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://www.otagomuseum.nz/collections/search-the-collection/IV43322",
+  "https://www.colorado.edu/cumuseum/2021/06/23/tiger-cowrie",
+  "https://marinelifephotography.com/marine/mollusks/gastropods/cowries/cypraea-tigris-schilderiana.htm"
+ ],
+ "repoSources": [
+  "https://w.underwaterkwaj.com/shell/cowry/Cypraea-tigris.htm"
+ ],
+ "changed": "遊戲只在夜潛出現，所以主圖換成夜裡灰色外套膜包住殼、有白色突起的樣子。露殼的樣子（一般、深色、淡色）留作其他樣子。",
+ "unsure": "露殼的樣子其實是「白天或縮起來」，不是體色型；種類欄位沒有這一種，先標 morphs，被摸縮殼時可以用它。灰色帶白尖是 repo 原有的紀錄，這次抓的頁面只寫有幾百個短突起。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 4.3,
+  "depthDrawnCells": 4,
+  "changed": "夜裡：灰色外套膜、頂上白色突起、下面一條深色足；露殼的三種：圓頂殼加錯開的斑、淺色底面。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

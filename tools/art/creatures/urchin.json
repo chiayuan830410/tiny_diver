@@ -1,0 +1,160 @@
+{
+ "key": "urchin",
+ "name": "刺冠海膽",
+ "sci": "Diadema setosum",
+ "lengthCm": 28.7,
+ "lengthKind": "estimate",
+ "lengthSource": "https://www.nmns.edu.tw/en/our-research/featured/Collection-E00423/",
+ "lengthNote": "連棘整隻的寬，是推算的：殼徑平均 7 公分（enature.qa）＋兩側的棘。棘最長 15～20 公分（科博館），取 17.5 × 0.62 ≈ 10.85",
+ "targetLong": 12,
+ "left": false,
+ "view": "沿用原本的放射狀視角",
+ "depth": {
+  "ratio": 0.5,
+  "wording": "殼高 2.33～3.70、殼徑 4.58～7.50 公分（約 0.5）；棘長 7～30 公分",
+  "measuredAt": "殼高",
+  "lengthMeasure": "殼徑",
+  "level": "species",
+  "source": "https://www.vliz.be/imisdocs/publications/389693.pdf"
+ },
+ "drawnBody": {
+  "height": 4,
+  "length": 3,
+  "ratio": 1.33
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "黑棘型",
+   "kind": "main",
+   "lengthCm": 28.7,
+   "rows": [
+    ".....t......",
+    ".t...s...t..",
+    "..s..t..s..t",
+    "t..s.s.s.st.",
+    ".st.sks.t...",
+    "...skoks....",
+    "tstswkwstsst",
+    "...skkks....",
+    ".st.s.s.ts..",
+    "t..t...t..t."
+   ],
+   "pal": {
+    "s": "#15121c",
+    "t": "#24202e",
+    "k": "#3a3450",
+    "o": "#ff8a1e",
+    "w": "#f4f4f4"
+   },
+   "cells": [
+    12,
+    10
+   ],
+   "gamePx": [
+    36,
+    30
+   ],
+   "floored": false,
+   "hw": 18.0,
+   "hh": 15.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "white",
+   "name": "白棘型",
+   "kind": "morphs",
+   "lengthCm": 28.7,
+   "rows": [
+    ".....t......",
+    ".t...s...t..",
+    "..s..t..s..t",
+    "t..s.s.s.st.",
+    ".st.sks.t...",
+    "...skoks....",
+    "tstswkwstsst",
+    "...skkks....",
+    ".st.s.s.ts..",
+    "t..t...t..t."
+   ],
+   "pal": {
+    "s": "#dcdad0",
+    "t": "#fbfaf6",
+    "k": "#3a3450",
+    "o": "#ff8a1e",
+    "w": "#f4f4f4"
+   },
+   "cells": [
+    12,
+    10
+   ],
+   "gamePx": [
+    36,
+    30
+   ],
+   "floored": false,
+   "hw": 18.0,
+   "hh": 15.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "banded",
+   "name": "環紋棘型",
+   "kind": "morphs",
+   "lengthCm": 28.7,
+   "rows": [
+    ".....t......",
+    ".t...s...t..",
+    "..s..t..s..t",
+    "t..s.s.s.st.",
+    ".st.sks.t...",
+    "...skoks....",
+    "tstswkwstsst",
+    "...skkks....",
+    ".st.s.s.ts..",
+    "t..t...t..t."
+   ],
+   "pal": {
+    "s": "#2c2028",
+    "t": "#a87448",
+    "k": "#3a3450",
+    "o": "#ff8a1e",
+    "w": "#f4f4f4"
+   },
+   "cells": [
+    12,
+    10
+   ],
+   "gamePx": [
+    36,
+    30
+   ],
+   "floored": false,
+   "hw": 18.0,
+   "hh": 15.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://www.vliz.be/imisdocs/publications/389693.pdf",
+  "https://www.nmns.edu.tw/en/our-research/featured/Collection-E00423/",
+  "https://www.enature.qa/specie/diadema-setosum/",
+  "http://www.wildsingapore.com/wildfacts/echinodermata/echinoidea/urchin/diadema.htm",
+  "https://en.wikipedia.org/wiki/Diadema_setosum"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Diadema_setosum"
+ ],
+ "changed": "殼變小、棘變長，照殼和棘的比例畫（12 格裡殼佔 3 格）；環紋型的棘深淺相間；保留橘色肛門環和白點。",
+ "unsure": "整隻寬是推算的；視角是斜上方，所以殼看起來跟寬差不多高，沒有照側面的 0.5。棘長各來源差很多：最長 15～20 公分（科博館）、最長 30 公分（wildsingapore）、7～30 公分（論文）。",
+ "skipped": []
+}

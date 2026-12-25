@@ -1,0 +1,131 @@
+{
+ "key": "grey",
+ "name": "鈍吻真鯊",
+ "sci": "Carcharhinus amblyrhynchos",
+ "lengthCm": 158.1,
+ "lengthKind": "max×0.62",
+ "targetLong": 66,
+ "left": false,
+ "depth": {
+  "ratio": 0.15,
+  "wording": "body fairly stocky（沒有體高數字）；胸鰭前緣 18～21% TL、第二背鰭高 2.7～3.4% TL、眼 2～2.7% TL",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "estimate",
+  "source": "https://fao.org/docrep/pdf/009/ad123e/ad123e25.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "太平洋的樣子（第一背鰭沒有白邊）",
+   "kind": "main",
+   "lengthCm": 158.1,
+   "rows": [
+    ".kk....................................g..........................",
+    "kkkgg..................................gg.........................",
+    ".kkggg.................................ggg........................",
+    "..kkggg................................gggg.......................",
+    "...kkggg..............................gggggg......................",
+    "....kkggg............................ggggggg......................",
+    ".....kkggg...........k............ddddddddddddddddddd.............",
+    "......kkgggg.........kkd....ddddddddddddddggggdddddddddddd........",
+    ".......kkgggg........ddddddddddgggggggggggggggggggggggggdddddd....",
+    "........kkgggggggddddddddgggggggggggggggggggggggggggggggggkwdddd..",
+    ".........kkggggggddddggggggggggggggggggggggggggdgdgdggggggkkgggdd.",
+    ".........kkgggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdwdwdwwwwwdwwwwwggd",
+    "........kkggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwddddwww.",
+    ".......kkggggg........ggwwwwwwwwwwwwwwwwwwwwwgggggwwwwwwwwwww.....",
+    ".......kkgggg........kk.......wwwwwwwwwwwwwwgggggwwwwwwww.........",
+    ".......kkgg...................kk......wwwwwwggggw.................",
+    ".......kkg.................................gggg...................",
+    ".......kk..................................ggg....................",
+    "..........................................gggg....................",
+    "..........................................ggg.....................",
+    ".........................................kgg......................",
+    ".........................................kk.......................",
+    ".........................................k........................"
+   ],
+   "pal": {
+    "g": "#8a949c",
+    "d": "#68727a",
+    "w": "#f4f6f8",
+    "k": "#14181c"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    66,
+    23
+   ],
+   "gamePx": [
+    198,
+    69
+   ],
+   "hw": 99.0,
+   "hh": 34.5,
+   "floored": false
+  },
+  {
+   "id": "white-dorsal-edge",
+   "name": "第一背鰭白邊型",
+   "kind": "morphs",
+   "lengthCm": 158.1,
+   "rows": [
+    ".kk....................................w..........................",
+    "kkkgg..................................wg.........................",
+    ".kkggg.................................wgg........................",
+    "..kkggg................................wggg.......................",
+    "...kkggg..............................wggggg......................",
+    "....kkggg............................wgggggg......................",
+    ".....kkggg...........k............ddddddddddddddddddd.............",
+    "......kkgggg.........kkd....ddddddddddddddggggdddddddddddd........",
+    ".......kkgggg........ddddddddddgggggggggggggggggggggggggdddddd....",
+    "........kkgggggggddddddddgggggggggggggggggggggggggggggggggkwdddd..",
+    ".........kkggggggddddggggggggggggggggggggggggggdgdgdggggggkkgggdd.",
+    ".........kkgggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdwdwdwwwwwdwwwwwggd",
+    "........kkggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwddddwww.",
+    ".......kkggggg........ggwwwwwwwwwwwwwwwwwwwwwgggggwwwwwwwwwww.....",
+    ".......kkgggg........kk.......wwwwwwwwwwwwwwgggggwwwwwwww.........",
+    ".......kkgg...................kk......wwwwwwggggw.................",
+    ".......kkg.................................gggg...................",
+    ".......kk..................................ggg....................",
+    "..........................................gggg....................",
+    "..........................................ggg.....................",
+    ".........................................kgg......................",
+    ".........................................kk.......................",
+    ".........................................k........................"
+   ],
+   "pal": {
+    "g": "#8a949c",
+    "d": "#68727a",
+    "w": "#f4f6f8",
+    "k": "#14181c"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "西印度洋、紅海",
+   "note": "",
+   "cells": [
+    66,
+    23
+   ],
+   "gamePx": [
+    198,
+    69
+   ],
+   "hw": 99.0,
+   "hh": 34.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://fao.org/docrep/pdf/009/ad123e/ad123e25.pdf",
+  "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/grey-reef-shark/"
+ ],
+ "changed": "主圖沿用 Ken 同意的 C 版，只切掉最上面一列空格（66×24 變 66×23，畫面一樣）。新畫白邊型：第一背鰭尖端和後緣一格白。",
+ "unsure": "體高找不到數字，0.15 是照「偏粗壯」估的。",
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "skipped": []
+}

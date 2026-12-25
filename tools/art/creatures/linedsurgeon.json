@@ -1,0 +1,136 @@
+{
+ "key": "linedsurgeon",
+ "name": "線紋刺尾鯛",
+ "sci": "Acanthurus lineatus",
+ "lengthCm": 23.56,
+ "lengthKind": "max×0.62",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.39,
+  "wording": "deep and compressed, depth 2.1-3 times in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Acanthurus-lineatus.html"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚（白天）",
+   "kind": "main",
+   "lengthCm": 23.56,
+   "rows": [
+    "t.yyyyyy..",
+    ".tbbbbbbb.",
+    "ttyyyyyyky",
+    ".tbbbbbbbb",
+    "t.lllllol."
+   ],
+   "pal": {
+    "y": "#ffd400",
+    "b": "#2f8fe0",
+    "l": "#c4bce4",
+    "o": "#f09030",
+    "t": "#2a2e3c",
+    "k": "#101018"
+   },
+   "cells": [
+    10,
+    5
+   ],
+   "gamePx": [
+    30,
+    15
+   ],
+   "hw": 15.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "excited",
+   "name": "激動、攻擊時（顏色變深、尾鰭變白）",
+   "kind": "alarm",
+   "lengthCm": 23.56,
+   "rows": [
+    "t.yyyyyy..",
+    ".tbbbbbbb.",
+    "ttyyyyyyky",
+    ".tbbbbbbbb",
+    "t.lllllol."
+   ],
+   "pal": {
+    "y": "#ffc400",
+    "b": "#1450b8",
+    "l": "#9484cc",
+    "o": "#f07018",
+    "t": "#ffffff",
+    "k": "#101018"
+   },
+   "cells": [
+    10,
+    5
+   ],
+   "gamePx": [
+    30,
+    15
+   ],
+   "hw": 15.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "night",
+   "name": "晚上（顏色變淡）",
+   "kind": "night",
+   "lengthCm": 23.56,
+   "rows": [
+    "t.yyyyyy..",
+    ".tbbbbbbb.",
+    "ttyyyyyyky",
+    ".tbbbbbbbb",
+    "t.lllllol."
+   ],
+   "pal": {
+    "y": "#e4d890",
+    "b": "#8cb4d4",
+    "l": "#d8d4e4",
+    "o": "#dcae80",
+    "t": "#6c7080",
+    "k": "#101018"
+   },
+   "cells": [
+    10,
+    5
+   ],
+   "gamePx": [
+    30,
+    15
+   ],
+   "hw": 15.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.fishbase.se/summary/Acanthurus-lineatus.html",
+  "https://www.fao.org/4/y0870e/y0870e29.pdf",
+  "https://www.animaldiversity.org/accounts/Acanthurus_lineatus/"
+ ],
+ "changed": "黃藍橫條各一格寬，淡紫肚子、橘腹鰭、彎月形黑尾。新增激動和晚上兩個樣子。",
+ "unsure": "FishBase 有寫常見體長 25 公分，大小檔用的是最大 38×0.62＝23.6；兩個都是 10 格，沒有差別。藍線的黑邊太細，畫不出來。"
+}

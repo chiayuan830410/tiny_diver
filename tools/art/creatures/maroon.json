@@ -1,0 +1,140 @@
+{
+ "key": "maroon",
+ "name": "棘頰海葵魚",
+ "sci": "Premnas biaculeatus",
+ "lengthCm": 10.54,
+ "lengthKind": "max",
+ "sizeTableCm": 17,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.389,
+  "wording": "FishBase 照片量測（1 隻）：體高是全長的 38.9%",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://nrm-fishbaselinux01.nrm.se/physiology/MorphMetSummaryV2.php?picname=Prbia_u2.jpg&genusname=Amphiprion&speciesname=biaculeatus&id=6632",
+  "targetCells": 1.9,
+  "drawnCells": 2
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "雌魚：暗紅、細白帶",
+   "kind": "main",
+   "lengthCm": 10.54,
+   "rows": [
+    "..ddd...",
+    "d.mwmwm.",
+    "dwmwmwkm",
+    "dwmwmwmm",
+    "...d.d.."
+   ],
+   "pal": {
+    "m": "#a02430",
+    "d": "#781a26",
+    "w": "#ffffff",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "male",
+   "name": "雄魚（鮮橘紅色）",
+   "kind": "sex",
+   "lengthCm": 6.5,
+   "rows": [
+    "..ddd...",
+    "d.mwmwm.",
+    "dwmwmwkm",
+    "dwmwmwmm",
+    "...d.d.."
+   ],
+   "pal": {
+    "m": "#f04c20",
+    "d": "#c83c14",
+    "w": "#ffffff",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "yellowbar",
+   "name": "黃帶型",
+   "kind": "morphs",
+   "lengthCm": 10.54,
+   "rows": [
+    "..ddd...",
+    "d.mwmwm.",
+    "dwmwmwkm",
+    "dwmwmwmm",
+    "...d.d.."
+   ],
+   "pal": {
+    "m": "#a02430",
+    "d": "#781a26",
+    "w": "#ffd040",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "蘇門答臘、安達曼、尼科巴",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://nrm-fishbaselinux01.nrm.se/physiology/MorphMetSummaryV2.php?picname=Prbia_u2.jpg&genusname=Amphiprion&speciesname=biaculeatus&id=6632"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Maroon_clownfish"
+ ],
+ "changed": "三條帶只畫得下兩條。雄魚鮮橘紅，黃帶型標了地區。",
+ "unsure": "雄魚 6～7 公分（repo 記錄的維基，取 6.5）碰到 5 格下限，跟雌魚看起來一樣大。FishBase 現在把學名寫成 Amphiprion biaculeatus。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 3.0,
+  "depthDrawnCells": 3,
+  "changed": "三條帶都畫出來了。雌魚暗紅、雄魚鮮橘紅、黃帶型黃帶，形狀相同，靠顏色分。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "key": "bluering",
+ "name": "大藍環章魚",
+ "sci": "Hapalochlaena lunulata",
+ "lengthCm": 7.44,
+ "lengthKind": "max",
+ "sizeTableCm": 12,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.42,
+  "wording": "胴長 5 公分 ÷ 全長 12 公分（repo 的 info.json）；坐著時的高度沒有來源",
+  "measuredAt": "胴長",
+  "lengthMeasure": "TL",
+  "level": "estimate",
+  "source": "",
+  "targetCells": null,
+  "drawnCells": 3
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "平常的保護色（藍環藏著）",
+   "kind": "main",
+   "lengthCm": 7.44,
+   "rows": [
+    "..llo...",
+    ".obowko.",
+    ".oobooo.",
+    "oobobobo",
+    "o.o.oo.o"
+   ],
+   "pal": {
+    "o": "#c89858",
+    "l": "#e4bc80",
+    "b": "#8a6034",
+    "k": "#15151c",
+    "w": "#ffffff"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "alarm",
+   "name": "受驚亮出藍環",
+   "kind": "alarm",
+   "lengthCm": 7.44,
+   "rows": [
+    "..yyy...",
+    ".ybywky.",
+    ".yyyyby.",
+    "ybyybyyb",
+    "y.y.yy.y"
+   ],
+   "pal": {
+    "y": "#ffd434",
+    "b": "#2878ff",
+    "k": "#15151c",
+    "w": "#ffffff"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://museum.wa.gov.au/online-collections/names/Hapalochlaena-cf.-lunulata",
+  "https://animaldiversity.org/accounts/Hapalochlaena_lunulata"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Blue-ringed_octopus"
+ ],
+ "changed": "主圖改成平常的黃褐保護色、看不到藍環；亮黃加藍環改成「受驚」的樣子。",
+ "unsure": "坐著的高度是估計。平常時藍環多不明顯，抓到的頁面沒有明寫，照 repo 已有的維基紀錄畫成看不到。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": null,
+  "depthDrawnCells": 4,
+  "changed": "保護色沿用 8 格參考圖；受驚的樣子是鮮黃底加分開的藍點。藍環在這個大小只能是一格藍點，畫不出環。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

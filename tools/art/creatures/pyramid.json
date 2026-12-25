@@ -1,0 +1,76 @@
+{
+ "key": "pyramid",
+ "name": "多鱗霞蝶魚",
+ "sci": "Hemitaurichthys polylepis",
+ "lengthCm": 11.16,
+ "lengthKind": "max",
+ "sizeTableCm": 18,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.528,
+  "wording": "FishBase 照片量測（1 隻）：體高是全長的 52.8%",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://fishbase.se/physiology/MorphMetSummaryV2.php?picname=Hepol_u2.jpg&genusname=Hemitaurichthys&speciesname=polylepis&id=5586",
+  "targetCells": 2.6,
+  "drawnCells": 3
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 11.16,
+   "rows": [
+    "..yyyy..",
+    "w.yywyn.",
+    "wwywwwkn",
+    "wwwwwwnn",
+    "w.ywwwn.",
+    "..yyy..."
+   ],
+   "pal": {
+    "y": "#ffd820",
+    "w": "#ffffff",
+    "n": "#7a5428",
+    "k": "#2a1a0c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://fishbase.se/physiology/MorphMetSummaryV2.php?picname=Hepol_u2.jpg&genusname=Hemitaurichthys&speciesname=polylepis&id=5586",
+  "https://www.fishbase.se/summary/hemitaurichthys-polylepis.html",
+  "https://fishesofaustralia.net.au/home/species/426",
+  "https://en.wikipedia.org/wiki/Hemitaurichthys_polylepis"
+ ],
+ "repoSources": [
+  "https://fishesofaustralia.net.au/home/species/426"
+ ],
+ "changed": "褐色頭、白色三角、黃背、黃臀、白尾。",
+ "unsure": "上下兩排黃色含鰭，整張 4 格高。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 4.2,
+  "depthDrawnCells": 4,
+  "changed": "褐色頭、白色金字塔、黃背黃臀、白尾。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

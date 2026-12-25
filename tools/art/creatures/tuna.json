@@ -1,0 +1,90 @@
+{
+ "key": "tuna",
+ "name": "黃鰭鮪",
+ "sci": "Thunnus albacares",
+ "lengthCm": 150.0,
+ "lengthKind": "common",
+ "targetLong": 63,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.24,
+  "wording": "體高小於 25% FL（Height < 0.25 LF）；胸鰭 22～31% FL、臀鰭最長到 20% FL",
+  "measuredAt": "max",
+  "lengthMeasure": "FL",
+  "level": "species",
+  "source": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_1_YFT_ENG.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 150.0,
+   "rows": [
+    "......................y........................................",
+    "......................yyy......................................",
+    "d......................yyy.....................................",
+    ".d.....................yyyy....................................",
+    ".d......................yyyy...................................",
+    ".dd.....................yyyyy............ddd...................",
+    ".ddd....................yyyyy...........dddd...................",
+    "..dd.....................yyyyy.........ddddddd.................",
+    "..ddd....................yyyyy..dddddddddddddddddddd...........",
+    "..ddd....................yyyddddddddddddddddddddddddddd........",
+    "...ddd...............y..dddddddddddddddbbbbbbbddddddddddd......",
+    "...dddd............y.ddddddddbbbbbbbbbbbbbbbbbbbbbbbbbddddd....",
+    "....dddd......y..ydddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbkwwdd...",
+    "....ddddd...y.dddbbbbbbbbbbbyyyyyyyyyyyyyyyyyyyyyyyyyybkkwbbdd.",
+    ".....ddddddddbbyyyyyyyssssssssssssssssssssssssssssssssskkkssbbd",
+    ".....dbbbbbbbsssssssswssssssssssssssddddddddddddsssssssssssdddd",
+    "....ddddd....y.wwwwsssssswssswsssdddddddddddddddsssssssssssssw.",
+    "....dddd.......y.ywwwwwwssssswssswssssssswsssssssssssssssswww..",
+    "...dddd............y..wwwwwwwwssswssswssssssssssssssswwwwww....",
+    "...ddd.................yywwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww......",
+    "..ddd..................yyyyy.wwwwwwwwwwwwwwwwwwwwwwwwww........",
+    "..ddd..................yyyyy....wwwwwwwwwwwwwwwwwww............",
+    "..dd..................yyyyy....................................",
+    ".ddd..................yyyy.....................................",
+    ".dd..................yyyy......................................",
+    ".d...................yyyy......................................",
+    ".d...................yyy.......................................",
+    "d...................yyy........................................",
+    "....................y..........................................",
+    "...................y..........................................."
+   ],
+   "pal": {
+    "d": "#1c2e58",
+    "b": "#38589a",
+    "y": "#ffd22e",
+    "s": "#c4d0da",
+    "w": "#f4f8fa",
+    "k": "#0a0e18"
+   },
+   "cells": [
+    63,
+    30
+   ],
+   "gamePx": [
+    189,
+    90
+   ],
+   "hw": 94.5,
+   "hh": 45.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_1_YFT_ENG.pdf",
+  "https://www.fishbase.se/summary/Thunnus-albacares.html",
+  "https://www.fao.org/docrep/pdf/009/ac478e/ac478e11.pdf"
+ ],
+ "changed": "整隻重畫。黃色鐮刀形第二背鰭和臀鰭、黃色離鰭、體側金色帶。",
+ "unsure": "150 公分是叉長，不含尾鰭尖端。"
+}

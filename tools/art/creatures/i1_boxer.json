@@ -1,0 +1,111 @@
+{
+ "key": "i1_boxer",
+ "name": "花紋細螯蟹",
+ "sci": "Lybia tessellata",
+ "lengthCm": 1.55,
+ "lengthKind": "estimate",
+ "lengthSource": "https://en.wikipedia.org/wiki/Lybia_tessellata",
+ "lengthNote": "頭胸甲寬 2.5 公分 × 0.62，不是連腳和螯的寬",
+ "targetLong": 8,
+ "left": false,
+ "view": "正面看",
+ "depth": {
+  "ratio": 1.0,
+  "wording": "同屬 L. tutelina 頭胸甲長寬相等（5.3 × 5.3、6.2 × 6.2 公釐）；這是從上面看的",
+  "measuredAt": "頭胸甲長",
+  "lengthMeasure": "頭胸甲寬",
+  "level": "genus",
+  "source": "https://archive.org/download/biostor-84873/biostor-84873.pdf"
+ },
+ "drawnBody": {
+  "height": 3,
+  "length": 6,
+  "ratio": 0.5
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "粉紅、黃、褐色塊",
+   "kind": "main",
+   "lengthCm": 1.55,
+   "rows": [
+    "c.c..c.c",
+    "ccc..ccc",
+    ".nkyykn.",
+    ".pypnyp.",
+    ".nynpyn.",
+    "n.n..n.n"
+   ],
+   "pal": {
+    "c": "#fff8e4",
+    "n": "#6c4030",
+    "p": "#f49cb0",
+    "y": "#f4d464",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "orange",
+   "name": "白底橘斑",
+   "kind": "morphs",
+   "lengthCm": 1.55,
+   "rows": [
+    "c.c..c.c",
+    "ccc..ccc",
+    ".nkyykn.",
+    ".pypnyp.",
+    ".nynpyn.",
+    "n.n..n.n"
+   ],
+   "pal": {
+    "c": "#fff8e4",
+    "n": "#6c4030",
+    "p": "#f08a38",
+    "y": "#fbf4e8",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://archive.org/download/biostor-84873/biostor-84873.pdf",
+  "https://en.wikipedia.org/wiki/Lybia_tessellata",
+  "https://www.surg.org.au/species/lybia-tessellata-latreille-1812/"
+ ],
+ "repoSources": [
+  "https://aquariumofpacific.org/onlinelearningcenter/species/pom_pom_crab",
+  "https://www.surg.org.au/species/lybia-tessellata-latreille-1812/"
+ ],
+ "changed": "正面看：兩隻螯各舉一朵奶白色海葵，殼上粉紅、黃、褐的色塊。",
+ "unsure": "從正面看到的高度沒有來源，是估計。",
+ "skipped": []
+}

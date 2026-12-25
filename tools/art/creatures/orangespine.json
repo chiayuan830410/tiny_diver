@@ -1,0 +1,74 @@
+{
+ "key": "orangespine",
+ "name": "黑背鼻魚",
+ "sci": "Naso lituratus",
+ "lengthCm": 28.52,
+ "lengthKind": "max",
+ "targetLong": 12,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.36,
+  "wording": "body depth 2.6–3.0 in SL (adults)",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Naso-lituratus.html"
+ },
+ "drawnBody": [
+  4,
+  11
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 28.52,
+   "rows": [
+    "k.kkkkkk....",
+    "t.cccccccg..",
+    "togggggyewg.",
+    "tooggggykkko",
+    "t.ggggggyyo.",
+    "k..oooooo..."
+   ],
+   "pal": {
+    "k": "#1c1a1e",
+    "g": "#94887c",
+    "y": "#ffd400",
+    "o": "#ff7a1a",
+    "c": "#b8d8f0",
+    "t": "#f0e8c8",
+    "e": "#000000",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    12,
+    6
+   ],
+   "gamePx": [
+    36,
+    18
+   ],
+   "hw": 18.0,
+   "hh": 9.0,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Naso-lituratus.html"
+ ],
+ "changed": "重畫：身體變瘦（照資料），保留黑面罩黃邊、橘嘴唇、橘色骨板、淡藍背線。",
+ "unsure": "46 公分在 FishBase 是標準長（不含尾鰭），照規則直接用。",
+ "skipped": [
+  {
+   "look": "幼魚",
+   "reason": "查到的頁面都沒有寫幼魚多長，照規則不畫"
+  }
+ ]
+}

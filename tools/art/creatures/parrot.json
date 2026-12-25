@@ -1,0 +1,109 @@
+{
+ "key": "parrot",
+ "name": "藍點鸚哥魚",
+ "sci": "Scarus ghobban",
+ "lengthCm": 30.0,
+ "lengthKind": "common",
+ "targetLong": 13,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.38,
+  "wording": "來源沒有數字，只寫 fusiform／同科 oblong, moderately compressed；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "estimate",
+  "source": "https://www.fishbase.org/summary/5548"
+ },
+ "drawnBody": [
+  4,
+  11
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "終期雄魚",
+   "kind": "main",
+   "lengthCm": 30.0,
+   "rows": [
+    "...ccccccc...",
+    "c.ggpgpgpggg.",
+    "cgpgpgpggpwkg",
+    "cggpgpgpgggpw",
+    "c..llllllll..",
+    "....cc..cc..."
+   ],
+   "pal": {
+    "g": "#38ac9c",
+    "p": "#f098a8",
+    "c": "#30d4dc",
+    "l": "#8cdcc4",
+    "w": "#fbf4e0",
+    "k": "#0c0c10"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    13,
+    6
+   ],
+   "gamePx": [
+    39,
+    18
+   ],
+   "hw": 19.5,
+   "hh": 9.0,
+   "floored": false
+  },
+  {
+   "id": "initial-female",
+   "name": "初期（雌魚）",
+   "kind": "sex",
+   "lengthCm": 30.0,
+   "rows": [
+    "...bbbbbbb...",
+    "y.ybyybyybyy.",
+    "yyybyybyybwky",
+    "yyybyybyybyyw",
+    "y..bllbllbl..",
+    "....bb..bb..."
+   ],
+   "pal": {
+    "y": "#f0c058",
+    "b": "#5c9cdc",
+    "l": "#fae4a8",
+    "w": "#fbf4e0",
+    "k": "#0c0c10"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    13,
+    6
+   ],
+   "gamePx": [
+    39,
+    18
+   ],
+   "hw": 19.5,
+   "hh": 9.0,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.org/summary/5548",
+  "https://redmap.org.au/species/1/168"
+ ],
+ "changed": "重畫：身體變瘦，雄魚藍綠底粉紅鱗緣，雌魚黃底藍橫紋。",
+ "unsure": "體高是估計。資料寫終期雄魚通常超過 45 公分（標準長），主圖用常見 30 公分畫，比真的雄魚小。雌雄外觀分不分得出來，來源有衝突（沿用之前的紀錄）。雌魚的五條藍紋只畫得下三條。",
+ "skipped": [
+  {
+   "look": "幼魚",
+   "reason": "查到的頁面都沒有寫幼魚多長，照規則不畫"
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "key": "goat",
+ "name": "無斑擬羊魚",
+ "sci": "Mulloidichthys vanicolensis",
+ "lengthCm": 25,
+ "lengthKind": "common",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.26,
+  "wording": "Body depth 3.4-4.5 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Mulloidichthys-vanicolensis.html"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚（白天）",
+   "kind": "main",
+   "lengthCm": 25,
+   "rows": [
+    "y.y..y....",
+    ".yyyyyyyk.",
+    "y.wwwwwwwo",
+    "..y..y..o."
+   ],
+   "pal": {
+    "o": "#f0a878",
+    "w": "#f8f2ea",
+    "y": "#ffd400",
+    "k": "#101010"
+   },
+   "cells": [
+    10,
+    4
+   ],
+   "gamePx": [
+    30,
+    12
+   ],
+   "hw": 15.0,
+   "hh": 6.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "night",
+   "name": "晚上（不規則紅斑塊）",
+   "kind": "night",
+   "lengthCm": 25,
+   "rows": [
+    "y.y..y....",
+    ".yrryrryk.",
+    "y.rwrrwwro",
+    "..y..y..o."
+   ],
+   "pal": {
+    "o": "#e88868",
+    "w": "#f4e4dc",
+    "y": "#ecc020",
+    "r": "#c84038",
+    "k": "#101010"
+   },
+   "cells": [
+    10,
+    4
+   ],
+   "gamePx": [
+    30,
+    12
+   ],
+   "hw": 15.0,
+   "hh": 6.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "indian-mimic",
+   "name": "印度洋的黃底藍線（模仿四線笛鯛）",
+   "kind": "morphs",
+   "lengthCm": 25,
+   "rows": [
+    "y.y..y....",
+    ".yyyyyyyk.",
+    "y.bbbbbbby",
+    "..y..y..y."
+   ],
+   "pal": {
+    "y": "#ffd400",
+    "b": "#4fb0ff",
+    "k": "#101010"
+   },
+   "cells": [
+    10,
+    4
+   ],
+   "gamePx": [
+    30,
+    12
+   ],
+   "hw": 15.0,
+   "hh": 6.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "印度洋",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.fishbase.se/summary/Mulloidichthys-vanicolensis.html",
+  "https://www.fao.org/4/y0770e/y0770e39.pdf"
+ ],
+ "changed": "身體從 4 層變成 2 格：黃縱帶、白肚子、橘紅嘴和一格鬍鬚、黃鰭。新增晚上紅斑和印度洋黃底藍線兩個樣子。",
+ "unsure": "FishBase 寫背部紅橘色、體側白、一條黃縱帶；2 格高只放得下黃帶和白肚子，紅橘色只留在嘴邊。紅斑的位置是我排的，來源只寫不規則。"
+}

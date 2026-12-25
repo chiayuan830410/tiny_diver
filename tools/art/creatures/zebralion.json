@@ -1,0 +1,65 @@
+{
+ "key": "zebralion",
+ "name": "斑馬短鰭蓑鮋",
+ "sci": "Dendrochirus zebra",
+ "lengthCm": 15.5,
+ "lengthKind": "max×0.62",
+ "lengthStated": 25,
+ "targetLong": 6,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.37,
+  "wording": "體高約是標準體長的 1/2.7",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/physiology/Dendrochirus_zebra",
+  "drawnBodyCells": 2
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚（夜裡）",
+   "kind": "main",
+   "lengthCm": 15.5,
+   "rows": [
+    "..n.n.n.",
+    "..w.w.w.",
+    "t.nwnwn.",
+    "tnnwnwkn",
+    "t.nwnwnw",
+    ".tntnt..",
+    "tntnt..."
+   ],
+   "pal": {
+    "n": "#9c3e2c",
+    "w": "#fbe8d6",
+    "k": "#160a08",
+    "t": "#e0b8a0"
+   },
+   "cells": [
+    8,
+    7
+   ],
+   "gamePx": [
+    24,
+    21
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 10.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.fishbase.se/physiology/Dendrochirus_zebra",
+  "https://fishesofaustralia.net.au/home/species/3210"
+ ],
+ "changed": "身體變薄到 2 格，胸鰭畫成下面一整片扇形。",
+ "unsure": "最大體長 FishBase／維基 25 公分，Fishes of Australia 寫 18 公分。"
+}

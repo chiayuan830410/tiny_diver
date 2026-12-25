@@ -1,0 +1,72 @@
+{
+ "key": "ctrig",
+ "name": "花斑擬鱗魨",
+ "sci": "Balistoides conspicillum",
+ "lengthCm": 31.0,
+ "lengthKind": "max",
+ "targetLong": 13,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.5,
+  "wording": "來源沒有數字，只寫 short and/or deep、橫切面橢圓（同科 body deep）；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "estimate",
+  "source": "https://www.fishbase.se/summary/Balistoides-conspicillum.html"
+ },
+ "drawnBody": [
+  5,
+  11
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 31.0,
+   "rows": [
+    "..www.kk.....",
+    "..kkykykyk...",
+    "kykykykykgky.",
+    "kykkkkkkkkkyo",
+    "kykwkwwkwwkoo",
+    "..kkkwwkwwk..",
+    "..www.kk....."
+   ],
+   "pal": {
+    "k": "#1a1a20",
+    "w": "#ffffff",
+    "o": "#ff9a1a",
+    "y": "#f4d040",
+    "g": "#c8ccd4"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    13,
+    7
+   ],
+   "gamePx": [
+    39,
+    21
+   ],
+   "hw": 19.5,
+   "hh": 10.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Balistoides-conspicillum.html"
+ ],
+ "changed": "重畫：黑底、下半身大白斑、背上黃網紋、橘黃嘴。",
+ "unsure": "體高是估計。",
+ "skipped": [
+  {
+   "look": "幼魚",
+   "reason": "查到的頁面都沒有寫幼魚多長，照規則不畫"
+  }
+ ]
+}

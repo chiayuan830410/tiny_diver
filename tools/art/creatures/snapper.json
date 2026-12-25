@@ -1,0 +1,62 @@
+{
+ "key": "snapper",
+ "name": "四線笛鯛",
+ "sci": "Lutjanus kasmira",
+ "lengthCm": 25,
+ "lengthKind": "common",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.385,
+  "wording": "greatest body depth 2.4 to 2.8 times in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fao.org/docrep/pdf/009/ac481e/ac481e26.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 25,
+   "rows": [
+    "..yyyyy...",
+    "y.bbbbbbb.",
+    "yyyyyyyyky",
+    "y.bbbbbbbw",
+    "...y.www.."
+   ],
+   "pal": {
+    "y": "#ffd400",
+    "b": "#4fb0ff",
+    "w": "#f8f4e8",
+    "k": "#101018"
+   },
+   "cells": [
+    10,
+    5
+   ],
+   "gamePx": [
+    30,
+    15
+   ],
+   "hw": 15.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.fao.org/docrep/pdf/009/ac481e/ac481e26.pdf",
+  "https://www.fishbase.se/summary/Lutjanus-kasmira.html",
+  "https://fishesofaustralia.net.au/home/species/559"
+ ],
+ "changed": "黃底、藍縱線、白肚子和白下巴，沒有黑斑。",
+ "unsure": "四條藍線只放得下兩條。跟五線笛鯛遠看很像，真實也是這樣。"
+}

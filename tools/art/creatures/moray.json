@@ -1,0 +1,109 @@
+{
+ "key": "moray",
+ "name": "爪哇裸胸鯙",
+ "sci": "Gymnothorax javanicus",
+ "lengthCm": 186,
+ "lengthKind": "max×0.62",
+ "targetLong": 78,
+ "left": false,
+ "depth": {
+  "ratio": 0.077,
+  "wording": "body depth 9-17 in length（不含鰭的最大體高）；肛門處 16-24 in TL",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://vliz.be/imisdocs/publications/320547.pdf",
+  "atAnus": {
+   "ratio": 0.053,
+   "wording": "body depth at anus 16–24 in TL（交辦時給的數字，那一頁我打不開，沒有自己核對）",
+   "source": "https://tb.plazi.org/GgServer/html/A84F87BCFFA36903FF5AFA37FED1FC5F"
+  }
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 186,
+   "rows": [
+    "........................baaabbbbaabbbaaab.....................................",
+    ".................bbbaabbaaaaabbaaabbbaaaabbbaabbba.............aaaaaaaaaaa....",
+    "..........bbbaaabbbaaabbaaaaaaaaaaaaaaaaabbaaabbaaaabbbbabbaaaaaaaaaawkaaaaaaa",
+    "....abbaaabbaaaaaaaabbaaaabbaaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaaaakkaaaakkaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaabbaaabbbbaabbbaaaabbaaaabbaaaaaaaaaaaaaaaaakkaaaaaaabbbbbb",
+    "..aaaaaabbaaabbaaaaa............bbaaabbbbaabbbaaaabbaaaaaaaaaaaaaaaaaaccccccc.",
+    "..............................................aaabbbbaaabbaaaaaaaccccccca.....",
+    ".....................................................aabbbaabb................"
+   ],
+   "pal": {
+    "a": "#b48c50",
+    "b": "#5c3e20",
+    "c": "#dcc088",
+    "k": "#120c08",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    78,
+    8
+   ],
+   "gamePx": [
+    234,
+    24
+   ],
+   "hw": 117.0,
+   "hh": 12.0,
+   "floored": false,
+   "mouth": [
+    76,
+    4
+   ]
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（淺褐底黑斑）",
+   "kind": "age",
+   "lengthCm": 15.6,
+   "rows": [
+    ".aba..ka",
+    "b..abaaa"
+   ],
+   "pal": {
+    "a": "#c8a468",
+    "b": "#4a3018",
+    "k": "#120c08"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "15.6 公分是 Randall & Golani 記錄的一隻幼魚標本（蘇丹 Suakin）",
+   "cells": [
+    8,
+    2
+   ],
+   "gamePx": [
+    24,
+    6
+   ],
+   "hw": 12.0,
+   "hh": 3.0,
+   "floored": true,
+   "mouth": [
+    7,
+    1
+   ]
+  }
+ ],
+ "sources": [
+  "https://vliz.be/imisdocs/publications/320547.pdf",
+  "https://fishesofaustralia.net.au/home/species/2041",
+  "https://tb.plazi.org/GgServer/html/A84F87BCFFA36903FF5AFA37FED1FC5F"
+ ],
+ "changed": "主圖沿用 Ken 看過、同意的 C 版，一格沒改。幼魚重畫成 8×2 格，淺褐底、深褐斑，身體 1 格粗。",
+ "unsure": "幼魚換算 7 格，用保底 8 格。幼魚頭畫成 2 格高才放得下眼睛和嘴，比真實粗。幼魚斑點兩個來源說法不同，這個大小看不出差別。",
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "skipped": []
+}

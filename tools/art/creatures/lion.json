@@ -1,0 +1,67 @@
+{
+ "key": "lion",
+ "name": "魔鬼蓑鮋",
+ "sci": "Pterois volitans",
+ "lengthCm": 28.334,
+ "lengthKind": "max×0.62",
+ "targetLong": 12,
+ "left": false,
+ "depth": {
+  "ratio": 0.39,
+  "wording": "同屬 Pterois brevipectoralis：body depth 36.6-41.7% SL、第 7 背鰭棘約 40% SL、尾鰭約 36% SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "genus",
+  "source": "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2013_11_Pterois%20brevipectoralis.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚平常的紅白條紋",
+   "kind": "main",
+   "lengthCm": 28.334,
+   "rows": [
+    "...rr.rr.rr.",
+    "...ww.ww.ww.",
+    "p.wrrwrrwrr.",
+    "ppwrrwrrwrrr",
+    "ppwrrwrrwrkr",
+    "ppwrrwrrwrrr",
+    "p.wrrwpprrr.",
+    "...rrwwppp..",
+    "..ww.rr.pp..",
+    ".rr.ww.rr...",
+    ".r..w..r...."
+   ],
+   "pal": {
+    "r": "#b8301f",
+    "w": "#fbeedd",
+    "p": "#eab49c",
+    "k": "#1a0808"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    12,
+    11
+   ],
+   "gamePx": [
+    36,
+    33
+   ],
+   "hw": 18.0,
+   "hh": 16.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2013_11_Pterois%20brevipectoralis.pdf",
+  "https://invasions.si.edu/nemesis/species_summary/166883"
+ ],
+ "changed": "照 Ken 選的 D 版重畫成 3 像素一格：三條白帶夾寬紅帶、三根紅尖白底的粗背鰭棘、紅臉、米膚色尾鰭和扇形胸鰭、下面三道粗鰭條。",
+ "unsure": "新畫的 C 格版本 Ken 還沒看過。體高用同屬另一種的數字；背鰭棘畫短、畫粗，是照 D 版的可愛畫法，不是實際長度。求偶時的顏色沒列在樣子清單，沒畫。",
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "skipped": []
+}

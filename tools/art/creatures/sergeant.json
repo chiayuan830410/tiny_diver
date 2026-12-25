@@ -1,0 +1,96 @@
+{
+ "key": "sergeant",
+ "name": "條紋豆娘魚",
+ "sci": "Abudefduf vaigiensis",
+ "lengthCm": 12.4,
+ "lengthKind": "max×0.62",
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.61,
+  "wording": "body depth 1.5-1.8 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://fishbase.se/summary/6630"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "平常的樣子",
+   "kind": "main",
+   "lengthCm": 12.4,
+   "rows": [
+    "..kyky..",
+    "t.kykyy.",
+    "ttkwkwkw",
+    "t.kwkww.",
+    "..kwkw.."
+   ],
+   "pal": {
+    "k": "#1c2030",
+    "w": "#f0f4f4",
+    "y": "#f0d040",
+    "t": "#a8b4b8"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "hw": 12.0,
+   "hh": 7.5,
+   "floored": true
+  },
+  {
+   "id": "breeding-male",
+   "name": "繁殖時變藍的雄魚",
+   "kind": "sex",
+   "lengthCm": 12.4,
+   "rows": [
+    "..kyky..",
+    "t.kykyy.",
+    "ttkwkwkw",
+    "t.kwkww.",
+    "..kwkw.."
+   ],
+   "pal": {
+    "k": "#142040",
+    "w": "#8cc0f0",
+    "y": "#5c94d8",
+    "t": "#6888b8"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "hw": 12.0,
+   "hh": 7.5,
+   "floored": true
+  }
+ ],
+ "sources": [
+  "https://fishbase.se/summary/6630",
+  "https://fishesofaustralia.net.au/Home/species/310",
+  "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacentridae/04.html"
+ ],
+ "changed": "兩個樣子都從 5 格重畫成 8×5 格（Ken 之前同意的 C 版是 5 格，這次換掉了）：黃背、白身、兩條黑帶、灰尾。繁殖時變藍的雄魚外形和黑帶位置一樣，底色換成藍。",
+ "unsure": "換算 5 格，用保底 8 格。繁殖雄魚多藍沒有色碼，是估計。8 格寬還是放不下五條黑帶（第三條會跟眼睛黏在一起），維持兩條。",
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "skipped": []
+}

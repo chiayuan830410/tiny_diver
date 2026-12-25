@@ -1,0 +1,101 @@
+{
+ "key": "koran",
+ "name": "疊波蓋刺魚",
+ "sci": "Pomacanthus semicirculatus",
+ "lengthCm": 24.8,
+ "lengthKind": "max×0.62",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.59,
+  "wording": "同屬的 P. imperator：body depth 1.6-1.8 in SL；這一種 FishBase 只寫 short and/or deep",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "genus",
+  "source": "https://fao.org/docrep/pdf/006/ad471e/ad471e39.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 24.8,
+   "rows": [
+    "bbbbaaa...",
+    ".aagggaa..",
+    ".abggbgka.",
+    "baagbggaay",
+    ".babggbaa.",
+    ".aagggaa..",
+    "bbbbaaa..."
+   ],
+   "pal": {
+    "a": "#4a5238",
+    "g": "#b4b45c",
+    "b": "#3f8ff0",
+    "y": "#f8d840",
+    "k": "#0c1008"
+   },
+   "cells": [
+    10,
+    7
+   ],
+   "gamePx": [
+    30,
+    21
+   ],
+   "hw": 15.0,
+   "hh": 10.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（藍黑底、白弧線）",
+   "kind": "age",
+   "lengthCm": 5,
+   "rows": [
+    "..wnnw..",
+    "bnwnnwn.",
+    "bnnwnnkn",
+    "bnnwnnwb",
+    "bnwnnwn.",
+    "..wnnw.."
+   ],
+   "pal": {
+    "n": "#121a48",
+    "w": "#f0f4ff",
+    "b": "#5aa0ff",
+    "k": "#05060f"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "hw": 12.0,
+   "hh": 9.0,
+   "floored": true,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "來源寫 2～8 公分，取中間"
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://fao.org/docrep/pdf/006/ad471e/ad471e39.pdf",
+  "https://www.fishbase.se/summary/Pomacanthus-semicirculatus.html",
+  "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/pomacanthidae/07.html",
+  "https://en.wikipedia.org/wiki/Pomacanthus_semicirculatus"
+ ],
+ "changed": "前後深褐綠、中間黃綠，撒藍點；背鰭和臀鰭往後拖的長絲畫成藍色；黃嘴。幼魚重畫成 8×6 格：兩條往前凸的白弧線。",
+ "unsure": "體高用同屬皇帝神仙的數字。最大 40 公分是標準長，照用。幼魚保底 8 格，弧線的彎度只有一格。"
+}

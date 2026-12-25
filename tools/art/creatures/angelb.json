@@ -1,0 +1,70 @@
+{
+ "key": "angelb",
+ "name": "環紋蓋刺魚",
+ "sci": "Pomacanthus annularis",
+ "lengthCm": 27.9,
+ "lengthKind": "max×0.62",
+ "targetLong": 12,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.59,
+  "wording": "同屬的 P. imperator：body depth 1.6-1.8 in SL；這一種 FishBase 只寫 short and/or deep",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "genus",
+  "source": "https://fao.org/docrep/pdf/006/ad471e/ad471e39.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 27.9,
+   "rows": [
+    "..oboo......",
+    ".ooobooo....",
+    ".boooboobo..",
+    "ttbooobobkb.",
+    "ttoboooboooo",
+    "ttoobooobbb.",
+    "...ooboooo..",
+    "...boo......"
+   ],
+   "pal": {
+    "o": "#d8a030",
+    "b": "#2a78f0",
+    "k": "#101010",
+    "t": "#ffffff"
+   },
+   "cells": [
+    12,
+    8
+   ],
+   "gamePx": [
+    36,
+    24
+   ],
+   "hw": 18.0,
+   "hh": 12.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [
+  {
+   "look": "幼魚（藍黑底、白藍弧線）",
+   "reason": "查到花紋，沒查到身長"
+  }
+ ],
+ "sources": [
+  "https://fao.org/docrep/pdf/006/ad471e/ad471e39.pdf",
+  "https://www.fishbase.se/summary/Pomacanthus-annularis.html",
+  "https://en.wikipedia.org/wiki/Bluering_angelfish"
+ ],
+ "changed": "黃褐底，兩條亮藍弧線從胸口往後上方斜到背鰭，肩上一格藍環，白尾。",
+ "unsure": "體高用同屬皇帝神仙的數字。最大體長 FAO 寫 30、FishBase 寫 45 公分，照大小檔的 45 畫。"
+}

@@ -1,0 +1,71 @@
+{
+ "key": "humbug",
+ "name": "三帶圓雀鯛",
+ "sci": "Dascyllus aruanus",
+ "lengthCm": 6.2,
+ "lengthKind": "max",
+ "lengthSource": "src/sizes.ts",
+ "lengthNote": "最大 10 公分 × 0.62",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.625,
+  "wording": "Body depth 1.5-1.7 in SL（取中間值）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://nrm-fishbaselinux01.nrm.se/physiology/Dascyllus_aruanus"
+ },
+ "drawnBody": {
+  "height": 4,
+  "length": 7,
+  "ratio": 0.57
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 6.2,
+   "rows": [
+    ".kkkkk..",
+    ".kwkwwk.",
+    "wkwkwkek",
+    "wkwkwkkk",
+    ".kwkwwk.",
+    "..k.kk.."
+   ],
+   "pal": {
+    "k": "#15151c",
+    "w": "#ffffff",
+    "e": "#a8c0dc"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://nrm-fishbaselinux01.nrm.se/physiology/Dascyllus_aruanus",
+  "https://fishesofaustralia.net.au/home/species/347"
+ ],
+ "repoSources": [
+  "https://fishesofaustralia.net.au/home/species/347"
+ ],
+ "changed": "白底三條黑帶（第一條過眼睛）、黑背鰭和腹鰭、白尾巴。",
+ "unsure": "兩眼之間的白斑從側面看不到，沒畫；眼睛用淡藍色才看得見。",
+ "skipped": []
+}

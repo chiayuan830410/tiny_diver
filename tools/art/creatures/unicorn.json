@@ -1,0 +1,110 @@
+{
+ "key": "unicorn",
+ "name": "單角鼻魚",
+ "sci": "Naso unicornis",
+ "lengthCm": 50.0,
+ "lengthKind": "common",
+ "targetLong": 21,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.4,
+  "wording": "成魚體高 2.4–2.6 in SL，亞成魚約 2.0 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Naso-unicornis.html"
+ },
+ "drawnBody": [
+  7,
+  18
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 50.0,
+   "rows": [
+    "t...yyyyyyyyyy.......",
+    "tt.ggggggggggggg.....",
+    ".ttggggggggggggggmmmm",
+    "..tbggggggggggehgg...",
+    "..tgggggggglggeeggg..",
+    "..tbggggggllgggggggg.",
+    ".tt.llllllllllllggggw",
+    "tt....lllllllllllll..",
+    "t...yyyyyyyyyy......."
+   ],
+   "pal": {
+    "g": "#7c9086",
+    "l": "#b0bcac",
+    "y": "#d4bc50",
+    "b": "#2c74f4",
+    "t": "#5c7070",
+    "m": "#98a89c",
+    "e": "#080808",
+    "h": "#ffffff",
+    "w": "#dce8ec"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    21,
+    9
+   ],
+   "gamePx": [
+    63,
+    27
+   ],
+   "hw": 31.5,
+   "hh": 13.5,
+   "floored": false
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（還沒長角）",
+   "kind": "age",
+   "lengthCm": 12,
+   "rows": [
+    "..yyyy..",
+    "ttggggg.",
+    ".bggggeg",
+    ".bggllgg",
+    "ttgllll.",
+    "..yyyy.."
+   ],
+   "pal": {
+    "g": "#7c9086",
+    "l": "#b0bcac",
+    "y": "#d4bc50",
+    "b": "#2c74f4",
+    "t": "#5c7070",
+    "e": "#080808"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "約 12 公分額頭才開始鼓起，這是「沒有角」的上限。顏色來源沒寫，沿用成魚。換算不到 8 格，用保底。",
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "hw": 12.0,
+   "hh": 9.0,
+   "floored": true
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Naso-unicornis.html"
+ ],
+ "changed": "重畫：角在額頭、不超過嘴，藍色尾柄骨板。",
+ "unsure": "",
+ "skipped": []
+}

@@ -13,7 +13,7 @@ import * as terrain from './terrain.js';
 import * as rules from './rules.js';
 import { SPECIES, SP } from './species.js';
 import { addCreature } from './sim/creatures.js';
-import { school } from './sim/spawn.js';
+import { schoolAt } from './sim/spawn.js';
 
 const inName = $<HTMLInputElement>('inName'), inCode = $<HTMLInputElement>('inCode');
 
@@ -99,4 +99,4 @@ if (invited.length === 4) {
 }
 
 // 給自動測試用
-(window as any).__dtg = { dpvMusicOn, creaturePos, S, NET, HOST, RES, terrain, rules, SPECIES, SP, addCreature, school };
+(window as any).__dtg = { dpvMusicOn, creaturePos, S, NET, HOST, RES, terrain, rules, SPECIES, SP, addCreature, schoolAt };

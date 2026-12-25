@@ -1,0 +1,131 @@
+{
+ "key": "dancer",
+ "name": "血紅六鰓海牛",
+ "sci": "Hexabranchus sanguineus",
+ "lengthCm": 15.5,
+ "lengthKind": "max×0.62",
+ "lengthStated": 25,
+ "targetLong": 6,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.25,
+  "wording": "來源只說身體柔軟、上下扁平；0.25 是估計",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "estimate",
+  "source": "https://eol.org/pages/46450522/articles",
+  "drawnBodyCells": 2
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "橘紅底白點、外套膜捲著（夜裡）",
+   "kind": "main",
+   "lengthCm": 15.5,
+   "rows": [
+    "g.g..h.h",
+    ".ggrrrr.",
+    "rwrrwrrw",
+    ".prpprp."
+   ],
+   "pal": {
+    "r": "#e83c26",
+    "w": "#ffffff",
+    "p": "#ff9478",
+    "g": "#ffb070",
+    "h": "#ffb070"
+   },
+   "cells": [
+    8,
+    4
+   ],
+   "gamePx": [
+    24,
+    12
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 6.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "red",
+   "name": "全身鮮紅型",
+   "kind": "morphs",
+   "lengthCm": 15.5,
+   "rows": [
+    "g.g..h.h",
+    ".ggrrrr.",
+    "rrrrrrrr",
+    ".prpprp."
+   ],
+   "pal": {
+    "r": "#dc1e1e",
+    "p": "#a01018",
+    "g": "#ff6a50",
+    "h": "#ff6a50"
+   },
+   "cells": [
+    8,
+    4
+   ],
+   "gamePx": [
+    24,
+    12
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 6.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "yellow",
+   "name": "黃底紅斑型",
+   "kind": "morphs",
+   "lengthCm": 15.5,
+   "rows": [
+    "g.g..h.h",
+    ".ggrwwr.",
+    "rwwrrwrr",
+    ".prpprp."
+   ],
+   "pal": {
+    "r": "#f2c444",
+    "w": "#d83020",
+    "p": "#fbe69c",
+    "g": "#f0a040",
+    "h": "#f0a040"
+   },
+   "cells": [
+    8,
+    4
+   ],
+   "gamePx": [
+    24,
+    12
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 6.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [
+  "幼體（白到淡黃底、紫斑）：沒查到體長"
+ ],
+ "sources": [
+  "https://eol.org/pages/46450522/articles"
+ ],
+ "changed": "身體壓低到 2 格，背上是鰓叢和觸角。",
+ "unsure": "EOL 寫常見 20～30 公分（會是 10 格），現在用 25 × 0.62 = 15.5 公分（6 格）；要不要改請決定。2023 年的修訂說這個名字底下至少有五種。厚度是估計。"
+}

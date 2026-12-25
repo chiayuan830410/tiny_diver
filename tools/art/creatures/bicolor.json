@@ -1,0 +1,152 @@
+{
+ "key": "bicolor",
+ "name": "斑點鯨鸚哥魚",
+ "sci": "Cetoscarus ocellatus",
+ "lengthCm": 49.6,
+ "lengthKind": "max",
+ "targetLong": 21,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.42,
+  "wording": "沒有數字，只寫 fusiform／同科頁面寫 oblong；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "estimate",
+  "source": "https://www.fishbase.se/summary/Cetoscarus-ocellatus.html"
+ },
+ "drawnBody": [
+  8,
+  18
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "雄魚（終期）",
+   "kind": "main",
+   "lengthCm": 49.6,
+   "rows": [
+    ".....tttttttttt......",
+    "tt..gpggpggpggpgg....",
+    "pttggggggggggggggpg..",
+    ".tggpggpggpggpggehgg.",
+    ".ttgggggggggggggeegoo",
+    ".ttpggpggpggpgggooobb",
+    "pttgggggggggoooollll.",
+    "tt..ggpppooolllllll..",
+    ".......ooppppllll....",
+    ".......ttttt..t......"
+   ],
+   "pal": {
+    "g": "#2f9c84",
+    "p": "#f4a4bc",
+    "o": "#f49038",
+    "t": "#1d7478",
+    "l": "#64c0a4",
+    "e": "#080808",
+    "h": "#ffffff",
+    "b": "#ecd4d8"
+   },
+   "share": 0.29,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": "",
+   "cells": [
+    21,
+    10
+   ],
+   "gamePx": [
+    63,
+    30
+   ],
+   "hw": 31.5,
+   "hh": 15.0,
+   "floored": false
+  },
+  {
+   "id": "initial-female",
+   "name": "雌魚（初期）",
+   "kind": "sex",
+   "lengthCm": 49.6,
+   "rows": [
+    ".....rrrrrrrrrr......",
+    "rr..yyyyyyyyyyyyy....",
+    "wrryyyyyyyyyyyyyymm..",
+    ".wryyyyyyyyyyyyyehmm.",
+    ".wrgkggkggkggkgmeemmm",
+    ".wrggggggggggggmmkmww",
+    "wrrgkggkggkggkmkmmmm.",
+    "rr..ggggggggggmmmkm..",
+    "......gkggkggmmmm....",
+    ".......rrrrr..r......"
+   ],
+   "pal": {
+    "m": "#6c3c50",
+    "y": "#ecdca4",
+    "g": "#8090a4",
+    "k": "#2c2430",
+    "r": "#8c4038",
+    "w": "#f0ece0",
+    "e": "#080608",
+    "h": "#ffffff"
+   },
+   "share": 0.71,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": "",
+   "cells": [
+    21,
+    10
+   ],
+   "gamePx": [
+    63,
+    30
+   ],
+   "hw": 31.5,
+   "hh": 15.0,
+   "floored": false
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（白底橘頭帶）",
+   "kind": "age",
+   "lengthCm": 2.8,
+   "rows": [
+    "...ko...",
+    ".wwwwoo.",
+    "owwwwkow",
+    "owwwwoow",
+    ".wwwwoo.",
+    "..w.w..."
+   ],
+   "pal": {
+    "w": "#fbfaf2",
+    "o": "#f4842c",
+    "k": "#181418"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "0.9–4.7 公分（SL）取中間；那幾隻標本是 shares-109 依體長推成幼魚的。換算不到 8 格，用保底。",
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "hw": 12.0,
+   "hh": 9.0,
+   "floored": true
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Cetoscarus-ocellatus.html",
+  "https://www.fao.org/4/y0870e/y0870e11.pdf",
+  "https://ir.kagoshima-u.ac.jp/record/14160/files/9784905464136_6.pdf"
+ ],
+ "changed": "重畫：綠底粉紅點、橘線從嘴到臀鰭。",
+ "unsure": "體高是估計。FishBase 的最大 80 公分是 SL；FAO 寫 Cetoscarus bicolor 最大只有 47 公分（全長）。",
+ "skipped": []
+}

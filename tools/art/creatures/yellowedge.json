@@ -1,0 +1,80 @@
+{
+ "key": "yellowedge",
+ "name": "黃邊鰭裸胸鯙",
+ "sci": "Gymnothorax flavimarginatus",
+ "lengthCm": 148.8,
+ "lengthKind": "max×0.62",
+ "targetLong": 62,
+ "left": false,
+ "depth": {
+  "ratio": 0.071,
+  "wording": "body depth 11-18 in length（不含鰭的最大體高）",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://vliz.be/imisdocs/publications/320547.pdf",
+  "atAnus": {
+   "ratio": 0.049,
+   "wording": "沒查到；照爪哇裸胸鯙往肛門變細的程度估",
+   "source": ""
+  }
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 148.8,
+   "rows": [
+    "...........ggggggggg..........................................",
+    ".....ggggggbaabbabbbggggggggg...........gggggggggapppppppppp..",
+    "..gggabbaaaaaaabaaaaaabbabbbagggggggggggabbbaabbaaapppppkoppp.",
+    "ggaaaaaaaaaabbaaaaaaaaabaaaaaabbabbbaabbaaaaaaabkkaappppkkpppp",
+    "...............abbaabbaaaaaaaaabaaaaaaabaaaaaaaakkaaappppqqqqq",
+    "........................bbaabbaabbaaaaaaaaaaaaaaaaaaappppppp..",
+    "..................................aabbaabbaabb................"
+   ],
+   "pal": {
+    "a": "#dcb450",
+    "b": "#6e4a20",
+    "g": "#c2dc48",
+    "p": "#988ca4",
+    "q": "#5a4a60",
+    "o": "#f08428",
+    "k": "#120c10"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    62,
+    7
+   ],
+   "gamePx": [
+    186,
+    21
+   ],
+   "hw": 93.0,
+   "hh": 10.5,
+   "floored": false,
+   "mouth": [
+    60,
+    4
+   ]
+  }
+ ],
+ "sources": [
+  "https://vliz.be/imisdocs/publications/320547.pdf",
+  "https://fishesofaustralia.net.au/Home/species/2039"
+ ],
+ "changed": "重畫成 62×7 格（彎著身體），身體最粗 4～5 格加 1 格背鰭：黃底、錯開的深褐斑、頭前段紫灰、鰓孔黑斑、黃綠色鰭邊、橘色眼睛。",
+ "unsure": "越往尾巴越細是估計。真實的斑是很密的細斑，這裡簡化成大塊。",
+ "skipped": [
+  {
+   "look": "幼魚（鮮黃底、褐色大斑）",
+   "reason": "沒查到幼魚體長（只有一隻 19.5 公分的標本，沒寫顏色）"
+  }
+ ],
+ "targetUnit": "cells（1 格 = 3 遊戲像素）"
+}

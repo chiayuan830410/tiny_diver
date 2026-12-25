@@ -1,0 +1,98 @@
+{
+ "key": "yface",
+ "name": "黃顱蓋刺魚",
+ "sci": "Pomacanthus xanthometopon",
+ "lengthCm": 23.56,
+ "lengthKind": "max×0.62",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.59,
+  "wording": "同屬的 P. imperator：body depth 1.6-1.8 in SL；這一種 FishBase 只寫 short and/or deep",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "genus",
+  "source": "https://fao.org/docrep/pdf/006/ad471e/ad471e39.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 23.56,
+   "rows": [
+    "..yybbb...",
+    ".yybybyb..",
+    ".kbybybyy.",
+    "yybybybyky",
+    "yyybybylll",
+    ".ybybybll.",
+    "..yybbb..."
+   ],
+   "pal": {
+    "b": "#5a8cd0",
+    "y": "#f2cc28",
+    "l": "#2c5ee0",
+    "k": "#10141c"
+   },
+   "cells": [
+    10,
+    7
+   ],
+   "gamePx": [
+    30,
+    21
+   ],
+   "hw": 15.0,
+   "hh": 10.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（近黑色、藍白直紋）",
+   "kind": "age",
+   "lengthCm": 7,
+   "rows": [
+    "..kwkb..",
+    "kbkwkbw.",
+    ".bkwkbkb",
+    ".bkwkbwk",
+    "kbkwkbw.",
+    "..kwkb.."
+   ],
+   "pal": {
+    "k": "#141a34",
+    "w": "#f4f8ff",
+    "b": "#4a8ae8"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "hw": 12.0,
+   "hh": 9.0,
+   "floored": true,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "來源說長到約 7～12 公分後開始變色，取開始變的 7 公分"
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://fao.org/docrep/pdf/006/ad471e/ad471e39.pdf",
+  "https://www.fishbase.se/summary/Pomacanthus-xanthometopon.html",
+  "https://en.wikipedia.org/wiki/Pomacanthus_xanthometopon"
+ ],
+ "changed": "黃色眼罩、藍色下臉、藍鱗黃邊的交錯格，背鰭後端一格黑眼斑，黃尾。幼魚重畫成 8×6 格：近黑底，藍白直紋交替。",
+ "unsure": "體高用同屬皇帝神仙的數字。幼魚保底 8 格，細直紋只放得下四條。"
+}

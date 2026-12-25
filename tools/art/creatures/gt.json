@@ -1,0 +1,168 @@
+{
+ "key": "gt",
+ "name": "浪人鰺",
+ "sci": "Caranx ignobilis",
+ "lengthCm": 100.0,
+ "lengthKind": "common",
+ "targetLong": 42,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.35,
+  "wording": "體高 2.5–3.2 in FL（15 公分以上的魚）",
+  "measuredAt": "max",
+  "lengthMeasure": "FL",
+  "level": "species",
+  "source": "https://www.fao.org/4/ad468e/AD468eBS.pdf"
+ },
+ "drawnBody": [
+  14,
+  39
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "銀灰色成魚",
+   "kind": "main",
+   "lengthCm": 100.0,
+   "rows": [
+    "......................dd..................",
+    "....................dddd..................",
+    "dd...............dddddbbbbbbbbbbbb........",
+    "ddd............ddddbbbbbbbbbbbbbbbbbb.....",
+    ".ddd..........ddbbbbbbssssssssssssbbbbb...",
+    "..ddd........bbbbbbssssssssdsssssssssssb..",
+    "...ddd.....bbbbbsssdssssssssssssssssssss..",
+    "...dddd..bbsbssssssssssdssssssssbsseehssb.",
+    "....ddddbssssssdssssssssssdsssssbsseeesss.",
+    "....dddcdcdcdcdcdcssssssssssssssbssssssssb",
+    "...ddddssssssssssssssssssssssccsbsssssssss",
+    "...ddd...lllllllllllllllllccccllbllllddddd",
+    "..ddd.......lllllllllllllcccllllllllllllll",
+    ".ddd...........llllllllllllllllllllllllll.",
+    "ddd............ddddllllllllllllllllllll...",
+    "dd...............dddddlllllllllllll.......",
+    "....................dddd..................",
+    "......................dd.................."
+   ],
+   "pal": {
+    "s": "#a4b0bc",
+    "b": "#7c8894",
+    "l": "#e8eef2",
+    "d": "#4c5662",
+    "c": "#c8d0d8",
+    "e": "#080808",
+    "h": "#ffffff"
+   },
+   "share": 0.58,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": "",
+   "cells": [
+    42,
+    18
+   ],
+   "gamePx": [
+    126,
+    54
+   ],
+   "hw": 63.0,
+   "hh": 27.0,
+   "floored": false
+  },
+  {
+   "id": "dark-male",
+   "name": "深色雄魚",
+   "kind": "sex",
+   "lengthCm": 100.0,
+   "rows": [
+    "......................dd..................",
+    "....................dddd..................",
+    "dd...............dddddbbbbbbbbbbbb........",
+    "ddd............ddddbbbbbbbbbbbbbbbbbb.....",
+    ".ddd..........ddbbbbbbssssssssssssbbbbb...",
+    "..ddd........bbbbbbssssssssdsssssssssssb..",
+    "...ddd.....bbbbbsssdssssssssssssssssssss..",
+    "...dddd..bbsbssssssssssdssssssssbsseehssb.",
+    "....ddddbssssssdssssssssssdsssssbsseeesss.",
+    "....dddcdcdcdcdcdcssssssssssssssbssssssssb",
+    "...ddddssssssssssssssssssssssccsbsssssssss",
+    "...ddd...lllllllllllllllllccccllbllllddddd",
+    "..ddd.......lllllllllllllcccllllllllllllll",
+    ".ddd...........llllllllllllllllllllllllll.",
+    "ddd............ddddllllllllllllllllllll...",
+    "dd...............dddddlllllllllllll.......",
+    "....................dddd..................",
+    "......................dd.................."
+   ],
+   "pal": {
+    "s": "#343a42",
+    "b": "#24282e",
+    "l": "#4c545e",
+    "d": "#14181c",
+    "c": "#646e78",
+    "e": "#080808",
+    "h": "#ffffff"
+   },
+   "share": 0.42,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": "50 公分以上的雄魚暗灰到全黑；0.42 是雄魚的比例，當上限",
+   "cells": [
+    42,
+    18
+   ],
+   "gamePx": [
+    126,
+    54
+   ],
+   "hw": 63.0,
+   "hh": 27.0,
+   "floored": false
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（六條直帶）",
+   "kind": "age",
+   "lengthCm": 19.5,
+   "rows": [
+    "d..dd...",
+    ".ydsdsd.",
+    "ysdsdsde",
+    ".ydldlds",
+    "d..ldld.",
+    "...dd..."
+   ],
+   "pal": {
+    "s": "#b8c4cc",
+    "l": "#eef2f4",
+    "d": "#4c5662",
+    "y": "#dcd08c",
+    "e": "#080808"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "8–31 公分取中間；這個範圍是夏威夷河口裡浪人鰺和藍鰭鰺兩種合在一起的。直帶幾公分消失沒查到",
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "hw": 12.0,
+   "hh": 9.0,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.fao.org/4/ad468e/AD468eBS.pdf",
+  "https://en.wikipedia.org/wiki/Giant_trevally",
+  "https://pubs.usgs.gov/publication/70024322"
+ ],
+ "changed": "重畫：陡額頭、尾柄稜鱗、銀灰到白的身體。",
+ "unsure": "",
+ "skipped": []
+}

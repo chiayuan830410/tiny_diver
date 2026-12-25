@@ -1,0 +1,106 @@
+{
+ "key": "i3_annaslug",
+ "name": "安娜多彩海蛞蝓",
+ "sci": "Chromodoris annae",
+ "lengthCm": 1.24,
+ "lengthKind": "max",
+ "lengthSource": "src/sizes.ts",
+ "lengthNote": "最大 2 公分 × 0.62",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.3,
+  "wording": "只寫 elongated；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "體長",
+  "level": "estimate",
+  "source": "https://en.wikipedia.org/wiki/Chromodoris_annae"
+ },
+ "drawnBody": {
+  "height": 4,
+  "length": 8,
+  "ratio": 0.5
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "藍色、橘邊明顯",
+   "kind": "main",
+   "lengthCm": 1.24,
+   "rows": [
+    ".oo...o.",
+    ".oobbbo.",
+    "bbkkkkbb",
+    "wobbbbow",
+    ".wwwwww."
+   ],
+   "pal": {
+    "o": "#ff9420",
+    "b": "#3c7cf0",
+    "k": "#141420",
+    "w": "#fbfbf8"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "grey",
+   "name": "灰藍色型（橘邊很淡）",
+   "kind": "morphs",
+   "lengthCm": 1.24,
+   "rows": [
+    ".oo...o.",
+    ".oobbbo.",
+    "bkbkkkbb",
+    "wbbbbbbw",
+    ".wwwwww."
+   ],
+   "pal": {
+    "o": "#f0a050",
+    "b": "#8ca4c4",
+    "k": "#30384c",
+    "w": "#f4f4f0"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Chromodoris_annae",
+  "https://www.seaslugforum.net/showall/chroanna",
+  "https://en.seaslug.world/species/chromodoris_annae"
+ ],
+ "repoSources": [
+  "https://www.seaslugforum.net/showall/chroanna"
+ ],
+ "changed": "藍背、黑線、橘白鑲邊、橘色觸角和鰓。灰藍型的黑線斷開、沒有橘邊。",
+ "unsure": "厚度是估計，鑲邊要多一排所以偏厚。專案的最大 2 公分偏小：論壇多數 3～4 公分，維基最大 5 公分（換成 5 還是 8 格）。",
+ "skipped": []
+}

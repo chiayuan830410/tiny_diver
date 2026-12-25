@@ -1,0 +1,157 @@
+{
+ "key": "mahi",
+ "name": "鬼頭刀",
+ "sci": "Coryphaena hippurus",
+ "lengthCm": 100.0,
+ "lengthKind": "common",
+ "targetLong": 42,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.24,
+  "wording": "成魚最大體高小於 SL 的 25%（只有上限）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://fishbase.se/physiology/Coryphaena_hippurus"
+ },
+ "drawnBody": [
+  8,
+  35
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "雄魚（額頭高）",
+   "kind": "main",
+   "lengthCm": 100.0,
+   "rows": [
+    "............................dbddbddbddb...",
+    "........................ddbdddddddddddd...",
+    "yy....................ddddddbbbbbbbbbbbbb.",
+    "yyy.............ddddddbbbbbbbbbbbbbbbbbbbb",
+    ".yyy.......dddddbbbbbbbbbbbbgggggggggggggb",
+    "..yyy......bbbbbbbbbbbgggcgggggggggggggggg",
+    "...yyy.bbbbggggggggggcgggggglclllllllllllg",
+    "...yyyylllgllcllclllllllclllllllclllllehll",
+    "....yyy...yyyyyyyyycyyyyyyycyyyyycyyyyeeyy",
+    "...yyy..........yyyyyyyyyyyyyyyccccyyyyydd",
+    "..yyy................yyyy......cc.........",
+    ".yyy.............yyyyy....................",
+    "yyy.......................................",
+    "yy........................................"
+   ],
+   "pal": {
+    "b": "#2468c0",
+    "d": "#1a4688",
+    "g": "#48b478",
+    "l": "#a4d850",
+    "y": "#f4e04c",
+    "c": "#1c98d0",
+    "e": "#080808",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    42,
+    14
+   ],
+   "gamePx": [
+    126,
+    42
+   ],
+   "hw": 63.0,
+   "hh": 21.0,
+   "floored": false
+  },
+  {
+   "id": "female",
+   "name": "雌魚（額頭較圓）",
+   "kind": "sex",
+   "lengthCm": 100.0,
+   "rows": [
+    "......................dbddbddbddbddb......",
+    "yy...................ddddddddddddddd......",
+    "yyy.............ddddddbbbbbbbbbbbbbbbb....",
+    ".yyy.......dddddbbbbbbbbbbbbbbbbbbbbbbbb..",
+    "..yyy......bbbbbbbbbbbgggcggggggggggggbbb.",
+    "...yyy.bbbbggggggggggcgggggggcgggggggehggb",
+    "...yyyylllgllcllclllllllclllllllclllleelgg",
+    "....yyy...yyyyyyyyycyyyllllcllllllllllyydd",
+    "...yyy..........yyyyyyyyyyyyyyyyyccyyyyyy.",
+    "..yyy..................yyyyyyyycccyyyy....",
+    ".yyy.................yyyy......cc.........",
+    "yyy..............yyyyy....................",
+    "yy........................................"
+   ],
+   "pal": {
+    "b": "#2468c0",
+    "d": "#1a4688",
+    "g": "#48b478",
+    "l": "#a4d850",
+    "y": "#f4e04c",
+    "c": "#1c98d0",
+    "e": "#080808",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    42,
+    13
+   ],
+   "gamePx": [
+    126,
+    39
+   ],
+   "hw": 63.0,
+   "hh": 19.5,
+   "floored": false
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（深淺橫帶）",
+   "kind": "age",
+   "lengthCm": 5,
+   "rows": [
+    "..bbbbb.",
+    "w.bgbgbg",
+    "bgbgbgbe",
+    "w.bgbgb."
+   ],
+   "pal": {
+    "b": "#142c48",
+    "g": "#94ccac",
+    "w": "#f4f8f0",
+    "e": "#080808"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "約 5 公分是來源照片的單一個體。換算不到 8 格，用保底。",
+   "cells": [
+    8,
+    4
+   ],
+   "gamePx": [
+    24,
+    12
+   ],
+   "hw": 12.0,
+   "hh": 6.0,
+   "floored": true
+  }
+ ],
+ "sources": [
+  "https://fishbase.se/physiology/Coryphaena_hippurus",
+  "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dolphinfish"
+ ],
+ "changed": "重畫：方額頭、藍背鰭從頭到尾、金綠身體。",
+ "unsure": "來源只有體高的上限。",
+ "skipped": []
+}

@@ -1,33 +1,62 @@
 // 不在潛水時的背景：選單（教練游來游去）和結算（大家爬上船）。
-import { COLORS } from '../rules.js';
+// 背景（天空、海、船、沙灘）還沒照新的解析度重畫：這個檔裡的座標是上一版的像素，背景畫在 oldart.ts 的小畫布上再放大；人是新畫的圖，先記下位置，背景貼上去之後才畫。
+import { COLORS, ART_CELL as C } from '../rules.js';
 import { Result } from '../sim/types.js';
-import { ctx, view, label, place, pruneLabels, clearLabels, mix, drawPalm, drawParasol } from './view.js';
-import { COACH, DIVERS, STAND, STAND_COACH, CROWN } from './sprites.js';
+import { ctx as screen, view, label, place as placePx, pruneLabels, clearLabels, mix } from './view.js';
+import { COACH, DIVERS, CROWN, AT, Sprite } from './sprites.js';
+import { K, ctx, openLow, blitLow, drawPalm, drawParasol } from './oldart.js';
+
+/** 上一版站著的人有多高（像素）：爬梯子、名字的位置還是照這個高度排的 */
+const STAND_H = 10;
+/** 這一格要畫的人：img 哪一張圖；(x, y) 上一版的像素；feet = 站著的（x 是左邊、y 是腳底），不然是游泳的（圖的中心）；crown 戴皇冠 */
+interface Who { img: HTMLCanvasElement; s: Sprite; x: number; y: number; feet: boolean; crown?: boolean }
+const people: Who[] = [];
+const stand = (s: Sprite, x: number, y: number, crown = false): void => { people.push({ img: s.r, s, x, y, feet: true, crown }); };
+const swim = (s: Sprite, x: number, y: number, left = false): void => { people.push({ img: left ? s.l : s.r, s, x, y, feet: false }); };
+function drawPeople(): void {
+  screen.imageSmoothingEnabled = false;
+  for (const p of people) {
+    const w = p.s.w * C, h = p.s.h * C, left = Math.round(p.feet ? p.x * K : p.x * K - w / 2), top = Math.round(p.feet ? p.y * K - h : p.y * K - h / 2);
+    screen.drawImage(p.img, left, top, w, h);
+    if (p.crown) screen.drawImage(CROWN.r, left + AT.crownWave[0] * C, top + AT.crownWave[1] * C, CROWN.w * C, CROWN.h * C);
+  }
+  people.length = 0;
+}
+/** 名字：位置是上一版的像素 */
+const place = (el: HTMLElement, x: number, y: number): void => placePx(el, x * K, y * K);
+/** 小畫布看到的範圍（上一版的像素） */
+const lowSize = (): { W: number; H: number } => ({ W: Math.round(view.W / K), H: Math.round(view.H / K) });
 
 export const RES = { on: false, res: [] as Result[], t0: 0 };
 
 export function drawIdle(now: number): void {
-  const { W, H } = view, t = now / 1000;
+  const { W, H } = lowSize(), t = now / 1000;
+  openLow(0, view.W, view.H);
   for (let y = 0; y < H; y += 6) { const f = y / H * 0.7; ctx.fillStyle = `rgb(${mix(58, 6, f)},${mix(168, 36, f)},${mix(222, 88, f)})`; ctx.fillRect(0, y, W, 6); }
-  ctx.drawImage(COACH[Math.floor(t * 4) % 2].r, Math.round(W / 2 - 8 + Math.sin(t) * 30), Math.round(H / 2));
+  swim(COACH.swim[Math.floor(t * 4) % 2], W / 2 + Math.sin(t) * 30, H / 2 + 3);
+  blitLow(0); drawPeople();
   clearLabels();
 }
 
 /** 有上船的潛水員一個一個游到船尾、爬梯子上船、站在甲板上；第一名戴皇冠；沒上船的留在海裡漂 */
 /** 結算的背景。夜潛的結算也是晚上：畫完之後整個壓暗，再加一盞暖色的燈（船艙的燈或沙灘的營火） */
 export function drawResult(now: number): void {
+  openLow(0, view.W, view.H);
   drawResultScene(now);
+  blitLow(0); drawPeople();
   const L0 = RES.res[0]?.log; if (!L0?.night) return;
-  const { W, H } = view, t = now / 1000, y0 = Math.round(H * 0.62), shore = L0.seed < 0;
+  openLow(1, view.W, view.H);
+  const W = view.W / K + 2, H = view.H / K + 2, t = now / 1000, y0 = Math.round(lowSize().H * 0.62), shore = L0.seed < 0;
   ctx.fillStyle = 'rgba(3,7,22,0.5)'; ctx.fillRect(0, 0, W, H);
-  const lx = shore ? Math.round(W * 0.22) : Math.round(W * 0.07) + Math.min(150, Math.round(W * 0.5)) - 25, ly = shore ? y0 - 12 : y0 - 22, r = (shore ? 90 : 70) * (1 + Math.sin(t * 9) * 0.04);
+  const lx = shore ? Math.round(lowSize().W * 0.22) : Math.round(lowSize().W * 0.07) + Math.min(150, Math.round(lowSize().W * 0.5)) - 25, ly = shore ? y0 - 12 : y0 - 22, r = (shore ? 90 : 70) * (1 + Math.sin(t * 9) * 0.04);
   const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, r); g.addColorStop(0, 'rgba(255,214,130,0.5)'); g.addColorStop(0.5, 'rgba(255,190,100,0.22)'); g.addColorStop(1, 'rgba(255,180,90,0)');
   ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(lx - r, ly - r, r * 2, r * 2); ctx.globalCompositeOperation = 'source-over';
   if (shore) { const fl = Math.floor(t * 8) % 3; ctx.fillStyle = '#5b3a1a'; ctx.fillRect(lx - 6, ly + 8, 12, 2); ctx.fillStyle = '#ff9a2e'; ctx.fillRect(lx - 2 + fl, ly + 2 - fl, 4, 6 + fl); ctx.fillStyle = '#ffe14d'; ctx.fillRect(lx - 1, ly + 5, 3, 3); }   // 營火
   else { ctx.fillStyle = '#ffe9a0'; ctx.fillRect(lx - 1, ly, 3, 3); }   // 船艙上的燈
+  blitLow(1);
 }
 function drawResultScene(now: number): void {
-  const { W, H } = view, t = now / 1000, ts = (now - RES.t0) / 1000, y0 = Math.round(H * 0.62), bob = Math.floor(t * 2) % 2, night = !!RES.res[0]?.log.night;
+  const { W, H } = lowSize(), t = now / 1000, ts = (now - RES.t0) / 1000, y0 = Math.round(H * 0.62), bob = Math.floor(t * 2) % 2, night = !!RES.res[0]?.log.night;
   view.camX = 0; view.camY = 0;
   if (night) {   // 夜空：月亮和星星
     ctx.fillStyle = '#0b1233'; ctx.fillRect(0, 0, W, y0);
@@ -48,21 +77,21 @@ function drawResultScene(now: number): void {
   ctx.fillStyle = '#c9ced6'; ctx.fillRect(bx - 3, dk - 2, 1, 16); ctx.fillRect(bx, dk - 2, 1, 16); for (let j = 0; j < 4; j++) ctx.fillRect(bx - 3, dk + 1 + j * 4, 4, 1);   // 船尾的梯子
   const used = new Set<string>(), aboard = RES.res.filter(r => !r.out), left = RES.res.filter(r => r.out);
   const cxp = bx + 12 + aboard.length * 13 + 4;
-  ctx.drawImage(STAND_COACH.r, cxp, dk - STAND_COACH.h); place(label('rc', '教練', '#ffd400'), cxp + 3, dk - STAND_COACH.h - 2); used.add('rc');
+  stand(COACH.wave, cxp, dk); place(label('rc', '教練', '#ffd400'), cxp + 5, dk - STAND_H - 7); used.add('rc');
   aboard.forEach((r, i) => {
-    const a = ts - 0.4 - i * 0.7, slot = bx + 12 + i * 13, st = STAND[r.ci], sw = DIVERS[r.ci][Math.floor(t * 4) % 2];
+    const a = ts - 0.4 - i * 0.7, slot = bx + 12 + i * 13, st = { h: STAND_H }, P = DIVERS[r.ci], sw = P.swim[Math.floor(t * 4) % 2];
     let x: number, y: number, standing = true;
     if (a < 1) { standing = false; x = bx - 34 + Math.max(0, a) * 22; y = y0 + 3; }                 // 游向船尾
     else if (a < 1.6) { x = bx - 4; y = dk + 6 - (a - 1) / 0.6 * (6 + st.h) + st.h; }                // 爬梯子
     else { const w = Math.min(1, (a - 1.6) / 0.6); x = bx - 4 + (slot - (bx - 4)) * w; y = dk; if (w >= 1 && i === 0) y -= Math.abs(Math.sin(t * 5)) * 3; }   // 走到位置；第一名開心地跳
     x = Math.round(x); y = Math.round(y);
-    if (standing) { ctx.drawImage(st.r, x, y - st.h); if (i === 0) ctx.drawImage(CROWN.r, x, y - st.h - 4); place(label('r' + r.id, r.name, COLORS[r.ci]), x + 3, y - st.h - (i === 0 ? 6 : 2)); }
-    else { ctx.drawImage(sw.r, x - 8, y - 3 + bob); place(label('r' + r.id, r.name, COLORS[r.ci]), x, y - 6); }
+    if (standing) { stand(P.wave, x, y, i === 0); place(label('r' + r.id, r.name, COLORS[r.ci]), x + 5, y - st.h - (i === 0 ? 11 : 7)); }
+    else { swim(sw, x, y + bob); place(label('r' + r.id, r.name, COLORS[r.ci]), x, y - 6); }
     used.add('r' + r.id);
   });
   left.forEach((r, j) => {
     const x = bx + L + 18 + j * 20, y = y0 + 4 + ((Math.floor(t * 2) + j) % 2);
-    ctx.drawImage(DIVERS[r.ci][0].l, x - 8, y - 3); place(label('r' + r.id, r.name + '（沒上船）', '#ff8a8a'), x, y - 6); used.add('r' + r.id);
+    swim(DIVERS[r.ci].swim[0], x, y, true); place(label('r' + r.id, r.name + '（沒上船）', '#ff8a8a'), x, y - 6); used.add('r' + r.id);
   });
   pruneLabels(used);
 }
@@ -75,17 +104,17 @@ function drawShoreResult(W: number, H: number, t: number, ts: number, y0: number
   ctx.fillStyle = '#d8f3ff'; for (let x = edge; x < W; x += 4) ctx.fillRect(x, y0 + (Math.floor(x / 4 + t * 3) % 2), 4, 2);
   drawPalm(Math.round(W * 0.03), Math.round(landY(W * 0.03)), 44, 6, t); drawPalm(Math.round(W * 0.4), Math.round(landY(W * 0.4)), 36, -5, t); drawParasol(Math.round(W * 0.3), Math.round(landY(W * 0.3)));   // 熱帶沙灘
   const cxp = Math.round(W * 0.07);
-  ctx.drawImage(STAND_COACH.r, cxp, Math.round(landY(cxp)) - STAND_COACH.h); place(label('rc', '教練', '#ffd400'), cxp + 3, Math.round(landY(cxp)) - STAND_COACH.h - 2); used.add('rc');
+  stand(COACH.wave, cxp, Math.round(landY(cxp))); place(label('rc', '教練', '#ffd400'), cxp + 5, Math.round(landY(cxp)) - STAND_H - 7); used.add('rc');
   ashore.forEach((r, i) => {
-    const a = ts - 0.4 - i * 0.7, slot = cxp + 16 + i * 13, st = STAND[r.ci], w = Math.min(1, Math.max(0, a) / 1.6);
+    const a = ts - 0.4 - i * 0.7, slot = cxp + 16 + i * 13, st = { h: STAND_H }, w = Math.min(1, Math.max(0, a) / 1.6);
     const x = Math.round(edge + 20 + (slot - edge - 20) * w); let y = Math.round(landY(x));
     if (w >= 1 && i === 0) y -= Math.round(Math.abs(Math.sin(t * 5)) * 3);   // 第一名開心地跳
-    ctx.drawImage(st.r, x, y - st.h); if (i === 0 && w >= 1) ctx.drawImage(CROWN.r, x, y - st.h - 4);
-    place(label('r' + r.id, r.name, COLORS[r.ci]), x + 3, y - st.h - (i === 0 ? 6 : 2)); used.add('r' + r.id);
+    stand(DIVERS[r.ci].wave, x, y, i === 0 && w >= 1);
+    place(label('r' + r.id, r.name, COLORS[r.ci]), x + 5, y - st.h - (i === 0 ? 11 : 7)); used.add('r' + r.id);
   });
   left.forEach((r, j) => {
     const x = edge + 60 + j * 20, y = y0 + 4 + ((Math.floor(t * 2) + j) % 2);
-    ctx.drawImage(DIVERS[r.ci][0].l, x - 8, y - 3); place(label('r' + r.id, r.name + '（沒上岸）', '#ff8a8a'), x, y - 6); used.add('r' + r.id);
+    swim(DIVERS[r.ci].swim[0], x, y, true); place(label('r' + r.id, r.name + '（沒上岸）', '#ff8a8a'), x, y - 6); used.add('r' + r.id);
   });
   pruneLabels(used);
 }

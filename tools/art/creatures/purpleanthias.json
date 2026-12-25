@@ -1,0 +1,107 @@
+{
+ "key": "purpleanthias",
+ "name": "靜擬花鮨",
+ "sci": "Pseudanthias tuka",
+ "lengthCm": 7.44,
+ "lengthKind": "max",
+ "sizeTableCm": 12,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.239,
+  "wording": "FishBase 照片量測（1 隻）：體高是全長的 23.9%",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://www.fishbase.se/physiology/MorphMetSummaryV2.php?picname=PSTUK_U3.JPG&genusname=Mirolabrichthys&speciesname=tuka&id=6502",
+  "targetCells": 1.2,
+  "drawnCells": 2
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "雌魚",
+   "kind": "main",
+   "lengthCm": 7.44,
+   "rows": [
+    "y..yyyy.",
+    ".yyppkpp",
+    ".ppllll.",
+    "y...p..."
+   ],
+   "pal": {
+    "p": "#d45cd8",
+    "l": "#f09cec",
+    "y": "#ffd838",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    4
+   ],
+   "gamePx": [
+    24,
+    12
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 6.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "male",
+   "name": "雄魚",
+   "kind": "sex",
+   "lengthCm": 7.44,
+   "rows": [
+    "p.ddpp..",
+    ".pppppky",
+    ".pppplyy",
+    "p...p..."
+   ],
+   "pal": {
+    "p": "#c048cc",
+    "l": "#e080e4",
+    "y": "#f4d478",
+    "d": "#561a74",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    4
+   ],
+   "gamePx": [
+    24,
+    12
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 6.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/physiology/MorphMetSummaryV2.php?picname=PSTUK_U3.JPG&genusname=Mirolabrichthys&speciesname=tuka&id=6502",
+  "https://www.fishbase.se/Summary/Pseudanthias-tuka",
+  "https://fishesofaustralia.net.au/home/species/4403"
+ ],
+ "repoSources": [
+  "https://fishesofaustralia.net.au/home/species/4403"
+ ],
+ "changed": "身體變細長，雌魚的黃背和黃尾葉、雄魚的黃吻和背鰭後段深斑都保留。",
+ "unsure": "背上那條黃帶要單獨一排才看得到，所以身體 2 格，比資料的 1.2 格厚。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 1.9,
+  "depthDrawnCells": 2,
+  "changed": "細長身體、分叉尾。雌魚：黃背一路接到黃尾；雄魚：黃吻黃喉、背鰭後段深紫斑。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "key": "moonwrasse",
+ "name": "新月錦魚",
+ "sci": "Thalassoma lunare",
+ "lengthCm": 27.9,
+ "lengthKind": "max×0.62",
+ "targetLong": 12,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.295,
+  "wording": "body depth 3.1 to 3.7 times in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fao.org/4/y0870e/y0870e09.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 27.9,
+   "rows": [
+    "p..bbbbbb...",
+    ".pygrgrgrgp.",
+    ".yyyrgrgrgkp",
+    ".pygrgrgrbp.",
+    "p..bbbbbb..."
+   ],
+   "pal": {
+    "g": "#2fa870",
+    "r": "#c04a60",
+    "b": "#3f7fd0",
+    "p": "#f07ab4",
+    "y": "#ffd400",
+    "k": "#0c1412"
+   },
+   "cells": [
+    12,
+    5
+   ],
+   "gamePx": [
+    36,
+    15
+   ],
+   "hw": 18.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [
+  {
+   "look": "幼魚（背綠腹藍白、兩個黑斑）",
+   "reason": "查到花紋，沒查到身長"
+  }
+ ],
+ "sources": [
+  "https://www.fao.org/4/y0870e/y0870e09.pdf",
+  "https://www.fishbase.se/summary/Thalassoma-lunare.html",
+  "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/labridae/42.html",
+  "https://reeflifesurvey.com/species/thalassoma-lunare/"
+ ],
+ "changed": "綠身體上對齊的紅直線、粉紅頭紋、黃色月牙尾帶粉紅長尖，身體比舊圖修長。",
+ "unsure": "最大體長各來源差很多：FishBase 45、Fishes of Australia 32、Reef Life Survey 和日本國立科學博物館 25 公分。照大小檔的 45 畫，可能偏大（用 32 是 8 格）。雄魚只是藍一些，差別小，沒另外畫。"
+}

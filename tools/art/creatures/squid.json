@@ -1,0 +1,69 @@
+{
+ "key": "squid",
+ "name": "萊氏擬烏賊",
+ "sci": "Sepioteuthis lessoniana",
+ "lengthCm": 24.862,
+ "lengthKind": "max×0.62",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.4,
+  "wording": "mantle width about 40% of mantle length；鰭寬最多 75% 胴長",
+  "measuredAt": "胴部",
+  "lengthMeasure": "胴長",
+  "level": "species",
+  "source": "https://www.fao.org/docrep/pdf/009/ac479e/ac479e18.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "平常的淡色帶褐斑",
+   "kind": "main",
+   "lengthCm": 24.862,
+   "rows": [
+    "..dcd.....",
+    ".ccdcdc.tt",
+    "ccdcccckt.",
+    "ffffffcgtt",
+    "..fff....."
+   ],
+   "pal": {
+    "c": "#f0e6d8",
+    "d": "#b88a80",
+    "f": "#d8c0cc",
+    "t": "#d0a898",
+    "g": "#58b0a0",
+    "k": "#0c0c10"
+   },
+   "cells": [
+    10,
+    5
+   ],
+   "gamePx": [
+    30,
+    15
+   ],
+   "hw": 15.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [
+  {
+   "look": "求偶時外套膜變深",
+   "reason": "來源只寫變深，樣子清單也沒列，沒有足夠細節可以畫"
+  }
+ ],
+ "sources": [
+  "https://www.fao.org/docrep/pdf/009/ac479e/ac479e18.pdf",
+  "https://animaldiversity.org/accounts/Sepioteuthis_lessoniana",
+  "https://en.wikipedia.org/wiki/Bigfin_reef_squid"
+ ],
+ "changed": "改成側面：腕往前、大黑眼睛帶一格藍綠、幾乎跟身體一樣長的波浪鰭在下緣。",
+ "unsure": "40.1 公分是胴長，不含頭和腕。照規則整張 10 格，等於把腕也算進去，實際應該更大一些。"
+}
