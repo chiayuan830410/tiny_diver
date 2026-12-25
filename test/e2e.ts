@@ -193,6 +193,25 @@ try {
   }
   await host.evaluate(() => { __dtg.HOST.g.cr.length = 0; __dtg.HOST.g.blasts.length = 0; }); await guest.evaluate(() => { __dtg.S.splashes.length = 0; });
 
+  // 噴氣從呼吸孔出來（規格 8.4「換氣」）：抹香鯨換氣，呼氣的每一格畫面看畫布上的顏色，呼吸孔正上方是白的、後面 2 公尺沒有噴氣。加入的人也一樣（生物晚 150 毫秒畫，噴氣要一起晚）
+  for (const [who, pg] of [['H', host], [gid, guest]] as const) {
+    await host.evaluate(who => { const g = __dtg.HOST.g, d = g.divers.get(who)!, o = __dtg.rules.o; g.cr.length = 0; g.blasts.length = 0; g.ph = 1; g.tl = 150; d.y = o(30); d.x = o(-900);
+      const c = __dtg.addCreature(g, 'sperm', d.x - o(100), o(100), { look: 0, vx: o(10), cruise: { vx: o(10), amp: 0, wf: 0.3, by: o(100) } }); c.lcd = 1e9; c.air = 0.5; }, who);
+    const f = await pg.evaluate(() => new Promise<{ n: number; on: number; off: number; dry: number }>(done => {
+      const { S, view } = __dtg, cv = document.querySelector<HTMLCanvasElement>('#cv')!, g2 = cv.getContext('2d')!, t0 = performance.now(), out = { n: 0, on: 1, off: 0, dry: 1e9 };
+      /** 世界座標 (x, y) 附近 12 × 9 像素裡，白的佔幾成 */
+      const white = (x: number, y: number): number => { const r = view.res, p = g2.getImageData(Math.round((x - 6 - view.camX) * r), Math.round((y - 9 - view.camY) * r), Math.max(1, Math.round(12 * r)), Math.max(1, Math.round(9 * r))).data; let n = 0; for (let i = 0; i < p.length; i += 4) if (p[i] > 225) n++; return n / (p.length / 4); };
+      const look = (now: number): void => {
+        const k = S.blows.find(k => S.crMap.has(k.id)), v = k && S.crMap.get(k.id), dur = 1.9;   // 只看現在這一隻的（上一隻的可能還在散）
+        if (v && k.age > 0.5 && k.age < dur - 0.1) { const [x, y] = __dtg.holeNow(v, now)!; out.n++; out.on = Math.min(out.on, white(x + 6, y - 3)); out.off = Math.max(out.off, white(x - 250, Math.min(y - 3, -24))); out.dry = Math.min(out.dry, -y); }
+        if ((out.n && (!k || k.age > dur)) || now - t0 > 20000) done(out); else requestAnimationFrame(look);
+      };
+      requestAnimationFrame(look);
+    }));
+    check(`抹香鯨換氣，${who === 'H' ? '房主' : '客人'}的畫面：噴氣的底一直在呼吸孔上，呼吸孔露出水面`, f.n > 5 && f.on > 0.5 && f.off < 0.2 && f.dry > 0, JSON.stringify([f, await host.evaluate(who => { const g = __dtg.HOST.g, d = g.divers.get(who)!; return [g.ph, g.tl, d.x, d.y, d.tow, g.cr.map(c => [c.st, c.air, c.x, c.y])]; }, who), await pg.evaluate(() => [__dtg.S.blows, __dtg.S.hostOff, __dtg.S.cr.length])]));
+  }
+  await host.evaluate(() => { __dtg.HOST.g.cr.length = 0; }); await guest.evaluate(() => { __dtg.S.blows.length = 0; }); await host.evaluate(() => { __dtg.S.blows.length = 0; });
+
   // 水推音樂：拿到水推時開始，結束就停
   check('平常沒有水推音樂', await guest.evaluate(() => __dtg.dpvMusicOn()) === false);
   await host.evaluate(id => { __dtg.HOST.g.divers.get(id)!.dpv = 1.5; }, gid);

@@ -361,6 +361,10 @@
    "hw": 1000.5,
    "hh": 424.5,
    "floored": false,
+   "blowhole": [
+    562,
+    48
+   ],
    "depthDrawn": 0.231
   },
   {
@@ -676,6 +680,10 @@
    "hw": 1000.5,
    "hh": 424.5,
    "floored": false,
+   "blowhole": [
+    562,
+    48
+   ],
    "depthDrawn": 0.231
   }
  ],

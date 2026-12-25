@@ -9,7 +9,10 @@ import { clamp, hash } from '../util.js';
 import { PH } from '../sim/types.js';
 import { LOOK, POSE_AT, camera } from '../sim/snapshot.js';
 import { Splash } from '../sim/impact.js';
-import { S, ViewCreature, ViewDiver, creatureIa } from './state.js';
+import { posePoint } from '../sim/pose.js';
+import { S, ViewCreature, ViewDiver } from './state.js';
+import { bodyAt } from './body.js';
+import { drawBlows } from './blow.js';
 import { predictMe } from './predict.js';
 import { stepLift, stillLeaping } from './leapcam.js';
 import { ctx, view, label, place, fade, pruneLabels, beginFrame } from './view.js';
@@ -69,7 +72,7 @@ function drawBody(s: Sprite, img: HTMLCanvasElement, x: number, y: number, dir: 
     ctx.save(); ctx.translate(px, py); ctx.rotate(a); ctx.scale(C, C * squash);
     ctx.drawImage(img, sx, 0, sw, h, -sw / 2 - pad / 2, -h / 2, sw + pad, h); ctx.restore();
   };
-  if (Math.abs(bend) < 0.02) { piece(0, w, x, y, angle * dir, 0); return; }   // 沒有彎：整張轉就好
+  if (Math.abs(bend) < 0.005) { piece(0, w, x, y, angle * dir, 0); return; }   // 沒有彎：整張轉就好
   const at = (u: number): number => (angle + bend * (u * dir) / (w / 2)) * dir;   // 身體上這一點的切線方向（u：離中心幾格）
   for (const side of [1, -1]) {   // 從中心往兩頭排
     let px = 0, py = 0;
@@ -80,25 +83,6 @@ function drawBody(s: Sprite, img: HTMLCanvasElement, x: number, y: number, dir: 
       px += side * Math.cos(a) * half; py += side * Math.sin(a) * half;
     }
   }
-}
-/** 鯨豚的噴氣：從頭那一端噴出來，0.2 秒長到最高，之後往上飄並淡掉 */
-function drawBlows(cx: number, cy: number, dt: number): void {
-  S.blows = S.blows.filter(k => (k.age += dt) < 1.5);
-  for (const k of S.blows) {
-    const s = SPECIES[k.sp], B = s.blow; if (!B) continue;
-    const grow = Math.min(1, k.age / 0.2), top = B.h * grow, x0 = k.x + k.dir * s.hw * 0.6 - cx, y0 = SURFACE_Y - cy - k.age * 4 * K - floatLift(k.x, s.hw);
-    ctx.fillStyle = `rgba(255,255,255,${(0.75 * (1 - k.age / 1.5)).toFixed(2)})`;
-    for (let i = 0; i < top; i += 2 * K) { const wd = Math.max(K, B.w * (0.35 + 0.65 * i / B.h)); ctx.fillRect(Math.round(x0 + k.dir * (B.lean ?? 0) * i - wd / 2), Math.round(y0 - i - 2 * K), Math.round(wd), Math.ceil(2 * K)); }
-  }
-}
-
-const LEVEL = [0, 100, 0];   // 沒有姿勢：水平、正面、不彎
-/** 這隻現在的姿勢 [斜幾弧度, 翻面, 彎多少]：在上一次和這一次更新之間直線補；兩次都沒有就回傳 null（照平常畫） */
-function bodyPose(v: ViewCreature, ia: number): [number, number, number] | null {
-  const now = v.s.length > POSE_AT ? v.s.slice(POSE_AT) as number[] : null, was = v.ps && v.ps.length > POSE_AT ? v.ps.slice(POSE_AT) as number[] : null;
-  if (!now && !was) return null;
-  const a = was ?? LEVEL, b = now ?? LEVEL, mix = (i: number): number => (a[i] + (b[i] - a[i]) * ia) / 100;
-  return [mix(0), mix(1), mix(2)];
 }
 /** 這個樣子的圖畫在哪：平常那一格的左上角（畫面座標）。x、y：身體中心（世界座標）；f：面朝哪邊 */
 const spriteAt = (L: Look, x: number, y: number, f: number, cx: number, cy: number): [number, number] => [Math.round(x + f * L.ox - L.w / 2) - cx, Math.round(y + L.oy - L.h / 2) - cy];
@@ -154,9 +138,8 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
   for (const id of dens.keys()) if (!S.crMap.has(id)) dens.delete(id);
   const { W, H } = view, mine = S.divers.get(S.myId) ?? { rx: 1e9, ry: 1e9 };
   for (const v of S.cr) {
-    const q = v.s, id = q[0], sp = q[1], look = q[4], dir = q[5], S1 = SPECIES[sp], L = S1.looks[q[6]] ?? S1.looks[0], frames = lookSprites(sp, q[6]);
-    const ia = creatureIa(v, now);
-    const x = v.px + (q[2] - v.px) * ia, y0 = v.py + (q[3] - v.py) * ia, y = y0 - (S1.floats ? floatLift(x, L.hw) : look === LOOK.UP ? bodyLift(x, y0, L.hw, L.hh) : 0), vw = L.w / 2 + Math.abs(L.ox) + CULL_PAD, vh = q.length > POSE_AT ? vw : L.h / 2 + Math.abs(L.oy) + CULL_PAD;   // 有姿勢的（換氣、跳）身體會斜，直的方向也可能有一整個身長
+    const q = v.s, id = q[0], sp = q[1], look = q[4], dir = q[5], S1 = SPECIES[sp], { x, y, L, pose } = bodyAt(v, now), frames = lookSprites(sp, q[6]);
+    const vw = L.w / 2 + Math.abs(L.ox) + CULL_PAD, vh = q.length > POSE_AT ? vw : L.h / 2 + Math.abs(L.oy) + CULL_PAD;   // 有姿勢的（換氣、跳）身體會斜，直的方向也可能有一整個身長
     if (x + vw < cx || x - vw > cx + W || y + vh < cy || y - vh > cy + H) continue;   // 整張圖都在畫面外才不畫（很長的鯨魚身體中心在畫面外，頭已經進來了）
     if (S1.den && drawDen(v, L, frames[0], x, y, cx, cy, now)) continue;
     if (S1.burrow && drawBurrow(v, L, frames[0], x, y, cx, cy, now)) continue;
@@ -173,11 +156,11 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
     const swim = swimFrame(L, dir !== 0 || look === LOOK.UP, t, id);   // 有游泳圖的（海龜）：在游才輪，停著用滑翔那一格
     const s = frames[swim], img = f < 0 ? s.l : s.r, at = swim ? L.swim![swim - 1].at : [0, 0];
     const [left, top] = spriteAt(L, x, y, f, cx, cy), px = left + ox + (f > 0 ? at[0] * C : L.w - (at[0] + s.w) * C), py = top + oy + at[1] * C, w = s.w * C, h = s.h * C;
-    const pose = bodyPose(v, ia);   // 模擬算好的姿勢（換氣、跳出水面時才有）
     if (look === LOOK.PUFF) ctx.drawImage(img, Math.round(px - w * 0.3), Math.round(py - h * 0.3), Math.round(w * 1.6), Math.round(h * 1.6));   // 河豚鼓起來
     else if (pose) {   // pose[1]：魟是拍胸鰭的壓扁量；其他的是沿身體長軸翻了多少（cos φ）
       const flap = !!(S1.leap && LEAPS[S1.leap].flaps);
-      drawBody(s, flap || pose[1] === 1 ? img : rolled(s, pose[1], f, S1.fluke !== undefined), px + w / 2, py + h / 2, f, pose[0], pose[2], flap ? pose[1] : 1);
+      const mx = f * (px + w / 2 - left - L.w / 2), my = py + h / 2 - top - L.h / 2, [dx, dy] = posePoint(L, L.ox + mx, L.oy + my, pose);   // 游泳的另外幾格大小不一樣：都繞著平常那一格的中心轉，頭才不會跟著划水跳來跳去
+      drawBody(s, flap || pose[1] === 1 ? img : rolled(s, pose[1], f, S1.fluke !== undefined), left + L.w / 2 + f * (dx - L.ox), top + L.h / 2 + dy - L.oy, f, pose[0], pose[2], flap ? pose[1] : 1);
     }
     else if (camo) { ctx.globalAlpha = 0.22; put(img, px, py); ctx.globalAlpha = 1; }
     else put(img, px, py);
@@ -360,10 +343,10 @@ function drawPlume(k: Splash, age: number, rnd: Rnd, rect: Rect, puff: Puff): vo
   ctx.globalAlpha = 1;
 }
 
-function drawEffects(cx: number, cy: number, dt: number): void {
+function drawEffects(cx: number, cy: number, dt: number, now: number): void {
   S.bites = S.bites.filter(k => (k.age += dt) < 0.7);   // 捕食：被吃掉的地方噴出幾片鱗片
   for (const k of S.bites) { const R = old(Math.round(k.x) - cx, Math.round(k.y) - cy); ctx.fillStyle = k.age < 0.15 ? '#fff' : '#e6eef5'; for (let j = 0; j < 7; j++) { const an = j * 0.9 + k.x, rr = 2 + k.age * 16; R(Math.round(Math.cos(an) * rr), Math.round(Math.sin(an) * rr * 0.7 + k.age * 6), 1, 1); } }
-  drawBlows(cx, cy, dt);
+  drawBlows(cx, cy, now);
   S.splashes = S.splashes.filter(k => (k.age += dt) < splashLife(k.k));
   for (const k of S.splashes) drawSplash(k.k, k.age, k.x, k.y, cx, cy);
   S.inks = S.inks.filter(k => (k.age += dt) < INK_T);   // 墨汁：擋住視線幾秒
@@ -435,7 +418,7 @@ export function drawGame(now: number, dt: number): void {
   if (S.ph === PH.BOAT && !shore) drawBoatAt(pickupX() - ocx, -ocy - Math.round(floatLift((pickupX() + 32) * K, BOAT_HW) / K), Math.floor(t * 3) % 2, S.sl > 0.2, t);                      // 來接人的船
   blitLow(1, rx, ry);
   if (S.night) { openLow(2, W, H); drawNight(ocx, ocy, t); blitLow(2, rx, ry); }
-  drawEffects(cx, cy, dt);
+  drawEffects(cx, cy, dt, now);
   if (S.ph < PH.BOAT && S.ph >= PH.BOTTOM && now > nextBubble) { nextBubble = now + 2200 + Math.random() * 1800; sfx.bubbles(); }   // 呼吸的泡泡聲
   drawLabels(dt);
   perf.ms = performance.now() - t0;

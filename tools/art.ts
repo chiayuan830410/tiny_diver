@@ -8,7 +8,7 @@ import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 type Rows = string[];
 interface Frame { rows: Rows; body: [number, number]; bob: number }
-interface SrcLook { id: string; name: string; kind: string; lengthCm: number; rows: Rows; pal: Record<string, string>; share: number | null; region: string; floored: boolean; mouth?: [number, number]; frames?: Record<'A' | 'B' | 'C', Frame> }
+interface SrcLook { id: string; name: string; kind: string; lengthCm: number; rows: Rows; pal: Record<string, string>; share: number | null; region: string; floored: boolean; mouth?: [number, number]; blowhole?: [number, number]; frames?: Record<'A' | 'B' | 'C', Frame> }
 interface SrcSpecies { key: string; looks: SrcLook[] }
 /** 樣子表一筆。type：代表圖｜雌雄｜年齡｜同時存在的體色型｜地區型｜暫時的狀態｜跟體型有關的。遊戲用到的是 share、when、state、common（自然界最常見的樣子，只有跟代表圖不同時才標）；
  *  condition（在哪種棲地、地區才有）、trigger（什麼情況下變成這個樣子）、source（依據）先記著，等對應的行為做了才用，不會寫進 art.ts */
@@ -60,18 +60,19 @@ for (const s of species) {
   out[s.key] = s.looks.map(l => {
     check(s.key, l.id, l.rows, l.pal);
     const f = l.frames;
+    if (l.blowhole && (l.rows[l.blowhole[1]]?.[l.blowhole[0]] ?? '.') === '.') throw new Error(`${s.key}/${l.id}：呼吸孔 ${l.blowhole} 那一格沒有畫東西`);
     if (f) for (const k of ['B', 'C'] as const) check(s.key, l.id + k, f[k].rows, l.pal);
     const r = rules[s.key][l.id], rule = { type: r.type, share: r.share, when: r.when, state: r.state, common: r.common };
     if (rule.share !== undefined && !(rule.share >= 0 && rule.share <= 1)) throw new Error(`${RULES}：${s.key}/${l.id} 的 share 要在 0～1 之間`);
-    return { id: l.id, name: l.name, ...rule, region: l.region || undefined, cm: l.lengthCm, floored: l.floored || undefined, rows: l.rows, pal: l.pal, mouth: l.mouth,
+    return { id: l.id, name: l.name, ...rule, region: l.region || undefined, cm: l.lengthCm, floored: l.floored || undefined, rows: l.rows, pal: l.pal, mouth: l.mouth, blowhole: l.blowhole,
       swim: f ? (['B', 'C'] as const).map(k => ({ rows: f[k].rows, at: [f.A.body[0] - f[k].body[0], f.A.body[1] - f[k].body[1] + f[k].bob] })) : undefined };
   });
 }
 writeFileSync('src/art.ts', `// 由 tools/art.ts 產生（npm run art），不要手改。每一種生物的每個樣子：圖（一個字一格，都朝右；1 格 = rules.ts 的 ART_CELL 像素）和牠怎麼出現。
 /** type：代表圖｜雌雄｜年齡｜同時存在的體色型｜地區型｜暫時的狀態｜跟體型有關的。share：生成時抽到的比例（有來源才填）；when：只在這種潛水出現；state：暫時的狀態，生成時不抽；common：自然界最常見的樣子（跟代表圖不同時才標，沒有人標就是第一個）。
- *  cm：這個樣子的身長；floored：照身長算不到最小格數、被拉到最小的；mouth：嘴巴那一格；swim：游泳時輪流換上的另外幾格（at：左上角相對主圖左上角的格數） */
+ *  cm：這個樣子的身長；floored：照身長算不到最小格數、被拉到最小的；mouth：嘴巴那一格；blowhole：呼吸孔那一格（用肺呼吸的才有：鯨豚的噴氣孔、海龜海蛇的鼻孔）；swim：游泳時輪流換上的另外幾格（at：左上角相對主圖左上角的格數） */
 export interface LookArt { id: string; name: string; type: 'main' | 'sex' | 'age' | 'morph' | 'region' | 'state' | 'size'; share?: number; when?: 'night'; state?: boolean; common?: true; region?: string; cm: number; floored?: boolean;
-  rows: string[]; pal: Record<string, string>; mouth?: [number, number]; swim?: { rows: string[]; at: [number, number] }[] }
+  rows: string[]; pal: Record<string, string>; mouth?: [number, number]; blowhole?: [number, number]; swim?: { rows: string[]; at: [number, number] }[] }
 export const ART: Record<string, LookArt[]> = ${JSON.stringify(out)};
 `);
 

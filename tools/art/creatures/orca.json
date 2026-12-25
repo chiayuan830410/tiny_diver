@@ -223,6 +223,10 @@
    "hw": 438.0,
    "hh": 216.0,
    "floored": false,
+   "blowhole": [
+    259,
+    64
+   ],
    "depthDrawn": 0.205
   },
   {
@@ -362,6 +366,10 @@
    "hw": 375.0,
    "hh": 159.0,
    "floored": false,
+   "blowhole": [
+    221,
+    42
+   ],
    "depthDrawn": 0.216
   },
   {
@@ -479,6 +487,10 @@
    "hw": 375.0,
    "hh": 126.0,
    "floored": false,
+   "blowhole": [
+    221,
+    32
+   ],
    "depthDrawn": 0.192
   },
   {
@@ -584,6 +596,10 @@
    "hw": 294.0,
    "hh": 108.0,
    "floored": false,
+   "blowhole": [
+    173,
+    22
+   ],
    "depthDrawn": 0.214
   },
   {
@@ -659,6 +675,10 @@
    "hw": 162.0,
    "hh": 61.5,
    "floored": false,
+   "blowhole": [
+    95,
+    12
+   ],
    "depthDrawn": 0.241
   }
  ],

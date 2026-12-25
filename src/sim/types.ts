@@ -109,8 +109,9 @@ export interface LogOut {
 }
 /** 上水面的路線（規格 8.4）：t 已經走了幾秒；從 (x0, y0) 出發，往 dir 那邊，出發時往前的速率 v0 */
 interface TripBase { t: number; x0: number; y0: number; dir: number; v0: number }
-/** 換氣：往上 tu 秒到 top，停 hold 秒，往下 td 秒到 y1；drift 是本來停著的順便漂多遠；fluke 這一趟舉不舉尾 */
-export interface BreathTrip extends TripBase { kind: 'breath'; top: number; y1: number; tu: number; hold: number; td: number; drift: number; fluke: boolean }
+/** 換氣：往上 tu 秒到 top，在水面 hold 秒（身體繞著呼吸孔換姿勢，結束時中心在 end），往下 td 秒到 y1；drift 是本來停著的順便漂多遠；fluke 這一趟舉不舉尾；
+ *  sp、look：誰、哪個樣子（姿勢和高度由呼吸孔在圖上的位置算）；cut：呼吸孔破水是第幾秒（鯨豚在這時候噴氣） */
+export interface BreathTrip extends TripBase { kind: 'breath'; sp: number; look: number; top: number; end: number; y1: number; tu: number; hold: number; td: number; drift: number; fluke: boolean; cut: number }
 /** 跳（起跳時全部算好，之後整條路線只由這些數字決定）：水裡 tw 秒把身體中心送到水面，那時往上的速度 u、往前的速度 V；接著 T 秒在水面上；入水後 ts 秒減速回到原本的深度。
  *  hold：滑翔時在最高點平飛幾秒；topple：不整隻離水、像樹一樣倒下的（沒有就是整隻離水）；landing：這一次怎麼落水（impacts.ts 的 landings 的索引）；power：跳得多高（全力的幾成）；
  *  out、land：出水、落水是第幾秒、在哪裡（水花的時間和位置） */

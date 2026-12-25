@@ -64,6 +64,10 @@
    "hw": 40.5,
    "hh": 22.5,
    "floored": false,
+   "blowhole": [
+    25,
+    4
+   ],
    "frames": {
     "A": {
      "rows": [
@@ -253,6 +257,10 @@
    "hw": 39.0,
    "hh": 22.5,
    "floored": false,
+   "blowhole": [
+    24,
+    4
+   ],
    "frames": {
     "A": {
      "rows": [
@@ -442,6 +450,10 @@
    "hw": 42.0,
    "hh": 24.0,
    "floored": false,
+   "blowhole": [
+    26,
+    4
+   ],
    "frames": {
     "A": {
      "rows": [
@@ -634,6 +646,10 @@
    "hw": 39.0,
    "hh": 22.5,
    "floored": false,
+   "blowhole": [
+    24,
+    4
+   ],
    "frames": {
     "A": {
      "rows": [
@@ -836,6 +852,10 @@
    "hw": 66.0,
    "hh": 37.5,
    "floored": false,
+   "blowhole": [
+    42,
+    6
+   ],
    "frames": {
     "A": {
      "rows": [

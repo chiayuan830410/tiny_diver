@@ -170,8 +170,10 @@ export const blastEvent = (x: number, at: number, sp: number, form: number, land
   ['w', 0, Math.round(x), 0, sp, form, landing, Math.round(power * 100), Math.round(at * 1000)];
 /** 從事件算出推力。房主自己也從事件算（位置和力道有四捨五入），兩邊才會一模一樣 */
 export const blastFrom = (e: GEvent, species: Species[]): Blast => ({ x: +e[2], at: +e[8] / 1000, sp: +e[4], k: pushOf(species[+e[4]], +e[5], +e[6], +e[7] / 100) });
-/** 中心在 y、半高 hh 的身體浮在水面的程度：1 浮著、比浮著深 FLOAT_FADE 以上是 0 */
-export const afloat = (y: number, hh: number): number => clamp(1 - (y - Math.max(BREATH_TOP, hh - BREATH_OUT)) / FLOAT_FADE, 0, 1);
+/** 半高 hh 的身體浮在水面時，中心在多深（只有背露出水面） */
+export const floatDepth = (hh: number): number => Math.max(BREATH_TOP, hh - BREATH_OUT);
+/** 中心在 y 的身體浮在水面的程度：1 浮著、比浮著深 FLOAT_FADE 以上是 0。rest：牠浮著時中心在多深 */
+export const afloat = (y: number, hh: number, rest = floatDepth(hh)): number => clamp(1 - (y - rest) / FLOAT_FADE, 0, 1);
 /** 在 (x, y) 的水從 t0 到 t1 被帶開 [往右, 往下] 幾像素：每一次落水的加起來。離落點多遠、多深用海的尺，被帶開多少用生物的尺。
  *  hw：身體的半寬，很長的取身體上 5 個點的平均（跟浮在水面的一樣）；float：浮在水面的程度，浮著的上下由水面的波畫，這裡只往旁邊推 */
 export function shove(all: Blast[], x: number, y: number, t0: number, t1: number, hw = 0, float = 0): [number, number] {

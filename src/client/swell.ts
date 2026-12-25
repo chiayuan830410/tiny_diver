@@ -12,9 +12,9 @@ export function stepSwell(dt: number): void { S.waves = S.waves.filter(w => (w.a
 const liftAt = (x: number): number => surfaceAt(S.waves, x, S.seed < 0 ? sandY(S.seed, x) / PXM : Infinity) * CREATURE_PXM;   // 船潛的水都很深，不用算水深
 /** 半寬 hw 的東西浮在水面 x 這裡，往上移幾像素：身體底下的水面取平均，所以長的比較穩 */
 export const floatLift = (x: number, hw: number): number => S.waves.length ? Math.round(SPOTS.reduce((sum, k) => sum + liftAt(x + k * hw), 0) / SPOTS.length) : 0;
-/** 在水裡的（中心 (x, y)、半寬 hw、半高 hh）往上移幾像素：浮在水面的跟著水面，比那深 FLOAT_FADE 以上的不動 */
-export function bodyLift(x: number, y: number, hw: number, hh: number): number {
-  const near = afloat(y, hh);
+/** 在水裡的（中心 (x, y)、半寬 hw、半高 hh）往上移幾像素：浮在水面的跟著水面，比那深 FLOAT_FADE 以上的不動。rest：浮著時中心在多深（換氣的照牠自己的，surfacing.ts 的 breathDepth） */
+export function bodyLift(x: number, y: number, hw: number, hh: number, rest?: number): number {
+  const near = afloat(y, hh, rest);
   return near ? Math.round(floatLift(x, hw) * near) : 0;
 }
 
