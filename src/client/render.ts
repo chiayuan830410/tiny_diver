@@ -12,7 +12,7 @@ import { Splash } from '../sim/impact.js';
 import { S, ViewCreature, ViewDiver, creatureIa } from './state.js';
 import { predictMe } from './predict.js';
 import { ctx, view, label, place, fade, pruneLabels, beginFrame } from './view.js';
-import { lookSprites, Sprite, Person, DIVERS, COACH, BUBBLES, AT, CLAM_SHUT } from './sprites.js';
+import { lookSprites, rolled, Sprite, Person, DIVERS, COACH, BUBBLES, AT, CLAM_SHUT } from './sprites.js';
 import { K, openLow, blitLow, FLOOR, TALLEST, drawSky, drawGrowth, drawBeach, drawBoatAt, drawNight, standing, pickupX } from './oldart.js';
 import { drawBackdrop } from './backdrop.js';
 import { Swell, stepSwell, swellRow, floatLift, bodyLift } from './swell.js';
@@ -60,16 +60,13 @@ function drawVision(cx: number, cy: number): void {
 }
 
 /** 把身體畫成斜的、彎的：切成一小段一小段，沿著一條弧線排。(x, y)：圖的中心在畫面上的位置。
- *  angle：整隻斜幾弧度（正的＝頭朝下）；bend：頭比尾巴多斜幾弧度的一半（正的＝拱背）；squash：上下壓扁（負的＝翻面） */
-function drawBody(s: Sprite, img: HTMLCanvasElement, x: number, y: number, dir: number, angle: number, bend = 0, squash = 1, belly = 0): void {
+ *  angle：整隻斜幾弧度（正的＝頭朝下）；bend：頭比尾巴多斜幾弧度的一半（正的＝拱背）；squash：上下壓扁（魟拍胸鰭） */
+function drawBody(s: Sprite, img: HTMLCanvasElement, x: number, y: number, dir: number, angle: number, bend = 0, squash = 1): void {
   const w = s.w, h = s.h, SEG = Math.max(3, Math.round(w / 60));   // 一段切幾格寬（很長的切粗一點，段數才不會太多）
-  /** 畫身體的一段（從第 sx 格起、寬 sw 格），中心在 (px, py)、斜 a 弧度；belly：疊上肚子朝上那一面的不透明度（沿身體長軸翻轉，厚度不變） */
+  /** 畫身體的一段（從第 sx 格起、寬 sw 格），中心在 (px, py)、斜 a 弧度 */
   const piece = (sx: number, sw: number, px: number, py: number, a: number, pad: number): void => {
-    for (const [flip, alpha] of [[1, 1], [-1, belly]]) {
-      if (alpha <= 0.01) continue;
-      ctx.save(); ctx.globalAlpha = alpha; ctx.translate(px, py); ctx.rotate(a); ctx.scale(C, C * squash * flip);
-      ctx.drawImage(img, sx, 0, sw, h, -sw / 2 - pad / 2, -h / 2, sw + pad, h); ctx.restore();
-    }
+    ctx.save(); ctx.translate(px, py); ctx.rotate(a); ctx.scale(C, C * squash);
+    ctx.drawImage(img, sx, 0, sw, h, -sw / 2 - pad / 2, -h / 2, sw + pad, h); ctx.restore();
   };
   if (Math.abs(bend) < 0.02) { piece(0, w, x, y, angle * dir, 0); return; }   // 沒有彎：整張轉就好
   const at = (u: number): number => (angle + bend * (u * dir) / (w / 2)) * dir;   // 身體上這一點的切線方向（u：離中心幾格）
@@ -179,7 +176,7 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
     if (look === LOOK.PUFF) ctx.drawImage(img, Math.round(px - w * 0.3), Math.round(py - h * 0.3), Math.round(w * 1.6), Math.round(h * 1.6));   // 河豚鼓起來
     else if (pose) {   // pose[1]：魟是拍胸鰭的壓扁量；其他的是沿身體長軸翻了多少（cos φ）
       const flap = !!(S1.leap && LEAPS[S1.leap].flaps);
-      drawBody(s, img, px + w / 2, py + h / 2, f, pose[0], pose[2], flap ? pose[1] : 1, flap ? 0 : (1 - pose[1]) / 2);
+      drawBody(s, flap || pose[1] === 1 ? img : rolled(s, pose[1], f, S1.fluke !== undefined), px + w / 2, py + h / 2, f, pose[0], pose[2], flap ? pose[1] : 1);
     }
     else if (camo) { ctx.globalAlpha = 0.22; put(img, px, py); ctx.globalAlpha = 1; }
     else put(img, px, py);

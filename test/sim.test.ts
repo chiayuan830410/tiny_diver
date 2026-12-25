@@ -1465,6 +1465,31 @@ test('落水的水花：出水、入水各一個事件，加入的人從事件�
   assert.ok(+ev[0][7] > 0 && +ev[0][7] < 100, '力道不到全力 ' + JSON.stringify(ev)); assert.ok(Math.abs(top - splashOf(SPECIES[SP.flying], 0, 0, +ev[0][7] / 100).high / R.SPLASH_C.head * R.CREATURE_PXM) < 3, '水花用的高度就是這次實際跳的高度 ' + top);
 });
 
+test('翻身時畫面上永遠只有一隻，而且不會薄成一條線：軀幹的厚度全程不變、樣子連續變化，翻完剛好是上下顛倒的原圖（規格 8.4）', async () => {
+  const { trunkOf, rollArt } = await import('../dist/js/client/roll.js' + V) as typeof import('../src/client/roll.js');
+  const rollers = SPECIES.filter(s => s.leap && (s.leap === 'breach' || s.leap === 'spin'));
+  assert.deepEqual(rollers.map(s => s.key).sort(), ['humpback', 'mola', 'sperm', 'thresher'], '會翻身的就是規格寫的這四種');
+  for (const s of rollers) for (const L of s.looks) {
+    const w = Math.max(...L.rows.map(r => r.length)), h = L.rows.length, keys = Object.keys(L.pal), art = new Uint32Array(w * h);
+    L.rows.forEach((row, j) => [...row].forEach((k, i) => { art[j * w + i] = keys.indexOf(k) + 1; }));   // 每種顏色一個號碼，0 是透明
+    const trunk = trunkOf(art, w, h, s.fluke !== undefined), at = (cos: number, mirror = false) => { const out = new Uint32Array(w * h); rollArt(art, w, h, trunk, cos, mirror, out); return out; };
+    const flip = art.map((_, i) => art[(h - 1 - Math.floor(i / w)) * w + i % w]), back = art.map((_, i) => art[Math.floor(i / w) * w + w - 1 - i % w]);
+    assert.ok(at(1).every((v, i) => v === art[i]), s.name + '：還沒翻就是原圖');
+    assert.ok(at(-1).every((v, i) => v === flip[i]), s.name + '：翻完是上下顛倒的原圖');
+    assert.ok(at(1, true).every((v, i) => v === back[i]), s.name + '：頭朝左是左右相反的原圖');
+    const area = (a: Uint32Array) => a.reduce((n, v) => n + (v ? 1 : 0), 0), one = area(art);
+    const solid = trunk.top.reduce((n, t, x) => n + trunk.bottom[x] - t, 0);   // 軀幹佔幾格
+    let was = one;
+    for (let deg = 2; deg <= 180; deg += 2) {
+      const a = at(Math.cos(deg * Math.PI / 180)), n = area(a);
+      assert.ok(n <= one * 1.03, `${s.name} 翻 ${deg} 度：畫出來 ${n} 格，不能比一隻（${one} 格）多`);   // 疊兩張的話會多出一大截
+      assert.ok(n >= solid * 0.93, `${s.name} 翻 ${deg} 度：畫出來 ${n} 格，至少要有軀幹的 ${solid} 格`);   // 壓扁的話會少到接近 0
+      assert.ok(Math.abs(n - was) < one * 0.06, `${s.name} 翻 ${deg} 度：大小連續變化 ${was} → ${n}`);
+      was = n;
+    }
+  }
+});
+
 test('船潛的地圖往左也有地形：礁石、小地形、大地形都跟右邊差不多（規格 9）', () => {
   terrainLab.leftBare = false;
   try {
