@@ -17,15 +17,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: deploy
+  build:
+    name: build
     # 手動執行時可以選分支，擋掉不是 main 的
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -45,6 +42,18 @@ jobs:
         with:
           # build 把整個網站產生在 dist/（要發哪些檔案寫在 build.ts 的 STATIC）
           path: dist
+
+  # 跟 build 分成兩個 job：放在同一個 job 時，剛傳完約半秒內就去查成品，GitHub 偶爾還查不到。
+  # 上線失敗要重跑時選「Re-run failed jobs」；全部重跑會多傳一份同名成品，deploy-pages 看到兩份就報錯
+  deploy:
+    name: deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
