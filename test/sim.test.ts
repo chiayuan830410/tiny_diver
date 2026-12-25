@@ -1438,6 +1438,18 @@ test('住洞的鯙都會張嘴呼吸：每一種的每個樣子都指定了嘴�
   }
 });
 
+test('爪哇裸胸鯙不吃鏽眼銀帶鯡（來源只寫「魚」，棲地也不合）；其他獵物照舊會吃（規格 8.4 大魚吃小魚）', () => {
+  // 獵物一直停在牠嘴前（牠衝過來時停著不動），看 8 秒內有沒有被吃掉
+  const eats = (key: string, food: string) => {
+    const g = mk(); const d = me(g); d.x = -o(400); d.y = S - o(60); g.coach.x = -o(900); g.night = true;   // 牠只在夜潛獵食
+    const c = addCreature(g, key, o(-180), S - Math.ceil(SPECIES[SP[key]].hh)), q = addCreature(g, food, c.x + c.hw + 4, c.y); let x = q.x, y = q.y;
+    c.pcd = 0; run(g, 8, () => { d.x = c.x - o(220); d.y = S - o(60); if (q.dead) return; if (c.st !== 'hunt') { x = c.x + c.hw + 4; y = c.y; } q.x = x; q.y = y; q.vx = q.vy = 0; q.st = 'idle'; });
+    return !!q.dead;
+  };
+  assert.equal(eats('moray', 'bait'), false, '鏽眼銀帶鯡停在嘴前也還在');
+  for (const food of ['domino', 'glass', 'soldier', 'sgt', 'goat', 'crab']) assert.equal(eats('moray', food), true, SPECIES[SP[food]].name + '照舊會被吃');
+});
+
 test('會咬人的裸胸鯙，醫藥費照體型排：爪哇和大斑 10 萬、黃邊鰭 9 萬、波紋 8 萬、白口 5 萬（規格 8.4 受傷）', () => {
   assert.deepEqual(['moray', 'honeycomb', 'yellowedge', 'f2_undulatedmoray', 'whitemouth'].map(k => SPECIES[SP[k]].bite!.cost), [100, 100, 90, 80, 50]);
 });
