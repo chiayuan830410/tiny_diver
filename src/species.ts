@@ -221,7 +221,7 @@ const DATA: SpeciesData[] = [
     prey: { keys: ['bait', 'fusilier', 'sgt'], reach: 72, speed: 150, cd: [9, 16] } },
   { key: 'hawksbill', breath: [50, 80], rare: 'C', name: '玳瑁', fine: 300, isProtected: true, move: 'still', react: 'surface' },
   { key: 'thresher', leap: 'breach', leapEvery: [400, 800], rare: 'A', name: '淺海狐鯊', fine: 150, move: 'cruise', react: 'flee', fleeSpeed: 100, client: 'fish',
-    prey: { keys: ['bait', 'fusilier', 'jack'], reach: 75, speed: 140, cd: [9, 16], seek: 130 } },
+    prey: { keys: ['bait', 'fusilier'], reach: 75, speed: 140, cd: [9, 16], seek: 130 } },
   { key: 'nurse', rare: 'B', name: '鏽鬚鯊', fine: 100, move: 'still', react: 'flee', bite: { p: 0.2, cost: 30, text: '被鏽鬚鯊咬' }, fleeSpeed: 28, bottom: true },
   { key: 'humpback', fluke: 0.7, blow: { h: 30, w: 9 }, leap: 'breach', pec: 0.3, leapEvery: [25, 50], breath: [30, 45], rare: 'S', name: '大翅鯨', fine: 300, isProtected: true, move: 'cruise', react: 'stay' },
   { key: 'sperm', fluke: 1, leap: 'breach', leapEvery: [45, 90], blow: { h: 34, w: 5, lean: 0.7 }, breath: [60, 90], rare: 'S', name: '抹香鯨', fine: 300, isProtected: true, move: 'cruise', react: 'stay' },

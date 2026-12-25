@@ -1494,6 +1494,18 @@ test('其他裸胸鯙什麼時候獵食照各自的來源：大斑和波紋只�
   for (const key of ['whitemouth', 'yellowedge']) { const r = hunts(key, false); assert.ok(r.ate, SPECIES[SP[key]].name + '：白天也獵食'); assert.ok(r.home, SPECIES[SP[key]].name + '：吃完回到洞口'); }
 });
 
+test('淺海狐鯊不吃六帶鰺（來源寫牠吃小型魚，沒有吃鰺類的紀錄）；鏽眼銀帶鯡和黃尾梅鯛照舊會吃（規格 8.4 大魚吃小魚）', () => {
+  // 獵物一直停在牠嘴前（牠衝過來時停著不動），看 8 秒內有沒有被吃掉
+  const eats = (key: string, food: string) => {
+    const g = mk(); const d = me(g); d.x = -o(400); d.y = S - o(60); g.coach.x = -o(900);
+    const c = addCreature(g, key, o(-180), S - o(100)), q = addCreature(g, food, c.x + c.hw + 4, c.y); let x = q.x, y = q.y;
+    c.pcd = 0; run(g, 8, () => { d.x = c.x - o(220); d.y = S - o(60); if (q.dead) return; if (c.st !== 'hunt') { x = c.x + c.hw + 4; y = c.y; } q.x = x; q.y = y; q.vx = q.vy = 0; q.st = 'idle'; });
+    return !!q.dead;
+  };
+  assert.equal(eats('thresher', 'jack'), false, '六帶鰺停在嘴前也還在');
+  for (const food of ['bait', 'fusilier']) assert.equal(eats('thresher', food), true, SPECIES[SP[food]].name + '照舊會被吃');
+});
+
 test('條紋蛸不吃紅斑瓢蟹（沒有來源寫牠吃這種蟹）；藍章照舊會吃（規格 8.4 大魚吃小魚）', () => {
   const eats = (key: string) => {
     const g = mk(); const d = me(g); d.x = -o(400); d.y = S - o(60); g.coach.x = -o(900); g.night = true;   // 紅斑瓢蟹只在夜潛出現
