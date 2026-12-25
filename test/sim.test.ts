@@ -1446,6 +1446,17 @@ test('其他裸胸鯙什麼時候獵食照各自的來源：大斑和波紋只�
   for (const key of ['whitemouth', 'yellowedge']) { const r = hunts(key, false); assert.ok(r.ate, SPECIES[SP[key]].name + '：白天也獵食'); assert.ok(r.home, SPECIES[SP[key]].name + '：吃完回到洞口'); }
 });
 
+test('條紋蛸不吃紅斑瓢蟹（沒有來源寫牠吃這種蟹）；藍章照舊會吃（規格 8.4 大魚吃小魚）', () => {
+  const eats = (key: string) => {
+    const g = mk(); const d = me(g); d.x = -o(400); d.y = S - o(60); g.coach.x = -o(900); g.night = true;   // 紅斑瓢蟹只在夜潛出現
+    const c = addCreature(g, key, o(-180), S - Math.ceil(SPECIES[SP[key]].hh)), q = addCreature(g, 'crab', c.x + c.hw + 6, S - o(3));
+    c.pcd = 0; run(g, 8, () => { d.x = c.x - o(220); d.y = S - o(60); });
+    return !!q.dead;
+  };
+  assert.equal(eats('i1_coconutoctopus'), false, '條紋蛸旁邊的紅斑瓢蟹還在');
+  assert.equal(eats('octopus'), true, SPECIES[SP.octopus].name + '會吃');
+});
+
 test('住在礁石洞裡的只出現在礁石的側面：尾巴那一端埋在礁石裡、露出來的那一段是空的、底下有東西托著；左右都有；岩石堆、礁棚、岩拱、平石旁都遇得到，沉船裡沒有（規格 8.3）', () => {
   terrainLab.leftBare = false;
   try {

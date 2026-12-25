@@ -345,7 +345,7 @@ const DATA: SpeciesData[] = [
   { key: 'i3_chironex', name: '澳洲箱形水母', fine: 50, move: 'cruise', react: 'stay', contact: true, venom: { cost: 300, text: '被澳洲箱形水母螫到' }, spawn: { at: 'surface', p: 0.02, n: [1, 1], dy: [5, 40], maxY: 47 } },
   // ---- 無脊椎動物（一）（習性查證見 SPEC） ----
   { key: 'i1_mimicoctopus', name: '擬態章魚', fine: 100, move: 'still', react: 'hide', hideT: 6, bottom: true, spawn: { at: 'sand', p: 0.02, n: [1, 1], dy: [1, 2] } },
-  { key: 'i1_coconutoctopus', name: '條紋蛸', fine: 50, move: 'still', react: 'hide', hideT: 5, bottom: true, prey: { keys: ['crab'], reach: 14, speed: 40, cd: [12, 20] }, spawn: { at: 'sand', p: 0.1, n: [1, 1], dy: [1, 2] } },
+  { key: 'i1_coconutoctopus', name: '條紋蛸', fine: 50, move: 'still', react: 'hide', hideT: 5, bottom: true, spawn: { at: 'sand', p: 0.1, n: [1, 1], dy: [1, 2] } },
   { key: 'i1_flamboyant', name: '火焰烏賊', fine: 100, move: 'hover', react: 'flee', fleeSpeed: 15, bottom: true, spawn: { at: 'sand', p: 0.02, n: [1, 1], r: 4, dy: [1, 2], minY: 28 } },
   { key: 'i1_nautilus', name: '鸚鵡螺', fine: 300, move: 'hover', react: 'stay', spawn: { at: 'rock', p: 0.02, n: [1, 1], r: 4, dy: [3, 8], minY: 255 } },
   { key: 'i1_bandedcoral', name: '猬蝦', fine: 10, move: 'still', react: 'stay', cleaner: 'shrimp', spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [1, 3] } },
