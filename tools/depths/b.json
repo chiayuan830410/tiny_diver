@@ -1297,10 +1297,17 @@
 {
 "key": "fiveline",
 "depth": [
-30,
+2,
 40
 ],
-"basis": "FB: depth range 2 - 40 m；Biology: \"at moderate depths, usually in 30-40m\"",
+"basis": "整個種 2～40 公尺（FishBase、Fishes of Australia、Reef Life Survey 都一樣）；沒有來源寫整個種最常在幾公尺，所以不填最常出現",
+"note": "以前寫 30～40 是錯的：FishBase 的「通常 30～40 公尺」說的是 100 隻以上的大群，不是整個種。Newman 1995（大堡礁，第 5 章）陷阱放在 12～18 和 30～40 公尺，兩種深度抓到的數量沒有顯著差別；0～10 公尺的目視調查也常看到",
+"sources": [
+"https://www.fishbase.se/summary/Lutjanus-quinquelineatus.html",
+"https://fishesofaustralia.net.au/home/species/563",
+"https://reeflifesurvey.com/species/lutjanus-quinquelineatus/",
+"https://researchonline.jcu.edu.au/27274/1/27274_Newman_1995_thesis.pdf"
+],
 "sci": "Lutjanus quinquelineatus",
 "rep": null
 },

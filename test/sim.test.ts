@@ -1519,7 +1519,7 @@ test('汙翅真鯊待在淺的地方：最活躍的 4～10 公尺都常出現，
 
 test('最常出現的深度：資料有填的以那一格為準，兩邊的標準差分開算；沒填的還是範圍正中間（規格 8.3）', () => {
   const fit = (key: string, m: number) => depthFit(SPECIES[SP[key]], m * R.PXM);
-  // 範圍 3～50 公尺（超過 40 當 40）、最常出現 4 公尺 → 往淺 1.5、往深 18 公尺一個標準差。留下的 200 種目前沒有一種填了最常出現的深度，所以借一種來測規則（測完還原）
+  // 範圍 3～50 公尺（超過 40 當 40）、最常出現 4 公尺 → 往淺 1.5、往深 18 公尺一個標準差。借一種來測規則（測完還原），規則的測試才不會跟著某一種的資料變
   const zm = SPECIES[SP.snowflake], zmWas = zm.depth; zm.depth = [3, 50, 4];
   try {
   assert.equal(fit('snowflake', 4), 1);
@@ -1540,6 +1540,28 @@ test('腫紋葉海牛：深度 3～30 公尺，船潛的礁石上也遇得到（
     const N = 200; let n = 0;
     for (let k = 0; k < N; k++) { const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], 1 + k * 13, false); for (let i = 1; i <= R.CELLS_PER_DIVE; i++) spawnCell(g, i); n += g.cr.filter(c => c.sp === SP.slug).length; }
     assert.ok(n / N > 0.7 && n / N < 2, `船潛白天一局平均 ${(n / N).toFixed(2)} 隻`);
+  } finally { terrainLab.leftBare = true; }
+});
+
+test('五線笛鯛、博氏孔鯒、東方飛角魚：深度照文獻的整個範圍，不是只有「通常」或大群的那一段；船潛和岸潛都遇得到（規格 8.3）', () => {
+  const fit = (key: string, m: number) => depthFit(SPECIES[SP[key]], m * R.PXM);
+  assert.deepEqual(SPECIES[SP.fiveline].depth, [2, 40]);         // 沒有來源寫整個種最常在幾公尺：不填
+  assert.deepEqual(SPECIES[SP.crocodile].depth, [1, 30, 2.5]);
+  assert.deepEqual(SPECIES[SP.gurnard].depth, [1, 100, 10]);
+  for (const m of [12, 15, 18]) assert.ok(fit('fiveline', m) > 0.6, `五線笛鯛 ${m} 公尺應該常出現，現在 ${fit('fiveline', m).toFixed(2)}`);
+  assert.ok(fit('fiveline', 5) > 0.1, '五線笛鯛 5 公尺的淺礁也有');
+  for (const [key, usual] of [['crocodile', 2.5], ['gurnard', 10]] as const) {
+    assert.equal(fit(key, usual), 1);
+    assert.ok(fit(key, 30) > 0.1 && fit(key, 30) < 0.5, `${key} 30 公尺有、但比淺的地方少，現在 ${fit(key, 30).toFixed(2)}`);
+  }
+  terrainLab.leftBare = false;
+  try {
+    // 改之前：五線笛鯛岸潛 0%，另外兩種船潛 0%
+    withSeed(20261225, () => { for (const [side, sg, keys] of [['岸潛', -1, ['fiveline']], ['船潛', 1, ['crocodile', 'gurnard']]] as const) {
+      const n: Record<string, number> = {};
+      for (let k = 0; k < 400; k++) { const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], sg * (1 + k * 13), false); for (let i = 1; i <= R.CELLS_PER_DIVE; i++) spawnCell(g, i); for (const key of keys) if (g.cr.some(c => c.sp === SP[key])) n[key] = (n[key] || 0) + 1; }
+      for (const key of keys) assert.ok(n[key] > 0, `${side}白天 400 局都沒有${SPECIES[SP[key]].name}`);
+    } });
   } finally { terrainLab.leftBare = true; }
 });
 

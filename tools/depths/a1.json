@@ -913,10 +913,17 @@ null
 {
 "key": "crocodile",
 "depth": [
-2,
-3
+1,
+30
 ],
-"basis": "有遮蔽或半開放礁區的沙或碎石底，也在珊瑚礁和紅樹林，通常 2～3 公尺"
+"peak": 2.5,
+"basis": "1 到至少 30 公尺（澳洲博物館）；通常 2～3 公尺（FishBase），最常出現取中間 2.5",
+"note": "以前寫 2～3 是把「通常」的深度當成整個範圍。FishBase 和 Reef Life Survey 的範圍是 1～12 公尺，澳洲博物館寫到至少 30 公尺，用比較寬的；澳洲博物館寫「至少」，所以 30 不是牠的極限",
+"sources": [
+"https://australian.museum/learn/animals/fishes/crocodilefish-cymbacephalus-beauforti-knapp-1973/",
+"https://www.fishbase.se/summary/Cymbacephalus-beauforti.html",
+"https://reeflifesurvey.com/species/cymbacephalus-beauforti/"
+]
 },
 {
 "key": "cowfish",
@@ -1599,9 +1606,18 @@ null
 "key": "gurnard",
 "depth": [
 1,
-10
+100
 ],
-"basis": "通常 1～10 公尺（Australian Museum：\"It is often seen in water less than 10 m in depth, ）；整個範圍 1～100"
+"peak": 10,
+"basis": "1～100 公尺（FishBase）；常在 10 公尺以淺看到、拖網到 100 公尺（澳洲博物館），最常出現取 10",
+"note": "以前寫 1～10 是把「常看到」的深度當成整個範圍。維基百科寫通常約 10 公尺（引用的就是 FishBase 和澳洲博物館，不算另一份證據）；夏威夷的圖鑑網站寫任何深度的沙泥地都有，照片拍在約 1.5～34 公尺；Fishes of Australia 寫 1～145 公尺，遊戲超過 40 公尺都當 40 算，結果一樣",
+"sources": [
+"https://www.fishbase.se/summary/Dactyloptena-orientalis.html",
+"https://australian.museum/learn/animals/fishes/purple-flying-gurnard-dactyloptena-orientalis/",
+"https://en.wikipedia.org/wiki/Oriental_flying_gurnard",
+"https://www.marinelifephotography.com/fishes/lizardfishes/dactyloptena-orientalis.htm",
+"https://fishesofaustralia.net.au/home/species/4640"
+]
 },
 {
 "key": "peacockflounder",
