@@ -3,6 +3,7 @@ import nodeTest, { type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { readSize } from '../tools/size-text.ts';
+import { lab, tone } from '../tools/color.ts';
 import type { Creature, Game } from '../src/sim/types.js';
 import type { Species } from '../src/species.js';
 import type { Landmark } from '../src/terrain.js';
@@ -17,7 +18,7 @@ const { results } = await import('../dist/js/sim/dive.js' + V) as typeof import(
 const { makeSnap, snapFor, LOOK } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
 const { PH } = await import('../dist/js/sim/types.js' + V) as typeof import('../src/sim/types.js');
 const { SPECIES, SP, denOut } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
-const { solidAt, landmark, LM_SOLID, groundY, lineBlocked, gh, feature, coralAt, terrainLab, ZONE, floorY, floorGap, lmAt, denFace, denRock } = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
+const { solidAt, landmark, LM_SOLID, groundY, sandY, lineBlocked, gh, feature, coralAt, terrainLab, ZONE, floorY, floorGap, lmAt, denFace, denRock } = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
 const R = await import('../dist/js/rules.js' + V) as typeof import('../src/rules.js');
 const { bonusMult, fmt, rngLab, useRng, rnd } = await import('../dist/js/util.js' + V) as typeof import('../src/util.js');
 
@@ -1675,4 +1676,76 @@ test('圖鑑的詳細資料：每一種都有學名和內容，不會出現給�
     assert.ok(d?.sci && d.rows.length > 0, s.name + '沒有詳細資料');
     for (const [k, v] of d.rows) assert.ok(v && !/頁面|沒寫|沒查到|原文|遊戲|FishBase|SeaLifeBase/.test(v), `${s.name}的${k}：${v}`);
   }
+});
+
+test('海、礁石、沙地的圖：每一樣最多 10 個顏色；從哪裡開始算都一樣，塊和塊之間沒有接縫（規格第 2 節「海、礁石、沙地怎麼畫」）', async () => {
+  const { paintSea, paintGround, paintWaves, GROUND_PART, SEA_COLORS, FAR_COLORS } = await import('../dist/js/client/seascape.js' + V) as typeof import('../src/client/seascape.js');
+  const { SEA_ART } = R;
+  for (const [name, n] of [['海水', SEA_COLORS.length], ['剪影', FAR_COLORS.length], ['斜光（淡的階數）', SEA_ART.shafts.length * SEA_ART.shaftSteps], ...Object.entries(GROUND_PART).map(([k, v]) => [k, v[1]] as const)] as [string, number][]) assert.ok(n <= 10, `${name} 有 ${n} 個顏色`);
+  const waves = paintWaves(false), seen = new Set<string>();
+  for (let i = 0; i < waves.length; i += 4) if (waves[i + 3]) seen.add(waves.slice(i, i + 4).join());
+  assert.ok(seen.size <= 10, `波浪有 ${seen.size} 個顏色`);
+  const W = 100, H = 90, dx = 37, dy = 23;   // 同一個地方從兩個起點各算一次，重疊的地方要一模一樣
+  for (const seed of [78740, 4242, -1234]) for (const ox of [-950, -30, 420, 1500]) {
+    const oy = Math.floor(sandY(seed, ox * R.ART_CELL) / R.ART_CELL) - 70;
+    const same = (a: ArrayLike<number> | null, b: ArrayLike<number> | null, depth: number, what: string): void => {
+      for (let j = 0; j < H - dy; j++) for (let i = 0; i < (W - dx) * depth; i++) assert.equal(a?.[(j + dy) * W * depth + dx * depth + i] ?? 0, b?.[j * W * depth + i] ?? 0, `${what} 種子 ${seed} 第 ${ox + dx + Math.floor(i / depth)} 格`);
+    };
+    same(paintGround(seed, ox, oy, W, H), paintGround(seed, ox + dx, oy + dy, W, H), 1, '地面');
+    same(paintSea(seed, false, ox, oy, W, H), paintSea(seed, false, ox + dx, oy + dy, W, H), 4, '海');
+  }
+});
+
+test('岩石的圖貼著實心範圍：不比它少（轉角磨圓除外），最多多出 ROCK_ART.bump 格；沙面照 sandY（規格第 2 節「海、礁石、沙地怎麼畫」、第 9 節）', async () => {
+  const { paintGround, sandTop, GROUND_PART } = await import('../dist/js/client/seascape.js' + V) as typeof import('../src/client/seascape.js');
+  const W = 700, H = 150, C = R.ART_CELL, B = R.ROCK_ART.bump;
+  let rock = 0;
+  for (const seed of [78740, 4242, 7, -1234, -77]) for (const ox of [-1000, 150, 1900]) {
+    const oy = sandTop(seed, ox + (seed < 0 ? W : 0)) - H + 5, pic = paintGround(seed, ox, oy, W, H);
+    if (!pic) continue;
+    const top = Array.from({ length: W }, (_, i) => Math.floor(groundY(seed, (ox + i + 0.5) * C) / C + 0.5) - oy);   // 每一行實心的表面在第幾列
+    for (let i = 5; i < W - 5; i++) {
+      const sand = sandTop(seed, ox + i) - oy, near = top.slice(i - B, i + B + 1);
+      for (let j = 0; j < Math.min(H, sand); j++) {
+        const drawn = pic[j * W + i] > 0;
+        if (drawn) { rock++; assert.ok(j >= Math.min(...near) - B, `種子 ${seed} 第 ${ox + i} 格：多出超過 ${B} 格`); assert.ok(pic[j * W + i] < GROUND_PART.sand[0], '沙面上面不該有沙'); }
+        else assert.ok(j < Math.max(...near) + B, `種子 ${seed} 第 ${ox + i} 格：實心的地方沒有畫`);
+      }
+      if (sand >= 0 && sand < H) assert.ok(pic[sand * W + i] >= GROUND_PART.sand[0], '沙面以下是沙');
+    }
+  }
+  assert.ok(rock > 50000, `只量到 ${rock} 格岩石`);
+});
+
+test('岩石的花紋不會太花，前面的小魚才看得清楚；裡面比外面暗、比較平（規格第 2 節「海、礁石、沙地怎麼畫」）', async () => {
+  const { paintGround, sandTop, GROUND_COLORS, GROUND_PART } = await import('../dist/js/client/seascape.js' + V) as typeof import('../src/client/seascape.js');
+  const toneOf = (list: number[]) => tone(list.map(v => lab(GROUND_COLORS[v])));
+  const W = 2000, H = 160, all: Record<'rock' | 'stone', number[]> = { rock: [], stone: [] }, inner: number[] = [], outer: number[] = [], out = R.ROCK_ART.deep + R.ROCK_ART.ragged;
+  for (const seed of [78740, 4242, 7]) {
+    const oy = sandTop(seed, 0) - H, pic = paintGround(seed, 200, oy, W, H)!;
+    for (let i = 0; i < W; i++) {
+      const top = Math.floor(groundY(seed, (200 + i + 0.5) * R.ART_CELL) / R.ART_CELL + 0.5) - oy;
+      for (let j = 0; j < H; j++) {
+        const v = pic[j * W + i];
+        for (const k of ['rock', 'stone'] as const) if (v >= GROUND_PART[k][0] && v < GROUND_PART[k][0] + GROUND_PART[k][1]) all[k].push(v);
+        if (v >= GROUND_PART.rock[0] && v < GROUND_PART.stone[0]) { if (j < top + 8) outer.push(v); else if (j > top + out + 12) inner.push(v); }
+      }
+    }
+  }
+  for (const k of ['rock', 'stone'] as const) assert.ok(toneOf(all[k]).noise <= R.ROCK_ART.maxNoise, `${k} 的花紋起伏 ${toneOf(all[k]).noise.toFixed(1)}`);
+  const a = toneOf(inner), b = toneOf(outer);
+  assert.ok(a.avg[0] < b.avg[0] && a.noise < b.noise, JSON.stringify([a, b]));
+});
+
+test('斜光只有白天有；遠方礁石的剪影：岸潛水淺的那幾局頂端也離水面至少 2 公尺；水面以上是透明的（規格第 2 節「海、礁石、沙地怎麼畫」）', async () => {
+  const { paintSea, farTop, SEA_COLORS } = await import('../dist/js/client/seascape.js' + V) as typeof import('../src/client/seascape.js');
+  for (const seed of [-1, -77, -1234, -9001, 78740]) for (let x = 0; x < 3000; x += 7) for (const k of R.SEA_ART.far.keys()) {
+    const y = farTop(seed, k, x) * R.ART_CELL;
+    assert.ok(y >= R.SHORE_MIN - R.ART_CELL && y < floorY(seed), `種子 ${seed} 第 ${x} 格的剪影在 ${y}`);
+  }
+  const W = 200, H = 40, day = paintSea(78740, false, 0, -10, W, H), night = paintSea(78740, true, 0, -10, W, H);
+  const colors = (p: Uint8ClampedArray, j: number): number => new Set(Array.from({ length: W }, (_, i) => p.slice((j * W + i) * 4, (j * W + i) * 4 + 3).join())).size;
+  assert.ok(Array.from({ length: 10 * W }, (_, i) => day[i * 4 + 3]).every(a => a === 0), '水面以上是透明的');
+  assert.ok(colors(day, 12) > 1 && colors(night, 12) === 1, '同一個高度：白天有斜光，晚上只有一種顏色');
+  assert.ok(night[12 * W * 4 + 2] < SEA_COLORS[0][2] * 0.7, '晚上的海比較暗');
 });

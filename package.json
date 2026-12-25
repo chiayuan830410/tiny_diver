@@ -16,7 +16,8 @@
     "depths": "node build.ts && node tools/depths.ts",
     "diel": "node tools/diel.ts",
     "sleep": "node tools/sleep.ts",
-    "table": "node tools/table.ts"
+    "table": "node tools/table.ts",
+    "contrast": "node build.ts && node tools/contrast.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
