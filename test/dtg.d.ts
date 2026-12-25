@@ -8,6 +8,10 @@ import type { schoolAt } from '../src/sim/spawn.js';
 import type { Game } from '../src/sim/types.js';
 
 declare global {
+  /** e2e 每秒記一筆連線的累計：這邊的時鐘（毫秒）、對照用的計時器響了幾次、房主算了幾拍、送了幾個快照、客人收到幾個；skip、hz 是診斷列那一秒的數字 */
+  interface NetLog { t: number; beats: number; ticks: number; sent: number; got: number; skip: number; hz: number }
+  var __net: NetLog[] | undefined;
+  var __press: Promise<[number, number, number][]> | undefined;   // e2e 按下按鍵前後兩幀的 [時間, 畫面上的 x, 蓄力]
   var __trace: number[][] | undefined;   // e2e 記每一刻位置用的
   var __dtg: {
     holeNow: typeof import('../src/client/body.js').holeNow; dpvMusicOn: typeof dpvMusicOn; creaturePos: typeof creaturePos; S: typeof S; NET: typeof NET; SP: typeof SP; addCreature: typeof addCreature; schoolAt: typeof schoolAt; rules: typeof import('../src/rules.js'); view: typeof import('../src/client/view.js').view; SPECIES: typeof import('../src/species.js').SPECIES;
