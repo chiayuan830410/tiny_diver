@@ -313,7 +313,7 @@ const DATA: SpeciesData[] = [
   { key: 'snowflake', name: '星帶蝮鯙', fine: 20, move: 'still', react: 'hide', hideT: 4, prey: { keys: ['crab', 'hermit'], reach: 9, speed: 90, cd: [12, 20] }, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [1, 3], maxY: 113 } },
   { key: 'kuda', name: '庫達海馬', fine: 50, move: 'still', react: 'stay', spawn: { at: 'coral', p: 0.03, n: [2, 2], dy: [2, 4], maxY: 113 } },
   { key: 'ringedpipe', name: '帶紋矛吻海龍', fine: 30, move: 'hover', react: 'flee', spawn: { at: 'rock', p: 0.03, n: [1, 2], r: 1, dy: [2, 4], minY: 47 } },
-  { key: 'stonefish', name: '玫瑰毒鮋', fine: 0, move: 'still', react: 'stay', camo: true, venom: { cost: 100, text: '被石頭魚刺到' }, contact: true, prey: { keys: ['domino', 'goby'], reach: 6.5, speed: 150, cd: [12, 20] }, spawn: { at: 'rock', p: 0.025, n: [1, 1], dy: [1, 2] } },
+  { key: 'stonefish', name: '玫瑰毒鮋', fine: 0, move: 'still', react: 'stay', camo: true, venom: { cost: 100, text: '被石頭魚刺到' }, contact: true, spawn: { at: 'rock', p: 0.025, n: [1, 1], dy: [1, 2] } },
   { key: 'weedy', name: '前鰭吻鮋', fine: 80, move: 'still', react: 'stay', contact: true, venom: { cost: 50, text: '被前鰭吻鮋的毒棘刺到' }, camo: true, spawn: { at: 'rock', p: 0.012, n: [1, 1], dy: [1, 2], minY: 94 } },
   // ---- 第十二批生物：霞蝶魚、鯙、剃刀魚、革單棘魨、鰆、鯖、烏尾鮗、笛鯛、鋸鱗魚、雙髻鯊、條尾魟（習性查證見 SPEC） ----
   { key: 'pyramid', name: '多鱗霞蝶魚', fine: 10, move: 'school', react: 'flee', school: { alt: 8, n: [20, 60], sense: 26, sepR: 6, speed: 7, sep: 60, ali: 0.6, coh: 0.8, fear: 24, travel: 1, urge: 0.05, stay: 0, anchor: 0.4 }, spawn: { at: 'reef', p: 0, dy: [18, 35] } },

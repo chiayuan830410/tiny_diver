@@ -238,6 +238,17 @@ test('澳洲箱形水母：碰到就被螫、醫藥費 30 萬（規格 8.4 受�
   assert.ok(s.contact, '身體碰到就算'); assert.equal(s.venom?.cost, 300);
 });
 
+test('玫瑰毒鮋不吃三斑圓雀鯛和尾斑鈍鰕虎（來源沒有點名這兩種）；魔鬼蓑鮋照舊會吃三斑圓雀鯛（規格 8.4 大魚吃小魚）', () => {
+  const eats = (key: string, food: string) => {
+    const g = mk(); const d = me(g); d.x = -o(400); d.y = S - o(60); g.coach.x = -o(900);
+    const c = addCreature(g, key, o(-180), S - Math.ceil(SPECIES[SP[key]].hh)), x = c.x + c.hw + 4, y = c.y, q = addCreature(g, food, x, y);
+    c.pcd = 0; run(g, 8, () => { d.x = c.x - o(220); d.y = S - o(60); if (!q.dead) { q.x = x; q.y = y; q.vx = q.vy = 0; } });   // 獵物一直停在嘴前
+    return !!q.dead;
+  };
+  for (const food of ['domino', 'goby']) assert.equal(eats('stonefish', food), false, SPECIES[SP[food]].name + '停在玫瑰毒鮋嘴前也還在');
+  assert.equal(eats('lion', 'domino'), true, '魔鬼蓑鮋會吃');
+});
+
 test('棘冠海星白天多半躲著：白天看得到的大約是夜潛的四分之一（規格 8.3）', () => {
   const N = 400, n = [0, 0];
   for (let k = 0; k < N; k++) for (const night of [false, true]) {
