@@ -97,6 +97,20 @@ test('物種資料：遊戲裡只有名單上的 200 種，每一種都有圖；
   for (const k of ['jack', 'cuda', 'bait', 'sgt', 'dolphin']) assert.ok(SPECIES[SP[k]].school, k + ' 是群游的魚');
 });
 
+test('規格 8.3、8.4 的物種名單跟資料一致：日夜各幾種、只在夜潛出現的是哪幾種照 diel.ts；不在 200 種裡的名字都標 †', async () => {
+  const { DIEL } = await import('../dist/js/diel.js' + V) as typeof import('../src/diel.js');
+  const spec = readFileSync(new URL('../SPEC.md', import.meta.url), 'utf8'), text = spec.slice(spec.indexOf('### 8.3 '), spec.indexOf('### 8.5 '));
+  const names = (kind: string) => SPECIES.filter(s => (DIEL[s.key] ?? 'both') === kind).map(s => s.name);
+  for (const [label, kind] of [['白天活動', 'day'], ['夜行、白天看不到', 'night'], ['日夜都看得到', 'both']]) assert.ok(text.includes(`| ${label} | ${names(kind).length} |`), `${label}：資料是 ${names(kind).length} 種`);
+  const list = text.match(/- 只在夜潛出現的 (\d+) 種：(.+)。/)!;
+  assert.equal(+list[1], names('night').length); assert.deepEqual(list[2].split('、').sort(), names('night').sort());
+  const dropped = new Set([...readFileSync(new URL('../tools/species-dropped.ts', import.meta.url), 'utf8').matchAll(/^\s*\{ key: '[^']+',.*?name: '([^']+)'/gm)].map(m => m[1]));
+  dropped.delete('饅頭蟹');   // 規格引用的是文獻裡的獵物，不是在講遊戲裡的這一種
+  const all = [...new Set([...dropped, ...SPECIES.map(s => s.name)])].sort((a, b) => b.length - a.length);   // 長的先比，「粒唇鯔」才不會被當成「鯔」
+  const unmarked = [...text.matchAll(new RegExp(`(${all.join('|')})(†?)`, 'g'))].filter(m => dropped.has(m[1]) && !m[2]).map(m => m[1]);
+  assert.deepEqual([...new Set(unmarked)], []);
+});
+
 test('沒有留下的物種不再被提到：生成表、日夜、睡法、深度、暫時不出現的名單裡的名字都在 200 種裡（規格 8.5）', async () => {
   const src = (f: string) => readFileSync(new URL('../src/' + f, import.meta.url), 'utf8');
   const dropped = [...readFileSync(new URL('../tools/species-dropped.ts', import.meta.url), 'utf8').matchAll(/^\s*\{ key: '([^']+)'/gm)].map(m => m[1]);
