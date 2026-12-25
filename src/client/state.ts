@@ -1,9 +1,9 @@
 // 畫面用的狀態：每個玩家（包含房主自己）都是收到快照後更新這裡，render.ts 只看這裡畫圖。
-import { AIR_START, DIVER_SPLASH, DPV_SCORE, DPV_T, SURF_T, FINE_TXT, NET_FISH_DELAY, NET_CLOCK_DECAY, JUMP_SNAP } from '../rules.js';
+import { AIR_START, DIVER_SPLASH, DPV_SCORE, DPV_T, SURF_T, FINE_TXT, NET_FISH_DELAY, NET_CLOCK_DECAY, JUMP_SNAP, WAVES_MAX } from '../rules.js';
 import { coachY } from '../terrain.js';
 import { clamp, fmt } from '../util.js';
 import { Player, PH, GEvent } from '../sim/types.js';
-import { Splash, splashFrom } from '../sim/impact.js';
+import { Splash, splashFrom, Ripple, waveFrom } from '../sim/impact.js';
 import { SPECIES } from '../species.js';
 import { reconcile } from './predict.js';
 import { Snap, CreatureSnap } from '../sim/snapshot.js';
@@ -32,6 +32,7 @@ export const S = {
   cr: [] as ViewCreature[], crMap: new Map<number, ViewCreature>(),
   pops: [] as Pop[], inks: [] as { x: number; y: number; age: number }[], bites: [] as { x: number; y: number; age: number }[],
   splashes: [] as { x: number; y: number; age: number; k: Splash }[],   // k：水花多高多寬（像素）、幾秒
+  waves: [] as Ripple[],     // 落水的波（畫在 swell.ts）
   blows: [] as { x: number; sp: number; dir: number; age: number }[],   // 鯨豚換氣的噴氣
   snapT: 0, snapDt: 66,
   hostOff: null as number | null,   // 房主的遊戲時間（毫秒）減掉這邊的時鐘；加入的人收到帶時間的快照才有，房主自己是 null
@@ -46,7 +47,7 @@ export const S = {
 };
 
 export function resetState(): void {
-  S.divers.clear(); S.crMap = new Map(); S.cr = []; S.hostOff = null; S.pops = []; S.inks = []; S.bites = []; S.splashes = []; S.blows = [];
+  S.divers.clear(); S.crMap = new Map(); S.cr = []; S.hostOff = null; S.pops = []; S.inks = []; S.bites = []; S.splashes = []; S.waves = []; S.blows = [];
   S.air = AIR_START; S.ph = PH.ENTRY; S.sl = 0; S.dp = 0; S.ga = 0; S.gw = 0; S.cd = 0; S.snapT = 0; S.snapN = -1;
   S.caughtAt = S.hurtAt = -9e9; S.fresh = true;
 }
@@ -116,7 +117,11 @@ export function applyEvents(ev: GEvent[]): void {
     const kind = e[0], who = e[1], x = +e[2], y = +e[3], mine = who === S.myId;
     if (kind === 'k') { S.inks.push({ x, y, age: 0 }); continue; }
     if (kind === 'e') { S.bites.push({ x, y, age: 0 }); continue; }
-    if (kind === 's') { S.splashes.push({ x, y, age: 0, k: e.length > 4 ? splashFrom(e, SPECIES) : DIVER_SPLASH }); sfx.splash(); continue; }
+    if (kind === 's') {
+      const wave = waveFrom(e, SPECIES);
+      if (wave && wave.life > 0) { S.waves.push({ x, age: 0, k: wave }); if (S.waves.length > WAVES_MAX) S.waves.shift(); }
+      S.splashes.push({ x, y, age: 0, k: e.length > 4 ? splashFrom(e, SPECIES) : DIVER_SPLASH }); sfx.splash(); continue;
+    }
     if (kind === 'n') { S.pops.push({ x, y, txt: '130 bar，回頭！', col: '#ffe14d', age: 0 }); S.turnAt = now; sfx.bell(); continue; }   // 岸潛：折返的提示
     if (kind === 'b') { S.blows.push({ x, sp: +e[4], dir: +e[5] || 1, age: 0 }); continue; }   // 鯨豚換氣噴出的水氣（沒有聲音）
     if (kind === 'v') { S.pops.push({ x, y, txt: `${e[5] ? '全隊' : ''}賺到 ${fmt(+e[4] * DPV_SCORE)}！水推 ${DPV_T} 秒`, col: '#7dff7d', age: 0 }); if (mine) sfx.dpv(); continue; }

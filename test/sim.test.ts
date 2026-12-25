@@ -1173,6 +1173,50 @@ test('落水的衝擊：衝量、水花的高和時間照公式算（規格 8.4�
   assert.deepEqual(SPECIES.filter(s => s.impact && !s.leap).map(s => s.name), [], '不會跳的沒有落水資料');
 });
 
+test('落水的波：高度、到的時間、隨距離變小、相加、岸邊照公式算（規格 8.4「水面的波」）', async () => {
+  const { hitOf, waveOf, waveHeight, waveFrom, surfaceAt, splashEvent } = await import('../dist/js/sim/impact.js' + V) as typeof import('../src/sim/impact.js');
+  const wave = (key: string, i = 0) => waveOf(SPECIES[SP[key]], 0, i);
+  /** 離落點 r 公尺的地方，最高（或最低）離平常多少公尺、是第幾秒 */
+  const peak = (w: ReturnType<typeof wave>, r: number): [number, number] => { let h = 0, at = 0; for (let t = 0; t < 60; t += 0.02) { const v = Math.abs(waveHeight(w, r, t)); if (v > h) { h = v; at = t; } } return [h, at]; };
+  const near = (got: number, want: number, off: number, what: string) => assert.ok(Math.abs(got / want - 1) < off, `${what}：算出 ${got}，應該約 ${want}`);
+  const whale = wave('humpback');
+  // 研究裡另外算的（research/impact/breach-physics.json 的 wave）：大翅鯨 5、10、20、30 公尺外的最大波高
+  for (const [r, want] of [[5, 0.418], [10, 0.262], [20, 0.148], [30, 0.101]]) near(peak(whale, r)[0], want, 0.03, `大翅鯨 ${r} 公尺外`);
+  near(peak(wave('orca', 0), 10)[0], 0.0586, 0.03, '虎鯨側面 10 公尺外'); near(peak(wave('manta'), 5)[0], 0.016, 0.03, '阿氏前口蝠鱝 5 公尺外');
+  // 表和公式對不對：直接把積分算一次（跟程式不同的寫法：對 k 積分、J₀ 用級數）
+  const J0 = (x: number) => { let term = 1, sum = 1; for (let m = 1; m < 60; m++) { term *= -(x * x / 4) / (m * m); sum += term; } return sum; };
+  const { impulse, radius } = hitOf(SPECIES[SP.humpback], 0, 0);
+  for (const [r, t] of [[4, 2], [8, 3], [10, 5.5], [12, 7]]) {
+    let sum = 0; const dk = 0.0005;
+    for (let k = dk / 2; k < 2.6; k += dk) sum += k * k * Math.exp(-((k * radius) ** 2) / 4) * J0(k * r) * Math.sin(Math.sqrt(R.GRAVITY * k) * t) / Math.sqrt(R.GRAVITY * k) * dk;
+    assert.ok(Math.abs(waveHeight(whale, r, t) + impulse / (2 * Math.PI * R.WATER_RHO) * sum) < 0.005, `${r} 公尺、${t} 秒 ${waveHeight(whale, r, t)}`);
+  }
+  // 遠處跟距離成反比；整串用群速度（波峰速度的一半）往外傳
+  near(peak(whale, 20)[0] / peak(whale, 30)[0], 1.5, 0.06, '遠 1.5 倍、矮 1.5 倍');
+  const group = Math.sqrt(R.GRAVITY * radius / Math.sqrt(3)) / 2;
+  for (const r of [10, 20, 30]) near(peak(whale, r)[1], r / group, 0.12, r + ' 公尺外最高的時間');
+  assert.ok(Math.abs(waveHeight(whale, 20, 2)) < 0.01, '波還沒到的地方是平的'); assert.equal(waveHeight(whale, 5, 0), 0);
+  assert.ok(Math.abs(waveHeight(whale, 5, 25)) < 0.005, '過去之後平靜下來');
+  // 表和遠處近似的交界不會跳：差不到一格（3 像素）
+  for (let t = 5; t < 40; t += 0.1) assert.ok(Math.abs(waveHeight(whale, 16 * radius - 0.001, t) - waveHeight(whale, 16 * radius + 0.001, t)) * R.CREATURE_PXM < R.ART_CELL, '交界 ' + t);
+  // 最高到碎波的上限；拿掉的時候整圈都看不出來
+  let most = 0; for (let t = 0; t < 10; t += 0.05) most = Math.max(most, Math.abs(waveHeight(whale, 0, t)));
+  near(most, 0.663, 0.01, '落點中間碰到上限');
+  for (const w of [whale, wave('orca', 0), wave('manta'), wave('dolphin')]) for (let r = 0; r < 400; r += 0.5) assert.ok(Math.abs(waveHeight(w, r, w.life + 0.01)) <= R.WAVE_SEEN * 1.05, '拿掉的時候 ' + r);
+  // 小的動物照真的大小：飛魚 1 公尺外不到 1 公釐，直接不畫
+  assert.ok(peak(wave('flying'), 1)[0] < 0.001); assert.equal(wave('flying').life, 0); assert.equal(wave('needle').life, 0);
+  // 兩次落水：各算各的再相加；距離用海的尺
+  const a = { x: 0, age: 4, k: whale }, b = { x: 12 * R.PXM, age: 3, k: wave('orca', 0) }, x = 7 * R.PXM;
+  assert.ok(Math.abs(surfaceAt([a, b], x, 30) - waveHeight(whale, 7, 4) - waveHeight(b.k, 5, 3)) < 1e-9);
+  // 越靠岸越小，水邊和沙灘上是 0
+  const c = { x: 0, age: peak(whale, 5)[1], k: whale }, at5 = (depth: number) => Math.abs(surfaceAt([c], 5 * R.PXM, depth));
+  near(at5(30), 0.418, 0.03, '水深的地方'); near(at5(0.5), 0.195, 0.001, '水深半公尺'); near(at5(0.1), 0.039, 0.001, '水深 10 公分'); assert.equal(at5(0), 0); assert.equal(at5(-1), 0);
+  // 每個人從事件算出同一個波；出水的、潛水員的沒有
+  const ev = (leaving: boolean) => JSON.parse(JSON.stringify(splashEvent(0, SP.humpback, 0, 0, 1, leaving)));
+  assert.deepEqual(waveFrom(ev(false), SPECIES), whale); assert.equal(waveFrom(ev(true), SPECIES), null); assert.equal(waveFrom(['s', 0, 0, 0], SPECIES), null);
+  assert.ok(waveOf(SPECIES[SP.humpback], 0, 0, 0.5).size < whale.size, '跳得低，波也小');
+});
+
 test('落水的水花：出水、入水各一個事件，加入的人從事件算出同一個水花；海豚兩種落水方式照比例出現（規格 8.4）', async () => {
   const { beginLeap, tripPose } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
   const { splashFrom, splashOf } = await import('../dist/js/sim/impact.js' + V) as typeof import('../src/sim/impact.js');

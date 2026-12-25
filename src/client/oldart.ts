@@ -1,11 +1,12 @@
 // 還沒照新的解析度重畫的圖（規格第 2 節「還沒照新解析度重畫的」）：天空、小地形、大地形、船、岸上的風景、夜潛的光。
 // 這些還是上一版的畫法，在一張「上一版解析度」的小畫布上畫（這個檔和 landmarks.ts 裡的座標都是上一版的像素），再放大 OLD_PX 倍貼到畫面上，不做平滑。
 // 哪一樣重畫好了，就從這裡搬出去、改成直接畫在畫面上。
-import { OLD_PX, SAND_Y, CELL, VIS_R, VIS_ANG, SURF_T, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT, BOAT_X } from '../rules.js';
+import { OLD_PX, SAND_Y, CELL, VIS_R, VIS_ANG, SURF_T, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT, BOAT_X, COACH_HW, COACH_HH, DIVER_HW } from '../rules.js';
 import { gh, GCOL, feature, sandY } from '../terrain.js';
 import { hash } from '../util.js';
 import { PH } from '../sim/types.js';
 import { S, ViewDiver } from './state.js';
+import { bodyLift } from './swell.js';
 import { ctx as screen } from './view.js';
 
 /** 上一版的 1 像素 = 畫面上幾像素 */
@@ -46,10 +47,10 @@ export function blitLow(i: number, rx = 0, ry = 0, from = 0): void {
   screen.drawImage(c, 0, from, c.width, h, -rx, from * K - ry, c.width * K, h * K);
 }
 
-/** 天空和雲：直接畫在畫面上（在海的後面，浪頭才蓋得住它）。(camX, camY)：鏡頭（畫面的像素） */
-export function drawSky(camX: number, camY: number, W: number): void {
-  if (camY >= 0) return;
-  screen.fillStyle = S.night ? '#0b1233' : '#bfe6ff'; screen.fillRect(0, 0, W, Math.ceil(-camY));   // 月亮和星星在 drawNight 畫
+/** 天空和雲：直接畫在畫面上（在海的後面，浪頭才蓋得住它）。(camX, camY)：鏡頭（畫面的像素）；low：落水的波谷比平常的水面低多少，那裡也看得到天空 */
+export function drawSky(camX: number, camY: number, W: number, low = 0): void {
+  if (camY >= low) return;
+  screen.fillStyle = S.night ? '#0b1233' : '#bfe6ff'; screen.fillRect(0, 0, W, Math.ceil(low - camY));   // 月亮和星星在 drawNight 畫
   if (S.night) return;
   screen.fillStyle = '#ffffff';
   const R = (x: number, y: number, w: number, h: number): void => { const l = Math.round(x * K - camX), u = Math.round(y * K - camY); screen.fillRect(l, u, Math.round((x + w) * K - camX) - l, Math.round((y + h) * K - camY) - u); };
@@ -58,7 +59,7 @@ export function drawSky(camX: number, camY: number, W: number): void {
 
 /** 夜潛：整個畫面蓋一層黑，手電筒、船燈、岸上的火把把它照亮（在黑的那一層上挖洞）。畫在自己的一張小畫布上 */
 export function drawNight(cx: number, cy: number, t: number): void {
-  const W = LW, H = LH, shore = S.seed < 0, c = { rx: S.coach.rx / K, ry: S.coach.ry / K, st: S.coach.st, dir: S.coach.dir };
+  const W = LW, H = LH, shore = S.seed < 0, c = { rx: S.coach.rx / K, ry: (S.coach.ry - bodyLift(S.coach.rx, S.coach.ry, COACH_HW, COACH_HH)) / K, st: S.coach.st, dir: S.coach.dir };
   const n = ctx;
   n.globalCompositeOperation = 'source-over'; n.fillStyle = 'rgba(3,7,22,0.9)'; n.fillRect(0, 0, W, H);
   n.globalCompositeOperation = 'destination-out';
@@ -70,7 +71,7 @@ export function drawNight(cx: number, cy: number, t: number): void {
   };
   const cf = (c.st === 2 ? -1 : 1) * c.dir;
   beam(c.rx - cx + cf * 7, c.ry - cy, cf, VIS_R / K, VIS_ANG); glow(c.rx - cx, c.ry - cy, 18);   // 教練的手電筒就是他看得到的範圍
-  for (const d0 of S.divers.values()) { const d = { rx: d0.rx / K, ry: d0.ry / K, face: d0.face }; if (standing(d0)) { glow(d.rx - cx, d.ry - cy, 12, 0.8); continue; } beam(d.rx - cx + d.face * 6, d.ry - cy, d.face, NIGHT_BEAM / K, NIGHT_HALF); glow(d.rx - cx, d.ry - cy, 15); }
+  for (const d0 of S.divers.values()) { const d = { rx: d0.rx / K, ry: (d0.ry - bodyLift(d0.rx, d0.ry, DIVER_HW, 0)) / K, face: d0.face }; if (standing(d0)) { glow(d.rx - cx, d.ry - cy, 12, 0.8); continue; } beam(d.rx - cx + d.face * 6, d.ry - cy, d.face, NIGHT_BEAM / K, NIGHT_HALF); glow(d.rx - cx, d.ry - cy, 15); }
   const flick = 1 + Math.sin(t * 9) * 0.06 + Math.sin(t * 23) * 0.04;
   if (shore) {
     for (const [x, r] of NIGHT_FIRES) glow(x - cx, standO(x, 1) - 6 - cy, r * flick);

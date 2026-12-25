@@ -182,6 +182,11 @@ export const SIDE_ADDED = 0.5;                // 側面或背落水：身體的�
 export const CAVITY = 0.623, CAVITY_DRAG = { side: 0.79, flat: 0.79, head: 0.29 };   // 落水帶進水裡的氣泡多深 ＝ CAVITY × 落水速度 × √(身體的寬 × √CAVITY_DRAG ÷ 重力)：公式是小東西落水的實驗，放大到動物是外推
 export const BUBBLE_RISE = 0.22;               // 氣泡往上浮的速度（公尺/秒）
 export const RAY_AREA = 0.3;                  // 魟的體盤面積 ÷ 體盤寬的平方（假設）
+export const WAVE_STEEP = 0.142;             // 波高（谷到峰）最多是波長的幾倍，再陡就碎了（Miche 的深水極限）
+export const WAVE_SHOAL = 0.78;               // 波高最多是水深的幾倍（孤立波的碎波指標）：到水邊剛好是 0
+export const WAVE_SEEN = ART_CELL / 2 / CREATURE_PXM;   // 水面起伏低於幾公尺就當成沒有（半格，畫不出來；0.012 公尺）
+export const WAVES_MAX = 8;                   // 最多同時算幾次落水的波，超過就丟掉最早的
+export const FLOAT_FADE = PXM;                // 身體比浮在水面時深多少像素，就完全不跟著水面上下（1 公尺；中間慢慢變）
 export const DIVER_SPLASH = { high: o(2.8), half: o(4), reach: o(19), dur: 0.6, plume: 0, rise: 0 };   // 潛水員入水的水花：高、一開始的半寬、最遠（像素）、幾秒。不是照衝擊模型算的，大小跟原本一樣
 export const SPLASH_ART = {                   // 水花怎麼畫（只影響畫面；大小、秒數由衝擊模型算）
   colors: ['#9fd0ea', '#d6eefa', '#ffffff'],  // 由後往前三層水柱的顏色

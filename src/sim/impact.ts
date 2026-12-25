@@ -1,6 +1,6 @@
-// 落水的衝擊（規格 8.4「落水的衝擊」）：一次落水只算一個衝量，水花（之後還有水面波、水下的推力、小魚受驚）都從它和落下的高度來。
+// 落水的衝擊（規格 8.4「落水的衝擊」）：一次落水只算一個衝量，水花、水面的波（之後還有水下的推力、小魚受驚）都從它和落下的高度來。
 // 純函式，房主和加入的人共用：事件只送「誰、怎麼落」，每個人自己算出同一個水花。
-import { GRAVITY, WATER_RHO, SPLASH_C, SPLASH_ANGLE, SIDE_ADDED, RAY_AREA, CAVITY, CAVITY_DRAG, BUBBLE_RISE, CREATURE_PXM } from '../rules.js';
+import { GRAVITY, WATER_RHO, SPLASH_C, SPLASH_ANGLE, SIDE_ADDED, RAY_AREA, CAVITY, CAVITY_DRAG, BUBBLE_RISE, CREATURE_PXM, PXM, WAVE_STEEP, WAVE_SHOAL, WAVE_SEEN } from '../rules.js';
 import { Species } from '../species.js';
 import { Landing } from '../impacts.js';
 import { GEvent } from './types.js';
@@ -56,3 +56,50 @@ export function splashFrom(e: GEvent, species: Species[]): Splash {
   const k = splashOf(species[+e[4]], +e[5], +e[6], +e[7] / 100, !!e[8]);
   return { high: k.high * CREATURE_PXM, half: k.half * CREATURE_PXM, reach: k.reach * CREATURE_PXM, dur: k.dur, plume: k.plume * CREATURE_PXM, rise: k.rise * CREATURE_PXM };
 }
+
+/* ---------- 水面的波（規格 8.4「水面的波」） ----------
+ * 除以接觸半徑 a 之後，每一種的波都是同一個函式 E(R, T)：R = 離落點多遠 ÷ a，T = 落水後幾秒 × √(g ÷ a)。近處先算成一張表，遠處用近似的公式 */
+const TABLE = { dR: 0.125, nR: 129, dT: 0.25, nT: 289 }, FAR = (TABLE.nR - 1) * TABLE.dR;   // 表到 R = 16、T = 72（R ≤ 16 的地方，T = 72 之後都已經平靜了）
+const PEAK_K = Math.sqrt(3);   // 遠處最高的那一段波的波數（× a）
+/** J₀：用它的積分式算，等分取平均就很準（x 到 100 都夠） */
+function bessel0(x: number): number { let sum = 0; const n = 40; for (let i = 0; i < n; i++) sum += Math.cos(x * Math.sin(Math.PI * (i + 0.5) / (2 * n))); return sum / n; }
+function makeTable(): Float32Array {
+  const { dR, nR, dT, nT } = TABLE, ds = 0.025, n = 100, out = new Float32Array(nR * nT);   // 波數 κ = s²：換成 s 積分，κ 接近 0 的地方才不會抖得太快
+  const sines = Float64Array.from({ length: n * nT }, (_, q) => Math.sin((q % n) * ds * Math.floor(q / n) * dT));
+  for (let i = 0; i < nR; i++) {
+    const w = Array.from({ length: n }, (_, j) => { const s = j * ds; return -2 * s ** 4 * Math.exp(-(s ** 4) / 4) * bessel0(s * s * i * dR) * ds; });
+    for (let k = 0; k < nT; k++) { let sum = 0; for (let j = 1; j < n; j++) sum += w[j] * sines[k * n + j]; out[i * nT + k] = sum; }
+  }
+  return out;
+}
+const table = makeTable();
+function unitWave(R: number, T: number): number {
+  const { dR, nT, dT } = TABLE;
+  if (R >= FAR) { const K = T * T / (4 * R * R); return K > 8 ? 0 : -Math.SQRT2 * K ** 1.5 * Math.exp(-K * K / 4) / R * Math.sin(T * T / (4 * R)); }
+  const u = R / dR, v = T / dT, i = Math.floor(u), k = Math.floor(v), a = u - i, b = v - k, q = i * nT + k;
+  if (k >= nT - 1) return 0;
+  return (table[q] * (1 - b) + table[q + 1] * b) * (1 - a) + (table[q + nT] * (1 - b) + table[q + nT + 1] * b) * a;
+}
+/** 一次落水的波。a：接觸半徑（公尺）；size：E = 1 時水面高多少（公尺）；most：水面最多離平常多高（公尺，再高就碎了）；life：幾秒後整圈都看不出來 */
+export interface Wave { a: number; size: number; most: number; life: number }
+export function waveOf(s: Species, form: number, landing: number, power = 1): Wave {
+  const { radius: a, impulse } = hitOf(s, form, landing, power), size = impulse / (2 * Math.PI * WATER_RHO * Math.sqrt(GRAVITY) * a ** 2.5);
+  const top = 8 * Math.SQRT2 / Math.E;   // 遠處近似式在時間 T 整圈最高的地方是 top ÷ T（在 κ = 2）
+  return { a, size, most: WAVE_STEEP / 2 * 2 * Math.PI * a / PEAK_K, life: Math.min(size, WAVE_STEEP * Math.PI * a / PEAK_K) < WAVE_SEEN ? 0 : top * size / WAVE_SEEN * Math.sqrt(a / GRAVITY) };
+}
+/** 離落點 r 公尺、落水後 t 秒，水面比平常高幾公尺（負的是低） */
+export const waveHeight = (w: Wave, r: number, t: number): number => {
+  const h = t <= 0 ? 0 : w.size * unitWave(r / w.a, t * Math.sqrt(GRAVITY / w.a));
+  return Math.max(-w.most, Math.min(w.most, h));
+};
+/** 正在傳的一圈波：落點（像素）、幾秒前落水 */
+export interface Ripple { x: number; age: number; k: Wave }
+/** 世界的 x（像素）這裡，水面比平常高幾公尺：每一次落水的加起來。depth：這裡水深幾公尺，越淺波越小，到水邊是 0。離落點多遠用海的尺 */
+export function surfaceAt(all: Ripple[], x: number, depth: number): number {
+  let sum = 0;
+  for (const w of all) sum += waveHeight(w.k, Math.abs(x - w.x) / PXM, w.age);
+  const most = WAVE_SHOAL / 2 * Math.max(0, depth);
+  return Math.max(-most, Math.min(most, sum));
+}
+/** 從水花的事件算出波；出水的那一個沒有波 */
+export const waveFrom = (e: GEvent, species: Species[]): Wave | null => e.length < 8 || e[8] ? null : waveOf(species[+e[4]], +e[5], +e[6], +e[7] / 100);

@@ -2,7 +2,8 @@
 // 不會動的部分切成小塊，每一塊只算一次、存成一張小圖；看得到的拼成一整張，每一格畫面貼上去，再加上會動的波浪和小點。
 import { ART_CELL as C, SEA_ART, TILE_CELLS as T, TILE_KEEP } from '../rules.js';
 import { ctx as screen } from './view.js';
-import { cellHash, paintSea, paintGround, paintWaves, GROUND_COLORS, WAVE } from './seascape.js';
+import { cellHash, paintSea, paintGround, paintWaves, GROUND_COLORS, SEA_COLORS, WAVE } from './seascape.js';
+import { Swell } from './swell.js';
 
 type Tile = HTMLCanvasElement | null;   // null：這一塊是空的
 /** 一層背景：算一塊的函式、已經算好的小塊、把看得到的小塊拼好的一整張（sheet；at：拼的是哪個範圍） */
@@ -53,8 +54,21 @@ function drawLayer(L: Layer, seed: number, night: boolean, cx: number, cy: numbe
   }
   ctx.drawImage(L.sheet, x0 * T - cx, y0 * T - cy);
 }
+/** 水面的波浪。有落水的波（swell）時，每一行跟著上下移：高的地方補上海水，低的地方挖掉海水、露出後面的天空 */
+function drawSurface(cx: number, cy: number, night: boolean, t: number, swell: Swell | null): void {
+  const w = layer.width, from = ((cx + Math.floor(t * SEA_ART.waveSpeed)) % WAVE.w + WAVE.w) % WAVE.w;   // 畫面最左邊是長條的第幾行
+  ctx.fillStyle = `rgb(${SEA_COLORS[0].map(v => Math.round(v * (night ? SEA_ART.night : 1))).join()})`;
+  for (let x = 0; x < w;) {
+    const up = swell ? swell.up[x] : 0, sx = (from + x) % WAVE.w;
+    let n = 1;
+    while (x + n < w && sx + n < WAVE.w && (!swell || swell.up[x + n] === up)) n++;   // 一樣高的連在一起貼
+    if (up > 0) ctx.fillRect(x, -up - cy, n, up); else if (up < 0) ctx.clearRect(x, -cy, n, -up);
+    ctx.drawImage(waves, sx, 0, n, WAVE.h, x, -WAVE.top - up - cy, n, WAVE.h);
+    x += n;
+  }
+}
 /** 浮游生物的小點：每一格格子裡最多一點，上下飄 */
-function drawSpecks(cx: number, cy: number, t: number): void {
+function drawSpecks(cx: number, cy: number, t: number, low: number): void {
   const { gap, small, big, sway } = SEA_ART.specks;
   for (const [size, p, a] of [[1, small, 0.33], [2, big, 0.2]]) {
     ctx.fillStyle = `rgba(255,255,255,${a})`;
@@ -62,19 +76,19 @@ function drawSpecks(cx: number, cy: number, t: number): void {
       const h = cellHash(i, j, 5 + size);
       if (h >= p) continue;
       const y = j * gap + Math.floor(cellHash(i, j, 27 + size) * 20) + Math.round(Math.sin(t + h / p * 6) * sway);
-      if (y > 8) ctx.fillRect(i * gap + Math.floor(cellHash(i, j, 16 + size) * 20) - cx, y - cy, size, size);   // 水面那幾格是波浪
+      if (y > 8 + low) ctx.fillRect(i * gap + Math.floor(cellHash(i, j, 16 + size) * 20) - cx, y - cy, size, size);   // 水面那幾格是波浪
     }
   }
 }
-/** 畫海、礁石、沙地。(camX, camY)：鏡頭（像素）；W、H：畫面大小（像素） */
-export function drawBackdrop(seed: number, night: boolean, camX: number, camY: number, W: number, H: number, t: number): void {
+/** 畫海、礁石、沙地。(camX, camY)：鏡頭（像素）；W、H：畫面大小（像素）；swell：落水的波 */
+export function drawBackdrop(seed: number, night: boolean, camX: number, camY: number, W: number, H: number, t: number, swell: Swell | null): void {
   useDive(seed, night);
   const cx = Math.floor(camX / C), cy = Math.floor(camY / C), w = Math.ceil(W / C) + 1, h = Math.ceil(H / C) + 1;
   if (layer.width !== w || layer.height !== h) { layer.width = w; layer.height = h; }
   ctx.clearRect(0, 0, w, h);
   drawLayer(sea, seed, night, cx, cy);
-  if (cy < WAVE.h) for (let x = -((cx + Math.floor(t * SEA_ART.waveSpeed)) % WAVE.w + WAVE.w) % WAVE.w; x < w; x += WAVE.w) ctx.drawImage(waves, x, -WAVE.top - cy);
-  drawSpecks(cx, cy, t);
+  if (cy < WAVE.h + (swell?.low ?? 0)) drawSurface(cx, cy, night, t, swell);
+  drawSpecks(cx, cy, t, swell?.low ?? 0);
   drawLayer(ground, seed, night, cx, cy);
   screen.imageSmoothingEnabled = false;
   screen.drawImage(layer, cx * C - camX, cy * C - camY, w * C, h * C);
