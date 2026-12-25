@@ -6,6 +6,7 @@ export const DIVER_M = 1.7;                   // 潛水員身長幾公尺
 export const PXM = DIVER_LEN / DIVER_M;       // 海的尺：1 公尺 = 幾像素（深度、距離、路程都用這把）
 export const ART_CELL = 3;                    // 圖的 1 格 = 幾像素（潛水員、教練、所有生物都一樣，再大的也是）
 export const SIZE_PX_PER_CM = 1.25;           // 生物的尺：身長 1 公分 = 幾像素（大翅鯨 1,600 公分 = 2,000 像素；比海的尺大 2.1 倍，Ken 訂的）
+export const CREATURE_PXM = 100 * SIZE_PX_PER_CM;   // 生物的尺：1 公尺 = 幾像素（落水的水花也用這把，Ken 2026-12-25 選的：跟鯨魚的比例才對）
 export const SIZE_MIN_CELLS = 8;              // 生物的長邊最少幾格（算出來不到的一律畫成這麼大）
 export const SIZE_MAX_DISCOUNT = 0.62;        // 只有最大體長的：乘這個比例當成一般看到的大小（同時有兩種數字的 75 種，常見 ÷ 最大的中位數）
 /** 這個身長（公分）的生物，長邊該畫幾格：身長 × SIZE_PX_PER_CM ÷ ART_CELL，四捨五入，最少 SIZE_MIN_CELLS */
@@ -160,19 +161,42 @@ export const SCREEN_CELLS = 8;                 // 一個畫面寬（320px）是�
 export const SCREEN_SCHOOLS_MEAN = 3;         // 一個畫面寬的海底有幾群魚：常態分布的平均
 export const SCREEN_SCHOOLS_SD = 1;           // 標準差
 export const ZONE_SCHOOLS_SD = 1;             // 標準差（調大，出現很多種的機會就變高）
-/** 一種跳法：空中幾秒、空中水平速度（像素/秒）、最高離水面幾像素、落水的水花倍數；
+/** 一種跳法：空中幾秒、空中水平速度（像素/秒）、最高離水面幾像素；
  *  姿勢：follow 身體順著路線斜幾成（預設 1）、bend 彎幾成、turns 空中沿身體長軸轉幾圈、flaps 空中拍幾下胸鰭、back 躍身落水時頭朝上幾弧度 */
-export interface LeapSpec { T: number; vx: number; h: number; splash: number; follow?: number; bend?: number; turns?: number; flaps?: number; back?: number }
+export interface LeapSpec { T: number; vx: number; h: number; follow?: number; bend?: number; turns?: number; flaps?: number; back?: number }
 export const LEAPS: Record<'glide' | 'jump' | 'spin' | 'flop' | 'breach' | 'arc', LeapSpec> = {
-  glide: { T: 1.1, vx: o(75), h: o(16), splash: 0.6, follow: 0.5 },
-  jump: { T: 0.8, vx: o(55), h: o(12), splash: 0.8 },
-  spin: { T: 1.25, vx: o(40), h: o(28), splash: 1.2, turns: 3 },
-  flop: { T: 1.1, vx: o(40), h: o(19), splash: 1.6, follow: 0.4, flaps: 3 },
-  breach: { T: 1.6, vx: o(10), h: o(22), splash: 1.6, back: -0.25 },
-  arc: { T: 1.3, vx: o(60), h: o(14), splash: 0.8, bend: 1 },
+  glide: { T: 1.1, vx: o(75), h: o(16), follow: 0.5 },
+  jump: { T: 0.8, vx: o(55), h: o(12) },
+  spin: { T: 1.25, vx: o(40), h: o(28), turns: 3 },
+  flop: { T: 1.1, vx: o(40), h: o(19), follow: 0.4, flaps: 3 },
+  breach: { T: 1.6, vx: o(10), h: o(22), back: -0.25 },
+  arc: { T: 1.3, vx: o(60), h: o(14), bend: 1 },
 };
-export const SPLASH_OUT = 0.6, LEAP_WITH_R = o(50);   // 出水的水花是落水的幾成；結伴跳：找幾像素內的同伴
-export const SPLASH_BODY = o(5), SPLASH_MAX = 6;   // 水花大小 ＝ √(半長×半高) ÷ SPLASH_BODY × 跳法的倍數，最大 SPLASH_MAX（潛水員入水是 1）
+export const LEAP_WITH_R = o(50);   // 結伴跳：找幾像素內的同伴
+/* 落水的衝擊（規格 8.4「落水的衝擊」；公式在 sim/impact.ts，每一種的體重和落水方式在 impacts.ts）。單位是真實世界的 */
+export const WATER_RHO = 1025;                // 海水的密度（公斤/立方公尺）
+export const GRAVITY = 9.81;                  // 重力（公尺/秒²）
+export const SPLASH_C = { side: 0.5, flat: 0.5, head: 0.1 };   // 水花的高度是落下高度的幾倍：側面或背、魟的體盤平拍、頭先（實驗的範圍 0.3～0.87、0.08～1，從裡面挑的）
+export const SPLASH_ANGLE = 60;               // 最外圈的水珠往外噴的角度（跟水面夾幾度；假設，沒有來源）
+export const SIDE_ADDED = 0.5;                // 側面或背落水：身體的動量有幾成一下子傳給水（圓柱橫著動，附加質量等於自己的質量）
+export const CAVITY = 0.623, CAVITY_DRAG = { side: 0.79, flat: 0.79, head: 0.29 };   // 落水帶進水裡的氣泡多深 ＝ CAVITY × 落水速度 × √(身體的寬 × √CAVITY_DRAG ÷ 重力)：公式是小東西落水的實驗，放大到動物是外推
+export const BUBBLE_RISE = 0.22;               // 氣泡往上浮的速度（公尺/秒）
+export const RAY_AREA = 0.3;                  // 魟的體盤面積 ÷ 體盤寬的平方（假設）
+export const DIVER_SPLASH = { high: o(2.8), half: o(4), reach: o(19), dur: 0.6, plume: 0, rise: 0 };   // 潛水員入水的水花：高、一開始的半寬、最遠（像素）、幾秒。不是照衝擊模型算的，大小跟原本一樣
+export const SPLASH_ART = {                   // 水花怎麼畫（只影響畫面；大小、秒數由衝擊模型算）
+  colors: ['#9fd0ea', '#d6eefa', '#ffffff'],  // 由後往前三層水柱的顏色
+  jets: 5, gap: 0.15,                         // 每一層最少幾股；隔多遠一股（水花高度的幾倍；最多跟 wideMax 一樣寬）
+  wide: 0.17, wideMax: 27, low: 0.25,         // 水柱根部多寬（水花高度的幾倍）、最多幾像素（再大的水花也是同樣大小的水塊，只是更多）；最矮的水柱是最高的幾成
+  feed: 0.6,                                  // 水面持續往上噴的時間，佔整個水花的幾成
+  sink: 2,                                    // 水花的底在水面線下面幾格（蓋住波浪的起伏）
+  bunch: 0.55,                                // 水柱幾股一束往中間靠攏幾成：底下才會高高低低、有空隙
+  foam: 0.1, foamMax: 27, heap: 0.13,         // 底下的泡沫團：半徑是水花高度的幾倍、最多幾像素；堆到水花高度的幾倍高
+  foamIn: 0.1, foamOut: 0.55, foamEnd: 1.3,   // 泡沫團多久冒出來、什麼時候開始消、什麼時候消完（整個水花的幾倍）
+  chop: 6,                                    // 旁邊被打亂的水面：每隔幾格一個小浪
+  dive: 0.2,                                  // 氣泡多久被帶到最深（整個水花的幾倍）
+  bubbles: 220, bubblesMax: 500, cloud: 0.4,  // 水面下的氣泡：每多少平方像素一顆、最多幾顆；靠近水面那一團白霧的不透明度
+  drops: 500, dropsMax: 400, bigDrop: 60,     // 散開的水珠：每多少平方像素一顆、最多幾顆；水花高過多少像素才有兩格大的
+};
 export const LEAP_ROOM = o(30);                  // 單獨巡游的魚要上去跳，海床要比牠巡游的深度再深幾像素
 /* 上水面的路線（規格 8.4「上水面的路線」） */
 export const WATER_LINE = o(2);               // 水面線在 SURFACE_Y 下面多少：身體中心過這條線算出水、入水

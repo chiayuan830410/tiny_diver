@@ -1,13 +1,14 @@
 // 遊戲畫面：只看 state.ts 的 S 來畫，不改遊戲狀態。由後往前一層一層畫。
 // 生物、潛水員、教練是新畫的圖（一格 ART_CELL 像素），直接畫在畫面上；海、礁石、沙地在 backdrop.ts；還沒重畫的大片背景在 oldart.ts 的小畫布上畫好再放大貼上來；
-// 還沒重畫的小東西（水推、蓄力條、驚嘆號、泡泡、水花、墨汁、飼料、浮力袋）用 old() 照上一版的像素放大畫。
+// 還沒重畫的小東西（水推、蓄力條、驚嘆號、泡泡、墨汁、飼料、浮力袋）用 old() 照上一版的像素放大畫。
 import { VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, INK_T, INK_R, COLORS, DIVER_HW, SURFACE_Y, LEAPS, NIGHT_TILT, MOUTH_PERIOD,
-  ART_CELL as C, COACH_HW, COACH_HH, COACH_BODY, CAMO_R, STAND_FEET, BOAT_X, o } from '../rules.js';
+  ART_CELL as C, COACH_HW, COACH_HH, COACH_BODY, CAMO_R, STAND_FEET, BOAT_X, SPLASH_ART as SA, o } from '../rules.js';
 import { SPECIES, SP, denOut, Look, swimFrame } from '../species.js';
 import { landmark, ZONE, solidAt, Landmark, denFace } from '../terrain.js';
 import { clamp, hash } from '../util.js';
 import { PH } from '../sim/types.js';
 import { LOOK, POSE_AT, camera } from '../sim/snapshot.js';
+import { Splash } from '../sim/impact.js';
 import { S, ViewCreature, creatureIa } from './state.js';
 import { predictMe } from './predict.js';
 import { ctx, view, label, place, fade, pruneLabels, beginFrame } from './view.js';
@@ -267,16 +268,100 @@ function drawDivers(cx: number, cy: number, t: number, fr: number): void {
   }
 }
 
+/** 水花留在畫面上幾秒：水柱落完、泡沫消掉、氣泡都浮上來 */
+const splashLife = (k: Splash): number => Math.max(k.dur * SA.foamEnd, k.plume ? k.plume / k.rise : 0);
+type Rnd = (j: number, salt: number) => number;
+type Rect = (dx: number, up: number, w: number, h: number) => void;
+type Puff = (dx: number, up: number, r: number) => void;
+/** 畫一個水花：從碰到水面的那一段炸開，一股一股水柱往上、往兩邊噴，外面散著水珠，再照重力落回來；底下是翻騰的泡沫，水面下有被帶下去的氣泡。
+ *  對齊生物的格子（一格 ART_CELL）。大小、秒數、氣泡多深都由 sim/impact.ts 算好；高低不齊的地方用位置的雜湊決定，所以每個人看到的一樣。比天空高的直接超出畫面上緣（規格 8.4） */
+function drawSplash(k: Splash, age: number, x: number, y: number, cx: number, cy: number): void {
+  const { W, H } = view, seed = Math.round(x) * 131, base = Math.round(y / C) * C - cy + SA.sink * C, u = age / k.dur, out = (k.reach - k.half) / k.dur;   // out：最外圈往外的速度
+  const rnd: Rnd = (j, salt) => hash(seed + j * 7919 + salt * 104729), snap = (v: number): number => Math.round(v / C) * C;
+  /** 從水花中心算的一塊：左邊 dx、上緣在水面上 up（負的在水面下） */
+  const rect: Rect = (dx, up, w, h) => {
+    const left = snap(x + dx) - cx, top = base - snap(up);
+    if (left + w > 0 && left < W && top + h > 0 && top < H) ctx.fillRect(left, top, w, h);
+  };
+  /** 一團泡沫：扁扁的，每一排長短和左右都不一樣，才不會像一顆一顆的球 */
+  const puff: Puff = (dx, up, r) => {
+    for (let h = r * 0.7, i = Math.round(Math.abs(dx)); h > -r * 0.7; h -= C, i++) {
+      const w = Math.max(C, snap(2.6 * Math.sqrt(Math.max(0, r * r - (h / 0.7) ** 2)) * (0.6 + 0.8 * rnd(i, 51))));
+      rect(dx - w / 2 + (rnd(i, 52) - 0.5) * r, up + h, w, C);
+    }
+  };
+  const [thin, mid, white] = SA.colors, foam = clamp(k.high * SA.foam, C, SA.foamMax);
+  if (k.plume) drawPlume(k, age, rnd, rect, puff);
+  if (u < 1) drawJets(k, age, out, foam, rnd, rect);
+  const swell = Math.min(1, u / SA.foamIn) * clamp((SA.foamEnd - u) / (SA.foamEnd - SA.foamOut), 0, 1);   // 泡沫團：很快冒出來，水柱落下時慢慢消
+  if (swell <= 0) return;
+  const spread = k.half + out * Math.min(age, k.dur) * 0.2, n = Math.max(2, Math.round(2 * spread / (foam * 0.45)));
+  for (const [col, up, size] of [[thin, -0.4, 1], [mid, -0.1, 0.95], [white, 0.25, 0.8]] as const) {   // 每一團：下面深、上面亮
+    ctx.fillStyle = col;
+    for (let j = 0; j < n; j++) {
+      const q = j / 6, roll = rnd(Math.floor(q), 18) * (1 - q % 1) + rnd(Math.ceil(q), 18) * (q % 1), f = 2 * (j + rnd(j, 11)) / n - 1;   // roll：連續的起伏（0～1），有的地方堆高、有的地方翻到水面下
+      const r = foam * swell * (0.3 + 0.5 * rnd(j, 12) + 0.6 * Math.abs(roll - 0.4)) * (1 - 0.5 * f * f), pile = rnd(j, 13) ** 2 * k.high * SA.heap * 1.4 * roll, dip = foam * 1.8 * (1 - roll) * rnd(j, 14);
+      if (r * size >= C / 2) puff(f * spread, (pile - dip) * swell + up * r, r * size);
+    }
+  }
+  const chops = Math.floor((k.reach - k.half) / (SA.chop * C));
+  for (let j = -chops; j <= chops; j++) {   // 旁邊的水面：被打亂的小浪，越遠越小
+    const q = Math.abs(j) / (chops + 1), tall = C * Math.round(Math.min(foam, 4 * C) * swell * (1 - q) * rnd(j, 15) / C), dx = Math.sign(j || 1) * (spread + q * (k.reach - spread)) + SA.chop * C * rnd(j, 16);
+    if (tall <= 0) continue;
+    const w = C * (2 + Math.floor(rnd(j, 17) * 4));
+    ctx.fillStyle = mid; rect(dx, tall, w, tall + C); ctx.fillStyle = white; rect(dx + C, tall + C, w - C, C);
+  }
+}
+/** 水柱和水珠 */
+function drawJets(k: Splash, age: number, out: number, foam: number, rnd: Rnd, rect: Rect): void {
+  const v0 = 4 * k.high / k.dur, g = 2 * v0 / k.dur, feed = SA.feed * k.dur;   // v0、g：剛好 dur 秒噴到 high 再落回來
+  /** 噴出來的水在 (dx, h)；size：多大一塊；foot：這一股的底在水面下多少（每一股不一樣，底下才不會是一條直線） */
+  const blob = (dx: number, h: number, size: number, foot = 0): void => { const s = Math.max(C, Math.round(size / C) * C), up = Math.round(h / C) * C + s; rect(dx - s / 2, up, s, Math.min(s, up + Math.round(foot / C) * C)); };
+  const n = Math.max(SA.jets, Math.round(2 * k.half / Math.min(k.high * SA.gap, SA.wideMax)));
+  for (let layer = 0; layer < SA.colors.length; layer++) {   // 後面的顏色深，前面的白
+    ctx.fillStyle = SA.colors[layer];
+    for (let j = 0; j < n; j++) {
+      const top = layer === 1 && j === n >> 1, r = rnd(j, layer), own = 2 * (j + 0.5 + (r - 0.5) * 0.9) / n - 1, mate = 2 * (Math.floor(j / 4) + rnd(j >> 2, 20 + layer)) * 4 / n - 1;   // mate：這一束靠攏的地方
+      const f = clamp(n > SA.jets ? own + (mate - own) * SA.bunch : own, -1, 1), v = v0 * Math.sqrt(top ? 1 : SA.low + (0.95 - SA.low) * rnd(j, 5 + layer));   // f：在炸開範圍的哪裡（-1 左邊～1 右邊）；中間那一股剛好到算出來的高度
+      const wide = Math.min(k.high * SA.wide, SA.wideMax) * (0.6 + 0.8 * r), foot = foam * rnd(j, 8 + layer), steps = Math.ceil(v * v / g / Math.max(C, wide * 0.5));
+      for (let i = 0; i <= steps; i++) {   // 沿著水柱：先噴出來的在頂端，越晚噴的越慢，最後停下來
+        const late = i / steps, t = age - late * feed, h = v * (1 - late) * t - g * t * t / 2;
+        if (t >= 0 && h >= 0) blob(f * (k.half + out * t), h, wide * (0.15 + 0.85 * late), foot);
+      }
+    }
+  }
+  const drops = Math.min(SA.dropsMax, Math.max(SA.jets, Math.round((k.half + k.reach) * k.high / SA.drops)));
+  for (let j = 0; j < drops; j++) {
+    const f = 2 * rnd(j, 31) - 1, t = age - 0.25 * k.dur * rnd(j, 32), h = v0 * Math.sqrt(0.2 + 0.7 * rnd(j, 33)) * t - g * t * t / 2;
+    if (t > 0 && h > 0) blob(f * (k.half + out * t), h, C * (1 + (j % 5 === 0 && k.high > SA.bigDrop ? 1 : 0)));
+  }
+}
+/** 水面下的氣泡：一下子被帶下去，再各自慢慢浮上來；靠近水面的地方先是一團白霧 */
+function drawPlume(k: Splash, age: number, rnd: Rnd, rect: Rect, puff: Puff): void {
+  const sunk = Math.min(1, age / (SA.dive * k.dur)), going = 1 - (1 - sunk) ** 2, wide = k.half + k.plume * 0.15, lift = k.rise * age;
+  const at = (j: number, salt: number): [number, number] => { const d = rnd(j, salt) ** 1.6, f = 2 * rnd(j, salt + 1) - 1; return [f * wide * (1 - 0.55 * d), d * k.plume]; };   // 越深越少、越窄
+  const mist = SA.cloud * clamp(1.6 - age / k.dur, 0, 1), r0 = Math.min(k.plume * 0.16, SA.foamMax), clouds = Math.round(2.5 * wide / Math.max(r0, C));
+  ctx.fillStyle = SA.colors[1];
+  if (mist > 0) for (let j = 0; j < clouds; j++) {
+    const [dx, deep] = at(j, 41); ctx.globalAlpha = Math.min(1, mist) * (1 - 0.8 * deep / k.plume);
+    puff(dx, -deep * 0.75 * going, Math.max(C, r0 * (0.4 + 0.8 * rnd(j, 43)) * (1 - 0.5 * deep / k.plume)));
+  }
+  const n = Math.min(SA.bubblesMax, Math.max(4, Math.round(2 * wide * k.plume / SA.bubbles)));
+  for (let j = 0; j < n; j++) {
+    const [dx, deep] = at(j, 44), y = deep * going - lift * (0.6 + 0.8 * rnd(j, 46));
+    if (y <= 0) continue;
+    ctx.globalAlpha = 0.85 - 0.45 * deep / k.plume; ctx.fillStyle = SA.colors[j % 3 ? 1 : 2];
+    const s = C * (j % 9 === 0 && k.plume > SA.bigDrop ? 2 : 1); rect(dx + C * Math.round(Math.sin(age * 4 + j)), -y, s, s);
+  }
+  ctx.globalAlpha = 1;
+}
+
 function drawEffects(cx: number, cy: number, dt: number): void {
   S.bites = S.bites.filter(k => (k.age += dt) < 0.7);   // 捕食：被吃掉的地方噴出幾片鱗片
   for (const k of S.bites) { const R = old(Math.round(k.x) - cx, Math.round(k.y) - cy); ctx.fillStyle = k.age < 0.15 ? '#fff' : '#e6eef5'; for (let j = 0; j < 7; j++) { const an = j * 0.9 + k.x, rr = 2 + k.age * 16; R(Math.round(Math.cos(an) * rr), Math.round(Math.sin(an) * rr * 0.7 + k.age * 6), 1, 1); } }
   drawBlows(cx, cy, dt);
-  S.splashes = S.splashes.filter(k => (k.age += dt) < 0.6 * Math.sqrt(k.k));   // 入水的水花：越大水珠越多、噴得越高越遠、停留越久
-  for (const k of S.splashes) {
-    const n = Math.round(8 * k.k), r = Math.sqrt(k.k), a = k.age / r, px = k.k >= 2.5 ? 2 : 1, R = old(Math.round(k.x) - cx, -cy);
-    ctx.fillStyle = '#ffffffd0';
-    for (let j = 0; j < n; j++) { const vx = (j - (n - 1) / 2) * 9 * r * 8 / n; R(Math.round(vx * a * r), Math.round(2 + (-26 * a + 60 * a * a) * r * (0.6 + 0.4 * ((j * 7) % 5) / 4) + (j % 2) * 2), px, px + 1); }
-  }
+  S.splashes = S.splashes.filter(k => (k.age += dt) < splashLife(k.k));
+  for (const k of S.splashes) drawSplash(k.k, k.age, k.x, k.y, cx, cy);
   S.inks = S.inks.filter(k => (k.age += dt) < INK_T);   // 墨汁：擋住視線幾秒
   for (const k of S.inks) {
     const a = k.age < 3.5 ? 0.92 : 0.92 * (INK_T - k.age) / 1.5, rad = (8 + Math.min(k.age, 1.5) * 14) * K;

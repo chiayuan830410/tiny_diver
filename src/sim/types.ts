@@ -108,8 +108,8 @@ export interface LogOut {
 interface TripBase { t: number; x0: number; y0: number; dir: number; v0: number }
 /** 換氣：往上 tu 秒到 top，停 hold 秒，往下 td 秒到 y1；drift 是本來停著的順便漂多遠；fluke 這一趟舉不舉尾 */
 export interface BreathTrip extends TripBase { kind: 'breath'; top: number; y1: number; tu: number; hold: number; td: number; drift: number; fluke: boolean }
-/** 跳：從水面下 depth 像素出發，水裡 tw 秒衝到出水速度 u，空中 T 秒（重力 grav、水平速度 V），入水後對稱地減速 */
-export interface LeapTrip extends TripBase { kind: 'leap'; V: number; u: number; grav: number; depth: number; tw: number; T: number }
+/** 跳：從水面下 depth 像素出發，水裡 tw 秒衝到出水速度 u，空中 T 秒（重力 grav、水平速度 V），入水後對稱地減速；landing：這一次怎麼落水（impacts.ts 的 landings 的索引） */
+export interface LeapTrip extends TripBase { kind: 'leap'; V: number; u: number; grav: number; depth: number; tw: number; T: number; landing: number }
 export type Trip = BreathTrip | LeapTrip;
 
 export interface Coach {
