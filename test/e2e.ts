@@ -235,6 +235,26 @@ try {
   await guest.close();
   await host.waitForFunction(() => __dtg.HOST.g && __dtg.HOST.g.divers.size === 1, null, { timeout: 15000 }).catch(() => {});
   check('客人關掉分頁後被移出這一局', await host.evaluate(() => __dtg.HOST.g.divers.size) === 1);
+  // ---- 岸上的東西站在沙面上（規格 3b「岸上的畫面」）：每一樣的腳邊、緊貼沙面的地方要是它自己的顏色，懸空的話會是天空 ----
+  {
+    const { sandY } = await import('../dist/js/terrain.js?v=' + JSON.parse(fs.readFileSync(path.join(ROOT, 'js/version.json'), 'utf8')).version) as typeof import('../src/terrain.js');
+    const p = await open('beach', { width: 1000, height: 563 }); await p.goto(URL0.replace('dive=boat', 'dive=shore')); await p.fill('#inName', '沙灘'); await p.click('#btnSolo');
+    await p.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
+    const feet: [name: string, x: number, col: string][] = [['樹叢', -152, '#1f9d57'], ['椰子樹', -130, '#8a5a2b'], ['衝浪板', -116, '#ffa64d'], ['小屋', -69, '#c58b4e'], ['潛水旗', -64, '#8a5a2b'],
+      ['氣瓶 1', -56, '#ffd400'], ['氣瓶 2', -52, '#c9ced6'], ['氣瓶 3', -48, '#ffd400'], ['海灘傘', -46, '#f5f5f5'], ['海邊的椰子樹', -22, '#8a5a2b'], ['海邊的樹叢', -6, '#1f9d57']];   // x：最右邊那一行（上一版的像素）
+    for (const [seed, slope] of [[-95, '最陡'], [-703, '最緩']] as const) {   // 最深約 18 公尺和 8 公尺的兩局
+      await p.evaluate(seed => { const g = __dtg.HOST.g; g.seed = seed; for (const d of g.divers.values()) d.lock = 1e9; }, seed);   // 人一直站在沙灘上等
+      await p.waitForFunction(seed => __dtg.S.seed === seed && __dtg.S.divers.get(__dtg.S.myId)!.rx < 0, seed, { timeout: 5000 });
+      await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+      const pts = feet.map(([name, x, col]) => ({ name, col, x: o(x + 0.5), y: sandY(seed, o(x + 1)) - o(2) }));   // 沙面上面第二格（毛巾只有一格高，不會蓋到）
+      const wrong = await p.evaluate(pts => {
+        const { view } = __dtg, c = document.getElementById('cv') as HTMLCanvasElement, k = view.res;
+        return pts.map(q => ({ ...q, got: '#' + [...c.getContext('2d')!.getImageData(Math.floor((q.x - view.camX) * k), Math.floor((q.y - view.camY) * k), 1, 1).data].slice(0, 3).map(v => v.toString(16).padStart(2, '0')).join('') })).filter(q => q.got !== q.col).map(q => q.name + ' ' + q.got);
+      }, pts);
+      check(`岸上的東西都站在沙面上（${slope}的沙灘）`, !wrong.length, wrong.join('、'));
+    }
+    await p.context().close();
+  }
   // ---- 電腦版的開始、房間、結算：左右兩欄（規格第 2 節） ----
   const w = await open('desktop', { width: 1440, height: 810 });
   await w.goto(URL0);
