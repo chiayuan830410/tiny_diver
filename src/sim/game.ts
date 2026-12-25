@@ -49,7 +49,7 @@ export function newGame(players: Player[], seed0?: number, night0?: boolean, way
 export function stepGame(g: Game, dt: number): void {
   if (g.over) return;
   g.time += dt;
-  if (g.blasts.length) g.blasts = g.blasts.filter(b => g.time - dt < b.at + b.k.life);   // 水已經平靜的拿掉
+  if (g.blasts.length) g.blasts = g.blasts.filter(b => g.time - dt < b.until);   // 水已經平靜的拿掉
   stepDive(g, dt);          // 潛水流程、集合、跟隨罰則
   stepCoach(g, dt);         // 教練移動和回頭
   pushCoach(g, dt);         // 教練被落水的水流帶著走

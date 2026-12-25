@@ -171,21 +171,21 @@ try {
   const after = await drawn(), hp = await host.evaluate(id => { const d = __dtg.HOST.g.divers.get(id)!; return [d.x, d.y]; }, gid);
   check('停下來之後，畫面上的位置和房主算的一樣', Math.hypot(after[0] - hp[0], after[1] - hp[1]) < o(3), JSON.stringify([after, hp]));
 
-  // 落水的水流（規格 8.4「水下的推力」）：大翅鯨落在客人頭上，客人自己先算的位置跟房主的一樣，不會先不動、再被拉過去
+  // 落水的水流（規格 8.4「水下的推力」）：大翅鯨落在客人頭上（客人剛好在肚子下面），客人自己先算的位置跟房主的一樣，不會先不動、再被拉過去
   await host.evaluate(id => {
     const { HOST, rules: R, addCreature } = __dtg, g = HOST.g, d = g.divers.get(id)!, far = o(1600), y = o(190), o0 = g.divers.get('H')!;
     function o(n: number): number { return R.o(n); }
     g.noSpawn = true; g.cr.length = 0; g.blasts.length = 0; g.ph = 1; g.tl = 150; g.gt = 1e9; g.coach.stop = g.coach.timer = 1e9; g.coach.x = o0.x = far; g.coach.y = o0.y = y;
     const c = addCreature(g, 'humpback', far - o(240), o(80), { look: 0 }); c.cruise!.vx = o(10); c.lcd = 0.001;
     const trace: number[][] = window.__trace = []; let last = 0, set = false;
-    const timer = setInterval(() => { const b = g.blasts[0]; if (b && !set) { set = true; d.x = b.x; d.y = 2 * R.PXM; } if (set && g.time !== last) { last = g.time; trace.push([g.time, d.x, d.y, b?.at ?? 0]); } if (trace.length > 400) clearInterval(timer); }, 4);
+    const timer = setInterval(() => { const b = g.blasts[0]; if (b && !set) { set = true; d.x = b.x; d.y = 8 * R.PXM; } if (set && g.time !== last) { last = g.time; trace.push([g.time, d.x, d.y, b?.at ?? 0]); } if (trace.length > 400) clearInterval(timer); }, 4);
   }, gid);
   await guest.evaluate(id => { const trace: number[][] = window.__trace = []; const f = (now: number): void => { const S = __dtg.S, d = S.divers.get(id); if (d) trace.push([(now + S.hostOff! + S.lagMs) / 1000, d.rx, d.ry]); if (trace.length < 3000 && S.on) requestAnimationFrame(f); }; requestAnimationFrame(f); }, gid);
   await host.waitForFunction(() => { const t = window.__trace!, e = t[t.length - 1]; return !!e && e[0] > t[0][3] + 4; }, null, { timeout: 20000 }); await guest.waitForTimeout(300);
   const hostAt = (await host.evaluate(() => window.__trace))!, guestAt = (await guest.evaluate(() => window.__trace))!, landed = hostAt[0][3], start = hostAt.filter(h => h[0] < landed).pop()!;
   const pushed = Math.max(...hostAt.filter(h => h[0] > landed).map(h => Math.hypot(h[1] - start[1], h[2] - start[2])));
   const gaps = guestAt.filter(p => p[0] > landed && p[0] < landed + 4).map(p => { const i = hostAt.findIndex(h => h[0] >= p[0]), a = hostAt[i - 1], b = hostAt[i], u = (p[0] - a[0]) / (b[0] - a[0]); return Math.hypot(p[1] - a[1] - (b[1] - a[1]) * u, p[2] - a[2] - (b[2] - a[2]) * u); }).sort((a, b) => a - b);
-  check('大翅鯨落在客人頭上：房主那邊客人被水帶開', pushed > 20 && pushed < 80, String(pushed));
+  check('大翅鯨落在客人頭上：房主那邊客人被水帶開', pushed > 40 && pushed < 120, String(pushed));
   check('被水帶開時，客人自己先算的位置跟房主同一刻的位置差不多', gaps.length > 20 && gaps[Math.floor(gaps.length * 0.95)] < pushed / 4, JSON.stringify([gaps.length, gaps[gaps.length >> 1], gaps[Math.floor(gaps.length * 0.95)], gaps[gaps.length - 1], pushed]));
   await host.evaluate(() => { const g = __dtg.HOST.g; g.cr.length = 0; g.blasts.length = 0; }); await guest.evaluate(() => { __dtg.S.splashes.length = 0; });   // 大翅鯨的氣泡要十幾秒才散：清掉，後面的水花測試才不會看到
   console.log(`     （被帶開 ${pushed.toFixed(1)} 像素；誤差中位 ${gaps[gaps.length >> 1]?.toFixed(1)}、95% ${gaps[Math.floor(gaps.length * 0.95)]?.toFixed(1)}、最大 ${gaps[gaps.length - 1]?.toFixed(1)}）`);

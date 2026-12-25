@@ -5,14 +5,14 @@ import {
   BODY_CAP, TOP_GAP, BODY_ROOM_PAD, FREE_STEP, FREE_TRIES, REST_SCAN, REST_GAP, SLEEP_SCAN, SLEEP_LIFT, SURFACE_FREE, SEA_FLOOR_GAP, DODGE_V, HIDE_REACH, HIDE_CELLS, HIDE_AT,
   FLEE_ROOF, FLEE_ROOF_VY, BUSY_R, SETTLE_TOP, SETTLE_FLOOR, SCARE_R, SCARE_V, SCARE_VY, REACT_V, PUFF_T, NEAR_FLOOR, EAT_R, HUNT_T, HUNT_EVERY, SEEK_MIN, SEEK_TURN, SEEK_DY,
   GUARD_CONE, GUARD_CD, FEED_DART, SHORE_TURN, CURIOUS, CLEAN_R, CLEAN_GAP, CLEAN_V, CLEAN_NEAR, CLEAN_T, CLEAN_CD, RIDE_R, RIDE_V, RIDE_NEAR, RIDE_AT, RIDE_GAP, ARRIVE_R, HIDE_V, HIDE_FLOOR,
-  BITE_PAD, CRUISE_DEFAULT, VX_STILL, INK_KEEP, STARTLE_MAX,
+  BITE_PAD, CRUISE_DEFAULT, VX_STILL, INK_KEEP, STARTLE_MAX, PUSH_FREE, CREATURE_PXM,
 } from '../rules.js';
 import { pickLook } from './looks.js';
 import { solidAt, groundY, roofGap, sandY, feature, denFace, lineBlocked } from '../terrain.js';
 import { rand, randIn, clamp, r1, rnd, useRng } from '../util.js';
 import { Game, Creature, Diver, CState, PH, Box } from './types.js';
 import { stepSchools } from './boids.js';
-import { shove } from './impact.js';
+import { shove, sway, swirl } from './impact.js';
 import { beginBreath, leapOnTimer, stepTrip } from './surfacing.js';
 
 /* ---------- 建立 ---------- */
@@ -289,6 +289,9 @@ function drift(g: Game, c: Creature, s: Species, dt: number): void {
   tryMove(g, c, c.x + dx, c.y + dy, dt);
   if (c.st === 'cruise') c.cruise!.by += c.y - y0;   // 巡游的深度每一拍從 by 重算
 }
+/** 懸停的這一拍正被沉下去的大型動物帶著走（水流超過 PUSH_FREE） */
+const carried = (g: Game, c: Creature, s: Species, dt: number): boolean =>
+  g.blasts.length > 0 && !restsHere(s) && Math.hypot(...swirl(g.blasts, c.x, c.y, g.time - dt, g.time, c.hw)) > PUSH_FREE * CREATURE_PXM * dt;
 /** 落水那一刻：附近的小魚用牠原本的逃法逃一次 */
 function startle(g: Game, active: Creature[], dt: number): void {
   for (const b of g.blasts) if (b.at > g.time - dt && b.at <= g.time) for (const c of active) {
@@ -321,12 +324,13 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
         const d = divers.find(q => { const dx = q.x - hx, dy = q.y - hy; return Math.hypot(dx, dy) < G.r && (!G.cone || (dy < GUARD_CONE.top && Math.abs(dx) < -dy * GUARD_CONE.slope + GUARD_CONE.base)); });
         if (d) { c.who = d.id; c.tx = d.x; c.ty = d.y; c.bit = false; c.ccd = GUARD_CD; c.t = s.attack.tele; c.st = 'warn'; break; }
       }
+      if (c.home && carried(g, c, s, dt)) { c.tx = c.home.x; c.ty = c.home.y; c.st = 'return'; c.rs = CALM_SPEED; break; }   // 被沉下去的身體帶走：水不會把牠送回來，自己游回原位
       if (c.home && c.home.r > 0) {
         if (c.feed > 0 && g.ph === PH.STOP && (c.feed -= dt) <= 0) {   // 吃飼料：一下一下衝向新的碎屑
           c.feed = randIn(FEED_DART.t); c.tx = g.coach.x + rand(-FEED_DART.dx, FEED_DART.dx); c.ty = clamp(g.coach.y + rand(-FEED_DART.up, FEED_DART.down), FEED_DART.edge, SAND_Y - FEED_DART.edge); c.st = 'return'; c.rs = FEED_DART.v;
           break;
         }
-        const [px, py] = restsHere(s) ? [0, 0] : shove(g.blasts, c.home.x, c.home.y, 0, g.time, c.hw);   // 位置每一拍從 home 重算：加上到現在一共被水帶開多少（水平靜就是 0）
+        const [px, py] = restsHere(s) ? [0, 0] : sway(g.blasts, c.home.x, c.home.y, 0, g.time, c.hw);   // 位置每一拍從 home 重算：加上到現在一共被水帶開多少（水平靜就是 0）
         const nx = c.home.x + px + Math.sin(g.time * 1.3 + c.ph) * c.home.r, ny = Math.max(topY(c), c.home.y + py + Math.sin(g.time * 2.1 + c.ph * 2) * c.home.r * 0.5);   // 晃動時身體也不超出水面
         if (!solidAt(g.seed, nx, ny, ...terrainBox(c))) { c.x = nx; c.y = ny; }
       }
@@ -368,7 +372,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       break;
     case 'return': {
       const dx = c.tx - c.x, dy = c.ty - c.y, m = Math.hypot(dx, dy);
-      if (m < ARRIVE_R) { settle(g, c, c.tx, c.ty); break; }
+      if (m < ARRIVE_R) { if (!carried(g, c, s, dt)) settle(g, c, c.tx, c.ty); break; }   // 水還在把牠帶走：先不算到了
       c.vx = dx / m * c.rs; c.vy = dy / m * c.rs;
       if (!denMove(g, c, s, c.x + c.vx * dt, c.y + c.vy * dt, dt)) settle(g, c, c.x, c.y);   // 被擋住回不去，就在這裡停下
       break;

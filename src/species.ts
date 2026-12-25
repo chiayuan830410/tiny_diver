@@ -389,6 +389,12 @@ function makeLook(a: LookArt): Look {
   const W = a.rows[0].length, H = a.rows.length, [x0, y0, x1, y1] = bodyBox(a.rows);
   return { ...a, w: W * ART_CELL, h: H * ART_CELL, hw: (x1 - x0) * ART_CELL / 2, hh: (y1 - y0) * ART_CELL / 2, ox: (W - x0 - x1) * ART_CELL / 2, oy: (H - y0 - y1) * ART_CELL / 2 };
 }
+/** 畫出來的身體，中間離整張圖的中線幾像素（往下是正的）：有畫的格子的平均高度 */
+export function midOf(L: Look): number {
+  let sum = 0, n = 0;
+  L.rows.forEach((row, y) => { for (const cell of row) if (cell !== '.') { sum += y + 0.5; n++; } });
+  return (sum / n - L.rows.length / 2) * ART_CELL;
+}
 /** 圖上這一點有沒有畫東西。lx、ly：從身體中心算的像素（朝右時；朝左的先把 lx 反過來再問） */
 export function lookSolid(L: Look, lx: number, ly: number): boolean {
   const cx = Math.floor((lx + L.w / 2 - L.ox) / ART_CELL), cy = Math.floor((ly + L.h / 2 - L.oy) / ART_CELL);
