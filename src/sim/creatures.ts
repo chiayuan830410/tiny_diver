@@ -13,7 +13,7 @@ import { rand, randIn, clamp, r1, rnd, useRng } from '../util.js';
 import { Game, Creature, Diver, CState, PH, Box } from './types.js';
 import { stepSchools } from './boids.js';
 import { shove, sway, swirl } from './impact.js';
-import { beginBreath, leapOnTimer, stepTrip } from './surfacing.js';
+import { beginBreath, blowsOf, leapOnTimer, stepTrip } from './surfacing.js';
 
 /* ---------- 建立 ---------- */
 export function addCreature(g: Game, key: string, x: number, y: number, init: Partial<Creature> = {}): Creature {
@@ -23,7 +23,7 @@ export function addCreature(g: Game, key: string, x: number, y: number, init: Pa
   const c: Creature = {
     id: g.cid++, rng: (rnd() * 4294967296) | 0, sp, look, hw: L.hw, hh: L.hh, vw: L.w / 2 + Math.abs(L.ox), vh: L.h / 2 + Math.abs(L.oy), x, y, vx: 0, vy: 0, st, t: 0, ph: rnd() * 6.28,
     urge: s.school ? s.school.urge : 0, panic: 0, pose: 0, puff: 0, up: 0, ux: 0, uy: 0,
-    target: 0, who: '', tx: 0, ty: 0, rs: 0, bit: false, pcd: -1, ccd: 0, air: s.breath ? rand(0.3, 1) * s.breath[1] : 0, feed: 0, tb: {}, cb: {}, shown: false, dead: false,
+    target: 0, who: '', tx: 0, ty: 0, rs: 0, bit: false, pcd: -1, ccd: 0, air: s.bout ? rnd() * s.bout.gap[1] : s.breath ? rand(0.3, 1) * s.breath[1] : 0, left: s.bout && Math.floor(rnd() * blowsOf(s.bout)), feed: 0, tb: {}, cb: {}, shown: false, dead: false,
   };
   if (s.move !== 'cruise' && s.move !== 'school') c.home = { x, y, r: 0 };
   Object.assign(c, init);

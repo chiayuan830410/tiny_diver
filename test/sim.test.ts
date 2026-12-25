@@ -753,15 +753,15 @@ test('教練會帶去看稀有生物：游向牠、靠近停下來介紹，然�
   let top2 = 1e9; run(g2, 6, () => { me(g2).x = c2.x - o(14); me(g2).y = c2.y; top2 = Math.min(top2, c2.y); }); assert.ok(top2 > S - o(30), '普通的魚不特地去看');
 });
 
-test('用肺呼吸的要上水面換氣再下來：海龜回海床、鯨回原本的深度、海豚回到群裡', () => {
+test('用肺呼吸的要上水面換氣再下來：海龜回海床、鯨這一輪噴完就潛下去、海豚回到群裡', () => {
   const g = mk(); const d = me(g); d.x = -o(240); d.y = S - o(30); g.coach.x = -o(260);
   const tur = addCreature(g, 'turtle', o(-220), restY(g, sz('turtle'), o(-220)), { look: 0 }); tur.air = 3;
   let top = 1e9, breathed = 0; run(g, 48, () => { top = Math.min(top, tur.y); if (tur.st === 'surface' && tur.y <= topOf(tur) + R.HOLE_OUT.min) breathed++; });
   assert.ok(top <= topOf(tur) + o(0.5), '海龜游到水面'); assert.ok(breathed > 40 && breathed < 65, '鼻孔露出水面約 1.5～2 秒 ' + breathed); assert.equal(tur.st, 'idle'); assert.ok(groundY(7, tur.x) - tur.y < tur.hh + o(8), '回到海床');
   assert.ok(tur.air > 20, '重新計時'); assert.equal(evs(g, 'b').length, 0, '海龜不噴水氣（規格 8.4 換氣）');
   const g2 = mk(); const d2 = me(g2); d2.x = 0; d2.y = o(120); g2.coach.x = -o(60);
-  const bw = addCreature(g2, 'bluewhale', o(60), o(50), { cruise: { vx: -o(11), amp: 0, wf: 0.25, by: o(50) }, vx: -o(11) }); bw.air = 2;
-  let top2 = 1e9; run(g2, 12, () => { d2.x = bw.x; top2 = Math.min(top2, bw.y); }); assert.ok(top2 <= topOf(bw) + o(0.5) && top2 > 0, '藍鯨游到水面，身體中心還在水裡 y=' + top2.toFixed(0)); assert.equal(bw.st, 'cruise'); assert.ok(Math.abs(bw.y - o(50)) < o(4), '回到原本的深度'); assert.ok(evs(g2, 'b').length >= 1, '鯨會噴水氣');
+  const bw = addCreature(g2, 'bluewhale', o(60), o(50), { cruise: { vx: -o(11), amp: 0, wf: 0.25, by: o(50) }, vx: -o(11) }); bw.air = 2; bw.left = 0;   // 這一輪的最後一次
+  let top2 = 1e9; run(g2, 20, () => { d2.x = bw.x; top2 = Math.min(top2, bw.y); }); assert.ok(top2 <= topOf(bw) + o(0.5) && top2 > 0, '藍鯨游到水面，身體中心還在水裡 y=' + top2.toFixed(0)); assert.equal(bw.st, 'cruise'); assert.ok(Math.abs(bw.y - SPECIES[bw.sp].bout!.dive! * R.PXM) < o(4), '潛到藍鯨下潛的深度'); assert.ok(evs(g2, 'b').length >= 1, '鯨會噴水氣');
   // 一人跟一隻：跳和換氣會讓海豚分散，離所有人太遠的會停止計算、再遠就釋放（原本只有一個人跟著平均位置，落單的那隻會被凍住，測試偶爾失敗）
   const g3 = mk(4), ds3 = [...g3.divers.values()]; g3.seed = 0; g3.time = 0;
   school(g3, 'dolphin', 0, o(24), 4); const tops = new Map(g3.cr.map(c => [c.id, 1e9]));
@@ -1122,13 +1122,13 @@ test('教練：有一個人離太遠就開水推把全隊抓到一起，從最�
   g = lab(2); const [u, w] = [...g.divers.values()]; u.x = X0 - far + o(100); w.x = X0 + o(30); u.y = w.y = o(80); run(g, 1); assert.ok(!g.coach.round && !g.coach.chk, '沒人太遠就不抓');
 });
 
-test('上水面的路線是連續函式：換氣和每一種跳法，位置、速度、姿勢在每一拍之間都沒有突然的變化；走完回到原本的深度和游動（規格 8.4）', async () => {
+test('上水面的路線是連續函式：換氣和每一種跳法，位置、速度、姿勢在每一拍之間都沒有突然的變化；走完回到原本的深度（大型鯨噴完一輪潛下去）和游動（規格 8.4）', async () => {
   const { beginBreath, beginLeap, tripPose, tripAt } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
   const cruiser = (g: Game, key: string, y0: number, vx0 = -10) => { const y = o(y0), vx = o(vx0); return addCreature(g, key, o(300), y, { cruise: { vx, amp: 0, wf: 0.3, by: y }, vx }); };   // 深度、速度是上一版的像素
   const cases: [string, (g: Game) => Creature][] = [   // [說明, 怎麼放、怎麼開始]
-    ['換氣 大翅鯨', g => { const c = cruiser(g, 'humpback', 120); beginBreath(g, c); return c; }],
-    ['換氣 藍鯨', g => { const c = cruiser(g, 'bluewhale', 60); beginBreath(g, c); return c; }],
-    ['換氣 抹香鯨', g => { const c = cruiser(g, 'sperm', 60); beginBreath(g, c); return c; }],
+    // 大型鯨：只剩最後一次的，和還有兩次的（一趟接一趟，接起來的地方也要連續）
+    ...[0, 2].flatMap(left => ([['humpback', 120], ['bluewhale', 60], ['sperm', 60]] as const).map(([key, y]): [string, (g: Game) => Creature] =>
+      [`換氣 ${SPECIES[SP[key]].name} 還有 ${left} 次`, g => { const c = cruiser(g, key, y); c.left = left; beginBreath(g, c); return c; }])),
     ['換氣 虎鯨', g => { const c = addCreature(g, 'orca', o(300), o(40), { look: 0, vx: SPECIES[SP.orca].school!.speed, st: 'school' }); beginBreath(g, c); return c; }],
     ['換氣 長吻飛旋海豚', g => { const c = addCreature(g, 'dolphin', o(300), o(30), { look: 0, vx: SPECIES[SP.dolphin].school!.speed, st: 'school' }); beginBreath(g, c); return c; }],
     ['換氣 綠蠵龜', g => { const c = addCreature(g, 'turtle', o(-40), restY(g, sz('turtle'), o(-40)), { look: 0 }); beginBreath(g, c); return c; }],
@@ -1176,7 +1176,8 @@ test('上水面的路線是連續函式：換氣和每一種跳法，位置、�
     assert.ok(worst.斜 < 0.35 && worst.彎 < 0.12, name + '：角度一拍最多變 ' + w);
     assert.ok(worst.翻 < 0.55, name + '：翻面一拍最多變 ' + w);
     assert.equal(c.st, st0, name + '：回到原本的游動');
-    if (st0 !== 'idle') assert.ok(Math.abs(c.y - y0) < o(3), name + '：回到原本的深度 ' + c.y.toFixed(1) + ' / ' + y0);
+    const dive = name.startsWith('換氣') ? SPECIES[c.sp].bout?.dive : undefined, back = dive ? dive * R.PXM : y0;   // 連續噴的，最後一次潛到牠那一種的深度
+    if (st0 !== 'idle') assert.ok(Math.abs(c.y - back) < o(3), name + '：回到該回的深度 ' + c.y.toFixed(1) + ' / ' + back);
     assert.ok(top < (name.startsWith('換氣') ? topOf(c) + o(0.5) : 0), name + '：有到水面' + (name.startsWith('換氣') ? '' : '以上') + ' ' + top.toFixed(1));
   }
 });
@@ -1319,11 +1320,11 @@ test('躍身的鯨魚身體是斜的：頭超出畫面上緣、尾巴還在畫�
 /** 每一種用肺呼吸的、每一個樣子、從深的和淺的地方，往左往右都換一次氣 */
 async function* breathing() {
   const { beginBreath } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
-  for (const s of SPECIES) if (s.gasp) for (let look = 0; look < s.looks.length; look++) for (const deep of [60, 120]) for (const dir of [1, -1]) {
+  for (const s of SPECIES) if (s.gasp) for (let look = 0; look < s.looks.length; look++) for (const deep of [60, 120]) for (const dir of [1, -1]) for (const left of s.bout?.dive ? [0, 2] : [0]) {   // left：大型鯨這一輪還有幾次（中間的和最後一次姿勢不一樣）
     const g = mk(); g.seed = 0; const y = o(s.move === 'cruise' ? deep : deep / 2), vx = dir * o(10);
-    const c = addCreature(g, s.key, o(-600), y, { look, vx, ...(s.move === 'cruise' && { cruise: { vx, amp: 0, wf: 0.3, by: y } }) });
+    const c = addCreature(g, s.key, o(-600), y, { look, vx, left, ...(s.move === 'cruise' && { cruise: { vx, amp: 0, wf: 0.3, by: y } }) });
     assert.ok(beginBreath(g, c)); const tr = c.trip!; assert.ok(tr.kind === 'breath');
-    yield { g, c, s, L: s.looks[look], tr, name: `${s.name} ${s.looks[look].id} ${deep} ${dir}` };
+    yield { g, c, s, L: s.looks[look], tr, name: `${s.name} ${s.looks[look].id} ${deep} ${dir} 還有 ${left} 次` };
   }
 }
 test('用肺呼吸的每一個樣子都標了呼吸孔：在有畫的格子上、在頭那一端；鯨豚的在頭頂，海龜和海蛇的在吻端（規格 8.4「換氣」）', () => {
@@ -1365,9 +1366,9 @@ test('噴氣：呼吸孔破水的那一刻送出事件，寫明是誰、哪個�
   const { blowholeOf } = await import('../dist/js/sim/pose.js' + V) as typeof import('../src/sim/pose.js');
   for await (const { g, c, s, L, tr, name } of breathing()) {
     const t0 = g.time, blows: (string | number)[][] = []; let n = 0;
-    while (c.trip && n++ < 1200) {
+    while (c.trip === tr && n++ < 1200) {   // 只看這一趟（大型鯨後面會接下一趟）
       me(g).x = c.x; g.coach.x = c.x; stepGame(g, DT); blows.push(...evs(g, 'b')); g.ev = [];
-      if (!c.trip) break;
+      if (c.trip !== tr) break;
       const row = snapFor(g, makeSnap(g), 'P0').cr.find(q => q[0] === c.id)!; assert.ok(row.length > 3);
       const [, , x, y, , dir, , tilt = 0, squash = 100, bend = 0] = row as number[], hole = blowholeOf(L, [tilt / 100, squash / 100, bend / 100])!, real = holeAt(tr, tr.t);
       assert.ok(Math.hypot(x + dir * hole[0] - real[0], y + hole[1] - real[1]) < 3 * R.ART_CELL, `${name}：第 ${tr.t.toFixed(2)} 秒`);
@@ -1446,6 +1447,78 @@ test('鏡頭往上移：不會突然跳一下；接連跳的時候停著不動�
   const f = await leapShow('dolphin', 0, R.PXM, { also: { key: 'dolphin', at: 1 } }), last = f.map(q => q.busy).lastIndexOf(true), peak = f.findIndex(q => q.lift > maxLift(f) - 1); smooth(f, '兩隻海豚');
   assert.ok(last - peak > 40, '第二隻還在跳的時候停在上面');
   for (let i = peak; i < last; i++) assert.ok(f[i].lift > maxLift(f) - 2, `兩隻中間不能掉下來：第 ${f[i].t.toFixed(2)} 秒 ${f[i].lift.toFixed(0)}`);
+});
+
+/* ---------- 一輪換幾口氣（規格 8.4「一輪換幾口氣」） ---------- */
+/** 一隻換氣換 secs 秒，人一直在旁邊。回傳每一次噴氣：這一輪還剩幾次、幾秒的時候（事件寫的）、舉不舉尾；和每一輪噴完之後潛到多深 */
+function boutsOf(key: string, seed: number, dir: number, secs: number) {
+  const g = mk(1, seed), s = SPECIES[SP[key]], vx = dir * o(10), y = o(60), d = me(g), jumps: number[] = [], blows: { left: number; at: number; fluke: boolean }[] = [], dives: number[] = [];
+  const c = addCreature(g, key, o(800), y, { look: 0, vx, ...(s.move === 'cruise' && { cruise: { vx, amp: 0, wf: 0.3, by: y } }) });
+  for (let i = 0; i < secs * 30; i++) {
+    g.ph = PH.BOTTOM; d.x = g.coach.x = c.x; d.y = o(150); const st = c.st;   // 時間到了也不讓這一局結束
+    if (!s.bout?.dive) c.lcd = 1e9;   // 成群的在兩口之間本來就會跳（一次浮上來只換一口），這裡只量換氣
+    stepGame(g, DT);
+    for (const e of evs(g, 'b')) { assert.ok(c.trip?.kind === 'breath'); blows.push({ left: c.trip.left, at: +e[7] / 1000, fluke: c.trip.fluke }); }
+    g.ev = [];
+    if (c.st === 'leap' && st !== 'leap') jumps.push(blows[blows.length - 1]?.left ?? 0);
+    if (s.bout?.dive && st === 'surface' && c.st === 'cruise') dives.push(c.y / R.PXM);
+  }
+  const rounds: typeof blows[] = [[]]; for (const b of blows) { rounds[rounds.length - 1].push(b); if (!b.left) rounds.push([]); }
+  return { rounds: rounds.slice(1, -1), dives, jumps };   // 第一輪可能是遇到時已經在中間的、最後一輪還沒噴完：都不算
+}
+test('一輪換幾口氣、隔幾秒、潛多久、潛多深、舉不舉尾，都照資料（規格 8.4「一輪換幾口氣」）', () => {
+  assert.deepEqual(SPECIES.filter(s => s.bout).map(s => s.key).sort(), ['bluewhale', 'humpback', 'orca', 'sperm']);
+  for (const s of SPECIES) if (s.bout) for (const [seed, dir] of [[7, 1], [7, -1], [-7, 1]] as const) {   // 船潛往右、往左，岸潛
+    const { rounds, dives, jumps } = boutsOf(s.key, seed, dir, 1500), b = s.bout, k = b.shown ?? 1, name = `${s.name} ${seed} ${dir}`, lo = Math.round(b.n[0] * k), hi = Math.round(b.n[1] * k);
+    assert.ok(rounds.length >= 4, name + '：量到 ' + rounds.length + ' 輪');
+    for (const r of rounds) {
+      assert.ok(r.length >= lo && r.length <= hi, `${name}：一輪 ${r.length} 次，應該 ${lo}～${hi}`);
+      for (let i = 1; i < r.length; i++) { const gap = r[i].at - r[i - 1].at; assert.ok(gap > b.gap[0] - 0.05 && gap < b.gap[1] + 0.05, `${name}：隔 ${gap.toFixed(2)} 秒，應該 ${b.gap}`); }
+      assert.ok(r.every(q => !q.fluke || !q.left), name + '：只有最後一次舉尾');
+    }
+    for (let i = 1; i < rounds.length; i++) assert.ok(rounds[i][0].at - rounds[i - 1][rounds[i - 1].length - 1].at >= s.breath![0], name + '：噴完潛下去至少 ' + s.breath![0] + ' 秒');
+    if (!b.dive) continue;
+    assert.ok(jumps.every(left => !left), name + '：一輪中間不跳');
+    if (seed > 0) assert.ok(dives.some(y => Math.abs(y - b.dive!) < 0.2) && dives.every(y => y < b.dive! + 0.2), `${name}：潛到 ${b.dive} 公尺 ${dives.map(y => y.toFixed(1))}`);
+  }
+});
+test('遇到的時候大型鯨正在一輪的中間：第一次噴氣在一個間隔以內，剩下的次數不超過一輪（規格 8.4「換氣」）', () => {
+  for (const s of SPECIES) if (s.bout) { const g = mk(), lefts = new Set<number>(); for (let i = 0; i < 200; i++) { const c = addCreature(g, s.key, 0, o(60)); assert.ok(c.air >= 0 && c.air <= s.bout.gap[1]); assert.ok(c.left! >= 0 && c.left! < Math.round(s.bout.n[1] * (s.bout.shown ?? 1))); lefts.add(c.left!); } assert.ok(lefts.size >= 4, s.name + '：剩幾次是隨機的'); }
+});
+
+/** 大型鯨噴一輪（還有 left 次）再潛下去，人一直在噴氣孔旁邊（往前差 dx），畫面每秒 60 格算鏡頭。每一格：鏡頭往上移多少、人在畫面的哪裡、這一輪結束了沒 */
+async function blowShow(key: string, left: number, m: number, o2: { h?: number; dx?: number; look?: number } = {}) {
+  const { camera } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
+  const { beginBreath } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
+  const g = mk(); g.seed = 0; const s = SPECIES[SP[key]], lift = { y: 0, v: 0, top: 0 }, seen = new Set<number>(), h = o2.h ?? R.VIEW_H, meY = m * R.PXM, y = o(60), vx = o(10);
+  const c = addCreature(g, key, o(300), y, { look: o2.look ?? 0, vx, left, ...(s.move === 'cruise' && { cruise: { vx, amp: 0, wf: 0.3, by: y } }) }); assert.ok(beginBreath(g, c));
+  const out: { t: number; lift: number; at: number; blow: boolean; up: boolean }[] = [];
+  for (let i = 0, over = 0; over < 60 * 6 && i < 60 * 200; i++) {
+    let blow = false;
+    if (i % 2 === 0) { me(g).x = g.coach.x = c.x; stepGame(g, DT); c.lcd = 1e9; blow = evs(g, 'b').length > 0; g.ev = []; }
+    const [camX, camY] = camera({ x: c.x + (o2.dx ?? 0), y: meY }, R.VIEW_W, h), cam = { x: camX, y: camY, w: R.VIEW_W, h };
+    const row = snapFor(g, { ...makeSnap(g) }, 'P0').cr.find(q => q[0] === c.id), cr = (row ? [{ s: row }] : []) as unknown as Parameters<typeof LC.stepLift>[2];   // 照真的送出去的資料
+    const up = LC.stepLift(lift, [], cr, cam, meY, 1 / 60, LC.blowSight(seen, cr, SPECIES, cam));
+    out.push({ t: i / 60, lift: up, at: (meY - (camY - up)) / h, blow, up: c.st === 'surface' }); if (c.st !== 'surface') over++;
+  }
+  return out;
+}
+test('鯨豚噴氣鏡頭往上移：一輪中間停著不動，潛下去才移回來；最多移 1.5 公尺；自己一直在畫面裡（規格 2）', async () => {
+  for (const key of ['humpback', 'bluewhale', 'sperm']) {
+    const f = await blowShow(key, 3, 2), first = f.findIndex(q => q.blow), last = f.map(q => q.blow).lastIndexOf(true);
+    assert.equal(f.filter(q => q.blow).length, 4, key + '：噴 4 次'); assert.ok(maxLift(f) > R.LEAP_CAM.more * 0.98 && maxLift(f) <= R.LEAP_CAM.more + 0.01, key + '：移到上限 ' + maxLift(f));
+    for (let i = first + 30; i <= last; i++) assert.ok(f[i].lift > maxLift(f) - 2, `${key}：第一次到最後一次噴氣中間不能動 第 ${f[i].t.toFixed(1)} 秒 ${f[i].lift.toFixed(0)}`);
+    assert.ok(f[f.length - 1].lift < 1, key + '：潛下去之後移回來');
+    const { more, up } = R.LEAP_CAM; for (let i = 1; i < f.length; i++) assert.ok(Math.abs(f[i].lift - f[i - 1].lift) * 60 <= more * up / Math.E + 1, key + '：不會突然跳一下');
+  }
+  for (const h of [R.VIEW_H, R.PHONE_VIEW_H, R.PHONE_MIN_H, 1826]) for (const m of [0.6, 5, 9, 14]) for (const q of await blowShow('bluewhale', 1, m, { h })) assert.ok(q.lift === 0 || q.at <= R.LEAP_CAM.keep + 0.001, `畫面高 ${h}、人在 ${m} 公尺：自己在畫面的 ${q.at.toFixed(2)}`);
+});
+test('鯨豚噴氣鏡頭往上移：矮的、畫面外的、看不到水面的不移；LEAP_CAM.blows 關掉就都不移（規格 2）', async () => {
+  assert.equal(maxLift(await blowShow('dolphin', 0, 1)), 0, '長吻飛旋海豚的噴氣很矮'); assert.equal(maxLift(await blowShow('orca', 0, 1, { look: 4 })), 0, '虎鯨幼鯨');
+  assert.ok(maxLift(await blowShow('orca', 0, 1)) < 0.2 * R.CREATURE_PXM, '虎鯨成年雄鯨：幾乎不移');
+  assert.equal(maxLift(await blowShow('bluewhale', 0, 1, { dx: 4000 })), 0, '噴氣孔在畫面外'); assert.equal(maxLift(await blowShow('bluewhale', 0, 20)), 0, '人在 20 公尺，看不到水面');
+  try { R.LEAP_CAM.blows = false; assert.equal(maxLift(await blowShow('bluewhale', 1, 1)), 0, '關掉'); } finally { R.LEAP_CAM.blows = true; }
+  assert.ok(maxLift(await leapShow('dolphin', 0, R.PXM)) > 60, '跳的時候照舊會移');
 });
 
 test('鏡頭往上移：畫面往上移之後看得到的，房主也當成在畫面裡，照常每次都送', async () => {

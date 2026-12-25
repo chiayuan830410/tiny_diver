@@ -1,12 +1,12 @@
 // 上水面的路線：換氣和跳。整趟的位置是時間的連續函式（位置和速度在每個接點都連續），
 // 身體的姿勢（斜幾度、翻面、彎多少）也由同一條路線算。規格 8.4「上水面的路線」。
 import {
-  HOLE_OUT, HOLD_MIN, BREATH_ROLL, BREATH_V, BREATH_V_FAST, REST_DRIFT, SKIM_T, LEAPS, LEAP_AGAIN, LEAP_ROOM, LEAP_RETRY, CLEAR_DT, LEAP_RUN_MIN,
+  HOLE_OUT, HOLD_MIN, BREATH_ROLL, BREATH_V, BREATH_V_FAST, BETWEEN_BLOWS, PXM, REST_DRIFT, SKIM_T, LEAPS, LEAP_AGAIN, LEAP_ROOM, LEAP_RETRY, CLEAR_DT, LEAP_RUN_MIN,
   GRAVITY, CREATURE_PXM,
   POSE_DT, POSE_EDGE, BEND_MAX, BREATH_FOLLOW, FLUKE_TILT, FLUKE_PART, FLAP_DEPTH, BREACH_ARCH,
   WATER_Y, SINK_DT, TRIP_MIN_V, TRIP_MIN_T, VX_STILL,
 } from '../rules.js';
-import { SPECIES, Species, Look, midOf } from '../species.js';
+import { SPECIES, Species, Bout, Look, midOf } from '../species.js';
 import { groundY, solidAt } from '../terrain.js';
 import { clamp, randIn, r1, rnd } from '../util.js';
 import { Game, Creature, GEvent, Trip, BreathTrip, LeapTrip, Topple } from './types.js';
@@ -50,7 +50,7 @@ export const breathDepth = (s: Species, look: number): number => holeRest(s.look
 function breathPose(tr: BreathTrip, t: number): Pose {
   const s = SPECIES[tr.sp], P = s.gasp;
   if (!P) return [0, 1, 0];
-  const roll = !!P.roll, nose = -P.nose * DEG, low = nose * (roll ? BREATH_ROLL.level : 1), arch = roll ? BREATH_ROLL.arch : 0, down = tr.tu + tr.hold;   // low：要往下時還抬頭多少
+  const roll = !!P.roll, nose = -P.nose * DEG, low = nose * (roll ? BREATH_ROLL.level : 1), arch = roll ? BREATH_ROLL.arch * (tr.left ? BETWEEN_BLOWS.arch : 1) : 0, down = tr.tu + tr.hold;   // low：要往下時還抬頭多少
   if (t >= tr.tu && t <= down) { const k = S((t - tr.tu) / tr.hold); return [nose + (low - nose) * k, 1, arch * k]; }
   const up = t < tr.tu, p = up ? t / tr.tu : (t - down) / tr.td, k = up ? S(p) : 1 - S(p / BREATH_ROLL.part);   // k：抬頭（和拱背）做了多少
   const follow = roll ? BREATH_FOLLOW * heading(tr, t) : 0;
@@ -87,7 +87,8 @@ function leapAt(tr: LeapTrip, t: number): [number, number, number, number] {
 
 /** 路線在時間 t 的 [x, y, 往前的速率, 上下的速度] */
 export function tripAt(tr: Trip, t: number): [number, number, number, number] {
-  const tt = clamp(t, 0, total(tr)), [fwd, y, fv, vy] = tr.kind === 'breath' ? breathAt(tr, tt) : leapAt(tr, tt);
+  if (t < 0) return [tr.x0 + tr.dir * tr.v0 * t, tr.y0, tr.v0, 0];   // 兩次噴氣中間：在水面下平平往前游，等下一次
+  const tt = Math.min(t, total(tr)), [fwd, y, fv, vy] = tr.kind === 'breath' ? breathAt(tr, tt) : leapAt(tr, tt);
   return [tr.x0 + tr.dir * fwd, y, fv, vy];
 }
 
@@ -117,7 +118,7 @@ export function tripPose(s: Species, tr: Trip): Pose {
 /** 這條路線走得通嗎：水裡的每一小段都不進礁石，終點不在太淺的地方 */
 function clear(g: Game, c: Creature, tr: Trip): boolean {
   const T = total(tr), [hw, hh] = terrainBox(c);
-  for (let u = CLEAR_DT; u <= T; u += CLEAR_DT) { const [x, y] = tripAt(tr, u); if (y > WATER_Y + hh && solidAt(g.seed, x, y, hw, hh)) return false; }   // 每隔一小段時間看一點
+  for (let u = tr.t + CLEAR_DT; u <= T; u += CLEAR_DT) { const [x, y] = tripAt(tr, u); if (y > WATER_Y + hh && solidAt(g.seed, x, y, hw, hh)) return false; }   // 每隔一小段時間看一點
   return !tooShallow(g, c, tr.x0, tripAt(tr, T)[0]);
 }
 
@@ -135,27 +136,57 @@ export function holeAt(tr: BreathTrip, t: number): [number, number] {
   const [x, y] = tripAt(tr, t), [hx, hy] = blowholeOf(SPECIES[tr.sp].looks[tr.look], breathPose(tr, t))!;
   return [x + tr.dir * hx, y + hy];
 }
+/** 這一輪換幾口氣 */
+export const blowsOf = (b: Bout): number => Math.max(1, Math.round(randIn(b.n) * (b.shown ?? 1)));
+/** 從 (c.x, c.y) 往 dir 那邊上水面換一口氣、再到 y1。tu：上去幾秒；td：下來幾秒；left：這一口之後這一輪還有幾口 */
+function breathTrip(c: Creature, dir: number, v0: number, y1: number, tu: number, td: number, left: number, drift = 0): BreathTrip {
+  const s = SPECIES[c.sp], top = breathDepth(s, c.look);
+  const tr: BreathTrip = { kind: 'breath', t: 0, sp: c.sp, look: c.look, x0: c.x, y0: c.y, dir, v0, top, end: top, y1, tu, hold: SKIM_T, td, drift, fluke: false, cut: tu, left };
+  if (s.gasp) {   // 呼吸孔第幾秒破水、開始往下後幾秒沉回去 → 在水面還要多久，整口氣才剛好露出 air 秒
+    const wet = (t: number): boolean => holeAt(tr, t)[1] > WATER_Y;
+    tr.hold = HOLD_MIN; tr.end = holeRest(s.looks[c.look], breathPose(tr, tu + tr.hold));
+    tr.cut = flip(0, tu, t => !wet(t));
+    tr.hold = Math.max(HOLD_MIN, s.gasp.air - (tu - tr.cut) - flip(0, td, t => wet(tu + HOLD_MIN + t)));
+  }
+  return tr;
+}
+/** 上來、下去要幾秒 */
+const climb = (dy: number, v = BREATH_V): number => Math.max(TRIP_MIN_T, dy / v);
+/** 連續噴的，兩次中間身體中心在多深：整個身體剛好在水面下 */
+export const betweenY = (c: { hh: number }): number => WATER_Y + c.hh + BETWEEN_BLOWS.under;
+/** 連續噴的，這一口之後可以去哪 [y1, 下來幾秒]：還沒噴完就只沉到水面下；噴完了潛下去，那裡有礁石就潛一半深 */
+function afterBlow(c: Creature, dive: number, left: number): [number, number][] {
+  if (left) return [[betweenY(c), BETWEEN_BLOWS.t]];
+  const top = breathDepth(SPECIES[c.sp], c.look);
+  return [1, 0.5].map((k): [number, number] => { const y = Math.max(betweenY(c), dive * PXM * k); return [y, climb(y - top)]; });
+}
 /** 開始上水面換氣；fast：被摸到的（游得快）。走不通回傳 false */
 export function beginBreath(g: Game, c: Creature, fast = false, toward?: number): boolean {
-  const s = SPECIES[c.sp], m = motion(c, s), dir = toward ?? m.dir, top = breathDepth(s, c.look), air = s.gasp?.air ?? 0;
-  const tu = Math.max(TRIP_MIN_T, (c.y - top) / (fast ? BREATH_V_FAST : BREATH_V));
-  const fluke = rnd() < (s.fluke ?? 0), rests = m.v0 === 0;
-  const make = (d: number, v0: number, drift: number): BreathTrip => {
-    const y1 = rests ? restY(g, c, c.x + d * drift) : c.y;   // 停著的回到那裡的海床；在游的回到原本的深度
-    const tr: BreathTrip = { kind: 'breath', t: 0, sp: c.sp, look: c.look, x0: c.x, y0: c.y, dir: d, v0, top, end: top, y1, tu, hold: SKIM_T, td: Math.max(TRIP_MIN_T, (y1 - top) / BREATH_V), drift, fluke, cut: tu };
-    if (s.gasp) {   // 呼吸孔第幾秒破水、開始往下後幾秒沉回去 → 在水面還要多久，整口氣才剛好露出 air 秒
-      const wet = (t: number): boolean => holeAt(tr, t)[1] > WATER_Y;
-      tr.hold = HOLD_MIN; tr.end = holeRest(s.looks[c.look], breathPose(tr, tu + tr.hold));
-      tr.cut = flip(0, tu, t => !wet(t));
-      tr.hold = Math.max(HOLD_MIN, air - (tu - tr.cut) - flip(0, tr.td, t => wet(tu + HOLD_MIN + t)));
-    }
-    return tr;
+  const s = SPECIES[c.sp], m = motion(c, s), dir = toward ?? m.dir, top = breathDepth(s, c.look), dive = s.bout?.dive;
+  const tu = Math.max(climb(c.y - top, fast ? BREATH_V_FAST : BREATH_V), dive ? BETWEEN_BLOWS.t : 0), left = c.left ?? (s.bout ? blowsOf(s.bout) - 1 : 0);
+  const rests = m.v0 === 0, drift = rests ? REST_DRIFT * (2 * tu + (s.gasp?.air ?? 0)) : 0;
+  const ends = (d: number, dr: number): [number, number][] => {   // 停著的回到那裡的海床；在游的回到原本的深度
+    if (dive) return afterBlow(c, dive, left);
+    const y = rests ? restY(g, c, c.x + d * dr) : c.y; return [[y, climb(y - top)]];
   };
-  const drift = rests ? REST_DRIFT * (2 * tu + air) : 0;
-  const tr = [make(dir, m.v0, drift), make(-dir, m.v0, drift), make(dir, 0, 0)].find(k => clear(g, c, k));   // 這一邊、另一邊、直上直下
+  const tr = ([[dir, m.v0, drift], [-dir, m.v0, drift], [dir, 0, 0]] as const)   // 這一邊、另一邊、直上直下
+    .flatMap(([d, v0, dr]) => ends(d, dr).map(([y1, td]) => breathTrip(c, d, v0, y1, tu, td, left, dr))).find(k => clear(g, c, k));
   if (!tr) return false;
+  tr.fluke = !left && rnd() < (s.fluke ?? 0);
   c.trip = tr; c.st = 'surface'; c.pose = 0;
   return true;
+}
+/** 連續噴的：噴完一次沉到水面下了，接著游、等到離上一次噴剛好一個間隔再破水。over：這一拍還剩幾秒 */
+function nextBlow(g: Game, c: Creature, was: BreathTrip, over: number): void {
+  const s = SPECIES[c.sp], b = s.bout!, left = was.left - 1, gap = randIn(b.gap), since = total(was) - was.cut + over;   // since：上一次噴到現在幾秒
+  const tries = [was.dir, -was.dir].flatMap(d => afterBlow(c, b.dive!, left).map(([y1, td]) => {
+    const tr = breathTrip(c, d, was.v0, y1, BETWEEN_BLOWS.t, td, left);
+    tr.t = -Math.max(0, gap - since - tr.cut); tr.x0 -= d * was.v0 * tr.t;
+    return tr;
+  }));
+  const tr = tries.find(k => clear(g, c, k)) ?? tries[tries.length - 1];   // 都說走不通：掉頭，剛從那邊來
+  tr.fluke = !left && rnd() < (s.fluke ?? 0);
+  c.trip = tr; c.left = left;
 }
 
 /** 正在跳而且身體在水面上：這段摸不到（水裡的助跑和落水之後摸得到） */
@@ -248,7 +279,10 @@ export function stepTrip(g: Game, c: Creature, dt: number): void {
   const s = SPECIES[c.sp], tr = c.trip!, was = tr.t, passed = (when: number): boolean => was < when && tr.t + dt >= when;
   if (tr.kind === 'breath') {
     if (passed(tr.cut) && s.blow) g.ev.push(['b', c.id, r1(c.x), 0, c.sp, tr.dir, c.look, Math.round((g.time - dt + tr.cut - was) * 1000)]);   // 誰、什麼時候噴：畫面照那一刻牠的呼吸孔在哪畫
-    if (passed(tr.tu + tr.hold) && s.breath) c.air = randIn(s.breath);
+    if (passed(tr.tu + tr.hold) && s.breath) {   // 離開水面：重新計時。虎鯨還在一輪中間的，扣掉下一次上來要的時間，兩次噴氣才剛好隔一個間隔
+      c.air = tr.left && s.bout ? randIn(s.bout.gap) - tr.tu - tr.hold : randIn(s.breath);
+      c.left = tr.left ? tr.left - 1 : undefined;
+    }
   } else {
     for (const [at, leaving] of [[tr.out, true], [tr.land, false]] as const) if (passed(at.t)) g.ev.push(splashEvent(at.x, c.sp, c.look, tr.landing, tr.power, leaving));
   }
@@ -258,6 +292,7 @@ export function stepTrip(g: Game, c: Creature, dt: number): void {
   const over = tr.t - total(tr);
   if (over < 0) return;
   c.trip = undefined; c.x += tr.dir * tr.v0 * over;   // 這一拍剩下的時間照原本的速度往前，速度才接得上
+  if (tr.kind === 'breath' && tr.left && s.bout?.dive) return nextBlow(g, c, tr, over);
   if (c.cruise) {   // 單獨巡游的：從這個深度、這個方向繼續游
     const cr = c.cruise;
     cr.vx = tr.dir * Math.abs(cr.vx); cr.by = c.y - Math.sin(g.time * cr.wf + c.ph) * cr.amp; c.vx = cr.vx; c.st = 'cruise';

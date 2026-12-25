@@ -251,6 +251,30 @@ try {
   }
   await host.evaluate(() => { __dtg.HOST.g.cr.length = 0; }); await guest.evaluate(() => { __dtg.S.blows.length = 0; }); await host.evaluate(() => { __dtg.S.blows.length = 0; });
 
+  // 大型鯨一輪連續噴幾次再潛下去（規格 8.4「一輪換幾口氣」、第 2 節「鯨豚噴氣的時候鏡頭往上移」）：大翅鯨還有 3 次，兩個人都在旁邊。
+  // 客人看到噴氣的時候，剛好是房主那邊呼吸孔破水的時候；兩邊的鏡頭第一次噴之後一直停在上面，潛下去才移回來
+  await host.evaluate(() => { const g = __dtg.HOST.g, { rules: R } = __dtg, o = R.o, x = o(-900), at: number[][] = window.__trace = []; g.cr.length = 0; g.blasts.length = 0;
+    const c = __dtg.addCreature(g, 'humpback', x, o(60), { look: 0, vx: o(10), cruise: { vx: o(10), amp: 0, wf: 0.3, by: o(60) }, left: 2 }); c.air = 1; let was = c.trip;
+    const t = setInterval(() => { g.ph = 1; g.tl = 150; c.lcd = 1e9; for (const d of g.divers.values()) { d.x = c.x + 100; d.y = R.PXM; }   // 人一直跟著牠
+      if (c.trip?.kind === 'breath' && c.trip !== was && c.trip.t >= c.trip.cut) { was = c.trip; at.push([(g.time - c.trip.t + c.trip.cut) * 1000]); }
+      if (c.dead || (at.length === 3 && !c.trip)) clearInterval(t); }, 5); });
+  const watch = () => new Promise<{ at: number[]; low: number; high: number }>(done => {   // at：每一次看到噴氣時，手上的牠是房主哪一刻的（不用客人估的時鐘：機器忙、房主跑得慢的時候會差很多）；low、high：第一次噴之後 1 秒到最後一次噴，鏡頭往上移的最少和最多
+    const { S, view } = __dtg, seen: number[] = [], at: number[] = [], frames: [number, number][] = [], t0 = performance.now(); let last = 0;
+    const look = (now: number): void => {
+      for (const k of S.blows) if (!seen.includes(k.at)) { seen.push(k.at); at.push(S.crMap.get(k.id)?.ht ?? 0); last = now; }
+      if (seen.length) frames.push([now, view.lift]);
+      if (seen.length < 3 && now - t0 < 90000) { requestAnimationFrame(look); return; }
+      const mid = frames.filter(f => f[0] > frames[0][0] + 1000 && f[0] <= last).map(f => f[1]); done({ at, low: Math.min(...mid), high: Math.max(...mid) });
+    };
+    requestAnimationFrame(look);
+  });
+  const [boutH, boutG] = await Promise.all([host.evaluate(watch), guest.evaluate(watch)]), cuts = (await host.evaluate(() => window.__trace))!.map(q => q[0]), gapsOf = cuts.slice(1).map((t, i) => (t - cuts[i]) / 1000);
+  check('大翅鯨連續噴 3 次，每次隔 14.6～19.4 秒', cuts.length === 3 && gapsOf.every(q => q > 14.5 && q < 19.5), JSON.stringify(gapsOf));
+  check('客人每一次看到噴氣，都是房主那邊牠的呼吸孔剛破水的時候', boutG.at.length === 3 && boutG.at.every((t, i) => t - cuts[i] > -100 && t - cuts[i] < 1000), JSON.stringify([boutG.at, cuts]));
+  for (const [f, who] of [[boutH, '房主'], [boutG, '客人']] as const) check(`一輪噴氣中間鏡頭停在上面不動：${who}`, f.high > RULES.LEAP_CAM.more * 0.98 && f.high - f.low < 3, JSON.stringify(f));
+  check('　潛下去之後鏡頭移回來', await Promise.all([host, guest].map(pg => pg.waitForFunction(() => __dtg.view.lift < 2, null, { timeout: 15000 }))).then(() => true, () => false));
+  await host.evaluate(() => { __dtg.HOST.g.cr.length = 0; }); await guest.evaluate(() => { __dtg.S.blows.length = 0; }); await host.evaluate(() => { __dtg.S.blows.length = 0; });
+
   // 水推音樂：拿到水推時開始，結束就停
   check('平常沒有水推音樂', await guest.evaluate(() => __dtg.dpvMusicOn()) === false);
   await host.evaluate(id => { __dtg.HOST.g.divers.get(id)!.dpv = 1.5; }, gid);

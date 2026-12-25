@@ -10,7 +10,7 @@ import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
 import { addCreature, freeY, restY, depthFit, topY, activeNow, sleepsNow, fitsWater, sleepSpot, terrainBox } from './creatures.js';
 import { pickLook } from './looks.js';
-import { beginBreath } from './surfacing.js';
+import { beginBreath, betweenY } from './surfacing.js';
 
 /** 生成表的 1 = 遊戲裡幾像素 */
 const U = OLD_PX;
@@ -106,7 +106,7 @@ function cruise(g: Game, key: string, x: number, y: number, vx: number, amp: num
     const mid = (curCell + 0.5) * CELL;
     if (curLm === undefined && Math.abs(x - mid) > CELL / 2) x = 2 * mid - x;   // 放在這一格外面的（多半是大型的）：改放到另一邊，才不會在畫面裡突然出現
   }
-  y = freeY(g, P.L, x, y * U);
+  y = freeY(g, P.L, x, SPECIES[SP[key]].bout?.dive ? Math.max(y * U, betweenY(P.L)) : y * U);   // 遇到的時候正在連續噴氣的：在水面下，等下一次
   return place(g, P, x, y, { cruise: { vx, amp, wf, by: y }, vx, ...init });
 }
 /** 在 (x, y) 附近放下一群同種的魚。每隻都是獨立的個體。tight：指定整群散多開 */

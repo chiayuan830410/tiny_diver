@@ -38,6 +38,7 @@ export const S = {
   blasts: [] as Blast[],     // 已經起跳、正要或剛落水的：加入的人本地先動時推自己用（predict.ts）
   leaps: [] as Leap[],       // 正在跳的：鏡頭往上移用（leapcam.ts）
   lift: { y: 0, v: 0, top: 0 } as Lift,   // 鏡頭現在往上移了多少
+  spouts: new Set<number>(),   // 鏡頭正為了哪幾隻的噴氣往上移（leapcam.ts）
   blows: [] as { id: number; x: number; y: number; sp: number; form: number; dir: number; at: number; age: number }[],   // 鯨豚換氣的噴氣（blow.ts）：誰噴的、底在哪、什麼時候開始噴（跟生物同一個時鐘 fishClock）、噴了幾秒（負的是還沒到）
   snapT: 0, snapDt: 66,
   hostOff: null as number | null,   // 房主的遊戲時間（毫秒）減掉這邊的時鐘；加入的人收到帶時間的快照才有，房主自己是 null
@@ -52,7 +53,7 @@ export const S = {
 };
 
 export function resetState(): void {
-  S.divers.clear(); S.crMap = new Map(); S.cr = []; S.hostOff = null; S.pops = []; S.inks = []; S.bites = []; S.splashes = []; S.waves = []; S.blasts = []; S.leaps = []; S.lift = { y: 0, v: 0, top: 0 }; S.blows = [];
+  S.divers.clear(); S.crMap = new Map(); S.cr = []; S.hostOff = null; S.pops = []; S.inks = []; S.bites = []; S.splashes = []; S.waves = []; S.blasts = []; S.leaps = []; S.lift = { y: 0, v: 0, top: 0 }; S.spouts.clear(); S.blows = [];
   S.air = AIR_START; S.ph = PH.ENTRY; S.sl = 0; S.dp = 0; S.ga = 0; S.gw = 0; S.cd = 0; S.snapT = 0; S.snapN = -1;
   S.caughtAt = S.hurtAt = -9e9; S.fresh = true;
 }
