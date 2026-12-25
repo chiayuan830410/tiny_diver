@@ -158,7 +158,7 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
   for (const v of S.cr) {
     const q = v.s, id = q[0], sp = q[1], look = q[4], dir = q[5], S1 = SPECIES[sp], L = S1.looks[q[6]] ?? S1.looks[0], frames = lookSprites(sp, q[6]);
     const ia = creatureIa(v, now);
-    const x = v.px + (q[2] - v.px) * ia, y0 = v.py + (q[3] - v.py) * ia, y = y0 - (S1.floats ? floatLift(x, L.hw) : look === LOOK.UP ? bodyLift(x, y0, L.hw, L.hh) : 0), vw = L.w / 2 + Math.abs(L.ox) + CULL_PAD, vh = L.h / 2 + Math.abs(L.oy) + CULL_PAD;
+    const x = v.px + (q[2] - v.px) * ia, y0 = v.py + (q[3] - v.py) * ia, y = y0 - (S1.floats ? floatLift(x, L.hw) : look === LOOK.UP ? bodyLift(x, y0, L.hw, L.hh) : 0), vw = L.w / 2 + Math.abs(L.ox) + CULL_PAD, vh = q.length > POSE_AT ? vw : L.h / 2 + Math.abs(L.oy) + CULL_PAD;   // 有姿勢的（換氣、跳）身體會斜，直的方向也可能有一整個身長
     if (x + vw < cx || x - vw > cx + W || y + vh < cy || y - vh > cy + H) continue;   // 整張圖都在畫面外才不畫（很長的鯨魚身體中心在畫面外，頭已經進來了）
     if (S1.den && drawDen(v, L, frames[0], x, y, cx, cy, now)) continue;
     if (S1.burrow && drawBurrow(v, L, frames[0], x, y, cx, cy, now)) continue;
