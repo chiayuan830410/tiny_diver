@@ -47,6 +47,12 @@ export interface Bout { n: [number, number]; shown?: number; gap: [number, numbe
 const WHALE = { air: 2.85, nose: 10, roll: true }, DOLPHIN = { air: 1, nose: 10, roll: true }, TURTLE = { air: 1.46, nose: 30 };
 const WHALE_EXHALE = 1.9;
 
+/** 游的時候身體怎麼左右扭（規格 8.4「扭動身體」，來源在 research/undulation/）。長度都是身長的幾倍：wave 一個波多長；stride 扭一個波往前游多遠；
+ *  amp 離中線擺多遠，從吻端到尾端等距的幾個點 */
+export interface Undulate { wave: number; stride: number; amp: readonly number[] }
+/** 借同屬的聖吉氏扁尾海蛇（Laticauda saintgironsi，40 條）的實測，吻肛長換成全長 */
+const KRAIT: Undulate = { wave: 0.64, stride: 0.56, amp: [0.036, 0.082, 0.110] };
+
 /** 一個樣子：art.ts 的圖，加上從圖算出來的大小。w、h：整張圖的像素；hw、hh：身體的半寬、半高（像素，bodyBox）；
  *  ox、oy：整張圖的中心在身體中心的右邊、下面幾像素（朝右時；朝左時 ox 反過來）。生物的位置 (x, y) 是身體的中心；
  *  cocoon：這個樣子睡覺時包黏液繭（資料在 sleep.ts） */
@@ -83,6 +89,7 @@ export interface Species {
   leapEvery?: [number, number]; // 不換氣的魚：每隔幾秒自己游到水面跳一次
   blow?: Blow;                  // 換氣時噴水氣（鯨豚）
   skim?: boolean;               // 上水面是為了濾食（鯨鯊）：在水面往前游一段，不噴氣
+  undulate?: Undulate;          // 身體細長、游的時候會扭（只是畫面，client/undulate.ts）
   floats?: boolean;             // 一直漂在水面上：跟著落水的波上下（只是畫面）
   camo?: boolean;               // 偽裝：平常幾乎看不到，靠很近才看得清楚
   cleaner?: 'fish' | 'shrimp';  // 清潔站的主人：清潔魚｜清潔蝦
@@ -153,7 +160,7 @@ const DATA: SpeciesData[] = [
   { key: 'grouper', name: '棕點石斑魚', fine: 50, move: 'hover', react: 'flee',
     prey: { keys: ['domino', 'bait', 'glass', 'soldier', 'sgt', 'crab', 'lobster'], reach: 19.8, speed: 105, cd: [8, 14] } },
   { key: 'lobster', name: '雜色龍蝦', fine: 30, move: 'still', react: 'hide', hideT: 5 },
-  { key: 'snake', gasp: { air: 1.5, nose: 30 }, breath: [70, 110], name: '黃唇青斑海蛇', fine: 0, move: 'hover', react: 'stay', bite: { p: 0.05, cost: 100, text: '被海蛇咬' },
+  { key: 'snake', undulate: KRAIT, gasp: { air: 1.5, nose: 30 }, breath: [70, 110], name: '黃唇青斑海蛇', fine: 0, move: 'hover', react: 'stay', bite: { p: 0.05, cost: 100, text: '被海蛇咬' },
     prey: { keys: ['geel'], reach: 33, speed: 60, cd: [12, 20] } },
   { key: 'whale', breath: [40, 70], skim: true, rare: 'A', name: '鯨鯊', fine: 300, isProtected: true, move: 'cruise', react: 'stay' },
   { key: 'bat', name: '尖翅燕魚', fine: 20, move: 'hover', react: 'flee' },

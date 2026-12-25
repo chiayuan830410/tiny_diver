@@ -239,6 +239,9 @@ export const FLUKE_TILT = 0.35, FLUKE_PART = 0.4; // 舉尾：下去那一段的
 export const FLAP_DEPTH = 0.7;                // 魟在空中拍胸鰭：最扁時剩幾成厚的反面（1 − 這個數）
 export const BREACH_ARCH = 0.25;              // 躍身肚子朝上時往後仰幾弧度
 export const ROLL_FIN = 0.25;                 // 翻身時，凸出軀幹而且比這個窄的當成鰭（身體長度的幾成）
+/** 細長的身體游的時候扭動（client/undulate.ts；規格 8.4「扭動身體」）。每一種扭多大、多快在 species.ts 的 undulate。
+ *  view：左右擺從斜上方 40 度看到幾成；head：頭那一端幾成身長不彎；maxHz：每秒最多扭幾下；ease：開始扭、停下來各花幾秒；still：每秒走不到幾個身長就當成停著 */
+export const UNDULATE = { view: Math.sin(40 * Math.PI / 180), head: 0.13, maxHz: 5, ease: 0.5, still: 0.02 };
 export const ROLL_TAIL = [0.05, 0.33] as const;   // 鯨的尾柄（最細的地方）在離尾端多遠的範圍裡找（身體長度的幾成）
 export const LEAP_AGAIN = 8;                  // 每隻跳完幾秒內不再跳
 export const LEAP_Y = o(36);                     // 離水面這麼近（像素）才跳得出去

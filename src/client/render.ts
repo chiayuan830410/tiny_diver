@@ -10,13 +10,14 @@ import { PH } from '../sim/types.js';
 import { LOOK, POSE_AT, camera } from '../sim/snapshot.js';
 import { Splash } from '../sim/impact.js';
 import { posePoint } from '../sim/pose.js';
-import { S, ViewCreature, ViewDiver } from './state.js';
+import { S, ViewCreature, ViewDiver, creaturePos } from './state.js';
 import { bodyAt } from './body.js';
 import { drawBlows } from './blow.js';
 import { predictMe } from './predict.js';
 import { blowSight, stepLift, stillLeaping } from './leapcam.js';
 import { ctx, view, label, place, fade, pruneLabels, beginFrame } from './view.js';
-import { lookSprites, cocoonSprite, rolled, Sprite, Person, DIVERS, COACH, BUBBLES, AT, CLAM_SHUT } from './sprites.js';
+import { swimOn, Wriggle } from './undulate.js';
+import { lookSprites, cocoonSprite, rolled, undulated, Sprite, Person, DIVERS, COACH, BUBBLES, AT, CLAM_SHUT } from './sprites.js';
 import { K, openLow, blitLow, FLOOR, TALLEST, drawSky, drawGrowth, drawBeach, drawBoatAt, drawNight, standing, pickupX } from './oldart.js';
 import { drawBackdrop } from './backdrop.js';
 import { Swell, stepSwell, swellRow, floatLift, bodyLift } from './swell.js';
@@ -134,8 +135,20 @@ function drawBurrow(v: ViewCreature, L: Look, img: Sprite, x: number, y: number,
   return true;
 }
 
+/* ---------- 細長的身體游的時候扭動（species 的 undulate） ---------- */
+const wriggles = new Map<number, Wriggle>();
+/** 這一格畫面的身體：在游的是扭起來的圖（上下多了幾格，中心不變），停著的是原圖 */
+function wriggled(v: ViewCreature, L: Look, s: Sprite, now: number): Sprite {
+  const U = SPECIES[v.s[1]].undulate;
+  if (!U) return s;
+  const id = v.s[0], [x, y] = creaturePos(v, now); let w = wriggles.get(id);
+  if (!w) wriggles.set(id, w = { x, y, at: now, cycles: hash(id), k: 0 });   // 每隻從不同的地方開始扭，才不會整排同步
+  swimOn(w, U, L.w, x, y, now);
+  return w.k ? undulated(s, U, w.cycles, w.k) : s;
+}
+
 function drawCreatures(cx: number, cy: number, t: number, now: number): void {
-  for (const id of dens.keys()) if (!S.crMap.has(id)) dens.delete(id);
+  for (const seen of [dens, wriggles]) for (const id of seen.keys()) if (!S.crMap.has(id)) seen.delete(id);
   const { W, H } = view, mine = S.divers.get(S.myId) ?? { rx: 1e9, ry: 1e9 };
   for (const v of S.cr) {
     const q = v.s, id = q[0], sp = q[1], look = q[4], dir = q[5], S1 = SPECIES[sp], { x, y, L, pose } = bodyAt(v, now), frames = lookSprites(sp, q[6]);
@@ -154,7 +167,7 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
     if (look === LOOK.GRAZE || sp === JELLY) oy = (Math.floor(t * 2 + id) % 2) * C;   // 吃海草點頭、水母一縮一放
     if (look === LOOK.WARN) ox = Math.floor(t * 20) % 2 ? C : -C;               // 要反擊前發抖
     const swim = swimFrame(L, dir !== 0 || look === LOOK.UP, t, id);   // 有游泳圖的（海龜）：在游才輪，停著用滑翔那一格
-    const s = frames[swim], img = f < 0 ? s.l : s.r, at = swim ? L.swim![swim - 1].at : [0, 0];
+    const s = swim ? frames[swim] : wriggled(v, L, frames[0], now), img = f < 0 ? s.l : s.r, at = swim ? L.swim![swim - 1].at : [0, (frames[0].h - s.h) / 2];
     const [left, top] = spriteAt(L, x, y, f, cx, cy), px = left + ox + (f > 0 ? at[0] * C : L.w - (at[0] + s.w) * C), py = top + oy + at[1] * C, w = s.w * C, h = s.h * C;
     if (look === LOOK.PUFF) ctx.drawImage(img, Math.round(px - w * 0.3), Math.round(py - h * 0.3), Math.round(w * 1.6), Math.round(h * 1.6));   // 河豚鼓起來
     else if (pose) {   // pose[1]：魟是拍胸鰭的壓扁量；其他的是沿身體長軸翻了多少（cos φ）
