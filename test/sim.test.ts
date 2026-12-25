@@ -724,6 +724,18 @@ test('用肺呼吸的要上水面換氣再下來：海龜回海床、鯨回原�
   assert.equal(g3.cr.filter(c => c.st === 'school').length, 4, '換完氣都回到群裡 ' + g3.cr.map(c => c.st));
 });
 
+test('長吻飛旋海豚不捕食（紀錄是夜裡在深處吃中層的小魚和魷魚）；雨傘旗魚照舊會吃鏽眼銀帶鯡（規格 8.4 大魚吃小魚）', () => {
+  // 獵物一直停在牠嘴前（牠衝過來時停著不動），看 8 秒內有沒有被吃掉
+  const eats = (key: string, food: string) => {
+    const g = mk(); const d = me(g); d.x = -o(400); d.y = S - o(60); g.coach.x = -o(900);
+    const c = addCreature(g, key, o(-180), S - o(100)), q = addCreature(g, food, c.x + c.hw + 4, c.y); let x = q.x, y = q.y;
+    c.pcd = 0; run(g, 8, () => { d.x = c.x - o(220); d.y = S - o(60); if (q.dead) return; if (c.st !== 'hunt') { x = c.x + c.hw + 4; y = c.y; } q.x = x; q.y = y; q.vx = q.vy = 0; q.st = 'idle'; });
+    return !!q.dead;
+  };
+  for (const food of ['bait', 'flying', 'sgt']) assert.equal(eats('dolphin', food), false, SPECIES[SP[food]].name + '停在嘴前也還在');
+  assert.equal(eats('sail', 'bait'), true, '雨傘旗魚會吃');
+});
+
 test('魚不會游進石頭和地形裡（多個種子、自動生成、跑 40 秒）', () => {
   let inside = 0, total = 0; const bad: Record<string, number> = {};
   for (const seed of [3, 7, 21, 77, 123]) {
