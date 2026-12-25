@@ -3438,7 +3438,7 @@
   "human": "無害",
   "iucn": "LC",
   "other": "偽裝得很好",
-  "rules": "單獨趴在淺處（12 公尺以淺）的礁石底部不動、有偽裝（單獨是 Claude 訂的 ※）；扁平的鱷魚頭"
+  "rules": "單獨趴在礁石上不動、有偽裝，最常在 2.5 公尺，30 公尺也有、但少見（單獨是 Claude 訂的 ※）；扁平的鱷魚頭"
  },
  "cowfish": {
   "sci": "Lactoria cornuta",
@@ -4543,7 +4543,7 @@
   "sci": "Dactyloptena orientalis",
   "size": "最大 40 公分，常見 20 公分（全長）",
   "depth": "1～100 公尺",
-  "depth_usual": null,
+  "depth_usual": "10 公尺以淺",
   "habitat": "有沙底的沿岸礁區；貼底",
   "diet": "甲殼類、蛤、小魚",
   "social": "單獨",

@@ -326,7 +326,7 @@ const DATA: SpeciesData[] = [
   { key: 'pinnatus', name: '圓翅燕魚', fine: 30, move: 'hover', react: 'flee', spawn: { at: 'rock', p: 0.025, n: [1, 1], r: 3, dy: [5, 10], minY: 141 } },
   { key: 'mahi', leap: 'jump', leapEvery: [20, 40], name: '鬼頭刀', fine: 100, rare: 'B', move: 'school', react: 'flee', school: { n: [3, 8], sense: 60, sepR: 14, speed: 26, sep: 40, ali: 1.8, coh: 0.3, fear: 34, travel: 14, urge: 0.95, stay: 0 }, prey: { keys: ['flying', 'bait'], reach: 72, speed: 160, cd: [9, 16] }, spawn: { at: 'surface', p: 0, dy: [42, 95] } },
   { key: 'cobia', name: '海鱺', fine: 50, move: 'school', react: 'flee', school: { n: [1, 3], sense: 60, sepR: 14, speed: 13, sep: 40, ali: 1.5, coh: 0.3, fear: 26, travel: 7, urge: 0.6, stay: 0.1, escort: true }, spawn: { at: 'water', p: 0, dy: [30, 90] } },
-  { key: 'crocodile', name: '博氏孔鯒', fine: 30, move: 'still', react: 'flee', camo: true, spawn: { at: 'rock', p: 0.03, n: [1, 1], dy: [1, 2], maxY: 113 } },
+  { key: 'crocodile', name: '博氏孔鯒', fine: 30, move: 'still', react: 'flee', camo: true, spawn: { at: 'rock', p: 0.03, n: [1, 1], dy: [1, 2] } },
   { key: 'cowfish', name: '角箱魨', fine: 20, move: 'hover', react: 'flee', fleeSpeed: 16, spawn: { at: 'sand', p: 0.1, n: [1, 1], r: 5, dy: [2, 5] } },
   { key: 'foxface', name: '狐籃子魚', fine: 20, move: 'hover', react: 'flee', bite: { p: 0.3, cost: 20, text: '被籃子魚的毒棘刺到' }, spawn: { at: 'coral', p: 0.04, n: [1, 2], r: 4 } },
   { key: 'harlequinsweet', name: '斑胡椒鯛', fine: 20, move: 'hover', react: 'flee', spawn: { at: 'rock', p: 0.03, n: [1, 1], r: 1, dy: [4, 9] } },
