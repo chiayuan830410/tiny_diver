@@ -3,7 +3,7 @@ import { AIR_START, DIVER_SPLASH, DPV_SCORE, DPV_T, SURF_T, FINE_TXT, NET_FISH_D
 import { coachY } from '../terrain.js';
 import { clamp, fmt } from '../util.js';
 import { Player, PH, GEvent } from '../sim/types.js';
-import { Splash, splashFrom, Ripple, waveFrom } from '../sim/impact.js';
+import { Splash, splashFrom, Ripple, waveFrom, Blast, blastFrom } from '../sim/impact.js';
 import { SPECIES } from '../species.js';
 import { reconcile } from './predict.js';
 import { Snap, CreatureSnap } from '../sim/snapshot.js';
@@ -33,6 +33,7 @@ export const S = {
   pops: [] as Pop[], inks: [] as { x: number; y: number; age: number }[], bites: [] as { x: number; y: number; age: number }[],
   splashes: [] as { x: number; y: number; age: number; k: Splash }[],   // k：水花多高多寬（像素）、幾秒
   waves: [] as Ripple[],     // 落水的波（畫在 swell.ts）
+  blasts: [] as Blast[],     // 已經起跳、正要或剛落水的：加入的人本地先動時推自己用（predict.ts）
   blows: [] as { x: number; sp: number; dir: number; age: number }[],   // 鯨豚換氣的噴氣
   snapT: 0, snapDt: 66,
   hostOff: null as number | null,   // 房主的遊戲時間（毫秒）減掉這邊的時鐘；加入的人收到帶時間的快照才有，房主自己是 null
@@ -47,7 +48,7 @@ export const S = {
 };
 
 export function resetState(): void {
-  S.divers.clear(); S.crMap = new Map(); S.cr = []; S.hostOff = null; S.pops = []; S.inks = []; S.bites = []; S.splashes = []; S.waves = []; S.blows = [];
+  S.divers.clear(); S.crMap = new Map(); S.cr = []; S.hostOff = null; S.pops = []; S.inks = []; S.bites = []; S.splashes = []; S.waves = []; S.blasts = []; S.blows = [];
   S.air = AIR_START; S.ph = PH.ENTRY; S.sl = 0; S.dp = 0; S.ga = 0; S.gw = 0; S.cd = 0; S.snapT = 0; S.snapN = -1;
   S.caughtAt = S.hurtAt = -9e9; S.fresh = true;
 }
@@ -112,7 +113,7 @@ export function applySnap(s: Snap): void {
 /** 事件（摸到、罰款、水花…）。加入的人從可靠通道另外收，房主自己的跟著快照來 */
 export function applyEvents(ev: GEvent[]): void {
   const now = performance.now();
-  // 事件：['t' 摸到 | 'c' 被抓 | 'f' 罰錢 | 'h' 受傷 | 'v' 水推 | 'k' 墨汁 | 'e' 被吃 | 's' 水花（生物的後面還有怎麼落，見 sim/impact.ts）, 誰, x, y, ...]
+  // 事件：['t' 摸到 | 'c' 被抓 | 'f' 罰錢 | 'h' 受傷 | 'v' 水推 | 'k' 墨汁 | 'e' 被吃 | 'w' 起跳（什麼時候、在哪落水） | 's' 水花（生物的後面還有怎麼落，見 sim/impact.ts）, 誰, x, y, ...]
   for (const e of ev) {
     const kind = e[0], who = e[1], x = +e[2], y = +e[3], mine = who === S.myId;
     if (kind === 'k') { S.inks.push({ x, y, age: 0 }); continue; }
@@ -122,6 +123,7 @@ export function applyEvents(ev: GEvent[]): void {
       if (wave && wave.life > 0) { S.waves.push({ x, age: 0, k: wave }); if (S.waves.length > WAVES_MAX) S.waves.shift(); }
       S.splashes.push({ x, y, age: 0, k: e.length > 4 ? splashFrom(e, SPECIES) : DIVER_SPLASH }); sfx.splash(); continue;
     }
+    if (kind === 'w') { if (S.guest) S.blasts.push(blastFrom(e, SPECIES)); continue; }   // 有生物起跳：落水的時候推自己
     if (kind === 'n') { S.pops.push({ x, y, txt: '130 bar，回頭！', col: '#ffe14d', age: 0 }); S.turnAt = now; sfx.bell(); continue; }   // 岸潛：折返的提示
     if (kind === 'b') { S.blows.push({ x, sp: +e[4], dir: +e[5] || 1, age: 0 }); continue; }   // 鯨豚換氣噴出的水氣（沒有聲音）
     if (kind === 'v') { S.pops.push({ x, y, txt: `${e[5] ? '全隊' : ''}賺到 ${fmt(+e[4] * DPV_SCORE)}！水推 ${DPV_T} 秒`, col: '#7dff7d', age: 0 }); if (mine) sfx.dpv(); continue; }

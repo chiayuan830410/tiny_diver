@@ -10,6 +10,7 @@ import { randIn, r1, hash } from '../util.js';
 import { Game, Diver, PH, Player, Result } from './types.js';
 import { coachDist, coachGo, chasing, mustering } from './coach.js';
 import { feedArrivals } from './spawn.js';
+import { swept } from './touch.js';
 
 /** 岸潛：第 i 個人在沙灘上排隊的位置；船潛：站在甲板上的位置 */
 export const beachX = (i: number): number => SHORE_LINE.x0 - i * SHORE_LINE.gap;
@@ -23,6 +24,8 @@ function fine(g: Game, d: Diver, amount: number, why: number): void {
 /** 入水：站在甲板上輪到自己才跨步，落水後才能操作 */
 /** 剛被教練放開（幾秒內不罰圈外：一串人的尾巴離教練比圈圈遠） */
 const justFreed = (g: Game, d: Diver): boolean => g.time - (d.freed ?? -99) < FREE_GRACE;
+/** 現在不罰圈外的人：剛被教練放開，或正被落水的水流推著 */
+const excused = (g: Game, d: Diver): boolean => justFreed(g, d) || swept(g, d);
 /** 岸潛回程的氣瓶：130 bar 回頭，照計畫 SHORE_BACK_T 秒後剩 50；超過時間還沒上岸就照同樣的速度繼續掉 */
 const shoreAir = (et: number): number => Math.max(0, SHORE_TURN_AIR - (SHORE_TURN_AIR - AIR_END) * et / SHORE_BACK_T);
 export function stepEntry(g: Game, d: Diver, i: number, dt: number): void {
@@ -66,7 +69,7 @@ export function stepDive(g: Game, dt: number): void {
     } else if (g.tl <= 0) {   // 100 bar：不在圈內的罰一次，然後教練打浮力袋
       g.airD = g.air; g.tl = 0; g.ph = PH.DEPLOY; g.et = 0; g.dp = 0;
       g.t2 = DEPLOY_T + (c.y - STOP_DEPTH) / ASCENT_SPEED + STOP_T + (STOP_DEPTH - SURFACE_Y) / ASCENT_SPEED;
-      for (const d of g.divers.values()) if (coachDist(c, d) / PXM > RING_M && !justFreed(g, d)) fine(g, d, MID_FINE, 0);
+      for (const d of g.divers.values()) if (coachDist(c, d) / PXM > RING_M && !excused(g, d)) fine(g, d, MID_FINE, 0);
     }
   } else {
     g.et += dt;
@@ -95,7 +98,7 @@ export function stepDive(g: Game, dt: number): void {
   const ringOn = g.ga > 0 || (g.seed >= 0 && g.ph >= PH.DEPLOY && g.ph <= PH.ASCEND);   // 岸潛：游向安全停留點的那一段不用待在圈內
   for (const d of g.divers.values()) {
     const m = coachDist(c, d) / PXM;
-    if (ringOn && m > RING_M && !justFreed(g, d)) { d.far += dt; if (d.far >= 1) { d.far -= 1; fine(g, d, RING_FINE, 1); } } else d.far = 0;
+    if (ringOn && m > RING_M && !excused(g, d)) { d.far += dt; if (d.far >= 1) { d.far -= 1; fine(g, d, RING_FINE, 1); } } else d.far = 0;
   }
 }
 

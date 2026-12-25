@@ -10,7 +10,7 @@ import { SPECIES, Species } from '../species.js';
 import { groundY, solidAt } from '../terrain.js';
 import { clamp, randIn, r1, rnd } from '../util.js';
 import { Game, Creature, Trip, BreathTrip, LeapTrip, Topple } from './types.js';
-import { bodyOf, splashEvent } from './impact.js';
+import { bodyOf, splashEvent, blastEvent, blastFrom } from './impact.js';
 import { restY, settle, tooShallow, terrainBox } from './creatures.js';
 
 const G = GRAVITY * CREATURE_PXM;   // 重力（像素/秒²，生物的尺）
@@ -176,8 +176,11 @@ export function leapOnTimer(g: Game, c: Creature, dt: number): boolean {
 }
 /** 現在就跳（開始路線並走這一拍，這一拍才不會停住）。走不通回傳 false */
 export function leapNow(g: Game, c: Creature, dt: number): boolean {
+  const inSchool = c.st === 'school';   // 成群的在 stepSchools 裡起跳，同一拍後面還會輪到牠走路線：這裡再走就走了兩拍，落水的時間會差一拍
   if (!beginLeap(g, c)) return false;
-  stepTrip(g, c, dt);
+  const tr = c.trip as LeapTrip, e = blastEvent(tr.land.x, g.time - dt + tr.land.t, c.sp, c.look, tr.landing, tr.power);   // 起跳就先告訴大家：落水那一刻每個人都已經收到了
+  g.ev.push(e); g.blasts.push(blastFrom(e, SPECIES));
+  if (!inSchool) stepTrip(g, c, dt);
   return true;
 }
 

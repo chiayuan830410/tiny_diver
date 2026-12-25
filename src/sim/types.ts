@@ -1,5 +1,7 @@
 // 主機端的遊戲狀態。這個資料夾裡的程式不碰瀏覽器，可以直接在 Node 裡跑測試。
 
+import type { Blast } from './impact.js';
+
 /** 生物同一時間只會在一個狀態 */
 export type CState =
   | 'sleep'     // 夜潛：白天活動的魚在睡覺，貼著底不動
@@ -80,6 +82,7 @@ export interface Diver {
   lock: number;            // 入水動畫還剩幾秒（這段時間不能操作）
   freed?: number;          // 上一次被教練放開的時間（之後幾秒內不罰圈外）
   tow?: boolean;           // 正被教練拖回去（不能操作，位置跟著前一個人）
+  swept?: number;          // 上一次被落水的水流推著走的時間（之後幾秒內不罰圈外和碰珊瑚）
   far: number;             // 在圈外累計的秒數
   dpv: number; dpvN: number;  // 水推剩餘秒數、個人已經領過幾次
   dex: Set<string>;        // 這一局摸到過的物種
@@ -170,6 +173,7 @@ export interface Game {
   cid: number;
   ev: GEvent[];
   inks: Ink[];
+  blasts: Blast[];         // 已經起跳、正要或剛落水的（推水用；impact.ts）
   huntAcc: number;
   dpvN: number;            // 全隊已經領過幾次水推
   noSpawn: boolean;        // 測試用：不自動生成生物

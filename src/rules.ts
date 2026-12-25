@@ -187,6 +187,12 @@ export const WAVE_SHOAL = 0.78;               // 波高最多是水深的幾倍�
 export const WAVE_SEEN = ART_CELL / 2 / CREATURE_PXM;   // 水面起伏低於幾公尺就當成沒有（半格，畫不出來；0.012 公尺）
 export const WAVES_MAX = 8;                   // 最多同時算幾次落水的波，超過就丟掉最早的
 export const FLOAT_FADE = PXM;                // 身體比浮在水面時深多少像素，就完全不跟著水面上下（1 公尺；中間慢慢變）
+export const PUSH_SEEN = 0.5 / CREATURE_PXM;   // 水下被帶開不到幾公尺就當成沒有（半個像素；0.004 公尺）
+export const PUSH_FREE = 0.05, PUSH_GRACE = 1; // 被推的那幾秒不罰：身邊的水流超過每秒幾公尺算「被推」；水流過去之後再給幾秒游回來
+export const STARTLE_ACC = 0.023;             // 小魚感覺到水的加速度到這麼多就逃（公尺/秒²；擬鯉的實驗 0.023±0.004，6.7 Hz）
+export const STARTLE_MIN_T = 0.05;            // 落水拍下去那一下最短當成幾秒（假設）
+export const RAY_CHORD = 0.45;                // 魟的體盤前後多長 ÷ 體盤寬（假設）：算平拍那一下多久用
+export const STARTLE_MAX = 1 * CREATURE_PXM;  // 圖的長度在這以下的才會被落水嚇到（1 公尺，生物的尺）
 export const DIVER_SPLASH = { high: o(2.8), half: o(4), reach: o(19), dur: 0.6, plume: 0, rise: 0 };   // 潛水員入水的水花：高、一開始的半寬、最遠（像素）、幾秒。不是照衝擊模型算的，大小跟原本一樣
 export const SPLASH_ART = {                   // 水花怎麼畫（只影響畫面；大小、秒數由衝擊模型算）
   colors: ['#9fd0ea', '#d6eefa', '#ffffff'],  // 由後往前三層水柱的顏色
