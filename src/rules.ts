@@ -311,5 +311,8 @@ export const ROCK_ART = {
   mid: 10, deep: 15, ragged: 4,                // 離表面幾格以內是最亮的外層、幾格以內是中間層，再裡面是暗而平的；這兩條界線凹凸幾格
   maxNoise: 9.5,                               // 岩石自己的花紋最多多花（顏色差 ΔE 的標準差）：小魚在前面才看得清楚
 };
-export const SAND_ART = { mid: 26, deep: 64 };  // 沙面下幾格開始變深一階、再深一階
+export const SAND_ART = {
+  mid: 26, deep: 64,                           // 沙面下幾格開始變深一階、再深一階
+  dryEdge: { rise: 5, wave: 15 },              // 沙灘上乾沙和濕沙的交界：離水面最多上下幾格、一個起伏大約幾格寬
+};
 export const TILE_CELLS = 64, TILE_KEEP = 400;   // 不會動的背景切成幾格見方的小塊存起來；每一層最多留幾塊

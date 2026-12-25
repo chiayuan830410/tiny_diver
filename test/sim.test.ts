@@ -1797,6 +1797,25 @@ test('岩石的花紋不會太花，前面的小魚才看得清楚；裡面比�
   assert.ok(a.avg[0] < b.avg[0] && a.noise < b.noise, JSON.stringify([a, b]));
 });
 
+test('乾沙和濕沙照高度分：沙灘的每一行都是水面以上乾、水面以下濕，交界有起伏，不是一刀直直切下去（規格 3b「岸上的畫面」）', async () => {
+  const { paintGround, sandTop, GROUND_PART } = await import('../dist/js/client/seascape.js' + V) as typeof import('../src/client/seascape.js');
+  const W = 500, H = 160, { rise } = R.SAND_ART.dryEdge, first = GROUND_PART.sand[0], dry = [first + 7, first + 8], wet = [2, 3, 4, 5].map(i => first + i);   // 乾沙、濕沙各自才有的顏色；亮邊和沙粒兩邊都有，不看
+  for (const seed of [-95, -703, -1234]) {   // 最深約 18 公尺、8 公尺、中間的一局
+    const oy = -40, pic = paintGround(seed, -W, oy, W, H)!, edges = new Set<number>();
+    let dryN = 0, wetN = 0;
+    for (let i = 0; i < W; i++) {
+      let last = -Infinity;   // 這一行最低的一格乾沙
+      for (let j = 0; j < H; j++) {
+        const y = oy + j, v = pic[j * W + i];
+        if (dry.includes(v)) { dryN++; last = y; assert.ok(y < rise, `種子 ${seed} 第 ${i - W} 格：水面下 ${y} 格還是乾沙`); }
+        if (wet.includes(v)) { wetN++; assert.ok(y >= -rise, `種子 ${seed} 第 ${i - W} 格：水面上 ${-y} 格是濕沙`); }
+      }
+      if (sandTop(seed, i - W) < -2 * rise) edges.add(last);
+    }
+    assert.ok(dryN > 500 && wetN > 500 && edges.size >= 4, JSON.stringify([seed, dryN, wetN, [...edges]]));
+  }
+});
+
 test('斜光只有白天有；遠方礁石的剪影：岸潛水淺的那幾局頂端也離水面至少 2 公尺；水面以上是透明的（規格第 2 節「海、礁石、沙地怎麼畫」）', async () => {
   const { paintSea, farTop, SEA_COLORS } = await import('../dist/js/client/seascape.js' + V) as typeof import('../src/client/seascape.js');
   for (const seed of [-1, -77, -1234, -9001, 78740]) for (let x = 0; x < 3000; x += 7) for (const k of R.SEA_ART.far.keys()) {

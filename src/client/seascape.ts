@@ -192,7 +192,9 @@ function rockTone(x: number, y: number, seed: number, e: number, down: number): 
   }
   return e <= 2 && down > 3 ? Math.min(5, t + 1) : t;   // 側邊收暗
 }
-/** 沙地的一行。dry：這一行是比水面高的乾沙。回傳「沙面下 d 格是什麼顏色」 */
+/** 沙灘上乾沙和濕沙在這一行的第幾列交界（0 = 水面）：上面是乾的、下面是濕的。要一格一格比高度，不能整行一起決定：沙面比水面高的那一行，底下還是濕的 */
+export const dryLine = (x: number): number => Math.round((noise(x, 0, SAND_ART.dryEdge.wave, 21) * 2 - 1) * SAND_ART.dryEdge.rise);
+/** 沙地的一行。dry：乾沙（比水面高的那一層）。回傳「沙面下 d 格是什麼顏色」 */
 function sandColumn(x: number, dry: boolean): (y: number, d: number) => number {
   const bend = noise(x, 0, 30, 2) * 7 + x * 0.03, deep = SAND_ART.deep + noise(x, 0, 17, 6) * 9;   // 波紋在這一行偏多少、深色從哪裡開始
   return (y, d) => {
@@ -229,8 +231,8 @@ export function paintGround(seed: number, ox: number, oy: number, w: number, h: 
     }
   }
   for (let i = 0; i < w; i++) {
-    const x = ox + i, top = sandTop(seed, x), tone = sandColumn(x, top < 0);   // 乾沙、濕沙照這一行的沙面有沒有露出水面分（跟原本一樣）
-    for (let j = Math.max(0, top - oy); j < h; j++) { out[j * w + i] = tone(oy + j, oy + j - top); any = true; }
+    const x = ox + i, top = sandTop(seed, x), wet = sandColumn(x, false), dry = sandColumn(x, true), edge = top < 0 ? dryLine(x) : top;
+    for (let j = Math.max(0, top - oy); j < h; j++) { const y = oy + j; out[j * w + i] = (y < edge ? dry : wet)(y, y - top); any = true; }
   }
   return any ? out : null;
 }
