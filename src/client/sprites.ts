@@ -2,6 +2,7 @@
 import { SPECIES } from '../species.js';
 import { COLORS } from '../rules.js';
 import { DIVER_ART as D } from './diverart.js';
+import { cocoonRows, cocoonPal } from './cocoon.js';
 import { trunkOf, rollArt, Trunk } from './roll.js';
 
 /** w、h：幾格；r、l：朝右、朝左的圖 */
@@ -30,6 +31,14 @@ const made = new Map<number, Sprite[]>();
 export function lookSprites(sp: number, look: number): Sprite[] {
   const key = sp * 64 + look; let s = made.get(key);
   if (!s) { const L = SPECIES[sp].looks[look] ?? SPECIES[sp].looks[0]; made.set(key, s = [sprite(L.rows, L.pal), ...(L.swim ?? []).map(f => sprite(f.rows, L.pal))]); }
+  return s;
+}
+
+const cocoons = new Map<string, Sprite>();
+/** 這一種的這個樣子睡覺時的黏液繭（每一邊比魚的圖多 COCOON_ART.gap 格） */
+export function cocoonSprite(sp: number, look: number): Sprite {
+  const key = sp + ',' + look; let s = cocoons.get(key);
+  if (!s) cocoons.set(key, s = sprite(cocoonRows(SPECIES[sp].looks[look].rows), cocoonPal()));
   return s;
 }
 

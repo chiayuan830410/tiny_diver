@@ -955,9 +955,40 @@ test('夜潛：newGame 第三個參數；夜行性的白天不出現、夜潛出
     assert.ok(bs.every(c => c.st !== 'sleep') && bd.length > 0 && bd.every(c => c.st === 'school'), '日夜都活動的兩邊都醒著');
   } finally { s1.act = o1; s2.act = o2; s1.sleep = z1; s2.sleep = z2; s2.spawn = p2; }
   // 睡法是逐種的資料（不看名字）：每一種都是列舉裡的值
-  const MODES = ['rest', 'crevice', 'cocoon', 'bury', 'swim', 'attached', 'unknown']; for (const s of SPECIES) assert.ok(MODES.includes(s.sleep!), s.name + ' ' + s.sleep);
+  const MODES = ['rest', 'crevice', 'bury', 'swim', 'attached', 'unknown']; for (const s of SPECIES) assert.ok(MODES.includes(s.sleep!), s.name + ' ' + s.sleep);
   const bw = SPECIES[SP.sgt], was = [bw.act, bw.sleep] as const; bw.act = 'day'; bw.sleep = 'bury';   // 測規則，不測牠的資料
   assert.equal(schoolList(true, 'sgt', 20).cr.length, 0, '鑽沙睡的夜潛不出現'); [bw.act, bw.sleep] = was;
+});
+
+test('黏液繭：只有查到會包的樣子有；白天沒有；房主和客人看到的一樣（規格 8.3「誰包黏液繭」）', () => {
+  const have = SPECIES.flatMap(s => s.looks.filter(L => L.cocoon).map(L => s.key + '/' + L.id)).sort();
+  assert.deepEqual(have, ['bicolor/juvenile', 'bullethead/initial', 'bullethead/main', 'cleaner/juv', 'cleaner/main']);
+  for (const L of SPECIES[SP.bullethead].looks) assert.ok(L.cm! < 30, `${L.name} ${L.cm} 公分：30 公分以上的只有一半會包，要加比例`);   // Hobson 1974
+  const P = [{ id: 'P0', name: 'a', ci: 0 }, { id: 'P1', name: 'b', ci: 1 }];
+  /** 開一局、每個樣子各放一隻，回傳兩個玩家各自看到的「物種/樣子」：在睡覺而且有繭的 */
+  const seen = (night: boolean) => {
+    const g = newGame(P, 7, night); g.noSpawn = true; g.cr.length = 0; let x = o(100);
+    for (const key of ['bullethead', 'cleaner', 'bicolor', 'parrot', 'bump']) SPECIES[SP[key]].looks.forEach((_, look) => { const c = addCreature(g, key, x += o(12), S - o(20), { look }); if (night) { c.st = 'sleep'; c.asleep = true; } });
+    for (const d of g.divers.values()) { d.x = x; d.y = S - o(30); }
+    const base = makeSnap(g), lookOf = (q: (number | undefined)[]) => SPECIES[q[1]!].looks[q[6]!];
+    return P.map(p => snapFor(g, base, p.id).cr.filter(q => q[4] === LOOK.SLEEP && lookOf(q).cocoon).map(q => SPECIES[q[1]!].key + '/' + lookOf(q).id).sort());
+  };
+  const [host, guest] = seen(true); assert.deepEqual(host, have); assert.deepEqual(guest, host);
+  assert.deepEqual(seen(false), [[], []], '白天沒有繭');
+});
+
+test('黏液繭的形狀：把魚整隻包住、照輪廓不是方的、嘴前和尾後有開口（規格 8.3「黏液繭長什麼樣子」）', async () => {
+  const { cocoonRows, cocoonPal } = await import('../dist/js/client/cocoon.js' + V) as typeof import('../src/client/cocoon.js');
+  const g = R.COCOON_ART.gap, pal = cocoonPal();
+  for (const s of SPECIES) for (const L of s.looks) if (L.cocoon) {
+    const rows = cocoonRows(L.rows), at = (x: number, y: number) => rows[y]?.[x] ?? '.', name = s.key + '/' + L.id;
+    assert.equal(rows.length, L.rows.length + 2 * g); assert.ok(rows.every(r => r.length === L.rows[0].length + 2 * g));
+    L.rows.forEach((row, y) => [...row].forEach((c, x) => { if (c !== '.') for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) assert.notEqual(at(x + g + dx, y + g + dy), '.', `${name} 露出來了 ${x},${y}`); }));
+    for (const x of [0, rows[0].length - 1]) assert.equal(at(x, 0), '.', name + ' 上面的角要是圓的');
+    assert.ok(rows.join('').includes('e'), name + ' 有邊');
+    for (const x of [0, rows[0].length - 1]) assert.ok(rows.some(r => r[x] === 'f'), name + ' 前後有開口');
+    assert.ok([...rows.join('')].every(c => c === '.' || pal[c]));
+  }
 });
 
 test('夜潛：睡著的魚不動、人靠近也不躲；被摸照原本的反應，之後游回原本睡的地方繼續睡（規格 8.3「睡覺」）', () => {

@@ -4,10 +4,10 @@ import { readJson } from './format.ts';
 type Text = string | null | undefined;
 type Info = Partial<Record<'sci' | 'size' | 'depth' | 'depth_usual' | 'habitat' | 'diet' | 'social' | 'human' | 'other' | 'iucn', Text>>;
 type Diel = { key: string; act: string; conf?: string; day_visible?: boolean | null };
-type Sleep = { mode: string; where?: Text };
+type Sleep = { mode: string; where?: Text; cocoon?: { who: string | string[]; text: string } };
 
 const IUCN: Record<string, string> = { LC: '無危', NT: '近危', VU: '易危', EN: '瀕危', CR: '極危' };
-const SLEEP: Record<string, string> = { rest: '貼著礁石或海床休息', crevice: '鑽進洞或縫隙', cocoon: '包在黏液繭裡', bury: '鑽進沙裡', swim: '不停下來，一直游', attached: '固著不動' };
+const SLEEP: Record<string, string> = { rest: '貼著礁石或海床休息', crevice: '鑽進洞或縫隙', bury: '鑽進沙裡', swim: '不停下來，一直游', attached: '固著不動' };
 // 物種表裡有寫給開發的人看的查證說明（哪個網站沒寫、舊學名），玩家不需要
 const NOTE = /頁面|來源|原文|原本是|沒寫|沒查到|沒說明|遊戲|推測|推定|^按|論壇|單一|Base|TaiCOL|WoRMS|IUCN|資料庫|數位典藏/;
 
@@ -29,6 +29,7 @@ export function dexInfo(): Record<string, { sci: string; rows: [string, string][
   const diel = new Map((readJson('tools/diel/diel.json') as Diel[]).map(d => [d.key, d]));
   return Object.fromEntries(Object.entries(info).map(([key, i]) => {
     const usual = clean(i.depth_usual), sl = sleep[key], where = clean(sl?.where);
+    const cocoon = sl?.cocoon && (sl.cocoon.who === 'all' || Array.isArray(sl.cocoon.who)) ? '黏液繭：' + clean(sl.cocoon.text) : '';
     const rows: [string, string][] = [
       ['體型', clean(i.size)],
       ['深度', [clean(i.depth), usual && '通常 ' + usual].filter(Boolean).join('；')],
@@ -36,7 +37,7 @@ export function dexInfo(): Record<string, { sci: string; rows: [string, string][
       ['吃什麼', clean(i.diet)],
       ['群性', clean(i.social)],
       ['活動', active(diel.get(key))],
-      ['睡覺', sl && SLEEP[sl.mode] ? where || SLEEP[sl.mode] : ''],
+      ['睡覺', sl && SLEEP[sl.mode] ? [where || SLEEP[sl.mode], cocoon].filter(Boolean).join('；') : ''],
       ['對人', clean(i.human)],
       ['習性', clean(i.other)],
       ['保育', IUCN[i.iucn ?? ''] ? `${IUCN[i.iucn!]}（IUCN 紅色名錄）` : ''],

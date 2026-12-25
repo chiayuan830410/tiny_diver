@@ -5,7 +5,14 @@
   "where": "礁石下方的岩棚、珊瑚縫隙裡，靠近海床",
   "level": "family",
   "source": "https://oceanbites.org/researchers-watched-a-ton-of-parrotfish-in-their-sleep-to-uncover-sleeping-patterns-and-nighttime-habitat-use/",
-  "note": "鸚哥魚夜間研究：多數睡在靠近海床的珊瑚或岩棚下；Scarus 屬有會包黏液繭的種，但沒有來源說藍點鸚哥魚會，所以不填 cocoon"
+  "note": "鸚哥魚夜間研究：多數睡在靠近海床的珊瑚或岩棚下",
+  "cocoon": {
+   "who": "none",
+   "text": "不包",
+   "level": "species",
+   "source": "https://www.sciencedirect.com/science/article/pii/S221322442030050X",
+   "note": "沖繩八重山夜間捕鸚哥魚的漁民訪談。Alamy 有一張圖說寫「本種包在黏液膜裡睡」，照片裡看不到膜，不採用"
+  }
  },
  "bump": {
   "mode": "crevice",
@@ -13,23 +20,46 @@
   "where": "成大群睡在珊瑚間、洞穴或沉船裡",
   "level": "species",
   "source": "https://en.wikipedia.org/wiki/Green_humphead_parrotfish",
-  "note": "維基說夜裡常成大群睡在珊瑚間、洞穴和沉船（該句標註需要引用）"
+  "note": "維基說夜裡常成大群睡在珊瑚間、洞穴和沉船（該句標註需要引用）",
+  "cocoon": {
+   "who": "none",
+   "text": "不包",
+   "level": "species",
+   "source": "https://repository.library.noaa.gov/view/noaa/17719/noaa_17719_DS1.pdf ; https://www.sciencedirect.com/science/article/pii/S221322442030050X",
+   "note": "NOAA 的管理報告和 2012 年聯邦公報都寫牠不分泌黏液繭；沖繩漁民訪談也是不包"
+  }
  },
  "bullethead": {
-  "mode": "cocoon",
+  "mode": "crevice",
   "time": "night",
-  "where": "夜裡單獨躲在礁縫裡，包黏液繭（大個體有時不包）",
+  "where": "夜裡單獨躲在礁縫裡",
   "level": "species",
   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "Hobson 1974（以 Scarus sordidus 記錄）：夜間單獨在縫隙休息，30 公分以下的全部包繭；Grutter 2011 的黏液繭研究也用這一種。"
+  "note": "Hobson 1974（以 Scarus sordidus 記錄）：夜間單獨在縫隙休息",
+  "cocoon": {
+   "who": "all",
+   "text": "會包（30 公分以上的只有一半）",
+   "level": "species",
+   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3061186/ ; https://www.sciencedirect.com/science/article/pii/S221322442030050X",
+   "note": "Hobson 1974（以 Scarus sordidus 記錄，夏威夷，就是現在的 C. spilurus）：估計不到 30 公分的 8 隻全部有包，30 公分以上的 12 隻有 6 隻。Grutter 等 2011（大堡礁，缸裡）：到半夜每一隻都包好了"
+  }
  },
  "bicolor": {
   "mode": "rest",
   "time": "night",
-  "where": "成魚夜裡停在礁坡上；幼魚可能包黏液袋",
+  "where": "成魚夜裡停在礁坡上",
   "level": "species",
   "source": "https://underwaterkwaj.com/uw-misc/parrot/Cetoscarus-ocellatus.htm",
-  "note": "瓜加林潛水圖鑑：成魚夜裡在礁上休息，幼魚可能用黏液袋包住自己。只有潛水者觀察。"
+  "note": "瓜加林潛水圖鑑：成魚夜裡在礁上休息。只有潛水者觀察。",
+  "cocoon": {
+   "who": [
+    "juvenile"
+   ],
+   "text": "只有幼魚會包（幾成沒查到）；成魚不包",
+   "level": "species",
+   "source": "http://www.underwaterkwaj.com/uw-misc/parrot/Cetoscarus-ocellatus.htm ; https://www.sciencedirect.com/science/article/pii/S221322442030050X",
+   "note": "瓜加林圖鑑寫幼魚「可能」包，附的照片看得到膜和上面的白點；同一頁成魚睡覺的照片沒有繭。沖繩漁民訪談（用舊名 C. bicolor）：不包，平均 1.21 公斤"
+  }
  },
  "moonwrasse": {
   "mode": "crevice",
@@ -37,7 +67,14 @@
   "where": "夜裡躲在石頭下的縫隙；沒有就自己來回鑽出空間",
   "level": "species",
   "source": "https://en.wikipedia.org/wiki/Moon_wrasse",
-  "note": "維基：夜間在石頭下的凹處休息。"
+  "note": "維基：夜間在石頭下的凹處休息。",
+  "cocoon": {
+   "who": "unknown",
+   "text": "沒查到可靠的紀錄",
+   "level": "species",
+   "source": "https://maribu-aqua.com/rental-maku-bera",
+   "note": "只有日本一家水族業者的網頁寫會、說肉眼看過但沒拍到；沒有研究、水族館或照片可以對，不採用"
+  }
  },
  "coris": {
   "mode": "bury",
@@ -152,12 +189,19 @@
   "note": "同屬 H. melanurus 鑽沙睡；H. ornatissimus 夜裡推測在縫隙或沙下（Hobson 1974）；本種沒有專門紀錄"
  },
  "steephead": {
-  "mode": "cocoon",
+  "mode": "rest",
   "time": "night",
-  "where": "夜裡在礁上包黏液繭睡",
+  "where": "夜裡在礁上",
   "level": "species",
   "source": "https://fishesofaustralia.net.au/home/species/394",
-  "note": "Fishes of Australia 附有本種在黏液繭裡睡覺的影片；睡的地點細節沒寫"
+  "note": "Fishes of Australia 附有本種在黏液繭裡睡覺的影片；睡的地點細節沒寫",
+  "cocoon": {
+   "who": "all",
+   "text": "會包",
+   "level": "species",
+   "source": "https://fishesofaustralia.net.au/home/species/394",
+   "note": "Fishes of Australia 附有本種在黏液繭裡睡覺的影片；睡的地點細節沒寫"
+  }
  },
  "f1_schlegelparrot": {
   "mode": "crevice",
@@ -432,12 +476,19 @@
   "note": "Hobson 1974 直接寫到本種與 F. flavissimus 夜裡在礁石珊瑚遮蔽間警覺但不活動"
  },
  "pectoralcleaner": {
-  "mode": "cocoon",
+  "mode": "crevice",
   "time": "night",
-  "where": "夜裡躲進礁石縫隙，包黏液繭睡",
+  "where": "夜裡躲進礁石縫隙",
   "level": "genus",
   "source": "https://www.livescience.com/8979-mucus-cocoons-protect-fish-parasites.html ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "同屬 Labroides dimidiatus 會做黏液繭（研究者見牠早上啄舊繭）；L. phthirophagus 夜裡躲縫隙（Hobson 1974）。本種沒有專門紀錄"
+  "note": "同屬 Labroides dimidiatus 會做黏液繭（研究者見牠早上啄舊繭）；L. phthirophagus 夜裡躲縫隙（Hobson 1974）。本種沒有專門紀錄",
+  "cocoon": {
+   "who": "all",
+   "text": "會包",
+   "level": "genus",
+   "source": "https://www.livescience.com/8979-mucus-cocoons-protect-fish-parasites.html ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+   "note": "同屬 Labroides dimidiatus 會做黏液繭（研究者見牠早上啄舊繭）；L. phthirophagus 夜裡躲縫隙（Hobson 1974）。本種沒有專門紀錄"
+  }
  },
  "waspfish": {
   "mode": "rest",
@@ -1240,12 +1291,19 @@
   "note": null
  },
  "n35_eightline": {
-  "mode": "cocoon",
+  "mode": "crevice",
   "time": "night",
-  "where": "晚上躲進礁石的洞裡、包黏液繭睡",
+  "where": "晚上躲進礁石的洞裡",
   "level": "species",
   "source": "https://en.wikipedia.org/wiki/Pseudocheilinus_octotaenia ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": null
+  "note": null,
+  "cocoon": {
+   "who": "all",
+   "text": "會包",
+   "level": "species",
+   "source": "https://en.wikipedia.org/wiki/Pseudocheilinus_octotaenia ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+   "note": null
+  }
  },
  "n35_temminckfairy": {
   "mode": "unknown",
@@ -4240,12 +4298,19 @@
   "note": "myreefguide 籃子魚科：部分種類休息或睡覺時體色轉灰，推測因為牠們睡在沒遮蔽處；沒說睡在哪裡，本種無個別記載。"
  },
  "f3_exquisitefairy": {
-  "mode": "cocoon",
+  "mode": "crevice",
   "time": "night",
-  "where": "夜裡包一層黏液繭躲在礁中睡",
+  "where": "夜裡躲在礁中",
   "level": "genus",
   "source": "https://australiangeographic.com.au/?p=183729",
-  "note": "Australian Geographic：絲隆頭魚（Cirrhilabrus 屬）夜裡做黏液繭躲在裡面睡；本種無個別記載。"
+  "note": "Australian Geographic：絲隆頭魚（Cirrhilabrus 屬）夜裡做黏液繭躲在裡面睡；本種無個別記載。",
+  "cocoon": {
+   "who": "all",
+   "text": "會包",
+   "level": "genus",
+   "source": "https://australiangeographic.com.au/?p=183729",
+   "note": "Australian Geographic：絲隆頭魚（Cirrhilabrus 屬）夜裡做黏液繭躲在裡面睡；本種無個別記載。"
+  }
  },
  "f3_filamentflasher": {
   "mode": "crevice",
@@ -4752,20 +4817,34 @@
   "note": "同屬 H. ornatissimus 夜裡推測在縫隙或沙下（Hobson 1974，是推測不是觀察）；本種沒有專門紀錄，維基沒有本種頁面，群性沒查到"
  },
  "n32_palenoseparrot": {
-  "mode": "cocoon",
+  "mode": "crevice",
   "time": "night",
-  "where": "夜裡躲進礁石縫隙，小個體包黏液繭",
+  "where": "夜裡躲進礁石縫隙",
   "level": "genus",
   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "Hobson 1974：同屬 Scarus taeniurus 夜裡在縫隙、30 公分以下的全部包黏液繭；但同屬 S. rubroviolaceus 從不包繭——屬內不一致。本種（最大約 30 公分）沒有專門紀錄；Pickholtz 等 2023 紅海研究說多數種只是「有時」包繭，全文讀不到"
+  "note": "Hobson 1974：同屬 Scarus taeniurus 夜裡在縫隙、30 公分以下的全部包黏液繭；但同屬 S. rubroviolaceus 從不包繭——屬內不一致。本種（最大約 30 公分）沒有專門紀錄；Pickholtz 等 2023 紅海研究說多數種只是「有時」包繭，全文讀不到",
+  "cocoon": {
+   "who": "all",
+   "text": "小個體會包",
+   "level": "genus",
+   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+   "note": "Hobson 1974：同屬 Scarus taeniurus 夜裡在縫隙、30 公分以下的全部包黏液繭；但同屬 S. rubroviolaceus 從不包繭——屬內不一致。本種（最大約 30 公分）沒有專門紀錄；Pickholtz 等 2023 紅海研究說多數種只是「有時」包繭，全文讀不到"
+  }
  },
  "n32_yellowbarparrot": {
-  "mode": "cocoon",
+  "mode": "crevice",
   "time": "night",
-  "where": "夜裡躲進礁石縫隙或岩棚下，包黏液繭睡",
+  "where": "夜裡躲進礁石縫隙或岩棚下",
   "level": "genus",
   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf ; https://www.whatsthatfish.com/fish/yellowbarred-parrotfish/1770",
-  "note": "whatsthatfish 本種頁標「睡在黏液繭裡」，但它在纖鸚鯉頁也用同一段鸚哥魚通用文字，不像本種專門觀察；Hobson 1974 同屬 S. taeniurus 小個體全部包繭、S. rubroviolaceus 從不包。本種沒找到野外專門紀錄。群性：只查到鸚哥魚通用「後宮群」說法，不填"
+  "note": "whatsthatfish 本種頁標「睡在黏液繭裡」，但它在纖鸚鯉頁也用同一段鸚哥魚通用文字，不像本種專門觀察；Hobson 1974 同屬 S. taeniurus 小個體全部包繭、S. rubroviolaceus 從不包。本種沒找到野外專門紀錄。群性：只查到鸚哥魚通用「後宮群」說法，不填",
+  "cocoon": {
+   "who": "all",
+   "text": "會包",
+   "level": "genus",
+   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf ; https://www.whatsthatfish.com/fish/yellowbarred-parrotfish/1770",
+   "note": "whatsthatfish 本種頁標「睡在黏液繭裡」，但它在纖鸚鯉頁也用同一段鸚哥魚通用文字，不像本種專門觀察；Hobson 1974 同屬 S. taeniurus 小個體全部包繭、S. rubroviolaceus 從不包。本種沒找到野外專門紀錄。群性：只查到鸚哥魚通用「後宮群」說法，不填"
+  }
  },
  "n32_marbledparrot": {
   "mode": "unknown",
@@ -5533,7 +5612,14 @@
   "where": "礁石洞穴裡或珊瑚岩棚下",
   "level": "species",
   "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/humphead-wrasse",
-  "note": "佛州自然史博物館：成魚白天在礁上游，夜裡在洞穴和珊瑚岩棚下休息"
+  "note": "佛州自然史博物館：成魚白天在礁上游，夜裡在洞穴和珊瑚岩棚下休息",
+  "cocoon": {
+   "who": "unknown",
+   "text": "沒查到",
+   "level": "species",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6206199/",
+   "note": "夜間捕魚的研究（PMC6206199）記了牠單獨睡在洞和縫裡，沒提到繭"
+  }
  },
  "ctrig": {
   "mode": "crevice",
@@ -5747,9 +5833,16 @@
   "mode": "crevice",
   "time": "night",
   "where": "結束清潔站工作後鑽進礁石或珊瑚縫裡",
-  "level": "genus",
-  "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "Hobson 1972/1974：同屬 Labroides phthirophagus 夜裡躲進礁縫；沒找到來源說裂唇魚會包黏液繭，所以不填 cocoon"
+  "level": "species",
+  "source": "https://www.whatsthatfish.com/species/bluestreak-cleaner-wrasse ; https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+  "note": "What's That Fish 本種頁：睡在岩石或珊瑚的縫裡；Hobson 1974：同屬 L. phthirophagus 夜裡也躲礁縫。ADW 寫鑽進沙裡，其他來源都是縫隙，不採用",
+  "cocoon": {
+   "who": "all",
+   "text": "會包（幾成沒查到）",
+   "level": "species",
+   "source": "https://www.livescience.com/8979-mucus-cocoons-protect-fish-parasites.html ; https://nagoyaaqua.jp/study/column/29839/ ; https://animaldiversity.org/accounts/Labroides_dimidiatus/",
+   "note": "Grutter 看過牠早上啄自己的舊繭；名古屋港水族館在缸裡撿到牠早上脫下的繭；江之島水族館、ADW（引 Roughley 1951）也寫會。俄勒岡海岸水族館寫「有時」；沒查到成魚幼魚有沒有差別"
+  }
  },
  "remora": {
   "mode": "unknown",
@@ -7605,7 +7698,14 @@
   "where": "夜裡安靜躺在礁縫裡",
   "level": "species",
   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
-  "note": "Hobson 1974：夜間安靜躺在礁縫中。"
+  "note": "Hobson 1974：夜間安靜躺在礁縫中。",
+  "cocoon": {
+   "who": "unknown",
+   "text": "沒查到",
+   "level": "species",
+   "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+   "note": "Hobson 1974 記了牠的睡處，沒提到繭"
+  }
  },
  "axilspot": {
   "mode": "crevice",
@@ -7968,12 +8068,19 @@
   "note": "澳洲魚類資料庫：本種白天躲在洞、縫、岩棚下；維基也寫在石頭或珊瑚下照不到光的地方休息"
  },
  "bicolorcleaner": {
-  "mode": "cocoon",
+  "mode": "crevice",
   "time": "night",
-  "where": "夜裡可能包黏液繭睡",
+  "where": null,
   "level": "species",
   "source": "https://en.wikipedia.org/wiki/Labroides_bicolor",
-  "note": "維基：夜裡「可能」睡在黏液繭裡；同屬 L. phthirophagus 在 Hobson 1974 是躲在礁縫。"
+  "note": "維基：夜裡「可能」睡在黏液繭裡；同屬 L. phthirophagus 在 Hobson 1974 是躲在礁縫。",
+  "cocoon": {
+   "who": "all",
+   "text": "可能會包",
+   "level": "species",
+   "source": "https://en.wikipedia.org/wiki/Labroides_bicolor",
+   "note": "維基：夜裡「可能」睡在黏液繭裡；同屬 L. phthirophagus 在 Hobson 1974 是躲在礁縫。"
+  }
  },
  "rockmover": {
   "mode": "bury",

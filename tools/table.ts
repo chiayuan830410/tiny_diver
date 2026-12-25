@@ -2,7 +2,7 @@
 // 每一欄只有一個來源，要改就改來源再重跑，不要手改表：
 //   順序、中文名、金額、暫時不出現  ← src/species.ts、src/parked.ts
 //   學名、體型、深度、棲地、食物、群性、對人、其他習性、遊戲裡的規則  ← tools/info/info.json
-//   日夜  ← tools/diel/diel.json      睡覺方式、睡覺時間  ← tools/sleep/sleep.json
+//   日夜  ← tools/diel/diel.json      睡覺方式、黏液繭、睡覺時間  ← tools/sleep/sleep.json
 //   顏色變化  ← research/looks/colors-*.json（重畫時逐種查的）
 //   分組  ← tools/scope/keep.json（遊戲裡的 200 種和分組）
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -11,7 +11,7 @@ import { lookup, num, readJson, keepGroups } from './format.ts';
 type Text = string | null | undefined;
 type Info = Partial<Record<'sci' | 'size' | 'depth' | 'depth_usual' | 'habitat' | 'diet' | 'social' | 'human' | 'other' | 'raw' | 'iucn' | 'rules', string | null>>;
 type Diel = { key: string; act: string; conf?: string; day_visible?: boolean | null };
-type Sleep = { mode: string; time?: Text; where?: Text; level?: Text };
+type Sleep = { mode: string; time?: Text; where?: Text; level?: Text; cocoon?: { text: string; level: string } };
 type Look = { key: string; changes: string[]; note?: Text; drawn?: Text };
 const byKey = <T extends { key: string }>(list: T[]) => new Map(list.map(x => [x.key, x]));
 
@@ -24,7 +24,7 @@ const SP = [...readFileSync('src/species.ts', 'utf8').matchAll(/^\s*\{ key: '([^
 
 const CHANGE = { fast: '很快變色', daynight: '白天和晚上不同', age: '幼體和成體不同', sex: '雌雄不同', morphs: '有不同的體色型' };
 const CONF: Record<string, string> = { high: '資料有寫', family: '照科的習性', low: '沒有資料' };
-const MODE = { rest: '貼著礁石或海床', crevice: '鑽進洞或縫隙', cocoon: '包黏液繭', bury: '鑽進沙裡', swim: '不停下來，一直游', attached: '固著不動', unknown: '沒查到' };
+const MODE = { rest: '貼著礁石或海床', crevice: '鑽進洞或縫隙', bury: '鑽進沙裡', swim: '不停下來，一直游', attached: '固著不動', unknown: '沒查到' };
 const TIME: Record<string, string> = { night: '晚上', day: '白天', none: '不睡', unknown: '沒查到' };
 const LEVEL: Record<string, string> = { species: '這一種', genus: '同屬', family: '同科' };
 
@@ -35,12 +35,12 @@ function diel(key: string): string {
   return when + '｜' + (CONF[x.conf ?? ''] ?? '');
 }
 
-function sleep(key: string): [string, string] {
+function sleep(key: string): [string, string, string] {
   const x = SLEEP[key];
-  if (!x) return ['沒查到', '沒查到'];
+  if (!x) return ['沒查到', '沒查到', '沒查到'];
   const level = LEVEL[x.level ?? ''];
   const basis = level ? `（依據：${level}）` : x.mode !== 'unknown' ? '（還沒逐種查證）' : '';
-  return [lookup(MODE, x.mode) + (x.where ? '：' + x.where : '') + basis, TIME[x.time ?? ''] ?? '沒查到'];
+  return [lookup(MODE, x.mode) + (x.where ? '：' + x.where : '') + basis, x.cocoon ? `${x.cocoon.text}（依據：${lookup(LEVEL, x.cocoon.level)}）` : '沒查到', TIME[x.time ?? ''] ?? '沒查到'];
 }
 
 // 會怎麼變｜查到的內容｜圖畫的是哪一個樣子。沒有任何一種變化的，照查到的內容寫（多半是「沒查到」，不寫成不會變）
@@ -55,7 +55,7 @@ const cell = (v: Text) => (v || '—').replace(/\|/g, '／').replace(/\n/g, ' ')
 
 // 遊戲裡只有 200 種（2026-12-25 Ken）：名單和分組在 tools/scope/keep.json
 const KEEP = keepGroups();
-const HEAD = ['編號', '分組', '生物', '學名', '體型', '深度', '棲地', '食物', '群性', '對人', '日夜', '睡覺方式', '睡覺時間', '其他習性', '顏色變化', '遊戲裡的規則', '金額（萬）'];
+const HEAD = ['編號', '分組', '生物', '學名', '體型', '深度', '棲地', '食物', '群性', '對人', '日夜', '睡覺方式', '黏液繭', '睡覺時間', '其他習性', '顏色變化', '遊戲裡的規則', '金額（萬）'];
 const rows = SP.map(({ key, name, fine }, n) => {
   const i = INFO[key] ?? {};
   const depth = i.depth_usual ? (i.depth ? i.depth + '；' : '') + '通常 ' + i.depth_usual : cell(i.depth);
