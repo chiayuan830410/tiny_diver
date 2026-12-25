@@ -1,8 +1,10 @@
 // 畫面用的狀態：每個玩家（包含房主自己）都是收到快照後更新這裡，render.ts 只看這裡畫圖。
-import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT, NET_FISH_DELAY, NET_CLOCK_DECAY, JUMP_SNAP } from '../rules.js';
+import { AIR_START, DIVER_SPLASH, DPV_SCORE, DPV_T, SURF_T, FINE_TXT, NET_FISH_DELAY, NET_CLOCK_DECAY, JUMP_SNAP } from '../rules.js';
 import { coachY } from '../terrain.js';
 import { clamp, fmt } from '../util.js';
 import { Player, PH, GEvent } from '../sim/types.js';
+import { Splash, splashFrom } from '../sim/impact.js';
+import { SPECIES } from '../species.js';
 import { reconcile } from './predict.js';
 import { Snap, CreatureSnap } from '../sim/snapshot.js';
 import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from './audio.js';
@@ -29,7 +31,7 @@ export const S = {
   divers: new Map<string, ViewDiver>(),
   cr: [] as ViewCreature[], crMap: new Map<number, ViewCreature>(),
   pops: [] as Pop[], inks: [] as { x: number; y: number; age: number }[], bites: [] as { x: number; y: number; age: number }[],
-  splashes: [] as { x: number; y: number; age: number; k: number }[],   // k：水花大小（潛水員入水是 1）
+  splashes: [] as { x: number; y: number; age: number; k: Splash }[],   // k：水花多高多寬（像素）、幾秒
   blows: [] as { x: number; sp: number; dir: number; age: number }[],   // 鯨豚換氣的噴氣
   snapT: 0, snapDt: 66,
   hostOff: null as number | null,   // 房主的遊戲時間（毫秒）減掉這邊的時鐘；加入的人收到帶時間的快照才有，房主自己是 null
@@ -109,12 +111,12 @@ export function applySnap(s: Snap): void {
 /** 事件（摸到、罰款、水花…）。加入的人從可靠通道另外收，房主自己的跟著快照來 */
 export function applyEvents(ev: GEvent[]): void {
   const now = performance.now();
-  // 事件：['t' 摸到 | 'c' 被抓 | 'f' 罰錢 | 'h' 受傷 | 'v' 水推 | 'k' 墨汁 | 'e' 被吃 | 's' 入水, 誰, x, y, ...]
+  // 事件：['t' 摸到 | 'c' 被抓 | 'f' 罰錢 | 'h' 受傷 | 'v' 水推 | 'k' 墨汁 | 'e' 被吃 | 's' 水花（生物的後面還有怎麼落，見 sim/impact.ts）, 誰, x, y, ...]
   for (const e of ev) {
     const kind = e[0], who = e[1], x = +e[2], y = +e[3], mine = who === S.myId;
     if (kind === 'k') { S.inks.push({ x, y, age: 0 }); continue; }
     if (kind === 'e') { S.bites.push({ x, y, age: 0 }); continue; }
-    if (kind === 's') { S.splashes.push({ x, y, age: 0, k: +(e[4] ?? 1) }); sfx.splash(); continue; }
+    if (kind === 's') { S.splashes.push({ x, y, age: 0, k: e.length > 4 ? splashFrom(e, SPECIES) : DIVER_SPLASH }); sfx.splash(); continue; }
     if (kind === 'n') { S.pops.push({ x, y, txt: '130 bar，回頭！', col: '#ffe14d', age: 0 }); S.turnAt = now; sfx.bell(); continue; }   // 岸潛：折返的提示
     if (kind === 'b') { S.blows.push({ x, sp: +e[4], dir: +e[5] || 1, age: 0 }); continue; }   // 鯨豚換氣噴出的水氣（沒有聲音）
     if (kind === 'v') { S.pops.push({ x, y, txt: `${e[5] ? '全隊' : ''}賺到 ${fmt(+e[4] * DPV_SCORE)}！水推 ${DPV_T} 秒`, col: '#7dff7d', age: 0 }); if (mine) sfx.dpv(); continue; }

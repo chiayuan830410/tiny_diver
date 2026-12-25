@@ -2,6 +2,7 @@ import { DEPTHS } from './depths.js';
 import { DIEL } from './diel.js';
 import { PARKED } from './parked.js';
 import { SLEEP } from './sleep.js';
+import { IMPACTS, Impact } from './impacts.js';
 import { ART, LookArt } from './art.js';
 import { DEN_OUT, ART_CELL, BODY_CORE, SWIM_STEP, SWIM_CYCLE, o } from './rules.js';
 
@@ -62,6 +63,7 @@ export interface Species {
   prey?: { keys: string[]; reach: number; speed: number; cd: [number, number]; seek?: number; night?: boolean };   // 吃誰；reach：鼻子前面多遠內的會去咬（像素，從身體前端量，不是從中心）；seek 是會被多遠的魚群吸引；night：只在夜潛獵食
   school?: School;
   leap?: LeapKind;              // 會跳出水面，怎麼跳（軌跡在 rules.ts 的 LEAPS）
+  impact?: Impact;              // 會跳的都有：體重和怎麼落水（資料在 impacts.ts；水花由 sim/impact.ts 算）
   fluke?: number;               // 換完氣下潛時舉尾的機率；有這一欄的換氣時身體會跟著游的方向斜
   leapWith?: number;            // 成群的：去跳的時候帶幾隻附近的同伴一起跳
   pec?: number;                 // 躍身時甩出來的長胸鰭，長度佔身長的比例
@@ -407,6 +409,8 @@ export const SPECIES: Species[] = DATA.map((d, i) => {
   if (PARKED.has(s.key)) s.parked = true;
   s.act = DIEL[s.key] ?? 'both';
   s.sleep = SLEEP[s.key] ?? 'unknown';
+  s.impact = IMPACTS[s.key];
+  if (s.leap && !s.impact) throw new Error(`${s.key} 會跳，但 impacts.ts 沒有牠的落水資料`);
   if (DEPTHS[s.key]) { s.depth = DEPTHS[s.key]; if (s.spawn) { delete s.spawn.minY; delete s.spawn.maxY; } }   // 有深度資料的：以深度表為準，不再用各批自己寫的深度限制
   return s;
 });

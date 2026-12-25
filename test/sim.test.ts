@@ -1102,6 +1102,7 @@ test('上水面的路線是連續函式：換氣和每一種跳法，位置、�
     ['肚子拍水 阿氏前口蝠鱝', g => { const c = cruiser(g, 'manta', 150, -12); beginLeap(g, c); return c; }],
     ['直接跳 雨傘旗魚', g => { const c = cruiser(g, 'sail', 40, -26); beginLeap(g, c); return c; }],
     ['弧線跳 長吻飛旋海豚', g => { school(g, 'dolphin', o(300), o(30), 1); const c = g.cr[0]; c.y = o(30); beginLeap(g, c); return c; }],
+    ['弧線跳 虎鯨側面落水', g => { const c = addCreature(g, 'orca', o(300), o(60), { look: 0, vx: o(20) }); beginLeap(g, c); if (c.trip?.kind === 'leap') c.trip.landing = 0; return c; }],
     ['滑翔 大頭飛魚', g => { school(g, 'flying', o(300), o(14), 1); const c = g.cr[0]; c.y = o(25); beginLeap(g, c); return c; }],   // 固定從水面下 1.7 公尺起跳（太貼近水面的助跑不夠、跳不高）
   ];
   for (const [name, start] of cases) {
@@ -1143,6 +1144,59 @@ test('上水面的路線是連續函式：換氣和每一種跳法，位置、�
     if (st0 !== 'idle') assert.ok(Math.abs(c.y - y0) < o(3), name + '：回到原本的深度 ' + c.y.toFixed(1) + ' / ' + y0);
     assert.ok(top < (name.startsWith('換氣') ? Math.max(R.BREATH_TOP, c.hh - R.BREATH_OUT) + o(0.5) : 0), name + '：有到水面' + (name.startsWith('換氣') ? '' : '以上') + ' ' + top.toFixed(1));
   }
+});
+
+test('落水的衝擊：衝量、水花的高和時間照公式算（規格 8.4「落水的衝擊」）', async () => {
+  const { hitOf, splashOf } = await import('../dist/js/sim/impact.js' + V) as typeof import('../src/sim/impact.js');
+  const near = (got: number, want: number, what: string) => assert.ok(Math.abs(got / want - 1) < 0.02, `${what}：算出 ${got}，應該約 ${want}`);
+  // 手算的（公尺、秒、N·s）：[誰, 第幾種落水方式, 離水面最高, 水花高, 幾秒, 衝量]
+  const cases: [string, number, number, number, number, number][] = [
+    ['humpback', 0, 8.357, 4.178, 1.846, 169100],   // 頂端 0.63×16×sin56°；平均落下一半、U＝√(g×8.357)＝9.05、0.5×0.63×59300×9.05
+    ['orca', 0, 3.888, 1.944, 1.259, 9972],
+    ['orca', 1, 1.959, 0.196, 0.400, 1238],
+    ['dolphin', 0, 1.897, 0.948, 0.879, 225.7],
+    ['dolphin', 1, 1.897, 0.190, 0.393, 19.3],
+    ['manta', 0, 2.023, 1.011, 0.908, 917],
+    ['mahi', 0, 1.486, 0.149, 0.348, 0.89],
+    ['flying', 0, 0.589, 0.0589, 0.219, 0.0130],   // 長寬比 6.6 的長橢球，附加質量約 0.04
+  ];
+  for (const [key, i, top, high, dur, impulse] of cases) {
+    const s = SPECIES[SP[key]], h = hitOf(s, 0, i), k = splashOf(s, 0, i), name = s.name + ' ' + s.impact!.landings[i].entry;
+    near(h.top, top, name + ' 最高'); near(k.high, high, name + ' 水花高'); near(k.dur, dur, name + ' 秒'); assert.ok(Math.abs(h.impulse / impulse - 1) < 0.04, `${name} 衝量 ${h.impulse}`);
+    near(k.reach - k.half, 4 * k.high / Math.tan(R.SPLASH_ANGLE * Math.PI / 180), name + ' 水珠往外飛');
+    assert.ok(impulse <= h.mass * h.speed, name + '：傳給水的不超過身體的動量');
+    near(splashOf(s, 0, i, 0.5).high, high / 2, name + ' 只跳到一半高，水花也一半');
+    near(splashOf(s, 0, i, 1, true).high, top * R.SPLASH_C.head, name + ' 出水的水花照頭先算');
+  }
+  assert.ok(splashOf(SPECIES[SP.orca], 4, 0).high < splashOf(SPECIES[SP.orca], 0, 0).high * 0.4, '幼虎鯨照牠自己的身長算，水花小很多');
+  for (const s of SPECIES) if (s.leap) assert.ok(Math.abs(s.impact!.landings.reduce((a, L) => a + L.p, 0) - 1) < 1e-9, s.name + '：落水方式的比例加起來是 1');
+  assert.deepEqual(SPECIES.filter(s => s.impact && !s.leap).map(s => s.name), [], '不會跳的沒有落水資料');
+});
+
+test('落水的水花：出水、入水各一個事件，加入的人從事件算出同一個水花；海豚兩種落水方式照比例出現（規格 8.4）', async () => {
+  const { beginLeap, tripPose } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
+  const { splashFrom, splashOf } = await import('../dist/js/sim/impact.js' + V) as typeof import('../src/sim/impact.js');
+  const s = SPECIES[SP.dolphin], n = [0, 0];
+  for (let i = 0; i < 400; i++) {
+    const g = mk(); g.seed = 0; g.cr.length = 0;
+    const c = addCreature(g, 'dolphin', o(300), o(30), { look: 0, vx: o(20) }); assert.ok(beginLeap(g, c));
+    const tr = c.trip!; assert.ok(tr.kind === 'leap'); n[tr.landing]++;
+    if (n[tr.landing] > 1) continue;
+    const T = 2 * tr.tw + tr.T, nose = tripPose(s, { ...tr, t: tr.tw + tr.T })[0];
+    if (s.impact!.landings[tr.landing].entry === 'head') assert.ok(nose > 0.4, '頭先入水：頭朝下 ' + nose); else assert.ok(Math.abs(nose) < 0.05, '側面落水：身體放平 ' + nose);
+    const ev: (string | number)[][] = []; me(g).x = g.coach.x = c.x;
+    for (let j = 0; j < T * 30 + 2; j++) { stepGame(g, DT); ev.push(...g.ev.filter(e => e[0] === 's')); g.ev.length = 0; }
+    assert.equal(ev.length, 2, '出水、入水各一個');
+    const wire = JSON.parse(JSON.stringify(ev)) as (string | number)[][], land = splashFrom(wire[1], SPECIES), want = splashOf(s, 0, tr.landing);
+    assert.ok(JSON.stringify(ev[1]).length < 40, '事件很小 ' + JSON.stringify(ev[1]));
+    assert.ok(Math.abs(land.high - want.high * R.CREATURE_PXM) < 1 && Math.abs(land.dur - want.dur) < 0.01, '從事件算出來的跟房主一樣，用生物的尺（1 公尺 125 像素）');
+    assert.ok(Math.abs(splashFrom(wire[0], SPECIES).high - splashOf(s, 0, 1).high * R.CREATURE_PXM) < 1, '不管這次怎麼落水，出水的水花都跟頭先入水一樣高');
+  }
+  assert.ok(Math.abs(n[0] / 400 - s.impact!.landings[0].p) < 0.08, '側面落水的比例 ' + n);
+  // 離水面很近才起跳：衝不到全速，跳得低，水花也小
+  const g = mk(); g.seed = 0; const c = addCreature(g, 'flying', o(300), o(9.5), { look: 0, vx: o(20) }); g.cr = [c]; assert.ok(beginLeap(g, c)); me(g).x = g.coach.x = c.x;
+  const ev: (string | number)[][] = []; run(g, 3, () => { ev.push(...g.ev.filter(e => e[0] === 's')); g.ev.length = 0; });
+  assert.ok(+ev[0][7] > 0 && +ev[0][7] < 100, '力道不到全力 ' + JSON.stringify(ev));
 });
 
 test('船潛的地圖往左也有地形：礁石、小地形、大地形都跟右邊差不多（規格 9）', () => {

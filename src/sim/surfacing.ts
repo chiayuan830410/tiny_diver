@@ -2,13 +2,14 @@
 // 身體的姿勢（斜幾度、翻面、彎多少）也由同一條路線算。規格 8.4「上水面的路線」。
 import {
   SURFACE_Y, BREATH_T, BREATH_V, BREATH_V_FAST, REST_DRIFT, SKIM_T, LEAPS, LEAP_AGAIN, LEAP_ROOM, LEAP_RETRY, CLEAR_DT, LEAP_RUN_MIN,
-  POSE_DT, POSE_EDGE, BEND_MAX, BREATH_FOLLOW, FLUKE_TILT, FLUKE_PART, FLAP_DEPTH, BREACH_ARCH, SPLASH_BODY, SPLASH_MAX, SPLASH_OUT,
+  POSE_DT, POSE_EDGE, BEND_MAX, BREATH_FOLLOW, FLUKE_TILT, FLUKE_PART, FLAP_DEPTH, BREACH_ARCH,
   WATER_LINE, BREATH_TOP, BREATH_OUT, TRIP_MIN_V, TRIP_MIN_T, VX_STILL,
 } from '../rules.js';
 import { SPECIES, Species } from '../species.js';
 import { groundY, solidAt } from '../terrain.js';
 import { clamp, randIn, r1, rnd } from '../util.js';
 import { Game, Creature, Trip, BreathTrip, LeapTrip } from './types.js';
+import { splashEvent } from './impact.js';
 import { restY, settle, tooShallow, terrainBox } from './creatures.js';
 
 const Y_WATER = SURFACE_Y + WATER_LINE;   // 水面線：身體中心過這條線算出水、入水
@@ -70,6 +71,7 @@ export function tripPose(s: Species, tr: Trip): [number, number, number] {
     const tilt = t < tr.tw ? follow : t < tr.tw + tr.T ? exit + (L.back - exit) * S(air) : L.back * (1 - S(sink));
     return [tilt, Math.cos(phi), -BREACH_ARCH * sin2(phi / 2)];
   }
+  if (s.impact!.landings[tr.landing].entry === 'side') return [t < tr.tw ? follow : heading(tr, tr.tw - 1e-6) * (1 - S(air)), 1, 0];   // 有兩種落水方式的（弧線跳）這次側面落水：不低頭往下栽，空中慢慢放平，整片拍下去
   const squash = L.turns ? Math.cos(2 * Math.PI * L.turns * air) : L.flaps ? 1 - FLAP_DEPTH * sin2(Math.PI * L.flaps * air) : 1;
   return [(L.follow ?? 1) * follow, squash, (L.bend ?? 0) * curve];
 }
@@ -103,14 +105,23 @@ export function beginBreath(g: Game, c: Creature, fast = false, toward?: number)
 
 /** 正在跳而且身體在水面上：這段摸不到（水裡的助跑和落水之後摸得到） */
 export const airborne = (c: Creature): boolean => c.st === 'leap' && c.y < Y_WATER;
+/** 這一次怎麼落水：照 impacts.ts 的比例抽 */
+function pickLanding(s: Species): number {
+  const all = s.impact!.landings;
+  if (all.length === 1) return 0;
+  let r = rnd();
+  const i = all.findIndex(L => (r -= L.p) < 0);
+  return i < 0 ? all.length - 1 : i;
+}
 /** 開始跳出水面：從現在的深度走整條跳的路線。走不通回傳 false */
 export function beginLeap(g: Game, c: Creature): boolean {
   const s = SPECIES[c.sp], L = LEAPS[s.leap!], m = motion(c, s), depth = Math.max(c.y - Y_WATER, TRIP_MIN_V);
   const tw = Math.max(3 * depth * L.T / (4 * L.h), LEAP_RUN_MIN), u = 3 * depth / tw;   // 助跑至少要這麼久；離水面太近就衝不到全速，跳得比較低
   if (c.cruise && (g.seed < 0 || groundY(g.seed, c.x) <= c.y + LEAP_ROOM)) return false;   // 單獨巡游的：岸潛不跳，腳下的水要夠深
-  const make = (dir: number): LeapTrip => ({ kind: 'leap', t: 0, x0: c.x, y0: c.y, dir, v0: m.v0, V: L.vx, u, grav: 2 * u / L.T, depth, tw, T: L.T });
+  const make = (dir: number): LeapTrip => ({ kind: 'leap', t: 0, x0: c.x, y0: c.y, dir, v0: m.v0, V: L.vx, u, grav: 2 * u / L.T, depth, tw, T: L.T, landing: 0 });
   const tr = [make(m.dir), make(-m.dir)].find(k => clear(g, c, k));
   if (!tr) return false;
+  tr.landing = pickLanding(s);
   c.trip = tr; c.st = 'leap';
   return true;
 }
@@ -128,8 +139,8 @@ export function leapNow(g: Game, c: Creature, dt: number): boolean {
   return true;
 }
 
-/** 這一種用這種跳法落水的水花大小（潛水員入水是 1） */
-const splashSize = (c: Creature): number => Math.min(Math.sqrt(c.hw * c.hh) / SPLASH_BODY * LEAPS[SPECIES[c.sp].leap!].splash, SPLASH_MAX);
+/** 這一次跳的力道：高度是全力跳的幾成。離水面太近起跳的衝不到全速，水花也跟著小 */
+const leapPower = (s: Species, tr: LeapTrip): number => { const L = LEAPS[s.leap!]; return Math.min(1, (tr.u * L.T / (4 * L.h)) ** 2); };
 
 /** 沿著路線走一拍；經過路線上的時刻就發生對應的事（噴氣、重新計時、水花）；走完回到原本的游動 */
 export function stepTrip(g: Game, c: Creature, dt: number): void {
@@ -138,8 +149,7 @@ export function stepTrip(g: Game, c: Creature, dt: number): void {
     if (passed(tr.tu) && s.blow) g.ev.push(['b', 0, r1(c.x), 0, c.sp, tr.dir]);
     if (passed(tr.tu + tr.hold) && s.breath) c.air = randIn(s.breath);
   } else {
-    if (passed(tr.tw)) g.ev.push(['s', 0, r1(c.x), 0, r1(splashSize(c) * SPLASH_OUT)]);
-    if (passed(tr.tw + tr.T)) g.ev.push(['s', 0, r1(c.x), 0, r1(splashSize(c))]);
+    for (const [when, leaving] of [[tr.tw, true], [tr.tw + tr.T, false]] as const) if (passed(when)) g.ev.push(splashEvent(tripAt(tr, when)[0], c.sp, c.look, tr.landing, leapPower(s, tr), leaving));
   }
   tr.t += dt;
   const [x, y, fv] = tripAt(tr, tr.t);
