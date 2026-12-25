@@ -1,17 +1,17 @@
 import { DEPTHS } from './depths.js';
 import { DIEL } from './diel.js';
 import { PARKED } from './parked.js';
-import { SLEEP } from './sleep.js';
+import { SLEEP, COCOON } from './sleep.js';
 import { IMPACTS, Impact } from './impacts.js';
 import { ART, LookArt } from './art.js';
 import { DEN_OUT, ART_CELL, BODY_CORE, SWIM_STEP, SWIM_CYCLE, o } from './rules.js';
 
 /** 怎麼跳出水面：張開胸鰭滑翔（飛魚）｜直接跳（鶴鱵）｜旋轉跳（飛旋海豚）｜直上直下肚子拍水（蝠鱝）｜躍身擊浪（大翅鯨） */
 export type LeapKind = 'glide' | 'jump' | 'spin' | 'flop' | 'breach' | 'arc';
-/** 怎麼睡：貼著礁石或海床｜鑽進洞和縫隙｜包黏液繭｜鑽進沙裡｜不停下來一直游｜本來就固著不動｜沒查到 */
-export type SleepMode = 'rest' | 'crevice' | 'cocoon' | 'bury' | 'swim' | 'attached' | 'unknown';
+/** 怎麼睡：貼著礁石或海床｜鑽進洞和縫隙｜鑽進沙裡｜不停下來一直游｜本來就固著不動｜沒查到 */
+export type SleepMode = 'rest' | 'crevice' | 'bury' | 'swim' | 'attached' | 'unknown';
 /** 夜潛時，白天活動的生物照睡法分成：睡在底上看得到｜看不到（不出現）｜照常活動 */
-export const NIGHT_OF: Record<SleepMode, 'asleep' | 'absent' | 'active'> = { rest: 'asleep', crevice: 'asleep', cocoon: 'asleep', unknown: 'asleep', bury: 'absent', swim: 'active', attached: 'active' };
+export const NIGHT_OF: Record<SleepMode, 'asleep' | 'absent' | 'active'> = { rest: 'asleep', crevice: 'asleep', unknown: 'asleep', bury: 'absent', swim: 'active', attached: 'active' };
 // 每種生物一筆資料（下一版留下的 200 種；沒留下的在 tools/species-dropped.ts）。要調整習性，只改這個檔；圖和大小在 art.ts。
 // 這個檔裡的距離和速度是上一版的像素（畫面 320 × 180 那時調的），載入時照 rules.ts 的 OLD_PX 換算成現在的像素（下面的 toPx）。
 // 這裡只定義「單隻」的樣子和習性；魚群、魚球、風暴都不是另外定義的，是很多隻照 school 參數各自游出來的結果（見 sim/boids.ts）。
@@ -44,8 +44,9 @@ const WHALE = { air: 2.85, nose: 10, roll: true }, DOLPHIN = { air: 1, nose: 10,
 const WHALE_EXHALE = 1.9;
 
 /** 一個樣子：art.ts 的圖，加上從圖算出來的大小。w、h：整張圖的像素；hw、hh：身體的半寬、半高（像素，bodyBox）；
- *  ox、oy：整張圖的中心在身體中心的右邊、下面幾像素（朝右時；朝左時 ox 反過來）。生物的位置 (x, y) 是身體的中心 */
-export interface Look extends LookArt { w: number; h: number; hw: number; hh: number; ox: number; oy: number }
+ *  ox、oy：整張圖的中心在身體中心的右邊、下面幾像素（朝右時；朝左時 ox 反過來）。生物的位置 (x, y) 是身體的中心；
+ *  cocoon：這個樣子睡覺時包黏液繭（資料在 sleep.ts） */
+export interface Look extends LookArt { w: number; h: number; hw: number; hh: number; ox: number; oy: number; cocoon?: boolean }
 
 export interface Species {
   key: string;
@@ -423,6 +424,9 @@ export const SPECIES: Species[] = DATA.map((d, i) => {
   if (PARKED.has(s.key)) s.parked = true;
   s.act = DIEL[s.key] ?? 'both';
   s.sleep = SLEEP[s.key] ?? 'unknown';
+  const who = COCOON[s.key] ?? [];
+  if (who === 'all') for (const L of looks) L.cocoon = true;
+  else for (const id of who) { const L = looks.find(l => l.id === id); if (!L) throw new Error(`${s.key} 沒有 ${id} 這個樣子（sleep.json 的 cocoon.who）`); L.cocoon = true; }
   s.impact = IMPACTS[s.key];
   if (s.gasp && looks.some(L => !L.blowhole)) throw new Error(`${s.key} 用肺呼吸，但有樣子沒標呼吸孔（圖檔的 blowhole）`);
   if (s.leap && !s.impact) throw new Error(`${s.key} 會跳，但 impacts.ts 沒有牠的落水資料`);

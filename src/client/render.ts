@@ -2,7 +2,7 @@
 // 生物、潛水員、教練是新畫的圖（一格 ART_CELL 像素），直接畫在畫面上；海、礁石、沙地在 backdrop.ts；還沒重畫的大片背景在 oldart.ts 的小畫布上畫好再放大貼上來；
 // 還沒重畫的小東西（水推、蓄力條、驚嘆號、泡泡、墨汁、飼料、浮力袋）用 old() 照上一版的像素放大畫。
 import { VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, INK_T, INK_R, COLORS, DIVER_HW, SURFACE_Y, LEAPS, NIGHT_TILT, MOUTH_PERIOD,
-  ART_CELL as C, COACH_HW, COACH_HH, COACH_BODY, CAMO_R, STAND_FEET, BOAT_X, SPLASH_ART as SA, o } from '../rules.js';
+  ART_CELL as C, COACH_HW, COACH_HH, COACH_BODY, CAMO_R, STAND_FEET, BOAT_X, SPLASH_ART as SA, COCOON_ART, o } from '../rules.js';
 import { SPECIES, SP, denOut, Look, swimFrame } from '../species.js';
 import { landmark, ZONE, solidAt, Landmark, denFace } from '../terrain.js';
 import { clamp, hash } from '../util.js';
@@ -16,7 +16,7 @@ import { drawBlows } from './blow.js';
 import { predictMe } from './predict.js';
 import { stepLift, stillLeaping } from './leapcam.js';
 import { ctx, view, label, place, fade, pruneLabels, beginFrame } from './view.js';
-import { lookSprites, rolled, Sprite, Person, DIVERS, COACH, BUBBLES, AT, CLAM_SHUT } from './sprites.js';
+import { lookSprites, cocoonSprite, rolled, Sprite, Person, DIVERS, COACH, BUBBLES, AT, CLAM_SHUT } from './sprites.js';
 import { K, openLow, blitLow, FLOOR, TALLEST, drawSky, drawGrowth, drawBeach, drawBoatAt, drawNight, standing, pickupX } from './oldart.js';
 import { drawBackdrop } from './backdrop.js';
 import { Swell, stepSwell, swellRow, floatLift, bodyLift } from './swell.js';
@@ -164,8 +164,8 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
     }
     else if (camo) { ctx.globalAlpha = 0.22; put(img, px, py); ctx.globalAlpha = 1; }
     else put(img, px, py);
-    if (look === LOOK.SLEEP) {   // 睡覺：鸚哥魚包在黏液繭裡；每隻偶爾冒一個小小的 z
-      if (S1.sleep === 'cocoon') { ctx.fillStyle = '#dff6ff38'; ctx.fillRect(px - 2 * C, py - 2 * C, w + 4 * C, h + 4 * C); ctx.fillStyle = '#ffffff70'; ctx.fillRect(px - C, py - 2 * C, w + 2 * C, C); ctx.fillRect(px - 2 * C, py - C, C, h + 2 * C); }
+    if (look === LOOK.SLEEP) {   // 睡覺：會包黏液繭的樣子包在繭裡；每隻偶爾冒一個小小的 z
+      if (L.cocoon) { const b = cocoonSprite(sp, q[6]), g = COCOON_ART.gap * C; put(f < 0 ? b.l : b.r, px - g, py - g); }
       if (Math.floor(t * 0.7 + id * 0.37) % 4 === 0) { const Z = old(px + w, py); Z(0, -4, 3, 1, '#ffffffb0'); Z(1, -3, 1, 1); Z(0, -2, 3, 1); }
     }
     if (look === LOOK.CLEAN && Math.floor(t * 4 + id) % 2) { ctx.fillStyle = '#ffffffd0'; ctx.fillRect(px + (id % s.w) * C, py - 2 * C, C, C); ctx.fillRect(px + ((id * 7) % s.w) * C, py + h + C, C, C); }   // 正在被清潔：身邊閃小亮點
