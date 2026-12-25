@@ -107,6 +107,12 @@ test('沒有留下的物種不再被提到：生成表、日夜、睡法、深�
   for (const f of ['depths.js', 'diel.js', 'sleep.js', 'parked.js']) { const mod = await import('../dist/js/' + f + V) as Record<string, object>; for (const table of Object.values(mod)) for (const k of table instanceof Set ? table : Object.keys(table)) assert.ok(k in SP, `${f} 裡的 ${k} 不在名單裡`); }
 });
 
+test('物種資料的文字不寫死圖有幾像素：大小只看圖和「體型」欄，圖重畫後文字才不會過期（規格 8.5「生物畫多大」）', () => {
+  const info = JSON.parse(readFileSync(new URL('../tools/info/info.json', import.meta.url), 'utf8')) as Record<string, Record<string, string | null>>;
+  const stale = Object.entries(info).flatMap(([key, fields]) => Object.entries(fields).filter(([, text]) => /像素|\d ?px/.test(text ?? '')).map(([field]) => `${key}.${field}`));
+  assert.deepEqual(stale, []);
+});
+
 test('金額顯示和距離加成', () => {
   assert.equal(fmt(300), '30萬'); assert.equal(fmt(5), '5千'); assert.equal(fmt(-10), '−1萬');
   assert.deepEqual([0.5, 1, 3, 5, 7.5, 10, 12].map(m => bonusMult(m, R.BONUS_PTS)), [5, 5, 4, 3, 2, 1, 1]);
