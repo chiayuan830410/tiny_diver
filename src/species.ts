@@ -268,7 +268,7 @@ const DATA: SpeciesData[] = [
   { key: 'bicolor', name: '斑點鯨鸚哥魚', fine: 30, move: 'hover', react: 'flee' },
   { key: 'moonwrasse', name: '新月錦魚', fine: 10, move: 'hover', react: 'flee' },
   { key: 'fiveline', name: '五線笛鯛', fine: 10, move: 'school', react: 'flee',
-    school: { n: [15, 300], nLog: [60, 0.5], sense: 32, sepR: 6, speed: 8, sep: 40, ali: 1.4, coh: 0.25, fear: 26, travel: 3, urge: 0.2, stay: 0.6 } },
+    school: { n: [1, 300], nLog: [10.5, 1.1], sense: 32, sepR: 6, speed: 8, sep: 40, ali: 1.4, coh: 0.25, fear: 26, travel: 3, urge: 0.2, stay: 0.6 } },
   { key: 'yface', name: '黃顱蓋刺魚', fine: 30, move: 'hover', react: 'flee' },
   // ---- 第六批：海葵魚、雀鯛、刺尾鯛（習性查證見 SPEC「第六批生物」） ----
   { key: 'clarkii', name: '克氏雙鋸魚', fine: 10, move: 'hover', react: 'hide', hideT: 3, spawn: { at: 'anem', p: 0.3, n: [2, 2], r: 3, dy: [11, 16] } },
