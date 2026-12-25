@@ -23,7 +23,7 @@ export function predictMe(now: number, dt: number): void {
   const reaching = A.rt > 0;
   d.ch = A.ch; d.ext = reaching ? reachExt(A.rt) * A.rl : 0;
   moveDiver(S.seed, P, i.dx, i.dy, diverSpeed(reaching, A.ch > 0, d.dpv > 0), dt, diverPush(S.blasts, P, P.t, t));
-  P.t = t; S.blasts = S.blasts.filter(b => t < b.at + b.k.life);
+  P.t = t; S.blasts = S.blasts.filter(b => t < b.until);
   P.hist.push({ t: now, x: P.x, y: P.y });
   while (P.hist.length && now - P.hist[0].t > HIST_MS) P.hist.shift();
   d.rx = P.x; d.ry = P.y;

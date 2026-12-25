@@ -6,7 +6,7 @@ import {
   BOAT_X, DECK_Y, DECK_LINE, ENTRY_LAND, ENTRY_GAP, ENTRY_WAIT, COACH_DESCENT, SHORE_LINE, GATHER_AIR,
 } from '../rules.js';
 import { coachY, coachTargetY, sandY, solidAt, shoreStartX, shoreStopX, shoreExitX } from '../terrain.js';
-import { randIn, r1, hash } from '../util.js';
+import { randIn, r1, hash, clamp } from '../util.js';
 import { Game, Diver, PH, Player, Result } from './types.js';
 import { coachDist, coachGo, chasing, mustering } from './coach.js';
 import { feedArrivals } from './spawn.js';
@@ -88,7 +88,7 @@ export function stepDive(g: Game, dt: number): void {
     } else if (g.ph === PH.DEPLOY) {
       if (g.dp < 1) g.dp = Math.min(1, g.dp + dt / DEPLOY_T);   // 先打浮力袋，袋子到水面後才上升
       else { c.y -= ASCENT_SPEED * dt; if (c.y <= STOP_DEPTH) { c.y = STOP_DEPTH; g.ph = PH.STOP; g.pt = STOP_T; feedArrivals(g); } }
-    } else if (g.ph === PH.STOP) { if ((g.pt -= dt) <= 0) g.ph = PH.ASCEND; }
+    } else if (g.ph === PH.STOP) { c.y += clamp(STOP_DEPTH - c.y, -ASCENT_SPEED * dt, ASCENT_SPEED * dt); if ((g.pt -= dt) <= 0) g.ph = PH.ASCEND; }
     else if (g.ph === PH.ASCEND) { c.y -= ASCENT_SPEED * dt; if (c.y <= SURFACE_Y) { c.y = SURFACE_Y; g.ph = PH.BOAT; g.pt = SURF_T; } }
     else if ((g.pt -= dt) <= 0) { g.pt = 0; g.over = true; }   // 船到了
   }

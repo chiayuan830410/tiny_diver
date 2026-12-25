@@ -1,6 +1,6 @@
 // 落水的衝擊（規格 8.4「落水的衝擊」）：一次落水只算一個衝量，水花、水面的波、水下的推力、小魚受驚都從它和落下的高度來。
 // 純函式，房主和加入的人共用：事件只送「誰、怎麼落」，每個人自己算出同一個水花。
-import { GRAVITY, WATER_RHO, SPLASH_C, SPLASH_ANGLE, SIDE_ADDED, RAY_AREA, CAVITY, CAVITY_DRAG, BUBBLE_RISE, CREATURE_PXM, PXM, WAVE_STEEP, WAVE_SHOAL, WAVE_SEEN, PUSH_SEEN, STARTLE_ACC, STARTLE_MIN_T, RAY_CHORD, FLOAT_FADE, BREATH_TOP, BREATH_OUT } from '../rules.js';
+import { GRAVITY, WATER_RHO, SPLASH_C, SPLASH_ANGLE, SIDE_ADDED, RAY_AREA, CAVITY, CAVITY_DRAG, BUBBLE_RISE, CREATURE_PXM, PXM, WAVE_STEEP, WAVE_SHOAL, WAVE_SEEN, PUSH_SEEN, OFF_CENTRE, SINK_DT, STARTLE_ACC, STARTLE_MIN_T, RAY_CHORD, FLOAT_FADE, BREATH_TOP, BREATH_OUT } from '../rules.js';
 import { Species } from '../species.js';
 import { clamp } from '../util.js';
 import { Landing } from '../impacts.js';
@@ -163,20 +163,71 @@ export function flowAt(k: Push, x: number, depth: number, t: number): [number, n
   const step = DRIFT.dT * Math.sqrt(k.a / GRAVITY), t0 = Math.floor(t / step) * step, a = driftAt(k, x, depth, t0), b = driftAt(k, x, depth, t0 + step);
   return [(b[0] - a[0]) / step, (b[1] - a[1]) / step];
 }
-/** 正在推水的一次落水。x：落點（像素）；at：遊戲時間第幾秒落水；sp：誰（物種的索引） */
-export interface Blast { x: number; at: number; sp: number; k: Push }
-/** 起跳的事件：落在哪、什麼時候落、誰、怎麼落。起跳時就送，落水那一刻每個人都已經收到了 */
-export const blastEvent = (x: number, at: number, sp: number, form: number, landing: number, power: number): GEvent =>
-  ['w', 0, Math.round(x), 0, sp, form, landing, Math.round(power * 100), Math.round(at * 1000)];
-/** 從事件算出推力。房主自己也從事件算（位置和力道有四捨五入），兩邊才會一模一樣 */
-export const blastFrom = (e: GEvent, species: Species[]): Blast => ({ x: +e[2], at: +e[8] / 1000, sp: +e[4], k: pushOf(species[+e[4]], +e[5], +e[6], +e[7] / 100) });
+
+/* ---------- 身體沉下去帶動的水（規格 8.4「身體沉下去帶動的水」） ----------
+ * 身體在水裡動，前面的水要讓開、後面的水要補上。這裡只看畫出來的身體在哪、這一刻往哪動多少，全部用生物的尺；水被帶走的距離跟身體動的距離是固定的比例，所以沒有用哪一把尺的問題 */
+/** 把身體當成細長的橢球：a 半長、b 半粗、c 焦點離中間多遠（公尺）；side、along：橫著動、順著動時流速的係數（Lamb 的解） */
+export interface Hull { a: number; b: number; c: number; side: number; along: number }
+/** 橢球座標 z（1／離心率 是身體表面，越大越遠）的兩個函式和它們的斜率：橫著動、順著動 */
+const across = (z: number): [number, number] => [Math.log((z + 1) / (z - 1)) / 2 - z / (z * z - 1), 2 / (z * z - 1) ** 2];
+const endways = (z: number): [number, number] => [Math.log((z + 1) / (z - 1)) / 2 - 1 / z, -1 / (z * z * (z * z - 1))];
+const ROUND = 1.02;   // 圓球當成長一點點的橢球算（真的圓球，焦點疊在一起沒辦法除）
+export function hullOf(s: Species, form: number, landing: number): Hull {
+  const { len, mass, girth } = bodyOf(s, form), flat = s.impact!.landings[landing].entry === 'flat';
+  const ball = Math.cbrt((8 / 3 * hitOf(s, form, landing).radius ** 3 + mass / WATER_RHO) / (2 * Math.PI));   // 魟的體盤平平往下：換成推開一樣多水的圓球（圓盤的附加質量 8/3·ρa³）
+  const b = flat ? ball : girth / 2, a = flat ? ball * ROUND : len / 2, c = Math.sqrt(a * a - b * b), z = a / c, [t, dt] = across(z), [e, de] = endways(z);
+  return { a, b, c, side: 1 / (t + dt * (z * z - 1) / z), along: 1 / (e + de * z) };
+}
+/** 人不會剛好在身體的正中間：水從身體兩側繞過去，把人也帶到旁邊。身體半粗 R、人在身體軸線旁 q，畫面看不到的那個方向離軸線多遠（公尺）：沿著水繞過圓柱的流線走，所以永遠在身體外面 */
+function besides(q: number, R: number): number {
+  let lo = 0, hi = R + OFF_CENTRE;
+  for (let i = 0; i < 16; i++) { const z = (lo + hi) / 2; if (z * (1 - R * R / (q * q + z * z)) < OFF_CENTRE) lo = z; else hi = z; }
+  return hi;
+}
+/** 身體往 [順著身體 u, 橫著 w] 動時，離身體中心順著 p、橫著 q 公尺的水往 [順著, 橫著] 動多少。u、w 是速度，出來就是流速；是走了多遠，出來就是帶開多遠 */
+export function flowAround(H: Hull, p: number, q: number, u: number, w: number): [number, number] {
+  const n = besides(q, H.b * Math.sqrt(Math.max(0, 1 - (p / H.a) ** 2))), off = q * q + n * n, r1 = Math.sqrt((p + H.c) ** 2 + off), r2 = Math.sqrt((p - H.c) ** 2 + off);
+  const z = Math.max(H.a / H.c, (r1 + r2) / (2 * H.c)), zp = ((p + H.c) / r1 + (p - H.c) / r2) / (2 * H.c), zq = q * (1 / r1 + 1 / r2) / (2 * H.c);
+  const [t, dt] = across(z), [e, de] = endways(z), W = H.side * w, U = H.along * u;
+  return [W * q * dt * zp + U * (e + p * de * zp), W * (t + q * dt * zq) + U * p * de * zq];
+}
+/** 落水之後沉下去的身體。track：每 SINK_DT 秒，畫出來的身體中間在哪、斜幾弧度（[x, y, 角度]，像素；頭朝左的 x 已經反過來）；reach：離一開始的地方幾像素以外帶不動 */
+export interface Sink { hull: Hull; track: [number, number, number][]; reach: number }
+/** 沉下去一共帶開不到 PUSH_SEEN 的距離（像素）：遠處像一個偶極，帶開的距離 ＝（排開的水＋附加質量）× 走多遠 ÷ (2π·距離³) */
+export function sinkOf(hull: Hull, track: [number, number, number][]): Sink {
+  let far = 0;
+  for (const [x, y] of track) far = Math.max(far, Math.hypot(x - track[0][0], y - track[0][1]) / CREATURE_PXM);
+  return { hull, track, reach: (Math.cbrt(8 / 3 * Math.PI * hull.a * hull.b ** 2 * far / (2 * Math.PI * PUSH_SEEN)) + hull.a) * CREATURE_PXM };
+}
+/** 沉下去的身體在落水後第 t 秒：[x, y, 角度]。沉完了就停在最後的地方 */
+function sunkAt({ track }: Sink, t: number): [number, number, number] {
+  const u = Math.min(track.length - 1, t / SINK_DT), i = Math.min(track.length - 2, Math.floor(u)), a = track[i], b = track[i + 1], f = u - i;
+  return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+}
+/** 沉下去的身體在落水後 t0 到 t1 秒把 (x, y) 的水帶開幾像素。水面是平的蓋子，所以加上一個在水面上、上下相反的鏡像（水面鼓起來的那部分是波，另外算） */
+function dragged(k: Sink, x: number, y: number, t0: number, t1: number): [number, number] {
+  const a = sunkAt(k, t0), b = sunkAt(k, t1), mx = b[0] - a[0], my = b[1] - a[1], bx = a[0] + mx / 2, by = a[1] + my / 2, cos = Math.cos((a[2] + b[2]) / 2), sin = Math.sin((a[2] + b[2]) / 2);
+  const at = (px: number, py: number): [number, number] => {   // 身體走了 (mx, my)，這裡的水走多少
+    let u = 0, v = 0;
+    for (const up of [1, -1]) {
+      const s = sin * up, X = (px - bx) / CREATURE_PXM, Y = (py - by * up) / CREATURE_PXM, [p, q] = flowAround(k.hull, X * cos + Y * s, Y * cos - X * s, mx * cos + my * up * s, my * up * cos - mx * s);
+      u += p * cos - q * s; v += p * s + q * cos;
+    }
+    return [u, v];
+  };
+  const [u, v] = at(x, y);
+  return at(x + u / 2, y + v / 2);   // 先試走半步再算：一拍 33 毫秒的房主和一幀 16 毫秒的加入的人才會走到一樣的地方
+}
+
+/** 正在推水的一次落水。x：落點（像素）；at：遊戲時間第幾秒落水；until：第幾秒以後不用算；sp：誰（物種的索引）。從事件做出來（surfacing.ts 的 blastFrom） */
+export interface Blast { x: number; at: number; until: number; sp: number; k: Push; sink: Sink }
 /** 半高 hh 的身體浮在水面時，中心在多深（只有背露出水面） */
 export const floatDepth = (hh: number): number => Math.max(BREATH_TOP, hh - BREATH_OUT);
 /** 中心在 y 的身體浮在水面的程度：1 浮著、比浮著深 FLOAT_FADE 以上是 0。rest：牠浮著時中心在多深 */
 export const afloat = (y: number, hh: number, rest = floatDepth(hh)): number => clamp(1 - (y - rest) / FLOAT_FADE, 0, 1);
-/** 在 (x, y) 的水從 t0 到 t1 被帶開 [往右, 往下] 幾像素：每一次落水的加起來。離落點多遠、多深用海的尺，被帶開多少用生物的尺。
- *  hw：身體的半寬，很長的取身體上 5 個點的平均（跟浮在水面的一樣）；float：浮在水面的程度，浮著的上下由水面的波畫，這裡只往旁邊推 */
-export function shove(all: Blast[], x: number, y: number, t0: number, t1: number, hw = 0, float = 0): [number, number] {
+/** 落水的波在 (x, y) 從 t0 到 t1 把水帶開 [往右, 往下] 幾像素：每一次落水的加起來，只看時間的頭尾。離落點多遠、多深用海的尺，被帶開多少用生物的尺。
+ *  hw：身體的半寬，很長的取身體上 5 個點的平均（跟浮在水面的一樣） */
+export function sway(all: Blast[], x: number, y: number, t0: number, t1: number, hw = 0): [number, number] {
   let dx = 0, dy = 0;
   const spots = hw > PXM ? SPOTS : MIDDLE;
   for (const b of all) for (const s of spots) {
@@ -185,7 +236,27 @@ export function shove(all: Blast[], x: number, y: number, t0: number, t1: number
     const p = driftAt(b.k, r, y / PXM, t0 - b.at), q = driftAt(b.k, r, y / PXM, t1 - b.at);
     dx += (q[0] - p[0]) / spots.length; dy += (q[1] - p[1]) / spots.length;
   }
-  return [dx * CREATURE_PXM, float < 1 ? dy * (1 - float) * CREATURE_PXM : 0];
+  return [dx * CREATURE_PXM, dy * CREATURE_PXM];
+}
+/** 沉下去的身體在 t0 到 t1 把 (x, y) 的水帶開幾像素。要一步一步算（每一步從現在的位置），不能只看時間的頭尾；每一步最長 SINK_DT，畫面卡住一下的人才不會算歪。
+ *  t1 比 t0 早（加入的人重新估計房主的時間）就往回算 */
+export function swirl(all: Blast[], x: number, y: number, t0: number, t1: number, hw = 0): [number, number] {
+  let dx = 0, dy = 0;
+  const spots = hw > PXM ? SPOTS : MIDDLE;
+  for (const { at, sink } of all) {
+    const end = (sink.track.length - 1) * SINK_DT, a = clamp(t0 - at, 0, end), b = clamp(t1 - at, 0, end), n = Math.ceil(Math.abs(b - a) / SINK_DT - 1e-6);
+    if (n && Math.abs(x - sink.track[0][0]) - hw < sink.reach) for (const s of spots) {
+      let mx = 0, my = 0;
+      for (let i = 0; i < n; i++) { const d = dragged(sink, x + s * hw + mx, y + my, a + (b - a) * i / n, a + (b - a) * (i + 1) / n); mx += d[0]; my += d[1]; }
+      dx += mx / spots.length; dy += my / spots.length;
+    }
+  }
+  return [dx, dy];
+}
+/** 落水的水流這一步把 (x, y) 的東西帶開 [往右, 往下] 幾像素：波加上沉下去的身體。float：浮在水面的程度，浮著的上下由水面的波畫，這裡只往旁邊推 */
+export function shove(all: Blast[], x: number, y: number, t0: number, t1: number, hw = 0, float = 0): [number, number] {
+  const w = sway(all, x, y, t0, t1, hw), k = swirl(all, x, y, t0, t1, hw);
+  return [w[0] + k[0], float < 1 ? (w[1] + k[1]) * (1 - float) : 0];
 }
 /** 長的身體取這幾個點（半寬的幾倍）的平均 */
 export const SPOTS = [-0.8, -0.4, 0, 0.4, 0.8];

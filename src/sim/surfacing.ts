@@ -4,13 +4,13 @@ import {
   HOLE_OUT, HOLD_MIN, BREATH_ROLL, BREATH_V, BREATH_V_FAST, REST_DRIFT, SKIM_T, LEAPS, LEAP_AGAIN, LEAP_ROOM, LEAP_RETRY, CLEAR_DT, LEAP_RUN_MIN,
   GRAVITY, CREATURE_PXM,
   POSE_DT, POSE_EDGE, BEND_MAX, BREATH_FOLLOW, FLUKE_TILT, FLUKE_PART, FLAP_DEPTH, BREACH_ARCH,
-  WATER_Y, TRIP_MIN_V, TRIP_MIN_T, VX_STILL,
+  WATER_Y, SINK_DT, TRIP_MIN_V, TRIP_MIN_T, VX_STILL,
 } from '../rules.js';
-import { SPECIES, Species, Look } from '../species.js';
+import { SPECIES, Species, Look, midOf } from '../species.js';
 import { groundY, solidAt } from '../terrain.js';
 import { clamp, randIn, r1, rnd } from '../util.js';
-import { Game, Creature, Trip, BreathTrip, LeapTrip, Topple } from './types.js';
-import { bodyOf, splashEvent, blastEvent, blastFrom, floatDepth } from './impact.js';
+import { Game, Creature, GEvent, Trip, BreathTrip, LeapTrip, Topple } from './types.js';
+import { Blast, Sink, bodyOf, floatDepth, hullOf, pushOf, sinkOf, splashEvent } from './impact.js';
 import { Pose, posePoint, blowholeOf } from './pose.js';
 import { restY, settle, tooShallow, terrainBox } from './creatures.js';
 
@@ -208,6 +208,25 @@ export function beginLeap(g: Game, c: Creature, landing = pickLanding(SPECIES[c.
   return true;
 }
 
+/** 落水之後沉下去的那一段：每一刻，畫出來的身體中間在哪、斜幾度（翻身的時候圖是上下翻的，中間也跟著換位置）。水跟著畫面上的身體動 */
+function sinkTrack(s: Species, look: number, tr: LeapTrip): [number, number, number][] {
+  const L = s.looks[look] ?? s.looks[0], mid = midOf(L), flaps = !!LEAPS[s.leap!].flaps, n = Math.ceil(tr.ts / SINK_DT);
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const t = tr.tw + tr.T + Math.min(i * SINK_DT, tr.ts), [x, y] = tripAt(tr, t), [tilt, squash] = tripPose(s, { ...tr, t }), [mx, my] = posePoint(L, L.ox, L.oy + mid, [tilt, flaps ? 1 : squash, 0]);
+    return [x + tr.dir * mx, y + my, tr.dir * tilt];
+  });
+}
+/** 起跳的事件：落在哪、什麼時候落、誰、怎麼落，和從多深、往哪邊、多快起跳（落水之後怎麼沉下去由這些算出來）。起跳時就送，落水那一刻每個人都已經收到了 */
+export const blastEvent = (c: Pick<Creature, 'sp' | 'look'>, tr: LeapTrip, at: number): GEvent =>
+  ['w', 0, Math.round(tr.land.x), 0, c.sp, c.look, tr.landing, Math.round(tr.power * 100), Math.round(at * 1000), Math.round(tr.y0), tr.dir, Math.round(tr.v0)];
+/** 從事件算出推力。房主自己也從事件算（位置和力道有四捨五入），兩邊才會一模一樣 */
+export function blastFrom(e: GEvent, species: Species[]): Blast {
+  const [x, sp, look, landing] = [+e[2], +e[4], +e[5], +e[6]], s = species[sp], k = pushOf(s, look, landing, +e[7] / 100), at = +e[8] / 1000;
+  const tr = leapTrip({ sp, look, x: 0, y: +e[9] }, landing, +e[10], +e[11]);
+  const sink: Sink = sinkOf(hullOf(s, look, landing), sinkTrack(s, look, tr).map(([bx, y, tilt]) => [bx + x - tr.land.x, y, tilt]));
+  return { x, at, until: at + Math.max(k.life, tr.ts), sp, k, sink };
+}
+
 /** 時間到要去跳：成功就重新計時並走這一拍，走不通過一下再試 */
 export function leapOnTimer(g: Game, c: Creature, dt: number): boolean {
   const ok = leapNow(g, c, dt), every = SPECIES[c.sp].leapEvery;
@@ -218,7 +237,7 @@ export function leapOnTimer(g: Game, c: Creature, dt: number): boolean {
 export function leapNow(g: Game, c: Creature, dt: number): boolean {
   const inSchool = c.st === 'school';   // 成群的在 stepSchools 裡起跳，同一拍後面還會輪到牠走路線：這裡再走就走了兩拍，落水的時間會差一拍
   if (!beginLeap(g, c)) return false;
-  const tr = c.trip as LeapTrip, e = blastEvent(tr.land.x, g.time - dt + tr.land.t, c.sp, c.look, tr.landing, tr.power);   // 起跳就先告訴大家：落水那一刻每個人都已經收到了
+  const tr = c.trip as LeapTrip, e = blastEvent(c, tr, g.time - dt + tr.land.t);   // 起跳就先告訴大家：落水那一刻每個人都已經收到了
   g.ev.push(e); g.blasts.push(blastFrom(e, SPECIES));
   if (!inSchool) stepTrip(g, c, dt);
   return true;

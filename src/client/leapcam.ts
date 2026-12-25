@@ -15,7 +15,7 @@ export interface Leap { x: number; sp: number; top: number; far: number; age: nu
 export interface Lift { y: number; v: number; top: number }
 interface Box { x: number; y: number; w: number; h: number }
 
-/** 起跳的事件（sim/impact.ts 的 blastEvent）→ 圖最高到哪、跳多遠：沿著全力跳的那條路線看一遍，這一次沒跳到全力就扣掉少跳的 */
+/** 起跳的事件（sim/surfacing.ts 的 blastEvent）→ 圖最高到哪、跳多遠：沿著全力跳的那條路線看一遍，這一次沒跳到全力就扣掉少跳的 */
 export function leapFrom(e: GEvent, species: Species[]): Leap {
   const sp = +e[4], look = +e[5], power = +e[7] / 100, s = species[sp], L = s.looks[look] ?? s.looks[0];
   const tr = leapTrip({ sp, look, x: 0, y: DEEP }, +e[6], 1, 0);

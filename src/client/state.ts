@@ -3,7 +3,8 @@ import { AIR_START, DIVER_SPLASH, DPV_SCORE, DPV_T, SURF_T, FINE_TXT, NET_FISH_D
 import { coachY } from '../terrain.js';
 import { clamp, fmt } from '../util.js';
 import { Player, PH, GEvent } from '../sim/types.js';
-import { Splash, splashFrom, Ripple, waveFrom, Blast, blastFrom } from '../sim/impact.js';
+import { Splash, splashFrom, Ripple, waveFrom, Blast } from '../sim/impact.js';
+import { blastFrom } from '../sim/surfacing.js';
 import { SPECIES } from '../species.js';
 import { reconcile } from './predict.js';
 import { Leap, leapFrom, Lift } from './leapcam.js';
