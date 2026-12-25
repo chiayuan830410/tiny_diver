@@ -1278,6 +1278,83 @@ test('躍身的鯨魚身體是斜的：頭超出畫面上緣、尾巴還在畫�
   assert.ok(onScreen(d, c, v), '尾巴在畫面裡'); c.trip = undefined; assert.ok(!onScreen(d, c, v), '同一個位置、身體是平的就不在畫面裡');
 });
 
+/* ---------- 有動物跳的時候鏡頭往上移（規格 2） ---------- */
+const LC = await import('../dist/js/client/leapcam.js' + V) as typeof import('../src/client/leapcam.js');
+/** 真的讓一隻跳一次，畫面每秒 60 格照遊戲的順序算鏡頭。每一格回傳：鏡頭往上移多少、那隻的圖（外框）最高到世界座標哪裡、是不是在空中 */
+async function leapShow(key: string, landing: number, depth: number, o2: { h?: number; dx?: number; also?: { key: string; at: number }; depthAt?: (t: number) => number } = {}) {
+  const { leapNow } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
+  const { camera } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
+  const { splashFrom } = await import('../dist/js/sim/impact.js' + V) as typeof import('../src/sim/impact.js');
+  const g = mk(); g.seed = 0; const s = SPECIES[SP[key]], lift = { y: 0, v: 0, top: 0 }, h = o2.h ?? R.VIEW_H, x0 = o2.dx ?? 0, all: Creature[] = [];
+  let leaps: ReturnType<typeof LC.leapFrom>[] = [];
+  const go = (k: string) => { const c = addCreature(g, k, 0, 400, { look: 0, vx: 60 }); c.lcd = 1e9; const L = SPECIES[SP[k]].impact!.landings, p = L.map(q => q.p); L.forEach((q, i) => { q.p = +(i === landing); }); assert.ok(leapNow(g, c, DT)); L.forEach((q, i) => { q.p = p[i]; }); all.push(c); };
+  go(key);
+  const out: { t: number; lift: number; top: number; camY: number; meY: number; air: boolean; busy: boolean }[] = [];
+  for (let i = 0; i < 60 * 14; i++) {
+    const t = i / 60;
+    if (o2.also && Math.abs(t - o2.also.at) < 1e-6) go(o2.also.key);
+    if (i % 2 === 0) stepGame(g, DT);
+    for (const e of g.ev) {   // 跟 client/state.ts 收事件一樣
+      if (e[0] === 'w') leaps.push(LC.leapFrom(e, SPECIES));
+      if (e[0] === 's' && !e[8]) { const q = leaps.find(q => q.x === +e[2] && q.left === null); if (q) q.left = splashFrom(e, SPECIES).dur / 2; }
+    }
+    g.ev = [];
+    const meY = o2.depthAt ? o2.depthAt(t) : depth, [camX, camY] = camera({ x: x0, y: meY }, R.VIEW_W, h), base = { x: camX, y: camY, w: R.VIEW_W, h };
+    leaps = LC.stillLeaping(leaps, 1 / 60);
+    const cr = g.cr.map(c => ({ s: [c.id, c.sp, c.x, c.y, c.st === 'leap' ? LOOK.LEAP : LOOK.NORMAL, c.trip?.dir ?? 1, c.look] })) as unknown as Parameters<typeof LC.stepLift>[2];
+    const up = LC.stepLift(lift, leaps, cr, base, meY, 1 / 60), c = all[0], L = s.looks[0], tr = c.trip, a = tr ? tripPose(s, tr)[0] : 0;
+    out.push({ t, lift: up, camY: camY - up, meY, top: c.y + L.oy - (L.w * Math.abs(Math.sin(a)) + L.h * Math.cos(a)) / 2, air: c.st === 'leap' && c.y < 0, busy: leaps.length > 0 });
+  }
+  return out;
+}
+const { tripPose } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
+const maxLift = (f: { lift: number }[]) => Math.max(...f.map(q => q.lift));
+
+test('鏡頭往上移：跳 2 公尺左右的，整段都在畫面裡；大型鯨照舊超出畫面，最多只移 1.5 公尺', async () => {
+  for (const [key, i] of [['dolphin', 0], ['dolphin', 1], ['manta', 0], ['mobula', 0], ['mahi', 0], ['spanish', 0], ['sail', 0], ['tuna', 0], ['thresher', 0]] as const) for (const m of [1, 4, 7]) {
+    const f = await leapShow(key, i, m * R.PXM), air = f.filter(q => q.air), name = `${key} ${i}，人在 ${m} 公尺`;
+    assert.ok(air.length > 30, name + '：有跳');
+    for (const q of air) assert.ok(q.top >= q.camY, `${name}：第 ${q.t.toFixed(2)} 秒圖的上緣超出畫面 ${(q.camY - q.top).toFixed(0)} 像素`);
+    assert.ok(maxLift(f) < R.LEAP_CAM.more, name + '：只移需要的'); assert.ok(f[f.length - 1].lift < 1, name + '：最後移回來');
+  }
+  const w = await leapShow('humpback', 0, R.PXM); assert.ok(maxLift(w) <= R.LEAP_CAM.more + 0.01 && maxLift(w) > R.LEAP_CAM.more * 0.95, '大翅鯨：移到上限 ' + maxLift(w));
+  assert.ok(w.some(q => q.top < q.camY - 200), '大翅鯨的頭還是超出畫面');
+});
+
+test('鏡頭往上移：飛魚、鶴鱵不用移；不在畫面左右範圍裡的不移；水面不在畫面裡就不移', async () => {
+  for (const key of ['flying', 'needle']) assert.equal(maxLift(await leapShow(key, 0, R.PXM)), 0, key);
+  assert.equal(maxLift(await leapShow('dolphin', 0, R.PXM, { dx: 4000 })), 0, '在畫面外很遠的地方跳');
+  assert.equal(maxLift(await leapShow('dolphin', 0, 15 * R.PXM)), 0, '人在 15 公尺，看不到水面');
+  const at = await Promise.all([8, 9, 10, 11, 11.8].map(async m => Math.max(...(await leapShow('dolphin', 0, m * R.PXM)).map(q => -q.camY))));
+  for (let i = 1; i < at.length; i++) assert.ok(at[i] <= at[i - 1] + 0.01, '越深看到的天空越少 ' + at.map(Math.round));
+  assert.ok(at[at.length - 1] < 10, '接近看不到水面的深度，就幾乎不移');
+});
+
+test('鏡頭往上移：自己一直在畫面裡，最低到畫面高度的 85%（電腦、手機橫放、最矮的手機、直放）', async () => {
+  for (const h of [R.VIEW_H, R.PHONE_VIEW_H, R.PHONE_MIN_H, 1500, 1826, 2080]) for (const m of [0.6, 3, 6, 9, 14, 20, 28]) {
+    const f = await leapShow('humpback', 0, m * R.PXM, { h });
+    for (const q of f) assert.ok(q.lift === 0 || q.meY - q.camY <= h * R.LEAP_CAM.keep + 0.01, `畫面高 ${h}、人在 ${m} 公尺：自己在畫面的 ${((q.meY - q.camY) / h).toFixed(2)}`);
+  }
+});
+
+test('鏡頭往上移：不會突然跳一下；接連跳的時候停著不動，最後一隻結束才移回來', async () => {
+  const smooth = (f: Awaited<ReturnType<typeof leapShow>>, name: string) => {   // 每一格的速度不超過彈簧的最快速度，速度的變化也不超過
+    const { more, up } = R.LEAP_CAM, v = f.slice(1).map((q, i) => (q.lift - f[i].lift) * 60);
+    assert.ok(Math.max(...v.map(Math.abs)) <= more * up / Math.E + 1, name + '：最快 ' + Math.max(...v.map(Math.abs)));
+    for (let i = 1; i < v.length; i++) assert.ok(Math.abs(v[i] - v[i - 1]) <= more * up * up / 60 + 1, `${name}：第 ${f[i].t.toFixed(2)} 秒速度突然變了 ${(v[i] - v[i - 1]).toFixed(0)}`);
+  };
+  smooth(await leapShow('humpback', 0, R.PXM), '大翅鯨'); smooth(await leapShow('dolphin', 0, 4 * R.PXM, { depthAt: t => (4 + 2 * t) * R.PXM }), '一邊往下潛');
+  const f = await leapShow('dolphin', 0, R.PXM, { also: { key: 'dolphin', at: 1 } }), last = f.map(q => q.busy).lastIndexOf(true), peak = f.findIndex(q => q.lift > maxLift(f) - 1); smooth(f, '兩隻海豚');
+  assert.ok(last - peak > 40, '第二隻還在跳的時候停在上面');
+  for (let i = peak; i < last; i++) assert.ok(f[i].lift > maxLift(f) - 2, `兩隻中間不能掉下來：第 ${f[i].t.toFixed(2)} 秒 ${f[i].lift.toFixed(0)}`);
+});
+
+test('鏡頭往上移：畫面往上移之後看得到的，房主也當成在畫面裡，照常每次都送', async () => {
+  const { camera } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
+  assert.ok(R.LEAP_CAM.more <= R.NET_MARGIN, '多看到的天空不超過房主多算的那一圈');
+  assert.equal(camera({ x: 0, y: 0 }, R.VIEW_W, R.VIEW_H)[1], -R.CAM.sky, '房主用的鏡頭不變');
+});
+
 /* ---------- 落水的水流和驚逃（規格 8.4「水下的推力」「小魚驚逃」） ---------- */
 const { hitOf, pushOf, driftAt, flowAt, shove, blastEvent, blastFrom, waveOf, waveHeight } = await import('../dist/js/sim/impact.js' + V) as typeof import('../src/sim/impact.js');
 const { diverPush, moveDiver } = await import('../dist/js/sim/move.js' + V) as typeof import('../src/sim/move.js');

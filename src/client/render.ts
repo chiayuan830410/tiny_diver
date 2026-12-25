@@ -11,6 +11,7 @@ import { LOOK, POSE_AT, camera } from '../sim/snapshot.js';
 import { Splash } from '../sim/impact.js';
 import { S, ViewCreature, ViewDiver, creatureIa } from './state.js';
 import { predictMe } from './predict.js';
+import { stepLift, stillLeaping } from './leapcam.js';
 import { ctx, view, label, place, fade, pruneLabels, beginFrame } from './view.js';
 import { lookSprites, rolled, Sprite, Person, DIVERS, COACH, BUBBLES, AT, CLAM_SHUT } from './sprites.js';
 import { K, openLow, blitLow, FLOOR, TALLEST, drawSky, drawGrowth, drawBeach, drawBoatAt, drawNight, standing, pickupX } from './oldart.js';
@@ -399,6 +400,9 @@ export function drawGame(now: number, dt: number): void {
   predictMe(now, dt);   // 加入的人：自己的潛水員照本地算的位置畫
   const me: { rx: number; ry: number } = S.divers.get(S.myId) ?? c;
   [view.camX, view.camY] = camera({ x: me.rx, y: me.ry }, W, H);
+  S.leaps = stillLeaping(S.leaps, dt);
+  view.lift = stepLift(S.lift, S.leaps, S.cr, { x: view.camX, y: view.camY, w: W, h: H }, me.ry, dt);
+  view.camY -= view.lift;
   const cx = Math.round(view.camX), cy = Math.round(view.camY), fr = Math.floor(t * 4) % 2, blink = Math.floor(t * 4) % 2 === 0, shore = S.seed < 0;
   const ocx = Math.floor(cx / K), ocy = Math.floor(cy / K), rx = cx - ocx * K, ry = cy - ocy * K;   // 小畫布的鏡頭（上一版的像素，落在格線上）和差的那一點
   beginFrame();

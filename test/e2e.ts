@@ -171,6 +171,28 @@ try {
   check('跳出水面：客人看到出水、落水的水花，都在房主起跳時算好的地方', leapt.at.length === 2 && Math.abs(leapt.at[0] - plan.out) < 1 && Math.abs(leapt.at[1] - plan.land) < 1, JSON.stringify([leapt, plan]));
   await host.evaluate(() => { __dtg.HOST.g.cr.length = 0; });
 
+  // 有動物跳的時候鏡頭往上移（規格 2）：房主在水面下 1 公尺，海豚、蝠鱝從旁邊跳過去，在空中的每一格畫面整張圖都要在畫布裡；加入的人也一樣（畫面小、晚 150 毫秒）
+  for (const [key, who, pg] of [['dolphin', 'H', host], ['manta', 'H', host], ['dolphin', gid, guest]] as const) {
+    await host.evaluate(([key, who]) => { const g = __dtg.HOST.g, d = g.divers.get(who)!, R = __dtg.rules, o = R.o; g.cr.length = 0; g.blasts.length = 0; d.y = R.PXM; d.x = o(-40);
+      const c = __dtg.addCreature(g, key, d.x, o(60), { ...(key === 'dolphin' && { st: 'school' as const, vx: 100 }), look: 0 }); c.lcd = 0.3;
+      return new Promise<void>(done => { const t0 = performance.now(), t = setInterval(() => { if (c.trip?.kind === 'leap') d.x = (c.trip.out.x + c.trip.land.x) / 2; else if (performance.now() - t0 < 10000) return; clearInterval(t); done(); }, 5); }); }, [key, who] as const);   // 人移到牠跳過去的那一段中間
+    const f = await pg.evaluate(sp => new Promise<{ n: number; top: number; side: number; lift: number }>(done => {
+      const { S, view, SPECIES } = __dtg, t0 = performance.now(), out = { n: 0, top: 1e9, side: 1e9, lift: 0 }; let quiet = 0;
+      const look = (now: number): void => {
+        const v = S.cr.find(v => v.s[1] === sp);
+        if (v) {
+          const L = SPECIES[sp].looks[v.s[6]], [x, y] = __dtg.creaturePos(v, now), a = (v.s[7] ?? 0) / 100, w = (L.w * Math.abs(Math.cos(a)) + L.h * Math.abs(Math.sin(a))) / 2, h = (L.w * Math.abs(Math.sin(a)) + L.h * Math.cos(a)) / 2;
+          if (y < 0) { quiet = now; out.n++; out.top = Math.min(out.top, y + L.oy - h - view.camY); out.side = Math.min(out.side, x - w - view.camX, view.camX + view.W - x - w); out.lift = Math.max(out.lift, view.lift); }
+        }
+        if ((out.n && now - quiet > 500) || now - t0 > 12000) done(out); else requestAnimationFrame(look);
+      };
+      requestAnimationFrame(look);
+    }), await host.evaluate(key => __dtg.SP[key], key));
+    check(`有動物跳，鏡頭往上移：${key} 在${who === 'H' ? '房主' : '客人'}的畫面裡從頭到尾都看得到`, f.n > 5 && f.top >= 0 && f.side >= 0 && f.lift > 60, JSON.stringify(f));
+    check('　落水之後鏡頭移回來', await pg.waitForFunction(() => __dtg.view.lift < 2, null, { timeout: 6000 }).then(() => true, () => false));
+  }
+  await host.evaluate(() => { __dtg.HOST.g.cr.length = 0; __dtg.HOST.g.blasts.length = 0; }); await guest.evaluate(() => { __dtg.S.splashes.length = 0; });
+
   // 水推音樂：拿到水推時開始，結束就停
   check('平常沒有水推音樂', await guest.evaluate(() => __dtg.dpvMusicOn()) === false);
   await host.evaluate(id => { __dtg.HOST.g.divers.get(id)!.dpv = 1.5; }, gid);
