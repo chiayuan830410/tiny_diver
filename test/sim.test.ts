@@ -577,6 +577,19 @@ test('（先只列出、不擋）圖的長邊跟物種表的體長照規則算�
   t.diagnostic(`物種表沒有體長 ${none.length} 種（圖照畫的人查到的身長）：${none.join('、') || '無'}`);
 });
 
+test('雙髻鯊的頭和身體是同一個角度（整隻側傾）：兩隻眼睛一上一下，靠近我們的（下面）比遠的大，頭翼也是近的那端比較寬；不是從上面看的直立板子（規格 8.5）', () => {
+  for (const key of ['hammer', 'greathammer']) for (const L of SPECIES[SP[key]].looks) {
+    const name = `${key}/${L.id}`, count = (r: string, ch: string): number => r.split(ch).length - 1;
+    // k 是眼珠的顏色：有眼珠的列，上下連著的算同一隻眼睛
+    const eyes: { y: number; cells: number }[] = [];
+    L.rows.forEach((r, y) => { const n = count(r, 'k'); if (!n) return; if (L.rows[y - 1]?.includes('k')) eyes.at(-1)!.cells += n; else eyes.push({ y, cells: n }); });
+    assert.equal(eyes.length, 2, `${name} 側傾時兩端的眼睛都看得到`);
+    assert.ok(eyes[1].cells > eyes[0].cells, `${name} 近的眼睛（${eyes[1].cells} 格）比遠的（${eyes[0].cells} 格）大`);
+    const headWidth = (y: number): number => /[^.]+\.*$/.exec(L.rows[y])![0].replace(/\./g, '').length;   // 這一列最前面連著的那一段
+    assert.ok(headWidth(eyes[1].y) > headWidth(eyes[0].y), `${name} 頭翼近的那端比遠的那端寬`);
+  }
+});
+
 test('身體的範圍：從圖算出來，細的鰭和尾巴不算；大型生物的框比整張圖小很多，位置是身體的中心（規格 8.5、rules.ts 的 BODY_CORE）', async () => {
   const { bodyBox, lookSolid } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
   assert.deepEqual(bodyBox(['........', '.######.', '.######.', '.######.', '........']), [1, 1, 7, 4], '實心的一塊：整塊都是身體');
