@@ -9,18 +9,24 @@ import { clamp, hash } from '../util.js';
 import { PH } from '../sim/types.js';
 import { LOOK, POSE_AT, camera } from '../sim/snapshot.js';
 import { Splash } from '../sim/impact.js';
-import { S, ViewCreature, creatureIa } from './state.js';
+import { S, ViewCreature, ViewDiver, creatureIa } from './state.js';
 import { predictMe } from './predict.js';
 import { ctx, view, label, place, fade, pruneLabels, beginFrame } from './view.js';
 import { lookSprites, Sprite, Person, DIVERS, COACH, BUBBLES, AT, CLAM_SHUT } from './sprites.js';
 import { K, openLow, blitLow, FLOOR, TALLEST, drawSky, drawGrowth, drawBeach, drawBoatAt, drawNight, standing, pickupX } from './oldart.js';
 import { drawBackdrop } from './backdrop.js';
+import { Swell, stepSwell, swellRow, floatLift, bodyLift } from './swell.js';
 import { drawLandmark } from './landmarks.js';
 import { sfx } from './audio.js';
 
 const GEEL = SP.geel, CLAM = SP.clam, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 const RAY_STEP = o(4), MARK_GAP = o(8), CULL_PAD = o(10);   // 視線每隔多遠看一次有沒有被擋；驚嘆號離頭頂多高；畫面外多遠以內的還是畫（頭上的記號）
 const ARM_Y = 4 * C;   // 伸出去的手畫在身體中心下面幾像素（新的圖手在身體前下方）
+let surface: Swell | null = null;   // 這一格畫面的水面被落水的波抬高、壓低多少（規格 8.4「水面的波」）
+/** 潛水員、教練畫的時候往上移幾像素：站在甲板上的跟著船，在水裡的看多靠近水面，站在沙灘上的不動 */
+const diverLift = (d: ViewDiver): number => !standing(d) ? bodyLift(d.rx, d.ry, DIVER_HW, 0) : S.seed < 0 ? 0 : floatLift(BOAT_X, BOAT_HW);
+const coachLift = (): number => bodyLift(S.coach.rx, S.coach.ry, COACH_HW, COACH_HH);
+const BOAT_HW = 32 * K;   // 船的半寬（圖還是上一版的 64 像素）
 let popSeq = 0, nextBubble = 0;
 
 /** 還沒重畫的小圖：回傳一個畫方塊的函式，座標是上一版的像素、以畫面上的 (ax, ay) 為原點，放大 K 倍，邊緣對齊畫面的像素 */
@@ -34,7 +40,7 @@ const put = (img: HTMLCanvasElement, x: number, y: number): void => ctx.drawImag
 
 /** 教練的視線：一條一條射線射出去，碰到地形或墨汁就停，所以看得出哪裡被擋住 */
 function drawVision(cx: number, cy: number): void {
-  const c = S.coach, f = (c.st === 2 ? -1 : 1) * c.dir, ex = c.rx + f * COACH_BODY.eye, ey = c.ry, RAYS = 22;
+  const c = S.coach, f = (c.st === 2 ? -1 : 1) * c.dir, ex = c.rx + f * COACH_BODY.eye, ey = c.ry - coachLift(), RAYS = 22;
   ctx.fillStyle = c.st === 2 ? 'rgba(255,80,80,.24)' : 'rgba(255,235,90,.2)';
   ctx.beginPath(); ctx.moveTo(ex - cx, ey - cy);
   for (let i = 0; i <= RAYS; i++) {
@@ -82,7 +88,7 @@ function drawBlows(cx: number, cy: number, dt: number): void {
   S.blows = S.blows.filter(k => (k.age += dt) < 1.5);
   for (const k of S.blows) {
     const s = SPECIES[k.sp], B = s.blow; if (!B) continue;
-    const grow = Math.min(1, k.age / 0.2), top = B.h * grow, x0 = k.x + k.dir * s.hw * 0.6 - cx, y0 = SURFACE_Y - cy - k.age * 4 * K;
+    const grow = Math.min(1, k.age / 0.2), top = B.h * grow, x0 = k.x + k.dir * s.hw * 0.6 - cx, y0 = SURFACE_Y - cy - k.age * 4 * K - floatLift(k.x, s.hw);
     ctx.fillStyle = `rgba(255,255,255,${(0.75 * (1 - k.age / 1.5)).toFixed(2)})`;
     for (let i = 0; i < top; i += 2 * K) { const wd = Math.max(K, B.w * (0.35 + 0.65 * i / B.h)); ctx.fillRect(Math.round(x0 + k.dir * (B.lean ?? 0) * i - wd / 2), Math.round(y0 - i - 2 * K), Math.round(wd), Math.ceil(2 * K)); }
   }
@@ -152,7 +158,7 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
   for (const v of S.cr) {
     const q = v.s, id = q[0], sp = q[1], look = q[4], dir = q[5], S1 = SPECIES[sp], L = S1.looks[q[6]] ?? S1.looks[0], frames = lookSprites(sp, q[6]);
     const ia = creatureIa(v, now);
-    const x = v.px + (q[2] - v.px) * ia, y = v.py + (q[3] - v.py) * ia, vw = L.w / 2 + Math.abs(L.ox) + CULL_PAD, vh = L.h / 2 + Math.abs(L.oy) + CULL_PAD;
+    const x = v.px + (q[2] - v.px) * ia, y0 = v.py + (q[3] - v.py) * ia, y = y0 - (S1.floats ? floatLift(x, L.hw) : look === LOOK.UP ? bodyLift(x, y0, L.hw, L.hh) : 0), vw = L.w / 2 + Math.abs(L.ox) + CULL_PAD, vh = L.h / 2 + Math.abs(L.oy) + CULL_PAD;
     if (x + vw < cx || x - vw > cx + W || y + vh < cy || y - vh > cy + H) continue;   // 整張圖都在畫面外才不畫（很長的鯨魚身體中心在畫面外，頭已經進來了）
     if (S1.den && drawDen(v, L, frames[0], x, y, cx, cy, now)) continue;
     if (S1.burrow && drawBurrow(v, L, frames[0], x, y, cx, cy, now)) continue;
@@ -201,7 +207,7 @@ function drawFood(cx: number, cy: number, t: number): void {
 
 /** 浮力袋：教練先拿出來充氣（袋子在手上變大、冒泡），放手後飛上水面，線留在教練手上。座標是上一版的像素，原點在教練身上 */
 function drawSmb(cx: number, cy: number, t: number): void {
-  const c = S.coach, R = old(Math.round(c.rx) - cx, Math.round(c.ry) - cy), bx = 9, hy = 0, top = -c.ry / K, dp = S.ph === PH.DEPLOY ? S.dp : 1;   // top：水面在教練上面多高
+  const c = S.coach, own = coachLift(), R = old(Math.round(c.rx) - cx, Math.round(c.ry) - own - cy), bx = 9, hy = 0, top = (own - floatLift(c.rx + 9 * K, K) - c.ry) / K, dp = S.ph === PH.DEPLOY ? S.dp : 1;   // top：水面在教練上面多高
   const up = dp <= 0.35 ? 0 : (dp - 0.35) / 0.65, e = 1 - (1 - up) * (1 - up);   // 放手後先快後慢
   const len = dp <= 0.35 ? Math.round(3 + dp / 0.35 * 9) : 12;                     // 充氣時袋子變長
   const by = Math.round(hy - len - 1 + (top - 6 - (hy - len - 1)) * e);
@@ -236,7 +242,7 @@ function drawDpv(x: number, y: number, f: number, t: number): void {
 }
 
 function drawCoach(cx: number, cy: number, t: number, fr: number): void {
-  const c = S.coach, X = Math.round(c.rx) - cx, Y = Math.round(c.ry) - cy, calling = S.ga > 0 || S.gw > 0, f = (c.st === 2) !== (c.dir < 0) ? -1 : 1;
+  const c = S.coach, X = Math.round(c.rx) - cx, Y = Math.round(c.ry) - coachLift() - cy, calling = S.ga > 0 || S.gw > 0, f = (c.st === 2) !== (c.dir < 0) ? -1 : 1;
   if (c.dpv > 0) drawDpv(X, Y, (c.st === 2 ? -1 : 1) * c.dir, t);
   const [, top] = drawSwimmer(COACH, c.st === 0 ? fr : 0, X, Y, f, t, 0.5);
   const R = old(X, top);   // 頭上的記號（還沒重畫）：原點在教練正上方
@@ -248,7 +254,7 @@ function drawCoach(cx: number, cy: number, t: number, fr: number): void {
 
 function drawDivers(cx: number, cy: number, t: number, fr: number): void {
   for (const d of S.divers.values()) {
-    const ci = S.roster.find(q => q.id === d.id)?.ci ?? 0, P = DIVERS[ci], X = Math.round(d.rx) - cx, Y = Math.round(d.ry) - cy;
+    const ci = S.roster.find(q => q.id === d.id)?.ci ?? 0, P = DIVERS[ci], X = Math.round(d.rx) - cx, Y = Math.round(d.ry) - diverLift(d) - cy;
     if (standing(d)) {   // 還在甲板上或沙灘上：站著等的揮手，動起來（跨出去、走下水）的是準備下水的姿勢
       const st = Math.hypot(d.x - d.px, d.y - d.py) > 0.01 ? P.ready : P.wave;
       put(d.face < 0 ? st.l : st.r, X - Math.round(st.w * C / 2), Y + Math.round(STAND_FEET) - st.h * C);
@@ -280,7 +286,7 @@ function drawSplash(k: Splash, age: number, x: number, y: number, cx: number, cy
   const rnd: Rnd = (j, salt) => hash(seed + j * 7919 + salt * 104729), snap = (v: number): number => Math.round(v / C) * C;
   /** 從水花中心算的一塊：左邊 dx、上緣在水面上 up（負的在水面下） */
   const rect: Rect = (dx, up, w, h) => {
-    const left = snap(x + dx) - cx, top = base - snap(up);
+    const left = snap(x + dx) - cx, top = base - snap(up) - (surface ? surface.up[clamp(Math.floor((left + w / 2) / C), 0, surface.up.length - 1)] * C : 0);   // 泡沫、水柱跟著那一行的水面上下
     if (left + w > 0 && left < W && top + h > 0 && top < H) ctx.fillRect(left, top, w, h);
   };
   /** 一團泡沫：扁扁的，每一排長短和左右都不一樣，才不會像一顆一顆的球 */
@@ -372,8 +378,8 @@ function drawEffects(cx: number, cy: number, dt: number): void {
 
 function drawLabels(dt: number): void {
   const c = S.coach, used = new Set<string>(), calling = S.ga > 0 || S.gw > 0, UP = o(5);   // 名字在身體中心上面多高
-  for (const d of S.divers.values()) { const p = S.roster.find(q => q.id === d.id); if (p) { place(label('d' + d.id, p.name, COLORS[p.ci]), d.rx, d.ry - (standing(d) ? 3 : 1) * UP); used.add('d' + d.id); } }
-  place(label('coach', calling ? '教練：集合！' : '教練', '#ffd400'), c.rx, c.ry - (c.st === 2 || calling ? 2 : 1) * UP); used.add('coach');
+  for (const d of S.divers.values()) { const p = S.roster.find(q => q.id === d.id); if (p) { place(label('d' + d.id, p.name, COLORS[p.ci]), d.rx, d.ry - diverLift(d) - (standing(d) ? 3 : 1) * UP); used.add('d' + d.id); } }
+  place(label('coach', calling ? '教練：集合！' : '教練', '#ffd400'), c.rx, c.ry - coachLift() - (c.st === 2 || calling ? 2 : 1) * UP); used.add('coach');
   for (const p of S.pops) {
     p.age += dt;
     if (p.age >= 1.6) continue;
@@ -400,8 +406,10 @@ export function drawGame(now: number, dt: number): void {
   const ocx = Math.floor(cx / K), ocy = Math.floor(cy / K), rx = cx - ocx * K, ry = cy - ocy * K;   // 小畫布的鏡頭（上一版的像素，落在格線上）和差的那一點
   beginFrame();
 
-  drawSky(cx, cy, W);
-  drawBackdrop(S.seed, S.night, cx, cy, W, H, t);   // 海、礁石、沙地
+  stepSwell(dt);
+  surface = swellRow(Math.floor(cx / C), Math.ceil(W / C) + 1);
+  drawSky(cx, cy, W, (surface?.low ?? 0) * C);
+  drawBackdrop(S.seed, S.night, cx, cy, W, H, t, surface);   // 海、礁石、沙地
   openLow(0, W, H);   // 還沒重畫的背景：海床上長的東西、岸上、大地形的後層
   drawGrowth(ocx, ocy, t);
   if (shore) drawBeach(ocx, ocy, t);
@@ -422,8 +430,8 @@ export function drawGame(now: number, dt: number): void {
   openLow(1, W, H);   // 前面的：大地形的前層（人游到後面就像鑽進去）、船
   for (const L of lms) drawLandmark(L, true, ocx, ocy, t);
   const bx = BOAT_X / K;
-  if (!shore && bx + 40 - ocx > -10 && bx - 40 - ocx < LW0 && S.ph <= PH.BOTTOM) drawBoatAt(bx - 34 - ocx, -ocy, Math.floor(t * 2) % 2, false, t);        // 出發的船
-  if (S.ph === PH.BOAT && !shore) drawBoatAt(pickupX() - ocx, -ocy, Math.floor(t * 3) % 2, S.sl > 0.2, t);                      // 來接人的船
+  if (!shore && bx + 40 - ocx > -10 && bx - 40 - ocx < LW0 && S.ph <= PH.BOTTOM) drawBoatAt(bx - 34 - ocx, -ocy - Math.round(floatLift(BOAT_X, BOAT_HW) / K), Math.floor(t * 2) % 2, false, t);        // 出發的船
+  if (S.ph === PH.BOAT && !shore) drawBoatAt(pickupX() - ocx, -ocy - Math.round(floatLift((pickupX() + 32) * K, BOAT_HW) / K), Math.floor(t * 3) % 2, S.sl > 0.2, t);                      // 來接人的船
   blitLow(1, rx, ry);
   if (S.night) { openLow(2, W, H); drawNight(ocx, ocy, t); blitLow(2, rx, ry); }
   drawEffects(cx, cy, dt);

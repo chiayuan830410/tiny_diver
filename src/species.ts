@@ -70,6 +70,7 @@ export interface Species {
   leapEvery?: [number, number]; // 不換氣的魚：每隔幾秒自己游到水面跳一次
   blow?: { h: number; w: number; lean?: number };   // 換氣時噴水氣（鯨豚）：高、寬（像素）、每升高 1 像素往前偏多少
   skim?: boolean;               // 上水面是為了濾食（鯨鯊）：在水面往前游一段，不噴氣
+  floats?: boolean;             // 一直漂在水面上：跟著落水的波上下（只是畫面）
   camo?: boolean;               // 偽裝：平常幾乎看不到，靠很近才看得清楚
   cleaner?: 'fish' | 'shrimp';  // 清潔站的主人：清潔魚｜清潔蝦
   client?: boolean | 'fish';    // 巡游時經過清潔站會停下來讓牠清；'fish' = 只找清潔魚，不找清潔蝦
@@ -343,7 +344,7 @@ const DATA: SpeciesData[] = [
   { key: 'i3_magnifica', name: '公主海葵', fine: 30, move: 'still', react: 'stay', bottom: true, spawn: { at: 'rock', p: 0.02, n: [1, 1], dy: [1, 2] } },
   { key: 'i3_quadricolor', name: '奶嘴海葵', fine: 30, move: 'still', react: 'hide', hideT: 4, bottom: true, spawn: { at: 'rock', p: 0.02, n: [1, 3], dy: [1, 2] } },
   { key: 'i3_mastigias', name: '巴布亞硝水母', fine: 10, move: 'hover', react: 'stay', spawn: { at: 'surface', p: 0.02, n: [1, 1], dy: [3, 20] } },
-  { key: 'i3_physalia', name: '僧帽水母', fine: 0, move: 'cruise', react: 'stay', contact: true, venom: { cost: 20, text: '被僧帽水母螫到' }, spawn: { at: 'surface', p: 0.02, n: [1, 1], dy: [13, 17] } },
+  { key: 'i3_physalia', floats: true, name: '僧帽水母', fine: 0, move: 'cruise', react: 'stay', contact: true, venom: { cost: 20, text: '被僧帽水母螫到' }, spawn: { at: 'surface', p: 0.02, n: [1, 1], dy: [13, 17] } },
   { key: 'i3_chironex', name: '澳洲箱形水母', fine: 50, move: 'cruise', react: 'stay', contact: true, venom: { cost: 300, text: '被澳洲箱形水母螫到' }, spawn: { at: 'surface', p: 0.02, n: [1, 1], dy: [5, 40], maxY: 47 } },
   // ---- 無脊椎動物（一）（習性查證見 SPEC） ----
   { key: 'i1_mimicoctopus', name: '擬態章魚', fine: 100, move: 'still', react: 'hide', hideT: 6, bottom: true, spawn: { at: 'sand', p: 0.02, n: [1, 1], dy: [1, 2] } },
