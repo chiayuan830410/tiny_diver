@@ -4,7 +4,7 @@ import { COLORS } from '../rules.js';
 import { DIVER_ART as D } from './diverart.js';
 import { cocoonRows, cocoonPal } from './cocoon.js';
 import { trunkOf, rollArt, Trunk } from './roll.js';
-import { limpOf, padOf, bendArt, Limp } from './undulate.js';
+import { limpOf, padOf, bendArt, layDown, standUp, Limp } from './undulate.js';
 
 /** w、h：幾格；r、l：朝右、朝左的圖 */
 export interface Sprite { w: number; h: number; r: HTMLCanvasElement; l: HTMLCanvasElement }
@@ -61,20 +61,21 @@ export function rolled(s: Sprite, cos: number, dir: number, flatTail: boolean): 
   return R.canvas;
 }
 
-/** 會扭的圖，和重複使用的左右兩張畫布 */
-interface Bending { limp: Limp; img: ImageData; out: Sprite }
+/** 會扭的圖，和重複使用的左右兩張畫布。buf：躺著算好的樣子（直立的才有，要站回來） */
+interface Bending { limp: Limp; buf?: Uint32Array; img: ImageData; out: Sprite }
 const bending = new Map<Sprite, Bending>();
-/** 身體扭起來的樣子（cycles：扭了幾個波；k：扭多少）。比原圖高，中心一樣。回傳的圖下一次呼叫就會被改掉，要馬上畫 */
+/** 身體扭起來的樣子（cycles：扭了幾個波；k：扭多少）。比原圖大一圈，中心一樣。回傳的圖下一次呼叫就會被改掉，要馬上畫 */
 export function undulated(s: Sprite, U: Undulate, cycles: number, k: number): Sprite {
-  let B = bending.get(s);
+  const upright = 'every' in U, long = upright ? s.h : s.w, thin = upright ? s.w : s.h; let B = bending.get(s);
   if (!B) {
-    const h = s.h + 2 * padOf(U, s.w, s.h), canvas = (): HTMLCanvasElement => { const c = document.createElement('canvas'); c.width = s.w; c.height = h; return c; };
-    bending.set(s, B = { limp: limpOf(artOf(s), s.w, s.h), img: new ImageData(s.w, h), out: { w: s.w, h, r: canvas(), l: canvas() } });
+    const pad = 2 * padOf(U, long, thin), w = upright ? s.w + pad : s.w, h = upright ? s.h : s.h + pad, art = artOf(s), canvas = (): HTMLCanvasElement => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+    bending.set(s, B = { limp: limpOf(upright ? layDown(art, s.w, s.h) : art, long, thin, !upright), buf: upright ? new Uint32Array(w * h) : undefined, img: new ImageData(w, h), out: { w, h, r: canvas(), l: canvas() } });
   }
-  const px = new Uint32Array(B.img.data.buffer);
-  bendArt(B.limp, s.w, s.h, U, cycles, k, px);
+  const { w, h } = B.out, px = new Uint32Array(B.img.data.buffer);
+  bendArt(B.limp, long, thin, U, cycles, k, B.buf ?? px);
+  if (B.buf) standUp(B.buf, w, h, px);
   B.out.r.getContext('2d')!.putImageData(B.img, 0, 0);
-  for (let i = 0; i < px.length; i += s.w) px.subarray(i, i + s.w).reverse();   // 朝左的：每一橫排左右反過來
+  for (let i = 0; i < px.length; i += w) px.subarray(i, i + w).reverse();   // 朝左的：每一橫排左右反過來
   B.out.l.getContext('2d')!.putImageData(B.img, 0, 0);
   return B.out;
 }

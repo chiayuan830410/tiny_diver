@@ -2,7 +2,7 @@
 // 生物、潛水員、教練是新畫的圖（一格 ART_CELL 像素），直接畫在畫面上；海、礁石、沙地在 backdrop.ts；還沒重畫的大片背景在 oldart.ts 的小畫布上畫好再放大貼上來；
 // 還沒重畫的小東西（水推、蓄力條、驚嘆號、泡泡、墨汁、飼料、浮力袋）用 old() 照上一版的像素放大畫。
 import { VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, INK_T, INK_R, COLORS, DIVER_HW, SURFACE_Y, LEAPS, NIGHT_TILT, MOUTH_PERIOD,
-  ART_CELL as C, COACH_HW, COACH_HH, COACH_BODY, CAMO_R, STAND_FEET, BOAT_X, SPLASH_ART as SA, COCOON_ART, o } from '../rules.js';
+  ART_CELL as C, COACH_HW, COACH_HH, COACH_BODY, CAMO_R, STAND_FEET, BOAT_X, SPLASH_ART as SA, COCOON_ART, UNDULATE, o } from '../rules.js';
 import { SPECIES, SP, denOut, Look, swimFrame } from '../species.js';
 import { landmark, ZONE, solidAt, Landmark, denFace } from '../terrain.js';
 import { clamp, hash } from '../util.js';
@@ -107,11 +107,11 @@ function drawDen(v: ViewCreature, L: Look, img: Sprite, x: number, y: number, cx
   const e = hideStep(D, hide, now);
   if (!hide && Math.hypot(D.x - x, D.y - y) > C) return false;
   const out = denOut(L.hw, S.night);   // 平常露在外面幾像素
-  const f = denFace(S.seed, D.x, D.y, L.hw, out), [left, top] = spriteAt(L, D.x, D.y, f, cx, cy), head = Math.round(D.x + f * L.hw) - cx;   // 頭朝哪邊、頭那一端在哪
+  const f = denFace(S.seed, D.x, D.y, L.hw, out), [left, top] = spriteAt(L, D.x, D.y, f, cx, cy), head = Math.round(D.x + f * L.hw) - cx, up = (img.h * C - L.h) / 2;   // up：剛游回來、還沒扭完的圖上面多了幾像素； 頭朝哪邊、頭那一端在哪
   const back = Math.round(e * (out + C)) * f;
   if (D.k < 1) {
-    ctx.save(); ctx.beginPath(); ctx.rect(f > 0 ? head - out : head - C, top - C, out + C, L.h + 2 * C); ctx.clip();   // 只畫洞口外面的那一段
-    put(f < 0 ? img.l : img.r, left - back, top);
+    ctx.save(); ctx.beginPath(); ctx.rect(f > 0 ? head - out : head - C, top - up - C, out + C, img.h * C + 2 * C); ctx.clip();   // 只畫洞口外面的那一段
+    put(f < 0 ? img.l : img.r, left - back, top - up);
     const mo = L.mouth;   // 張嘴呼吸：每隻錯開一點，才不會整片一起開合
     if (mo && !hide && (now / 1000 + id * 0.37) % MOUTH_PERIOD < MOUTH_PERIOD / 2) { ctx.fillStyle = '#0a0d14'; ctx.fillRect(left - back + (f > 0 ? mo[0] : img.w - 1 - mo[0]) * C, top + mo[1] * C, C, C); }
     ctx.restore();
@@ -135,12 +135,13 @@ function drawBurrow(v: ViewCreature, L: Look, img: Sprite, x: number, y: number,
   return true;
 }
 
-/* ---------- 細長的身體游的時候扭動（species 的 undulate） ---------- */
+/* ---------- 細長的身體游的時候扭動、插在沙裡的左右搖（species 的 undulate） ---------- */
 const wriggles = new Map<number, Wriggle>();
-/** 這一格畫面的身體：在游的是扭起來的圖（上下多了幾格，中心不變），停著的是原圖 */
+/** 這一格畫面的身體：在游的、在搖的是扭起來的圖（四周多了幾格，中心不變），停著的是原圖 */
 function wriggled(v: ViewCreature, L: Look, s: Sprite, now: number): Sprite {
   const U = SPECIES[v.s[1]].undulate;
   if (!U) return s;
+  if ('every' in U) return undulated(s, U, now / 1000 / U.every + v.s[2] / UNDULATE.colony, 1);
   const id = v.s[0], [x, y] = creaturePos(v, now); let w = wriggles.get(id);
   if (!w) wriggles.set(id, w = { x, y, at: now, cycles: hash(id), k: 0 });   // 每隻從不同的地方開始扭，才不會整排同步
   swimOn(w, U, L.w, x, y, now);
@@ -154,7 +155,8 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
     const q = v.s, id = q[0], sp = q[1], look = q[4], dir = q[5], S1 = SPECIES[sp], { x, y, L, pose } = bodyAt(v, now), frames = lookSprites(sp, q[6]);
     const vw = L.w / 2 + Math.abs(L.ox) + CULL_PAD, vh = q.length > POSE_AT ? vw : L.h / 2 + Math.abs(L.oy) + CULL_PAD;   // 有姿勢的（換氣、跳）身體會斜，直的方向也可能有一整個身長
     if (x + vw < cx || x - vw > cx + W || y + vh < cy || y - vh > cy + H) continue;   // 整張圖都在畫面外才不畫（很長的鯨魚身體中心在畫面外，頭已經進來了）
-    if (S1.den && drawDen(v, L, frames[0], x, y, cx, cy, now)) continue;
+    const body = wriggled(v, L, frames[0], now);
+    if (S1.den && drawDen(v, L, body, x, y, cx, cy, now)) continue;
     if (S1.burrow && drawBurrow(v, L, frames[0], x, y, cx, cy, now)) continue;
     if (look === LOOK.HIDE) {
       if (sp === GEEL) { ctx.fillStyle = '#f3ecd2'; ctx.fillRect(Math.round(x) - cx, Math.round(y + L.hh) - C - cy, C, C); }   // 花園鰻縮進沙裡，只露一點頭
@@ -167,7 +169,7 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
     if (look === LOOK.GRAZE || sp === JELLY) oy = (Math.floor(t * 2 + id) % 2) * C;   // 吃海草點頭、水母一縮一放
     if (look === LOOK.WARN) ox = Math.floor(t * 20) % 2 ? C : -C;               // 要反擊前發抖
     const swim = swimFrame(L, dir !== 0 || look === LOOK.UP, t, id);   // 有游泳圖的（海龜）：在游才輪，停著用滑翔那一格
-    const s = swim ? frames[swim] : wriggled(v, L, frames[0], now), img = f < 0 ? s.l : s.r, at = swim ? L.swim![swim - 1].at : [0, (frames[0].h - s.h) / 2];
+    const s = swim ? frames[swim] : body, img = f < 0 ? s.l : s.r, at = swim ? L.swim![swim - 1].at : [(frames[0].w - s.w) / 2, (frames[0].h - s.h) / 2];
     const [left, top] = spriteAt(L, x, y, f, cx, cy), px = left + ox + (f > 0 ? at[0] * C : L.w - (at[0] + s.w) * C), py = top + oy + at[1] * C, w = s.w * C, h = s.h * C;
     if (look === LOOK.PUFF) ctx.drawImage(img, Math.round(px - w * 0.3), Math.round(py - h * 0.3), Math.round(w * 1.6), Math.round(h * 1.6));   // 河豚鼓起來
     else if (pose) {   // pose[1]：魟是拍胸鰭的壓扁量；其他的是沿身體長軸翻了多少（cos φ）
