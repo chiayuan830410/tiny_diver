@@ -439,7 +439,8 @@
  "cowrie": {
   "main": {
    "type": "main",
-   "share": 0,
+   "when": "night",
+   "condition": "timeOfDay：夜",
    "trigger": "trigger：夜間活動時外套膜伸出來包住殼；被碰會縮回；duration：夜間活動期；who：沒查到",
    "source": "wording｜晚上活動時外套膜包住殼。"
   },

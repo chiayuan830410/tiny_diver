@@ -1753,7 +1753,9 @@
     "rule": "晚上活動時外套膜包住殼。",
     "share": 0,
     "shareContext": "台灣一帶白天礁區",
-    "condition": null,
+    "condition": {
+     "timeOfDay": "夜"
+    },
     "trigger": {
      "trigger": "夜間活動時外套膜伸出來包住殼；被碰會縮回",
      "duration": "夜間活動期",
@@ -1824,11 +1826,7 @@
     "flags": {}
    }
   },
-  "flags": {
-   "decisionPending": [
-    "遊戲裡只在夜潛出現；白天的樣子要等牠白天也出現才用得到"
-   ]
-  },
+  "flags": {},
   "spawn": {
    "weights": {
     "shell": 1
