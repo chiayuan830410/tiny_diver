@@ -159,12 +159,10 @@
  },
  {
   "key": "i1_bobtail",
-  "changes": [
-   "sex"
-  ],
-  "note": "雌雄只差大小（雄 3 公分、雌 5 公分），顏色一樣，沒有另外畫",
-  "drawn": "成體：半透明身體、深色、藍色、綠色小點",
-  "source": "https://en.wikipedia.org/wiki/Euprymna_berryi"
+  "changes": [],
+  "note": "雌雄顏色一樣，只差大小（雌約是雄的 1.13 倍），沒有另外畫；鑽沙前後身上會沾沙，沒有另外畫",
+  "drawn": "成體在夜裡的樣子：深紅褐到近黑，眼睛周圍和背上有藍綠亮點，鰭的邊緣淡色（台灣 9 筆夜間照片都是這樣）",
+  "source": "https://api.gbif.org/v1/occurrence/search?country=TW&scientificName=Euprymna%20berryi&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7"
  },
  {
   "key": "i1_nautilus",

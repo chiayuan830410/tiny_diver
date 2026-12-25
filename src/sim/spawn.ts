@@ -83,6 +83,14 @@ function denned(g: Game, key: string, x: number, y: number): Creature | null {
   const P = pick(g, key), p = denSpot(g, P.L, x * U, y * U);
   return p ? place(g, P, p.x, p.y) : null;
 }
+/** 放一隻會鑽沙的（species 的 burrow）：左右 FLOOR_SHIFT 內最近的、身體底下整段都是沙的地方；沒有就不放。
+ *  「純沙地」的格子只看格子裡的一點，旁邊常常還是礁石，所以要看牠自己的腳下 */
+function onSand(g: Game, key: string, x: number): Creature | null {
+  const P = pick(g, key), { hw, hh } = P.L; x *= U;
+  const bare = (q: number): boolean => !lmAt(g.seed, q) && [-hw, 0, hw].every(k => groundY(g.seed, q + k) >= sandY(g.seed, q + k));
+  for (let d = 0; d <= FLOOR_SHIFT; d += U) for (const q of d ? [x + d, x - d] : [x]) if (bare(q)) return place(g, P, q, Math.min(sandY(g.seed, q - hw), sandY(g.seed, q + hw)) - hh);   // 貼著沙面
+  return null;
+}
 /** 在原地小範圍晃的 */
 function hover(g: Game, key: string, x: number, y: number, r: number): Creature {
   const P = pick(g, key), [hw, hh] = terrainBox(P.L); x *= U; r *= U;
@@ -306,7 +314,7 @@ export function spawnCell(g: Game, i: number): void {
     const n = W.n ? W.n[0] + Math.floor(R() * (W.n[1] - W.n[0] + 1)) : 1;
     for (let k = 0; k < n; k++) {
       const x = F.x + 6 + k * (s.hw * 2 / U + 2) + rand(-2, 2), y = y0 - (k % 2) * (s.hh * 2 / U + 1);
-      if (s.den) denned(g, s.key, x, y); else if (s.move === 'still') still(g, s.key, x, y); else if (s.move === 'cruise') cruise(g, s.key, x + 40, y, -8, 2, 0.6); else hover(g, s.key, x, y, W.r ?? 3);
+      if (s.den) denned(g, s.key, x, y); else if (s.burrow) onSand(g, s.key, x); else if (s.move === 'still') still(g, s.key, x, y); else if (s.move === 'cruise') cruise(g, s.key, x + 40, y, -8, 2, 0.6); else hover(g, s.key, x, y, W.r ?? 3);
     }
   }
   // 水層裡的：跟海床格子無關，照機率出現

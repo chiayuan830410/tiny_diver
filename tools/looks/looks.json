@@ -958,6 +958,13 @@
    "type": "main"
   }
  },
+ "i1_bobtail": {
+  "main": {
+   "type": "main",
+   "share": 1,
+   "source": "photo｜夜裡在沙上活動的樣子"
+  }
+ },
  "i1_boxer": {
   "main": {
    "type": "main",
@@ -1036,11 +1043,6 @@
    "share": 1,
    "common": true,
    "source": "wording｜平常淺褐色。"
-  }
- },
- "i1_nautilus": {
-  "main": {
-   "type": "main"
   }
  },
  "i1_porcelain": {

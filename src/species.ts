@@ -50,6 +50,7 @@ export interface Species {
   move: 'still' | 'hover' | 'cruise' | 'school';
   react: 'stay' | 'hide' | 'flee' | 'ink' | 'puff' | 'surface' | 'dive' | 'attack';
   hideT?: number;               // 躲多久
+  burrow?: boolean;             // 會鑽沙：只放在身體底下整段都是沙的地方（spawn.ts 的 onSand）；躲的時候畫面上整隻往下沉進沙裡（render.ts 的 drawBurrow），規則跟其他原地縮回去的一樣
   den?: boolean;                // 住在礁石的洞裡：只出現在現有礁石的側面，身體後段藏在礁石裡（spawn.ts 的 denSpot），躲的時候整條抽進去（render.ts 的 drawDen）；離開後一定回原位
   fleeSpeed?: number;
   floor?: boolean;              // 一定貼著實心的表面（海床、礁石、石頭），不會飄在珊瑚旁邊的水裡（spawn.ts 的 onFloor）
@@ -346,7 +347,7 @@ const DATA: SpeciesData[] = [
   { key: 'i1_mimicoctopus', name: '擬態章魚', fine: 100, move: 'still', react: 'hide', hideT: 6, bottom: true, spawn: { at: 'sand', p: 0.02, n: [1, 1], dy: [1, 2] } },
   { key: 'i1_coconutoctopus', name: '條紋蛸', fine: 50, move: 'still', react: 'hide', hideT: 5, bottom: true, spawn: { at: 'sand', p: 0.1, n: [1, 1], dy: [1, 2] } },
   { key: 'i1_flamboyant', name: '火焰烏賊', fine: 100, move: 'hover', react: 'flee', fleeSpeed: 15, bottom: true, spawn: { at: 'sand', p: 0.02, n: [1, 1], r: 4, dy: [1, 2], minY: 28 } },
-  { key: 'i1_nautilus', name: '鸚鵡螺', fine: 300, move: 'hover', react: 'stay', spawn: { at: 'rock', p: 0.02, n: [1, 1], r: 4, dy: [3, 8], minY: 255 } },
+  { key: 'i1_bobtail', name: '目斗仔', fine: 10, move: 'still', react: 'hide', hideT: 6, burrow: true, spawn: { at: 'sand', p: 0.1, n: [1, 1] } },   // p、hideT 沒有實測依據：沒查到密度和埋多久，數字是 Ken 決定的（規格 8.5）
   { key: 'i1_bandedcoral', name: '猬蝦', fine: 10, move: 'still', react: 'stay', spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [1, 3] } },
   { key: 'i1_emperorshrimp', name: '象鼻岩蝦', fine: 20, move: 'still', react: 'stay', bottom: true, spawn: { at: 'sand', p: 0.05, n: [1, 1], dy: [1, 2] } },
   { key: 'i1_harlequin', name: '油彩蠟膜蝦', fine: 30, move: 'still', react: 'hide', hideT: 4, prey: { keys: ['star', 'cots'], reach: 13.5, speed: 6, cd: [20, 30] }, spawn: { at: 'rock', p: 0.02, n: [1, 1], dy: [1, 2], maxY: 188 } },

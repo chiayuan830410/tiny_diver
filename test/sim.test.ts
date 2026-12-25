@@ -1610,6 +1610,41 @@ test('海膽都貼著海床或礁石，不飄在水裡、不卡進石頭（規�
   } finally { terrainLab.leftBare = true; }
 });
 
+test('目斗仔：只在夜潛出現，單獨趴在純沙地上，不在中層水（規格 8.3、8.5）', () => {
+  const s = SPECIES[SP.i1_bobtail], was = s.spawn!.p;
+  assert.equal(s.act, 'night'); assert.equal(s.spawn!.at, 'sand'); assert.deepEqual(s.spawn!.n, [1, 1], '單獨');
+  terrainLab.leftBare = false; s.spawn!.p = 1;   // 純沙地的格子很少：每格都擲中，只看牠放在哪裡
+  try {
+    const n = { boat: 0, shore: 0 };
+    for (let k = 1; k < 20; k++) for (const sg of [1, -1]) for (const night of [false, true]) {
+      const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], sg * (400 + k * 17), night); for (let i = 2; i < 200; i++) spawnCell(g, i);
+      const list = g.cr.filter(c => c.sp === SP.i1_bobtail);
+      if (!night) { assert.equal(list.length, 0, '白天埋在沙裡，不出現'); continue; }
+      n[sg > 0 ? 'boat' : 'shore'] += list.length;
+      for (const c of list) {
+        const F = feature(g.seed, c.cell!), at = `種子 ${g.seed} x=${c.x.toFixed(0)}`;
+        assert.ok(F.k === 'sand' && F.g0 === 0, `在純沙地的格子 ${at}`); assert.ok(!c.asleep && c.st === 'idle', '夜裡醒著');
+        assert.ok(!solidAt(g.seed, c.x, c.y, c.hw, c.hh) && solidAt(g.seed, c.x, c.y + o(1), c.hw, c.hh), `貼著沙地，不飄在水裡 ${at}`);
+        for (const k of [-c.hw, 0, c.hw]) assert.ok(groundY(g.seed, c.x + k) >= sandY(g.seed, c.x + k), `腳下是沙，不是礁石 ${at}`);
+        assert.ok(sandY(g.seed, c.x) - (c.y + c.hh) < o(1.5), `在沙面上，不在石頭或大地形上 ${at}`);
+      }
+    }
+    assert.ok(n.boat > 20 && n.shore > 20, `船潛 ${n.boat} 隻、岸潛 ${n.shore} 隻`);
+  } finally { s.spawn!.p = was; terrainLab.leftBare = true; }
+});
+
+test('目斗仔：罰 1 萬；被摸直接在原地鑽進沙裡消失，不游開、不噴墨、不讓人受傷，時間到才出來（規格 8.4「躲起來」）', () => {
+  const g = mk(); const d = me(g), s = SPECIES[SP.i1_bobtail]; g.coach.x = -o(900);
+  d.x = o(-100); d.y = S - R.DIVER_FLOOR;   // 游得到的最低處
+  const c = addCreature(g, 'i1_bobtail', o(-90), S - s.hh - 1), x = c.x, y = c.y, look = () => snapFor(g, makeSnap(g), 'P0').cr.find(q => q[0] === c.id)![4];
+  assert.equal(look(), LOOK.NORMAL); assert.ok(s.burrow, '畫面上往下沉進沙裡');
+  reach(g, 0.1);
+  assert.equal(d.score, 10, '1 萬（離教練 10 公尺外不加成）'); assert.equal(c.st, 'hide', '沒有先游開'); assert.equal(look(), LOOK.HIDE, '看不到了');
+  assert.ok(c.x === x && c.y === y, '在原地'); assert.equal(g.inks.length, 0, '不噴墨'); assert.equal(d.log.nHurt, 0);
+  run(g, R.RETOUCH_T - 1); c.tb = {}; reach(g, 0.1); assert.equal(d.score, 10, '埋在沙裡摸不到');
+  d.x = o(-300); run(g, s.hideT! + 1); assert.equal(c.st, 'idle', '時間到出來'); assert.ok(c.x === x && c.y === y);
+});
+
 test('汙翅真鯊待在淺的地方：最活躍的 4～10 公尺都常出現，20 公尺以下幾乎不去（規格 8.3 深度表）', () => {
   const fit = (m: number) => depthFit(SPECIES[SP.btip], m * R.PXM);
   for (const m of [4, 7, 10]) assert.ok(fit(m) > 0.6, `${m} 公尺應該常出現，現在 ${fit(m).toFixed(2)}`);
