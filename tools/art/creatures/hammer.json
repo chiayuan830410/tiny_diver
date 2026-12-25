@@ -22,42 +22,43 @@
    "kind": "main",
    "lengthCm": 250,
    "rows": [
-    "................................................................g.......................................",
-    "g...............................................................ggg.....................................",
-    "gg..............................................................ggggg...................................",
-    "gggg.............................................................ggggg..................................",
-    "ggggg............................................................gggggg.................................",
-    "gggggg...........................................................ggggggg................................",
-    ".gggggg..........................................................gggggggg...............................",
-    "..gggggg.........................................................ggggggggg..............................",
-    "..ggggggg........................................................ggggggggg..............................",
-    ".ggggggggg.......................................................gggggggggg.............................",
-    "..ggggggggg......................................................ggggggggggg............................",
-    "....gggggggg.....................................................ggggggggggg......................hhh...",
-    ".....gggggggg...................................................ggggggggggggg....................hhkkw..",
-    "......gggggggg..................................................ggggggggggggg....................hhkkkh.",
-    ".......gggggggg................................................ggggggggggggggg...................hhkkkh.",
-    "........gggggggg...............................................gddddddddddddddddd................qhhhhhh",
-    ".........gggggggg..............g........................ddddddddddddddddddddddddddddddd...........qhhhhh",
-    "..........gggggggg.............gggg..............dddddddddddddddgggggggggggggggggddddddddddd......qhhhh.",
-    "..........ggggggggg............gggggg.....ddddddddddddddgggggggggggggggggggggggggggggggdddggdddd..qhhhhh",
-    "...........gggggggggg.........gggggdddddddggdddddggggggggggggggggggggggggggggggggdgdgdgdgdgggggggqhhhhhh",
-    "............gggggggggggg...ddddddddggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdggggggqhhhhhh.",
-    ".............gggggggggggdddggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdggggggqhhhhhh.",
-    ".............gggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwwwgggggggggggggggdddgdgdgdgdgggggggqhhhhhh",
-    ".............gggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwddggggggwwwwwwwwwwggqhhhhh",
-    "............ggggggggggggggg....dddddwwvvvvvvvvvvwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdddgggggwwwwwwvvvw...qhhhh.",
-    "............gggggggggggg.........dddddddddd....dvvvvvvvvvwwwwwwwwwwwwwwwwwwwwddggggggwvvvvv.......qhhhhh",
-    "............ggggggggg..............ddddddd......dddddddddvvvvvvvvwwwwwwwwwwwddggggggvv...........qhhhhhh",
-    "...........ggggggg..................ddddd........ddddddd.........vvvvvvvvvvdddggggg..............hhkkwh.",
-    "...........gggggg..................ddddd..........ddddd....................ddggggg...............hhkkkh.",
-    "...........ggggg...................ddd............ddd.....................dddgggg................hhhhh..",
-    "..........ggggg...................................dd......................ddgggg..................hhh...",
-    ".................................................dd......................ddgggg.........................",
-    ".................................................d.......................ddggg..........................",
-    "........................................................................ddggg...........................",
-    ".......................................................................TTTg.............................",
-    ".......................................................................TT..............................."
+    "........................................................ggg.............................................",
+    "g.......................................................gggg............................................",
+    "ggg......................................................gggg...........................................",
+    "ggggg....................................................ggggg..........................................",
+    ".ggggg...................................................gggggg......TTT................................",
+    "..ggggg...................................................gggggg......TTTT..............................",
+    "...ggggg..................................................ggggggg.....ddddd.............................",
+    "...gggggg.................................................gggggggg.....dddddd...........................",
+    "....gggggg...............................................gggggggggg.....dddddd................hhhh......",
+    ".....gggggg..............................................gggggggggg.....ddddddd.............hhhhhkh.....",
+    ".....ggggggg.............................................ggggggggggg....dddddddd............hhhhhhhh....",
+    "......ggggggg............................................ggggggggggg.....ddddddd............hhhhhhh.....",
+    "......gggggggg................gg........................gggggggggggggddddddddddddd...........hhhhhhhg...",
+    ".......gggggggg...............ggg..............dddddddddggggggggggggggddddddddggggdddddddd....hhhhhhgg..",
+    "........gggggggg..............gggg....ddddddddddddddddddddddddddddddddggggggggggggggggggggddddhhhhgggg..",
+    "........ggggggggg.............gggggdddgggddddddggggggggggggggggggggggggggggggggggggggggggggggdhhhgggggg.",
+    "........ggggggggg..dddddddddddggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg.",
+    ".........gggggdddddggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg..",
+    ".........gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdggggggggggg....",
+    ".........gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdgggggggggggggg.",
+    ".........gggggg....gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdggggggggggggggg",
+    ".........ggggg................gwwwwwwwgggggggggggggggggggggggggggggggggddgggggggdgdgdgdgdggggdgggggggggg",
+    ".........gggg....................hhh..wwwwwwwwwgggggggggggggggggggggggddggggggggggwwwwwwwgwwddgggggggggg",
+    "........gggg....................hhh...........hwwwwwwwwwggwwwwwwwwwwwddggggggggwwwwwwwwwww...dggggggggg.",
+    "........ggg....................hhh............hhhhhhh...wwwwwwwwwwwwwddgggggggwwww...........gggggggggg.",
+    "........ggg...................................hhhhhh................ddggggggg...............gggggggg....",
+    ".......ggg....................................hhhh..................ddgggggg...............ggggggggg....",
+    "..............................................hhh..................ddgggggg................ggggggggggg..",
+    ".............................................hhh..................ddgggggg.................hhhhhhhhhhh..",
+    ".................................................................ddgggggg..................qhhhkkkwhhq..",
+    ".................................................................ddggggg....................qhhkkkkhq...",
+    "................................................................ddggggg.......................qqkkqq....",
+    "...............................................................ddggggg..................................",
+    "..............................................................ddggggg...................................",
+    "..............................................................ddggg.....................................",
+    ".............................................................TTTTg......................................",
+    ".............................................................TTTT......................................."
    ],
    "pal": {
     "g": "#a89a84",
@@ -65,20 +66,19 @@
     "h": "#8a7d69",
     "q": "#5f5548",
     "w": "#f4f0e2",
-    "v": "#d8d2c0",
     "T": "#3f372e",
     "k": "#12100c"
    },
    "cells": [
     104,
-    36
+    37
    ],
    "gamePx": [
     312,
-    108
+    111
    ],
    "hw": 156.0,
-   "hh": 54.0,
+   "hh": 55.5,
    "floored": false,
    "share": null,
    "shareBasis": "none",
@@ -92,14 +92,16 @@
    "kind": "age",
    "lengthCm": 44,
    "rows": [
-    "g.........gg......",
-    ".g........ggg...hh",
-    ".gg...T...gggg..hk",
-    ".ggggggggggggggghh",
-    "..gggggwwwwwwwwghh",
-    "..g..g..w..gg...hh",
-    "..T........g....hh",
-    "..........T......."
+    "g.......g.........",
+    "gg......gg....hk..",
+    ".gg.T...ggg.T.hhh.",
+    "..ggggggggggh.hhh.",
+    "..ggggggggggggggg.",
+    "...ggggggggggggggg",
+    "..gg.wwwwwwwggggg.",
+    "..T....h.gg...gggg",
+    "........gg....hkkh",
+    ".......TT......hh."
    ],
    "pal": {
     "g": "#a29480",
@@ -110,14 +112,14 @@
    },
    "cells": [
     18,
-    8
+    10
    ],
    "gamePx": [
     54,
-    24
+    30
    ],
    "hw": 27.0,
-   "hh": 12.0,
+   "hh": 15.0,
    "floored": false,
    "share": null,
    "shareBasis": "none",
@@ -130,8 +132,10 @@
  "sources": [
   "https://www.fao.org/4/y4160e/y4160e34.pdf",
   "https://zenodo.org/record/6162983",
-  "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scalloped-hammerhead/"
+  "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scalloped-hammerhead/",
+  "https://commons.wikimedia.org/wiki/File:Sphyrna_mokarran_embryos_nefsc.jpg",
+  "https://doaj.org/article/cc914977ad1d4645807ccac4f45baad7"
  ],
- "changed": "2026-12-25 改大小重畫。成魚 360→250 公分（150→104 格）：改用一般成體（research/lengths/disputed.md）。頭還是稍微側向我們的直板，前緣三個缺刻，改成兩端都看得到眼睛，比較認得出是雙髻鯊；頭板高 20 格（約身長 19%，真的頭寬約 25～30%）。幼魚 44 公分有自己的來源，沒有改、圖也沒動。",
- "unsure": "從正側面看，頭只是薄薄一片，看不出是雙髻鯊；這裡假設牠稍微側身，頭板畫約 19% 身長（真的頭寬約 25～30%）。體高是估計。"
+ "changed": "2026-12-25 成魚、幼魚都改成整隻往看的人這邊側傾約 40 度，頭和身體同一個角度（原本是側面的身體接上從上面看的頭）。Ken 看過三種對照圖後選的。身長的格數不變。",
+ "unsure": "各鰭張開的角度是估計；頭翼比照比例算出來的略大，眼睛比真的大，為了在遊戲裡看得出來。體高是估計。"
 }
