@@ -5,6 +5,7 @@ import { Result } from '../sim/types.js';
 import { ctx as screen, view, label, place as placePx, pruneLabels, clearLabels, mix, beginFrame } from './view.js';
 import { COACH, DIVERS, CROWN, AT, Sprite } from './sprites.js';
 import { K, ctx, openLow, blitLow, drawPalm, drawParasol } from './oldart.js';
+import { dryLine } from './seascape.js';
 
 /** 上一版站著的人有多高（像素）：爬梯子、名字的位置還是照這個高度排的 */
 const STAND_H = 10;
@@ -100,7 +101,7 @@ function drawResultScene(now: number): void {
 function drawShoreResult(W: number, H: number, t: number, ts: number, y0: number): void {
   const edge = Math.round(W * 0.55), used = new Set<string>(), ashore = RES.res.filter(r => !r.out), left = RES.res.filter(r => r.out);
   const landY = (x: number) => y0 - Math.min(14, Math.max(0, (edge - x) * 0.25)) + (x > edge ? Math.min(30, (x - edge) * 0.3) : 0);   // 沙灘往左變高、往右沒入水裡
-  for (let x = 0; x < W; x += 2) { const y = Math.round(landY(x)); ctx.fillStyle = y <= y0 ? '#ecdcae' : '#c9b07a'; ctx.fillRect(x, y, 2, H - y); }
+  for (let x = 0; x < W; x += 2) { const y = Math.round(landY(x)), dry = y0 + Math.round(dryLine(Math.round(x * K / C)) * C / K); ctx.fillStyle = '#c9b07a'; ctx.fillRect(x, y, 2, H - y); ctx.fillStyle = '#ecdcae'; ctx.fillRect(x, y, 2, Math.max(0, dry - y)); }   // 比水面高的那一層是乾的
   ctx.fillStyle = '#d8f3ff'; for (let x = edge; x < W; x += 4) ctx.fillRect(x, y0 + (Math.floor(x / 4 + t * 3) % 2), 4, 2);
   drawPalm(Math.round(W * 0.03), Math.round(landY(W * 0.03)), 44, 6, t); drawPalm(Math.round(W * 0.4), Math.round(landY(W * 0.4)), 36, -5, t); drawParasol(Math.round(W * 0.3), Math.round(landY(W * 0.3)));   // 熱帶沙灘
   const cxp = Math.round(W * 0.07);
