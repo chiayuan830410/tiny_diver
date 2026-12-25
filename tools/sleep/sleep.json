@@ -682,10 +682,10 @@
  "i1_bobtail": {
   "mode": "bury",
   "time": "day",
-  "where": "白天埋在沙或細泥裡",
+  "where": "白天埋在沙或細泥裡，只露眼睛",
   "level": "species",
-  "source": "https://en.wikipedia.org/wiki/Euprymna_berryi",
-  "note": "維基：夜行性，白天通常埋在沙裡，晚上出來獵食"
+  "source": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2022.1039775/full",
+  "note": "養殖觀察和海保署圖鑑一致"
  },
  "i1_nautilus": {
   "mode": "unknown",

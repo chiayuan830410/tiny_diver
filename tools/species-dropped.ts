@@ -444,8 +444,9 @@ export const DROPPED: { key: string; name: string; [field: string]: unknown }[] 
     rows: ['wgw', 'sws'], pal: { w: '#f0f4ec', g: '#58a050', s: '#d4dccc' } },
   { key: 'i1_wunderpus', name: '奇異多彩章魚', fine: 100, hw: 4.5, hh: 2.5, left: true, move: 'still', react: 'hide', hideT: 6, bottom: true, spawn: { at: 'sand', p: 0.02, n: [1, 1], dy: [1, 2], maxY: 188 },
     rows: ['..e.e....', '..rwrwrw.', 'rwrrrrrwr', 'w.w.r.w.w', 'r.r.w.r.r'], pal: { r: '#a04a2a', w: '#fff4e8', e: '#000' } },
-  { key: 'i1_bobtail', name: '目斗仔', fine: 10, hw: 2.5, hh: 2, left: true, move: 'hover', react: 'flee', fleeSpeed: 30, spawn: { at: 'water', p: 0.02, n: [1, 1], r: 6, dy: [20, 60] },
-    rows: ['..cf.', 'tegbc', 'tckgb', '..cf.'], pal: { c: '#e4cdb4', f: '#f0e0d0', k: '#5a3a34', b: '#3a78f0', g: '#48c890', t: '#c09a80', e: '#000' } },
+  // 2026-12-25 換成目斗仔：住在 100 公尺以深，台灣 30 公尺的休閒潛水遇不到（查到的習性在 SPEC 8.5）。圖是新畫風的（1 格 3 像素），加回來可以直接用
+  { key: 'i1_nautilus', name: '鸚鵡螺', fine: 300, hw: 4.5, hh: 3, left: false, move: 'hover', react: 'stay', spawn: { at: 'rock', p: 0.02, n: [1, 1], r: 4, dy: [3, 8], minY: 255 },
+    rows: ['..nwnw...', '.wnwnwhh.', 'nwnwnwhhh', 'nwwnwwhkt', 'wwwwwwwtt', '.wwwww.t.'], pal: { n: '#b0522a', w: '#fbf4e8', h: '#8a5238', t: '#e8b478', k: '#140c08' } },
   { key: 'i1_ornate', name: '錦繡龍蝦', fine: 50, hw: 6.5, hh: 3.5, left: true, move: 'still', react: 'hide', hideT: 5, spawn: { at: 'rock', p: 0.04, n: [1, 2], dy: [1, 2], maxY: 75 },
     rows: ['a..a.........', 'k...k.bb.....', '.a.obgbbnnnt.', '..aebgbbknknt', '...bbbbbwnwtt', '..ykykyk.....', '.y.k.y.k.....'], pal: { a: '#d8c8a0', b: '#2f8c94', g: '#9ad0c0', o: '#ecd8b0', n: '#7a8468', w: '#f0ecd8', k: '#1c2430', t: '#3a6a78', y: '#ece0a8', e: '#000' } },
   { key: 'i1_slipper', name: '南極岩礁扇蝦', fine: 10, hw: 4.5, hh: 2, left: true, move: 'still', react: 'hide', hideT: 5, bottom: true, spawn: { at: 'rock', p: 0.04, n: [1, 3], dy: [1, 2], maxY: 188 },

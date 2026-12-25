@@ -1,0 +1,73 @@
+{
+ "key": "i1_bobtail",
+ "name": "目斗仔",
+ "sci": "Euprymna berryi",
+ "lengthCm": 6.5,
+ "lengthKind": "common",
+ "lengthNote": "含腕，推算：外套膜約 3.4 公分 × 1.9（1.9 是看兩張台灣照片、腕捲著時估的）",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面略偏上",
+ "depth": {
+  "ratio": null,
+  "wording": "沒查到體高或體寬佔身長的數字",
+  "measuredAt": "",
+  "lengthMeasure": "",
+  "level": "estimate",
+  "source": ""
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "深紅褐帶藍綠亮點",
+   "kind": "main",
+   "lengthCm": 6.5,
+   "rows": [
+    ".ee.....",
+    ".efrdr..",
+    "rdrbdbg.",
+    "drrdrwkg",
+    "rbrdrkkr",
+    ".efrdbrr",
+    ".ee.rr.r"
+   ],
+   "pal": {
+    "r": "#702e2a",
+    "d": "#3c181c",
+    "f": "#a87a6c",
+    "e": "#cfa894",
+    "b": "#2fb4d8",
+    "g": "#48d49a",
+    "w": "#e9f6ee",
+    "k": "#08060a"
+   },
+   "cells": [
+    8,
+    7
+   ],
+   "gamePx": [
+    24,
+    21
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 10.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [
+  {
+   "look": "身上沾滿沙（sandcoat）",
+   "reason": "台灣 9 筆照片裡至少 3 筆身上有沙，但佔多少時間沒有數字，先不畫"
+  }
+ ],
+ "sources": [
+  "https://api.gbif.org/v1/occurrence/search?country=TW&scientificName=Euprymna%20berryi&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+  "https://www.oca.gov.tw/ch/home.jsp?id=522&parentpath=0,298,386&mcustomize=ocamaritime_view.jsp&dataserno=202202250006"
+ ],
+ "changed": "新畫的，取代鸚鵡螺。舊資料的淡色半透明不用：台灣 9 筆夜間照片每一隻都是深紅褐到近黑。",
+ "unsure": "含腕全長沒有來源直接量過；身體的高寬比例是看樣子畫的。照身長算只有 3 格，被拉到最小的 8 格。邊緣的半透明用淡色的格子表示。"
+}

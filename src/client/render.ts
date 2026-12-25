@@ -98,27 +98,48 @@ function bodyPose(v: ViewCreature, ia: number): [number, number, number] | null 
 /** 這個樣子的圖畫在哪：平常那一格的左上角（畫面座標）。x、y：身體中心（世界座標）；f：面朝哪邊 */
 const spriteAt = (L: Look, x: number, y: number, f: number, cx: number, cy: number): [number, number] => [Math.round(x + f * L.ox - L.w / 2) - cx, Math.round(y + L.oy - L.h / 2) - cy];
 
-/* ---------- 住在礁石洞裡的生物（species 的 den）：身體後段藏在礁石裡，躲的時候整條往後抽進去，時間到再慢慢探出來 ---------- */
-const DEN_IN = 0.2, DEN_OUT = 0.8;   // 抽進去幾秒、探出來幾秒
-interface DenView { x: number; y: number; k: number; at: number; sp: number }   // 在家時身體的中心；k：縮進去多少（0 平常的樣子～1 全在礁石裡）
+/* ---------- 躲起來看得到過程的：住在礁石洞裡的（species 的 den）整條往後抽進礁石，鑽沙的（burrow）整隻往下沉進沙裡；時間到再慢慢出來 ---------- */
+const DEN_IN = 0.2, DEN_OUT = 0.8;   // 縮進去幾秒、出來幾秒
+interface DenView { x: number; y: number; k: number; at: number; sp: number }   // 在家時身體的中心；k：縮進去多少（0 平常的樣子～1 全在礁石或沙裡）
 const dens = new Map<number, DenView>();
+/** 縮進去、探出來走到哪了：更新 k，回傳現在離原位多遠（0 原位～1 全部進去）。縮：一開始最快；探出來：慢慢起步、慢慢停 */
+function hideStep(D: DenView, hide: boolean, now: number): number {
+  const dt = clamp((now - D.at) / 1000, 0, 0.1); D.at = now;
+  D.k = clamp(D.k + (hide ? dt / DEN_IN : -dt / DEN_OUT), 0, 1);
+  return hide ? D.k * (2 - D.k) : D.k * D.k * (3 - 2 * D.k);
+}
 /** 畫在家的身體：只畫洞口（礁石的邊）外面的那一段。身體離開洞了（去捕食）回傳 false，照平常的畫 */
 function drawDen(v: ViewCreature, L: Look, img: Sprite, x: number, y: number, cx: number, cy: number, now: number): boolean {
   const [id, sp, , , look, dir] = v.s, hide = look === LOOK.HIDE;
   let D = dens.get(id);
   const rest = !dir && (!v.ps || (v.ps[2] === v.s[2] && v.ps[3] === v.s[3]));   // 停著不動：在家
   if (!D || D.sp !== sp || (rest && Math.hypot(D.x - x, D.y - y) > C)) { D = { x, y, k: hide ? 1 : 0, at: now, sp }; dens.set(id, D); }
-  const dt = clamp((now - D.at) / 1000, 0, 0.1); D.at = now;
-  D.k = clamp(D.k + (hide ? dt / DEN_IN : -dt / DEN_OUT), 0, 1);
+  const e = hideStep(D, hide, now);
   if (!hide && Math.hypot(D.x - x, D.y - y) > C) return false;
   const out = denOut(L.hw, S.night);   // 平常露在外面幾像素
   const f = denFace(S.seed, D.x, D.y, L.hw, out), [left, top] = spriteAt(L, D.x, D.y, f, cx, cy), head = Math.round(D.x + f * L.hw) - cx;   // 頭朝哪邊、頭那一端在哪
-  const e = hide ? D.k * (2 - D.k) : D.k * D.k * (3 - 2 * D.k), back = Math.round(e * (out + C)) * f;   // 縮：一開始最快；探出來：慢慢起步、慢慢停
+  const back = Math.round(e * (out + C)) * f;
   if (D.k < 1) {
     ctx.save(); ctx.beginPath(); ctx.rect(f > 0 ? head - out : head - C, top - C, out + C, L.h + 2 * C); ctx.clip();   // 只畫洞口外面的那一段
     put(f < 0 ? img.l : img.r, left - back, top);
     const mo = L.mouth;   // 張嘴呼吸：每隻錯開一點，才不會整片一起開合
     if (mo && !hide && (now / 1000 + id * 0.37) % MOUTH_PERIOD < MOUTH_PERIOD / 2) { ctx.fillStyle = '#0a0d14'; ctx.fillRect(left - back + (f > 0 ? mo[0] : img.w - 1 - mo[0]) * C, top + mo[1] * C, C, C); }
+    ctx.restore();
+  }
+  return true;
+}
+
+/** 往下鑽進沙裡的（species 的 burrow）：躲的時候整隻往下沉，圖的下緣是沙面，沙面以下不畫；時間到再慢慢冒出來。沒在鑽的回傳 false，照平常的畫 */
+function drawBurrow(v: ViewCreature, L: Look, img: Sprite, x: number, y: number, cx: number, cy: number, now: number): boolean {
+  const [id, sp, , , look, dir] = v.s, hide = look === LOOK.HIDE;
+  let D = dens.get(id);
+  if (!D || D.sp !== sp) { D = { x, y, k: hide ? 1 : 0, at: now, sp }; dens.set(id, D); }
+  const e = hideStep(D, hide, now);
+  if (!hide && D.k === 0) return false;
+  if (D.k < 1) {
+    const [left, top] = spriteAt(L, x, y, dir < 0 ? -1 : 1, cx, cy);
+    ctx.save(); ctx.beginPath(); ctx.rect(left, top, L.w, L.h); ctx.clip();
+    put(dir < 0 ? img.l : img.r, left, top + Math.round(e * L.h / C) * C);
     ctx.restore();
   }
   return true;
@@ -133,6 +154,7 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
     const x = v.px + (q[2] - v.px) * ia, y = v.py + (q[3] - v.py) * ia, vw = L.w / 2 + Math.abs(L.ox) + CULL_PAD, vh = L.h / 2 + Math.abs(L.oy) + CULL_PAD;
     if (x + vw < cx || x - vw > cx + W || y + vh < cy || y - vh > cy + H) continue;   // 整張圖都在畫面外才不畫（很長的鯨魚身體中心在畫面外，頭已經進來了）
     if (S1.den && drawDen(v, L, frames[0], x, y, cx, cy, now)) continue;
+    if (S1.burrow && drawBurrow(v, L, frames[0], x, y, cx, cy, now)) continue;
     if (look === LOOK.HIDE) {
       if (sp === GEEL) { ctx.fillStyle = '#f3ecd2'; ctx.fillRect(Math.round(x) - cx, Math.round(y + L.hh) - C - cy, C, C); }   // 花園鰻縮進沙裡，只露一點頭
       else if (sp === CLAM) put(CLAM_SHUT.r, Math.round(x - CLAM_SHUT.w * C / 2) - cx, Math.round(y + L.hh - CLAM_SHUT.h * C) - cy);   // 硨磲貝闔起來

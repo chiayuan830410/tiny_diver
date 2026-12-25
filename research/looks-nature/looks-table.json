@@ -3756,6 +3756,67 @@
   "mainLook": "main",
   "commonLook": "black"
  },
+ "i1_bobtail": {
+  "name": "目斗仔",
+  "sci": "Euprymna berryi",
+  "looks": {
+   "main": {
+    "name": "深紅褐帶藍綠亮點",
+    "type": "main",
+    "rule": "夜裡在沙上活動的樣子",
+    "share": 1,
+    "shareContext": "台灣夜裡的沙地",
+    "condition": null,
+    "trigger": null,
+    "basis": "photo",
+    "sample": {
+     "n": 9,
+     "place": "台灣：小琉球 4、東北角 3、貢寮 1、墾丁一帶 1",
+     "year": "2025～2026"
+    },
+    "confidence": "照片抽樣，量級參考（n＝9）",
+    "note": "9／9 都是深色。雌雄顏色一樣，只差大小",
+    "sources": [
+     "https://api.gbif.org/v1/occurrence/search?country=TW&scientificName=Euprymna%20berryi&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7"
+    ],
+    "flags": {}
+   },
+   "sandcoat": {
+    "name": "身上沾滿沙",
+    "type": "state",
+    "rule": "鑽進沙裡或剛出來時",
+    "share": 0,
+    "shareContext": "台灣夜裡的沙地",
+    "condition": null,
+    "trigger": {
+     "trigger": "要躲、剛鑽出沙",
+     "duration": "沒查到",
+     "who": "都會"
+    },
+    "basis": "photo",
+    "sample": null,
+    "confidence": "照片看得到（9 筆裡至少 3 筆身上有沙），佔多少時間沒有數字",
+    "note": "還沒畫圖",
+    "sources": [
+     "https://api.gbif.org/v1/occurrence/search?country=TW&scientificName=Euprymna%20berryi&datasetKey=50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+     "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2022.1039775/full"
+    ],
+    "flags": {}
+   }
+  },
+  "note": "舊圖的「淡色半透明」在台灣的夜間照片裡一張都沒有",
+  "flags": {},
+  "spawn": {
+   "weights": {
+    "main": 1
+   }
+  },
+  "sumCheck": {
+   "sum": 1,
+   "remainder": 0
+  },
+  "mainLook": "main"
+ },
  "i1_boxer": {
   "name": "花紋細螯蟹",
   "sci": "Lybia tessellata",
