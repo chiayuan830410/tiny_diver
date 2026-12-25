@@ -1320,6 +1320,16 @@ test('代表圖和最常見的樣子分開：代表圖是比較漂亮的那一�
   } });
 });
 
+test('黑星寶螺：只在夜潛出現，而且夜潛一律是外套膜伸出來包住殼的樣子；露殼的是白天的樣子（規格 8.5 日夜）', async () => {
+  const { lookShares } = await import('../dist/js/sim/looks.js' + V) as typeof import('../src/sim/looks.js');
+  const s = SPECIES[SP.cowrie], names = (night: boolean) => s.looks.filter((_, i) => lookShares(s, night)[i] > 0).map(L => L.name);
+  assert.equal(s.act, 'night');
+  assert.deepEqual(names(true), ['夜裡外套膜包住殼']);
+  assert.deepEqual(names(false), ['外套膜縮著、露出斑點殼']);
+  const g = mk(); g.night = true;
+  withSeed(3, () => { for (let i = 0; i < 30; i++) assert.equal(s.looks[addCreature(g, 'cowrie', o(-100), o(100)).look].name, '夜裡外套膜包住殼'); });
+});
+
 test('海龜的游泳動畫：每個樣子都有三格，游的時候照 滑翔 → 划水往上 → 滑翔 → 划水往下 輪，停著是滑翔那一格；身體的大小用滑翔那一格（規格 8.5）', async () => {
   const { swimFrame, bodyBox } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
   for (const k of ['turtle', 'hawksbill']) for (const L of SPECIES[SP[k]].looks) {
