@@ -53,7 +53,7 @@ export function updateHud(now: number): void {
   $('airbar').classList.toggle('low', S.air <= WARN_AIR);
   $('airtxt').textContent = `殘壓 ${Math.ceil(S.air)} bar`;
   const me = S.divers.get(S.myId), dm = me ? coachDist({ x: c.rx, y: c.ry }, { x: me.rx, y: me.ry }) / PXM : 0;
-  const sx = c.rx - view.camX, sy = c.ry - view.camY, visible = sx >= 0 && sx <= view.W && sy >= 0 && sy <= view.H;
+  const sx = c.rx - view.camX, sy = c.ry - view.camY - view.lift, visible = sx >= 0 && sx <= view.W && sy >= 0 && sy <= view.H;
   const need = S.ph === PH.BOAT ? BOARD_M : warn || S.ph >= (S.seed < 0 ? PH.STOP : PH.DEPLOY) || S.ga > 0 || S.gw > 0 ? RING_M : 1e9;
   $('dist').textContent = `離教練 ${dm.toFixed(dm < 100 ? 1 : 0)} m`;   // 教練不在畫面裡也顯示（字是紅的）
   $('dist').style.color = !visible || dm > need ? '#ff6b6b' : '#fff';

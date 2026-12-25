@@ -9,7 +9,8 @@ export const ctx = cv.getContext('2d')!;
 /** W、H：邏輯畫面大小（遊戲裡看到多大的範圍；小螢幕會縮小，等於把畫面放大）；scale：一個邏輯像素等於幾個螢幕的 CSS 像素；
  *  res：畫布實際的像素是邏輯大小的幾倍（最多 1）。螢幕放不下 2000 × 1125 那麼多點時，畫布就只開螢幕顯示得出來的大小，畫的時候整個縮小：
  *  反正瀏覽器最後也是縮成這麼大，少畫的那些點本來就看不到，沒有顯示卡的機器（和自動測試）才跑得動 */
-export const view = { W: VIEW_W, H: VIEW_H, scale: 1, res: 1, camX: 0, camY: 0 };
+export const view = { W: VIEW_W, H: VIEW_H, scale: 1, res: 1, camX: 0, camY: 0, lift: 0 };
+/* lift：camY 裡有多少是「有動物跳，鏡頭往上移」（leapcam.ts） */
 /** 每一格開始畫之前呼叫：之後照邏輯像素畫就好，縮放交給畫布 */
 export function beginFrame(): void { ctx.setTransform(view.res, 0, 0, view.res, 0, 0); ctx.imageSmoothingEnabled = false; }
 

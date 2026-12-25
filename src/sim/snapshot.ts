@@ -75,7 +75,7 @@ function around(g: Game, d: Diver): Creature[] {
   for (const o of out) d.log.seen.add(SPECIES[o.sp].key);
   return out;
 }
-/** 鏡頭左上角在哪（世界座標）。房主算「在不在畫面裡」和每個人畫畫面（client/render.ts）都用這一個。me：自己的潛水員；w、h：畫面大小 */
+/** 鏡頭左上角在哪（世界座標）。房主算「在不在畫面裡」和每個人畫畫面（client/render.ts）都用這一個；有動物跳的時候畫面再往上移一點，那只在自己的畫面上（client/leapcam.ts）。me：自己的潛水員；w、h：畫面大小 */
 export function camera(me: { x: number; y: number }, w: number, h: number): [number, number] {
   return [me.x - w / 2 + CAM.lead, h >= WORLD_H + CAM.sky ? -CAM.sky : clamp(me.y - h * CAM.at, -CAM.sky, WORLD_H - h)];   // 直放的手機看得到整段水深：鏡頭固定，多的高度是沙地
 }

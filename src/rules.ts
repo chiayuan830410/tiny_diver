@@ -24,6 +24,9 @@ export const VIEW_W = o(320), VIEW_H = o(180);            // 電腦看到的範�
 export const PHONE_VIEW_W = o(240), PHONE_VIEW_H = Math.round(o(135));   // 手機看到的範圍（放大 1.33 倍）
 export const PHONE_MIN_H = Math.round(o(110));           // 很長的手機螢幕：寬度到 VIEW_W 後改縮高度，最低到這裡
 export const CAM = { lead: o(20), at: 0.62, sky: o(34) };   // 鏡頭：自己在畫面中間偏左多少（前面看得比較遠）、自己在畫面高度的幾成、最高可以看到水面上多高的天空
+/** 有動物跳得比平常看得到的天空高時，鏡頭往上移（規格 2「有動物跳的時候鏡頭往上移」；client/leapcam.ts）。
+ *  more：最多往上移多少（像素，生物的尺 1.5 公尺）；pad：最高點上面留多少（像素，0.2 公尺）；keep：移完之後自己最低到畫面高度的幾成；up、down：移上去、移回來的快慢（1/秒，走完 98% 約 5.8 ÷ 這個數 秒）；lost：起跳後這麼多秒還沒收到落水就不等了 */
+export const LEAP_CAM = { more: 1.5 * CREATURE_PXM, pad: 0.2 * CREATURE_PXM, keep: 0.85, up: 7, down: 3, lost: 20 };
 export const LABEL_PX = o(5), LABEL_MIN = 10;   // 名字和浮字的字高：遊戲裡幾像素；在螢幕上最小幾個 CSS 像素
 export const PHONE_MAX = 500;                 // 螢幕短邊小於這個寬度（網頁的 CSS 像素）就當成手機
 export const ZOOMED_SCALE = 1.01;             // 網頁被放大超過這個倍率才算「被放大」（留一點給小數誤差）

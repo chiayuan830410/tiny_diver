@@ -134,8 +134,10 @@ function noseAt(s: Species, look: number, tr: LeapTrip, t: number): [number, num
   const L = s.looks[look], [x, y] = tripAt(tr, t), a = tripPose(s, { ...tr, t })[0], cos = Math.cos(a), sin = Math.sin(a);
   return [x + tr.dir * (L.ox + L.w / 2 * cos + L.oy * sin), y + L.oy * (1 - cos) + L.w / 2 * sin];
 }
+/** 算一條跳的路線要知道的：誰、哪個樣子、從哪裡起跳 */
+type Leaper = Pick<Creature, 'sp' | 'look' | 'x' | 'y'>;
 /** 一條跳的路線：多高、多久、多遠都從這一種的出水資料用物理算（規格 8.4「上水面的路線」）。身體中心到水面為止是助跑，過了水面才照出水的物理走 */
-function leapTrip(c: Creature, landing: number, dir: number, v0: number): LeapTrip {
+export function leapTrip(c: Leaper, landing: number, dir: number, v0: number): LeapTrip {
   const s = SPECIES[c.sp], L = s.impact!.landings[landing], pitch = L.pitch * Math.PI / 180, depth = Math.max(c.y - WATER_Y, TRIP_MIN_V);
   const tr: LeapTrip = { kind: 'leap', t: 0, x0: c.x, y0: WATER_Y + depth, dir, v0, V: 0, u: 0, tw: 0, T: 0, ts: 0, hold: 0, landing, power: 1, out: { t: 0, x: 0 }, land: { t: 0, x: 0 } };
   /** 從現在的深度衝到水面、想要的速度 want：至少要助跑 LEAP_RUN_MIN 秒，離水面太近就衝不到。回傳衝得到的速度 */
