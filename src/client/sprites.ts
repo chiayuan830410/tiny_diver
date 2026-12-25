@@ -1,9 +1,10 @@
 // 把用字串畫的圖轉成小畫布（左右各一張）。畫布是「一格一個像素」的大小，畫到畫面上時再放大（生物、潛水員是 ART_CELL 倍），不存放大後的圖：大翅鯨放大後一張要兩百萬個像素。
-import { SPECIES } from '../species.js';
+import { SPECIES, Undulate } from '../species.js';
 import { COLORS } from '../rules.js';
 import { DIVER_ART as D } from './diverart.js';
 import { cocoonRows, cocoonPal } from './cocoon.js';
 import { trunkOf, rollArt, Trunk } from './roll.js';
+import { limpOf, padOf, bendArt, Limp } from './undulate.js';
 
 /** w、h：幾格；r、l：朝右、朝左的圖 */
 export interface Sprite { w: number; h: number; r: HTMLCanvasElement; l: HTMLCanvasElement }
@@ -42,6 +43,8 @@ export function cocoonSprite(sp: number, look: number): Sprite {
   return s;
 }
 
+/** 圖的顏色，朝右，一格一個數字（0 是透明） */
+const artOf = (s: Sprite): Uint32Array => new Uint32Array(s.r.getContext('2d')!.getImageData(0, 0, s.w, s.h).data.buffer);
 /** 會翻身的圖：原圖的顏色、哪裡是軀幹，和一張重複使用的畫布（一隻兩百萬像素的鯨魚，不為每個角度各留一張） */
 interface Rolling { art: Uint32Array; trunk: Trunk; img: ImageData; canvas: HTMLCanvasElement }
 const rolling = new Map<Sprite, Rolling>();
@@ -49,13 +52,31 @@ const rolling = new Map<Sprite, Rolling>();
 export function rolled(s: Sprite, cos: number, dir: number, flatTail: boolean): HTMLCanvasElement {
   const { w, h } = s; let R = rolling.get(s);
   if (!R) {
-    const art = new Uint32Array(s.r.getContext('2d')!.getImageData(0, 0, w, h).data.buffer), canvas = document.createElement('canvas');
+    const art = artOf(s), canvas = document.createElement('canvas');
     canvas.width = w; canvas.height = h;
     rolling.set(s, R = { art, trunk: trunkOf(art, w, h, flatTail), img: new ImageData(w, h), canvas });
   }
   rollArt(R.art, w, h, R.trunk, cos, dir < 0, new Uint32Array(R.img.data.buffer));
   R.canvas.getContext('2d')!.putImageData(R.img, 0, 0);
   return R.canvas;
+}
+
+/** 會扭的圖，和重複使用的左右兩張畫布 */
+interface Bending { limp: Limp; img: ImageData; out: Sprite }
+const bending = new Map<Sprite, Bending>();
+/** 身體扭起來的樣子（cycles：扭了幾個波；k：扭多少）。比原圖高，中心一樣。回傳的圖下一次呼叫就會被改掉，要馬上畫 */
+export function undulated(s: Sprite, U: Undulate, cycles: number, k: number): Sprite {
+  let B = bending.get(s);
+  if (!B) {
+    const h = s.h + 2 * padOf(U, s.w, s.h), canvas = (): HTMLCanvasElement => { const c = document.createElement('canvas'); c.width = s.w; c.height = h; return c; };
+    bending.set(s, B = { limp: limpOf(artOf(s), s.w, s.h), img: new ImageData(s.w, h), out: { w: s.w, h, r: canvas(), l: canvas() } });
+  }
+  const px = new Uint32Array(B.img.data.buffer);
+  bendArt(B.limp, s.w, s.h, U, cycles, k, px);
+  B.out.r.getContext('2d')!.putImageData(B.img, 0, 0);
+  for (let i = 0; i < px.length; i += s.w) px.subarray(i, i + s.w).reverse();   // 朝左的：每一橫排左右反過來
+  B.out.l.getContext('2d')!.putImageData(B.img, 0, 0);
+  return B.out;
 }
 
 /* ---------- 潛水員和教練 ---------- */

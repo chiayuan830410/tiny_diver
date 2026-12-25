@@ -1782,6 +1782,50 @@ test('翻身時畫面上永遠只有一隻，而且不會薄成一條線：軀�
   }
 });
 
+test('游的時候身體扭動：波從頭往尾巴跑、頭擺得小尾巴擺得大、游多遠扭多少、停下來就回到原本的圖（規格 8.4「扭動身體」）', async () => {
+  const { swimOn, waveAt } = await import('../dist/js/client/undulate.js' + V) as typeof import('../src/client/undulate.js');
+  const swimmers = SPECIES.filter(s => s.undulate);
+  assert.deepEqual(swimmers.map(s => s.key).sort(), ['snake'], '會扭的就是規格寫的這些');
+  for (const s of swimmers) {
+    const U = s.undulate!, len = s.looks[0].w, peak = (u: number) => Math.max(...Array.from({ length: 200 }, (_, i) => Math.abs(waveAt(U, u, i / 200))));
+    assert.ok(peak(0) < peak(0.5) && peak(0.5) < peak(1), s.name + '：越往尾巴擺得越大');
+    assert.ok(peak(0) < peak(1) * 0.4, s.name + '：頭擺得比尾巴小很多');
+    for (let c = 0; c < 1; c += 0.13) assert.ok(Math.abs(waveAt(U, 0.4, c) / peak(0.4) - waveAt(U, 0.4 + 0.1 * U.wave, c + 0.1) / peak(0.4 + 0.1 * U.wave)) < 0.02, s.name + '：同一個波峰過一會兒跑到更後面');
+    // 每秒游 0.5 個身長、游 3 秒；fps 不同的兩台電腦看到的一樣，往左游、往下游也一樣
+    const swim = (fps: number, dx: number, dy: number, speed = 0.5) => { const w = { x: 0, y: 0, at: 0, cycles: 0, k: 0 }; for (let i = 1; i <= 3 * fps; i++) { const d = speed * len * i / fps; swimOn(w, U, len, d * dx, d * dy, i * 1000 / fps); } return w; };
+    for (const [fps, dx, dy] of [[60, 1, 0], [25, 1, 0], [60, -1, 0], [60, 0, 1]]) {
+      const w = swim(fps, dx, dy);
+      assert.ok(Math.abs(w.cycles - 1.5 / U.stride) < 1e-6, `${s.name}：游 1.5 個身長扭 ${1.5 / U.stride} 個波（量到 ${w.cycles}）`); assert.equal(w.k, 1);
+    }
+    assert.ok(Math.abs(swim(60, 1, 0, 30).cycles - 3 * R.UNDULATE.maxHz) < 1e-6, s.name + '：衝得再快，每秒最多扭這麼多下');
+    const w = swim(60, 1, 0), { x, cycles } = w;
+    for (let i = 1; i <= 60; i++) swimOn(w, U, len, x, 0, 3000 + i * 1000 / 60);
+    assert.equal(w.cycles, cycles, s.name + '：停著不會繼續扭'); assert.equal(w.k, 0, s.name + '：停下來回到原本的圖');
+  }
+});
+test('扭起來的圖：頭的樣子不變、每一段身體的顏色和粗細都還在、身體一格一格接在一起、沒有被切掉（規格 8.4「扭動身體」）', async () => {
+  const { limpOf, padOf, bendArt } = await import('../dist/js/client/undulate.js' + V) as typeof import('../src/client/undulate.js');
+  for (const s of SPECIES) if (s.undulate) for (const L of s.looks) {
+    const U = s.undulate, name = `${s.name}（${L.name}）`, w = L.rows[0].length, h = L.rows.length, H = h + 2 * padOf(U, w, h), keys = Object.keys(L.pal), art = new Uint32Array(w * h);
+    L.rows.forEach((row, j) => [...row].forEach((k, i) => { art[j * w + i] = keys.indexOf(k) + 1; }));
+    const limp = limpOf(art, w, h), out = new Uint32Array(w * H), head = w - Math.round(w * R.UNDULATE.head);
+    /** 第 x 直排由上往下的顏色（不含上下空的），和從第幾格開始 */
+    const column = (a: Uint32Array, x: number): [number[], number] => { const c = Array.from({ length: a.length / w }, (_, y) => a[y * w + x]), from = c.findIndex(v => v); return [c.slice(from, c.length - [...c].reverse().findIndex(v => v)), from]; };
+    for (let c = 0; c < 1; c += 1 / 24) for (const k of [0.3, 0.7, 1]) {
+      bendArt(limp, w, h, U, c, k, out);
+      const tops = new Set<number>();
+      for (let x = 0; x < w; x++) {
+        const [was] = column(art, x), [now, from] = column(out, x);
+        if (x > head) { assert.deepEqual(now, was, name + '：頭每一排都跟原圖一樣'); tops.add(from - column(art, x)[1]); }   // 頭的第一排要跟脖子接起來，可能多一格
+        else assert.ok(now.length >= was.length - 1 && now.length <= was.length + 2, `${name}：第 ${x} 排原本 ${was.length} 格，扭起來 ${now.length} 格`);
+        assert.ok(now.every(v => !v || was.includes(v)), name + '：沒有多出別的顏色');
+        if (x) { const [near, at] = column(out, x - 1); assert.ok(at < from + now.length && from < at + near.length, `${name}：波 ${c.toFixed(2)}、扭 ${k}：第 ${x} 排跟前一排沒有接在一起`); }
+      }
+      assert.equal(tops.size, 1, name + '：頭整塊一起上下，沒有變形');
+    }
+  }
+});
+
 test('船潛的地圖往左也有地形：礁石、小地形、大地形都跟右邊差不多（規格 9）', () => {
   terrainLab.leftBare = false;
   try {
