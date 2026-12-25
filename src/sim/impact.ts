@@ -22,15 +22,15 @@ function endOnAdded(f: number): number {
   return a / (2 - a);
 }
 /** 牠的這個樣子的身長、體重、身體最粗處：體重照身長的立方、粗細照身長放大縮小 */
-function bodyOf(s: Species, form: number): { len: number; mass: number; girth: number } {
+export function bodyOf(s: Species, form: number): { len: number; mass: number; girth: number } {
   const B = s.impact!, k = (s.looks[form] ?? s.looks[0]).w / s.looks[0].w, len = B.len * k, mass = B.mass * k ** 3;
   return { len, mass, girth: B.girth ? B.girth * k : Math.sqrt(6 * mass / (Math.PI * WATER_RHO * len)) };   // 沒量過的：當成跟水一樣重的紡錘形，由體重和身長算
 }
-/** 離水面最高多少。power：這一次跳的力道（高度是全力跳的幾成） */
+/** 離水面最高多少。power：這一次跳得多高（這條路線的高度是全力跳的幾成，surfacing.ts 起跳時算的） */
 const topOf = (L: Landing, len: number, power: number): number => power * ('vz' in L ? L.vz ** 2 / (2 * GRAVITY) : L.emerge * len * Math.sin(L.pitch * Math.PI / 180));
 
 export function hitOf(s: Species, form: number, landing: number, power = 1): Hit {
-  const L = s.impact!.landings[landing], { len, mass: M, girth } = bodyOf(s, form), out = 'emerge' in L ? L.emerge : 1;   // out：身體有幾成在水面上
+  const L = s.impact!.landings[landing], { len, mass: M, girth } = bodyOf(s, form), out = 'emerge' in L ? L.emerge * power : 1;   // out：身體有幾成在水面上
   const top = topOf(L, len, power), drop = out < 1 ? top / 2 : top, mass = M * out, speed = Math.sqrt(2 * GRAVITY * drop);   // 倒下的：頂端落下 top，整段平均是一半
   const area = L.entry === 'side' ? Math.PI / 4 * out * len * girth : L.entry === 'flat' ? RAY_AREA * len * len : Math.PI / 4 * girth * girth, radius = Math.sqrt(area / Math.PI);
   const disc = 4 / 3 * WATER_RHO * radius ** 3, ca = L.entry === 'head' ? endOnAdded(len / girth) : 0;
@@ -42,7 +42,7 @@ export function hitOf(s: Species, form: number, landing: number, power = 1): Hit
 export function splashOf(s: Species, form: number, landing: number, power = 1, leaving = false): Splash {
   const L = s.impact!.landings[landing], { len, girth } = bodyOf(s, form), entry = leaving ? 'head' : L.entry;
   const high = SPLASH_C[entry] * topOf(L, len, power);
-  const half = (entry === 'head' ? girth : 'emerge' in L ? L.emerge * len : len) / 2;
+  const half = (entry === 'head' ? girth : 'emerge' in L ? L.emerge * power * len : len) / 2;
   const hit = hitOf(s, form, landing, power), wide = (entry === 'side' ? girth : 2 * hit.radius) * Math.sqrt(CAVITY_DRAG[entry]);
   const plume = leaving ? 0 : CAVITY * hit.speed * Math.sqrt(wide / GRAVITY);   // 出水的不會把空氣帶下去
   return { high, half, reach: half + 4 * high / Math.tan(SPLASH_ANGLE * Math.PI / 180), dur: 2 * Math.sqrt(2 * high / GRAVITY), plume, rise: BUBBLE_RISE };

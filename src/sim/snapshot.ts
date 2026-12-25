@@ -81,8 +81,8 @@ export function camera(me: { x: number; y: number }, w: number, h: number): [num
 }
 /** 生物的圖有沒有在這個玩家的畫面裡（外加 NET_MARGIN） */
 export function onScreen(d: { x: number; y: number }, o: Creature, v: ViewSize): boolean {
-  const [camX, camY] = camera(d, v.w, v.h);
-  return o.x + o.vw > camX - NET_MARGIN && o.x - o.vw < camX + v.w + NET_MARGIN && o.y + o.vh > camY - NET_MARGIN && o.y - o.vh < camY + v.h + NET_MARGIN;
+  const [camX, camY] = camera(d, v.w, v.h), vh = o.trip ? Math.max(o.vw, o.vh) : o.vh;   // 換氣、跳的時候身體會斜：直的方向也可能有一整個身長
+  return o.x + o.vw > camX - NET_MARGIN && o.x - o.vw < camX + v.w + NET_MARGIN && o.y + vh > camY - NET_MARGIN && o.y - vh < camY + v.h + NET_MARGIN;
 }
 /** 每個玩家只收自己周圍的生物（完整的；房主自己的畫面用這個） */
 export function snapFor(g: Game, base: Snap, id: string): Snap {

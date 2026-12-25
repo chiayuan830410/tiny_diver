@@ -62,8 +62,8 @@ export interface Species {
   shy?: { r: number; into: 'hide' | 'dive' };    // 人靠近就躲
   prey?: { keys: string[]; reach: number; speed: number; cd: [number, number]; seek?: number; night?: boolean };   // 吃誰；reach：鼻子前面多遠內的會去咬（像素，從身體前端量，不是從中心）；seek 是會被多遠的魚群吸引；night：只在夜潛獵食
   school?: School;
-  leap?: LeapKind;              // 會跳出水面，怎麼跳（軌跡在 rules.ts 的 LEAPS）
-  impact?: Impact;              // 會跳的都有：體重和怎麼落水（資料在 impacts.ts；水花由 sim/impact.ts 算）
+  leap?: LeapKind;              // 會跳出水面，怎麼跳（身體怎麼動在 rules.ts 的 LEAPS；多高多遠照 impact 的出水資料算）
+  impact?: Impact;              // 會跳的都有：體重、怎麼出水和落水（資料在 impacts.ts；路線由 sim/surfacing.ts 算、水花由 sim/impact.ts 算）
   fluke?: number;               // 換完氣下潛時舉尾的機率；有這一欄的換氣時身體會跟著游的方向斜
   leapWith?: number;            // 成群的：去跳的時候帶幾隻附近的同伴一起跳
   pec?: number;                 // 躍身時甩出來的長胸鰭，長度佔身長的比例

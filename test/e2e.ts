@@ -143,6 +143,15 @@ try {
   check('客人畫面上的分數一樣', await guest.evaluate(id => __dtg.S.divers.get(id)!.score, gid) === sc);
   check('客人只收到附近的生物', await guest.evaluate(() => __dtg.S.cr.length) === 1);
 
+  // 跳出水面：房主那邊跳一次，客人看到一樣的高度，水花落在起跳時就算好的地方（規格 8.4）
+  const plan = await host.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id)!, o = __dtg.rules.o; g.cr.length = 0; d.y = o(60); d.x = o(-40);
+    const c = __dtg.addCreature(g, 'mahi', d.x - o(40), o(30), { st: 'school', look: 0, vx: 100, lcd: 0.01 }); return new Promise<{ out: number; land: number; id: number }>(done => { const t = setInterval(() => { if (c.trip?.kind === 'leap') { clearInterval(t); done({ out: c.trip.out.x, land: c.trip.land.x, id: c.id }); } }, 5); }); }, gid);
+  const leapt = await guest.evaluate(id => new Promise<{ top: number; at: number[] }>(done => { const t0 = performance.now(), at: number[] = []; let top = 0;
+    const look = () => { const v = __dtg.S.crMap.get(id); if (v) top = Math.max(top, -v.s[3]); for (const k of __dtg.S.splashes) if (!at.includes(k.x)) at.push(k.x); if (at.length >= 2 || performance.now() - t0 > 8000) done({ top, at }); else requestAnimationFrame(look); }; look(); }), plan.id);
+  check('跳出水面：客人看到的鬼頭刀跳 1.5 公尺高（1 公尺 125 像素）', Math.abs(leapt.top / RULES.CREATURE_PXM - 1.49) < 0.05, JSON.stringify(leapt));
+  check('跳出水面：客人看到出水、落水的水花，都在房主起跳時算好的地方', leapt.at.length === 2 && Math.abs(leapt.at[0] - plan.out) < 1 && Math.abs(leapt.at[1] - plan.land) < 1, JSON.stringify([leapt, plan]));
+  await host.evaluate(() => { __dtg.HOST.g.cr.length = 0; });
+
   // 水推音樂：拿到水推時開始，結束就停
   check('平常沒有水推音樂', await guest.evaluate(() => __dtg.dpvMusicOn()) === false);
   await host.evaluate(id => { __dtg.HOST.g.divers.get(id)!.dpv = 1.5; }, gid);

@@ -161,16 +161,16 @@ export const SCREEN_CELLS = 8;                 // 一個畫面寬（320px）是�
 export const SCREEN_SCHOOLS_MEAN = 3;         // 一個畫面寬的海底有幾群魚：常態分布的平均
 export const SCREEN_SCHOOLS_SD = 1;           // 標準差
 export const ZONE_SCHOOLS_SD = 1;             // 標準差（調大，出現很多種的機會就變高）
-/** 一種跳法：空中幾秒、空中水平速度（像素/秒）、最高離水面幾像素；
- *  姿勢：follow 身體順著路線斜幾成（預設 1）、bend 彎幾成、turns 空中沿身體長軸轉幾圈、flaps 空中拍幾下胸鰭、back 躍身落水時頭朝上幾弧度 */
-export interface LeapSpec { T: number; vx: number; h: number; follow?: number; bend?: number; turns?: number; flaps?: number; back?: number }
+/** 一種跳法：身體在空中怎麼動（多高、多久、多遠看物種，在 impacts.ts）。
+ *  follow 身體順著路線斜幾成（預設 1）、bend 彎幾成、turns 空中沿身體長軸轉幾圈、flaps 空中拍幾下胸鰭、roll 躍身：空中翻半圈，肚子朝上落水 */
+export interface LeapSpec { follow?: number; bend?: number; turns?: number; flaps?: number; roll?: boolean }
 export const LEAPS: Record<'glide' | 'jump' | 'spin' | 'flop' | 'breach' | 'arc', LeapSpec> = {
-  glide: { T: 1.1, vx: o(75), h: o(16), follow: 0.5 },
-  jump: { T: 0.8, vx: o(55), h: o(12) },
-  spin: { T: 1.25, vx: o(40), h: o(28), turns: 3 },
-  flop: { T: 1.1, vx: o(40), h: o(19), follow: 0.4, flaps: 3 },
-  breach: { T: 1.6, vx: o(10), h: o(22), back: -0.25 },
-  arc: { T: 1.3, vx: o(60), h: o(14), bend: 1 },
+  glide: { follow: 0.5 },
+  jump: {},
+  spin: { turns: 3 },
+  flop: { follow: 0.4, flaps: 3 },
+  breach: { roll: true },
+  arc: { bend: 1 },
 };
 export const LEAP_WITH_R = o(50);   // 結伴跳：找幾像素內的同伴
 /* 落水的衝擊（規格 8.4「落水的衝擊」；公式在 sim/impact.ts，每一種的體重和落水方式在 impacts.ts）。單位是真實世界的 */
@@ -204,7 +204,7 @@ export const SPLASH_ART = {                   // 水花怎麼畫（只影響畫�
 };
 export const LEAP_ROOM = o(30);                  // 單獨巡游的魚要上去跳，海床要比牠巡游的深度再深幾像素
 /* 上水面的路線（規格 8.4「上水面的路線」） */
-export const WATER_LINE = o(2);               // 水面線在 SURFACE_Y 下面多少：身體中心過這條線算出水、入水
+export const WATER_Y = 0;                     // 水面的高度（畫面上浪的位置）：跳多高從這裡量，身體中心過這條線算出水、入水
 export const BREATH_TOP = o(7), BREATH_OUT = o(10);   // 換氣時身體中心最淺到哪；大型的只有背部露出水面：背最多高出這個位置多少
 export const TRIP_MIN_V = o(1), TRIP_MIN_T = 0.6;     // 算身體斜幾度時，往前的速度最少當成這麼多；上去、下來最少各幾秒
 export const BREATH_T = 2.5;                  // 在水面換氣停幾秒（會舉尾的鯨不停；鯨鯊用 SKIM_T）

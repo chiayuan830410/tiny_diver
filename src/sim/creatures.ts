@@ -416,7 +416,7 @@ export function stepCreatures(g: Game, dt: number): void {
       }
       continue;
     }
-    if (near || c.st === 'warn' || c.st === 'charge') active.push(c);        // 沒人在附近的不計算
+    if (near || c.st === 'warn' || c.st === 'charge' || c.st === 'leap') active.push(c);   // 沒人在附近的不計算；正在跳的要跳完（落水的時間起跳時就定了，不能停在半空）
   }
   stepSchools(g, active, divers, dt);
   for (const c of active) {
