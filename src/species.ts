@@ -192,7 +192,7 @@ const DATA: SpeciesData[] = [
   { key: 'crinoid', name: '許氏大羽花', fine: 5, move: 'still', react: 'stay' },
   /* ---------- 第三批（規則見 SPEC.md 第 8 節） ---------- */
   { key: 'titan', name: '綠擬鱗魨', fine: 30, move: 'hover', react: 'attack', guard: { r: 46, cone: true },
-    attack: { p: 0.8, tele: 0.5, speed: 110, dur: 0.8, cost: 30, text: '被砲彈魚咬' }, prey: { keys: ['urchin', 'star', 'cots'], reach: 34.5, speed: 55, cd: [12, 20] } },
+    attack: { p: 0.8, tele: 0.5, speed: 110, dur: 0.8, cost: 30, text: '被砲彈魚咬' }, prey: { keys: ['urchin', 'cots'], reach: 34.5, speed: 55, cd: [12, 20] } },
   { key: 'trumpet', name: '中國管口魚', fine: 20, move: 'cruise', react: 'flee', ride: ['parrot', 'grouper', 'napo', 'bump', 'goat'],
     prey: { keys: ['domino', 'glass', 'cardinal'], reach: 11, speed: 110, cd: [8, 14] } },
   { key: 'cornet', name: '康氏馬鞭魚', fine: 20, move: 'cruise', react: 'flee' },
