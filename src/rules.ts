@@ -25,8 +25,9 @@ export const PHONE_VIEW_W = o(240), PHONE_VIEW_H = Math.round(o(135));   // 手�
 export const PHONE_MIN_H = Math.round(o(110));           // 很長的手機螢幕：寬度到 VIEW_W 後改縮高度，最低到這裡
 export const CAM = { lead: o(20), at: 0.62, sky: o(34) };   // 鏡頭：自己在畫面中間偏左多少（前面看得比較遠）、自己在畫面高度的幾成、最高可以看到水面上多高的天空
 /** 有動物跳得比平常看得到的天空高時，鏡頭往上移（規格 2「有動物跳的時候鏡頭往上移」；client/leapcam.ts）。
- *  more：最多往上移多少（像素，生物的尺 1.5 公尺）；pad：最高點上面留多少（像素，0.2 公尺）；keep：移完之後自己最低到畫面高度的幾成；up、down：移上去、移回來的快慢（1/秒，走完 98% 約 5.8 ÷ 這個數 秒）；lost：起跳後這麼多秒還沒收到落水就不等了 */
-export const LEAP_CAM = { more: 1.5 * CREATURE_PXM, pad: 0.2 * CREATURE_PXM, keep: 0.85, up: 7, down: 3, lost: 20 };
+ *  more：最多往上移多少（像素，生物的尺 1.5 公尺）；pad：最高點上面留多少（像素，0.2 公尺）；keep：移完之後自己最低到畫面高度的幾成；up、down：移上去、移回來的快慢（1/秒，走完 98% 約 5.8 ÷ 這個數 秒）；lost：起跳後這麼多秒還沒收到落水就不等了。
+ *  blows：鯨豚噴氣的時候也移（規格 2「鯨豚噴氣的時候鏡頭往上移」），改成 false 就只剩跳的時候移；leave：噴氣孔離開畫面左右多遠（像素）才算看不到了 */
+export const LEAP_CAM = { more: 1.5 * CREATURE_PXM, pad: 0.2 * CREATURE_PXM, keep: 0.85, up: 7, down: 3, lost: 20, blows: true, leave: o(20) };
 export const LABEL_PX = o(5), LABEL_MIN = 10;   // 名字和浮字的字高：遊戲裡幾像素；在螢幕上最小幾個 CSS 像素
 export const PHONE_MAX = 500;                 // 螢幕短邊小於這個寬度（網頁的 CSS 像素）就當成手機
 export const ZOOMED_SCALE = 1.01;             // 網頁被放大超過這個倍率才算「被放大」（留一點給小數誤差）
@@ -223,6 +224,8 @@ export const BREATH_TOP = o(7), BREATH_OUT = o(10);   // 浮在水面時身體�
 export const HOLE_OUT = { part: 0.1, min: 2 * ART_CELL };   // 換氣時呼吸孔高出水面多少：身體半高的幾成、最少幾像素
 export const HOLD_MIN = 0.4;                  // 換氣到頂之後，最少幾秒才往下
 export const BREATH_ROLL = { level: 0.4, arch: 0.1, part: 0.4 };   // 鯨和海豚在水面那幾秒：抬頭的角度放到剩幾成、背拱起來多少（弧度）；下去那一段的前幾成把這兩個收回去
+/** 連續噴氣時，兩次中間（規格 8.4「換氣的路線」）：under：身體的上緣沉到水面下多深（像素，0.3 公尺）；t：上去、下來各幾秒；arch：背只拱最後一次的幾成 */
+export const BETWEEN_BLOWS = { under: 0.3 * CREATURE_PXM, t: 2.5, arch: 0.4 };
 export const TRIP_MIN_V = o(1), TRIP_MIN_T = 0.6;     // 算身體斜幾度時，往前的速度最少當成這麼多；上去、下來最少各幾秒
 export const BREATH_V = o(14), BREATH_V_FAST = o(30); // 換氣上下的平均速度（像素/秒）：平常、被摸到
 export const REST_DRIFT = o(5);                  // 本來停著的（海龜、海蛇）換氣時順便往旁邊漂，平均每秒幾像素

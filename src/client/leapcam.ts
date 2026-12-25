@@ -1,11 +1,12 @@
-// 有動物跳得比平常看得到的天空高時，鏡頭往上移一點（規格 2「有動物跳的時候鏡頭往上移」）。
+// 有動物跳、鯨豚噴氣，比平常看得到的天空高時，鏡頭往上移一點（規格 2「有動物跳的時候鏡頭往上移」「鯨豚噴氣的時候鏡頭往上移」）。
 // 只移自己的畫面：遊戲規則、摸到誰、教練的視線都用世界座標，不知道這件事。
-import { CAM, LEAP_CAM, WATER_Y } from '../rules.js';
+import { CAM, CREATURE_PXM, LEAP_CAM, WATER_Y } from '../rules.js';
 import { Species } from '../species.js';
 import { clamp } from '../util.js';
 import { GEvent } from '../sim/types.js';
 import { LOOK } from '../sim/snapshot.js';
-import { leapTrip, tripAt, tripPose } from '../sim/surfacing.js';
+import { breathDepth, leapTrip, tripAt, tripPose } from '../sim/surfacing.js';
+import { blowholeOf } from '../sim/pose.js';
 import type { ViewCreature } from './state.js';
 
 /** 一次跳。x：落點；sp：誰；top：整張圖最高到水面上多少；far：出水到落水往前多遠（像素）；
@@ -46,9 +47,31 @@ export const liftFor = (top: number, cam: Box, meY: number): number =>
   Math.max(0, Math.min(top + cam.y, LEAP_CAM.more, -cam.y, roomFor(cam, meY)));
 const roomFor = (cam: Box, meY: number): number => Math.max(0, cam.h * LEAP_CAM.keep - (meY - cam.y));
 
-/** 每一格畫面：看現在有哪些跳，慢慢移過去或移回來。回傳這一格往上移幾像素 */
-export function stepLift(m: Lift, leaps: Leap[], cr: ViewCreature[], cam: Box, meY: number, dt: number): number {
-  let any = false;
+/** 這個樣子噴一次氣，最高到水面上多少（像素） */
+export function blowTop(s: Species, look: number): number {
+  const L = s.looks[look] ?? s.looks[0], pose = [-s.gasp!.nose * Math.PI / 180, 1, 0] as const;
+  return WATER_Y - breathDepth(s, look) - blowholeOf(L, pose)![1] + s.blow!.h * CREATURE_PXM * L.cm / s.looks[0].cm;
+}
+/** 正在水面換氣、噴氣孔在畫面左右範圍裡的鯨豚，最高的要看到水面上多高（沒有就是 0）。seen：上一格算進來的那幾隻，這裡更新。
+ *  一輪噴好幾次的，從開始上來到最後潛下去都是同一個狀態（LOOK.UP），所以兩次中間鏡頭不會掉下來；在畫面邊上進進出出的，離開 LEAP_CAM.leave 才算走了 */
+export function blowSight(seen: Set<number>, cr: ViewCreature[], species: Species[], cam: Box): number {
+  let top = 0;
+  const now = new Set<number>();
+  if (LEAP_CAM.blows) for (const { s: [id, sp, x, , look, dir, form] } of cr) {
+    const s = species[sp];
+    if (look !== LOOK.UP || !s.blow) continue;
+    const high = blowTop(s, form) + LEAP_CAM.pad, hole = x + (dir < 0 ? -1 : 1) * blowholeOf(s.looks[form] ?? s.looks[0], [0, 1, 0])![0], out = seen.has(id) ? LEAP_CAM.leave : 0;
+    if (high <= CAM.sky || hole < cam.x - out || hole > cam.x + cam.w + out) continue;
+    now.add(id); top = Math.max(top, high);
+  }
+  seen.clear(); for (const id of now) seen.add(id);
+  return top;
+}
+
+/** 每一格畫面：看現在有哪些跳，慢慢移過去或移回來。blow：噴氣要看到多高（blowSight）。回傳這一格往上移幾像素 */
+export function stepLift(m: Lift, leaps: Leap[], cr: ViewCreature[], cam: Box, meY: number, dt: number, blow = 0): number {
+  let any = blow > 0;
+  if (any) m.top = Math.max(m.top, blow);
   for (const q of leaps) {
     if (q.top + LEAP_CAM.pad <= CAM.sky) continue;   // 平常的天空就看得完（飛魚、鶴鱵）
     if (q.on ||= crosses(q, cr, cam)) { m.top = Math.max(m.top, q.top + LEAP_CAM.pad); any = true; }

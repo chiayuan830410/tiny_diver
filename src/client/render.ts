@@ -14,7 +14,7 @@ import { S, ViewCreature, ViewDiver } from './state.js';
 import { bodyAt } from './body.js';
 import { drawBlows } from './blow.js';
 import { predictMe } from './predict.js';
-import { stepLift, stillLeaping } from './leapcam.js';
+import { blowSight, stepLift, stillLeaping } from './leapcam.js';
 import { ctx, view, label, place, fade, pruneLabels, beginFrame } from './view.js';
 import { lookSprites, cocoonSprite, rolled, Sprite, Person, DIVERS, COACH, BUBBLES, AT, CLAM_SHUT } from './sprites.js';
 import { K, openLow, blitLow, FLOOR, TALLEST, drawSky, drawGrowth, drawBeach, drawBoatAt, drawNight, standing, pickupX } from './oldart.js';
@@ -384,7 +384,8 @@ export function drawGame(now: number, dt: number): void {
   const me: { rx: number; ry: number } = S.divers.get(S.myId) ?? c;
   [view.camX, view.camY] = camera({ x: me.rx, y: me.ry }, W, H);
   S.leaps = stillLeaping(S.leaps, dt);
-  view.lift = stepLift(S.lift, S.leaps, S.cr, { x: view.camX, y: view.camY, w: W, h: H }, me.ry, dt);
+  const cam = { x: view.camX, y: view.camY, w: W, h: H };
+  view.lift = stepLift(S.lift, S.leaps, S.cr, cam, me.ry, dt, blowSight(S.spouts, S.cr, SPECIES, cam));
   view.camY -= view.lift;
   const cx = Math.round(view.camX), cy = Math.round(view.camY), fr = Math.floor(t * 4) % 2, blink = Math.floor(t * 4) % 2 === 0, shore = S.seed < 0;
   const ocx = Math.floor(cx / K), ocy = Math.floor(cy / K), rx = cx - ocx * K, ry = cy - ocy * K;   // 小畫布的鏡頭（上一版的像素，落在格線上）和差的那一點
