@@ -2,6 +2,7 @@
 import { SPECIES } from '../species.js';
 import { COLORS } from '../rules.js';
 import { DIVER_ART as D } from './diverart.js';
+import { trunkOf, rollArt, Trunk } from './roll.js';
 
 /** w、h：幾格；r、l：朝右、朝左的圖 */
 export interface Sprite { w: number; h: number; r: HTMLCanvasElement; l: HTMLCanvasElement }
@@ -30,6 +31,22 @@ export function lookSprites(sp: number, look: number): Sprite[] {
   const key = sp * 64 + look; let s = made.get(key);
   if (!s) { const L = SPECIES[sp].looks[look] ?? SPECIES[sp].looks[0]; made.set(key, s = [sprite(L.rows, L.pal), ...(L.swim ?? []).map(f => sprite(f.rows, L.pal))]); }
   return s;
+}
+
+/** 會翻身的圖：原圖的顏色、哪裡是軀幹，和一張重複使用的畫布（一隻兩百萬像素的鯨魚，不為每個角度各留一張） */
+interface Rolling { art: Uint32Array; trunk: Trunk; img: ImageData; canvas: HTMLCanvasElement }
+const rolling = new Map<Sprite, Rolling>();
+/** 沿身體長軸翻了 φ 度的樣子（cos：cos φ）。回傳的畫布下一次呼叫就會被改掉，要馬上畫 */
+export function rolled(s: Sprite, cos: number, dir: number, flatTail: boolean): HTMLCanvasElement {
+  const { w, h } = s; let R = rolling.get(s);
+  if (!R) {
+    const art = new Uint32Array(s.r.getContext('2d')!.getImageData(0, 0, w, h).data.buffer), canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    rolling.set(s, R = { art, trunk: trunkOf(art, w, h, flatTail), img: new ImageData(w, h), canvas });
+  }
+  rollArt(R.art, w, h, R.trunk, cos, dir < 0, new Uint32Array(R.img.data.buffer));
+  R.canvas.getContext('2d')!.putImageData(R.img, 0, 0);
+  return R.canvas;
 }
 
 /* ---------- 潛水員和教練 ---------- */

@@ -467,6 +467,24 @@ try {
     }
     await p.context().close();
   }
+  // ---- 躍身肚子朝上落水的那一刻，畫面上只有一隻（規格 8.4「翻身和長胸鰭的畫法」）：以前正反兩張疊著畫，看起來有兩隻、兩條尾巴 ----
+  {
+    const p = await open('roll', { width: 2000, height: 1125 }); await p.goto(URL0); await p.fill('#inName', '翻身'); await p.click('#btnSolo');
+    await p.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
+    const { want, got } = await p.evaluate(async BOTTOM => {
+      const { HOST: { g }, SP, SPECIES, addCreature, rules: { o } } = __dtg, d = [...g.divers.values()][0], x = o(3000), y = o(60), L = SPECIES[SP.thresher].looks[0];
+      g.noSpawn = true; g.cr = []; g.ph = BOTTOM; g.gt = 1e9; g.coach.x = x + o(3000); g.coach.stop = g.coach.timer = 1e9; d.lock = 0; d.x = x - o(60); d.y = o(80);
+      const c = addCreature(g, 'thresher', x, y, { cruise: { vx: o(10), amp: 0, wf: 0.3, by: y }, vx: o(10) })!; c.look = 0; c.lcd = 0;
+      const hold = setInterval(() => { d.x = x - o(60); d.y = o(80); g.cr = [c]; if (c.trip?.kind === 'leap') c.trip.t = c.trip.tw + c.trip.T; }, 2);   // 一直停在落水的那一刻
+      await new Promise(r => setTimeout(r, 1500));
+      const [r, gr, b] = [1, 3, 5].map(i => parseInt(L.pal.g.slice(i, i + 2), 16)), cv = document.getElementById('cv') as HTMLCanvasElement;
+      const px = await new Promise<Uint8ClampedArray>(done => requestAnimationFrame(() => done(cv.getContext('2d')!.getImageData(0, 0, cv.width, cv.height).data))); clearInterval(hold);
+      let got = 0; for (let i = 0; i < px.length; i += 4) if (px[i] === r && px[i + 1] === gr && px[i + 2] === b) got++;
+      return { got, want: [...L.rows.join('')].filter(k => k === 'g').length * (__dtg.rules.ART_CELL * __dtg.view.res) ** 2 };
+    }, PH.BOTTOM);
+    check('躍身肚子朝上落水：淺海狐鯊只有一條尾巴（尾巴和身體的藍色只有一隻的份）', got > want * 0.8 && got < want * 1.2, `畫面上 ${got} 個像素，一隻是 ${want}`);
+    await p.screenshot({ path: '/tmp/e2e_roll.png' }); await p.context().close();
+  }
   const ictx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
   const ip = await ictx.newPage(); ip.on('pageerror', e => errors.push('iphone: ' + e)); await ip.goto(URL0);
   check('iPhone 的瀏覽器：主選單有「加入主畫面」的提示', await ip.isVisible('#a2hs'));

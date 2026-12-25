@@ -225,6 +225,8 @@ export const BREATH_FOLLOW = 0.4;             // 會舉尾的鯨換氣時，身�
 export const FLUKE_TILT = 0.35, FLUKE_PART = 0.4; // 舉尾：下去那一段的前幾成，頭多栽幾弧度
 export const FLAP_DEPTH = 0.7;                // 魟在空中拍胸鰭：最扁時剩幾成厚的反面（1 − 這個數）
 export const BREACH_ARCH = 0.25;              // 躍身肚子朝上時往後仰幾弧度
+export const ROLL_FIN = 0.25;                 // 翻身時，凸出軀幹而且比這個窄的當成鰭（身體長度的幾成）
+export const ROLL_TAIL = [0.05, 0.33] as const;   // 鯨的尾柄（最細的地方）在離尾端多遠的範圍裡找（身體長度的幾成）
 export const LEAP_AGAIN = 8;                  // 每隻跳完幾秒內不再跳
 export const LEAP_Y = o(36);                     // 離水面這麼近（像素）才跳得出去
 export const SKIM_T = 8;                       // 鯨鯊在水面濾食幾秒
