@@ -37,7 +37,7 @@ export const S = {
   blasts: [] as Blast[],     // 已經起跳、正要或剛落水的：加入的人本地先動時推自己用（predict.ts）
   leaps: [] as Leap[],       // 正在跳的：鏡頭往上移用（leapcam.ts）
   lift: { y: 0, v: 0, top: 0 } as Lift,   // 鏡頭現在往上移了多少
-  blows: [] as { x: number; sp: number; dir: number; age: number }[],   // 鯨豚換氣的噴氣
+  blows: [] as { id: number; x: number; y: number; sp: number; form: number; dir: number; at: number; age: number }[],   // 鯨豚換氣的噴氣（blow.ts）：誰噴的、底在哪、什麼時候開始噴（跟生物同一個時鐘 fishClock）、噴了幾秒（負的是還沒到）
   snapT: 0, snapDt: 66,
   hostOff: null as number | null,   // 房主的遊戲時間（毫秒）減掉這邊的時鐘；加入的人收到帶時間的快照才有，房主自己是 null
   snapN: -1,                 // 已經收到的最新快照編號（比它舊的丟掉）
@@ -130,7 +130,7 @@ export function applyEvents(ev: GEvent[]): void {
     }
     if (kind === 'w') { S.leaps.push(leapFrom(e, SPECIES)); if (S.guest) S.blasts.push(blastFrom(e, SPECIES)); continue; }   // 有生物起跳：鏡頭要不要往上移；落水的時候推自己
     if (kind === 'n') { S.pops.push({ x, y, txt: '130 bar，回頭！', col: '#ffe14d', age: 0 }); S.turnAt = now; sfx.bell(); continue; }   // 岸潛：折返的提示
-    if (kind === 'b') { S.blows.push({ x, sp: +e[4], dir: +e[5] || 1, age: 0 }); continue; }   // 鯨豚換氣噴出的水氣（沒有聲音）
+    if (kind === 'b') { S.blows.push({ id: +who, x, y, sp: +e[4], form: +e[6], dir: +e[5] || 1, at: Math.max(S.hostOff === null ? 0 : +e[7], fishClock(now)), age: 0 }); continue; }   // 鯨豚換氣噴出的水氣（沒有聲音）。房主太慢、估的時鐘跑到前面時，從收到那一刻開始噴
     if (kind === 'v') { S.pops.push({ x, y, txt: `${e[5] ? '全隊' : ''}賺到 ${fmt(+e[4] * DPV_SCORE)}！水推 ${DPV_T} 秒`, col: '#7dff7d', age: 0 }); if (mine) sfx.dpv(); continue; }
     if (kind === 'f') {
       const why = FINE_TXT[+e[5]];

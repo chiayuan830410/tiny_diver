@@ -211,12 +211,16 @@ export const SPLASH_ART = {                   // 水花怎麼畫（只影響畫�
   bubbles: 220, bubblesMax: 500, cloud: 0.4,  // 水面下的氣泡：每多少平方像素一顆、最多幾顆；靠近水面那一團白霧的不透明度
   drops: 500, dropsMax: 400, bigDrop: 60,     // 散開的水珠：每多少平方像素一顆、最多幾顆；水花高過多少像素才有兩格大的
 };
+/** 噴氣怎麼畫（只影響畫面；高度、寬度、秒數是物種資料）。grow：呼氣的前幾成長到最高；fade：呼完氣幾秒淡掉；drift：每秒往上飄幾像素；spread：淡掉時變寬幾成；alpha：最濃的時候多不透明；rag、puff：邊緣參差多少（寬度的幾成）、每隔幾像素一團 */
+export const BLOW_ART = { grow: 0.5, fade: 1.5, drift: 25, spread: 0.6, alpha: 0.8, rag: 0.5, puff: 15 };
 export const LEAP_ROOM = o(30);                  // 單獨巡游的魚要上去跳，海床要比牠巡游的深度再深幾像素
 /* 上水面的路線（規格 8.4「上水面的路線」） */
 export const WATER_Y = 0;                     // 水面的高度（畫面上浪的位置）：跳多高從這裡量，身體中心過這條線算出水、入水
-export const BREATH_TOP = o(7), BREATH_OUT = o(10);   // 換氣時身體中心最淺到哪；大型的只有背部露出水面：背最多高出這個位置多少
+export const BREATH_TOP = o(7), BREATH_OUT = o(10);   // 浮在水面時身體中心最淺到哪；大型的（鯨鯊）只有背部露出水面：背最多高出這個位置多少。用肺呼吸的不看這個，照呼吸孔算
+export const HOLE_OUT = { part: 0.1, min: 2 * ART_CELL };   // 換氣時呼吸孔高出水面多少：身體半高的幾成、最少幾像素
+export const HOLD_MIN = 0.4;                  // 換氣到頂之後，最少幾秒才往下
+export const BREATH_ROLL = { level: 0.4, arch: 0.1, part: 0.4 };   // 鯨和海豚在水面那幾秒：抬頭的角度放到剩幾成、背拱起來多少（弧度）；下去那一段的前幾成把這兩個收回去
 export const TRIP_MIN_V = o(1), TRIP_MIN_T = 0.6;     // 算身體斜幾度時，往前的速度最少當成這麼多；上去、下來最少各幾秒
-export const BREATH_T = 2.5;                  // 在水面換氣停幾秒（會舉尾的鯨不停；鯨鯊用 SKIM_T）
 export const BREATH_V = o(14), BREATH_V_FAST = o(30); // 換氣上下的平均速度（像素/秒）：平常、被摸到
 export const REST_DRIFT = o(5);                  // 本來停著的（海龜、海蛇）換氣時順便往旁邊漂，平均每秒幾像素
 export const LEAP_RUN_MIN = 0.25;              // 跳之前在水裡至少加速幾秒（離水面太近的衝不到全速）
@@ -224,7 +228,7 @@ export const CLEAR_DT = 0.1;                  // 出發前檢查路線：每隔�
 export const LEAP_RETRY = 2;                  // 路線走不通（頭上有礁石、前面太淺）：過幾秒再試
 export const POSE_DT = 0.12, POSE_EDGE = 0.3;   // 彎多少：比較路線前後各幾秒的方向；彎的量在路線頭尾幾秒內慢慢出現、消失
 export const BEND_MAX = 0.3;                  // 身體最多彎幾弧度
-export const BREATH_FOLLOW = 0.4;             // 會舉尾的鯨換氣時，身體順著路線斜幾成
+export const BREATH_FOLLOW = 0.4;             // 鯨和海豚換氣時，身體順著路線斜幾成
 export const FLUKE_TILT = 0.35, FLUKE_PART = 0.4; // 舉尾：下去那一段的前幾成，頭多栽幾弧度
 export const FLAP_DEPTH = 0.7;                // 魟在空中拍胸鰭：最扁時剩幾成厚的反面（1 − 這個數）
 export const BREACH_ARCH = 0.25;              // 躍身肚子朝上時往後仰幾弧度

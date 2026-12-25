@@ -65,6 +65,10 @@
    "hw": 118.5,
    "hh": 37.5,
    "floored": false,
+   "blowhole": [
+    66,
+    10
+   ],
    "share": null,
    "shareBasis": "none",
    "region": "",
@@ -120,6 +124,10 @@
    "hw": 108.0,
    "hh": 36.0,
    "floored": false,
+   "blowhole": [
+    60,
+    9
+   ],
    "share": null,
    "shareBasis": "none",
    "region": "東太平洋熱帶",

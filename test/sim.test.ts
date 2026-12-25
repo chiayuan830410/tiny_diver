@@ -19,6 +19,7 @@ const { makeSnap, snapFor, LOOK } = await import('../dist/js/sim/snapshot.js' + 
 const { PH } = await import('../dist/js/sim/types.js' + V) as typeof import('../src/sim/types.js');
 const { SPECIES, SP, denOut } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
 const { solidAt, landmark, LM_SOLID, groundY, sandY, lineBlocked, gh, feature, coralAt, terrainLab, ZONE, floorY, floorGap, lmAt, denFace, denRock } = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
+const { breathDepth } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
 const R = await import('../dist/js/rules.js' + V) as typeof import('../src/rules.js');
 const { bonusMult, fmt, rngLab, useRng, rnd } = await import('../dist/js/util.js' + V) as typeof import('../src/util.js');
 
@@ -27,6 +28,8 @@ const DT = 1 / 30, S = R.SAND_Y;
 const o = R.o;
 /** 這一種的大小（主要的樣子）：量位置的函式要的是大小，不是名字 */
 const sz = (key: string) => SPECIES[SP[key]];
+/** 這一隻換氣到水面時，身體中心在多深（從呼吸孔算的，規格 8.4「換氣」） */
+const topOf = (c: Creature) => breathDepth(SPECIES[c.sp], c.look);
 terrainLab.leftBare = true;   // 規則測試需要一塊沒有地形的地方擺生物：把下水點左邊變回空沙地（遊戲裡左邊有地形，見最後一條測試）
 /** 一局已經在海底、不會自動生成生物、教練停著不動的遊戲。x 小於 60 是平的沙地，沒有地形 */
 function mk(n = 1, seed = 7) {
@@ -251,7 +254,7 @@ test('被摸的反應：躲起來、噴墨、鼓起來、上水面再回來', ()
   const T = SPECIES[SP.turtle], tur = addCreature(g3, 'turtle', d3.x + o(22), restY(g3, sz('turtle'), d3.x + o(22)), { look: 0 });   // 趴在沙地上（高度跟著牠的大小算，寫死會陷進沙裡、上不了水面）
   reach(g3); assert.equal(tur.st, 'surface');
   let top = 1e9; run(g3, 36, () => { top = Math.min(top, tur.y); d3.x = tur.x - o(60); });   // 人跟著（離太遠的生物不計算）
-  assert.ok(top <= R.BREATH_TOP + o(0.5), '海龜游到水面'); assert.equal(tur.st, 'idle', '換完氣回到海床'); assert.ok(!solidAt(7, tur.x, tur.y, T.hw, T.hh) && groundY(7, tur.x) - tur.y < tur.hh + o(6), 'y=' + tur.y);
+  assert.ok(top <= topOf(tur) + o(0.5), '海龜游到水面'); assert.equal(tur.st, 'idle', '換完氣回到海床'); assert.ok(!solidAt(7, tur.x, tur.y, T.hw, T.hh) && groundY(7, tur.x) - tur.y < tur.hh + o(6), 'y=' + tur.y);
 });
 
 test('澳洲箱形水母：碰到就被螫、醫藥費 30 萬（規格 8.4 受傷的表；物種表的文字要跟這個一致）', () => {
@@ -753,18 +756,18 @@ test('教練會帶去看稀有生物：游向牠、靠近停下來介紹，然�
 test('用肺呼吸的要上水面換氣再下來：海龜回海床、鯨回原本的深度、海豚回到群裡', () => {
   const g = mk(); const d = me(g); d.x = -o(240); d.y = S - o(30); g.coach.x = -o(260);
   const tur = addCreature(g, 'turtle', o(-220), restY(g, sz('turtle'), o(-220)), { look: 0 }); tur.air = 3;
-  let top = 1e9, breathed = 0; run(g, 48, () => { top = Math.min(top, tur.y); if (tur.st === 'surface' && tur.y <= R.BREATH_TOP + o(0.01)) breathed++; });
-  assert.ok(top <= R.BREATH_TOP + o(0.5), '海龜游到水面'); assert.ok(breathed > 60, '在水面換氣約 2.5 秒'); assert.equal(tur.st, 'idle'); assert.ok(groundY(7, tur.x) - tur.y < tur.hh + o(8), '回到海床');
+  let top = 1e9, breathed = 0; run(g, 48, () => { top = Math.min(top, tur.y); if (tur.st === 'surface' && tur.y <= topOf(tur) + R.HOLE_OUT.min) breathed++; });
+  assert.ok(top <= topOf(tur) + o(0.5), '海龜游到水面'); assert.ok(breathed > 40 && breathed < 65, '鼻孔露出水面約 1.5～2 秒 ' + breathed); assert.equal(tur.st, 'idle'); assert.ok(groundY(7, tur.x) - tur.y < tur.hh + o(8), '回到海床');
   assert.ok(tur.air > 20, '重新計時'); assert.equal(evs(g, 'b').length, 0, '海龜不噴水氣（規格 8.4 換氣）');
   const g2 = mk(); const d2 = me(g2); d2.x = 0; d2.y = o(120); g2.coach.x = -o(60);
   const bw = addCreature(g2, 'bluewhale', o(60), o(50), { cruise: { vx: -o(11), amp: 0, wf: 0.25, by: o(50) }, vx: -o(11) }); bw.air = 2;
-  let top2 = 1e9; run(g2, 12, () => { d2.x = bw.x; top2 = Math.min(top2, bw.y); }); assert.ok(top2 <= bw.hh - R.BREATH_OUT + o(0.5) && top2 - bw.hh < R.SURFACE_Y, '藍鯨只有背部露出水面 y=' + top2.toFixed(0)); assert.equal(bw.st, 'cruise'); assert.ok(Math.abs(bw.y - o(50)) < o(4), '回到原本的深度'); assert.ok(evs(g2, 'b').length >= 1, '鯨會噴水氣');
+  let top2 = 1e9; run(g2, 12, () => { d2.x = bw.x; top2 = Math.min(top2, bw.y); }); assert.ok(top2 <= topOf(bw) + o(0.5) && top2 > 0, '藍鯨游到水面，身體中心還在水裡 y=' + top2.toFixed(0)); assert.equal(bw.st, 'cruise'); assert.ok(Math.abs(bw.y - o(50)) < o(4), '回到原本的深度'); assert.ok(evs(g2, 'b').length >= 1, '鯨會噴水氣');
   // 一人跟一隻：跳和換氣會讓海豚分散，離所有人太遠的會停止計算、再遠就釋放（原本只有一個人跟著平均位置，落單的那隻會被凍住，測試偶爾失敗）
   const g3 = mk(4), ds3 = [...g3.divers.values()]; g3.seed = 0; g3.time = 0;
   school(g3, 'dolphin', 0, o(24), 4); const tops = new Map(g3.cr.map(c => [c.id, 1e9]));
   const follow = () => g3.cr.forEach((c, i) => { ds3[i].x = c.x; ds3[i].y = o(110); });
   run(g3, 45, () => { follow(); for (const c of g3.cr) if (c.st === 'surface') tops.set(c.id, Math.min(tops.get(c.id)!, c.y)); });   // 只算換氣，不算跳。最慢 22 秒才到時間，剛好在跳的話要等跳完（最久約 11 秒）
-  assert.ok([...tops.values()].every(y => y <= R.BREATH_TOP + o(0.5)), '每隻海豚都上去換過氣 ' + [...tops.values()].map(y => y.toFixed(0))); assert.equal(g3.cr.length, 4);
+  assert.ok(g3.cr.every(c => tops.get(c.id)! <= topOf(c) + o(0.5)), '每隻海豚都上去換過氣 ' + [...tops.values()].map(y => y.toFixed(0))); assert.equal(g3.cr.length, 4);
   run(g3, 20, () => { follow(); for (const c of g3.cr) { c.air = 99; c.lcd = 99; } });   // 不再換氣、不跳，等正在水面的、正在跳的回來（每一拍都設：換氣換到一半的會自己重新計時）
   assert.equal(g3.cr.filter(c => c.st === 'school').length, 4, '換完氣都回到群裡 ' + g3.cr.map(c => c.st));
 });
@@ -1094,6 +1097,9 @@ test('上水面的路線是連續函式：換氣和每一種跳法，位置、�
   const cases: [string, (g: Game) => Creature][] = [   // [說明, 怎麼放、怎麼開始]
     ['換氣 大翅鯨', g => { const c = cruiser(g, 'humpback', 120); beginBreath(g, c); return c; }],
     ['換氣 藍鯨', g => { const c = cruiser(g, 'bluewhale', 60); beginBreath(g, c); return c; }],
+    ['換氣 抹香鯨', g => { const c = cruiser(g, 'sperm', 60); beginBreath(g, c); return c; }],
+    ['換氣 虎鯨', g => { const c = addCreature(g, 'orca', o(300), o(40), { look: 0, vx: SPECIES[SP.orca].school!.speed, st: 'school' }); beginBreath(g, c); return c; }],
+    ['換氣 長吻飛旋海豚', g => { const c = addCreature(g, 'dolphin', o(300), o(30), { look: 0, vx: SPECIES[SP.dolphin].school!.speed, st: 'school' }); beginBreath(g, c); return c; }],
     ['換氣 綠蠵龜', g => { const c = addCreature(g, 'turtle', o(-40), restY(g, sz('turtle'), o(-40)), { look: 0 }); beginBreath(g, c); return c; }],
     ['換氣 綠蠵龜被摸', g => { const c = addCreature(g, 'turtle', o(-40), restY(g, sz('turtle'), o(-40)), { look: 0 }); beginBreath(g, c, true, 1); return c; }],
     ['換氣 鯨鯊', g => { const c = cruiser(g, 'whale', 40); beginBreath(g, c); return c; }],
@@ -1122,7 +1128,7 @@ test('上水面的路線是連續函式：換氣和每一種跳法，位置、�
       assert.ok(near(a1[3], 0, 0.01) && near(a1[2], tr.v0, 0.01), name + '：結束時上下速度是 0、往前的速度跟原本一樣');
       for (const e of [p0, p1]) assert.ok(near(e[0], 0, 0.01) && near(e[1], 1, 0.01) && near(e[2], 0, 0.01), name + '：頭尾的姿勢是水平、正面、不彎 ' + e.map(v => v.toFixed(3)));
     }
-    let px = c.x, py = c.y, pvx = null, pvy = null, pose = [0, 1, 0], worst = { 位置: 0, 速度: 0, 斜: 0, 翻: 0, 彎: 0 }, top = 1e9, n = 0;
+    let px = c.x, py = c.y, pvx = null, pvy = null, pose: readonly number[] = [0, 1, 0], worst = { 位置: 0, 速度: 0, 斜: 0, 翻: 0, 彎: 0 }, top = 1e9, n = 0;
     while (c.trip && n++ < 30 * 60) {
       d.x = g.coach.x = c.x; const s = SPECIES[c.sp];
       stepGame(g, DT); g.ev.length = 0;
@@ -1140,7 +1146,7 @@ test('上水面的路線是連續函式：換氣和每一種跳法，位置、�
     assert.ok(worst.翻 < 0.55, name + '：翻面一拍最多變 ' + w);
     assert.equal(c.st, st0, name + '：回到原本的游動');
     if (st0 !== 'idle') assert.ok(Math.abs(c.y - y0) < o(3), name + '：回到原本的深度 ' + c.y.toFixed(1) + ' / ' + y0);
-    assert.ok(top < (name.startsWith('換氣') ? Math.max(R.BREATH_TOP, c.hh - R.BREATH_OUT) + o(0.5) : 0), name + '：有到水面' + (name.startsWith('換氣') ? '' : '以上') + ' ' + top.toFixed(1));
+    assert.ok(top < (name.startsWith('換氣') ? topOf(c) + o(0.5) : 0), name + '：有到水面' + (name.startsWith('換氣') ? '' : '以上') + ' ' + top.toFixed(1));
   }
 });
 
@@ -1276,6 +1282,68 @@ test('躍身的鯨魚身體是斜的：頭超出畫面上緣、尾巴還在畫�
   const tr = c.trip!; assert.ok(tr.kind === 'leap'); c.x = 0; c.y = -200; tr.t = tr.tw + tr.topple!.rise;   // 最高點：身體中心在水面上，尾巴在水面下 500 像素
   const d = { x: 0, y: 1000 }, v = { w: R.VIEW_W, h: R.VIEW_H };   // 畫面上緣在水面下約 300 像素
   assert.ok(onScreen(d, c, v), '尾巴在畫面裡'); c.trip = undefined; assert.ok(!onScreen(d, c, v), '同一個位置、身體是平的就不在畫面裡');
+});
+
+/* ---------- 換氣：噴氣從呼吸孔出來（規格 8.4「換氣」） ---------- */
+/** 每一種用肺呼吸的、每一個樣子、從深的和淺的地方，往左往右都換一次氣 */
+async function* breathing() {
+  const { beginBreath } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
+  for (const s of SPECIES) if (s.gasp) for (let look = 0; look < s.looks.length; look++) for (const deep of [60, 120]) for (const dir of [1, -1]) {
+    const g = mk(); g.seed = 0; const y = o(s.move === 'cruise' ? deep : deep / 2), vx = dir * o(10);
+    const c = addCreature(g, s.key, o(-600), y, { look, vx, ...(s.move === 'cruise' && { cruise: { vx, amp: 0, wf: 0.3, by: y } }) });
+    assert.ok(beginBreath(g, c)); const tr = c.trip!; assert.ok(tr.kind === 'breath');
+    yield { g, c, s, L: s.looks[look], tr, name: `${s.name} ${s.looks[look].id} ${deep} ${dir}` };
+  }
+}
+test('用肺呼吸的每一個樣子都標了呼吸孔：在有畫的格子上、在頭那一端；鯨豚的在頭頂，海龜和海蛇的在吻端（規格 8.4「換氣」）', () => {
+  assert.deepEqual(SPECIES.filter(s => s.gasp).map(s => s.key).sort(), SPECIES.filter(s => s.breath && !s.skim).map(s => s.key).sort(), '會換氣的都有換氣的樣子（濾食的鯨鯊不是換氣）');
+  for (const s of SPECIES) for (const L of s.looks) {
+    if (!s.gasp) { assert.ok(!L.blowhole, s.name + '不用肺呼吸，不該有呼吸孔'); continue; }
+    const [x, y] = L.blowhole!, W = L.rows[0].length, column = L.rows.findIndex(r => r[x] !== '.');
+    assert.notEqual(L.rows[y][x], '.', `${s.name} ${L.id}`);
+    if (s.gasp.roll) assert.ok(y === column && x > W * 0.8, `${s.name} ${L.id}：噴氣孔在頭頂的輪廓上`); else assert.ok(x > W * 0.9, `${s.name} ${L.id}：鼻孔在吻端`);
+    assert.ok(!s.blow || s.gasp.roll, s.name + '：只有鯨豚噴氣');
+  }
+});
+test('姿勢的換算跟畫身體的一樣：斜、彎、翻的時候，圖上一點的位置等於沿著弧線一小段一小段排出來的位置', async () => {
+  const { posePoint, cellAt } = await import('../dist/js/sim/pose.js' + V) as typeof import('../src/sim/pose.js');
+  for (const s of SPECIES) if (s.gasp) for (const L of s.looks) for (const pose of [[0, 1, 0], [-0.5, 1, 0], [0.35, 1, 0.1], [-0.2, 1, -0.3], [0.6, -1, 0.2], [0.3, 0.4, 0]] as const) {
+    const [lx, ly] = cellAt(L, L.blowhole!), [tilt, squash, bend] = pose, u = lx - L.ox, n = 4000; let x = L.ox, y = L.oy, a = tilt;
+    for (let i = 0; i < n; i++) { a = tilt + bend * (u * (i + 0.5) / n) / (L.w / 2); x += Math.cos(a) * u / n; y += Math.sin(a) * u / n; }
+    a = tilt + bend * u / (L.w / 2); const v = (ly - L.oy) * squash, [px, py] = posePoint(L, lx, ly, pose);
+    assert.ok(Math.hypot(px - (x - v * Math.sin(a)), py - (y + v * Math.cos(a))) < 0.1, `${s.name} ${L.id} ${pose}`);
+  }
+});
+test('換氣：呼吸孔真的露出水面，露出的時間是一口氣；呼氣的時候一直在水面上（規格 8.4「換氣」）', async () => {
+  const { holeAt, tripAt, tripPose: poseOf } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
+  const { posePoint, cellAt } = await import('../dist/js/sim/pose.js' + V) as typeof import('../src/sim/pose.js');
+  for await (const { s, L, tr, name } of breathing()) {
+    const T = tr.tu + tr.hold + tr.td, dry = (t: number) => holeAt(tr, t)[1] < 0;
+    assert.ok(Math.abs(holeAt(tr, tr.cut)[1]) < 0.5, name + '：cut 那一刻呼吸孔剛好在水面');
+    let out = 0; for (let t = 0; t < T; t += 0.01) if (dry(t)) out += 0.01;
+    assert.ok(out > s.gasp!.air * 0.9 && out < Math.max(s.gasp!.air * 1.1, s.gasp!.air + R.HOLD_MIN + 0.6), `${name}：露出 ${out.toFixed(2)} 秒，一口氣 ${s.gasp!.air}`);
+    for (let t = tr.cut + 0.01; t < tr.cut + (s.blow?.dur ?? 0); t += 0.05) assert.ok(dry(t), `${name}：呼氣到第 ${(t - tr.cut).toFixed(2)} 秒還在水面上`);
+    if (s.gasp!.roll) continue;
+    const t = tr.tu + tr.hold / 2, y = tripAt(tr, t)[1], pose = poseOf(s, { ...tr, t }); let head = 0, rest = 1e9;   // 海龜、海蛇：最高的是頭，身體後半都在水裡
+    L.rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] !== '.') { const up = y + posePoint(L, ...cellAt(L, [i, j]), pose)[1]; if (i > r.length * 0.7) head = Math.min(head, up); else if (i < r.length / 2) rest = Math.min(rest, up); } });
+    assert.ok(head < -R.HOLE_OUT.min / 2 && head > -R.ART_CELL * 6 && rest > head, `${name}：只有頭露出水面 頭 ${head.toFixed(0)} 後半身 ${rest.toFixed(0)}`);
+  }
+});
+test('噴氣：呼吸孔破水的那一刻送出事件，寫明是誰、哪個樣子、什麼時候；照快照畫出來的呼吸孔跟模擬的差不到三格（規格 8.4「換氣」）', async () => {
+  const { holeAt } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
+  const { blowholeOf } = await import('../dist/js/sim/pose.js' + V) as typeof import('../src/sim/pose.js');
+  for await (const { g, c, s, L, tr, name } of breathing()) {
+    const t0 = g.time, blows: (string | number)[][] = []; let n = 0;
+    while (c.trip && n++ < 1200) {
+      me(g).x = c.x; g.coach.x = c.x; stepGame(g, DT); blows.push(...evs(g, 'b')); g.ev = [];
+      if (!c.trip) break;
+      const row = snapFor(g, makeSnap(g), 'P0').cr.find(q => q[0] === c.id)!; assert.ok(row.length > 3);
+      const [, , x, y, , dir, , tilt = 0, squash = 100, bend = 0] = row as number[], hole = blowholeOf(L, [tilt / 100, squash / 100, bend / 100])!, real = holeAt(tr, tr.t);
+      assert.ok(Math.hypot(x + dir * hole[0] - real[0], y + hole[1] - real[1]) < 3 * R.ART_CELL, `${name}：第 ${tr.t.toFixed(2)} 秒`);
+    }
+    assert.equal(blows.length, s.blow ? 1 : 0, name);
+    if (s.blow) { const [, id, , , sp, dir, look, at] = blows[0] as number[]; assert.deepEqual([id, sp, dir, look], [c.id, c.sp, tr.dir, c.look], name); assert.ok(Math.abs(at / 1000 - t0 - tr.cut) < 0.002, `${name}：${at / 1000 - t0} / ${tr.cut}`); }
+  }
 });
 
 /* ---------- 有動物跳的時候鏡頭往上移（規格 2） ---------- */

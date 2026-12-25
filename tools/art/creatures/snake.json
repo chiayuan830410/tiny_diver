@@ -51,7 +51,11 @@
    ],
    "hw": 58.5,
    "hh": 7.5,
-   "floored": false
+   "floored": false,
+   "blowhole": [
+    38,
+    1
+   ]
   }
  ],
  "sources": [

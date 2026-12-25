@@ -87,6 +87,7 @@
 | depthDrawn | 5 | 10 | number | 只有 orca、whale、sperm、humpback、bluewhale |
 | source | 24 | 40 | string | 只有 b8；來源網址或說明文字 |
 | mouth | 5 | 8 | array | [x, y]（格，左上角為 0,0），已是朝右的座標；只有鯙有 |
+| blowhole | 8 | 23 | array | [x, y]（格，左上角為 0,0，朝右的座標）：呼吸孔那一格，要是有畫東西的格子。用肺呼吸的每一個樣子都要有：鯨豚是噴氣孔（那一直排最上面有畫的那一格）、海龜和海蛇是吻端的鼻孔。位置怎麼訂的見 `research/breathing/breathing.md` |
 
 ## 海龜的動作格（frames.A / B / C）
 

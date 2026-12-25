@@ -1,16 +1,17 @@
 // 上水面的路線：換氣和跳。整趟的位置是時間的連續函式（位置和速度在每個接點都連續），
 // 身體的姿勢（斜幾度、翻面、彎多少）也由同一條路線算。規格 8.4「上水面的路線」。
 import {
-  BREATH_T, BREATH_V, BREATH_V_FAST, REST_DRIFT, SKIM_T, LEAPS, LEAP_AGAIN, LEAP_ROOM, LEAP_RETRY, CLEAR_DT, LEAP_RUN_MIN,
+  HOLE_OUT, HOLD_MIN, BREATH_ROLL, BREATH_V, BREATH_V_FAST, REST_DRIFT, SKIM_T, LEAPS, LEAP_AGAIN, LEAP_ROOM, LEAP_RETRY, CLEAR_DT, LEAP_RUN_MIN,
   GRAVITY, CREATURE_PXM,
   POSE_DT, POSE_EDGE, BEND_MAX, BREATH_FOLLOW, FLUKE_TILT, FLUKE_PART, FLAP_DEPTH, BREACH_ARCH,
-  WATER_Y, BREATH_TOP, BREATH_OUT, TRIP_MIN_V, TRIP_MIN_T, VX_STILL,
+  WATER_Y, TRIP_MIN_V, TRIP_MIN_T, VX_STILL,
 } from '../rules.js';
-import { SPECIES, Species } from '../species.js';
+import { SPECIES, Species, Look } from '../species.js';
 import { groundY, solidAt } from '../terrain.js';
 import { clamp, randIn, r1, rnd } from '../util.js';
 import { Game, Creature, Trip, BreathTrip, LeapTrip, Topple } from './types.js';
-import { bodyOf, splashEvent, blastEvent, blastFrom } from './impact.js';
+import { bodyOf, splashEvent, blastEvent, blastFrom, floatDepth } from './impact.js';
+import { Pose, posePoint, blowholeOf } from './pose.js';
 import { restY, settle, tooShallow, terrainBox } from './creatures.js';
 
 const G = GRAVITY * CREATURE_PXM;   // 重力（像素/秒²，生物的尺）
@@ -28,9 +29,34 @@ const total = (tr: Trip): number => (tr.kind === 'breath' ? tr.tu + tr.hold + tr
 function breathAt(tr: BreathTrip, t: number): [number, number, number, number] {
   const T = total(tr), fwd = tr.v0 * t + tr.drift * S(t / T), fv = tr.v0 + tr.drift * dS(t / T) / T;
   if (t < tr.tu) return [fwd, tr.y0 + (tr.top - tr.y0) * S(t / tr.tu), fv, (tr.top - tr.y0) * dS(t / tr.tu) / tr.tu];
-  if (t < tr.tu + tr.hold) return [fwd, tr.top, fv, 0];
-  const s = (t - tr.tu - tr.hold) / tr.td;
-  return [fwd, tr.top + (tr.y1 - tr.top) * S(s), fv, (tr.y1 - tr.top) * dS(s) / tr.td];
+  const L = SPECIES[tr.sp].looks[tr.look], down = tr.tu + tr.hold;
+  if (t < down) {   // 呼吸孔停在水面上，身體繞著它換姿勢：中心多深由姿勢算
+    const at = (u: number): number => holeRest(L, breathPose(tr, clamp(u, tr.tu, down)));
+    return [fwd, at(t), fv, (at(t + STEP) - at(t - STEP)) / (2 * STEP)];
+  }
+  const s = (t - down) / tr.td;
+  return [fwd, tr.end + (tr.y1 - tr.end) * S(s), fv, (tr.y1 - tr.end) * dS(s) / tr.td];
+}
+const STEP = 1e-3, DEG = Math.PI / 180;   // STEP：算上下的速度時前後各看幾秒
+/** 這個姿勢下，身體中心在多深，呼吸孔才剛好高出水面 HOLE_OUT。沒有呼吸孔的（鯨鯊）：只有背露出水面 */
+function holeRest(L: Look, pose: Pose): number {
+  const hole = blowholeOf(L, pose);
+  return hole ? WATER_Y - Math.max(HOLE_OUT.min, L.hh * HOLE_OUT.part) - hole[1] : floatDepth(L.hh);
+}
+/** 換氣時剛到水面，身體中心在多深 */
+export const breathDepth = (s: Species, look: number): number => holeRest(s.looks[look] ?? s.looks[0], [-(s.gasp?.nose ?? 0) * DEG, 1, 0]);
+
+/** 換氣的姿勢：抬頭上來，呼吸孔先出水；鯨和海豚接著低頭拱背、順著路線滑下去，海龜和海蛇只抬頭 */
+function breathPose(tr: BreathTrip, t: number): Pose {
+  const s = SPECIES[tr.sp], P = s.gasp;
+  if (!P) return [0, 1, 0];
+  const roll = !!P.roll, nose = -P.nose * DEG, low = nose * (roll ? BREATH_ROLL.level : 1), arch = roll ? BREATH_ROLL.arch : 0, down = tr.tu + tr.hold;   // low：要往下時還抬頭多少
+  if (t >= tr.tu && t <= down) { const k = S((t - tr.tu) / tr.hold); return [nose + (low - nose) * k, 1, arch * k]; }
+  const up = t < tr.tu, p = up ? t / tr.tu : (t - down) / tr.td, k = up ? S(p) : 1 - S(p / BREATH_ROLL.part);   // k：抬頭（和拱背）做了多少
+  const follow = roll ? BREATH_FOLLOW * heading(tr, t) : 0;
+  const curve = roll ? BREATH_FOLLOW * clamp((heading(tr, t + POSE_DT) - heading(tr, t - POSE_DT)) / 2, -BEND_MAX, BEND_MAX) * sin2(Math.PI * p) : 0;   // 路線在轉彎，身體就跟著彎；頭尾是 0
+  const fluke = !up && tr.fluke && p < FLUKE_PART ? FLUKE_TILT * sin2(Math.PI * p / FLUKE_PART) : 0;
+  return [(up ? nose : low) * k + follow * (1 - k) + fluke, 1, (up ? 0 : arch * k) + curve];
 }
 
 /** 倒下的：軀幹跟水面夾幾度的 sin（b：開始倒下幾秒）。露出的那一段中間自由落下，所以高度照 1 − (b÷fall)² 變 */
@@ -72,16 +98,12 @@ function heading(tr: Trip, t: number): number {
   return Math.atan2(vy, Math.max(fv, TRIP_MIN_V));
 }
 
-/** 身體的姿勢 [斜幾弧度（正的＝頭朝下）, 翻面（1 正、-1 肚子朝上）, 彎多少（正的＝拱背）] */
-export function tripPose(s: Species, tr: Trip): [number, number, number] {
+/** 身體的姿勢 */
+export function tripPose(s: Species, tr: Trip): Pose {
+  if (tr.kind === 'breath') return breathPose(tr, clamp(tr.t, 0, total(tr)));
   const t = tr.t, T = total(tr), follow = heading(tr, t);   // 身體的方向＝路線的方向
   const edge = S(t / POSE_EDGE) * S((T - t) / POSE_EDGE);   // 彎的量在路線的頭尾慢慢出現、慢慢消失
   const curve = clamp((heading(tr, t + POSE_DT) - heading(tr, t - POSE_DT)) / 2, -BEND_MAX, BEND_MAX) * edge;   // 頭比尾巴早一點：路線在轉彎，身體就跟著彎
-  if (tr.kind === 'breath') {
-    if (s.fluke === undefined) return [0, 1, 0];   // 只有會舉尾的鯨身體會斜
-    const p = (t - tr.tu - tr.hold) / (tr.td * FLUKE_PART);
-    return [BREATH_FOLLOW * follow + (tr.fluke && p > 0 && p < 1 ? FLUKE_TILT * sin2(Math.PI * p) : 0), 1, BREATH_FOLLOW * curve];
-  }
   const L = LEAPS[s.leap!], air = clamp((t - tr.tw) / tr.T, 0, 1), sink = clamp((t - tr.tw - tr.T) / tr.ts, 0, 1), P = tr.topple;
   if (P || L.roll || s.impact!.landings[tr.landing].entry === 'side') {   // 側面或背落水的：頭一直朝上，空中慢慢放平，整片拍下去（不低頭往下栽）
     const tilt = t < tr.tw ? follow : !P ? heading(tr, tr.tw - 1e-6) * (1 - S(air)) : sink > 0 ? 0 : -Math.asin(toppleSin(P, Math.max(0, t - tr.tw - P.rise)));
@@ -103,16 +125,33 @@ function clear(g: Game, c: Creature, tr: Trip): boolean {
 const motion = (c: Creature, s: Species): { dir: number; v0: number } =>
   c.cruise ? { dir: Math.sign(c.cruise.vx) || 1, v0: Math.abs(c.cruise.vx) } : { dir: c.vx < 0 ? -1 : 1, v0: s.school ? s.school.speed : 0 };
 
+/** [lo, hi] 裡 yes 從否變成是的那一刻（對半找 20 次） */
+function flip(lo: number, hi: number, yes: (t: number) => boolean): number {
+  for (let i = 0; i < 20; i++) { const mid = (lo + hi) / 2; if (yes(mid)) hi = mid; else lo = mid; }
+  return hi;
+}
+/** 換氣的路線在時間 t，呼吸孔在世界的哪裡 [x, y] */
+export function holeAt(tr: BreathTrip, t: number): [number, number] {
+  const [x, y] = tripAt(tr, t), [hx, hy] = blowholeOf(SPECIES[tr.sp].looks[tr.look], breathPose(tr, t))!;
+  return [x + tr.dir * hx, y + hy];
+}
 /** 開始上水面換氣；fast：被摸到的（游得快）。走不通回傳 false */
 export function beginBreath(g: Game, c: Creature, fast = false, toward?: number): boolean {
-  const s = SPECIES[c.sp], m = motion(c, s), dir = toward ?? m.dir, top = Math.max(BREATH_TOP, c.hh - BREATH_OUT);   // 大型的只有背部露出水面
-  const tu = Math.max(TRIP_MIN_T, (c.y - top) / (fast ? BREATH_V_FAST : BREATH_V)), hold = s.skim ? SKIM_T : s.fluke !== undefined ? 0 : BREATH_T;
+  const s = SPECIES[c.sp], m = motion(c, s), dir = toward ?? m.dir, top = breathDepth(s, c.look), air = s.gasp?.air ?? 0;
+  const tu = Math.max(TRIP_MIN_T, (c.y - top) / (fast ? BREATH_V_FAST : BREATH_V));
   const fluke = rnd() < (s.fluke ?? 0), rests = m.v0 === 0;
   const make = (d: number, v0: number, drift: number): BreathTrip => {
     const y1 = rests ? restY(g, c, c.x + d * drift) : c.y;   // 停著的回到那裡的海床；在游的回到原本的深度
-    return { kind: 'breath', t: 0, x0: c.x, y0: c.y, dir: d, v0, top, y1, tu, hold, td: Math.max(TRIP_MIN_T, (y1 - top) / BREATH_V), drift, fluke };
+    const tr: BreathTrip = { kind: 'breath', t: 0, sp: c.sp, look: c.look, x0: c.x, y0: c.y, dir: d, v0, top, end: top, y1, tu, hold: SKIM_T, td: Math.max(TRIP_MIN_T, (y1 - top) / BREATH_V), drift, fluke, cut: tu };
+    if (s.gasp) {   // 呼吸孔第幾秒破水、開始往下後幾秒沉回去 → 在水面還要多久，整口氣才剛好露出 air 秒
+      const wet = (t: number): boolean => holeAt(tr, t)[1] > WATER_Y;
+      tr.hold = HOLD_MIN; tr.end = holeRest(s.looks[c.look], breathPose(tr, tu + tr.hold));
+      tr.cut = flip(0, tu, t => !wet(t));
+      tr.hold = Math.max(HOLD_MIN, air - (tu - tr.cut) - flip(0, tr.td, t => wet(tu + HOLD_MIN + t)));
+    }
+    return tr;
   };
-  const drift = rests ? REST_DRIFT * (2 * tu + hold) : 0;
+  const drift = rests ? REST_DRIFT * (2 * tu + air) : 0;
   const tr = [make(dir, m.v0, drift), make(-dir, m.v0, drift), make(dir, 0, 0)].find(k => clear(g, c, k));   // 這一邊、另一邊、直上直下
   if (!tr) return false;
   c.trip = tr; c.st = 'surface'; c.pose = 0;
@@ -129,10 +168,10 @@ function pickLanding(s: Species): number {
   const i = all.findIndex(L => (r -= L.p) < 0);
   return i < 0 ? all.length - 1 : i;
 }
-/** 鼻尖在時間 t 的 [x, y]：身體的圖繞著自己的中心轉（圖的中心離身體中心 ox、oy） */
+/** 鼻尖在時間 t 的 [x, y]。只看斜幾度：翻面和彎的時候鼻尖差不多在同一個地方 */
 function noseAt(s: Species, look: number, tr: LeapTrip, t: number): [number, number] {
-  const L = s.looks[look], [x, y] = tripAt(tr, t), a = tripPose(s, { ...tr, t })[0], cos = Math.cos(a), sin = Math.sin(a);
-  return [x + tr.dir * (L.ox + L.w / 2 * cos + L.oy * sin), y + L.oy * (1 - cos) + L.w / 2 * sin];
+  const L = s.looks[look], [x, y] = tripAt(tr, t), [nx, ny] = posePoint(L, L.ox + L.w / 2, 0, [tripPose(s, { ...tr, t })[0], 1, 0]);
+  return [x + tr.dir * nx, y + ny];
 }
 /** 算一條跳的路線要知道的：誰、哪個樣子、從哪裡起跳 */
 type Leaper = Pick<Creature, 'sp' | 'look' | 'x' | 'y'>;
@@ -154,9 +193,8 @@ export function leapTrip(c: Leaper, landing: number, dir: number, v0: number): L
     if (L.glide) { tr.hold = Math.max(0, L.glide * CREATURE_PXM * tr.power / tr.V - tr.T); tr.T += tr.hold; }
   }
   tr.ts = 3 * depth / airAt(tr, tr.T)[3];
-  let lo = 0, hi = tr.tw;
-  for (let i = 0; i < 20; i++) { const mid = (lo + hi) / 2; if (noseAt(s, c.look, tr, mid)[1] > WATER_Y) lo = mid; else hi = mid; }
-  tr.out = { t: hi, x: noseAt(s, c.look, tr, hi)[0] };   // 鼻尖破水的那一刻（助跑到底時一定已經在水面上或剛好碰到）
+  const out = flip(0, tr.tw, t => noseAt(s, c.look, tr, t)[1] <= WATER_Y);
+  tr.out = { t: out, x: noseAt(s, c.look, tr, out)[0] };   // 鼻尖破水的那一刻（助跑到底時一定已經在水面上或剛好碰到）
   tr.land = { t: tr.tw + tr.T, x: tripAt(tr, tr.tw + tr.T)[0] + dir * ahead };
   return tr;
 }
@@ -190,7 +228,7 @@ export function leapNow(g: Game, c: Creature, dt: number): boolean {
 export function stepTrip(g: Game, c: Creature, dt: number): void {
   const s = SPECIES[c.sp], tr = c.trip!, was = tr.t, passed = (when: number): boolean => was < when && tr.t + dt >= when;
   if (tr.kind === 'breath') {
-    if (passed(tr.tu) && s.blow) g.ev.push(['b', 0, r1(c.x), 0, c.sp, tr.dir]);
+    if (passed(tr.cut) && s.blow) g.ev.push(['b', c.id, r1(c.x), 0, c.sp, tr.dir, c.look, Math.round((g.time - dt + tr.cut - was) * 1000)]);   // 誰、什麼時候噴：畫面照那一刻牠的呼吸孔在哪畫
     if (passed(tr.tu + tr.hold) && s.breath) c.air = randIn(s.breath);
   } else {
     for (const [at, leaving] of [[tr.out, true], [tr.land, false]] as const) if (passed(at.t)) g.ev.push(splashEvent(at.x, c.sp, c.look, tr.landing, tr.power, leaving));

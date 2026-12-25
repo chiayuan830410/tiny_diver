@@ -265,6 +265,10 @@
    "hw": 1279.5,
    "hh": 286.5,
    "floored": false,
+   "blowhole": [
+    717,
+    33
+   ],
    "depthDrawn": 0.159
   }
  ],
