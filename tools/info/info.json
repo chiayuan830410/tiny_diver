@@ -5255,7 +5255,7 @@
   "human": null,
   "iucn": "NE",
   "other": "清潔蝦，清掉礁魚身上的寄生蟲、傷口壞掉的組織和食物殘渣",
-  "rules": "單獨在礁石縫邊（單獨是 Claude 訂的 ※），是清潔站，魚會停下來讓牠清；不怕人、不躲；紅白相間的橫帶、白色長觸角（大小是 Claude 訂的）",
+  "rules": "單獨在礁石縫邊（單獨是 Claude 訂的 ※）；沒有魚會來找牠清潔（8.4 清潔站）；不怕人、不躲；紅白相間的橫帶、白色長觸角（大小是 Claude 訂的）",
   "social_source": "https://en.wikipedia.org/wiki/Stenopus_hispidus"
  },
  "i1_dancing": {
