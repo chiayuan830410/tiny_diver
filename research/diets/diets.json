@@ -1,0 +1,4603 @@
+{
+ "date": "2026-12-25",
+ "counts_active": {
+  "A": 9,
+  "B": 41,
+  "C": 56,
+  "D": 6
+ },
+ "predators": [
+  {
+   "key": "turtle",
+   "name": "綠蠵龜",
+   "sci": "Chelonia mydas",
+   "status": "active",
+   "diet": "成體以海草、藻類為主。小笠原 10 隻大型個體全都驗到膠質浮游動物，其中鉢水母綱占動物 DNA 讀數 8.35%。",
+   "links": [
+    {
+     "prey": "jelly",
+     "prey_name": "海月水母",
+     "prey_sci": "Aurelia aurita",
+     "grade": "C",
+     "evidence": "鉢水母綱有據（大型個體的消化道 DNA），沒有指名海月水母；海月水母就是鉢水母，漂在龜活動的水層",
+     "sources": [
+      {
+       "title": "小笠原綠蠵龜食物 DNA 研究（10 隻，體長 124～165 公分）",
+       "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12767492/",
+       "evidence_type": "消化道內容 DNA",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "綠蠵龜背負攝影機研究",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3686772",
+       "evidence_type": "野外錄影",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [],
+   "note": "之前的查證（survey）寫沒查到成體吃水母，這篇補上了。DNA 讀數比例不等於重量。"
+  },
+  {
+   "key": "octopus",
+   "name": "藍章",
+   "sci": "Octopus cyanea",
+   "status": "active",
+   "diet": "蟹為主（尚吉巴 543 隻：約 63.75%），加上蝦、魚、螺和雙殼貝。食物項目表列到種。",
+   "links": [
+    {
+     "prey": "crab",
+     "prey_name": "紅斑瓢蟹",
+     "prey_sci": "Carpilius maculatus",
+     "grade": "A",
+     "evidence": "食物項目表直接列出紅斑瓢蟹（法屬玻里尼西亞）",
+     "sources": [
+      {
+       "title": "SeaLifeBase 食物項目表：藍章",
+       "url": "https://www.sealifebase.se/TrophicEco/FoodItemsList.php?vstockcode=4401&genus=Octopus&species=cyanea",
+       "evidence_type": "食物項目表（法屬玻里尼西亞、夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "hermit",
+     "prey_name": "斑點真寄居蟹",
+     "prey_sci": "Dardanus megistos",
+     "grade": "B",
+     "evidence": "同屬的 Dardanus gemmatus，尚吉巴另有 Dardanus 屬",
+     "sources": [
+      {
+       "title": "SeaLifeBase 食物項目表：藍章",
+       "url": "https://www.sealifebase.se/TrophicEco/FoodItemsList.php?vstockcode=4401&genus=Octopus&species=cyanea",
+       "evidence_type": "食物項目表（法屬玻里尼西亞、夏威夷）",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "Hamad & Muhando 2023，尚吉巴 543 隻藍章",
+       "url": "https://pdfs.semanticscholar.org/d634/12e78de9313ad8871beb6215c2aa3a0a89b5.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "clam",
+     "prey_name": "長硨磲蛤",
+     "prey_sci": "Tridacna maxima",
+     "grade": "A",
+     "evidence": "食物項目表列長硨磲蛤；應該是小個體",
+     "sources": [
+      {
+       "title": "SeaLifeBase 食物項目表：藍章",
+       "url": "https://www.sealifebase.se/TrophicEco/FoodItemsList.php?vstockcode=4401&genus=Octopus&species=cyanea",
+       "evidence_type": "食物項目表（法屬玻里尼西亞、夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "mantis",
+     "prey_name": "蟬形齒指蝦蛄",
+     "prey_sci": "Odontodactylus scyllarus",
+     "grade": "A",
+     "evidence": "尚吉巴的獵物名單有蟬形齒指蝦蛄",
+     "sources": [
+      {
+       "title": "Hamad & Muhando 2023，尚吉巴 543 隻藍章",
+       "url": "https://pdfs.semanticscholar.org/d634/12e78de9313ad8871beb6215c2aa3a0a89b5.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "cowrie",
+     "prey_name": "黑星寶螺",
+     "prey_sci": "Cypraea tigris",
+     "grade": "B",
+     "evidence": "同屬 Cypraea sp.",
+     "sources": [
+      {
+       "title": "SeaLifeBase 食物項目表：藍章",
+       "url": "https://www.sealifebase.se/TrophicEco/FoodItemsList.php?vstockcode=4401&genus=Octopus&species=cyanea",
+       "evidence_type": "食物項目表（法屬玻里尼西亞、夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "cone",
+     "prey_name": "殺手芋螺",
+     "prey_sci": "Conus geographus",
+     "grade": "B",
+     "evidence": "同屬 Conus 兩種；殺手芋螺有劇毒，沒有被點名",
+     "sources": [
+      {
+       "title": "SeaLifeBase 食物項目表：藍章",
+       "url": "https://www.sealifebase.se/TrophicEco/FoodItemsList.php?vstockcode=4401&genus=Octopus&species=cyanea",
+       "evidence_type": "食物項目表（法屬玻里尼西亞、夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": "之前的查證（survey）寫沒查到點名紅斑瓢蟹和寄居蟹，這裡更正。"
+  },
+  {
+   "key": "moray",
+   "name": "爪哇裸胸鯙",
+   "sci": "Gymnothorax javanicus",
+   "status": "active",
+   "diet": "主要吃魚，偶爾甲殼類；食物項目表只有「魚」「甲殼類」「蝦」。另有吃 Pterois miles（蓑鮋的一種）的紀錄。",
+   "links": [
+    {
+     "prey": "domino",
+     "prey_name": "三斑圓雀鯛",
+     "prey_sci": "Dascyllus trimaculatus",
+     "grade": "C",
+     "evidence": "只寫到「魚」；礁石邊的小魚，吞得下，住同一個地方",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：爪哇裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6701&genus=Gymnothorax&species=javanicus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "FishBase 物種頁：爪哇裸胸鯙",
+       "url": "https://www.fishbase.se/summary/Gymnothorax-javanicus.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "D",
+     "evidence": "只寫到「魚」；銀帶鯡是中上層的小型群游魚，貼礁住洞的鯙遇到的機會低，棲地不合",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：爪哇裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6701&genus=Gymnothorax&species=javanicus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "glass",
+     "prey_name": "雷氏充金眼鯛",
+     "prey_sci": "Parapriacanthus ransonneti",
+     "grade": "C",
+     "evidence": "只寫到「魚」；充金眼鯛白天就聚在洞穴裡，和鯙同一種環境",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：爪哇裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6701&genus=Gymnothorax&species=javanicus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "soldier",
+     "prey_name": "赤鋸鱗魚",
+     "prey_sci": "Myripristis murdjan",
+     "grade": "C",
+     "evidence": "只寫到「魚」；鋸鱗魚躲在同樣的洞和岩簷下，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：爪哇裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6701&genus=Gymnothorax&species=javanicus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "sgt",
+     "prey_name": "六線豆娘魚",
+     "prey_sci": "Abudefduf sexfasciatus",
+     "grade": "C",
+     "evidence": "只寫到「魚」；礁上常見、大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：爪哇裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6701&genus=Gymnothorax&species=javanicus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "goat",
+     "prey_name": "無斑擬羊魚",
+     "prey_sci": "Mulloidichthys vanicolensis",
+     "grade": "C",
+     "evidence": "只寫到「魚」；夜裡在礁邊，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：爪哇裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6701&genus=Gymnothorax&species=javanicus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "crab",
+     "prey_name": "紅斑瓢蟹",
+     "prey_sci": "Carpilius maculatus",
+     "grade": "C",
+     "evidence": "只寫到「甲殼類」，偶爾才吃；瓢蟹夜裡在礁上活動",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：爪哇裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6701&genus=Gymnothorax&species=javanicus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "FishBase 物種頁：爪哇裸胸鯙",
+       "url": "https://www.fishbase.se/summary/Gymnothorax-javanicus.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "lion",
+     "prey_name": "魔鬼蓑鮋",
+     "prey_sci": "Pterois volitans",
+     "grade": "B",
+     "evidence": "同屬的 Pterois miles 有被吃的紀錄（紅海；原論文只看到書目）",
+     "sources": [
+      {
+       "title": "維基百科：爪哇裸胸鯙（引 Bos 等 2017）",
+       "url": "https://en.wikipedia.org/wiki/Giant_moray",
+       "evidence_type": "野外觀察（二手）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "lion",
+   "name": "魔鬼蓑鮋",
+   "sci": "Pterois volitans",
+   "status": "active",
+   "diet": "小魚、蝦、蟹。食物項目表指名猬蝦（馬紹爾群島）；魚類的種名都來自巴哈馬（入侵地）。",
+   "links": [
+    {
+     "prey": "domino",
+     "prey_name": "三斑圓雀鯛",
+     "prey_sci": "Dascyllus trimaculatus",
+     "grade": "B",
+     "evidence": "同科：胃裡有雀鯛科 Stegastes partitus，但那是入侵地；原產地沒查到",
+     "sources": [
+      {
+       "title": "美國魚類及野生動物管理局：魔鬼蓑鮋風險評估",
+       "url": "https://www.fws.gov/sites/default/files/documents/Ecological-Risk-Screening-Summary-Red-Lion-Fish.pdf",
+       "evidence_type": "胃內容物（巴哈馬，入侵地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "C",
+     "evidence": "只寫到「小魚」；大小合適，會停在礁邊",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：魔鬼蓑鮋",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6124&genus=Pterois&species=volitans",
+       "evidence_type": "食物項目表（馬紹爾群島、巴哈馬）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "glass",
+     "prey_name": "雷氏充金眼鯛",
+     "prey_sci": "Parapriacanthus ransonneti",
+     "grade": "C",
+     "evidence": "只寫到「小魚」；同樣聚在洞口和礁簷下",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：魔鬼蓑鮋",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6124&genus=Pterois&species=volitans",
+       "evidence_type": "食物項目表（馬紹爾群島、巴哈馬）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "i1_bandedcoral",
+     "prey_name": "猬蝦",
+     "prey_sci": "Stenopus hispidus",
+     "grade": "A",
+     "evidence": "食物項目表直接列出猬蝦（馬紹爾群島）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：魔鬼蓑鮋",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6124&genus=Pterois&species=volitans",
+       "evidence_type": "食物項目表（馬紹爾群島、巴哈馬）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "cardinal",
+     "prey_name": "絲鰭圓天竺鯛",
+     "prey_sci": "Sphaeramia nematoptera",
+     "grade": "B",
+     "evidence": "同科天竺鯛科（巴哈馬）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：魔鬼蓑鮋",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6124&genus=Pterois&species=volitans",
+       "evidence_type": "食物項目表（馬紹爾群島、巴哈馬）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "goby",
+     "prey_name": "尾斑鈍鰕虎",
+     "prey_sci": "Amblygobius phalaena",
+     "grade": "B",
+     "evidence": "同科鰕虎科（巴哈馬）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：魔鬼蓑鮋",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6124&genus=Pterois&species=volitans",
+       "evidence_type": "食物項目表（馬紹爾群島、巴哈馬）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "moonwrasse",
+     "prey_name": "新月錦魚",
+     "prey_sci": "Thalassoma lunare",
+     "grade": "B",
+     "evidence": "同屬 Thalassoma bifasciatum（巴哈馬）；只有幼魚大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：魔鬼蓑鮋",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6124&genus=Pterois&species=volitans",
+       "evidence_type": "食物項目表（馬紹爾群島、巴哈馬）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "napo",
+   "name": "曲紋唇魚",
+   "sci": "Cheilinus undulatus",
+   "status": "active",
+   "diet": "軟體動物、魚、海膽、甲殼類、陽燧足、海星；指名的有棘冠海星。",
+   "links": [
+    {
+     "prey": "urchin",
+     "prey_name": "刺冠海膽",
+     "prey_sci": "Diadema setosum",
+     "grade": "C",
+     "evidence": "寫到「海膽」，沒有指名屬；刺冠海膽同在礁上，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：曲紋唇魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5896&genus=Cheilinus&species=undulatus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "曲紋唇魚列管申請書（引 Randall 等 1978、Sadovy 等 2004）",
+       "url": "https://media.fisheries.noaa.gov/dam-migration/humphead_wrasse_petition_102912-accessible.pdf",
+       "evidence_type": "文獻整理（二手）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "star",
+     "prey_name": "藍指海星",
+     "prey_sci": "Linckia laevigata",
+     "grade": "C",
+     "evidence": "寫到「海星」（Randall 等 1978，二手），指名的只有棘冠海星；藍指海星同在礁上",
+     "sources": [
+      {
+       "title": "曲紋唇魚列管申請書（引 Randall 等 1978、Sadovy 等 2004）",
+       "url": "https://media.fisheries.noaa.gov/dam-migration/humphead_wrasse_petition_102912-accessible.pdf",
+       "evidence_type": "文獻整理（二手）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "cots",
+     "prey_name": "棘冠海星",
+     "prey_sci": "Acanthaster cf. solaris",
+     "grade": "A",
+     "evidence": "食物項目表列出，腸道裡也確認過",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：曲紋唇魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5896&genus=Cheilinus&species=undulatus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "ctrig",
+   "name": "花斑擬鱗魨",
+   "sci": "Balistoides conspicillum",
+   "status": "active",
+   "diet": "海膽、蟹和其他甲殼類、軟體動物、海鞘；都沒寫到屬。",
+   "links": [
+    {
+     "prey": "urchin",
+     "prey_name": "刺冠海膽",
+     "prey_sci": "Diadema setosum",
+     "grade": "C",
+     "evidence": "寫到「海膽」，沒有指名；同在礁上，牙齒咬得開",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：花斑擬鱗魨",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=2312&genus=Balistoides&species=conspicillum",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "key": "btip",
+   "name": "汙翅真鯊",
+   "sci": "Carcharhinus melanopterus",
+   "status": "active",
+   "diet": "魚為主：阿曼有鯔、石斑、鰺、隆頭魚、刺尾鯛；也吃蝦、章魚、烏賊、小鯊。",
+   "links": [
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "C",
+     "evidence": "只寫到「魚／小魚」；同在礁邊水層，但對這麼大的鯊魚偏小",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：汙翅真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=893&genus=Carcharhinus&species=melanopterus",
+       "evidence_type": "食物項目表（阿曼、馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "sgt",
+     "prey_name": "六線豆娘魚",
+     "prey_sci": "Abudefduf sexfasciatus",
+     "grade": "C",
+     "evidence": "只寫到「魚／小魚」；同在礁上，大小吞得下",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：汙翅真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=893&genus=Carcharhinus&species=melanopterus",
+       "evidence_type": "食物項目表（阿曼、馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "goat",
+     "prey_name": "無斑擬羊魚",
+     "prey_sci": "Mulloidichthys vanicolensis",
+     "grade": "C",
+     "evidence": "只寫到「魚／小魚」；礁邊成群，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：汙翅真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=893&genus=Carcharhinus&species=melanopterus",
+       "evidence_type": "食物項目表（阿曼、馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "jack",
+     "prey_name": "六帶鰺",
+     "prey_sci": "Caranx sexfasciatus",
+     "grade": "B",
+     "evidence": "同科：阿曼的紀錄有鰺類",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：汙翅真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=893&genus=Carcharhinus&species=melanopterus",
+       "evidence_type": "食物項目表（阿曼、馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "convict",
+     "prey_name": "綠刺尾鯛",
+     "prey_sci": "Acanthurus triostegus",
+     "grade": "B",
+     "evidence": "同科刺尾鯛類（只有俗名）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：汙翅真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=893&genus=Carcharhinus&species=melanopterus",
+       "evidence_type": "食物項目表（阿曼、馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "moonwrasse",
+     "prey_name": "新月錦魚",
+     "prey_sci": "Thalassoma lunare",
+     "grade": "B",
+     "evidence": "同科隆頭魚類（只有俗名）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：汙翅真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=893&genus=Carcharhinus&species=melanopterus",
+       "evidence_type": "食物項目表（阿曼、馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "peacock",
+     "prey_name": "斑點九刺鮨",
+     "prey_sci": "Cephalopholis argus",
+     "grade": "B",
+     "evidence": "石斑類（只有俗名）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：汙翅真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=893&genus=Carcharhinus&species=melanopterus",
+       "evidence_type": "食物項目表（阿曼、馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "grey",
+   "name": "鈍吻真鯊",
+   "sci": "Carcharhinus amblyrhynchos",
+   "status": "active",
+   "diet": "帛琉：刺尾鯛屬、圓鰺屬、鯧鰺屬、馬鞭魚屬、烏賊、章魚。夏威夷：85% 吃硬骨魚、29.5% 頭足類、4.9% 甲殼類。",
+   "links": [
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "C",
+     "evidence": "只寫到「魚」；同在礁邊水層，但對這麼大的鯊魚偏小",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：鈍吻真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=877&genus=Carcharhinus&species=amblyrhynchos",
+       "evidence_type": "食物項目表（帛琉）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "sgt",
+     "prey_name": "六線豆娘魚",
+     "prey_sci": "Abudefduf sexfasciatus",
+     "grade": "C",
+     "evidence": "只寫到「魚」；同在礁上，大小吞得下",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：鈍吻真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=877&genus=Carcharhinus&species=amblyrhynchos",
+       "evidence_type": "食物項目表（帛琉）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "goat",
+     "prey_name": "無斑擬羊魚",
+     "prey_sci": "Mulloidichthys vanicolensis",
+     "grade": "C",
+     "evidence": "只寫到「魚」；礁邊成群，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：鈍吻真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=877&genus=Carcharhinus&species=amblyrhynchos",
+       "evidence_type": "食物項目表（帛琉）",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "Wetherbee 等 1997 夏威夷鈍吻真鯊（只看到摘要和別人的引用）",
+       "url": "https://www.researchgate.net/publication/216900955_Distribution_reproduction_and_diet_of_the_gray_reef_shark_Carcharhinus_amblyrhynchos_in_Hawaii",
+       "evidence_type": "胃內容物",
+       "access": "只看到摘要"
+      }
+     ]
+    },
+    {
+     "prey": "jack",
+     "prey_name": "六帶鰺",
+     "prey_sci": "Caranx sexfasciatus",
+     "grade": "B",
+     "evidence": "同科鰺科：圓鰺屬、鯧鰺屬（帛琉）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：鈍吻真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=877&genus=Carcharhinus&species=amblyrhynchos",
+       "evidence_type": "食物項目表（帛琉）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "cornet",
+     "prey_name": "康氏馬鞭魚",
+     "prey_sci": "Fistularia commersonii",
+     "grade": "B",
+     "evidence": "同屬 Fistularia（帛琉）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：鈍吻真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=877&genus=Carcharhinus&species=amblyrhynchos",
+       "evidence_type": "食物項目表（帛琉）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "convict",
+     "prey_name": "綠刺尾鯛",
+     "prey_sci": "Acanthurus triostegus",
+     "grade": "B",
+     "evidence": "同屬 Acanthurus（帛琉）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：鈍吻真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=877&genus=Carcharhinus&species=amblyrhynchos",
+       "evidence_type": "食物項目表（帛琉）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "linedsurgeon",
+     "prey_name": "線紋刺尾鯛",
+     "prey_sci": "Acanthurus lineatus",
+     "grade": "B",
+     "evidence": "同屬 Acanthurus（帛琉）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：鈍吻真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=877&genus=Carcharhinus&species=amblyrhynchos",
+       "evidence_type": "食物項目表（帛琉）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "cuda",
+   "name": "暗鰭金梭魚",
+   "sci": "Sphyraena qenie",
+   "status": "active",
+   "diet": "小型鯡和鯷：Herklotsichthys、Encrasicholina devisi、Stolephorus。",
+   "links": [
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "B",
+     "evidence": "同科鯡類 Herklotsichthys（鯡科是舊分類；銀帶鯡現在常獨立成一科）；都是礁邊成群的小型銀色魚",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：暗鰭金梭魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=8250&genus=Sphyraena&species=qenie",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "sgt",
+     "prey_name": "六線豆娘魚",
+     "prey_sci": "Abudefduf sexfasciatus",
+     "grade": "C",
+     "evidence": "只寫到「魚」；紀錄都是細長的小型群游魚，豆娘魚不是典型獵物",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：暗鰭金梭魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=8250&genus=Sphyraena&species=qenie",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "key": "grouper",
+   "name": "棕點石斑魚",
+   "sci": "Epinephelus fuscoguttatus",
+   "status": "active",
+   "diet": "馬紹爾群島指名：銀帶鯡、一種金鱗魚、一種海緋鯉、短槳蟹屬、蝦；另有頭足類。",
+   "links": [
+    {
+     "prey": "domino",
+     "prey_name": "三斑圓雀鯛",
+     "prey_sci": "Dascyllus trimaculatus",
+     "grade": "C",
+     "evidence": "只寫到「魚」；同在礁上，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：棕點石斑魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=4658&genus=Epinephelus&species=fuscoguttatus",
+       "evidence_type": "食物項目表（馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "A",
+     "evidence": "食物項目表直接列出鏽眼銀帶鯡（Spratelloides delicatulus，馬紹爾群島）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：棕點石斑魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=4658&genus=Epinephelus&species=fuscoguttatus",
+       "evidence_type": "食物項目表（馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "glass",
+     "prey_name": "雷氏充金眼鯛",
+     "prey_sci": "Parapriacanthus ransonneti",
+     "grade": "C",
+     "evidence": "只寫到「魚」；聚在同樣的岩洞",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：棕點石斑魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=4658&genus=Epinephelus&species=fuscoguttatus",
+       "evidence_type": "食物項目表（馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "soldier",
+     "prey_name": "赤鋸鱗魚",
+     "prey_sci": "Myripristis murdjan",
+     "grade": "B",
+     "evidence": "同科金鱗魚科 Sargocentron diadema（馬紹爾群島）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：棕點石斑魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=4658&genus=Epinephelus&species=fuscoguttatus",
+       "evidence_type": "食物項目表（馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "sgt",
+     "prey_name": "六線豆娘魚",
+     "prey_sci": "Abudefduf sexfasciatus",
+     "grade": "C",
+     "evidence": "只寫到「魚」；同在礁上，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：棕點石斑魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=4658&genus=Epinephelus&species=fuscoguttatus",
+       "evidence_type": "食物項目表（馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "crab",
+     "prey_name": "紅斑瓢蟹",
+     "prey_sci": "Carpilius maculatus",
+     "grade": "C",
+     "evidence": "指名的蟹是 Thalamita（梭子蟹科），跟瓢蟹不同科；同在礁上",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：棕點石斑魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=4658&genus=Epinephelus&species=fuscoguttatus",
+       "evidence_type": "食物項目表（馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "lobster",
+     "prey_name": "雜色龍蝦",
+     "prey_sci": "Panulirus versicolor",
+     "grade": "C",
+     "evidence": "只寫到「甲殼類」；同在礁洞，小龍蝦大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：棕點石斑魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=4658&genus=Epinephelus&species=fuscoguttatus",
+       "evidence_type": "食物項目表（馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "goat",
+     "prey_name": "無斑擬羊魚",
+     "prey_sci": "Mulloidichthys vanicolensis",
+     "grade": "B",
+     "evidence": "同科羊魚科 Parupeneus trifasciatus（馬紹爾群島）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：棕點石斑魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=4658&genus=Epinephelus&species=fuscoguttatus",
+       "evidence_type": "食物項目表（馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "snake",
+   "name": "黃唇青斑海蛇",
+   "sci": "Laticauda colubrina",
+   "status": "active",
+   "diet": "幾乎只吃鰻：雌蛇吃大型康吉鰻，雄蛇吃較小的鯙。",
+   "links": [
+    {
+     "prey": "geel",
+     "prey_name": "哈氏異糯鰻",
+     "prey_sci": "Heteroconger hassi",
+     "grade": "B",
+     "evidence": "同科糯鰻科（Congridae）；沒有紀錄直接寫花園鰻，花園鰻網站也只把海蛇列為可能的天敵、沒有直接證據",
+     "sources": [
+      {
+       "title": "Cogger & Heatwole 2006（引 Reed 等 2002）",
+       "url": "https://researchonline.jcu.edu.au/3712/1/3712_Cogger_%26_Heatwole_2006.pdf",
+       "evidence_type": "文獻敘述",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "Shetty & Shine 2002，斐濟",
+       "url": "https://researchers.mq.edu.au/en/publications/sexual-divergence-in-diets-and-morphology-in-fijian-sea-snakes-il/",
+       "evidence_type": "胃內容物",
+       "access": "只看到摘要"
+      },
+      {
+       "title": "花園鰻博士的網站",
+       "url": "https://gardeneel.cloudfree.jp/en/",
+       "evidence_type": "網站敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "snowflake",
+     "prey_name": "星帶蝮鯙",
+     "prey_sci": "Echidna nebulosa",
+     "grade": "B",
+     "evidence": "同科鯙科，較小型",
+     "sources": [
+      {
+       "title": "Cogger & Heatwole 2006（引 Reed 等 2002）",
+       "url": "https://researchonline.jcu.edu.au/3712/1/3712_Cogger_%26_Heatwole_2006.pdf",
+       "evidence_type": "文獻敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "ribbon",
+     "prey_name": "黑身管鼻鯙",
+     "prey_sci": "Rhinomuraena quaesita",
+     "grade": "B",
+     "evidence": "同科鯙科，細長",
+     "sources": [
+      {
+       "title": "Cogger & Heatwole 2006（引 Reed 等 2002）",
+       "url": "https://researchonline.jcu.edu.au/3712/1/3712_Cogger_%26_Heatwole_2006.pdf",
+       "evidence_type": "文獻敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "whitemouth",
+     "prey_name": "白口裸胸鯙",
+     "prey_sci": "Gymnothorax meleagris",
+     "grade": "B",
+     "evidence": "同科鯙科，小個體",
+     "sources": [
+      {
+       "title": "Cogger & Heatwole 2006（引 Reed 等 2002）",
+       "url": "https://researchonline.jcu.edu.au/3712/1/3712_Cogger_%26_Heatwole_2006.pdf",
+       "evidence_type": "文獻敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "f2_undulatedmoray",
+     "prey_name": "波紋裸胸鯙",
+     "prey_sci": "Gymnothorax undulatus",
+     "grade": "B",
+     "evidence": "同科鯙科，小個體",
+     "sources": [
+      {
+       "title": "Cogger & Heatwole 2006（引 Reed 等 2002）",
+       "url": "https://researchonline.jcu.edu.au/3712/1/3712_Cogger_%26_Heatwole_2006.pdf",
+       "evidence_type": "文獻敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "dolphin",
+   "name": "長吻飛旋海豚",
+   "sci": "Stenella longirostris",
+   "status": "active",
+   "diet": "夜裡潛到 200～300 公尺吃中層小魚、魷魚、櫻蝦。東南亞的侏儒型可能以礁區底棲魚為主。",
+   "links": [
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "D",
+     "evidence": "紀錄的是夜裡的深海中層魚，不是礁邊表層的銀帶鯡",
+     "sources": [
+      {
+       "title": "維基百科：長吻飛旋海豚（引 Dolar 等 2003、Perrin 等 1989）",
+       "url": "https://en.wikipedia.org/wiki/Spinner_dolphin",
+       "evidence_type": "胃內容物（二手）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "flying",
+     "prey_name": "大頭飛魚",
+     "prey_sci": "Exocoetus volitans",
+     "grade": "D",
+     "evidence": "沒有吃飛魚的紀錄；紀錄的是中層魚",
+     "sources": [
+      {
+       "title": "維基百科：長吻飛旋海豚（引 Dolar 等 2003、Perrin 等 1989）",
+       "url": "https://en.wikipedia.org/wiki/Spinner_dolphin",
+       "evidence_type": "胃內容物（二手）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "sgt",
+     "prey_name": "六線豆娘魚",
+     "prey_sci": "Abudefduf sexfasciatus",
+     "grade": "D",
+     "evidence": "紀錄的是中層魚；只有侏儒型可能吃礁魚，而且寫的是底棲魚",
+     "sources": [
+      {
+       "title": "維基百科：長吻飛旋海豚（引 Dolar 等 2003、Perrin 等 1989）",
+       "url": "https://en.wikipedia.org/wiki/Spinner_dolphin",
+       "evidence_type": "胃內容物（二手）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [],
+   "note": "原論文（Dolar 等 2003）沒讀到，是二手。如果 Ken 要做侏儒型，豆娘魚可以改評 C。"
+  },
+  {
+   "key": "sail",
+   "name": "雨傘旗魚",
+   "sci": "Istiophorus platypterus",
+   "status": "active",
+   "diet": "印度：飛魚屬、圓鰺屬、瓜仔鰺屬、龍占屬；另有沙丁魚、鯷、花鰹屬、鬼頭刀屬、箱魨屬、頭足類。",
+   "links": [
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "B",
+     "evidence": "寫到沙丁魚類（鯡科；鯡科是舊分類；銀帶鯡現在常獨立成一科）；銀帶鯡偏沿岸礁區",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：雨傘旗魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=87&genus=Istiophorus&species=platypterus",
+       "evidence_type": "食物項目表（印度、阿曼）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "flying",
+     "prey_name": "大頭飛魚",
+     "prey_sci": "Exocoetus volitans",
+     "grade": "B",
+     "evidence": "同屬 Exocoetus（印度）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：雨傘旗魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=87&genus=Istiophorus&species=platypterus",
+       "evidence_type": "食物項目表（印度、阿曼）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "mahi",
+     "prey_name": "鬼頭刀",
+     "prey_sci": "Coryphaena hippurus",
+     "grade": "B",
+     "evidence": "同屬 Coryphaena；應該是小個體",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：雨傘旗魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=87&genus=Istiophorus&species=platypterus",
+       "evidence_type": "食物項目表（印度、阿曼）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "box",
+     "prey_name": "粒突箱魨",
+     "prey_sci": "Ostracion cubicum",
+     "grade": "B",
+     "evidence": "同屬 Ostracion；應該是漂在表層的幼魚",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：雨傘旗魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=87&genus=Istiophorus&species=platypterus",
+       "evidence_type": "食物項目表（印度、阿曼）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "tuna",
+   "name": "黃鰭鮪",
+   "sci": "Thunnus albacares",
+   "status": "active",
+   "diet": "食性很廣，食物項目表 117 筆：飛魚、鰹鮪、鰺、魷魚、蟹、蝦、各種礁魚的漂浮幼魚。",
+   "links": [
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "B",
+     "evidence": "寫到沙丁魚類（鯡科；鯡科是舊分類；銀帶鯡現在常獨立成一科）；銀帶鯡偏沿岸礁區",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：黃鰭鮪（117 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=157&genus=Thunnus&species=albacares",
+       "evidence_type": "食物項目表（菲律賓等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "flying",
+     "prey_name": "大頭飛魚",
+     "prey_sci": "Exocoetus volitans",
+     "grade": "B",
+     "evidence": "同屬 Exocoetus，另有同科兩屬",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：黃鰭鮪（117 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=157&genus=Thunnus&species=albacares",
+       "evidence_type": "食物項目表（菲律賓等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "squid",
+     "prey_name": "萊氏擬烏賊",
+     "prey_sci": "Sepioteuthis lessoniana",
+     "grade": "A",
+     "evidence": "直接列出萊氏擬烏賊",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：黃鰭鮪（117 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=157&genus=Thunnus&species=albacares",
+       "evidence_type": "食物項目表（菲律賓等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "mahi",
+     "prey_name": "鬼頭刀",
+     "prey_sci": "Coryphaena hippurus",
+     "grade": "A",
+     "evidence": "直接列出鬼頭刀（菲律賓），應該是小個體",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：黃鰭鮪（117 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=157&genus=Thunnus&species=albacares",
+       "evidence_type": "食物項目表（菲律賓等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "cobia",
+     "prey_name": "海鱺",
+     "prey_sci": "Rachycentron canadum",
+     "grade": "A",
+     "evidence": "直接列出海鱺（菲律賓），應該是小個體",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：黃鰭鮪（117 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=157&genus=Thunnus&species=albacares",
+       "evidence_type": "食物項目表（菲律賓等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "cowfish",
+     "prey_name": "角箱魨",
+     "prey_sci": "Lactoria cornuta",
+     "grade": "A",
+     "evidence": "直接列出角箱魨，應該是漂浮幼魚",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：黃鰭鮪（117 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=157&genus=Thunnus&species=albacares",
+       "evidence_type": "食物項目表（菲律賓等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "kuda",
+     "prey_name": "庫達海馬",
+     "prey_sci": "Hippocampus kuda",
+     "grade": "B",
+     "evidence": "同屬 Hippocampus（菲律賓）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：黃鰭鮪（117 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=157&genus=Thunnus&species=albacares",
+       "evidence_type": "食物項目表（菲律賓等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": "同種的黃鰭鮪也在名單裡（同類相食）。"
+  },
+  {
+   "key": "frog",
+   "name": "康氏躄魚",
+   "sci": "Antennarius commerson",
+   "status": "active",
+   "diet": "魚和小蝦，沒有寫到科。",
+   "links": [
+    {
+     "prey": "domino",
+     "prey_name": "三斑圓雀鯛",
+     "prey_sci": "Dascyllus trimaculatus",
+     "grade": "C",
+     "evidence": "只寫到「魚」；同在礁上，大小吞得下",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：康氏躄魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=7584&genus=Antennarius&species=commerson",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "FishBase 物種頁：康氏躄魚",
+       "url": "https://www.fishbase.se/summary/Antennarius-commerson.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "glass",
+     "prey_name": "雷氏充金眼鯛",
+     "prey_sci": "Parapriacanthus ransonneti",
+     "grade": "C",
+     "evidence": "只寫到「魚」；同在礁上陰暗處，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：康氏躄魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=7584&genus=Antennarius&species=commerson",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "FishBase 物種頁：康氏躄魚",
+       "url": "https://www.fishbase.se/summary/Antennarius-commerson.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "C",
+     "evidence": "只寫到「魚」；會游過礁邊，大小合適，但躄魚不離底",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：康氏躄魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=7584&genus=Antennarius&species=commerson",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "FishBase 物種頁：康氏躄魚",
+       "url": "https://www.fishbase.se/summary/Antennarius-commerson.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [],
+   "note": "沒讀到 Pietsch & Grobecker 的躄魚專書，那裡可能有更細的紀錄。"
+  },
+  {
+   "key": "titan",
+   "name": "綠擬鱗魨",
+   "sci": "Balistoides viridescens",
+   "status": "active",
+   "diet": "海膽、珊瑚、蟹、軟體動物、管蟲；指名的有棘冠海星。",
+   "links": [
+    {
+     "prey": "urchin",
+     "prey_name": "刺冠海膽",
+     "prey_sci": "Diadema setosum",
+     "grade": "C",
+     "evidence": "寫到「海膽」，沒有指名屬；同在礁上，咬得開",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：綠擬鱗魨",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6340&genus=Balistoides&species=viridescens",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "star",
+     "prey_name": "藍指海星",
+     "prey_sci": "Linckia laevigata",
+     "grade": "D",
+     "evidence": "海星只點名棘冠海星，沒有吃其他海星的紀錄；查到的藍指海星天敵名單裡也沒有砲彈魚",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：綠擬鱗魨",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6340&genus=Balistoides&species=viridescens",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "棘冠海星天敵的文獻整理與實驗",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7235266/",
+       "evidence_type": "野外觀察、腸道內容",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "cots",
+     "prey_name": "棘冠海星",
+     "prey_sci": "Acanthaster cf. solaris",
+     "grade": "A",
+     "evidence": "直接列出，野外看過，但只是零星",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：綠擬鱗魨",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6340&genus=Balistoides&species=viridescens",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "棘冠海星天敵的文獻整理與實驗",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7235266/",
+       "evidence_type": "野外觀察、腸道內容",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "tubeworm",
+     "prey_name": "旋鰓蟲",
+     "prey_sci": "Spirobranchus corniculatus",
+     "grade": "C",
+     "evidence": "只寫到「管蟲」，列著參考",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：綠擬鱗魨",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6340&genus=Balistoides&species=viridescens",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "trumpet",
+   "name": "中國管口魚",
+   "sci": "Aulostomus chinensis",
+   "status": "active",
+   "diet": "夏威夷 27 個有食物的胃：魚 18、蝦 11。指名天竺鯛屬、高身雀鯛屬、刺尾鯛、尖鼻魨屬、隆頭魚、蝴蝶魚、鋸鱗魚屬、蝦蛄。",
+   "links": [
+    {
+     "prey": "domino",
+     "prey_name": "三斑圓雀鯛",
+     "prey_sci": "Dascyllus trimaculatus",
+     "grade": "B",
+     "evidence": "同科雀鯛科 Stegastes（夏威夷）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：中國管口魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1327&genus=Aulostomus&species=chinensis",
+       "evidence_type": "食物項目表（夏威夷、復活節島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "glass",
+     "prey_name": "雷氏充金眼鯛",
+     "prey_sci": "Parapriacanthus ransonneti",
+     "grade": "C",
+     "evidence": "只寫到「小魚」；大小合適，同在礁簷下",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：中國管口魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1327&genus=Aulostomus&species=chinensis",
+       "evidence_type": "食物項目表（夏威夷、復活節島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "cardinal",
+     "prey_name": "絲鰭圓天竺鯛",
+     "prey_sci": "Sphaeramia nematoptera",
+     "grade": "B",
+     "evidence": "同科天竺鯛科 Apogon（夏威夷、復活節島）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：中國管口魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1327&genus=Aulostomus&species=chinensis",
+       "evidence_type": "食物項目表（夏威夷、復活節島）",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "Hobson 1974，夏威夷科納",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述，只讀到前段"
+      },
+      {
+       "title": "DiSalvo、Randall & Cea 2007，復活節島",
+       "url": "https://repository.si.edu/bitstream/handle/10088/4922/00548.pdf",
+       "evidence_type": "胃內容物、觀察",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "farmer",
+     "prey_name": "黑高身雀鯛",
+     "prey_sci": "Stegastes nigricans",
+     "grade": "B",
+     "evidence": "同屬 Stegastes",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：中國管口魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1327&genus=Aulostomus&species=chinensis",
+       "evidence_type": "食物項目表（夏威夷、復活節島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "soldier",
+     "prey_name": "赤鋸鱗魚",
+     "prey_sci": "Myripristis murdjan",
+     "grade": "B",
+     "evidence": "同屬 Myripristis",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：中國管口魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1327&genus=Aulostomus&species=chinensis",
+       "evidence_type": "食物項目表（夏威夷、復活節島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "valentini",
+     "prey_name": "瓦氏尖鼻魨",
+     "prey_sci": "Canthigaster valentini",
+     "grade": "B",
+     "evidence": "同屬 Canthigaster",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：中國管口魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1327&genus=Aulostomus&species=chinensis",
+       "evidence_type": "食物項目表（夏威夷、復活節島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "bfly",
+     "prey_name": "飄浮蝴蝶魚",
+     "prey_sci": "Chaetodon vagabundus",
+     "grade": "B",
+     "evidence": "同屬 Chaetodon（幼魚）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：中國管口魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1327&genus=Aulostomus&species=chinensis",
+       "evidence_type": "食物項目表（夏威夷、復活節島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "convict",
+     "prey_name": "綠刺尾鯛",
+     "prey_sci": "Acanthurus triostegus",
+     "grade": "B",
+     "evidence": "同屬 Acanthurus（幼魚）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：中國管口魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1327&genus=Aulostomus&species=chinensis",
+       "evidence_type": "食物項目表（夏威夷、復活節島）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "gt",
+   "name": "浪人鰺",
+   "sci": "Caranx ignobilis",
+   "status": "active",
+   "diet": "西北夏威夷：鸚哥魚、章魚、魷魚、隆頭魚、鰺、鯙、康吉鰻、大眼鯛、龍蝦；雀鯛只占 0.9% 重要性。",
+   "links": [
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "C",
+     "evidence": "只寫到「魚」；對浪人鰺偏小，沒有鯡類的紀錄",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "fusilier",
+     "prey_name": "黃尾梅鯛",
+     "prey_sci": "Caesio cuning",
+     "grade": "C",
+     "evidence": "只寫到「魚」；礁邊成群、大小合適，但名單裡沒有梅鯛科",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "sgt",
+     "prey_name": "六線豆娘魚",
+     "prey_sci": "Abudefduf sexfasciatus",
+     "grade": "B",
+     "evidence": "同科雀鯛科（數量 3.0%）",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "octopus",
+     "prey_name": "藍章",
+     "prey_sci": "Octopus cyanea",
+     "grade": "A",
+     "evidence": "1980 年的調查指名藍章（Sudekum 轉引）",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "lobster",
+     "prey_name": "雜色龍蝦",
+     "prey_sci": "Panulirus versicolor",
+     "grade": "B",
+     "evidence": "同科龍蝦科",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "parrot",
+     "prey_name": "藍點鸚哥魚",
+     "prey_sci": "Scarus ghobban",
+     "grade": "B",
+     "evidence": "同科鸚哥魚",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "bullethead",
+     "prey_name": "藍頭綠鸚哥魚",
+     "prey_sci": "Chlorurus spilurus",
+     "grade": "B",
+     "evidence": "同科鸚哥魚",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "bigeye",
+     "prey_name": "寶石大眼鯛",
+     "prey_sci": "Priacanthus hamrur",
+     "grade": "B",
+     "evidence": "同科大眼鯛科",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "goat",
+     "prey_name": "無斑擬羊魚",
+     "prey_sci": "Mulloidichthys vanicolensis",
+     "grade": "B",
+     "evidence": "同科羊魚科",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "needle",
+     "prey_name": "鱷形叉尾鶴鱵",
+     "prey_sci": "Tylosurus crocodilus",
+     "grade": "B",
+     "evidence": "同屬 Tylosurus（東非）",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "foxface",
+     "prey_name": "狐籃子魚",
+     "prey_sci": "Siganus vulpinus",
+     "grade": "B",
+     "evidence": "同屬 Siganus（東非）",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "catfish",
+     "prey_name": "線紋鰻鯰",
+     "prey_sci": "Plotosus lineatus",
+     "grade": "B",
+     "evidence": "同科鰻鯰科（東非）",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "cornet",
+     "prey_name": "康氏馬鞭魚",
+     "prey_sci": "Fistularia commersonii",
+     "grade": "B",
+     "evidence": "馬鞭魚類（只有俗名）",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "thresher",
+   "name": "淺海狐鯊",
+   "sci": "Alopias pelagicus",
+   "status": "active",
+   "diet": "小魚和頭足類；菲律賓看到用尾巴打沙丁魚群（Sardinella longiceps）。",
+   "links": [
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "B",
+     "evidence": "同科沙丁魚類（鯡科；鯡科是舊分類；銀帶鯡現在常獨立成一科）",
+     "sources": [
+      {
+       "title": "菲律賓 Pescador 島淺海狐鯊獵食沙丁魚",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3707734/",
+       "evidence_type": "野外觀察",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "fusilier",
+     "prey_name": "黃尾梅鯛",
+     "prey_sci": "Caesio cuning",
+     "grade": "C",
+     "evidence": "只寫到「小魚」；成群的中層小魚，出現在同一片礁坡",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：淺海狐鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6200&genus=Alopias&species=pelagicus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "菲律賓 Pescador 島淺海狐鯊獵食沙丁魚",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3707734/",
+       "evidence_type": "野外觀察",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "jack",
+     "prey_name": "六帶鰺",
+     "prey_sci": "Caranx sexfasciatus",
+     "grade": "D",
+     "evidence": "來源寫的是小型魚，六帶鰺成魚常見 69 公分，偏大，也沒有鰺類的紀錄",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：淺海狐鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6200&genus=Alopias&species=pelagicus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "菲律賓 Pescador 島淺海狐鯊獵食沙丁魚",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3707734/",
+       "evidence_type": "野外觀察",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [],
+   "note": "印尼龍目海峽和厄瓜多的胃內容研究沒讀到（網站擋），可能有更細的名單。"
+  },
+  {
+   "key": "orca",
+   "name": "虎鯨",
+   "sci": "Orcinus orca",
+   "status": "active",
+   "diet": "各地族群差很多；全球整理裡有鯨豚、鯊、魟、鮪、鬼頭刀、海龜、翻車魨。",
+   "links": [
+    {
+     "prey": "tuna",
+     "prey_name": "黃鰭鮪",
+     "prey_sci": "Thunnus albacares",
+     "grade": "A",
+     "evidence": "整理表直接列出黃鰭鮪",
+     "sources": [
+      {
+       "title": "虎鯨獵物全球整理（奧勒岡州立大學論文）",
+       "url": "https://ir.library.oregonstate.edu/downloads/h415pk01t",
+       "evidence_type": "觀察紀錄整理",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "dolphin",
+     "prey_name": "長吻飛旋海豚",
+     "prey_sci": "Stenella longirostris",
+     "grade": "A",
+     "evidence": "整理表直接列出長吻飛旋海豚（熱帶東太平洋）",
+     "sources": [
+      {
+       "title": "虎鯨獵物全球整理（奧勒岡州立大學論文）",
+       "url": "https://ir.library.oregonstate.edu/downloads/h415pk01t",
+       "evidence_type": "觀察紀錄整理",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "whale",
+     "prey_name": "鯨鯊",
+     "prey_sci": "Rhincodon typus",
+     "grade": "A",
+     "evidence": "直接列出鯨鯊",
+     "sources": [
+      {
+       "title": "虎鯨獵物全球整理（奧勒岡州立大學論文）",
+       "url": "https://ir.library.oregonstate.edu/downloads/h415pk01t",
+       "evidence_type": "觀察紀錄整理",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "bluewhale",
+     "prey_name": "藍鯨",
+     "prey_sci": "Balaenoptera musculus",
+     "grade": "A",
+     "evidence": "直接列出藍鯨",
+     "sources": [
+      {
+       "title": "虎鯨獵物全球整理（奧勒岡州立大學論文）",
+       "url": "https://ir.library.oregonstate.edu/downloads/h415pk01t",
+       "evidence_type": "觀察紀錄整理",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "humpback",
+     "prey_name": "大翅鯨",
+     "prey_sci": "Megaptera novaeangliae",
+     "grade": "A",
+     "evidence": "直接列出大翅鯨",
+     "sources": [
+      {
+       "title": "虎鯨獵物全球整理（奧勒岡州立大學論文）",
+       "url": "https://ir.library.oregonstate.edu/downloads/h415pk01t",
+       "evidence_type": "觀察紀錄整理",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "sperm",
+     "prey_name": "抹香鯨",
+     "prey_sci": "Physeter macrocephalus",
+     "grade": "A",
+     "evidence": "直接列出抹香鯨（結果不一）",
+     "sources": [
+      {
+       "title": "虎鯨獵物全球整理（奧勒岡州立大學論文）",
+       "url": "https://ir.library.oregonstate.edu/downloads/h415pk01t",
+       "evidence_type": "觀察紀錄整理",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "mola",
+     "prey_name": "翻車魨",
+     "prey_sci": "Mola mola",
+     "grade": "A",
+     "evidence": "直接列出翻車魨，2023 年整理再確認",
+     "sources": [
+      {
+       "title": "虎鯨和翻車魨的全球整理 2023",
+       "url": "https://www.biodiversityjournal.com/images/pubblicazioni/biodiversity-journal-2023/biodiversity-journal-2023-14-01/biodiversity-journal-2023-14-01_061-164.pdf",
+       "evidence_type": "觀察紀錄整理",
+       "access": "摘要轉述，只讀到前段"
+      }
+     ]
+    },
+    {
+     "prey": "turtle",
+     "prey_name": "綠蠵龜",
+     "prey_sci": "Chelonia mydas",
+     "grade": "A",
+     "evidence": "直接列出綠蠵龜（東太平洋型）",
+     "sources": [
+      {
+       "title": "虎鯨獵物全球整理（奧勒岡州立大學論文）",
+       "url": "https://ir.library.oregonstate.edu/downloads/h415pk01t",
+       "evidence_type": "觀察紀錄整理",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "mahi",
+     "prey_name": "鬼頭刀",
+     "prey_sci": "Coryphaena hippurus",
+     "grade": "A",
+     "evidence": "直接列出鬼頭刀",
+     "sources": [
+      {
+       "title": "虎鯨獵物全球整理（奧勒岡州立大學論文）",
+       "url": "https://ir.library.oregonstate.edu/downloads/h415pk01t",
+       "evidence_type": "觀察紀錄整理",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "n42_oceanicmanta",
+     "prey_name": "雙吻前口蝠鱝",
+     "prey_sci": "Mobula birostris",
+     "grade": "A",
+     "evidence": "直接列出雙吻前口蝠鱝（當時的學名 Manta birostris）",
+     "sources": [
+      {
+       "title": "虎鯨獵物全球整理（奧勒岡州立大學論文）",
+       "url": "https://ir.library.oregonstate.edu/downloads/h415pk01t",
+       "evidence_type": "觀察紀錄整理",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "hammer",
+     "prey_name": "路易氏雙髻鯊",
+     "prey_sci": "Sphyrna lewini",
+     "grade": "A",
+     "evidence": "名單列出路易氏雙髻鯊",
+     "sources": [
+      {
+       "title": "虎鯨獵物全球整理（奧勒岡州立大學論文）",
+       "url": "https://ir.library.oregonstate.edu/downloads/h415pk01t",
+       "evidence_type": "觀察紀錄整理",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "greathammer",
+     "prey_name": "無溝雙髻鯊",
+     "prey_sci": "Sphyrna mokarran",
+     "grade": "B",
+     "evidence": "同屬 Sphyrna",
+     "sources": [
+      {
+       "title": "虎鯨獵物全球整理（奧勒岡州立大學論文）",
+       "url": "https://ir.library.oregonstate.edu/downloads/h415pk01t",
+       "evidence_type": "觀察紀錄整理",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "eagle",
+     "prey_name": "眼斑鷂鱝",
+     "prey_sci": "Aetobatus ocellatus",
+     "grade": "B",
+     "evidence": "同屬 Aetobatus narinari",
+     "sources": [
+      {
+       "title": "虎鯨獵物全球整理（奧勒岡州立大學論文）",
+       "url": "https://ir.library.oregonstate.edu/downloads/h415pk01t",
+       "evidence_type": "觀察紀錄整理",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "thresher",
+     "prey_name": "淺海狐鯊",
+     "prey_sci": "Alopias pelagicus",
+     "grade": "B",
+     "evidence": "同屬 Alopias vulpinus",
+     "sources": [
+      {
+       "title": "虎鯨獵物全球整理（奧勒岡州立大學論文）",
+       "url": "https://ir.library.oregonstate.edu/downloads/h415pk01t",
+       "evidence_type": "觀察紀錄整理",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "bcuda",
+   "name": "巴拉金梭魚",
+   "sci": "Sphyraena barracuda",
+   "status": "active",
+   "diet": "魚為主，也吃頭足類；指名的多是大西洋的種。",
+   "links": [
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "B",
+     "evidence": "Jenkinsia 屬是銀帶鯡的近親（同科，分類是我依既有知識判斷），另有 Harengula",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：巴拉金梭魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1251&genus=Sphyraena&species=barracuda",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "佛羅里達博物館：巴拉金梭魚",
+       "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda/",
+       "evidence_type": "博物館敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "fusilier",
+     "prey_name": "黃尾梅鯛",
+     "prey_sci": "Caesio cuning",
+     "grade": "C",
+     "evidence": "只寫到「礁魚」；礁邊成群，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：巴拉金梭魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1251&genus=Sphyraena&species=barracuda",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "sgt",
+     "prey_name": "六線豆娘魚",
+     "prey_sci": "Abudefduf sexfasciatus",
+     "grade": "C",
+     "evidence": "只寫到「礁魚」；大小合適，同在礁上",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：巴拉金梭魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1251&genus=Sphyraena&species=barracuda",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "jack",
+     "prey_name": "六帶鰺",
+     "prey_sci": "Caranx sexfasciatus",
+     "grade": "B",
+     "evidence": "同科鰺科",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：巴拉金梭魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1251&genus=Sphyraena&species=barracuda",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "porc",
+     "prey_name": "密斑二齒魨",
+     "prey_sci": "Diodon hystrix",
+     "grade": "B",
+     "evidence": "同屬 Diodon",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：巴拉金梭魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1251&genus=Sphyraena&species=barracuda",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "snowflake",
+     "prey_name": "星帶蝮鯙",
+     "prey_sci": "Echidna nebulosa",
+     "grade": "B",
+     "evidence": "同屬 Echidna catenata",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：巴拉金梭魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1251&genus=Sphyraena&species=barracuda",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "valentini",
+     "prey_name": "瓦氏尖鼻魨",
+     "prey_sci": "Canthigaster valentini",
+     "grade": "B",
+     "evidence": "同屬 Canthigaster",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：巴拉金梭魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1251&genus=Sphyraena&species=barracuda",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "convict",
+     "prey_name": "綠刺尾鯛",
+     "prey_sci": "Acanthurus triostegus",
+     "grade": "B",
+     "evidence": "同屬 Acanthurus",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：巴拉金梭魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1251&genus=Sphyraena&species=barracuda",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "snapper",
+     "prey_name": "四線笛鯛",
+     "prey_sci": "Lutjanus kasmira",
+     "grade": "B",
+     "evidence": "同科笛鯛科",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：巴拉金梭魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1251&genus=Sphyraena&species=barracuda",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "needle",
+     "prey_name": "鱷形叉尾鶴鱵",
+     "prey_sci": "Tylosurus crocodilus",
+     "grade": "B",
+     "evidence": "同科鶴鱵科",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：巴拉金梭魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1251&genus=Sphyraena&species=barracuda",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "bluefin",
+   "name": "藍鰭鰺",
+   "sci": "Caranx melampygus",
+   "status": "active",
+   "diet": "夏威夷：隆頭魚、羊魚、單棘魨、鸚哥魚、雀鯛、大眼鯛。另一份夏威夷調查：以銀帶鯡為大宗。",
+   "links": [
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "A",
+     "evidence": "1980 年調查指名鏽眼銀帶鯡是主要食物（Sudekum 轉引）",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "anthias",
+     "prey_name": "絲鰭擬花鮨",
+     "prey_sci": "Pseudanthias squamipinnis",
+     "grade": "B",
+     "evidence": "Randall 的胃內容有 Anthias（絲鰭擬花鮨以前也放在這個屬；Sudekum 轉引）",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "sgt",
+     "prey_name": "六線豆娘魚",
+     "prey_sci": "Abudefduf sexfasciatus",
+     "grade": "B",
+     "evidence": "同科雀鯛科（數量 7.1%）",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "FishBase 食物項目表：藍鰭鰺",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=2102&genus=Caranx&species=melampygus",
+       "evidence_type": "食物項目表（夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "unicorn",
+     "prey_name": "單角鼻魚",
+     "prey_sci": "Naso unicornis",
+     "grade": "A",
+     "evidence": "直接列出單角鼻魚（夏威夷），應該是幼魚",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：藍鰭鰺",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=2102&genus=Caranx&species=melampygus",
+       "evidence_type": "食物項目表（夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "fusilier",
+     "prey_name": "黃尾梅鯛",
+     "prey_sci": "Caesio cuning",
+     "grade": "B",
+     "evidence": "同屬 Caesio（東非）",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "goat",
+     "prey_name": "無斑擬羊魚",
+     "prey_sci": "Mulloidichthys vanicolensis",
+     "grade": "B",
+     "evidence": "同科羊魚科",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "bigeye",
+     "prey_name": "寶石大眼鯛",
+     "prey_sci": "Priacanthus hamrur",
+     "grade": "B",
+     "evidence": "同科大眼鯛科",
+     "sources": [
+      {
+       "title": "Sudekum 等 1991，西北夏威夷（浪人鰺 118 副、藍鰭鰺 147 副消化道）",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1991/893/sudekum.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "soldier",
+     "prey_name": "赤鋸鱗魚",
+     "prey_sci": "Myripristis murdjan",
+     "grade": "B",
+     "evidence": "同科金鱗魚科",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：藍鰭鰺",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=2102&genus=Caranx&species=melampygus",
+       "evidence_type": "食物項目表（夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "moonwrasse",
+     "prey_name": "新月錦魚",
+     "prey_sci": "Thalassoma lunare",
+     "grade": "B",
+     "evidence": "同屬 Thalassoma",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：藍鰭鰺",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=2102&genus=Caranx&species=melampygus",
+       "evidence_type": "食物項目表（夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "greenchromis",
+     "prey_name": "藍綠光鰓雀鯛",
+     "prey_sci": "Chromis viridis",
+     "grade": "B",
+     "evidence": "同屬 Chromis",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：藍鰭鰺",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=2102&genus=Caranx&species=melampygus",
+       "evidence_type": "食物項目表（夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "farmer",
+     "prey_name": "黑高身雀鯛",
+     "prey_sci": "Stegastes nigricans",
+     "grade": "B",
+     "evidence": "同屬 Stegastes",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：藍鰭鰺",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=2102&genus=Caranx&species=melampygus",
+       "evidence_type": "食物項目表（夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "coralbeauty",
+     "prey_name": "雙棘刺尻魚",
+     "prey_sci": "Centropyge bispinosa",
+     "grade": "B",
+     "evidence": "同屬 Centropyge",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：藍鰭鰺",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=2102&genus=Caranx&species=melampygus",
+       "evidence_type": "食物項目表（夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "bicolorangel",
+     "prey_name": "二色刺尻魚",
+     "prey_sci": "Centropyge bicolor",
+     "grade": "B",
+     "evidence": "同屬 Centropyge",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：藍鰭鰺",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=2102&genus=Caranx&species=melampygus",
+       "evidence_type": "食物項目表（夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "convict",
+     "prey_name": "綠刺尾鯛",
+     "prey_sci": "Acanthurus triostegus",
+     "grade": "B",
+     "evidence": "同屬 Acanthurus",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：藍鰭鰺",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=2102&genus=Caranx&species=melampygus",
+       "evidence_type": "食物項目表（夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "silvertip",
+   "name": "白邊鰭真鯊",
+   "sci": "Carcharhinus albimarginatus",
+   "status": "active",
+   "diet": "底棲和中層魚類（含鯖科）、魟、頭足類、小鯊；指名的只有鈍吻真鯊。",
+   "links": [
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "C",
+     "evidence": "只寫到「魚」；同在礁邊水層，但對這麼大的鯊魚偏小",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：白邊鰭真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=874&genus=Carcharhinus&species=albimarginatus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "sgt",
+     "prey_name": "六線豆娘魚",
+     "prey_sci": "Abudefduf sexfasciatus",
+     "grade": "C",
+     "evidence": "只寫到「魚」；同在礁上，大小吞得下",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：白邊鰭真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=874&genus=Carcharhinus&species=albimarginatus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "goat",
+     "prey_name": "無斑擬羊魚",
+     "prey_sci": "Mulloidichthys vanicolensis",
+     "grade": "C",
+     "evidence": "只寫到「魚」；礁邊成群，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：白邊鰭真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=874&genus=Carcharhinus&species=albimarginatus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "jack",
+     "prey_name": "六帶鰺",
+     "prey_sci": "Caranx sexfasciatus",
+     "grade": "C",
+     "evidence": "只寫到「魚」；中層的成群魚，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：白邊鰭真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=874&genus=Carcharhinus&species=albimarginatus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "FishBase 物種頁：白邊鰭真鯊",
+       "url": "https://www.fishbase.se/summary/Carcharhinus-albimarginatus.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "grey",
+     "prey_name": "鈍吻真鯊",
+     "prey_sci": "Carcharhinus amblyrhynchos",
+     "grade": "A",
+     "evidence": "食物項目表直接列出鈍吻真鯊",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：白邊鰭真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=874&genus=Carcharhinus&species=albimarginatus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "tuna",
+     "prey_name": "黃鰭鮪",
+     "prey_sci": "Thunnus albacares",
+     "grade": "B",
+     "evidence": "同科鯖科；遊戲裡的成魚偏大",
+     "sources": [
+      {
+       "title": "FishBase 物種頁：白邊鰭真鯊",
+       "url": "https://www.fishbase.se/summary/Carcharhinus-albimarginatus.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "dogtooth",
+     "prey_name": "裸鰆",
+     "prey_sci": "Gymnosarda unicolor",
+     "grade": "B",
+     "evidence": "同科鯖科；成魚偏大",
+     "sources": [
+      {
+       "title": "FishBase 物種頁：白邊鰭真鯊",
+       "url": "https://www.fishbase.se/summary/Carcharhinus-albimarginatus.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "lemon",
+   "name": "尖齒檸檬鯊",
+   "sci": "Negaprion acutidens",
+   "status": "active",
+   "diet": "硬骨魚 84.4%、甲殼類 8.5%、烏賊類 3.6%；一般敘述寫小鯊、刺魟、底棲硬骨魚。",
+   "links": [
+    {
+     "prey": "ray",
+     "prey_name": "藍斑條尾魟",
+     "prey_sci": "Taeniura lymma",
+     "grade": "B",
+     "evidence": "寫到「刺魟」（俗名，相當於同科 Dasyatidae）",
+     "sources": [
+      {
+       "title": "FishBase 物種頁：尖齒檸檬鯊",
+       "url": "https://www.fishbase.se/summary/Negaprion-acutidens.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "goat",
+     "prey_name": "無斑擬羊魚",
+     "prey_sci": "Mulloidichthys vanicolensis",
+     "grade": "C",
+     "evidence": "寫到「底棲硬骨魚」；在沙底覓食，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 物種頁：尖齒檸檬鯊",
+       "url": "https://www.fishbase.se/summary/Negaprion-acutidens.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "FishBase 食物組成：尖齒檸檬鯊（樣本 271）",
+       "url": "https://www.fishbase.se/TrophicEco/DietCompoSummary.php?dietcode=901&genusname=Negaprion&speciesname=acutidens",
+       "evidence_type": "食物組成",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "flounder",
+     "prey_name": "凹吻鮃",
+     "prey_sci": "Bothus mancus",
+     "grade": "C",
+     "evidence": "寫到「底棲硬骨魚」；同在沙底，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 物種頁：尖齒檸檬鯊",
+       "url": "https://www.fishbase.se/summary/Negaprion-acutidens.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "FishBase 食物組成：尖齒檸檬鯊（樣本 271）",
+       "url": "https://www.fishbase.se/TrophicEco/DietCompoSummary.php?dietcode=901&genusname=Negaprion&speciesname=acutidens",
+       "evidence_type": "食物組成",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "blotchedray",
+     "prey_name": "邁氏擬條尾魟",
+     "prey_sci": "Taeniurops meyeni",
+     "grade": "B",
+     "evidence": "刺魟（同科）；成體偏大",
+     "sources": [
+      {
+       "title": "FishBase 物種頁：尖齒檸檬鯊",
+       "url": "https://www.fishbase.se/summary/Negaprion-acutidens.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "tiger",
+   "name": "鼬鯊",
+   "sci": "Galeocerdo cuvier",
+   "status": "active",
+   "diet": "什麼都吃：海龜、魟、鯊、硬骨魚（河魨、二齒魨、箱魨很多）、海鳥、海蛇、儒艮、海豚、頭足類。",
+   "links": [
+    {
+     "prey": "turtle",
+     "prey_name": "綠蠵龜",
+     "prey_sci": "Chelonia mydas",
+     "grade": "A",
+     "evidence": "直接列出綠蠵龜（夏威夷、南非的胃內容）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：鼬鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=902&genus=Galeocerdo&species=cuvier",
+       "evidence_type": "食物項目表（夏威夷等地）",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "Lowe 等 1996，夏威夷鼬鯊",
+       "url": "https://georgehbalazs.com/wp-content/uploads/2019/08/1730_Lowe-et-al_1996_feeding-behaviour-of-tiger-sharks.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "南非鼬鯊食性研究",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5464543",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述，只讀到前段；逐種數字在附表，沒讀到"
+      }
+     ]
+    },
+    {
+     "prey": "hawksbill",
+     "prey_name": "玳瑁",
+     "prey_sci": "Eretmochelys imbricata",
+     "grade": "A",
+     "evidence": "Animal Diversity Web 把鼬鯊列為玳瑁的天敵，但沒附出處；胃內容研究沒有指名玳瑁（弱）",
+     "sources": [
+      {
+       "title": "Animal Diversity Web：玳瑁",
+       "url": "https://animaldiversity.org/accounts/Eretmochelys_imbricata/",
+       "evidence_type": "一般敘述（沒附出處）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "ray",
+     "prey_name": "藍斑條尾魟",
+     "prey_sci": "Taeniura lymma",
+     "grade": "B",
+     "evidence": "同科刺魟：南非、澳洲鯊魚灣的胃內容",
+     "sources": [
+      {
+       "title": "南非鼬鯊食性研究",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5464543",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述，只讀到前段；逐種數字在附表，沒讀到"
+      },
+      {
+       "title": "Heithaus 2001，鯊魚灣鼬鯊",
+       "url": "https://www.monkeymiadolphins.org/wp-content/uploads/2019/10/Heithaus-2001-The-biology-of-tiger-sharks_0.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "porc",
+     "prey_name": "密斑二齒魨",
+     "prey_sci": "Diodon hystrix",
+     "grade": "A",
+     "evidence": "直接列出密斑二齒魨",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：鼬鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=902&genus=Galeocerdo&species=cuvier",
+       "evidence_type": "食物項目表（夏威夷等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "cowfish",
+     "prey_name": "角箱魨",
+     "prey_sci": "Lactoria cornuta",
+     "grade": "A",
+     "evidence": "直接列出角箱魨",
+     "sources": [
+      {
+       "title": "FishBase 物種頁：鼬鯊",
+       "url": "https://www.fishbase.se/summary/Galeocerdo-cuvier.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "octopus",
+     "prey_name": "藍章",
+     "prey_sci": "Octopus cyanea",
+     "grade": "A",
+     "evidence": "南非胃內容有藍章",
+     "sources": [
+      {
+       "title": "南非鼬鯊食性研究",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5464543",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述，只讀到前段；逐種數字在附表，沒讀到"
+      }
+     ]
+    },
+    {
+     "prey": "tuna",
+     "prey_name": "黃鰭鮪",
+     "prey_sci": "Thunnus albacares",
+     "grade": "A",
+     "evidence": "南非胃內容有黃鰭鮪",
+     "sources": [
+      {
+       "title": "南非鼬鯊食性研究",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5464543",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述，只讀到前段；逐種數字在附表，沒讀到"
+      }
+     ]
+    },
+    {
+     "prey": "n42_oceanicmanta",
+     "prey_name": "雙吻前口蝠鱝",
+     "prey_sci": "Mobula birostris",
+     "grade": "A",
+     "evidence": "南非胃內容有雙吻前口蝠鱝",
+     "sources": [
+      {
+       "title": "南非鼬鯊食性研究",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5464543",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述，只讀到前段；逐種數字在附表，沒讀到"
+      }
+     ]
+    },
+    {
+     "prey": "blotchedray",
+     "prey_name": "邁氏擬條尾魟",
+     "prey_sci": "Taeniurops meyeni",
+     "grade": "B",
+     "evidence": "同科刺魟",
+     "sources": [
+      {
+       "title": "Heithaus 2001，鯊魚灣鼬鯊",
+       "url": "https://www.monkeymiadolphins.org/wp-content/uploads/2019/10/Heithaus-2001-The-biology-of-tiger-sharks_0.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "dolphin",
+     "prey_name": "長吻飛旋海豚",
+     "prey_sci": "Stenella longirostris",
+     "grade": "B",
+     "evidence": "同屬 Stenella attenuata",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：鼬鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=902&genus=Galeocerdo&species=cuvier",
+       "evidence_type": "食物項目表（夏威夷等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "cornet",
+     "prey_name": "康氏馬鞭魚",
+     "prey_sci": "Fistularia commersonii",
+     "grade": "B",
+     "evidence": "同屬 Fistularia",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：鼬鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=902&genus=Galeocerdo&species=cuvier",
+       "evidence_type": "食物項目表（夏威夷等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "puffer",
+     "prey_name": "紋腹叉鼻魨",
+     "prey_sci": "Arothron hispidus",
+     "grade": "B",
+     "evidence": "同科四齒魨科",
+     "sources": [
+      {
+       "title": "Lowe 等 1996，夏威夷鼬鯊",
+       "url": "https://georgehbalazs.com/wp-content/uploads/2019/08/1730_Lowe-et-al_1996_feeding-behaviour-of-tiger-sharks.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "box",
+     "prey_name": "粒突箱魨",
+     "prey_sci": "Ostracion cubicum",
+     "grade": "B",
+     "evidence": "同科箱魨科",
+     "sources": [
+      {
+       "title": "Lowe 等 1996，夏威夷鼬鯊",
+       "url": "https://georgehbalazs.com/wp-content/uploads/2019/08/1730_Lowe-et-al_1996_feeding-behaviour-of-tiger-sharks.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "mousegr",
+   "name": "駝背鱸",
+   "sci": "Cromileptes altivelis",
+   "status": "active",
+   "diet": "小魚和甲殼類，沒有寫到科。",
+   "links": [
+    {
+     "prey": "domino",
+     "prey_name": "三斑圓雀鯛",
+     "prey_sci": "Dascyllus trimaculatus",
+     "grade": "C",
+     "evidence": "只寫到「小魚」；同在珊瑚邊，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 物種頁：駝背鱸",
+       "url": "https://www.fishbase.se/summary/Cromileptes-altivelis.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "FishBase 食物項目表：駝背鱸",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6779&genus=Chromileptes&species=altivelis",
+       "evidence_type": "食物項目表（琉球）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "C",
+     "evidence": "只寫到「小魚」；大小合適，但牠貼礁慢游、銀帶鯡在水層，偏弱",
+     "sources": [
+      {
+       "title": "FishBase 物種頁：駝背鱸",
+       "url": "https://www.fishbase.se/summary/Cromileptes-altivelis.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "FishBase 食物項目表：駝背鱸",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6779&genus=Chromileptes&species=altivelis",
+       "evidence_type": "食物項目表（琉球）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "crab",
+     "prey_name": "紅斑瓢蟹",
+     "prey_sci": "Carpilius maculatus",
+     "grade": "C",
+     "evidence": "只寫到「甲殼類」；只有小隻的瓢蟹吞得下，偏弱",
+     "sources": [
+      {
+       "title": "FishBase 物種頁：駝背鱸",
+       "url": "https://www.fishbase.se/summary/Cromileptes-altivelis.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "key": "coraltrout",
+   "name": "花斑刺鰓鮨",
+   "sci": "Plectropomus leopardus",
+   "status": "active",
+   "diet": "成魚幾乎只吃魚：雀鯛、隆頭魚最多，再來是鯡類、梅鯛、鸚哥魚。食物項目表指名很多種。",
+   "links": [
+    {
+     "prey": "anthias",
+     "prey_name": "絲鰭擬花鮨",
+     "prey_sci": "Pseudanthias squamipinnis",
+     "grade": "B",
+     "evidence": "胃裡有鮨科的魚；花鮨當時算在鮨科，現在常獨立成科",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：花斑刺鰓鮨（43 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5055&genus=Plectropomus&species=leopardus",
+       "evidence_type": "食物項目表（澳洲等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "sgt",
+     "prey_name": "六線豆娘魚",
+     "prey_sci": "Abudefduf sexfasciatus",
+     "grade": "B",
+     "evidence": "同屬 Abudefduf saxatilis",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：花斑刺鰓鮨（43 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5055&genus=Plectropomus&species=leopardus",
+       "evidence_type": "食物項目表（澳洲等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "cardinal",
+     "prey_name": "絲鰭圓天竺鯛",
+     "prey_sci": "Sphaeramia nematoptera",
+     "grade": "B",
+     "evidence": "同科天竺鯛科（澳洲，數量 3.2%）",
+     "sources": [
+      {
+       "title": "St John 等 2001，大堡礁花斑刺鰓鮨",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2001/991/John.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "FishBase 食物項目表：花斑刺鰓鮨（43 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5055&genus=Plectropomus&species=leopardus",
+       "evidence_type": "食物項目表（澳洲等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "A",
+     "evidence": "直接列出鏽眼銀帶鯡",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：花斑刺鰓鮨（43 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5055&genus=Plectropomus&species=leopardus",
+       "evidence_type": "食物項目表（澳洲等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "birdwrasse",
+     "prey_name": "雜色尖嘴魚",
+     "prey_sci": "Gomphosus varius",
+     "grade": "A",
+     "evidence": "直接列出雜色尖嘴魚",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：花斑刺鰓鮨（43 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5055&genus=Plectropomus&species=leopardus",
+       "evidence_type": "食物項目表（澳洲等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "parrot",
+     "prey_name": "藍點鸚哥魚",
+     "prey_sci": "Scarus ghobban",
+     "grade": "A",
+     "evidence": "直接列出藍點鸚哥魚（幼魚）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：花斑刺鰓鮨（43 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5055&genus=Plectropomus&species=leopardus",
+       "evidence_type": "食物項目表（澳洲等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "glass",
+     "prey_name": "雷氏充金眼鯛",
+     "prey_sci": "Parapriacanthus ransonneti",
+     "grade": "B",
+     "evidence": "同屬 Parapriacanthus",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：花斑刺鰓鮨（43 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5055&genus=Plectropomus&species=leopardus",
+       "evidence_type": "食物項目表（澳洲等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "greenchromis",
+     "prey_name": "藍綠光鰓雀鯛",
+     "prey_sci": "Chromis viridis",
+     "grade": "B",
+     "evidence": "同屬 Chromis",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：花斑刺鰓鮨（43 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5055&genus=Plectropomus&species=leopardus",
+       "evidence_type": "食物項目表（澳洲等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "moonwrasse",
+     "prey_name": "新月錦魚",
+     "prey_sci": "Thalassoma lunare",
+     "grade": "B",
+     "evidence": "同屬 Thalassoma",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：花斑刺鰓鮨（43 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5055&genus=Plectropomus&species=leopardus",
+       "evidence_type": "食物項目表（澳洲等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "fusilier",
+     "prey_name": "黃尾梅鯛",
+     "prey_sci": "Caesio cuning",
+     "grade": "B",
+     "evidence": "同科梅鯛科（6.4%）",
+     "sources": [
+      {
+       "title": "St John 等 2001，大堡礁花斑刺鰓鮨",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2001/991/John.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "domino",
+     "prey_name": "三斑圓雀鯛",
+     "prey_sci": "Dascyllus trimaculatus",
+     "grade": "B",
+     "evidence": "同科雀鯛科（25.3%）",
+     "sources": [
+      {
+       "title": "St John 等 2001，大堡礁花斑刺鰓鮨",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2001/991/John.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "humbug",
+     "prey_name": "三帶圓雀鯛",
+     "prey_sci": "Dascyllus aruanus",
+     "grade": "B",
+     "evidence": "同科雀鯛科",
+     "sources": [
+      {
+       "title": "St John 等 2001，大堡礁花斑刺鰓鮨",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2001/991/John.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "foxface",
+     "prey_name": "狐籃子魚",
+     "prey_sci": "Siganus vulpinus",
+     "grade": "B",
+     "evidence": "同屬 Siganus",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：花斑刺鰓鮨（43 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5055&genus=Plectropomus&species=leopardus",
+       "evidence_type": "食物項目表（澳洲等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "convict",
+     "prey_name": "綠刺尾鯛",
+     "prey_sci": "Acanthurus triostegus",
+     "grade": "B",
+     "evidence": "同屬 Acanthurus",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：花斑刺鰓鮨（43 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5055&genus=Plectropomus&species=leopardus",
+       "evidence_type": "食物項目表（澳洲等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "cornet",
+     "prey_name": "康氏馬鞭魚",
+     "prey_sci": "Fistularia commersonii",
+     "grade": "B",
+     "evidence": "同科馬鞭魚科",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：花斑刺鰓鮨（43 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5055&genus=Plectropomus&species=leopardus",
+       "evidence_type": "食物項目表（澳洲等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "goby",
+     "prey_name": "尾斑鈍鰕虎",
+     "prey_sci": "Amblygobius phalaena",
+     "grade": "B",
+     "evidence": "同科鰕虎科",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：花斑刺鰓鮨（43 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5055&genus=Plectropomus&species=leopardus",
+       "evidence_type": "食物項目表（澳洲等地）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "bohar",
+   "name": "白斑笛鯛",
+   "sci": "Lutjanus bohar",
+   "status": "active",
+   "diet": "主要吃魚，也吃蝦、蟹、蝦蛄、端足類、腹足類、海鞘；都沒寫到科。",
+   "links": [
+    {
+     "prey": "fusilier",
+     "prey_name": "黃尾梅鯛",
+     "prey_sci": "Caesio cuning",
+     "grade": "C",
+     "evidence": "只寫到「魚」；同在礁坡外側成群，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：白斑笛鯛",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1468&genus=Lutjanus&species=bohar",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "anthias",
+     "prey_name": "絲鰭擬花鮨",
+     "prey_sci": "Pseudanthias squamipinnis",
+     "grade": "C",
+     "evidence": "只寫到「魚」；同在礁坡，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：白斑笛鯛",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1468&genus=Lutjanus&species=bohar",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "cots",
+     "prey_name": "棘冠海星",
+     "prey_sci": "Acanthaster cf. solaris",
+     "grade": "A",
+     "evidence": "棘冠海星天敵整理表列出白斑笛鯛（野外觀察，沒寫細節）",
+     "sources": [
+      {
+       "title": "棘冠海星天敵的文獻整理與實驗",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7235266/",
+       "evidence_type": "野外觀察、腸道內容",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "giantgr",
+   "name": "鞍帶石斑魚",
+   "sci": "Epinephelus lanceolatus",
+   "status": "active",
+   "diet": "龍蝦、蟹（南非河口主要是鋸緣青蟹）、魚、小鯊、鰩魟、小海龜、棘冠海星。",
+   "links": [
+    {
+     "prey": "lobster",
+     "prey_name": "雜色龍蝦",
+     "prey_sci": "Panulirus versicolor",
+     "grade": "B",
+     "evidence": "寫到「棘龍蝦」（俗名，相當於同科 Palinuridae）",
+     "sources": [
+      {
+       "title": "FishBase 物種頁：鞍帶石斑魚",
+       "url": "https://www.fishbase.se/summary/Epinephelus-lanceolatus.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "ray",
+     "prey_name": "藍斑條尾魟",
+     "prey_sci": "Taeniura lymma",
+     "grade": "C",
+     "evidence": "只寫到「鰩魟類」；同在礁邊沙地，盤寬吞得下",
+     "sources": [
+      {
+       "title": "FishBase 物種頁：鞍帶石斑魚",
+       "url": "https://www.fishbase.se/summary/Epinephelus-lanceolatus.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "crab",
+     "prey_name": "紅斑瓢蟹",
+     "prey_sci": "Carpilius maculatus",
+     "grade": "C",
+     "evidence": "指名的蟹是 Scylla（梭子蟹科），不同科；瓢蟹在礁上，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 物種頁：鞍帶石斑魚",
+       "url": "https://www.fishbase.se/summary/Epinephelus-lanceolatus.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "turtle",
+     "prey_name": "綠蠵龜",
+     "prey_sci": "Chelonia mydas",
+     "grade": "A",
+     "evidence": "直接列出綠蠵龜，限幼龜（遊戲是大龜，不適合）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：鞍帶石斑魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6790&genus=Epinephelus&species=lanceolatus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "cots",
+     "prey_name": "棘冠海星",
+     "prey_sci": "Acanthaster cf. solaris",
+     "grade": "A",
+     "evidence": "直接列出，腸道裡確認過",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：鞍帶石斑魚",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6790&genus=Epinephelus&species=lanceolatus",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "lyretail",
+   "name": "星鱠",
+   "sci": "Variola louti",
+   "status": "active",
+   "diet": "魚為主，也吃蟹、蝦、蝦蛄；指名的只有鼻魚屬（馬紹爾群島）。",
+   "links": [
+    {
+     "prey": "anthias",
+     "prey_name": "絲鰭擬花鮨",
+     "prey_sci": "Pseudanthias squamipinnis",
+     "grade": "C",
+     "evidence": "只寫到「魚」；同在礁坡，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：星鱠",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5593&genus=Variola&species=louti",
+       "evidence_type": "食物項目表（馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "sgt",
+     "prey_name": "六線豆娘魚",
+     "prey_sci": "Abudefduf sexfasciatus",
+     "grade": "C",
+     "evidence": "只寫到「魚」；同在礁上，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：星鱠",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5593&genus=Variola&species=louti",
+       "evidence_type": "食物項目表（馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "unicorn",
+     "prey_name": "單角鼻魚",
+     "prey_sci": "Naso unicornis",
+     "grade": "B",
+     "evidence": "同屬 Naso（幼魚）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：星鱠",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5593&genus=Variola&species=louti",
+       "evidence_type": "食物項目表（馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "orangespine",
+     "prey_name": "黑背鼻魚",
+     "prey_sci": "Naso lituratus",
+     "grade": "B",
+     "evidence": "同屬 Naso（幼魚）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：星鱠",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5593&genus=Variola&species=louti",
+       "evidence_type": "食物項目表（馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "peacock",
+   "name": "斑點九刺鮨",
+   "sci": "Cephalopholis argus",
+   "status": "active",
+   "diet": "魚 75～95%。法屬玻里尼西亞指名綠刺尾鯛、天竺鯛、梅鯛、隆頭魚、鰕虎等；夏威夷 4 個有食物的胃多為金鱗魚。",
+   "links": [
+    {
+     "prey": "sgt",
+     "prey_name": "六線豆娘魚",
+     "prey_sci": "Abudefduf sexfasciatus",
+     "grade": "B",
+     "evidence": "同科雀鯛科 Plectroglyphidodon dickii（馬紹爾群島）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：斑點九刺鮨",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6717&genus=Cephalopholis&species=argus",
+       "evidence_type": "食物項目表（法屬玻里尼西亞、夏威夷、馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "domino",
+     "prey_name": "三斑圓雀鯛",
+     "prey_sci": "Dascyllus trimaculatus",
+     "grade": "B",
+     "evidence": "同科雀鯛科 Plectroglyphidodon dickii（馬紹爾群島）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：斑點九刺鮨",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6717&genus=Cephalopholis&species=argus",
+       "evidence_type": "食物項目表（法屬玻里尼西亞、夏威夷、馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "cardinal",
+     "prey_name": "絲鰭圓天竺鯛",
+     "prey_sci": "Sphaeramia nematoptera",
+     "grade": "B",
+     "evidence": "同科天竺鯛科 Apogon kallopterus（法屬玻里尼西亞）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：斑點九刺鮨",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6717&genus=Cephalopholis&species=argus",
+       "evidence_type": "食物項目表（法屬玻里尼西亞、夏威夷、馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "convict",
+     "prey_name": "綠刺尾鯛",
+     "prey_sci": "Acanthurus triostegus",
+     "grade": "A",
+     "evidence": "直接列出綠刺尾鯛（法屬玻里尼西亞）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：斑點九刺鮨",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6717&genus=Cephalopholis&species=argus",
+       "evidence_type": "食物項目表（法屬玻里尼西亞、夏威夷、馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "soldier",
+     "prey_name": "赤鋸鱗魚",
+     "prey_sci": "Myripristis murdjan",
+     "grade": "B",
+     "evidence": "同科金鱗魚科",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：斑點九刺鮨",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6717&genus=Cephalopholis&species=argus",
+       "evidence_type": "食物項目表（法屬玻里尼西亞、夏威夷、馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "fusilier",
+     "prey_name": "黃尾梅鯛",
+     "prey_sci": "Caesio cuning",
+     "grade": "B",
+     "evidence": "同科梅鯛科 Pterocaesio",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：斑點九刺鮨",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6717&genus=Cephalopholis&species=argus",
+       "evidence_type": "食物項目表（法屬玻里尼西亞、夏威夷、馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "goby",
+     "prey_name": "尾斑鈍鰕虎",
+     "prey_sci": "Amblygobius phalaena",
+     "grade": "B",
+     "evidence": "同科鰕虎科",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：斑點九刺鮨",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6717&genus=Cephalopholis&species=argus",
+       "evidence_type": "食物項目表（法屬玻里尼西亞、夏威夷、馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "moonwrasse",
+     "prey_name": "新月錦魚",
+     "prey_sci": "Thalassoma lunare",
+     "grade": "B",
+     "evidence": "同科隆頭魚科",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：斑點九刺鮨",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6717&genus=Cephalopholis&species=argus",
+       "evidence_type": "食物項目表（法屬玻里尼西亞、夏威夷、馬紹爾群島）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "honeycomb",
+   "name": "大斑裸胸鯙",
+   "sci": "Gymnothorax favagineus",
+   "status": "active",
+   "diet": "頭足類、小魚；阿曼寫章魚、甲殼類。沒有寫到科。",
+   "links": [
+    {
+     "prey": "squid",
+     "prey_name": "萊氏擬烏賊",
+     "prey_sci": "Sepioteuthis lessoniana",
+     "grade": "C",
+     "evidence": "只寫到「頭足類」；軟絲夜裡靠近礁，但有寫明的是章魚，偏弱",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：大斑裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5650&genus=Gymnothorax&species=favagineus",
+       "evidence_type": "食物項目表（索馬利亞、阿曼）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "domino",
+     "prey_name": "三斑圓雀鯛",
+     "prey_sci": "Dascyllus trimaculatus",
+     "grade": "C",
+     "evidence": "只寫到「小魚」；同在礁上，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：大斑裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5650&genus=Gymnothorax&species=favagineus",
+       "evidence_type": "食物項目表（索馬利亞、阿曼）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [],
+   "note": "藍章是 C（寫到章魚），比軟絲更貼近紀錄。"
+  },
+  {
+   "key": "snowflake",
+   "name": "星帶蝮鯙",
+   "sci": "Echidna nebulosa",
+   "status": "active",
+   "diet": "主要吃甲殼類；阿曼、夏威夷有魚的紀錄。沒有寫到科。",
+   "links": [
+    {
+     "prey": "crab",
+     "prey_name": "紅斑瓢蟹",
+     "prey_sci": "Carpilius maculatus",
+     "grade": "C",
+     "evidence": "只寫到「甲殼類」；同在淺礁，小隻的瓢蟹咬得碎",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：星帶蝮鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5647&genus=Echidna&species=nebulosa",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "FishBase 物種頁：星帶蝮鯙",
+       "url": "https://www.fishbase.se/summary/Echidna-nebulosa.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "hermit",
+     "prey_name": "斑點真寄居蟹",
+     "prey_sci": "Dardanus megistos",
+     "grade": "C",
+     "evidence": "只寫到「甲殼類」；同在淺礁，但殼裡的寄居蟹沒有紀錄，偏弱",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：星帶蝮鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5647&genus=Echidna&species=nebulosa",
+       "evidence_type": "食物項目表",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "FishBase 物種頁：星帶蝮鯙",
+       "url": "https://www.fishbase.se/summary/Echidna-nebulosa.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "key": "whitemouth",
+   "name": "白口裸胸鯙",
+   "sci": "Gymnothorax meleagris",
+   "status": "active",
+   "diet": "夏威夷 9 個胃有 4 個有食物：扇蟹 2、魚 2，其中一條是雀鯛科。",
+   "links": [
+    {
+     "prey": "domino",
+     "prey_name": "三斑圓雀鯛",
+     "prey_sci": "Dascyllus trimaculatus",
+     "grade": "B",
+     "evidence": "同科雀鯛科 Plectroglyphidodon imparipennis（夏威夷）",
+     "sources": [
+      {
+       "title": "Hobson 1974，夏威夷科納",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述，只讀到前段"
+      },
+      {
+       "title": "FishBase 食物項目表：白口裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5653&genus=Gymnothorax&species=meleagris",
+       "evidence_type": "食物項目表（夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "sgt",
+     "prey_name": "六線豆娘魚",
+     "prey_sci": "Abudefduf sexfasciatus",
+     "grade": "B",
+     "evidence": "同科雀鯛科；那條雀鯛當時還歸在豆娘魚屬",
+     "sources": [
+      {
+       "title": "Hobson 1974，夏威夷科納",
+       "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1974/724/hobson.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述，只讀到前段"
+      },
+      {
+       "title": "FishBase 食物項目表：白口裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5653&genus=Gymnothorax&species=meleagris",
+       "evidence_type": "食物項目表（夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "key": "spanish",
+   "name": "康氏馬加鰆",
+   "sci": "Scomberomorus commerson",
+   "status": "active",
+   "diet": "鯡、鯷、鰺、圓鰺、帶魚、魷魚、對蝦。",
+   "links": [
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "B",
+     "evidence": "同科鯡類（鯡科是舊分類；銀帶鯡現在常獨立成一科）；台灣海峽的論文也提到同屬的 Spratelloides gracilis，但引自別的研究",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：康氏馬加鰆",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=135&genus=Scomberomorus&species=commerson",
+       "evidence_type": "食物項目表（澳洲、阿曼等）",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "台灣海峽中部康氏馬加鰆食性",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12622235/",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "fusilier",
+     "prey_name": "黃尾梅鯛",
+     "prey_sci": "Caesio cuning",
+     "grade": "B",
+     "evidence": "同屬 Caesio（大堡礁北部，台灣海峽論文轉引）",
+     "sources": [
+      {
+       "title": "台灣海峽中部康氏馬加鰆食性",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12622235/",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "squid",
+     "prey_name": "萊氏擬烏賊",
+     "prey_sci": "Sepioteuthis lessoniana",
+     "grade": "A",
+     "evidence": "台灣海峽的胃內容有萊氏擬烏賊",
+     "sources": [
+      {
+       "title": "台灣海峽中部康氏馬加鰆食性",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12622235/",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "jack",
+     "prey_name": "六帶鰺",
+     "prey_sci": "Caranx sexfasciatus",
+     "grade": "B",
+     "evidence": "同科鰺科；成魚偏大",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：康氏馬加鰆",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=135&genus=Scomberomorus&species=commerson",
+       "evidence_type": "食物項目表（澳洲、阿曼等）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "flying",
+     "prey_name": "大頭飛魚",
+     "prey_sci": "Exocoetus volitans",
+     "grade": "B",
+     "evidence": "同科飛魚科（論文討論轉引，不確定是哪個掠食者）",
+     "sources": [
+      {
+       "title": "台灣海峽中部康氏馬加鰆食性",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12622235/",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "dogtooth",
+   "name": "裸鰆",
+   "sci": "Gymnosarda unicolor",
+   "status": "active",
+   "diet": "梅鯛屬、鱗鰭梅鯛屬、鼻魚屬、絲隆頭魚屬、圓鰺屬、飛魚、魷魚。",
+   "links": [
+    {
+     "prey": "fusilier",
+     "prey_name": "黃尾梅鯛",
+     "prey_sci": "Caesio cuning",
+     "grade": "B",
+     "evidence": "同屬 Caesio",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：裸鰆",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=120&genus=Gymnosarda&species=unicolor",
+       "evidence_type": "食物項目表（馬紹爾群島等）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "squid",
+     "prey_name": "萊氏擬烏賊",
+     "prey_sci": "Sepioteuthis lessoniana",
+     "grade": "C",
+     "evidence": "只寫到「魷魚」；軟絲同在礁邊水層，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：裸鰆",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=120&genus=Gymnosarda&species=unicolor",
+       "evidence_type": "食物項目表（馬紹爾群島等）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "unicorn",
+     "prey_name": "單角鼻魚",
+     "prey_sci": "Naso unicornis",
+     "grade": "B",
+     "evidence": "同屬 Naso",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：裸鰆",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=120&genus=Gymnosarda&species=unicolor",
+       "evidence_type": "食物項目表（馬紹爾群島等）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "orangespine",
+     "prey_name": "黑背鼻魚",
+     "prey_sci": "Naso lituratus",
+     "grade": "B",
+     "evidence": "同屬 Naso",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：裸鰆",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=120&genus=Gymnosarda&species=unicolor",
+       "evidence_type": "食物項目表（馬紹爾群島等）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "flying",
+     "prey_name": "大頭飛魚",
+     "prey_sci": "Exocoetus volitans",
+     "grade": "B",
+     "evidence": "飛魚（只有俗名；馬紹爾群島）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：裸鰆",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=120&genus=Gymnosarda&species=unicolor",
+       "evidence_type": "食物項目表（馬紹爾群島等）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "greathammer",
+   "name": "無溝雙髻鯊",
+   "sci": "Sphyrna mokarran",
+   "status": "active",
+   "diet": "最愛刺魟和其他鰩魟，也吃石斑、海鯰、箱魨、二齒魨、小鯊、蟹、龍蝦。",
+   "links": [
+    {
+     "prey": "ray",
+     "prey_name": "藍斑條尾魟",
+     "prey_sci": "Taeniura lymma",
+     "grade": "B",
+     "evidence": "寫到「刺魟」（同科）；藍斑條尾魟的天敵也列雙髻鯊屬，但沒寫是哪一種",
+     "sources": [
+      {
+       "title": "FishBase 物種頁：無溝雙髻鯊",
+       "url": "https://www.fishbase.se/summary/Sphyrna-mokarran.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "維基百科：藍斑條尾魟（引佛羅里達博物館）",
+       "url": "https://en.wikipedia.org/wiki/Bluespotted_ribbontail_ray",
+       "evidence_type": "一般敘述（二手）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "grouper",
+     "prey_name": "棕點石斑魚",
+     "prey_sci": "Epinephelus fuscoguttatus",
+     "grade": "B",
+     "evidence": "寫到「石斑」（俗名，相當於同科）",
+     "sources": [
+      {
+       "title": "FishBase 物種頁：無溝雙髻鯊",
+       "url": "https://www.fishbase.se/summary/Sphyrna-mokarran.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "eagle",
+     "prey_name": "眼斑鷂鱝",
+     "prey_sci": "Aetobatus ocellatus",
+     "grade": "A",
+     "evidence": "朗吉羅阿 2021 年直接看到捕食眼斑鷂鱝",
+     "sources": [
+      {
+       "title": "朗吉羅阿環礁無溝雙髻鯊研究 2023",
+       "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2023.1234059/full",
+       "evidence_type": "野外觀察",
+       "access": "摘要轉述，只讀到前段"
+      }
+     ]
+    },
+    {
+     "prey": "grey",
+     "prey_name": "鈍吻真鯊",
+     "prey_sci": "Carcharhinus amblyrhynchos",
+     "grade": "A",
+     "evidence": "同一篇列鈍吻真鯊為常見獵物（是不是親眼看到不確定）",
+     "sources": [
+      {
+       "title": "朗吉羅阿環礁無溝雙髻鯊研究 2023",
+       "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2023.1234059/full",
+       "evidence_type": "野外觀察",
+       "access": "摘要轉述，只讀到前段"
+      }
+     ]
+    },
+    {
+     "prey": "blotchedray",
+     "prey_name": "邁氏擬條尾魟",
+     "prey_sci": "Taeniurops meyeni",
+     "grade": "B",
+     "evidence": "刺魟（同科）",
+     "sources": [
+      {
+       "title": "FishBase 物種頁：無溝雙髻鯊",
+       "url": "https://www.fishbase.se/summary/Sphyrna-mokarran.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "cowfish",
+     "prey_name": "角箱魨",
+     "prey_sci": "Lactoria cornuta",
+     "grade": "B",
+     "evidence": "同屬 Lactoria fornasini（胃內容）",
+     "sources": [
+      {
+       "title": "澳洲東部無溝雙髻鯊胃內容和 DNA",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8443726/",
+       "evidence_type": "胃內容物＋DNA",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "mahi",
+   "name": "鬼頭刀",
+   "sci": "Coryphaena hippurus",
+   "status": "active",
+   "diet": "飛魚科占 57.13%（厄瓜多），另有花鰹、鯷、鯡、魷魚；食物項目表 130 筆。",
+   "links": [
+    {
+     "prey": "flying",
+     "prey_name": "大頭飛魚",
+     "prey_sci": "Exocoetus volitans",
+     "grade": "B",
+     "evidence": "同科飛魚科",
+     "sources": [
+      {
+       "title": "Varela 等 2016，厄瓜多鬼頭刀",
+       "url": "https://coastalecology.acadiau.ca/tl_files/sites/cel/Publications/Varela%20et%20al%202016%20Dolphinfish%20%20diet.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "FishBase 食物項目表：鬼頭刀（130 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1884&genus=Coryphaena&species=hippurus",
+       "evidence_type": "食物項目表（巴貝多、西班牙等）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "bait",
+     "prey_name": "鏽眼銀帶鯡",
+     "prey_sci": "Spratelloides delicatulus",
+     "grade": "B",
+     "evidence": "同科鯡類（Opisthonema、Sardinella；鯡科是舊分類；銀帶鯡現在常獨立成一科）；銀帶鯡偏沿岸礁區",
+     "sources": [
+      {
+       "title": "Varela 等 2016，厄瓜多鬼頭刀",
+       "url": "https://coastalecology.acadiau.ca/tl_files/sites/cel/Publications/Varela%20et%20al%202016%20Dolphinfish%20%20diet.pdf",
+       "evidence_type": "胃內容物",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "FishBase 食物項目表：鬼頭刀（130 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1884&genus=Coryphaena&species=hippurus",
+       "evidence_type": "食物項目表（巴貝多、西班牙等）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "porc",
+     "prey_name": "密斑二齒魨",
+     "prey_sci": "Diodon hystrix",
+     "grade": "A",
+     "evidence": "直接列出密斑二齒魨，應該是漂浮幼魚",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：鬼頭刀（130 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1884&genus=Coryphaena&species=hippurus",
+       "evidence_type": "食物項目表（巴貝多、西班牙等）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "bcuda",
+     "prey_name": "巴拉金梭魚",
+     "prey_sci": "Sphyraena barracuda",
+     "grade": "A",
+     "evidence": "直接列出巴拉金梭魚（巴貝多），應該是小個體",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：鬼頭刀（130 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1884&genus=Coryphaena&species=hippurus",
+       "evidence_type": "食物項目表（巴貝多、西班牙等）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "turtle",
+     "prey_name": "綠蠵龜",
+     "prey_sci": "Chelonia mydas",
+     "grade": "A",
+     "evidence": "直接列出綠蠵龜，應該是剛入海的小龜（遊戲是大龜，不適合）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：鬼頭刀（130 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1884&genus=Coryphaena&species=hippurus",
+       "evidence_type": "食物項目表（巴貝多、西班牙等）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "gurnard",
+     "prey_name": "東方飛角魚",
+     "prey_sci": "Dactyloptena orientalis",
+     "grade": "B",
+     "evidence": "同科飛角魚科（西班牙）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：鬼頭刀（130 筆）",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=1884&genus=Coryphaena&species=hippurus",
+       "evidence_type": "食物項目表（巴貝多、西班牙等）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "bull",
+   "name": "低鰭真鯊",
+   "sci": "Carcharhinus leucas",
+   "status": "active",
+   "diet": "硬骨魚、小鯊、刺魟、蟹、蝦、海龜、鯨豚。",
+   "links": [
+    {
+     "prey": "ray",
+     "prey_name": "藍斑條尾魟",
+     "prey_sci": "Taeniura lymma",
+     "grade": "B",
+     "evidence": "同科刺魟 Dasyatis 兩種（美國）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：低鰭真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=889&genus=Carcharhinus&species=leucas",
+       "evidence_type": "食物項目表（美國、阿曼等）",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "佛羅里達博物館：低鰭真鯊",
+       "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bull-shark/",
+       "evidence_type": "博物館敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "grouper",
+     "prey_name": "棕點石斑魚",
+     "prey_sci": "Epinephelus fuscoguttatus",
+     "grade": "B",
+     "evidence": "寫到「rockcod」（俗名，南非用來叫石斑類），偏弱",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：低鰭真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=889&genus=Carcharhinus&species=leucas",
+       "evidence_type": "食物項目表（美國、阿曼等）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "blotchedray",
+     "prey_name": "邁氏擬條尾魟",
+     "prey_sci": "Taeniurops meyeni",
+     "grade": "B",
+     "evidence": "同科刺魟",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：低鰭真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=889&genus=Carcharhinus&species=leucas",
+       "evidence_type": "食物項目表（美國、阿曼等）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "snapper",
+     "prey_name": "四線笛鯛",
+     "prey_sci": "Lutjanus kasmira",
+     "grade": "B",
+     "evidence": "笛鯛（只有俗名）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：低鰭真鯊",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=889&genus=Carcharhinus&species=leucas",
+       "evidence_type": "食物項目表（美國、阿曼等）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "yellowedge",
+   "name": "黃邊鰭裸胸鯙",
+   "sci": "Gymnothorax flavimarginatus",
+   "status": "active",
+   "diet": "魚、頭足類、甲殼類。夏威夷、馬紹爾群島指名擬羊魚、雀鯛、鳚。",
+   "links": [
+    {
+     "prey": "sgt",
+     "prey_name": "六線豆娘魚",
+     "prey_sci": "Abudefduf sexfasciatus",
+     "grade": "B",
+     "evidence": "同科雀鯛科 Plectroglyphidodon dickii（馬紹爾群島）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：黃邊鰭裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5651&genus=Gymnothorax&species=flavimarginatus",
+       "evidence_type": "食物項目表（馬紹爾群島、夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "squid",
+     "prey_name": "萊氏擬烏賊",
+     "prey_sci": "Sepioteuthis lessoniana",
+     "grade": "C",
+     "evidence": "只寫到「頭足類」；軟絲夜裡靠近礁，但鯙更可能吃章魚，偏弱",
+     "sources": [
+      {
+       "title": "FishBase 物種頁：黃邊鰭裸胸鯙",
+       "url": "https://www.fishbase.se/summary/Gymnothorax-flavimarginatus.html",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "goat",
+     "prey_name": "無斑擬羊魚",
+     "prey_sci": "Mulloidichthys vanicolensis",
+     "grade": "B",
+     "evidence": "同屬 Mulloidichthys flavolineatus（夏威夷）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：黃邊鰭裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5651&genus=Gymnothorax&species=flavimarginatus",
+       "evidence_type": "食物項目表（馬紹爾群島、夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "domino",
+     "prey_name": "三斑圓雀鯛",
+     "prey_sci": "Dascyllus trimaculatus",
+     "grade": "B",
+     "evidence": "同科雀鯛科",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：黃邊鰭裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5651&genus=Gymnothorax&species=flavimarginatus",
+       "evidence_type": "食物項目表（馬紹爾群島、夏威夷）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "i1_harlequin",
+   "name": "油彩蠟膜蝦",
+   "sci": "Hymenocera picta",
+   "status": "active",
+   "diet": "只吃海星。野外最常見吃 Linckia 和 Nardoa；實驗室裡給什麼海星都吃。",
+   "links": [
+    {
+     "prey": "star",
+     "prey_name": "藍指海星",
+     "prey_sci": "Linckia laevigata",
+     "grade": "A",
+     "evidence": "直接列出藍指海星（水族箱觀察），野外也常吃同屬",
+     "sources": [
+      {
+       "title": "JoTT 2013，油彩蠟膜蝦的攝食",
+       "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/1519/2783/2879",
+       "evidence_type": "水族箱觀察",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "Micronesica 1973，油彩蠟膜蝦的生物學",
+       "url": "https://www.micronesica.org/sites/default/files/biology_of_hymenocera_picta_dana-micronesica_vol._9_no.2_dec._1973o.pdf",
+       "evidence_type": "野外觀察、實驗室",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "cots",
+     "prey_name": "棘冠海星",
+     "prey_sci": "Acanthaster cf. solaris",
+     "grade": "B",
+     "evidence": "寫到 Acanthaster 屬；只有很餓又沒得選的才攻擊（實驗室），偏弱",
+     "sources": [
+      {
+       "title": "Micronesica 1973，油彩蠟膜蝦的生物學",
+       "url": "https://www.micronesica.org/sites/default/files/biology_of_hymenocera_picta_dana-micronesica_vol._9_no.2_dec._1973o.pdf",
+       "evidence_type": "野外觀察、實驗室",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "JoTT 2013，油彩蠟膜蝦的攝食",
+       "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/1519/2783/2879",
+       "evidence_type": "水族箱觀察",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "i2_cushion",
+     "prey_name": "麵包海星",
+     "prey_sci": "Culcita novaeguineae",
+     "grade": "B",
+     "evidence": "同科：實驗室吃過 Oreaster、Pentaceraster（同科是我依既有知識判斷）",
+     "sources": [
+      {
+       "title": "Micronesica 1973，油彩蠟膜蝦的生物學",
+       "url": "https://www.micronesica.org/sites/default/files/biology_of_hymenocera_picta_dana-micronesica_vol._9_no.2_dec._1973o.pdf",
+       "evidence_type": "野外觀察、實驗室",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "i2_chocchip",
+     "prey_name": "瘤海星",
+     "prey_sci": "Protoreaster nodosus",
+     "grade": "B",
+     "evidence": "同科：實驗室吃過 Oreaster、Pentaceraster（同科是我依既有知識判斷）",
+     "sources": [
+      {
+       "title": "Micronesica 1973，油彩蠟膜蝦的生物學",
+       "url": "https://www.micronesica.org/sites/default/files/biology_of_hymenocera_picta_dana-micronesica_vol._9_no.2_dec._1973o.pdf",
+       "evidence_type": "野外觀察、實驗室",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "f2_undulatedmoray",
+   "name": "波紋裸胸鯙",
+   "sci": "Gymnothorax undulatus",
+   "status": "active",
+   "diet": "天竺鯛科、羊魚科（夏威夷）、隆頭魚科、雀鯛科（馬紹爾群島）、章魚、甲殼類（阿曼）。",
+   "links": [
+    {
+     "prey": "domino",
+     "prey_name": "三斑圓雀鯛",
+     "prey_sci": "Dascyllus trimaculatus",
+     "grade": "B",
+     "evidence": "同科雀鯛科（馬紹爾群島）",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：波紋裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5138&genus=Gymnothorax&species=undulatus",
+       "evidence_type": "食物項目表（夏威夷、馬紹爾群島、阿曼）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "octopus",
+     "prey_name": "藍章",
+     "prey_sci": "Octopus cyanea",
+     "grade": "C",
+     "evidence": "只寫到「章魚」；藍章同在礁上，大小合適",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：波紋裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5138&genus=Gymnothorax&species=undulatus",
+       "evidence_type": "食物項目表（夏威夷、馬紹爾群島、阿曼）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "cardinal",
+     "prey_name": "絲鰭圓天竺鯛",
+     "prey_sci": "Sphaeramia nematoptera",
+     "grade": "B",
+     "evidence": "同科天竺鯛科",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：波紋裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5138&genus=Gymnothorax&species=undulatus",
+       "evidence_type": "食物項目表（夏威夷、馬紹爾群島、阿曼）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "goat",
+     "prey_name": "無斑擬羊魚",
+     "prey_sci": "Mulloidichthys vanicolensis",
+     "grade": "B",
+     "evidence": "同科羊魚科",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：波紋裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5138&genus=Gymnothorax&species=undulatus",
+       "evidence_type": "食物項目表（夏威夷、馬紹爾群島、阿曼）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "sgt",
+     "prey_name": "六線豆娘魚",
+     "prey_sci": "Abudefduf sexfasciatus",
+     "grade": "B",
+     "evidence": "同科雀鯛科",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：波紋裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5138&genus=Gymnothorax&species=undulatus",
+       "evidence_type": "食物項目表（夏威夷、馬紹爾群島、阿曼）",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "moonwrasse",
+     "prey_name": "新月錦魚",
+     "prey_sci": "Thalassoma lunare",
+     "grade": "B",
+     "evidence": "同科隆頭魚科",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：波紋裸胸鯙",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=5138&genus=Gymnothorax&species=undulatus",
+       "evidence_type": "食物項目表（夏威夷、馬紹爾群島、阿曼）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "key": "stonefish",
+   "name": "玫瑰毒鮋",
+   "sci": "Synanceia verrucosa",
+   "status": "removed",
+   "diet": "魚、甲殼類（特別是蝦）、頭足類。查得到的最細就到這裡：FishBase 食物項目表只有兩筆，都是沒鑑定的魚，其中一筆來自馬紹爾群島。",
+   "links": [
+    {
+     "prey": "domino",
+     "prey_name": "三斑圓雀鯛",
+     "prey_sci": "Dascyllus trimaculatus",
+     "grade": "C",
+     "evidence": "只寫到「魚」；昆士蘭的論文提到牠面對的是定居礁上、視力好的礁魚（推論，不是食性紀錄），雀鯛合這個描述，大小吞得下",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：玫瑰毒鮋",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6122&genus=Synanceia&species=verrucosa",
+       "evidence_type": "食物項目表（2 筆）",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "澳洲魚類資料庫：玫瑰毒鮋",
+       "url": "https://fishesofaustralia.net.au/home/species/3341",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "昆士蘭博物館論文集：石頭魚",
+       "url": "https://www.museum.qld.gov.au/assets/media/project/qm/qm-website/collections-and-research/memoirs/nature-memoirs/nature-volume-65/mqm-n65-1-lennox-bulow-et-al.pdf",
+       "evidence_type": "論文",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "goby",
+     "prey_name": "尾斑鈍鰕虎",
+     "prey_sci": "Amblygobius phalaena",
+     "grade": "C",
+     "evidence": "只寫到「魚」；鈍鰕虎在礁邊沙地貼底活動，會經過嘴前，大小吞得下",
+     "sources": [
+      {
+       "title": "FishBase 食物項目表：玫瑰毒鮋",
+       "url": "https://www.fishbase.se/TrophicEco/FoodItemsList.php?vstockcode=6122&genus=Synanceia&species=verrucosa",
+       "evidence_type": "食物項目表（2 筆）",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "FishBase 生態頁：玫瑰毒鮋",
+       "url": "https://www.fishbase.se/Ecology/FishEcologySummary.php?StockCode=6122&GenusName=Synanceia&SpeciesName=verrucosa",
+       "evidence_type": "一般敘述（引 Hiatt & Strasburg 1960）",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "澳洲魚類資料庫：玫瑰毒鮋",
+       "url": "https://fishesofaustralia.net.au/home/species/3341",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "i1_bandedcoral",
+     "prey_name": "猬蝦",
+     "prey_sci": "Stenopus hispidus",
+     "grade": "C",
+     "evidence": "只寫到「蝦」；住同樣的礁洞",
+     "sources": [
+      {
+       "title": "法國 DORIS：玫瑰毒鮋",
+       "url": "https://doris.ffessm.fr/Especes/Synanceia-verrucosa-Poisson-pierre-commun-564",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "prey_name": "安波鞭腕蝦",
+     "prey_sci": "Lysmata amboinensis",
+     "grade": "C",
+     "evidence": "只寫到「蝦」；住同樣的礁洞",
+     "sources": [
+      {
+       "title": "法國 DORIS：玫瑰毒鮋",
+       "url": "https://doris.ffessm.fr/Especes/Synanceia-verrucosa-Poisson-pierre-commun-564",
+       "evidence_type": "一般敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": "用英、日、中、法文搜尋過；讀到的英、日、法文頁面沒有一份指名科、屬或種，中文只看到搜尋結果、維基頁面打不開。昆士蘭博物館的論文也說石頭魚的攝食很少有人研究。最可能有細節的三篇讀不到全文：Hiatt & Strasburg 1960、Grobecker 1983、Harmelin-Vivien & Bouchon 1976（最後這篇有沒有收這一種也不確定）。"
+  },
+  {
+   "key": "i1_coconutoctopus",
+   "name": "條紋蛸",
+   "sci": "Amphioctopus marginatus",
+   "status": "removed",
+   "diet": "饅頭蟹屬（Calappa）、雙殼貝；會把腕伸進泥洞抓蝦和魚。",
+   "links": [
+    {
+     "prey": "crab",
+     "prey_name": "紅斑瓢蟹",
+     "prey_sci": "Carpilius maculatus",
+     "grade": "D",
+     "evidence": "指名的蟹是饅頭蟹，跟紅斑瓢蟹不同科；瓢蟹住珊瑚礁，條紋蛸住泥沙地，棲地不合",
+     "sources": [
+      {
+       "title": "SeaLifeBase 食物項目表：條紋蛸",
+       "url": "https://www.sealifebase.se/TrophicEco/FoodItemsList.php?vstockcode=49709&genus=Amphioctopus&species=marginatus",
+       "evidence_type": "食物項目表（2 筆）",
+       "access": "摘要轉述"
+      },
+      {
+       "title": "維基百科：條紋蛸（引 IUCN 2018）",
+       "url": "https://en.wikipedia.org/wiki/Amphioctopus_marginatus",
+       "evidence_type": "一般敘述（二手）",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "prey": "pshrimp",
+     "prey_name": "美麗槍蝦",
+     "prey_sci": "Alpheus bellulus",
+     "grade": "C",
+     "evidence": "只寫到「伸進泥洞抓蝦」；美麗槍蝦住沙泥洞，棲地合",
+     "sources": [
+      {
+       "title": "澳洲博物館：條紋蛸",
+       "url": "https://australian.museum/learn/animals/molluscs/veined-octopus-octopus-marginatus/",
+       "evidence_type": "博物館敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    },
+    {
+     "prey": "goby",
+     "prey_name": "尾斑鈍鰕虎",
+     "prey_sci": "Amblygobius phalaena",
+     "grade": "C",
+     "evidence": "只寫到「伸進泥洞抓魚」；尾斑鈍鰕虎住沙洞，棲地大致合",
+     "sources": [
+      {
+       "title": "澳洲博物館：條紋蛸",
+       "url": "https://australian.museum/learn/animals/molluscs/veined-octopus-octopus-marginatus/",
+       "evidence_type": "博物館敘述",
+       "access": "摘要轉述"
+      }
+     ]
+    }
+   ],
+   "note": "200 種裡沒有饅頭蟹，也沒有住沙地的小型雙殼貝（硨磲蛤不合），所以沒有 A 或 B 的獵物可以給牠。"
+  }
+ ]
+}

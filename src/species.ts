@@ -103,7 +103,7 @@ const DATA: SpeciesData[] = [
   { key: 'octopus', name: '藍章', fine: 30, move: 'still', react: 'ink', fleeSpeed: 60, bottom: true,
     prey: { keys: ['crab', 'hermit'], reach: 29.3, speed: 60, cd: [10, 16] } },
   { key: 'moray', name: '爪哇裸胸鯙', fine: 20, den: true, move: 'still', react: 'hide', hideT: 4, bite: { p: 0.5, cost: 100, text: '被裸胸鯙咬' },
-    prey: { keys: ['domino', 'bait', 'glass', 'soldier', 'sgt', 'goat', 'crab'], reach: 7, speed: 95, cd: [8, 14], night: true } },
+    prey: { keys: ['domino', 'glass', 'soldier', 'sgt', 'goat', 'crab'], reach: 7, speed: 95, cd: [8, 14], night: true } },
   { key: 'geel', name: '哈氏異糯鰻', fine: 20, move: 'still', react: 'hide', hideT: 3, shy: { r: 20, into: 'hide' } },
   { key: 'bfly', name: '飄浮蝴蝶魚', fine: 10, move: 'hover', react: 'flee' },
   { key: 'lion', contact: true, name: '魔鬼蓑鮋', fine: 0, move: 'hover', react: 'stay', venom: { cost: 30, text: '被獅子魚刺到' },
