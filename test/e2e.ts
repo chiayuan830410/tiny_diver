@@ -185,7 +185,7 @@ try {
   const hostAt = (await host.evaluate(() => window.__trace))!, guestAt = (await guest.evaluate(() => window.__trace))!, landed = hostAt[0][3], start = hostAt.filter(h => h[0] < landed).pop()!;
   const pushed = Math.max(...hostAt.filter(h => h[0] > landed).map(h => Math.hypot(h[1] - start[1], h[2] - start[2])));
   const gaps = guestAt.filter(p => p[0] > landed && p[0] < landed + 4).map(p => { const i = hostAt.findIndex(h => h[0] >= p[0]), a = hostAt[i - 1], b = hostAt[i], u = (p[0] - a[0]) / (b[0] - a[0]); return Math.hypot(p[1] - a[1] - (b[1] - a[1]) * u, p[2] - a[2] - (b[2] - a[2]) * u); }).sort((a, b) => a - b);
-  check('大翅鯨落在客人頭上：房主那邊客人被水帶開', pushed > 40 && pushed < 120, String(pushed));
+  check('大翅鯨落在客人頭上：房主那邊客人被水帶開', pushed > 60 && pushed < 150, String(pushed));
   check('被水帶開時，客人自己先算的位置跟房主同一刻的位置差不多', gaps.length > 20 && gaps[Math.floor(gaps.length * 0.95)] < pushed / 4, JSON.stringify([gaps.length, gaps[gaps.length >> 1], gaps[Math.floor(gaps.length * 0.95)], gaps[gaps.length - 1], pushed]));
   await host.evaluate(() => { const g = __dtg.HOST.g; g.cr.length = 0; g.blasts.length = 0; }); await guest.evaluate(() => { __dtg.S.splashes.length = 0; });   // 大翅鯨的氣泡要十幾秒才散：清掉，後面的水花測試才不會看到
   console.log(`     （被帶開 ${pushed.toFixed(1)} 像素；誤差中位 ${gaps[gaps.length >> 1]?.toFixed(1)}、95% ${gaps[Math.floor(gaps.length * 0.95)]?.toFixed(1)}、最大 ${gaps[gaps.length - 1]?.toFixed(1)}）`);

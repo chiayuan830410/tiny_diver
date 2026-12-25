@@ -296,7 +296,7 @@ const carried = (g: Game, c: Creature, s: Species, dt: number): boolean =>
 function startle(g: Game, active: Creature[], dt: number): void {
   for (const b of g.blasts) if (b.at > g.time - dt && b.at <= g.time) for (const c of active) {
     const s = SPECIES[c.sp], L = s.looks[c.look], dx = c.x - b.x, m = Math.hypot(dx, c.y) || 1;
-    if (m > b.k.startle * PXM || Math.max(L.w, L.h) > STARTLE_MAX || c.sp === b.sp || restsHere(s) || (c.st !== 'idle' && c.st !== 'cruise' && c.st !== 'school')) continue;
+    if (m > b.k.startle * CREATURE_PXM || Math.max(L.w, L.h) > STARTLE_MAX || c.sp === b.sp || restsHere(s) || (c.st !== 'idle' && c.st !== 'cruise' && c.st !== 'school')) continue;
     const was = useRng(c);
     if (s.react === 'hide' || s.react === 'dive') goHide(g, c, s, s.hideT ?? (s.react === 'hide' ? 3 : 5));
     else if (s.react === 'flee') {

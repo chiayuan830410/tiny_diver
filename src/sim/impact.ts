@@ -1,6 +1,7 @@
 // 落水的衝擊（規格 8.4「落水的衝擊」）：一次落水只算一個衝量，水花、水面的波、水下的推力、小魚受驚都從它和落下的高度來。
+// 一次落水的所有長度（離落點多遠、多深、波多高、帶開多遠）都用生物的尺，換像素只有 CREATURE_PXM 這一個數字。
 // 純函式，房主和加入的人共用：事件只送「誰、怎麼落」，每個人自己算出同一個水花。
-import { GRAVITY, WATER_RHO, SPLASH_C, SPLASH_ANGLE, SIDE_ADDED, RAY_AREA, CAVITY, CAVITY_DRAG, BUBBLE_RISE, CREATURE_PXM, PXM, WAVE_STEEP, WAVE_SHOAL, WAVE_SEEN, PUSH_SEEN, OFF_CENTRE, SINK_DT, STARTLE_ACC, STARTLE_MIN_T, RAY_CHORD, FLOAT_FADE, BREATH_TOP, BREATH_OUT } from '../rules.js';
+import { GRAVITY, WATER_RHO, SPLASH_C, SPLASH_ANGLE, SIDE_ADDED, RAY_AREA, CAVITY, CAVITY_DRAG, BUBBLE_RISE, CREATURE_PXM, WAVE_STEEP, WAVE_SHOAL, WAVE_SEEN, PUSH_SEEN, OFF_CENTRE, SINK_DT, STARTLE_ACC, STARTLE_MIN_T, RAY_CHORD, FLOAT_FADE, BREATH_TOP, BREATH_OUT } from '../rules.js';
 import { Species } from '../species.js';
 import { clamp } from '../util.js';
 import { Landing } from '../impacts.js';
@@ -97,12 +98,12 @@ export const waveHeight = (w: Wave, r: number, t: number): number => {
 };
 /** 正在傳的一圈波：落點（像素）、幾秒前落水 */
 export interface Ripple { x: number; age: number; k: Wave }
-/** 世界的 x（像素）這裡，水面比平常高幾公尺：每一次落水的加起來。depth：這裡水深幾公尺，越淺波越小，到水邊是 0。離落點多遠用海的尺 */
-export function surfaceAt(all: Ripple[], x: number, depth: number): number {
+/** 世界的 x 這裡，水面比平常高幾像素（負的是低）：每一次落水的加起來。floor：水面到海底幾像素，越淺波越小，到水邊是 0 */
+export function surfaceAt(all: Ripple[], x: number, floor: number): number {
   let sum = 0;
-  for (const w of all) sum += waveHeight(w.k, Math.abs(x - w.x) / PXM, w.age);
-  const most = WAVE_SHOAL / 2 * Math.max(0, depth);
-  return Math.max(-most, Math.min(most, sum));
+  for (const w of all) sum += waveHeight(w.k, Math.abs(x - w.x) / CREATURE_PXM, w.age);
+  const most = WAVE_SHOAL / 2 * Math.max(0, floor);
+  return Math.max(-most, Math.min(most, sum * CREATURE_PXM));
 }
 /** 從水花的事件算出波；出水的那一個沒有波 */
 export const waveFrom = (e: GEvent, species: Species[]): Wave | null => e.length < 8 || e[8] ? null : waveOf(species[+e[4]], +e[5], +e[6], +e[7] / 100);
@@ -165,7 +166,7 @@ export function flowAt(k: Push, x: number, depth: number, t: number): [number, n
 }
 
 /* ---------- 身體沉下去帶動的水（規格 8.4「身體沉下去帶動的水」） ----------
- * 身體在水裡動，前面的水要讓開、後面的水要補上。這裡只看畫出來的身體在哪、這一刻往哪動多少，全部用生物的尺；水被帶走的距離跟身體動的距離是固定的比例，所以沒有用哪一把尺的問題 */
+ * 身體在水裡動，前面的水要讓開、後面的水要補上。這裡只看畫出來的身體在哪、這一刻往哪動多少，水被帶走的距離跟身體動的距離是固定的比例 */
 /** 把身體當成細長的橢球：a 半長、b 半粗、c 焦點離中間多遠（公尺）；side、along：橫著動、順著動時流速的係數（Lamb 的解） */
 export interface Hull { a: number; b: number; c: number; side: number; along: number }
 /** 橢球座標 z（1／離心率 是身體表面，越大越遠）的兩個函式和它們的斜率：橫著動、順著動 */
@@ -225,15 +226,15 @@ export interface Blast { x: number; at: number; until: number; sp: number; k: Pu
 export const floatDepth = (hh: number): number => Math.max(BREATH_TOP, hh - BREATH_OUT);
 /** 中心在 y 的身體浮在水面的程度：1 浮著、比浮著深 FLOAT_FADE 以上是 0。rest：牠浮著時中心在多深 */
 export const afloat = (y: number, hh: number, rest = floatDepth(hh)): number => clamp(1 - (y - rest) / FLOAT_FADE, 0, 1);
-/** 落水的波在 (x, y) 從 t0 到 t1 把水帶開 [往右, 往下] 幾像素：每一次落水的加起來，只看時間的頭尾。離落點多遠、多深用海的尺，被帶開多少用生物的尺。
+/** 落水的波在 (x, y) 從 t0 到 t1 把水帶開 [往右, 往下] 幾像素：每一次落水的加起來，只看時間的頭尾。
  *  hw：身體的半寬，很長的取身體上 5 個點的平均（跟浮在水面的一樣） */
 export function sway(all: Blast[], x: number, y: number, t0: number, t1: number, hw = 0): [number, number] {
   let dx = 0, dy = 0;
-  const spots = hw > PXM ? SPOTS : MIDDLE;
+  const spots = hw > CREATURE_PXM ? SPOTS : MIDDLE, z = y / CREATURE_PXM;
   for (const b of all) for (const s of spots) {
-    const r = (x + s * hw - b.x) / PXM;
+    const r = (x + s * hw - b.x) / CREATURE_PXM;
     if (t1 <= b.at || Math.abs(r) >= b.k.reach) continue;
-    const p = driftAt(b.k, r, y / PXM, t0 - b.at), q = driftAt(b.k, r, y / PXM, t1 - b.at);
+    const p = driftAt(b.k, r, z, t0 - b.at), q = driftAt(b.k, r, z, t1 - b.at);
     dx += (q[0] - p[0]) / spots.length; dy += (q[1] - p[1]) / spots.length;
   }
   return [dx * CREATURE_PXM, dy * CREATURE_PXM];
@@ -242,7 +243,7 @@ export function sway(all: Blast[], x: number, y: number, t0: number, t1: number,
  *  t1 比 t0 早（加入的人重新估計房主的時間）就往回算 */
 export function swirl(all: Blast[], x: number, y: number, t0: number, t1: number, hw = 0): [number, number] {
   let dx = 0, dy = 0;
-  const spots = hw > PXM ? SPOTS : MIDDLE;
+  const spots = hw > CREATURE_PXM ? SPOTS : MIDDLE;
   for (const { at, sink } of all) {
     const end = (sink.track.length - 1) * SINK_DT, a = clamp(t0 - at, 0, end), b = clamp(t1 - at, 0, end), n = Math.ceil(Math.abs(b - a) / SINK_DT - 1e-6);
     if (n && Math.abs(x - sink.track[0][0]) - hw < sink.reach) for (const s of spots) {
