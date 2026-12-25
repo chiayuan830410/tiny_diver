@@ -2,7 +2,7 @@
 // 背景（天空、海、船、沙灘）還沒照新的解析度重畫：這個檔裡的座標是上一版的像素，背景畫在 oldart.ts 的小畫布上再放大；人是新畫的圖，先記下位置，背景貼上去之後才畫。
 import { COLORS, ART_CELL as C } from '../rules.js';
 import { Result } from '../sim/types.js';
-import { ctx as screen, view, label, place as placePx, pruneLabels, clearLabels, mix } from './view.js';
+import { ctx as screen, view, label, place as placePx, pruneLabels, clearLabels, mix, beginFrame } from './view.js';
 import { COACH, DIVERS, CROWN, AT, Sprite } from './sprites.js';
 import { K, ctx, openLow, blitLow, drawPalm, drawParasol } from './oldart.js';
 
@@ -31,7 +31,7 @@ export const RES = { on: false, res: [] as Result[], t0: 0 };
 
 export function drawIdle(now: number): void {
   const { W, H } = lowSize(), t = now / 1000;
-  openLow(0, view.W, view.H);
+  beginFrame(); openLow(0, view.W, view.H);
   for (let y = 0; y < H; y += 6) { const f = y / H * 0.7; ctx.fillStyle = `rgb(${mix(58, 6, f)},${mix(168, 36, f)},${mix(222, 88, f)})`; ctx.fillRect(0, y, W, 6); }
   swim(COACH.swim[Math.floor(t * 4) % 2], W / 2 + Math.sin(t) * 30, H / 2 + 3);
   blitLow(0); drawPeople();
@@ -41,7 +41,7 @@ export function drawIdle(now: number): void {
 /** 有上船的潛水員一個一個游到船尾、爬梯子上船、站在甲板上；第一名戴皇冠；沒上船的留在海裡漂 */
 /** 結算的背景。夜潛的結算也是晚上：畫完之後整個壓暗，再加一盞暖色的燈（船艙的燈或沙灘的營火） */
 export function drawResult(now: number): void {
-  openLow(0, view.W, view.H);
+  beginFrame(); openLow(0, view.W, view.H);
   drawResultScene(now);
   blitLow(0); drawPeople();
   const L0 = RES.res[0]?.log; if (!L0?.night) return;

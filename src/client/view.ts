@@ -6,8 +6,12 @@ import { S } from './state.js';
 
 export const cv = $<HTMLCanvasElement>('cv');
 export const ctx = cv.getContext('2d')!;
-/** W、H：邏輯畫面大小（小螢幕會縮小，等於把畫面放大）；scale：一個邏輯像素等於幾個螢幕像素 */
-export const view = { W: VIEW_W, H: VIEW_H, scale: 1, camX: 0, camY: 0 };
+/** W、H：邏輯畫面大小（遊戲裡看到多大的範圍；小螢幕會縮小，等於把畫面放大）；scale：一個邏輯像素等於幾個螢幕的 CSS 像素；
+ *  res：畫布實際的像素是邏輯大小的幾倍（最多 1）。螢幕放不下 2000 × 1125 那麼多點時，畫布就只開螢幕顯示得出來的大小，畫的時候整個縮小：
+ *  反正瀏覽器最後也是縮成這麼大，少畫的那些點本來就看不到，沒有顯示卡的機器（和自動測試）才跑得動 */
+export const view = { W: VIEW_W, H: VIEW_H, scale: 1, res: 1, camX: 0, camY: 0 };
+/** 每一格開始畫之前呼叫：之後照邏輯像素畫就好，縮放交給畫布 */
+export function beginFrame(): void { ctx.setTransform(view.res, 0, 0, view.res, 0, 0); ctx.imageSmoothingEnabled = false; }
 
 const labelsEl = $('labels');
 type LabelEl = HTMLDivElement & { _t?: string; _c?: string; _o?: string };
@@ -22,9 +26,12 @@ export function resize(): void {
     else if (nw > VIEW_W) { nw = VIEW_W; nh = Math.max(PHONE_MIN_H, Math.round(VIEW_W * vh / vw)); }
   }
   document.body.classList.toggle('phone', small);
-  if (nw !== view.W || nh !== view.H || cv.width !== nw || cv.height !== nh) { view.W = nw; view.H = nh; cv.width = nw; cv.height = nh; }
-  ctx.imageSmoothingEnabled = false;
+  view.W = nw; view.H = nh;
   view.scale = Math.min(vw / view.W, vh / view.H);
+  view.res = Math.min(1, view.scale * (window.devicePixelRatio || 1));   // 螢幕上實際有幾個點就畫幾個，不超過邏輯大小
+  const cw = Math.round(nw * view.res), ch = Math.round(nh * view.res);
+  if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+  ctx.imageSmoothingEnabled = false;
   $('stage').style.width = Math.round(view.W * view.scale) + 'px';
   $('stage').style.height = Math.round(view.H * view.scale) + 'px';
   labelsEl.style.fontSize = Math.max(LABEL_MIN, Math.round(LABEL_PX * view.scale)) + 'px';

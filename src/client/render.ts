@@ -10,7 +10,7 @@ import { PH } from '../sim/types.js';
 import { LOOK, POSE_AT, camera } from '../sim/snapshot.js';
 import { S, ViewCreature, creatureIa } from './state.js';
 import { predictMe } from './predict.js';
-import { ctx, view, label, place, fade, pruneLabels } from './view.js';
+import { ctx, view, label, place, fade, pruneLabels, beginFrame } from './view.js';
 import { lookSprites, Sprite, Person, DIVERS, COACH, BUBBLES, AT, CLAM_SHUT } from './sprites.js';
 import { K, openLow, blitLow, drawSea, drawSeabed, drawBeach, drawBoatAt, drawNight, standing, pickupX } from './oldart.js';
 import { drawLandmark } from './landmarks.js';
@@ -290,7 +290,7 @@ export function drawGame(now: number, dt: number): void {
   [view.camX, view.camY] = camera({ x: me.rx, y: me.ry }, W, H);
   const cx = Math.round(view.camX), cy = Math.round(view.camY), fr = Math.floor(t * 4) % 2, blink = Math.floor(t * 4) % 2 === 0, shore = S.seed < 0;
   const ocx = Math.floor(cx / K), ocy = Math.floor(cy / K), rx = cx - ocx * K, ry = cy - ocy * K;   // 小畫布的鏡頭（上一版的像素，落在格線上）和差的那一點
-  ctx.imageSmoothingEnabled = false;
+  beginFrame();
 
   openLow(0, W, H);   // 後面的背景：海、沙地和礁石、岸上、大地形的後層
   drawSea(ocx, ocy, t);

@@ -15,7 +15,9 @@ const web = http.createServer((q, r) => {
   fs.readFile(p, (e, b) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'text/plain' }); r.end(b); } });
 }).listen(9101, '127.0.0.1');
 const URL0 = 'http://127.0.0.1:9101/?ps=127.0.0.1:9100&dive=boat';   // 固定白天船潛（沒指定時船潛／岸潛、白天／夜潛各一半）
-const PH = { ENTRY: 0, BOTTOM: 1, DEPLOY: 2, STOP: 3, ASCEND: 4, BOAT: 5 };   // 跟 src/sim/types.ts 一樣，階段從 0 開始
+const PH = { ENTRY: 0, BOTTOM: 1, DEPLOY: 2, STOP: 3, ASCEND: 4, BOAT: 5 };
+// 畫面大小、距離都從 rules.ts 來（build 出來的那一份）；測試裡的距離還是照上一版的像素寫，用 o() 換成現在的像素
+const RULES = await import('../dist/js/rules.js?v=' + JSON.parse(fs.readFileSync(path.join(ROOT, 'js/version.json'), 'utf8')).version) as typeof import('../src/rules.js'), o = RULES.o;   // 跟 src/sim/types.ts 一樣，階段從 0 開始
 
 let pass = 0, fail = 0;
 const check = (name: string, ok: boolean, extra = '') => { if (ok) pass++; else fail++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (ok ? '' : '  ' + extra)); };
@@ -90,7 +92,8 @@ try {
   check('倒數中不能改名', !(await host.$('#lobbyList button')) && !(await guest.$('#lobbyList button')));
   check('房間裡倒數：兩邊都看到數字，遊戲還沒開始', await host.isVisible('#countN') && await host.evaluate(() => !__dtg.HOST.g && !__dtg.S.on) && !(await host.isVisible('#btnStart')));
   await guest.waitForFunction(() => window.__dtg.S.on && window.__dtg.S.divers.size === 2, null, { timeout: 9000 });
-  check('手機大小的螢幕畫面放大並鋪滿（740×360 → 278×135）', await guest.evaluate(() => { const c = document.querySelector<HTMLCanvasElement>('#cv')!; return c.width === 278 && c.height === 135; }));
+  const phoneW = Math.round(RULES.PHONE_VIEW_H * 740 / 360);   // 手機：高度固定，寬度照螢幕比例
+  check(`手機大小的螢幕畫面放大並鋪滿（740×360 → ${phoneW}×${RULES.PHONE_VIEW_H}）`, await guest.evaluate(([w, h]) => { const c = document.querySelector<HTMLCanvasElement>('#cv')!, v = __dtg.view; return v.W === w && v.H === h && c.width === Math.round(w * v.res) && c.height === Math.round(h * v.res) && v.res <= 1; }, [phoneW, RULES.PHONE_VIEW_H]));
   check('一開始在船上（入水階段）、白天船潛', await host.evaluate(PH => __dtg.HOST.g.ph === PH.ENTRY && __dtg.HOST.g.seed > 0 && !__dtg.HOST.g.night && [...__dtg.HOST.g.divers.values()].every(d => d.y < 0), PH));
   await host.waitForFunction(() => [...__dtg.HOST.g.divers.values()].every(d => d.lock <= 0), null, { timeout: 12000 });
   await host.screenshot({ path: '/tmp/e2e_entry.png' });
@@ -99,9 +102,9 @@ try {
   const x0 = await host.evaluate(id => __dtg.HOST.g.divers.get(id)!.x, gid);
   await guest.keyboard.down('KeyD'); await guest.keyboard.down('KeyS'); await guest.waitForTimeout(1500); await guest.keyboard.up('KeyD'); await guest.keyboard.up('KeyS');
   const p1 = await host.evaluate(id => { const d = __dtg.HOST.g.divers.get(id)!; return [d.x, d.y]; }, gid);
-  check('客人按鍵，房主那邊的潛水員跟著動', p1[0] > x0 + 40 && p1[1] > 40, JSON.stringify([x0, p1]));
+  check('客人按鍵，房主那邊的潛水員跟著動', p1[0] > x0 + o(40) && p1[1] > o(40), JSON.stringify([x0, p1]));
   const seen = await guest.evaluate(id => { const d = __dtg.S.divers.get(id)!; return [d.x, d.y]; }, gid);
-  check('客人收到自己的新位置', Math.abs(seen[0] - p1[0]) < 12);
+  check('客人收到自己的新位置', Math.abs(seen[0] - p1[0]) < o(12));
   // 連線優化（規格 1）：兩條通道、連線診斷、自己先動
   await guest.waitForTimeout(1500);
   const net = await guest.evaluate(() => ({ fast: !!__dtg.NET.fast?.open, max: __dtg.NET.fast?.dataChannel?.maxRetransmits, ord: __dtg.NET.fast?.dataChannel?.ordered, txt: document.querySelector('#net')!.textContent, n: __dtg.S.net }));
@@ -117,23 +120,23 @@ try {
   check('房主的連線診斷', /房主｜畫面 \d+ fps｜1 人/.test((await host.textContent('#net'))!), (await host.textContent('#net'))!);
   const drawn = () => guest.evaluate(id => { const d = __dtg.S.divers.get(id)!; return [d.rx, d.ry, d.x, d.y]; }, gid);
   const before = await drawn(); await guest.keyboard.down('KeyA'); await guest.waitForTimeout(60); const soon = await drawn();
-  check('自己先動：按下去 60 毫秒內畫面上的自己就動了', before[0] - soon[0] > 1, JSON.stringify([before, soon]));
+  check('自己先動：按下去 60 毫秒內畫面上的自己就動了', before[0] - soon[0] > o(1), JSON.stringify([before, soon]));
   await guest.waitForTimeout(900); await guest.keyboard.up('KeyA'); await guest.waitForTimeout(700);
-  await host.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id)!; g.cr = g.cr.filter(c => Math.abs(c.x - d.x) > 80); }, gid);   // 這次伸手只看動作，不要真的摸到東西
+  await host.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id)!; g.cr = g.cr.filter(c => Math.abs(c.x - d.x) - c.vw > __dtg.rules.o(80)); }, gid);   // 這次伸手只看動作，不要真的摸到東西
   await guest.keyboard.down('Space'); await guest.waitForTimeout(60); const ch1 = await guest.evaluate(id => __dtg.S.divers.get(id)!.ch, gid);
   await guest.waitForTimeout(500); await guest.keyboard.up('Space');
   // 伸手的動作只有零點幾秒：每一幀都看，看到「蓄力歸零、手伸出去」就算（原本固定等 80 毫秒才看一次，機器忙的時候那一幀還沒畫到，或已經收回去）
-  const arm = await guest.evaluate(id => new Promise<[number, number]>(done => { const t0 = performance.now(); const look = () => { const d = __dtg.S.divers.get(id)!; if ((d.ch === 0 && d.ext > 2) || performance.now() - t0 > 1500) done([d.ch, d.ext]); else requestAnimationFrame(look); }; look(); }), gid);
-  check('蓄力條本地先動：按下去 60 毫秒內開始蓄', ch1 > 0, String(ch1)); check('放開馬上伸手（蓄力歸零、手伸出去）', arm[0] === 0 && arm[1] > 2, JSON.stringify(arm));
+  const arm = await guest.evaluate(id => new Promise<[number, number]>(done => { const t0 = performance.now(); const look = () => { const d = __dtg.S.divers.get(id)!; if ((d.ch === 0 && d.ext > __dtg.rules.o(2)) || performance.now() - t0 > 1500) done([d.ch, d.ext]); else requestAnimationFrame(look); }; look(); }), gid);
+  check('蓄力條本地先動：按下去 60 毫秒內開始蓄', ch1 > 0, String(ch1)); check('放開馬上伸手（蓄力歸零、手伸出去）', arm[0] === 0 && arm[1] > o(2), JSON.stringify(arm));
   await guest.waitForTimeout(600);
   const after = await drawn(), hp = await host.evaluate(id => { const d = __dtg.HOST.g.divers.get(id)!; return [d.x, d.y]; }, gid);
-  check('停下來之後，畫面上的位置和房主算的一樣', Math.hypot(after[0] - hp[0], after[1] - hp[1]) < 3, JSON.stringify([after, hp]));
+  check('停下來之後，畫面上的位置和房主算的一樣', Math.hypot(after[0] - hp[0], after[1] - hp[1]) < o(3), JSON.stringify([after, hp]));
 
 
   // 客人摸一隻放在面前的海星（教練看不到的位置），兩邊分數一致
   // 教練這一局往哪邊帶是隨機的：固定朝右，客人才一定在他背後，不然往左的那幾局會被看到、算被抓
-  await host.evaluate(([id, BOTTOM]) => { const g = __dtg.HOST.g, d = g.divers.get(id)!; g.ph = BOTTOM; g.noSpawn = true; g.cr.length = 0; g.coach.stop = 1e9; g.coach.timer = 1e9; g.coach.st = 0; g.gt = 1e9; g.coach.x = 0; g.coach.y = 180; g.coach.dir = 1;
-    d.x = -40; d.y = 180; d.face = 1; __dtg.addCreature(g, 'star', d.x + 22, d.y); }, [gid, PH.BOTTOM] as [string, number]);
+  await host.evaluate(([id, BOTTOM]) => { const g = __dtg.HOST.g, d = g.divers.get(id)!, R = __dtg.rules, o = R.o; g.ph = BOTTOM; g.noSpawn = true; g.cr.length = 0; g.coach.stop = 1e9; g.coach.timer = 1e9; g.coach.st = 0; g.gt = 1e9; g.coach.x = 0; g.coach.y = o(180); g.coach.dir = 1;
+    d.x = o(-40); d.y = o(180); d.face = 1; __dtg.addCreature(g, 'star', d.x + R.DIVER_HW + __dtg.SPECIES[__dtg.SP.star].hw + o(8), d.y); }, [gid, PH.BOTTOM] as [string, number]);   // 海星靠近人的那一邊離手 8：蓄滿摸得到
   await guest.keyboard.down('Space'); await guest.waitForTimeout(1200); await guest.keyboard.up('Space'); await guest.waitForTimeout(800);
   const sc = await host.evaluate(id => __dtg.HOST.g.divers.get(id)!.score, gid);
   check('客人蓄力摸到海星，有距離加成', sc >= 5 && sc <= 25, 'score=' + sc);
@@ -149,7 +152,7 @@ try {
   check('水推結束音樂就停', await guest.evaluate(() => __dtg.dpvMusicOn()) === false);
   // 魚群：每一隻都是獨立的生物，傳到客人那邊也是一隻一隻
   // school() 照群中心那個深度的機率決定放不放（規格 8.3），放不下就重擲
-  await host.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id)!, n0 = g.cr.length; for (let k = 0; k < 300 && g.cr.length === n0; k++) __dtg.school(g, 'jack', d.x + 30, 120, 30); }, gid);
+  await host.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id)!, n0 = g.cr.length; for (let k = 0; k < 300 && g.cr.length === n0; k++) __dtg.schoolAt(g, 'jack', d.x + __dtg.rules.o(30), __dtg.rules.o(120), 30); }, gid);
   await guest.waitForTimeout(600);
   check('魚群一隻一隻傳到客人那邊', await guest.evaluate(() => __dtg.S.cr.filter(v => v.s[1] === __dtg.SP.jack).length) === 30);
   await guest.screenshot({ path: '/tmp/e2e_guest.png' });
@@ -170,10 +173,10 @@ try {
   await guest.setViewportSize({ width: 740, height: 360 }); await guest.waitForTimeout(400);
 
   // 直接跳到水面等船：客人在教練旁邊，房主離很遠
-  // 先把每個人的紀錄塞大（摸過 700 種）：結算訊息會超過 PeerJS 一則訊息的上限 16,300 bytes，要分段送才收得到
-  const big = await host.evaluate(() => { const keys = Object.keys(__dtg.SP).slice(0, 700); for (const d of __dtg.HOST.g.divers.values()) for (const k of keys) d.log.touched[k] = 1; return JSON.stringify([...__dtg.HOST.g.divers.values()].map(d => d.log.touched)).length; });
+  // 先把每個人的紀錄塞大（200 種都摸過、側面圖的深度紀錄拉到 2,000 筆）：結算訊息會超過 PeerJS 一則訊息的上限 16,300 bytes，要分段送才收得到
+  const big = await host.evaluate(() => { for (const d of __dtg.HOST.g.divers.values()) { for (const k of Object.keys(__dtg.SP)) d.log.touched[k] = 1; while (d.log.prof.length < 2000) d.log.prof.push(12.3); } return JSON.stringify([...__dtg.HOST.g.divers.values()].map(d => [d.log.touched, d.log.prof])).length; });
   check('這一局的結算訊息超過一則訊息的上限', big > 16300, String(big));
-  await host.evaluate(([id, BOAT]) => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 1.5; g.coach.y = 7; for (const d of g.divers.values()) { d.y = 7; d.x = d.id === id ? g.coach.x - 12 : g.coach.x - 150; } }, [gid, PH.BOAT] as [string, number]);
+  await host.evaluate(([id, BOAT]) => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 1.5; g.coach.y = __dtg.rules.SURFACE_Y; for (const d of g.divers.values()) { d.y = __dtg.rules.SURFACE_Y; d.x = d.id === id ? g.coach.x - __dtg.rules.o(12) : g.coach.x - __dtg.rules.o(150); } }, [gid, PH.BOAT] as [string, number]);
   await guest.waitForSelector('#scrResult:not(.hidden)', { timeout: 12000 });
   const rows = await guest.$$eval('#resList li', els => els.map(e => e.textContent));
   check('超過上限的結算，客人也收得到', true);
@@ -327,11 +330,11 @@ try {
   await m.goto(URL0);
   check('主選單沒有操作方式的開關', await m.evaluate(() => !document.getElementById('ctlRow') && !document.getElementById('btnCtlMove')));
   await m.tap('#btnSolo'); await m.waitForFunction(() => __dtg.HOST.g && [...__dtg.HOST.g.divers.values()][0].lock <= 0, null, { timeout: 12000 });
-  const lay = await m.evaluate(() => { const r = document.getElementById('stage')!.getBoundingClientRect(), v = (id: string) => { const e = document.getElementById(id); return !!e && getComputedStyle(e).display !== 'none'; }; return { w: r.width, h: r.height, cw: (document.getElementById('cv') as HTMLCanvasElement).width, ch: (document.getElementById('cv') as HTMLCanvasElement).height, bar: v('bar'), scores: v('scores'), air: v('air') }; });
-  check('手機全螢幕：遊戲畫面鋪滿螢幕（780×360）', lay.w >= 778 && lay.h >= 358 && lay.ch === 135 && lay.cw > 240 && lay.cw <= 320, JSON.stringify(lay));
+  const lay = await m.evaluate(() => { const r = document.getElementById('stage')!.getBoundingClientRect(), v = (id: string) => { const e = document.getElementById(id); return !!e && getComputedStyle(e).display !== 'none'; }; return { w: r.width, h: r.height, cw: __dtg.view.W, ch: __dtg.view.H, bar: v('bar'), scores: v('scores'), air: v('air') }; });
+  check('手機全螢幕：遊戲畫面鋪滿螢幕（780×360）', lay.w >= 778 && lay.h >= 358 && lay.ch === RULES.PHONE_VIEW_H && lay.cw > RULES.PHONE_VIEW_W && lay.cw <= RULES.VIEW_W, JSON.stringify(lay));
   check('手機資訊列：只有一條；一個人玩時不顯示排名，右上的殘壓區收起來', lay.bar && !lay.scores && !lay.air, JSON.stringify(lay));
   check('手機：有搖桿區和畫了手的「摸」鍵', await m.isVisible('#joyzone') && await m.isVisible('#btnTouch') && await m.evaluate(() => !!document.querySelector('#btnTouch svg rect')));
-  await m.evaluate(BOTTOM => { const g = __dtg.HOST.g, d = g.divers.get('H')!; g.ph = BOTTOM; g.noSpawn = true; g.cr.length = 0; g.coach.stop = 1e9; g.coach.timer = 1e9; g.coach.st = 0; g.gt = 1e9; g.coach.x = 0; g.coach.y = 150; d.x = -130; d.y = 100; d.face = 1; d.score = 0; __dtg.addCreature(g, 'star', d.x + 28, d.y); }, PH.BOTTOM);
+  await m.evaluate(BOTTOM => { const g = __dtg.HOST.g, d = g.divers.get('H')!; g.ph = BOTTOM; g.noSpawn = true; g.cr.length = 0; g.coach.stop = 1e9; g.coach.timer = 1e9; g.coach.st = 0; g.gt = 1e9; const R = __dtg.rules, o = R.o; g.coach.x = 0; g.coach.y = o(150); d.x = o(-130); d.y = o(100); d.face = 1; d.score = 0; __dtg.addCreature(g, 'star', d.x + R.DIVER_HW + __dtg.SPECIES[__dtg.SP.star].hw + o(12), d.y); }, PH.BOTTOM);
   await m.waitForTimeout(400);
   const bar = await m.evaluate(() => ['barScore', 'barAirN', 'barDepth', 'barTime', 'barDist'].map(id => document.getElementById(id)!.textContent));
   check('手機資訊列：有分數、殘壓、深度、剩餘時間、離教練幾公尺', bar[0] !== '' && +bar[1] > 0 && / m$/.test(bar[2]) && /^\d:\d\d$/.test(bar[3]) && /^離教練 [\d.]+ m$/.test(bar[4]), JSON.stringify(bar));
@@ -344,7 +347,7 @@ try {
   check('手機：放開就伸手，摸到前面的海星', await m.evaluate(() => __dtg.HOST.g.divers.get('H')!.score) >= 5);
   const jx = await m.evaluate(() => __dtg.HOST.g.divers.get('H')!.x);
   await touch('touchStart', 150, 200); await touch('touchMove', 200, 200); await m.waitForTimeout(700);
-  check('手機：左邊拖曳搖桿，潛水員會游', await m.evaluate(() => __dtg.HOST.g.divers.get('H')!.x) - jx > 15);
+  check('手機：左邊拖曳搖桿，潛水員會游', await m.evaluate(() => __dtg.HOST.g.divers.get('H')!.x) - jx > o(15));
   await touch('touchEnd', 200, 200);
   // Chrome 不會像 iPhone 的 Safari 那樣連點放大，所以測「觸控有沒有被遊戲收下」：收下了，瀏覽器就不會拿去縮放
   await m.evaluate(() => { const w = window as any; w.__taps = []; for (const t of ['touchstart', 'touchend']) addEventListener(t, e => w.__taps.push(e.defaultPrevented)); });
@@ -370,12 +373,13 @@ try {
   const z2 = await zoom(), back = await pinch(200, 40), spread2 = await pinch(40, 160);
   check('手機：兩指張開不會放大；萬一被放大，兩指捏合縮得回來', spread === 1 && z2 === 2 && back === 1 && spread2 === 1, JSON.stringify([spread, z2, back, spread2]));
   await m.setViewportSize({ width: 390, height: 844 }); await m.waitForTimeout(400);
-  const pt = await m.evaluate(() => { const r = document.getElementById('stage')!.getBoundingClientRect(), b = document.getElementById('btnTouch')!.getBoundingClientRect(), c = document.getElementById('cv') as HTMLCanvasElement; return { rot: !!document.getElementById('rotate'), top: r.top, w: r.width, h: r.height, cw: c.width, ch: c.height, by: b.bottom }; });
-  check('手機直放：沒有黑幕，畫面鋪滿、看深度（390×844 → 135×292）', !pt.rot && pt.top === 0 && pt.w >= 388 && pt.h >= 840 && pt.cw === 135 && pt.ch === 292, JSON.stringify(pt));
+  const pt = await m.evaluate(() => { const r = document.getElementById('stage')!.getBoundingClientRect(), b = document.getElementById('btnTouch')!.getBoundingClientRect(); return { rot: !!document.getElementById('rotate'), top: r.top, w: r.width, h: r.height, cw: __dtg.view.W, ch: __dtg.view.H, by: b.bottom }; });
+  const tallH = Math.round(RULES.PHONE_VIEW_H * 844 / 390);   // 直放：寬度固定，高度照螢幕比例
+  check(`手機直放：沒有黑幕，畫面鋪滿、看深度（390×844 → ${RULES.PHONE_VIEW_H}×${tallH}）`, !pt.rot && pt.top === 0 && pt.w >= 388 && pt.h >= 840 && pt.cw === RULES.PHONE_VIEW_H && pt.ch === tallH, JSON.stringify(pt));
   check('手機直放：「摸」鍵在螢幕裡', pt.by < 844 && pt.by > 500, JSON.stringify(pt));
   const px = await m.evaluate(() => __dtg.HOST.g.divers.get('H')!.x);
   await touch('touchStart', 100, 600); await touch('touchMove', 150, 600); await m.waitForTimeout(700);
-  check('手機直放：在畫面下方拖曳也能游', await m.evaluate(() => __dtg.HOST.g.divers.get('H')!.x) - px > 15);
+  check('手機直放：在畫面下方拖曳也能游', await m.evaluate(() => __dtg.HOST.g.divers.get('H')!.x) - px > o(15));
   await touch('touchEnd', 150, 600); await m.screenshot({ path: '/tmp/e2e_portrait.png' });
   await m.evaluate(BOAT => { const g = __dtg.HOST.g, d = g.divers.get('H')!; g.ph = BOAT; g.pt = 0.5; g.coach.y = 7; d.y = 7; d.x = g.coach.x - 5; d.log.touched = { star: 2, turtle: 1 }; d.dex = new Set(['star', 'turtle']); }, PH.BOAT);
   await m.waitForSelector('#scrResult:not(.hidden)', { timeout: 12000 });
