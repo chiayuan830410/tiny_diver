@@ -1,7 +1,7 @@
 // 還沒照新的解析度重畫的圖（規格第 2 節「還沒照新解析度重畫的」）：天空、小地形、大地形、船、岸上的風景、夜潛的光。
 // 這些還是上一版的畫法，在一張「上一版解析度」的小畫布上畫（這個檔和 landmarks.ts 裡的座標都是上一版的像素），再放大 OLD_PX 倍貼到畫面上，不做平滑。
 // 哪一樣重畫好了，就從這裡搬出去、改成直接畫在畫面上。
-import { OLD_PX, SAND_Y, CELL, VIS_R, VIS_ANG, SURF_T, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT, BOAT_X } from '../rules.js';
+import { OLD_PX, SAND_Y, CELL, VIS_R, VIS_ANG, SURF_T, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT, BOAT_X } from '../rules.js';
 import { gh, GCOL, feature, sandY } from '../terrain.js';
 import { hash } from '../util.js';
 import { PH } from '../sim/types.js';
@@ -10,9 +10,12 @@ import { ctx as screen } from './view.js';
 
 /** 上一版的 1 像素 = 畫面上幾像素 */
 export const K = OLD_PX;
-const COL = GCOL / K, CELLO = CELL / K, BEACH = BEACH_Y / K;
+const COL = GCOL / K, CELLO = CELL / K;
 const ghO = (x: number): number => gh(S.seed, x * K) / K, sandO = (x: number): number => sandY(S.seed, x * K) / K;
 const featO = (i: number) => { const F = feature(S.seed, i); return { k: F.k, x: F.x / K, hgt: F.hgt / K, gy: F.gy / K, v: F.v }; };
+/** 岸上寬 w 的東西（左邊在 x）底部放在哪個高度：蓋到的沙面裡最低的那一點（沙灘往右斜下去，所以是右邊），不到一格的往下算，才不會懸空 */
+const standO = (x: number, w: number): number => Math.ceil(sandO(x + w));
+const HUT = { x: -102, w: 34 };   // 潛水小屋的左邊、寬度
 const NIGHT_FIRES: [number, number][] = [[-146, 70], [-30, 34], [-118, 34]];   // 夜潛岸上的光源：營火、兩支火把（位置、亮的半徑）
 /** 船潛的沙地在哪個高度（上一版的像素） */
 export const FLOOR = Math.round(SAND_Y / K);
@@ -69,7 +72,10 @@ export function drawNight(cx: number, cy: number, t: number): void {
   beam(c.rx - cx + cf * 7, c.ry - cy, cf, VIS_R / K, VIS_ANG); glow(c.rx - cx, c.ry - cy, 18);   // 教練的手電筒就是他看得到的範圍
   for (const d0 of S.divers.values()) { const d = { rx: d0.rx / K, ry: d0.ry / K, face: d0.face }; if (standing(d0)) { glow(d.rx - cx, d.ry - cy, 12, 0.8); continue; } beam(d.rx - cx + d.face * 6, d.ry - cy, d.face, NIGHT_BEAM / K, NIGHT_HALF); glow(d.rx - cx, d.ry - cy, 15); }
   const flick = 1 + Math.sin(t * 9) * 0.06 + Math.sin(t * 23) * 0.04;
-  if (shore) { for (const [fx, r] of NIGHT_FIRES) glow(fx - cx, BEACH - 6 - cy, r * flick); glow(-76 - cx, BEACH - 9 - cy, 18, 0.8); }   // 營火、火把、小屋的窗
+  if (shore) {
+    for (const [x, r] of NIGHT_FIRES) glow(x - cx, standO(x, 1) - 6 - cy, r * flick);
+    glow(HUT.x + 26 - cx, standO(HUT.x, HUT.w) - 9 - cy, 18, 0.8);
+  }   // 營火、火把、小屋的窗
   else {
     if (S.ph <= PH.BOTTOM) glow(BOAT_X / K - cx, -cy - 4, 54);                                              // 出發的船上的燈
     if (S.ph === PH.BOAT) glow(pickupX() + 34 - cx, -cy - 4, 54);   // 來接人的船
@@ -84,25 +90,31 @@ export function drawNight(cx: number, cy: number, t: number): void {
 /** 岸潛的岸上：熱帶沙灘的背景（椰子樹、潛水小屋、潛水旗、氣瓶、海灘傘、衝浪板、樹叢）。只是風景 */
 export function drawBeach(cx: number, cy: number, t: number): void {
   if (cx > 20) return;   // 沙灘不在畫面裡
-  const g = BEACH - cy;
-  const R = (x: number, y: number, w: number, h: number, col: string) => { ctx.fillStyle = col; ctx.fillRect(Math.round(x - cx), g + y, w, h); };
-  drawPalm(-290 - cx, g, 44, -4, t); drawPalm(-205 - cx, g, 40, 6, t); drawPalm(-132 - cx, g, 46, -5, t);
-  for (const bx of [-250, -160, -14]) { R(bx, -4, 9, 4, '#1f9d57'); R(bx + 1, -6, 7, 2, '#2fbf71'); R(bx + 2, -5, 1, 1, '#ff6f91'); R(bx + 6, -4, 1, 1, '#ffd400'); R(bx + 4, -6, 1, 1, '#ff6f91'); }   // 開花的矮樹叢
-  R(-102, -14, 34, 14, '#c58b4e'); R(-102, -14, 34, 1, '#a8733b'); R(-102, -7, 34, 1, '#b57c40');   // 潛水小屋
-  R(-91, -10, 7, 10, '#6b4423'); R(-79, -11, 7, 5, '#7fd0ff'); R(-79, -9, 7, 1, '#c58b4e');
-  for (let j = 0; j < 7; j++) R(-107 + j * 3, -16 - j * 2, 44 - j * 6, 2, j % 2 ? '#d9b45a' : '#c9a044');   // 茅草屋頂
-  R(-64, -24, 1, 24, '#8a5a2b'); R(-63, -24, 9, 6, '#e23b3b'); for (let k = 0; k < 6; k++) R(-63 + Math.round(k * 1.4), -24 + k, 2, 1, '#ffffff');   // 潛水旗
-  for (let k = 0; k < 3; k++) { R(-58 + k * 4, -8, 3, 8, k === 1 ? '#c9ced6' : '#ffd400'); R(-57 + k * 4, -10, 1, 2, '#555c66'); }   // 一排氣瓶
-  R(-116, -17, 3, 17, '#ffa64d'); R(-115, -19, 1, 2, '#ffa64d'); R(-115, -13, 1, 9, '#ffffff');   // 插在沙上的衝浪板
-  drawParasol(-178 - cx, g); drawParasol(-46 - cx, g);
-  drawPalm(-24 - cx, g, 38, 9, t);   // 最靠海的一棵，往海的方向歪
+  /** 寬 w、左邊在 left 的一樣東西：回傳畫方塊的函式，x 從 left 算、y 從它站的沙面算 */
+  const on = (left: number, w: number) => { const g = standO(left, w) - cy; return (x: number, y: number, rw: number, h: number, col: string): void => { ctx.fillStyle = col; ctx.fillRect(Math.round(left + x - cx), g + y, rw, h); }; };
+  const palm = (x: number, h: number, lean: number): void => drawPalm(x - cx, standO(x, 3) - cy, h, lean, t);
+  const parasol = (x: number): void => drawParasol(x - cx, standO(x, 1) - cy, standO(x - 12, 10) - cy);
+  palm(-290, 44, -4); palm(-205, 40, 6); palm(-132, 46, -5);
+  for (const bx of [-250, -160, -14]) { const R = on(bx, 9); R(0, -4, 9, 4, '#1f9d57'); R(1, -6, 7, 2, '#2fbf71'); R(2, -5, 1, 1, '#ff6f91'); R(6, -4, 1, 1, '#ffd400'); R(4, -6, 1, 1, '#ff6f91'); }   // 開花的矮樹叢
+  const hut = on(HUT.x, HUT.w);   // 潛水小屋
+  hut(0, -14, 34, 14, '#c58b4e'); hut(0, -14, 34, 1, '#a8733b'); hut(0, -7, 34, 1, '#b57c40');
+  hut(11, -10, 7, 10, '#6b4423'); hut(23, -11, 7, 5, '#7fd0ff'); hut(23, -9, 7, 1, '#c58b4e');
+  for (let j = 0; j < 7; j++) hut(-5 + j * 3, -16 - j * 2, 44 - j * 6, 2, j % 2 ? '#d9b45a' : '#c9a044');   // 茅草屋頂
+  const flag = on(-64, 1);   // 潛水旗
+  flag(0, -24, 1, 24, '#8a5a2b'); flag(1, -24, 9, 6, '#e23b3b'); for (let k = 0; k < 6; k++) flag(1 + Math.round(k * 1.4), -24 + k, 2, 1, '#ffffff');
+  for (let k = 0; k < 3; k++) { const R = on(-58 + k * 4, 3); R(0, -8, 3, 8, k === 1 ? '#c9ced6' : '#ffd400'); R(1, -10, 1, 2, '#555c66'); }   // 一排氣瓶
+  const board = on(-116, 3);   // 插在沙上的衝浪板
+  board(0, -17, 3, 17, '#ffa64d'); board(1, -19, 1, 2, '#ffa64d'); board(1, -13, 1, 9, '#ffffff');
+  parasol(-178); parasol(-46);
+  palm(-24, 38, 9);   // 最靠海的一棵，往海的方向歪
   if (S.night) {   // 夜潛：沙灘上的營火和火把
-    const fl = Math.floor(t * 8) % 3;
-    R(-152, -2, 12, 2, '#5b3a1a'); R(-150, -3, 8, 1, '#3a2410'); R(-150 + fl, -8 - fl, 4, 5 + fl, '#ff9a2e'); R(-149, -6, 3, 3, '#ffe14d'); R(-147 + (fl & 1), -10, 2, 2, '#ff5d2e');
-    for (const tx of [-30, -118]) { R(tx, -14, 1, 14, '#8a5a2b'); R(tx - 1, -17 - (fl & 1), 3, 3, '#ff9a2e'); R(tx, -16, 1, 1, '#ffe14d'); }
-    R(-79, -11, 7, 5, '#ffe9a0');   // 小屋的窗亮著
+    const fl = Math.floor(t * 8) % 3, fire = on(-152, 12);
+    fire(0, -2, 12, 2, '#5b3a1a'); fire(2, -3, 8, 1, '#3a2410'); fire(2 + fl, -8 - fl, 4, 5 + fl, '#ff9a2e'); fire(3, -6, 3, 3, '#ffe14d'); fire(5 + (fl & 1), -10, 2, 2, '#ff5d2e');
+    for (const x of [-30, -118]) { const R = on(x, 1); R(0, -14, 1, 14, '#8a5a2b'); R(-1, -17 - (fl & 1), 3, 3, '#ff9a2e'); R(0, -16, 1, 1, '#ffe14d'); }
+    hut(23, -11, 7, 5, '#ffe9a0');   // 小屋的窗亮著
   }
-  R(-10, 1, 3, 1, '#ff8a5c'); R(-9, 0, 1, 3, '#ff8a5c'); R(-35, 1, 2, 1, '#ffffff'); R(-72, 2, 2, 1, '#f7c8d8'); R(-140, 1, 2, 1, '#ffffff');   // 海星和貝殼
+  const star = on(-10, 3); star(0, 1, 3, 1, '#ff8a5c'); star(1, 0, 1, 3, '#ff8a5c');   // 海星
+  for (const [x, y, col] of [[-35, 1, '#ffffff'], [-72, 2, '#f7c8d8'], [-140, 1, '#ffffff']] as const) on(x, 2)(0, y, 2, 1, col);   // 貝殼
 }
 
 /** 長在海床上的（還沒重畫）：礁石上的小點綴、海葵、海草、珊瑚、海扇、花園鰻的沙洞。礁石和沙地本身在 backdrop.ts */
@@ -145,10 +157,10 @@ export function drawPalm(sx: number, gy: number, h: number, lean: number, t: num
   ctx.fillStyle = '#1f9d57'; ctx.fillRect(tx - 1, ty - 4, 4, 3);
   ctx.fillStyle = '#5b3a1a'; ctx.fillRect(tx - 1, ty, 2, 2); ctx.fillRect(tx + 2, ty + 1, 2, 2);
 }
-/** 海灘傘和毛巾 */
-export function drawParasol(sx: number, gy: number): void {
+/** 海灘傘和毛巾。gy：傘插的地方；towelY：毛巾鋪的地方（沙灘是斜的，兩個不一樣高） */
+export function drawParasol(sx: number, gy: number, towelY = gy): void {
   ctx.fillStyle = '#f5f5f5'; ctx.fillRect(sx, gy - 18, 1, 18);
   ctx.fillStyle = '#ff5d5d'; ctx.fillRect(sx - 8, gy - 19, 17, 2); ctx.fillRect(sx - 6, gy - 21, 13, 2); ctx.fillRect(sx - 3, gy - 22, 7, 1);
   ctx.fillStyle = '#ffffff'; ctx.fillRect(sx - 5, gy - 21, 2, 4); ctx.fillRect(sx + 4, gy - 21, 2, 4); ctx.fillRect(sx - 1, gy - 22, 3, 5);
-  ctx.fillStyle = '#4ecdc4'; ctx.fillRect(sx - 12, gy - 1, 10, 1); ctx.fillStyle = '#ffffff'; ctx.fillRect(sx - 9, gy - 1, 1, 1); ctx.fillRect(sx - 6, gy - 1, 1, 1);
+  ctx.fillStyle = '#4ecdc4'; ctx.fillRect(sx - 12, towelY - 1, 10, 1); ctx.fillStyle = '#ffffff'; ctx.fillRect(sx - 9, towelY - 1, 1, 1); ctx.fillRect(sx - 6, towelY - 1, 1, 1);
 }
