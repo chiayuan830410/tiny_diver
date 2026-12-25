@@ -1,0 +1,70 @@
+{
+ "key": "bait",
+ "name": "鏽眼銀帶鯡",
+ "sci": "Spratelloides delicatulus",
+ "lengthCm": 11.04,
+ "lengthKind": "max",
+ "sizeTableCm": 17.8,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.195,
+  "wording": "體高 4.7～5.6 in SL（取中間值換算 0.19）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://nrm-fishbaselinux01.nrm.se/physiology/Spratelloides_delicatulus",
+  "targetCells": 0.8,
+  "drawnCells": 1
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 11.04,
+   "rows": [
+    "t.bbbbb.",
+    ".tssssks",
+    "t...s..."
+   ],
+   "pal": {
+    "b": "#6cb0e0",
+    "s": "#e4f0f8",
+    "t": "#a8c4d8",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    3
+   ],
+   "gamePx": [
+    24,
+    9
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 4.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://nrm-fishbaselinux01.nrm.se/physiology/Spratelloides_delicatulus"
+ ],
+ "repoSources": [
+  "https://fishesofaustralia.net.au/home/species/2068"
+ ],
+ "changed": "身體從 3 排改成 1 排，尾巴分叉。",
+ "unsure": "尺寸表的 17.8 公分很可疑（repo 的 survey-1：澳洲魚類資料庫最大 7 公分標準長）。用 7 公分算還是 5 格，圖不受影響。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 1.3,
+  "depthDrawnCells": 2,
+  "changed": "藍背銀肚、分叉尾。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

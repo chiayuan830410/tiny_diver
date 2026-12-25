@@ -1,0 +1,284 @@
+{
+ "key": "i3_magnifica",
+ "name": "公主海葵",
+ "sci": "Heteractis magnifica",
+ "lengthCm": 50.0,
+ "lengthKind": "common",
+ "targetLong": 21,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": null,
+  "wording": "來源只有口盤直徑（一般 30–50 公分），沒有柱身高度；高是估計",
+  "measuredAt": "",
+  "lengthMeasure": "oral disc diameter",
+  "level": "estimate",
+  "source": "https://animaldiversity.org/accounts/Heteractis_magnifica"
+ },
+ "drawnBody": [
+  11,
+  21
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "紫色柱身",
+   "kind": "main",
+   "lengthCm": 50.0,
+   "rows": [
+    "..y..y..y..y..y..y...",
+    ".y.t.ty.yt.ty.ty.t.y.",
+    "t.ytytdtyttytydtytyt.",
+    "ttdttttdttttdtttttdty",
+    "ttttdtttttdtttttdtttt",
+    ".tdttdttdttdttdttdtd.",
+    "..dmmmpmmpmmpmmpmmd..",
+    "...nmmpmmpmmpmmpm....",
+    "...nmmpmmpmmpmmpm....",
+    "....nmpmmpmmpmmm.....",
+    "....nnmmmmmmmmmn....."
+   ],
+   "pal": {
+    "t": "#c8b070",
+    "y": "#eef0a4",
+    "d": "#98824c",
+    "m": "#8c3c9c",
+    "p": "#b86cc4",
+    "n": "#6a2a78"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    21,
+    11
+   ],
+   "gamePx": [
+    63,
+    33
+   ],
+   "hw": 31.5,
+   "hh": 16.5,
+   "floored": false
+  },
+  {
+   "id": "white",
+   "name": "白色柱身",
+   "kind": "morphs",
+   "lengthCm": 50.0,
+   "rows": [
+    "..y..y..y..y..y..y...",
+    ".y.t.ty.yt.ty.ty.t.y.",
+    "t.ytytdtyttytydtytyt.",
+    "ttdttttdttttdtttttdty",
+    "ttttdtttttdtttttdtttt",
+    ".tdttdttdttdttdttdtd.",
+    "..dmmmpmmpmmpmmpmmd..",
+    "...nmmpmmpmmpmmpm....",
+    "...nmmpmmpmmpmmpm....",
+    "....nmpmmpmmpmmm.....",
+    "....nnmmmmmmmmmn....."
+   ],
+   "pal": {
+    "t": "#c8b070",
+    "y": "#eef0a4",
+    "d": "#98824c",
+    "m": "#ece4dc",
+    "p": "#fbf6f0",
+    "n": "#bcb0a8"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    21,
+    11
+   ],
+   "gamePx": [
+    63,
+    33
+   ],
+   "hw": 31.5,
+   "hh": 16.5,
+   "floored": false
+  },
+  {
+   "id": "darkred",
+   "name": "暗紅色柱身",
+   "kind": "morphs",
+   "lengthCm": 50.0,
+   "rows": [
+    "..y..y..y..y..y..y...",
+    ".y.t.ty.yt.ty.ty.t.y.",
+    "t.ytytdtyttytydtytyt.",
+    "ttdttttdttttdtttttdty",
+    "ttttdtttttdtttttdtttt",
+    ".tdttdttdttdttdttdtd.",
+    "..dmmmpmmpmmpmmpmmd..",
+    "...nmmpmmpmmpmmpm....",
+    "...nmmpmmpmmpmmpm....",
+    "....nmpmmpmmpmmm.....",
+    "....nnmmmmmmmmmn....."
+   ],
+   "pal": {
+    "t": "#c8b070",
+    "y": "#eef0a4",
+    "d": "#98824c",
+    "m": "#982438",
+    "p": "#c04c60",
+    "n": "#6c1828"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    21,
+    11
+   ],
+   "gamePx": [
+    63,
+    33
+   ],
+   "hw": 31.5,
+   "hh": 16.5,
+   "floored": false
+  },
+  {
+   "id": "blue",
+   "name": "藍色柱身",
+   "kind": "morphs",
+   "lengthCm": 50.0,
+   "rows": [
+    "..y..y..y..y..y..y...",
+    ".y.t.ty.yt.ty.ty.t.y.",
+    "t.ytytdtyttytydtytyt.",
+    "ttdttttdttttdtttttdty",
+    "ttttdtttttdtttttdtttt",
+    ".tdttdttdttdttdttdtd.",
+    "..dmmmpmmpmmpmmpmmd..",
+    "...nmmpmmpmmpmmpm....",
+    "...nmmpmmpmmpmmpm....",
+    "....nmpmmpmmpmmm.....",
+    "....nnmmmmmmmmmn....."
+   ],
+   "pal": {
+    "t": "#c8b070",
+    "y": "#eef0a4",
+    "d": "#98824c",
+    "m": "#2c60d8",
+    "p": "#6090f4",
+    "n": "#1c409c"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    21,
+    11
+   ],
+   "gamePx": [
+    63,
+    33
+   ],
+   "hw": 31.5,
+   "hh": 16.5,
+   "floored": false
+  },
+  {
+   "id": "green",
+   "name": "綠色柱身",
+   "kind": "morphs",
+   "lengthCm": 50.0,
+   "rows": [
+    "..y..y..y..y..y..y...",
+    ".y.t.ty.yt.ty.ty.t.y.",
+    "t.ytytdtyttytydtytyt.",
+    "ttdttttdttttdtttttdty",
+    "ttttdtttttdtttttdtttt",
+    ".tdttdttdttdttdttdtd.",
+    "..dmmmpmmpmmpmmpmmd..",
+    "...nmmpmmpmmpmmpm....",
+    "...nmmpmmpmmpmmpm....",
+    "....nmpmmpmmpmmm.....",
+    "....nnmmmmmmmmmn....."
+   ],
+   "pal": {
+    "t": "#c8b070",
+    "y": "#eef0a4",
+    "d": "#98824c",
+    "m": "#4c9450",
+    "p": "#7cbc78",
+    "n": "#306838"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    21,
+    11
+   ],
+   "gamePx": [
+    63,
+    33
+   ],
+   "hw": 31.5,
+   "hh": 16.5,
+   "floored": false
+  },
+  {
+   "id": "yellow",
+   "name": "黃色柱身",
+   "kind": "morphs",
+   "lengthCm": 50.0,
+   "rows": [
+    "..y..y..y..y..y..y...",
+    ".y.t.ty.yt.ty.ty.t.y.",
+    "t.ytytdtyttytydtytyt.",
+    "ttdttttdttttdtttttdty",
+    "ttttdtttttdtttttdtttt",
+    ".tdttdttdttdttdttdtd.",
+    "..dmmmpmmpmmpmmpmmd..",
+    "...nmmpmmpmmpmmpm....",
+    "...nmmpmmpmmpmmpm....",
+    "....nmpmmpmmpmmm.....",
+    "....nnmmmmmmmmmn....."
+   ],
+   "pal": {
+    "t": "#c8b070",
+    "y": "#eef0a4",
+    "d": "#98824c",
+    "m": "#e8b422",
+    "p": "#fbdc5c",
+    "n": "#a87414"
+   },
+   "share": 0.1,
+   "shareBasis": "photo",
+   "region": "",
+   "note": "西太平洋看得到柱身的照片 10 張裡 1 張",
+   "cells": [
+    21,
+    11
+   ],
+   "gamePx": [
+    63,
+    33
+   ],
+   "hw": 31.5,
+   "hh": 16.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://animaldiversity.org/accounts/Heteractis_magnifica",
+  "https://www.wildsingapore.com/wildfacts/cnidaria/actiniaria/magnifica.htm",
+  "https://en.wikipedia.org/wiki/Heteractis_magnifica"
+ ],
+ "changed": "重畫：維持從旁邊看的角度，觸手在上、柱身在下。｜2026-12-25：補上黃色柱身。",
+ "unsure": "50 公分是口盤直徑，就是圖的寬；柱身高度是估計。",
+ "skipped": []
+}

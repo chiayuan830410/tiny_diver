@@ -1,0 +1,103 @@
+{
+ "key": "sail",
+ "name": "雨傘旗魚",
+ "sci": "Istiophorus platypterus",
+ "lengthCm": 270.0,
+ "lengthKind": "common",
+ "targetLong": 113,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.115,
+  "wording": "沒有數字，只寫 elongated and very compressed、帆比體高高很多、腹鰭很長；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "estimate",
+  "source": "https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_8_1_SAI_ENG.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "平常巡游的樣子",
+   "kind": "main",
+   "lengthCm": 270.0,
+   "rows": [
+    "..........................................................dddddddddddddd.........................................",
+    "......................................................ddddffffffffffffffdddd.....................................",
+    "...................................................dddffffffffffffffffffffffddd..................................",
+    "d.................................................dfkfffkffffkfffkffffkfffkffffkd................................",
+    ".d..............................................ddfffffffffffffffffffffffffffffffdd..............................",
+    ".dd............................................dfffffffffffffffffffffffffffffffffffd.............................",
+    "..dd.........................................kdffkffffkfffkffffkfffkffffkfffkffffkffd............................",
+    "..ddd........................................ffffffffffffffffffffffffffffffffffffffff............................",
+    "..dddd......................................dffffffffffffffffffffffffffffffffffffffffd...........................",
+    "...dddd.....................................fffkffffkfffkffffkfffkffffkfffkffffkfffkffd..........................",
+    "...ddddd...................................dfffffffffffffffffffffffffffffffffffffffffff..........................",
+    "...dddddd.................................dffffffffffffffffffffffffffffffffffffffffffff..........................",
+    "....dddddd................................fffffffffffffffffffffffffffffffffffffffffffff..........................",
+    ".....ddddddd..............................ffffffffffffffffffffddddddddddddddddddddfffffd.........................",
+    "......ddddddd.............................ffffffffffdddddddddddddlddddldddlddddldddddddf.........................",
+    ".......ddddddd...............ddd.........dfdddddddddldddlddddldddddddddddddddddddddldddddd.......................",
+    "........dddddddd...........dddddd..ddddddddldddldddddddddddddddddlddddldddlddddldddddddddddd.....................",
+    ".........dddddddd........dddddddddddddldddddddddddddldddlddddldbbbbbbbbbbbbbbbbbbbblddddddddd....................",
+    ".........ddddddddddddddddddddlddddlddbbbbbblbbblbbbbbbbbbbbbbbbbblbbbblbbblbbbblbbbbbbbbbbdkwwd..................",
+    ".........dddddddddbbbbbbblbbbbbbbbbbbblbbbbbbbbbbbbblbbblbbbblbbbbbbbbbbbbbbbbbbbbblbbbbbbbkkwddddddddddddddddddd",
+    ".........dddddddddssssssssssslsssslsssssssslssslssssssssssssssssslsssslssslsssslssssssssssskkkbbbbddddddd........",
+    ".........ddddddddd..wwwwwwwwwwwwsssssslssssssssssssslssslsssslssssssssssssssssssssslssssssssssssssdd.............",
+    ".........dddddddd........ddddddwwwwwwwwwwwwwwsslssssssssssssssssslsssslssslsssslssdddssssswwwwww.................",
+    "........dddddddd..........ddddddd.....wwwwwwwwwwwwwwwwwwwwwwwwsssssssssssssssdddddddwwwwwwww.....................",
+    ".......ddddddd..............dddd......dddddddd.wwwwwwwwwwwwwwwwwwwwwwwwwwwwddddddddwwwwww........................",
+    "......ddddddd..........................dddddd...........wwwwwwwwwwwwwwwwwddddddwwwww.............................",
+    ".....ddddddd...........................dddddd..........................ddddddddd.................................",
+    "....dddddd..............................dddd..............................ddddd..................................",
+    "...dddddd................................dd..............................ddddd...................................",
+    "...ddddd................................................................ddddd....................................",
+    "...dddd................................................................ddddd.....................................",
+    "..dddd................................................................ddddd......................................",
+    "..ddd................................................................dddd........................................",
+    "..dd...............................................................dddd..........................................",
+    ".dd...............................................................dddd...........................................",
+    ".d...............................................................ddd.............................................",
+    "d...............................................................dd..............................................."
+   ],
+   "pal": {
+    "d": "#1c2c6a",
+    "b": "#3a5496",
+    "f": "#2f4aa4",
+    "l": "#8cc4f4",
+    "s": "#c8d4e0",
+    "w": "#f4f8fa",
+    "k": "#0a0f24"
+   },
+   "cells": [
+    113,
+    37
+   ],
+   "gamePx": [
+    339,
+    111
+   ],
+   "hw": 169.5,
+   "hh": 55.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  }
+ ],
+ "skipped": [
+  {
+   "look": "捕食時的體色",
+   "reason": "會快速變的體色，樣子清單沒有列"
+  }
+ ],
+ "sources": [
+  "https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_8_1_SAI_ENG.pdf",
+  "https://www.fishbase.se/summary/Istiophorus-platypterus.html",
+  "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sailfish"
+ ],
+ "changed": "整隻重畫。長吻、大帆黑點、體側一排排淡藍點、細長腹鰭。",
+ "unsure": "體高和帆的高度都沒有數字，是估計。270 是常見全長；圖的 113 格從吻尖算到尾尖。"
+}

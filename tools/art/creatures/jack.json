@@ -1,0 +1,130 @@
+{
+ "key": "jack",
+ "name": "六帶鰺",
+ "sci": "Caranx sexfasciatus",
+ "lengthCm": 69,
+ "lengthKind": "common",
+ "targetLong": 29,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.35,
+  "wording": "這一種沒有數字，只寫 oblong and compressed；同屬的浪人鰺 2.5–3.2 in FL、C. tille 約 32% SL",
+  "measuredAt": "max",
+  "lengthMeasure": "FL",
+  "level": "genus",
+  "source": "https://www.fao.org/4/ad468e/AD468eBS.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "銀色成魚",
+   "kind": "main",
+   "lengthCm": 69,
+   "rows": [
+    "..................w..........",
+    ".................dd..........",
+    "t...............ddd..........",
+    "tt..........ddddbbbbbbbbb....",
+    ".tt.....ddddbbbbbbbbbbbbbbb..",
+    ".ttt..bbbbbbbbbbbbbbbbbewbbb.",
+    "..ttbbbbbbbbbsssssssksseessss",
+    "..tkkkkkkkkkksssssssscceecsss",
+    "..ttssssssssssssssscccsssssss",
+    ".ttt..lsssssssssscccclllllll.",
+    ".tt.....ddddlllllllllllllll..",
+    "tt..........dddlllllllll.....",
+    "t..............dd...dd.......",
+    "...............d............."
+   ],
+   "pal": {
+    "s": "#ccd6de",
+    "l": "#f4f7fa",
+    "b": "#6c9898",
+    "d": "#4c5c5c",
+    "w": "#ffffff",
+    "k": "#1c2428",
+    "t": "#b0983c",
+    "c": "#a8b8c0",
+    "e": "#080808"
+   },
+   "share": 0.97,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": "",
+   "cells": [
+    29,
+    14
+   ],
+   "gamePx": [
+    87,
+    42
+   ],
+   "hw": 43.5,
+   "hh": 21.0,
+   "floored": false
+  },
+  {
+   "id": "courting-male",
+   "name": "求偶時的黑色雄魚",
+   "kind": "sex",
+   "lengthCm": 69,
+   "rows": [
+    "..................w..........",
+    ".................dd..........",
+    "t...............ddd..........",
+    "tt..........ddddbbbbbbbbb....",
+    ".tt.....ddddbbbbbbbbbbbbbbb..",
+    ".ttt..bbbbbbbbbbbbbbbbbewbbb.",
+    "..ttbbbbbbbbbsssssssksseessss",
+    "..tkkkkkkkkkksssssssscceecsss",
+    "..ttssssssssssssssscccsssssss",
+    ".ttt..lsssssssssscccclllllll.",
+    ".tt.....ddddlllllllllllllll..",
+    "tt..........dddlllllllll.....",
+    "t..............dd...dd.......",
+    "...............d............."
+   ],
+   "pal": {
+    "s": "#30363a",
+    "l": "#464e54",
+    "b": "#1c2226",
+    "d": "#101418",
+    "w": "#ffffff",
+    "k": "#080a0c",
+    "t": "#20262a",
+    "c": "#586268",
+    "e": "#080808"
+   },
+   "share": 0.03,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": "只有和銀色雌魚成對游時才這樣，是暫時的",
+   "cells": [
+    29,
+    14
+   ],
+   "gamePx": [
+    87,
+    42
+   ],
+   "hw": 43.5,
+   "hh": 21.0,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.fao.org/4/ad468e/AD468eBS.pdf",
+  "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2017_05_Minamigingameaji.pdf",
+  "https://fishbase.se/physiology/Caranx_sexfasciatus",
+  "https://reeflifesurvey.com/species/Caranx-sexfasciatus"
+ ],
+ "changed": "體長修正後重畫：60.0 公分／25 格 → 69 公分／29 格。叉長 60 換成全長 69。（前一版的說明：重畫：大眼睛、背鰭白尖、尾柄黑色稜鱗。）",
+ "unsure": "體高用同屬的數字。69 公分是由叉長 60 換算的全長。",
+ "skipped": [
+  {
+   "look": "幼魚（深色直帶）",
+   "reason": "沒查到這個樣子是多長，照規則不畫"
+  }
+ ]
+}

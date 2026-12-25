@@ -1,0 +1,137 @@
+{
+ "key": "clam",
+ "name": "長硨磲蛤",
+ "sci": "Tridacna maxima",
+ "lengthCm": 25,
+ "lengthKind": "common",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": null,
+  "wording": "沒查到這一種殼高和殼長的比例；殼高約殼長一半是估計",
+  "measuredAt": "殼高",
+  "lengthMeasure": "殼長",
+  "level": "estimate",
+  "source": ""
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "藍色為主",
+   "kind": "main",
+   "lengthCm": 25,
+   "rows": [
+    ".bb.bb.bb.",
+    "bmmbmmbmmb",
+    "mgmmgmmgmm",
+    "smmssmmsms",
+    "ssdssdssds",
+    ".sdssdssd."
+   ],
+   "pal": {
+    "b": "#62d6c8",
+    "m": "#3d6fd6",
+    "g": "#3aa060",
+    "s": "#dcd4c4",
+    "d": "#a89f8c"
+   },
+   "cells": [
+    10,
+    6
+   ],
+   "gamePx": [
+    30,
+    18
+   ],
+   "hw": 15.0,
+   "hh": 9.0,
+   "floored": false,
+   "share": 0.31,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": "大隻的（10 公分以上）在那篇報告裡沒有藍色"
+  },
+  {
+   "id": "brown",
+   "name": "褐色型",
+   "kind": "morphs",
+   "lengthCm": 25,
+   "rows": [
+    ".bb.bb.bb.",
+    "bmmbmmbmmb",
+    "mgmmgmmgmm",
+    "smmssmmsms",
+    "ssdssdssds",
+    ".sdssdssd."
+   ],
+   "pal": {
+    "b": "#d0b070",
+    "m": "#7a5230",
+    "g": "#a8783c",
+    "s": "#dcd4c4",
+    "d": "#a89f8c"
+   },
+   "cells": [
+    10,
+    6
+   ],
+   "gamePx": [
+    30,
+    18
+   ],
+   "hw": 15.0,
+   "hh": 9.0,
+   "floored": false,
+   "share": 0.69,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": "比例包含綠色型"
+  },
+  {
+   "id": "green",
+   "name": "綠色型",
+   "kind": "morphs",
+   "lengthCm": 25,
+   "rows": [
+    ".bb.bb.bb.",
+    "bmmbmmbmmb",
+    "mgmmgmmgmm",
+    "smmssmmsms",
+    "ssdssdssds",
+    ".sdssdssd."
+   ],
+   "pal": {
+    "b": "#b8d878",
+    "m": "#4c7c44",
+    "g": "#8a9a4c",
+    "s": "#dcd4c4",
+    "d": "#a89f8c"
+   },
+   "cells": [
+    10,
+    6
+   ],
+   "gamePx": [
+    30,
+    18
+   ],
+   "hw": 15.0,
+   "hh": 9.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "論文歸在褐色那一類，沒有單獨數字"
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.sealifebase.ca/summary/83870",
+  "https://en.wikipedia.org/wiki/Tridacna_maxima",
+  "https://reeflifesurvey.com/species/tridacna-maxima",
+  "https://escholarship.org/content/qt5t94w4gc/qt5t94w4gc.pdf"
+ ],
+ "changed": "波浪形的外套膜蓋在有直溝的殼上，三個大波；新增綠色型。",
+ "unsure": "殼高是估計。25 公分的大個體多半是褐色，主圖仍照原本的藍色；要不要把褐色換成主圖由 Ken 決定。"
+}

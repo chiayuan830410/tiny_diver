@@ -1,0 +1,71 @@
+{
+ "key": "i1_bandedcoral",
+ "name": "猬蝦",
+ "sci": "Stenopus hispidus",
+ "lengthCm": 5.58,
+ "lengthKind": "max",
+ "lengthSource": "src/sizes.ts",
+ "lengthNote": "最大 9 公分 × 0.62",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.25,
+  "wording": "沒有數字；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "體長",
+  "level": "estimate",
+  "source": ""
+ },
+ "drawnBody": {
+  "height": 3,
+  "length": 6,
+  "ratio": 0.5
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成體",
+   "kind": "main",
+   "lengthCm": 5.58,
+   "rows": [
+    ".....w.w",
+    "....w.w.",
+    ".rwrkrwr",
+    "wrwrww..",
+    "wrwr.wr.",
+    ".w.w.w.."
+   ],
+   "pal": {
+    "w": "#f8f8f8",
+    "r": "#d42a2a",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Stenopus_hispidus",
+  "https://zenodo.org/record/5469819"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Stenopus_hispidus"
+ ],
+ "changed": "紅白直帶、前伸的紅白長螯、白色觸角和腳。",
+ "unsure": "厚度是估計，圖上偏厚。最大全長有 6 和 9 公分兩種說法（都是 8 格）。觸角比真的短很多。",
+ "skipped": []
+}

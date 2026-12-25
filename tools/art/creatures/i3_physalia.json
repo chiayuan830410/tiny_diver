@@ -1,0 +1,151 @@
+{
+ "key": "i3_physalia",
+ "name": "僧帽水母",
+ "sci": "Physalia physalis",
+ "lengthCm": 18.91,
+ "lengthKind": "estimate",
+ "lengthSource": "https://www.nationalgeographic.com/animals/invertebrates/facts/portuguese-man-of-war",
+ "lengthNote": "只算浮囊：12 吋（30.5 公分）× 0.62，不含觸手",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.5,
+  "wording": "浮囊最長約 30 公分、高 15 公分、寬 13 公分",
+  "measuredAt": "浮囊高",
+  "lengthMeasure": "浮囊長",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Portuguese_man_o%27_war"
+ },
+ "drawnBody": {
+  "height": 4,
+  "length": 8,
+  "ratio": 0.5
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "藍色型",
+   "kind": "main",
+   "lengthCm": 18.91,
+   "rows": [
+    "...ccc..",
+    ".pplllc.",
+    ".ppppllp",
+    "pppppppp",
+    "..bbBbb.",
+    "..b.B.b.",
+    ".b..B..b",
+    ".b.B..b."
+   ],
+   "pal": {
+    "p": "#8cace8",
+    "l": "#c4d8fc",
+    "c": "#e8a4d8",
+    "b": "#4464dc",
+    "B": "#2c409c"
+   },
+   "cells": [
+    8,
+    8
+   ],
+   "gamePx": [
+    24,
+    24
+   ],
+   "floored": false,
+   "hw": 12.0,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "purple",
+   "name": "紫色型",
+   "kind": "morphs",
+   "lengthCm": 18.91,
+   "rows": [
+    "...ccc..",
+    ".pplllc.",
+    ".ppppllp",
+    "pppppppp",
+    "..bbBbb.",
+    "..b.B.b.",
+    ".b..B..b",
+    ".b.B..b."
+   ],
+   "pal": {
+    "p": "#a880dc",
+    "l": "#d0b4f4",
+    "c": "#f0a8d4",
+    "b": "#4464dc",
+    "B": "#2c409c"
+   },
+   "cells": [
+    8,
+    8
+   ],
+   "gamePx": [
+    24,
+    24
+   ],
+   "floored": false,
+   "hw": 12.0,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "pink",
+   "name": "粉紅色型",
+   "kind": "morphs",
+   "lengthCm": 18.91,
+   "rows": [
+    "...ccc..",
+    ".pplllc.",
+    ".ppppllp",
+    "pppppppp",
+    "..bbBbb.",
+    "..b.B.b.",
+    ".b..B..b",
+    ".b.B..b."
+   ],
+   "pal": {
+    "p": "#ec98c8",
+    "l": "#fccce4",
+    "c": "#fce4f0",
+    "b": "#4464dc",
+    "B": "#2c409c"
+   },
+   "cells": [
+    8,
+    8
+   ],
+   "gamePx": [
+    24,
+    24
+   ],
+   "floored": false,
+   "hw": 12.0,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Portuguese_man_o%27_war",
+  "https://www.nationalgeographic.com/animals/invertebrates/facts/portuguese-man-of-war"
+ ],
+ "repoSources": [
+  "https://oceanservice.noaa.gov/facts/portuguese-man-o-war.html"
+ ],
+ "changed": "浮囊加上粉紅色的帆緣，下面深淺藍的觸手。",
+ "unsure": "觸手一般 10 公尺，圖上只畫最上面 4 格。粉紅帆緣是照一般樣子畫的，這次抓的頁面沒寫。",
+ "skipped": []
+}

@@ -1,0 +1,68 @@
+{
+ "key": "spotfinlion",
+ "name": "觸角蓑鮋",
+ "sci": "Pterois antennata",
+ "lengthCm": 12.4,
+ "lengthKind": "max×0.62",
+ "lengthStated": 20,
+ "targetLong": 5,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.394,
+  "wording": "同屬的 Pterois brevipectoralis：臀鰭起點處體高平均 39.4% 標準體長；本種沒查到",
+  "measuredAt": "臀鰭起點",
+  "lengthMeasure": "SL",
+  "level": "genus",
+  "source": "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2013_11_Pterois%20brevipectoralis.pdf",
+  "drawnBodyCells": 2
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚（夜裡）",
+   "kind": "main",
+   "lengthCm": 12.4,
+   "rows": [
+    ".w.w.w..",
+    ".r.r.r.r",
+    "t.rwrwrr",
+    "trrwrwkr",
+    "t.rwrbrw",
+    ".w.w.w..",
+    ".w.w.w..",
+    "w..w.w.."
+   ],
+   "pal": {
+    "r": "#b0402c",
+    "w": "#fbeedd",
+    "k": "#1a0808",
+    "b": "#2c3c80",
+    "t": "#e4b8a0"
+   },
+   "cells": [
+    8,
+    8
+   ],
+   "gamePx": [
+    24,
+    24
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.museum.kagoshima-u.ac.jp/staff/motomura/2013_11_Pterois%20brevipectoralis.pdf",
+  "https://www.fao.org/4/x2400e/x2400e22.pdf",
+  "https://en.wikipedia.org/wiki/Pterois_antennata"
+ ],
+ "changed": "身體變薄（2 格），把空間讓給背棘和白色的長胸鰭條。",
+ "unsure": "FishBase 本種的比例頁兩次都連不上（抓取服務的限制），所以用同屬的。FAO 寫最大標準體長 14 公分。胸鰭基部藍斑只有大的成魚有。"
+}

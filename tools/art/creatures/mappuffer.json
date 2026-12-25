@@ -1,0 +1,107 @@
+{
+ "key": "mappuffer",
+ "name": "輻紋叉鼻魨",
+ "sci": "Arothron mappa",
+ "lengthCm": 40.3,
+ "lengthKind": "max",
+ "targetLong": 17,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.42,
+  "wording": "來源沒有數字，只寫 short and/or deep；估計（沒鼓起來的樣子）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "estimate",
+  "source": "https://www.fishbase.se/summary/Arothron-mappa.html"
+ },
+ "drawnBody": [
+  6,
+  15
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "淺灰色型",
+   "kind": "main",
+   "lengthCm": 40.3,
+   "rows": [
+    "....tt...........",
+    "...glgglglgglg...",
+    "t.glglglglgkwglg.",
+    "tglgglgkkggkkgggm",
+    "t.lglglkkkgglglg.",
+    "...wwwlwwkkwwww..",
+    "....ttwwwwwww...."
+   ],
+   "pal": {
+    "g": "#d0ccbc",
+    "l": "#6c6658",
+    "k": "#141210",
+    "w": "#fbfaf2",
+    "t": "#a4a090",
+    "m": "#a49880"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    17,
+    7
+   ],
+   "gamePx": [
+    51,
+    21
+   ],
+   "hw": 25.5,
+   "hh": 10.5,
+   "floored": false
+  },
+  {
+   "id": "dark",
+   "name": "深色型",
+   "kind": "morphs",
+   "lengthCm": 40.3,
+   "rows": [
+    "....tt...........",
+    "...glgglglgglg...",
+    "t.glglglglgkwglg.",
+    "tglgglgkkggkkgggm",
+    "t.lglglkkkgglglg.",
+    "...wwwlwwkkwwww..",
+    "....ttwwwwwww...."
+   ],
+   "pal": {
+    "g": "#7c7460",
+    "l": "#2c2820",
+    "k": "#080606",
+    "w": "#ccc4a8",
+    "t": "#5c564a",
+    "m": "#5c5040"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    17,
+    7
+   ],
+   "gamePx": [
+    51,
+    21
+   ],
+   "hw": 25.5,
+   "hh": 10.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Arothron-mappa.html",
+  "https://fishesofaustralia.net.au/home/species/848"
+ ],
+ "changed": "重畫：地圖一樣的線紋、鰓孔大黑斑、白肚子。",
+ "unsure": "體高是估計。線紋在這個大小只能畫成交錯的格子。",
+ "skipped": []
+}

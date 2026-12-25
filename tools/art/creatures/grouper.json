@@ -1,0 +1,105 @@
+{
+ "key": "grouper",
+ "name": "棕點石斑魚",
+ "sci": "Epinephelus fuscoguttatus",
+ "lengthCm": 50.0,
+ "lengthKind": "common",
+ "targetLong": 21,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.36,
+  "wording": "體高 2.6–2.9 in SL（11–55 公分的魚）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Epinephelus-fuscoguttatus.html"
+ },
+ "drawnBody": [
+  7,
+  18
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 50.0,
+   "rows": [
+    ".....bdbdbdbdb.......",
+    "....dbbddbbdddbb.....",
+    "..kkbbdddbbbddbbbb...",
+    "bdkbddbbbbddbbbbehbb.",
+    "dbbbbbddbbdbbddbeebbb",
+    "bbdbbddddbbbdddbbbbbd",
+    "bd.bbbbdbbbbdbbbllllb",
+    ".....bbblbdbbllllll..",
+    ".....dbdb....dd......"
+   ],
+   "pal": {
+    "b": "#c0a474",
+    "d": "#6a4a30",
+    "k": "#2a1c14",
+    "l": "#dccaa0",
+    "e": "#080606",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    21,
+    9
+   ],
+   "gamePx": [
+    63,
+    27
+   ],
+   "hw": 31.5,
+   "hh": 13.5,
+   "floored": false
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（小斑點）",
+   "kind": "age",
+   "lengthCm": 8,
+   "rows": [
+    "..ddd...",
+    "dbdbbdb.",
+    "ddbbdbbe",
+    "dbbdbbdb",
+    "d.d.dbb.",
+    "....d..."
+   ],
+   "pal": {
+    "b": "#ccb488",
+    "d": "#6e5036",
+    "e": "#080606"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "來源寫 8 公分以下是這個樣子，用上限 8 公分。換算不到 8 格，用保底。",
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "hw": 12.0,
+   "hh": 9.0,
+   "floored": true
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Epinephelus-fuscoguttatus.html",
+  "https://fishesofaustralia.net.au/home/species/4670"
+ ],
+ "changed": "重畫：不規則深褐斑塊、尾柄上方黑斑。",
+ "unsure": "",
+ "skipped": []
+}

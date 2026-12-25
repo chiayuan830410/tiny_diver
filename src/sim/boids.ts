@@ -12,17 +12,18 @@
 //   7. 待在自己喜歡的深度
 import { SPECIES } from '../species.js';
 import { floorGap, roofGap, sandY } from '../terrain.js';
-import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_WITH_R, SCARE_T, ESCORT_BIG } from '../rules.js';
+import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_WITH_R, SCARE_T, ESCORT_BIG, FLOCK as F, BODY_CAP } from '../rules.js';
 import { clamp, randIn, rnd, useRng } from '../util.js';
 import { Game, Creature, Diver, PH } from './types.js';
 import { tryMove, tooShallow, depthBand, bodyRoom } from './creatures.js';
 import { leapNow, leapOnTimer } from './surfacing.js';
 
+const FLOW_X = F.flowX;
 let phase = 0;            // 魚很多時輪流算：這一拍輪到哪一批
 const TRAVEL_DIR = -1;   // 想移動時朝哪邊（迎著教練前進的方向游過來）
 
 /** 海流強弱（0～1）：隨時間和位置慢慢變 */
-export const flow = (g: Game, x: number) => 0.5 + 0.5 * Math.sin(g.time * 0.07 + x * 0.002 + g.seed);
+export const flow = (g: Game, x: number) => 0.5 + 0.5 * Math.sin(g.time * 0.07 + x * FLOW_X + g.seed);
 
 export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: number): void {
   const fish = active.filter(c => c.st === 'school');
@@ -32,10 +33,10 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
   const feeding = g.ph === PH.STOP, grids = new Map<number, Map<number, Creature[]>>();
   for (const c of fish) {
     let gr = grids.get(c.sp); if (!gr) grids.set(c.sp, gr = new Map());
-    const R = SPECIES[c.sp].school!.sense, k = Math.floor(c.x / R) * 64 + Math.floor((c.y + 64) / R);
+    const R = SPECIES[c.sp].school!.sense, k = Math.floor(c.x / R) * 64 + Math.floor((c.y + F.gridY) / R);
     const l = gr.get(k); if (l) l.push(c); else gr.set(k, [c]);
   }
-  const bigs = active.filter(q => !q.dead && SPECIES[q.sp].hw * 2 >= ESCORT_BIG && q.st !== 'hide');   // 大型生物：無齒鰺、海鱺會貼著游
+  const bigs = active.filter(q => !q.dead && q.hw * 2 >= ESCORT_BIG && q.st !== 'hide');   // 大型生物：無齒鰺、海鱺會貼著游
   const eaters = new Map<number, Creature[]>();   // 每種魚：會吃牠的掠食者（一拍只整理一次）
   const eatersOf = (sp: number) => { let l = eaters.get(sp); if (!l) { const key = SPECIES[sp].key; eaters.set(sp, l = predators.filter(p => SPECIES[p.sp].prey!.keys.includes(key))); } return l; };
   const n = fish.length, ax = new Float32Array(n), ay = new Float32Array(n), du = new Float32Array(n);
@@ -49,7 +50,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     let cnt = 0, sumX = 0, sumY = 0, sumVx = 0, sumVy = 0, sumU = 0, fx = 0, fy = 0, near = 0, chased = c.scare ?? 0;
     // 不想移動時只看身邊很近的同伴往哪游（所以整群會繞圈）；想移動時看得遠，整群才會同方向
     const aliR = P.sepR * 2 + (P.sense - P.sepR * 2) * c.urge, sense2 = P.sense * P.sense;
-    const gr = grids.get(c.sp)!, gx = Math.floor(c.x / P.sense), gy = Math.floor((c.y + 64) / P.sense);
+    const gr = grids.get(c.sp)!, gx = Math.floor(c.x / P.sense), gy = Math.floor((c.y + F.gridY) / P.sense);
     for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) { const cell = gr.get((gx + ox) * 64 + gy + oy); if (!cell) continue; for (const q of cell) {   // 只看同種的、隔壁格子的
       if (q === c) continue;
       const dx = q.x - c.x, dy = q.y - c.y;
@@ -75,57 +76,57 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     // 8. 水裡有飼料（安全停留時教練灑的）：聞到的魚會游過去搶，這時候比較不怕人
     let fear = P.fear;
     if (P.escort) {   // 貼著最近的潛水員或大型生物游，而且不怕人
-      let bx = 0, by = 0, bd = 150;
-      for (const d of divers) { const dd = Math.hypot(d.x - c.x, d.y - c.y); if (dd < bd) { bd = dd; bx = d.x; by = d.y + 9; } }
-      for (const q of bigs) { if (q.sp === c.sp) continue; const dd = Math.hypot(q.x - c.x, q.y - c.y); if (dd < bd) { bd = dd; bx = q.x; by = q.y + SPECIES[q.sp].hh + 4; } }   // 同種的不算：牠自己的身體也夠大，不排除的話離自己最近的永遠是自己
-      if (bd < 150) { fx += clamp((bx - c.x) * 1.2, -50, 50); fy += clamp((by - c.y) * 1.2, -50, 50); fear = 5; }
+      let bx = 0, by = 0, bd = F.escortR;
+      for (const d of divers) { const dd = Math.hypot(d.x - c.x, d.y - c.y); if (dd < bd) { bd = dd; bx = d.x; by = d.y + F.escortBelow; } }
+      for (const q of bigs) { if (q.sp === c.sp) continue; const dd = Math.hypot(q.x - c.x, q.y - c.y); if (dd < bd) { bd = dd; bx = q.x; by = q.y + q.hh + F.escortGap; } }   // 同種的不算：牠自己的身體也夠大，不排除的話離自己最近的永遠是自己
+      if (bd < F.escortR) { fx += clamp((bx - c.x) * 1.2, -F.escortPull, F.escortPull); fy += clamp((by - c.y) * 1.2, -F.escortPull, F.escortPull); fear = F.escortFear; }
     }
-    if (feeding && !s.prey && Math.abs(c.x - g.coach.x) < 220) {
-      const tx = g.coach.x + Math.sin(c.ph * 7 + g.time * 0.9) * 30, ty = g.coach.y + 10 + Math.cos(c.ph * 5 + g.time * 1.3) * 18;
-      fx += clamp((tx - c.x) * 1.6, -60, 60); fy += clamp((ty - c.y) * 1.6, -60, 60);
-      fear *= 0.45;
+    if (feeding && !s.prey && Math.abs(c.x - g.coach.x) < F.feedR) {
+      const tx = g.coach.x + Math.sin(c.ph * 7 + g.time * 0.9) * F.feedDx, ty = g.coach.y + F.feedBelow + Math.cos(c.ph * 5 + g.time * 1.3) * F.feedDy;
+      fx += clamp((tx - c.x) * 1.6, -F.feedPull, F.feedPull); fy += clamp((ty - c.y) * 1.6, -F.feedPull, F.feedPull);
+      fear *= F.feedFear;
     }
     // 5. 躲人、躲掠食者（10. 靠近海床時往旁邊躲，不往下躲）
-    const alt = P.alt ?? 8, hh = Math.min(s.hh, 8), gap = Math.min(floorGap(g.seed, c.x, c.y + hh, alt + 10), floorGap(g.seed, c.x + Math.sign(c.vx) * 12, c.y + hh, alt + 10)), low = gap < alt + 8;   // 腳下和前方 12 像素，取比較近的
-    const roof = roofGap(g.seed, c.x, c.y - hh, ROOF_GAP + 8), high = roof < ROOF_GAP + 8;
+    const alt = P.alt ?? F.alt, hh = Math.min(c.hh, BODY_CAP.hh), gap = Math.min(floorGap(g.seed, c.x, c.y + hh, alt + F.look), floorGap(g.seed, c.x + Math.sign(c.vx) * F.ahead, c.y + hh, alt + F.look)), low = gap < alt + F.low;   // 腳下和前方一點，取比較近的
+    const roof = roofGap(g.seed, c.x, c.y - hh, ROOF_GAP + F.roof), high = roof < ROOF_GAP + F.roof;
     const flee = (dx: number, dy: number, k: number) => { let kx = dx * k, ky = dy * k; if ((low && ky > 0) || (high && ky < 0)) { kx += (dx !== 0 ? Math.sign(dx) : c.ph > 3.14 ? 1 : -1) * Math.abs(ky); ky = 0; } fx += kx; fy += ky; };
     for (const d of divers) {
       const dx = c.x - d.x, dy = c.y - d.y, dd = Math.hypot(dx, dy);
-      if (dd < fear && dd > 0.01) { flee(dx / dd, dy / dd, (1 - dd / fear) * 240); c.panic = Math.max(c.panic, 0.6); }
+      if (dd < fear && dd > 0.01) { flee(dx / dd, dy / dd, (1 - dd / fear) * F.diverPush); c.panic = Math.max(c.panic, 0.6); }
     }
     for (const p of eatersOf(c.sp)) {
       if (p === c) continue;
       const hunting = p.st === 'hunt' || p.st === 'charge', rad = P.fear * (hunting ? 1.7 : 0.7);
       const dx = c.x - p.x, dy = c.y - p.y, dd = Math.hypot(dx, dy);
-      if (dd < rad && dd > 0.01) { flee(dx / dd, dy / dd, (1 - dd / rad) * 300); c.panic = Math.max(c.panic, hunting ? 1.2 : 0.4); }
+      if (dd < rad && dd > 0.01) { flee(dx / dd, dy / dd, (1 - dd / rad) * F.predatorPush); c.panic = Math.max(c.panic, hunting ? 1.2 : 0.4); }
     }
     // 6. 守著一個地方：不想移動的魚會記得自己停下來的位置，繞著它游；想移動時就放掉，邊游邊更新
     //    （anchor 是不管想不想動都守著的魚，例如守礁石的六線豆娘、黃雞魚）
     if (c.home) {
       const stay = P.anchor ?? P.stay * (1 - c.urge) * (1 - c.urge);
-      fx += (c.home.x - c.x) * stay; fy += (Math.min(c.home.y, c.y + gap - alt - 4) - c.y) * stay;   // 家的深度在海床裡的話，改成海床上方
+      fx += (c.home.x - c.x) * stay; fy += (Math.min(c.home.y, c.y + gap - alt - F.homeLift) - c.y) * stay;   // 家的深度在海床裡的話，改成海床上方
       c.scare = chased;
       if (!P.anchor && c.urge > 0.45 && chased <= 0) { const k = Math.min(1, (c.urge - 0.45) * 4 * dt); c.home.x += (c.x - c.home.x) * k; c.home.y += (c.y - c.home.y) * k; }
       if (chased > 0) {   // 戀地：被人或掠食者趕的時候，家不跟著移動（上一行）；被趕到離家太遠的，多一股往回的力，越遠越強。自己想移動（頂流前進）不受限
         const over = Math.abs(c.x - c.home.x) - SCHOOL_HOME_R;
-        if (over > 0) fx -= Math.sign(c.x - c.home.x) * Math.min(260, over * 3);
+        if (over > 0) fx -= Math.sign(c.x - c.home.x) * Math.min(F.homeBack, over * 3);
       }
     }
     // 7a. 牠常出現的深度：不是界線
     const [dl, dh] = depthBand(s);
-    const dlHere = Math.min(dl, c.y + gap - alt - 6);   // 這裡的海床比牠常出現的深度還淺：只往下到海床上方，不往海床裡擠
+    const dlHere = Math.min(dl, c.y + gap - alt - F.bandPad);   // 這裡的海床比牠常出現的深度還淺：只往下到海床上方，不往海床裡擠
     if (c.y < dlHere) fy += (dlHere - c.y) * 3; else if (c.y > dh) fy -= (c.y - dh) * 3;   // 範圍內不管；游出去了才有一股往回的力，越遠越強
     if (g.seed < 0) {   // 岸潛的斜坡：這裡的水容不下牠常出現的深度，就往深的方向（離岸）游，家也跟著往外移
-      const short = Math.max(dl + alt + 6, SURFACE_Y + bodyRoom(s)) - sandY(g.seed, c.x);   // 容不下牠常出現的深度，或放不下牠的身體
-      if (short > 0) { fx += Math.min(90, short * 3); if (c.home) c.home.x += 24 * dt; }
+      const short = Math.max(dl + alt + F.bandPad, SURFACE_Y + bodyRoom(c)) - sandY(g.seed, c.x);   // 容不下牠常出現的深度，或放不下牠的身體
+      if (short > 0) { fx += Math.min(F.shorePush, short * 3); if (c.home) c.home.x += F.shoreDrift * dt; }
     }
     // 7. 喜歡的深度
     if (c.band) {   // 海床比牠喜歡的深度淺的地方（岸潛的斜坡）：整個範圍往上移到海床上方
-      const lift = Math.min(0, c.y + gap - alt - 6 - c.band[1]), b0 = Math.max(14, Math.min(dl, c.y + gap - alt - 10), c.band[0] + lift), b1 = Math.max(b0 + 4, c.band[1] + lift);
+      const lift = Math.min(0, c.y + gap - alt - F.bandPad - c.band[1]), b0 = Math.max(F.bandTop, Math.min(dl, c.y + gap - alt - F.bandFloor), c.band[0] + lift), b1 = Math.max(b0 + F.bandMin, c.band[1] + lift);
       if (c.y < b0) fy += (b0 - c.y) * 2; else if (c.y > b1) fy -= (c.y - b1) * 2;
     }
     // 9. 離腳下的海床太近就往上游
-    if (high && gap + roof < alt + ROOF_GAP + 2) fy += (gap - roof) * 9;   // 上下都很窄：游在正中間
+    if (high && gap + roof < alt + ROOF_GAP + F.tight) fy += (gap - roof) * 9;   // 上下都很窄：游在正中間
     else { if (gap < alt) fy -= (alt - gap) * 8; if (roof < ROOF_GAP) fy += (ROOF_GAP - roof) * 8; }   // 頭上有岩頂：往下讓開
     ax[i] = c.fx = fx; ay[i] = c.fy = fy;
   }
@@ -136,7 +137,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     c.urge = clamp(c.urge + du[i], 0, 1);
     c.vx += ax[i] * dt; c.vy += ay[i] * dt;
     // 魚會維持差不多固定的游速；驚慌時游得快很多
-    const sp = Math.hypot(c.vx, c.vy) || 0.01, want = P.speed * (c.panic > 0 ? 2.6 : 1), next = sp + (want - sp) * Math.min(1, 4 * dt);
+    const sp = Math.hypot(c.vx, c.vy) || 0.01, want = P.speed * (c.panic > 0 ? F.panicSpeed : 1), next = sp + (want - sp) * Math.min(1, 4 * dt);
     c.vx *= next / sp; c.vy *= next / sp;
     if (c.panic > 0) c.panic -= dt;
     c.scare = c.panic > 0 ? SCARE_T : Math.max(0, (c.scare ?? 0) - dt);
@@ -152,7 +153,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     if (c.t > 0) c.t -= dt;   // 剛跳過，要隔一下才會再跳
     else if (S0.leap && (c.lcd ?? 1) <= 0) { if (leapOnTimer(g, c, dt)) continue; }   // 時間到去跳
     else if (S0.leap && c.panic > 0.5 && c.y < LEAP_Y && leapNow(g, c, dt)) continue;   // 靠近水面時受驚就跳
-    if (tooShallow(g, S0, c.x, c.x + c.vx * dt)) c.vx = 0;   // 岸潛：前面太淺就停住，不往岸邊也不掉頭（被人趕在岸邊時原地上下移動）
+    if (tooShallow(g, c, c.x, c.x + c.vx * dt)) c.vx = 0;   // 岸潛：前面太淺就停住，不往岸邊也不掉頭（被人趕在岸邊時原地上下移動）
     if (!tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) { c.vx = -c.vx; c.vy = -c.vy * 0.5; }   // 撞到地形繞不過去就掉頭
   }
 }

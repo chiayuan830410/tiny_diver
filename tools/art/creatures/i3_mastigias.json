@@ -1,0 +1,148 @@
+{
+ "key": "i3_mastigias",
+ "name": "巴布亞硝水母",
+ "sci": "Mastigias papua",
+ "lengthCm": 4.96,
+ "lengthKind": "max",
+ "lengthSource": "src/sizes.ts",
+ "lengthNote": "最大 8 公分 × 0.62",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.5,
+  "wording": "傘是半球形、直徑 3～8 公分（高由半球形推得一半）；口腕全長約等於傘的半徑",
+  "measuredAt": "傘高",
+  "lengthMeasure": "傘徑",
+  "level": "species",
+  "source": "https://animaldiversity.org/accounts/Mastigias_papua"
+ },
+ "drawnBody": {
+  "height": 4,
+  "length": 8,
+  "ratio": 0.5
+ },
+ "looks": [
+  {
+   "id": "golden",
+   "name": "金褐色型",
+   "kind": "main",
+   "lengthCm": 4.96,
+   "rows": [
+    "..nnnn..",
+    ".nwnnwn.",
+    "nnnwnnnn",
+    "wnwnnwnw",
+    ".aaaaaa.",
+    ".a.aa.a.",
+    ".A.AA.A.",
+    "..A..A.."
+   ],
+   "pal": {
+    "n": "#cc8430",
+    "w": "#fbf8e0",
+    "a": "#ecca90",
+    "A": "#b4743c"
+   },
+   "share": 1,
+   "shareBasis": "photo",
+   "region": "",
+   "note": "帛琉、印尼看得清的照片 8 張全是金褐到橘褐（不少可能是海水湖的族群，樣本沒有台灣）",
+   "cells": [
+    8,
+    8
+   ],
+   "gamePx": [
+    24,
+    24
+   ],
+   "hw": 12.0,
+   "hh": 12.0,
+   "floored": true
+  },
+  {
+   "id": "main",
+   "name": "橄欖綠型",
+   "kind": "morphs",
+   "lengthCm": 4.96,
+   "rows": [
+    "..nnnn..",
+    ".nwnnwn.",
+    "nnnwnnnn",
+    "wnwnnwnw",
+    ".aaaaaa.",
+    ".a.aa.a.",
+    ".A.AA.A.",
+    "..A..A.."
+   ],
+   "pal": {
+    "n": "#8c9c50",
+    "w": "#fbf8e0",
+    "a": "#d8cc94",
+    "A": "#b0a068"
+   },
+   "cells": [
+    8,
+    8
+   ],
+   "gamePx": [
+    24,
+    24
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "blue",
+   "name": "藍綠型",
+   "kind": "morphs",
+   "lengthCm": 4.96,
+   "rows": [
+    "..nnnn..",
+    ".nwnnwn.",
+    "nnnwnnnn",
+    "wnwnnwnw",
+    ".aaaaaa.",
+    ".a.aa.a.",
+    ".A.AA.A.",
+    "..A..A.."
+   ],
+   "pal": {
+    "n": "#54a49c",
+    "w": "#fbf8e0",
+    "a": "#d8cc94",
+    "A": "#88a8a0"
+   },
+   "cells": [
+    8,
+    8
+   ],
+   "gamePx": [
+    24,
+    24
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://animaldiversity.org/accounts/Mastigias_papua",
+  "https://thescyphozoan.ucmerced.edu/Syst/Rhi/Mastigias.html"
+ ],
+ "repoSources": [
+  "https://animaldiversity.org/accounts/Mastigias_papua"
+ ],
+ "changed": "半球形的傘、白點，口腕縮短成跟傘的半徑一樣長（照資料）。｜2026-12-25：主要樣子換成最常見的「金褐色型」，原本的「橄欖綠型」改成次要樣子（morphs）；圖沒有重畫，樣子的 id 不變。",
+ "unsure": "傘高是從「半球形」推的。",
+ "skipped": []
+}

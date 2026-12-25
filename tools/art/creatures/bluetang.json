@@ -1,0 +1,161 @@
+{
+ "key": "bluetang",
+ "name": "擬刺尾鯛",
+ "sci": "Paracanthurus hepatus",
+ "lengthCm": 19.22,
+ "lengthKind": "max×0.62",
+ "targetLong": 8,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.43,
+  "wording": "2.3 in SL（204 mm 的一隻，Randall 1955）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://core.ac.uk/download/5098343.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚（白天，太平洋型）",
+   "kind": "main",
+   "lengthCm": 19.22,
+   "rows": [
+    "k.kkkk..",
+    "ykkkkbb.",
+    "yykbbbkb",
+    "yykkkbbb",
+    "k.bbbbb."
+   ],
+   "pal": {
+    "b": "#2f6fe0",
+    "k": "#101830",
+    "y": "#ffd400"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "hw": 12.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "indian-ocean",
+   "name": "印度洋型（下半身黃）",
+   "kind": "morphs",
+   "lengthCm": 19.22,
+   "rows": [
+    "k.kkkk..",
+    "ykkkkbb.",
+    "yykbbbkb",
+    "yykkklbb",
+    "k.bllll."
+   ],
+   "pal": {
+    "b": "#2f6fe0",
+    "k": "#101830",
+    "y": "#ffd400",
+    "l": "#e8d860"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "hw": 12.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "印度洋",
+   "note": "南印度洋族群常常肚子偏黃"
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（黑紋沒連起來）",
+   "kind": "age",
+   "lengthCm": 3,
+   "rows": [
+    "..bbbb..",
+    "y.kkkbb.",
+    "yybbbbkb",
+    "yykkbbbb",
+    "y..bbb.."
+   ],
+   "pal": {
+    "b": "#3f86f0",
+    "k": "#101830",
+    "y": "#ffd400"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "hw": 12.0,
+   "hh": 7.5,
+   "floored": true,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "3 公分（標準長）是 Randall 1955 記的一隻"
+  },
+  {
+   "id": "night",
+   "name": "晚上（藍色變淡）",
+   "kind": "night",
+   "lengthCm": 19.22,
+   "rows": [
+    "k.kkkk..",
+    "ykkkkbb.",
+    "yykbbbkb",
+    "yykkkbbb",
+    "k.bbbbb."
+   ],
+   "pal": {
+    "b": "#8fb0dc",
+    "k": "#38425c",
+    "y": "#e4cc58"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "hw": 12.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://core.ac.uk/download/5098343.pdf",
+  "https://www.fishbase.se/summary/Paracanthurus-hepatus.html",
+  "https://en.wikipedia.org/wiki/Paracanthurus"
+ ],
+ "changed": "黑色「調色盤」花紋重排：背上一條黑帶往後勾回來，圈出藍色的橢圓；黃尾鰭上下角是黑的。新增印度洋型、幼魚、晚上三個樣子。幼魚重畫成 8×5 格：上下兩條黑紋分開、沒有圈起來，尾鰭全黃。",
+ "unsure": "幼魚保底 8 格，看起來比真實大很多。跟成魚一樣長，只能靠黑紋和尾鰭分。晚上變淡的程度是我調的，來源只寫變淡。"
+}

@@ -1,0 +1,64 @@
+{
+ "key": "snake",
+ "name": "黃唇青斑海蛇",
+ "sci": "Laticauda colubrina",
+ "lengthCm": 93.0,
+ "lengthKind": "max",
+ "targetLong": 39,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.025,
+  "wording": "同屬兩隻標本：身體中段的直徑是吻肛長的 1/33.3（L. saintgironsi）、1/40.7（L. frontalis）；用 1/37 再扣掉尾巴（約 10%）換算",
+  "measuredAt": "midbody",
+  "lengthMeasure": "TL",
+  "level": "genus",
+  "source": "https://researchonline.jcu.edu.au/3712/1/3712_Cogger_%26_Heatwole_2006.pdf"
+ },
+ "drawnBody": [
+  1,
+  39
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成體",
+   "kind": "main",
+   "lengthCm": 93.0,
+   "rows": [
+    "..................................kkkk.",
+    "kwk............wkwkw............kkkykyy",
+    "kwkkkw.......wkw...wkw........kwk..yyyy",
+    "kwk..wkw...wkw.......wkw....kwk........",
+    ".......wkwkw...........wkwkwk.........."
+   ],
+   "pal": {
+    "y": "#f8dc60",
+    "k": "#1a1a20",
+    "w": "#a8d0f4"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    39,
+    5
+   ],
+   "gamePx": [
+    117,
+    15
+   ],
+   "hw": 58.5,
+   "hh": 7.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://researchonline.jcu.edu.au/3712/1/3712_Cogger_%26_Heatwole_2006.pdf",
+  "https://animaldiversity.org/accounts/Laticauda_colubrina/"
+ ],
+ "changed": "重畫：身體變成 1 格粗，黃嘴黑頭、藍黑相間、扁尾巴。",
+ "unsure": "真實一條身上約 27–33 條黑環，1 格粗、39 格長只放得下約 18 條，環數比真的少。雌蛇平均約 150 公分、雄蛇 75–100，圖是 93 公分。",
+ "skipped": []
+}

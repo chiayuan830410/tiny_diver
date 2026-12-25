@@ -1,0 +1,75 @@
+{
+ "key": "box",
+ "name": "粒突箱魨",
+ "sci": "Ostracion cubicum",
+ "lengthCm": 27.9,
+ "lengthKind": "max",
+ "targetLong": 12,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.5,
+  "wording": "來源沒有數字，只寫箱形硬殼（box-shaped）；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "estimate",
+  "source": "https://en.wikipedia.org/wiki/Yellow_boxfish"
+ },
+ "drawnBody": [
+  5,
+  11
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "大型成魚",
+   "kind": "main",
+   "lengthCm": 27.9,
+   "rows": [
+    "...yy.......",
+    "..bbbbbbbb..",
+    "yybkbbsbewb.",
+    "yybbbkbbbbbm",
+    ".ybkbbsbkbb.",
+    "..llllllll..",
+    "...yy......."
+   ],
+   "pal": {
+    "b": "#8c98b0",
+    "s": "#c0a860",
+    "k": "#2c2c38",
+    "y": "#ecc040",
+    "l": "#c4c4bc",
+    "m": "#e0b8a0",
+    "e": "#0c0c10",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    12,
+    7
+   ],
+   "gamePx": [
+    36,
+    21
+   ],
+   "hw": 18.0,
+   "hh": 10.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Yellow_boxfish"
+ ],
+ "changed": "重畫成側面的箱子：灰藍底、小黑點、黃尾柄、淡色肚子。",
+ "unsure": "體高是估計，沒查到數字。",
+ "skipped": [
+  {
+   "look": "幼魚",
+   "reason": "查到的頁面都沒有寫幼魚多長，照規則不畫"
+  }
+ ]
+}

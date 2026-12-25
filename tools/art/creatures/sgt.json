@@ -1,0 +1,99 @@
+{
+ "key": "sgt",
+ "name": "六線豆娘魚",
+ "sci": "Abudefduf sexfasciatus",
+ "lengthCm": 11.78,
+ "lengthKind": "max×0.62",
+ "lengthStated": 19,
+ "targetLong": 5,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.556,
+  "wording": "體高是標準體長的 1/1.6～1/2.0（取中間 1/1.8）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://fishesofaustralia.net.au/home/species/308",
+  "drawnBodyCells": 3
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 11.78,
+   "rows": [
+    "..skss..",
+    "tskwkws.",
+    ".wkwkwkw",
+    ".wkwkwww",
+    "tskwkws.",
+    "..s.s..."
+   ],
+   "pal": {
+    "k": "#1c2030",
+    "w": "#f0f4f4",
+    "s": "#c0ccd2",
+    "t": "#3a4454"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "courting",
+   "name": "求偶期的雄魚（金色）",
+   "kind": "sex",
+   "lengthCm": 11.78,
+   "rows": [
+    "..skss..",
+    "tskwkws.",
+    ".wkwkwkw",
+    ".wkwkwww",
+    "tskwkws.",
+    "..s.s..."
+   ],
+   "pal": {
+    "k": "#1c2030",
+    "w": "#f8d048",
+    "s": "#d8a020",
+    "t": "#3a4454"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://fishesofaustralia.net.au/home/species/308",
+  "https://en.wikipedia.org/wiki/Abudefduf_sexfasciatus"
+ ],
+ "changed": "改成 5 格；銀白底、黑橫帶，尾鰭上下葉各一條深色帶。來源寫 5 條橫帶，這個大小只放得下 2 條。",
+ "unsure": "FishBase 和 Fishes of Australia 的最大體長都是 19 公分。"
+}

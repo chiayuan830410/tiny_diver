@@ -7,15 +7,15 @@ const V = '?v=' + JSON.parse(readFileSync('dist/js/version.json', 'utf8')).versi
 const { newGame } = await import('../dist/js/sim/game.js' + V) as typeof import('../src/sim/game.js');
 const { spawnCell } = await import('../dist/js/sim/spawn.js' + V) as typeof import('../src/sim/spawn.js');
 const { SPECIES } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
-const { CELLS_PER_DIVE, RARITY } = await import('../dist/js/rules.js' + V) as typeof import('../src/rules.js');
+const { CELLS_PER_DIVE, RARITY, CELL, o } = await import('../dist/js/rules.js' + V) as typeof import('../src/rules.js');
 
 const N = +process.argv[2] || 4000, met = new Array(SPECIES.length).fill(0), total = new Array(SPECIES.length).fill(0);
 for (let k = 0; k < N; k++) {
   const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], 1 + k * 13), d = g.divers.get('P0')!, per = new Array(SPECIES.length).fill(0);
   let last = 0;
   for (let i = 1; i <= CELLS_PER_DIVE; i++) {
-    d.x = g.coach.x = i * 40 - 200;   // 人跟著往前，太遠的生物釋放掉，跟實際遊戲一樣
-    g.cr = g.cr.filter(c => Math.abs(c.x - d.x) < 400);
+    d.x = g.coach.x = i * CELL - o(200);   // 人跟著往前，太遠的生物釋放掉，跟實際遊戲一樣
+    g.cr = g.cr.filter(c => Math.abs(c.x - d.x) - c.vw < o(400));
     spawnCell(g, i);
     for (const c of g.cr) if (c.id > last) per[c.sp]++;
     last = g.cid - 1;

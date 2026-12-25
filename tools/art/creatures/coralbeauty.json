@@ -1,0 +1,111 @@
+{
+ "key": "coralbeauty",
+ "name": "雙棘刺尻魚",
+ "sci": "Centropyge bispinosa",
+ "lengthCm": 7.13,
+ "lengthKind": "max",
+ "sizeTableCm": 11.5,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.54,
+  "wording": "體高 1.7～2.0 in SL（取中間值換算 0.54）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://nrm-fishbaselinux01.nrm.se/physiology/Centropyge_bispinosa",
+  "targetCells": 2.2,
+  "drawnCells": 2
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "藍紫底橘紋",
+   "kind": "main",
+   "lengthCm": 7.13,
+   "rows": [
+    "..bbbb..",
+    "b.aaaav.",
+    "bboaoakv",
+    "bboaoavv",
+    "b.oaoav.",
+    "..bbb..."
+   ],
+   "pal": {
+    "a": "#5a3cc4",
+    "v": "#7c58e0",
+    "o": "#ff8a3a",
+    "b": "#2f6bff",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "faint",
+   "name": "橘紋淡的",
+   "kind": "morphs",
+   "lengthCm": 7.13,
+   "rows": [
+    "..bbbb..",
+    "b.aaaav.",
+    "bboaoakv",
+    "bboaoavv",
+    "b.oaoav.",
+    "..bbb..."
+   ],
+   "pal": {
+    "a": "#5a3cc4",
+    "v": "#7c58e0",
+    "o": "#a8688c",
+    "b": "#2f6bff",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://nrm-fishbaselinux01.nrm.se/physiology/Centropyge_bispinosa"
+ ],
+ "repoSources": [
+  "https://reefbuilders.com/2012/03/07/diversity-forms-centropyge-bispinosa",
+  "https://reeflifesurvey.com/species/centropyge-bispinosa/"
+ ],
+ "changed": "橘紋改成錯開的兩道，藍色鰭上下各一排。",
+ "unsure": "全長的格數是用同屬二色刺尻魚的標準長／全長 0.81 換算的。橘紋深淺的比例沒有來源。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 3.5,
+  "depthDrawnCells": 4,
+  "changed": "沿用 8 格參考圖：藍鰭、紫身、兩道橘紋；另一個樣子把橘紋改成淡的。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

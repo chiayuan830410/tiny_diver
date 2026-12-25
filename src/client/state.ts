@@ -1,5 +1,5 @@
 // 畫面用的狀態：每個玩家（包含房主自己）都是收到快照後更新這裡，render.ts 只看這裡畫圖。
-import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT, NET_FISH_DELAY, NET_CLOCK_DECAY } from '../rules.js';
+import { AIR_START, DPV_SCORE, DPV_T, SURF_T, FINE_TXT, NET_FISH_DELAY, NET_CLOCK_DECAY, JUMP_SNAP } from '../rules.js';
 import { coachY } from '../terrain.js';
 import { clamp, fmt } from '../util.js';
 import { Player, PH, GEvent } from '../sim/types.js';
@@ -73,7 +73,7 @@ export function applySnap(s: Snap): void {
     let d = S.divers.get(a[0]);
     if (!d) { d = { id: a[0], x: a[1], y: a[2], px: a[1], py: a[2], rx: a[1], ry: a[2], score: 0, ch: 0, state: 0, face: 1, ext: 0, dpv: 0 }; S.divers.set(a[0], d); }
     d.px = d.x; d.py = d.y;
-    if (Math.abs(a[1] - d.px) + Math.abs(a[2] - d.py) > 60) { d.px = a[1]; d.py = a[2]; }
+    if (Math.abs(a[1] - d.px) + Math.abs(a[2] - d.py) > JUMP_SNAP.diver) { d.px = a[1]; d.py = a[2]; }
     d.x = a[1]; d.y = a[2]; d.score = a[3]; d.ch = a[4]; d.state = a[5]; d.face = a[6]; d.ext = a[7]; d.dpv = a[8];
   }
   for (const id of [...S.divers.keys()]) if (!seen.has(id)) S.divers.delete(id);
@@ -94,7 +94,7 @@ export function applySnap(s: Snap): void {
     const v: ViewCreature = { s: a, ps: p?.s, px: p ? p.px + (p.s[2] - p.px) * ia : a[2], py: p ? p.py + (p.s[3] - p.py) * ia : a[3], t: clock, ht: s.ht,
       // 加入的人：這個位置是房主在 ht 那一刻的，就在時鐘走到 ht 的時候到；但不比這隻上次隔的時間短（畫面外的每 5 個快照才送一次，走太快會走走停停）
       dt: s.ht !== undefined ? Math.max(16, s.ht - clock, p?.ht !== undefined ? Math.min(s.ht - p.ht, 1000) : 0) : p ? clamp(now - p.t, 33, 400) : 66 };
-    if (Math.abs(a[2] - v.px) + Math.abs(a[3] - v.py) > 40) { v.px = a[2]; v.py = a[3]; }
+    if (Math.abs(a[2] - v.px) + Math.abs(a[3] - v.py) > JUMP_SNAP.creature) { v.px = a[2]; v.py = a[3]; }
     S.crMap.set(a[0], v);
   }
   for (const id of s.rm ?? []) S.crMap.delete(id);

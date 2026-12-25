@@ -1,0 +1,88 @@
+{
+ "key": "dogtooth",
+ "name": "裸鰆",
+ "sci": "Gymnosarda unicolor",
+ "lengthCm": 190,
+ "lengthKind": "common",
+ "targetLong": 79,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.22,
+  "wording": "greatest body depth 19.6–24.8% FL；另一篇表格最大體高 22.4% FL",
+  "measuredAt": "max",
+  "lengthMeasure": "FL",
+  "level": "species",
+  "source": "https://www.fao.org/4/ap902e/ap902e.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 190,
+   "rows": [
+    "d.............................ww...............................................",
+    "ddd............................wwgg.................dddd.......................",
+    ".ddd...........................ggggg...............dddddd......................",
+    ".dddd...........................ggggg...........dddddddddd.....................",
+    "..dddd...........................ggggg........ddddddddddddd....................",
+    "..ddddd...........................ggggg....dddddddddddddddd....................",
+    "...ddddd..........................gggggddddddddddddddddddddddddd...............",
+    "....ddddd..........................dddddddddddddddddddddddddddddddd............",
+    "....dddddd....................gddddddddddddddddddddddddddddddddddddddd.........",
+    ".....dddddd...............gddddddddddddgdddggggggggggggggggdgggldddddddd.......",
+    ".....ddddddd......g...gddddddddddddggggggggggggggggggggggggggggglgkwwddddd.....",
+    ".....ddddddddd....dddddddddggggggggggggggggggggggggggggggggggggglgkkwgggdddd...",
+    "......ddddddddddddgggggggggggggggggggggggggggggggggggggggggggggglgkkkgggggddd..",
+    "......ddddddddggggggssglllgsssglllglsssslllllsssslllllssssllllsslsssssgggggggd.",
+    "......ddddddddwwwssslllsssllllsssslsllllsssssllllsssssddddddssslsssssgggggggggd",
+    ".....dddddddd....wwwwwwwwwswwwlssssssssssssssssssssddddddddddslsssssskkwkkwkkwk",
+    ".....ddddddd......g...wwwwwwwwwwwwswwwwwsssssssssdddddddddsswwwwwwwwkwwwwwwwwww",
+    ".....dddddd...........g...wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwssssssww..",
+    "....dddddd................g...wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww......",
+    "....ddddd.....................g.ggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww............",
+    "...dddd.........................ggggg...wwwwwwwwwwwwwwwwwwww...................",
+    "..dddd.........................ggggg................gggg.......................",
+    "..ddd.........................ggggg................gggg........................",
+    ".ddd.........................ggggg................ggg..........................",
+    ".dd..........................wwgg..............................................",
+    "dd..........................ww.................................................",
+    "d.............................................................................."
+   ],
+   "pal": {
+    "d": "#1e3150",
+    "g": "#4c6a8c",
+    "s": "#c6d4e0",
+    "l": "#8ea4b8",
+    "w": "#f6fafc",
+    "k": "#0a0f18"
+   },
+   "cells": [
+    79,
+    27
+   ],
+   "gamePx": [
+    237,
+    81
+   ],
+   "hw": 118.5,
+   "hh": 40.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.fao.org/4/ap902e/ap902e.pdf",
+  "https://fishesofaustralia.net.au/home/species/723",
+  "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1975/733/collette.pdf",
+  "https://www.fishbase.se/summary/Gymnosarda-unicolor.html"
+ ],
+ "changed": "整隻重畫。藍黑背、灰藍側、銀肚、起伏的側線、露牙、第二背鰭和臀鰭白尖。 2026-12-25 改體長：成魚 153.76 → 190 公分（最大 × 0.62 改成來源寫的常見體長，來源沒標量法），64 → 79 格，整隻重畫。",
+ "unsure": "常見體長 190 公分，來源沒標是全長還是叉長。"
+}

@@ -1,0 +1,108 @@
+{
+ "key": "starry",
+ "name": "星斑叉鼻魨",
+ "sci": "Arothron stellatus",
+ "lengthCm": 54.0,
+ "lengthKind": "common",
+ "targetLong": 23,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.42,
+  "wording": "沒有數字，只寫 short and/or deep；估計（沒鼓起來的樣子）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "estimate",
+  "source": "https://www.fishbase.se/summary/Arothron-stellatus.html"
+ },
+ "drawnBody": [
+  9,
+  20
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚（沒鼓起來）",
+   "kind": "main",
+   "lengthCm": 54.0,
+   "rows": [
+    ".....tkt...............",
+    "......ttkwkwwkwwkw.....",
+    ".....kwwwkwwkwwkwwww...",
+    ".ktwkwwkwwkwwkwwwehww..",
+    "ktkwwkwwkwwkwwkwweewwwm",
+    "kttkwwkwwkwwkwkkkwwwkwm",
+    ".tkwkwwkwwkwwwkkkwkwww.",
+    "..t..wkwwkwwwkwwwwwll..",
+    "....kttkwwlwwlllllll...",
+    ".....kt.llllllllll....."
+   ],
+   "pal": {
+    "w": "#e0e0d8",
+    "l": "#fbfbf6",
+    "k": "#242428",
+    "t": "#bcbcb0",
+    "m": "#c8b8a4",
+    "e": "#080808",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    23,
+    10
+   ],
+   "gamePx": [
+    69,
+    30
+   ],
+   "hw": 34.5,
+   "hh": 15.0,
+   "floored": false
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（橘底黑紋）",
+   "kind": "age",
+   "lengthCm": 3,
+   "rows": [
+    ".koko...",
+    ".ookoko.",
+    "okokokeo",
+    "okokokoo",
+    ".okykyk.",
+    "..yyyy.."
+   ],
+   "pal": {
+    "o": "#f8982c",
+    "k": "#26222a",
+    "e": "#ffffff",
+    "y": "#fcc468"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "約 3 公分是一張照片的說明。換算不到 8 格，用保底。",
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "hw": 12.0,
+   "hh": 9.0,
+   "floored": true
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Arothron-stellatus.html",
+  "https://www.jungledragon.com/image/52464/juvenile_starry_puffer_-_arothron_stellatus.html"
+ ],
+ "changed": "重畫：淡底黑點、白肚子。",
+ "unsure": "體高是估計。",
+ "skipped": []
+}

@@ -1,0 +1,66 @@
+{
+ "key": "i3_triton",
+ "name": "大法螺",
+ "sci": "Charonia tritonis",
+ "lengthCm": 31.0,
+ "lengthKind": "max",
+ "targetLong": 13,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.5,
+  "wording": "三個頁面只有殼長（278–302 公釐的標本），沒有殼寬；寬是估計",
+  "measuredAt": "max",
+  "lengthMeasure": "shell length",
+  "level": "estimate",
+  "source": "https://jaxshells.org/616d.htm"
+ },
+ "drawnBody": [
+  6,
+  13
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成體",
+   "kind": "main",
+   "lengthCm": 31.0,
+   "rows": [
+    "......wnwn...",
+    "....wndwnwnw.",
+    ".ndwnwdwnwwnw",
+    "nwdnwndwnwnoo",
+    "...wnwwnwomoo",
+    "......nnwooo."
+   ],
+   "pal": {
+    "n": "#a05c30",
+    "w": "#f4e2bc",
+    "o": "#f4a060",
+    "d": "#5c3018",
+    "m": "#7c3c20"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    13,
+    6
+   ],
+   "gamePx": [
+    39,
+    18
+   ],
+   "hw": 19.5,
+   "hh": 9.0,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://jaxshells.org/616d.htm"
+ ],
+ "changed": "重畫：大口在左、尖塔在右、褐色花紋、橘色殼口。",
+ "unsure": "殼寬是估計。只畫殼，沒有畫肉。",
+ "skipped": []
+}

@@ -1,5 +1,5 @@
 // 自己先動（規格 1）：加入的人按了方向，自己的潛水員馬上在本地動，不等房主回傳；房主的位置回來再慢慢修正。
-import { PRED_PULL, PRED_SNAP } from '../rules.js';
+import { PRED_PULL, PRED_SNAP, FACE_DEAD } from '../rules.js';
 import { moveDiver, diverSpeed, armStep, reachExt, Arm } from '../sim/move.js';
 import { getInput } from './input.js';
 import { S } from './state.js';
@@ -23,7 +23,7 @@ export function predictMe(now: number, dt: number): void {
   P.hist.push({ t: now, x: P.x, y: P.y });
   while (P.hist.length && now - P.hist[0].t > HIST_MS) P.hist.shift();
   d.rx = P.x; d.ry = P.y;
-  if (!reaching && Math.abs(i.dx) > 0.15) d.face = i.dx > 0 ? 1 : -1;
+  if (!reaching && Math.abs(i.dx) > FACE_DEAD) d.face = i.dx > 0 ? 1 : -1;
 }
 /** 收到房主的位置：它是 S.lagMs 之前的事，所以跟那時候本地算的位置比，差多少修正一部分；差太多直接跳過去 */
 export function reconcile(now: number): void {

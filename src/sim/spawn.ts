@@ -1,65 +1,75 @@
-// 生物在哪裡出現：跟著棲地（海床每 40px 一格的小地形、每 480px 一處的大地形）生成，每格只生成一次。
+// 生物在哪裡出現：跟著棲地（海床一格一格的小地形、每隔一段的大地形）生成，每格只生成一次。
+// 這個檔裡的「生成表」（哪一種放在地形的哪裡、離地多高、游多快）是對著地形的舊圖一個一個擺的，單位是舊圖的像素（下面的 U）：
+// spawnCell、spawnLandmark、feedArrivals 裡的數字，和 species.ts 的 spawn 欄位，都是這個單位，由 still／hover／cruise／school／denned 換成遊戲的像素。地形重畫時跟著新圖重擺。
 // 魚群不是一個東西：school() 只是在同一個地方放下很多隻單獨的魚，之後怎麼游由每隻自己決定（見 boids.ts）。
-import { SPECIES, SP, denOut } from '../species.js';
-import { RARITY, CELLS_PER_DIVE, FLOOR_SHIFT, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P, DEN_WALL, DEN_SEARCH, COTS_DAY_SHARE } from '../rules.js';
+import { SPECIES, SP, denOut, Species, Look } from '../species.js';
+import { RARITY, CELLS_PER_DIVE, FLOOR_SHIFT, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P, DEN_WALL, DEN_SEARCH, COTS_DAY_SHARE, OLD_PX, BODY_CAP, SEA_FLOOR_GAP } from '../rules.js';
 import { feature, lmAt, groundY, ZONE, roofGap, floorGap, solidAt, sandY, coralAt, floorY, denRock, denFace } from '../terrain.js';
 import { hash, rnd } from '../util.js';
 import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
-import { addCreature, freeY, restY, depthFit, topY, activeNow, sleepsNow, fitsWater, sleepSpot } from './creatures.js';
+import { addCreature, freeY, restY, depthFit, topY, activeNow, sleepsNow, fitsWater, sleepSpot, terrainBox } from './creatures.js';
+import { pickLook } from './looks.js';
 import { beginBreath } from './surfacing.js';
+
+/** 生成表的 1 = 遊戲裡幾像素 */
+const U = OLD_PX;
+/** 這一隻要放的是哪一種、抽到哪個樣子（位置照這個樣子的大小找） */
+interface Pick { s: Species; L: Look; look: number }
+const pick = (g: Game, key: string): Pick => { const s = SPECIES[SP[key]], look = pickLook(s, g.night); return { s, L: s.looks[look], look }; };
 
 let curCell: number | undefined, curLm: number | undefined;   // 現在正在生成的是哪一格、哪一個大地形（記在生物身上）
 let inSchool = false, feeding = false;   // 魚群：整群的中心已經擲過深度的骰子，每一隻不再各擲一次
-/** 生成一隻生物；位置不在牠常出現的深度（或會露出水面）就不放（回傳的那隻不會進到海裡） */
-function place(g: Game, key: string, x: number, y: number, init: Partial<Creature> = {}): Creature {
-  const s = SPECIES[SP[key]];
-  const asleep = sleepsNow(g, s) && !feeding, spot = asleep ? sleepSpot(g, key, x) : null;
+/** 生成一隻生物（x、y：遊戲的像素）；位置不在牠常出現的深度（或會露出水面）就不放（回傳的那隻不會進到海裡） */
+function place(g: Game, P: Pick, x: number, y: number, init: Partial<Creature> = {}): Creature {
+  const { s, L } = P;
+  const asleep = sleepsNow(g, s) && !feeding, spot = asleep ? sleepSpot(g, L, x) : null;
   if (asleep) {   // 夜潛：白天活動的魚睡在附近礁石的腳下，貼著底不動
     if (spot) { x = spot.x; y = spot.y; }
     init = { ...init, st: 'sleep', asleep: true, home: { x, y, r: 0 }, cruise: undefined, band: undefined, vx: 0, vy: 0 };
   }
   const fit = (inSchool && !asleep) || rnd() < depthFit(s, y);   // 深度不是絕對：範圍外照常態分布的機率出現
-  const ok = !s.parked && activeNow(g, s) && (!asleep || spot) && fitsWater(g, s, x) && fit && y >= topY(s) && y <= SAND_Y;
-  const n = g.cr.length, c = addCreature(g, key, x, y, init);
+  const ok = !s.parked && activeNow(g, s) && (!asleep || spot) && fitsWater(g, L, x) && fit && y >= topY(L) && y <= SAND_Y;
+  const n = g.cr.length, c = addCreature(g, s.key, x, y, { ...init, look: P.look });
   if (asleep) c.cruise = undefined;
   if (ok) { c.cell = curCell; c.lmz = curLm; } else { g.cr.length = n; c.dead = true; }   // 不放：回傳的那隻不在海裡
   return c;
 }
 /** 貼著地面的位置：從 (x, y) 往下放到碰到實心的表面為止；左右 FLOOR_SHIFT 內挑身體底下最平、不壓到珊瑚的地方 */
-function onFloor(g: Game, key: string, x: number, y: number): { x: number; y: number } {
-  const s = SPECIES[SP[key]]; let best = { x, y }, low = Infinity;
-  for (let d = 0; d <= FLOOR_SHIFT; d += 2) for (const q of d ? [x + d, x - d] : [x]) {
-    let v = freeY(g, key, q, y);
-    while (v < SAND_Y && !solidAt(g.seed, q, v + 0.5, s.hw, s.hh)) v += 0.5;
+function onFloor(g: Game, s: Look, x: number, y: number): { x: number; y: number } {
+  let best = { x, y }, low = Infinity;
+  for (let d = 0; d <= FLOOR_SHIFT; d += 2 * U) for (const q of d ? [x + d, x - d] : [x]) {
+    let v = freeY(g, s, q, y);
+    while (v < SAND_Y && !solidAt(g.seed, q, v + U / 2, s.hw, s.hh)) v += U / 2;
     let gap = coralAt(g.seed, q - s.hw, q + s.hw, v - s.hh, v + s.hh) ? 1.5 : 0;   // 珊瑚後面看不清楚：旁邊有一樣平的就換旁邊
-    for (const k of [-s.hw + 1, 0, s.hw - 1]) { let h = 0; while (h < 12 && !solidAt(g.seed, q + k, v + s.hh + h + 0.5, 0.5, 0.5)) h++; gap += h; }   // 身體底下空的有多少
-    if (g.cr.slice(-8).some(o => SPECIES[o.sp].floor && Math.abs(o.x - q) < SPECIES[o.sp].hw + s.hw && Math.abs(o.y - v) < 6)) gap += 4;   // 不跟剛放的同伴疊在一起
+    for (const k of [-s.hw + U, 0, s.hw - U]) { let h = 0; while (h < 12 && !solidAt(g.seed, q + k, v + s.hh + (h + 0.5) * U, U / 2, U / 2)) h++; gap += h; }   // 身體底下空的有多少（一格 U）
+    if (g.cr.slice(-8).some(o => SPECIES[o.sp].floor && Math.abs(o.x - q) < o.hw + s.hw && Math.abs(o.y - v) < 6 * U)) gap += 4;   // 不跟剛放的同伴疊在一起
     if (gap < low) { low = gap; best = { x: q, y: v }; }
   }
   return best;
 }
 /** 不動的：放在指定位置（floor 的貼到地面） */
 const still = (g: Game, key: string, x: number, y: number, init: Partial<Creature> = {}) => {
-  if (SPECIES[SP[key]].floor) ({ x, y } = onFloor(g, key, x, y));
-  return place(g, key, x, freeY(g, key, x, y), init);
+  const P = pick(g, key); x *= U; y *= U;
+  if (P.s.floor) ({ x, y } = onFloor(g, P.L, x, y));
+  return place(g, P, x, freeY(g, P.L, x, y), init);
 };
 /** 住在礁石洞裡的（species 的 den）：在預定位置附近找一面礁石的側面當洞口（朝右、朝左都可以），回傳身體中心；找不到回傳 null。
  *  洞口的條件：後面的礁石夠厚、整個身體的高度都是實心；前面夜潛會露出來的那一段是空的；露出來的那一段底下有東西托著。
  *  朝哪邊不用另外記：畫的時候用 terrain.ts 的 denFace 從地形看出來 */
-export function denSpot(g: Game, key: string, cx: number, cy: number): { x: number; y: number } | null {
-  const s = SPECIES[SP[key]], hh = s.hh, out = denOut(s, true), rock = (x: number, y: number) => denRock(g.seed, x, y);
-  const show = denOut(s, g.night);
-  /** 露出來的那一段有沒有東西擋著：每 2 像素看一次。solidAt 一次看一整塊時每 6 像素才取一點，會漏掉沒對齊的小石塊邊緣（白天和夜潛的寬度不同，取到的點也不同，會一個說空、一個說擋住） */
-  const blocked = (x0: number, y: number, f: number): boolean => { for (let k = 1; k < out; k += 2) if (solidAt(g.seed, x0 + f * k, y, 1, hh)) return true; return false; };
+export function denSpot(g: Game, s: { hw: number; hh: number }, cx: number, cy: number): { x: number; y: number } | null {
+  const hh = s.hh, out = denOut(s.hw, true), rock = (x: number, y: number) => denRock(g.seed, x, y);
+  const show = denOut(s.hw, g.night);
+  /** 露出來的那一段有沒有東西擋著：每 2 格看一次。solidAt 一次看一整塊時每一根礁石才取一點，會漏掉沒對齊的小石塊邊緣（白天和夜潛的寬度不同，取到的點也不同，會一個說空、一個說擋住） */
+  const blocked = (x0: number, y: number, f: number): boolean => { for (let k = U; k < out; k += 2 * U) if (solidAt(g.seed, x0 + f * k, y, U, hh)) return true; return false; };
   let best: { x: number; y: number } | null = null, bd = Infinity;
-  for (let dx = -DEN_SEARCH[0]; dx <= DEN_SEARCH[0]; dx++) for (let dy = -DEN_SEARCH[1]; dy <= DEN_SEARCH[1]; dy++) {
+  for (let dx = -DEN_SEARCH[0]; dx <= DEN_SEARCH[0]; dx += U) for (let dy = -DEN_SEARCH[1]; dy <= DEN_SEARCH[1]; dy += U) {   // 照地形舊圖的格線一格一格找
     const d = Math.hypot(dx, dy); if (d >= bd) continue;
-    const x0 = Math.round(cx + dx), y = Math.round(cy + dy);   // x0：洞口（礁石的邊）
-    if (y - hh < SURFACE_Y + 4) continue;
+    const x0 = Math.round((cx + dx) / U) * U, y = Math.round((cy + dy) / U) * U;   // x0：洞口（礁石的邊）
+    if (y - hh < SURFACE_Y + 4 * U) continue;
     for (const f of [1, -1]) {   // f：頭朝哪邊（1 = 右）
-      if ([1, DEN_WALL / 2, DEN_WALL].some(k => !rock(x0 - f * k, y - hh + 1) || !rock(x0 - f * k, y + hh - 1))) continue;
-      if (floorGap(g.seed, x0 + f * 3, y + hh, 4) > 1) continue;
+      if ([U, DEN_WALL / 2, DEN_WALL].some(k => !rock(x0 - f * k, y - hh + U) || !rock(x0 - f * k, y + hh - U))) continue;
+      if (floorGap(g.seed, x0 + f * 3 * U, y + hh, 4 * U) > U) continue;
       if (blocked(x0, y, f)) continue;
       const x = x0 + f * (show - s.hw);
       if (denFace(g.seed, x, y, s.hw, show) !== f) continue;   // 畫面是用 denFace 從地形看頭朝哪邊的：礁石比牠藏起來的那一段還窄的時候會看反，這種地方不放
@@ -70,49 +80,52 @@ export function denSpot(g: Game, key: string, cx: number, cy: number): { x: numb
 }
 /** 放一隻住在礁石洞裡的；附近沒有合適的礁石側面就不放 */
 function denned(g: Game, key: string, x: number, y: number): Creature | null {
-  const p = denSpot(g, key, x, y);
-  return p ? place(g, key, p.x, p.y) : null;
+  const P = pick(g, key), p = denSpot(g, P.L, x * U, y * U);
+  return p ? place(g, P, p.x, p.y) : null;
 }
 /** 在原地小範圍晃的 */
 function hover(g: Game, key: string, x: number, y: number, r: number): Creature {
-  y = freeY(g, key, x, y);
-  const s = SPECIES[SP[key]], hh = Math.min(s.hh, 8);
-  for (let k = 0; k < 8 && roofGap(g.seed, x, y - hh - r, ROOF_GAP) < ROOF_GAP && !solidAt(g.seed, x, y + 2, Math.min(s.hw, 5), hh); k++) y += 2;   // 離岩頂遠一點
-  return place(g, key, x, y, { home: { x, y, r } });
+  const P = pick(g, key), [hw, hh] = terrainBox(P.L); x *= U; r *= U;
+  y = freeY(g, P.L, x, y * U);
+  for (let k = 0; k < 8 && roofGap(g.seed, x, y - hh - r, ROOF_GAP) < ROOF_GAP && !solidAt(g.seed, x, y + 2 * U, hw, hh); k++) y += 2 * U;   // 離岩頂遠一點
+  return place(g, P, x, y, { home: { x, y, r } });
 }
-/** 朝一個方向巡游的。呼叫時寫的都是往左游（迎面游向往右帶的教練）；教練往左帶的那一局左右相反，才一樣是迎面游過來 */
+/** 朝一個方向巡游的（vx 速度、amp 上下擺多少）。呼叫時寫的都是往左游（迎面游向往右帶的教練）；教練往左帶的那一局左右相反，才一樣是迎面游過來 */
 function cruise(g: Game, key: string, x: number, y: number, vx: number, amp: number, wf: number, init: Partial<Creature> = {}): Creature {
+  const P = pick(g, key); x *= U; vx *= U; amp *= U;
   if (g.way < 0 && curCell !== undefined) {   // 灑飼料引來的（curCell 是空的）本來就兩邊都有，不用反過來
     vx = -vx;
     const mid = (curCell + 0.5) * CELL;
     if (curLm === undefined && Math.abs(x - mid) > CELL / 2) x = 2 * mid - x;   // 放在這一格外面的（多半是大型的）：改放到另一邊，才不會在畫面裡突然出現
   }
-  y = freeY(g, key, x, y);
-  return place(g, key, x, y, { cruise: { vx, amp, wf, by: y }, vx, ...init });
+  y = freeY(g, P.L, x, y * U);
+  return place(g, P, x, y, { cruise: { vx, amp, wf, by: y }, vx, ...init });
 }
-/** 在 (x, y) 附近放下一群同種的魚。每隻都是獨立的個體 */
-export function school(g: Game, key: string, x: number, y: number, n?: number, tight?: number): void {
-  const P = SPECIES[SP[key]].school!;
+/** 在 (x, y) 附近放下一群同種的魚。每隻都是獨立的個體。tight：指定整群散多開 */
+const school = (g: Game, key: string, x: number, y: number, n?: number, tight?: number): void => schoolAt(g, key, x * U, y * U, n, tight === undefined ? undefined : tight * U);
+/** 同上，位置和 tight 是遊戲的像素 */
+export function schoolAt(g: Game, key: string, x: number, y: number, n?: number, tight?: number): void {
+  const S1 = SPECIES[SP[key]], P = S1.school!;
   // 一群幾隻：一般是範圍內平均抽；有 nLog 的（梭魚、傑克魚）是對數常態分布，最常出現的是中位數附近，很大的群機率很低
   n = n ?? (P.nLog ? Math.round(clamp(P.nLog[0] * Math.exp(P.nLog[1] * Math.sqrt(-2 * Math.log(Math.max(1e-9, rnd()))) * Math.cos(6.2832 * rnd())), P.n[0], P.n[1])) : Math.round(rand(P.n[0], P.n[1])));
-  const dlo = topY(SPECIES[SP[key]]), dhi = SAND_Y;
-  if (g.seed < 0 && (y > groundY(g.seed, x) - 6 || groundY(g.seed, x) - SURFACE_Y < 30)) return;   // 岸潛：中心在海床裡，或水深不到 3 公尺：不放魚群
-  if (!activeNow(g, SPECIES[SP[key]])) return;   // 這個時段不出來
-  if (sleepsNow(g, SPECIES[SP[key]])) {   // 夜潛：成群的魚不成群，散開睡在底下，最多 16 隻
+  const dlo = topY(S1), dhi = SAND_Y, shallow = (fx: number): boolean => groundY(g.seed, fx) - SURFACE_Y < 30 * U;   // 水深不到 3 公尺
+  if (g.seed < 0 && (y > groundY(g.seed, x) - 6 * U || shallow(x))) return;   // 岸潛：中心在海床裡，或水太淺：不放魚群
+  if (!activeNow(g, S1)) return;   // 這個時段不出來
+  if (sleepsNow(g, S1)) {   // 夜潛：成群的魚不成群，散開睡在底下，最多 16 隻
     const m = Math.min(n ?? Math.round(rand(P.n[0], P.n[1])), 16);
-    for (let k = 0; k < m; k++) place(g, key, x + rand(-60, 60), y);
+    for (let k = 0; k < m; k++) place(g, pick(g, key), x + rand(-60, 60) * U, y);
     return;
   }
-  if (SPECIES[SP[key]].parked || y < dlo || y > dhi || rnd() >= depthFit(SPECIES[SP[key]], y)) return;   // 暫時不出現的，或整群的中心不在牠常出現的深度：不放
-  const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band: [number, number] = [Math.max(8, dlo, y - spread - 6), Math.min(SAND_Y - 8, dhi, y + spread + 6)];
+  if (S1.parked || y < dlo || y > dhi || rnd() >= depthFit(S1, y)) return;   // 暫時不出現的，或整群的中心不在牠常出現的深度：不放
+  const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band: [number, number] = [Math.max(8 * U, dlo, y - spread - 6 * U), Math.min(SAND_Y - 8 * U, dhi, y + spread + 6 * U)];
   inSchool = true;
   for (let k = 0; k < n; k++) {
-    const fx = x + rand(-spread, spread) * 1.4;
-    if (g.seed < 0 && groundY(g.seed, fx) - SURFACE_Y < 30) continue;   // 岸潛：這一隻的位置水深不到 3 公尺
-    let fy = freeY(g, key, fx, clamp(y + rand(-spread, spread), Math.max(10, dlo), Math.min(dhi, groundY(g.seed, fx) - 4)));
-    for (let k = 0; k < 5 && roofGap(g.seed, fx, fy - 2, ROOF_GAP) < ROOF_GAP && !solidAt(g.seed, fx, fy + 2, Math.min(SPECIES[SP[key]].hw, 5), Math.min(SPECIES[SP[key]].hh, 8)); k++) fy += 2;   // 離岩頂遠一點（底下有空間才往下）
+    const fx = x + rand(-spread, spread) * 1.4, Pk = pick(g, key), [hw, hh] = terrainBox(Pk.L);
+    if (g.seed < 0 && shallow(fx)) continue;   // 岸潛：這一隻的位置水太淺
+    let fy = freeY(g, Pk.L, fx, clamp(y + rand(-spread, spread), Math.max(10 * U, dlo), Math.min(dhi, groundY(g.seed, fx) - 4 * U)));
+    for (let k = 0; k < 5 && roofGap(g.seed, fx, fy - 2 * U, ROOF_GAP) < ROOF_GAP && !solidAt(g.seed, fx, fy + 2 * U, hw, hh); k++) fy += 2 * U;   // 離岩頂遠一點（底下有空間才往下）
     const a = rnd() * 6.28;
-    place(g, key, fx, fy, { vx: Math.cos(a) * P.speed, vy: Math.sin(a) * P.speed * 0.5, band, home: { x, y, r: 0 } });
+    place(g, Pk, fx, fy, { vx: Math.cos(a) * P.speed, vy: Math.sin(a) * P.speed * 0.5, band, home: { x, y, r: 0 } });
   }
   inSchool = false; feeding = false;
 }
@@ -120,14 +133,13 @@ export function school(g: Game, key: string, x: number, y: number, n?: number, t
 const meet = (key: string) => rnd() < RARITY[SPECIES[SP[key]].rare!] / CELLS_PER_DIVE;
 const crowded = (_g: Game, _x: number) => false;   // 不限制一個畫面有幾隻（Ken 2026-12-21）
 
-/** 會成群的魚各自喜歡待在哪裡（回傳深度；null = 這一格不適合） */
+/** 會成群的魚各自喜歡待在哪裡（S0 這一格地面的高度、SY 沙地的高度、g0 底下的礁石多高；回傳深度，null = 這一格不適合。都是生成表的單位） */
 const SCHOOL_AT: Record<string, (S0: number, SY: number, g0: number) => number | null> = {
   bait: (S0, SY, g0) => S0 - rand(25, 85), cuda: (_s, SY) => SY - rand(70, 110), jack: (_s, SY) => SY - rand(70, 105), fusilier: (_s, SY) => SY - rand(60, 110), squid: (_s, SY) => SY - rand(40, 80),
   flying: () => 13, needle: () => 11,
-  golden: (S0, SY, g0) => clamp(S0 - 8, 20, S0 - 4), runner: () => rand(20, 40),
-  macolor: (S0, SY, g0) => (g0 > 8 ? S0 - rand(25, 45) : null), bullethead: (S0, SY, g0) => (g0 > 8 ? S0 - rand(8, 14) : null), fiveline: (S0, SY, g0) => (g0 > 8 ? S0 - rand(12, 22) : null),
-  pcuda: (S0, SY, g0) => clamp(S0 - rand(20, 45), 20, S0 - 10), ycuda: (S0, SY, g0) => clamp(S0 - rand(18, 40), 20, S0 - 8), ecuda: (S0, SY, g0) => clamp(S0 - rand(30, 60), 20, S0 - 10),
-  sgt: (S0, SY, g0) => clamp(S0 - rand(14, 34), 20, S0 - 8), grunt: (S0, SY, g0) => clamp(S0 - rand(12, 28), 20, S0 - 8), tang: (S0, SY, g0) => clamp(S0 - rand(12, 22), 20, S0 - 8),
+  golden: (S0, SY, g0) => clamp(S0 - 8, 20, S0 - 4),
+  bullethead: (S0, SY, g0) => (g0 > 8 ? S0 - rand(8, 14) : null), fiveline: (S0, SY, g0) => (g0 > 8 ? S0 - rand(12, 22) : null),
+  sgt: (S0, SY, g0) => clamp(S0 - rand(14, 34), 20, S0 - 8),
   banner: (S0, SY, g0) => clamp(S0 - rand(22, 40), 20, S0 - 12), unicorn: (S0, SY, g0) => clamp(S0 - rand(25, 50), 20, S0 - 10),
   anthias: (S0, SY, g0) => (g0 > 8 ? S0 - rand(12, 20) : null), snapper: (S0, SY, g0) => (g0 > 8 ? S0 - rand(12, 18) : null), catfish: (S0, SY, g0) => (g0 === 0 ? S0 - 5 : null),
 };
@@ -156,7 +168,7 @@ export function screenSchools(seed: number, seg: number): number {
 }
 
 function spawnLandmark(g: Game, type: string, X: number, r: number): void {
-  const S = floorY(g.seed);   // 大地形站在這一局的平底上（岸潛每一局深度不一樣）
+  const S = floorY(g.seed) / U;   // 大地形站在這一局的平底上（岸潛每一局深度不一樣）
   if (type === 'rocks') {
     still(g, 'octopus', X + 58, S - 61); still(g, 'slug', X + 34, S - 60); hover(g, 'puffer', X + 76, S - 23, 2);
     denned(g, 'moray', X + 124, S - 3);   // 右邊的石腳（下層石頭的側面，高 10 像素）：整堆石頭只有兩邊的石腳夠高、前面又有沙地托著；左邊的石腳是夜潛時章魚睡覺的地方
@@ -175,16 +187,16 @@ function spawnLandmark(g: Game, type: string, X: number, r: number): void {
     hover(g, 'idol', X + 16, S - 34, 4); hover(g, 'idol', X + 24, S - 37, 4); still(g, 'tubeworm', X + 50, S - 43); still(g, 'tubeworm', X + 56, S - 43); still(g, 'crinoid', X + 108, S - 43); still(g, 'leaf', X + 72, S - 43);
   } else if (type === 'cave') {
     if (meet('wtip')) still(g, 'wtip', X + 64, S - 4); denned(g, 'moray', X + 24, S - 3); hover(g, 'lion', X + 44, S - 28, 2); hover(g, 'lion', X + 92, S - 26, 2);
-    school(g, 'grunt', X + 60, S - 16, 9); still(g, 'octopus', X + 70, S - 75); hover(g, 'grouper', X + 104, S - 10, 2); still(g, 'lobster', X + 40, S - 3);
+    still(g, 'octopus', X + 70, S - 75); hover(g, 'grouper', X + 104, S - 10, 2); still(g, 'lobster', X + 40, S - 3);
     school(g, 'glass', X + 64, S - 20, 28, 9);   // 擠在岩拱底下
     school(g, 'soldier', X + 40, S - 26, 7, 6); hover(g, 'bigeye', X + 84, S - 24, 1); still(g, 'shrimp', X + 28, S - 3); hover(g, 'angelb', X + 140, S - 30, 5);
   } else if (type === 'wreck') {
-    school(g, 'grunt', X + 70, S - 66, 11); hover(g, 'lion', X + 78, S - 16, 2); hover(g, 'lion', X + 112, S - 44, 2); hover(g, 'grouper', X + 120, S - 16, 2);
+    hover(g, 'lion', X + 78, S - 16, 2); hover(g, 'lion', X + 112, S - 44, 2); hover(g, 'grouper', X + 120, S - 16, 2);
     hover(g, 'cuttle', X - 12, S - 8, 2); still(g, 'octopus', X + 40, S - 9); hover(g, 'bat', X + 20, S - 52, 3); hover(g, 'bat', X + 34, S - 58, 3); hover(g, 'bat', X + 74, S - 50, 3); school(g, 'bait', X + 70, S - 80, 14);
     if (meet('napo')) cruise(g, 'napo', X + 170, S - 70, -5, 3, 0.5);
     school(g, 'glass', X + 60, S - 18, 26, 7);   // 擠在船艙裡
     hover(g, 'sweetlips', X + 124, S - 20, 1); school(g, 'snapper', X + 75, S - 60, 12);
-    school(g, 'soldier', X + 110, S - 18, 6, 5); hover(g, 'porc', X + 160, S - 14, 3); hover(g, 'emperor', X + 60, S - 50, 4); hover(g, 'cleaner', X + 140, S - 46, 4); still(g, 'squirt', X + 30, S - 39);
+    school(g, 'soldier', X + 110, S - 18, 6, 5); hover(g, 'porc', X + 160, S - 14, 3); hover(g, 'emperor', X + 60, S - 50, 4); hover(g, 'cleaner', X + 140, S - 46, 4); 
   } else {
     hover(g, 'lion', X + 62, S - 34, 2); hover(g, 'cuttle', X + 36, S - 6, 2); hover(g, 'puffer', X + 108, S - 22, 3); still(g, 'slug', X + 40, S - 26);
     school(g, 'sgt', X + 55, S - 58, 6); still(g, 'star', X + 70, S - 2); still(g, 'ray', X + 86, S - 2);
@@ -194,13 +206,15 @@ function spawnLandmark(g: Game, type: string, X: number, r: number): void {
 
 export function spawnCell(g: Game, i: number): void {
   curCell = i; curLm = undefined;
-  const F = feature(g.seed, i), r = rnd(), r2 = rnd(), R = rnd;
-  const S0 = F.gy, top = S0 - F.hgt, cx = i * CELL;
-  const SY = sandY(g.seed, cx + CELL / 2);   // 這一格的沙地高度（岸潛的斜坡上每一格不一樣）
-  if (SY < SHORE_MIN) return;   // 岸潛：陸地和很淺的地方不放生物
+  const F0 = feature(g.seed, i), r = rnd(), r2 = rnd(), R = rnd;
+  // 下面整張表用生成表的單位：F.x 這一格小地形的左邊、S0 地面、top 小地形的頂端、cx 這一格的左邊、SY 沙地
+  const F = { k: F0.k, x: F0.x / U, g0: F0.g0 / U }, S0 = F0.gy / U, top = S0 - F0.hgt / U, cx = i * CELL / U;
+  const SY = sandY(g.seed, (i + 0.5) * CELL) / U;   // 這一格的沙地高度（岸潛的斜坡上每一格不一樣）
+  const free = (key: string, x: number, y: number): number => freeY(g, SPECIES[SP[key]], x * U, y * U) / U, rest = (key: string, x: number): number => restY(g, SPECIES[SP[key]], x * U) / U;
+  if (SY * U < SHORE_MIN) return;   // 岸潛：陸地和很淺的地方不放生物
   if (F.k === 'lm') {   // 大地形上的生物：每個地形只生成一次
-    const L = lmAt(g.seed, cx + 4) || lmAt(g.seed, cx + CELL - 4);
-    if (L && !g.lmDone.has(L.z)) { g.lmDone.add(L.z); curLm = L.z; spawnLandmark(g, L.type, L.x, r); curLm = undefined; }
+    const L = lmAt(g.seed, i * CELL + 4 * U) || lmAt(g.seed, (i + 1) * CELL - 4 * U);
+    if (L && !g.lmDone.has(L.z)) { g.lmDone.add(L.z); curLm = L.z; spawnLandmark(g, L.type, L.x / U, r); curLm = undefined; }
   } else if (F.k === 'rock') {
     if (r < 0.4) still(g, 'slug', F.x + 6, top - 2); else if (r < 0.6) still(g, 'octopus', F.x + 6, top - 3);
     if (r2 < 0.25) still(g, 'urchin', F.x + 17, S0 - 3);
@@ -209,8 +223,7 @@ export function spawnCell(g: Game, i: number): void {
     else if (r2 < 0.7) still(g, 'lobster', F.x + 16, S0 - 3);
     else if (r2 < 0.78) hover(g, 'snake', F.x + 18, S0 - 8, 3);
     else if (r2 < 0.86) still(g, 'scorp', F.x + 6, top - 3);
-    else if (r2 < 0.93) still(g, 'squirt', F.x + 3, top - 3);
-    else still(g, 'crinoid', F.x + 6, top - 3);
+    else if (r2 >= 0.93) still(g, 'crinoid', F.x + 6, top - 3);
   } else if (F.k === 'anem') {
     hover(g, 'clown', F.x + 6, S0 - 13, 5); if (r < 0.4) hover(g, 'clown', F.x + 8, S0 - 17, 4);
     if (r2 < 0.5) { hover(g, 'domino', F.x + 1, S0 - 11, 2); hover(g, 'domino', F.x + 11, S0 - 12, 2); }
@@ -258,7 +271,6 @@ export function spawnCell(g: Game, i: number): void {
     if (R() < 0.12) hover(g, 'farmer', F.x + 12, top - 4, 2);
     if (R() < 0.08) school(g, 'cardinal', F.x + 6, top - 5, undefined, 4);
     if (R() < 0.04) hover(g, 'regal', F.x + 20, top - 9, 4);
-    if (R() < 0.04) hover(g, 'threespot', F.x + 16, top - 12, 4);
     // 第五批：珊瑚旁的
     if (R() < 0.05) { hover(g, 'raccoon', F.x + 8, top - 6, 2); hover(g, 'raccoon', F.x + 13, top - 8, 2); }
     if (R() < 0.05) { hover(g, 'threadfin', F.x + 6, top - 10, 9); hover(g, 'threadfin', F.x + 12, top - 12, 9); }
@@ -271,25 +283,17 @@ export function spawnCell(g: Game, i: number): void {
     if (R() < 0.07) hover(g, 'titan', F.x + 26, top - 12, 4);
     if (R() < 0.05) still(g, 'mantis', F.x + 16, S0 - 2);
     if (R() < 0.04) still(g, 'bluering', F.x + 4, top - 2);
-    if (R() < 0.05) still(g, 'seahare', F.x + 7, top - 2);
-    if (R() < 0.05) still(g, 'flatworm', F.x + 3, top - 1);
     if (R() < 0.03) still(g, 'dancer', F.x + 6, top - 2);
     if (R() < 0.05) still(g, 'cowrie', F.x + 14, S0 - 2);
     if (R() < 0.05) still(g, 'seaapple', F.x + 9, top - 3);
     // 第五批：礁石旁的
     if (R() < 0.025) hover(g, 'coraltrout', F.x + 22, top - 8, 4);
     if (R() < 0.025) hover(g, 'mousegr', F.x + 14, top - 6, 3);
-    if (R() < 0.04) { const n = 3 + Math.floor(R() * 3); for (let k = 0; k < n; k++) hover(g, 'hind', F.x + 4 + k * 8, top - 4 - (k % 2) * 4, 3); }
-    if (R() < 0.04) hover(g, 'coris', F.x + 28, S0 - 5, 6);
-    if (meet('wobbe')) still(g, 'wobbe', F.x + 12, top - 3);
     if (R() < 0.025) hover(g, 'yface', F.x + 18, top - 10, 4);
   } else if (F.k === 'sand' && F.g0 === 0) {
     if (R() < 0.07) { still(g, 'goby', F.x + 20, S0 - 1); still(g, 'pshrimp', F.x + 25, S0 - 1); }
     if (R() < 0.04) still(g, 'cone', F.x + 30, S0 - 2);
-    if (R() < 0.05) still(g, 'seapen', F.x + 34, S0 - 4);
     if (R() < 0.04) cruise(g, 'cornet', F.x, S0 - 8, -5, 1, 0.8);
-    if (R() < 0.12) still(g, 'maskray', F.x + 12, restY(g, 'maskray', F.x + 12));
-    if (meet('wedge')) still(g, 'wedge', F.x + 20, restY(g, 'wedge', F.x + 20));
   }
   // 物種資料裡寫了 spawn 的（第六批開始）：地點對、深度對、擲骰子過了就出現
   for (const s of DATA_SPAWN) {
@@ -301,16 +305,13 @@ export function spawnCell(g: Game, i: number): void {
     if ((W.minY && y0 < W.minY) || (W.maxY && y0 > W.maxY)) continue;
     const n = W.n ? W.n[0] + Math.floor(R() * (W.n[1] - W.n[0] + 1)) : 1;
     for (let k = 0; k < n; k++) {
-      const x = F.x + 6 + k * (s.hw * 2 + 2) + rand(-2, 2), y = y0 - (k % 2) * (s.hh * 2 + 1);
+      const x = F.x + 6 + k * (s.hw * 2 / U + 2) + rand(-2, 2), y = y0 - (k % 2) * (s.hh * 2 / U + 1);
       if (s.den) denned(g, s.key, x, y); else if (s.move === 'still') still(g, s.key, x, y); else if (s.move === 'cruise') cruise(g, s.key, x + 40, y, -8, 2, 0.6); else hover(g, s.key, x, y, W.r ?? 3);
     }
   }
   // 水層裡的：跟海床格子無關，照機率出現
-  if (g.seed < 0 && rnd() > SY / SAND_Y) return;   // 岸潛的斜坡：水有多深就照比例出現，淺處的水層才不會擠滿
-  const room = !crowded(g, cx);
-  if (room) {
-  }
-  if (R() < 0.03) cruise(g, 'trumpet', cx + 10, clamp(S0 - rand(8, 20), 20, S0 - 6), -4, 1, 0.8);
+  if (g.seed < 0 && rnd() > SY * U / SAND_Y) return;   // 岸潛的斜坡：水有多深就照比例出現，淺處的水層才不會擠滿
+    if (R() < 0.03) cruise(g, 'trumpet', cx + 10, clamp(S0 - rand(8, 20), 20, S0 - 6), -4, 1, 0.8);
   if (rnd() < 0.025) cruise(g, 'bcuda', cx + 60, rand(24, 56), -8, 2, 0.6, { pcd: rand(2, 6) });   // 巴拉金梭魚：單獨在上層水巡游
   // 第五批：水層裡的
   if (R() < 0.03) cruise(g, 'bluefin', cx + 60, clamp(S0 - rand(20, 60), 24, S0 - 8), -12, 2, 0.6, { pcd: rand(2, 6) });
@@ -324,8 +325,6 @@ export function spawnCell(g: Game, i: number): void {
   if (meet('humpback')) cruise(g, 'humpback', cx + 140, rand(34, 50), -10, 2, 0.25);
   if (meet('sperm')) cruise(g, 'sperm', cx + 140, rand(40, 60), -8, 2, 0.25);
   if (meet('orca')) school(g, 'orca', cx + 80, rand(22, 40));
-  if (room) {
-  }
   if (!full) {   // 這個畫面寬的海底有幾群魚（常態分布），其中落在這一格的就放
     const seg = Math.floor(i / SCREEN_CELLS), keys = zoneSchools(g.seed, cx);
     for (let k = 0, n = screenSchools(g.seed, seg); k < n; k++) {
@@ -334,13 +333,13 @@ export function spawnCell(g: Game, i: number): void {
       for (let t = 0; t < keys.length; t++) {   // 抽到的魚種不適合這一格（棲地或深度不對）就換下一種
         const key = keys[(j + t) % keys.length], y = SCHOOL_AT[key](S0, SY, F.g0);
         if (y === null || !activeNow(g, SPECIES[SP[key]])) continue;
-        if (depthFit(SPECIES[SP[key]], y) < 0.05) continue;
+        if (depthFit(SPECIES[SP[key]], y * U) < 0.05) continue;
         school(g, key, cx + 20, y, undefined, TIGHT[key]); break;
       }
     }
   }
   // 稀有的生物照稀有度出現，不受「這一帶夠多了」限制
-  for (const key of ['wtip', 'nurse', 'zebra', 'hawksbill']) if (meet(key) && (key !== 'hawksbill' || F.g0 > 0)) still(g, key, cx + 20, restY(g, key, cx + 20));
+  for (const key of ['wtip', 'nurse', 'zebra', 'hawksbill']) if (meet(key) && (key !== 'hawksbill' || F.g0 > 0)) still(g, key, cx + 20, rest(key, cx + 20));
   if (meet('dolphin')) school(g, 'dolphin', cx + 40, rand(16, 30));
   if (meet('tuna')) school(g, 'tuna', cx + 40, rand(30, 75));
   if (meet('hammer')) school(g, 'hammer', cx + 60, rand(35, 80));
@@ -349,8 +348,8 @@ export function spawnCell(g: Game, i: number): void {
   if (meet('sail')) cruise(g, 'sail', cx + 60, rand(18, 50), -26, 2, 0.6, { pcd: rand(2, 6) });
   if (meet('whale')) { const y = rand(22, 44); cruise(g, 'whale', cx + 60, y, -9, 2, 0.4); cruise(g, 'remora', cx + 50, y + 10, -10, 1, 0.8); if (R() < 0.5) cruise(g, 'remora', cx + 70, y + 10, -10, 1, 0.8); }
   if (meet('bluewhale')) { const y = rand(34, 52); cruise(g, 'bluewhale', cx + 160, y, -11, 2, 0.25); }
-  if (!full && R() < 0.02) beginBreath(g, still(g, 'snake', cx + 10, freeY(g, 'snake', cx + 10, S0 - 8)));       // 上水面換氣的海蛇
-  if (!full && R() < 0.05) beginBreath(g, still(g, 'turtle', cx + 20, freeY(g, 'turtle', cx + 20, S0 - 8)));     // 上水面換氣的海龜
+  if (!full && R() < 0.02) beginBreath(g, still(g, 'snake', cx + 10, free('snake', cx + 10, S0 - 8)));       // 上水面換氣的海蛇
+  if (!full && R() < 0.05) beginBreath(g, still(g, 'turtle', cx + 20, free('turtle', cx + 20, S0 - 8)));     // 上水面換氣的海龜
   if (!full && R() < 0.07) cruise(g, 'jelly', cx + 20, SY - rand(35, 100), -2, 6, 0.8);
   if (meet('manta')) { const y = SY - rand(75, 110); cruise(g, 'manta', cx + 40, y, -16, 3, 0.8); if (R() < 0.6) cruise(g, 'remora', cx + 44, y + 5, -16, 1, 0.8); }
   if (meet('bump')) { const n = 5 + Math.floor(R() * 5); for (let k = 0; k < n; k++) cruise(g, 'bump', cx + k * 20, S0 - 13 - (k % 3) * 7, -5, 0.5, 1.6); }   // 隆頭鸚哥成群出現
@@ -373,17 +372,18 @@ export function spawnAround(g: Game): void {
 
 /** 安全停留：教練灑飼料。飼料的味道把遠處的魚引過來；魚聚多了，礁鯊也可能跟來獵食 */
 export function feedArrivals(g: Game): void {
-  const c = g.coach; curCell = undefined; curLm = undefined;
+  const c = g.coach, cx = c.x / U, cy = c.y / U; curCell = undefined; curLm = undefined;   // 這裡也是生成表的單位
   inSchool = true; feeding = true;   // 被飼料引來的魚是從別的地方游過來的，不擲深度的骰子
-  const N = g.night;   // 夜潛：來的是夜行性的天竺鯛、金鱗魚、大眼鯛
+  const N = g.night;   // 夜潛：來的是夜行性的天竺鯛、金鱗魚
+  const put = (key: string, x: number, y: number, init: Partial<Creature>): void => { const P = pick(g, key); place(g, P, x * U, freeY(g, P.L, x * U, y * U), init); };
   for (let i = 0; i < FEED_FISH; i++) {
-    const side = i % 2 ? 1 : -1, x = c.x + side * rand(130, 200), y = clamp(c.y + rand(-30, 45), 8, Math.min(SAND_Y - 10, groundY(g.seed, x) - 6));
-    if (i < 10) place(g, N ? (i < 6 ? 'cardinal' : 'soldier') : i < 6 ? 'sgt' : 'grunt', x, freeY(g, 'sgt', x, y), { vx: -side * 12, home: { x: c.x, y: c.y + 10, r: 0 } });
-    else place(g, N ? 'bigeye' : 'bfly', x, freeY(g, 'bfly', x, y), { st: 'return', tx: c.x + rand(-30, 30), ty: c.y + rand(-8, 26), rs: 55, feed: rand(0.6, 2), home: { x, y, r: 2 } });
+    const side = i % 2 ? 1 : -1, x = cx + side * rand(130, 200), y = clamp(cy + rand(-30, 45), 8, Math.min(SAND_Y / U - 10, groundY(g.seed, x * U) / U - 6));
+    if (i < 10) put(N ? (i < 6 ? 'cardinal' : 'soldier') : 'sgt', x, y, { vx: -side * 12 * U, home: { x: c.x, y: c.y + 10 * U, r: 0 } });
+    else put(N ? 'bigeye' : 'bfly', x, y, { st: 'return', tx: c.x + rand(-30, 30) * U, ty: c.y + rand(-8, 26) * U, rs: 55 * U, feed: rand(0.6, 2), home: { x: x * U, y: y * U, r: 2 * U } });
   }
   if (rnd() < FEED_SHARK_P) {
     const side = rnd() < 0.5 ? 1 : -1;
-    cruise(g, rnd() < 0.5 ? 'btip' : 'grey', c.x + side * rand(230, 290), clamp(c.y + rand(10, 40), 14, Math.min(SAND_Y - 20, groundY(g.seed, c.x) - 10)), -side * 16, 2, 0.7, { pcd: rand(3, 6) });
+    cruise(g, rnd() < 0.5 ? 'btip' : 'grey', cx + side * rand(230, 290), clamp(cy + rand(10, 40), 14, Math.min(SAND_Y / U - 20, groundY(g.seed, c.x) / U - 10)), -side * 16, 2, 0.7, { pcd: rand(3, 6) });
   }
   inSchool = false; feeding = false;
 }

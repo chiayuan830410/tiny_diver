@@ -1,0 +1,73 @@
+{
+ "key": "btip",
+ "name": "汙翅真鯊",
+ "sci": "Carcharhinus melanopterus",
+ "lengthCm": 124.0,
+ "lengthKind": "max×0.62",
+ "targetLong": 52,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.13,
+  "wording": "這一種沒查到。同屬 Carcharhinus obsolerus 三隻：軀幹高 12.5、12.8、13.0% TL",
+  "measuredAt": "trunk",
+  "lengthMeasure": "TL",
+  "level": "genus",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6314596"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 124.0,
+   "rows": [
+    "................................k...................",
+    "kk..............................kw..................",
+    ".kgg............................wgg.................",
+    "..kggg.........................gggg.................",
+    "...kggg........................ggggg................",
+    "....kgggg.....................ggdddddddddd..........",
+    ".....kggggg.......k.....dddddddddddddddddddddddd....",
+    "......gggggg.....dddddddddddddddgggggggdgddddddkwdd.",
+    ".......ggggggggggggggggwwwgggggggggggggdgdgdgggkkggg",
+    "........gggggggggggggwwwwwwwwwwwggggwwwdwdwdwwwddddw",
+    "........gggg.....ggwwwwwwwwwwwwwwwwwwwwwwwwwwwww....",
+    "........ggg.......gg....ggwwwwwwwwwwwwgggwww........",
+    ".......kg.........k.....ggg..........ggg............",
+    ".........................k...........ggg............",
+    "....................................ggg.............",
+    "....................................kg..............",
+    "...................................k................"
+   ],
+   "pal": {
+    "g": "#a89a80",
+    "d": "#84765e",
+    "w": "#f8f4ea",
+    "k": "#1a1714"
+   },
+   "cells": [
+    52,
+    17
+   ],
+   "gamePx": [
+    156,
+    51
+   ],
+   "hw": 78.0,
+   "hh": 25.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6314596"
+ ],
+ "changed": "整隻重畫。短圓吻、黃褐灰、鰭尖黑、第一背鰭黑尖下有白、體側白帶。",
+ "unsure": "體高用同屬另一種的數字。"
+}

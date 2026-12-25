@@ -1,0 +1,101 @@
+{
+ "key": "stonefish",
+ "name": "玫瑰毒鮋",
+ "sci": "Synanceia verrucosa",
+ "lengthCm": 27,
+ "lengthKind": "common",
+ "targetLong": 11,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.428,
+  "wording": "body depth 40.6-43.0% SL，平均 42.8%（3 隻）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://ejournal.brin.go.id/berita_biologi/article/download/8943/10455/37388"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "灰褐色型",
+   "kind": "main",
+   "lengthCm": 27,
+   "rows": [
+    "....n.m.n..",
+    "..mnnnmnnk.",
+    "tnnynnmnnnt",
+    "tmnnmnfffnt",
+    ".tnnmfffff."
+   ],
+   "pal": {
+    "n": "#7a6a5a",
+    "m": "#a85a4a",
+    "y": "#d0a450",
+    "f": "#a08c74",
+    "t": "#54463a",
+    "k": "#0c0808"
+   },
+   "cells": [
+    11,
+    5
+   ],
+   "gamePx": [
+    33,
+    15
+   ],
+   "hw": 16.5,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "orange",
+   "name": "橘色型",
+   "kind": "morphs",
+   "lengthCm": 27,
+   "rows": [
+    "....n.m.n..",
+    "..mnnnmnnk.",
+    "tnnynnmnnnt",
+    "tmnnmnfffnt",
+    ".tnnmfffff."
+   ],
+   "pal": {
+    "n": "#c0703c",
+    "m": "#8a4428",
+    "y": "#eab058",
+    "f": "#d8985c",
+    "t": "#94502c",
+    "k": "#0c0808"
+   },
+   "cells": [
+    11,
+    5
+   ],
+   "gamePx": [
+    33,
+    15
+   ],
+   "hw": 16.5,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://ejournal.brin.go.id/berita_biologi/article/download/8943/10455/37388",
+  "https://fishbase.se/physiology/Synanceia_verrucosa",
+  "https://www.fishbase.se/summary/Synanceia-verrucosa.html",
+  "https://fishesofaustralia.net.au/home/species/3341"
+ ],
+ "changed": "體長修正後重畫：24.8 公分／10 格 → 27 公分／11 格。改用來源寫的常見全長 27（原本是最大 × 0.62）。（前一版的說明：一團凹凸不平的石頭：背上三根短棘、眼睛在頭頂、大扇形胸鰭貼地。）",
+ "unsure": "最大 40 公分，FishBase 標標準體長、澳洲魚類資料庫標全長，兩邊不一致。"
+}

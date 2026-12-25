@@ -1,0 +1,71 @@
+{
+ "key": "octopus",
+ "name": "藍章",
+ "sci": "Octopus cyanea",
+ "lengthCm": 30,
+ "lengthKind": "common",
+ "lengthStated": 30,
+ "targetLong": 13,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": null,
+  "wording": "外套膜長到 160 毫米、腕長是外套膜的 3～5 倍；坐著時的高度沒查到，圖的高寬是估計",
+  "measuredAt": "",
+  "lengthMeasure": "外套膜長",
+  "level": "estimate",
+  "source": "https://calico-prod.museumsvictoria.com.au/media/4926/jmmv19925314.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成體",
+   "kind": "main",
+   "lengthCm": 30,
+   "rows": [
+    "..bbbbb......",
+    ".bbpbbbb.bb..",
+    ".bbbbbpbbwkb.",
+    ".bpbbbbbbkkb.",
+    ".dbbbpbbbbbb.",
+    "..dbbbbbbbd..",
+    "..bbbdbbdbbb.",
+    "bbbbdbbbdbbbb",
+    "bdbpdbpdbpbdb",
+    "bb.bpb.bpb.bb"
+   ],
+   "pal": {
+    "b": "#a0603e",
+    "d": "#5e3828",
+    "p": "#d8a880",
+    "w": "#ffffff",
+    "k": "#0c0808"
+   },
+   "cells": [
+    13,
+    10
+   ],
+   "gamePx": [
+    39,
+    30
+   ],
+   "floored": false,
+   "hw": 19.5,
+   "hh": 15.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [
+  "雄性求偶變暗、瞬間變色：沒有固定樣子可畫"
+ ],
+ "sources": [
+  "https://calico-prod.museumsvictoria.com.au/media/4926/jmmv19925314.pdf",
+  "https://animaldiversity.org/accounts/Octopus_cyanea/",
+  "https://en.wikipedia.org/wiki/Octopus_cyanea"
+ ],
+ "changed": "體長修正後重畫：13.64 公分／8 格 → 30 公分／13 格。外套膜長改成整隻坐著的寬度 30；姿勢改成白天坐在洞口、腕捲在身體下面和兩旁。（前一版的說明：外套膜在左上、頭和眼在右、腕往下捲。）",
+ "unsure": "30 公分是整隻坐著、腕捲著的寬度，從外套膜推算的，倍數只有目測；坐姿的高度沒有來源。"
+}

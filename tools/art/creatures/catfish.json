@@ -1,0 +1,93 @@
+{
+ "key": "catfish",
+ "name": "線紋鰻鯰",
+ "sci": "Plotosus lineatus",
+ "lengthCm": 25,
+ "lengthKind": "common",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.15,
+  "wording": "第一背鰭起點的體高 usually greater than 15% of SL（只有下限）",
+  "measuredAt": "第一背鰭起點",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fao.org/4/x2401e/x2401e37.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "條紋鮮明的樣子（遊戲裡的鯰球）",
+   "kind": "main",
+   "lengthCm": 25,
+   "rows": [
+    "...yyyyyy.",
+    "kkkkkkkkek",
+    "...yyyyy.b"
+   ],
+   "pal": {
+    "k": "#3a2c22",
+    "y": "#f4e070",
+    "b": "#d8c8a0",
+    "e": "#ffffff"
+   },
+   "cells": [
+    10,
+    3
+   ],
+   "gamePx": [
+    30,
+    9
+   ],
+   "hw": 15.0,
+   "hh": 4.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "large-adult",
+   "name": "大型成魚（條紋變淡）",
+   "kind": "age",
+   "lengthCm": 25,
+   "rows": [
+    "...yyyyyy.",
+    "kkkkkkkkek",
+    "...yyyyy.b"
+   ],
+   "pal": {
+    "k": "#5e4e40",
+    "y": "#9a876c",
+    "b": "#c8bca8",
+    "e": "#ffffff"
+   },
+   "cells": [
+    10,
+    3
+   ],
+   "gamePx": [
+    30,
+    9
+   ],
+   "hw": 15.0,
+   "hh": 4.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "來源沒寫多大開始變淡，先照主圖的身長"
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.fao.org/4/x2401e/x2401e37.pdf",
+  "https://www.fishbase.se/summary/Plotosus-lineatus.html",
+  "https://fishesofaustralia.net.au/home/species/2766",
+  "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Libong/data/p010_01b.html"
+ ],
+ "changed": "頭粗尾細，深褐身體上下各一條淡黃縱線，尾巴收成一格，嘴邊一格鬍鬚。",
+ "unsure": "遊戲裡是幼魚的鯰球，但沒查到球裡幼魚的身長，主圖照規則用常見體長 25 公分，球裡的幼魚實際應該更小。身體畫了 3 格（資料只寫大於 15%），因為兩條紋加中間深色要 3 格才放得下，偏粗。"
+}

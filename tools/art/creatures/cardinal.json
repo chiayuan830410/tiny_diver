@@ -1,0 +1,72 @@
+{
+ "key": "cardinal",
+ "name": "絲鰭圓天竺鯛",
+ "sci": "Sphaeramia nematoptera",
+ "lengthCm": 5.27,
+ "lengthKind": "max",
+ "lengthSource": "src/sizes.ts",
+ "lengthNote": "最大 8.5 公分 × 0.62",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.526,
+  "wording": "greatest depth of body 1.8-2.0 in SL（取中間值）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/physiology/Sphaeramia_nematoptera"
+ },
+ "drawnBody": {
+  "height": 4,
+  "length": 7,
+  "ratio": 0.57
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 5.27,
+   "rows": [
+    ".s.kk...",
+    "s.sskyy.",
+    "sosokyey",
+    "sosskyyy",
+    "s.sokyy.",
+    ".s.kk..."
+   ],
+   "pal": {
+    "y": "#f0e060",
+    "k": "#3c2820",
+    "s": "#ece4d4",
+    "o": "#a04c5c",
+    "e": "#e0301c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/physiology/Sphaeramia_nematoptera"
+ ],
+ "repoSources": [
+  "https://fishesofaustralia.net.au/home/species/4237"
+ ],
+ "changed": "黃頭、紅眼、深褐寬帶、後半淡色帶紅褐圓點，尾巴分叉。",
+ "unsure": "沒有。",
+ "skipped": []
+}

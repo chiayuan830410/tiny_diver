@@ -1,0 +1,66 @@
+{
+ "key": "picasso",
+ "name": "尖吻棘魨",
+ "sci": "Rhinecanthus aculeatus",
+ "lengthCm": 18.6,
+ "lengthKind": "max×0.62",
+ "lengthStated": 30,
+ "targetLong": 8,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.476,
+  "wording": "同屬的 Rhinecanthus abyssus：體高是標準體長的 1/2.1；本種沒查到",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "genus",
+  "source": "https://www.kahaku.go.jp/research/publication/zoology/download/37_4/BNMNS_A370407.pdf",
+  "drawnBodyCells": 3
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 18.6,
+   "rows": [
+    ".ssn....",
+    ".nsnbss.",
+    "tknnnyyy",
+    ".nwnwww.",
+    "..w.w..."
+   ],
+   "pal": {
+    "s": "#d8cca8",
+    "w": "#f8f4e8",
+    "n": "#4a342a",
+    "b": "#3f8fe0",
+    "y": "#f4c430",
+    "k": "#141214",
+    "t": "#c8c0a8"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": false,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.kahaku.go.jp/research/publication/zoology/download/37_4/BNMNS_A370407.pdf",
+  "https://fishesofaustralia.net.au/home/species/769"
+ ],
+ "changed": "黃色的吻帶、眼上的藍、斜的褐帶。",
+ "unsure": "FishBase 本種的比例頁兩次都連不上，所以用同屬的。最大體長 Fishes of Australia 25 公分，FishBase 30 公分。"
+}

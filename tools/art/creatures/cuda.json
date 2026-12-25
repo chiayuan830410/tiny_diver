@@ -1,0 +1,72 @@
+{
+ "key": "cuda",
+ "name": "暗鰭金梭魚",
+ "sci": "Sphyraena qenie",
+ "lengthCm": 80.0,
+ "lengthKind": "common",
+ "targetLong": 33,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.144,
+  "wording": "體高 6.0–7.9 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://fishbase.se/physiology/Sphyraena_qenie"
+ },
+ "drawnBody": [
+  4,
+  28
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 80.0,
+   "rows": [
+    "k.................k..............",
+    "kk........k......kk..............",
+    ".kk......kkkdbbdbbdbbdbbd........",
+    "..kkkbbbbdssdssdssdssdssdbehss...",
+    "...kkssssdssdssdssdssdssdseessssd",
+    "..kkk..wwwwwwwwwwwwwwwwwwwwwwwkk.",
+    ".kk......kkk.....................",
+    "kk.......k.......................",
+    "k................................"
+   ],
+   "pal": {
+    "s": "#c4d0dc",
+    "b": "#74889c",
+    "w": "#f4f7fa",
+    "d": "#546478",
+    "k": "#28303a",
+    "e": "#080808",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    33,
+    9
+   ],
+   "gamePx": [
+    99,
+    27
+   ],
+   "hw": 49.5,
+   "hh": 13.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://fishbase.se/physiology/Sphyraena_qenie",
+  "https://www.fishbase.se/summary/7939"
+ ],
+ "changed": "重畫：身體變瘦，深色橫紋、黑尾巴。",
+ "unsure": "",
+ "skipped": []
+}

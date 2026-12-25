@@ -1,0 +1,108 @@
+{
+ "key": "coraltrout",
+ "name": "花斑刺鰓鮨",
+ "sci": "Plectropomus leopardus",
+ "lengthCm": 43,
+ "lengthKind": "common",
+ "targetLong": 18,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.31,
+  "wording": "greatest body depth 2.9–3.6 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Plectropomus-leopardus.html"
+ },
+ "looks": [
+  {
+   "id": "olive-brown",
+   "name": "橄欖褐型",
+   "kind": "main",
+   "lengthCm": 43,
+   "rows": [
+    "......dddddddd....",
+    "dd..aabaaabaaaa...",
+    "dddbaaaabaaabkwa..",
+    ".ddaabaaaabaakkaa.",
+    "ddabaaabaaabaaaall",
+    "dd..abaaaballlll..",
+    ".....ddd....dd...."
+   ],
+   "pal": {
+    "a": "#8c8854",
+    "d": "#625e3a",
+    "b": "#58b4ff",
+    "l": "#c4bc98",
+    "k": "#0c0808",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    18,
+    7
+   ],
+   "gamePx": [
+    54,
+    21
+   ],
+   "hw": 27.0,
+   "hh": 10.5,
+   "floored": false
+  },
+  {
+   "id": "main",
+   "name": "橘紅色、滿身藍點",
+   "kind": "morphs",
+   "lengthCm": 43,
+   "rows": [
+    "......dddddddd....",
+    "dd..aabaaabaaaa...",
+    "dddbaaaabaaabkwa..",
+    ".ddaabaaaabaakkaa.",
+    "ddabaaabaaabaaaall",
+    "dd..abaaaballlll..",
+    ".....ddd....dd...."
+   ],
+   "pal": {
+    "a": "#e4543a",
+    "d": "#b03824",
+    "b": "#58b4ff",
+    "l": "#f4a890",
+    "k": "#0c0808",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    18,
+    7
+   ],
+   "gamePx": [
+    54,
+    21
+   ],
+   "hw": 27.0,
+   "hh": 10.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Plectropomus-leopardus.html",
+  "https://fishesofaustralia.net.au/home/species/4518"
+ ],
+ "changed": "體長修正後重畫：35.0 公分／15 格 → 43 公分／18 格。標準體長 35 換成全長 43。（前一版的說明：重畫：身體瘦長、藍點錯開、淡色下巴。）｜2026-12-25：主要樣子換成最常見的「橄欖褐型」，原本的「橘紅色、滿身藍點」改成次要樣子（morphs）；圖沒有重畫，樣子的 id 不變。",
+ "unsure": "43 公分是由常見標準體長 35 換算的全長。藍點真實很小，一格已經偏大。",
+ "skipped": [
+  {
+   "look": "幼魚（褐色、一條白縱帶）",
+   "reason": "樣子清單沒有列。FishBase 寫 5 公分以下是這個樣子，要的話可以補"
+  }
+ ]
+}

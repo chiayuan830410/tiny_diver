@@ -1,0 +1,109 @@
+{
+ "key": "saddle",
+ "name": "鞍斑雙鋸魚",
+ "sci": "Amphiprion polymnus",
+ "lengthCm": 8.06,
+ "lengthKind": "max",
+ "sizeTableCm": 13,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.334,
+  "wording": "FishBase 照片量測（1 隻）：體高是全長的 33.4%",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://fishbase.se/physiology/MorphMetSummaryV2.php?picname=Ampol_u3.jpg&genusname=Amphiprion&speciesname=polymnus&id=8086",
+  "targetCells": 1.7,
+  "drawnCells": 2
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "鏽橘色型",
+   "kind": "main",
+   "lengthCm": 8.06,
+   "rows": [
+    "..wwoo..",
+    "w.wwowko",
+    "ttooowoo",
+    "w.ooowo.",
+    "...o.o.."
+   ],
+   "pal": {
+    "o": "#f07c20",
+    "w": "#ffffff",
+    "t": "#38281e",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "dark",
+   "name": "深褐色型",
+   "kind": "morphs",
+   "lengthCm": 8.06,
+   "rows": [
+    "..wwbb..",
+    "t.wwbwko",
+    "ttbbbwoo",
+    "t.bbbwo.",
+    "...o.o.."
+   ],
+   "pal": {
+    "b": "#54382a",
+    "w": "#ffffff",
+    "t": "#ffb43c",
+    "o": "#ff9430",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://fishbase.se/physiology/MorphMetSummaryV2.php?picname=Ampol_u3.jpg&genusname=Amphiprion&speciesname=polymnus&id=8086",
+  "https://fishesofaustralia.net.au/home/species/318",
+  "https://fishbase.se/physiology/Amphiprion_polymnus"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Amphiprion_polymnus"
+ ],
+ "changed": "主圖從深褐色型換成鏽橘色型，因為澳洲魚類資料庫寫橘色型比較常見；深褐色型留作另一個樣子。白鞍斑只在背側。",
+ "unsure": "要不要換主圖請 Ken 決定：只有一個（澳洲的）來源寫哪一型常見，台灣一帶沒查到。尾鰭的白邊畫不下。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 2.7,
+  "depthDrawnCells": 3,
+  "changed": "白色大鞍斑從背鰭蓋到體側上半，眼後一條白帶；鏽橘型深色尾有白邊，深褐型橘臉黃尾。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

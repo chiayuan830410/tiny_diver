@@ -1,0 +1,98 @@
+{
+ "key": "ray",
+ "name": "藍斑條尾魟",
+ "sci": "Taeniura lymma",
+ "lengthCm": 43.4,
+ "lengthKind": "max×0.62",
+ "targetLong": 18,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": null,
+  "wording": "沒查到厚度；只查到盤是 oval, elongated、尾巴約盤長的 1.5 倍。盤厚約盤長的 1/3～1/2 是估計",
+  "measuredAt": "盤最厚處",
+  "lengthMeasure": "盤長",
+  "level": "estimate",
+  "source": "https://en.wikipedia.org/wiki/Bluespotted_ribbontail_ray"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "黃褐色型",
+   "kind": "main",
+   "lengthCm": 43.4,
+   "rows": [
+    ".............ek...",
+    "..........sbssbss.",
+    ".....ttttsssbsssbs",
+    ".tbbbbbbbsbsssbsss",
+    "tttttt...tttttttt."
+   ],
+   "pal": {
+    "s": "#b0945c",
+    "b": "#3d8bff",
+    "e": "#ffe640",
+    "t": "#7a6843",
+    "k": "#101010"
+   },
+   "cells": [
+    18,
+    5
+   ],
+   "gamePx": [
+    54,
+    15
+   ],
+   "hw": 27.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "grey-brown",
+   "name": "灰褐色型",
+   "kind": "morphs",
+   "lengthCm": 43.4,
+   "rows": [
+    ".............ek...",
+    "..........sbssbss.",
+    ".....ttttsssbsssbs",
+    ".tbbbbbbbsbsssbsss",
+    "tttttt...tttttttt."
+   ],
+   "pal": {
+    "s": "#948e84",
+    "b": "#3d8bff",
+    "e": "#ffe640",
+    "t": "#6a665e",
+    "k": "#101010"
+   },
+   "cells": [
+    18,
+    5
+   ],
+   "gamePx": [
+    54,
+    15
+   ],
+   "hw": 27.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Bluespotted_ribbontail_ray",
+  "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bluespotted-ribbontail-ray",
+  "https://www.fishbase.se/summary/Taeniura-lymma.html"
+ ],
+ "changed": "體長修正後重畫：21.7 公分／9 格 → 43.4 公分／18 格。盤寬改成含尾巴的全長（最大 70 公分 × 0.62）；盤約佔一半，尾巴補到一半長。（前一版的說明：改成趴在沙上的側面：扁盤、亮藍圓點、凸起的黃眼睛、尾巴有藍色縱線。）",
+ "unsure": "盤厚是估計。尾巴照資料要約盤長的 1.5 倍，這裡畫得比較短。另外還有橄欖綠、紅褐底色，清單沒列，沒畫。"
+}

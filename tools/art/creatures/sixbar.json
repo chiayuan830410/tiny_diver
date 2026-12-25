@@ -1,0 +1,107 @@
+{
+ "key": "sixbar",
+ "name": "六帶蓋刺魚",
+ "sci": "Pomacanthus sexstriatus",
+ "lengthCm": 28.52,
+ "lengthKind": "max",
+ "targetLong": 12,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.56,
+  "wording": "Body depth 1.7–1.9 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://fishbase.mnhn.fr/physiology/Pomacanthus_sexstriatus"
+ },
+ "drawnBody": [
+  7,
+  11
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 28.52,
+   "rows": [
+    "..nnynn.....",
+    ".ynyynyyw...",
+    "bynyynyywk..",
+    "nynyynywewk.",
+    "nynyynywkkkk",
+    "bynyynywkkk.",
+    ".ynyynyywk..",
+    ".ynyynyyw...",
+    "..nnynn....."
+   ],
+   "pal": {
+    "y": "#dcb868",
+    "n": "#5a4430",
+    "k": "#3c2c2c",
+    "w": "#ffffff",
+    "b": "#3c78e8",
+    "e": "#0a0a0c"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    12,
+    9
+   ],
+   "gamePx": [
+    36,
+    27
+   ],
+   "hw": 18.0,
+   "hh": 13.5,
+   "floored": false
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（藍黑底白帶）",
+   "kind": "age",
+   "lengthCm": 8,
+   "rows": [
+    "..nwnn..",
+    "b.nwnwf.",
+    "nnnwnwkf",
+    "nnnwnwff",
+    "b.nwnwf.",
+    "..bwbb.."
+   ],
+   "pal": {
+    "n": "#1c2858",
+    "w": "#f4f8ff",
+    "b": "#3a84f0",
+    "k": "#05060f",
+    "f": "#34489a"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "8 公分是開始變成魚色的長度，等於幼魚色的上限；沒查到更典型的長度。不到 8 格，用保底",
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "hw": 12.0,
+   "hh": 9.0,
+   "floored": true
+  }
+ ],
+ "sources": [
+  "https://fishbase.mnhn.fr/physiology/Pomacanthus_sexstriatus",
+  "https://researchonline.jcu.edu.au/1280/2/02whole.pdf"
+ ],
+ "changed": "重畫：黃褐底深色橫帶、黑頭加白線、藍點鰭緣。藍黑底白帶的幼魚重畫成 8×6 格：兩條白帶、鰭緣藍色；臉調淡一階，眼睛才看得見。",
+ "unsure": "12 格寬放不下六條橫帶，只畫四條。幼魚用的是開始變色的長度，偏大；換算不到 8 格，用保底 8 格，在遊戲裡會比真實比例大；很多條細白帶簡化成兩條。",
+ "skipped": []
+}

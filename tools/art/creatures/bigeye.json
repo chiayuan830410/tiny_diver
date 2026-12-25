@@ -1,0 +1,74 @@
+{
+ "key": "bigeye",
+ "name": "寶石大眼鯛",
+ "sci": "Priacanthus hamrur",
+ "lengthCm": 40.0,
+ "lengthKind": "common",
+ "targetLong": 17,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.37,
+  "wording": "body depth 2.5–2.9 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Priacanthus-hamrur.html"
+ },
+ "drawnBody": [
+  5,
+  14
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "全身紅色",
+   "kind": "main",
+   "lengthCm": 40.0,
+   "rows": [
+    ".....dddddd......",
+    "d...rrrrrrriirr..",
+    "ddrrrrrrrrrikwir.",
+    ".drrrrrrrrrikkirm",
+    "dd.rrrrrrrrriirr.",
+    "d....ssssssssss..",
+    "....dddddd.ddd..."
+   ],
+   "pal": {
+    "r": "#d83c34",
+    "d": "#9c2220",
+    "i": "#ffb060",
+    "k": "#0c0808",
+    "w": "#ffffff",
+    "s": "#f08c7c",
+    "m": "#8c2020"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    17,
+    7
+   ],
+   "gamePx": [
+    51,
+    21
+   ],
+   "hw": 25.5,
+   "hh": 10.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Priacanthus-hamrur.html"
+ ],
+ "changed": "重畫：紅色、很大的眼睛、內凹的尾鰭。白天也看得到，所以主圖用一般樣子。",
+ "unsure": "夜裡是什麼顏色沒查到。",
+ "skipped": [
+  {
+   "look": "銀色、銀底紅帶",
+   "reason": "會快速變的體色，樣子清單沒有列，沒畫"
+  }
+ ]
+}

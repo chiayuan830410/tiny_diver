@@ -1,0 +1,61 @@
+{
+ "key": "fiveline",
+ "name": "五線笛鯛",
+ "sci": "Lutjanus quinquelineatus",
+ "lengthCm": 30,
+ "lengthKind": "common",
+ "targetLong": 13,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.385,
+  "wording": "greatest body depth 2.3 to 2.9 times in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fao.org/docrep/pdf/009/ac481e/ac481e29.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 30,
+   "rows": [
+    "...yyyyyy....",
+    "y..bbbbbbbb..",
+    "yyyykkyyyykyy",
+    "y.ybbbbbbbbby",
+    "...yyyyyyyy..",
+    "....yy..yy..."
+   ],
+   "pal": {
+    "y": "#ffd400",
+    "b": "#4ab4ff",
+    "k": "#101018"
+   },
+   "cells": [
+    13,
+    6
+   ],
+   "gamePx": [
+    39,
+    18
+   ],
+   "hw": 19.5,
+   "hh": 9.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.fao.org/docrep/pdf/009/ac481e/ac481e29.pdf",
+  "https://fishesofaustralia.net.au/home/species/563"
+ ],
+ "changed": "體長修正後重畫：23.56 公分／10 格 → 30 公分／13 格。改用來源寫的常見全長 30（原本是最大 × 0.62）；多一排，肚子的黃色露出來。（前一版的說明：黃底、藍縱線、後上方一格黑斑、黃肚子。跟四線笛鯛的差別：有黑斑、肚子是黃的。）",
+ "unsure": "五條藍線在這個高度放不下全部。FAO 寫肚子亮黃，遊戲規則寫腹部淡色，兩邊不合，照 FAO 畫黃色。"
+}

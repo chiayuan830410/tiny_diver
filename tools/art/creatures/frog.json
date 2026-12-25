@@ -1,0 +1,301 @@
+{
+ "key": "frog",
+ "name": "康氏躄魚",
+ "sci": "Antennarius commerson",
+ "lengthCm": 27.9,
+ "lengthKind": "max",
+ "targetLong": 12,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.67,
+  "wording": "同科的 Fowlerichthys scriptissimus 三隻：體高 62.2、63.8、75.1% SL；這一種只寫 short and/or deep",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "family",
+  "source": "https://www.museum.kagoshima-u.ac.jp/ichthy/INHFJ_2025_053_056.pdf"
+ },
+ "drawnBody": [
+  7,
+  11
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "斑駁的黃褐色",
+   "kind": "main",
+   "lengthCm": 27.9,
+   "rows": [
+    "...........l",
+    "....oo....b.",
+    "..oodoo..b..",
+    ".oooooooob..",
+    "todoodookwo.",
+    "ttooooookko.",
+    "dtoooodoooom",
+    ".todoooooomm",
+    "...ooooodoo.",
+    "...ood.ooo..",
+    "..oooo..ooo."
+   ],
+   "pal": {
+    "o": "#d0a050",
+    "d": "#8a5c30",
+    "b": "#8a6038",
+    "l": "#fbe0d0",
+    "m": "#5a3820",
+    "t": "#b07c3c",
+    "k": "#0c0a08",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    12,
+    11
+   ],
+   "gamePx": [
+    36,
+    33
+   ],
+   "hw": 18.0,
+   "hh": 16.5,
+   "floored": false
+  },
+  {
+   "id": "orange",
+   "name": "橘色型",
+   "kind": "morphs",
+   "lengthCm": 27.9,
+   "rows": [
+    "...........l",
+    "....oo....b.",
+    "..oodoo..b..",
+    ".oooooooob..",
+    "todoodookwo.",
+    "ttooooookko.",
+    "dtoooodoooom",
+    ".todoooooomm",
+    "...ooooodoo.",
+    "...ood.ooo..",
+    "..oooo..ooo."
+   ],
+   "pal": {
+    "o": "#f08c38",
+    "d": "#b85420",
+    "b": "#a04a1c",
+    "l": "#fbe0d0",
+    "m": "#742c10",
+    "t": "#d87028",
+    "k": "#0c0a08",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    12,
+    11
+   ],
+   "gamePx": [
+    36,
+    33
+   ],
+   "hw": 18.0,
+   "hh": 16.5,
+   "floored": false
+  },
+  {
+   "id": "red",
+   "name": "紅色型",
+   "kind": "morphs",
+   "lengthCm": 27.9,
+   "rows": [
+    "...........l",
+    "....oo....b.",
+    "..oodoo..b..",
+    ".oooooooob..",
+    "todoodookwo.",
+    "ttooooookko.",
+    "dtoooodoooom",
+    ".todoooooomm",
+    "...ooooodoo.",
+    "...ood.ooo..",
+    "..oooo..ooo."
+   ],
+   "pal": {
+    "o": "#d84840",
+    "d": "#902828",
+    "b": "#7a2422",
+    "l": "#fbe0d0",
+    "m": "#5a1818",
+    "t": "#b83834",
+    "k": "#0c0a08",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    12,
+    11
+   ],
+   "gamePx": [
+    36,
+    33
+   ],
+   "hw": 18.0,
+   "hh": 16.5,
+   "floored": false
+  },
+  {
+   "id": "green",
+   "name": "綠色型",
+   "kind": "morphs",
+   "lengthCm": 27.9,
+   "rows": [
+    "...........l",
+    "....oo....b.",
+    "..oodoo..b..",
+    ".oooooooob..",
+    "todoodookwo.",
+    "ttooooookko.",
+    "dtoooodoooom",
+    ".todoooooomm",
+    "...ooooodoo.",
+    "...ood.ooo..",
+    "..oooo..ooo."
+   ],
+   "pal": {
+    "o": "#8caa54",
+    "d": "#566e34",
+    "b": "#4a5a30",
+    "l": "#fbe0d0",
+    "m": "#34442a",
+    "t": "#708a44",
+    "k": "#0c0a08",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    12,
+    11
+   ],
+   "gamePx": [
+    36,
+    33
+   ],
+   "hw": 18.0,
+   "hh": 16.5,
+   "floored": false
+  },
+  {
+   "id": "black",
+   "name": "黑色型",
+   "kind": "morphs",
+   "lengthCm": 27.9,
+   "rows": [
+    "...........l",
+    "....oo....b.",
+    "..oodoo..b..",
+    ".oooooooob..",
+    "todoodoogwo.",
+    "ttooooooooo.",
+    "dtoooodoooom",
+    ".todoooooomm",
+    "...ooooodoo.",
+    "...ood.ooo..",
+    "..oooo..ooo."
+   ],
+   "pal": {
+    "o": "#403a3a",
+    "d": "#1e1a1c",
+    "b": "#5a5250",
+    "l": "#fbe0d0",
+    "m": "#0e0c0c",
+    "t": "#302a2c",
+    "w": "#f0c850",
+    "g": "#0e0c0c"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    12,
+    11
+   ],
+   "gamePx": [
+    36,
+    33
+   ],
+   "hw": 18.0,
+   "hh": 16.5,
+   "floored": false
+  },
+  {
+   "id": "pale",
+   "name": "白、灰、淡紫型",
+   "kind": "morphs",
+   "lengthCm": 27.9,
+   "rows": [
+    "...........l",
+    "....oo....b.",
+    "..oodoo..b..",
+    ".oooooooob..",
+    "todoodookwo.",
+    "ttooooookko.",
+    "dtoooodoooom",
+    ".todoooooomm",
+    "...ooooodoo.",
+    "...ood.ooo..",
+    "..oooo..ooo."
+   ],
+   "pal": {
+    "o": "#e0d8e6",
+    "d": "#a492b4",
+    "b": "#8c7c98",
+    "l": "#fbe0d0",
+    "m": "#6c5a7c",
+    "t": "#c2b4d0",
+    "k": "#0c0a08",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "photo",
+   "region": "",
+   "note": "西太平洋照片 14 張裡 9 張（多張像同一片淡紫海綿上的魚，可能重複）；體色跟著背景走，所以不給個體比例",
+   "cells": [
+    12,
+    11
+   ],
+   "gamePx": [
+    36,
+    33
+   ],
+   "hw": 18.0,
+   "hh": 16.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.museum.kagoshima-u.ac.jp/ichthy/INHFJ_2025_053_056.pdf",
+  "https://www.fishbase.se/summary/7293",
+  "https://fishesofaustralia.net.au/home/species/2846"
+ ],
+ "changed": "重畫：圓滾滾、頭上一根釣竿、往上的嘴、像腳的鰭。四種顏色同一個外形。｜2026-12-25：補上照片裡最多的白、灰、淡紫型。",
+ "unsure": "體高用同科另一屬的數字。淡色型的比例沒有給：體色跟著背景走。",
+ "skipped": [
+  {
+   "look": "幼魚（鮮黃色）",
+   "reason": "查到的頁面都沒有寫幼魚多長，照規則不畫"
+  }
+ ]
+}

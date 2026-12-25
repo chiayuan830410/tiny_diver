@@ -1,9 +1,16 @@
 // 生物的行為：每隻同一時間只在一個狀態（見 types.ts 的 CState），所有移動都經過 tryMove，所以不會穿牆（住在礁石洞裡的進出自己的洞例外，見 denMove）。
 import { SPECIES, SP, Species, NIGHT_OF, denOut } from '../species.js';
-import { SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, LEAP_RETRY } from '../rules.js';
+import {
+  SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, LEAP_RETRY,
+  BODY_CAP, TOP_GAP, BODY_ROOM_PAD, FREE_STEP, FREE_TRIES, REST_SCAN, REST_GAP, SLEEP_SCAN, SLEEP_LIFT, SURFACE_FREE, SEA_FLOOR_GAP, DODGE_V, HIDE_REACH, HIDE_CELLS, HIDE_AT,
+  FLEE_ROOF, FLEE_ROOF_VY, BUSY_R, SETTLE_TOP, SETTLE_FLOOR, SCARE_R, SCARE_V, SCARE_VY, REACT_V, PUFF_T, NEAR_FLOOR, EAT_R, HUNT_T, HUNT_EVERY, SEEK_MIN, SEEK_TURN, SEEK_DY,
+  GUARD_CONE, GUARD_CD, FEED_DART, SHORE_TURN, CURIOUS, CLEAN_R, CLEAN_GAP, CLEAN_V, CLEAN_NEAR, CLEAN_T, CLEAN_CD, RIDE_R, RIDE_V, RIDE_NEAR, RIDE_AT, RIDE_GAP, ARRIVE_R, HIDE_V, HIDE_FLOOR,
+  BITE_PAD, CRUISE_DEFAULT, VX_STILL, INK_KEEP,
+} from '../rules.js';
+import { pickLook } from './looks.js';
 import { solidAt, groundY, roofGap, sandY, feature, denFace, lineBlocked } from '../terrain.js';
 import { rand, randIn, clamp, r1, rnd, useRng } from '../util.js';
-import { Game, Creature, Diver, CState, PH } from './types.js';
+import { Game, Creature, Diver, CState, PH, Box } from './types.js';
 import { stepSchools } from './boids.js';
 import { beginBreath, leapOnTimer, stepTrip } from './surfacing.js';
 
@@ -11,14 +18,15 @@ import { beginBreath, leapOnTimer, stepTrip } from './surfacing.js';
 export function addCreature(g: Game, key: string, x: number, y: number, init: Partial<Creature> = {}): Creature {
   const sp = SP[key], s = SPECIES[sp];
   const st: CState = s.move === 'school' ? 'school' : s.move === 'cruise' ? 'cruise' : 'idle';
+  const look = init.look ?? pickLook(s, g.night), L = s.looks[look];   // 生成的函式已經先抽好樣子的就照它（位置是照那個樣子的大小找的）
   const c: Creature = {
-    id: g.cid++, rng: (rnd() * 4294967296) | 0, sp, x, y, vx: 0, vy: 0, st, t: 0, ph: rnd() * 6.28,
+    id: g.cid++, rng: (rnd() * 4294967296) | 0, sp, look, hw: L.hw, hh: L.hh, vw: L.w / 2 + Math.abs(L.ox), vh: L.h / 2 + Math.abs(L.oy), x, y, vx: 0, vy: 0, st, t: 0, ph: rnd() * 6.28,
     urge: s.school ? s.school.urge : 0, panic: 0, pose: 0, puff: 0, up: 0, ux: 0, uy: 0,
     target: 0, who: '', tx: 0, ty: 0, rs: 0, bit: false, pcd: -1, ccd: 0, air: s.breath ? rand(0.3, 1) * s.breath[1] : 0, feed: 0, tb: {}, cb: {}, shown: false, dead: false,
   };
   if (s.move !== 'cruise' && s.move !== 'school') c.home = { x, y, r: 0 };
   Object.assign(c, init);
-  if (st === 'cruise' && !c.cruise) c.cruise = { vx: -10, amp: 2, wf: 0.7, by: y };
+  if (st === 'cruise' && !c.cruise) c.cruise = { ...CRUISE_DEFAULT, by: y };
   g.cr.push(c);
   c.org = c.home ? { x: c.home.x, y: c.home.y } : { x: c.x, y: c.y };
   return c;
@@ -34,7 +42,7 @@ function depthNorm(s: Species): [number, number, number] | null {
 }
 /** 牠常出現的深度範圍（中心上下各 2 個標準差），像素 */
 export function depthBand(s: Species): [number, number] {
-  const top = SURFACE_Y + Math.min(s.hh, 8) + 2, N = depthNorm(s);
+  const top = topY(s), N = depthNorm(s);
   if (!N) return [top, SAND_Y];
   return [Math.max(top, (N[0] - 2 * N[1]) * PXM), Math.min(SAND_Y, (N[0] + 2 * N[2]) * PXM)];
 }
@@ -57,32 +65,30 @@ export function presence(g: Game, s: Species): 'active' | 'asleep' | 'absent' {
 export const activeNow = (g: Game, s: Species): boolean => presence(g, s) !== 'absent';
 export const sleepsNow = (g: Game, s: Species): boolean => presence(g, s) === 'asleep';
 /** 身體需要的水深（像素）：身高的兩倍多、身長的 1.5 倍 */
-export const bodyRoom = (s: Species): number => Math.max(s.hh * 2 + 8, s.hw * 3);
+export const bodyRoom = (s: Box): number => Math.max(s.hh * 2 + BODY_ROOM_PAD, s.hw * 3);
 /** 這裡的水放不放得下牠的身體（只有岸潛的斜坡會放不下） */
-export const fitsWater = (g: Game, s: Species, x: number): boolean => g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= bodyRoom(s);
+export const fitsWater = (g: Game, s: Box, x: number): boolean => g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= bodyRoom(s);
 /** 身體不超出水面的最淺位置 */
-export const topY = (s: Species): number => SURFACE_Y + Math.min(s.hh, 8) + 2;
+export const topY = (s: Box): number => SURFACE_Y + Math.min(s.hh, BODY_CAP.hh) + TOP_GAP;
 /** 生成位置如果在石頭裡，往上移到水裡 */
-export function freeY(g: Game, key: string, x: number, y: number): number {
-  const s = SPECIES[SP[key]], hw = Math.min(s.hw, 13), hh = Math.min(s.hh, 8);   // 用整個身體去量，寬的生物才不會半身卡在旁邊比較高的礁石裡
-  for (let k = 0; k < 60 && solidAt(g.seed, x, y, hw, hh); k++) y -= 2;
+export function freeY(g: Game, s: Box, x: number, y: number): number {
+  const hw = Math.min(s.hw, BODY_CAP.wide), hh = Math.min(s.hh, BODY_CAP.hh);   // 用整個身體去量，寬的生物才不會半身卡在旁邊比較高的礁石裡
+  for (let k = 0; k < FREE_TRIES && solidAt(g.seed, x, y, hw, hh); k++) y -= FREE_STEP;
   return y;
 }
 /** 趴在海床上的位置：身體底下最高的那一點再往上一點（寬的生物不會陷進高低不平的礁石） */
-export function restY(g: Game, key: string, x: number): number {
-  const s = SPECIES[SP[key]];
+export function restY(g: Game, s: Box, x: number): number {
   let top = groundY(g.seed, x);
-  for (let dx = -s.hw; dx <= s.hw; dx += 3) top = Math.min(top, groundY(g.seed, x + dx));
-  return freeY(g, key, x, top - s.hh - 1);
+  for (let dx = -s.hw; dx <= s.hw; dx += REST_SCAN) top = Math.min(top, groundY(g.seed, x + dx));
+  return freeY(g, s, x, top - s.hh - REST_GAP);
 }
 
 /** 睡覺的位置：附近最低的海床（礁石的腳下），不睡在礁石頂上或大地形上面。找不到就回傳 null */
-export function sleepSpot(g: Game, key: string, x: number): { x: number; y: number } | null {
-  const s = SPECIES[SP[key]];
+export function sleepSpot(g: Game, s: Box, x: number): { x: number; y: number } | null {
   let best: { x: number; y: number } | null = null, low = -1;
-  for (let dx = 0; dx <= SLEEP_REACH; dx += 4) for (const sx of dx ? [x - dx, x + dx] : [x]) {
-    const gy = groundY(g.seed, sx), y = restY(g, key, sx);
-    if (gy - y > s.hh + 4 || gy <= low) continue;   // 被礁石或大地形墊高了：不是腳下；沒有比較低：留近的那個
+  for (let dx = 0; dx <= SLEEP_REACH; dx += SLEEP_SCAN) for (const sx of dx ? [x - dx, x + dx] : [x]) {
+    const gy = groundY(g.seed, sx), y = restY(g, s, sx);
+    if (gy - y > s.hh + SLEEP_LIFT || gy <= low) continue;   // 被礁石或大地形墊高了：不是腳下；沒有比較低：留近的那個
     low = gy; best = { x: sx, y };
   }
   return best;
@@ -91,36 +97,44 @@ export function sleepSpot(g: Game, key: string, x: number): { x: number; y: numb
 /* ---------- 移動：唯一會改生物位置的地方 ---------- */
 /** 往 (nx, ny) 移動；撞到礁石或地形就試著從上面或下面繞。完全動不了才回傳 false */
 /** 岸潛：往岸邊走、而且前面的水太淺（不到 2 公尺，或放不下牠的身體） */
-export const tooShallow = (g: Game, s: Species, x: number, nx: number): boolean => g.seed < 0 && nx < x && sandY(g.seed, nx) < Math.max(SHORE_MIN, SURFACE_Y + bodyRoom(s));
+export const tooShallow = (g: Game, s: Box, x: number, nx: number): boolean => g.seed < 0 && nx < x && sandY(g.seed, nx) < Math.max(SHORE_MIN, SURFACE_Y + bodyRoom(s));
 /** 換氣、濾食、跳出水面時的水平移動：太淺就掉頭往外海 */
-function driftX(g: Game, c: Creature, s: Species, dx: number): void {
-  if (!tooShallow(g, s, c.x, c.x + dx)) { c.x += dx; return; }
+function driftX(g: Game, c: Creature, dx: number): void {
+  if (!tooShallow(g, c, c.x, c.x + dx)) { c.x += dx; return; }
   c.vx = Math.abs(c.vx); c.ux = Math.abs(c.ux ?? 0); if (c.cruise) c.cruise.vx = Math.abs(c.cruise.vx);
 }
 export function tryMove(g: Game, c: Creature, nx: number, ny: number, dt: number): boolean {
-  const s = SPECIES[c.sp], hw = Math.min(s.hw, 5), hh = Math.min(s.hh, 8);
-  if (tooShallow(g, s, c.x, nx)) return false;
-  const free = c.st === 'surface' || c.st === 'leap', [lo, hi] = free ? [6, SAND_Y - 1] : [topY(s), SAND_Y - 1];   // 換氣、跳出水面時才可以到水面
+  const s = SPECIES[c.sp], [hw, hh] = terrainBox(c);
+  if (tooShallow(g, c, c.x, nx)) return false;
+  const free = c.st === 'surface' || c.st === 'leap', [lo, hi] = free ? [SURFACE_FREE, SAND_Y - SEA_FLOOR_GAP] : [topY(c), SAND_Y - SEA_FLOOR_GAP];   // 換氣、跳出水面時才可以到水面
   ny = clamp(ny, Math.min(lo, c.y), Math.max(hi, c.y));
   if (!free) { const f0 = moveFit(s, c.y), f1 = moveFit(s, ny); if (f1 < f0) ny = c.y + (ny - c.y) * f1; }   // 離常出現的深度越遠，再往外游越慢（沒有擋住的界線）
   if (!solidAt(g.seed, nx, ny, hw, hh)) { c.x = nx; c.y = ny; return true; }
-  const up = c.y - 36 * dt;
+  const up = c.y - DODGE_V * dt;
   if (up >= lo && !solidAt(g.seed, c.x, up, hw, hh)) { c.y = up; return true; }
-  const dn = c.y + 36 * dt;
+  const dn = c.y + DODGE_V * dt;
   if (dn <= hi && !solidAt(g.seed, c.x, dn, hw, hh) && !solidAt(g.seed, nx, dn, hw, hh)) { c.y = dn; return true; }
   return false;
 }
 
+/** 量會不會卡進地形時用的身體大小 [半寬, 半高]：最多 BODY_CAP，大型生物只用中間那一塊 */
+export const terrainBox = (b: Box): [number, number] => [Math.min(b.hw, BODY_CAP.hw), Math.min(b.hh, BODY_CAP.hh)];
+/** 牠現在面朝哪邊（1 右、-1 左、0 沒在游：圖照預設朝右畫）。傳給玩家的畫面和「手有沒有碰到圖」都用這一個 */
+export function facing(c: Creature): number {
+  if (c.trip) return c.trip.dir;
+  if (c.st === 'sleep' || c.st === 'idle' || c.st === 'hide' || c.st === 'warn' || c.st === 'dive' || (c.st === 'clean' && c.t > 0)) return 0;
+  return Math.abs(c.vx) < VX_STILL ? 0 : Math.sign(c.vx);
+}
 /** 躲起來：不會游的原地縮回去；會游的先游到最近的遮蔽物（海葵魚回海葵，其他的進珊瑚、礁石、礁台），到了才消失。附近沒有就直直往下 */
 function goHide(g: Game, c: Creature, s: Species, t: number): void {
   c.t = t;
   if (s.move === 'still') { c.st = 'hide'; return; }
   const onAnem = s.spawn?.at === 'anem' || (!!c.home && feature(g.seed, Math.floor(c.home.x / CELL)).k === 'anem');   // 住在海葵上的回海葵
   const want = onAnem ? ['anem'] : ['coral', 'rock', 'flat'], i0 = Math.floor(c.x / CELL);
-  let bx = c.x, by = groundY(g.seed, c.x), bd = 90, found = false;
-  for (let i = i0 - 3; i <= i0 + 3; i++) {
+  let bx = c.x, by = groundY(g.seed, c.x), bd = HIDE_REACH, found = false;
+  for (let i = i0 - HIDE_CELLS; i <= i0 + HIDE_CELLS; i++) {
     const F = feature(g.seed, i); if (!want.includes(F.k)) continue;
-    const px = F.x + (F.k === 'flat' ? 13 : 6), py = F.k === 'anem' ? F.gy - 8 : F.gy - F.hgt + 1, d = Math.hypot(px - c.x, py - c.y);
+    const px = F.x + (F.k === 'flat' ? HIDE_AT.flat : HIDE_AT.other), py = F.k === 'anem' ? F.gy - HIDE_AT.anem : F.gy - F.hgt + HIDE_AT.top, d = Math.hypot(px - c.x, py - c.y);
     if (d < bd) { bd = d; bx = px; by = py; found = true; }
   }
   if (!found) bx = c.x;
@@ -133,7 +147,7 @@ export function startFlee(g: Game, c: Creature, dir: number, speed: number, vy =
     c.panic = Math.max(c.panic, 1.6); c.vx = dir * speed; c.vy = vy; c.st = 'school';
     return;
   }
-  if (vy < 0 && roofGap(g.seed, c.x, c.y - Math.min(SPECIES[c.sp].hh, 8), 16) < 16) vy = 2;   // 頭上有岩頂就不往上逃
+  if (vy < 0 && roofGap(g.seed, c.x, c.y - terrainBox(c)[1], FLEE_ROOF) < FLEE_ROOF) vy = FLEE_ROOF_VY;   // 頭上有岩頂就不往上逃
   c.st = 'flee'; c.vx = dir * speed; c.vy = vy; c.t = randIn(FLEE_T);
 }
 /** 平靜下來：群游的回去群游、巡游的恢復巡游；有固定位置的，原位沒人就游回去，有人就在現在的地方找新位置 */
@@ -144,16 +158,16 @@ export function calm(g: Game, c: Creature): void {
   if (c.cruise) { c.st = 'cruise'; c.cruise.by = c.y; c.vx = c.cruise.vx; c.vy = 0; return; }
   const h = c.home ?? { x: c.x, y: c.y, r: 0 };
   let busy = false;
-  if (!s.guard && !s.den) for (const d of g.divers.values()) if (Math.hypot(d.x - h.x, d.y - h.y) < 55) { busy = true; break; }   // 護地盤的、有洞的一定回自己的位置
+  if (!s.guard && !s.den) for (const d of g.divers.values()) if (Math.hypot(d.x - h.x, d.y - h.y) < BUSY_R) { busy = true; break; }   // 護地盤的、有洞的一定回自己的位置
   if (!busy) { c.tx = h.x; c.ty = h.y; }
   else {   // 原位有人：在附近找新位置，但不會離原本待的地方超過 HOME_R（被人一路趕也不會越趕越遠）
     const nx = c.org ? clamp(c.x, c.org.x - HOME_R, c.org.x + HOME_R) : c.x;
-    c.tx = nx; c.ty = s.bottom || s.move === 'still' ? restY(g, s.key, nx) : clamp(c.y, 20, groundY(g.seed, nx) - 8);
+    c.tx = nx; c.ty = s.bottom || s.move === 'still' ? restY(g, c, nx) : clamp(c.y, SETTLE_TOP, groundY(g.seed, nx) - SETTLE_FLOOR);
   }
   c.st = 'return'; c.rs = CALM_SPEED;
 }
 export function settle(g: Game, c: Creature, x: number, y: number): void {
-  if (SPECIES[c.sp].move === 'still' && !SPECIES[c.sp].den) y = freeY(g, SPECIES[c.sp].key, x, y);   // 趴著的生物：整個身體都要在石頭外面（住在礁石洞裡的本來就藏在石頭裡，推出去會跑到礁石頂上）
+  if (SPECIES[c.sp].move === 'still' && !SPECIES[c.sp].den) y = freeY(g, c, x, y);   // 趴著的生物：整個身體都要在石頭外面（住在礁石洞裡的本來就藏在石頭裡，推出去會跑到礁石頂上）
   c.x = x; c.y = y; c.home = { x, y, r: c.home ? c.home.r : 0 }; c.st = c.asleep ? 'sleep' : 'idle'; c.vx = 0; c.vy = 0;
 }
 
@@ -166,9 +180,9 @@ export function hurt(g: Game, d: Diver, cost: number, text: string, stun: number
 /** 附近的同類也嚇到 */
 function scare(g: Game, c: Creature, fromX: number): void {
   for (const q of g.cr) {
-    if (q === c || q.sp !== c.sp || q.dead || Math.hypot(q.x - c.x, q.y - c.y) > 40) continue;
+    if (q === c || q.sp !== c.sp || q.dead || Math.hypot(q.x - c.x, q.y - c.y) > SCARE_R) continue;
     if (SPECIES[q.sp].school) q.panic = Math.max(q.panic, 1.4);
-    else if (q.st === 'idle' || q.st === 'cruise') startFlee(g, q, q.x >= fromX ? 1 : -1, 40, rand(-8, 8));
+    else if (q.st === 'idle' || q.st === 'cruise') startFlee(g, q, q.x >= fromX ? 1 : -1, SCARE_V, rand(-SCARE_VY, SCARE_VY));
   }
 }
 /** 被摸到的反應（用牠自己的亂數） */
@@ -186,14 +200,14 @@ function react(g: Game, c: Creature, d: Diver): void {
     case 'stay': break;
     case 'hide': goHide(g, c, s, s.hideT ?? 3); break;
     case 'dive': goHide(g, c, s, s.hideT ?? 5); break;
-    case 'puff': c.puff = 6; startFlee(g, c, dir, s.fleeSpeed ?? 10); break;
-    case 'ink': g.inks.push({ x: c.x, y: c.y, born: g.time }); g.ev.push(['k', 0, r1(c.x), r1(c.y)]); startFlee(g, c, dir, s.fleeSpeed ?? 60, -6); break;
+    case 'puff': c.puff = PUFF_T; startFlee(g, c, dir, s.fleeSpeed ?? REACT_V.puff); break;
+    case 'ink': g.inks.push({ x: c.x, y: c.y, born: g.time }); g.ev.push(['k', 0, r1(c.x), r1(c.y)]); startFlee(g, c, dir, s.fleeSpeed ?? REACT_V.ink, REACT_V.inkUp); break;
     case 'surface': beginBreath(g, c, true, dir); break;
     case 'attack':
       if (s.attack && rnd() < s.attack.p) { c.st = 'warn'; c.t = s.attack.tele; c.who = d.id; c.tx = d.x; c.ty = d.y; c.bit = false; }   // 鎖定潛水員被摸當下的位置
-      else startFlee(g, c, dir, 45);
+      else startFlee(g, c, dir, REACT_V.flee);
       break;
-    case 'flee': startFlee(g, c, dir, s.fleeSpeed ?? 45, c.y > groundY(g.seed, c.x) - 10 ? 0 : -4); scare(g, c, d.x); break;
+    case 'flee': startFlee(g, c, dir, s.fleeSpeed ?? REACT_V.flee, c.y > groundY(g.seed, c.x) - NEAR_FLOOR ? 0 : REACT_V.fleeUp); scare(g, c, d.x); break;
   }
 }
 
@@ -216,23 +230,23 @@ function denMove(g: Game, c: Creature, s: Species, nx: number, ny: number, dt: n
   return true;
 }
 /** 住在礁石洞裡的咬不咬得到這隻：從露在洞外的頭到獵物中間不能隔著礁石（牠的身體中心在礁石裡，只量距離會選到礁石另一邊的） */
-function denSees(g: Game, c: Creature, s: Species, q: Creature): boolean {
-  const head = c.x + denFace(g.seed, c.x, c.y, s.hw, denOut(s, g.night)) * s.hw;
+function denSees(g: Game, c: Creature, q: Creature): boolean {
+  const head = c.x + denFace(g.seed, c.x, c.y, c.hw, denOut(c.hw, g.night)) * c.hw;
   return !lineBlocked(g.seed, head, c.y, q.x, q.y);
 }
 function tryHunt(g: Game, c: Creature, s: Species): void {
   if (s.prey!.night && !g.night) return;   // 只在夜潛獵食的
   const P = s.prey!;
   if (c.pcd < 0) c.pcd = rand(2, P.cd[1]);
-  if ((c.pcd -= 0.25) > 0) return;
-  let best = s.hw + P.reach, prey: Creature | null = null;   // 距離從身體中心量：半個身長加上鼻子前面的 reach
+  if ((c.pcd -= HUNT_EVERY) > 0) return;
+  let best = c.hw + P.reach, prey: Creature | null = null;   // 距離從身體中心量：半個身長加上鼻子前面的 reach
   for (const q of preyOf(g, P.keys)) {
     if (q.dead || q.st === 'hide' || q.st === 'dive' || q.st === 'leap') continue;
     const dd = Math.hypot(q.x - c.x, q.y - c.y);
-    if (dd < best && (!s.den || denSees(g, c, s, q))) { best = dd; prey = q; }
+    if (dd < best && (!s.den || denSees(g, c, q))) { best = dd; prey = q; }
   }
   if (!prey) { c.pcd = 1; return; }
-  c.st = 'hunt'; c.target = prey.id; c.t = 1.4;
+  c.st = 'hunt'; c.target = prey.id; c.t = HUNT_T;
 }
 function stepHunt(g: Game, c: Creature, s: Species, dt: number): void {
   const P = s.prey!, q = g.cr.find(k => k.id === c.target);
@@ -241,7 +255,7 @@ function stepHunt(g: Game, c: Creature, s: Species, dt: number): void {
   if (q && !done) {
     const dx = q.x - c.x, dy = q.y - c.y, m = Math.hypot(dx, dy) || 1;
     c.vx = dx / m * P.speed; c.vy = dy / m * P.speed;
-    if (m < 5) { q.dead = true; done = true; g.ev.push(['e', 0, r1(q.x), r1(q.y)]); scare(g, q, c.x); }   // 吃到了，旁邊的同類嚇到
+    if (m < EAT_R) { q.dead = true; done = true; g.ev.push(['e', 0, r1(q.x), r1(q.y)]); scare(g, q, c.x); }   // 吃到了，旁邊的同類嚇到
     else if (!denMove(g, c, s, c.x + c.vx * dt, c.y + c.vy * dt, dt)) done = true;
   }
   if (done) { c.pcd = randIn(P.cd); calm(g, c); }
@@ -256,10 +270,10 @@ function seekPrey(g: Game, c: Creature, s: Species): void {
     if (q.dead) continue;
     if (Math.hypot(q.x - c.x, q.y - c.y) < P.seek) { n++; sx += q.x; sy += q.y; }
   }
-  if (n < 6) return;
+  if (n < SEEK_MIN) return;
   const cx = sx / n, cy = sy / n, sp = Math.abs(c.cruise.vx);
-  if (Math.abs(cx - c.x) > 34) c.cruise.vx = Math.sign(cx - c.x) * sp;   // 在魚群周圍來回繞
-  c.cruise.by += clamp(cy - c.cruise.by, -2.5, 2.5);
+  if (Math.abs(cx - c.x) > SEEK_TURN) c.cruise.vx = Math.sign(cx - c.x) * sp;   // 在魚群周圍來回繞
+  c.cruise.by += clamp(cy - c.cruise.by, -SEEK_DY, SEEK_DY);
 }
 
 /* ---------- 各狀態怎麼動 ---------- */
@@ -276,16 +290,16 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       if (c.ccd > 0) c.ccd -= dt;
       else if (s.guard && s.attack) {   // 護地盤：人進到範圍內就先預警再衝過去
         const G = s.guard, hx = c.home ? c.home.x : c.x, hy = c.home ? c.home.y : c.y;
-        const d = divers.find(q => { const dx = q.x - hx, dy = q.y - hy; return Math.hypot(dx, dy) < G.r && (!G.cone || (dy < 6 && Math.abs(dx) < -dy * 0.9 + 14)); });
-        if (d) { c.who = d.id; c.tx = d.x; c.ty = d.y; c.bit = false; c.ccd = 6; c.t = s.attack.tele; c.st = 'warn'; break; }
+        const d = divers.find(q => { const dx = q.x - hx, dy = q.y - hy; return Math.hypot(dx, dy) < G.r && (!G.cone || (dy < GUARD_CONE.top && Math.abs(dx) < -dy * GUARD_CONE.slope + GUARD_CONE.base)); });
+        if (d) { c.who = d.id; c.tx = d.x; c.ty = d.y; c.bit = false; c.ccd = GUARD_CD; c.t = s.attack.tele; c.st = 'warn'; break; }
       }
       if (c.home && c.home.r > 0) {
         if (c.feed > 0 && g.ph === PH.STOP && (c.feed -= dt) <= 0) {   // 吃飼料：一下一下衝向新的碎屑
-          c.feed = rand(0.7, 1.8); c.tx = g.coach.x + rand(-34, 34); c.ty = clamp(g.coach.y + rand(-10, 32), 10, SAND_Y - 10); c.st = 'return'; c.rs = 55;
+          c.feed = randIn(FEED_DART.t); c.tx = g.coach.x + rand(-FEED_DART.dx, FEED_DART.dx); c.ty = clamp(g.coach.y + rand(-FEED_DART.up, FEED_DART.down), FEED_DART.edge, SAND_Y - FEED_DART.edge); c.st = 'return'; c.rs = FEED_DART.v;
           break;
         }
-        const nx = c.home.x + Math.sin(g.time * 1.3 + c.ph) * c.home.r, ny = Math.max(topY(s), c.home.y + Math.sin(g.time * 2.1 + c.ph * 2) * c.home.r * 0.5);   // 晃動時身體也不超出水面
-        if (!solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) { c.x = nx; c.y = ny; }
+        const nx = c.home.x + Math.sin(g.time * 1.3 + c.ph) * c.home.r, ny = Math.max(topY(c), c.home.y + Math.sin(g.time * 2.1 + c.ph * 2) * c.home.r * 0.5);   // 晃動時身體也不超出水面
+        if (!solidAt(g.seed, nx, ny, ...terrainBox(c))) { c.x = nx; c.y = ny; }
       }
       if (tick && s.prey) tryHunt(g, c, s);
       break;
@@ -296,24 +310,24 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       if (tryMove(g, c, c.x + cr.vx * dt, cr.by + wob, dt)) { if (Math.abs(c.y - (cr.by + wob)) > 0.01) cr.by += c.y - y0; }
       else cr.vx = -cr.vx;   // 繞不過去就掉頭
       if (g.seed < 0) {   // 岸潛的斜坡：前面的水容不下牠常出現的深度、或放不下牠的身體，就掉頭往深處游
-        const dl = depthBand(s)[0], need = Math.max(dl + Math.min(s.hh, 8) + 6, SURFACE_Y + bodyRoom(s));
-        const here = sandY(g.seed, c.x), ahead = sandY(g.seed, c.x + Math.sign(cr.vx) * 24);
+        const dl = depthBand(s)[0], need = Math.max(dl + terrainBox(c)[1] + SHORE_TURN.pad, SURFACE_Y + bodyRoom(c));
+        const here = sandY(g.seed, c.x), ahead = sandY(g.seed, c.x + Math.sign(cr.vx) * SHORE_TURN.ahead);
         if (ahead < here && ahead < need) cr.vx = -cr.vx;
-        if (c.y < dl) cr.by += 14 * dt;   // 已經比常出現的深度淺：慢慢游回去
+        if (c.y < dl) cr.by += SHORE_TURN.sink * dt;   // 已經比常出現的深度淺：慢慢游回去
       }
       if (s.leapEvery && (c.lcd = (c.lcd ?? rnd() * s.leapEvery[1]) - dt) <= 0 && leapOnTimer(g, c, dt)) break;   // 會自己跳的：時間到就去跳
       if (tick && s.prey) { seekPrey(g, c, s); tryHunt(g, c, s); }
       if (tick && s.curious) {   // 好奇：附近有人就游過去繞
-        const d = divers.find(q => Math.abs(q.x - c.x) < 95 && Math.abs(q.y - c.y) < 70);
-        if (d) { if (Math.abs(d.x - c.x) > 22) cr.vx = Math.sign(d.x - c.x) * Math.abs(cr.vx); cr.by += clamp(d.y - 8 - cr.by, -2.5, 2.5); }
+        const d = divers.find(q => Math.abs(q.x - c.x) < CURIOUS.dx && Math.abs(q.y - c.y) < CURIOUS.dy);
+        if (d) { if (Math.abs(d.x - c.x) > CURIOUS.near) cr.vx = Math.sign(d.x - c.x) * Math.abs(cr.vx); cr.by += clamp(d.y - CURIOUS.below - cr.by, -CURIOUS.dy1, CURIOUS.dy1); }
       }
       if (tick && (s.client || s.ride)) {
-        if (c.ccd > 0) c.ccd -= 0.25;
+        if (c.ccd > 0) c.ccd -= HUNT_EVERY;
         else if (s.client) {   // 經過清潔站：游過去讓清潔魚清一下
-          const k = g.cr.find(q => SPECIES[q.sp].cleaner && (s.client === true || SPECIES[q.sp].cleaner === 'fish') && !q.dead && q.st !== 'hide' && Math.hypot(q.x - c.x, q.y - c.y) < 56);
-          if (k) { c.st = 'clean'; c.t = -1; c.tx = k.x + (c.x < k.x ? -1 : 1) * (s.hw + 3); c.ty = k.y - Math.min(s.hh, 5); }
+          const k = g.cr.find(q => SPECIES[q.sp].cleaner && (s.client === true || SPECIES[q.sp].cleaner === 'fish') && !q.dead && q.st !== 'hide' && Math.hypot(q.x - c.x, q.y - c.y) < CLEAN_R);
+          if (k) { c.st = 'clean'; c.t = -1; c.tx = k.x + (c.x < k.x ? -1 : 1) * (c.hw + CLEAN_GAP); c.ty = k.y - Math.min(c.hh, BODY_CAP.belly); }
         } else {               // 䲟魚：附近有宿主就貼上去
-          const h = g.cr.find(q => s.ride!.includes(SPECIES[q.sp].key) && !q.dead && Math.hypot(q.x - c.x, q.y - c.y) < 170);
+          const h = g.cr.find(q => s.ride!.includes(SPECIES[q.sp].key) && !q.dead && Math.hypot(q.x - c.x, q.y - c.y) < RIDE_R);
           if (h) { c.st = 'ride'; c.target = h.id; }
         }
       }
@@ -325,7 +339,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       break;
     case 'return': {
       const dx = c.tx - c.x, dy = c.ty - c.y, m = Math.hypot(dx, dy);
-      if (m < 2.5) { settle(g, c, c.tx, c.ty); break; }
+      if (m < ARRIVE_R) { settle(g, c, c.tx, c.ty); break; }
       c.vx = dx / m * c.rs; c.vy = dy / m * c.rs;
       if (!denMove(g, c, s, c.x + c.vx * dt, c.y + c.vy * dt, dt)) settle(g, c, c.x, c.y);   // 被擋住回不去，就在這裡停下
       break;
@@ -339,10 +353,10 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       }
       break;
     case 'dive': {   // 游向遮蔽物（goHide 訂的目標）；到了、或碰到礁石和海床，就躲在那裡
-      const dx = c.tx - c.x, dy = c.ty - c.y, m = Math.hypot(dx, dy) || 1, step = 60 * dt;
+      const dx = c.tx - c.x, dy = c.ty - c.y, m = Math.hypot(dx, dy) || 1, step = HIDE_V * dt;
       const nx = c.x + dx / m * Math.min(step, m), ny = c.y + dy / m * Math.min(step, m);
-      if (Math.abs(dx) > 1) c.vx = Math.sign(dx);
-      if (m <= step + 0.5 || ny >= groundY(g.seed, nx) - 4 || solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) c.st = 'hide';
+      if (Math.abs(dx) > VX_STILL) c.vx = Math.sign(dx) * 2 * VX_STILL;   // 只為了讓圖朝游的方向
+      if (m <= step * 1.01 || ny >= groundY(g.seed, nx) - HIDE_FLOOR || solidAt(g.seed, nx, ny, ...terrainBox(c))) c.st = 'hide';
       else { c.x = nx; c.y = ny; }
       break;
     }
@@ -354,30 +368,29 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       }
       break;
     case 'charge': {
-      const A = s.attack!, d = g.divers.get(c.who), nx = c.x + c.vx * dt, ny = clamp(c.y + c.vy * dt, topY(s), SAND_Y - 3);
+      const A = s.attack!, d = g.divers.get(c.who), nx = c.x + c.vx * dt, ny = clamp(c.y + c.vy * dt, topY(c), SAND_Y - BITE_PAD);
       c.t -= dt;
-      if (solidAt(g.seed, nx, ny, Math.min(s.hw, 5), Math.min(s.hh, 8))) c.t = 0; else { c.x = nx; c.y = ny; }   // 撞到地形就停
-      if (d && !c.bit && Math.abs(d.x - c.x) < s.hw + 3 && Math.abs(d.y - c.y) < s.hh + 3) { c.bit = true; d.rt = 0; hurt(g, d, A.cost, A.text, STUN_T); }
-      if (c.t <= 0 || c.bit) startFlee(g, c, c.vx >= 0 ? 1 : -1, 45);
+      if (solidAt(g.seed, nx, ny, ...terrainBox(c))) c.t = 0; else { c.x = nx; c.y = ny; }   // 撞到地形就停
+      if (d && !c.bit && Math.abs(d.x - c.x) < c.hw + BITE_PAD && Math.abs(d.y - c.y) < c.hh + BITE_PAD) { c.bit = true; d.rt = 0; hurt(g, d, A.cost, A.text, STUN_T); }
+      if (c.t <= 0 || c.bit) startFlee(g, c, c.vx >= 0 ? 1 : -1, REACT_V.flee);
       break;
     }
     case 'surface': case 'leap': stepTrip(g, c, dt); break;   // 上水面換氣、跳出水面：沿著路線走（surfacing.ts）
     case 'clean': {   // t < 0：正在游向清潔站；t > 0：停著讓牠清
       if (c.t < 0) {
         const dx = c.tx - c.x, dy = c.ty - c.y, m = Math.hypot(dx, dy);
-        c.vx = dx / (m || 1) * 20; c.vy = dy / (m || 1) * 20;
-        if (m < 3 || !tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) c.t = rand(6, 10);
-      } else if ((c.t -= dt) <= 0) { c.ccd = 40; calm(g, c); }
+        c.vx = dx / (m || 1) * CLEAN_V; c.vy = dy / (m || 1) * CLEAN_V;
+        if (m < CLEAN_NEAR || !tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) c.t = randIn(CLEAN_T);
+      } else if ((c.t -= dt) <= 0) { c.ccd = CLEAN_CD; calm(g, c); }
       break;
     }
     case 'ride': {    // 貼在宿主肚子下
       const h = g.cr.find(q => q.id === c.target);
       if (!h || h.dead || h.st === 'hide') { c.ccd = 2; calm(g, c); break; }
-      const hs = SPECIES[h.sp];
-      const tx = h.x + Math.sin(c.ph) * hs.hw * 0.4, ty = Math.max(Math.min(h.y + Math.min(hs.hh, 9) + 1, SAND_Y - 2), SURFACE_Y + Math.min(s.hh, 8) + 1), m = Math.hypot(tx - c.x, ty - c.y);
+      const tx = h.x + Math.sin(c.ph) * h.hw * RIDE_AT, ty = Math.max(Math.min(h.y + Math.min(h.hh, BODY_CAP.ride) + RIDE_GAP, SAND_Y - 2 * SEA_FLOOR_GAP), topY(c) - RIDE_GAP), m = Math.hypot(tx - c.x, ty - c.y);
       c.vx = h.vx || (h.cruise ? h.cruise.vx : 0);
-      if (m > 4) { c.vx = (tx - c.x) / m * 70; if (!tryMove(g, c, c.x + c.vx * dt, c.y + (ty - c.y) / m * 70 * dt, dt)) { c.ccd = 3; calm(g, c); } }   // 還沒貼上：快速游過去
-      else if (!solidAt(g.seed, tx, ty, Math.min(s.hw, 5), Math.min(s.hh, 8))) { c.x = tx; c.y = ty; }   // 宿主貼著礁石時不跟進石頭裡
+      if (m > RIDE_NEAR) { c.vx = (tx - c.x) / m * RIDE_V; if (!tryMove(g, c, c.x + c.vx * dt, c.y + (ty - c.y) / m * RIDE_V * dt, dt)) { c.ccd = 3; calm(g, c); } }   // 還沒貼上：快速游過去
+      else if (!solidAt(g.seed, tx, ty, ...terrainBox(c))) { c.x = tx; c.y = ty; }   // 宿主貼著礁石時不跟進石頭裡
       break;
     }
     case 'school': break;   // 由 boids.ts 處理
@@ -388,12 +401,12 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
 export function stepCreatures(g: Game, dt: number): void {
   const divers = [...g.divers.values()], coach = g.coach;
   g.huntAcc += dt;
-  const tick = g.huntAcc >= 0.25;   // 捕食每 0.25 秒看一次
+  const tick = g.huntAcc >= HUNT_EVERY;   // 捕食每 0.25 秒看一次
   if (tick) g.huntAcc = 0;
   const active: Creature[] = [];
   for (const c of g.cr) {
-    let near = false, keep = Math.abs(c.x - coach.x) < FREE_R;
-    for (const d of divers) { const ax = Math.abs(c.x - d.x); if (ax < ACTIVE_R) near = true; if (ax < FREE_R) keep = true; }
+    let near = false, keep = Math.abs(c.x - coach.x) - c.vw < FREE_R;   // 距離都從圖的邊緣量（規格 8.3「大型生物」）
+    for (const d of divers) { const ax = Math.abs(c.x - d.x) - c.vw; if (ax < ACTIVE_R) near = true; if (ax < FREE_R) keep = true; }
     if (!keep) {                                                             // 離所有人都太遠：釋放
       c.dead = true;
       if (c.cell !== undefined) {   // 牠那一格也離所有人都很遠：標回「還沒生成」，有人再靠近會重新長一批
@@ -416,6 +429,6 @@ export function stepCreatures(g: Game, dt: number): void {
     else stepOne(g, c, s, dt, divers, tick);
   }
   useRng(null);
-  g.inks = g.inks.filter(k => g.time - k.born < 6);
+  g.inks = g.inks.filter(k => g.time - k.born < INK_KEEP);
   g.cr = g.cr.filter(c => !c.dead);
 }

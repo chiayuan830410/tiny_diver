@@ -1,0 +1,139 @@
+{
+ "key": "convict",
+ "name": "綠刺尾鯛",
+ "sci": "Acanthurus triostegus",
+ "lengthCm": 16.74,
+ "lengthKind": "max×0.62",
+ "lengthStated": 27,
+ "targetLong": 7,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.513,
+  "wording": "體高是標準體長的 1/1.8～1/2.1",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fao.org/4/y0870e/y0870e30.pdf",
+  "drawnBodyCells": 4
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚（白天）",
+   "kind": "main",
+   "lengthCm": 16.74,
+   "rows": [
+    "..kgkg..",
+    "t.kgkgn.",
+    "tgkgkgkg",
+    "tgkwkwnw",
+    "t.kwkwn.",
+    "...w.w.."
+   ],
+   "pal": {
+    "g": "#ccd4b4",
+    "w": "#f4f4ea",
+    "k": "#26261e",
+    "t": "#aab492",
+    "n": "#8c9076"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "hawaii",
+   "name": "夏威夷型（胸鰭下一條斜黑紋）",
+   "kind": "morphs",
+   "lengthCm": 16.74,
+   "rows": [
+    "..kgkg..",
+    "t.kgkgn.",
+    "tgkgkgkg",
+    "tgkwkkkw",
+    "t.kkkwn.",
+    "...w.w.."
+   ],
+   "pal": {
+    "g": "#ccd4b4",
+    "w": "#f4f4ea",
+    "k": "#26261e",
+    "t": "#aab492",
+    "n": "#8c9076"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "夏威夷",
+   "note": ""
+  },
+  {
+   "id": "settler",
+   "name": "剛沉降的幼魚（還沒有直紋）",
+   "kind": "age",
+   "lengthCm": 2,
+   "rows": [
+    "...tt...",
+    "t.gggg..",
+    ".gggggkg",
+    "t.wwwww.",
+    "...t.t.."
+   ],
+   "pal": {
+    "g": "#ccd2c4",
+    "w": "#f4f6f0",
+    "t": "#a4ac9c",
+    "k": "#1a1a18"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "2 公分是單一隻的照片說明（法屬留尼旺，剛沉降的稚魚）"
+  }
+ ],
+ "skipped": [
+  "幼魚夜間花紋、繁殖期體色：只有標題或照片說明，沒有描述"
+ ],
+ "sources": [
+  "https://www.fao.org/4/y0870e/y0870e30.pdf",
+  "https://fishesofaustralia.net.au/home/species/2191",
+  "https://marinelifephotography.com/fishes/surgeonfishes/acanthurus-triostegus.htm",
+  "https://animaldiversity.org/accounts/Acanthurus_triostegus/"
+ ],
+ "changed": "四條直紋（來源寫 5～6 條，放不下）；夏威夷型的斜紋保留。剛沉降的幼魚只有 2 公分，算出來 1 格，用保底 5 格。",
+ "unsure": "幼魚保底後只比成魚小 2 格，比真實大很多。幼魚夜間花紋只查到標題，沒畫。"
+}

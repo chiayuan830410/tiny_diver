@@ -19,3 +19,6 @@ export function lookup<T>(table: Record<string, T>, code: string): T {
   if (v === undefined) throw new Error('對照表沒有這個代碼：' + code);
   return v;
 }
+
+/** 遊戲裡有的物種（2026-12-25 Ken：只做 200 種）：名單和分組在 tools/scope/keep.json。回傳 key → 分在哪一組 */
+export const keepGroups = (): Map<string, string> => new Map((readJson('tools/scope/keep.json') as { group: string; keys: string[] }[]).flatMap(g => g.keys.map(k => [k, g.group] as const)));

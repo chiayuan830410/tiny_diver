@@ -1,0 +1,87 @@
+// 把畫好的圖整理成遊戲載入的資料。執行：npm run art（換了 tools/art/ 裡的圖，或改了 tools/looks/looks.json 之後要重跑）
+//   tools/art/creatures/<key>.json  每一種生物的圖（一種一個檔，可以有好幾個樣子；欄位說明在同一個資料夾的 README.md）
+//   tools/art/diver3.json、stand2.json  潛水員和教練：游泳兩格、站姿兩個、皇冠、泡泡
+//   research/looks-nature/looks-table.json  查證整理好的樣子表：每個樣子是哪一類、什麼時候出現、佔多少（規格 8.5）
+//   → tools/looks/looks.json  遊戲實際用的那一份（這個工具產生的，不要手改）
+// 產生 src/art.ts（生物）和 src/client/diverart.ts（潛水員）。兩個檔都不要手改。
+import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+
+type Rows = string[];
+interface Frame { rows: Rows; body: [number, number]; bob: number }
+interface SrcLook { id: string; name: string; kind: string; lengthCm: number; cellPx?: number; rows: Rows; pal: Record<string, string>; share: number | null; region: string; floored: boolean; mouth?: [number, number]; frames?: Record<'A' | 'B' | 'C', Frame> }
+interface SrcSpecies { key: string; looks: SrcLook[] }
+/** 一個樣子怎麼出現：type 哪一類；share 生成時抽到的比例；when 只在這種潛水出現；state 是暫時的狀態，生成時不抽 */
+/** 樣子表一筆。type：主要的樣子｜雌雄｜年齡｜同時存在的體色型｜地區型｜暫時的狀態｜跟體型有關的。遊戲用到的是 share、when、state；
+ *  condition（在哪種棲地、地區才有）、trigger（什麼情況下變成這個樣子）、source（依據）先記著，等對應的行為做了才用，不會寫進 art.ts */
+interface LookRule { type: 'main' | 'sex' | 'age' | 'morph' | 'region' | 'state' | 'size'; share?: number; when?: 'night'; state?: boolean; condition?: string; trigger?: string; source?: string; note?: string }
+
+const DIR = 'tools/art/creatures', RULES = 'tools/looks/looks.json';
+const species = readdirSync(DIR).filter(f => f.endsWith('.json')).sort().map(f => JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8')) as SrcSpecies);
+
+// 樣子表：每個樣子怎麼出現。來源照順序：① 查證整理好的表（research/looks-nature/looks-table.json：spawn.weights 是「白天、台灣一帶礁區」每個樣子的比例，
+// 已經套完規則：別的海域的、住在別的棲地的幼魚、暫時的狀態都是 0，沒有數字的不出現、剩下的算給主要的樣子；只有文字規則、不逐隻抽的沒有 weights，只出現主要的樣子）；
+// ② 表上沒有這一種：用圖檔自己帶的比例（有來源才有）；③ 都沒有：只出現主要的樣子。結果寫到 tools/looks/looks.json（遊戲實際用的那一份，給人看和給測試對，不要手改）
+const TABLE = 'research/looks-nature/looks-table.json';
+interface Researched { type: string; rule?: string; condition?: Record<string, unknown> | null; trigger?: unknown; basis?: string }
+interface ResearchedSpecies { mainLook?: string; looks: Record<string, Researched>; spawn: { weights?: Record<string, number>; byRule?: string } }
+const table: Record<string, ResearchedSpecies> = existsSync(TABLE) ? JSON.parse(readFileSync(TABLE, 'utf8')) : {};
+const TYPE: Record<string, LookRule['type']> = { main: 'main', morphs: 'morph', morph: 'morph', age: 'age', sex: 'sex', region: 'region', night: 'state', alarm: 'state', state: 'state', sizeLinked: 'size' };
+const text = (v: unknown): string | undefined => (v == null ? undefined : typeof v === 'string' ? v : Object.entries(v as object).map(([k, x]) => `${k}：${typeof x === 'string' ? x : JSON.stringify(x)}`).join('；'));
+const unmatched: string[] = [];
+function ruleOf(key: string, l: SrcLook, first: boolean): LookRule {
+  const sp = table[key]?.looks ? table[key] : undefined, r = sp?.looks[l.id], w = sp?.spawn?.weights;
+  const night = r ? r.condition?.timeOfDay === '夜' : l.kind === 'night', type = first ? 'main' : TYPE[r?.type ?? l.kind];
+  if (!type) throw new Error(`${key}/${l.id}：不認得的分類 ${r?.type ?? l.kind}`);
+  if (sp && !r) unmatched.push(`${key}/${l.id}`);
+  const share = sp ? (w ? w[l.id] ?? 0 : undefined) : l.share ?? undefined;   // 表上有這一種：照表（只有文字規則、沒有比例的不抽）；表上沒有：用圖檔帶的
+  const state = !night && TYPE[r?.type ?? l.kind] === 'state' && !(share! > 0);   // 暫時的狀態（受驚、求偶…）：生成時不抽。表上給了比例的例外（平常就是那個樣子）；晚上的樣子另外算
+  return { type, ...(night ? { when: 'night' as const } : state && !first ? { state: true } : share !== undefined ? { share } : {}),
+    condition: text(r?.condition), trigger: text(r?.trigger), source: r ? [r.basis, r.rule].filter(Boolean).join('｜') : undefined, note: first ? sp?.spawn?.byRule : undefined };
+}
+const rules: Record<string, Record<string, LookRule>> = {};
+// 主要的樣子是圖檔裡的第一個（不看 id 是不是叫 main：有幾種換過主圖，叫 main 的變成第二個）；跟樣子表寫的要一致
+for (const s of species) { const m = table[s.key]?.mainLook; if (m && m !== s.looks[0].id) throw new Error(`${s.key}：樣子表的主要樣子是 ${m}，圖檔的第一個是 ${s.looks[0].id}`); }
+for (const s of species) rules[s.key] = Object.fromEntries(s.looks.map((l, i) => [l.id, ruleOf(s.key, l, i === 0)]));
+for (const [key, sp] of Object.entries(table)) if (sp?.looks && rules[key]) for (const id of Object.keys(sp.looks)) if (!rules[key][id]) unmatched.push(`${key}/${id}（表上有、沒有圖）`);
+writeFileSync(RULES, JSON.stringify(rules, null, 1) + '\n');
+
+const check = (key: string, id: string, rows: Rows, pal: Record<string, string>): void => {
+  if (!rows.length || rows.some(r => r.length !== rows[0].length)) throw new Error(`${key}/${id}：每一列要一樣長`);
+  for (const ch of new Set(rows.join(''))) if (ch !== '.' && !pal[ch]) throw new Error(`${key}/${id}：調色盤沒有「${ch}」`);
+};
+const out: Record<string, unknown[]> = {};
+for (const s of species) {
+  if (s.looks[0]?.kind !== 'main') throw new Error(`${s.key}：第一個樣子要是主要的樣子`);
+  out[s.key] = s.looks.map(l => {
+    check(s.key, l.id, l.rows, l.pal);
+    const f = l.frames;
+    if (f) for (const k of ['B', 'C'] as const) check(s.key, l.id + k, f[k].rows, l.pal);
+    const r = rules[s.key][l.id], rule = { type: r.type, share: r.share, when: r.when, state: r.state };
+    if (rule.share !== undefined && !(rule.share >= 0 && rule.share <= 1)) throw new Error(`${RULES}：${s.key}/${l.id} 的 share 要在 0～1 之間`);
+    return { id: l.id, name: l.name, ...rule, cellPx: l.cellPx, region: l.region || undefined, cm: l.lengthCm, floored: l.floored || undefined, rows: l.rows, pal: l.pal, mouth: l.mouth,
+      swim: f ? (['B', 'C'] as const).map(k => ({ rows: f[k].rows, at: [f.A.body[0] - f[k].body[0], f.A.body[1] - f[k].body[1] + f[k].bob] })) : undefined };
+  });
+}
+writeFileSync('src/art.ts', `// 由 tools/art.ts 產生（npm run art），不要手改。每一種生物的每個樣子：圖（一個字一格，都朝右；1 格是幾像素看 cellPx，沒寫就是 rules.ts 的 ART_CELL）和牠怎麼出現。
+/** type：主要的樣子｜雌雄｜年齡｜同時存在的體色型｜地區型｜暫時的狀態｜跟體型有關的。share：生成時抽到的比例（有來源才填）；when：只在這種潛水出現；state：暫時的狀態，生成時不抽。
+ *  cm：這個樣子的身長；floored：照身長算不到最小格數、被拉到最小的；mouth：嘴巴那一格；swim：游泳時輪流換上的另外幾格（at：左上角相對主圖左上角的格數） */
+export interface LookArt { id: string; name: string; type: 'main' | 'sex' | 'age' | 'morph' | 'region' | 'state' | 'size'; share?: number; when?: 'night'; state?: boolean; cellPx?: number; region?: string; cm: number; floored?: boolean;
+  rows: string[]; pal: Record<string, string>; mouth?: [number, number]; swim?: { rows: string[]; at: [number, number] }[] }
+export const ART: Record<string, LookArt[]> = ${JSON.stringify(out)};
+`);
+
+// ---- 潛水員和教練
+const D = JSON.parse(readFileSync('tools/art/diver3.json', 'utf8')), ST = JSON.parse(readFileSync('tools/art/stand2.json', 'utf8'));
+const pose = (id: string) => { const o = ST.options.find((q: { id: string }) => q.id === id); return { rows: o.rows, coachRows: o.coachRows, crownAt: o.crownOffset }; };
+const diver = {
+  pal: { ...D.pal, ...ST.options[0].pal }, coachPal: { ...D.coach.pal, ...ST.options[0].coachPal }, suit: D.suitChars,
+  swim: D.swim, coachSwim: D.coach.swim, wave: pose('C'), ready: pose('D'),
+  crown: { rows: D.crown.rows, pal: D.crown.pal, at: D.crown.offsetSwim }, bubbles: { rows: D.bubbles, at: D.bubblesOffset, atCrown: D.bubblesOffsetWithCrown },
+};
+writeFileSync('src/client/diverart.ts', `// 由 tools/art.ts 產生（npm run art），不要手改。潛水員和教練的圖（一個字一格，都朝右）：
+// swim 游泳兩格；wave 站著揮手（在岸上、船上等）；ready 準備下水；crown、bubbles 疊在游泳的圖上（at：左上角相對身體左上角的格數）。
+// suit 是防寒衣的兩個字（亮面、陰影），照玩家的顏色換；教練用 coachPal 蓋過 pal。
+export const DIVER_ART = ${JSON.stringify(diver)} as const;
+`);
+console.log(`art：${species.length} 種、${species.reduce((n, s) => n + s.looks.length, 0)} 個樣子`);
+if (unmatched.length) console.log(`樣子表和圖對不上的 ${unmatched.length} 個（圖有、表上沒有的只在沒有比例時不出現）：${unmatched.join('、')}`);

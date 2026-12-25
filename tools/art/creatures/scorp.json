@@ -1,0 +1,101 @@
+{
+ "key": "scorp",
+ "name": "尖頭擬鮋",
+ "sci": "Scorpaenopsis oxycephala",
+ "lengthCm": 27,
+ "lengthKind": "common",
+ "targetLong": 11,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.39,
+  "wording": "同屬 S. cotticeps 36.1–41.2% SL；這一種寫 body elongate",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "genus",
+  "source": "https://www.museum.kagoshima-u.ac.jp/ichthy/INHFJ_2023_034_001.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "紅褐色",
+   "kind": "main",
+   "lengthCm": 27,
+   "rows": [
+    "...r.r.rr..",
+    "..rrdrrdky.",
+    "ttrwrrdrrrr",
+    "tdrrdrttdrd",
+    "tt.rwrttrw.",
+    "...tt.t..w."
+   ],
+   "pal": {
+    "r": "#b8583e",
+    "d": "#6c3428",
+    "w": "#f0dccc",
+    "t": "#e09c78",
+    "y": "#ffd84c",
+    "k": "#0c0808"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    11,
+    6
+   ],
+   "gamePx": [
+    33,
+    18
+   ],
+   "hw": 16.5,
+   "hh": 9.0,
+   "floored": false
+  },
+  {
+   "id": "orange",
+   "name": "橘色個體",
+   "kind": "morphs",
+   "lengthCm": 27,
+   "rows": [
+    "...r.r.rr..",
+    "..rrdrrdky.",
+    "ttrwrrdrrrr",
+    "tdrrdrttdrd",
+    "tt.rwrttrw.",
+    "...tt.t..w."
+   ],
+   "pal": {
+    "r": "#ec8034",
+    "d": "#a84c20",
+    "w": "#f0dccc",
+    "t": "#fbb468",
+    "y": "#ffd84c",
+    "k": "#0c0808"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "花色是連續變化的，不是分明的兩型",
+   "cells": [
+    11,
+    6
+   ],
+   "gamePx": [
+    33,
+    18
+   ],
+   "hw": 16.5,
+   "hh": 9.0,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.museum.kagoshima-u.ac.jp/ichthy/INHFJ_2023_034_001.pdf",
+  "https://en.wikipedia.org/wiki/Tasselled_scorpionfish"
+ ],
+ "changed": "體長修正後重畫：30.0 公分／13 格 → 27 公分／11 格。常見 30 改成實測 9 尾的平均全長 27。（前一版的說明：重畫：身體變瘦長，保留斑駁花色、下巴的鬚、背上的棘。）",
+ "unsure": "體高用同屬另一種的數字，這一種寫比較細長。",
+ "skipped": []
+}

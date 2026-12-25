@@ -1,18 +1,22 @@
 // 主機把遊戲狀態壓成精簡的陣列送給每個玩家。格式改這裡，client/state.ts 的 applySnap 要跟著改。
-import { VIEW_X, VIEW_Y, VIEW_W, WORLD_H, NET_KEY, NET_FAR, NET_MARGIN } from '../rules.js';
+import { VIEW_X, VIEW_Y, VIEW_W, WORLD_H, NET_KEY, NET_FAR, NET_MARGIN, CAM } from '../rules.js';
 import { tripPose } from './surfacing.js';
 import { SPECIES } from '../species.js';
-import { r1 } from '../util.js';
+import { r1, clamp } from '../util.js';
 import { chasing } from './coach.js';
 import { Game, Creature, Diver, GEvent, PH } from './types.js';
+import { facing } from './creatures.js';
 import { reachExt } from './touch.js';
 
 /** 生物在畫面上的樣子 */
 export const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8, SLEEP: 9 } as const;
 
 export type DiverSnap = [id: string, x: number, y: number, score: number, charge: number, state: number /* 0 正常、1 僵住、2 入水中、3 被教練拖著 */, face: number, reach: number, dpv: number];
-/** 後面三個只有身體有姿勢時才有：斜幾度、翻面、彎多少（都 ×100；見 sim/surfacing.ts 的 tripPose） */
-export type CreatureSnap = [id: number, sp: number, x: number, y: number, look: number, dir: number, tilt?: number, squash?: number, bend?: number];
+/** look：現在的狀態（LOOK）；form：牠是這一種的哪個樣子（species.ts 的 looks 的索引，每個玩家看到的都一樣）。
+ *  後面三個只有身體有姿勢時才有：斜幾度、翻面、彎多少（都 ×100；見 sim/surfacing.ts 的 tripPose） */
+export type CreatureSnap = [id: number, sp: number, x: number, y: number, look: number, dir: number, form: number, tilt?: number, squash?: number, bend?: number];
+/** 快照裡姿勢從第幾格開始 */
+export const POSE_AT = 7;
 /** 瘦身快照裡「只有位置變了」的生物：只送 id 和位置，其他照上一次的 */
 export type MoveSnap = [id: number, x: number, y: number];
 export interface Snap {
@@ -41,11 +45,8 @@ function look(c: Creature): number {
   if (c.puff > 0) return LOOK.PUFF;
   return c.pose ? LOOK.GRAZE : LOOK.NORMAL;
 }
-function dir(c: Creature): number {
-  if (c.trip) return c.trip.dir;
-  if (c.st === 'sleep' || c.st === 'idle' || c.st === 'hide' || c.st === 'warn' || c.st === 'dive' || (c.st === 'clean' && c.t > 0)) return 0;
-  return Math.abs(c.vx) < 0.5 ? 0 : Math.sign(c.vx);
-}
+/** 位置四捨五入到整數像素（畫面 2000 像素寬，1 像素已經比上一版的 0.5 像素細） */
+const px = Math.round;
 
 /** 所有人共用的部分（會把累積的事件清掉） */
 export function makeSnap(g: Game): Snap {
@@ -53,9 +54,9 @@ export function makeSnap(g: Game): Snap {
   const s: Snap = {
     t: 's', sd: g.seed, nt: g.night ? 1 : 0, a: r1(g.air), ph: g.ph, gw: r1(g.gw), ga: r1(g.ga), dp: Math.round(g.dp * 100) / 100,
     sl: g.ph === PH.STOP ? Math.ceil(g.pt) : g.ph === PH.BOAT ? r1(g.pt) : 0,
-    c: [r1(c.x), r1(c.y), c.st === 0 && c.stop > 0 && g.ph === PH.BOTTOM ? 3 : c.st, c.dpv > 0 || chasing(c) ? 1 : 0, c.dir],
+    c: [px(c.x), px(c.y), c.st === 0 && c.stop > 0 && g.ph === PH.BOTTOM ? 3 : c.st, c.dpv > 0 || chasing(c) ? 1 : 0, c.dir],
     d: [...g.divers.values()].map(d => [
-      d.id, r1(d.x), r1(d.y), d.score, Math.round(d.ch * 100) / 100,
+      d.id, px(d.x), px(d.y), d.score, Math.round(d.ch * 100) / 100,
       d.lock > 0 ? 2 : d.tow ? 3 : d.stun > 0 ? 1 : 0, d.face, d.rt > 0 ? r1(reachExt(d.rt) * d.rl) : 0, d.dpv > 0 && !d.tow ? Math.ceil(d.dpv) : 0,   // 被教練拖著：水推收起來
     ] as DiverSnap),
     ev: g.ev, cr: [],
@@ -64,20 +65,24 @@ export function makeSnap(g: Game): Snap {
   return s;
 }
 function rowOf(o: Creature): CreatureSnap {
-  const row: CreatureSnap = [o.id, o.sp, Math.round(o.x * 2) / 2, Math.round(o.y * 2) / 2, look(o), dir(o)];
+  const row: CreatureSnap = [o.id, o.sp, px(o.x), px(o.y), look(o), facing(o), o.look];
   if (o.trip) { const [tilt, squash, bend] = tripPose(SPECIES[o.sp], o.trip); if (tilt || squash !== 1 || bend) row.push(Math.round(tilt * 100), Math.round(squash * 100), Math.round(bend * 100)); }
   return row;
 }
 /** 這個玩家周圍（傳送範圍內）的生物；順便記進他「看過的物種」 */
 function around(g: Game, d: Diver): Creature[] {
-  const out = g.cr.filter(o => Math.abs(o.x - d.x) < VIEW_X + SPECIES[o.sp].hw && Math.abs(o.y - d.y) < VIEW_Y);
+  const out = g.cr.filter(o => Math.abs(o.x - d.x) < VIEW_X + o.vw && Math.abs(o.y - d.y) < VIEW_Y + o.vh);
   for (const o of out) d.log.seen.add(SPECIES[o.sp].key);
   return out;
 }
-/** 生物在不在這個玩家的畫面裡（外加 NET_MARGIN）。鏡頭的算法跟 client/render.ts 的 drawGame 一樣 */
+/** 鏡頭左上角在哪（世界座標）。房主算「在不在畫面裡」和每個人畫畫面（client/render.ts）都用這一個。me：自己的潛水員；w、h：畫面大小 */
+export function camera(me: { x: number; y: number }, w: number, h: number): [number, number] {
+  return [me.x - w / 2 + CAM.lead, h >= WORLD_H + CAM.sky ? -CAM.sky : clamp(me.y - h * CAM.at, -CAM.sky, WORLD_H - h)];   // 直放的手機看得到整段水深：鏡頭固定，多的高度是沙地
+}
+/** 生物的圖有沒有在這個玩家的畫面裡（外加 NET_MARGIN） */
 export function onScreen(d: { x: number; y: number }, o: Creature, v: ViewSize): boolean {
-  const camX = d.x - v.w / 2 + 20, camY = v.h >= WORLD_H + 34 ? -34 : Math.min(Math.max(d.y - v.h * 0.62, -34), WORLD_H - v.h), m = NET_MARGIN + SPECIES[o.sp].hw;
-  return o.x > camX - m && o.x < camX + v.w + m && o.y > camY - m && o.y < camY + v.h + m;
+  const [camX, camY] = camera(d, v.w, v.h);
+  return o.x + o.vw > camX - NET_MARGIN && o.x - o.vw < camX + v.w + NET_MARGIN && o.y + o.vh > camY - NET_MARGIN && o.y - o.vh < camY + v.h + NET_MARGIN;
 }
 /** 每個玩家只收自己周圍的生物（完整的；房主自己的畫面用這個） */
 export function snapFor(g: Game, base: Snap, id: string): Snap {
@@ -85,7 +90,7 @@ export function snapFor(g: Game, base: Snap, id: string): Snap {
   return { ...base, cr: d ? around(g, d).map(rowOf) : [] };
 }
 /** 送給加入的人的瘦身版（規格 1「快照瘦身」）：每 NET_KEY 個送一次完整的；其他的只送有變的（只有位置變就只送位置），畫面外的每 NET_FAR 個才送。事件不放在這裡（走可靠通道） */
-export function snapDelta(g: Game, base: Snap, id: string, memo: SnapMemo, view: ViewSize = { w: VIEW_W, h: WORLD_H + 34 }): Snap {
+export function snapDelta(g: Game, base: Snap, id: string, memo: SnapMemo, view: ViewSize = { w: VIEW_W, h: WORLD_H + CAM.sky }): Snap {
   const d = g.divers.get(id), n = memo.n++, key = n % NET_KEY === 0, farTurn = n % NET_FAR === 0, cr: (CreatureSnap | MoveSnap)[] = [], here = new Set<number>();
   if (key) memo.rows.clear();
   for (const o of d ? around(g, d) : []) {

@@ -1,0 +1,152 @@
+{
+ "key": "clarkii",
+ "name": "克氏雙鋸魚",
+ "sci": "Amphiprion clarkii",
+ "lengthCm": 9.3,
+ "lengthKind": "max",
+ "sizeTableCm": 15,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.416,
+  "wording": "FishBase 照片量測（1 隻）：體高是全長的 41.6%",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://fishbase.se/physiology/MorphMetSummaryV2.php?picname=Amcla_u9.jpg&genusname=Amphiprion&speciesname=clarkii&id=5448",
+  "targetCells": 2.1,
+  "drawnCells": 2
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 9.3,
+   "rows": [
+    "...kkk..",
+    "y.kwkwo.",
+    "yykwkweo",
+    "yykwkwoo",
+    "y.owkwo.",
+    "...o.o.."
+   ],
+   "pal": {
+    "k": "#241812",
+    "w": "#ffffff",
+    "o": "#ff9428",
+    "y": "#ffd838",
+    "e": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "dark",
+   "name": "接近全黑的",
+   "kind": "morphs",
+   "lengthCm": 9.3,
+   "rows": [
+    "...kkk..",
+    "y.kwkwf.",
+    "yykwkwef",
+    "yykwkwfo",
+    "y.kwkwf.",
+    "...k.k.."
+   ],
+   "pal": {
+    "k": "#1c1418",
+    "w": "#ffffff",
+    "f": "#5e444a",
+    "o": "#e08430",
+    "y": "#ffd838",
+    "e": "#000000"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": 0.29,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "whitetail",
+   "name": "白尾雌魚",
+   "kind": "sex",
+   "lengthCm": 9.3,
+   "rows": [
+    "...kkk..",
+    "y.kwkwo.",
+    "yykwkweo",
+    "yykwkwoo",
+    "y.owkwo.",
+    "...o.o.."
+   ],
+   "pal": {
+    "k": "#241812",
+    "w": "#ffffff",
+    "o": "#ff9428",
+    "y": "#dce4ec",
+    "e": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://fishbase.se/physiology/MorphMetSummaryV2.php?picname=Amcla_u9.jpg&genusname=Amphiprion&speciesname=clarkii&id=5448",
+  "https://fishbase.se/summary/5448",
+  "https://www.animaldiversity.org/accounts/Amphiprion_clarkii/",
+  "https://par.nsf.gov/servlets/purl/10089006"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Amphiprion_clarkii"
+ ],
+ "changed": "黑身、兩條白帶、黃尾、橘吻和橘腹。接近全黑型和白尾雌魚也重畫。",
+ "unsure": "白尾雌魚的來源互相衝突：維基寫雌魚白尾，這次抓的論文寫雌魚是尖的黃尾、雄魚尾鰭有橘邊。眼睛和黑色吻端合在同一格。",
+ "skipped": [
+  "幼魚：沒有查到身長"
+ ],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 3.4,
+  "depthDrawnCells": 4,
+  "changed": "黑身兩條白帶、橘臉橘腹、黃尾；接近全黑型臉和鰭都是深色，只有吻橘；白尾雌魚換成白尾。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "key": "mandarin",
+ "name": "花斑連鰭䲗",
+ "sci": "Synchiropus splendidus",
+ "lengthCm": 4.34,
+ "lengthKind": "max",
+ "lengthSource": "src/sizes.ts",
+ "lengthNote": "最大 7 公分 × 0.62",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.25,
+  "wording": "這一種沒有數字，只寫 fusiform／同科 elongate, moderately depressed；同屬 S. claudiae 體高 4.6～7.2 in SL、S. ornatus 約 14～15% SL。0.25 是估計（這一種看起來比那兩種胖）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "estimate",
+  "source": "https://www.zobodat.at/pdf/Stuttgarter-Beitraege-Naturkunde_446_A_0001-0013.pdf"
+ },
+ "drawnBody": {
+  "height": 2,
+  "length": 7,
+  "ratio": 0.29
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "橘藍色的雄魚",
+   "kind": "main",
+   "lengthCm": 4.34,
+   "rows": [
+    "...oo...",
+    "...ob...",
+    "ob.obo..",
+    "bobobokg",
+    "obobobgg",
+    "..o..oo."
+   ],
+   "pal": {
+    "b": "#2c64f0",
+    "o": "#ff8c20",
+    "g": "#30c0a8",
+    "k": "#c02020"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "female",
+   "name": "雌魚（第一背鰭不高）",
+   "kind": "sex",
+   "lengthCm": 4.34,
+   "rows": [
+    ".ob.oo..",
+    "bobobokg",
+    "obobobgg",
+    "..o..oo."
+   ],
+   "pal": {
+    "b": "#2c64f0",
+    "o": "#ff8c20",
+    "g": "#30c0a8",
+    "k": "#c02020"
+   },
+   "cells": [
+    8,
+    4
+   ],
+   "gamePx": [
+    24,
+    12
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 6.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "red",
+   "name": "紅色型",
+   "kind": "morphs",
+   "lengthCm": 4.34,
+   "rows": [
+    "...oo...",
+    "...ob...",
+    "ob.obo..",
+    "bobobokg",
+    "obobobgg",
+    "..o..oo."
+   ],
+   "pal": {
+    "b": "#2c64f0",
+    "o": "#e83430",
+    "g": "#30c0a8",
+    "k": "#801010"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://www.zobodat.at/pdf/Stuttgarter-Beitraege-Naturkunde_446_A_0001-0013.pdf",
+  "https://en.wikipedia.org/wiki/Synchiropus_splendidus",
+  "https://nrm-fishbaselinux01.nrm.se/physiology/Synchiropus_splendidus",
+  "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/3a78d35d-96af-42ca-bf0e-5f3afeb8ff5d/content",
+  "https://www.fao.org/docrep/pdf/009/y0870e/y0870e22.pdf"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Synchiropus_splendidus"
+ ],
+ "changed": "身體改成 2 格高，藍橘花紋、藍綠臉、紅眼睛；雄魚第一背鰭高，雌魚沒有。",
+ "unsure": "體高是估計，同屬兩種的數字更瘦。",
+ "skipped": [
+  "幼魚：1～1.5 公分前沒有成魚花紋，但來源沒說是什麼樣子，沒畫"
+ ]
+}

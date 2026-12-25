@@ -20,7 +20,7 @@ await guest.waitForFunction(() => __dtg.S.on && __dtg.S.divers.size === 2, null,
 await host.waitForFunction(() => __dtg.HOST.g.ph === 1, null, { timeout: 60000 });
 const gid = await guest.evaluate(() => __dtg.S.myId);
 // 房主的潛水員跟著教練；客人照腳本游
-await host.evaluate(() => setInterval(() => { const g = __dtg.HOST.g; if (!g) return; const d = g.divers.get('H')!; d.x = g.coach.x - 20; d.y = g.coach.y + 4; g.air = 180; g.tl = 100; }, 100));
+await host.evaluate(() => setInterval(() => { const g = __dtg.HOST.g; if (!g) return; const d = g.divers.get('H')!; d.x = g.coach.x - __dtg.rules.o(20); d.y = g.coach.y + __dtg.rules.o(4); g.air = 180; g.tl = 100; }, 100));
 // 每一幀記：自己畫出來的位置、畫面上生物的位置
 await guest.evaluate(() => { const L: Frame[] = window.__log = []; const f = () => { const S = __dtg.S, d = S.divers.get(S.myId), now = performance.now(); if (d) L.push([now, d.rx, d.ry, d.x, d.y, S.cr.filter(v => Math.abs(v.s[2] - d.rx) < 130 && Math.abs(v.s[3] - d.ry) < 60).slice(0, 60).map(v => { const [x, y] = __dtg.creaturePos(v, now); return [v.s[0], x, y]; })]); requestAnimationFrame(f); }; requestAnimationFrame(f); });
 await guest.waitForTimeout(1500);

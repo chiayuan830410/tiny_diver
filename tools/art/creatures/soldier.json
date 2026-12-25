@@ -1,0 +1,66 @@
+{
+ "key": "soldier",
+ "name": "赤鋸鱗魚",
+ "sci": "Myripristis murdjan",
+ "lengthCm": 18,
+ "lengthKind": "common",
+ "lengthStated": 18,
+ "targetLong": 8,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.47,
+  "wording": "同屬兩種：M. earlei 38.0～44.6%（正模 43.2%）、M. chryseres 50.3% 標準體長，取中間；本種沒查到",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "genus",
+  "source": "https://zoolstud.sinica.edu.tw/Journals/42.3/405.pdf",
+  "drawnBodyCells": 3
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 18,
+   "rows": [
+    "t..ttt..",
+    "trrrrkw.",
+    ".rrrbkkr",
+    "trprrpp.",
+    "...w.w.."
+   ],
+   "pal": {
+    "r": "#d83a34",
+    "p": "#f0a89c",
+    "t": "#f4604c",
+    "k": "#1a0a0c",
+    "b": "#7c1c20",
+    "w": "#ffffff"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": false,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://zoolstud.sinica.edu.tw/Journals/42.3/405.pdf",
+  "https://epubs.icar.org.in/index.php/IJF/article/download/166836/67951/553611",
+  "https://fishesofaustralia.net.au/home/species/4441"
+ ],
+ "changed": "身體變薄；大眼睛、鰓蓋後的深色帶、鰭的白邊。",
+ "unsure": "最大體長 FishBase 60 公分，Fishes of Australia 27 公分；用的是常見 18 公分，不受影響。"
+}

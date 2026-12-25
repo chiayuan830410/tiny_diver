@@ -1,0 +1,69 @@
+{
+ "key": "snowflake",
+ "name": "星帶蝮鯙",
+ "sci": "Echidna nebulosa",
+ "lengthCm": 50.0,
+ "lengthKind": "common",
+ "targetLong": 21,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.059,
+  "wording": "體高 14–20 in TL（取中間 17）",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://vliz.be/imisdocs/publications/320547.pdf"
+ },
+ "drawnBody": [
+  2,
+  21
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 50.0,
+   "rows": [
+    "...wwkw..........www.",
+    "wwkkwwkww...kwwkwkeyw",
+    ".....wwkkwwkkwkkwwww.",
+    ".......wwwkw........."
+   ],
+   "pal": {
+    "w": "#f8f4e4",
+    "k": "#26242a",
+    "y": "#f8c820",
+    "e": "#080808"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    21,
+    4
+   ],
+   "gamePx": [
+    63,
+    12
+   ],
+   "hw": 31.5,
+   "hh": 6.0,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://vliz.be/imisdocs/publications/320547.pdf",
+  "https://fishesofaustralia.net.au/home/species/3089"
+ ],
+ "changed": "重畫：身體大幅變瘦，兩排黑斑、黃眼。",
+ "unsure": "真實粗細換算是 1.2 格，兩排斑要 2 格才放得下，所以比真實粗；頭 3 格高。",
+ "skipped": [
+  {
+   "look": "年輕個體（黑斑間是小點）",
+   "reason": "沒查到這個樣子是多長，照規則不畫"
+  }
+ ]
+}

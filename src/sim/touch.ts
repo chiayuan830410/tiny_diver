@@ -1,29 +1,36 @@
 // 潛水員：移動、蓄力、伸手、摸到之後怎麼算分。
 import {
   DIVER_SPEED, DIVER_HW, DIVER_HH, SAND_Y, CHARGE_T, REACH_MIN, REACH_MAX, REACH_T, RETOUCH_T, STUN_T,
-  DPV_SCORE, DPV_T, DPV_MULT, BONUS_PTS, PXM, CORAL_FINE, CORAL_CD, CONTACT_CD,
+  DPV_SCORE, DPV_T, DPV_MULT, BONUS_PTS, PXM, CORAL_FINE, CORAL_CD, CONTACT_CD, HAND_THICK, TOUCH_PAD, ART_CELL, FACE_DEAD,
 } from '../rules.js';
-import { SPECIES } from '../species.js';
+import { SPECIES, lookSolid } from '../species.js';
 import { solidAt, lineBlocked, coralAt } from '../terrain.js';
 import { clamp, r1, bonusMult } from '../util.js';
 import { Game, Diver, Creature, PH } from './types.js';
 import { coachSees, coachDist } from './coach.js';
-import { onTouched, hurt } from './creatures.js';
+import { onTouched, hurt, facing } from './creatures.js';
 import { airborne } from './surfacing.js';
 import { moveDiver, diverSpeed, armStep, reachExt } from './move.js';
 export { reachExt };
 
 
-/** 這次伸手現在摸得到哪些：手的範圍內（重疊也算）、沒躲起來、不在水面上的空中、5 秒內沒摸過、中間沒有隔著地形。全部都算 */
+/** 手有沒有碰到這隻生物的圖：手是從 x0 到 x1、高度 y 的一條橫線，上下各 HAND_THICK 內圖上有畫東西的格子就算（一格一格看，空的地方不算）。
+ *  用的是平常的那一格圖、沒有傾斜；面朝左的把圖左右反過來看（住在礁石洞裡的整張都算，牠只露出頭） */
+export function handOnBody(o: Creature, x0: number, x1: number, y: number): boolean {
+  const L = SPECIES[o.sp].looks[o.look], f = facing(o) < 0 ? -1 : 1, step = Math.min(L.cell, ART_CELL);   // 每隔一格看一點（格子粗的圖也不會比手細）
+  for (let py = y - HAND_THICK; py <= y + HAND_THICK; py += step)
+    for (let px = Math.max(x0, o.x - L.w); px <= Math.min(x1, o.x + L.w); px += step) if (lookSolid(L, (px - o.x) * f, py - o.y)) return true;
+  return false;
+}
+/** 這次伸手現在摸得到哪些：手碰到牠的圖（重疊也算）、沒躲起來、不在水面上的空中、5 秒內沒摸過、中間沒有隔著地形。全部都算 */
 function findTargets(g: Game, d: Diver, ext: number): Creature[] {
-  const xa = d.x - d.face * DIVER_HW, xb = d.x + d.face * (DIVER_HW + d.rl * ext), lo = Math.min(xa, xb), hi = Math.max(xa, xb);
+  const xa = d.x - d.face * DIVER_HW, xb = d.x + d.face * (DIVER_HW + d.rl * ext), lo = Math.min(xa, xb) - TOUCH_PAD, hi = Math.max(xa, xb) + TOUCH_PAD;
   const out: Creature[] = [];
   for (const o of g.cr) {
-    const s = SPECIES[o.sp];
     if (o.st === 'hide' || o.st === 'dive' || o.st === 'charge' || airborne(o) || g.time - (o.tb[d.id] ?? -99) < RETOUCH_T) continue;
-    if (o.x + s.hw + 1 < lo || o.x - s.hw - 1 > hi || Math.abs(o.y - d.y) > s.hh + 3) continue;
-    const px = clamp(d.x, o.x - s.hw, o.x + s.hw);   // 生物身上離潛水員最近的那一點
-    if (lineBlocked(g.seed, d.x, d.y, px, o.y)) continue;   // 不能隔牆摸
+    if (!handOnBody(o, lo, hi, d.y)) continue;
+    const px = clamp(d.x, o.x - o.hw, o.x + o.hw);   // 生物身上離潛水員最近的那一點
+    if (lineBlocked(g.seed, d.x, d.y, px, clamp(d.y, o.y - o.hh, o.y + o.hh))) continue;   // 不能隔牆摸
     out.push(o);
   }
   return out;
@@ -48,11 +55,11 @@ function touch(g: Game, d: Diver, o: Creature, seen: boolean): void {
 /** 身體碰到珊瑚、海扇要罰錢；碰到有刺有毒的生物會受傷（不用伸手也算） */
 function bump(g: Game, d: Diver, dt: number): void {
   if (d.cc > 0) d.cc -= dt;
-  else if (coralAt(g.seed, d.x - DIVER_HW + 1, d.x + DIVER_HW - 1, d.y - DIVER_HH + 1, d.y + DIVER_HH - 1)) coralFine(g, d, d.x, d.y);
+  else if (coralAt(g.seed, d.x - DIVER_HW + TOUCH_PAD, d.x + DIVER_HW - TOUCH_PAD, d.y - DIVER_HH + TOUCH_PAD, d.y + DIVER_HH - TOUCH_PAD)) coralFine(g, d, d.x, d.y);
   for (const o of g.cr) {
     const s = SPECIES[o.sp];
     if (!s.contact || !s.venom || o.st === 'hide' || g.time - (o.cb[d.id] ?? -99) < CONTACT_CD) continue;
-    if (Math.abs(o.x - d.x) < s.hw + DIVER_HW - 1 && Math.abs(o.y - d.y) < s.hh + DIVER_HH - 1) { o.cb[d.id] = g.time; hurt(g, d, s.venom.cost, s.venom.text, 0.5); }
+    if (Math.abs(o.x - d.x) < o.hw + DIVER_HW - TOUCH_PAD && Math.abs(o.y - d.y) < o.hh + DIVER_HH - TOUCH_PAD) { o.cb[d.id] = g.time; hurt(g, d, s.venom.cost, s.venom.text, 0.5); }
   }
 }
 function coralFine(g: Game, d: Diver, x: number, y: number): void {
@@ -74,7 +81,7 @@ export function stepDiver(g: Game, d: Diver, dt: number): void {
   if (earned > d.dpvN) { d.dpvN = earned; d.dpv = DPV_T; g.ev.push(['v', d.id, r1(d.x), r1(d.y), earned, 0]); }
   if (d.dpv > 0) d.dpv -= dt;
   moveDiver(g.seed, d, dx, dy, diverSpeed(d.rt > 0, d.ch > 0, d.dpv > 0), dt);
-  if (d.rt <= 0 && Math.abs(dx) > 0.15) d.face = dx > 0 ? 1 : -1;
+  if (d.rt <= 0 && Math.abs(dx) > FACE_DEAD) d.face = dx > 0 ? 1 : -1;
   bump(g, d, dt);
   if (d.stun > 0) return;
 
@@ -85,7 +92,7 @@ export function stepDiver(g: Game, d: Diver, dt: number): void {
     if (ext > 0) { const seen = coachSees(g, d); for (const o of findTargets(g, d, ext)) touch(g, d, o, seen); }   // 手掃過的每一隻都算
     if (!d.hit && !d.ck && ext > 0) {   // 手沒摸到生物、卻伸進珊瑚裡
       const tip = d.x + d.face * (DIVER_HW + d.rl * ext);
-      if (coralAt(g.seed, tip - 1, tip + 1, d.y - 1, d.y + 1)) { d.ck = true; if (d.cc <= 0) coralFine(g, d, tip, d.y); }
+      if (coralAt(g.seed, tip - TOUCH_PAD, tip + TOUCH_PAD, d.y - TOUCH_PAD, d.y + TOUCH_PAD)) { d.ck = true; if (d.cc <= 0) coralFine(g, d, tip, d.y); }
     }
   }
 }

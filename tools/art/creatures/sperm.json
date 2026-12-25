@@ -1,0 +1,132 @@
+{
+ "key": "sperm",
+ "name": "抹香鯨",
+ "sci": "Physeter macrocephalus",
+ "lengthCm": 1488,
+ "lengthKind": "max×0.62",
+ "targetLong": 89,
+ "targetUnit": "cells（1 格 = 21 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.2,
+  "wording": "14.7 公尺公鯨最大體圍 880 公分 → 直徑約 0.19；另一篇說身體的高永遠大於寬，所以取 0.20",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://core.ac.uk/download/224999139.pdf"
+ },
+ "proportions": [
+  {
+   "what": "最大體圍",
+   "value": "880／1470 公分，當圓形算直徑約 0.19",
+   "source": "https://core.ac.uk/download/224999139.pdf"
+  },
+  {
+   "what": "身體高÷寬",
+   "value": "各處都大於 1",
+   "source": "https://research-repository.st-andrews.ac.uk/bitstream/10023/26297/1/Glarou_2022_MMS_Estimating_body_mass_CC.pdf"
+  },
+  {
+   "what": "吻端到眼睛",
+   "value": "440／1470＝0.30",
+   "source": "https://core.ac.uk/download/224999139.pdf"
+  },
+  {
+   "what": "胸鰭長",
+   "value": "140／1470＝0.095",
+   "source": "https://core.ac.uk/download/224999139.pdf"
+  },
+  {
+   "what": "尾鰭",
+   "value": "表上寫 caudal fin total length 412＝0.28，判斷是尾鰭寬",
+   "source": "https://core.ac.uk/download/224999139.pdf"
+  },
+  {
+   "what": "背峰高",
+   "value": "34／1470＝0.023",
+   "source": "https://core.ac.uk/download/224999139.pdf"
+  },
+  {
+   "what": "頭",
+   "value": "身長的 1/4～1/3",
+   "source": "https://en.wikipedia.org/wiki/Sperm_whale"
+  },
+  {
+   "what": "噴氣孔、背脊小峰、頭後皺皮、嘴邊白",
+   "value": "形狀描述，沒有數字",
+   "source": "https://www.fao.org/docrep/pdf/009/t0725e/t0725e11.pdf"
+  },
+  {
+   "what": "背峰在身長的位置",
+   "value": "約 2/3 處",
+   "source": ""
+  }
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成體",
+   "kind": "main",
+   "lengthCm": 1488,
+   "rows": [
+    ".......DD................................................................................",
+    ".......DDD.......................DDD.....................................................",
+    "......DDDDD.....................DDDDDD....................DDDDDDDDDDDDDDDDDDDDDDDDDDD....",
+    ".....DDDDDD....................DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDkkD..",
+    ".....DDDDDD..................DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDbbbbbbbbbbbbbbbbbbbbbbbbbbbDD.",
+    ".....DDDDD.................DDDDDDDDDDDDDDDDDbbbbbbbbbbDDDbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbD.",
+    ".....DDDDD.............DD.DDDDDDDDbbbbbbbDDDDbbbbbbbbbbbbbbbbbbbbbbbggbbbbbbbbbbbbbbbbbbb",
+    ".....DDDD.........DD.DDDDDDDDDbbbbbbbbbbbbbbbDDDDbbbbbbbbbbbbbbbbbbbbbggbbbbbbbbbbbbbbbbb",
+    "....DDDbbb....DDDDDDDDDDDbbbbbbDDDDbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbggbbbbbggbbbbbbbb",
+    "...DbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbDDDDDbbbbbbbbbDDDDbbbbbbbbbbbbbbbbbbbbbbbbbgbbgbbbbbbb",
+    "..DDbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbDDDDbbbbbbbbbDDDbbbbbbbbbbbbbbbbbbbbbbgbbgbbbbbbb",
+    ".DDbbbbbbbb.....bbbbbbDDDDbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbggbbbbbbbb",
+    "DDbbbbbb............bbbbbbDDDDDbbbbbbbbbbbbDDDDbbbbbbbbbbkkwbbbbbbbbbbbbbbbbbbbbbbbbbbbb.",
+    "Dbbbbb...................bbbbbbDDDDbbbbbbbbbbbbDDDDDbbbbbkkkbbbbbbbbbbbbbbbbbbbbbbbbbbb..",
+    "Dbbb.........................lllllbbbbbDDDDbbbbbbbbbbbbbbkkkbbbbbbbbbbbbwwwwwwwwwwwwbb...",
+    "Dbb.............................llllllbbbbbDDDbbbbbbbbbbbbbbbkbbwwwwwwwwkkkkkkkkkkkk.....",
+    "...................................llllllllllllbbbbbbbbbbbbbbbkkkkkkkkkkbbbbbbbbb........",
+    ".......................................llllllllllllllbbbbbbbbbbbbbbbbbDDDDDDD............",
+    "...........................................llllllllllbbbbbbDDDDDDDD......................",
+    "................................................lllllbbbbbbD.............................",
+    "....................................................bbbbbbD..............................",
+    "....................................................bbbbbD...............................",
+    ".....................................................bbDD................................"
+   ],
+   "pal": {
+    "b": "#68707e",
+    "D": "#4a515f",
+    "l": "#848d9b",
+    "g": "#b0b8c2",
+    "w": "#eef0ec",
+    "k": "#14171c"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    89,
+    23
+   ],
+   "gamePx": [
+    1869,
+    483
+   ],
+   "hw": 934.5,
+   "hh": 241.5,
+   "floored": false,
+   "depthDrawn": 0.191,
+   "cellPx": 21
+  }
+ ],
+ "sources": [
+  "https://core.ac.uk/download/224999139.pdf",
+  "https://research-repository.st-andrews.ac.uk/bitstream/10023/26297/1/Glarou_2022_MMS_Estimating_body_mass_CC.pdf",
+  "https://www.fao.org/docrep/pdf/009/t0725e/t0725e11.pdf",
+  "https://en.wikipedia.org/wiki/Sperm_whale"
+ ],
+ "changed": "每 21 遊戲像素一格重新手打；眼睛縮成 3×3 格、移到嘴角的後上方；方頭、窄下顎比頭短、背峰改低並接小峰、側腹幾道一階一階的皺皮、頭上一道刮痕一個圓疤。",
+ "unsure": "「412 公分」原表沒寫明是尾鰭寬，是判斷。背峰位置是估計。頭上的圓疤是照「大魷魚留下的白疤」畫的，維基只說是推測，圓形是我畫的樣子。尾鰭是水平的，畫成斜著看得到兩片；整張圖的寬度含往後伸的尾鰭尖，所以吻端到尾鰭缺刻（論文量身長的方式）只佔約 96～97%。",
+ "skipped": []
+}

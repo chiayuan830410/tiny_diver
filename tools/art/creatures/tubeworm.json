@@ -1,0 +1,215 @@
+{
+ "key": "tubeworm",
+ "name": "旋鰓蟲",
+ "sci": "Spirobranchus corniculatus",
+ "lengthCm": 12.4,
+ "lengthKind": "max×0.62",
+ "lengthStated": 20,
+ "targetLong": 8,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": null,
+  "wording": "沒有來源寫鰓冠的寬高比；圖是照「兩座螺旋的小聖誕樹」估計的",
+  "measuredAt": "",
+  "lengthMeasure": "鰓冠",
+  "level": "estimate",
+  "source": "",
+  "drawnBodyCells": 5
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "橘紅色型",
+   "kind": "main",
+   "lengthCm": 12.4,
+   "rows": [
+    ".r......",
+    "rrd...r.",
+    ".w...rrd",
+    "rrrd..w.",
+    ".ww..rrd",
+    "rrrd..w.",
+    ".kk..kk.",
+    ".kkkkkk."
+   ],
+   "pal": {
+    "r": "#f0603c",
+    "d": "#b83c20",
+    "w": "#ffd9b4",
+    "k": "#a89a88"
+   },
+   "cells": [
+    8,
+    8
+   ],
+   "gamePx": [
+    24,
+    24
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 12.0,
+   "share": 0.256,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": "同屬證據，茉莉亞島 143／558"
+  },
+  {
+   "id": "blue",
+   "name": "藍色型",
+   "kind": "morphs",
+   "lengthCm": 12.4,
+   "rows": [
+    ".r......",
+    "rrd...r.",
+    ".w...rrd",
+    "rrrd..w.",
+    ".ww..rrd",
+    "rrrd..w.",
+    ".kk..kk.",
+    ".kkkkkk."
+   ],
+   "pal": {
+    "r": "#4c7cf4",
+    "d": "#2848b0",
+    "w": "#cfe0ff",
+    "k": "#a89a88"
+   },
+   "cells": [
+    8,
+    8
+   ],
+   "gamePx": [
+    24,
+    24
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 12.0,
+   "share": 0.095,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": "同屬證據，另一篇研究"
+  },
+  {
+   "id": "yellow",
+   "name": "黃色型",
+   "kind": "morphs",
+   "lengthCm": 12.4,
+   "rows": [
+    ".r......",
+    "rrd...r.",
+    ".w...rrd",
+    "rrrd..w.",
+    ".ww..rrd",
+    "rrrd..w.",
+    ".kk..kk.",
+    ".kkkkkk."
+   ],
+   "pal": {
+    "r": "#f8d040",
+    "d": "#c89418",
+    "w": "#fff2c0",
+    "k": "#a89a88"
+   },
+   "cells": [
+    8,
+    8
+   ],
+   "gamePx": [
+    24,
+    24
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "brown",
+   "name": "褐色型",
+   "kind": "morphs",
+   "lengthCm": 12.4,
+   "rows": [
+    ".r......",
+    "rrd...r.",
+    ".w...rrd",
+    "rrrd..w.",
+    ".ww..rrd",
+    "rrrd..w.",
+    ".kk..kk.",
+    ".kkkkkk."
+   ],
+   "pal": {
+    "r": "#9a6034",
+    "d": "#5e3418",
+    "w": "#e6c8a0",
+    "k": "#a89a88"
+   },
+   "share": 0.27,
+   "shareBasis": "measured",
+   "region": "",
+   "note": "茉莉亞島 558 隻裡 151 隻，那次最多；報告寫 S. giganteus，是同屬證據",
+   "cells": [
+    8,
+    8
+   ],
+   "gamePx": [
+    24,
+    24
+   ],
+   "hw": 12.0,
+   "hh": 12.0,
+   "floored": true
+  },
+  {
+   "id": "white",
+   "name": "白色型",
+   "kind": "morphs",
+   "lengthCm": 12.4,
+   "rows": [
+    ".r......",
+    "rrd...r.",
+    ".w...rrd",
+    "rrrd..w.",
+    ".ww..rrd",
+    "rrrd..w.",
+    ".kk..kk.",
+    ".kkkkkk."
+   ],
+   "pal": {
+    "r": "#faf7f0",
+    "d": "#c6bcb4",
+    "w": "#e2d6cc",
+    "k": "#a89a88"
+   },
+   "share": 0.24,
+   "shareBasis": "measured",
+   "region": "",
+   "note": "茉莉亞島另一份報告 24.0%，那次最多；同屬證據，和褐色不是同一次調查，不能相加",
+   "cells": [
+    8,
+    8
+   ],
+   "gamePx": [
+    24,
+    24
+   ],
+   "hw": 12.0,
+   "hh": 12.0,
+   "floored": true
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Spirobranchus_corniculatus",
+  "https://en.wikipedia.org/wiki/Christmas_tree_worm",
+  "https://australian.museum/learn/news/blog/amri-exploring-the-diversity-of-christmas-tree-worms/"
+ ],
+ "changed": "兩座小聖誕樹並排、各兩層，底下是管口。｜2026-12-25：補上茉莉亞島兩次調查裡最多的褐色和白色。",
+ "unsure": "20 公分是管長，管埋在珊瑚裡，蟲體約 3.8～4.5 公分；看得到的鰓冠多大沒查到。算出 5 格，用保底 8 格。比例數字是同屬的學生報告，出自不同研究，不能相加。"
+}

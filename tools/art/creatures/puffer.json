@@ -1,0 +1,107 @@
+{
+ "key": "puffer",
+ "name": "紋腹叉鼻魨",
+ "sci": "Arothron hispidus",
+ "lengthCm": 31.0,
+ "lengthKind": "max",
+ "targetLong": 13,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.42,
+  "wording": "來源沒有數字，只寫 short and/or deep、橫切面圓；估計（沒鼓起來的樣子）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "estimate",
+  "source": "https://www.fishbase.se/summary/Arothron-hispidus.html"
+ },
+ "drawnBody": [
+  5,
+  12
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "綠褐色、滿身白點",
+   "kind": "main",
+   "lengthCm": 31.0,
+   "rows": [
+    "...tt........",
+    "...gwggwggg..",
+    "t.ggwggggwwwg",
+    "tgwggwkgggwkb",
+    "tggwggkkgwwwb",
+    "..wbwbwbwwww.",
+    "...tt........"
+   ],
+   "pal": {
+    "g": "#849070",
+    "w": "#f8f8ee",
+    "k": "#141412",
+    "t": "#6c7858",
+    "b": "#98a088"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    13,
+    7
+   ],
+   "gamePx": [
+    39,
+    21
+   ],
+   "hw": 19.5,
+   "hh": 10.5,
+   "floored": false
+  },
+  {
+   "id": "yellow",
+   "name": "頭和肚子帶黃色的個體",
+   "kind": "morphs",
+   "lengthCm": 31.0,
+   "rows": [
+    "...tt........",
+    "...gwggwyyy..",
+    "t.ggwgggywwwy",
+    "tgwggwkgyywkb",
+    "tggwggkkywwwb",
+    "..lylylyllll.",
+    "...tt........"
+   ],
+   "pal": {
+    "g": "#849070",
+    "w": "#f8f8ee",
+    "k": "#141412",
+    "t": "#6c7858",
+    "b": "#98a088",
+    "y": "#f0d048",
+    "l": "#f8e898"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    13,
+    7
+   ],
+   "gamePx": [
+    39,
+    21
+   ],
+   "hw": 19.5,
+   "hh": 10.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Arothron-hispidus.html",
+  "https://fishesofaustralia.net.au/home/species/845"
+ ],
+ "changed": "重畫：背上白點、肚子條紋、胸鰭基部黑斑、白眼圈。",
+ "unsure": "體高是估計。",
+ "skipped": []
+}

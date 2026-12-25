@@ -1,0 +1,86 @@
+{
+ "key": "lemon",
+ "name": "尖齒檸檬鯊",
+ "sci": "Negaprion acutidens",
+ "lengthCm": 235.6,
+ "lengthKind": "max×0.62",
+ "targetLong": 98,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.139,
+  "wording": "55 公分的幼鯊一隻（當時叫 Negaprion odontaspis）：胸鰭腹鰭中間體高 13.9% TL、第一背鰭高 7.0、第二背鰭高 6.5；學名對應是我判斷的",
+  "measuredAt": "mid-trunk",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://mbai.org.in/uploads/manuscripts/Article 14 (162-164)54703901.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 235.6,
+   "rows": [
+    "gggg....................................................ggg.......................................",
+    "gggggg..................................................gggg......................................",
+    ".ggggggg.........................ggg....................ggggg.....................................",
+    "...ggggggg.......................gggg....................ggggg....................................",
+    "...gggggggg.......................gggg..................ggggggg...................................",
+    "....ggggggggg.....................ggggg.................ggggggg...................................",
+    "......gggggggg....................gggggg...............ggggggggg..................................",
+    ".......ggggggggg.................ggggggg............dddddddddddddddddddddddddddddd................",
+    "........gggggggggg..............ggggggggg....ddddddddddddddddddddddddddddddddddddddddddd..........",
+    ".........ggggggggggg............ggggggddddddddddddddggggggggggggggggggggggggggggggdddddddddd......",
+    "..........gggggggggggg.........gdddddddddddddgggggggggggggggggggggggggggggggggggggggggggddkwwdd...",
+    "...........ggggggggggggg...dddddddddddggggggggggggggggggggggggggggggggggggdgdgdgdgdgggggggkkwdddd.",
+    "............gggggggdddddddddddddggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdgggggggkkkggdg.",
+    ".............gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdggggggggggggggg",
+    "..............ggggggggggggggggggggggggggggggggggggggggwwwwwwwwwwwwwgggggggdgdgdgdwdwwwwwwwwwwwwwww",
+    "..............ggggggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdddddd..",
+    "..............ggggggggg........gwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww......",
+    "..............ggggggg...........gggggg.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwgggggggwwwwwwwwww..........",
+    "..............gggggg.............gggg.......ggwwwwwwwwwwwwwwwwwwwwwwwwgggggggwwwwwww..............",
+    "..............gggg...............gggg.......ggggggg....wwwwwwwwwwwwwwwgggggggww...................",
+    ".............gggg................ggg........gggggg...................ggggggg......................",
+    ".............g..................ggg.........ggggg...................ggggggg.......................",
+    "................................g...........gggg....................ggggggg.......................",
+    "............................................ggg....................ggggggg........................",
+    "...................................................................gggggg.........................",
+    "..................................................................gggggg..........................",
+    "..................................................................ggggg...........................",
+    ".................................................................ggggg............................",
+    ".................................................................gggg.............................",
+    "................................................................gg................................"
+   ],
+   "pal": {
+    "g": "#b49c62",
+    "d": "#907a48",
+    "w": "#f4ecd0",
+    "k": "#1a160c"
+   },
+   "cells": [
+    98,
+    30
+   ],
+   "gamePx": [
+    294,
+    90
+   ],
+   "hw": 147.0,
+   "hh": 45.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://mbai.org.in/uploads/manuscripts/Article 14 (162-164)54703901.pdf"
+ ],
+ "changed": "整隻重畫。黃褐色、兩個背鰭差不多大。",
+ "unsure": "體高來自一隻 55 公分的幼鯊，成魚可能更粗。"
+}

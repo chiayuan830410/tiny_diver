@@ -1,0 +1,185 @@
+{
+ "key": "kuda",
+ "name": "庫達海馬",
+ "sci": "Hippocampus kuda",
+ "lengthCm": 18.6,
+ "lengthKind": "max×0.62",
+ "lengthStated": 30,
+ "targetLong": 8,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.114,
+  "wording": "第 9 節體環處軀幹深平均 1.79 公分 ÷ 高度平均 15.7 公分（公 60、母 58 隻；比例是用平均值算的，表裡印的 1.32% 對不起來）",
+  "measuredAt": "第 9 節體環",
+  "lengthMeasure": "高度",
+  "level": "species",
+  "source": "https://epubs.icar.org.in/index.php/IJF/article/download/86769/37535/484331",
+  "drawnBodyCells": 1
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "深褐色型",
+   "kind": "main",
+   "lengthCm": 18.6,
+   "rows": [
+    ".bb.",
+    ".bkb",
+    ".b..",
+    "ds..",
+    "dbf.",
+    ".bf.",
+    ".s..",
+    ".bb."
+   ],
+   "pal": {
+    "b": "#6e563e",
+    "d": "#3c2e20",
+    "s": "#54402c",
+    "f": "#b89c74",
+    "k": "#0c0804"
+   },
+   "cells": [
+    4,
+    8
+   ],
+   "gamePx": [
+    12,
+    24
+   ],
+   "floored": false,
+   "hw": 6.0,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "yellow",
+   "name": "黃色型",
+   "kind": "morphs",
+   "lengthCm": 18.6,
+   "rows": [
+    ".bb.",
+    ".bkb",
+    ".b..",
+    "ds..",
+    "dbf.",
+    ".bf.",
+    ".s..",
+    ".bb."
+   ],
+   "pal": {
+    "b": "#f0c844",
+    "d": "#c09428",
+    "s": "#dcb038",
+    "f": "#fbeca0",
+    "k": "#0c0804"
+   },
+   "cells": [
+    4,
+    8
+   ],
+   "gamePx": [
+    12,
+    24
+   ],
+   "floored": false,
+   "hw": 6.0,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "cream",
+   "name": "乳白底深色斑",
+   "kind": "morphs",
+   "lengthCm": 18.6,
+   "rows": [
+    ".bb.",
+    ".bkb",
+    ".b..",
+    "ds..",
+    "dbf.",
+    ".bf.",
+    ".s..",
+    ".bb."
+   ],
+   "pal": {
+    "b": "#f0e6c4",
+    "d": "#c8b890",
+    "s": "#7a6448",
+    "f": "#fdf8e4",
+    "k": "#0c0804"
+   },
+   "cells": [
+    4,
+    8
+   ],
+   "gamePx": [
+    12,
+    24
+   ],
+   "floored": false,
+   "hw": 6.0,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "reddish",
+   "name": "偏紅型",
+   "kind": "morphs",
+   "lengthCm": 18.6,
+   "rows": [
+    ".bb.",
+    ".bkb",
+    ".b..",
+    "ds..",
+    "dbf.",
+    ".bf.",
+    ".s..",
+    ".bb."
+   ],
+   "pal": {
+    "b": "#c4644a",
+    "d": "#7c3428",
+    "s": "#a44c38",
+    "f": "#ecb49c",
+    "k": "#0c0804"
+   },
+   "cells": [
+    4,
+    8
+   ],
+   "gamePx": [
+    12,
+    24
+   ],
+   "floored": false,
+   "hw": 6.0,
+   "hh": 12.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [
+  "雄魚求偶變色：沒有描述變成什麼顏色"
+ ],
+ "sources": [
+  "https://epubs.icar.org.in/index.php/IJF/article/download/86769/37535/484331",
+  "https://www.traffic.org/site/assets/files/9411/a-guide-to-the-identification-of-seahorses.pdf",
+  "https://en.wikipedia.org/wiki/Hippocampus_kuda",
+  "https://animaldiversity.org/accounts/Hippocampus_kuda"
+ ],
+ "changed": "舊圖軀幹是高度的一半寬；資料是 1/9，改成 1 格粗，只有育兒袋和背鰭的位置是 2～3 格。",
+ "unsure": "表的單位沒標，看範圍應該是公分。海馬鑑定手冊寫最大高度 17 公分，跟體型資料的 30 公分差很多；印度那批平均 15.7 公分（會是 7 格），現在是 18.6 公分（8 格）。"
+}

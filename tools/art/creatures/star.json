@@ -1,0 +1,139 @@
+{
+ "key": "star",
+ "name": "藍指海星",
+ "sci": "Linckia laevigata",
+ "lengthCm": 24.8,
+ "lengthKind": "max×0.62",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.19,
+  "wording": "腕寬 7 mm、腕長 R 38-39 mm（R 約 5 倍腕寬）",
+  "measuredAt": "腕寬",
+  "lengthMeasure": "腕長 R",
+  "level": "species",
+  "source": "https://repository.naturalis.nl/pub/318238/ZM1942023014.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "藍色",
+   "kind": "main",
+   "lengthCm": 24.8,
+   "rows": [
+    "....b.....",
+    "....bl....",
+    "....bl....",
+    "bb..bl..bb",
+    ".lbblbblb.",
+    "...bblb...",
+    "...bllb...",
+    "..bb..bb..",
+    "..b....lb.",
+    ".b......b."
+   ],
+   "pal": {
+    "b": "#2b48d6",
+    "l": "#7ea6ff"
+   },
+   "cells": [
+    10,
+    10
+   ],
+   "gamePx": [
+    30,
+    30
+   ],
+   "hw": 15.0,
+   "hh": 15.0,
+   "floored": false,
+   "share": 0.405,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "orange",
+   "name": "橘色型",
+   "kind": "morphs",
+   "lengthCm": 24.8,
+   "rows": [
+    "....b.....",
+    "....bl....",
+    "....bl....",
+    "bb..bl..bb",
+    ".lbblbblb.",
+    "...bblb...",
+    "...bllb...",
+    "..bb..bb..",
+    "..b....lb.",
+    ".b......b."
+   ],
+   "pal": {
+    "b": "#e8742c",
+    "l": "#ffc080"
+   },
+   "cells": [
+    10,
+    10
+   ],
+   "gamePx": [
+    30,
+    30
+   ],
+   "hw": 15.0,
+   "hh": 15.0,
+   "floored": false,
+   "share": 0.2,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "grey",
+   "name": "背面灰色型",
+   "kind": "morphs",
+   "lengthCm": 24.8,
+   "rows": [
+    "....b.....",
+    "....bl....",
+    "....bl....",
+    "bb..bl..bb",
+    ".lbblbblb.",
+    "...bblb...",
+    "...bllb...",
+    "..bb..bb..",
+    "..b....lb.",
+    ".b......b."
+   ],
+   "pal": {
+    "b": "#7c8492",
+    "l": "#b8bec8"
+   },
+   "cells": [
+    10,
+    10
+   ],
+   "gamePx": [
+    30,
+    30
+   ],
+   "hw": 15.0,
+   "hh": 15.0,
+   "floored": false,
+   "share": 0.138,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": "比例是上限：背面灰或橘、腹面橘 42／304"
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://repository.naturalis.nl/pub/318238/ZM1942023014.pdf",
+  "https://en.wikipedia.org/wiki/Linckia_laevigata",
+  "https://www.researchsquare.com/article/rs-10280560/v1"
+ ],
+ "changed": "維持從上面看（海星的既有視角）。五隻腕變細長，腕寬大約腕長的五分之一；新增灰色型。",
+ "unsure": "腕寬是兩隻小個體（R 約 4 公分）的數字。紫、水藍、粉紅色的個體有，樣子清單沒列，沒畫。"
+}

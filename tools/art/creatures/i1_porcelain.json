@@ -1,0 +1,106 @@
+{
+ "key": "i1_porcelain",
+ "name": "紅斑新岩瓷蟹",
+ "sci": "Neopetrolisthes maculatus",
+ "lengthCm": 2.17,
+ "lengthKind": "estimate",
+ "lengthSource": "https://reefguide.org/neopetrolisthesmaculatus.html",
+ "lengthNote": "沿用 missing-sizes.md 的最大 3.5 公分 × 0.62（這次沒有重抓）；來源沒說怎麼量",
+ "targetLong": 8,
+ "left": false,
+ "view": "正面看",
+ "depth": {
+  "ratio": 1.13,
+  "wording": "同屬 N. ohshimai 頭胸甲長／寬：8.5／6.0、12.0／10.0、13.3／11.8 公釐，用最大那隻（1.13）；這是從上面看的",
+  "measuredAt": "頭胸甲長",
+  "lengthMeasure": "頭胸甲寬",
+  "level": "genus",
+  "source": "https://decapoda.nhm.org/pdfs/27017/27017.pdf"
+ },
+ "drawnBody": {
+  "height": 3,
+  "length": 6,
+  "ratio": 0.5
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "紅斑型",
+   "kind": "main",
+   "lengthCm": 2.17,
+   "rows": [
+    "ww....ww",
+    "rwk..kwr",
+    ".wwwwww.",
+    "wwwrwwrw",
+    ".rwwrww.",
+    "w.w..w.w"
+   ],
+   "pal": {
+    "w": "#fbf6f0",
+    "r": "#dc3c3c",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "purple",
+   "name": "紫斑型",
+   "kind": "morphs",
+   "lengthCm": 2.17,
+   "rows": [
+    "ww....ww",
+    "rwk..kwr",
+    ".wwwwww.",
+    "wwwrwwrw",
+    ".rwwrww.",
+    "w.w..w.w"
+   ],
+   "pal": {
+    "w": "#fbf6f0",
+    "r": "#8e3e88",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://decapoda.nhm.org/pdfs/27017/27017.pdf",
+  "https://www.esrec.shimane-u.ac.jp/_files/00184748/Osawa-2014.pdf",
+  "https://www.surg.org.au/species/neopetrolisthes-maculatus-h-milne-edwards-1837/"
+ ],
+ "repoSources": [
+  "https://www.esrec.shimane-u.ac.jp/_files/00184748/Osawa-2014.pdf"
+ ],
+ "changed": "正面看：白底斑點、兩隻寬扁的螯舉在兩邊、眼睛分開。",
+ "unsure": "從正面看到的高度沒有來源，是估計。",
+ "skipped": []
+}

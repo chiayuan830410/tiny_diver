@@ -1,0 +1,172 @@
+{
+ "key": "i2_slatepencil",
+ "name": "石筆海膽",
+ "sci": "Heterocentrotus mamillatus",
+ "lengthCm": 17.36,
+ "lengthKind": "estimate",
+ "lengthSource": "https://en.wikipedia.org/wiki/Heterocentrotus_mamillatus",
+ "lengthNote": "連棘整隻的寬，是推算的：殼徑 8 ＋ 棘 10 × 2 = 28 公分，× 0.62",
+ "targetLong": 8,
+ "left": false,
+ "view": "沿用原本的放射狀視角",
+ "depth": {
+  "ratio": null,
+  "wording": "沒查到殼高；棘最長 10 公分、殼徑 8 公分多",
+  "measuredAt": "",
+  "lengthMeasure": "",
+  "level": "estimate",
+  "source": ""
+ },
+ "drawnBody": {
+  "height": 3,
+  "length": 4,
+  "ratio": 0.75
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "鮮紅色型",
+   "kind": "main",
+   "lengthCm": 17.36,
+   "rows": [
+    "r..rr..r",
+    ".r.rr.r.",
+    "..pppp..",
+    "rrpbbprr",
+    ".rpbbpr.",
+    "r..rr..r"
+   ],
+   "pal": {
+    "r": "#e03c2c",
+    "p": "#f8ccbc",
+    "b": "#8c2420"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "brown",
+   "name": "褐色型",
+   "kind": "morphs",
+   "lengthCm": 17.36,
+   "rows": [
+    "r..rr..r",
+    ".r.rr.r.",
+    "..pppp..",
+    "rrpbbprr",
+    ".rpbbpr.",
+    "r..rr..r"
+   ],
+   "pal": {
+    "r": "#a87044",
+    "p": "#f0e0c8",
+    "b": "#5a3a28"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "purple",
+   "name": "紫色型",
+   "kind": "morphs",
+   "lengthCm": 17.36,
+   "rows": [
+    "r..rr..r",
+    ".r.rr.r.",
+    "..pppp..",
+    "rrpbbprr",
+    ".rpbbpr.",
+    "r..rr..r"
+   ],
+   "pal": {
+    "r": "#9454a0",
+    "p": "#ecd8ec",
+    "b": "#4c2854"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "night",
+   "name": "夜裡（紅刺變粉紅）",
+   "kind": "night",
+   "lengthCm": 17.36,
+   "rows": [
+    "r..rr..r",
+    ".r.rr.r.",
+    "..pppp..",
+    "rrpbbprr",
+    ".rpbbpr.",
+    "r..rr..r"
+   ],
+   "pal": {
+    "r": "#e89c94",
+    "p": "#fce4dc",
+    "b": "#8c2420"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Heterocentrotus_mamillatus"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Heterocentrotus_mamillatus"
+ ],
+ "changed": "粗棘往外放射，棘的根部一圈淡色環。加畫夜裡紅刺變粉紅的樣子。",
+ "unsure": "殼高是估計。棘上深淺相間的環畫不下。",
+ "skipped": []
+}

@@ -1,0 +1,62 @@
+{
+ "key": "ringedpipe",
+ "name": "帶紋矛吻海龍",
+ "sci": "Dunckerocampus dactyliophorus",
+ "lengthCm": 11.78,
+ "lengthKind": "max×0.62",
+ "lengthStated": 19,
+ "targetLong": 5,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.026,
+  "wording": "體高是標準體長的 2.3～3.0%（41～156 毫米的標本）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.museum.kagoshima-u.ac.jp/ichthy/INHFJ_2024_043_011.pdf",
+  "drawnBodyCells": 1
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 11.78,
+   "rows": [
+    "r.......",
+    "Wrwrwrkr",
+    "r......."
+   ],
+   "pal": {
+    "r": "#d42c30",
+    "w": "#fbf0d0",
+    "W": "#ffffff",
+    "k": "#1a0c0c"
+   },
+   "cells": [
+    8,
+    3
+   ],
+   "gamePx": [
+    24,
+    9
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 4.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.museum.kagoshima-u.ac.jp/ichthy/INHFJ_2024_043_011.pdf",
+  "https://fishesofaustralia.net.au/home/species/3178",
+  "https://www.monaconatureencyclopedia.com/dunckerocampus-dactyliophorus/?lang=en"
+ ],
+ "changed": "身體改成 1 格粗（真實只有體長的 1/40，1 格已經是最細）；尾鰭畫成有白心的小紅旗，比真實大，不然認不出是海龍。",
+ "unsure": "尾鰭實際約體長的 8～12%，圖上刻意畫大。"
+}

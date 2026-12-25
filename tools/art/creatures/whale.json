@@ -1,0 +1,118 @@
+{
+ "key": "whale",
+ "name": "鯨鯊",
+ "sci": "Rhincodon typus",
+ "lengthCm": 1000,
+ "lengthKind": "common",
+ "targetLong": 60,
+ "targetUnit": "cells（1 格 = 21 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.168,
+  "wording": "兩隻的最大體圍÷π÷全長：520/875 → 0.189、274/593 → 0.147，取中間",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://eprints.cmfri.org.in/3792/1/9.pdf"
+ },
+ "proportions": [
+  {
+   "what": "體圍 520／全長 875 公分",
+   "value": "直徑約 0.189",
+   "source": "https://eprints.cmfri.org.in/3792/1/9.pdf"
+  },
+  {
+   "what": "體圍 274／全長 593 公分",
+   "value": "直徑約 0.147",
+   "source": "https://core.ac.uk/download/33013348.pdf"
+  },
+  {
+   "what": "第一背鰭起點、高",
+   "value": "36.5%、7.2% 全長（另一隻起點約 46%）",
+   "source": "https://lajar.cl/index.php/rlajar/article/download/vol47-issue3-fulltext-19/1082"
+  },
+  {
+   "what": "第二背鰭起點",
+   "value": "66.8% 全長",
+   "source": "https://lajar.cl/index.php/rlajar/article/download/vol47-issue3-fulltext-19/1082"
+  },
+  {
+   "what": "胸鰭前緣",
+   "value": "17.3% 全長",
+   "source": "https://lajar.cl/index.php/rlajar/article/download/vol47-issue3-fulltext-19/1082"
+  },
+  {
+   "what": "尾鰭上葉、下葉",
+   "value": "26.1%、14.1% 全長",
+   "source": "https://lajar.cl/index.php/rlajar/article/download/vol47-issue3-fulltext-19/1082"
+  }
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成體",
+   "kind": "main",
+   "lengthCm": 1000,
+   "rows": [
+    "Dbb.........................................................",
+    "Dbwb........................................................",
+    "Dbbb........................................................",
+    "Dbbwb.......................................................",
+    "Dbbbb.....................Db................................",
+    ".Dbbwb....................Dbwb..............................",
+    ".Dbbbbb...................Dbwbb.............................",
+    ".Dbbbwb...................Dbbbwb............................",
+    "..Dbbbbb........Db.....wDDDwDDDwDDDwDDDwDDDgDDgD............",
+    "..Dbbbwbb.......DbDDDgDDDgDDDgDDDgDDDgDDDgDDDDDDgDDgDDgDDg..",
+    "...DbbbbbbDDDDDDDgbbbgbbbgbbbgbbbgbbbgbbbgbgbbgbbgblkkwlbbbb",
+    "...Dbbbbbbbwbgbwbgbwbbbwbbbwbbbwbbbwbbbwbbbbbbbbgbblkkklgbgb",
+    "....DbbbbbbbbgbbbbbbbgbbbgbbbgbbbgbbbgbbbgbgbDbDbbbbkkkbbbbb",
+    "....Dbbwbbbb....bbwbbgbbbgbbbgbbbgbbbgbbbgbbbDbDbbkbbbbbkkkk",
+    "....Dbb.........bbb..bbwbbbwbbbwbbbwbbbwbbbbbDbDbbbkkkkkwwww",
+    "....Dbb.........b........gggwwwwwbbbbbbbbbbbbwwwwwwwwwwww...",
+    "...Dbb..................ggggwwwwwwwwbbbwbbbbbwwwwwwww.......",
+    "...Db...................ggg........Dbbbbbbbwwww.............",
+    "...D..............................DDbbwbbw..................",
+    ".................................DDDbbbbb...................",
+    ".................................DDbwbb.....................",
+    ".................................Dbbb.......................",
+    ".................................Db........................."
+   ],
+   "pal": {
+    "b": "#4a6c86",
+    "D": "#34506a",
+    "l": "#6489a2",
+    "w": "#f0f6f2",
+    "g": "#b8cad2",
+    "k": "#101820"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    60,
+    23
+   ],
+   "gamePx": [
+    1260,
+    483
+   ],
+   "hw": 630.0,
+   "hh": 241.5,
+   "floored": false,
+   "depthDrawn": 0.167,
+   "cellPx": 21
+  }
+ ],
+ "sources": [
+  "https://eprints.cmfri.org.in/3792/1/9.pdf",
+  "https://core.ac.uk/download/33013348.pdf",
+  "https://lajar.cl/index.php/rlajar/article/download/vol47-issue3-fulltext-19/1082",
+  "https://www.fishbase.se/summary/Rhincodon-typus",
+  "https://en.wikipedia.org/wiki/Whale_shark"
+ ],
+ "changed": "每 21 遊戲像素一格重新手打；一欄短直條、一欄白點錯開成棋盤，頭上小而密的淡點，平頭、嘴在最前面。",
+ "unsure": "體高是用體圍當圓形換算的，兩隻差很多（0.147～0.189），而且第二份是掃描檔、文字有亂碼。白點每隻不同，這裡是簡化的排列；眼睛畫得比真的大很多。",
+ "skipped": []
+}

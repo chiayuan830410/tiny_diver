@@ -1,0 +1,74 @@
+{
+ "key": "geel",
+ "name": "哈氏異糯鰻",
+ "sci": "Heteroconger hassi",
+ "lengthCm": 27.9,
+ "lengthKind": "max×0.62",
+ "targetLong": 12,
+ "left": false,
+ "depth": {
+  "ratio": 0.022,
+  "wording": "body depth 38-55 in TL",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/congridae/02.html"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 27.9,
+   "rows": [
+    ".wkw",
+    ".w..",
+    "k...",
+    "w...",
+    "s...",
+    ".k..",
+    ".w..",
+    "..s.",
+    "..k.",
+    "..w.",
+    ".s..",
+    ".w.."
+   ],
+   "pal": {
+    "w": "#f8f2dc",
+    "s": "#b8ae94",
+    "k": "#181818"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    4,
+    12
+   ],
+   "gamePx": [
+    12,
+    36
+   ],
+   "hw": 6.0,
+   "hh": 18.0,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/congridae/02.html",
+  "https://fishesofaustralia.net.au/home/species/3913",
+  "https://fishbase.se/summary/12619",
+  "https://repository.library.noaa.gov/view/noaa/69474/noaa_69474_DS1.pdf"
+ ],
+ "changed": "重畫成 12 格高的直立姿勢：身體 1 格粗、輕微 S 形、頭向右彎、眼睛 1 格；三塊大黑斑（鰓孔、軀幹中間、肛門），小黑點用灰米色格代表。",
+ "unsure": "最細只能 1 格，等於 1/12，比真實的 1/38～1/55 粗。畫的是整條身體；平常露出沙子多少，這一種沒查到數字。碰撞範圍要不要放寬由你們決定。",
+ "skipped": [
+  {
+   "look": "幼魚（全黑）",
+   "reason": "沒查到幼魚體長"
+  }
+ ],
+ "targetUnit": "cells（1 格 = 3 遊戲像素）"
+}

@@ -1,0 +1,210 @@
+{
+ "key": "nurse",
+ "name": "鏽鬚鯊",
+ "sci": "Nebrius ferrugineus",
+ "lengthCm": 250.0,
+ "lengthKind": "common",
+ "targetLong": 104,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.13,
+  "wording": "沒有數字，只寫 robust, cylindrical；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "estimate",
+  "source": "https://core.ac.uk/download/33019226.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "黃褐色",
+   "kind": "main",
+   "lengthCm": 250.0,
+   "rows": [
+    "..................................................ggg...................................................",
+    "ggg...............................................gggg..................................................",
+    "gggggg...............................g............gggggg................................................",
+    ".ggggggg.............................ggg..........gggggg................................................",
+    "...gggggggg..........................gggg.........ggggggg...............................................",
+    "....ggggggggg........................ggggg........ggggggg........ddddddddddddddd........................",
+    "....ggggggggggg.....................ggggggg......gggggddddddddddddddddddddddddddddddddddddd.............",
+    ".....ggggggggggggg..................ggggggg....ddddddddddddddddddgggggggggggggggdddddddddddddddd........",
+    ".......ggggggggggggg...............gggggddddddddddddddgggggggggggggggggggggggggggggggggggggdddddddd.....",
+    ".........ggggggggggggggggg........dddddddddddddgggggggggggggggggggggggggggggggggggdgdgdgdggggggkwwddd...",
+    "...........ggggggggggggggdddddddddddddddggggggggggggggggggggggggggggggggggggggggggdgdgdgdggggggkkwgddd..",
+    "............gggggdddddddddddddddddggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdggggggkkkgggdd.",
+    "..............ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgggggggggggggdd",
+    "................gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+    ".................gggggggwwwwwwwwwwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwdddddw",
+    "..................ggggggggggg.....gwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwd.",
+    "....................gggggg........ggggggg...wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwgggggggwwwwwwwwwwwwww...d.",
+    ".....................gg...........gggggg.........gggwwwwwwwwwwwwwwwwwwwwwwwwggggggggwwwwwwww...........d",
+    "...................................gggg...........ggggggg.......wwwwwwwwwwwwggggggg.....................",
+    "...................................ggg............gggggg...................gggggggg.....................",
+    "..................................................gggggg...................ggggggg......................",
+    "..................................................ggggg...................ggggggg.......................",
+    "..........................................................................gggggg........................",
+    ".........................................................................gggggg.........................",
+    ".........................................................................ggggg..........................",
+    "........................................................................ggggg...........................",
+    "........................................................................gggg............................",
+    ".......................................................................g................................"
+   ],
+   "pal": {
+    "g": "#b0905c",
+    "d": "#8c7046",
+    "w": "#e8dcbc",
+    "k": "#1c1408"
+   },
+   "cells": [
+    104,
+    28
+   ],
+   "gamePx": [
+    312,
+    84
+   ],
+   "hw": 156.0,
+   "hh": 42.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "red-brown",
+   "name": "紅褐色",
+   "kind": "morphs",
+   "lengthCm": 250.0,
+   "rows": [
+    "..................................................ggg...................................................",
+    "ggg...............................................gggg..................................................",
+    "gggggg...............................g............gggggg................................................",
+    ".ggggggg.............................ggg..........gggggg................................................",
+    "...gggggggg..........................gggg.........ggggggg...............................................",
+    "....ggggggggg........................ggggg........ggggggg........ddddddddddddddd........................",
+    "....ggggggggggg.....................ggggggg......gggggddddddddddddddddddddddddddddddddddddd.............",
+    ".....ggggggggggggg..................ggggggg....ddddddddddddddddddgggggggggggggggdddddddddddddddd........",
+    ".......ggggggggggggg...............gggggddddddddddddddgggggggggggggggggggggggggggggggggggggdddddddd.....",
+    ".........ggggggggggggggggg........dddddddddddddgggggggggggggggggggggggggggggggggggdgdgdgdggggggkwwddd...",
+    "...........ggggggggggggggdddddddddddddddggggggggggggggggggggggggggggggggggggggggggdgdgdgdggggggkkwgddd..",
+    "............gggggdddddddddddddddddggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdggggggkkkgggdd.",
+    "..............ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgggggggggggggdd",
+    "................gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+    ".................gggggggwwwwwwwwwwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwdddddw",
+    "..................ggggggggggg.....gwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwd.",
+    "....................gggggg........ggggggg...wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwgggggggwwwwwwwwwwwwww...d.",
+    ".....................gg...........gggggg.........gggwwwwwwwwwwwwwwwwwwwwwwwwggggggggwwwwwwww...........d",
+    "...................................gggg...........ggggggg.......wwwwwwwwwwwwggggggg.....................",
+    "...................................ggg............gggggg...................gggggggg.....................",
+    "..................................................gggggg...................ggggggg......................",
+    "..................................................ggggg...................ggggggg.......................",
+    "..........................................................................gggggg........................",
+    ".........................................................................gggggg.........................",
+    ".........................................................................ggggg..........................",
+    "........................................................................ggggg...........................",
+    "........................................................................gggg............................",
+    ".......................................................................g................................"
+   ],
+   "pal": {
+    "g": "#a86848",
+    "d": "#844c34",
+    "w": "#e4ccb8",
+    "k": "#1c0e08"
+   },
+   "cells": [
+    104,
+    28
+   ],
+   "gamePx": [
+    312,
+    84
+   ],
+   "hw": 156.0,
+   "hh": 42.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "體色會慢慢變，不是固定的型",
+   "source": "https://en.wikipedia.org/wiki/Tawny_nurse_shark"
+  },
+  {
+   "id": "grey-brown",
+   "name": "灰褐色",
+   "kind": "morphs",
+   "lengthCm": 250.0,
+   "rows": [
+    "..................................................ggg...................................................",
+    "ggg...............................................gggg..................................................",
+    "gggggg...............................g............gggggg................................................",
+    ".ggggggg.............................ggg..........gggggg................................................",
+    "...gggggggg..........................gggg.........ggggggg...............................................",
+    "....ggggggggg........................ggggg........ggggggg........ddddddddddddddd........................",
+    "....ggggggggggg.....................ggggggg......gggggddddddddddddddddddddddddddddddddddddd.............",
+    ".....ggggggggggggg..................ggggggg....ddddddddddddddddddgggggggggggggggdddddddddddddddd........",
+    ".......ggggggggggggg...............gggggddddddddddddddgggggggggggggggggggggggggggggggggggggdddddddd.....",
+    ".........ggggggggggggggggg........dddddddddddddgggggggggggggggggggggggggggggggggggdgdgdgdggggggkwwddd...",
+    "...........ggggggggggggggdddddddddddddddggggggggggggggggggggggggggggggggggggggggggdgdgdgdggggggkkwgddd..",
+    "............gggggdddddddddddddddddggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdggggggkkkgggdd.",
+    "..............ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgggggggggggggdd",
+    "................gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+    ".................gggggggwwwwwwwwwwwwwwwwwggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwdddddw",
+    "..................ggggggggggg.....gwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwd.",
+    "....................gggggg........ggggggg...wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwgggggggwwwwwwwwwwwwww...d.",
+    ".....................gg...........gggggg.........gggwwwwwwwwwwwwwwwwwwwwwwwwggggggggwwwwwwww...........d",
+    "...................................gggg...........ggggggg.......wwwwwwwwwwwwggggggg.....................",
+    "...................................ggg............gggggg...................gggggggg.....................",
+    "..................................................gggggg...................ggggggg......................",
+    "..................................................ggggg...................ggggggg.......................",
+    "..........................................................................gggggg........................",
+    ".........................................................................gggggg.........................",
+    ".........................................................................ggggg..........................",
+    "........................................................................ggggg...........................",
+    "........................................................................gggg............................",
+    ".......................................................................g................................"
+   ],
+   "pal": {
+    "g": "#8c8478",
+    "d": "#6c655a",
+    "w": "#dcd6c8",
+    "k": "#16130f"
+   },
+   "cells": [
+    104,
+    28
+   ],
+   "gamePx": [
+    312,
+    84
+   ],
+   "hw": 156.0,
+   "hh": 42.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "體色會慢慢變，不是固定的型；來源在 shares 那份，樣子清單沒有列",
+   "source": "https://en.wikipedia.org/wiki/Tawny_nurse_shark"
+  }
+ ],
+ "skipped": [
+  {
+   "look": "白化個體",
+   "reason": "只有個別紀錄"
+  },
+  {
+   "look": "幼鯊（身上小黑點）",
+   "reason": "研究查到花紋，沒查到幼鯊多長，照規則不畫"
+  }
+ ],
+ "sources": [
+  "https://core.ac.uk/download/33019226.pdf",
+  "https://en.wikipedia.org/wiki/Tawny_nurse_shark"
+ ],
+ "changed": "整隻重畫。兩個背鰭在後半、鼻鬚、低而長的尾鰭。三種顏色都畫。",
+ "unsure": "體高是估計。"
+}

@@ -1,0 +1,74 @@
+{
+ "key": "mousegr",
+ "name": "駝背鱸",
+ "sci": "Cromileptes altivelis",
+ "lengthCm": 43.4,
+ "lengthKind": "max",
+ "targetLong": 18,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.36,
+  "wording": "greatest body depth 2.5–3.0 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Cromileptes-altivelis.html"
+ },
+ "drawnBody": [
+  6,
+  16
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 43.4,
+   "rows": [
+    "....tdttdt........",
+    "...adaaadaaa......",
+    "tt.aaadaabbda.....",
+    "dtaabbadabbaada...",
+    "tdadbbaaaaadakwaa.",
+    "ttaaaaabbdaaakkaaa",
+    "dt..adabbaaadaaaa.",
+    "....ttdt....tt...."
+   ],
+   "pal": {
+    "a": "#dce0c4",
+    "b": "#b4ac8c",
+    "d": "#282420",
+    "k": "#080808",
+    "w": "#ffffff",
+    "t": "#c8cab0"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    18,
+    8
+   ],
+   "gamePx": [
+    54,
+    24
+   ],
+   "hw": 27.0,
+   "hh": 12.0,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Cromileptes-altivelis.html"
+ ],
+ "changed": "重畫：小頭、凹下去的額頭、隆起的背、小黑點和暗斑。",
+ "unsure": "黑點真實更小更多，這裡只放得下一部分。",
+ "skipped": [
+  {
+   "look": "幼魚（斑點大而少）",
+   "reason": "查到的頁面都沒有寫幼魚多長，照規則不畫"
+  }
+ ]
+}

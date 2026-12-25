@@ -3,8 +3,8 @@ import { $, qs, store } from './client/dom.js';
 import { S, creaturePos } from './client/state.js';
 import { initInput } from './client/input.js';
 import { unlockAudio, setSound, soundOn, dpvMusicOn } from './client/audio.js';
-import { resize } from './client/view.js';
-import { drawGame } from './client/render.js';
+import { resize, view } from './client/view.js';
+import { drawGame, perf } from './client/render.js';
 import { drawIdle, drawResult, RES } from './client/scenes.js';
 import { updateHud, updateNetHud } from './client/hud.js';
 import { showScreen, menuMsg, updateTouchUI, showResultPage, initDexCard, initDexMore, showRules, editName, endEditName, inviteUrl, showInvite } from './client/ui.js';
@@ -13,7 +13,7 @@ import * as terrain from './terrain.js';
 import * as rules from './rules.js';
 import { SPECIES, SP } from './species.js';
 import { addCreature } from './sim/creatures.js';
-import { school } from './sim/spawn.js';
+import { schoolAt } from './sim/spawn.js';
 
 const inName = $<HTMLInputElement>('inName'), inCode = $<HTMLInputElement>('inCode');
 
@@ -99,4 +99,4 @@ if (invited.length === 4) {
 }
 
 // 給自動測試用
-(window as any).__dtg = { dpvMusicOn, creaturePos, S, NET, HOST, RES, terrain, rules, SPECIES, SP, addCreature, school };
+(window as any).__dtg = { dpvMusicOn, creaturePos, S, NET, HOST, RES, terrain, rules, SPECIES, SP, addCreature, schoolAt, perf, view };

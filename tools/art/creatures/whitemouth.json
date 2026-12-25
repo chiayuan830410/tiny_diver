@@ -1,0 +1,70 @@
+{
+ "key": "whitemouth",
+ "name": "白口裸胸鯙",
+ "sci": "Gymnothorax meleagris",
+ "lengthCm": 80.0,
+ "lengthKind": "common",
+ "targetLong": 33,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.069,
+  "wording": "這一種沒有數字，只寫 moderately elongate；同屬的波紋裸胸鯙 10–19 in TL（取中間）",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "genus",
+  "source": "https://vliz.be/imisdocs/publications/320547.pdf"
+ },
+ "drawnBody": [
+  3,
+  33
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 80.0,
+   "rows": [
+    "....dddwddd......................",
+    ".ddwnnwnnnwwddd......ddwddnnnnn..",
+    "wnwnwnnnwnnnnnwwdddwdnwnnnwnnehnn",
+    "...........nwnnnnnwnnnnnwnnnneewd",
+    "...............nwnnnw.....nnnnww."
+   ],
+   "pal": {
+    "n": "#5a3a28",
+    "d": "#3a2418",
+    "w": "#f8f4e8",
+    "e": "#080606",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    33,
+    5
+   ],
+   "gamePx": [
+    99,
+    15
+   ],
+   "hw": 49.5,
+   "hh": 7.5,
+   "floored": false,
+   "mouth": [
+    31,
+    3
+   ]
+  }
+ ],
+ "sources": [
+  "https://vliz.be/imisdocs/publications/320547.pdf",
+  "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/muraenidae/07.html"
+ ],
+ "changed": "重畫：身體大幅變瘦，深褐底白點、白嘴。",
+ "unsure": "體高用同屬的數字。頭故意畫大一點。",
+ "skipped": []
+}

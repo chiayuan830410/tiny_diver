@@ -1,0 +1,111 @@
+{
+ "key": "harlequinsweet",
+ "name": "斑胡椒鯛",
+ "sci": "Plectorhinchus chaetodonoides",
+ "lengthCm": 44.64,
+ "lengthKind": "max",
+ "targetLong": 19,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.41,
+  "wording": "體高 2.4–2.5 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Plectorhinchus-chaetodonoides.html"
+ },
+ "drawnBody": [
+  7,
+  16
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 44.64,
+   "rows": [
+    ".....fnffnffn......",
+    "....gnggggngggg....",
+    "nf.gggggnggggngng..",
+    "fffnggngggngggehgg.",
+    "fnfgnggggggnggeeggg",
+    "ff.ggnggnggggnggggg",
+    "nf..lllglllnffglll.",
+    ".....llnlllllnll...",
+    ".....fnf....nn....."
+   ],
+   "pal": {
+    "g": "#dcdcd0",
+    "n": "#54301e",
+    "f": "#b4b0a0",
+    "l": "#f2f0e6",
+    "e": "#0a0808",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    19,
+    9
+   ],
+   "gamePx": [
+    57,
+    27
+   ],
+   "hw": 28.5,
+   "hh": 13.5,
+   "floored": false
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（褐底大白斑）",
+   "kind": "age",
+   "lengthCm": 2.7,
+   "rows": [
+    "..ncn...",
+    "nnnccn..",
+    "ccnncce.",
+    "nccnnnnn",
+    "cnnnncc.",
+    "n.nccn..",
+    "..n.n..."
+   ],
+   "pal": {
+    "n": "#7c4826",
+    "c": "#fbf3dc",
+    "e": "#0a0808"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "2.7 公分（SL）是來源照片的單一標本。換算不到 8 格，用保底。",
+   "cells": [
+    8,
+    7
+   ],
+   "gamePx": [
+    24,
+    21
+   ],
+   "hw": 12.0,
+   "hh": 10.5,
+   "floored": true
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Plectorhinchus-chaetodonoides.html",
+  "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/haemulidae/02.html"
+ ],
+ "changed": "重畫：灰白底、大顆褐點，圓點錯開。",
+ "unsure": "FishBase 另外寫常見 60 公分（SL），資料表只收了最大 72；用常見的話是 25 格，現在是 19 格。",
+ "skipped": [
+  {
+   "look": "轉變中的中間型（白斑裡再長黑點）",
+   "reason": "研究只寫幼魚色到約 7–8 公分以下、29.6 公分標本已是成魚色，澳洲博物館沒寫變色的確切體長；中間型多長沒有來源，照規則不畫"
+  }
+ ]
+}

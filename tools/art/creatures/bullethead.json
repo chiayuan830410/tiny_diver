@@ -1,0 +1,106 @@
+{
+ "key": "bullethead",
+ "name": "藍頭綠鸚哥魚",
+ "sci": "Chlorurus sordidus",
+ "lengthCm": 24.8,
+ "lengthKind": "max×0.62",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": null,
+  "wording": "FishBase 只寫 fusiform / normal、compressed，沒有數字；畫成約標準長的 0.37 是估計",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "estimate",
+  "source": "https://www.fishbase.se/summary/Chlorurus-sordidus.html"
+ },
+ "looks": [
+  {
+   "id": "initial",
+   "name": "初期相（雌魚）",
+   "kind": "main",
+   "lengthCm": 24.8,
+   "rows": [
+    "..ddddd...",
+    "t.vdvdvrr.",
+    "tvkdddrrkr",
+    "t.vdvdvrrr",
+    "...dddd..."
+   ],
+   "pal": {
+    "r": "#b07c62",
+    "d": "#5e3a30",
+    "v": "#f4ece4",
+    "t": "#7a4a3c",
+    "k": "#18100e"
+   },
+   "cells": [
+    10,
+    5
+   ],
+   "gamePx": [
+    30,
+    15
+   ],
+   "hw": 15.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "main",
+   "name": "終期相雄魚",
+   "kind": "sex",
+   "lengthCm": 24.8,
+   "rows": [
+    "..aaaaa...",
+    "t.lgpgpgb.",
+    "tllpgpgbkb",
+    "t.lgpgpgcc",
+    "...aaaa..."
+   ],
+   "pal": {
+    "g": "#2f9f7f",
+    "p": "#c890a8",
+    "b": "#8a90d8",
+    "c": "#f2d0a0",
+    "l": "#a4e0b0",
+    "a": "#3fb0c0",
+    "t": "#2a8a90",
+    "k": "#0c1412"
+   },
+   "cells": [
+    10,
+    5
+   ],
+   "gamePx": [
+    30,
+    15
+   ],
+   "hw": 15.0,
+   "hh": 7.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [
+  {
+   "look": "幼魚（深褐和白的縱紋）",
+   "reason": "查到花紋，沒查到身長"
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Chlorurus-sordidus.html",
+  "https://fishesofaustralia.net.au/home/species/396",
+  "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/scaridae/05.html"
+ ],
+ "changed": "雄魚：綠底粉紅鱗、藍紫頭、尾柄淺綠。雌魚：前紅褐後深褐、兩排白點、尾柄白塊加黑點。｜2026-12-25：主要樣子換成最常見的「初期相（雌魚）」，原本的「終期相雄魚」改成次要樣子（sex）；圖沒有重畫，樣子的 id 不變。",
+ "unsure": "體高是估計。"
+}

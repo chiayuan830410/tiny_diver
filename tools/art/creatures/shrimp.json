@@ -1,0 +1,71 @@
+{
+ "key": "shrimp",
+ "name": "安波鞭腕蝦",
+ "sci": "Lysmata amboinensis",
+ "lengthCm": 3.72,
+ "lengthKind": "estimate",
+ "lengthSource": "https://en.wikipedia.org/wiki/Lysmata_amboinensis",
+ "lengthNote": "成體 5～6 公分，取最大 6 × 0.62；不含觸角",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.25,
+  "wording": "沒有數字；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "體長",
+  "level": "estimate",
+  "source": ""
+ },
+ "drawnBody": {
+  "height": 3,
+  "length": 8,
+  "ratio": 0.38
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成體",
+   "kind": "main",
+   "lengthCm": 3.72,
+   "rows": [
+    ".....w.w",
+    ".wwww.w.",
+    "rrrrrrw.",
+    "wraaarrk",
+    "rr.aaaa.",
+    "w.a.a.a."
+   ],
+   "pal": {
+    "w": "#ffffff",
+    "r": "#d8202a",
+    "a": "#f0b860",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Lysmata_amboinensis"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Lysmata_amboinensis"
+ ],
+ "changed": "背上白線、兩側紅帶、琥珀色肚子和腳，紅尾巴帶白點，白色長觸角。",
+ "unsure": "身體厚度是估計；白線、紅帶、琥珀色各要一排，所以比估計的厚一點。觸角比真的短很多。",
+ "skipped": []
+}

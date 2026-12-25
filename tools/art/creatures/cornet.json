@@ -1,0 +1,101 @@
+{
+ "key": "cornet",
+ "name": "康氏馬鞭魚",
+ "sci": "Fistularia commersonii",
+ "lengthCm": 100.0,
+ "lengthKind": "common",
+ "targetLong": 42,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.029,
+  "wording": "兩隻標本身體高 3.0%、2.8% SL；吻長 26.5～27.3% SL；尾絲約 17% SL（由全長相減算的）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.dlib.si/stream/URN:NBN:SI:DOC-P5KXJMGT/781c8abc-e6d4-4f62-bbca-69e5d41a43c4/PDF"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚（白天）",
+   "kind": "main",
+   "lengthCm": 100.0,
+   "rows": [
+    ".........oo...............................",
+    ".......ddggbgbgbgbgbgbgbgbgbgkkggggggggggg",
+    ".ffffffd...sssssssssssssssssskk...........",
+    "f.........oo.............................."
+   ],
+   "pal": {
+    "g": "#6e9a80",
+    "d": "#527a64",
+    "b": "#4ab4f0",
+    "s": "#e0eaee",
+    "o": "#f09a50",
+    "f": "#f4f8f8",
+    "k": "#101410"
+   },
+   "cells": [
+    42,
+    4
+   ],
+   "gamePx": [
+    126,
+    12
+   ],
+   "hw": 63.0,
+   "hh": 6.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "night",
+   "name": "夜裡（寬橫帶）",
+   "kind": "night",
+   "lengthCm": 100.0,
+   "rows": [
+    ".........oo...............................",
+    ".......ddggdddgggddddgggddddgkkggggggddggg",
+    ".ffffffd...dddsssddddsssddddskk...........",
+    "f.........oo.............................."
+   ],
+   "pal": {
+    "g": "#8a9a7c",
+    "d": "#5a5038",
+    "s": "#e0eaee",
+    "o": "#f09a50",
+    "f": "#f4f8f8",
+    "k": "#101410"
+   },
+   "cells": [
+    42,
+    4
+   ],
+   "gamePx": [
+    126,
+    12
+   ],
+   "hw": 63.0,
+   "hh": 6.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "樣子清單（forms）沒有列，是從 colors 那份補的；橫帶的寬度是估計",
+   "source": "https://www.fishbase.se/summary/5444"
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.dlib.si/stream/URN:NBN:SI:DOC-P5KXJMGT/781c8abc-e6d4-4f62-bbca-69e5d41a43c4/PDF",
+  "https://www.fishbase.se/summary/Fistularia-commersonii.html",
+  "https://www.fishbase.se/summary/5444"
+ ],
+ "changed": "整隻重畫。42 格長、身體只有 1～2 格粗：長吻 11 格、背上藍點、橘色背鰭臀鰭上下對稱、白色尾絲。",
+ "unsure": "真實體高換成格子約 1 格；1 格放不下綠背和銀腹，中段畫 2 格。100 公分是全長，不含尾絲；圖的 42 格把尾絲算進去了，身體因此短約兩成。"
+}

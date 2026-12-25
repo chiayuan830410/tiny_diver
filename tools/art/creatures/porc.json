@@ -1,0 +1,102 @@
+{
+ "key": "porc",
+ "name": "密斑二齒魨",
+ "sci": "Diodon hystrix",
+ "lengthCm": 40.0,
+ "lengthKind": "common",
+ "targetLong": 17,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.33,
+  "wording": "body depth about 33% SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://fishesoftexas.org/taxa/diodon-hystrix"
+ },
+ "drawnBody": [
+  5,
+  15
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚（沒鼓起來）",
+   "kind": "main",
+   "lengthCm": 40.0,
+   "rows": [
+    "....bb...........",
+    "...bbkbbkbbkbb...",
+    "bbkbbbkbbkbbewbb.",
+    "kbkbbkboobkbeebbm",
+    "b.bbkbbookbbbbbb.",
+    "....bwwwwwwwwww..",
+    "....bb..........."
+   ],
+   "pal": {
+    "b": "#ccbc98",
+    "k": "#3c342c",
+    "o": "#ecdfbc",
+    "w": "#ffffff",
+    "e": "#0c0a08",
+    "m": "#a89474"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    17,
+    7
+   ],
+   "gamePx": [
+    51,
+    21
+   ],
+   "hw": 25.5,
+   "hh": 10.5,
+   "floored": false
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（大洋漂游）",
+   "kind": "age",
+   "lengthCm": 20,
+   "rows": [
+    "..kbbkb.",
+    "bbkbbelb",
+    "b.wwkww."
+   ],
+   "pal": {
+    "b": "#94864c",
+    "k": "#383020",
+    "w": "#f0e8cc",
+    "e": "#0c0a08",
+    "l": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "20 公分是漂游幼魚的上限（開始靠岸底棲的大小）；更小的在大洋，礁區看不到",
+   "cells": [
+    8,
+    3
+   ],
+   "gamePx": [
+    24,
+    9
+   ],
+   "hw": 12.0,
+   "hh": 4.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://fishesoftexas.org/taxa/diodon-hystrix",
+  "https://animaldiversity.org/accounts/Diodon_hystrix"
+ ],
+ "changed": "重畫：身體變瘦（照資料三分之一）、大眼睛、小黑點、白肚子。幼魚用 20 公分。",
+ "unsure": "平常棘是收著的，沒畫出來。",
+ "skipped": []
+}

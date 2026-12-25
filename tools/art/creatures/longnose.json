@@ -1,0 +1,66 @@
+{
+ "key": "longnose",
+ "name": "黃鑷口魚",
+ "sci": "Forcipiger flavissimus",
+ "lengthCm": 13.64,
+ "lengthKind": "max×0.62",
+ "lengthStated": 22,
+ "targetLong": 6,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.465,
+  "wording": "體高是標準體長的 1/1.9～1/2.4",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/physiology/Forcipiger_flavissimus",
+  "drawnBodyCells": 3
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 13.64,
+   "rows": [
+    "..yyy...",
+    "t.yyym..",
+    ".yyymkmm",
+    "t.yyss..",
+    "..oyy...",
+    "..yy...."
+   ],
+   "pal": {
+    "y": "#ffd21e",
+    "m": "#6a4a38",
+    "s": "#f0f4f6",
+    "o": "#141414",
+    "k": "#000000",
+    "t": "#dfe8dc"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.fishbase.se/physiology/Forcipiger_flavissimus",
+  "https://fishesofaustralia.net.au/home/species/2410"
+ ],
+ "changed": "吻是 1 格粗的長管；頭上半黑、下半白、臀鰭黑點。",
+ "unsure": "無。"
+}

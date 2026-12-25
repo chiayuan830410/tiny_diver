@@ -1,0 +1,99 @@
+{
+ "key": "i3_quadricolor",
+ "name": "奶嘴海葵",
+ "sci": "Entacmaea quadricolor",
+ "lengthCm": 24.8,
+ "lengthKind": "max×0.62",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.25,
+  "wording": "觸手最長約 100 mm、口盤最大 400 mm；基柱通常埋在縫裡看不到。0.25 是兩個最大值相除",
+  "measuredAt": "觸手長",
+  "lengthMeasure": "口盤直徑",
+  "level": "species",
+  "source": "https://zenodo.org/records/13760325"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "褐綠色型（泡泡鼓起）",
+   "kind": "main",
+   "lengthCm": 24.8,
+   "rows": [
+    "..p..p..p.",
+    "p.w.pw.pw.",
+    "w.gw.gw.gp",
+    "gggpggpggw",
+    ".ggwggwggg",
+    "..ggggggg.",
+    "...rrrrr.."
+   ],
+   "pal": {
+    "p": "#e070b0",
+    "w": "#dce0bc",
+    "g": "#8a8a50",
+    "r": "#b04048"
+   },
+   "cells": [
+    10,
+    7
+   ],
+   "gamePx": [
+    30,
+    21
+   ],
+   "hw": 15.0,
+   "hh": 10.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "red",
+   "name": "紅色型",
+   "kind": "morphs",
+   "lengthCm": 24.8,
+   "rows": [
+    "..p..p..p.",
+    "p.w.pw.pw.",
+    "w.gw.gw.gp",
+    "gggpggpggw",
+    ".ggwggwggg",
+    "..ggggggg.",
+    "...rrrrr.."
+   ],
+   "pal": {
+    "p": "#ff9ab0",
+    "w": "#f0b0a0",
+    "g": "#c44040",
+    "r": "#8a2c38"
+   },
+   "cells": [
+    10,
+    7
+   ],
+   "gamePx": [
+    30,
+    21
+   ],
+   "hw": 15.0,
+   "hh": 10.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://zenodo.org/records/13760325",
+  "https://en.wikipedia.org/wiki/Bubble-tip_anemone"
+ ],
+ "changed": "觸手末端一顆顆淺色泡泡、粉紫尖端，底下露一截紅色基柱。",
+ "unsure": "為了看得出是海葵，畫得比資料高（資料看起來更扁）。40 公分是深水大個體的口盤，淺水的小很多。還有橘色的個體，清單沒列，沒畫。"
+}

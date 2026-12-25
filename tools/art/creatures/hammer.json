@@ -1,0 +1,137 @@
+{
+ "key": "hammer",
+ "name": "路易氏雙髻鯊",
+ "sci": "Sphyrna lewini",
+ "lengthCm": 250,
+ "lengthKind": "common",
+ "targetLong": 104,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.125,
+  "wording": "沒有數字，只寫 elongate and laterally compressed；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "estimate",
+  "source": "https://www.fao.org/4/y4160e/y4160e34.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 250,
+   "rows": [
+    "................................................................g.......................................",
+    "g...............................................................ggg.....................................",
+    "gg..............................................................ggggg...................................",
+    "gggg.............................................................ggggg..................................",
+    "ggggg............................................................gggggg.................................",
+    "gggggg...........................................................ggggggg................................",
+    ".gggggg..........................................................gggggggg...............................",
+    "..gggggg.........................................................ggggggggg..............................",
+    "..ggggggg........................................................ggggggggg..............................",
+    ".ggggggggg.......................................................gggggggggg.............................",
+    "..ggggggggg......................................................ggggggggggg............................",
+    "....gggggggg.....................................................ggggggggggg......................hhh...",
+    ".....gggggggg...................................................ggggggggggggg....................hhkkw..",
+    "......gggggggg..................................................ggggggggggggg....................hhkkkh.",
+    ".......gggggggg................................................ggggggggggggggg...................hhkkkh.",
+    "........gggggggg...............................................gddddddddddddddddd................qhhhhhh",
+    ".........gggggggg..............g........................ddddddddddddddddddddddddddddddd...........qhhhhh",
+    "..........gggggggg.............gggg..............dddddddddddddddgggggggggggggggggddddddddddd......qhhhh.",
+    "..........ggggggggg............gggggg.....ddddddddddddddgggggggggggggggggggggggggggggggdddggdddd..qhhhhh",
+    "...........gggggggggg.........gggggdddddddggdddddggggggggggggggggggggggggggggggggdgdgdgdgdgggggggqhhhhhh",
+    "............gggggggggggg...ddddddddggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdggggggqhhhhhh.",
+    ".............gggggggggggdddggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdggggggqhhhhhh.",
+    ".............gggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwwwgggggggggggggggdddgdgdgdgdgggggggqhhhhhh",
+    ".............gggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwddggggggwwwwwwwwwwggqhhhhh",
+    "............ggggggggggggggg....dddddwwvvvvvvvvvvwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdddgggggwwwwwwvvvw...qhhhh.",
+    "............gggggggggggg.........dddddddddd....dvvvvvvvvvwwwwwwwwwwwwwwwwwwwwddggggggwvvvvv.......qhhhhh",
+    "............ggggggggg..............ddddddd......dddddddddvvvvvvvvwwwwwwwwwwwddggggggvv...........qhhhhhh",
+    "...........ggggggg..................ddddd........ddddddd.........vvvvvvvvvvdddggggg..............hhkkwh.",
+    "...........gggggg..................ddddd..........ddddd....................ddggggg...............hhkkkh.",
+    "...........ggggg...................ddd............ddd.....................dddgggg................hhhhh..",
+    "..........ggggg...................................dd......................ddgggg..................hhh...",
+    ".................................................dd......................ddgggg.........................",
+    ".................................................d.......................ddggg..........................",
+    "........................................................................ddggg...........................",
+    ".......................................................................TTTg.............................",
+    ".......................................................................TT..............................."
+   ],
+   "pal": {
+    "g": "#a89a84",
+    "d": "#7c705f",
+    "h": "#8a7d69",
+    "q": "#5f5548",
+    "w": "#f4f0e2",
+    "v": "#d8d2c0",
+    "T": "#3f372e",
+    "k": "#12100c"
+   },
+   "cells": [
+    104,
+    36
+   ],
+   "gamePx": [
+    312,
+    108
+   ],
+   "hw": 156.0,
+   "hh": 54.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（鰭尖深色）",
+   "kind": "age",
+   "lengthCm": 44,
+   "rows": [
+    "g.........gg......",
+    ".g........ggg...hh",
+    ".gg...T...gggg..hk",
+    ".ggggggggggggggghh",
+    "..gggggwwwwwwwwghh",
+    "..g..g..w..gg...hh",
+    "..T........g....hh",
+    "..........T......."
+   ],
+   "pal": {
+    "g": "#a29480",
+    "h": "#6a5f50",
+    "w": "#f2eee0",
+    "T": "#3a332a",
+    "k": "#12100c"
+   },
+   "cells": [
+    18,
+    8
+   ],
+   "gamePx": [
+    54,
+    24
+   ],
+   "hw": 27.0,
+   "hh": 12.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "接近出生的 31～57 公分，取中間",
+   "source": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scalloped-hammerhead/"
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://www.fao.org/4/y4160e/y4160e34.pdf",
+  "https://zenodo.org/record/6162983",
+  "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scalloped-hammerhead/"
+ ],
+ "changed": "2026-12-25 改大小重畫。成魚 360→250 公分（150→104 格）：改用一般成體（research/lengths/disputed.md）。頭還是稍微側向我們的直板，前緣三個缺刻，改成兩端都看得到眼睛，比較認得出是雙髻鯊；頭板高 20 格（約身長 19%，真的頭寬約 25～30%）。幼魚 44 公分有自己的來源，沒有改、圖也沒動。",
+ "unsure": "從正側面看，頭只是薄薄一片，看不出是雙髻鯊；這裡假設牠稍微側身，頭板畫約 19% 身長（真的頭寬約 25～30%）。體高是估計。"
+}

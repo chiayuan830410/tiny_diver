@@ -1,0 +1,66 @@
+{
+ "key": "fusilier",
+ "name": "黃尾梅鯛",
+ "sci": "Caesio cuning",
+ "lengthCm": 35.0,
+ "lengthKind": "common",
+ "targetLong": 15,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.28,
+  "wording": "body depth 3.0–4.2 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/summary/Caesio-cuning.html"
+ },
+ "drawnBody": [
+  4,
+  12
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 35.0,
+   "rows": [
+    "yy....yybb.....",
+    ".yy.yyyybbbb...",
+    "..yyyyybbbbkwb.",
+    "..yyyybbbbbkkbb",
+    ".yy.yppppppppp.",
+    "yy...pp..pp...."
+   ],
+   "pal": {
+    "b": "#68a8d8",
+    "p": "#fbe4e4",
+    "y": "#ffd418",
+    "k": "#0c0c14",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    15,
+    6
+   ],
+   "gamePx": [
+    45,
+    18
+   ],
+   "hw": 22.5,
+   "hh": 9.0,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.fishbase.se/summary/Caesio-cuning.html"
+ ],
+ "changed": "重畫：藍背、黃色後背和深叉黃尾、粉白肚子。",
+ "unsure": "沒有。",
+ "skipped": []
+}

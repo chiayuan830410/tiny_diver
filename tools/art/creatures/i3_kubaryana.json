@@ -1,0 +1,135 @@
+{
+ "key": "i3_kubaryana",
+ "name": "庫柏利多角海牛",
+ "sci": "Nembrotha kubaryana",
+ "lengthCm": 3.72,
+ "lengthKind": "max",
+ "lengthSource": "src/sizes.ts",
+ "lengthNote": "最大 6 公分 × 0.62",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.3,
+  "wording": "只寫 chunky（粗壯）；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "體長",
+  "level": "estimate",
+  "source": "https://www.seaslugforum.net/showall/nembkuba"
+ },
+ "drawnBody": {
+  "height": 4,
+  "length": 8,
+  "ratio": 0.5
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "綠色縱紋型",
+   "kind": "main",
+   "lengthCm": 3.72,
+   "rows": [
+    ".rr...r.",
+    ".rrrggg.",
+    "kkkkkkkk",
+    "gkgggggg",
+    "rrrrrrrr"
+   ],
+   "pal": {
+    "r": "#f4602c",
+    "k": "#1c1c24",
+    "g": "#40d878"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "bumps",
+   "name": "綠色突起型",
+   "kind": "morphs",
+   "lengthCm": 3.72,
+   "rows": [
+    ".rr.g.r.",
+    ".rrkkgk.",
+    "kgkkgkkg",
+    "kkgkkgkk",
+    "rrrrrrrr"
+   ],
+   "pal": {
+    "r": "#f4602c",
+    "k": "#1c1c24",
+    "g": "#40d878"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "pink",
+   "name": "橘粉斑型",
+   "kind": "morphs",
+   "lengthCm": 3.72,
+   "rows": [
+    ".rr...r.",
+    ".rrkkpk.",
+    "pkkppkkp",
+    "kppkkpkk",
+    "rrrrrrrr"
+   ],
+   "pal": {
+    "r": "#f4602c",
+    "k": "#1c1c24",
+    "p": "#fcac94"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://www.seaslugforum.net/showall/nembkuba"
+ ],
+ "repoSources": [
+  "https://www.seaslugforum.net/showall/nembkuba"
+ ],
+ "changed": "黑底、綠縱紋／綠突起／橘粉斑三型，橘紅的觸角、鰓和腹足邊。",
+ "unsure": "厚度是估計。最大長度有衝突：專案 6 公分，論壇寫有時超過 12 公分（換成 12 還是 8 格）。",
+ "skipped": []
+}

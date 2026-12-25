@@ -1,0 +1,180 @@
+{
+ "key": "i2_fireurchin",
+ "name": "火海膽",
+ "sci": "Asthenosoma varium",
+ "lengthCm": 15.5,
+ "lengthKind": "estimate",
+ "lengthSource": "https://en.wikipedia.org/wiki/Asthenosoma_varium",
+ "lengthNote": "最大直徑 25 公分 × 0.62；來源沒說含不含棘",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.5,
+  "wording": "只寫 hemispherical（半球形），由此估計高是寬的一半",
+  "measuredAt": "殼高",
+  "lengthMeasure": "直徑",
+  "level": "estimate",
+  "source": "https://en.wikipedia.org/wiki/Asthenosoma_varium"
+ },
+ "drawnBody": {
+  "height": 3,
+  "length": 8,
+  "ratio": 0.38
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "紅色型",
+   "kind": "main",
+   "lengthCm": 15.5,
+   "rows": [
+    "..w.b.w.",
+    "b.r.r.r.",
+    "rrorrorw",
+    "rrrrorrr",
+    ".RdRdRd."
+   ],
+   "pal": {
+    "r": "#cc3a30",
+    "o": "#f08850",
+    "R": "#a42a28",
+    "d": "#7c1c20",
+    "w": "#f8f4f0",
+    "b": "#5a8cf0"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "brown",
+   "name": "褐色型",
+   "kind": "morphs",
+   "lengthCm": 15.5,
+   "rows": [
+    "..w.b.w.",
+    "b.r.r.r.",
+    "rrorrorw",
+    "rrrrorrr",
+    ".RdRdRd."
+   ],
+   "pal": {
+    "r": "#8c5834",
+    "o": "#c49060",
+    "R": "#704428",
+    "d": "#4c2c1c",
+    "w": "#f8f4f0",
+    "b": "#5a8cf0"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "purple",
+   "name": "紫色型",
+   "kind": "morphs",
+   "lengthCm": 15.5,
+   "rows": [
+    "..w.b.w.",
+    "b.r.r.r.",
+    "rrorrorw",
+    "rrrrorrr",
+    ".RdRdRd."
+   ],
+   "pal": {
+    "r": "#7c3c88",
+    "o": "#b87cc4",
+    "R": "#602c6c",
+    "d": "#401c4c",
+    "w": "#f8f4f0",
+    "b": "#5a8cf0"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "orange",
+   "name": "橘色型",
+   "kind": "morphs",
+   "lengthCm": 15.5,
+   "rows": [
+    "..w.b.w.",
+    "b.r.r.r.",
+    "rrorrorw",
+    "rrrrorrr",
+    ".RdRdRd."
+   ],
+   "pal": {
+    "r": "#ec7c30",
+    "o": "#fcb868",
+    "R": "#c86020",
+    "d": "#94401c",
+    "w": "#f8f4f0",
+    "b": "#5a8cf0"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Asthenosoma_varium"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Asthenosoma_varium"
+ ],
+ "changed": "扁圓身體，刺尖上白色和藍色的小球。四種體色同一個外形。",
+ "unsure": "高度是從「半球形」推的。",
+ "skipped": []
+}

@@ -1,0 +1,106 @@
+{
+ "key": "sailfin",
+ "name": "高鰭刺尾鯛",
+ "sci": "Zebrasoma velifer",
+ "lengthCm": 24.8,
+ "lengthKind": "max×0.62",
+ "targetLong": 10,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.53,
+  "wording": "1.8 to 2 times in SL；背鰭最長的鰭條 2.1 to 2.5 in SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://core.ac.uk/download/5098343.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 24.8,
+   "rows": [
+    ".nnynn....",
+    "nnnynny...",
+    ".nnynny...",
+    ".nynnynw..",
+    ".nynnynww.",
+    "ttynnynwkw",
+    "ttynnynww.",
+    ".nynnynw..",
+    "nnnynny...",
+    ".nnynn...."
+   ],
+   "pal": {
+    "n": "#5e4c3e",
+    "y": "#e0bc50",
+    "w": "#ece2c4",
+    "t": "#c8a040",
+    "k": "#100c08"
+   },
+   "cells": [
+    10,
+    10
+   ],
+   "gamePx": [
+    30,
+    30
+   ],
+   "hw": 15.0,
+   "hh": 15.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "juvenile",
+   "name": "幼魚（黃黑直條）",
+   "kind": "age",
+   "lengthCm": 5.72,
+   "rows": [
+    ".ykyk...",
+    ".ykyky..",
+    ".ykyky..",
+    "..kykyy.",
+    "yykykyey",
+    "..kykyy.",
+    ".ykyky..",
+    ".ykyk..."
+   ],
+   "pal": {
+    "k": "#2a2218",
+    "y": "#f6d234",
+    "e": "#0c0804"
+   },
+   "cells": [
+    8,
+    8
+   ],
+   "gamePx": [
+    24,
+    24
+   ],
+   "hw": 12.0,
+   "hh": 12.0,
+   "floored": true,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "5.72 公分（標準長）是新加坡的一隻"
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://core.ac.uk/download/5098343.pdf",
+  "https://www.fao.org/4/y0870e/y0870e29.pdf",
+  "https://www.fishbase.se/summary/Zebrasoma-velifer.html",
+  "https://fishesofaustralia.net.au/home/species/2205",
+  "https://www.science.nus.edu.sg/wp-content/uploads/sites/11/2024/03/NIS-2023-0107.pdf"
+ ],
+ "changed": "灰褐寬帶夾黃窄帶、白頭、黃尾；背鰭和臀鰭張開，整隻高和長一樣是 10 格。幼魚重畫成 8×8 格：黃底兩條黑直條，黃色比較多。",
+ "unsure": "最大 40 公分 FishBase 標的是標準長，照用。鰭張開時才這麼高，平常游會收低一點。幼魚保底 8 格。"
+}

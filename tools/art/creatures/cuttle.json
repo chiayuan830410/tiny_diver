@@ -1,0 +1,67 @@
+{
+ "key": "cuttle",
+ "name": "寬腕烏賊",
+ "sci": "Ascarosepion latimanus",
+ "lengthCm": 31.0,
+ "lengthKind": "max",
+ "targetLong": 13,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.4,
+  "wording": "來源只寫外套膜橢圓（mantle oval），沒有寬或厚的數字；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "ML",
+  "level": "estimate",
+  "source": "https://www.fao.org/docrep/pdf/009/a0150e/a0150e10.pdf"
+ },
+ "drawnBody": [
+  4,
+  9
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "平常的淺褐色",
+   "kind": "main",
+   "lengthCm": 31.0,
+   "rows": [
+    ".cdccdc......",
+    "cccwccccc....",
+    "dcccdckwccaa.",
+    "ccdccckkccaaa",
+    ".fffffffaa.aa",
+    "........a.a.a"
+   ],
+   "pal": {
+    "c": "#d0a874",
+    "d": "#94683e",
+    "w": "#fbf4e4",
+    "a": "#b48a60",
+    "f": "#f0e0c0",
+    "k": "#0c0a08"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    13,
+    6
+   ],
+   "gamePx": [
+    39,
+    18
+   ],
+   "hw": 19.5,
+   "hh": 9.0,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://www.fao.org/docrep/pdf/009/a0150e/a0150e10.pdf"
+ ],
+ "changed": "重畫：橢圓身體、沿著身體的鰭、往前垂的腕、W 形瞳孔簡化成一條黑。",
+ "unsure": "專案的 31 公分是外套膜長，照規則讓整隻（含腕）長邊等於 13 格，所以畫面上比真的小。身體厚度是估計。",
+ "skipped": []
+}

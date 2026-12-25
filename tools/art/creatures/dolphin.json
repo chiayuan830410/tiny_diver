@@ -1,0 +1,137 @@
+{
+ "key": "dolphin",
+ "name": "長吻飛旋海豚",
+ "sci": "Stenella longirostris",
+ "lengthCm": 190,
+ "lengthKind": "common",
+ "targetLong": 79,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.15,
+  "wording": "沒有體高，用胸圍換算：成年雄 75.6 公分圍、全長 161.7 公分 → 直徑 ÷ 全長約 0.149（換算是我算的，假設斷面是圓）；背鰭高 16.7、吻 15.4 公分",
+  "measuredAt": "axilla",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://mbai.org.in/uploads/manuscripts/42-47-K.S.S.M. Yousuf.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "最普遍的三層色型",
+   "kind": "main",
+   "lengthCm": 190,
+   "rows": [
+    ".....................................dd........................................",
+    ".....................................ddd.......................................",
+    ".....................................dddd......................................",
+    ".....................................ddddd.....................................",
+    ".....................................dddddd....................................",
+    "....................................ddddddd....................................",
+    "dd..................................dddddddd...................................",
+    "ddd................................dddddddddd..................................",
+    ".dddd..............................ddddddddddddddddddddd.......................",
+    ".ddddd........................ddddddddddddddddddddddddddddddddd................",
+    ".dddddd.................ddddddddddddddddddddddddddddddddddddddddddd............",
+    "..dddddd..........ddddddddddddddddddddddddddddddddddddddddddddddddddd..........",
+    "...dddddddd.dddddddddddddddddddddddddddddddddddddddddddggggggddddkkwdd.........",
+    "...ddddddddddddddddddddddddddddggggggggggggggggggggggggggggggggggkkkggg........",
+    "....dddddddddddddddddddgggggggggggggggggggggggggggggggggggggggggggggggg........",
+    "....dddddddddddddgggggggggggggggggggggggggggggggggggggggggggggggddgggggdddddddk",
+    "...ddddd.....dgggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdddwwwggwwwwwwwww",
+    "...dddd..............ggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwddddddddwwwwwww.........",
+    "..dddd.......................wwwwwwwwwwwwwwwwwwwwwwwwwddddddwwwwww.............",
+    "..dd.................................wwwwwwwwwwwwwwwwdddddd....................",
+    "..d.................................................dddddd.....................",
+    "....................................................ddddd......................",
+    "...................................................ddddd.......................",
+    "...................................................dddd........................",
+    "..................................................ddd.........................."
+   ],
+   "pal": {
+    "g": "#a6b3be",
+    "d": "#4a5768",
+    "w": "#f4f7f9",
+    "k": "#0c1016"
+   },
+   "cells": [
+    79,
+    25
+   ],
+   "gamePx": [
+    237,
+    75
+   ],
+   "hw": 118.5,
+   "hh": 37.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  },
+  {
+   "id": "eastern",
+   "name": "東太平洋型（全身鐵灰）",
+   "kind": "morphs",
+   "lengthCm": 173.5,
+   "rows": [
+    ".................................dd.....................................",
+    ".................................ddd....................................",
+    "................................ddddd...................................",
+    "................................dddddd..................................",
+    "................................dddddd..................................",
+    "...............................dddddddd.................................",
+    "dd.............................ddddddddd................................",
+    "ddd............................ddddddddd................................",
+    ".dddd.........................ddddddddddddddddddddddddddd...............",
+    ".ddddd....................ddddddddddddddddddddddddddddddddddd...........",
+    ".dddddd.............ddddddddddddddddddddddddddddddddgggggddggdd.........",
+    "..dddddddd....ddddddddddddddddddddgggggggggggggggggggggggggkkwgg........",
+    "...dddddddddddddddddgggggggggggggggggggggggggggggggggggggggkkkgg........",
+    "....ddddddddddggggggggggggggggggggggggggggggggggggggggggggggggggg.......",
+    "....dddddddddgggggggggggggggggggggggggggggggggggggggggggggddgggggddddddk",
+    "...ddddd....dgggggggggggggggggggggggggggggggggggggggggggdddgggggllllllll",
+    "...dddd...........ggggggggggggggggggggggggggggggggdddddddgllllll........",
+    "..dddd............gggggggg...ggggggggggggglllllllddddddlllll............",
+    "..dd................gggg............lllllllllllldddddd..................",
+    "...............................................dddddd...................",
+    "...............................................ddddd....................",
+    "..............................................ddddd.....................",
+    "..............................................dddd......................",
+    ".............................................ddd........................"
+   ],
+   "pal": {
+    "g": "#75828f",
+    "d": "#515e6b",
+    "l": "#8e9aa6",
+    "w": "#ffffff",
+    "k": "#0c1016"
+   },
+   "cells": [
+    72,
+    24
+   ],
+   "gamePx": [
+    216,
+    72
+   ],
+   "hw": 108.0,
+   "hh": 36.0,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "東太平洋熱帶",
+   "note": "地區亞種，比較小：雄平均 176、雌 171 公分，取中間。背鰭畫成直立三角",
+   "source": "https://www.fao.org/docrep/pdf/009/t0725e/t0725e24.pdf"
+  }
+ ],
+ "skipped": [],
+ "sources": [
+  "https://mbai.org.in/uploads/manuscripts/42-47-K.S.S.M. Yousuf.pdf",
+  "https://www.fao.org/docrep/pdf/009/t0725e/t0725e24.pdf"
+ ],
+ "changed": "2026-12-25 改大小重畫。主樣子 148.8→190 公分（62→79 格）：用成體實測平均，不再用最大值 × 0.62（research/lengths/disputed.md）。東太平洋型 148.8→173.5 公分（62→72 格）：同一份資料有東方亞種自己的平均（雄 176、雌 171），取中間，另外畫一張；它的 note 欄位寫「沒有給長度，先跟主圖一樣大」是舊的，以這裡為準。",
+ "unsure": "台灣的成體平均沒查到，190 是別處實測的平均。尾鰭本來是水平的，這裡稍微轉一點才看得到。"
+}

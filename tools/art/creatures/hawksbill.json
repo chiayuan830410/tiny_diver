@@ -1,0 +1,1020 @@
+{
+ "key": "hawksbill",
+ "name": "玳瑁",
+ "sci": "Eretmochelys imbricata",
+ "lengthCm": 63.8,
+ "lengthKind": "背甲長 50 公分 × 1.276",
+ "targetLong": 27,
+ "left": false,
+ "depth": {
+  "ratio": 0.37,
+  "wording": "體高／背甲長 0.37（佛州兩地平均 23.3/63.3、15.1/40.8 公分）",
+  "measuredAt": "max",
+  "lengthMeasure": "背甲長",
+  "level": "species",
+  "source": "research/turtles.md"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "琥珀放射紋",
+   "kind": "main",
+   "lengthCm": 63.8,
+   "rows": [
+    "..........nnnnnn...........",
+    ".......nnaaadaannn.........",
+    ".....nnadlladlladaan.hhh...",
+    "...naaldaaladaaladalhhhhh..",
+    ".nnaaadaaaddddddddddhwkhhq.",
+    "..dddddddddaanaadddnhkkhqqq",
+    "nnaddddanaaacccdhhhdqhhddqq",
+    ".d.hhhhdcccccccdhhhdccc...q",
+    ".hhqhhhdcccccddhqhhd.......",
+    "hhhhhddd.....qqhhhhd.......",
+    "hhh.dddd....qhhhhhd........",
+    "....dd....qqhqhhhh.........",
+    "........qqhhhhhhh..........",
+    ".......qhhhhhhh............",
+    "......hhhhhhh.............."
+   ],
+   "pal": {
+    "k": "#000000",
+    "w": "#ffffff",
+    "n": "#8a4e22",
+    "a": "#dc9036",
+    "l": "#ffd878",
+    "d": "#4a2a16",
+    "c": "#f4e4ac",
+    "h": "#6e4a2e",
+    "q": "#d0a858"
+   },
+   "share": 0.096,
+   "shareBasis": "photo",
+   "region": "",
+   "note": "背甲長 50 公分（範圍中間），全長 = 背甲 × 1.276",
+   "carapaceCm": 50,
+   "cells": [
+    27,
+    15
+   ],
+   "gamePx": [
+    81,
+    45
+   ],
+   "hw": 40.5,
+   "hh": 22.5,
+   "floored": false,
+   "frames": {
+    "A": {
+     "rows": [
+      "..........nnnnnn...........",
+      ".......nnaaadaannn.........",
+      ".....nnadlladlladaan.hhh...",
+      "...naaldaaladaaladalhhhhh..",
+      ".nnaaadaaaddddddddddhwkhhq.",
+      "..dddddddddaanaadddnhkkhqqq",
+      "nnaddddanaaacccdhhhdqhhddqq",
+      ".d.hhhhdcccccccdhhhdccc...q",
+      ".hhqhhhdcccccddhqhhd.......",
+      "hhhhhddd.....qqhhhhd.......",
+      "hhh.dddd....qhhhhhd........",
+      "....dd....qqhqhhhh.........",
+      "........qqhhhhhhh..........",
+      ".......qhhhhhhh............",
+      "......hhhhhhh.............."
+     ],
+     "pal": {
+      "k": "#000000",
+      "w": "#ffffff",
+      "n": "#8a4e22",
+      "a": "#dc9036",
+      "l": "#ffd878",
+      "d": "#4a2a16",
+      "c": "#f4e4ac",
+      "h": "#6e4a2e",
+      "q": "#d0a858"
+     },
+     "cells": [
+      27,
+      15
+     ],
+     "gamePx": [
+      81,
+      45
+     ],
+     "hw": 40.5,
+     "hh": 22.5,
+     "body": [
+      0,
+      0
+     ],
+     "bob": 0
+    },
+    "B": {
+     "rows": [
+      "............hhhh...........",
+      "............qhhhh.dd.......",
+      "..........nndqqqhhdd.......",
+      ".......nnaaadddqhhhdd......",
+      ".....nnadlladlldqqhddhhh...",
+      "...naaldaaladaadqhhhhhhhh..",
+      ".nnaaadaaadddddddhqhhwkhhq.",
+      "..dddddddddaanaadhhhhkkhqqq",
+      "nnaddddanaaaccccdhhhqhhddqq",
+      ".d.hhhhdccccccccdhhdccc...q",
+      ".hhqhhhdcccccccc...........",
+      "hhhhhddd...................",
+      "hhh.dddd...................",
+      "....dd....................."
+     ],
+     "pal": {
+      "k": "#000000",
+      "w": "#ffffff",
+      "n": "#8a4e22",
+      "a": "#dc9036",
+      "l": "#ffd878",
+      "d": "#4a2a16",
+      "c": "#f4e4ac",
+      "h": "#6e4a2e",
+      "q": "#d0a858"
+     },
+     "cells": [
+      27,
+      14
+     ],
+     "gamePx": [
+      81,
+      42
+     ],
+     "hw": 40.5,
+     "hh": 21.0,
+     "body": [
+      0,
+      2
+     ],
+     "bob": 1
+    },
+    "C": {
+     "rows": [
+      "..........nnnnnn...........",
+      ".......nnaaadaannn.........",
+      ".....nnadlladlladaan.hhh...",
+      "...naaldaaladaaladalhhhhh..",
+      ".nnaaadaaaddddddddddhwkhhq.",
+      "..dddddddddaanadhhdnhkkhqqq",
+      "nnaddddanaaacccdhhhdqhhddqq",
+      ".d.hhhhdcccccccdhhhdcccd..q",
+      ".hhqhhhdcccccccdhqhh.dddd..",
+      "hhhhhddd........hhhh..ddd..",
+      "hhh.dddd........qhhh..ddd..",
+      "....dd.........qhhhh..ddd..",
+      "..............qhhqh..dddd..",
+      ".............qhhhhh..ddd...",
+      "............qhhhhh..dd.....",
+      "..........qqhqhhh..........",
+      ".........qhhhhh............",
+      "........hhhhh.............."
+     ],
+     "pal": {
+      "k": "#000000",
+      "w": "#ffffff",
+      "n": "#8a4e22",
+      "a": "#dc9036",
+      "l": "#ffd878",
+      "d": "#4a2a16",
+      "c": "#f4e4ac",
+      "h": "#6e4a2e",
+      "q": "#d0a858"
+     },
+     "cells": [
+      27,
+      18
+     ],
+     "gamePx": [
+      81,
+      54
+     ],
+     "hw": 40.5,
+     "hh": 27.0,
+     "body": [
+      0,
+      0
+     ],
+     "bob": -1
+    }
+   }
+  },
+  {
+   "id": "black-speckled",
+   "name": "黑底散斑",
+   "kind": "morphs",
+   "lengthCm": 61.25,
+   "rows": [
+    ".........nnnnnn...........",
+    "......nnqaadamnnn.........",
+    "....nnadamadqaadman.hhh...",
+    "..nqamdaaqadmaaqdamhhhhh..",
+    "nnamadaqaddddddddddhwkhhq.",
+    ".dddddddddamaaqdhdahkkhqqq",
+    "naddqddmaaaccccdhhdqhhddqq",
+    "..hhhhhdccccccdhhhdccc...q",
+    ".hqhhhdcccccddhqhhd.......",
+    "hhhhdddd....qqhhhhd.......",
+    "....ddd...qqhhhhhd........",
+    ".........qhhqhhhh.........",
+    ".......qqhhhhhhh..........",
+    "......qhhhhhhh............",
+    ".....hhhh................."
+   ],
+   "pal": {
+    "k": "#101010",
+    "w": "#ffffff",
+    "n": "#16110e",
+    "a": "#322a24",
+    "m": "#8f8a66",
+    "d": "#0c0908",
+    "c": "#f4e4ac",
+    "h": "#3a3028",
+    "q": "#c8a050"
+   },
+   "share": 0.576,
+   "shareBasis": "photo",
+   "region": "",
+   "note": "背甲長 48 公分（範圍中間），全長 = 背甲 × 1.276",
+   "carapaceCm": 48,
+   "cells": [
+    26,
+    15
+   ],
+   "gamePx": [
+    78,
+    45
+   ],
+   "hw": 39.0,
+   "hh": 22.5,
+   "floored": false,
+   "frames": {
+    "A": {
+     "rows": [
+      ".........nnnnnn...........",
+      "......nnqaadamnnn.........",
+      "....nnadamadqaadman.hhh...",
+      "..nqamdaaqadmaaqdamhhhhh..",
+      "nnamadaqaddddddddddhwkhhq.",
+      ".dddddddddamaaqdhdahkkhqqq",
+      "naddqddmaaaccccdhhdqhhddqq",
+      "..hhhhhdccccccdhhhdccc...q",
+      ".hqhhhdcccccddhqhhd.......",
+      "hhhhdddd....qqhhhhd.......",
+      "....ddd...qqhhhhhd........",
+      ".........qhhqhhhh.........",
+      ".......qqhhhhhhh..........",
+      "......qhhhhhhh............",
+      ".....hhhh................."
+     ],
+     "pal": {
+      "k": "#101010",
+      "w": "#ffffff",
+      "n": "#16110e",
+      "a": "#322a24",
+      "m": "#8f8a66",
+      "d": "#0c0908",
+      "c": "#f4e4ac",
+      "h": "#3a3028",
+      "q": "#c8a050"
+     },
+     "cells": [
+      26,
+      15
+     ],
+     "gamePx": [
+      78,
+      45
+     ],
+     "hw": 39.0,
+     "hh": 22.5,
+     "body": [
+      0,
+      0
+     ],
+     "bob": 0
+    },
+    "B": {
+     "rows": [
+      "............hhh...........",
+      "............qhhhhdd.......",
+      ".........nnndqqhhhdd......",
+      "......nnqaadadqhhhdd......",
+      "....nnadamadqadqqhhdhhh...",
+      "..nqamdaaqadmaaqqhhhhhhh..",
+      "nnamadaqadddddddhqhhwkhhq.",
+      ".dddddddddamaaqdhhhhkkhqqq",
+      "naddqddmaaaccccdhhhqhhddqq",
+      "..hhhhhdccccccccdhhdcc...q",
+      ".hqhhhdcccccccc...........",
+      "hhhhdddd..................",
+      "....ddd..................."
+     ],
+     "pal": {
+      "k": "#101010",
+      "w": "#ffffff",
+      "n": "#16110e",
+      "a": "#322a24",
+      "m": "#8f8a66",
+      "d": "#0c0908",
+      "c": "#f4e4ac",
+      "h": "#3a3028",
+      "q": "#c8a050"
+     },
+     "cells": [
+      26,
+      13
+     ],
+     "gamePx": [
+      78,
+      39
+     ],
+     "hw": 39.0,
+     "hh": 19.5,
+     "body": [
+      0,
+      2
+     ],
+     "bob": 1
+    },
+    "C": {
+     "rows": [
+      ".........nnnnnn...........",
+      "......nnqaadamnnn.........",
+      "....nnadamadqaadman.hhh...",
+      "..nqamdaaqadmaaqdamhhhhh..",
+      "nnamadaqaddddddddddhwkhhq.",
+      ".dddddddddamaaqdhhdhkkhqqq",
+      "naddqddmaaaccccdhhdqhhddqq",
+      "..hhhhhdcccccccdhhhdccd..q",
+      ".hqhhhdcccccccdhqhh.dddd..",
+      "hhhhdddd.......qhhh..ddd..",
+      "....ddd........qhhh..ddd..",
+      "..............qhhhh..ddd..",
+      ".............qhhqh..ddd...",
+      "............qhhhhh.ddd....",
+      "...........qhhhhh.........",
+      ".........qqhqhh...........",
+      "........qhhhhh............",
+      ".......hh................."
+     ],
+     "pal": {
+      "k": "#101010",
+      "w": "#ffffff",
+      "n": "#16110e",
+      "a": "#322a24",
+      "m": "#8f8a66",
+      "d": "#0c0908",
+      "c": "#f4e4ac",
+      "h": "#3a3028",
+      "q": "#c8a050"
+     },
+     "cells": [
+      26,
+      18
+     ],
+     "gamePx": [
+      78,
+      54
+     ],
+     "hw": 39.0,
+     "hh": 27.0,
+     "body": [
+      0,
+      0
+     ],
+     "bob": -1
+    }
+   }
+  },
+  {
+   "id": "red-brown-cloud",
+   "name": "紅褐雲斑",
+   "kind": "morphs",
+   "lengthCm": 66.99,
+   "rows": [
+    "..........nnnnnnn...........",
+    ".......nnttadattnnn.........",
+    ".....nnadtttdaaatdtan.hhh...",
+    "...natadttaadaattdtahhhhhh..",
+    ".nntttdaaaadddddddddhhwkhhq.",
+    "..ddddddddddaanttddaahkkhqqq",
+    "nntanddaanttacccdhhdqqhhddqq",
+    ".n.ddhhdccccccccdhhdcccc...q",
+    "..hhhhhdcccccccdhhhhd.......",
+    ".hhqhhhdd......qqhhd........",
+    "hhhhdddd.....qqhhhhd........",
+    "....ddd....qqhhhhhh.........",
+    ".........qqhhqhhhh..........",
+    "........qqhhhhhhh...........",
+    "......qqhhhhhhh.............",
+    "......hhhhh................."
+   ],
+   "pal": {
+    "k": "#101010",
+    "w": "#ffffff",
+    "n": "#5a2e1c",
+    "a": "#9a5230",
+    "t": "#c4a45c",
+    "d": "#3a2014",
+    "c": "#f4e4ac",
+    "h": "#5a3e2c",
+    "q": "#c8a050"
+   },
+   "share": 0,
+   "shareBasis": "photo",
+   "region": "",
+   "note": "背甲長 52.5 公分（範圍中間），全長 = 背甲 × 1.276",
+   "carapaceCm": 52.5,
+   "cells": [
+    28,
+    16
+   ],
+   "gamePx": [
+    84,
+    48
+   ],
+   "hw": 42.0,
+   "hh": 24.0,
+   "floored": false,
+   "frames": {
+    "A": {
+     "rows": [
+      "..........nnnnnnn...........",
+      ".......nnttadattnnn.........",
+      ".....nnadtttdaaatdtan.hhh...",
+      "...natadttaadaattdtahhhhhh..",
+      ".nntttdaaaadddddddddhhwkhhq.",
+      "..ddddddddddaanttddaahkkhqqq",
+      "nntanddaanttacccdhhdqqhhddqq",
+      ".n.ddhhdccccccccdhhdcccc...q",
+      "..hhhhhdcccccccdhhhhd.......",
+      ".hhqhhhdd......qqhhd........",
+      "hhhhdddd.....qqhhhhd........",
+      "....ddd....qqhhhhhh.........",
+      ".........qqhhqhhhh..........",
+      "........qqhhhhhhh...........",
+      "......qqhhhhhhh.............",
+      "......hhhhh................."
+     ],
+     "pal": {
+      "k": "#101010",
+      "w": "#ffffff",
+      "n": "#5a2e1c",
+      "a": "#9a5230",
+      "t": "#c4a45c",
+      "d": "#3a2014",
+      "c": "#f4e4ac",
+      "h": "#5a3e2c",
+      "q": "#c8a050"
+     },
+     "cells": [
+      28,
+      16
+     ],
+     "gamePx": [
+      84,
+      48
+     ],
+     "hw": 42.0,
+     "hh": 24.0,
+     "body": [
+      0,
+      0
+     ],
+     "bob": 0
+    },
+    "B": {
+     "rows": [
+      ".............hhh............",
+      ".............qhhhhdd........",
+      "..........nnndqqhhhdd.......",
+      ".......nnttadadqhhhhdd......",
+      ".....nnadtttdaadqqhhddhhh...",
+      "...natadttaadaatdqhhhhhhhh..",
+      ".nntttdaaaaddddddhqhhhwkhhq.",
+      "..ddddddddddaanttdhhhhkkhqqq",
+      "nntanddaanttaccccdhhqqhhddqq",
+      ".n.ddhhdcccccccccdhhdccc...q",
+      "..hhhhhdccccccccc.hh........",
+      ".hhqhhhdd...................",
+      "hhhhdddd....................",
+      "....ddd....................."
+     ],
+     "pal": {
+      "k": "#101010",
+      "w": "#ffffff",
+      "n": "#5a2e1c",
+      "a": "#9a5230",
+      "t": "#c4a45c",
+      "d": "#3a2014",
+      "c": "#f4e4ac",
+      "h": "#5a3e2c",
+      "q": "#c8a050"
+     },
+     "cells": [
+      28,
+      14
+     ],
+     "gamePx": [
+      84,
+      42
+     ],
+     "hw": 42.0,
+     "hh": 21.0,
+     "body": [
+      0,
+      2
+     ],
+     "bob": 1
+    },
+    "C": {
+     "rows": [
+      "..........nnnnnnn...........",
+      ".......nnttadattnnn.........",
+      ".....nnadtttdaaatdtan.hhh...",
+      "...natadttaadaattdtahhhhhh..",
+      ".nntttdaaaadddddddddhhwkhhq.",
+      "..ddddddddddaantdhhdahkkhqqq",
+      "nntanddaanttacccdhhdqqhhddqq",
+      ".n.ddhhdccccccccdhhhdccc...q",
+      "..hhhhhdccccccccdhhh.dddd...",
+      ".hhqhhhdd........qhhh.dddd..",
+      "hhhhdddd........qhhhh..ddd..",
+      "....ddd.........qhhh...ddd..",
+      "...............qhhhh...ddd..",
+      "..............qhhqhh..ddd...",
+      ".............qhhhhh..ddd....",
+      "............qhhhhh...d......",
+      "..........qqhqhhh...........",
+      ".........qhhhhh.............",
+      "........hhhh................"
+     ],
+     "pal": {
+      "k": "#101010",
+      "w": "#ffffff",
+      "n": "#5a2e1c",
+      "a": "#9a5230",
+      "t": "#c4a45c",
+      "d": "#3a2014",
+      "c": "#f4e4ac",
+      "h": "#5a3e2c",
+      "q": "#c8a050"
+     },
+     "cells": [
+      28,
+      19
+     ],
+     "gamePx": [
+      84,
+      57
+     ],
+     "hw": 42.0,
+     "hh": 28.5,
+     "body": [
+      0,
+      0
+     ],
+     "bob": -1
+    }
+   }
+  },
+  {
+   "id": "red-algae",
+   "name": "長紅藻的暗色殼",
+   "kind": "morphs",
+   "lengthCm": 61.25,
+   "rows": [
+    ".........nnnnnn...........",
+    "......nnllmdalnnn.........",
+    "....nnadllmdaaldlmn.hhh...",
+    "..nalldaaamdallmdalhhhhh..",
+    "nnllmdaaaddddddddddhwkhhq.",
+    ".dddddddddalmaadhdahkkhqqq",
+    "nadddddamaaccccdhhdqhhddqq",
+    "..hhhhhdccccccdhhhdccc...q",
+    ".hqhhhdcccccddhqhhd.......",
+    "hhhhdddd....qqhhhhd.......",
+    "....ddd...qqhhhhhd........",
+    ".........qhhqhhhh.........",
+    ".......qqhhhhhhh..........",
+    "......qhhhhhhh............",
+    ".....hhhh................."
+   ],
+   "pal": {
+    "k": "#101010",
+    "w": "#ffffff",
+    "n": "#3a2c24",
+    "a": "#5e4a38",
+    "l": "#b05048",
+    "m": "#88403c",
+    "d": "#2c201a",
+    "c": "#f4e4ac",
+    "h": "#524034",
+    "q": "#d8bc78"
+   },
+   "share": 0.288,
+   "shareBasis": "photo",
+   "region": "",
+   "note": "背甲長 48 公分（範圍中間），全長 = 背甲 × 1.276",
+   "carapaceCm": 48,
+   "cells": [
+    26,
+    15
+   ],
+   "gamePx": [
+    78,
+    45
+   ],
+   "hw": 39.0,
+   "hh": 22.5,
+   "floored": false,
+   "frames": {
+    "A": {
+     "rows": [
+      ".........nnnnnn...........",
+      "......nnllmdalnnn.........",
+      "....nnadllmdaaldlmn.hhh...",
+      "..nalldaaamdallmdalhhhhh..",
+      "nnllmdaaaddddddddddhwkhhq.",
+      ".dddddddddalmaadhdahkkhqqq",
+      "nadddddamaaccccdhhdqhhddqq",
+      "..hhhhhdccccccdhhhdccc...q",
+      ".hqhhhdcccccddhqhhd.......",
+      "hhhhdddd....qqhhhhd.......",
+      "....ddd...qqhhhhhd........",
+      ".........qhhqhhhh.........",
+      ".......qqhhhhhhh..........",
+      "......qhhhhhhh............",
+      ".....hhhh................."
+     ],
+     "pal": {
+      "k": "#101010",
+      "w": "#ffffff",
+      "n": "#3a2c24",
+      "a": "#5e4a38",
+      "l": "#b05048",
+      "m": "#88403c",
+      "d": "#2c201a",
+      "c": "#f4e4ac",
+      "h": "#524034",
+      "q": "#d8bc78"
+     },
+     "cells": [
+      26,
+      15
+     ],
+     "gamePx": [
+      78,
+      45
+     ],
+     "hw": 39.0,
+     "hh": 22.5,
+     "body": [
+      0,
+      0
+     ],
+     "bob": 0
+    },
+    "B": {
+     "rows": [
+      "............hhh...........",
+      "............qhhhhdd.......",
+      ".........nnndqqhhhdd......",
+      "......nnllmdadqhhhdd......",
+      "....nnadllmdaadqqhhdhhh...",
+      "..nalldaaamdalldqhhhhhhh..",
+      "nnllmdaaadddddddhqhhwkhhq.",
+      ".dddddddddalmaadhhhhkkhqqq",
+      "nadddddamaaccccdhhhqhhddqq",
+      "..hhhhhdccccccccdhhdcc...q",
+      ".hqhhhdcccccccc...........",
+      "hhhhdddd..................",
+      "....ddd..................."
+     ],
+     "pal": {
+      "k": "#101010",
+      "w": "#ffffff",
+      "n": "#3a2c24",
+      "a": "#5e4a38",
+      "l": "#b05048",
+      "m": "#88403c",
+      "d": "#2c201a",
+      "c": "#f4e4ac",
+      "h": "#524034",
+      "q": "#d8bc78"
+     },
+     "cells": [
+      26,
+      13
+     ],
+     "gamePx": [
+      78,
+      39
+     ],
+     "hw": 39.0,
+     "hh": 19.5,
+     "body": [
+      0,
+      2
+     ],
+     "bob": 1
+    },
+    "C": {
+     "rows": [
+      ".........nnnnnn...........",
+      "......nnllmdalnnn.........",
+      "....nnadllmdaaldlmn.hhh...",
+      "..nalldaaamdallmdalhhhhh..",
+      "nnllmdaaaddddddddddhwkhhq.",
+      ".dddddddddalmaadhhdhkkhqqq",
+      "nadddddamaaccccdhhdqhhddqq",
+      "..hhhhhdcccccccdhhhdccd..q",
+      ".hqhhhdcccccccdhqhh.dddd..",
+      "hhhhdddd.......qhhh..ddd..",
+      "....ddd........qhhh..ddd..",
+      "..............qhhhh..ddd..",
+      ".............qhhqh..ddd...",
+      "............qhhhhh.ddd....",
+      "...........qhhhhh.........",
+      ".........qqhqhh...........",
+      "........qhhhhh............",
+      ".......hh................."
+     ],
+     "pal": {
+      "k": "#101010",
+      "w": "#ffffff",
+      "n": "#3a2c24",
+      "a": "#5e4a38",
+      "l": "#b05048",
+      "m": "#88403c",
+      "d": "#2c201a",
+      "c": "#f4e4ac",
+      "h": "#524034",
+      "q": "#d8bc78"
+     },
+     "cells": [
+      26,
+      18
+     ],
+     "gamePx": [
+      78,
+      54
+     ],
+     "hw": 39.0,
+     "hh": 27.0,
+     "body": [
+      0,
+      0
+     ],
+     "bob": -1
+    }
+   }
+  },
+  {
+   "id": "adult-dark",
+   "name": "成龜・深褐淡紋",
+   "kind": "age",
+   "lengthCm": 105.27,
+   "rows": [
+    "....................bbbbbbb.................",
+    ".............bbbbbbboodlooobb...............",
+    "..........bbbldooldooldooollob....sssss.....",
+    "........bboolodolldooodddoollob.ssssssss....",
+    "........boooooddddddddooodddddobsssssssss...",
+    "......bbooodddddoooodloooodlloddbpsswkksss..",
+    ".....boodddooodloooodloooodlooooossskkksssq.",
+    "....boddodlooldooooldooboodoobboospskkksqqq.",
+    "...boolldllooldboooldobbooodooooddssssssqqqq",
+    "..boollodloooodbooooddddddddddddobpppssddqqq",
+    ".bboooodddddddddddddobooobdsssdosccccccdd.qq",
+    "..dddddddddooboooboobocccdssssdccccccccc...q",
+    ".boddssssssdbooobooocccccdssssdccc..........",
+    "bodssspssssdccccccccccccdsssssdcd...........",
+    "..sspssssssdcccccccccccdssssssdd............",
+    ".spssssssddccccccccc...pssspssdd............",
+    "ssssss.dddddd.......pppsspssssd.............",
+    ".ss...dddddd.......pssspsssssdd.............",
+    "......ddddd......ppsspsssspss...............",
+    "...............ppsspsssspsss................",
+    ".............ppsspsssspssss.................",
+    "............psspsssspsssss..................",
+    "...........pspsssspsssss....................",
+    ".........ppssssssssss.......................",
+    ".........sssssss............................"
+   ],
+   "pal": {
+    "k": "#101010",
+    "w": "#ffffff",
+    "b": "#36261a",
+    "o": "#5a4028",
+    "l": "#a88040",
+    "d": "#1e140e",
+    "c": "#e8cf88",
+    "s": "#4a3a2a",
+    "q": "#c0a050",
+    "p": "#a88c58"
+   },
+   "share": 0.04,
+   "shareBasis": "measured",
+   "region": "",
+   "note": "背甲長 82.5 公分（範圍中間），全長 = 背甲 × 1.276",
+   "carapaceCm": 82.5,
+   "cells": [
+    44,
+    25
+   ],
+   "gamePx": [
+    132,
+    75
+   ],
+   "hw": 66.0,
+   "hh": 37.5,
+   "floored": false,
+   "frames": {
+    "A": {
+     "rows": [
+      "....................bbbbbbb.................",
+      ".............bbbbbbboodlooobb...............",
+      "..........bbbldooldooldooollob....sssss.....",
+      "........bboolodolldooodddoollob.ssssssss....",
+      "........boooooddddddddooodddddobsssssssss...",
+      "......bbooodddddoooodloooodlloddbpsswkksss..",
+      ".....boodddooodloooodloooodlooooossskkksssq.",
+      "....boddodlooldooooldooboodoobboospskkksqqq.",
+      "...boolldllooldboooldobbooodooooddssssssqqqq",
+      "..boollodloooodbooooddddddddddddobpppssddqqq",
+      ".bboooodddddddddddddobooobdsssdosccccccdd.qq",
+      "..dddddddddooboooboobocccdssssdccccccccc...q",
+      ".boddssssssdbooobooocccccdssssdccc..........",
+      "bodssspssssdccccccccccccdsssssdcd...........",
+      "..sspssssssdcccccccccccdssssssdd............",
+      ".spssssssddccccccccc...pssspssdd............",
+      "ssssss.dddddd.......pppsspssssd.............",
+      ".ss...dddddd.......pssspsssssdd.............",
+      "......ddddd......ppsspsssspss...............",
+      "...............ppsspsssspsss................",
+      ".............ppsspsssspssss.................",
+      "............psspsssspsssss..................",
+      "...........pspsssspsssss....................",
+      ".........ppssssssssss.......................",
+      ".........sssssss............................"
+     ],
+     "pal": {
+      "k": "#101010",
+      "w": "#ffffff",
+      "b": "#36261a",
+      "o": "#5a4028",
+      "l": "#a88040",
+      "d": "#1e140e",
+      "c": "#e8cf88",
+      "s": "#4a3a2a",
+      "q": "#c0a050",
+      "p": "#a88c58"
+     },
+     "cells": [
+      44,
+      25
+     ],
+     "gamePx": [
+      132,
+      75
+     ],
+     "hw": 66.0,
+     "hh": 37.5,
+     "body": [
+      0,
+      0
+     ],
+     "bob": 0
+    },
+    "B": {
+     "rows": [
+      "..................ssssss...dd...............",
+      "..................ppspsssssdddd.............",
+      "....................ppsspsssdddd............",
+      "....................ddpsssspssddd...........",
+      ".............bbbbbbboodpspssssdddd..........",
+      "..........bbbldooldoolddpssspssdddsssss.....",
+      "........bboolodolldooodddpsssssdssssssss....",
+      "........boooooddddddddooodpsspsssssssssss...",
+      "......bbooodddddoooodloooodpssssdpsswkksss..",
+      ".....boodddooodloooodloooodpsspsdssskkksssq.",
+      "....boddodlooldooooldoobooddssssdspskkksqqq.",
+      "...boolldllooldboooldobbooodssssddssssssqqqq",
+      "..boollodloooodbooooddddddddssssdbpppssddqqq",
+      ".bboooodddddddddddddobooobodsssssccccccdd.qq",
+      "..dddddddddooboooboobocccccdsssdcccccccc...q",
+      ".boddssssssdboooboooccccccccdddccc..........",
+      "bodssspssssdcccccccccccccccccccc............",
+      "..sspssssssdcccccccccccccccc................",
+      ".spssssssddccccccccc........................",
+      "ssssss.dddddd...............................",
+      ".ss...dddddd................................",
+      "......ddddd................................."
+     ],
+     "pal": {
+      "k": "#101010",
+      "w": "#ffffff",
+      "b": "#36261a",
+      "o": "#5a4028",
+      "l": "#a88040",
+      "d": "#1e140e",
+      "c": "#e8cf88",
+      "s": "#4a3a2a",
+      "q": "#c0a050",
+      "p": "#a88c58"
+     },
+     "cells": [
+      44,
+      22
+     ],
+     "gamePx": [
+      132,
+      66
+     ],
+     "hw": 66.0,
+     "hh": 33.0,
+     "body": [
+      0,
+      3
+     ],
+     "bob": 1
+    },
+    "C": {
+     "rows": [
+      "....................bbbbbbb.................",
+      ".............bbbbbbboodlooobb...............",
+      "..........bbbldooldooldooollob....sssss.....",
+      "........bboolodolldooodddoollob.ssssssss....",
+      "........boooooddddddddooodddddobsssssssss...",
+      "......bbooodddddoooodloooodlloddbpsswkksss..",
+      ".....boodddooodloooodloooodlooooossskkksssq.",
+      "....boddodlooldooooldooboodoobboospskkksqqq.",
+      "...boolldllooldboooldobbooodddooddssssssqqqq",
+      "..boollodloooodboooodddddddsssddobpppssddqqq",
+      ".bboooodddddddddddddobooodssssdosccccccdd.qq",
+      "..dddddddddooboooboobocccdsssssdcccccccc...q",
+      ".boddssssssdboooboooccccccdssssdccddddd.....",
+      "bodssspssssdccccccccccccccdsssss..dddddd....",
+      "..sspssssssdcccccccccccccdssspss...ddddd....",
+      ".spssssssddccccccccc......spssss...dddddd...",
+      "ssssss.dddddd.............psssps....ddddd...",
+      ".ss...dddddd.............psspsss....ddddd...",
+      "......ddddd..............ppsssss....ddddd...",
+      "........................psssspss....dddd....",
+      ".......................pssspsss....ddddd....",
+      "......................psspsssss...ddddd.....",
+      ".....................pspssssps....dddd......",
+      "....................pssssspsss...dddd.......",
+      "..................ppsssspssss....dd.........",
+      ".................psssspssss.................",
+      "................pssspsssss..................",
+      "..............ppsspsssss....................",
+      "............ppsssssss.......................",
+      "............sssss..........................."
+     ],
+     "pal": {
+      "k": "#101010",
+      "w": "#ffffff",
+      "b": "#36261a",
+      "o": "#5a4028",
+      "l": "#a88040",
+      "d": "#1e140e",
+      "c": "#e8cf88",
+      "s": "#4a3a2a",
+      "q": "#c0a050",
+      "p": "#a88c58"
+     },
+     "cells": [
+      44,
+      30
+     ],
+     "gamePx": [
+      132,
+      90
+     ],
+     "hw": 66.0,
+     "hh": 45.0,
+     "body": [
+      0,
+      0
+     ],
+     "bob": -1
+    }
+   }
+  }
+ ],
+ "sources": [
+  "research/turtles.md"
+ ],
+ "changed": "全部款式改用 Ken 同意的新畫法（殼前高後低、寬弧形槳狀前肢、圓頭），每款都有 A 滑翔、B 划水・上、C 划水・下三格；舊的單一姿勢圖不再使用。身長、出現機率、地區都沒改。 2026-12-25：出現機率改成 looks-table.json 查到的數字，成龜合計 4%。長度和圖沒動：每個樣子的 lengthCm 本來就已經是背甲長 × 1.276（頭加殼），再乘一次會重複。",
+ "unsure": "花色的比例只來自 13 張照片，是量級參考。長邊 = 背甲 × 1.276。體高比例是大西洋的個體。",
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "skipped": []
+}

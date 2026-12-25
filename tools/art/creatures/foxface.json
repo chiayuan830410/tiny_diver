@@ -1,0 +1,102 @@
+{
+ "key": "foxface",
+ "name": "狐籃子魚",
+ "sci": "Siganus vulpinus",
+ "lengthCm": 15.5,
+ "lengthKind": "max×0.62",
+ "lengthStated": 25,
+ "targetLong": 6,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.465,
+  "wording": "體高是標準體長的 1/1.9～1/2.4",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://en.wikipedia.org/wiki/Foxface_rabbitfish",
+  "drawnBodyCells": 3
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚（白天）",
+   "kind": "main",
+   "lengthCm": 15.5,
+   "rows": [
+    "..oyoy..",
+    "y.yyywm.",
+    ".yyyywkm",
+    "yyyymwwm",
+    "y.yyymm.",
+    "...o.o.."
+   ],
+   "pal": {
+    "y": "#ffd21e",
+    "o": "#e8a810",
+    "m": "#5a3c2c",
+    "k": "#000000",
+    "w": "#f8f8f4"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "alarm",
+   "name": "受驚時變深褐色",
+   "kind": "alarm",
+   "lengthCm": 15.5,
+   "rows": [
+    "..oyoy..",
+    "y.yyywm.",
+    ".yyyywkm",
+    "yyyymwwm",
+    "y.yyymm.",
+    "...o.o.."
+   ],
+   "pal": {
+    "y": "#7a5032",
+    "o": "#583620",
+    "m": "#46301f",
+    "k": "#000000",
+    "w": "#b8a48c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "受威脅時很快變深褐；色碼是推測"
+  }
+ ],
+ "skipped": [
+  "夜間淡色有斑塊：只有同科的一般說法"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Foxface_rabbitfish"
+ ],
+ "changed": "黑臉中間夾白、身體全黃。加畫受驚時的深褐色。",
+ "unsure": "維基寫一般是 20 公分（會是 8 格），現在用最大 25 × 0.62 = 15.5 公分（6 格）；要不要改用 20 請決定。受驚的色碼是推測。"
+}

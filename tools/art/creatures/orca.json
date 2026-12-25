@@ -1,0 +1,290 @@
+{
+ "key": "orca",
+ "name": "虎鯨",
+ "sci": "Orcinus orca",
+ "lengthCm": 700,
+ "lengthKind": "adult male（專案指定）",
+ "targetLong": 42,
+ "targetUnit": "cells（1 格 = 21 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.208,
+  "wording": "fineness ratio 4.81（身長÷最大直徑，6 隻，4.57～4.91）",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://rcremote.wcupa.edu/sciences-mathematics/biology/fFish/documents/1998JEBCompOdontocete.pdf"
+ },
+ "proportions": [
+  {
+   "what": "最大直徑",
+   "value": "身長的 0.208",
+   "source": "https://rcremote.wcupa.edu/sciences-mathematics/biology/fFish/documents/1998JEBCompOdontocete.pdf"
+  },
+  {
+   "what": "尾鰭寬",
+   "value": "1.19／4.74 公尺＝0.25",
+   "source": "https://rcremote.wcupa.edu/sciences-mathematics/biology/fFish/documents/1998JEBCompOdontocete.pdf"
+  },
+  {
+   "what": "公的背鰭高",
+   "value": "最高 1.8 公尺（母的 0.9～1.2）",
+   "source": "https://seaworld.org/animals/all-about/killer-whale/characteristics/"
+  },
+  {
+   "what": "胸鰭長",
+   "value": "大公鯨最長 2 公尺",
+   "source": "https://seaworld.org/animals/all-about/killer-whale/characteristics/"
+  },
+  {
+   "what": "出生體長",
+   "value": "約 2.4 公尺",
+   "source": "https://en.wikipedia.org/wiki/Orca"
+  },
+  {
+   "what": "幼鯨的體型（頭和身體較圓、背鰭較小）",
+   "value": "照可愛比例畫",
+   "source": ""
+  }
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "成年公鯨",
+   "kind": "main",
+   "lengthCm": 700,
+   "rows": [
+    "..................Db......................",
+    "..................Db......................",
+    "..................Dbb.....................",
+    "..................Dbb.....................",
+    "..................Dbbb....................",
+    "..................Dblb....................",
+    "..................Dblbb...................",
+    ".DD..............Dbblbb...................",
+    ".DDDD.........bsssbbbbbbbbbbbbbbbb........",
+    "...DDDD...bbssssssbbbbbbbbbbbwwwbbbbbb....",
+    "....bbbbbbbbbbsssssbbbbbbbbbwwwwwbbbbbbb..",
+    "..bbbbbbbbbbbwwbbbbbbbbbbbbbbbbbbbllbbbbb.",
+    "bbbbbbbbbbbbwwwwbbbbbbbbbbbbbbbbblkwlbbbbb",
+    "bbb.....bbbbbbwwwwbbbbbbbbbbbbbbblkklbbbbb",
+    "...........bbbbbwwwwbbbbbbblbbbbbsbbsssss.",
+    "..............bbbbwwwwwbbblbbbbbbbsswwwww.",
+    "..................bbwwwwwlbbbbbwwwwwwww...",
+    "...................DDDDlbbbbbbb...........",
+    "...................DDD.lbbbbb.............",
+    ".......................lbbb..............."
+   ],
+   "pal": {
+    "b": "#1f2733",
+    "D": "#10141c",
+    "l": "#3c4a5c",
+    "w": "#f4f7f4",
+    "s": "#7e8c9a",
+    "k": "#05070a"
+   },
+   "share": 0.2,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": "背鰭高而直；比例由交辦的人提供（照片辨識普查），這次畫圖沒有重新查證",
+   "cells": [
+    42,
+    20
+   ],
+   "gamePx": [
+    882,
+    420
+   ],
+   "hw": 441.0,
+   "hh": 210.0,
+   "floored": false,
+   "depthDrawn": 0.214,
+   "cellPx": 21
+  },
+  {
+   "id": "female",
+   "name": "成年母鯨",
+   "kind": "sex",
+   "lengthCm": 600,
+   "rows": [
+    "...............Dbb..................",
+    "................Dbb.................",
+    "................Dbbb................",
+    "...............Dblbbb...............",
+    "............bsssbbbbbbbbbbbbbb......",
+    ".DD......bbsssssbbbbbbbwwwbbbbbbb...",
+    ".DDDDbbbbbbbssssbbbbbbwwwwwbllbbbb..",
+    "..bbbbbbbbbwwbbbbbbbbbbbbbblkwlbbbb.",
+    ".bbbbbbbbbbbwwwbbbbbbbbbbbblkklbbbbb",
+    "bbb......bbbbbwwwwbbbbbbblbsbbsssss.",
+    "bb..........bbbbbwwwwbbblbbbsswwwww.",
+    ".................wwwwwwlbbbbwwwww...",
+    "..................DDDlbbbb..........",
+    "..................DD.lbbb...........",
+    "......................bb............"
+   ],
+   "pal": {
+    "b": "#1f2733",
+    "D": "#10141c",
+    "l": "#3c4a5c",
+    "w": "#f4f7f4",
+    "s": "#7e8c9a",
+    "k": "#05070a"
+   },
+   "share": 0.33,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": "背鰭短、往後彎；比例由交辦的人提供（照片辨識普查），這次畫圖沒有重新查證",
+   "cells": [
+    36,
+    15
+   ],
+   "gamePx": [
+    756,
+    315
+   ],
+   "hw": 378.0,
+   "hh": 157.5,
+   "floored": false,
+   "depthDrawn": 0.222,
+   "cellPx": 21
+  },
+  {
+   "id": "subadult",
+   "name": "次成體（10～15 歲）",
+   "kind": "age",
+   "lengthCm": 600,
+   "rows": [
+    "...............Dbb..................",
+    "................Dbb.................",
+    "...............Dblbb................",
+    ".............bssbbbbbbbbbbbbbb......",
+    ".DD......bbbssssbbbbbbbwwwbbbbbbb...",
+    ".DDDDbbbbbbbbsssbbbbbbwwwwwbllbbbb..",
+    "..bbbbbbbbbwwbbbbbbbbbbbbbblkwlbbbb.",
+    "bbbbbbbbbbbbwwwbbbbbbbbbbbblkklbbbbb",
+    "bbb.......bbbbbwwwwwbbbblbbsbbsssss.",
+    "..............bbbwwwwwwlbbbbsswwwww.",
+    "...................DDlbbbb..........",
+    "...................D.lbbb..........."
+   ],
+   "pal": {
+    "b": "#1f2733",
+    "D": "#10141c",
+    "l": "#3c4a5c",
+    "w": "#f4f7f4",
+    "s": "#7e8c9a",
+    "k": "#05070a"
+   },
+   "share": 0.14,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": "跟母鯨不同：身體瘦一格、背鰭矮一格、鞍斑和胸鰭較小；比例由交辦的人提供（照片辨識普查），這次畫圖沒有重新查證",
+   "cells": [
+    36,
+    12
+   ],
+   "gamePx": [
+    756,
+    252
+   ],
+   "hw": 378.0,
+   "hh": 126.0,
+   "floored": false,
+   "depthDrawn": 0.194,
+   "cellPx": 21
+  },
+  {
+   "id": "juvenile",
+   "name": "幼年（約 1～10 歲）",
+   "kind": "age",
+   "lengthCm": 470,
+   "rows": [
+    "...........Dbb..............",
+    "............Dbb.............",
+    ".........bssbbbbbbbb........",
+    ".DD.....bssssbbbbwwwbbbbb...",
+    ".DDDbbbbbsssbbbbwwwwbllbbbb.",
+    "..bbbbbbwwbbbbbbbbbbblkwlbbb",
+    "bbbbbbbbbwwwbbbbbbbbblkklbbb",
+    "bbb.....bbbbwwwwwwlbbbsbssss",
+    "................blbbwwwwww..",
+    "..............DDlbbb........",
+    "................lbb........."
+   ],
+   "pal": {
+    "b": "#1f2733",
+    "D": "#10141c",
+    "l": "#3c4a5c",
+    "w": "#f4f7f4",
+    "s": "#7e8c9a",
+    "k": "#05070a"
+   },
+   "share": 0.3,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": "頭佔的比例較大、背鰭小；比例由交辦的人提供（照片辨識普查），這次畫圖沒有重新查證",
+   "cells": [
+    28,
+    11
+   ],
+   "gamePx": [
+    588,
+    231
+   ],
+   "hw": 294.0,
+   "hh": 115.5,
+   "floored": false,
+   "depthDrawn": 0.214,
+   "cellPx": 21
+  },
+  {
+   "id": "calf",
+   "name": "一歲以下的幼鯨（白色部分偏橘）",
+   "kind": "age",
+   "lengthCm": 260,
+   "rows": [
+    "......Db.......",
+    "D...bbbbbbbbb..",
+    "Db.bbbbwwbkWlb.",
+    ".bbbwwbbbbkklbb",
+    "bb..bwwwwbbwww.",
+    "........bb....."
+   ],
+   "pal": {
+    "b": "#1f2733",
+    "D": "#10141c",
+    "l": "#3c4a5c",
+    "w": "#f4c884",
+    "k": "#05070a",
+    "W": "#ffffff"
+   },
+   "share": 0.03,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": "白色部分畫成橘黃；比例由交辦的人提供（照片辨識普查），這次畫圖沒有重新查證",
+   "cells": [
+    15,
+    6
+   ],
+   "gamePx": [
+    315,
+    126
+   ],
+   "hw": 157.5,
+   "hh": 63.0,
+   "floored": false,
+   "depthDrawn": 0.267,
+   "cellPx": 21
+  }
+ ],
+ "sources": [
+  "https://rcremote.wcupa.edu/sciences-mathematics/biology/fFish/documents/1998JEBCompOdontocete.pdf",
+  "https://seaworld.org/animals/all-about/killer-whale/characteristics/",
+  "https://www.fao.org/docrep/pdf/009/t0725e/t0725e18.pdf",
+  "https://en.wikipedia.org/wiki/Orca"
+ ],
+ "changed": "成年公鯨從 607.6 改成 700 公分；樣子改成一群的組成：公、母、次成體、幼年、一歲以下。每 21 遊戲像素一格重新手打；尾鰭和胸鰭重畫，嘴線改成灰色、嘴角往上勾。",
+ "unsure": "次成體、幼年、幼鯨的體型比例沒有查到數字，是估計；幼年的頭大、鰭小也是估計。背鰭和胸鰭是照「最高／最長」的紀錄折算的。尾鰭是水平的，畫成斜著看得到兩片；整張圖的寬度含往後伸的尾鰭尖。橘黃色照規格畫在一歲以下，實際上會隨年紀變淡。",
+ "skipped": []
+}

@@ -1,0 +1,68 @@
+{
+ "key": "remora",
+ "name": "長印魚",
+ "sci": "Echeneis naucrates",
+ "lengthCm": 76,
+ "lengthKind": "common",
+ "targetLong": 32,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.1,
+  "wording": "體高 7–13% SL",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://fishesofaustralia.net.au/home/species/3711"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 76,
+   "rows": [
+    ".......ffffffff......dgdgdgdgd..",
+    "wf..ggggggggggggggggggggggggggg.",
+    ".ffkkkkkkkkkkkkkkkkkkkkkkkkehggg",
+    "wf..wwwwwwwwwwwwwwwwwwffwwwwwwww",
+    ".......ffffffff......fff........"
+   ],
+   "pal": {
+    "k": "#2c3440",
+    "g": "#78848e",
+    "w": "#e4e8ec",
+    "d": "#b4bcc4",
+    "f": "#1c222a",
+    "e": "#080808",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    32,
+    5
+   ],
+   "gamePx": [
+    96,
+    15
+   ],
+   "hw": 48.0,
+   "hh": 7.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://fishesofaustralia.net.au/home/species/3711"
+ ],
+ "changed": "體長修正後重畫：66.0 公分／28 格 → 76 公分／32 格。標準體長 66 換成全長 76。（前一版的說明：重畫：頭頂吸盤、黑色縱帶上下各一條淺色。）",
+ "unsure": "",
+ "skipped": [
+  {
+   "look": "幼魚（白鰭尖）",
+   "reason": "沒查到這個樣子是多長，照規則不畫"
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "key": "pshrimp",
+ "name": "美麗槍蝦",
+ "sci": "Alpheus bellulus",
+ "lengthCm": 2.48,
+ "lengthKind": "max",
+ "lengthSource": "src/sizes.ts",
+ "lengthNote": "最大 4 公分 × 0.62",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.3,
+  "wording": "只寫 stout（粗壯）；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "體長",
+  "level": "estimate",
+  "source": "https://en.wikipedia.org/wiki/Tiger_pistol_shrimp"
+ },
+ "drawnBody": {
+  "height": 3,
+  "length": 6,
+  "ratio": 0.5
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "橘褐色型",
+   "kind": "main",
+   "lengthCm": 2.48,
+   "rows": [
+    ".......r",
+    ".wowo.r.",
+    "wowowk..",
+    "wowowwoo",
+    "o.w.w.ow"
+   ],
+   "pal": {
+    "w": "#f6ecc0",
+    "o": "#c06c30",
+    "r": "#e03c30",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "purple",
+   "name": "紫褐色型",
+   "kind": "morphs",
+   "lengthCm": 2.48,
+   "rows": [
+    ".......r",
+    ".wowo.r.",
+    "wowowk..",
+    "wowowwoo",
+    "o.w.w.ow"
+   ],
+   "pal": {
+    "w": "#f6ecc0",
+    "o": "#7e4a6c",
+    "r": "#e03c30",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "pale",
+   "name": "淺褐色型",
+   "kind": "morphs",
+   "lengthCm": 2.48,
+   "rows": [
+    ".......r",
+    ".wowo.r.",
+    "wowowk..",
+    "wowowwoo",
+    "o.w.w.ow"
+   ],
+   "pal": {
+    "w": "#f6ecc0",
+    "o": "#b09468",
+    "r": "#e03c30",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "olive",
+   "name": "橄欖褐型",
+   "kind": "morphs",
+   "lengthCm": 2.48,
+   "rows": [
+    ".......r",
+    ".wowo.r.",
+    "wowowk..",
+    "wowowwoo",
+    "o.w.w.ow"
+   ],
+   "pal": {
+    "w": "#f6ecc0",
+    "o": "#747030",
+    "r": "#e03c30",
+    "k": "#15151c"
+   },
+   "share": 0.36,
+   "shareBasis": "photo",
+   "region": "",
+   "note": "照片 11 張裡 4 張是褐到橄欖褐（印尼、菲律賓、澳洲、日本）",
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "hw": 12.0,
+   "hh": 7.5,
+   "floored": true
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Tiger_pistol_shrimp"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Tiger_pistol_shrimp"
+ ],
+ "changed": "黃白底直條花紋、紅觸角、前面一隻大螯。｜2026-12-25：補上橄欖褐型。",
+ "unsure": "厚度是估計；不規則的花紋簡化成直條。",
+ "skipped": []
+}

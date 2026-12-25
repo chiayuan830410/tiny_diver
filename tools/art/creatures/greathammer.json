@@ -1,0 +1,122 @@
+{
+ "key": "greathammer",
+ "name": "無溝雙髻鯊",
+ "sci": "Sphyrna mokarran",
+ "lengthCm": 370.0,
+ "lengthKind": "common",
+ "targetLong": 154,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": 0.13,
+  "wording": "沒有數字，只寫 elongate and laterally compressed；第二背鰭約第一背鰭的三分之一高；估計",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "estimate",
+  "source": "https://www.fao.org/4/y4160e/y4160e34.pdf"
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 370.0,
+   "rows": [
+    "...............................................................................................g..........................................................",
+    "...............................................................................................gggg.......................................................",
+    "................................................................................................gggg......................................................",
+    "................................................................................................ggggg.....................................................",
+    "................................................................................................gggggg....................................................",
+    ".................................................................................................gggggg...................................................",
+    ".................................................................................................ggggggg..................................................",
+    ".................................................................................................gggggggg.................................................",
+    "..................................................................................................ggggggg.................................................",
+    "g.................................................................................................gggggggg................................................",
+    "ggggg.............................................................................................gggggggg................................................",
+    "gggggggg..........................................................................................ggggggggg...............................................",
+    "gggggggggg........................................................................................gggggggggg..............................................",
+    ".gggggggggg.......................................................................................gggggggggg..............................................",
+    "..gggggggggg......................................................................................ggggggggggg.............................................",
+    "...gggggggggg.....................................................................................ggggggggggg.............................................",
+    "....ggggggggggg...................................................................................gggggggggggg............................................",
+    ".....ggggggggggg...................................................................................ggggggggggg............................................",
+    ".....gggggggggggg..................................................................................gggggggggggg...........................................",
+    ".....ggggggggggggg................................................................................ggggggggggggg...........................................",
+    "......gggggggggggggg..............................................................................gggggggggggggg..........................................",
+    "........ggggggggggggg.............................................................................gggggggggggggg..........................................",
+    ".........ggggggggggggg.............................ggg............................................gggggggggggggg..........................................",
+    "..........gggggggggggggg...........................gggg..........................................gggggggggggggggg.........................................",
+    "...........gggggggggggggg...........................gggg.........................................gggggggggggggggg.........................................",
+    "............gggggggggggggg..........................ggggg........................................ggggggggggggggggg.................................hhkkww.",
+    ".............ggggggggggggggg........................ggggggg.....................................ddddddddddddddddddddddddd..........................hhkkkw.",
+    ".............gggggggggggggggg........................gggggg..............................ddddddddddddddddddddddddddddddddddddddd..................hhhkkkk.",
+    "..............gggggggggggggggg......................gggggggg.......................dddddddddddddgggggggggggggggggggggggggdddddddddd...............hhhhhhh.",
+    "...............ggggggggggggggggg...................gggggggggg.................dddddddddddgggggggggggggggggggggggggggggggggggggggddddddd...........hhhhhhh.",
+    "................ggggggggggggggggg..................gggggggggg..........ddddddddddddggggggggggggggggggggggggggggggggggggggggggggggggddddddd........hhhhhhh.",
+    ".................ggggggggggggggggg................gggggggggggg.dddddddddddddddgggggggggggggggggggggggggggggggggggggggggggggggggggggggggdddddd.....hhhhhhhh",
+    ".................gggggggggggggggggg..............ggggggddddddddddddddddggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdggggggdddddd..hhhhhhhh",
+    "..................gggggggggggggggggggggg.......ddddddddddddddddggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdggggggggggddd..hhhhhhh",
+    "...................ggggggggggggggggddddddddddddddddddddggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdggggggggggggdddhhhhhhh",
+    "....................gggggggggggddddddddddddddddggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdgggggggggggggddhhhhhh.",
+    ".....................ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggdgdgdgdgdggggggggggggggghhhhhhh",
+    "......................ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwggggggggggggggggggggggggggggwwwwwwwhhhhhhh",
+    "......................gggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwhhhhhhh",
+    "......................gggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdddddd.hhhhhhh",
+    "......................ggggggggggggggggg...........ggggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww....hhhhhhh",
+    "......................gggggggggggg..................ggggggggggg...wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww......hhhhhhh.",
+    "......................ggggggggggg....................gggggggggg...........gwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwgggggggggggwwwwwwwwwww...........hhhhhhh.",
+    "......................gggggggggg......................gggggggg............gggggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwgggggggggggwwwwwww.................hhhhhh.",
+    "......................ggggggggg........................gggggg..............ggggggggg........wwwwwwwwwwwwwwwwwwwwggggggggggww.......................hhhhhh.",
+    "......................gggggggg........................gggggg...............ggggggggg...........................gggggggggg..........................hhhhh..",
+    ".....................gggggggg.........................gggggg................ggggggg...........................ggggggggggg...........................hhhh..",
+    ".....................ggggggg..........................ggggg.................gggggg............................gggggggggg..................................",
+    ".....................gggggg...........................gggg..................gggggg...........................gggggggggg...................................",
+    ".....................ggggg.................................................gggggg...........................gggggggggg....................................",
+    "....................ggggg..................................................ggggg............................ggggggggg.....................................",
+    "....................gg.....................................................gggg............................ggggggggg......................................",
+    "...........................................................................................................gggggggg.......................................",
+    "..........................................................................................................gggggggg........................................",
+    "..........................................................................................................ggggggg.........................................",
+    "..........................................................................................................gggggg..........................................",
+    ".........................................................................................................gggggg...........................................",
+    ".........................................................................................................ggggg............................................",
+    "........................................................................................................gggg.............................................."
+   ],
+   "pal": {
+    "g": "#868a78",
+    "d": "#66695a",
+    "h": "#565a4c",
+    "w": "#eef0e6",
+    "k": "#10120c"
+   },
+   "cells": [
+    154,
+    59
+   ],
+   "gamePx": [
+    462,
+    177
+   ],
+   "hw": 231.0,
+   "hh": 88.5,
+   "floored": false,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "source": ""
+  }
+ ],
+ "skipped": [
+  {
+   "look": "幼魚（第二背鰭尖深色）",
+   "reason": "樣子清單沒有列，也沒有記下幼魚體長"
+  }
+ ],
+ "sources": [
+  "https://www.fao.org/4/y4160e/y4160e34.pdf",
+  "https://en.wikipedia.org/wiki/Great_hammerhead"
+ ],
+ "changed": "整隻重畫。很高的鐮刀形第一背鰭、直的頭前緣、第二背鰭也高。",
+ "unsure": "頭的畫法同路易氏雙髻鯊（維基：這一種多半側著身體游）。體高是估計。"
+}

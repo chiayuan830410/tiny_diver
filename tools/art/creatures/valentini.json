@@ -1,0 +1,72 @@
+{
+ "key": "valentini",
+ "name": "瓦氏尖鼻魨",
+ "sci": "Canthigaster valentini",
+ "lengthCm": 6.82,
+ "lengthKind": "max",
+ "sizeTableCm": 11,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.405,
+  "wording": "FishBase 照片量測（1 隻）：體高是全長的 40.5%",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://nrm-fishbaselinux01.nrm.se/physiology/MorphMetSummaryV2.php?picname=Caval_u4.jpg&genusname=Canthigaster&speciesname=valentini&id=6544",
+  "targetCells": 2.0,
+  "drawnCells": 3
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 6.82,
+   "rows": [
+    "..dwdwd.",
+    "yddwdwkw",
+    "y.wwdwww",
+    "..wwwww."
+   ],
+   "pal": {
+    "d": "#4a3020",
+    "w": "#fbf6e4",
+    "y": "#ffc820",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    4
+   ],
+   "gamePx": [
+    24,
+    12
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 6.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://nrm-fishbaselinux01.nrm.se/physiology/MorphMetSummaryV2.php?picname=Caval_u4.jpg&genusname=Canthigaster&speciesname=valentini&id=6544",
+  "https://nrm-fishbaselinux01.nrm.se/summary/6544"
+ ],
+ "repoSources": [
+  "https://www.surg.org.au/species/canthigaster-valentini-bleeker-1853/"
+ ],
+ "changed": "深色鞍斑剩兩塊（前一塊在眼上、後一塊延伸到體側），肚子圓一點。",
+ "unsure": "真的有四塊鞍斑，5 格只畫得下兩塊。肚子最厚處 3 格，其他地方 1～2 格。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 3.2,
+  "depthDrawnCells": 4,
+  "changed": "三塊深色鞍斑（中間那塊往下伸）加尾柄一塊深色，白肚子、黃尾。尾柄那格算第四塊鞍斑。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

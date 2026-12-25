@@ -1,0 +1,178 @@
+{
+ "key": "cots",
+ "name": "棘冠海星",
+ "sci": "Acanthaster cf. solaris",
+ "lengthCm": 31.0,
+ "lengthKind": "common",
+ "targetLong": 13,
+ "targetUnit": "cells（1 格 = 3 遊戲像素）",
+ "left": false,
+ "depth": {
+  "ratio": null,
+  "wording": "沒查到身體厚度。棘 4–5 公分、腕最多 21 條、成體 25–35 公分",
+  "measuredAt": "",
+  "lengthMeasure": "diameter",
+  "level": "estimate",
+  "source": "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish"
+ },
+ "drawnBody": [
+  9,
+  13
+ ],
+ "looks": [
+  {
+   "id": "main",
+   "name": "紫色配紅刺尖",
+   "kind": "main",
+   "lengthCm": 31.0,
+   "rows": [
+    "....r...r....",
+    ".r..p.r.p..r.",
+    "..p.ppppp.p..",
+    "r.pprpdprpp.r",
+    ".ppppdrdpppp.",
+    "r.pprpdprpp.r",
+    "..p.ppppp.p..",
+    ".r..p.p.p..r.",
+    "....r.r.r...."
+   ],
+   "pal": {
+    "r": "#e83c28",
+    "p": "#9460a4",
+    "d": "#6c4080"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    13,
+    9
+   ],
+   "gamePx": [
+    39,
+    27
+   ],
+   "hw": 19.5,
+   "hh": 13.5,
+   "floored": false
+  },
+  {
+   "id": "green-yellow",
+   "name": "綠色黃刺型",
+   "kind": "morphs",
+   "lengthCm": 31.0,
+   "rows": [
+    "....r...r....",
+    ".r..p.r.p..r.",
+    "..p.ppppp.p..",
+    "r.pprpdprpp.r",
+    ".ppppdrdpppp.",
+    "r.pprpdprpp.r",
+    "..p.ppppp.p..",
+    ".r..p.p.p..r.",
+    "....r.r.r...."
+   ],
+   "pal": {
+    "r": "#f4d440",
+    "p": "#6c9450",
+    "d": "#4c6c38"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    13,
+    9
+   ],
+   "gamePx": [
+    39,
+    27
+   ],
+   "hw": 19.5,
+   "hh": 13.5,
+   "floored": false
+  },
+  {
+   "id": "red-grey",
+   "name": "紅灰型",
+   "kind": "morphs",
+   "lengthCm": 31.0,
+   "rows": [
+    "....r...r....",
+    ".r..p.r.p..r.",
+    "..p.ppppp.p..",
+    "r.pprpdprpp.r",
+    ".ppppdrdpppp.",
+    "r.pprpdprpp.r",
+    "..p.ppppp.p..",
+    ".r..p.p.p..r.",
+    "....r.r.r...."
+   ],
+   "pal": {
+    "r": "#e83c28",
+    "p": "#a88c88",
+    "d": "#7c6462"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    13,
+    9
+   ],
+   "gamePx": [
+    39,
+    27
+   ],
+   "hw": 19.5,
+   "hh": 13.5,
+   "floored": false
+  },
+  {
+   "id": "grey-blue",
+   "name": "灰藍底、暗紅黑斑",
+   "kind": "morphs",
+   "lengthCm": 31.0,
+   "rows": [
+    "....r...r....",
+    ".r..p.r.p..r.",
+    "..p.pmppp.p..",
+    "r.pmppmpmpp.r",
+    ".pppmmpppmpp.",
+    "r.pppmpmmpp.r",
+    "..p.mpppp.p..",
+    ".r..p.p.p..r.",
+    "....r.r.r...."
+   ],
+   "pal": {
+    "r": "#64809c",
+    "p": "#8ea4bc",
+    "m": "#5a1420"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "菲律賓（南內格羅斯）",
+   "note": "菲律賓南內格羅斯的描述：灰藍色身體、中央盤有黑紅色斑；沒有計數。棘的顏色來源沒寫，畫成深一點的灰藍",
+   "cells": [
+    13,
+    9
+   ],
+   "gamePx": [
+    39,
+    27
+   ],
+   "hw": 19.5,
+   "hh": 13.5,
+   "floored": false
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Crown-of-thorns_starfish"
+ ],
+ "changed": "保留原本斜著往下看的角度，重畫成紅刺尖、短胖的腕。白天也看得到，所以主圖用一般樣子。｜2026-12-25：補上離台灣最近的描述：灰藍底、暗紅黑斑。",
+ "unsure": "沒查到身體厚度，高度照原本的角度畫。最多 21 條腕，畫不下全部。",
+ "skipped": []
+}

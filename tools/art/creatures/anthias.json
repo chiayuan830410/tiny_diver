@@ -1,0 +1,109 @@
+{
+ "key": "anthias",
+ "name": "絲鰭擬花鮨",
+ "sci": "Pseudanthias squamipinnis",
+ "lengthCm": 9.3,
+ "lengthKind": "max",
+ "sizeTableCm": 15,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.367,
+  "wording": "體高 2.4～3.1 in SL（取中間值換算 0.37）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/serranidae/36.html",
+  "targetCells": 1.4,
+  "drawnCells": 2
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "雌魚",
+   "kind": "main",
+   "lengthCm": 9.3,
+   "rows": [
+    "y..yyy..",
+    "yyooooo.",
+    ".yoookoo",
+    "yy.ovvv.",
+    "y...v..."
+   ],
+   "pal": {
+    "o": "#ff9430",
+    "v": "#b864e0",
+    "y": "#ffd048",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "male",
+   "name": "雄魚",
+   "kind": "sex",
+   "lengthCm": 9.3,
+   "rows": [
+    "....m...",
+    "m..dmd..",
+    "mmmmmmm.",
+    ".mmmmkmm",
+    "mm.mrrm.",
+    "m...d..."
+   ],
+   "pal": {
+    "m": "#e060a8",
+    "d": "#b83c88",
+    "r": "#ff8040",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": 0.12,
+   "shareBasis": "sourced",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Andaman_Sea/contents/serranidae/36.html",
+  "https://fishesofaustralia.net.au/home/species/4402"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Sea_goldie",
+  "https://fishesofaustralia.net.au/home/species/4402"
+ ],
+ "changed": "雌魚金橘、眼下紫色；雄魚桃紅、背鰭長棘、胸鰭橘斑。",
+ "unsure": "尺寸表是雄魚的 15 公分；雌魚最大只有 7 公分，但兩個都碰到 5 格下限，畫出來一樣大。雄魚胸鰭的斑兩個來源一個寫紅、一個寫橘，畫橘紅。",
+ "skipped": [],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 2.2,
+  "depthDrawnCells": 3,
+  "changed": "雌魚沿用 8 格參考圖；雄魚桃紅、背鰭長棘、胸鰭橘紅斑。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

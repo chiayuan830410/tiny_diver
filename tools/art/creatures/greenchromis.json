@@ -1,0 +1,106 @@
+{
+ "key": "greenchromis",
+ "name": "藍綠光鰓雀鯛",
+ "sci": "Chromis viridis",
+ "lengthCm": 6.2,
+ "lengthKind": "max",
+ "lengthSource": "src/sizes.ts",
+ "lengthNote": "最大 10 公分 × 0.62",
+ "targetLong": 8,
+ "left": false,
+ "view": "側面",
+ "depth": {
+  "ratio": 0.488,
+  "wording": "Body depth 2.0-2.1 times in SL（取中間值）",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://fishesofaustralia.net.au/home/species/329"
+ },
+ "drawnBody": {
+  "height": 3,
+  "length": 6,
+  "ratio": 0.5
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "平常的成魚（藍綠色）",
+   "kind": "main",
+   "lengthCm": 6.2,
+   "rows": [
+    "...bb...",
+    "b.bbggl.",
+    ".bbgggkg",
+    "b.gggll.",
+    "..l.l..."
+   ],
+   "pal": {
+    "g": "#6ce0c4",
+    "b": "#54b4e0",
+    "l": "#bcf8e4",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "breeding",
+   "name": "繁殖時變黃的雄魚",
+   "kind": "sex",
+   "lengthCm": 6.2,
+   "rows": [
+    "...bb...",
+    "b.bbggl.",
+    ".bbgggkg",
+    "b.gggll.",
+    "..l.l..."
+   ],
+   "pal": {
+    "g": "#f4d03c",
+    "b": "#e0a428",
+    "l": "#fcec90",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://fishesofaustralia.net.au/home/species/329",
+  "https://en.wikipedia.org/wiki/Chromis_viridis"
+ ],
+ "repoSources": [
+  "https://en.wikipedia.org/wiki/Chromis_viridis",
+  "https://fishesofaustralia.net.au/home/species/329"
+ ],
+ "changed": "藍綠身體、背和尾偏藍、肚子淡、尾巴分叉；繁殖時變黃。",
+ "unsure": "繁殖時的顏色來源寫黃到橘，這裡畫黃。",
+ "skipped": []
+}

@@ -1,0 +1,112 @@
+{
+ "key": "farmer",
+ "name": "黑高身雀鯛",
+ "sci": "Stegastes nigricans",
+ "lengthCm": 9,
+ "lengthKind": "common",
+ "sizeTableCm": 9,
+ "targetLong": 8,
+ "left": false,
+ "depth": {
+  "ratio": 0.391,
+  "wording": "FishBase 照片量測（1 隻）：體高是全長的 39.1%",
+  "measuredAt": "max",
+  "lengthMeasure": "TL",
+  "level": "species",
+  "source": "https://nrm-fishbaselinux01.nrm.se/physiology/MorphMetSummaryV2.php?picname=Stnig_u2.jpg&genusname=Stegastes&speciesname=nigricans&id=4352",
+  "targetCells": 2.0,
+  "drawnCells": 2
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 9,
+   "rows": [
+    "..kddd..",
+    "t.bbbbb.",
+    "ttbbbbkb",
+    "t.bbbll.",
+    "...dd..."
+   ],
+   "pal": {
+    "b": "#9a7450",
+    "d": "#644630",
+    "t": "#7c5a40",
+    "k": "#15151c",
+    "l": "#c4a4e4"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  },
+  {
+   "id": "court",
+   "name": "求偶的雄魚（中間一條寬白帶）",
+   "kind": "sex",
+   "lengthCm": 9,
+   "rows": [
+    "..kwwd..",
+    "t.bwwbb.",
+    "ttbwwbkw",
+    "t.bwwww.",
+    "...dd..."
+   ],
+   "pal": {
+    "b": "#9a7450",
+    "d": "#644630",
+    "t": "#7c5a40",
+    "k": "#15151c",
+    "w": "#f4ece0"
+   },
+   "cells": [
+    8,
+    5
+   ],
+   "gamePx": [
+    24,
+    15
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 7.5,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "sources": [
+  "https://nrm-fishbaselinux01.nrm.se/physiology/MorphMetSummaryV2.php?picname=Stnig_u2.jpg&genusname=Stegastes&speciesname=nigricans&id=4352",
+  "https://fishesofaustralia.net.au/home/species/385",
+  "https://reeflifesurvey.com/species/stegastes-nigricans/"
+ ],
+ "repoSources": [
+  "https://fishesofaustralia.net.au/home/species/385"
+ ],
+ "changed": "褐色身體、臉頰淡紫、背鰭後段黑斑；求偶雄魚加寬白帶和吻到胸鰭的白線。",
+ "unsure": "求偶雄魚的比例沒有來源。",
+ "skipped": [
+  "幼魚：沒有查到身長"
+ ],
+ "redraw": {
+  "minCells": 8,
+  "depthTargetCells": 3.2,
+  "depthDrawnCells": 3,
+  "changed": "背鰭後段黑斑、淡紫臉頰；求偶雄魚中間兩格寬白帶，加吻到胸鰭的白線。",
+  "remark": "depth.targetCells／drawnCells、changed、unsure 裡提到的「5 格」是 b3 舊圖的，原文保留；新圖看這一塊。"
+ }
+}

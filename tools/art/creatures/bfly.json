@@ -1,0 +1,67 @@
+{
+ "key": "bfly",
+ "name": "飄浮蝴蝶魚",
+ "sci": "Chaetodon vagabundus",
+ "lengthCm": 15,
+ "lengthKind": "common",
+ "lengthStated": 15,
+ "targetLong": 6,
+ "left": false,
+ "view": "side",
+ "depth": {
+  "ratio": 0.625,
+  "wording": "體高是標準體長的 1/1.5～1/1.7",
+  "measuredAt": "max",
+  "lengthMeasure": "SL",
+  "level": "species",
+  "source": "https://www.fishbase.se/physiology/Chaetodon_vagabundus",
+  "drawnBodyCells": 3
+ },
+ "looks": [
+  {
+   "id": "main",
+   "name": "成魚",
+   "kind": "main",
+   "lengthCm": 15,
+   "rows": [
+    "..yyyy..",
+    ".ykwwgn.",
+    "kykwgwn.",
+    "yykgwwkw",
+    "kykwgwn.",
+    "..yyyy.."
+   ],
+   "pal": {
+    "y": "#ffd21e",
+    "k": "#1a1a1a",
+    "w": "#fbfaf2",
+    "g": "#b4b4ae",
+    "n": "#5c5862"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
+  }
+ ],
+ "skipped": [
+  "幼魚：沒有體長"
+ ],
+ "sources": [
+  "https://www.fishbase.se/physiology/Chaetodon_vagabundus",
+  "https://en.wikipedia.org/wiki/Vagabond_butterflyfish"
+ ],
+ "changed": "黑眼帶、灰斜紋、後緣黑帶、黃色的後背鰭和臀鰭。",
+ "unsure": "幼魚（背鰭後有黑點）沒有體長，沒畫。"
+}
