@@ -6,3 +6,4 @@
 - `v版本號-spawn-rates.md`：同一張表在那個版本的留底（`npm run stats` 每跑一次留一份）。
 - `v版本號.md`：那個版本做的其他量測。新的量測寫進當時版本號的檔案。
 - `before-versions.md`：還沒標版本號時的舊記錄。
+- `terrain-contrast.md`：小生物在岩石前面看不看得清楚。由 `npm run contrast` 重新產生。

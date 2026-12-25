@@ -294,3 +294,22 @@ export const SWIM_CYCLE = [0, 1, 0, 2];        // 游泳的圖輪的順序（0 �
 export const CAMO_R = o(19);                  // 偽裝的生物：自己離牠這麼近才看得清楚
 export const STAND_FEET = o(5);               // 站著的人：腳在身體中心下面多少（甲板、沙灘的高度是照這個定的）
 export const JUMP_SNAP = { diver: o(60), creature: o(40) };   // 兩次更新之間位置差超過這麼多（左右加上下）：直接跳過去，不補間
+
+// ---- 海、礁石、沙地怎麼畫（client/seascape.ts、backdrop.ts；規格第 2 節「海、礁石、沙地怎麼畫」）。長度單位都是「格」（1 格 = ART_CELL 像素），只影響畫面
+export const SEA_ART = {
+  dither: 0.45,                                // 兩階藍色交界的地方，這麼多比例的高度用網點混過去
+  shafts: [{ w: 26, gap: 190, alpha: 0.07 }, { w: 12, gap: 133, alpha: 0.06 }],   // 斜光：光帶多寬、隔多遠一道、水面處的不透明度
+  shaftLean: 0.55, shaftDeep: 480, shaftSteps: 5,   // 斜光：每往下 1 格往左偏幾格、照到多深、分幾階變淡
+  far: [{ base: 60, amp: 70, alpha: 0.3 }, { base: 22, amp: 52, alpha: 0.42 }],   // 遠方礁石的剪影（遠的、近的）：離沙地最少多高、起伏多高、不透明度
+  night: 0.62,                                 // 夜潛：海水的顏色剩幾成（被燈照到的地方才不會像白天）
+  waveSpeed: 6,                                // 水面的波浪每秒往旁邊移幾格
+  specks: { gap: 23, small: 0.4, big: 0.12, sway: 4 },   // 浮游生物：每隔幾格一點、1 格大的和 2 格大的機率、上下飄幾格
+};
+export const ROCK_ART = {
+  block: [27, 15] as [number, number],         // 一塊石頭大約多寬、多高
+  bump: 2,                                     // 輪廓最多比實心範圍多出幾格
+  mid: 10, deep: 15, ragged: 4,                // 離表面幾格以內是最亮的外層、幾格以內是中間層，再裡面是暗而平的；這兩條界線凹凸幾格
+  maxNoise: 9.5,                               // 岩石自己的花紋最多多花（顏色差 ΔE 的標準差）：小魚在前面才看得清楚
+};
+export const SAND_ART = { mid: 26, deep: 64 };  // 沙面下幾格開始變深一階、再深一階
+export const TILE_CELLS = 64, TILE_KEEP = 400;   // 不會動的背景切成幾格見方的小塊存起來；每一層最多留幾塊

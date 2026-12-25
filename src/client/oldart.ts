@@ -1,19 +1,23 @@
-// 還沒照新的解析度重畫的圖（規格第 2 節「還沒照新解析度重畫的」）：海水和天空、沙地和礁石、小地形、大地形、船、岸上的風景、夜潛的光。
+// 還沒照新的解析度重畫的圖（規格第 2 節「還沒照新解析度重畫的」）：天空、小地形、大地形、船、岸上的風景、夜潛的光。
 // 這些還是上一版的畫法，在一張「上一版解析度」的小畫布上畫（這個檔和 landmarks.ts 裡的座標都是上一版的像素），再放大 OLD_PX 倍貼到畫面上，不做平滑。
 // 哪一樣重畫好了，就從這裡搬出去、改成直接畫在畫面上。
-import { OLD_PX, WORLD_H, SAND_Y, CELL, VIS_R, VIS_ANG, SURF_T, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT, BOAT_X } from '../rules.js';
+import { OLD_PX, SAND_Y, CELL, VIS_R, VIS_ANG, SURF_T, BEACH_Y, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT, BOAT_X } from '../rules.js';
 import { gh, GCOL, feature, sandY } from '../terrain.js';
 import { hash } from '../util.js';
 import { PH } from '../sim/types.js';
 import { S, ViewDiver } from './state.js';
-import { ctx as screen, mix } from './view.js';
+import { ctx as screen } from './view.js';
 
 /** 上一版的 1 像素 = 畫面上幾像素 */
 export const K = OLD_PX;
-const SAND = SAND_Y / K, COL = GCOL / K, CELLO = CELL / K, WORLD = WORLD_H / K, BEACH = BEACH_Y / K;
+const COL = GCOL / K, CELLO = CELL / K, BEACH = BEACH_Y / K;
 const ghO = (x: number): number => gh(S.seed, x * K) / K, sandO = (x: number): number => sandY(S.seed, x * K) / K;
 const featO = (i: number) => { const F = feature(S.seed, i); return { k: F.k, x: F.x / K, hgt: F.hgt / K, gy: F.gy / K, v: F.v }; };
 const NIGHT_FIRES: [number, number][] = [[-146, 70], [-30, 34], [-118, 34]];   // 夜潛岸上的光源：營火、兩支火把（位置、亮的半徑）
+/** 大地形站的沙地在哪個高度（上一版的像素） */
+export const FLOOR = Math.round(SAND_Y / K);
+/** 海床上的東西（大地形、礁石上的珊瑚）最高長到沙地上面多高（上一版的像素）：最高的是岩拱加上面的珊瑚 */
+export const TALLEST = 90;
 /** 還站在甲板上或沙灘上（還沒下水） */
 export const standing = (d: ViewDiver): boolean => d.state === 2 && d.ry < 2 * K;
 /** 來接人的船現在在哪（船的左邊） */
@@ -31,28 +35,22 @@ export function openLow(i: number, W: number, H: number): void {
   ctx = c.getContext('2d')!; LW = w; LH = h;
   ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, w, h);
 }
-/** 把第 i 張小畫布放大貼到畫面上。rx、ry：鏡頭超出小畫布格線多少（畫面的像素） */
-export function blitLow(i: number, rx = 0, ry = 0): void {
-  const c = layers[i];
+/** 把第 i 張小畫布放大貼到畫面上。rx、ry：鏡頭超出小畫布格線多少（畫面的像素）；from：從第幾列開始貼（上面確定是空的就跳過，整張貼很花時間） */
+export function blitLow(i: number, rx = 0, ry = 0, from = 0): void {
+  const c = layers[i], h = c.height - from;
+  if (h <= 0) return;
   screen.imageSmoothingEnabled = false;
-  screen.drawImage(c, -rx, -ry, c.width * K, c.height * K);
+  screen.drawImage(c, 0, from, c.width, h, -rx, from * K - ry, c.width * K, h * K);
 }
 
-export function drawSea(cx: number, cy: number, t: number): void {
-  const W = LW, H = LH;
-  const nk = S.night ? 0.62 : 1;   // 夜潛：海水的顏色暗一點（被燈照到的地方才不會像白天）
-  for (let y = 0; y < H; y += 6) { const f = Math.max(0, (cy + y) / WORLD); ctx.fillStyle = `rgb(${Math.round(mix(70, 8, f) * nk)},${Math.round(mix(180, 44, f) * nk)},${Math.round(mix(228, 98, f) * nk)})`; ctx.fillRect(0, y, W, 6); }
-  if (cy < 0 && S.night) { ctx.fillStyle = '#0b1233'; ctx.fillRect(0, 0, W, -cy); }   // 夜空（月亮和星星在 drawNight 畫）
-  else if (cy < 0) {   // 天空和雲
-    ctx.fillStyle = '#bfe6ff'; ctx.fillRect(0, 0, W, -cy); ctx.fillStyle = '#ffffff';
-    for (let gx = Math.floor(cx / 90) - 1; gx <= Math.floor((cx + W) / 90) + 1; gx++) { const h = hash(gx * 37); ctx.fillRect(gx * 90 + Math.floor(h * 50) - cx, -28 - cy + Math.floor(h * 8), 22, 3); ctx.fillRect(gx * 90 + Math.floor(h * 50) + 5 - cx, -31 - cy + Math.floor(h * 8), 12, 3); }
-  }
-  if (cy < 3) { ctx.fillStyle = '#d8f3ff'; for (let x = 0; x < W; x += 4) ctx.fillRect(x, -cy + (Math.floor((x + cx) / 4 + t * 3) % 2), 4, 2); }   // 水面的波浪
-  ctx.fillStyle = '#ffffff40';   // 浮游生物
-  for (let gx = Math.floor(cx / 40) - 1; gx <= Math.floor((cx + W) / 40) + 1; gx++) for (let gy = 0; gy < 6; gy++) {
-    const h = hash(gx * 131 + gy * 7919);
-    ctx.fillRect(Math.round(gx * 40 + h * 40 - cx), Math.round(gy * 40 + hash(gx * 17 + gy * 311) * 40 + Math.sin(t + h * 6) * 2 - cy), 1, 1);
-  }
+/** 天空和雲：直接畫在畫面上（在海的後面，浪頭才蓋得住它）。(camX, camY)：鏡頭（畫面的像素） */
+export function drawSky(camX: number, camY: number, W: number): void {
+  if (camY >= 0) return;
+  screen.fillStyle = S.night ? '#0b1233' : '#bfe6ff'; screen.fillRect(0, 0, W, Math.ceil(-camY));   // 月亮和星星在 drawNight 畫
+  if (S.night) return;
+  screen.fillStyle = '#ffffff';
+  const R = (x: number, y: number, w: number, h: number): void => { const l = Math.round(x * K - camX), u = Math.round(y * K - camY); screen.fillRect(l, u, Math.round((x + w) * K - camX) - l, Math.round((y + h) * K - camY) - u); };
+  for (let gx = Math.floor(camX / K / 90) - 1; gx <= Math.floor((camX + W) / K / 90) + 1; gx++) { const h = hash(gx * 37), x = gx * 90 + Math.floor(h * 50), y = Math.floor(h * 8); R(x, y - 28, 22, 3); R(x + 5, y - 31, 12, 3); }
 }
 
 /** 夜潛：整個畫面蓋一層黑，手電筒、船燈、岸上的火把把它照亮（在黑的那一層上挖洞）。畫在自己的一張小畫布上 */
@@ -107,28 +105,18 @@ export function drawBeach(cx: number, cy: number, t: number): void {
   R(-10, 1, 3, 1, '#ff8a5c'); R(-9, 0, 1, 3, '#ff8a5c'); R(-35, 1, 2, 1, '#ffffff'); R(-72, 2, 2, 1, '#f7c8d8'); R(-140, 1, 2, 1, '#ffffff');   // 海星和貝殼
 }
 
-export function drawSeabed(cx: number, cy: number, t: number): number {
-  const W = LW, H = LH, shore = S.seed < 0, flatY = Math.round(SAND) - cy;
-  if (!shore) { ctx.fillStyle = '#c9b07a'; ctx.fillRect(0, flatY, W, H - flatY); ctx.fillStyle = '#a8905e'; ctx.fillRect(0, flatY, W, 1); }
-  for (let col = Math.floor(cx / COL) - 1; col <= Math.floor((cx + W) / COL) + 1; col++) {   // 礁石：一根一根畫
-    const hgt = ghO(col * COL), sy = shore ? Math.round(sandO(col * COL + COL / 2)) - cy : flatY;
-    if (shore) {   // 岸潛：沙地是斜的，一根一根畫；比水面高的是沙灘
-      ctx.fillStyle = sy < -cy ? '#ecdcae' : '#c9b07a'; ctx.fillRect(col * COL - cx, sy, COL, H - sy);
-      ctx.fillStyle = '#a8905e'; ctx.fillRect(col * COL - cx, sy, COL, 1);
-    }
-    if (!hgt) continue;
-    const x = col * COL - cx, hh = hash((S.seed * 31 + col * 131) | 0);
-    ctx.fillStyle = '#5d564c'; ctx.fillRect(x, sy - hgt, COL, hgt); ctx.fillStyle = '#7b7163'; ctx.fillRect(x, sy - hgt, COL, 2);
-    ctx.fillStyle = '#4a443c'; ctx.fillRect(x + Math.floor(hh * 4), sy - hgt + 4 + Math.floor(hh * Math.max(1, hgt - 6)), 2, 2);
-    if (hh < 0.3) { ctx.fillStyle = ['#ff6f91', '#ffa64d', '#c77dff', '#4ecdc4', '#2fbf71'][Math.floor(hh * 16.6)]; ctx.fillRect(x + 1, sy - hgt - 2, 2, 2); ctx.fillRect(x + 3, sy - hgt - 1, 1, 1); }
-    else if (hh > 0.9) { ctx.fillStyle = '#39342e'; ctx.fillRect(x + 2, sy - hgt + 2, 1, Math.min(6, hgt - 2)); }
+/** 長在海床上的（還沒重畫）：礁石上的小點綴、海葵、海草、珊瑚、海扇、花園鰻的沙洞。礁石和沙地本身在 backdrop.ts */
+export function drawGrowth(cx: number, cy: number, t: number): void {
+  const W = LW;
+  for (let col = Math.floor(cx / COL) - 1; col <= Math.floor((cx + W) / COL) + 1; col++) {
+    const hgt = ghO(col * COL), hh = hash((S.seed * 31 + col * 131) | 0);
+    if (!hgt || hh >= 0.3) continue;
+    const x = col * COL - cx, y = Math.round(sandO(col * COL + COL / 2)) - cy - hgt;
+    ctx.fillStyle = ['#ff6f91', '#ffa64d', '#c77dff', '#4ecdc4', '#2fbf71'][Math.floor(hh * 16.6)]; ctx.fillRect(x + 1, y - 2, 2, 2); ctx.fillRect(x + 3, y - 1, 1, 1);
   }
   for (let i = Math.floor(cx / CELLO) - 1; i <= Math.floor((cx + W) / CELLO) + 1; i++) {   // 小地形長在礁石頂上
-    const F = featO(i), x = F.x - cx, y = Math.round(F.gy) - cy, sy = Math.round(sandO(i * CELLO + 20)) - cy;
-    ctx.fillStyle = '#b39a66'; ctx.fillRect(i * CELLO + Math.floor(F.v * 40) - cx, sy + 5 + Math.floor(F.v * 7), 2, 1);
-    if (F.k === 'rock') { ctx.fillStyle = '#4b5563'; ctx.fillRect(x, y - F.hgt, 12, F.hgt + 2); ctx.fillRect(x - 2, y - 3, 16, 4); ctx.fillStyle = '#6b7280'; ctx.fillRect(x + 1, y - F.hgt, 9, 2); }
-    else if (F.k === 'flat') { ctx.fillStyle = '#525b6b'; ctx.fillRect(x, y - F.hgt, 26, F.hgt + 2); ctx.fillRect(x - 3, y - 3, 32, 4); ctx.fillStyle = '#7a8496'; ctx.fillRect(x + 1, y - F.hgt, 24, 2); }
-    else if (F.k === 'anem') {
+    const F = featO(i), x = F.x - cx, y = Math.round(F.gy) - cy;
+    if (F.k === 'anem') {
       ctx.fillStyle = '#8a4a2f'; ctx.fillRect(x + 2, y - 3, 9, 4);
       for (let j = 0; j < 6; j++) { const sw = Math.round(Math.sin(t * 2 + j * 1.1 + i)); ctx.fillStyle = j % 2 ? '#ff9ecf' : '#e86bb0'; ctx.fillRect(x + 1 + j * 2 + sw, y - 8 - (j % 3), 1, 6 + (j % 3)); ctx.fillStyle = '#fff'; ctx.fillRect(x + 1 + j * 2 + sw, y - 9 - (j % 3), 1, 1); }
     }
@@ -137,7 +125,6 @@ export function drawSeabed(cx: number, cy: number, t: number): number {
     else if (F.k === 'eels') { ctx.fillStyle = '#b39a66'; for (let j = 0; j < 5; j++) ctx.fillRect(x - 2 + j * 6, y + 2 + (j % 2), 4, 1); }
     else if (F.k === 'coral') { const hh = F.hgt; ctx.fillStyle = F.v < 0.5 ? '#ff6f91' : '#ffa64d'; ctx.fillRect(x + 4, y - hh, 2, hh); ctx.fillRect(x + 1, y - hh + 3, 2, hh - 5); ctx.fillRect(x + 7, y - hh + 2, 2, hh - 4); ctx.fillRect(x + 1, y - 4, 8, 2); }
   }
-  return flatY;
 }
 
 export function drawBoatAt(bx: number, by: number, bob: number, wake: boolean, t: number): void {

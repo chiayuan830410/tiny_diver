@@ -1,5 +1,5 @@
 // 遊戲畫面：只看 state.ts 的 S 來畫，不改遊戲狀態。由後往前一層一層畫。
-// 生物、潛水員、教練是新畫的圖（一格 ART_CELL 像素），直接畫在畫面上；還沒重畫的大片背景在 oldart.ts 的小畫布上畫好再放大貼上來；
+// 生物、潛水員、教練是新畫的圖（一格 ART_CELL 像素），直接畫在畫面上；海、礁石、沙地在 backdrop.ts；還沒重畫的大片背景在 oldart.ts 的小畫布上畫好再放大貼上來；
 // 還沒重畫的小東西（水推、蓄力條、驚嘆號、泡泡、水花、墨汁、飼料、浮力袋）用 old() 照上一版的像素放大畫。
 import { VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, INK_T, INK_R, COLORS, DIVER_HW, SURFACE_Y, LEAPS, NIGHT_TILT, MOUTH_PERIOD,
   ART_CELL as C, COACH_HW, COACH_HH, COACH_BODY, CAMO_R, STAND_FEET, BOAT_X, o } from '../rules.js';
@@ -12,7 +12,8 @@ import { S, ViewCreature, creatureIa } from './state.js';
 import { predictMe } from './predict.js';
 import { ctx, view, label, place, fade, pruneLabels, beginFrame } from './view.js';
 import { lookSprites, Sprite, Person, DIVERS, COACH, BUBBLES, AT, CLAM_SHUT } from './sprites.js';
-import { K, openLow, blitLow, drawSea, drawSeabed, drawBeach, drawBoatAt, drawNight, standing, pickupX } from './oldart.js';
+import { K, openLow, blitLow, FLOOR, TALLEST, drawSky, drawGrowth, drawBeach, drawBoatAt, drawNight, standing, pickupX } from './oldart.js';
+import { drawBackdrop } from './backdrop.js';
 import { drawLandmark } from './landmarks.js';
 import { sfx } from './audio.js';
 
@@ -292,14 +293,16 @@ export function drawGame(now: number, dt: number): void {
   const ocx = Math.floor(cx / K), ocy = Math.floor(cy / K), rx = cx - ocx * K, ry = cy - ocy * K;   // 小畫布的鏡頭（上一版的像素，落在格線上）和差的那一點
   beginFrame();
 
-  openLow(0, W, H);   // 後面的背景：海、沙地和礁石、岸上、大地形的後層
-  drawSea(ocx, ocy, t);
-  const sy = drawSeabed(ocx, ocy, t);
+  drawSky(cx, cy, W);
+  drawBackdrop(S.seed, S.night, cx, cy, W, H, t);   // 海、礁石、沙地
+  openLow(0, W, H);   // 還沒重畫的背景：海床上長的東西、岸上、大地形的後層
+  drawGrowth(ocx, ocy, t);
+  const sy = FLOOR - ocy;
   if (shore) drawBeach(ocx, ocy, t);
   const lms: Landmark[] = [], LW0 = Math.ceil(W / K) + 2;
   for (let z = Math.floor((cx - o(200)) / ZONE); z <= Math.floor((cx + W + o(40)) / ZONE); z++) { const L = landmark(S.seed, z); if (L) { const x = L.x / K, w = L.w / K; if (x - ocx < LW0 + 20 && x + w - ocx > -20) lms.push({ ...L, x, w }); } }
   for (const L of lms) drawLandmark(L, false, ocx, sy, t);
-  blitLow(0, rx, ry);
+  blitLow(0, rx, ry, shore ? 0 : Math.max(0, sy - TALLEST));   // 船潛的東西都在海床上，上面是空的（岸潛還有岸上的風景）
 
   drawVision(cx, cy);
   drawCreatures(cx, cy, t, now);
