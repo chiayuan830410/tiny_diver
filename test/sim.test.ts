@@ -1603,6 +1603,24 @@ test('五線笛鯛、博氏孔鯒、東方飛角魚：深度照文獻的整個�
   } finally { terrainLab.leftBare = true; }
 });
 
+test('五線笛鯛一群幾隻照實際調查：平均約 19 隻，100 隻以上的大群少見但會有，不分深淺（規格 8.4）', () => {
+  // 改之前：最少 15、平均約 68 隻、約兩成的群有 100 隻以上
+  const sizes = (m: number): number[] => {
+    const out: number[] = [];
+    while (out.length < 3000) {
+      const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], 1, false); g.cr = [];
+      school0(g, 'fiveline', 3000, m * R.PXM);
+      if (g.cr.length) out.push(g.cr.length);
+    }
+    return out;
+  };
+  for (const m of [12, 20]) {
+    const n = sizes(m), mean = n.reduce((a, b) => a + b, 0) / n.length, big = n.filter(x => x >= 100).length / n.length;
+    assert.ok(mean > 16 && mean < 22, `${m} 公尺一群平均 ${mean.toFixed(1)} 隻`);
+    assert.ok(big > 0.005 && big < 0.05, `${m} 公尺 100 隻以上的群佔 ${(big * 100).toFixed(1)}%`);
+  }
+});
+
 test('圖鑑的詳細資料：每一種都有學名和內容，不會出現給開發的人看的查證說明（規格第 10 節）', () => {
   const dex = JSON.parse(readFileSync(new URL('../dist/js/dex.json', import.meta.url), 'utf8')) as Record<string, { sci: string; rows: [string, string][] }>;
   for (const s of SPECIES) {
