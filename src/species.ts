@@ -49,9 +49,17 @@ const WHALE_EXHALE = 1.9;
 
 /** 游的時候身體怎麼左右扭（規格 8.4「扭動身體」，來源在 research/undulation/）。長度都是身長的幾倍：wave 一個波多長；stride 扭一個波往前游多遠；
  *  amp 離中線擺多遠，從吻端到尾端等距的幾個點 */
-export interface Undulate { wave: number; stride: number; amp: readonly number[] }
+interface Wave { wave: number; amp: readonly number[] }
+export interface Swimming extends Wave { stride: number }
+/** 身體插在沙裡、圖是直立的：跟著水流左右搖，尾端不動。every 搖一次幾秒 */
+export interface Planted extends Wave { every: number }
+export type Undulate = Swimming | Planted;
 /** 借同屬的聖吉氏扁尾海蛇（Laticauda saintgironsi，40 條）的實測，吻肛長換成全長 */
-const KRAIT: Undulate = { wave: 0.64, stride: 0.56, amp: [0.036, 0.082, 0.110] };
+const KRAIT: Swimming = { wave: 0.64, stride: 0.56, amp: [0.036, 0.082, 0.110] };
+/** 鯙沒有人量過：借美洲鰻（Anguilla rostrata）的實測 */
+const EEL: Swimming = { wave: 0.604, stride: 0.44, amp: [0.0044, 0.0087, 0.0174, 0.0347, 0.0693] };
+/** 花園鰻、黑身管鼻鯙：來源只說會搖。every 借另一種花園鰻多久咬一次浮游生物（每分鐘 18.8 次）；wave、amp 是 Claude 訂的 */
+const SWAY: Planted = { wave: 2, every: 3.2, amp: [0.06, 0.015, 0] };
 
 /** 一個樣子：art.ts 的圖，加上從圖算出來的大小。w、h：整張圖的像素；hw、hh：身體的半寬、半高（像素，bodyBox）；
  *  ox、oy：整張圖的中心在身體中心的右邊、下面幾像素（朝右時；朝左時 ox 反過來）。生物的位置 (x, y) 是身體的中心；
@@ -89,7 +97,7 @@ export interface Species {
   leapEvery?: [number, number]; // 不換氣的魚：每隔幾秒自己游到水面跳一次
   blow?: Blow;                  // 換氣時噴水氣（鯨豚）
   skim?: boolean;               // 上水面是為了濾食（鯨鯊）：在水面往前游一段，不噴氣
-  undulate?: Undulate;          // 身體細長、游的時候會扭（只是畫面，client/undulate.ts）
+  undulate?: Undulate;          // 身體細長、游的時候會扭；插在沙裡的左右搖（只是畫面，client/undulate.ts）
   floats?: boolean;             // 一直漂在水面上：跟著落水的波上下（只是畫面）
   camo?: boolean;               // 偽裝：平常幾乎看不到，靠很近才看得清楚
   cleaner?: 'fish' | 'shrimp';  // 清潔站的主人：清潔魚｜清潔蝦
@@ -126,9 +134,9 @@ const DATA: SpeciesData[] = [
   { key: 'urchin', contact: true, name: '刺冠海膽', floor: true, fine: 0, move: 'still', react: 'stay', venom: { cost: 5, text: '被海膽刺到' } },
   { key: 'octopus', name: '藍章', fine: 30, move: 'still', react: 'ink', fleeSpeed: 60, bottom: true,
     prey: { keys: ['crab', 'hermit'], reach: 29.3, speed: 60, cd: [10, 16] } },
-  { key: 'moray', name: '爪哇裸胸鯙', fine: 20, den: true, move: 'still', react: 'hide', hideT: 4, bite: { p: 0.5, cost: 100, text: '被裸胸鯙咬' },
+  { key: 'moray', undulate: EEL, name: '爪哇裸胸鯙', fine: 20, den: true, move: 'still', react: 'hide', hideT: 4, bite: { p: 0.5, cost: 100, text: '被裸胸鯙咬' },
     prey: { keys: ['domino', 'glass', 'soldier', 'sgt', 'goat', 'crab'], reach: 7, speed: 95, cd: [8, 14], night: true } },
-  { key: 'geel', name: '哈氏異糯鰻', fine: 20, move: 'still', react: 'hide', hideT: 3, shy: { r: 20, into: 'hide' } },
+  { key: 'geel', undulate: SWAY, name: '哈氏異糯鰻', fine: 20, move: 'still', react: 'hide', hideT: 3, shy: { r: 20, into: 'hide' } },
   { key: 'bfly', name: '飄浮蝴蝶魚', fine: 10, move: 'hover', react: 'flee' },
   { key: 'lion', contact: true, name: '魔鬼蓑鮋', fine: 0, move: 'hover', react: 'stay', venom: { cost: 30, text: '被獅子魚刺到' },
     prey: { keys: ['domino', 'bait', 'glass'], reach: 14.8, speed: 70, cd: [10, 16] } },
@@ -331,16 +339,16 @@ const DATA: SpeciesData[] = [
   { key: 'mandarin', name: '花斑連鰭䲗', fine: 30, move: 'hover', react: 'hide', hideT: 5, shy: { r: 16, into: 'hide' }, spawn: { at: 'coral', p: 0.03, n: [2, 4], r: 2, dy: [1, 3], maxY: 170 } },
   { key: 'spotfinlion', name: '觸角蓑鮋', fine: 20, move: 'hover', react: 'stay', venom: { cost: 30, text: '被蓑鮋刺到' }, contact: true, spawn: { at: 'rock', p: 0.03, n: [1, 1], r: 1, dy: [2, 5] } },
   { key: 'zebralion', name: '斑馬短鰭蓑鮋', fine: 20, move: 'hover', react: 'stay', venom: { cost: 30, text: '被短鰭蓑鮋刺到' }, contact: true, spawn: { at: 'rock', p: 0.03, n: [2, 3], r: 1, dy: [2, 5] } },
-  { key: 'honeycomb', name: '大斑裸胸鯙', fine: 50, den: true, move: 'still', react: 'hide', hideT: 5, bite: { p: 0.6, cost: 100, text: '被大斑裸胸鯙咬' }, prey: { keys: ['squid', 'domino'], reach: 5, speed: 120, cd: [10, 18], night: true }, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [2, 4] } },
-  { key: 'ribbon', name: '黑身管鼻鯙', fine: 30, move: 'still', react: 'hide', hideT: 5, shy: { r: 18, into: 'hide' }, spawn: { at: 'sand', p: 0.1, n: [1, 1], dy: [3, 4] } },
-  { key: 'snowflake', name: '星帶蝮鯙', fine: 20, move: 'still', react: 'hide', hideT: 4, prey: { keys: ['crab', 'hermit'], reach: 9, speed: 90, cd: [12, 20] }, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [1, 3], maxY: 113 } },
+  { key: 'honeycomb', undulate: EEL, name: '大斑裸胸鯙', fine: 50, den: true, move: 'still', react: 'hide', hideT: 5, bite: { p: 0.6, cost: 100, text: '被大斑裸胸鯙咬' }, prey: { keys: ['squid', 'domino'], reach: 5, speed: 120, cd: [10, 18], night: true }, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [2, 4] } },
+  { key: 'ribbon', undulate: SWAY, name: '黑身管鼻鯙', fine: 30, move: 'still', react: 'hide', hideT: 5, shy: { r: 18, into: 'hide' }, spawn: { at: 'sand', p: 0.1, n: [1, 1], dy: [3, 4] } },
+  { key: 'snowflake', undulate: EEL, name: '星帶蝮鯙', fine: 20, move: 'still', react: 'hide', hideT: 4, prey: { keys: ['crab', 'hermit'], reach: 9, speed: 90, cd: [12, 20] }, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [1, 3], maxY: 113 } },
   { key: 'kuda', name: '庫達海馬', fine: 50, move: 'still', react: 'stay', spawn: { at: 'coral', p: 0.03, n: [2, 2], dy: [2, 4], maxY: 113 } },
   { key: 'ringedpipe', name: '帶紋矛吻海龍', fine: 30, move: 'hover', react: 'flee', spawn: { at: 'rock', p: 0.03, n: [1, 2], r: 1, dy: [2, 4], minY: 47 } },
   { key: 'stonefish', name: '玫瑰毒鮋', fine: 0, move: 'still', react: 'stay', camo: true, venom: { cost: 100, text: '被石頭魚刺到' }, contact: true, spawn: { at: 'rock', p: 0.025, n: [1, 1], dy: [1, 2] } },
   { key: 'weedy', name: '前鰭吻鮋', fine: 80, move: 'still', react: 'stay', contact: true, venom: { cost: 50, text: '被前鰭吻鮋的毒棘刺到' }, camo: true, spawn: { at: 'rock', p: 0.012, n: [1, 1], dy: [1, 2], minY: 94 } },
   // ---- 第十二批生物：霞蝶魚、鯙、剃刀魚、革單棘魨、鰆、鯖、烏尾鮗、笛鯛、鋸鱗魚、雙髻鯊、條尾魟（習性查證見 SPEC） ----
   { key: 'pyramid', name: '多鱗霞蝶魚', fine: 10, move: 'school', react: 'flee', school: { alt: 8, n: [20, 60], sense: 26, sepR: 6, speed: 7, sep: 60, ali: 0.6, coh: 0.8, fear: 24, travel: 1, urge: 0.05, stay: 0, anchor: 0.4 }, spawn: { at: 'reef', p: 0, dy: [18, 35] } },
-  { key: 'whitemouth', name: '白口裸胸鯙', fine: 30, den: true, move: 'still', react: 'hide', hideT: 4, bite: { p: 0.5, cost: 50, text: '被白口裸胸鯙咬' }, prey: { keys: ['domino', 'sgt'], reach: 11, speed: 120, cd: [10, 18] }, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [2, 4] } },
+  { key: 'whitemouth', undulate: EEL, name: '白口裸胸鯙', fine: 30, den: true, move: 'still', react: 'hide', hideT: 4, bite: { p: 0.5, cost: 50, text: '被白口裸胸鯙咬' }, prey: { keys: ['domino', 'sgt'], reach: 11, speed: 120, cd: [10, 18] }, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [2, 4] } },
   { key: 'ghostpipe', name: '剃刀魚', fine: 50, move: 'still', react: 'stay', camo: true, spawn: { at: 'rock', p: 0.02, n: [1, 2], dy: [3, 6], minY: 38 } },
   { key: 'spanish', leap: 'jump', leapEvery: [20, 40], name: '康氏馬加鰆', fine: 50, move: 'cruise', react: 'flee', fleeSpeed: 90, prey: { keys: ['bait', 'fusilier'], reach: 82, speed: 160, cd: [9, 16] }, spawn: { at: 'water', p: 0.02, n: [1, 1], dy: [40, 100], minY: 94 } },
   { key: 'dogtooth', name: '裸鰆', fine: 100, rare: 'C', move: 'cruise', react: 'flee', fleeSpeed: 90, prey: { keys: ['fusilier', 'squid'], reach: 86, speed: 160, cd: [9, 16] }, spawn: { at: 'water', p: 0.03, n: [1, 3], dy: [40, 100] } },
@@ -354,7 +362,7 @@ const DATA: SpeciesData[] = [
   { key: 'foxface', name: '狐籃子魚', fine: 20, move: 'hover', react: 'flee', bite: { p: 0.3, cost: 20, text: '被籃子魚的毒棘刺到' }, spawn: { at: 'coral', p: 0.04, n: [1, 2], r: 4 } },
   { key: 'harlequinsweet', name: '斑胡椒鯛', fine: 20, move: 'hover', react: 'flee', spawn: { at: 'rock', p: 0.03, n: [1, 1], r: 1, dy: [4, 9] } },
   { key: 'bull', name: '低鰭真鯊', fine: 300, rare: 'A', move: 'cruise', react: 'flee', fleeSpeed: 50, bite: { p: 0.8, cost: 300, text: '被公牛鯊咬' }, prey: { keys: ['ray', 'grouper'], reach: 67.5, speed: 120, cd: [12, 22] }, spawn: { at: 'water', p: 0.014, n: [1, 1], dy: [20, 60], maxY: 281 } },
-  { key: 'yellowedge', name: '黃邊鰭裸胸鯙', fine: 50, den: true, move: 'still', react: 'hide', hideT: 5, bite: { p: 0.6, cost: 90, text: '被黃邊鰭裸胸鯙咬' }, prey: { keys: ['sgt', 'squid'], reach: 7, speed: 120, cd: [10, 18] }, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [2, 4] } },
+  { key: 'yellowedge', undulate: EEL, name: '黃邊鰭裸胸鯙', fine: 50, den: true, move: 'still', react: 'hide', hideT: 5, bite: { p: 0.6, cost: 90, text: '被黃邊鰭裸胸鯙咬' }, prey: { keys: ['sgt', 'squid'], reach: 7, speed: 120, cd: [10, 18] }, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [2, 4] } },
   { key: 'paintedfrog', name: '白斑躄魚', fine: 50, move: 'still', react: 'flee', fleeSpeed: 8, camo: true, spawn: { at: 'rock', p: 0.02, n: [1, 1], dy: [1, 2] } },
   { key: 'gurnard', name: '東方飛角魚', fine: 50, move: 'still', react: 'flee', fleeSpeed: 10, camo: true, bottom: true, spawn: { at: 'sand', p: 0.06, n: [1, 1], dy: [1, 2] } },
   // ---- 無脊椎動物（三）（習性查證見 SPEC） ----
@@ -382,7 +390,7 @@ const DATA: SpeciesData[] = [
   { key: 'i2_slatepencil', name: '石筆海膽', floor: true, fine: 20, move: 'still', react: 'stay', bottom: true, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [1, 2], maxY: 235 } },
   { key: 'i2_fireurchin', name: '火海膽', floor: true, fine: 0, move: 'still', react: 'stay', contact: true, venom: { cost: 20, text: '被火海膽刺到' }, bottom: true, spawn: { at: 'sand', p: 0.1, n: [1, 1], dy: [1, 2] } },
   { key: 'i2_giantclam', name: '巨硨磲蛤', fine: 150, move: 'still', react: 'stay', bottom: true, spawn: { at: 'reef', p: 0.02, n: [1, 1], dy: [1, 2] } },
-  { key: 'f2_undulatedmoray', name: '波紋裸胸鯙', fine: 50, den: true, move: 'still', react: 'hide', hideT: 5, bite: { p: 0.5, cost: 80, text: '被波紋裸胸鯙咬' }, prey: { keys: ['domino', 'octopus'], reach: 9, speed: 120, cd: [10, 18], night: true }, spawn: { at: 'rock', p: 0.02, n: [1, 1], dy: [2, 4] } },
+  { key: 'f2_undulatedmoray', undulate: EEL, name: '波紋裸胸鯙', fine: 50, den: true, move: 'still', react: 'hide', hideT: 5, bite: { p: 0.5, cost: 80, text: '被波紋裸胸鯙咬' }, prey: { keys: ['domino', 'octopus'], reach: 9, speed: 120, cd: [10, 18], night: true }, spawn: { at: 'rock', p: 0.02, n: [1, 1], dy: [2, 4] } },
   { key: 'n42_oceanicmanta', leap: 'flop', leapEvery: [30, 60], name: '雙吻前口蝠鱝', fine: 300, rare: 'A', move: 'cruise', react: 'flee', fleeSpeed: 40, spawn: { at: 'water', p: 0.01, n: [1, 2], dy: [30, 120] } },
 ];
 

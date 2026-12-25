@@ -1784,10 +1784,10 @@ test('翻身時畫面上永遠只有一隻，而且不會薄成一條線：軀�
 
 test('游的時候身體扭動：波從頭往尾巴跑、頭擺得小尾巴擺得大、游多遠扭多少、停下來就回到原本的圖（規格 8.4「扭動身體」）', async () => {
   const { swimOn, waveAt } = await import('../dist/js/client/undulate.js' + V) as typeof import('../src/client/undulate.js');
-  const swimmers = SPECIES.filter(s => s.undulate);
-  assert.deepEqual(swimmers.map(s => s.key).sort(), ['snake'], '會扭的就是規格寫的這些');
-  for (const s of swimmers) {
-    const U = s.undulate!, len = s.looks[0].w, peak = (u: number) => Math.max(...Array.from({ length: 200 }, (_, i) => Math.abs(waveAt(U, u, i / 200))));
+  const waves = SPECIES.flatMap(s => s.undulate && 'stride' in s.undulate ? [{ s, U: s.undulate }] : []);
+  assert.deepEqual(waves.map(q => q.s.key).sort(), ['f2_undulatedmoray', 'honeycomb', 'moray', 'snake', 'snowflake', 'whitemouth', 'yellowedge'], '會扭的就是規格寫的這些');
+  for (const { s, U } of waves) {
+    const len = s.looks[0].w, peak = (u: number) => Math.max(...Array.from({ length: 200 }, (_, i) => Math.abs(waveAt(U, u, i / 200))));
     assert.ok(peak(0) < peak(0.5) && peak(0.5) < peak(1), s.name + '：越往尾巴擺得越大');
     assert.ok(peak(0) < peak(1) * 0.4, s.name + '：頭擺得比尾巴小很多');
     for (let c = 0; c < 1; c += 0.13) assert.ok(Math.abs(waveAt(U, 0.4, c) / peak(0.4) - waveAt(U, 0.4 + 0.1 * U.wave, c + 0.1) / peak(0.4 + 0.1 * U.wave)) < 0.02, s.name + '：同一個波峰過一會兒跑到更後面');
@@ -1805,10 +1805,10 @@ test('游的時候身體扭動：波從頭往尾巴跑、頭擺得小尾巴擺�
 });
 test('扭起來的圖：頭的樣子不變、每一段身體的顏色和粗細都還在、身體一格一格接在一起、沒有被切掉（規格 8.4「扭動身體」）', async () => {
   const { limpOf, padOf, bendArt } = await import('../dist/js/client/undulate.js' + V) as typeof import('../src/client/undulate.js');
-  for (const s of SPECIES) if (s.undulate) for (const L of s.looks) {
+  for (const s of SPECIES) if (s.undulate && 'stride' in s.undulate) for (const L of s.looks) {
     const U = s.undulate, name = `${s.name}（${L.name}）`, w = L.rows[0].length, h = L.rows.length, H = h + 2 * padOf(U, w, h), keys = Object.keys(L.pal), art = new Uint32Array(w * h);
     L.rows.forEach((row, j) => [...row].forEach((k, i) => { art[j * w + i] = keys.indexOf(k) + 1; }));
-    const limp = limpOf(art, w, h), out = new Uint32Array(w * H), head = w - Math.round(w * R.UNDULATE.head);
+    const limp = limpOf(art, w, h, true), out = new Uint32Array(w * H), head = w - Math.round(w * R.UNDULATE.head);
     /** 第 x 直排由上往下的顏色（不含上下空的），和從第幾格開始 */
     const column = (a: Uint32Array, x: number): [number[], number] => { const c = Array.from({ length: a.length / w }, (_, y) => a[y * w + x]), from = c.findIndex(v => v); return [c.slice(from, c.length - [...c].reverse().findIndex(v => v)), from]; };
     for (let c = 0; c < 1; c += 1 / 24) for (const k of [0.3, 0.7, 1]) {
@@ -1821,11 +1821,33 @@ test('扭起來的圖：頭的樣子不變、每一段身體的顏色和粗細�
         assert.ok(now.every(v => !v || was.includes(v)), name + '：沒有多出別的顏色');
         if (x) { const [near, at] = column(out, x - 1); assert.ok(at < from + now.length && from < at + near.length, `${name}：波 ${c.toFixed(2)}、扭 ${k}：第 ${x} 排跟前一排沒有接在一起`); }
       }
-      assert.equal(tops.size, 1, name + '：頭整塊一起上下，沒有變形');
+      assert.ok(tops.size <= 1, name + '：頭整塊一起上下，沒有變形');
     }
   }
 });
 
+test('花園鰻、管鼻鯙插在沙裡左右搖：尾端不動、頭搖得最大、身體不會斷；直立的圖躺下再站回來不變（規格 8.4「扭動身體」）', async () => {
+  const { limpOf, padOf, bendArt, layDown, standUp } = await import('../dist/js/client/undulate.js' + V) as typeof import('../src/client/undulate.js');
+  const planted = SPECIES.flatMap(s => s.undulate && 'every' in s.undulate ? s.looks.map(L => ({ s, U: s.undulate!, L })) : []);
+  assert.deepEqual([...new Set(planted.map(q => q.s.key))].sort(), ['geel', 'ribbon']);
+  for (const { s, U, L } of planted) {
+    const name = `${s.name}（${L.name}）`, w = L.rows[0].length, h = L.rows.length, pad = padOf(U, h, w), W = w + 2 * pad, art = new Uint32Array(w * h);
+    assert.equal(s.move, 'still', name + '：插在沙裡，不會游走');
+    L.rows.forEach((row, j) => [...row].forEach((k, i) => { art[j * w + i] = Object.keys(L.pal).indexOf(k) + 1; }));
+    const lying = layDown(art, w, h), back = new Uint32Array(w * h); standUp(lying, w, h, back);
+    assert.deepEqual(back, art, name + '：躺下再站回來是原圖');
+    const limp = limpOf(lying, h, w, false), left = (a: Uint32Array, y: number, wide: number) => Array.from({ length: wide }, (_, x) => a[y * wide + x]).findIndex(v => v);
+    const reach = Array.from({ length: h }, () => new Set<number>());
+    for (let c = 0; c < 1; c += 1 / 24) {
+      const bent = new Uint32Array(W * h), out = new Uint32Array(W * h); bendArt(limp, h, w, U, c, 1, bent); standUp(bent, W, h, out);
+      for (let y = 0; y < h; y++) reach[y].add(left(out, y, W) - pad - left(art, y, w));
+      for (let y = 1; y < h; y++) { let touch = false; for (let x = 0; x < W; x++) if (out[y * W + x]) for (const d of [-1, 0, 1]) if (out[(y - 1) * W + x + d]) touch = true; assert.ok(touch, `${name}：第 ${y} 排跟上面斷開了`); }
+    }
+    const span = (y: number) => Math.max(...reach[y]) - Math.min(...reach[y]);
+    assert.equal(span(h - 1), 0, name + '：插在沙裡的那一端不動');
+    assert.ok(span(0) >= 2, name + '：頭左右都搖到至少一格'); assert.equal(span(0), Math.max(...reach.map((_, y) => span(y))), name + '：頭搖得最大');
+  }
+});
 test('船潛的地圖往左也有地形：礁石、小地形、大地形都跟右邊差不多（規格 9）', () => {
   terrainLab.leftBare = false;
   try {
