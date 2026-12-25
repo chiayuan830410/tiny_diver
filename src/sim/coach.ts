@@ -4,6 +4,7 @@ import { SPECIES } from '../species.js';
 import { coachTargetY, groundY, lineBlocked, solidAt, shoreExitX } from '../terrain.js';
 import { randIn, clamp, normCdf, rnd } from '../util.js';
 import { Game, Coach, Diver, PH } from './types.js';
+import { shove, afloat } from './impact.js';
 
 /** 潛水員中心到教練身體的距離（像素） */
 export function coachDist(c: { x: number; y: number }, d: { x: number; y: number }): number {
@@ -34,6 +35,15 @@ export function coachMoveY(g: Game, wantY: number, blocked: boolean, dt: number)
   const ny = blocked ? c.y + c.av! * step : c.y + clamp(wantY - c.y, -step, step);
   if (!open(ny)) return false;
   c.y = ny; return true;
+}
+
+/** 落水的水流把教練帶開（他也在水裡）：不進礁石、不出水面；推完他照原本的路線和深度游回去。入水階段不推 */
+export function pushCoach(g: Game, dt: number): void {
+  const c = g.coach;
+  if (!g.blasts.length || g.ph === PH.ENTRY) return;
+  const [dx, dy] = shove(g.blasts, c.x, c.y, g.time - dt, g.time, COACH_HW, afloat(c.y, COACH_HH));
+  if (dx) coachMoveX(g, c.x + dx);
+  if (dy && c.y + dy >= SURFACE_Y && !inRock(g, c.x, c.y + dy)) c.y += dy;
 }
 
 const STEPS = [[1, 0], [0, -1], [0, 1], [-1, 0]];   // 找路時試的方向：往前、往上、往下、往後

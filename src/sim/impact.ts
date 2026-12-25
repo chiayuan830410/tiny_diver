@@ -1,7 +1,8 @@
-// 落水的衝擊（規格 8.4「落水的衝擊」）：一次落水只算一個衝量，水花、水面的波（之後還有水下的推力、小魚受驚）都從它和落下的高度來。
+// 落水的衝擊（規格 8.4「落水的衝擊」）：一次落水只算一個衝量，水花、水面的波、水下的推力、小魚受驚都從它和落下的高度來。
 // 純函式，房主和加入的人共用：事件只送「誰、怎麼落」，每個人自己算出同一個水花。
-import { GRAVITY, WATER_RHO, SPLASH_C, SPLASH_ANGLE, SIDE_ADDED, RAY_AREA, CAVITY, CAVITY_DRAG, BUBBLE_RISE, CREATURE_PXM, PXM, WAVE_STEEP, WAVE_SHOAL, WAVE_SEEN } from '../rules.js';
+import { GRAVITY, WATER_RHO, SPLASH_C, SPLASH_ANGLE, SIDE_ADDED, RAY_AREA, CAVITY, CAVITY_DRAG, BUBBLE_RISE, CREATURE_PXM, PXM, WAVE_STEEP, WAVE_SHOAL, WAVE_SEEN, PUSH_SEEN, STARTLE_ACC, STARTLE_MIN_T, RAY_CHORD, FLOAT_FADE, BREATH_TOP, BREATH_OUT } from '../rules.js';
 import { Species } from '../species.js';
+import { clamp } from '../util.js';
 import { Landing } from '../impacts.js';
 import { GEvent } from './types.js';
 
@@ -12,6 +13,7 @@ export interface Hit {
   speed: number;     // 碰到水面時多快
   radius: number;    // 接觸面積換成等面積的圓，半徑多少
   impulse: number;   // 傳給水的衝量（N·s）
+  tau: number;       // 拍下去那一下多久（秒）：身體的粗細 ÷ 速度
 }
 /** 水花：最高多少、一開始炸開的範圍的一半、最遠的水珠離中心多遠、從噴起到落完幾秒；plume：氣泡被帶到水面下多深、rise：每秒往上浮多少 */
 export interface Splash { high: number; half: number; reach: number; dur: number; plume: number; rise: number }
@@ -35,7 +37,8 @@ export function hitOf(s: Species, form: number, landing: number, power = 1): Hit
   const area = L.entry === 'side' ? Math.PI / 4 * out * len * girth : L.entry === 'flat' ? RAY_AREA * len * len : Math.PI / 4 * girth * girth, radius = Math.sqrt(area / Math.PI);
   const disc = 4 / 3 * WATER_RHO * radius ** 3, ca = L.entry === 'head' ? endOnAdded(len / girth) : 0;
   const share = L.entry === 'side' ? SIDE_ADDED : L.entry === 'flat' ? disc / (M + disc) : ca / (1 + ca);   // 附加質量 ÷（質量＋附加質量）：身體的動量有多少一下子傳給水
-  return { mass, top, speed, radius, impulse: share * mass * speed };
+  const tau = Math.max(STARTLE_MIN_T, (L.entry === 'flat' ? RAY_CHORD * len : girth) / speed);
+  return { mass, top, speed, radius, impulse: share * mass * speed, tau };
 }
 
 /** 這次的水花（公尺、秒）。leaving：出水的那一個（尖的那一頭先破水，水是被帶上去、不是被砸開，所以每一種都照頭先入水算） */
@@ -103,3 +106,85 @@ export function surfaceAt(all: Ripple[], x: number, depth: number): number {
 }
 /** 從水花的事件算出波；出水的那一個沒有波 */
 export const waveFrom = (e: GEvent, species: Species[]): Wave | null => e.length < 8 || e[8] ? null : waveOf(species[+e[4]], +e[5], +e[6], +e[7] / 100);
+
+/* ---------- 水下的推力（規格 8.4「水下的推力」） ----------
+ * 跟水面的波是同一個解：水裡的每一點被帶著走多遠，也是除以接觸半徑之後大家同一張表。表記的是「落水後一共被帶開多遠」，不是速度：
+ * 走一步就是兩個時間相減，所以一拍 33 毫秒的房主和一幀 16 毫秒的加入的人加起來一樣，水回到原位時人也回到原位 */
+const DRIFT = { dR: 0.25, nR: 65, z0: 0.9, grow: 1.12, nZ: 25, dT: 0.25, nT: 289 };   // 到 R = 16、深度 Z ≈ 12.8、T = 72；深度越深隔得越開（每一層離上一層多 12%）
+const depthOf = (j: number): number => DRIFT.z0 * (DRIFT.grow ** j - 1), DEEPEST = depthOf(DRIFT.nZ - 1);
+function makeDrift(): Float32Array {
+  const { dR, nR, nZ, dT, nT } = DRIFT, ds = 0.05, n = 48, out = new Float32Array(nR * nZ * nT * 2), J = 40;
+  const sines = Float64Array.from({ length: n * nT }, (_, q) => Math.sin((q % n) * ds * Math.floor(q / n) * dT));
+  for (let i = 0; i < nR; i++) {
+    const w = Array.from({ length: n }, (_, m) => {
+      const x = (m * ds) ** 2 * i * dR; let j0 = 0, j1 = 0;
+      for (let q = 0; q < J; q++) { const a = Math.PI * (q + 0.5) / J; j0 += Math.cos(x * Math.sin(a)); j1 += Math.cos(a - x * Math.sin(a)); }   // J₀、J₁ 的積分式
+      return [j0 / J, j1 / J];
+    });
+    for (let j = 0; j < nZ; j++) {
+      const z = depthOf(j), down = new Float64Array(n), side = new Float64Array(n), most = Math.min(n, Math.ceil(4 / Math.sqrt(z + 0.01) / ds));   // 深的地方短的波傳不到，不用加
+      const last = Math.min(nT, Math.ceil(Math.max(2 * (i * dR + 2) * 2.4, 8 * Math.sqrt(z + 1)) / dT));   // 比這晚的，這裡的水已經平靜了
+      for (let m = 1; m < most; m++) { const s = m * ds, g = 2 * s ** 4 * Math.exp(-(s ** 4) / 4 - s * s * z) * ds; down[m] = g * w[m][0]; side[m] = g * w[m][1]; }
+      for (let k = 1; k < last; k++) {
+        let a = 0, b = 0;
+        for (let m = 1; m < most; m++) { const q = sines[k * n + m]; a += side[m] * q; b += down[m] * q; }
+        const at = ((i * nZ + j) * nT + k) * 2; out[at] = a; out[at + 1] = b;
+      }
+    }
+  }
+  return out;
+}
+const drifts = makeDrift();
+/** 一次落水怎麼推水。a：接觸半徑（公尺）；size：表上的 1 是幾公尺；reach、life：離落點幾公尺以外、落水幾秒以後，被帶開的不到 PUSH_SEEN，不用算；startle：小魚在幾公尺內會受驚 */
+export interface Push { a: number; size: number; reach: number; life: number; startle: number }
+export function pushOf(s: Species, form: number, landing: number, power = 1): Push {
+  const { a, size } = waveOf(s, form, landing, power), { impulse, tau } = hitOf(s, form, landing, power), k = size / PUSH_SEEN, far = (DRIFT.nR - 1) * DRIFT.dR;
+  return {
+    a, size, reach: a * Math.min(far, 1.52 * k), life: Math.sqrt(a / GRAVITY) * Math.min((DRIFT.nT - 1) * DRIFT.dT, 8 * Math.SQRT2 / Math.E * k),   // 遠處最高 1.52 ÷ R、整圈最高 4.16 ÷ T（跟水面的波同一個近似）
+    startle: Math.cbrt(impulse / (Math.PI * WATER_RHO * STARTLE_ACC * tau)),
+  };
+}
+/** 離落點往右 x 公尺、水面下 depth 公尺的水，落水 t 秒後一共被帶開 [往右, 往下] 幾公尺 */
+export function driftAt(k: Push, x: number, depth: number, t: number): [number, number] {
+  const r = Math.abs(x), { dR, nR, nZ, nT, dT, z0, grow } = DRIFT;
+  if (t <= 0 || t >= k.life || r >= k.reach || depth >= DEEPEST * k.a) return [0, 0];
+  const u = r / k.a / dR, z = Math.max(0, depth) / k.a, i = Math.min(nR - 2, Math.floor(u)), j = Math.min(nZ - 2, Math.floor(Math.log(z / z0 + 1) / Math.log(grow)));
+  const v = t * Math.sqrt(GRAVITY / k.a) / dT, m = Math.min(nT - 2, Math.floor(v)), fr = u - i, fz = (z - depthOf(j)) / (depthOf(j + 1) - depthOf(j)), ft = v - m;
+  let out = 0, down = 0;
+  for (let c = 0; c < 4; c++) {
+    const w = (c & 1 ? fr : 1 - fr) * (c & 2 ? fz : 1 - fz), q = (((i + (c & 1)) * nZ + j + (c >> 1)) * nT + m) * 2;
+    out += w * (drifts[q] * (1 - ft) + drifts[q + 2] * ft); down += w * (drifts[q + 1] * (1 - ft) + drifts[q + 3] * ft);
+  }
+  return [Math.sign(x) * out * k.size, down * k.size];
+}
+/** 那裡的水那一刻的流速 [往右, 往下]（公尺/秒） */
+export function flowAt(k: Push, x: number, depth: number, t: number): [number, number] {
+  if (t <= 0) return [0, 0];
+  const step = DRIFT.dT * Math.sqrt(k.a / GRAVITY), t0 = Math.floor(t / step) * step, a = driftAt(k, x, depth, t0), b = driftAt(k, x, depth, t0 + step);
+  return [(b[0] - a[0]) / step, (b[1] - a[1]) / step];
+}
+/** 正在推水的一次落水。x：落點（像素）；at：遊戲時間第幾秒落水；sp：誰（物種的索引） */
+export interface Blast { x: number; at: number; sp: number; k: Push }
+/** 起跳的事件：落在哪、什麼時候落、誰、怎麼落。起跳時就送，落水那一刻每個人都已經收到了 */
+export const blastEvent = (x: number, at: number, sp: number, form: number, landing: number, power: number): GEvent =>
+  ['w', 0, Math.round(x), 0, sp, form, landing, Math.round(power * 100), Math.round(at * 1000)];
+/** 從事件算出推力。房主自己也從事件算（位置和力道有四捨五入），兩邊才會一模一樣 */
+export const blastFrom = (e: GEvent, species: Species[]): Blast => ({ x: +e[2], at: +e[8] / 1000, sp: +e[4], k: pushOf(species[+e[4]], +e[5], +e[6], +e[7] / 100) });
+/** 中心在 y、半高 hh 的身體浮在水面的程度：1 浮著、比浮著深 FLOAT_FADE 以上是 0 */
+export const afloat = (y: number, hh: number): number => clamp(1 - (y - Math.max(BREATH_TOP, hh - BREATH_OUT)) / FLOAT_FADE, 0, 1);
+/** 在 (x, y) 的水從 t0 到 t1 被帶開 [往右, 往下] 幾像素：每一次落水的加起來。離落點多遠、多深用海的尺，被帶開多少用生物的尺。
+ *  hw：身體的半寬，很長的取身體上 5 個點的平均（跟浮在水面的一樣）；float：浮在水面的程度，浮著的上下由水面的波畫，這裡只往旁邊推 */
+export function shove(all: Blast[], x: number, y: number, t0: number, t1: number, hw = 0, float = 0): [number, number] {
+  let dx = 0, dy = 0;
+  const spots = hw > PXM ? SPOTS : MIDDLE;
+  for (const b of all) for (const s of spots) {
+    const r = (x + s * hw - b.x) / PXM;
+    if (t1 <= b.at || Math.abs(r) >= b.k.reach) continue;
+    const p = driftAt(b.k, r, y / PXM, t0 - b.at), q = driftAt(b.k, r, y / PXM, t1 - b.at);
+    dx += (q[0] - p[0]) / spots.length; dy += (q[1] - p[1]) / spots.length;
+  }
+  return [dx * CREATURE_PXM, float < 1 ? dy * (1 - float) * CREATURE_PXM : 0];
+}
+/** 長的身體取這幾個點（半寬的幾倍）的平均 */
+export const SPOTS = [-0.8, -0.4, 0, 0.4, 0.8];
+const MIDDLE = [0];

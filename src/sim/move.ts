@@ -2,18 +2,22 @@
 import { DIVER_SPEED, DIVER_HW, DIVER_HH, DPV_MULT, SAND_Y, CHARGE_T, REACH_T, REACH_MIN, REACH_MAX, DIVER_TOP, DIVER_FLOOR, DIVER_UNSTICK } from '../rules.js';
 import { solidAt } from '../terrain.js';
 import { clamp } from '../util.js';
+import { Blast, shove, afloat } from './impact.js';
 
 /** 游速（像素/秒）：伸手時 ×0.2、蓄力時 ×0.6、有水推再乘上去 */
 export const diverSpeed = (reaching: boolean, charging: boolean, dpv: boolean): number =>
   DIVER_SPEED * (reaching ? 0.2 : charging ? 0.6 : 1) * (dpv ? DPV_MULT : 1);
 export const diverBlocked = (seed: number, x: number, y: number): boolean => solidAt(seed, x, y, DIVER_HW, DIVER_HH);
-/** 照操作游一步：撞到實心地形就過不去，要找洞鑽 */
-export function moveDiver(seed: number, p: { x: number; y: number }, dx: number, dy: number, sp: number, dt: number): void {
+/** 這一步被落水的水流帶開多少（像素）。t0、t1：這一步從遊戲時間第幾秒到第幾秒。浮在水面的只往旁邊，上下由水面的波畫 */
+export const diverPush = (blasts: Blast[], p: { x: number; y: number }, t0: number, t1: number): [number, number] =>
+  blasts.length ? shove(blasts, p.x, p.y, t0, t1, 0, afloat(p.y, 0)) : [0, 0];
+/** 照操作游一步，加上被水帶開的 push：撞到實心地形就過不去，要找洞鑽 */
+export function moveDiver(seed: number, p: { x: number; y: number }, dx: number, dy: number, sp: number, dt: number, push: [number, number] = [0, 0]): void {
   const m = Math.hypot(dx, dy);
   if (m > 1) { dx /= m; dy /= m; }
-  const nx = p.x + dx * sp * dt;
+  const nx = p.x + dx * sp * dt + push[0];
   if (!diverBlocked(seed, nx, p.y)) p.x = nx;
-  const ny = clamp(p.y + dy * sp * dt, DIVER_TOP, SAND_Y - DIVER_FLOOR);
+  const ny = clamp(p.y + dy * sp * dt + push[1], DIVER_TOP, SAND_Y - DIVER_FLOOR);
   if (!diverBlocked(seed, p.x, ny)) p.y = ny;
   if (diverBlocked(seed, p.x, p.y)) p.y = Math.max(DIVER_TOP, p.y - DIVER_UNSTICK * dt);   // 萬一卡在裡面，往上擠出來
 }

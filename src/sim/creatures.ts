@@ -5,13 +5,14 @@ import {
   BODY_CAP, TOP_GAP, BODY_ROOM_PAD, FREE_STEP, FREE_TRIES, REST_SCAN, REST_GAP, SLEEP_SCAN, SLEEP_LIFT, SURFACE_FREE, SEA_FLOOR_GAP, DODGE_V, HIDE_REACH, HIDE_CELLS, HIDE_AT,
   FLEE_ROOF, FLEE_ROOF_VY, BUSY_R, SETTLE_TOP, SETTLE_FLOOR, SCARE_R, SCARE_V, SCARE_VY, REACT_V, PUFF_T, NEAR_FLOOR, EAT_R, HUNT_T, HUNT_EVERY, SEEK_MIN, SEEK_TURN, SEEK_DY,
   GUARD_CONE, GUARD_CD, FEED_DART, SHORE_TURN, CURIOUS, CLEAN_R, CLEAN_GAP, CLEAN_V, CLEAN_NEAR, CLEAN_T, CLEAN_CD, RIDE_R, RIDE_V, RIDE_NEAR, RIDE_AT, RIDE_GAP, ARRIVE_R, HIDE_V, HIDE_FLOOR,
-  BITE_PAD, CRUISE_DEFAULT, VX_STILL, INK_KEEP,
+  BITE_PAD, CRUISE_DEFAULT, VX_STILL, INK_KEEP, STARTLE_MAX,
 } from '../rules.js';
 import { pickLook } from './looks.js';
 import { solidAt, groundY, roofGap, sandY, feature, denFace, lineBlocked } from '../terrain.js';
 import { rand, randIn, clamp, r1, rnd, useRng } from '../util.js';
 import { Game, Creature, Diver, CState, PH, Box } from './types.js';
 import { stepSchools } from './boids.js';
+import { shove } from './impact.js';
 import { beginBreath, leapOnTimer, stepTrip } from './surfacing.js';
 
 /* ---------- 建立 ---------- */
@@ -276,6 +277,33 @@ function seekPrey(g: Game, c: Creature, s: Species): void {
   c.cruise.by += clamp(cy - c.cruise.by, -SEEK_DY, SEEK_DY);
 }
 
+/* ---------- 落水的水流和驚逃（規格 8.4「落水的衝擊」） ---------- */
+/** 待著的時候趴在底上或住在洞裡：水推不動 */
+const restsHere = (s: Species): boolean => s.move === 'still' || !!s.bottom || !!s.floor || !!s.den;
+const ADRIFT = new Set<CState>(['school', 'cruise', 'flee', 'return', 'hunt', 'warn', 'charge', 'clean']);   // 在水裡游著、停著的；懸停的（idle）在 stepOne 裡算
+/** 在游的生物這一拍被水帶開 */
+function drift(g: Game, c: Creature, s: Species, dt: number): void {
+  if (!ADRIFT.has(c.st) || s.den) return;
+  const [dx, dy] = shove(g.blasts, c.x, c.y, g.time - dt, g.time, c.hw, s.floats ? 1 : 0), y0 = c.y;
+  if (!dx && !dy) return;
+  tryMove(g, c, c.x + dx, c.y + dy, dt);
+  if (c.st === 'cruise') c.cruise!.by += c.y - y0;   // 巡游的深度每一拍從 by 重算
+}
+/** 落水那一刻：附近的小魚用牠原本的逃法逃一次 */
+function startle(g: Game, active: Creature[], dt: number): void {
+  for (const b of g.blasts) if (b.at > g.time - dt && b.at <= g.time) for (const c of active) {
+    const s = SPECIES[c.sp], L = s.looks[c.look], dx = c.x - b.x, m = Math.hypot(dx, c.y) || 1;
+    if (m > b.k.startle * PXM || Math.max(L.w, L.h) > STARTLE_MAX || c.sp === b.sp || restsHere(s) || (c.st !== 'idle' && c.st !== 'cruise' && c.st !== 'school')) continue;
+    const was = useRng(c);
+    if (s.react === 'hide' || s.react === 'dive') goHide(g, c, s, s.hideT ?? (s.react === 'hide' ? 3 : 5));
+    else if (s.react === 'flee') {
+      const v = s.fleeSpeed ?? REACT_V.flee;
+      startFlee(g, c, dx < 0 ? -1 : 1, v * Math.abs(dx) / m, c.y > groundY(g.seed, c.x) - NEAR_FLOOR ? 0 : v * c.y / m);   // 往離開落點的方向；快到海床的不往下
+    }
+    useRng(was);
+  }
+}
+
 /* ---------- 各狀態怎麼動 ---------- */
 function diverNear(divers: Diver[], x: number, y: number, r: number): boolean {
   for (const d of divers) if (Math.hypot(d.x - x, d.y - y) < r) return true;
@@ -298,7 +326,8 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
           c.feed = randIn(FEED_DART.t); c.tx = g.coach.x + rand(-FEED_DART.dx, FEED_DART.dx); c.ty = clamp(g.coach.y + rand(-FEED_DART.up, FEED_DART.down), FEED_DART.edge, SAND_Y - FEED_DART.edge); c.st = 'return'; c.rs = FEED_DART.v;
           break;
         }
-        const nx = c.home.x + Math.sin(g.time * 1.3 + c.ph) * c.home.r, ny = Math.max(topY(c), c.home.y + Math.sin(g.time * 2.1 + c.ph * 2) * c.home.r * 0.5);   // 晃動時身體也不超出水面
+        const [px, py] = restsHere(s) ? [0, 0] : shove(g.blasts, c.home.x, c.home.y, 0, g.time, c.hw);   // 位置每一拍從 home 重算：加上到現在一共被水帶開多少（水平靜就是 0）
+        const nx = c.home.x + px + Math.sin(g.time * 1.3 + c.ph) * c.home.r, ny = Math.max(topY(c), c.home.y + py + Math.sin(g.time * 2.1 + c.ph * 2) * c.home.r * 0.5);   // 晃動時身體也不超出水面
         if (!solidAt(g.seed, nx, ny, ...terrainBox(c))) { c.x = nx; c.y = ny; }
       }
       if (tick && s.prey) tryHunt(g, c, s);
@@ -418,6 +447,7 @@ export function stepCreatures(g: Game, dt: number): void {
     }
     if (near || c.st === 'warn' || c.st === 'charge' || c.st === 'leap') active.push(c);   // 沒人在附近的不計算；正在跳的要跳完（落水的時間起跳時就定了，不能停在半空）
   }
+  if (g.blasts.length) startle(g, active, dt);
   stepSchools(g, active, divers, dt);
   for (const c of active) {
     const s = SPECIES[c.sp];
@@ -427,6 +457,7 @@ export function stepCreatures(g: Game, dt: number): void {
     }
     if (c.st === 'school') { if (tick && s.prey && c.panic <= 0) tryHunt(g, c, s); }
     else stepOne(g, c, s, dt, divers, tick);
+    if (g.blasts.length) drift(g, c, s, dt);
   }
   useRng(null);
   g.inks = g.inks.filter(k => g.time - k.born < INK_KEEP);
