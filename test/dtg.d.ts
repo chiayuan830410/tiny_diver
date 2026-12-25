@@ -14,7 +14,7 @@ declare global {
   var __press: Promise<[number, number, number][]> | undefined;   // e2e 按下按鍵前後兩幀的 [時間, 畫面上的 x, 蓄力]
   var __trace: number[][] | undefined;   // e2e 記每一刻位置用的
   var __dtg: {
-    holeNow: typeof import('../src/client/body.js').holeNow; dpvMusicOn: typeof dpvMusicOn; creaturePos: typeof creaturePos; S: typeof S; NET: typeof NET; SP: typeof SP; addCreature: typeof addCreature; schoolAt: typeof schoolAt; rules: typeof import('../src/rules.js'); view: typeof import('../src/client/view.js').view; SPECIES: typeof import('../src/species.js').SPECIES;
+    holeNow: typeof import('../src/client/body.js').holeNow; dpvMusicOn: typeof dpvMusicOn; creaturePos: typeof creaturePos; S: typeof S; NET: typeof NET; SP: typeof SP; addCreature: typeof addCreature; schoolAt: typeof schoolAt; rules: typeof import('../src/rules.js'); view: typeof import('../src/client/view.js').view; SPECIES: typeof import('../src/species.js').SPECIES; RES: typeof import('../src/client/scenes.js').RES;
     HOST: Omit<typeof HOST, 'g'> & { g: Game };   // 沒開局時其實是 null；測試幾乎都在開局後才讀，寫成一定有，不用每一處都加 !
   };
 }

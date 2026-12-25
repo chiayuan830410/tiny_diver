@@ -6,13 +6,15 @@ import { ctx as screen, view, label, place as placePx, pruneLabels, clearLabels,
 import { COACH, DIVERS, CROWN, AT, Sprite } from './sprites.js';
 import { K, ctx, openLow, blitLow, drawPalm, drawParasol } from './oldart.js';
 import { dryLine } from './seascape.js';
+import { menuSwim, walkAshore } from './scenepath.js';
 
 /** 上一版站著的人有多高（像素）：爬梯子、名字的位置還是照這個高度排的 */
 const STAND_H = 10;
 /** 這一格要畫的人：img 哪一張圖；(x, y) 上一版的像素；feet = 站著的（x 是左邊、y 是腳底），不然是游泳的（圖的中心）；crown 戴皇冠 */
 interface Who { img: HTMLCanvasElement; s: Sprite; x: number; y: number; feet: boolean; crown?: boolean }
 const people: Who[] = [];
-const stand = (s: Sprite, x: number, y: number, crown = false): void => { people.push({ img: s.r, s, x, y, feet: true, crown }); };
+/** 圖都是朝右的：往左走要傳 left，不然會倒退。皇冠只有站定（朝右）的時候戴 */
+const stand = (s: Sprite, x: number, y: number, crown = false, left = false): void => { people.push({ img: left ? s.l : s.r, s, x, y, feet: true, crown }); };
 const swim = (s: Sprite, x: number, y: number, left = false): void => { people.push({ img: left ? s.l : s.r, s, x, y, feet: false }); };
 function drawPeople(): void {
   screen.imageSmoothingEnabled = false;
@@ -34,7 +36,8 @@ export function drawIdle(now: number): void {
   const { W, H } = lowSize(), t = now / 1000;
   beginFrame(); openLow(0, view.W, view.H);
   for (let y = 0; y < H; y += 6) { const f = y / H * 0.7; ctx.fillStyle = `rgb(${mix(58, 6, f)},${mix(168, 36, f)},${mix(222, 88, f)})`; ctx.fillRect(0, y, W, 6); }
-  swim(COACH.swim[Math.floor(t * 4) % 2], W / 2 + Math.sin(t) * 30, H / 2 + 3);
+  const coach = menuSwim(t);
+  swim(COACH.swim[Math.floor(t * 4) % 2], W / 2 + coach.dx, H / 2 + 3, coach.left);
   blitLow(0); drawPeople();
   clearLabels();
 }
@@ -107,10 +110,9 @@ function drawShoreResult(W: number, H: number, t: number, ts: number, y0: number
   const cxp = Math.round(W * 0.07);
   stand(COACH.wave, cxp, Math.round(landY(cxp))); place(label('rc', '教練', '#ffd400'), cxp + 5, Math.round(landY(cxp)) - STAND_H - 7); used.add('rc');
   ashore.forEach((r, i) => {
-    const a = ts - 0.4 - i * 0.7, slot = cxp + 16 + i * 13, st = { h: STAND_H }, w = Math.min(1, Math.max(0, a) / 1.6);
-    const x = Math.round(edge + 20 + (slot - edge - 20) * w); let y = Math.round(landY(x));
-    if (w >= 1 && i === 0) y -= Math.round(Math.abs(Math.sin(t * 5)) * 3);   // 第一名開心地跳
-    stand(DIVERS[r.ci].wave, x, y, i === 0 && w >= 1);
+    const st = { h: STAND_H }, p = walkAshore(i, ts, edge + 20, cxp + 16 + i * 13), x = Math.round(p.x); let y = Math.round(landY(x));
+    if (p.there && i === 0) y -= Math.round(Math.abs(Math.sin(t * 5)) * 3);   // 第一名開心地跳
+    stand(DIVERS[r.ci].wave, x, y, i === 0 && p.there, p.left);
     place(label('r' + r.id, r.name, COLORS[r.ci]), x + 5, y - st.h - (i === 0 ? 11 : 7)); used.add('r' + r.id);
   });
   left.forEach((r, j) => {

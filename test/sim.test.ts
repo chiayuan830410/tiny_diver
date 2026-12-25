@@ -2395,3 +2395,24 @@ test('斜光只有白天有；遠方礁石的剪影：岸潛水淺的那幾局�
   assert.ok(colors(day, 12) > 1 && colors(night, 12) === 1, '同一個高度：白天有斜光，晚上只有一種顏色');
   assert.ok(night[12 * W * 4 + 2] < SEA_COLORS[0][2] * 0.7, '晚上的海比較暗');
 });
+
+test('自動播放的移動臉都朝移動的方向：岸潛走進水裡朝海（客人收到的也是）、結算走上岸朝岸上、選單的教練來回游（規格第 2、3b 節）', async () => {
+  const { walkAshore, menuSwim } = await import('../dist/js/client/scenepath.js' + V) as typeof import('../src/client/scenepath.js');
+  for (let i = 0; i < 6; i++) {
+    let last = walkAshore(i, 0, 1000, 100), walked = 0;
+    for (let ts = 0; ts < 8; ts += DT) {
+      const p = walkAshore(i, ts, 1000, 100);
+      if (p.x < last.x && !p.there) { walked++; assert.ok(p.left, `第 ${i + 1} 個人第 ${ts.toFixed(1)} 秒往岸上走，臉要朝左`); }
+      last = p;
+    }
+    assert.ok(walked > 20 && last.there && last.x === 100 && !last.left, '走到自己的位置，站定後面向海');
+  }
+  for (let t = 0, n = 0; t < 13; t += DT) { const v = menuSwim(t + 0.001).dx - menuSwim(t).dx; if (Math.abs(v) > 1e-4) { n++; assert.equal(menuSwim(t).left, v < 0, `選單的教練第 ${t.toFixed(1)} 秒`); } if (t > 12.9) assert.ok(n > 300); }
+  const g = newGame([{ id: 'P0', name: 'a', ci: 0 }, { id: 'P1', name: 'b', ci: 1 }], -7), at = new Map<string, number>(); let steps = 0;
+  g.noSpawn = true;
+  while (g.ph === PH.ENTRY) {
+    stepGame(g, DT);
+    for (const [id, x, , , , state, face] of makeSnap(g).d) { if (state === 2 && x > (at.get(id) ?? x)) { steps++; assert.equal(face, 1, '走進水裡臉朝海'); } at.set(id, x); }
+  }
+  assert.ok(steps > 200, '有量到走路 ' + steps);
+});

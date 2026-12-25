@@ -331,6 +331,22 @@ try {
   await late2.goto(URL0 + '&room=' + code); await late2.fill('#inName', '阿新'); await late2.click('#btnJoin');
   await told(host, '阿新 加入了，下一支一起潛');
 
+  // ---- 岸潛的結算：走上岸的時候臉朝岸上（規格 3b）。兩邊都把這一局的成績當成岸潛重播一次，看真的畫出來的圖朝哪邊 ----
+  for (const [who, p] of [['房主', host], ['加入的人', guest]] as const) {
+    const seen = await p.evaluate(() => new Promise<{ x: number; right: boolean }[][]>(done => {
+      const { RES } = __dtg, { res, t0 } = RES, P = CanvasRenderingContext2D.prototype, draw = P.drawImage, tracks: { x: number; right: boolean }[][] = []; let n = 0;
+      RES.res = res.map(r => ({ ...r, out: false, log: { ...r.log, seed: -7 } })); RES.t0 = performance.now();
+      P.drawImage = function (this: CanvasRenderingContext2D, ...a: unknown[]) {   // 站著揮手的圖是 22×32 格；朝右的那一張最左邊是氣瓶，朝左的那一張最左邊是空的
+        const c = a[0] as HTMLCanvasElement;
+        if (c.width === 22 && c.height === 32) (tracks[n++] ??= []).push({ x: a[1] as number, right: c.getContext('2d')!.getImageData(0, 14, 1, 1).data[3] > 0 });
+        return (draw as (...b: unknown[]) => void).apply(this, a);
+      } as typeof draw;
+      const frame = () => { n = 0; if (performance.now() - RES.t0 < 3500) requestAnimationFrame(frame); else { P.drawImage = draw; RES.res = res; RES.t0 = t0; done(tracks); } };
+      requestAnimationFrame(frame);
+    }));
+    const walks = seen.slice(1).map(t => t.filter((q, i) => i > 0 && i < t.length - 1 && q.x < t[i - 1].x && t[i + 1].x < q.x)), ends = seen.slice(1).map(t => t[t.length - 1]);   // 第一個畫的是站著的教練
+    check(`岸潛結算：${who}看到每個人都臉朝岸上走上來，站定後面向海`, walks.length === 2 && walks.every(w => w.length > 3 && w.every(q => !q.right)) && ends.every(q => q.right), JSON.stringify(walks.map(w => [w.length, w.filter(q => q.right).length])));
+  }
   // 再潛一支；客人直接關掉分頁，房主名單會把他移除
   await host.click('#btnAgain');
   await guest.waitForSelector('#countN', { state: 'visible', timeout: 3000 });
