@@ -1,7 +1,7 @@
 {
   "name": "tiny_diver",
   "private": true,
-  "release": "2.0",
+  "release": "2.1",
   "engines": {
     "node": ">=26"
   },
