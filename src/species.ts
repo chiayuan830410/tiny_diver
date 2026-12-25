@@ -44,8 +44,8 @@ export interface Species {
   key: string;
   name: string;
   fine: number;                 // 罰金（千元）；0 代表摸了沒有分
-  hw: number; hh: number;       // 身體的半寬、半高（像素；主要的樣子的。每一隻實際的大小看牠抽到的樣子，記在 Creature 上）
-  looks: Look[];                // 牠的每個樣子（第一個是主要的樣子）；圖和大小從 art.ts 來
+  hw: number; hh: number;       // 身體的半寬、半高（像素；代表圖的。每一隻實際的大小看牠抽到的樣子，記在 Creature 上）
+  looks: Look[];                // 牠的每個樣子（第一個是代表圖）；圖和大小從 art.ts 來
   isProtected?: boolean;        // 保育類
   move: 'still' | 'hover' | 'cruise' | 'school';
   react: 'stay' | 'hide' | 'flee' | 'ink' | 'puff' | 'surface' | 'dive' | 'attack';

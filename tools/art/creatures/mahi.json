@@ -21,55 +21,9 @@
  ],
  "looks": [
   {
-   "id": "female",
-   "name": "雌魚（額頭較圓）",
-   "kind": "main",
-   "lengthCm": 100.0,
-   "rows": [
-    "......................dbddbddbddbddb......",
-    "yy...................ddddddddddddddd......",
-    "yyy.............ddddddbbbbbbbbbbbbbbbb....",
-    ".yyy.......dddddbbbbbbbbbbbbbbbbbbbbbbbb..",
-    "..yyy......bbbbbbbbbbbgggcggggggggggggbbb.",
-    "...yyy.bbbbggggggggggcgggggggcgggggggehggb",
-    "...yyyylllgllcllclllllllclllllllclllleelgg",
-    "....yyy...yyyyyyyyycyyyllllcllllllllllyydd",
-    "...yyy..........yyyyyyyyyyyyyyyyyccyyyyyy.",
-    "..yyy..................yyyyyyyycccyyyy....",
-    ".yyy.................yyyy......cc.........",
-    "yyy..............yyyyy....................",
-    "yy........................................"
-   ],
-   "pal": {
-    "b": "#2468c0",
-    "d": "#1a4688",
-    "g": "#48b478",
-    "l": "#a4d850",
-    "y": "#f4e04c",
-    "c": "#1c98d0",
-    "e": "#080808",
-    "h": "#ffffff"
-   },
-   "share": null,
-   "shareBasis": "none",
-   "region": "",
-   "note": "",
-   "cells": [
-    42,
-    13
-   ],
-   "gamePx": [
-    126,
-    39
-   ],
-   "hw": 63.0,
-   "hh": 19.5,
-   "floored": false
-  },
-  {
    "id": "main",
    "name": "雄魚（額頭高）",
-   "kind": "sex",
+   "kind": "main",
    "lengthCm": 100.0,
    "rows": [
     "............................dbddbddbddb...",
@@ -114,6 +68,52 @@
    "floored": false
   },
   {
+   "id": "female",
+   "name": "雌魚（額頭較圓）",
+   "kind": "sex",
+   "lengthCm": 100.0,
+   "rows": [
+    "......................dbddbddbddbddb......",
+    "yy...................ddddddddddddddd......",
+    "yyy.............ddddddbbbbbbbbbbbbbbbb....",
+    ".yyy.......dddddbbbbbbbbbbbbbbbbbbbbbbbb..",
+    "..yyy......bbbbbbbbbbbgggcggggggggggggbbb.",
+    "...yyy.bbbbggggggggggcgggggggcgggggggehggb",
+    "...yyyylllgllcllclllllllclllllllclllleelgg",
+    "....yyy...yyyyyyyyycyyyllllcllllllllllyydd",
+    "...yyy..........yyyyyyyyyyyyyyyyyccyyyyyy.",
+    "..yyy..................yyyyyyyycccyyyy....",
+    ".yyy.................yyyy......cc.........",
+    "yyy..............yyyyy....................",
+    "yy........................................"
+   ],
+   "pal": {
+    "b": "#2468c0",
+    "d": "#1a4688",
+    "g": "#48b478",
+    "l": "#a4d850",
+    "y": "#f4e04c",
+    "c": "#1c98d0",
+    "e": "#080808",
+    "h": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    42,
+    13
+   ],
+   "gamePx": [
+    126,
+    39
+   ],
+   "hw": 63.0,
+   "hh": 19.5,
+   "floored": false
+  },
+  {
    "id": "juvenile",
    "name": "幼魚（深淺橫帶）",
    "kind": "age",
@@ -151,7 +151,7 @@
   "https://fishbase.se/physiology/Coryphaena_hippurus",
   "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dolphinfish"
  ],
- "changed": "重畫：方額頭、藍背鰭從頭到尾、金綠身體。｜2026-12-25：主要樣子換成最常見的「雌魚（額頭較圓）」，原本的「雄魚（額頭高）」改成次要樣子（sex）；圖沒有重畫，樣子的 id 不變。",
+ "changed": "重畫：方額頭、藍背鰭從頭到尾、金綠身體。｜2026-12-25：主要樣子換成最常見的「雌魚（額頭較圓）」，原本的「雄魚（額頭高）」改成次要樣子（sex）；圖沒有重畫，樣子的 id 不變。｜2026-12-25 中午：代表圖換回「雄魚（額頭高）」，「雌魚（額頭較圓）」改記在樣子表的 commonLook（自然界最常見的樣子）。",
  "unsure": "來源只有體高的上限。",
  "skipped": []
 }

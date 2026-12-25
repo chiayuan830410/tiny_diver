@@ -89,7 +89,7 @@ test('物種資料：遊戲裡只有名單上的 200 種，每一種都有圖；
   for (const s of SPECIES) {
     for (const k of s.ride ?? []) assert.ok(k in SP, `${s.key} 吸附的 ${k} 不在名單裡`);
     for (const k of s.prey?.keys ?? []) assert.ok(k in SP, `${s.key} 吃的 ${k} 不在名單裡`);
-    assert.ok(s.looks.length >= 1 && s.looks[0].type === 'main', s.key + ' 第一個樣子是主要的樣子');
+    assert.ok(s.looks.length >= 1 && s.looks[0].type === 'main', s.key + ' 第一個樣子是代表圖');
     for (const L of s.looks) for (const r of L.rows) for (const ch of r) assert.ok(ch === '.' || L.pal[ch], `${s.key}/${L.id} 的圖用了沒有定義的顏色 ${ch}`);
   }
   assert.equal(SPECIES.filter(s => s.isProtected).every(s => s.fine === 300), true);
@@ -1261,23 +1261,25 @@ test('住在礁石洞裡的（爪哇裸胸鯙）：被摸原地縮回去；只�
   assert.ok(q.dead, '吃到了'); assert.ok(out > 4, '有離開洞 ' + out); assert.equal(c.st, 'idle'); assert.ok(Math.hypot(c.x - x0, c.y - y0) < 1.5, '回到洞口');
 });
 
-test('同一種有好幾個樣子：每一隻生成時照樣子表抽一個，表上沒有比例的只出現主要的樣子；晚上的樣子只在夜潛；受驚的樣子生成時不抽（規格 8.5）', async () => {
-  const { lookShares, pickLook } = await import('../dist/js/sim/looks.js' + V) as typeof import('../src/sim/looks.js');
-  const table = JSON.parse(readFileSync(new URL('../tools/looks/looks.json', import.meta.url), 'utf8')) as Record<string, Record<string, { type: string; share?: number; when?: string; state?: boolean }>>;
+test('同一種有好幾個樣子：每一隻生成時照樣子表抽一個，表上沒有比例的只出現最常見的樣子；晚上的樣子只在夜潛；受驚的樣子生成時不抽（規格 8.5）', async () => {
+  const { lookShares, pickLook, commonLook } = await import('../dist/js/sim/looks.js' + V) as typeof import('../src/sim/looks.js');
+  const table = JSON.parse(readFileSync(new URL('../tools/looks/looks.json', import.meta.url), 'utf8')) as Record<string, Record<string, { type: string; share?: number; when?: string; state?: boolean; common?: true }>>;
   for (const s of SPECIES) {   // 遊戲用的就是樣子表的內容；每一種在白天和夜潛的機率都加起來是 1
-    assert.deepEqual(s.looks.map(L => [L.id, L.type, L.share, L.when, L.state]), Object.entries(table[s.key]).map(([id, r]) => [id, r.type, r.share, r.when, r.state]), s.key + ' 的樣子跟樣子表一樣');
+    assert.deepEqual(s.looks.map(L => [L.id, L.type, L.share, L.when, L.state, L.common]), Object.entries(table[s.key]).map(([id, r]) => [id, r.type, r.share, r.when, r.state, r.common]), s.key + ' 的樣子跟樣子表一樣');
     for (const night of [false, true]) {
       const w = lookShares(s, night); assert.ok(Math.abs(w.reduce((a, b) => a + b, 0) - 1) < 1e-9, s.key);
       s.looks.forEach((L, i) => { if (L.state || (!night && L.when === 'night')) assert.equal(w[i], 0, `${s.key}/${L.id} 這時候不該出現`); });
-      if (!s.looks.some(L => L.share !== undefined) && !(night && s.looks.some(L => L.when === 'night'))) assert.equal(w[0], 1, s.key + ' 沒有比例資料：只出現主要的樣子');
+      if (!s.looks.some(L => L.share !== undefined) && !(night && s.looks.some(L => L.when === 'night'))) assert.equal(w[commonLook(s)], 1, s.key + ' 沒有比例資料：只出現最常見的樣子');
     }
   }
   // 規則本身用假的資料測（表的內容會跟著查證的結果改，不寫死在這裡）
   const fake = (looks: object[]) => ({ looks } as unknown as Species), sh = (looks: object[], night = false) => lookShares(fake(looks), night);
   assert.deepEqual(sh([{ type: 'main' }, { type: 'morph' }]), [1, 0], '另一個樣子還沒有比例：不出現');
   assert.deepEqual(sh([{ type: 'main', share: 0.31 }, { type: 'morph', share: 0.69 }, { type: 'morph' }]), [0.31, 0.69, 0], '表上有比例的照比例；沒寫的那一個不出現');
-  assert.deepEqual(sh([{ type: 'main' }, { type: 'sex', share: 0.12 }]), [0.88, 0.12], '主要的樣子沒寫比例：拿剩下的');
-  assert.deepEqual(sh([{ type: 'main', share: 0.2 }, { type: 'sex', share: 0.2 }]), [0.5, 0.5], '加起來不到 1：照比例放大');
+  assert.deepEqual(sh([{ type: 'main' }, { type: 'sex', share: 0.12 }]), [0.88, 0.12], '沒標最常見的就是代表圖：剩下的算給它');
+  assert.deepEqual(sh([{ type: 'main', share: 0.2 }, { type: 'sex', share: 0.2 }]), [0.8, 0.2], '加起來不到 1：剩下的算給最常見的樣子（沒標就是代表圖），不是照比例放大');
+  assert.deepEqual(sh([{ type: 'main', share: 0.25 }, { type: 'sex', share: 0.5, common: true }, { type: 'age' }]), [0.25, 0.75, 0], '最常見的不是代表圖：剩下的算給最常見的，代表圖不多拿');
+  assert.deepEqual(sh([{ type: 'main' }, { type: 'sex', common: true }]), [0, 1], '整種都沒有比例：只出現最常見的樣子，不出現代表圖');
   const N3 = [{ type: 'main' }, { type: 'morph', share: 0.4 }, { type: 'state', when: 'night' }, { type: 'state', state: true }];
   assert.deepEqual(sh(N3), [0.6, 0.4, 0, 0], '白天：晚上的樣子、暫時的狀態都不抽'); assert.deepEqual(sh(N3, true), [0, 0, 1, 0], '夜潛：有晚上的樣子就用它');
   assert.deepEqual(sh([{ type: 'main' }, { type: 'state', state: true }], true), [1, 0], '夜潛但沒有晚上的樣子：照白天的');
@@ -1290,6 +1292,32 @@ test('同一種有好幾個樣子：每一隻生成時照樣子表抽一個，�
   assert.equal(c.look, other); assert.equal(c.hw, sized.looks[other].hw); assert.equal(c.hh, sized.looks[other].hh, '每一隻的大小是牠那個樣子的');
   assert.equal(snapFor(g, makeSnap(g), 'P0').cr.find(q => q[0] === c.id)![6], other, '牠是哪個樣子跟著快照傳給玩家');
   for (const s of SPECIES) for (const L of s.looks) assert.equal(typeof (L.region ?? ''), 'string');   // 地區先帶著，還沒用到
+});
+
+test('代表圖和最常見的樣子分開：代表圖是比較漂亮的那一個，查不到比例時海裡出現最常見的（規格 8.5）', async () => {
+  const { pickLook, commonLook, REPRESENTATIVE } = await import('../dist/js/sim/looks.js' + V) as typeof import('../src/sim/looks.js');
+  const table = JSON.parse(readFileSync(new URL('../research/looks-nature/looks-table.json', import.meta.url), 'utf8')) as Record<string, { mainLook?: string; commonLook?: string }>;
+  const name = (key: string, i: number) => SPECIES[SP[key]].looks[i].name;
+  // 換回來的十種：[代表圖, 最常見的樣子]。這裡寫名字不寫代號，免得代號對了、圖卻是另一個
+  const TEN: Record<string, [string, string]> = {
+    mahi: ['雄魚（額頭高）', '雌魚（額頭較圓）'], bullethead: ['終期相雄魚', '初期相（雌魚）'], birdwrasse: ['雄魚（終相）', '雌魚（初期）'], coraltrout: ['橘紅色、滿身藍點', '橄欖褐型'],
+    i1_harlequin: ['粉紫斑型', '褐斑藍邊型'], i1_mimicoctopus: ['褐白橫紋', '平常的淺褐色'], i1_boxer: ['粉紅、黃、褐色塊', '白底橘斑'], i2_chocchip: ['紅褐色型', '淡黃褐色型'],
+    jelly: ['紫色生殖腺', '白色或透明生殖腺'], i3_mastigias: ['橄欖綠型', '金褐色型'],
+  };
+  for (const [key, want] of Object.entries(TEN)) assert.deepEqual([name(key, REPRESENTATIVE), name(key, commonLook(SPECIES[SP[key]]))], want, key);
+  // 每一種：代表圖是第一個；樣子表寫的代號都真的有圖，遊戲用的就是表上那一個
+  for (const s of SPECIES) {
+    const t = table[s.key] ?? {}, first = s.looks[REPRESENTATIVE];
+    assert.equal(first.type, 'main', s.key); if (t.mainLook) assert.equal(first.id, t.mainLook, s.key + ' 的代表圖');
+    if (t.commonLook) assert.ok(s.looks.some(L => L.id === t.commonLook), `${s.key} 的 commonLook ${t.commonLook} 沒有圖`);
+    assert.equal(s.looks[commonLook(s)].id, t.commonLook ?? first.id, s.key + ' 最常見的樣子');
+    assert.ok(s.looks.filter(L => L.common).length <= 1, s.key + ' 最常見的只有一個');
+  }
+  // 沒有比例的真實物種（曲紋唇魚、長硨磲蛤）：真的生成很多隻，只出現最常見的樣子
+  withSeed(7, () => { for (const key of ['napo', 'clam']) {
+    const s = SPECIES[SP[key]], g = mk(); assert.notEqual(commonLook(s), REPRESENTATIVE);
+    for (let i = 0; i < 50; i++) { assert.equal(pickLook(s, false), commonLook(s), key); assert.equal(addCreature(g, key, o(-100), o(100)).look, commonLook(s), key); }
+  } });
 });
 
 test('海龜的游泳動畫：每個樣子都有三格，游的時候照 滑翔 → 划水往上 → 滑翔 → 划水往下 輪，停著是滑翔那一格；身體的大小用滑翔那一格（規格 8.5）', async () => {

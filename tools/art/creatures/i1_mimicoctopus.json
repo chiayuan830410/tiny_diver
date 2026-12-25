@@ -21,43 +21,9 @@
  ],
  "looks": [
   {
-   "id": "plain-brown",
-   "name": "平常的淺褐色",
-   "kind": "main",
-   "lengthCm": 29.76,
-   "rows": [
-    "....n.n.....",
-    "...wkwkw....",
-    "....nwn.....",
-    ".nwnwnwnwnw.",
-    "nwn.wn.nw.wn",
-    "w..wn...wn.w"
-   ],
-   "pal": {
-    "n": "#a07c58",
-    "w": "#bc9870",
-    "k": "#0c0808"
-   },
-   "share": null,
-   "shareBasis": "none",
-   "region": "",
-   "note": "平常和覓食時的顏色；會跟褐白橫紋互換",
-   "cells": [
-    12,
-    6
-   ],
-   "gamePx": [
-    36,
-    18
-   ],
-   "hw": 18.0,
-   "hh": 9.0,
-   "floored": false
-  },
-  {
    "id": "main",
    "name": "褐白橫紋",
-   "kind": "morphs",
+   "kind": "main",
    "lengthCm": 29.76,
    "rows": [
     "....n.n.....",
@@ -87,13 +53,47 @@
    "hw": 18.0,
    "hh": 9.0,
    "floored": false
+  },
+  {
+   "id": "plain-brown",
+   "name": "平常的淺褐色",
+   "kind": "morphs",
+   "lengthCm": 29.76,
+   "rows": [
+    "....n.n.....",
+    "...wkwkw....",
+    "....nwn.....",
+    ".nwnwnwnwnw.",
+    "nwn.wn.nw.wn",
+    "w..wn...wn.w"
+   ],
+   "pal": {
+    "n": "#a07c58",
+    "w": "#bc9870",
+    "k": "#0c0808"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "平常和覓食時的顏色；會跟褐白橫紋互換",
+   "cells": [
+    12,
+    6
+   ],
+   "gamePx": [
+    36,
+    18
+   ],
+   "hw": 18.0,
+   "hh": 9.0,
+   "floored": false
   }
  ],
  "sources": [
   "https://dimensions.com/element/mimic-octopus-thaumoctopus-mimicus",
   "https://en.wikipedia.org/wiki/Mimic_octopus"
  ],
- "changed": "重畫：小小的頭、突起的眼睛、又長又細的條紋腕。多畫一個平常的淺褐色。｜2026-12-25：主要樣子換成最常見的「平常的淺褐色」，原本的「褐白橫紋」改成次要樣子（morphs）；圖沒有重畫，樣子的 id 不變。",
+ "changed": "重畫：小小的頭、突起的眼睛、又長又細的條紋腕。多畫一個平常的淺褐色。｜2026-12-25：主要樣子換成最常見的「平常的淺褐色」，原本的「褐白橫紋」改成次要樣子（morphs）；圖沒有重畫，樣子的 id 不變。｜2026-12-25 中午：代表圖換回「褐白橫紋」，「平常的淺褐色」改記在樣子表的 commonLook（自然界最常見的樣子）。",
  "unsure": "資料寫游動時也是褐白橫紋。長度 48 公分沒寫量法。",
  "skipped": []
 }
