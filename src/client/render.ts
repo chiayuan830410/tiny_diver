@@ -319,12 +319,11 @@ export function drawGame(now: number, dt: number): void {
   drawBackdrop(S.seed, S.night, cx, cy, W, H, t);   // 海、礁石、沙地
   openLow(0, W, H);   // 還沒重畫的背景：海床上長的東西、岸上、大地形的後層
   drawGrowth(ocx, ocy, t);
-  const sy = FLOOR - ocy;
   if (shore) drawBeach(ocx, ocy, t);
   const lms: Landmark[] = [], LW0 = Math.ceil(W / K) + 2;
-  for (let z = Math.floor((cx - o(200)) / ZONE); z <= Math.floor((cx + W + o(40)) / ZONE); z++) { const L = landmark(S.seed, z); if (L) { const x = L.x / K, w = L.w / K; if (x - ocx < LW0 + 20 && x + w - ocx > -20) lms.push({ ...L, x, w }); } }
-  for (const L of lms) drawLandmark(L, false, ocx, sy, t);
-  blitLow(0, rx, ry, shore ? 0 : Math.max(0, sy - TALLEST));   // 船潛的東西都在海床上，上面是空的（岸潛還有岸上的風景）
+  for (let z = Math.floor((cx - o(200)) / ZONE); z <= Math.floor((cx + W + o(40)) / ZONE); z++) { const L = landmark(S.seed, z); if (L) { const x = L.x / K, y = L.y / K, w = L.w / K; if (x - ocx < LW0 + 20 && x + w - ocx > -20) lms.push({ ...L, x, y, w }); } }
+  for (const L of lms) drawLandmark(L, false, ocx, ocy, t);
+  blitLow(0, rx, ry, shore ? 0 : Math.max(0, FLOOR - ocy - TALLEST));   // 船潛的東西都在海床上，上面是空的（岸潛還有岸上的風景）
 
   drawVision(cx, cy);
   drawCreatures(cx, cy, t, now);
@@ -336,7 +335,7 @@ export function drawGame(now: number, dt: number): void {
   drawDivers(cx, cy, t, fr);
 
   openLow(1, W, H);   // 前面的：大地形的前層（人游到後面就像鑽進去）、船
-  for (const L of lms) drawLandmark(L, true, ocx, sy, t);
+  for (const L of lms) drawLandmark(L, true, ocx, ocy, t);
   const bx = BOAT_X / K;
   if (!shore && bx + 40 - ocx > -10 && bx - 40 - ocx < LW0 && S.ph <= PH.BOTTOM) drawBoatAt(bx - 34 - ocx, -ocy, Math.floor(t * 2) % 2, false, t);        // 出發的船
   if (S.ph === PH.BOAT && !shore) drawBoatAt(pickupX() - ocx, -ocy, Math.floor(t * 3) % 2, S.sl > 0.2, t);                      // 來接人的船

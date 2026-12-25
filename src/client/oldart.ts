@@ -14,7 +14,7 @@ const COL = GCOL / K, CELLO = CELL / K, BEACH = BEACH_Y / K;
 const ghO = (x: number): number => gh(S.seed, x * K) / K, sandO = (x: number): number => sandY(S.seed, x * K) / K;
 const featO = (i: number) => { const F = feature(S.seed, i); return { k: F.k, x: F.x / K, hgt: F.hgt / K, gy: F.gy / K, v: F.v }; };
 const NIGHT_FIRES: [number, number][] = [[-146, 70], [-30, 34], [-118, 34]];   // 夜潛岸上的光源：營火、兩支火把（位置、亮的半徑）
-/** 大地形站的沙地在哪個高度（上一版的像素） */
+/** 船潛的沙地在哪個高度（上一版的像素） */
 export const FLOOR = Math.round(SAND_Y / K);
 /** 海床上的東西（大地形、礁石上的珊瑚）最高長到沙地上面多高（上一版的像素）：最高的是岩拱加上面的珊瑚 */
 export const TALLEST = 90;

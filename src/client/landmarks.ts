@@ -4,9 +4,9 @@ import { Landmark } from '../terrain.js';
 import { hash } from '../util.js';
 import { ctx } from './oldart.js';
 
-export function drawLandmark(L: Landmark, front: boolean, cx: number, sy: number, t: number): void {
-  const ox = L.x - cx;
-  const R = (x: number, y: number, w: number, h: number, c: string) => { ctx.fillStyle = c; ctx.fillRect(Math.round(ox + x), Math.round(sy + y), w, h); };
+export function drawLandmark(L: Landmark, front: boolean, cx: number, cy: number, t: number): void {
+  const ox = L.x - cx, oy = L.y - cy;
+  const R = (x: number, y: number, w: number, h: number, c: string) => { ctx.fillStyle = c; ctx.fillRect(Math.round(ox + x), Math.round(oy + y), w, h); };
   const DARK = 'rgba(4,10,22,.6)';
   if (L.type === 'rocks') {   // 上下兩層石頭夾出一條橫向的洞
     if (!front) {
