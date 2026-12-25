@@ -1697,6 +1697,20 @@ test('快照瘦身：照著收的人拼起來，畫面內的跟完整的一模�
   console.log(`      快照大小：完整 ${(full / n).toFixed(0)} → 瘦身 ${(slim / n).toFixed(0)} 字元（${(slim / full * 100).toFixed(0)}%）`);
 });
 
+test('房主算一拍、做好四個人的快照，要在一拍的時間（33 毫秒）裡做完，不然每秒算不到 30 拍、送不到 15 個快照（規格 1「更新頻率」）', async () => {
+  const { snapDelta, newMemo } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
+  const ids = ['H', 'P1', 'P2', 'P3'], g = newGame(ids.map((id, ci) => ({ id, name: id, ci })), 21), memos = ids.map(newMemo), took: number[] = [];
+  for (let i = 0; i < 30 * 30; i++) {
+    for (const d of g.divers.values()) if (d.lock <= 0) { d.x = g.coach.x - o(14); d.y = g.coach.y + o(2); }
+    const t = performance.now(); stepGame(g, DT);
+    const base = makeSnap(g); ids.forEach((id, k) => (k ? JSON.stringify(snapDelta(g, base, id, memos[k])) : snapFor(g, base, id)));
+    took.push(performance.now() - t);
+  }
+  assert.deepEqual([Math.round(1000 / R.TICK_MS), Math.round(1000 / R.TICK_MS / R.NET_EVERY)], [30, 15], '每秒算 30 拍、送 15 個快照');
+  const mid = took.sort((a, b) => a - b)[took.length >> 1];   // 用中位數：機器忙的時候，有些拍會被別的程式插隊
+  assert.ok(mid < R.TICK_MS, `一拍的中位數 ${mid.toFixed(1)} 毫秒`);
+});
+
 test('岸潛 50 bar 以下還有人離太遠：教練把整團抓成一串拖回岸邊才放；離教練遠不再罰錢（規格 6、7）', async () => {
   const { shoreExitX } = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
   terrainLab.leftBare = false;

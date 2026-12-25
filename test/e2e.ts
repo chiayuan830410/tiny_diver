@@ -99,36 +99,75 @@ try {
   await host.screenshot({ path: '/tmp/e2e_entry.png' });
 
   const gid = await guest.evaluate(() => __dtg.S.myId);
-  const x0 = await host.evaluate(id => __dtg.HOST.g.divers.get(id)!.x, gid);
-  await guest.keyboard.down('KeyD'); await guest.keyboard.down('KeyS'); await guest.waitForTimeout(1500); await guest.keyboard.up('KeyD'); await guest.keyboard.up('KeyS');
+  const [x0, swim0] = await host.evaluate(id => [__dtg.HOST.g.divers.get(id)!.x, __dtg.HOST.g.time], gid);
+  await guest.keyboard.down('KeyD'); await guest.keyboard.down('KeyS');
+  const swam = await host.waitForFunction(([id, x, y]) => { const g = __dtg.HOST.g, d = g.divers.get(id)!; return d.x > x && d.y > y && g.time; }, [gid, x0 + o(40), o(40)] as const, { timeout: 15000 }).then(h => h.jsonValue(), () => Infinity) as number;
+  await guest.keyboard.up('KeyD'); await guest.keyboard.up('KeyS');
   const p1 = await host.evaluate(id => { const d = __dtg.HOST.g.divers.get(id)!; return [d.x, d.y]; }, gid);
-  check('客人按鍵，房主那邊的潛水員跟著動', p1[0] > x0 + o(40) && p1[1] > o(40), JSON.stringify([x0, p1]));
+  check('客人按鍵，房主那邊的潛水員跟著動（遊戲時間 2 秒內斜著游 40 像素遠）', swam - swim0 < 2, JSON.stringify([x0, swim0, swam, p1]));   // 看遊戲時間：機器忙的時候房主一拍最多只算 0.1 秒，遊戲走得比時鐘慢
   const seen = await guest.evaluate(id => { const d = __dtg.S.divers.get(id)!; return [d.x, d.y]; }, gid);
   check('客人收到自己的新位置', Math.abs(seen[0] - p1[0]) < o(12));
   // 連線優化（規格 1）：兩條通道、連線診斷、自己先動
-  await guest.waitForTimeout(1500);
-  const net = await guest.evaluate(() => ({ fast: !!__dtg.NET.fast?.open, max: __dtg.NET.fast?.dataChannel?.maxRetransmits, ord: __dtg.NET.fast?.dataChannel?.ordered, txt: document.querySelector('#net')!.textContent, n: __dtg.S.net }));
+  // 機器忙的時候瀏覽器的計時器會少響，每秒算幾拍、送幾個快照都跟著變少，那不是連線壞了。所以不看「每秒幾個」，看同一段時間裡房主算了幾拍、送了幾個、客人收到幾個（規格 1「更新頻率」）。
+  // 每秒結算連線診斷時（buf 是最後一個寫的）記一筆；beats 是同一個網頁裡另外放一個每秒 30 次的計時器響了幾次：機器再忙，房主的拍數也要跟它差不多
+  for (const p of [host, guest]) await p.evaluate(() => {
+    const { S, NET, HOST } = __dtg, log: NetLog[] = window.__net = []; let beats = 0, buf = 0;
+    setInterval(() => { beats++; }, 1000 / 30);
+    Object.defineProperty(S.net, 'buf', { get: () => buf, set: (v: number) => { buf = v; log.push({ t: performance.now(), beats, ticks: HOST.tick, sent: [...NET.conns.values()][0]?._memo.n ?? 0, skip: S.net.skip, hz: S.net.hz, got: S.snapN - S.net.lost + S.net.late }); } });
+  });
+  /** 從現在起 n 個完整的結算秒：每一秒裡各多了多少 */
+  const seconds = async (p: typeof host, n: number) => {
+    const from = await p.evaluate(() => window.__net!.length);
+    await p.waitForFunction(k => window.__net!.length > k, from + n, { timeout: 30000 });
+    const log = (await p.evaluate(() => window.__net))!.slice(from, from + n + 1);
+    return log.slice(1).map((b, i) => { const a = log[i]; return { ms: b.t - a.t, beats: b.beats - a.beats, ticks: b.ticks - a.ticks, sent: b.sent - a.sent, skip: b.skip, hz: b.hz, got: b.got - a.got }; });
+  };
+  type Second = Awaited<ReturnType<typeof seconds>>[number];
+  const sum = (a: Second[], k: keyof Second) => a.reduce((t, r) => t + r[k], 0);
+  /** 每 2 拍至少輪到一次（送出去，或因為積壓略過）、每秒不超過 15 個 */
+  const paced = (a: Second[]) => a.every(r => r.sent + r.skip >= Math.floor(r.ticks / 2)) && sum(a, 'sent') + sum(a, 'skip') <= sum(a, 'ms') / 1000 * 15.2 + 2;
+  /** 客人收到房主到現在為止送的（最後一個剛好掉了的話，等到比它新的） */
+  const caughtUp = async () => { const sent = await host.evaluate(() => [...__dtg.NET.conns.values()][0]._memo.n as number); return guest.waitForFunction(n => __dtg.S.snapN >= n, sent - 1, { timeout: 5000 }).then(() => true, () => false); };
+  /** 假裝房主那條通道塞住了／通了 */
+  const jam = (on: boolean) => host.evaluate(on => { for (const c of __dtg.NET.fasts.values()) if (on) Object.defineProperty(c.dataChannel, 'bufferedAmount', { get: () => 99999, configurable: true }); else delete c.dataChannel.bufferedAmount; }, on);
+  const missing = () => guest.evaluate(() => [__dtg.S.snapN, __dtg.S.net.lost - __dtg.S.net.late]);
+
+  const net = await guest.evaluate(() => ({ fast: !!__dtg.NET.fast?.open, max: __dtg.NET.fast?.dataChannel?.maxRetransmits, ord: __dtg.NET.fast?.dataChannel?.ordered }));
   check('快通道開著，而且是不照順序、不重傳的', net.fast && net.max === 0 && net.ord === false, JSON.stringify([net.fast, net.max, net.ord]));
-  check('客人的連線診斷有數字（延遲、每秒快照數）', /延遲 \d+ ms｜快照 1[0-9]\/s/.test(net.txt) && net.txt.includes('快通道'), net.txt);
-  await guest.waitForTimeout(2500); check('診斷列寫出線路是直連還是中繼', /｜直連（線路 \d+ ms）/.test((await guest.textContent('#net'))!), (await guest.textContent('#net'))!);
+  const miss0 = await missing(), run = await seconds(host, 3), arrived = await caughtUp(), miss1 = await missing();
+  check('房主每秒算 30 拍（跟同一個網頁裡每秒響 30 次的計時器比）', sum(run, 'ticks') >= sum(run, 'beats') * 0.9 - 2, JSON.stringify(run));
+  check('房主每 2 拍送一次快照', paced(run) && sum(run, 'sent') > 0, JSON.stringify(run));
+  check('房主送的快照客人都收得到（最多掉一成）', arrived && miss1[0] > miss0[0] && miss1[1] - miss0[1] <= (miss1[0] - miss0[0]) * 0.1, JSON.stringify([arrived, miss0, miss1]));
+  const heard = await seconds(guest, 3), hud = await guest.evaluate(() => new Promise<[string, number]>(done => requestAnimationFrame(() => done([document.querySelector('#net')!.textContent!, __dtg.S.net.hz]))));
+  check('客人的連線診斷有數字（延遲、每秒快照數），快照數就是那一秒真的收到的', heard.every(r => r.hz === r.got && r.got > 0) && /延遲 \d+ ms｜/.test(hud[0]) && hud[0].includes(`｜快照 ${hud[1]}/s｜`) && hud[0].includes('快通道'), JSON.stringify([heard, hud]));
+  check('診斷列寫出線路是直連還是中繼', await guest.waitForFunction(() => /｜直連（線路 \d+ ms）/.test(document.querySelector('#net')!.textContent!), null, { timeout: 10000 }).then(() => true, () => false), (await guest.textContent('#net'))!);
   // 積壓就不送：假裝房主那條通道塞住了，房主應該停送快照；通了再恢復
-  await host.evaluate(() => { for (const c of __dtg.NET.fasts.values()) Object.defineProperty(c.dataChannel, 'bufferedAmount', { get: () => 99999, configurable: true }); });
-  await guest.waitForTimeout(2300); const jam = await guest.evaluate(() => __dtg.S.net.hz), jamHost = (await host.textContent('#net'))!;
-  await host.evaluate(() => { for (const c of __dtg.NET.fasts.values()) delete c.dataChannel.bufferedAmount; });
-  await guest.waitForTimeout(2300); const clear = await guest.evaluate(() => __dtg.S.net.hz);
-  check('通道塞住時房主不再往後面排快照，通了就恢復', jam <= 1 && clear >= 10 && /略過 1[0-9]\/s/.test(jamHost), JSON.stringify([jam, clear, jamHost]));
+  await jam(true); const stuck = await seconds(host, 2), jamHost = (await host.textContent('#net'))!, silent = await guest.waitForFunction(() => __dtg.S.net.hz === 0, null, { timeout: 5000 }).then(() => true, () => false);
+  await jam(false); const flows = await seconds(host, 2), resumed = await caughtUp();
+  check('通道塞住時房主不再往後面排快照，通了就恢復', sum(stuck, 'sent') === 0 && paced(stuck) && silent && /略過 [1-9]\d*\/s/.test(jamHost) && paced(flows) && sum(flows, 'sent') > sum(flows, 'skip') && resumed, JSON.stringify([stuck, silent, jamHost, flows, resumed]));
   check('房主的連線診斷', /房主｜畫面 \d+ fps｜1 人/.test((await host.textContent('#net'))!), (await host.textContent('#net'))!);
   const drawn = () => guest.evaluate(id => { const d = __dtg.S.divers.get(id)!; return [d.rx, d.ry, d.x, d.y]; }, gid);
-  const before = await drawn(); await guest.keyboard.down('KeyA'); await guest.waitForTimeout(60); const soon = await drawn();
-  check('自己先動：按下去 60 毫秒內畫面上的自己就動了', before[0] - soon[0] > o(1), JSON.stringify([before, soon]));
+  // 自己先動：按下去之後畫的第一幀就要動，而且這時候房主的快照一個都不送，會動只可能是本地算的。不用「幾毫秒內」：機器忙的時候一幀就可能超過
+  const press = async (key: string) => {
+    await jam(true); await caughtUp();
+    await guest.evaluate(([id, key]) => new Promise<void>(ready => { window.__press = new Promise(done => {
+      let last: [number, number, number] | undefined, down = false; addEventListener('keydown', e => { down ||= e.code === key; });
+      const look = (now: number): void => { const d = __dtg.S.divers.get(id)!, cur: [number, number, number] = [now, d.rx, d.ch]; if (last && down) return done([last, cur]); last = cur; ready(); requestAnimationFrame(look); }; requestAnimationFrame(look);
+    }); }), [gid, key]);
+    await guest.keyboard.down(key); const [a, b] = (await guest.evaluate(() => window.__press))!;
+    await jam(false);
+    return { dt: Math.min((b[0] - a[0]) / 1000, 0.1), left: a[1] - b[1], from: a[2], ch: b[2] };   // 一幀最多算 0.1 秒（main.ts）
+  };
+  const go = await press('KeyA');
+  check('自己先動：按下去的下一幀，畫面上的自己就照游速動了（不等房主）', Math.abs(go.left / (RULES.DIVER_SPEED * go.dt) - 1) < 0.1, JSON.stringify(go));
   await guest.waitForTimeout(900); await guest.keyboard.up('KeyA'); await guest.waitForTimeout(700);
   await host.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id)!; g.cr = g.cr.filter(c => Math.abs(c.x - d.x) - c.vw > __dtg.rules.o(80)); }, gid);   // 這次伸手只看動作，不要真的摸到東西
-  await guest.keyboard.down('Space'); await guest.waitForTimeout(60); const ch1 = await guest.evaluate(id => __dtg.S.divers.get(id)!.ch, gid);
+  const hold = await press('Space');
   await guest.waitForTimeout(500); await guest.keyboard.up('Space');
   // 伸手的動作只有零點幾秒：每一幀都看，看到「蓄力歸零、手伸出去」就算（原本固定等 80 毫秒才看一次，機器忙的時候那一幀還沒畫到，或已經收回去）
   const arm = await guest.evaluate(id => new Promise<[number, number]>(done => { const t0 = performance.now(); const look = () => { const d = __dtg.S.divers.get(id)!; if ((d.ch === 0 && d.ext > __dtg.rules.o(2)) || performance.now() - t0 > 1500) done([d.ch, d.ext]); else requestAnimationFrame(look); }; look(); }), gid);
-  check('蓄力條本地先動：按下去 60 毫秒內開始蓄', ch1 > 0, String(ch1)); check('放開馬上伸手（蓄力歸零、手伸出去）', arm[0] === 0 && arm[1] > o(2), JSON.stringify(arm));
-  await guest.waitForTimeout(600);
+  check('蓄力條本地先動：按下去的下一幀就開始蓄（不等房主）', hold.from === 0 && Math.abs(hold.ch - hold.dt / RULES.CHARGE_T) < 0.005, JSON.stringify(hold)); check('放開馬上伸手（蓄力歸零、手伸出去）', arm[0] === 0 && arm[1] > o(2), JSON.stringify(arm));
+  await guest.waitForFunction(n => __dtg.S.snapN >= n, await guest.evaluate(() => __dtg.S.snapN) + 20, { timeout: 20000 });   // 每個快照修正 15%：等的是 20 個快照，不是幾毫秒
   const after = await drawn(), hp = await host.evaluate(id => { const d = __dtg.HOST.g.divers.get(id)!; return [d.x, d.y]; }, gid);
   check('停下來之後，畫面上的位置和房主算的一樣', Math.hypot(after[0] - hp[0], after[1] - hp[1]) < o(3), JSON.stringify([after, hp]));
 
