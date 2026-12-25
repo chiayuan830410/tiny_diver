@@ -249,6 +249,18 @@ test('玫瑰毒鮋不吃三斑圓雀鯛和尾斑鈍鰕虎（來源沒有點名�
   assert.equal(eats('lion', 'domino'), true, '魔鬼蓑鮋會吃');
 });
 
+test('綠擬鱗魨不吃藍指海星（來源點名的海星只有棘冠海星）；刺冠海膽和棘冠海星照舊會吃（規格 8.4 大魚吃小魚）', () => {
+  // 獵物一直停在牠嘴前（牠衝過來時停著不動），看 8 秒內有沒有被吃掉
+  const eats = (key: string, food: string) => {
+    const g = mk(); const d = me(g); d.x = -o(400); d.y = S - o(60); g.coach.x = -o(900);
+    const c = addCreature(g, key, o(-180), S - Math.ceil(SPECIES[SP[key]].hh)), q = addCreature(g, food, c.x + c.hw + 4, c.y); let x = q.x, y = q.y;
+    c.pcd = 0; run(g, 8, () => { d.x = c.x - o(220); d.y = S - o(60); if (q.dead) return; if (c.st !== 'hunt') { x = c.x + c.hw + 4; y = c.y; } q.x = x; q.y = y; q.vx = q.vy = 0; q.st = 'idle'; });
+    return !!q.dead;
+  };
+  assert.equal(eats('titan', 'star'), false, '藍指海星停在嘴前也還在');
+  for (const food of ['urchin', 'cots']) assert.equal(eats('titan', food), true, SPECIES[SP[food]].name + '照舊會被吃');
+});
+
 test('棘冠海星白天多半躲著：白天看得到的大約是夜潛的四分之一（規格 8.3）', () => {
   const N = 400, n = [0, 0];
   for (let k = 0; k < N; k++) for (const night of [false, true]) {
