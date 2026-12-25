@@ -24,45 +24,9 @@
  },
  "looks": [
   {
-   "id": "orange",
-   "name": "白底橘斑",
-   "kind": "main",
-   "lengthCm": 1.55,
-   "rows": [
-    "c.c..c.c",
-    "ccc..ccc",
-    ".nkyykn.",
-    ".pypnyp.",
-    ".nynpyn.",
-    "n.n..n.n"
-   ],
-   "pal": {
-    "c": "#fff8e4",
-    "n": "#6c4030",
-    "p": "#f08a38",
-    "y": "#fbf4e8",
-    "k": "#15151c"
-   },
-   "cells": [
-    8,
-    6
-   ],
-   "gamePx": [
-    24,
-    18
-   ],
-   "floored": true,
-   "hw": 12.0,
-   "hh": 9.0,
-   "share": null,
-   "shareBasis": "none",
-   "region": "",
-   "note": ""
-  },
-  {
    "id": "main",
    "name": "粉紅、黃、褐色塊",
-   "kind": "morphs",
+   "kind": "main",
    "lengthCm": 1.55,
    "rows": [
     "c.c..c.c",
@@ -94,6 +58,42 @@
    "shareBasis": "none",
    "region": "",
    "note": ""
+  },
+  {
+   "id": "orange",
+   "name": "白底橘斑",
+   "kind": "morphs",
+   "lengthCm": 1.55,
+   "rows": [
+    "c.c..c.c",
+    "ccc..ccc",
+    ".nkyykn.",
+    ".pypnyp.",
+    ".nynpyn.",
+    "n.n..n.n"
+   ],
+   "pal": {
+    "c": "#fff8e4",
+    "n": "#6c4030",
+    "p": "#f08a38",
+    "y": "#fbf4e8",
+    "k": "#15151c"
+   },
+   "cells": [
+    8,
+    6
+   ],
+   "gamePx": [
+    24,
+    18
+   ],
+   "floored": true,
+   "hw": 12.0,
+   "hh": 9.0,
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": ""
   }
  ],
  "sources": [
@@ -105,7 +105,7 @@
   "https://aquariumofpacific.org/onlinelearningcenter/species/pom_pom_crab",
   "https://www.surg.org.au/species/lybia-tessellata-latreille-1812/"
  ],
- "changed": "正面看：兩隻螯各舉一朵奶白色海葵，殼上粉紅、黃、褐的色塊。｜2026-12-25：主要樣子換成最常見的「白底橘斑」，原本的「粉紅、黃、褐色塊」改成次要樣子（morphs）；圖沒有重畫，樣子的 id 不變。",
+ "changed": "正面看：兩隻螯各舉一朵奶白色海葵，殼上粉紅、黃、褐的色塊。｜2026-12-25：主要樣子換成最常見的「白底橘斑」，原本的「粉紅、黃、褐色塊」改成次要樣子（morphs）；圖沒有重畫，樣子的 id 不變。｜2026-12-25 中午：代表圖換回「粉紅、黃、褐色塊」，「白底橘斑」改記在樣子表的 commonLook（自然界最常見的樣子）。",
  "unsure": "從正面看到的高度沒有來源，是估計。",
  "skipped": []
 }

@@ -9,6 +9,7 @@ import { isTouch } from './input.js';
 import { sfx, stopBoat, stopDpvMusic } from './audio.js';
 import { clearLabels, resize } from './view.js';
 import { lookSprites } from './sprites.js';
+import { REPRESENTATIVE } from '../sim/looks.js';
 import { RES } from './scenes.js';
 
 type Screen = 'scrMenu' | 'scrLobby' | 'scrResult' | null;
@@ -130,7 +131,7 @@ function renderDex(thisGame: string[]): void {
 const dexNo = () => new Map(SPECIES.filter(s => !s.parked).map((s, i) => [s.key, i + 1]));
 /** 圖鑑的一格：編號、圖、名字。圖最大放到 maxW × maxH */
 function dexCell(key: string, no: number, got: boolean, maxSc = 2, maxW = 50, maxH = 22): HTMLElement {
-  const i = SPECIES.findIndex(s => s.key === key), sp = lookSprites(i, 0)[0];   // 圖鑑放主要的樣子
+  const i = SPECIES.findIndex(s => s.key === key), sp = lookSprites(i, REPRESENTATIVE)[0];   // 一張圖代表一種的地方都走這裡
   const cvs = document.createElement('canvas'), sc = Math.min(maxSc, maxH / sp.h, maxW / sp.w);
   cvs.width = sp.w; cvs.height = sp.h; cvs.style.width = Math.round(sp.w * sc) + 'px'; cvs.style.height = Math.round(sp.h * sc) + 'px';
   const x = cvs.getContext('2d')!;

@@ -17,47 +17,9 @@
  },
  "looks": [
   {
-   "id": "olive-brown",
-   "name": "橄欖褐型",
-   "kind": "main",
-   "lengthCm": 43,
-   "rows": [
-    "......dddddddd....",
-    "dd..aabaaabaaaa...",
-    "dddbaaaabaaabkwa..",
-    ".ddaabaaaabaakkaa.",
-    "ddabaaabaaabaaaall",
-    "dd..abaaaballlll..",
-    ".....ddd....dd...."
-   ],
-   "pal": {
-    "a": "#8c8854",
-    "d": "#625e3a",
-    "b": "#58b4ff",
-    "l": "#c4bc98",
-    "k": "#0c0808",
-    "w": "#ffffff"
-   },
-   "share": null,
-   "shareBasis": "none",
-   "region": "",
-   "note": "",
-   "cells": [
-    18,
-    7
-   ],
-   "gamePx": [
-    54,
-    21
-   ],
-   "hw": 27.0,
-   "hh": 10.5,
-   "floored": false
-  },
-  {
    "id": "main",
    "name": "橘紅色、滿身藍點",
-   "kind": "morphs",
+   "kind": "main",
    "lengthCm": 43,
    "rows": [
     "......dddddddd....",
@@ -91,13 +53,51 @@
    "hw": 27.0,
    "hh": 10.5,
    "floored": false
+  },
+  {
+   "id": "olive-brown",
+   "name": "橄欖褐型",
+   "kind": "morphs",
+   "lengthCm": 43,
+   "rows": [
+    "......dddddddd....",
+    "dd..aabaaabaaaa...",
+    "dddbaaaabaaabkwa..",
+    ".ddaabaaaabaakkaa.",
+    "ddabaaabaaabaaaall",
+    "dd..abaaaballlll..",
+    ".....ddd....dd...."
+   ],
+   "pal": {
+    "a": "#8c8854",
+    "d": "#625e3a",
+    "b": "#58b4ff",
+    "l": "#c4bc98",
+    "k": "#0c0808",
+    "w": "#ffffff"
+   },
+   "share": null,
+   "shareBasis": "none",
+   "region": "",
+   "note": "",
+   "cells": [
+    18,
+    7
+   ],
+   "gamePx": [
+    54,
+    21
+   ],
+   "hw": 27.0,
+   "hh": 10.5,
+   "floored": false
   }
  ],
  "sources": [
   "https://www.fishbase.se/summary/Plectropomus-leopardus.html",
   "https://fishesofaustralia.net.au/home/species/4518"
  ],
- "changed": "體長修正後重畫：35.0 公分／15 格 → 43 公分／18 格。標準體長 35 換成全長 43。（前一版的說明：重畫：身體瘦長、藍點錯開、淡色下巴。）｜2026-12-25：主要樣子換成最常見的「橄欖褐型」，原本的「橘紅色、滿身藍點」改成次要樣子（morphs）；圖沒有重畫，樣子的 id 不變。",
+ "changed": "體長修正後重畫：35.0 公分／15 格 → 43 公分／18 格。標準體長 35 換成全長 43。（前一版的說明：重畫：身體瘦長、藍點錯開、淡色下巴。）｜2026-12-25：主要樣子換成最常見的「橄欖褐型」，原本的「橘紅色、滿身藍點」改成次要樣子（morphs）；圖沒有重畫，樣子的 id 不變。｜2026-12-25 中午：代表圖換回「橘紅色、滿身藍點」，「橄欖褐型」改記在樣子表的 commonLook（自然界最常見的樣子）。",
  "unsure": "43 公分是由常見標準體長 35 換算的全長。藍點真實很小，一格已經偏大。",
  "skipped": [
   {

@@ -199,10 +199,7 @@
     "flags": {}
    }
   },
-  "flags": {
-   "mainShouldBe": "initial-female",
-   "mainShouldBeFrom": "同一條規則推到的，沒有點名，等確認"
-  },
+  "flags": {},
   "spawn": {
    "weights": {
     "main": 0.285,
@@ -214,7 +211,8 @@
    "sum": 1.0,
    "remainder": 0.0
   },
-  "mainLook": "main"
+  "mainLook": "main",
+  "commonLook": "initial-female"
  },
  "birdwrasse": {
   "name": "雜色尖嘴魚",
@@ -282,7 +280,8 @@
    "sum": 1.0,
    "remainder": 0.0
   },
-  "mainLook": "female"
+  "mainLook": "main",
+  "commonLook": "female"
  },
  "blotchedray": {
   "name": "邁氏擬條尾魟",
@@ -793,7 +792,7 @@
      "year": "1996–1997"
     },
     "confidence": "推算，不是直接數到的",
-    "note": "由雌雄比扣掉初期相雄魚推算，把初期相都當成熟所以偏高。主圖現在是少數那一型",
+    "note": "由雌雄比扣掉初期相雄魚推算，把初期相都當成熟所以偏高",
     "sources": [
      "https://researchonline.jcu.edu.au/13858/1/13858_Gust_2004.pdf",
      "https://researchonline.jcu.edu.au/41171/1/41171-taylor-2015-thesis.pdf"
@@ -812,7 +811,8 @@
    "sum": 1.0,
    "remainder": 0.0
   },
-  "mainLook": "initial"
+  "mainLook": "main",
+  "commonLook": "initial"
  },
  "bump": {
   "name": "隆頭鸚哥魚",
@@ -1014,8 +1014,6 @@
    }
   },
   "flags": {
-   "mainShouldBe": "brown",
-   "mainShouldBeFrom": "同一條規則推到的，沒有點名，等確認",
    "decisionPending": [
     "這份資料裡 10 公分以上都沒有藍色；遊戲畫 25 公分，照體長規則只會出褐色型"
    ]
@@ -1027,7 +1025,8 @@
    "sum": 1.0,
    "remainder": 0.0
   },
-  "mainLook": "main"
+  "mainLook": "main",
+  "commonLook": "brown"
  },
  "clarkii": {
   "name": "克氏雙鋸魚",
@@ -1449,7 +1448,7 @@
      "year": null
     },
     "confidence": "照片抽樣，量級參考（n＝18）",
-    "note": "主圖應該換成這一型；含暗紅褐和灰的",
+    "note": "含暗紅褐和灰的",
     "sources": [
      "https://fishpix.kahaku.go.jp/fishimage-e/search?START=21&SPECIES=Plectropomus+leopardus",
      "https://www.pref.okinawa.jp/fish/kenkyu/jigyohokoku-data/jihour01/R01_14.pdf",
@@ -1494,7 +1493,8 @@
    "sum": 1.0,
    "remainder": 0.0
   },
-  "mainLook": "olive-brown"
+  "mainLook": "main",
+  "commonLook": "olive-brown"
  },
  "cornet": {
   "name": "康氏馬鞭魚",
@@ -1642,7 +1642,7 @@
   },
   "flags": {
    "decisionPending": [
-    "離台灣最近的描述是灰藍底、暗紅黑斑，圖補了，但沒有比例，先不出現；要不要當主圖還沒決定"
+    "離台灣最近的描述是灰藍底、暗紅黑斑，圖補了，但沒有比例，先不出現；要不要當代表圖還沒決定"
    ]
   },
   "spawn": {
@@ -1727,7 +1727,7 @@
   },
   "flags": {
    "decisionPending": [
-    "橄欖 5／10、黃 4／10，差一隻，沒有標成要換主圖"
+    "橄欖 5／10、黃 4／10，差一隻，commonLook 先不填"
    ]
   },
   "spawn": {
@@ -2694,11 +2694,11 @@
   },
   "flags": {
    "decisionPending": [
-    "顏色照背景決定；背景還不能決定顏色之前只出主要樣子，但照片裡最多的是白、灰、淡紫型"
+    "顏色照背景決定；背景還不能決定顏色之前只出代表圖的樣子，但照片裡最多的是白、灰、淡紫型"
    ]
   },
   "spawn": {
-   "byRule": "照背景：停在什麼顏色上就慢慢變成什麼顏色；背景還不能決定顏色之前只出主要樣子"
+   "byRule": "照背景：停在什麼顏色上就慢慢變成什麼顏色；背景還不能決定顏色之前只出代表圖的樣子"
   },
   "sumCheck": {
    "sum": null,
@@ -3019,7 +3019,7 @@
    "sum": null,
    "remainder": null,
    "remainderTo": "main",
-   "note": "兩個樣子都沒有比例，只出主要樣子"
+   "note": "兩個樣子都沒有比例，只出代表圖的樣子"
   },
   "mainLook": "main"
  },
@@ -3460,7 +3460,7 @@
    "sum": 0.92,
    "remainder": 0.08,
    "remainderTo": "main",
-   "note": "兩張圖合計 92%，其餘是正在轉變的中間型，沒有體長來源所以沒畫；由主圖頂替"
+   "note": "兩張圖合計 92%，其餘是正在轉變的中間型，沒有體長來源所以沒畫；由最常見的樣子頂替"
   },
   "mainLook": "main"
  },
@@ -3600,11 +3600,10 @@
    }
   },
   "flags": {
-   "mainShouldBe": "black-speckled",
-   "mainShouldBeFrom": "同一條規則推到的，沒有點名，等確認",
    "decisionPending": [
     "長紅藻的殼要不要改成疊在別的樣子上的效果",
-    "顏色的比例只有 13 張模糊的照片"
+    "顏色的比例只有 13 張模糊的照片",
+    "最常見的黑底散斑只有照片抽樣，commonLook 先不填"
    ]
   },
   "spawn": {
@@ -3743,7 +3742,7 @@
   },
   "flags": {
    "decisionPending": [
-    "主圖不能換：要先看 Nishiwaki 1959 圖 19，確認第 1 級是不是最深色的"
+    "commonLook 記黑腹型，但要看 Nishiwaki 1959 圖 19，確認第 1 級是不是最深色的"
    ]
   },
   "spawn": {
@@ -3756,7 +3755,8 @@
    "sum": 1.0,
    "remainder": 0.0
   },
-  "mainLook": "main"
+  "mainLook": "main",
+  "commonLook": "black"
  },
  "i1_boxer": {
   "name": "花紋細螯蟹",
@@ -3816,7 +3816,8 @@
    "sum": 1.0,
    "remainder": 0.0
   },
-  "mainLook": "orange"
+  "mainLook": "main",
+  "commonLook": "orange"
  },
  "i1_emperorshrimp": {
   "name": "象鼻岩蝦",
@@ -4047,7 +4048,8 @@
    "sum": 1.0,
    "remainder": 0.0
   },
-  "mainLook": "brown"
+  "mainLook": "main",
+  "commonLook": "brown"
  },
  "i1_mimicoctopus": {
   "name": "擬態章魚",
@@ -4104,7 +4106,8 @@
    "sum": 1,
    "remainder": 0
   },
-  "mainLook": "plain-brown"
+  "mainLook": "main",
+  "commonLook": "plain-brown"
  },
  "i1_porcelain": {
   "name": "紅斑新岩瓷蟹",
@@ -4249,7 +4252,8 @@
    "sum": 1.0,
    "remainder": 0.0
   },
-  "mainLook": "tan"
+  "mainLook": "main",
+  "commonLook": "tan"
  },
  "i2_cushion": {
   "name": "麵包海星",
@@ -4345,7 +4349,7 @@
   },
   "flags": {
    "decisionPending": [
-    "綠褐 7、橘褐 4，樣本太小，沒有標成要換主圖"
+    "綠褐 7、橘褐 4，樣本小；commonLook 記綠褐"
    ]
   },
   "spawn": {
@@ -4358,9 +4362,10 @@
   "sumCheck": {
    "sum": 1.01,
    "remainder": -0.01,
-   "note": "4／15、7／15、4／15 四捨五入後是 1.01，多的 0.01 從主圖扣"
+   "note": "4／15、7／15、4／15 四捨五入後是 1.01，多的 0.01 從代表圖扣"
   },
-  "mainLook": "main"
+  "mainLook": "main",
+  "commonLook": "green-brown"
  },
  "i2_fireurchin": {
   "name": "火海膽",
@@ -5079,7 +5084,8 @@
    "remainder": 0,
    "note": "8 張照片全是金褐色，所以是 1；樣本沒有台灣"
   },
-  "mainLook": "golden"
+  "mainLook": "main",
+  "commonLook": "golden"
  },
  "i3_physalia": {
   "name": "僧帽水母",
@@ -5469,9 +5475,10 @@
    "sum": 0.91,
    "remainder": 0.09,
    "remainderTo": "white",
-   "note": "白 82%、紫 9%，其餘 9% 是一張很淡的紫，算給主圖"
+   "note": "白 82%、紫 9%，其餘 9% 是一張很淡的紫，算給最常見的樣子"
   },
-  "mainLook": "white"
+  "mainLook": "main",
+  "commonLook": "white"
  },
  "koran": {
   "name": "疊波蓋刺魚",
@@ -6066,7 +6073,8 @@
    "sum": 1.0,
    "remainder": 0.0
   },
-  "mainLook": "female"
+  "mainLook": "main",
+  "commonLook": "female"
  },
  "mandarin": {
   "name": "花斑連鰭䲗",
@@ -6147,7 +6155,7 @@
   "note": "比例來自傍晚的產卵點。雌魚比雄魚小。 照片樣本偏向醒目、漂亮的個體，不是普查。",
   "flags": {
    "decisionPending": [
-    "雌魚 55%、雄魚 45%，論文說差異不顯著，沒有標成要換主圖"
+    "雌魚 55%、雄魚 45%，論文說差異不顯著；commonLook 記雌魚"
    ]
   },
   "spawn": {
@@ -6160,7 +6168,8 @@
    "sum": 1.0,
    "remainder": 0.0
   },
-  "mainLook": "main"
+  "mainLook": "main",
+  "commonLook": "female"
  },
  "manta": {
   "name": "阿氏前口蝠鱝",
@@ -6425,7 +6434,7 @@
   "note": "兩個樣子不是兩種個體。在查到觸發條件之前，建議只用一個樣子。",
   "flags": {
    "decisionPending": [
-    "兩個顏色是同一隻會變的，觸發條件查到之前只出主要樣子"
+    "兩個顏色是同一隻會變的，觸發條件查到之前只出代表圖的樣子"
    ]
   },
   "spawn": {
@@ -6664,10 +6673,7 @@
    }
   },
   "note": "照身長決定，不要抽：70 公分以下一律雌魚；70–100 公分兩性都有（比例沒查到）；100 公分以上用雄魚。若一定要一個數字：馬爾地夫 1 公尺以上至少佔 28%（904／3,211，後段才開始記大小，所以是下限），但那裡不是台灣。",
-  "flags": {
-   "mainShouldBe": "female",
-   "mainShouldBeFrom": "同一條規則推到的，沒有點名，等確認"
-  },
+  "flags": {},
   "spawn": {
    "byRule": "照身長：70 公分以下的成魚用雌魚，70–100 公分兩性都有（比例沒查到），100 公分以上用雄魚；雌魚圖 60 公分、雄魚圖 100 公分，兩種大小各出多少沒有數字"
   },
@@ -6675,7 +6681,8 @@
    "sum": 0,
    "remainder": 1
   },
-  "mainLook": "main"
+  "mainLook": "main",
+  "commonLook": "female"
  },
  "needle": {
   "name": "鱷形叉尾鶴鱵",
@@ -7027,7 +7034,8 @@
    "sum": 1.0,
    "remainder": 0.0
   },
-  "mainLook": "main"
+  "mainLook": "main",
+  "commonLook": "female"
  },
  "ornate": {
   "name": "華麗蝴蝶魚",
@@ -7336,10 +7344,7 @@
    }
   },
   "note": "塞席爾的漁獲，不是台灣普查。",
-  "flags": {
-   "mainShouldBe": "initial-female",
-   "mainShouldBeFrom": "同一條規則推到的，沒有點名，等確認"
-  },
+  "flags": {},
   "spawn": {
    "weights": {
     "main": 0.2,
@@ -7350,7 +7355,8 @@
    "sum": 1.0,
    "remainder": 0.0
   },
-  "mainLook": "main"
+  "mainLook": "main",
+  "commonLook": "initial-female"
  },
  "peacock": {
   "name": "斑點九刺鮨",
@@ -7921,7 +7927,7 @@
     "basis": "wording",
     "sample": null,
     "confidence": "只有文字，沒有數字",
-    "note": "黃色型沒有頻率，所以主圖也算不出數字；台灣用灰胸的太平洋型。",
+    "note": "黃色型沒有頻率，所以代表圖也算不出數字；台灣用灰胸的太平洋型。",
     "sources": [
      "https://repository.library.noaa.gov/view/noaa/33093",
      "https://reefs.com/new-subspecies-angelfish-indian-ocean/"
@@ -8041,7 +8047,7 @@
   },
   "flags": {
    "decisionPending": [
-    "黑 64、藍 55，差距小，而且黑色是幼魚，沒有標成要換主圖"
+    "黑 64、藍 55，差距小，而且黑色是幼魚，commonLook 先不填"
    ]
   },
   "spawn": {
@@ -8310,7 +8316,7 @@
   },
   "flags": {
    "decisionPending": [
-    "主圖的紫身紅足，來源寫的是澳洲那一種；P. violaceus 在台灣到菲律賓是什麼顏色沒查到"
+    "代表圖的紫身紅足，來源寫的是澳洲那一種；P. violaceus 在台灣到菲律賓是什麼顏色沒查到"
    ]
   },
   "spawn": {
@@ -9376,7 +9382,7 @@
   },
   "flags": {
    "decisionPending": [
-    "比例來自兩次不同的調查，剩下的 13.9% 先算給主圖；褐 27% 比主圖的橘 25.6% 多一點，主圖沒有換"
+    "比例來自兩次不同的調查，剩下的 13.9% 先算給最常見的樣子；褐 27% 比代表圖的橘 25.6% 多一點，代表圖沒有換"
    ]
   },
   "spawn": {
@@ -9391,7 +9397,7 @@
    "sum": 0.861,
    "remainder": 0.139,
    "remainderTo": "main",
-   "note": "四個數字來自兩次不同的調查，本來不能相加；硬加是 86.1%，剩下的 13.9% 先算給主圖，所以主圖 39.5% 是偏高的"
+   "note": "四個數字來自兩次不同的調查，本來不能相加；硬加是 86.1%，剩下的 13.9% 先算給最常見的樣子，所以代表圖 39.5% 是偏高的"
   },
   "mainLook": "main"
  },
@@ -9715,7 +9721,7 @@
    "main": {
     "name": "粉紫色型（夜裡）",
     "type": "morph",
-    "rule": "一種多色，沒有人數過；主圖的「夜裡」只代表遊戲讓牠在夜潛出現；沒查到牠夜裡會變色。",
+    "rule": "一種多色，沒有人數過；代表圖的「夜裡」只代表遊戲讓牠在夜潛出現；沒查到牠夜裡會變色。",
     "share": null,
     "shareContext": "台灣一帶白天礁區",
     "condition": null,
@@ -9971,10 +9977,11 @@
   "decided": "Ken 2026-12-25",
   "fields": {
    "share": "白天在台灣一帶礁區，這個樣子佔這一種的比例；null＝查過沒有數字；0＝規則決定不參加抽籤（別的海域、別的棲地、暫時狀態）",
-   "spawn": "下一版實際怎麼出：weights 是套完決定後的比例，合計 1，沒有數字的不出現，剩下的算給主要樣子（還沒換主圖的算給 mainShouldBe）；byRule 是照規則決定的說明，虎鯨和鼬鯊兩個都有",
+   "spawn": "下一版實際怎麼出：weights 是套完決定後的比例，合計 1，沒有數字的不出現，剩下的算給最常見的樣子（commonLook）；byRule 是照規則決定的說明，虎鯨和鼬鯊兩個都有",
    "basis": "measured 實際計數／derived 推算／photo 照片抽樣／wording 只有文字／none 查過沒有資料",
    "neverSeenInRegion": "照片樣本裡一張都沒有；樣本小，不等於真的沒有。樣本地區寫在旁邊，有幾種是全球樣本",
-   "mainLook": "現在的主要樣子的 id（圖檔 looks 的第一個）；換過主圖的不叫 main"
+   "mainLook": "代表圖的 id（圖檔 looks 的第一個）：圖鑑這種一張圖代表一種的地方用，挑漂亮、好認的，不一定最常見",
+   "commonLook": "自然界最常見的樣子的 id：沒有比例時出現它，比例加起來不到 1 時剩下的算給它。沒寫的就是代表圖。跟代表圖不同、但只有照片抽樣的先不填，除非 Ken 指定"
   },
   "changedFromResearch": [
    "虎鯨：改用 Ken 決定的群組成（公 20%、一歲內 3%），取代第 3 組的 22% 和 3.6%",
@@ -10041,10 +10048,10 @@
    "rule": "一群至少有一隻成年母鯨，以她和孩子為核心；公鯨可以沒有，小群最多一兩隻"
   },
   "mainCloseCalls": {
-   "mandarin": "雌魚 55%、雄魚 45%，論文說差異不顯著，沒有標成要換主圖",
-   "cowfish": "橄欖 5／10、黃 4／10，差一隻，沒有標成要換主圖",
-   "ribbon": "黑 64、藍 55，差距小，而且黑色是幼魚，沒有標成要換主圖",
-   "i2_cushion": "綠褐 7、橘褐 4，樣本太小，沒有標成要換主圖"
+   "mandarin": "雌魚 55%、雄魚 45%，論文說差異不顯著；commonLook 記雌魚",
+   "cowfish": "橄欖 5／10、黃 4／10，差一隻，commonLook 先不填",
+   "ribbon": "黑 64、藍 55，差距小，而且黑色是幼魚，commonLook 先不填",
+   "i2_cushion": "綠褐 7、橘褐 4，樣本小；commonLook 記綠褐"
   },
   "bodySizeIssues": [
    "黑身管鼻鯙：黃色雌魚可到約 130 公分，現在三個樣子裡雌雄都畫 80.6",
@@ -10071,18 +10078,6 @@
    "photo": 138,
    "wording": 71,
    "none": 26
-  },
-  "mainSwapsDone": {
-   "mahi": "female",
-   "bullethead": "initial",
-   "birdwrasse": "female",
-   "coraltrout": "olive-brown",
-   "i1_harlequin": "brown",
-   "i1_mimicoctopus": "plain-brown",
-   "i1_boxer": "orange",
-   "i2_chocchip": "tan",
-   "jelly": "white",
-   "i3_mastigias": "golden"
   }
  }
 }

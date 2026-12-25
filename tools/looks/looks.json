@@ -63,6 +63,7 @@
   "initial-female": {
    "type": "sex",
    "share": 0.665,
+   "common": true,
    "source": "measured｜一雄多雌，先雌後雄。"
   },
   "juvenile": {
@@ -83,14 +84,15 @@
   }
  },
  "birdwrasse": {
-  "female": {
+  "main": {
    "type": "main",
-   "share": 0.82,
+   "share": 0.18,
    "source": "photo｜先雌後雄，雄魚佔領域、雌魚在領域間走動。"
   },
-  "main": {
+  "female": {
    "type": "sex",
-   "share": 0.18,
+   "share": 0.82,
+   "common": true,
    "source": "photo｜先雌後雄，雄魚佔領域、雌魚在領域間走動。"
   }
  },
@@ -211,15 +213,16 @@
   }
  },
  "bullethead": {
-  "initial": {
-   "type": "main",
-   "share": 0.75,
-   "source": "derived｜先雌後雄；終期相是少數，外側的礁較多（含少數初期相雄魚）。"
-  },
   "main": {
-   "type": "sex",
+   "type": "main",
    "share": 0.25,
    "source": "derived｜先雌後雄；終期相是少數，外側的礁較多。"
+  },
+  "initial": {
+   "type": "sex",
+   "share": 0.75,
+   "common": true,
+   "source": "derived｜先雌後雄；終期相是少數，外側的礁較多（含少數初期相雄魚）。"
   }
  },
  "bump": {
@@ -263,6 +266,7 @@
   },
   "brown": {
    "type": "size",
+   "common": true,
    "condition": "lengthCm：10 以下 0.69；10 以上全部",
    "source": "derived｜藍色隨大小和深度變：小的、較深的多，10 公分以上沒有。"
   },
@@ -364,17 +368,18 @@
   }
  },
  "coraltrout": {
-  "olive-brown": {
-   "type": "main",
-   "share": 0.94,
-   "condition": "depthM：淺水",
-   "source": "photo｜淺水的偏暗。"
-  },
   "main": {
-   "type": "size",
+   "type": "main",
    "share": 0.06,
    "condition": "depthM：越深越紅；從幾公尺開始沒查到",
    "source": "photo｜越深越紅；而且能很快變色。"
+  },
+  "olive-brown": {
+   "type": "size",
+   "share": 0.94,
+   "common": true,
+   "condition": "depthM：淺水",
+   "source": "photo｜淺水的偏暗。"
   }
  },
  "cornet": {
@@ -657,7 +662,7 @@
    "type": "main",
    "trigger": "trigger：停在同色的背景（海綿、珊瑚）上；duration：幾天到幾週慢慢變；who：全部",
    "source": "photo｜體色跟著停的背景走，換了背景幾天到幾週才變，不是固定的個體色型。",
-   "note": "照背景：停在什麼顏色上就慢慢變成什麼顏色；背景還不能決定顏色之前只出主要樣子"
+   "note": "照背景：停在什麼顏色上就慢慢變成什麼顏色；背景還不能決定顏色之前只出代表圖的樣子"
   },
   "orange": {
    "type": "state",
@@ -943,6 +948,7 @@
   "black": {
    "type": "morph",
    "share": 0.92,
+   "common": true,
    "source": "measured｜琉球的鯨九成二是同一級（第 1 級）；「第 1 級最深」是推論，原書圖 19 還沒看到。"
   }
  },
@@ -952,15 +958,16 @@
   }
  },
  "i1_boxer": {
-  "orange": {
-   "type": "main",
-   "share": 0.89,
-   "source": "photo｜每隻本來就不同，這一型是：白／奶油底橘斑。"
-  },
   "main": {
-   "type": "morph",
+   "type": "main",
    "share": 0.11,
    "source": "photo｜每隻本來就不同，這一型是：褐／紅褐色塊。"
+  },
+  "orange": {
+   "type": "morph",
+   "share": 0.89,
+   "common": true,
+   "source": "photo｜每隻本來就不同，這一型是：白／奶油底橘斑。"
   }
  },
  "i1_coconutoctopus": {
@@ -999,15 +1006,16 @@
   }
  },
  "i1_harlequin": {
-  "brown": {
-   "type": "main",
-   "share": 0.7,
-   "source": "photo｜褐斑藍邊的主要在印度洋和西太平洋，台灣照片裡最多。"
-  },
   "main": {
-   "type": "morph",
+   "type": "main",
    "share": 0.2,
    "source": "photo｜粉紫斑、黃邊的主要在太平洋中部和東部，台灣照片裡是少數。"
+  },
+  "brown": {
+   "type": "morph",
+   "share": 0.7,
+   "common": true,
+   "source": "photo｜褐斑藍邊的主要在印度洋和西太平洋，台灣照片裡最多。"
   },
   "red": {
    "type": "morph",
@@ -1016,16 +1024,17 @@
   }
  },
  "i1_mimicoctopus": {
-  "plain-brown": {
-   "type": "main",
-   "share": 1,
-   "source": "wording｜平常淺褐色。"
-  },
   "main": {
-   "type": "state",
-   "state": true,
+   "type": "main",
+   "share": 0,
    "trigger": "trigger：遇到威脅，模仿有毒的動物；duration：沒查到；who：全部",
    "source": "wording｜褐白橫紋：模仿、威嚇時。"
+  },
+  "plain-brown": {
+   "type": "state",
+   "share": 1,
+   "common": true,
+   "source": "wording｜平常淺褐色。"
   }
  },
  "i1_nautilus": {
@@ -1046,15 +1055,16 @@
   }
  },
  "i2_chocchip": {
-  "tan": {
-   "type": "main",
-   "share": 0.54,
-   "source": "photo｜每隻本來就不同，這一型是：淡黃褐、米白、淡粉。"
-  },
   "main": {
-   "type": "morph",
+   "type": "main",
    "share": 0.23,
    "source": "photo｜每隻本來就不同，這一型是：紅褐。"
+  },
+  "tan": {
+   "type": "morph",
+   "share": 0.54,
+   "common": true,
+   "source": "photo｜每隻本來就不同，這一型是：淡黃褐、米白、淡粉。"
   },
   "orange": {
    "type": "morph",
@@ -1071,6 +1081,7 @@
   "green-brown": {
    "type": "morph",
    "share": 0.47,
+   "common": true,
    "source": "photo｜每隻本來就不同，這一型是：綠到綠褐。"
   },
   "grey-brown": {
@@ -1217,15 +1228,16 @@
   }
  },
  "i3_mastigias": {
-  "golden": {
-   "type": "main",
-   "share": 1,
-   "source": "photo｜體色主要來自共生藻，每隻不同；看得清的照片都是金褐到橘褐。"
-  },
   "main": {
-   "type": "morph",
+   "type": "main",
    "share": 0,
    "source": "photo｜體色主要來自共生藻，每隻不同；看得清的照片都是金褐到橘褐，沒有橄欖綠。"
+  },
+  "golden": {
+   "type": "morph",
+   "share": 1,
+   "common": true,
+   "source": "photo｜體色主要來自共生藻，每隻不同；看得清的照片都是金褐到橘褐。"
   },
   "blue": {
    "type": "morph",
@@ -1295,15 +1307,16 @@
   }
  },
  "jelly": {
-  "white": {
-   "type": "main",
-   "share": 0.91,
-   "source": "photo｜生殖腺顏色每隻不同，照片裡多數是白色或透明。"
-  },
   "main": {
-   "type": "morph",
+   "type": "main",
    "share": 0.09,
    "source": "photo｜生殖腺顏色每隻不同，紫色的在照片裡是少數。"
+  },
+  "white": {
+   "type": "morph",
+   "share": 0.91,
+   "common": true,
+   "source": "photo｜生殖腺顏色每隻不同，照片裡多數是白色或透明。"
   },
   "pink": {
    "type": "morph",
@@ -1444,15 +1457,16 @@
   }
  },
  "mahi": {
-  "female": {
-   "type": "main",
-   "share": 0.65,
-   "source": "measured｜雌雄比由漁獲數出來，雌魚約三分之二。"
-  },
   "main": {
-   "type": "sex",
+   "type": "main",
    "share": 0.35,
    "source": "measured｜雌雄比由漁獲數出來，雄魚約三分之一；包含還沒長出高額頭的小隻，所以是高額頭雄魚的上限。"
+  },
+  "female": {
+   "type": "sex",
+   "share": 0.65,
+   "common": true,
+   "source": "measured｜雌雄比由漁獲數出來，雌魚約三分之二。"
   },
   "juvenile": {
    "type": "age",
@@ -1470,6 +1484,7 @@
   "female": {
    "type": "sex",
    "share": 0.553,
+   "common": true,
    "source": "measured｜傍晚的產卵點上，雌魚比雄魚略多，體型較小。"
   },
   "red": {
@@ -1585,6 +1600,7 @@
   },
   "female": {
    "type": "size",
+   "common": true,
    "condition": "lengthCm：約 55–100；70 以下的成魚都是",
    "source": "derived｜體長決定：70 公分以下的成魚都是雌魚，很少超過 100 公分。"
   },
@@ -1652,6 +1668,7 @@
   "female": {
    "type": "sex",
    "share": 0.33,
+   "common": true,
    "source": "measured｜一群以母鯨和她的孩子為核心，至少有一隻成年母鯨。"
   },
   "subadult": {
@@ -1731,6 +1748,7 @@
   "initial-female": {
    "type": "sex",
    "share": 0.8,
+   "common": true,
    "source": "measured｜先雌後雄，多數是初期體色的雌魚。"
   }
  },
@@ -2323,7 +2341,7 @@
   "main": {
    "type": "main",
    "share": 1,
-   "source": "none｜一種多色，沒有人數過；主圖的「夜裡」只代表遊戲讓牠在夜潛出現；沒查到牠夜裡會變色。"
+   "source": "none｜一種多色，沒有人數過；代表圖的「夜裡」只代表遊戲讓牠在夜潛出現；沒查到牠夜裡會變色。"
   },
   "yellow": {
    "type": "morph",

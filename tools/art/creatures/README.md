@@ -6,8 +6,8 @@
   讀檔的程式要用 `cellPx ?? 3`，不要把 3 寫死。`manifest.json` 裡這六種也有 `cellPx`。
 - 長邊格數：cellPx 3 是 max(8, 四捨五入(lengthCm × 1.25 ÷ 3))；cellPx 21 是 四捨五入(lengthCm × 1.25 ÷ 21)。
 - `render_all.py` 重畫 `all.png`。六種大型動物的 3 像素舊版在 `../final-3px-backup/`。
-- 出現比例和規則以 `looks-table.json` 為準；裡面的 `mainLook` 是主圖的 id，`share` 欄位（樣子層級）只有部分有填。
-- 2026-12-25 裝了四批修正（體長改過重畫、補樣子、換主圖），裝之前的 51 種在 `../final-backup-2/`。
+- 出現比例和規則以 `looks-table.json` 為準；裡面的 `mainLook` 是代表圖的 id（等於這裡的第一個樣子），`commonLook` 是自然界最常見的樣子的 id（沒寫就是代表圖）；`share` 欄位（樣子層級）只有部分有填。
+- 2026-12-25 裝了四批修正（體長改過重畫、補樣子），裝之前的 51 種在 `../final-backup-2/`。
 - 所有圖都朝右，`left` 都是 false；樣子層級沒有 `left`。往左游由程式翻轉。
 - 直立或放射對稱的動物沒有左右之分，也照 false 處理。
 - 說明文字（changed、note、unsure、depth.wording 等）是各批的原文，裡面的「左／右」或舊格數可能是舊圖的，讀檔不要依賴。
@@ -24,7 +24,7 @@
 | targetLong | 200 | number | 主樣子長邊的格數。有 15 種是舊值，不要拿來用，看 cells |
 | left | 200 | boolean | 一律 false（圖都朝右） |
 | depth | 200 | object | 體高÷體長的資料，見下 |
-| looks | 200 | array | 樣子的陣列，第一個一定是 kind=main。**id 不一定叫 main**：換過主圖的 10 種，id 沒改，主圖看第一個 |
+| looks | 200 | array | 樣子的陣列，第一個一定是 kind=main，就是代表圖（挑漂亮、好認的，不一定最常見）。看順序，不要看 id |
 | sources | 200 | array |  |
 | changed | 200 | string | 重畫說明，部分是舊圖的描述 |
 | unsure | 200 | string |  |
