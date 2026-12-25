@@ -45,6 +45,7 @@ export const NIGHT_BEAM = o(78), NIGHT_HALF = 0.36;          // 夜潛：潛水�
 export const BOAT_DAY_P = 4 / 5;                          // 一局是白天船潛的機率；其餘三種（船潛夜潛、岸潛、岸潛夜潛）平分剩下的
 export const SHORE_MIN = o(20);                              // 水深不到這麼多像素（約 2 公尺）的地方沒有礁石和生物
 export const SHORE_ENTRY_T = 5, SHORE_OUT_T = 3;          // 走進水裡、走上岸的秒數
+export const ASHORE_WALK = { wait: 0.4, gap: 0.7, walk: 1.6 };   // 岸潛的結算畫面：第一個人幾秒後開始走、下一個人晚幾秒、從水裡走到自己的位置要幾秒
 export const BEACH_Y = o(-10);                               // 沙灘（陸地）的高度                   // 浮在水面時的高度
 
 // ---- 潛水流程
