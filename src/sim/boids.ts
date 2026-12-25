@@ -75,11 +75,11 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     fx += TRAVEL_DIR * P.travel * c.urge;
     // 8. 水裡有飼料（安全停留時教練灑的）：聞到的魚會游過去搶，這時候比較不怕人
     let fear = P.fear;
-    if (P.escort) {   // 貼著最近的潛水員或大型生物游，而且不怕人
+    if (P.escort) {   // 貼著最近的大型生物游；escort 是 true 的也跟潛水員，跟著時不怕人
       let bx = 0, by = 0, bd = F.escortR;
-      for (const d of divers) { const dd = Math.hypot(d.x - c.x, d.y - c.y); if (dd < bd) { bd = dd; bx = d.x; by = d.y + F.escortBelow; } }
+      if (P.escort === true) for (const d of divers) { const dd = Math.hypot(d.x - c.x, d.y - c.y); if (dd < bd) { bd = dd; bx = d.x; by = d.y + F.escortBelow; } }
       for (const q of bigs) { if (q.sp === c.sp) continue; const dd = Math.hypot(q.x - c.x, q.y - c.y); if (dd < bd) { bd = dd; bx = q.x; by = q.y + q.hh + F.escortGap; } }   // 同種的不算：牠自己的身體也夠大，不排除的話離自己最近的永遠是自己
-      if (bd < F.escortR) { fx += clamp((bx - c.x) * 1.2, -F.escortPull, F.escortPull); fy += clamp((by - c.y) * 1.2, -F.escortPull, F.escortPull); fear = F.escortFear; }
+      if (bd < F.escortR) { fx += clamp((bx - c.x) * 1.2, -F.escortPull, F.escortPull); fy += clamp((by - c.y) * 1.2, -F.escortPull, F.escortPull); if (P.escort === true) fear = F.escortFear; }
     }
     if (feeding && !s.prey && Math.abs(c.x - g.coach.x) < F.feedR) {
       const tx = g.coach.x + Math.sin(c.ph * 7 + g.time * 0.9) * F.feedDx, ty = g.coach.y + F.feedBelow + Math.cos(c.ph * 5 + g.time * 1.3) * F.feedDy;

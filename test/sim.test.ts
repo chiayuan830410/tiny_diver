@@ -255,15 +255,30 @@ test('淺海狐鯊很少跳：一局海底的時間內最多跳一次（規格 8
   assert.ok(R.BOTTOM_T / every[1] < 0.3, '整局都在，看到牠跳的機會不到三成');
 });
 
-test('會貼著人游的（無齒鰺、海鱺）：附近有潛水員就游過去貼在他下方，不會把同種的同伴當成大型生物（規格 8.4）', () => {
-  for (const key of ['golden', 'cobia']) {
+test('貼著游：無齒鰺跟潛水員也跟大型生物；海鱺只跟大型生物，不跟潛水員、照樣怕人；都不會把同種的同伴當成大型生物（規格 8.4）', () => {
+  // 3 隻魚放在對象旁邊 70（上一版的像素），在魚群平常前進的那一邊：沒有跟就會越游越遠。看 8 秒後平均離對象下方多遠；host 不寫就是跟潛水員比
+  const follow = (key: string, host?: string) => {
     const g = mk(), d = me(g); d.x = -o(200); d.y = o(100); g.coach.x = -o(120); g.coach.y = o(100);
-    school(g, key, d.x + o(70), o(140), 3);
-    const fish = g.cr.filter(c => c.sp === SP[key]);
-    const far = () => fish.reduce((a, c) => a + Math.hypot(c.x - d.x, c.y - (d.y + o(9))), 0) / fish.length;
-    const before = far(); run(g, 8);
-    assert.ok(far() < o(30) && far() < before / 2, `${SPECIES[SP[key]].name}：原本離 ${before.toFixed(0)}，8 秒後離 ${far().toFixed(0)} 像素`);
-  }
+    const x = host ? d.x + o(200) : d.x, h = host ? addCreature(g, host, x, o(100)) : null, y = h ? h.y + h.hh + o(4) : d.y + o(9);
+    school(g, key, x - o(70), o(140), 3);
+    const fish = g.cr.filter(c => c.sp === SP[key]), far = () => fish.reduce((a, c) => a + Math.hypot(c.x - x, c.y - y), 0) / fish.length;
+    const before = far(); run(g, 8, () => { if (h) { h.x = x; h.y = o(100); } });
+    return { before, after: far() };
+  };
+  const near = (r: { before: number; after: number }) => r.after < o(30) && r.after < r.before / 2;
+  const say = (r: { before: number; after: number }) => `原本離 ${r.before.toFixed(0)}，8 秒後離 ${r.after.toFixed(0)} 像素`;
+  const gd = follow('golden'), gm = follow('golden', 'manta'), cd = follow('cobia'), cm = follow('cobia', 'manta');
+  assert.ok(near(gd), '無齒鰺跟潛水員：' + say(gd)); assert.ok(near(gm), '無齒鰺跟阿氏前口蝠鱝：' + say(gm));
+  assert.ok(near(cm), '海鱺跟阿氏前口蝠鱝：' + say(cm)); assert.ok(cd.after > o(40), '海鱺不跟潛水員：' + say(cd));
+  // 正貼著大型生物時潛水員靠過來：無齒鰺不怕，海鱺會讓開
+  const beside = (key: string) => {
+    const g = mk(), d = me(g), x = -o(200); g.coach.x = x + o(400);
+    const h = addCreature(g, 'manta', x, o(100)), y = h.y + h.hh + o(4); school(g, key, x, y, 1);
+    const c = g.cr.find(q => q.sp === SP[key])!; let sum = 0, n = 0;
+    run(g, 8, () => { h.x = x; h.y = o(100); d.x = x; d.y = y + o(12); sum += Math.hypot(c.x - d.x, c.y - d.y); n++; });
+    return sum / n;
+  };
+  const b = [beside('golden'), beside('cobia')]; assert.ok(b[1] > b[0] * 1.3, `離潛水員平均：無齒鰺 ${b[0].toFixed(0)}、海鱺 ${b[1].toFixed(0)} 像素`);
 });
 
 test('汙翅真鯊膽小：被摸多半逃走，只有一成會反擊；鈍吻真鯊還是六成（規格 8.5 物種表）', () => {

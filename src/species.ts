@@ -31,7 +31,7 @@ export interface School {
   travel: number;        // 想往前游的強度（配合 urge）
   urge: number;          // 平常多想移動：低的會原地繞成球，高的會排成一群往前游
   stay: number;          // 不想移動時，守著自己停下來的位置的強度
-  escort?: boolean;      // 會貼著潛水員或大型生物游（無齒鰺）
+  escort?: boolean | 'big';   // 會貼著潛水員或大型生物游，跟著時不怕人（無齒鰺）；'big' = 只跟大型生物，照樣怕人（海鱺：跟潛水員沒有文獻）
   alt?: number;          // 最低離地高度（像素），沒寫就是 8
   anchor?: number;       // 有的魚永遠守著一個地方（礁石上方），這是拉回去的強度
 }
@@ -325,7 +325,7 @@ const DATA: SpeciesData[] = [
   { key: 'blotchedray', name: '邁氏擬條尾魟', fine: 100, rare: 'C', move: 'still', react: 'flee', venom: { cost: 30, text: '被魟魚的尾刺刺到' }, fleeSpeed: 35, bottom: true, spawn: { at: 'sand', p: 0.12, n: [1, 1], dy: [1, 2], minY: 170 } },
   { key: 'pinnatus', name: '圓翅燕魚', fine: 30, move: 'hover', react: 'flee', spawn: { at: 'rock', p: 0.025, n: [1, 1], r: 3, dy: [5, 10], minY: 141 } },
   { key: 'mahi', leap: 'jump', leapEvery: [20, 40], name: '鬼頭刀', fine: 100, rare: 'B', move: 'school', react: 'flee', school: { n: [3, 8], sense: 60, sepR: 14, speed: 26, sep: 40, ali: 1.8, coh: 0.3, fear: 34, travel: 14, urge: 0.95, stay: 0 }, prey: { keys: ['flying', 'bait'], reach: 72, speed: 160, cd: [9, 16] }, spawn: { at: 'surface', p: 0, dy: [42, 95] } },
-  { key: 'cobia', name: '海鱺', fine: 50, move: 'school', react: 'flee', school: { n: [1, 3], sense: 60, sepR: 14, speed: 13, sep: 40, ali: 1.5, coh: 0.3, fear: 26, travel: 7, urge: 0.6, stay: 0.1, escort: true }, spawn: { at: 'water', p: 0, dy: [30, 90] } },
+  { key: 'cobia', name: '海鱺', fine: 50, move: 'school', react: 'flee', school: { n: [1, 3], sense: 60, sepR: 14, speed: 13, sep: 40, ali: 1.5, coh: 0.3, fear: 26, travel: 7, urge: 0.6, stay: 0.1, escort: 'big' }, spawn: { at: 'water', p: 0, dy: [30, 90] } },
   { key: 'crocodile', name: '博氏孔鯒', fine: 30, move: 'still', react: 'flee', camo: true, spawn: { at: 'rock', p: 0.03, n: [1, 1], dy: [1, 2] } },
   { key: 'cowfish', name: '角箱魨', fine: 20, move: 'hover', react: 'flee', fleeSpeed: 16, spawn: { at: 'sand', p: 0.1, n: [1, 1], r: 5, dy: [2, 5] } },
   { key: 'foxface', name: '狐籃子魚', fine: 20, move: 'hover', react: 'flee', bite: { p: 0.3, cost: 20, text: '被籃子魚的毒棘刺到' }, spawn: { at: 'coral', p: 0.04, n: [1, 2], r: 4 } },
