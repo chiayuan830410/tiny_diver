@@ -4,12 +4,12 @@
 export const DIVER_LEN = 100;                 // 潛水員身長幾像素（Ken 2026-12-25 訂的）
 export const DIVER_M = 1.7;                   // 潛水員身長幾公尺
 export const PXM = DIVER_LEN / DIVER_M;       // 海的尺：1 公尺 = 幾像素（深度、距離、路程都用這把）
-export const ART_CELL = 3;                    // 圖的 1 格 = 幾像素（潛水員、教練和大部分生物；很大的動物格子比較粗，寫在牠每個樣子的 cellPx，例如 21）
+export const ART_CELL = 3;                    // 圖的 1 格 = 幾像素（潛水員、教練、所有生物都一樣，再大的也是）
 export const SIZE_PX_PER_CM = 1.25;           // 生物的尺：身長 1 公分 = 幾像素（大翅鯨 1,600 公分 = 2,000 像素；比海的尺大 2.1 倍，Ken 訂的）
 export const SIZE_MIN_CELLS = 8;              // 生物的長邊最少幾格（算出來不到的一律畫成這麼大）
 export const SIZE_MAX_DISCOUNT = 0.62;        // 只有最大體長的：乘這個比例當成一般看到的大小（同時有兩種數字的 75 種，常見 ÷ 最大的中位數）
-/** 這個身長（公分）的生物，長邊該畫幾格：身長 × SIZE_PX_PER_CM ÷ 一格幾像素，四捨五入，最少 SIZE_MIN_CELLS。cell：這張圖一格幾像素 */
-export const sizeCells = (cm: number, cell = ART_CELL): number => Math.max(SIZE_MIN_CELLS, Math.floor(cm * SIZE_PX_PER_CM / cell + 0.5));
+/** 這個身長（公分）的生物，長邊該畫幾格：身長 × SIZE_PX_PER_CM ÷ ART_CELL，四捨五入，最少 SIZE_MIN_CELLS */
+export const sizeCells = (cm: number): number => Math.max(SIZE_MIN_CELLS, Math.floor(cm * SIZE_PX_PER_CM / ART_CELL + 0.5));
 /** 上一版（畫面 320 × 180、潛水員 16 像素）的 1 像素是現在的幾像素。地形、船、岸上、介面的圖還沒照新的解析度重畫，先照這個倍率放大（規格第 2 節「還沒照新解析度重畫的」）；
  *  上一版調好的距離和速度也是用它換算過來的（下面寫成 o(舊的數字) 的那些），所以畫面看到的海域範圍、每局的路程跟上一版一樣 */
 export const OLD_PX = DIVER_LEN / 16;

@@ -538,15 +538,14 @@ test('清潔站和吸附只留有文獻的：汙翅真鯊不去清潔站、長�
 
 test('生物畫多大：畫面上的大小就是圖的格數 × ART_CELL；大小規則是 身長 × 1.25 ÷ 3 四捨五入、最少 8 格（規格 8.5）', () => {
   assert.equal(R.sizeCells(1600), 667, '大翅鯨 1,600 公分 = 667 格'); assert.equal(R.sizeCells(1600) * R.ART_CELL, 2001);
-  assert.equal(R.sizeCells(60), 25, '曲紋唇魚'); assert.equal(R.sizeCells(70), 29, '隆頭鸚哥魚'); assert.equal(R.sizeCells(6.82), R.SIZE_MIN_CELLS, '不到 8 格的畫成 8 格'); assert.equal(R.sizeCells(18), 8); assert.equal(R.sizeCells(20.4), 9, '剛好一半往上進位'); assert.equal(R.sizeCells(1600, 21), 95, '格子粗的（一格 21 像素）：大翅鯨 95 格，畫面上 1,995 像素');
+  assert.equal(R.sizeCells(60), 25, '曲紋唇魚'); assert.equal(R.sizeCells(70), 29, '隆頭鸚哥魚'); assert.equal(R.sizeCells(6.82), R.SIZE_MIN_CELLS, '不到 8 格的畫成 8 格'); assert.equal(R.sizeCells(18), 8); assert.equal(R.sizeCells(20.4), 9, '剛好一半往上進位');
   assert.equal(R.DIVER_LEN, 100); assert.ok(Math.abs(R.PXM * R.DIVER_M - R.DIVER_LEN) < 1e-9, '海的尺：1.7 公尺 = 100 像素'); assert.equal(R.VIEW_W, 2000); assert.equal(R.VIEW_H, 1125);
   for (const s of SPECIES) for (const L of s.looks) {
     const cw = L.rows[0].length, ch = L.rows.length;
     assert.ok(L.rows.every(r => r.length === cw), `${s.key}/${L.id} 每一列一樣長`);
-    assert.equal(L.cell, L.cellPx ?? R.ART_CELL, `${s.key}/${L.id} 一格幾像素：圖有寫 cellPx 就照它，沒寫是 ${R.ART_CELL}`);
-    assert.equal(L.w, cw * L.cell, `${s.key}/${L.id} 寬`); assert.equal(L.h, ch * L.cell, `${s.key}/${L.id} 高`);
+    assert.equal(L.w, cw * R.ART_CELL, `${s.key}/${L.id} 寬`); assert.equal(L.h, ch * R.ART_CELL, `${s.key}/${L.id} 高`);
     assert.ok(Math.max(cw, ch) >= R.SIZE_MIN_CELLS - 1, `${s.key}/${L.id} 長邊 ${Math.max(cw, ch)} 格，比最小的 8 格小太多`);
-    assert.equal(Math.max(cw, ch), R.sizeCells(L.cm, L.cell), `${s.key}/${L.id} 的長邊跟牠自己記的身長（${L.cm} 公分）對不上`);
+    assert.equal(Math.max(cw, ch), R.sizeCells(L.cm), `${s.key}/${L.id} 的長邊跟牠自己記的身長（${L.cm} 公分）對不上`);
   }
 });
 
@@ -570,7 +569,7 @@ test('（先只列出、不擋）圖的長邊跟物種表的體長照規則算�
   const Z = bodySizes(), off: string[] = [], none: string[] = [];
   for (const s of SPECIES) {
     const z = Z[s.key]; if (!z) { none.push(s.name); continue; }
-    const L = s.looks[0], want = R.sizeCells(z[0] * (z[1] === 'max' ? R.SIZE_MAX_DISCOUNT : 1), L.cell), got = Math.max(L.rows.length, L.rows[0].length);
+    const L = s.looks[0], want = R.sizeCells(z[0] * (z[1] === 'max' ? R.SIZE_MAX_DISCOUNT : 1)), got = Math.max(L.rows.length, L.rows[0].length);
     if (want !== got) off.push(`${s.name} 圖 ${got} 格、規則 ${want} 格`);
   }
   t.diagnostic(`圖和規則對不上 ${off.length} 種：${off.join('；') || '無'}`);
@@ -588,7 +587,7 @@ test('身體的範圍：從圖算出來，細的鰭和尾巴不算；大型生�
   }
   // 翅膀、鰭、尾巴很長的：框不會小到只剩一點，也不會超出圖；圖四周空的地方摸不摸得到另外有一條測試（照圖一格一格看）
   for (const k of ['humpback', 'bluewhale', 'sperm', 'whale', 'orca', 'n42_oceanicmanta', 'manta', 'eagle', 'sail', 'thresher', 'mola']) for (const L of SPECIES[SP[k]].looks) {
-    assert.ok(L.hw * 2 >= L.w * 0.1 && L.hh * 2 >= L.h * 0.25 && L.hw >= 4 * L.cell, `${k}/${L.id} 的身體框不會小到剩一點（${L.hw * 2}×${L.hh * 2}／${L.w}×${L.h}）`);
+    assert.ok(L.hw * 2 >= L.w * 0.1 && L.hh * 2 >= L.h * 0.25 && L.hw >= 4 * R.ART_CELL, `${k}/${L.id} 的身體框不會小到剩一點（${L.hw * 2}×${L.hh * 2}／${L.w}×${L.h}）`);
   }
   { const L = SPECIES[SP.eagle].looks[0]; assert.ok(L.hw * 2 < L.w * 0.5, `眼斑鷂鱝的圖大部分是一格寬的尾巴，身體的框只框身體（${L.hw * 2}／${L.w}）`); }
   // 規則本身：一條很長的細鰭（比身體最厚處的 BODY_CORE 成還細）不算進身體
@@ -1386,7 +1385,7 @@ test('海龜的游泳動畫：每個樣子都有三格，游的時候照 滑翔 
   for (const k of ['turtle', 'hawksbill']) for (const L of SPECIES[SP[k]].looks) {
     assert.equal(L.swim?.length, 2, `${k}/${L.id} 有划水往上、往下兩格`);
     for (const f of L.swim!) { assert.ok(f.rows.length > 0 && f.rows.every(r => r.length === f.rows[0].length)); assert.ok(Math.abs(f.at[0]) <= 3 && Math.abs(f.at[1]) <= 6, `${k}/${L.id} 另外兩格跟滑翔那一格對得上（差 ${f.at} 格）`); }
-    const [x0, y0, x1, y1] = bodyBox(L.rows); assert.equal(L.hw, (x1 - x0) * L.cell / 2); assert.equal(L.hh, (y1 - y0) * L.cell / 2);
+    const [x0, y0, x1, y1] = bodyBox(L.rows); assert.equal(L.hw, (x1 - x0) * R.ART_CELL / 2); assert.equal(L.hh, (y1 - y0) * R.ART_CELL / 2);
     const seq = [0, 1, 2, 3, 4, 5, 6, 7].map(i => swimFrame(L, true, (i + 0.5) * R.SWIM_STEP));
     assert.deepEqual(seq, [0, 1, 0, 2, 0, 1, 0, 2], '游的時候的順序'); assert.equal(swimFrame(L, false, 1.234), 0, '停著用滑翔那一格');
   }
@@ -1398,14 +1397,14 @@ test('摸得到的範圍照圖：手要碰到圖上有畫東西的格子才算�
   const { lookSolid } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
   const g = mk(), w = addCreature(g, 'humpback', o(2000), o(150), { look: 0, cruise: { vx: 0, amp: 0, wf: 0.3, by: o(150) } }), L = SPECIES[w.sp].looks[0];
   // 在整張圖的範圍裡找一塊空的和一塊有畫的（從身體中心算；大小夠放進手的粗細）
-  const PAD = R.HAND_THICK + 3 * L.cell, STEP = 2 * L.cell;
+  const PAD = R.HAND_THICK + 3 * R.ART_CELL, STEP = 2 * R.ART_CELL;
   let empty: [number, number] | null = null, solid: [number, number] | null = null;
   for (let y = -L.h / 2 + L.oy + PAD; y < L.h / 2 + L.oy - PAD && !(empty && solid); y += STEP) for (let x = -L.w / 2 + L.ox + PAD; x < L.w / 2 + L.ox - PAD; x += STEP) {
     const all = [-PAD, 0, PAD].flatMap(dy => [-PAD, 0, PAD].map(dx => lookSolid(L, x + dx, y + dy)));
     if (!empty && all.every(v => !v)) empty = [x, y]; if (!solid && all.every(v => v)) solid = [x, y];
   }
   assert.ok(empty && solid, '大翅鯨的圖裡有空的地方也有畫的地方');
-  const H = 2 * L.cell;   // 手的半長
+  const H = 2 * R.ART_CELL;   // 手的半長
   assert.equal(handOnBody(w, w.x + solid[0] - H, w.x + solid[0] + H, w.y + solid[1]), true, '手在身體上：摸得到');
   assert.equal(handOnBody(w, w.x + empty[0] - H, w.x + empty[0] + H, w.y + empty[1]), false, '手在圖的空白處：摸不到');
   w.vx = -o(10); w.cruise!.vx = -o(10); w.st = 'cruise';   // 面朝左：圖左右反過來

@@ -27,8 +27,8 @@ const old = (ax: number, ay: number) => (x: number, y: number, w: number, h: num
   const x0 = Math.round(ax + x * K), y0 = Math.round(ay + y * K);
   ctx.fillRect(x0, y0, Math.max(1, Math.round(ax + (x + w) * K) - x0), Math.max(1, Math.round(ay + (y + h) * K) - y0));
 };
-/** 畫一張圖，左上角在畫面的 (x, y)；k：一格幾像素（潛水員、教練是 ART_CELL，生物看牠那個樣子的 cell） */
-const put = (img: HTMLCanvasElement, x: number, y: number, k = C): void => ctx.drawImage(img, x, y, img.width * k, img.height * k);
+/** 畫一張圖，左上角在畫面的 (x, y) */
+const put = (img: HTMLCanvasElement, x: number, y: number): void => ctx.drawImage(img, x, y, img.width * C, img.height * C);
 
 /** 教練的視線：一條一條射線射出去，碰到地形或墨汁就停，所以看得出哪裡被擋住 */
 function drawVision(cx: number, cy: number): void {
@@ -52,8 +52,8 @@ function drawVision(cx: number, cy: number): void {
 }
 
 /** 把身體畫成斜的、彎的：切成一小段一小段，沿著一條弧線排。(x, y)：圖的中心在畫面上的位置。
- *  C：這張圖一格幾像素；angle：整隻斜幾弧度（正的＝頭朝下）；bend：頭比尾巴多斜幾弧度的一半（正的＝拱背）；squash：上下壓扁（負的＝翻面） */
-function drawBody(s: Sprite, img: HTMLCanvasElement, C: number, x: number, y: number, dir: number, angle: number, bend = 0, squash = 1, belly = 0): void {
+ *  angle：整隻斜幾弧度（正的＝頭朝下）；bend：頭比尾巴多斜幾弧度的一半（正的＝拱背）；squash：上下壓扁（負的＝翻面） */
+function drawBody(s: Sprite, img: HTMLCanvasElement, x: number, y: number, dir: number, angle: number, bend = 0, squash = 1, belly = 0): void {
   const w = s.w, h = s.h, SEG = Math.max(3, Math.round(w / 60));   // 一段切幾格寬（很長的切粗一點，段數才不會太多）
   /** 畫身體的一段（從第 sx 格起、寬 sw 格），中心在 (px, py)、斜 a 弧度；belly：疊上肚子朝上那一面的不透明度（沿身體長軸翻轉，厚度不變） */
   const piece = (sx: number, sw: number, px: number, py: number, a: number, pad: number): void => {
@@ -103,7 +103,7 @@ interface DenView { x: number; y: number; k: number; at: number; sp: number }   
 const dens = new Map<number, DenView>();
 /** 畫在家的身體：只畫洞口（礁石的邊）外面的那一段。身體離開洞了（去捕食）回傳 false，照平常的畫 */
 function drawDen(v: ViewCreature, L: Look, img: Sprite, x: number, y: number, cx: number, cy: number, now: number): boolean {
-  const [id, sp, , , look, dir] = v.s, hide = look === LOOK.HIDE, C = L.cell;
+  const [id, sp, , , look, dir] = v.s, hide = look === LOOK.HIDE;
   let D = dens.get(id);
   const rest = !dir && (!v.ps || (v.ps[2] === v.s[2] && v.ps[3] === v.s[3]));   // 停著不動：在家
   if (!D || D.sp !== sp || (rest && Math.hypot(D.x - x, D.y - y) > C)) { D = { x, y, k: hide ? 1 : 0, at: now, sp }; dens.set(id, D); }
@@ -115,7 +115,7 @@ function drawDen(v: ViewCreature, L: Look, img: Sprite, x: number, y: number, cx
   const e = hide ? D.k * (2 - D.k) : D.k * D.k * (3 - 2 * D.k), back = Math.round(e * (out + C)) * f;   // 縮：一開始最快；探出來：慢慢起步、慢慢停
   if (D.k < 1) {
     ctx.save(); ctx.beginPath(); ctx.rect(f > 0 ? head - out : head - C, top - C, out + C, L.h + 2 * C); ctx.clip();   // 只畫洞口外面的那一段
-    put(f < 0 ? img.l : img.r, left - back, top, C);
+    put(f < 0 ? img.l : img.r, left - back, top);
     const mo = L.mouth;   // 張嘴呼吸：每隻錯開一點，才不會整片一起開合
     if (mo && !hide && (now / 1000 + id * 0.37) % MOUTH_PERIOD < MOUTH_PERIOD / 2) { ctx.fillStyle = '#0a0d14'; ctx.fillRect(left - back + (f > 0 ? mo[0] : img.w - 1 - mo[0]) * C, top + mo[1] * C, C, C); }
     ctx.restore();
@@ -128,13 +128,13 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
   const { W, H } = view, mine = S.divers.get(S.myId) ?? { rx: 1e9, ry: 1e9 };
   for (const v of S.cr) {
     const q = v.s, id = q[0], sp = q[1], look = q[4], dir = q[5], S1 = SPECIES[sp], L = S1.looks[q[6]] ?? S1.looks[0], frames = lookSprites(sp, q[6]);
-    const ia = creatureIa(v, now), C = L.cell;   // 這張圖一格幾像素
+    const ia = creatureIa(v, now);
     const x = v.px + (q[2] - v.px) * ia, y = v.py + (q[3] - v.py) * ia, vw = L.w / 2 + Math.abs(L.ox) + CULL_PAD, vh = L.h / 2 + Math.abs(L.oy) + CULL_PAD;
     if (x + vw < cx || x - vw > cx + W || y + vh < cy || y - vh > cy + H) continue;   // 整張圖都在畫面外才不畫（很長的鯨魚身體中心在畫面外，頭已經進來了）
     if (S1.den && drawDen(v, L, frames[0], x, y, cx, cy, now)) continue;
     if (look === LOOK.HIDE) {
       if (sp === GEEL) { ctx.fillStyle = '#f3ecd2'; ctx.fillRect(Math.round(x) - cx, Math.round(y + L.hh) - C - cy, C, C); }   // 花園鰻縮進沙裡，只露一點頭
-      else if (sp === CLAM) put(CLAM_SHUT.r, Math.round(x - CLAM_SHUT.w * C / 2) - cx, Math.round(y + L.hh - CLAM_SHUT.h * C) - cy, C);   // 硨磲貝闔起來
+      else if (sp === CLAM) put(CLAM_SHUT.r, Math.round(x - CLAM_SHUT.w * C / 2) - cx, Math.round(y + L.hh - CLAM_SHUT.h * C) - cy);   // 硨磲貝闔起來
       continue;
     }
     const camo = S1.camo && look === LOOK.NORMAL && Math.hypot(x - mine.rx, y - mine.ry) > CAMO_R;   // 偽裝：靠近才看得清楚
@@ -149,10 +149,10 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
     if (look === LOOK.PUFF) ctx.drawImage(img, Math.round(px - w * 0.3), Math.round(py - h * 0.3), Math.round(w * 1.6), Math.round(h * 1.6));   // 河豚鼓起來
     else if (pose) {   // pose[1]：魟是拍胸鰭的壓扁量；其他的是沿身體長軸翻了多少（cos φ）
       const flap = !!(S1.leap && LEAPS[S1.leap].flaps);
-      drawBody(s, img, C, px + w / 2, py + h / 2, f, pose[0], pose[2], flap ? pose[1] : 1, flap ? 0 : (1 - pose[1]) / 2);
+      drawBody(s, img, px + w / 2, py + h / 2, f, pose[0], pose[2], flap ? pose[1] : 1, flap ? 0 : (1 - pose[1]) / 2);
     }
-    else if (camo) { ctx.globalAlpha = 0.22; put(img, px, py, C); ctx.globalAlpha = 1; }
-    else put(img, px, py, C);
+    else if (camo) { ctx.globalAlpha = 0.22; put(img, px, py); ctx.globalAlpha = 1; }
+    else put(img, px, py);
     if (look === LOOK.SLEEP) {   // 睡覺：鸚哥魚包在黏液繭裡；每隻偶爾冒一個小小的 z
       if (S1.sleep === 'cocoon') { ctx.fillStyle = '#dff6ff38'; ctx.fillRect(px - 2 * C, py - 2 * C, w + 4 * C, h + 4 * C); ctx.fillStyle = '#ffffff70'; ctx.fillRect(px - C, py - 2 * C, w + 2 * C, C); ctx.fillRect(px - 2 * C, py - C, C, h + 2 * C); }
       if (Math.floor(t * 0.7 + id * 0.37) % 4 === 0) { const Z = old(px + w, py); Z(0, -4, 3, 1, '#ffffffb0'); Z(1, -3, 1, 1); Z(0, -2, 3, 1); }

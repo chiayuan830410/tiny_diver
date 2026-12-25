@@ -1,11 +1,9 @@
 # final：200 種生物的像素圖
 
 - 一種一個檔 `<key>.json`，共 200 種、407 個樣子。`manifest.json` 是目錄（不是物種檔），`all.png` 是總覽圖。
-- 樣子可以帶 `cellPx`：1 格是幾個遊戲像素，沒寫就是 3。gamePx = cells × cellPx，hw／hh 是 gamePx 的一半。
-  目前只有六種大型動物（n42_oceanicmanta、orca、whale、sperm、humpback、bluewhale）的每個樣子都寫 21，其他沒有這個欄位。
-  讀檔的程式要用 `cellPx ?? 3`，不要把 3 寫死。`manifest.json` 裡這六種也有 `cellPx`。
-- 長邊格數：cellPx 3 是 max(8, 四捨五入(lengthCm × 1.25 ÷ 3))；cellPx 21 是 四捨五入(lengthCm × 1.25 ÷ 21)。
-- `render_all.py` 重畫 `all.png`。六種大型動物的 3 像素舊版在 `../final-3px-backup/`。
+- 每一種、每個樣子都是 1 格 = 3 個遊戲像素（規格 8.5）。gamePx = cells × 3，hw／hh 是 gamePx 的一半。
+- 長邊格數 = max(8, 四捨五入(lengthCm × 1.25 ÷ 3))。
+- `render_all.py` 重畫 `all.png`。
 - 出現比例和規則以 `looks-table.json` 為準；裡面的 `mainLook` 是代表圖的 id（等於這裡的第一個樣子），`commonLook` 是自然界最常見的樣子的 id（沒寫就是代表圖）；`share` 欄位（樣子層級）只有部分有填。
 - 2026-12-25 裝了四批修正（體長改過重畫、補樣子），裝之前的 51 種在 `../final-backup-2/`。
 - 所有圖都朝右，`left` 都是 false；樣子層級沒有 `left`。往左游由程式翻轉。
@@ -81,7 +79,7 @@
 | note | 200 | 407 | string |  |
 | carapaceCm | 2 | 11 | number | 背甲長；只有兩種海龜 |
 | cells | 200 | 407 | array | [寬, 高]（格） |
-| gamePx | 200 | 407 | array | cells × cellPx（沒寫就是 3） |
+| gamePx | 200 | 407 | array | cells × 3 |
 | hw | 200 | 407 | number | gamePx 寬 ÷ 2 |
 | hh | 200 | 407 | number | gamePx 高 ÷ 2 |
 | floored | 200 | 407 | boolean | 照體長算不到 8 格、被拉到 8 格 |
@@ -89,7 +87,6 @@
 | depthDrawn | 5 | 10 | number | 只有 orca、whale、sperm、humpback、bluewhale |
 | source | 24 | 40 | string | 只有 b8；來源網址或說明文字 |
 | mouth | 5 | 8 | array | [x, y]（格，左上角為 0,0），已是朝右的座標；只有鯙有 |
-| cellPx | 6 | 12 | number | 1 格是幾個遊戲像素；沒寫就是 3 |
 
 ## 海龜的動作格（frames.A / B / C）
 
@@ -111,4 +108,4 @@
 
 ## 讀檔最少需要
 
-key、looks[].id、kind、rows、pal、cells、hw、hh、cellPx（沒寫就是 3）；鯙加 mouth；海龜加 frames。
+key、looks[].id、kind、rows、pal、cells、hw、hh；鯙加 mouth；海龜加 frames。
