@@ -500,7 +500,7 @@ test('清潔站：巡游的大魚經過會停下來給裂唇魚清，停著時�
   run(g, 12); assert.equal(napo.st, 'cruise'); assert.ok(napo.ccd > 20, '短時間內不會再去');
 });
 
-test('清潔站和吸附只留有文獻的：汙翅真鯊不去清潔站、長印魚不吸牠；淺海狐鯊只找清潔魚，不找清潔蝦（規格 8.4）', () => {
+test('清潔站和吸附只留有文獻的：汙翅真鯊不去清潔站、長印魚不吸牠；淺海狐鯊只找清潔魚，不找清潔蝦；猬蝦沒有客人（規格 8.4）', () => {
   assert.ok(!SPECIES[SP.btip].client, '汙翅真鯊不是客人'); assert.ok(!SPECIES[SP.remora].ride!.includes('btip'), '長印魚的宿主沒有汙翅真鯊');
   const visit = (client: string, host: string) => { const g = mk(); const d = me(g); d.x = -o(200); d.y = S - o(30); g.coach.x = -o(260);
     addCreature(g, host, 0, 120, { home: { x: 0, y: o(120), r: o(3) } });
@@ -510,6 +510,7 @@ test('清潔站和吸附只留有文獻的：汙翅真鯊不去清潔站、長�
   assert.equal(visit('thresher', 'shrimp'), 0, '淺海狐鯊經過清潔蝦不停');
   assert.ok(visit('thresher', 'cleaner') > 60, '淺海狐鯊會停下來給裂唇魚清');
   assert.ok(visit('napo', 'shrimp') > 60, '曲紋唇魚照舊會給清潔蝦清');
+  for (const s of SPECIES) if (s.client) assert.equal(visit(s.key, 'i1_bandedcoral'), 0, s.name + '經過猬蝦不停（沒有來源寫牠們找猬蝦清）');
 });
 
 test('生物畫多大：畫面上的大小就是圖的格數 × ART_CELL；大小規則是 身長 × 1.25 ÷ 3 四捨五入、最少 8 格（規格 8.5）', () => {

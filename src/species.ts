@@ -348,7 +348,7 @@ const DATA: SpeciesData[] = [
   { key: 'i1_coconutoctopus', name: '條紋蛸', fine: 50, move: 'still', react: 'hide', hideT: 5, bottom: true, spawn: { at: 'sand', p: 0.1, n: [1, 1], dy: [1, 2] } },
   { key: 'i1_flamboyant', name: '火焰烏賊', fine: 100, move: 'hover', react: 'flee', fleeSpeed: 15, bottom: true, spawn: { at: 'sand', p: 0.02, n: [1, 1], r: 4, dy: [1, 2], minY: 28 } },
   { key: 'i1_nautilus', name: '鸚鵡螺', fine: 300, move: 'hover', react: 'stay', spawn: { at: 'rock', p: 0.02, n: [1, 1], r: 4, dy: [3, 8], minY: 255 } },
-  { key: 'i1_bandedcoral', name: '猬蝦', fine: 10, move: 'still', react: 'stay', cleaner: 'shrimp', spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [1, 3] } },
+  { key: 'i1_bandedcoral', name: '猬蝦', fine: 10, move: 'still', react: 'stay', spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [1, 3] } },
   { key: 'i1_emperorshrimp', name: '象鼻岩蝦', fine: 20, move: 'still', react: 'stay', bottom: true, spawn: { at: 'sand', p: 0.05, n: [1, 1], dy: [1, 2] } },
   { key: 'i1_harlequin', name: '油彩蠟膜蝦', fine: 30, move: 'still', react: 'hide', hideT: 4, prey: { keys: ['star', 'cots'], reach: 13.5, speed: 6, cd: [20, 30] }, spawn: { at: 'rock', p: 0.02, n: [1, 1], dy: [1, 2], maxY: 188 } },
   { key: 'i1_boxer', name: '花紋細螯蟹', fine: 20, move: 'still', react: 'hide', hideT: 4, bottom: true, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [1, 2], maxY: 188 } },
