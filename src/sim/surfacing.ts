@@ -1,7 +1,7 @@
 // 上水面的路線：換氣和跳。整趟的位置是時間的連續函式（位置和速度在每個接點都連續），
 // 身體的姿勢（斜幾度、翻面、彎多少）也由同一條路線算。規格 8.4「上水面的路線」。
 import {
-  HOLE_OUT, HOLD_MIN, BREATH_ROLL, BREATH_V, BREATH_V_FAST, BETWEEN_BREATHS, PXM, REST_DRIFT, SKIM_T, LEAPS, LEAP_AGAIN, LEAP_ROOM, LEAP_RETRY, CLEAR_DT, LEAP_RUN_MIN,
+  HOLE_OUT, HOLD_MIN, BREATH_ROLL, BREATH_V, BREATH_V_FAST, BETWEEN_BREATHS, PXM, PATROL, REST_DRIFT, SKIM_T, LEAPS, LEAP_AGAIN, LEAP_ROOM, LEAP_RETRY, CLEAR_DT, LEAP_RUN_MIN,
   GRAVITY, CREATURE_PXM,
   POSE_DT, POSE_EDGE, BEND_MAX, BREATH_FOLLOW, FLUKE_TILT, FLUKE_PART, FLAP_DEPTH, BREACH_ARCH,
   WATER_Y, SINK_DT, TRIP_MIN_V, TRIP_MIN_T, VX_STILL,
@@ -13,11 +13,12 @@ import { Game, Creature, GEvent, Trip, BreathTrip, LeapTrip, Topple } from './ty
 import { Blast, Sink, bodyOf, floatDepth, hullOf, pushOf, sinkOf, splashEvent } from './impact.js';
 import { Pose, posePoint, blowholeOf } from './pose.js';
 import { restY, settle, tooShallow, terrainBox } from './creatures.js';
+import { cruiseY, newLeg, patrolLanding } from './patrol.js';
 
 const G = GRAVITY * CREATURE_PXM;   // 重力（像素/秒²，生物的尺）
 
 /** 平滑階梯：0 → 1，頭尾的斜率都是 0 */
-const S = (s: number): number => (1 - Math.cos(Math.PI * clamp(s, 0, 1))) / 2;
+export const S = (s: number): number => (1 - Math.cos(Math.PI * clamp(s, 0, 1))) / 2;
 /** S 的斜率 */
 const dS = (s: number): number => (s <= 0 || s >= 1 ? 0 : Math.PI * Math.sin(Math.PI * s) / 2);
 const sin2 = (a: number): number => Math.sin(a) ** 2;
@@ -166,11 +167,16 @@ export function beginBreath(g: Game, c: Creature, fast = false, toward?: number)
   const s = SPECIES[c.sp], m = motion(c, s), dir = toward ?? m.dir, top = breathDepth(s, c.look), between = s.bout?.between;
   const tu = Math.max(climb(c.y - top, fast ? BREATH_V_FAST : BREATH_V), between ? BETWEEN_BREATHS[between].t : 0), left = c.left ?? (s.bout ? blowsOf(s.bout) - 1 : 0);
   const rests = m.v0 === 0, drift = rests ? REST_DRIFT * ((between && left ? 1 : 2) * tu + (s.gasp?.air ?? 0)) : 0;   // 還有下一口的：下來只有一點點，漂的只算上去那一段
-  const tr = ([[dir, m.v0, drift], [-dir, m.v0, drift], [dir, 0, 0]] as const)   // 這一邊、另一邊、直上直下
+  const home = c.patrol ? patrolLanding(c, m.v0 * (2 * tu + s.gasp!.air)).map(([d, go]) => {   // 沿著礁石來回的：落在同一片礁石上
+    const y1 = cruiseY(g, c, c.x + d * go), k = breathTrip(c, d, m.v0, y1, tu, climb(y1 - top), left);
+    k.drift = go - m.v0 * total(k); return k;
+  }) : [];
+  const tr = home.find(k => clear(g, c, k)) ?? ([[dir, m.v0, drift], [-dir, m.v0, drift], [dir, 0, 0]] as const)   // 這一邊、另一邊、直上直下
     .flatMap(([d, v0, dr]) => afterBreath(g, c, left, c.x + d * dr, rests ? null : c.y).map(([y1, td]) => breathTrip(c, d, v0, y1, tu, td, left, dr))).find(k => clear(g, c, k));
   if (!tr) return false;
   tr.fluke = !left && rnd() < (s.fluke ?? 0);
   c.trip = tr; c.st = 'surface'; c.pose = 0;
+  if (c.patrol) newLeg(c, s, PATROL.ramp);   // 下來之後已經在平常游的高度
   return true;
 }
 /** 一輪還沒完的：換完一口、在水面下了，等到離上一口剛好一個間隔再破水。over：這一拍還剩幾秒 */
@@ -295,11 +301,11 @@ export function stepTrip(g: Game, c: Creature, dt: number): void {
   if (over < 0) return;
   c.trip = undefined; c.x += tr.dir * tr.v0 * over;   // 這一拍剩下的時間照原本的速度往前，速度才接得上
   if (tr.kind === 'breath' && tr.left && s.bout?.between) return nextBreath(g, c, tr, over);
-  if (c.cruise) {   // 單獨巡游的：從這個深度、這個方向繼續游
+  if (c.cruise) {   // 單獨巡游的（海蛇也是）：從這個深度、這個方向繼續游
     const cr = c.cruise;
     cr.vx = tr.dir * Math.abs(cr.vx); cr.by = c.y - Math.sin(g.time * cr.wf + c.ph) * cr.amp; c.vx = cr.vx; c.st = 'cruise';
   } else if (s.school) {   // 成群的：回到群裡
     c.st = 'school'; c.vx = tr.dir * s.school.speed; c.vy = 0;
     if (tr.kind === 'leap') { c.t = LEAP_AGAIN; c.panic = 0; }
-  } else settle(g, c, c.x, c.y);   // 海龜、海蛇：回到海床趴著
+  } else settle(g, c, c.x, c.y);   // 海龜：回到海床趴著
 }

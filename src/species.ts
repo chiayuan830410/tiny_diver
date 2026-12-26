@@ -62,6 +62,10 @@ const EEL: Swimming = { wave: 0.604, stride: 0.44, amp: [0.0044, 0.0087, 0.0174,
 /** 花園鰻、黑身管鼻鯙：來源只說會搖。every 借另一種花園鰻多久咬一次浮游生物（每分鐘 18.8 次）；wave、amp 是 Claude 訂的 */
 const SWAY: Planted = { wave: 2, every: 3.2, amp: [0.06, 0.015, 0] };
 
+/** 沿著礁石來回找吃的（規格 8.4「沿著礁石來回」，來源在 research/foraging/，sim/patrol.ts）。公尺是生物的尺：
+ *  v 每秒游幾公尺；leg 游多遠探一個洞；probe 探一個洞幾秒 */
+export interface Patrol { v: number; leg: [number, number]; probe: [number, number] }
+
 /** 一個樣子：art.ts 的圖，加上從圖算出來的大小。w、h：整張圖的像素；hw、hh：身體的半寬、半高（像素，bodyBox）；
  *  ox、oy：整張圖的中心在身體中心的右邊、下面幾像素（朝右時；朝左時 ox 反過來）。生物的位置 (x, y) 是身體的中心；
  *  cocoon：這個樣子睡覺時包黏液繭（資料在 sleep.ts） */
@@ -88,6 +92,7 @@ export interface Species {
   shy?: { r: number; into: 'hide' | 'dive' };    // 人靠近就躲
   prey?: { keys: string[]; reach: number; speed: number; cd: [number, number]; seek?: number; night?: boolean };   // 吃誰；reach：鼻子前面多遠內的會去咬（像素，從身體前端量，不是從中心）；seek 是會被多遠的魚群吸引；night：只在夜潛獵食
   school?: School;
+  patrol?: Patrol;              // 單獨巡游的：不是一直往前，是沿著一片礁石來回、一個洞一個洞探（海蛇）
   leap?: LeapKind;              // 會跳出水面，怎麼跳（身體怎麼動在 rules.ts 的 LEAPS；多高多遠照 impact 的出水資料算）
   impact?: Impact;              // 會跳的都有：體重、怎麼出水和落水（資料在 impacts.ts；路線由 sim/surfacing.ts 算、水花由 sim/impact.ts 算）
   gasp?: { air: number; nose: number; roll?: boolean };   // 用肺呼吸的都有，換一口氣的樣子：呼吸孔露出水面幾秒、抬頭幾度；roll：接著低頭拱背滑下去（鯨和海豚）
@@ -169,7 +174,7 @@ const DATA: SpeciesData[] = [
   { key: 'grouper', name: '棕點石斑魚', fine: 50, move: 'hover', react: 'flee',
     prey: { keys: ['domino', 'bait', 'glass', 'soldier', 'sgt', 'crab', 'lobster'], reach: 19.8, speed: 105, cd: [8, 14] } },
   { key: 'lobster', name: '雜色龍蝦', fine: 30, move: 'still', react: 'hide', hideT: 5 },
-  { key: 'snake', undulate: KRAIT, gasp: { air: 1.5, nose: 30 }, breath: [70, 110], name: '黃唇青斑海蛇', fine: 0, move: 'hover', react: 'stay', bite: { p: 0.05, cost: 100, text: '被海蛇咬' },
+  { key: 'snake', undulate: KRAIT, gasp: { air: 1.5, nose: 30 }, breath: [70, 110], name: '黃唇青斑海蛇', fine: 0, move: 'cruise', patrol: { v: 0.15, leg: [1.8, 4.3], probe: [3, 7] }, react: 'stay', bite: { p: 0.05, cost: 100, text: '被海蛇咬' },
     prey: { keys: ['geel'], reach: 33, speed: 60, cd: [12, 20] } },
   { key: 'whale', breath: [40, 70], skim: true, rare: 'A', name: '鯨鯊', fine: 300, isProtected: true, move: 'cruise', react: 'stay' },
   { key: 'bat', name: '尖翅燕魚', fine: 20, move: 'hover', react: 'flee' },

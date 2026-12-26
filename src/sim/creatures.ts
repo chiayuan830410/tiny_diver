@@ -13,6 +13,7 @@ import { rand, randIn, clamp, r1, rnd, useRng } from '../util.js';
 import { Game, Creature, Diver, CState, PH, Box } from './types.js';
 import { stepSchools } from './boids.js';
 import { shove, sway, swirl } from './impact.js';
+import { lean, startPatrol, stepPatrol } from './patrol.js';
 import { beginBreath, blowsOf, leapOnTimer, stepTrip } from './surfacing.js';
 
 /* ---------- 建立 ---------- */
@@ -28,6 +29,7 @@ export function addCreature(g: Game, key: string, x: number, y: number, init: Pa
   };
   if (s.move !== 'cruise' && s.move !== 'school') c.home = { x, y, r: 0 };
   Object.assign(c, init);
+  if (s.patrol) startPatrol(g, c, s);
   if (st === 'cruise' && !c.cruise) c.cruise = { ...CRUISE_DEFAULT, by: y };
   g.cr.push(c);
   c.org = c.home ? { x: c.home.x, y: c.home.y } : { x: c.x, y: c.y };
@@ -315,6 +317,7 @@ function diverNear(divers: Diver[], x: number, y: number, r: number): boolean {
 }
 function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], tick: boolean): void {
   if (c.puff > 0) c.puff -= dt;
+  if (c.tilt && c.st !== 'cruise') lean(c, 0, dt);   // 去追獵物：先放平
   switch (c.st) {
     case 'sleep': break;   // 睡覺：不動，人靠近也不躲
     case 'idle': {
@@ -339,6 +342,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       break;
     }
     case 'cruise': {
+      if (c.patrol) { stepPatrol(g, c, s, dt); if (tick && s.prey) tryHunt(g, c, s); break; }   // 沿著礁石來回的
       const cr = c.cruise!, wob = Math.sin(g.time * cr.wf + c.ph) * cr.amp, y0 = c.y;
       c.vx = cr.vx;
       if (tryMove(g, c, c.x + cr.vx * dt, cr.by + wob, dt)) { if (Math.abs(c.y - (cr.by + wob)) > 0.01) cr.by += c.y - y0; }
