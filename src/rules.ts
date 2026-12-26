@@ -50,7 +50,8 @@ export const SHORE_MIN = o(20);                              // 水深不到這�
 export const SHORE_WALK = { speed: o(48), stride: o(16), chest: 1.2 * PXM, waist: 1.0 * PXM, donT: 1, drift: o(2) };
 /** 站在水裡的人，水面以下的身體蓋上一層海水的顏色：多不透明；line：水面那一格的顏色（只影響畫面） */
 export const WADE_ART = { sea: 0.25, line: 'rgba(216,243,255,0.8)' };
-export const ASHORE_WALK = { wait: 0.4, gap: 0.7, walk: 1.6 };   // 岸潛的結算畫面：第一個人幾秒後開始走、下一個人晚幾秒、從水裡走到自己的位置要幾秒
+/** 岸潛的結算畫面（client/scenepath.ts）：wait：第一個人幾秒後游到腰深、站起來；gap：下一個人晚幾秒；doffT：站著脫兩隻蛙鞋幾秒；speed：走多快（像素/秒，比下水快一點，不讓人等太久）；stay：最後一個人站好之後幾秒才跳出結算 */
+export const ASHORE_WALK = { wait: 0.4, gap: 0.7, doffT: 0.7, speed: o(58), stay: 0.6 };
 export const BEACH_Y = o(-10);                               // 沙灘（陸地）的高度                   // 浮在水面時的高度
 
 // ---- 潛水流程
