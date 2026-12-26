@@ -335,6 +335,8 @@ export const NET_MARGIN = o(30);                 // 「畫面內」往外多算�
 export const NET_FISH_DELAY = 150;             // 加入的人畫生物用的時間比房主晚幾毫秒：先收著再畫，快照晚到或被跳過一個（間隔 133 毫秒）也有東西可以補（規格 1「生物晚一點播放」）
 export const NET_CLOCK_WINDOW = 500;            // 估房主的時鐘看最近幾毫秒收到的快照：房主卡住、連線變慢之後，過這麼久就重新對準（規格 1「估房主的時鐘」）
 export const INPUT_MS = 33;                   // 加入的人每幾毫秒送一次操作
+export const HB_MS = 2000;                    // 加入的人每幾毫秒報到一次；房主也每隔這麼久看一次誰沒消息
+export const HB_MISS = 4;                     // 連續幾次看都沒消息，下一次還是沒有就移除（4 次 × 2 秒 = 8 秒）
 export const PRED_PULL = 0.15, PRED_SNAP = o(40), PRED_EXTRA_MS = 60;   // 自己先動：每個快照修正多少比例；差超過幾像素直接跳；延遲除了來回時間再加多少（送操作、房主算一拍、等快照的平均）
 export const PEER_PREFIX = 'dtg-sneak-touch-';
 export const COLORS = ['#ff5b5b', '#4fc3ff', '#7be36b', '#ffb347', '#d78bff', '#ffffff'];

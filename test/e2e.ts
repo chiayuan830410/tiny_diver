@@ -423,6 +423,10 @@ try {
     await h.goto(url); await h.fill('#inName', '岸主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
     await g.goto(url + '&room=' + (await h.textContent('#lobbyCode'))!.trim()); await g.fill('#inName', '岸客'); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
     await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
+    // 整台機器停住 11 秒再醒來（規格 1「斷線處理」）：房主那段時間收不到消息，不能把還連著的人移出房間
+    const freeze = async (ps: typeof h[], secs: number) => { const cs = await Promise.all(ps.map(p => p.context().newCDPSession(p))); for (const c of cs) { await c.send('Debugger.enable'); await c.send('Debugger.pause'); } await new Promise(r => setTimeout(r, secs * 1000)); for (const c of cs) { await c.send('Debugger.disable'); await c.detach(); } };
+    await freeze([h, g], 11); await h.waitForTimeout(2500);   // 醒來之後房主至少再看過一次誰沒消息
+    check('整台停住 11 秒再醒來，加入的人還在房間裡', (await h.$$('#lobbyList li')).length === 2 && await g.isVisible('#scrLobby'), (await g.textContent('#menuMsg'))!);
     for (const p of [h, g]) await p.evaluate(() => {
       const log: Record<string, string[]> = window.__poses = {}, coach: string[] = window.__coach = [];
       const look = () => { if (__dtg.S.on && !__dtg.S.fresh) { const w = __dtg.coachWading(), a = coach, k = w?.pose ?? '游'; if (a[a.length - 1] !== k) a.push(k); }
@@ -435,8 +439,10 @@ try {
       const coach = await p.evaluate(() => window.__coach!.join('→'));
       check(`岸潛教練先走進水裡，${who}的畫面：走、穿蛙鞋、游`, coach.replace('wait→', '') === 'walk→don→游', coach);
       const poses = await p.evaluate(() => Object.values(window.__poses!)), short = poses.map(a => a.map(k => k.replace(/\d/, '')).filter((k, i, b) => k !== b[i - 1]).join('→'));
-      check(`岸潛走進水裡，${who}的畫面：兩個人都是排隊、走、穿蛙鞋、游，走路四格都有`, done && short.every(s => s === 'wait→walk→don→swim→自己游') && poses.every(a => new Set(a.filter(k => k.startsWith('walk'))).size === 4), JSON.stringify(poses));
+      check(`岸潛走進水裡，${who}的畫面：兩個人都是排隊、走、穿蛙鞋、游，走路四格都有`, done && short.every(s => s === 'wait→walk→don→swim→自己游') && poses.every(a => new Set(a.filter(k => k.startsWith('walk'))).size === 4), JSON.stringify(poses) + ' ' + await g.textContent('#menuMsg'));   // 客人斷線的話，主選單寫著原因
     }
+    await Promise.all([freeze([g], 14), h.waitForFunction(() => __dtg.HOST.g.divers.size === 1, null, { timeout: 13000 }).catch(() => {})]);
+    check('加入的人停住、8～10 秒沒有消息，房主把他移出這一局', await h.evaluate(() => __dtg.HOST.g.divers.size) === 1);
     await h.context().close(); await g.context().close();
   }
   // ---- 電腦版的開始、房間、結算：左右兩欄（規格第 2 節） ----
