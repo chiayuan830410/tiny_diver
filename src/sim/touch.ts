@@ -1,7 +1,7 @@
 // 潛水員：移動、蓄力、伸手、摸到之後怎麼算分。
 import {
   DIVER_SPEED, DIVER_HW, DIVER_HH, SAND_Y, CHARGE_T, REACH_MIN, REACH_MAX, REACH_T, RETOUCH_T, STUN_T,
-  DPV_SCORE, DPV_T, DPV_MULT, CREATURE_PXM, PUSH_FREE, PUSH_GRACE, BONUS_PTS, PXM, CORAL_FINE, CORAL_CD, CONTACT_CD, HAND_THICK, TOUCH_PAD, ART_CELL, FACE_DEAD,
+  DPV_SCORE, DPV_T, DPV_MULT, BONUS_PTS, PXM, CORAL_FINE, CORAL_CD, CONTACT_CD, HAND_THICK, TOUCH_PAD, ART_CELL, FACE_DEAD,
 } from '../rules.js';
 import { SPECIES, lookSolid } from '../species.js';
 import { solidAt, lineBlocked, coralAt } from '../terrain.js';
@@ -62,10 +62,8 @@ function bump(g: Game, d: Diver, dt: number): void {
     if (Math.abs(o.x - d.x) < o.hw + DIVER_HW - TOUCH_PAD && Math.abs(o.y - d.y) < o.hh + DIVER_HH - TOUCH_PAD) { o.cb[d.id] = g.time; hurt(g, d, s.venom.cost, s.venom.text, 0.5); }
   }
 }
-/** 剛被落水的水流推著走：這幾秒不罰圈外、不罰碰到珊瑚 */
-export const swept = (g: Game, d: Diver): boolean => g.time - (d.swept ?? -99) < PUSH_GRACE;
 function coralFine(g: Game, d: Diver, x: number, y: number): void {
-  if (g.ph === PH.ENTRY || swept(g, d)) return;   // 入水階段、被水推著的那幾秒不罰
+  if (g.ph === PH.ENTRY) return;   // 入水階段不罰
   d.cc = CORAL_CD; d.score -= CORAL_FINE; d.log.nCoral++; d.log.coral += CORAL_FINE;
   g.ev.push(['f', d.id, r1(x), r1(y), CORAL_FINE, 3]);
 }
@@ -78,7 +76,6 @@ export function stepDiver(g: Game, d: Diver, dt: number): void {
   if (d.tow) return;        // 被教練拖著：不能操作
   d.log.t += dt; d.log.sumY += d.y * dt; if (d.y > d.log.maxY) d.log.maxY = d.y;
   const push = diverPush(g.blasts, d, g.time - dt, g.time);
-  if (Math.hypot(...push) > PUSH_FREE * CREATURE_PXM * dt) d.swept = g.time;
   if (d.stun > 0) { if (push[0] || push[1]) moveDiver(g.seed, d, 0, 0, 0, dt, push); d.stun -= dt; d.ch = 0; d.rt = 0; return; }   // 僵住的也會被水帶著走
   const dx = +d.inp.dx || 0, dy = +d.inp.dy || 0;
   const earned = Math.floor(d.score / DPV_SCORE);   // 個人：自己每賺到 500 萬送一次水推（全隊的在 coach.ts）
