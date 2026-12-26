@@ -229,7 +229,7 @@ export const BREATH_ROLL = { level: 0.4, arch: 0.1, part: 0.4 };   // 鯨和海�
 export const BETWEEN_BREATHS = { roll: { under: 0.3 * CREATURE_PXM, t: 2.5, arch: 0.4 }, head: { under: ART_CELL, t: 1, arch: 0 } };
 export const TRIP_MIN_V = o(1), TRIP_MIN_T = 0.6;     // 算身體斜幾度時，往前的速度最少當成這麼多；上去、下來最少各幾秒
 export const BREATH_V = o(14), BREATH_V_FAST = o(30); // 換氣上下的平均速度（像素/秒）：平常、被摸到
-export const REST_DRIFT = o(5);                  // 本來停著的（海龜、海蛇）換氣時順便往旁邊漂，平均每秒幾像素
+export const REST_DRIFT = o(5);                  // 本來停著的（海龜）換氣時順便往旁邊漂，平均每秒幾像素
 export const LEAP_RUN_MIN = 0.25;              // 跳之前在水裡至少加速幾秒（離水面太近的衝不到全速）
 export const CLEAR_DT = 0.1;                  // 出發前檢查路線：每隔幾秒看一點有沒有進礁石
 export const LEAP_RETRY = 2;                  // 路線走不通（頭上有礁石、前面太淺）：過幾秒再試
@@ -244,6 +244,11 @@ export const ROLL_FIN = 0.25;                 // 翻身時，凸出軀幹而且�
  *  view：左右擺從斜上方 40 度看到幾成；head：頭那一端幾成身長不彎；maxHz：每秒最多扭幾下；ease：開始扭、停下來各花幾秒；still：每秒走不到幾個身長就當成停著；
  *  colony：插在沙裡搖的，隔多遠（像素）差一整次：近的一起搖，像水流過一片草 */
 export const UNDULATE = { view: Math.sin(40 * Math.PI / 180), head: 0.13, maxHz: 5, ease: 0.5, still: 0.02, colony: 12 * PXM };
+/** 沿著礁石來回找吃的（sim/patrol.ts；規格 8.4「沿著礁石來回」；每一種游多快、一段多長、探一個洞多久在 species.ts 的 patrol）。長度是像素（生物的尺）。
+ *  over：平常游在礁石上方多高（0.5 公尺）；ramp：靠近、離開洞口時用多長的路慢慢降下去、升上來；minWide：這一片礁石至少要幾個身長寬；
+ *  look、step：看前後多遠的礁石、每隔多遠看一點，斜坡才平順；nose：探洞時頭往下幾弧度；steep：最多斜幾弧度；turn：每秒最多轉幾弧度；
+ *  level：上水面換氣前幾秒先放平；least：換氣那一趟至少前進平常的幾成 */
+export const PATROL = { over: 0.5 * CREATURE_PXM, ramp: 1.2 * CREATURE_PXM, minWide: 2, look: 75, step: 12.5, nose: 0.35, steep: 0.6, turn: 1, level: 0.7, least: 0.4 };
 export const ROLL_TAIL = [0.05, 0.33] as const;   // 鯨的尾柄（最細的地方）在離尾端多遠的範圍裡找（身體長度的幾成）
 export const LEAP_AGAIN = 8;                  // 每隻跳完幾秒內不再跳
 export const LEAP_Y = o(36);                     // 離水面這麼近（像素）才跳得出去

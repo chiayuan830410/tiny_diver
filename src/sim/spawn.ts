@@ -11,6 +11,7 @@ import { Game, Creature } from './types.js';
 import { addCreature, freeY, restY, depthFit, topY, activeNow, sleepsNow, fitsWater, sleepSpot, terrainBox } from './creatures.js';
 import { pickLook } from './looks.js';
 import { beginBreath, betweenY } from './surfacing.js';
+import { cruiseY, reefRange } from './patrol.js';
 
 /** 生成表的 1 = 遊戲裡幾像素 */
 const U = OLD_PX;
@@ -108,6 +109,13 @@ function cruise(g: Game, key: string, x: number, y: number, vx: number, amp: num
   }
   y = freeY(g, P.L, x, between ? Math.max(y * U, betweenY(P.L, between)) : y * U);   // 遇到的時候正在連續噴氣的：在水面下，等下一次
   return place(g, P, x, y, { cruise: { vx, amp, wf, by: y }, vx, ...init });
+}
+/** 沿著礁石來回的（species 的 patrol）：放在 x 那一片礁石上；那裡的礁石太小就不放 */
+function patrol(g: Game, key: string, x: number): Creature | null {
+  const P = pick(g, key), range = reefRange(g, P.L, x *= U);
+  if (!range) return null;
+  x = clamp(x, ...range);
+  return place(g, P, x, cruiseY(g, P.L, x));
 }
 /** 在 (x, y) 附近放下一群同種的魚。每隻都是獨立的個體。tight：指定整群散多開 */
 const school = (g: Game, key: string, x: number, y: number, n?: number, tight?: number): void => schoolAt(g, key, x * U, y * U, n, tight === undefined ? undefined : tight * U);
@@ -229,7 +237,7 @@ export function spawnCell(g: Game, i: number): void {
     else if (r2 < 0.45) { const n = 5 + Math.floor(R() * 4); for (let k = 0; k < n; k++) hover(g, 'rtooth', F.x + rand(-8, 20), S0 - rand(38, 70), 3); }
     else if (r2 < 0.55) hover(g, 'ctrig', F.x + 20, top - 6, 5);
     else if (r2 < 0.7) still(g, 'lobster', F.x + 16, S0 - 3);
-    else if (r2 < 0.78) hover(g, 'snake', F.x + 18, S0 - 8, 3);
+    else if (r2 < 0.78) patrol(g, 'snake', F.x + 18);
     else if (r2 < 0.86) still(g, 'scorp', F.x + 6, top - 3);
     else if (r2 >= 0.93) still(g, 'crinoid', F.x + 6, top - 3);
   } else if (F.k === 'anem') {
@@ -356,7 +364,7 @@ export function spawnCell(g: Game, i: number): void {
   if (meet('sail')) cruise(g, 'sail', cx + 60, rand(18, 50), -26, 2, 0.6, { pcd: rand(2, 6) });
   if (meet('whale')) { const y = rand(22, 44); cruise(g, 'whale', cx + 60, y, -9, 2, 0.4); cruise(g, 'remora', cx + 50, y + 10, -10, 1, 0.8); if (R() < 0.5) cruise(g, 'remora', cx + 70, y + 10, -10, 1, 0.8); }
   if (meet('bluewhale')) { const y = rand(34, 52); cruise(g, 'bluewhale', cx + 160, y, -11, 2, 0.25); }
-  if (!full && R() < 0.02) beginBreath(g, still(g, 'snake', cx + 10, free('snake', cx + 10, S0 - 8)));       // 上水面換氣的海蛇
+  if (!full && R() < 0.02) { const c = patrol(g, 'snake', cx + 10); if (c) beginBreath(g, c); }       // 上水面換氣的海蛇
   if (!full && R() < 0.05) beginBreath(g, still(g, 'turtle', cx + 20, free('turtle', cx + 20, S0 - 8)));     // 上水面換氣的海龜
   if (!full && R() < 0.07) cruise(g, 'jelly', cx + 20, SY - rand(35, 100), -2, 6, 0.8);
   if (meet('manta')) { const y = SY - rand(75, 110); cruise(g, 'manta', cx + 40, y, -16, 3, 0.8); if (R() < 0.6) cruise(g, 'remora', cx + 44, y + 5, -16, 1, 0.8); }

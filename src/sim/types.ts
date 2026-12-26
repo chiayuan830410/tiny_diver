@@ -6,7 +6,7 @@ import type { Blast } from './impact.js';
 export type CState =
   | 'sleep'     // 夜潛：白天活動的魚在睡覺，貼著底不動
   | 'idle'      // 待在自己的位置（不動，或在原地小範圍晃）
-  | 'cruise'    // 巡游：朝一個方向慢慢游過去
+  | 'cruise'    // 巡游：朝一個方向慢慢游過去（有 patrol 的沿著一片礁石來回）
   | 'school'    // 群游：照 boids 規則跟同伴一起游
   | 'flee'      // 受驚逃開
   | 'return'    // 平靜下來，游回原位或新位置
@@ -15,7 +15,7 @@ export type CState =
   | 'hunt'      // 追獵物
   | 'warn'      // 被摸後停住發抖，準備反擊
   | 'charge'    // 朝潛水員衝過去
-  | 'surface'   // 游上水面換氣再下來（海龜、海蛇）
+  | 'surface'   // 游上水面換氣再下來（海龜、海蛇、鯨豚）
   | 'leap'      // 跳出水面滑翔（飛魚）
   | 'clean'     // 停在清潔站讓清潔魚清
   | 'ride';     // 吸附在宿主身上跟著走（䲟魚）
@@ -38,6 +38,8 @@ export interface Creature {
   ph: number;              // 每隻不同的相位，讓擺動不同步
   home?: { x: number; y: number; r: number };                    // 有固定位置的生物
   cruise?: { vx: number; amp: number; wf: number; by: number };  // 巡游的生物
+  patrol?: { x0: number; x1: number; leg: number; gone: number; rest: number };   // 沿著礁石來回的：這一片礁石的左右、這一段多長、已經游多遠、還要探洞幾秒
+  tilt?: number;           // 沒在走上水面路線時，身體斜幾弧度（正的＝頭朝下；沿著礁石來回的才有）
   band?: [number, number]; // 群游的魚喜歡待的深度範圍
   urge: number;            // 群游：現在多想移動（0～1）
   panic: number;           // 群游：還要驚慌幾秒

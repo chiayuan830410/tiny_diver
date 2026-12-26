@@ -66,7 +66,7 @@ export function makeSnap(g: Game): Snap {
 }
 function rowOf(o: Creature): CreatureSnap {
   const row: CreatureSnap = [o.id, o.sp, px(o.x), px(o.y), look(o), facing(o), o.look];
-  if (o.trip) { const [tilt, squash, bend] = tripPose(SPECIES[o.sp], o.trip); if (tilt || squash !== 1 || bend) row.push(Math.round(tilt * 100), Math.round(squash * 100), Math.round(bend * 100)); }
+  if (o.trip || o.tilt) { const [tilt, squash, bend] = o.trip ? tripPose(SPECIES[o.sp], o.trip) : [o.tilt!, 1, 0]; if (tilt || squash !== 1 || bend) row.push(Math.round(tilt * 100), Math.round(squash * 100), Math.round(bend * 100)); }
   return row;
 }
 /** 這個玩家周圍（傳送範圍內）的生物；順便記進他「看過的物種」 */
