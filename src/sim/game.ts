@@ -1,19 +1,20 @@
 // 一局遊戲：建立、每一拍照順序跑各個部分。
-import { BOAT_DAY_P, BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP, SHORE_ENTRY_T, SHORE_GO_T, SURFACE_Y, DECK_Y, ENTRY_GAP, ENTRY_WAIT, SHORE_LINE, COACH_START_Y, TOUCH_PAD } from '../rules.js';
+import { BOAT_DAY_P, BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP, SHORE_GO_T, SURFACE_Y, DECK_Y, ENTRY_GAP, ENTRY_WAIT, SHORE_LINE, COACH_START_Y, TOUCH_PAD } from '../rules.js';
 import { sandY, shoreStartX } from '../terrain.js';
 import { rand, randIn, rnd } from '../util.js';
 import { Game, Diver, Player, PH } from './types.js';
-import { stepDive, stepEntry, beachX, deckX } from './dive.js';
+import { stepDive, stepEntry, deckX } from './dive.js';
+import { walkIn } from './shorewalk.js';
 import { stepCoach, pushCoach } from './coach.js';
 import { spawnAround } from './spawn.js';
 import { stepCreatures } from './creatures.js';
 import { stepDiver } from './touch.js';
 
 export function newDiver(id: string, i: number, seed = 1): Diver {
-  const shore = seed < 0, sx = beachX(i);   // 岸潛：排在沙灘上
+  const walk = seed < 0 ? walkIn(seed, i) : undefined;   // 岸潛：排在沙灘上
   return {
-    id, x: shore ? sx : deckX(i), y: shore ? sandY(seed, sx) - SHORE_LINE.up : DECK_Y, face: 1, score: 0, ch: 0, rt: 0, rl: 0, hit: false, pk: 0, stun: 0, cc: 0, ck: false,
-    lock: (shore ? SHORE_ENTRY_T : ENTRY_T) + ENTRY_WAIT + i * ENTRY_GAP, far: 0, dpv: 0, dpvN: 0, dex: new Set(),
+    id, x: walk ? walk.x0 : deckX(i), y: walk ? sandY(seed, walk.x0) - SHORE_LINE.up : DECK_Y, face: 1, score: 0, ch: 0, rt: 0, rl: 0, hit: false, pk: 0, stun: 0, cc: 0, ck: false,
+    lock: (walk ? walk.T : ENTRY_T) + ENTRY_WAIT + i * ENTRY_GAP, far: 0, dpv: 0, dpvN: 0, dex: new Set(),
     log: { maxY: 0, sumY: 0, t: 0, prof: [], seen: new Set(), touched: {}, nTouch: 0, earn: 0, nCaught: 0, caught: 0, nHurt: 0, hurt: 0, follow: 0, nCoral: 0, coral: 0 },
     inp: { dx: 0, dy: 0, k: 0 },
   };

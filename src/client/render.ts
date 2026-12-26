@@ -10,6 +10,7 @@ import { PH } from '../sim/types.js';
 import { LOOK, POSE_AT, camera } from '../sim/snapshot.js';
 import { Splash } from '../sim/impact.js';
 import { posePoint } from '../sim/pose.js';
+import { WalkPose } from '../sim/shorewalk.js';
 import { S, ViewCreature, ViewDiver, creaturePos } from './state.js';
 import { bodyAt } from './body.js';
 import { drawBlows } from './blow.js';
@@ -17,8 +18,8 @@ import { predictMe } from './predict.js';
 import { blowSight, stepLift, stillLeaping } from './leapcam.js';
 import { ctx, view, label, place, fade, pruneLabels, beginFrame } from './view.js';
 import { swimOn, Wriggle } from './undulate.js';
-import { lookSprites, cocoonSprite, rolled, undulated, Sprite, Person, DIVERS, COACH, BUBBLES, AT, CLAM_SHUT } from './sprites.js';
-import { K, openLow, blitLow, FLOOR, TALLEST, drawSky, drawGrowth, drawBeach, drawBoatAt, drawNight, standing, pickupX } from './oldart.js';
+import { lookSprites, cocoonSprite, rolled, undulated, waded, Sprite, Person, DIVERS, COACH, BUBBLES, AT, CLAM_SHUT } from './sprites.js';
+import { K, openLow, blitLow, FLOOR, TALLEST, drawSky, drawGrowth, drawBeach, drawBoatAt, drawNight, standing, wading, pickupX } from './oldart.js';
 import { drawBackdrop } from './backdrop.js';
 import { Swell, stepSwell, swellRow, floatLift, bodyLift } from './swell.js';
 import { drawLandmark } from './landmarks.js';
@@ -248,12 +249,24 @@ function drawCoach(cx: number, cy: number, t: number, fr: number): void {
   if (c.st === 3) { const H = old(X + c.dir * DIVER_HW, Y); ctx.fillStyle = '#f2c9a0'; for (let i = 0; i < 3; i++) H(c.dir > 0 ? i * 2 : -i * 2 - 2, 1 + i, 2, 1); }   // 指給學生看
 }
 
+/** 站著的人：(x, y) 身體中心（畫面座標），腳在下面 STAND_FEET；line：從圖的第幾列開始在水裡（沒給就是全身在水面上） */
+function drawStander(s: Sprite, x: number, y: number, f: number, line = s.h): void {
+  const img = f < 0 ? s.l : s.r;
+  put(line < s.h ? waded(img, line, S.night) : img, x - Math.round(s.w * C / 2), y + Math.round(STAND_FEET) - s.h * C);
+}
+/** 岸潛走進水裡的人：等的時候拿著蛙鞋揮手，走路、穿蛙鞋；水面以下的身體看起來在水裡 */
+function drawWader(P: Person, w: WalkPose, x: number, y: number, f: number, cy: number): void {
+  const s = w.pose === 'walk' ? P.walk[w.frame] : w.pose === 'don' ? P.don[w.frame] : P.waveCarry;
+  drawStander(s, x, y, f, Math.max(0, Math.round((-cy - (y + STAND_FEET)) / C) + s.h));   // 水面在畫面的 -cy
+}
+
 function drawDivers(cx: number, cy: number, t: number, fr: number): void {
   for (const d of S.divers.values()) {
     const ci = S.roster.find(q => q.id === d.id)?.ci ?? 0, P = DIVERS[ci], X = Math.round(d.rx) - cx, Y = Math.round(d.ry) - diverLift(d) - cy;
-    if (standing(d)) {   // 還在甲板上或沙灘上：站著等的揮手，動起來（跨出去、走下水）的是準備下水的姿勢
-      const st = Math.hypot(d.x - d.px, d.y - d.py) > 0.01 ? P.ready : P.wave;
-      put(d.face < 0 ? st.l : st.r, X - Math.round(st.w * C / 2), Y + Math.round(STAND_FEET) - st.h * C);
+    if (standing(d)) {
+      const W = wading(d);
+      if (W) drawWader(P, W, X, Y, d.face, cy);
+      else drawStander(Math.hypot(d.x - d.px, d.y - d.py) > 0.01 ? P.ready : P.wave, X, Y, d.face);   // 甲板上：等的時候揮手，跨出去是準備下水的姿勢
       continue;
     }
     const moving = Math.hypot(d.x - d.rx, d.y - d.ry) > 0.4 * K, f = d.face < 0 ? -1 : 1;
