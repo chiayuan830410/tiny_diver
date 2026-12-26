@@ -2784,13 +2784,13 @@ test('斜光只有白天有；遠方礁石的剪影：岸潛水淺的那幾局�
   assert.ok(night[12 * W * 4 + 2] < SEA_COLORS[0][2] * 0.7, '晚上的海比較暗');
 });
 
-test('自動播放的移動臉都朝移動的方向：岸潛走進水裡朝海（客人收到的也是）、結算游到腰深脫蛙鞋再走上岸、一路朝岸上、選單的教練來回游（規格第 2、3b 節）', async () => {
+test('自動播放的移動臉都朝移動的方向：岸潛走進水裡朝海（客人收到的也是）、結算游到腰深脫蛙鞋再走上岸（教練也是）、一路朝岸上、選單的教練來回游（規格第 2、3b 節）', async () => {
   const { walkAshore, ashoreSecs, menuSwim } = await import('../dist/js/client/scenepath.js' + V) as typeof import('../src/client/scenepath.js');
-  for (let i = 0; i < 6; i++) {   // 站定之前畫面都畫朝左的（scenes.ts），所以站定之前不能往右
+  for (let i = 0; i < 7; i++) {   // 0 是教練。站定之前畫面都畫朝左的（scenes.ts），所以站定之前不能往右
     const r = { off: 1000, slot: 100 }, seq: string[] = [], frames = new Set<number>(); let last = walkAshore(i, 0, r);
     for (let ts = 0; ts < 12; ts += DT) {
       const p = walkAshore(i, ts, r);
-      assert.ok(p.x <= last.x + 1e-9 && last.x - p.x < R.ASHORE_WALK.speed * DT + 1, `第 ${i + 1} 個人第 ${ts.toFixed(1)} 秒從 ${last.x} 到 ${p.x}`);
+      assert.ok(p.x <= last.x + 1e-9 && last.x - p.x < R.ASHORE_WALK.speed * DT + 1, `第 ${i} 個人第 ${ts.toFixed(1)} 秒從 ${last.x} 到 ${p.x}`);
       if (p.pose === 'swim') assert.ok(p.x >= r.off, '腰深以外用游的'); if (p.pose === 'doff') assert.equal(p.x, r.off, '站在腰深的地方脫蛙鞋');
       if (p.pose === 'walk') frames.add(p.frame);
       if (seq[seq.length - 1] !== p.pose) seq.push(p.pose);
@@ -2807,6 +2807,25 @@ test('自動播放的移動臉都朝移動的方向：岸潛走進水裡朝海�
     for (const [id, x, , , , state, face] of makeSnap(g).d) { if (state === 2 && x > (at.get(id) ?? x)) { steps++; assert.equal(face, 1, '走進水裡臉朝海'); } at.set(id, x); }
   }
   assert.ok(steps > 200, '有量到走路 ' + steps);
+});
+
+test('岸潛結算：教練走在最前面，第一個站定；跟第一個潛水員從頭到尾不疊在一起；潛水員之間照舊隔 0.7 秒（規格 3b 第 5 階段）', async () => {
+  const { walkAshore, ashoreSecs } = await import('../dist/js/client/scenepath.js' + V) as typeof import('../src/client/scenepath.js');
+  const { DIVER_ART: D } = await import('../dist/js/client/diverart.js' + V) as typeof import('../src/client/diverart.js');
+  const width = { swim: D.swim[0][0].length, doff: D.don[0].rows[0].length, walk: D.walk[0].rows[0].length, there: D.waveCarry.rows[0].length };   // 圖有幾格寬
+  for (const off of [900, 1296]) {   // 窄的和寬的畫面；沙灘上的位置跟 scenes.ts 一樣：教練最裡面，第一個潛水員在他右邊 16 格（上一版的像素）
+    const slots = [170, 170 + R.o(16), 170 + R.o(29)], at = (i: number, ts: number) => walkAshore(i, ts, { off, slot: slots[i] });
+    for (let ts = 0; ts < 8; ts += 1 / 60) {
+      const [c, a, b] = [0, 1, 2].map(i => at(i, ts));
+      assert.ok(c.x < a.x && a.x <= b.x, `第 ${ts.toFixed(2)} 秒教練在最前面`);
+      assert.ok(a.x - c.x >= (width[c.pose] + width[a.pose]) / 2 * R.ART_CELL, `第 ${ts.toFixed(2)} 秒教練（${c.pose}）和第一個潛水員（${a.pose}）只隔 ${(a.x - c.x).toFixed(0)} 像素`);
+    }
+    const secs = slots.map((slot, i) => ashoreSecs(i, { off, slot }));
+    assert.ok(secs[0] < secs[1] && secs[1] < secs[2], '教練第一個站定 ' + secs.join());
+    assert.equal(at(0, 0).pose, 'swim', '結算一開始教練還在水裡'); assert.deepEqual(at(0, 8), { x: slots[0], pose: 'there', frame: 0 });
+    const same = { off, slot: slots[2] };
+    for (let i = 1; i < 6; i++) assert.ok(Math.abs(ashoreSecs(i + 1, same) - ashoreSecs(i, same) - R.ASHORE_WALK.gap) < 1e-9);
+  }
 });
 
 test('岸潛走進水裡：拿著蛙鞋往前走 → 水深 1.0～1.2 公尺站著穿 → 才開始游 → 水深約 2 公尺可以操作；快照傳過去的位置換出來的姿勢一樣（規格 3b「走進水裡」）', async () => {

@@ -362,19 +362,23 @@ try {
 
   // ---- 岸潛的結算：走上岸的時候臉朝岸上（規格 3b）。兩邊都把這一局的成績當成岸潛重播一次，看真的畫出來的圖朝哪邊 ----
   for (const [who, p] of [['房主', host], ['加入的人', guest]] as const) {
-    const seen = await p.evaluate(() => new Promise<{ x: number; pose: string; right: boolean }[][]>(done => {
-      const { RES } = __dtg, { res, t0 } = RES, P = CanvasRenderingContext2D.prototype, draw = P.drawImage, tracks: { x: number; pose: string; right: boolean }[][] = []; let n = 0;
-      RES.res = res.map(r => ({ ...r, out: false, log: { ...r.log, seed: -7 } })); RES.t0 = performance.now();
+    const seen = await p.evaluate(() => new Promise<{ x: number; pose: string; right: boolean; coach: boolean }[][]>(done => {
+      const { RES } = __dtg, { res, t0 } = RES, P = CanvasRenderingContext2D.prototype, draw = P.drawImage, tracks: { x: number; pose: string; right: boolean; coach: boolean }[][] = []; let n = 0;
+      RES.res = res.map(r => ({ ...r, out: false, log: { ...r.log, seed: -7 } })); RES.t0 = performance.now() + 500;   // 從結算開始前半秒看起：機器再慢也看得到教練還在游的那一段
       P.drawImage = function (this: CanvasRenderingContext2D, ...a: unknown[]) {   // 游的圖 33×14 格、走路和脫蛙鞋 24×34、拿著蛙鞋揮手 22×31（尺寸各不相同）；站著的圖朝右的那一張左邊是氣瓶，朝左的左邊是空的
         const c = a[0] as HTMLCanvasElement, pose = ({ '33,14': '游', '24,34': '走', '22,31': '揮手' } as Record<string, string>)[[c.width, c.height].join()];
-        if (pose && this.canvas.id === 'cv') (tracks[n++] ??= []).push({ x: a[1] as number, pose, right: c.getContext('2d')!.getImageData(1, 15, 1, 1).data[3] > 0 });
+        if (pose && this.canvas.id === 'cv') (tracks[n++] ??= []).push({ x: a[1] as number, pose, right: px(c, 1, 15, 1, 1)[3] > 0, coach: yellow(c) });
         return (draw as (...b: unknown[]) => void).apply(this, a);
       } as typeof draw;
+      const px = (c: HTMLCanvasElement, ...r: [number, number, number, number]) => c.getContext('2d')!.getImageData(...r).data;
+      const yellow = (c: HTMLCanvasElement) => { const d = px(c, 0, 0, c.width, c.height); for (let i = 0; i < d.length; i += 4) if (d[i] === 255 && d[i + 1] === 212 && d[i + 2] === 0) return true; return false; };   // 教練的黃色防寒衣 #ffd400
       const frame = () => { n = 0; if (performance.now() - RES.t0 < 6500) requestAnimationFrame(frame); else { P.drawImage = draw; RES.res = res; RES.t0 = t0; done(tracks); } };
       requestAnimationFrame(frame);
     }));
-    const walks = seen.slice(1).map(t => t.filter((q, i) => q.pose === '走' && i > 0 && i < t.length - 1 && q.x < t[i - 1].x && t[i + 1].x < q.x)), ends = seen.slice(1).map(t => t[t.length - 1]), order = seen.slice(1).map(t => t.map(q => q.pose).filter((k, i, b) => k !== b[i - 1]).join('→'));   // 第一個畫的是站著的教練
-    check(`岸潛結算：${who}看到每個人都游到腰深、站起來臉朝岸上走上來，站定後面向海`, walks.length === 2 && order.every(k => k === '游→走→揮手') && walks.every(w => w.length > 3 && w.every(q => !q.right)) && ends.every(q => q.right), JSON.stringify([order, walks.map(w => [w.length, w.filter(q => q.right).length])]));
+    const walks = seen.map(t => t.filter((q, i) => q.pose === '走' && i > 0 && i < t.length - 1 && q.x < t[i - 1].x && t[i + 1].x < q.x)), ends = seen.map(t => t[t.length - 1]), order = seen.map(t => t.map(q => q.pose).filter((k, i, b) => k !== b[i - 1]).join('→'));   // 第一個畫的是教練
+    check(`岸潛結算：${who}看到教練和每個人都游到腰深、站起來臉朝岸上走上來，站定後面向海`, walks.length === 3 && order.every(k => k === '游→走→揮手') && walks.every(w => w.length > 3 && w.every(q => !q.right)) && ends.every(q => q.right), JSON.stringify([order, walks.map(w => [w.length, w.filter(q => q.right).length])]));
+    const [c, ...ds] = seen, landed = seen.map(t => t.findIndex(q => q.pose === '揮手'));
+    check(`岸潛結算：${who}看到教練走在大家前面，第一個站定`, c.every(q => q.coach) && ds.every(t => t.every((q, i) => !q.coach && c[i].x < q.x)) && landed.slice(1).every(i => landed[0] > 0 && landed[0] < i), JSON.stringify([landed, seen.map(t => [t[0].x, t[t.length - 1].x])]));
   }
   // 再潛一支；客人直接關掉分頁，房主名單會把他移除
   await host.click('#btnAgain');
