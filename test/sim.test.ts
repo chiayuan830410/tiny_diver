@@ -2226,6 +2226,63 @@ test('船潛：該打浮力袋時有人離太遠，教練先把全隊抓到一�
   g = mk(2); g.coach.stop = 0; g.tl = 0.5; run(g, 1); assert.equal(g.ph, PH.DEPLOY, '沒人太遠：照常打浮力袋');
 });
 
+/* ---------- 加入的人估房主的時鐘（規格 1「估房主的時鐘」） ---------- */
+const CK = await import('../dist/js/client/clock.js' + V) as typeof import('../src/client/clock.js');
+/** 房主每拍 tick 毫秒，在 stalls 的 [什麼時候, 多久]（毫秒）卡住；一拍最多算 0.1 秒，每 2 拍送一個快照，路上花 delay(現在) 毫秒，回傳 null 是掉了。
+ *  回傳每收到一個快照之後，估的時鐘比真的（剛好花 BASE 毫秒送到的快照說的）快幾毫秒 */
+const BASE = 40;
+function clockRun(ms: number, o2: { tick?: number; stalls?: [number, number][]; delay?: (t: number) => number | null }): [at: number, err: number][] {
+  const real: [number, number][] = [[0, 0]], mail: [at: number, ht: number][] = [], stalls = [...o2.stalls ?? []];
+  for (let t = 0, last = 0, game = 0, n = 1; t < ms; n++) {
+    t += o2.tick ?? R.TICK_MS; if (stalls.length && t >= stalls[0][0]) t += stalls.shift()![1];
+    game += Math.min(t - last, 100); last = t; real.push([t, game]);
+    const d = n % R.NET_EVERY ? null : (o2.delay ?? (() => BASE))(t); if (d !== null) mail.push([t + d, Math.round(game)]);
+  }
+  const truth = (t: number): number => { const i = Math.max(1, real.findIndex(r => r[0] >= t)), [a, b] = [real[i - 1], real[i]]; return Math.max(a[1], b[1] - (b[0] - t)); };   // 卡住的時候遊戲停著，到下一拍才接著走
+  let heard: import('../src/client/clock.js').Heard = [];
+  return mail.sort((a, b) => a[0] - b[0]).filter(m => m[0] < ms).map(([at, ht]) => { heard = CK.hear(heard, ht, at); return [at, at + CK.hostOffset(heard) - truth(at - BASE)]; });
+}
+const worst = (a: [number, number][], from = 0): number => Math.max(...a.filter(e => e[0] >= from).map(e => Math.abs(e[1])));
+
+test('估房主的時鐘：網路抖 0～60 毫秒、掉一成，估的一直在抖動的範圍裡，95% 的時間差不到 25 毫秒', () => {
+  const a = clockRun(120000, { delay: () => Math.random() < 0.1 ? null : BASE + Math.random() * 60 });
+  assert.ok(worst(a) <= 60, String(worst(a))); assert.ok(a.filter(e => Math.abs(e[1]) < 25).length > a.length * 0.95);
+});
+test('估房主的時鐘：房主卡住 0.2～2 秒，NET_CLOCK_WINDOW（再加一個快照）之後就重新對準；一直卡也不會越差越多', () => {
+  const settle = R.NET_CLOCK_WINDOW + 2 * R.NET_EVERY * R.TICK_MS, jit = () => BASE + Math.random() * 60;
+  for (const long of [200, 300, 400, 500, 1000, 2000]) {
+    const a = clockRun(10000, { stalls: [[5000, long]] }), b = clockRun(10000, { stalls: [[5000, long]], delay: jit });
+    if (long < R.NET_CLOCK_WINDOW - 70) assert.ok(worst(a, 5000 + long) > long - 100, '卡住之前收到的還記著，會先跑在前面'); else assert.ok(worst(a) < 5, '卡得比 NET_CLOCK_WINDOW 久：舊的都忘了，第一個快照就對準');
+    assert.ok(worst(a, 5000 + long + settle) < 5, `卡 ${long}：${worst(a, 5000 + long + settle)}`); assert.ok(worst(b, 5000 + long + settle) <= 60, `卡 ${long}、有抖動：${worst(b, 5000 + long + settle)}`);
+  }
+  const many = clockRun(60000, { stalls: Array.from({ length: 25 }, (_, i) => [2000 * (i + 1), 400]), delay: jit });
+  assert.ok(worst(many) < 400 + 60, '一共卡 25 次、少走 8 秒，最多還是只差一次的：' + worst(many)); assert.ok(worst(many, 60000 - 1000) <= 60);
+  const slow = clockRun(60000, { tick: 150, delay: jit }); assert.ok(worst(slow) < 260, '房主一直每拍 150 毫秒（遊戲只有 2/3 的速度）：' + worst(slow));
+});
+test('估房主的時鐘：連線變慢 0.1 秒，也是 NET_CLOCK_WINDOW 之後跟上；變快馬上跟上', () => {
+  const a = clockRun(20000, { delay: t => BASE + (t > 5000 && t < 12000 ? 100 : 0) }), at = (t: number) => a.find(e => e[0] >= t)![1];
+  assert.ok(Math.abs(at(5000)) < 5 && Math.abs(at(5000 + BASE + 100 + R.NET_CLOCK_WINDOW + 70) + 100) < 5, '慢了 0.1 秒收到的，就當房主慢了 0.1 秒：' + at(5800)); assert.ok(Math.abs(at(12000 + BASE + 140)) < 5);
+});
+test('估的時鐘往回撥的時候：畫面上的生物接著往前走，不會倒退；過半秒就對準', async () => {
+  // client/state.ts 一載入就會找網頁的東西：給它空的，測完拿掉
+  const el: any = new Proxy(function () {}, { get: (_t, k) => (k === Symbol.toPrimitive ? () => 0 : el), apply: () => el, set: () => true, construct: () => el }), had = new Map<string, PropertyDescriptor | undefined>();
+  const put = (k: string, value: unknown) => { had.set(k, Object.getOwnPropertyDescriptor(globalThis, k)); Object.defineProperty(globalThis, k, { value, configurable: true, writable: true }); };
+  let now = 0; put('location', { search: '', pathname: '/', href: 'http://x/', protocol: 'http:' }); put('matchMedia', () => ({ matches: false, addEventListener() {} })); put('document', el); put('addEventListener', () => {}); put('localStorage', { getItem: () => null, setItem() {} }); put('performance', { now: () => now });
+  try {
+    const { S, applySnap, creaturePos, resetState } = await import('../dist/js/client/state.js' + V) as typeof import('../src/client/state.js'), g = mk(); resetState();
+    const c = addCreature(g, 'dolphin', 0, 400, { look: 0 }), base = makeSnap(g), speed = 0.5;   // 每毫秒 0.5 像素
+    const xs: number[] = []; let back = 0, lead = 0;
+    for (let t = 0, game = 0, n = 0, next = 0; t < 6000; t += 16) {
+      now = t; const real = t < 3000 ? t : Math.max(3000, t - 400);   // 第 3 秒卡住 0.4 秒，遊戲少走 0.4 秒
+      if (t >= next && !(t >= 3000 && t < 3400)) { game = real; next = t + 66; applySnap({ ...base, ev: [], cr: [[c.id, c.sp, Math.round(game * speed), 400, 0, 1, 0]], n: n++, k: 0, rm: [], ht: game }); }
+      const x = creaturePos(S.crMap.get(c.id)!, t)[0]; if (xs.length) back = Math.max(back, xs[xs.length - 1] - x); xs.push(x);
+      if (t > 4200) lead = Math.max(lead, Math.abs(S.hostOff! + 400));
+    }
+    assert.ok(back < 0.01, '倒退 ' + back); assert.ok(lead < 20, '重新對準：' + lead); assert.ok(Math.abs(xs[xs.length - 1] - (5600 - R.NET_FISH_DELAY) * speed) < 20, '還是照晚 150 毫秒播：' + xs[xs.length - 1]);
+    resetState();
+  } finally { for (const [k, d] of had) if (d) Object.defineProperty(globalThis, k, d); else delete (globalThis as any)[k]; }
+});
+
 test('大訊息分段：超過 PeerJS 一則訊息上限的結算，切開每段都夠小，拼回來一模一樣（規格 1）', async () => {
   const { split, joiner } = await import('../dist/js/client/chunks.js' + V) as typeof import('../src/client/chunks.js');
   const roster = Array.from({ length: 6 }, (_, i) => ({ id: 'P' + i, name: '潛水員' + i, ci: i })), g = newGame(roster, 33);
