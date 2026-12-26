@@ -22,7 +22,7 @@ export function addCreature(g: Game, key: string, x: number, y: number, init: Pa
   const sp = SP[key], s = SPECIES[sp];
   const st: CState = s.move === 'school' ? 'school' : s.move === 'cruise' ? 'cruise' : 'idle';
   const look = init.look ?? pickLook(s, g.night), L = s.looks[look];   // 生成的函式已經先抽好樣子的就照它（位置是照那個樣子的大小找的）
-  const midway = s.move === 'still' ? undefined : s.bout;   // 在水面附近出現的（大型鯨、虎鯨）遇到時正在一輪的中間；趴在海床上的（海龜）還沒上去，已經趴了多久是隨機的
+  const midway = s.bout?.between === 'head' ? undefined : s.bout;   // 在水面附近出現的（大型鯨、虎鯨）遇到時正在一輪的中間；在海床、礁石上的（海龜、海蛇）還沒上去；海龜已經趴了多久是隨機的
   const c: Creature = {
     id: g.cid++, rng: (rnd() * 4294967296) | 0, sp, look, hw: L.hw, hh: L.hh, vw: L.w / 2 + Math.abs(L.ox), vh: L.h / 2 + Math.abs(L.oy), x, y, vx: 0, vy: 0, st, t: 0, ph: rnd() * 6.28,
     urge: s.school ? s.school.urge : 0, panic: 0, pose: 0, puff: 0, up: 0, ux: 0, uy: 0,

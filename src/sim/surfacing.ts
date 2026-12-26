@@ -162,14 +162,21 @@ function afterBreath(g: Game, c: Creature, left: number, x: number, y0: number |
   if (between && dive) return [1, 0.5].map(k => to(Math.max(betweenY(c, between), dive * PXM * k)));   // 那裡有礁石就潛一半深
   return [to(y0 ?? restY(g, c, x))];   // 停著的回到那裡的海床；在游的回到原本的深度
 }
+/** 沿著礁石來回的最後一口：往 d 那邊一共前進 go，下來落在同一片礁石上 */
+function homeTrip(g: Game, c: Creature, d: number, go: number, v0: number, tu: number, left: number): BreathTrip {
+  const y1 = cruiseY(g, c, c.x + d * go), k = breathTrip(c, d, v0, y1, tu, climb(y1 - breathDepth(SPECIES[c.sp], c.look)), left);
+  k.drift = go - v0 * total(k); return k;
+}
 /** 開始上水面換氣；fast：被摸到的（游得快）。走不通回傳 false */
 export function beginBreath(g: Game, c: Creature, fast = false, toward?: number): boolean {
   const s = SPECIES[c.sp], m = motion(c, s), dir = toward ?? m.dir, top = breathDepth(s, c.look), between = s.bout?.between;
   const tu = Math.max(climb(c.y - top, fast ? BREATH_V_FAST : BREATH_V), between ? BETWEEN_BREATHS[between].t : 0), left = c.left ?? (s.bout ? blowsOf(s.bout) - 1 : 0);
   const rests = m.v0 === 0, drift = rests ? REST_DRIFT * ((between && left ? 1 : 2) * tu + (s.gasp?.air ?? 0)) : 0;   // 還有下一口的：下來只有一點點，漂的只算上去那一段
-  const home = c.patrol ? patrolLanding(c, m.v0 * (2 * tu + s.gasp!.air)).map(([d, go]) => {   // 沿著礁石來回的：落在同一片礁石上
-    const y1 = cruiseY(g, c, c.x + d * go), k = breathTrip(c, d, m.v0, y1, tu, climb(y1 - top), left);
-    k.drift = go - m.v0 * total(k); return k;
+  const far = c.patrol ? m.v0 * (2 * tu + s.gasp!.air + left * (s.bout!.gap[0] + s.bout!.gap[1]) / 2) : 0;   // 沿著礁石來回的：照平常的速度，換完這一輪一共前進多遠
+  const home = c.patrol ? patrolLanding(c, far, m.dir).map(([d, go]) => {
+    if (!left) return homeTrip(g, c, d, go, m.v0, tu, left);
+    const k = breathTrip(c, d, m.v0, betweenY(c, between!), tu, BETWEEN_BREATHS[between!].t, left);
+    k.drift = (go / far - 1) * m.v0 * total(k); return k;   // 還有下一口的：先照整輪的比例慢一點，最後一口下來才落得回同一片礁石
   }) : [];
   const tr = home.find(k => clear(g, c, k)) ?? ([[dir, m.v0, drift], [-dir, m.v0, drift], [dir, 0, 0]] as const)   // 這一邊、另一邊、直上直下
     .flatMap(([d, v0, dr]) => afterBreath(g, c, left, c.x + d * dr, rests ? null : c.y).map(([y1, td]) => breathTrip(c, d, v0, y1, tu, td, left, dr))).find(k => clear(g, c, k));
@@ -182,16 +189,17 @@ export function beginBreath(g: Game, c: Creature, fast = false, toward?: number)
 /** 一輪還沒完的：換完一口、在水面下了，等到離上一口剛好一個間隔再破水。over：這一拍還剩幾秒 */
 function nextBreath(g: Game, c: Creature, was: BreathTrip, over: number): void {
   const s = SPECIES[c.sp], b = s.bout!, left = was.left - 1, gap = randIn(b.gap), since = total(was) - was.cut + over, rests = was.v0 === 0;   // since：上一口破水到現在幾秒
+  const tu = BETWEEN_BREATHS[b.between!].t;
+  /** 先在水面下平平地等，離上一口剛好一個間隔才破水 */
+  const wait = (tr: BreathTrip): BreathTrip => { tr.t = -Math.max(0, gap - since - tr.cut); tr.x0 -= tr.dir * was.v0 * tr.t; return tr; };
   /** 往 d 那邊、順便漂 dr 遠的下一口 */
-  const next = (d: number, dr: number): BreathTrip[] => afterBreath(g, c, left, c.x + d * dr, null).map(([y1, td]) => {
-    const tr = breathTrip(c, d, was.v0, y1, BETWEEN_BREATHS[b.between!].t, td, left, dr);
-    tr.t = -Math.max(0, gap - since - tr.cut); tr.x0 -= d * was.v0 * tr.t;
-    return tr;
-  });
+  const next = (d: number, dr: number): BreathTrip[] => afterBreath(g, c, left, c.x + d * dr, null).map(([y1, td]) => wait(breathTrip(c, d, was.v0, y1, tu, td, left, dr)));
   const back = (c.home?.x ?? c.x) - c.x, away = REST_DRIFT * climb(restY(g, c, c.x) - c.y);
   const tries = rests && !left   // 本來停著的，最後一次潛下去的路上順便漂；底下是大地形的頂就換一邊、直直下去，都不行就回到原本趴著的地方（剛從那邊上來）
     ? [...next(was.dir, away), ...next(-was.dir, away), ...next(was.dir, 0), ...next(Math.sign(back) || 1, Math.abs(back))]
-    : [...next(was.dir, 0), ...next(-was.dir, 0)];
+    : c.patrol && !left   // 沿著礁石來回的，最後一口落在同一片礁石上；換到一半盡量不掉頭
+      ? patrolLanding(c, was.v0 * (tu + s.gasp!.air + climb(cruiseY(g, c, c.x) - was.top)), was.dir).sort(([a], [b]) => (b - a) * was.dir).map(([d, go]) => wait(homeTrip(g, c, d, go, was.v0, tu, left)))
+      : [...next(was.dir, 0), ...next(-was.dir, 0)];
   const tr = tries.find(k => clear(g, c, k)) ?? tries[tries.length - 1];   // 都說走不通：回頭，剛從那邊來
   tr.fluke = !left && rnd() < (s.fluke ?? 0);
   c.trip = tr; c.left = left;
