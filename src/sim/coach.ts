@@ -80,7 +80,7 @@ function findDetour(g: Game, dir: number, tx: number, goal?: (x: number, y: numb
 export function coachGo(g: Game, tx: number, wantY: number, step: number, dt: number): void {
   const x0 = g.coach.x;
   coachStep(g, tx, wantY, step, dt);
-  if (Math.abs(g.coach.x - x0) > 0.01) g.coach.dir = g.coach.x > x0 ? 1 : -1;   // 臉朝實際游的方向（照著路往回退時不會倒著游）
+  if (Math.abs(g.coach.x - x0) > B.turn) g.coach.dir = g.coach.x > x0 ? 1 : -1;   // 臉朝實際游的方向（照著路往回退時不會倒著游）
 }
 function coachStep(g: Game, tx: number, wantY: number, step: number, dt: number): void {
   const c = g.coach, dir = tx < c.x ? -1 : 1;
@@ -166,8 +166,9 @@ function dragChain(g: Game, dt: number): void {
   c.tow = c.tow?.filter(id => g.divers.has(id));
   for (const id of c.tow ?? []) {
     const d = g.divers.get(id)!, dx = d.x - px, dy = d.y - py, n = Math.hypot(dx, dy) || 1;
-    const tx = px + dx / n * len, ty = Math.max(py + dy / n * len, SURFACE_Y + B.towTop), far = Math.hypot(tx - d.x, ty - d.y), k = Math.min(1, pull / (far || 1));   // 剛被抓到的滑過去，不瞬間跳
-    d.x += (tx - d.x) * k; d.y += (ty - d.y) * k; d.face = dx < 0 ? 1 : -1;   // 臉朝前一個人
+    const tx = px + dx / n * len, ty = Math.max(py + dy / n * len, SURFACE_Y + B.towTop), far = Math.hypot(tx - d.x, ty - d.y), k = Math.min(1, pull / (far || 1)), go = (tx - d.x) * k;   // 剛被抓到的滑過去，不瞬間跳
+    d.x += go; d.y += (ty - d.y) * k;
+    if (Math.abs(go) > B.turn) d.face = go > 0 ? 1 : -1;   // 臉朝實際移動的方向：教練掉頭時整串先被往回推，臉朝前一個人的話會倒退
     px = d.x; py = d.y; len = TOW_LINK;
   }
 }
