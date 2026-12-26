@@ -25,6 +25,12 @@ const TRAVEL_DIR = -1;   // 想移動時朝哪邊（迎著教練前進的方向�
 /** 海流強弱（0～1）：隨時間和位置慢慢變 */
 export const flow = (g: Game, x: number) => 0.5 + 0.5 * Math.sin(g.time * 0.07 + x * FLOW_X + g.seed);
 
+/** 虎鯨結伴跳：帶 LEAP_WITH_R 內最快輪到的 n 隻一起。算牠們提早跳，欠的時間記在 early，之後往後排（規格 8.4「鯨魚一局跳幾次」） */
+function bringAlong(fish: Creature[], lead: Creature, n: number): void {
+  const near = fish.filter(q => q !== lead && q.sp === lead.sp && q.st === 'school' && (q.lcd ?? 1) > 0 && Math.hypot(q.x - lead.x, q.y - lead.y) < LEAP_WITH_R);
+  for (const q of near.sort((a, b) => (a.lcd ?? 0) - (b.lcd ?? 0)).slice(0, n)) { q.early = q.lcd ?? 0; q.lcd = 0; q.vx = Math.abs(q.vx) * Math.sign(lead.vx || 1); }
+}
+
 export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: number): void {
   const fish = active.filter(c => c.st === 'school');
   if (!fish.length) return;
@@ -142,7 +148,7 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     if (c.panic > 0) c.panic -= dt;
     c.scare = c.panic > 0 ? SCARE_T : Math.max(0, (c.scare ?? 0) - dt);
     const S0 = SPECIES[c.sp];
-    if (S0.leapEvery) {   // 會自己跳的：各自計時
+    if (S0.leapEvery && !S0.breaches) {   // 會自己跳的：各自計時（虎鯨的在 countBreach，換氣時也要走）
       const was = c.lcd ?? rnd() * S0.leapEvery[1];   // 第一次：0～最長間隔之間隨機（剛游進來的也可能很快就跳）
       c.lcd = was - dt;
       if (was > 0 && c.lcd <= 0 && S0.leapWith) {   // 結伴跳：帶附近的同伴一起
@@ -151,7 +157,10 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
       }
     }
     if (c.t > 0) c.t -= dt;   // 剛跳過，要隔一下才會再跳
-    else if (S0.leap && (c.lcd ?? 1) <= 0) { if (leapOnTimer(g, c, dt)) continue; }   // 時間到去跳
+    else if (S0.leap && (c.lcd ?? 1) <= 0) {   // 時間到去跳
+      const led = c.early !== undefined;
+      if (leapOnTimer(g, c, dt)) { if (S0.breaches && !led) bringAlong(fish, c, S0.leapWith ?? 0); continue; }
+    }
     else if (S0.leap && c.panic > 0.5 && c.y < LEAP_Y && leapNow(g, c, dt)) continue;   // 靠近水面時受驚就跳
     if (tooShallow(g, c, c.x, c.x + c.vx * dt)) c.vx = 0;   // 岸潛：前面太淺就停住，不往岸邊也不掉頭（被人趕在岸邊時原地上下移動）
     if (!tryMove(g, c, c.x + c.vx * dt, c.y + c.vy * dt, dt)) { c.vx = -c.vx; c.vy = -c.vy * 0.5; }   // 撞到地形繞不過去就掉頭

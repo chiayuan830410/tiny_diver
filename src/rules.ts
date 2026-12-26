@@ -257,6 +257,9 @@ export const UNDULATE = { view: Math.sin(40 * Math.PI / 180), head: 0.13, maxHz:
 export const PATROL = { over: 0.5 * CREATURE_PXM, ramp: 1.2 * CREATURE_PXM, minWide: 2, look: 75, step: 12.5, nose: 0.35, steep: 0.6, turn: 1, level: 0.7, least: 0.4 };
 export const ROLL_TAIL = [0.05, 0.33] as const;   // 鯨的尾柄（最細的地方）在離尾端多遠的範圍裡找（身體長度的幾成）
 export const LEAP_AGAIN = 8;                  // 每隻跳完幾秒內不再跳
+/** 鯨魚一局跳幾次（規格 8.4「鯨魚一局跳幾次」）。dive：一局幾秒（船潛全程，規格第 3 節）；min：真實頻率低於這個數字的，一局平均還是跳這麼多次（Ken 2026-12-26）；
+ *  spread：每次隔多久在平均的上下幾成之間隨機；rest：大型鯨跳完至少幾秒內不再跳 */
+export const WHALE_LEAPS = { dive: 215, min: 2, spread: 1 / 3, rest: 20 };
 export const LEAP_Y = o(36);                     // 離水面這麼近（像素）才跳得出去
 export const SKIM_T = 8;                       // 鯨鯊在水面濾食幾秒
 export const SLEEP_REACH = o(120);               // 夜潛：睡覺的魚在左右幾像素內找礁石腳下的位置

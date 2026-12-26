@@ -181,7 +181,7 @@ try {
     const { HOST, rules: R, addCreature } = __dtg, g = HOST.g, d = g.divers.get(id)!, far = o(1600), y = o(190), o0 = g.divers.get('H')!;
     function o(n: number): number { return R.o(n); }
     g.noSpawn = true; g.cr.length = 0; g.blasts.length = 0; g.ph = 1; g.tl = 150; g.gt = 1e9; g.coach.stop = g.coach.timer = 1e9; g.coach.x = o0.x = far; g.coach.y = o0.y = y;
-    const c = addCreature(g, 'humpback', far - o(240), o(80), { look: 0 }); c.cruise!.vx = o(10); c.lcd = 0.001;
+    const c = addCreature(g, 'humpback', far - o(240), o(80), { look: 0 }); c.cruise!.vx = o(10); c.lcd = 0.001; c.left = undefined;   // 沒有正在換氣，馬上就跳
     const trace: number[][] = window.__trace = []; let last = 0, set = false;
     const timer = setInterval(() => { const b = g.blasts[0]; if (b && !set) { set = true; d.x = b.x; d.y = 8 * R.PXM; } if (set && g.time !== last) { last = g.time; trace.push([g.time, d.x, d.y, b?.at ?? 0]); } if (trace.length > 400) clearInterval(timer); }, 4);
   }, gid);
