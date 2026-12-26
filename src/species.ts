@@ -4,7 +4,7 @@ import { PARKED } from './parked.js';
 import { SLEEP, COCOON } from './sleep.js';
 import { IMPACTS, Impact } from './impacts.js';
 import { ART, LookArt } from './art.js';
-import { DEN_OUT, ART_CELL, BODY_CORE, SWIM_STEP, SWIM_CYCLE, o } from './rules.js';
+import { DEN_OUT, ART_CELL, BODY_CORE, SWIM_STEP, SWIM_CYCLE, BETWEEN_BREATHS, o } from './rules.js';
 
 /** 怎麼跳出水面：張開胸鰭滑翔（飛魚）｜直接跳（鶴鱵）｜旋轉跳（飛旋海豚）｜直上直下肚子拍水（蝠鱝）｜躍身擊浪（大翅鯨） */
 export type LeapKind = 'glide' | 'jump' | 'spin' | 'flop' | 'breach' | 'arc';
@@ -41,8 +41,9 @@ export interface School {
 export interface Blow { h: number; w: number; foot: number; lean?: number; dur: number }
 /** 一輪換幾口氣（規格 8.4「一輪換幾口氣」，來源在 research/breathing/）。
  *  n：真實世界一輪幾次（平均抽，四捨五入）；shown：遊戲只做其中幾成（沒寫就是全部）；gap：兩次隔幾秒（從噴到噴，真實的秒數）；
- *  dive：兩次之間不離開水面，最後一次才潛到這麼深（公尺，海的尺）；沒寫的每一口都回到原本的深度再上來 */
-export interface Bout { n: [number, number]; shown?: number; gap: [number, number]; dive?: number }
+ *  between：兩次之間不離開水面，在水面附近做什麼（rules.ts 的 BETWEEN_BREATHS）；沒寫的每一口都回到原本的深度再上來；
+ *  dive：最後一次潛到這麼深（公尺，海的尺）；沒寫的回到原本待的地方（海龜是海床） */
+export interface Bout { n: [number, number]; shown?: number; gap: [number, number]; between?: keyof typeof BETWEEN_BREATHS; dive?: number }
 /** 換氣的秒數借近親的：大型鯨借大翅鯨、海豚科借瓶鼻海豚、海龜用綠蠵龜 */
 const WHALE = { air: 2.85, nose: 10, roll: true }, DOLPHIN = { air: 1, nose: 10, roll: true }, TURTLE = { air: 1.46, nose: 30 };
 const WHALE_EXHALE = 1.9;
@@ -90,7 +91,7 @@ export interface Species {
   leap?: LeapKind;              // 會跳出水面，怎麼跳（身體怎麼動在 rules.ts 的 LEAPS；多高多遠照 impact 的出水資料算）
   impact?: Impact;              // 會跳的都有：體重、怎麼出水和落水（資料在 impacts.ts；路線由 sim/surfacing.ts 算、水花由 sim/impact.ts 算）
   gasp?: { air: number; nose: number; roll?: boolean };   // 用肺呼吸的都有，換一口氣的樣子：呼吸孔露出水面幾秒、抬頭幾度；roll：接著低頭拱背滑下去（鯨和海豚）
-  bout?: Bout;                  // 一輪換好幾口氣的（大型鯨、虎鯨）；沒有的每次只換一口
+  bout?: Bout;                  // 一輪換好幾口氣的（大型鯨、虎鯨、海龜）；沒有的每次只換一口
   fluke?: number;               // 換完氣（一輪的最後一次）下潛時舉尾的機率
   leapWith?: number;            // 成群的：去跳的時候帶幾隻附近的同伴一起跳
   pec?: number;                 // 躍身時甩出來的長胸鰭，長度佔身長的比例
@@ -126,7 +127,7 @@ const DATA: SpeciesData[] = [
   { key: 'slug', name: '腫紋葉海牛', fine: 5, move: 'still', react: 'stay' },
   { key: 'clown', name: '眼斑雙鋸魚', fine: 10, move: 'hover', react: 'hide', hideT: 3 },
   { key: 'puffer', name: '紋腹叉鼻魨', fine: 20, move: 'hover', react: 'puff', fleeSpeed: 10 },
-  { key: 'turtle', gasp: TURTLE, breath: [50, 80], name: '綠蠵龜', fine: 300, isProtected: true, move: 'still', react: 'surface',
+  { key: 'turtle', bout: { n: [1.3, 5.3], gap: [6.3, 9.6], between: 'head' }, gasp: TURTLE, breath: [50, 80], name: '綠蠵龜', fine: 300, isProtected: true, move: 'still', react: 'surface',
     prey: { keys: ['jelly'], reach: 37, speed: 34, cd: [12, 20] } },
   { key: 'sgt', name: '六線豆娘魚', fine: 10, move: 'school', react: 'flee',
     school: { n: [6, 9], sense: 24, sepR: 6, speed: 9, sep: 50, ali: 0.8, coh: 0.9, fear: 22, travel: 3, urge: 0.2, anchor: 0.25, stay: 0 } },
@@ -178,7 +179,7 @@ const DATA: SpeciesData[] = [
     school: { n: [16, 26], sense: 26, sepR: 5, speed: 14, sep: 60, ali: 1.2, coh: 0.6, fear: 26, travel: 6, urge: 0.35, stay: 0.5 } },
   { key: 'dolphin', gasp: DOLPHIN, blow: { h: 0.4, w: 0.3, foot: 0.3, dur: 0.25 }, leap: 'arc', leapWith: 2, leapEvery: [20, 45], breath: [16, 25], rare: 'B', name: '長吻飛旋海豚', fine: 300, isProtected: true, move: 'school', react: 'flee',
     school: { n: [3, 5], sense: 70, sepR: 16, speed: 22, sep: 30, ali: 1.5, coh: 0.8, fear: 24, travel: 12, urge: 0.9, stay: 0 } },
-  { key: 'bluewhale', bout: { n: [7.9, 10.7], gap: [15, 20], dive: 14 }, fluke: 0.55, gasp: WHALE, blow: { h: 10, w: 1.5, foot: 0.25, dur: WHALE_EXHALE }, breath: [30, 45], rare: 'S', name: '藍鯨', fine: 300, isProtected: true, move: 'cruise', react: 'stay' },
+  { key: 'bluewhale', bout: { n: [7.9, 10.7], gap: [15, 20], between: 'roll', dive: 14 }, fluke: 0.55, gasp: WHALE, blow: { h: 10, w: 1.5, foot: 0.25, dur: WHALE_EXHALE }, breath: [30, 45], rare: 'S', name: '藍鯨', fine: 300, isProtected: true, move: 'cruise', react: 'stay' },
   // 旗魚：大洋性，單獨在上層快速巡游，會繞著小魚群打轉再衝進去
   { key: 'sail', leap: 'jump', leapEvery: [20, 40], rare: 'A', name: '雨傘旗魚', fine: 100, move: 'cruise', react: 'flee', fleeSpeed: 90,
     prey: { keys: ['bait', 'flying'], reach: 97, speed: 170, cd: [8, 14], seek: 150 } },
@@ -251,12 +252,12 @@ const DATA: SpeciesData[] = [
     school: { n: [4, 7], sense: 50, sepR: 10, speed: 14, sep: 40, ali: 1.4, coh: 0.6, fear: 30, travel: 6, urge: 0.6, stay: 0 } },
   { key: 'gt', rare: 'C', name: '浪人鰺', fine: 50, move: 'cruise', react: 'flee', fleeSpeed: 70, curious: true,
     prey: { keys: ['bait', 'fusilier', 'sgt'], reach: 72, speed: 150, cd: [9, 16] } },
-  { key: 'hawksbill', gasp: TURTLE, breath: [50, 80], rare: 'C', name: '玳瑁', fine: 300, isProtected: true, move: 'still', react: 'surface' },
+  { key: 'hawksbill', bout: { n: [5.3, 7.9], gap: [12.3, 14.6], between: 'head' }, gasp: TURTLE, breath: [50, 80], rare: 'C', name: '玳瑁', fine: 300, isProtected: true, move: 'still', react: 'surface' },
   { key: 'thresher', leap: 'breach', leapEvery: [400, 800], rare: 'A', name: '淺海狐鯊', fine: 150, move: 'cruise', react: 'flee', fleeSpeed: 100, client: 'fish',
     prey: { keys: ['bait', 'fusilier'], reach: 75, speed: 140, cd: [9, 16], seek: 130 } },
   { key: 'nurse', rare: 'B', name: '鏽鬚鯊', fine: 100, move: 'still', react: 'flee', bite: { p: 0.2, cost: 30, text: '被鏽鬚鯊咬' }, fleeSpeed: 28, bottom: true },
-  { key: 'humpback', bout: { n: [4.1, 6.8], gap: [14.6, 19.4], dive: 9 }, fluke: 0.7, gasp: WHALE, blow: { h: 3, w: 2.4, foot: 0.2, dur: WHALE_EXHALE }, leap: 'breach', pec: 0.3, leapEvery: [25, 50], breath: [30, 45], rare: 'S', name: '大翅鯨', fine: 300, isProtected: true, move: 'cruise', react: 'stay' },
-  { key: 'sperm', bout: { n: [21.9, 46.8], shown: 0.25, gap: [13.4, 20.1], dive: 15 }, fluke: 0.9, gasp: WHALE, leap: 'breach', leapEvery: [45, 90], blow: { h: 3.5, w: 1.6, foot: 0.25, lean: 1, dur: WHALE_EXHALE }, breath: [60, 90], rare: 'S', name: '抹香鯨', fine: 300, isProtected: true, move: 'cruise', react: 'stay' },
+  { key: 'humpback', bout: { n: [4.1, 6.8], gap: [14.6, 19.4], between: 'roll', dive: 9 }, fluke: 0.7, gasp: WHALE, blow: { h: 3, w: 2.4, foot: 0.2, dur: WHALE_EXHALE }, leap: 'breach', pec: 0.3, leapEvery: [25, 50], breath: [30, 45], rare: 'S', name: '大翅鯨', fine: 300, isProtected: true, move: 'cruise', react: 'stay' },
+  { key: 'sperm', bout: { n: [21.9, 46.8], shown: 0.25, gap: [13.4, 20.1], between: 'roll', dive: 15 }, fluke: 0.9, gasp: WHALE, leap: 'breach', leapEvery: [45, 90], blow: { h: 3.5, w: 1.6, foot: 0.25, lean: 1, dur: WHALE_EXHALE }, breath: [60, 90], rare: 'S', name: '抹香鯨', fine: 300, isProtected: true, move: 'cruise', react: 'stay' },
   { key: 'orca', bout: { n: [6, 9], gap: [20, 30] }, gasp: DOLPHIN, blow: { h: 1.5, w: 1, foot: 0.25, dur: 0.36 }, leap: 'arc', leapWith: 1, leapEvery: [40, 80], breath: [90, 126], rare: 'S', name: '虎鯨', fine: 300, isProtected: true, move: 'school', react: 'flee',
     school: { n: [2, 4], sense: 110, sepR: 28, speed: 22, sep: 30, ali: 1.5, coh: 0.6, fear: 26, travel: 12, urge: 0.9, stay: 0 },
     prey: { keys: ['tuna', 'dolphin'], reach: 70, speed: 150, cd: [12, 20] } },

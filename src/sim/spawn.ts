@@ -100,13 +100,13 @@ function hover(g: Game, key: string, x: number, y: number, r: number): Creature 
 }
 /** 朝一個方向巡游的（vx 速度、amp 上下擺多少）。呼叫時寫的都是往左游（迎面游向往右帶的教練）；教練往左帶的那一局左右相反，才一樣是迎面游過來 */
 function cruise(g: Game, key: string, x: number, y: number, vx: number, amp: number, wf: number, init: Partial<Creature> = {}): Creature {
-  const P = pick(g, key); x *= U; vx *= U; amp *= U;
+  const P = pick(g, key), between = P.s.bout?.between; x *= U; vx *= U; amp *= U;
   if (g.way < 0 && curCell !== undefined) {   // 灑飼料引來的（curCell 是空的）本來就兩邊都有，不用反過來
     vx = -vx;
     const mid = (curCell + 0.5) * CELL;
     if (curLm === undefined && Math.abs(x - mid) > CELL / 2) x = 2 * mid - x;   // 放在這一格外面的（多半是大型的）：改放到另一邊，才不會在畫面裡突然出現
   }
-  y = freeY(g, P.L, x, SPECIES[SP[key]].bout?.dive ? Math.max(y * U, betweenY(P.L)) : y * U);   // 遇到的時候正在連續噴氣的：在水面下，等下一次
+  y = freeY(g, P.L, x, between ? Math.max(y * U, betweenY(P.L, between)) : y * U);   // 遇到的時候正在連續噴氣的：在水面下，等下一次
   return place(g, P, x, y, { cruise: { vx, amp, wf, by: y }, vx, ...init });
 }
 /** 在 (x, y) 附近放下一群同種的魚。每隻都是獨立的個體。tight：指定整群散多開 */
