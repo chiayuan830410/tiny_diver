@@ -1554,7 +1554,7 @@ test('海龜一輪換好幾口氣：幾口、隔幾秒照資料；每一口鼻�
   for (const key of ['turtle', 'hawksbill']) for (const seed of [7, -7]) {
     const g = mk(1, seed), s = SPECIES[SP[key]], b = s.bout!, d = me(g), x0 = o(seed > 0 ? -300 : 4000), c = addCreature(g, key, x0, restY(g, sz(key), x0), { look: 0 }), counts: number[] = [], name = s.name + ' ' + seed; c.air = 1;
     let round: number[] = [], shown = 0, seenUp = false, up = false, rested = 0;   // round：這一輪每一口破水的時間；shown：加入的人看到幾口
-    for (let i = 0; i < 1500 * 30; i++) {
+    for (let i = 0; i < 3500 * 30; i++) {
       g.ph = PH.BOTTOM; d.x = g.coach.x = c.x - o(60); d.y = o(100); stepGame(g, DT);
       const nose = c.trip?.kind === 'breath' ? holeAt(c.trip, c.trip.t)[1] : 1, out = nose < 0;
       if (out && !up) round.push(g.time);
@@ -1576,6 +1576,26 @@ test('海龜一輪換好幾口氣：幾口、隔幾秒照資料；每一口鼻�
     assert.deepEqual([lo, hi], key === 'turtle' ? [3, 8] : [5, 8], name + '：綠蠵龜照休息後的 5.9±2.5、玳瑁照 6.6±1.3');
     assert.ok(counts.length >= 8, name + '：量到 ' + counts.length + ' 輪'); assert.ok(counts.every(n => n >= lo && n <= hi), `${name}：一輪 ${counts}，應該 ${lo}～${hi}`);
     assert.ok(Math.abs(mean - (b.n[0] + b.n[1]) / 2) < 1, `${name}：平均 ${mean.toFixed(1)} 口`); assert.ok(rested / counts.length > s.breath![0] * 0.9, name + '：兩輪之間在海床休息');
+  }
+});
+
+test('海龜出現時都趴在海床上，大多時候也在海床上：在海床平均待一局那麼久；剛遇到的從頭到尾跟著，一局平均上去一次；真的被摸到還是馬上上去（規格 8.4「一輪換幾口氣」）', () => {
+  let n = 0; for (let k = 0; k < 20; k++) { const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], 1 + k * 13); for (let i = 1; i <= 20; i++) spawnCell(g, i); for (const c of g.cr) if (['turtle', 'hawksbill'].includes(SPECIES[c.sp].key)) { n++; assert.equal(c.st, 'idle', SPECIES[c.sp].name + '出現時趴著'); assert.ok(Math.abs(restY(g, c, c.x) - c.y) < o(12), SPECIES[c.sp].name + '在海床上 ' + (restY(g, c, c.x) - c.y)); } }
+  assert.ok(n > 20, '量到 ' + n + ' 隻');
+  for (const key of ['turtle', 'hawksbill']) {
+    const s = SPECIES[SP[key]], [lo, hi] = s.breath!, N = 40; let up = 0, off = 0; const first: number[] = [];
+    assert.ok(Math.abs((lo + hi) / 2 - R.DIVE_T) < 1e-9 && lo > R.DIVE_T * 0.6, s.name + '：平均一局');
+    for (let k = 0; k < N; k++) {
+      const g = mk(), d = me(g), c = addCreature(g, key, o(-300), restY(g, sz(key), o(-300)), { look: 0 }); let was = c.st;
+      first.push(c.air); assert.ok(c.air >= 0 && c.air <= R.DIVE_T, s.name + '：第一次在一局以內');
+      for (let i = 0; i < R.DIVE_T * 30; i++) {
+        g.ph = PH.BOTTOM; d.x = g.coach.x = c.x - o(60); d.y = o(100); stepGame(g, DT); g.ev = [];
+        if (c.st === 'surface') { off += DT; if (was !== 'surface') up++; } was = c.st;
+      }
+    }
+    assert.ok(Math.abs(up / N - 1) < 0.15, `${s.name}：一局上去 ${up / N} 次`); assert.ok(off / N / R.DIVE_T < 0.45, `${s.name}：不在海床 ${(off / N / R.DIVE_T * 100).toFixed(0)}%`);
+    assert.ok(Math.min(...first) < R.DIVE_T * 0.2 && Math.max(...first) > R.DIVE_T * 0.8, s.name + '：遇到的時候已經趴了多久是隨機的');
+    const g = mk(), d = me(g), c = addCreature(g, key, d.x + o(20), restY(g, sz(key), d.x + o(20)), { look: 0, air: 1e9 }); d.y = c.y; reach(g); assert.equal(c.st, 'surface', s.name + '：被摸到馬上上去');
   }
 });
 
