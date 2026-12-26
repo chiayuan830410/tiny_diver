@@ -1,5 +1,5 @@
 // 教練：走走停停、不定時回頭、視線判定。
-import { SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, HAUL_MAX, TOW_PULL, SHORE_BACK_T as BACK_T, CHECK_FAR_M, COACH_HW, COACH_HH, COACH_VY, COACH_BODY as B, DETOUR, SHOW, BODY_CAP } from '../rules.js';
+import { ENTRY_T, SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, HAUL_MAX, TOW_PULL, SHORE_BACK_T as BACK_T, CHECK_FAR_M, COACH_HW, COACH_HH, COACH_VY, COACH_BODY as B, DETOUR, SHOW, BODY_CAP } from '../rules.js';
 import { SPECIES } from '../species.js';
 import { coachTargetY, groundY, lineBlocked, solidAt, shoreExitX } from '../terrain.js';
 import { randIn, clamp, normCdf, rnd } from '../util.js';
@@ -194,10 +194,10 @@ function stepCheck(g: Game, d: Diver | undefined, dt: number): void {
   } else if ((pathToDiver(g, d), chaseStep(g, d.x, d.y, dist, dt)) > CHECK_GIVEUP && (c.tow?.length || loose(g).length > 1)) { d.gave = g.time; reset(); }   // 追不到：先放棄他
 }
 
-/** 岸潛：教練還在走進水裡、游到大家前面的路上（位置由 dive.ts 算） */
-const walkingIn = (g: Game): boolean => g.seed < 0 && g.ph === PH.ENTRY && g.pt < coachWalkIn(g.seed).T;
+/** 教練自己還在入水：岸潛走進水裡、游到大家前面，船潛跨步（位置由 dive.ts 算） */
+const entering = (g: Game): boolean => g.ph === PH.ENTRY && g.pt < (g.seed < 0 ? coachWalkIn(g.seed).T : ENTRY_T);
 export function stepCoach(g: Game, dt: number): void {
-  if (walkingIn(g)) return;   // 這一段不回頭看、不計時
+  if (entering(g)) return;   // 這一段不回頭看、不計時
   const c: Coach = g.coach, waiting = g.gw > 0 || g.ga > 0;   // 搖鈴到集合結束，教練停著等
   // 水推：隊上每一個人自己的分數都到 500 萬的倍數（看分數最低的那個人），全隊和教練一起拿。不是加總
   let low = Infinity; for (const d of g.divers.values()) low = Math.min(low, d.score);

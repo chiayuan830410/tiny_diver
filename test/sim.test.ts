@@ -354,7 +354,7 @@ test('潛水流程：入水 → 海底 → 浮力袋 → 安全停留 → 出水
   assert.equal(g.ph, PH.ENTRY); assert.ok(a.y < 0 && a.lock > 0, '一開始站在船上');
   a.inp = { dx: 1, dy: 1, k: 0 }; run(g, 0.5); assert.ok(a.y < 0, '入水前不能操作');
   run(g, 3); assert.equal(a.lock <= 0 && b.lock <= 0, true); assert.ok(a.y > 6, '入水後自己游');
-  assert.equal(evs(g, 's').length, 2, '兩個人各一次水花');
+  assert.deepEqual(evs(g, 's').map(e => e[1]), ['coach', 'P0', 'P1'], '教練先下水，三個人各一次水花'); assert.ok(evs(g, 's').every(e => e[3] === 0), '水花在水面上');
   const follow = () => { for (const d of g.divers.values()) { d.x = g.coach.x - o(14); d.y = g.coach.y; d.inp = { dx: 0, dy: 0, k: 0 }; } };
   run(g, 8, follow); assert.equal(g.ph, PH.BOTTOM, '教練到海底才開始算海底時間'); assert.ok(g.air > 196);
   assert.equal(a.score, 0, '入水下潛時不罰');
@@ -2168,7 +2168,7 @@ test('每隻生物自己一條亂數：同一隻在同樣的狀況下，不管�
 test('船潛教練隨機往左或往右帶，各約一半；岸潛一定往外海；抓完人回到同一個方向（規格 6「往哪邊帶」）', () => {
   const P = [{ id: 'P0', name: 'a', ci: 0 }];
   let left = 0, boat = 0;
-  for (let i = 0; i < 2000; i++) { const g = newGame(P); assert.equal(g.coach.dir, g.way); if (g.seed < 0) assert.equal(g.way, 1, '岸潛往外海'); else { boat++; if (g.way < 0) left++; } }
+  for (let i = 0; i < 2000; i++) { const g = newGame(P); if (g.seed < 0) assert.equal(g.way, 1, '岸潛往外海'); else { boat++; if (g.way < 0) left++; } }
   assert.ok(left / boat > 0.43 && left / boat < 0.57, `往左 ${left}／${boat}`);
   assert.ok([1, -1].includes(randomWay())); assert.equal(newGame(P, -7, false, -1).way, 1, '岸潛不能指定往左');
   terrainLab.leftBare = false;
@@ -2177,7 +2177,7 @@ test('船潛教練隨機往左或往右帶，各約一半；岸潛一定往外�
       const g = newGame(P, seed, false, way), d = me(g); g.noSpawn = true; g.gt = 1e9;
       const follow = () => { if (d.lock <= 0) { d.x = g.coach.x - way * 14; d.y = g.coach.y; } };
       for (let i = 0; i < 1800 && g.ph === PH.ENTRY; i++) stepGame(g, DT);
-      assert.equal(g.ph, PH.BOTTOM); run(g, 40, follow);
+      assert.equal(g.ph, PH.BOTTOM); assert.equal(g.coach.dir, way, '開始帶隊時面朝這一局的方向'); run(g, 40, follow);
       assert.ok(g.coach.x * way > 500, `種子 ${seed} 方向 ${way}：40 秒游到 ${g.coach.x.toFixed(0)}`);
       d.x = g.coach.x - way * (R.CHECK_FAR_M * R.PXM + 80); d.y = o(80); run(g, 0.2); assert.ok(g.coach.round, '去抓太遠的人');
       for (let i = 0; i < 3000 && g.coach.round; i++) stepGame(g, DT);
@@ -2835,5 +2835,22 @@ test('岸潛教練先走進水裡：排在最前面、第一個動身，跟潛�
     assert.deepEqual(seq, ['walk', 'don', 'swim'], '一開局就動身');
     assert.equal([...wet.keys()][0], 'coach', '教練第一個碰到水'); assert.ok(wet.get('P0')! - wet.get('coach')! > 0.5, '比第一個潛水員早 ' + (wet.get('P0')! - wet.get('coach')!).toFixed(2) + ' 秒');
     assert.ok(lockLast <= 0 && Math.abs(c.x - w.end) < 10, '開始算海底時間時，教練已經游到大家前面'); assert.ok(g.air === R.AIR_START, '還沒開始用氣');
+  }
+});
+
+test('船潛教練先跨步入水：跟潛水員同一個動作，站在最靠船邊、一開局就跨，第一個潛水員還站著；跨的時候臉朝船外，落水才轉向帶隊的方向往下潛；到海底才開始算海底時間（規格 3a）', () => {
+  for (const way of [1, -1]) for (const n of [1, 6]) {
+    const g = newGame(Array.from({ length: n }, (_, i) => ({ id: 'P' + i, name: 'p', ci: i })), 7, false, way), c = g.coach, ds = [...g.divers.values()]; g.noSpawn = true;
+    assert.ok(c.y === R.DECK_Y && ds.every(d => d.y === c.y && d.x < c.x), '一開始站在甲板上，排在大家前面');
+    let splash = -1, last = c.x; const x0 = c.x;
+    while (g.ph === PH.ENTRY) {
+      stepGame(g, DT); const [x, , , , dir] = makeSnap(g).c;
+      if (g.time < R.ENTRY_T - DT) { assert.ok(c.x > last && dir === 1, '往船外跨、臉朝右'); if (g.time < R.ENTRY_WAIT) assert.ok(ds.every(d => d.y === R.DECK_Y), '潛水員還在等'); }
+      if (splash < 0 && c.y >= R.COACH_START_Y - 1) splash = g.time;
+      if (g.time > R.ENTRY_T + DT) { assert.equal(dir, way, '落水後面朝帶隊的方向'); if (g.ph === PH.ENTRY) assert.equal(c.x, last, '直直往下潛'); assert.ok(x > Math.max(...ds.map(d => d.x)), '讓出後面的人落水的地方'); }
+      last = c.x;
+    }
+    assert.ok(Math.abs(splash - R.ENTRY_T) < 2 * DT && last > x0 + R.PXM, '跨出去 1 公尺以上，' + splash.toFixed(2) + ' 秒落水'); assert.ok(ds.every(d => d.lock <= 0), '大家都下水了');
+    assert.ok(g.time > 8.5 && g.time < 9.5, '整段約 9 秒：' + g.time.toFixed(1)); assert.equal(g.air, R.AIR_START);
   }
 });

@@ -87,6 +87,10 @@ try {
   check('不存在的房間會顯示找不到', (await bad.textContent('#menuMsg'))!.includes('找不到'));
   await bad.close();
 
+  for (const p of [host, guest]) await p.evaluate(() => {   // 記教練在畫面上什麼時候站著、什麼時候碰到水，那時候第一個潛水員在不在甲板上
+    const log = (window.__poses = { coach: [] }).coach as string[], look = () => { const S = __dtg.S; if (S.on && !S.fresh) { const k = __dtg.coachStanding() ? '跨出去' : '水裡'; if (log[log.length - 1] !== k) log.push(k); if (k === '水裡' && log.length < 9) { log.push([...S.divers.values()].every(d => d.ry < 0) ? '潛水員還沒下水' : '潛水員先下水'); return; } } requestAnimationFrame(look); };
+    look();
+  });
   await host.click('#btnStart');
   await guest.waitForSelector('#countN', { state: 'visible', timeout: 3000 });
   check('倒數中不能改名', !(await host.$('#lobbyList button')) && !(await guest.$('#lobbyList button')));
@@ -97,6 +101,7 @@ try {
   check('一開始在船上（入水階段）、白天船潛', await host.evaluate(PH => __dtg.HOST.g.ph === PH.ENTRY && __dtg.HOST.g.seed > 0 && !__dtg.HOST.g.night && [...__dtg.HOST.g.divers.values()].every(d => d.y < 0), PH));
   await host.waitForFunction(() => [...__dtg.HOST.g.divers.values()].every(d => d.lock <= 0), null, { timeout: 12000 });
   await host.screenshot({ path: '/tmp/e2e_entry.png' });
+  for (const [who, p] of [['房主', host], ['客人', guest]] as const) { const log = await p.evaluate(() => window.__poses!.coach.join()); check(`船潛教練先跨步入水，${who}的畫面：跨出去、碰到水時潛水員都還沒下水`, log === '跨出去,水裡,潛水員還沒下水', log); }
 
   const gid = await guest.evaluate(() => __dtg.S.myId);
   const [x0, swim0] = await host.evaluate(id => [__dtg.HOST.g.divers.get(id)!.x, __dtg.HOST.g.time], gid);
