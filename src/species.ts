@@ -4,7 +4,7 @@ import { PARKED } from './parked.js';
 import { SLEEP, COCOON } from './sleep.js';
 import { IMPACTS, Impact } from './impacts.js';
 import { ART, LookArt } from './art.js';
-import { DEN_OUT, ART_CELL, BODY_CORE, SWIM_STEP, SWIM_CYCLE, WHALE_LEAPS, BETWEEN_BREATHS, o } from './rules.js';
+import { DEN_OUT, ART_CELL, BODY_CORE, SWIM_STEP, SWIM_CYCLE, WHALE_LEAPS, DIVE_T, BETWEEN_BREATHS, o } from './rules.js';
 
 /** 怎麼跳出水面：張開胸鰭滑翔（飛魚）｜直接跳（鶴鱵）｜旋轉跳（飛旋海豚）｜直上直下肚子拍水（蝠鱝）｜躍身擊浪（大翅鯨） */
 export type LeapKind = 'glide' | 'jump' | 'spin' | 'flop' | 'breach' | 'arc';
@@ -47,6 +47,8 @@ export interface Bout { n: [number, number]; shown?: number; gap: [number, numbe
 /** 換氣的秒數借近親的：大型鯨借大翅鯨、海豚科借瓶鼻海豚、海龜用綠蠵龜 */
 const WHALE = { air: 2.85, nose: 10, roll: true }, DOLPHIN = { air: 1, nose: 10, roll: true }, TURTLE = { air: 1.46, nose: 30 };
 const WHALE_EXHALE = 1.9;
+/** 大約一局上水面一次的（海龜）：在海床待幾秒，平均一局那麼久；spread：每次差幾成，用真實潛水時間的標準差÷平均 */
+const oncePerDive = (spread: number): [number, number] => [DIVE_T * (1 - spread), DIVE_T * (1 + spread)];
 
 /** 游的時候身體怎麼左右扭（規格 8.4「扭動身體」，來源在 research/undulation/）。長度都是身長的幾倍：wave 一個波多長；stride 扭一個波往前游多遠；
  *  amp 離中線擺多遠，從吻端到尾端等距的幾個點 */
@@ -143,7 +145,7 @@ const DATA: SpeciesData[] = [
   { key: 'slug', name: '腫紋葉海牛', fine: 5, move: 'still', react: 'stay' },
   { key: 'clown', name: '眼斑雙鋸魚', fine: 10, move: 'hover', react: 'hide', hideT: 3 },
   { key: 'puffer', name: '紋腹叉鼻魨', fine: 20, move: 'hover', react: 'puff', fleeSpeed: 10 },
-  { key: 'turtle', bout: { n: [3.4, 8.4], gap: [6.3, 9.6], between: 'head' }, gasp: TURTLE, breath: [50, 80], name: '綠蠵龜', fine: 300, isProtected: true, move: 'still', react: 'surface',
+  { key: 'turtle', bout: { n: [3.4, 8.4], gap: [6.3, 9.6], between: 'head' }, gasp: TURTLE, breath: oncePerDive(7.2 / 21.9), name: '綠蠵龜', fine: 300, isProtected: true, move: 'still', react: 'surface',
     prey: { keys: ['jelly'], reach: 37, speed: 34, cd: [12, 20] } },
   { key: 'sgt', name: '六線豆娘魚', fine: 10, move: 'school', react: 'flee',
     school: { n: [6, 9], sense: 24, sepR: 6, speed: 9, sep: 50, ali: 0.8, coh: 0.9, fear: 22, travel: 3, urge: 0.2, anchor: 0.25, stay: 0 } },
@@ -268,7 +270,7 @@ const DATA: SpeciesData[] = [
     school: { n: [4, 7], sense: 50, sepR: 10, speed: 14, sep: 40, ali: 1.4, coh: 0.6, fear: 30, travel: 6, urge: 0.6, stay: 0 } },
   { key: 'gt', rare: 'C', name: '浪人鰺', fine: 50, move: 'cruise', react: 'flee', fleeSpeed: 70, curious: true,
     prey: { keys: ['bait', 'fusilier', 'sgt'], reach: 72, speed: 150, cd: [9, 16] } },
-  { key: 'hawksbill', bout: { n: [5.3, 7.9], gap: [12.3, 14.6], between: 'head' }, gasp: TURTLE, breath: [50, 80], rare: 'C', name: '玳瑁', fine: 300, isProtected: true, move: 'still', react: 'surface' },
+  { key: 'hawksbill', bout: { n: [5.3, 7.9], gap: [12.3, 14.6], between: 'head' }, gasp: TURTLE, breath: oncePerDive(9.3 / 27.4), rare: 'C', name: '玳瑁', fine: 300, isProtected: true, move: 'still', react: 'surface' },
   { key: 'thresher', leap: 'breach', leapEvery: [400, 800], rare: 'A', name: '淺海狐鯊', fine: 150, move: 'cruise', react: 'flee', fleeSpeed: 100, client: 'fish',
     prey: { keys: ['bait', 'fusilier'], reach: 75, speed: 140, cd: [9, 16], seek: 130 } },
   { key: 'nurse', rare: 'B', name: '鏽鬚鯊', fine: 100, move: 'still', react: 'flee', bite: { p: 0.2, cost: 30, text: '被鏽鬚鯊咬' }, fleeSpeed: 28, bottom: true },

@@ -226,7 +226,7 @@ export function spawnCell(g: Game, i: number): void {
   // 下面整張表用生成表的單位：F.x 這一格小地形的左邊、S0 地面、top 小地形的頂端、cx 這一格的左邊、SY 沙地
   const F = { k: F0.k, x: F0.x / U, g0: F0.g0 / U }, S0 = F0.gy / U, top = S0 - F0.hgt / U, cx = i * CELL / U;
   const SY = sandY(g.seed, (i + 0.5) * CELL) / U;   // 這一格的沙地高度（岸潛的斜坡上每一格不一樣）
-  const free = (key: string, x: number, y: number): number => freeY(g, SPECIES[SP[key]], x * U, y * U) / U, rest = (key: string, x: number): number => restY(g, SPECIES[SP[key]], x * U) / U;
+  const rest = (key: string, x: number): number => restY(g, SPECIES[SP[key]], x * U) / U;
   if (SY * U < SHORE_MIN) return;   // 岸潛：陸地和很淺的地方不放生物
   if (F.k === 'lm') {   // 大地形上的生物：每個地形只生成一次
     const L = lmAt(g.seed, i * CELL + 4 * U) || lmAt(g.seed, (i + 1) * CELL - 4 * U);
@@ -365,7 +365,7 @@ export function spawnCell(g: Game, i: number): void {
   if (meet('whale')) { const y = rand(22, 44); cruise(g, 'whale', cx + 60, y, -9, 2, 0.4); cruise(g, 'remora', cx + 50, y + 10, -10, 1, 0.8); if (R() < 0.5) cruise(g, 'remora', cx + 70, y + 10, -10, 1, 0.8); }
   if (meet('bluewhale')) { const y = rand(34, 52); cruise(g, 'bluewhale', cx + 160, y, -11, 2, 0.25); }
   if (!full && R() < 0.02) { const c = patrol(g, 'snake', cx + 10); if (c) beginBreath(g, c); }       // 上水面換氣的海蛇
-  if (!full && R() < 0.05) beginBreath(g, still(g, 'turtle', cx + 20, free('turtle', cx + 20, S0 - 8)));     // 上水面換氣的海龜
+  if (!full && R() < 0.05) still(g, 'turtle', cx + 20, rest('turtle', cx + 20));     // 趴在海床上的海龜；什麼時候上去看牠自己的倒數
   if (!full && R() < 0.07) cruise(g, 'jelly', cx + 20, SY - rand(35, 100), -2, 6, 0.8);
   if (meet('manta')) { const y = SY - rand(75, 110); cruise(g, 'manta', cx + 40, y, -16, 3, 0.8); if (R() < 0.6) cruise(g, 'remora', cx + 44, y + 5, -16, 1, 0.8); }
   if (meet('bump')) { const n = 5 + Math.floor(R() * 5); for (let k = 0; k < n; k++) cruise(g, 'bump', cx + k * 20, S0 - 13 - (k % 3) * 7, -5, 0.5, 1.6); }   // 隆頭鸚哥成群出現
