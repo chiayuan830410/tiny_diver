@@ -569,7 +569,7 @@ test('生物畫多大：畫面上的大小就是圖的格數 × ART_CELL；大�
     assert.ok(L.rows.every(r => r.length === cw), `${s.key}/${L.id} 每一列一樣長`);
     assert.equal(L.w, cw * R.ART_CELL, `${s.key}/${L.id} 寬`); assert.equal(L.h, ch * R.ART_CELL, `${s.key}/${L.id} 高`);
     assert.ok(Math.max(cw, ch) >= R.SIZE_MIN_CELLS - 1, `${s.key}/${L.id} 長邊 ${Math.max(cw, ch)} 格，比最小的 8 格小太多`);
-    assert.equal(Math.max(cw, ch), R.sizeCells(L.cm), `${s.key}/${L.id} 的長邊跟牠自己記的身長（${L.cm} 公分）對不上`);
+    assert.equal(s.shows ? ch : Math.max(cw, ch), Math.round(R.sizeCells(L.cm) * (s.shows ?? 1)), `${s.key}/${L.id} 的長邊跟牠自己記的身長（${L.cm} 公分）對不上`);
   }
 });
 
@@ -2532,6 +2532,43 @@ test('目斗仔：罰 1 萬；被摸直接在原地鑽進沙裡消失，不游�
   assert.ok(c.x === x && c.y === y, '在原地'); assert.equal(g.inks.length, 0, '不噴墨'); assert.equal(d.log.nHurt, 0);
   run(g, R.RETOUCH_T - 1); c.tb = {}; reach(g, 0.1); assert.equal(d.score, 10, '埋在沙裡摸不到');
   d.x = o(-300); run(g, s.hideT! + 1); assert.equal(c.st, 'idle', '時間到出來'); assert.ok(c.x === x && c.y === y);
+});
+
+test('黑身管鼻鯙：只露出頭那一端四分之一的身體，露出來的貼著沙面、沙面以下什麼都沒有；夜潛睡在自己的洞裡（規格 8.4「躲起來」）', async () => {
+  const { ART } = await import('../dist/js/art.js' + V) as typeof import('../src/art.js');
+  const s = SPECIES[SP.ribbon], was = s.spawn!.p; assert.equal(s.shows, 0.25); assert.ok(s.burrow);
+  s.looks.forEach((L, i) => { const full = ART.ribbon[i].rows; assert.deepEqual(L.rows, full.slice(0, Math.round(full.length * 0.25)), L.name + '：留下的是頭那一端'); assert.equal(L.h, L.rows.length * R.ART_CELL); assert.equal(L.hh * 2, L.h, L.name + '：身體的高度就是露出來的那一段'); assert.equal(L.oy, 0); });
+  assert.deepEqual(s.looks.map(L => L.rows.length), [9, 9, 6], '成魚露 9 格、幼魚露 6 格');
+  terrainLab.leftBare = false; s.spawn!.p = 1;
+  try {
+    const n = { day: 0, night: 0 };
+    for (let k = 1; k < 12; k++) for (const sg of [1, -1]) for (const night of [false, true]) {
+      const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], sg * (400 + k * 17), night); for (let i = 2; i < 200; i++) spawnCell(g, i);
+      for (const c of g.cr.filter(c => c.sp === SP.ribbon)) {
+        const L = s.looks[c.look], at = `種子 ${g.seed} x=${c.x.toFixed(0)}`, bottom = c.y + L.oy + L.h / 2, feet = [-c.hw, c.hw].map(k => sandY(g.seed, c.x + k)); n[night ? 'night' : 'day']++;
+        assert.equal(c.st, night ? 'sleep' : 'idle');
+        assert.equal(bottom, Math.min(...feet), `圖的下緣就是沙面 ${at}`); assert.ok(Math.max(...feet) - bottom < 2 * R.ART_CELL, `斜坡上也不會懸空 ${at}`);
+        for (const k of [-c.hw, 0, c.hw]) assert.ok(groundY(g.seed, c.x + k) >= sandY(g.seed, c.x + k), `腳下是沙，不是礁石 ${at}`);
+      }
+    }
+    assert.ok(n.day > 40 && n.night > 40, `白天 ${n.day} 隻、夜潛 ${n.night} 隻`);
+  } finally { s.spawn!.p = was; terrainLab.leftBare = true; }
+});
+
+test('黑身管鼻鯙：只有露出來的那一段摸得到；人靠近就在原地縮進洞裡、摸不到，走開才出來；加入的人看到的位置和露出多少跟房主一樣（規格 8.4「躲起來」）', async () => {
+  const { handOnBody } = await import('../dist/js/sim/touch.js' + V) as typeof import('../src/sim/touch.js');
+  const g = mk(), d = me(g), s = SPECIES[SP.ribbon]; g.coach.x = -o(900);
+  const L = s.looks[0], c = addCreature(g, 'ribbon', o(-150), S - L.hh, { look: 0 }), x = c.x, y = c.y;
+  const hits: number[] = []; for (let v = S - 40 * R.ART_CELL; v < S; v++) if (handOnBody(c, x - 60, x + 60, v)) hits.push(v);
+  assert.ok(Math.abs(hits[0] - (S - L.h - R.HAND_THICK)) <= R.ART_CELL, `手要低到露出來的 ${L.h} 像素附近才碰得到（最高 ${S - hits[0]}）`);
+  const row = () => snapFor(g, makeSnap(g), 'P0').cr.find(q => q[0] === c.id)!;
+  assert.deepEqual([row()[2], row()[3], row()[4], SPECIES[row()[1] as number].looks[row()[6] as number].h], [Math.round(x), Math.round(y), LOOK.NORMAL, L.h], '加入的人拿同一份位置和樣子畫');
+  // 從牠會縮的距離外面，蓄滿力摸得到
+  d.x = x + s.shy!.r + 12; d.y = S - R.DIVER_FLOOR; d.face = -1; run(g, 0.5); assert.equal(c.st, 'idle', '還沒靠太近'); reach(g);
+  assert.equal(d.score, 30, '3 萬（離教練 10 公尺外不加成）'); assert.equal(c.st, 'hide', '被摸就縮進去'); assert.equal(row()[4], LOOK.HIDE);
+  d.x = o(-300) - s.shy!.r; run(g, s.hideT! + 1); assert.equal(c.st, 'idle', '時間到出來'); assert.ok(c.x === x && c.y === y, '同一個洞');
+  d.x = x + s.shy!.r - 12; run(g, 0.3); assert.equal(c.st, 'hide', '靠太近就縮進去'); assert.ok(c.x === x && c.y === y, '在原地縮');
+  c.tb = {}; run(g, s.hideT! + 2); assert.equal(c.st, 'hide', '人還在就不出來'); reach(g); assert.equal(d.score, 30, '縮在洞裡摸不到');
 });
 
 test('汙翅真鯊待在淺的地方：最活躍的 4～10 公尺都常出現，20 公尺以下幾乎不去（規格 8.3 深度表）', () => {

@@ -62,12 +62,16 @@ const KRAIT: Swimming = { wave: 0.64, stride: 0.56, amp: [0.036, 0.082, 0.110] }
 const NEEDLEFISH: Swimming = { wave: 0.6, stride: 0.26, amp: [0, 0.001, 0.0021, 0.0028, 0.0042, 0.0071, 0.0126, 0.0223, 0.039], straight: true };
 /** 鯙沒有人量過：借美洲鰻（Anguilla rostrata）的實測 */
 const EEL: Swimming = { wave: 0.604, stride: 0.44, amp: [0.0044, 0.0087, 0.0174, 0.0347, 0.0693] };
-/** 花園鰻、黑身管鼻鯙：來源只說會搖。every 借另一種花園鰻多久咬一次浮游生物（每分鐘 18.8 次）；wave、amp 是 Claude 訂的 */
+/** 花園鰻（黑身管鼻鯙見 RIBBON）：來源只說會搖。every 借另一種花園鰻多久咬一次浮游生物（每分鐘 18.8 次）；wave、amp 是 Claude 訂的 */
 const SWAY: Planted = { wave: 2, every: 3.2, amp: [0.06, 0.015, 0] };
 
 /** 沿著礁石來回找吃的（規格 8.4「沿著礁石來回」，來源在 research/foraging/，sim/patrol.ts）。公尺是生物的尺：
  *  v 每秒游幾公尺；leg 游多遠探一個洞；probe 探一個洞幾秒 */
 export interface Patrol { v: number; leg: [number, number]; probe: [number, number] }
+/** 黑身管鼻鯙露在沙洞外面幾成的身體：平常只露頭到前段，撲獵物時最多到一半；照片裡伸得最長的一張約四分之一（來源在 research/ribbon-eel-burrow.md） */
+const RIBBON_SHOWS = 0.25;
+/** 只剩露出來的那一段在搖：頭擺全長的 6%，跟 SWAY 一樣；頭和上半段整塊一起移（沒有波），才不會變形 */
+const RIBBON: Planted = { wave: Infinity, every: SWAY.every, amp: [1, 1, 1, 1 / 3, 0].map(a => a * SWAY.amp[0] / RIBBON_SHOWS) };
 
 /** 一個樣子：art.ts 的圖，加上從圖算出來的大小。w、h：整張圖的像素；hw、hh：身體的半寬、半高（像素，bodyBox）；
  *  ox、oy：整張圖的中心在身體中心的右邊、下面幾像素（朝右時；朝左時 ox 反過來）。生物的位置 (x, y) 是身體的中心；
@@ -85,6 +89,7 @@ export interface Species {
   react: 'stay' | 'hide' | 'flee' | 'ink' | 'puff' | 'surface' | 'dive' | 'attack';
   hideT?: number;               // 躲多久
   burrow?: boolean;             // 會鑽沙：只放在身體底下整段都是沙的地方（spawn.ts 的 onSand）；躲的時候畫面上整隻往下沉進沙裡（render.ts 的 drawBurrow），規則跟其他原地縮回去的一樣
+  shows?: number;               // 住在沙洞裡，只露出前面幾成的身體（直立的圖，頭在上）：圖只留露出來的那一段，碰撞、摸的判定、站的高度都跟著它
   den?: boolean;                // 住在礁石的洞裡：只出現在現有礁石的側面，身體後段藏在礁石裡（spawn.ts 的 denSpot），躲的時候整條抽進去（render.ts 的 drawDen）；離開後一定回原位
   fleeSpeed?: number;
   floor?: boolean;              // 一定貼著實心的表面（海床、礁石、石頭），不會飄在珊瑚旁邊的水裡（spawn.ts 的 onFloor）
@@ -349,7 +354,7 @@ const DATA: SpeciesData[] = [
   { key: 'spotfinlion', name: '觸角蓑鮋', fine: 20, move: 'hover', react: 'stay', venom: { cost: 30, text: '被蓑鮋刺到' }, contact: true, spawn: { at: 'rock', p: 0.03, n: [1, 1], r: 1, dy: [2, 5] } },
   { key: 'zebralion', name: '斑馬短鰭蓑鮋', fine: 20, move: 'hover', react: 'stay', venom: { cost: 30, text: '被短鰭蓑鮋刺到' }, contact: true, spawn: { at: 'rock', p: 0.03, n: [2, 3], r: 1, dy: [2, 5] } },
   { key: 'honeycomb', undulate: EEL, name: '大斑裸胸鯙', fine: 50, den: true, move: 'still', react: 'hide', hideT: 5, bite: { p: 0.6, cost: 100, text: '被大斑裸胸鯙咬' }, prey: { keys: ['squid', 'domino'], reach: 5, speed: 120, cd: [10, 18], night: true }, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [2, 4] } },
-  { key: 'ribbon', undulate: SWAY, name: '黑身管鼻鯙', fine: 30, move: 'still', react: 'hide', hideT: 5, shy: { r: 18, into: 'hide' }, spawn: { at: 'sand', p: 0.1, n: [1, 1], dy: [3, 4] } },
+  { key: 'ribbon', undulate: RIBBON, name: '黑身管鼻鯙', fine: 30, burrow: true, shows: RIBBON_SHOWS, move: 'still', react: 'hide', hideT: 5, shy: { r: 18, into: 'hide' }, spawn: { at: 'sand', p: 0.1, n: [1, 1], dy: [3, 4] } },
   { key: 'snowflake', undulate: EEL, name: '星帶蝮鯙', fine: 20, move: 'still', react: 'hide', hideT: 4, prey: { keys: ['crab', 'hermit'], reach: 9, speed: 90, cd: [12, 20] }, spawn: { at: 'rock', p: 0.04, n: [1, 1], dy: [1, 3], maxY: 113 } },
   { key: 'kuda', name: '庫達海馬', fine: 50, move: 'still', react: 'stay', spawn: { at: 'coral', p: 0.03, n: [2, 2], dy: [2, 4], maxY: 113 } },
   { key: 'ringedpipe', name: '帶紋矛吻海龍', fine: 30, move: 'hover', react: 'flee', spawn: { at: 'rock', p: 0.03, n: [1, 2], r: 1, dy: [2, 4], minY: 47 } },
@@ -415,8 +420,8 @@ export function bodyBox(rows: string[]): [number, number, number, number] {
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[y * W + x] >= need) { x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1); y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1); }
   return [Math.max(0, x0 - grow), Math.max(0, y0 - grow), Math.min(W, x1 + grow), Math.min(H, y1 + grow)];
 }
-function makeLook(a: LookArt): Look {
-  const W = a.rows[0].length, H = a.rows.length, [x0, y0, x1, y1] = bodyBox(a.rows);
+function makeLook(art: LookArt, shows = 1): Look {
+  const a = { ...art, rows: art.rows.slice(0, Math.round(art.rows.length * shows)) }, W = a.rows[0].length, H = a.rows.length, [x0, y0, x1, y1] = bodyBox(a.rows);
   return { ...a, w: W * ART_CELL, h: H * ART_CELL, hw: (x1 - x0) * ART_CELL / 2, hh: (y1 - y0) * ART_CELL / 2, ox: (W - x0 - x1) * ART_CELL / 2, oy: (H - y0 - y1) * ART_CELL / 2 };
 }
 /** 畫出來的身體，中間離整張圖的中線幾像素（往下是正的）：有畫的格子的平均高度 */
@@ -448,7 +453,7 @@ export const SP: Record<string, number> = {};
 export const SPECIES: Species[] = DATA.map((d, i) => {
   if (!ART[d.key]) throw new Error(`${d.key} 沒有圖（tools/art/creatures/）`);
   toPx(d);
-  const looks = ART[d.key].map(makeLook), s: Species = { ...d, looks, hw: looks[0].hw, hh: looks[0].hh };
+  const looks = ART[d.key].map(a => makeLook(a, d.shows)), s: Species = { ...d, looks, hw: looks[0].hw, hh: looks[0].hh };
   SP[s.key] = i;
   if (PARKED.has(s.key)) s.parked = true;
   s.act = DIEL[s.key] ?? 'both';
