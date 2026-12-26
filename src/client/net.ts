@@ -1,5 +1,5 @@
 // 連線（PeerJS／WebRTC）。房主的瀏覽器負責跑遊戲規則，其他人只送自己的操作、收畫面快照。
-import { MAX_PLAYERS, NAME_MAX, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT } from '../rules.js';
+import { MAX_PLAYERS, NAME_MAX, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, HB_MS, HB_MISS, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT } from '../rules.js';
 import { clamp, r1 } from '../util.js';
 import { Game, GEvent } from '../sim/types.js';
 import { newGame, stepGame, randomWay } from '../sim/game.js';
@@ -90,7 +90,7 @@ export function hostRoom(tries = 0): void {
     conn.on('data', shaped((m: any) => {
       if (!m || typeof m !== 'object') return;
       const main = fast ? NET.conns.get(conn.peer) : conn;
-      if (main) main._seen = performance.now();
+      if (main) main._quiet = 0;
       if (m.t === 'pg') { if (main && m.vw > 0 && m.vh > 0) main._view = { w: +m.vw, h: +m.vh }; try { conn.send({ t: 'pg', c: m.c }); } catch (e) { /* 已斷線 */ } }   // 量延遲：原樣送回去；順便記下他的畫面大小
       else if (fast) { if (m.t === 'in') hostInput(conn.peer, m); }
       else if (m.t === 'hello') {
@@ -264,9 +264,9 @@ export function initNet(): void {
     const c = S.guest ? quick(NET.fast, NET.conn) : quick([...NET.fasts.values()][0], [...NET.conns.values()][0]);
     routeOf(c).then(r => { if (r) { S.net.route = r.route; S.net.wire = r.wire; } }).catch(() => { /* 讀不到就不顯示 */ });
   }, 2000);
-  setInterval(() => {   // 心跳：每 2 秒報到，房主把 8 秒沒消息的人移除（例如直接關掉分頁）
+  setInterval(() => {   // 心跳：定時報到，房主把 8 秒沒消息的人移除（例如直接關掉分頁）。數次數，不看時鐘差多少：房主自己停住的時候誰的消息都收不到，醒來不能算在別人頭上
     if (!NET.isHost && NET.conn?.open) { try { NET.conn.send({ t: 'hb' }); } catch (e) { /* 已斷線 */ } }
-    if (NET.isHost) { const now = performance.now(); for (const c of [...NET.conns.values()]) if (now - (c._seen || now) > 8000) { try { c.close(); } catch (e) { /* 已斷線 */ } c._drop?.(); } }
-  }, 2000);
+    if (NET.isHost) for (const c of [...NET.conns.values()]) if ((c._quiet = (c._quiet ?? 0) + 1) > HB_MISS) { try { c.close(); } catch (e) { /* 已斷線 */ } c._drop?.(); }
+  }, HB_MS);
   addEventListener('pagehide', () => { try { NET.peer?.destroy(); } catch (e) { /* 已經關了 */ } });
 }
