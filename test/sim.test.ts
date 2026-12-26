@@ -253,7 +253,7 @@ test('被摸的反應：躲起來、噴墨、鼓起來、上水面再回來', ()
   const g3 = mk(); const d3 = me(g3); d3.x = -o(300); g3.coach.x = -o(180); d3.y = S - o(6);
   const T = SPECIES[SP.turtle], tur = addCreature(g3, 'turtle', d3.x + o(22), restY(g3, sz('turtle'), d3.x + o(22)), { look: 0 });   // 趴在沙地上（高度跟著牠的大小算，寫死會陷進沙裡、上不了水面）
   reach(g3); assert.equal(tur.st, 'surface');
-  let top = 1e9; run(g3, 36, () => { top = Math.min(top, tur.y); d3.x = tur.x - o(60); });   // 人跟著（離太遠的生物不計算）
+  let top = 1e9; run(g3, 80, () => { top = Math.min(top, tur.y); d3.x = tur.x - o(60); });   // 人跟著（離太遠的生物不計算）
   assert.ok(top <= topOf(tur) + o(0.5), '海龜游到水面'); assert.equal(tur.st, 'idle', '換完氣回到海床'); assert.ok(!solidAt(7, tur.x, tur.y, T.hw, T.hh) && groundY(7, tur.x) - tur.y < tur.hh + o(6), 'y=' + tur.y);
 });
 
@@ -755,7 +755,7 @@ test('教練會帶去看稀有生物：游向牠、靠近停下來介紹，然�
 
 test('用肺呼吸的要上水面換氣再下來：海龜回海床、鯨這一輪噴完就潛下去、海豚回到群裡', () => {
   const g = mk(); const d = me(g); d.x = -o(240); d.y = S - o(30); g.coach.x = -o(260);
-  const tur = addCreature(g, 'turtle', o(-220), restY(g, sz('turtle'), o(-220)), { look: 0 }); tur.air = 3;
+  const tur = addCreature(g, 'turtle', o(-220), restY(g, sz('turtle'), o(-220)), { look: 0 }); tur.air = 3; tur.left = 0;   // 這一輪只剩一口：一輪幾口在「海龜一輪換好幾口氣」測
   let top = 1e9, breathed = 0; run(g, 48, () => { top = Math.min(top, tur.y); if (tur.st === 'surface' && tur.y <= topOf(tur) + R.HOLE_OUT.min) breathed++; });
   assert.ok(top <= topOf(tur) + o(0.5), '海龜游到水面'); assert.ok(breathed > 40 && breathed < 65, '鼻孔露出水面約 1.5～2 秒 ' + breathed); assert.equal(tur.st, 'idle'); assert.ok(groundY(7, tur.x) - tur.y < tur.hh + o(8), '回到海床');
   assert.ok(tur.air > 20, '重新計時'); assert.equal(evs(g, 'b').length, 0, '海龜不噴水氣（規格 8.4 換氣）');
@@ -1132,6 +1132,8 @@ test('上水面的路線是連續函式：換氣和每一種跳法，位置、�
     ['換氣 虎鯨', g => { const c = addCreature(g, 'orca', o(300), o(40), { look: 0, vx: SPECIES[SP.orca].school!.speed, st: 'school' }); beginBreath(g, c); return c; }],
     ['換氣 長吻飛旋海豚', g => { const c = addCreature(g, 'dolphin', o(300), o(30), { look: 0, vx: SPECIES[SP.dolphin].school!.speed, st: 'school' }); beginBreath(g, c); return c; }],
     ['換氣 綠蠵龜', g => { const c = addCreature(g, 'turtle', o(-40), restY(g, sz('turtle'), o(-40)), { look: 0 }); beginBreath(g, c); return c; }],
+    ['換氣 綠蠵龜 還有 2 口', g => { const c = addCreature(g, 'turtle', o(-40), restY(g, sz('turtle'), o(-40)), { look: 0, left: 2 }); beginBreath(g, c); return c; }],
+    ['換氣 玳瑁 還有 2 口', g => { const c = addCreature(g, 'hawksbill', o(-40), restY(g, sz('hawksbill'), o(-40)), { look: 0, left: 2 }); beginBreath(g, c); return c; }],
     ['換氣 綠蠵龜被摸', g => { const c = addCreature(g, 'turtle', o(-40), restY(g, sz('turtle'), o(-40)), { look: 0 }); beginBreath(g, c, true, 1); return c; }],
     ['換氣 鯨鯊', g => { const c = cruiser(g, 'whale', 40); beginBreath(g, c); return c; }],
     // 會跳的每一種、每一種落水方式都走一次；單獨巡游的從水面下 12.8 公尺、成群的從 3.2 公尺起跳
@@ -1160,7 +1162,7 @@ test('上水面的路線是連續函式：換氣和每一種跳法，位置、�
       for (const e of [p0, p1]) assert.ok(near(e[0], 0, 0.01) && near(e[1], 1, 0.01) && near(e[2], 0, 0.01), name + '：頭尾的姿勢是水平、正面、不彎 ' + e.map(v => v.toFixed(3)));
     }
     let px = c.x, py = c.y, pvx = null, pvy = null, pose: readonly number[] = [0, 1, 0], worst = { 位置: 0, 速度: 0, 斜: 0, 翻: 0, 彎: 0 }, top = 1e9, n = 0;
-    while (c.trip && n++ < 30 * 60) {
+    while (c.trip && n++ < 30 * 90) {
       d.x = g.coach.x = c.x; const s = SPECIES[c.sp];
       stepGame(g, DT); g.ev.length = 0;
       const vx = (c.x - px) / DT, vy = (c.y - py) / DT, p = c.trip ? tripPose(s, c.trip) : [0, 1, 0];
@@ -1321,7 +1323,7 @@ test('躍身的鯨魚身體是斜的：頭超出畫面上緣、尾巴還在畫�
 /** 每一種用肺呼吸的、每一個樣子、從深的和淺的地方，往左往右都換一次氣 */
 async function* breathing() {
   const { beginBreath } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
-  for (const s of SPECIES) if (s.gasp) for (let look = 0; look < s.looks.length; look++) for (const deep of [60, 120]) for (const dir of [1, -1]) for (const left of s.bout?.dive ? [0, 2] : [0]) {   // left：大型鯨這一輪還有幾次（中間的和最後一次姿勢不一樣）
+  for (const s of SPECIES) if (s.gasp) for (let look = 0; look < s.looks.length; look++) for (const deep of [60, 120]) for (const dir of [1, -1]) for (const left of s.bout?.between ? [0, 2] : [0]) {   // left：大型鯨、海龜這一輪還有幾次（中間的和最後一次不一樣）
     const g = mk(); g.seed = 0; const y = o(s.move === 'cruise' ? deep : deep / 2), vx = dir * o(10);
     const c = addCreature(g, s.key, o(-600), y, { look, vx, left, ...(s.move === 'cruise' && { cruise: { vx, amp: 0, wf: 0.3, by: y } }) });
     assert.ok(beginBreath(g, c)); const tr = c.trip!; assert.ok(tr.kind === 'breath');
@@ -1367,7 +1369,7 @@ test('噴氣：呼吸孔破水的那一刻送出事件，寫明是誰、哪個�
   const { blowholeOf } = await import('../dist/js/sim/pose.js' + V) as typeof import('../src/sim/pose.js');
   for await (const { g, c, s, L, tr, name } of breathing()) {
     const t0 = g.time, blows: (string | number)[][] = []; let n = 0;
-    while (c.trip === tr && n++ < 1200) {   // 只看這一趟（大型鯨後面會接下一趟）
+    while (c.trip === tr && n++ < 1200) {   // 只看這一趟（大型鯨、海龜後面會接下一趟）
       me(g).x = c.x; g.coach.x = c.x; stepGame(g, DT); blows.push(...evs(g, 'b')); g.ev = [];
       if (c.trip !== tr) break;
       const row = snapFor(g, makeSnap(g), 'P0').cr.find(q => q[0] === c.id)!; assert.ok(row.length > 3);
@@ -1468,8 +1470,8 @@ function boutsOf(key: string, seed: number, dir: number, secs: number) {
   return { rounds: rounds.slice(1, -1), dives, jumps };   // 第一輪可能是遇到時已經在中間的、最後一輪還沒噴完：都不算
 }
 test('一輪換幾口氣、隔幾秒、潛多久、潛多深、舉不舉尾，都照資料（規格 8.4「一輪換幾口氣」）', () => {
-  assert.deepEqual(SPECIES.filter(s => s.bout).map(s => s.key).sort(), ['bluewhale', 'humpback', 'orca', 'sperm']);
-  for (const s of SPECIES) if (s.bout) for (const [seed, dir] of [[7, 1], [7, -1], [-7, 1]] as const) {   // 船潛往右、往左，岸潛
+  assert.deepEqual(SPECIES.filter(s => s.bout).map(s => s.key).sort(), ['bluewhale', 'hawksbill', 'humpback', 'orca', 'sperm', 'turtle']);
+  for (const s of SPECIES) if (s.bout && s.blow) for (const [seed, dir] of [[7, 1], [7, -1], [-7, 1]] as const) {   // 船潛往右、往左，岸潛
     const { rounds, dives, jumps } = boutsOf(s.key, seed, dir, 1500), b = s.bout, k = b.shown ?? 1, name = `${s.name} ${seed} ${dir}`, lo = Math.round(b.n[0] * k), hi = Math.round(b.n[1] * k);
     assert.ok(rounds.length >= 4, name + '：量到 ' + rounds.length + ' 輪');
     for (const r of rounds) {
@@ -1484,7 +1486,37 @@ test('一輪換幾口氣、隔幾秒、潛多久、潛多深、舉不舉尾，�
   }
 });
 test('遇到的時候大型鯨正在一輪的中間：第一次噴氣在一個間隔以內，剩下的次數不超過一輪（規格 8.4「換氣」）', () => {
-  for (const s of SPECIES) if (s.bout) { const g = mk(), lefts = new Set<number>(); for (let i = 0; i < 200; i++) { const c = addCreature(g, s.key, 0, o(60)); assert.ok(c.air >= 0 && c.air <= s.bout.gap[1]); assert.ok(c.left! >= 0 && c.left! < Math.round(s.bout.n[1] * (s.bout.shown ?? 1))); lefts.add(c.left!); } assert.ok(lefts.size >= 4, s.name + '：剩幾次是隨機的'); }
+  for (const s of SPECIES) if (s.bout && s.blow) { const g = mk(), lefts = new Set<number>(); for (let i = 0; i < 200; i++) { const c = addCreature(g, s.key, 0, o(60)); assert.ok(c.air >= 0 && c.air <= s.bout.gap[1]); assert.ok(c.left! >= 0 && c.left! < Math.round(s.bout.n[1] * (s.bout.shown ?? 1))); lefts.add(c.left!); } assert.ok(lefts.size >= 4, s.name + '：剩幾次是隨機的'); }
+});
+
+test('海龜一輪換好幾口氣：幾口、隔幾秒照資料；每一口鼻孔都露出水面、中間都放回水裡、身體不離開水面附近；換完回到海床；加入的人從快照看到的是同一套（規格 8.4「一輪換幾口氣」）', async () => {
+  const { holeAt } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
+  const { blowholeOf } = await import('../dist/js/sim/pose.js' + V) as typeof import('../src/sim/pose.js');
+  for (const key of ['turtle', 'hawksbill']) for (const seed of [7, -7]) {
+    const g = mk(1, seed), s = SPECIES[SP[key]], b = s.bout!, d = me(g), x0 = o(seed > 0 ? -300 : 4000), c = addCreature(g, key, x0, restY(g, sz(key), x0), { look: 0 }), counts: number[] = [], name = s.name + ' ' + seed; c.air = 1;
+    let round: number[] = [], shown = 0, seenUp = false, up = false, rested = 0;   // round：這一輪每一口破水的時間；shown：加入的人看到幾口
+    for (let i = 0; i < 1500 * 30; i++) {
+      g.ph = PH.BOTTOM; d.x = g.coach.x = c.x - o(60); d.y = o(100); stepGame(g, DT);
+      const nose = c.trip?.kind === 'breath' ? holeAt(c.trip, c.trip.t)[1] : 1, out = nose < 0;
+      if (out && !up) round.push(g.time);
+      up = out;
+      const row = snapFor(g, makeSnap(g), 'P0').cr.find(q => q[0] === c.id)!, drawn = (row[3] ?? 0) + blowholeOf(s.looks[0], [((row[7] as number | undefined) ?? 0) / 100, 1, 0])![1] < -1; g.ev = [];   // 照送出去的位置和角度畫，鼻孔在水面上嗎
+      if (drawn && !seenUp) shown++;
+      seenUp = drawn;
+      if (round.length && c.st === 'surface' && c.trip?.kind === 'breath' && c.trip.left) assert.ok(c.y - c.hh < R.ART_CELL * 2, name + '：兩口中間身體留在水面附近');
+      if (c.st === 'idle') {
+        rested += DT;
+        if (!round.length) continue;
+        assert.equal(shown, round.length, name + '：加入的人看到一樣多口');
+        for (let k = 1; k < round.length; k++) { const gap = round[k] - round[k - 1]; assert.ok(gap > b.gap[0] - 0.1 && gap < b.gap[1] + 0.1, `${name}：隔 ${gap.toFixed(2)} 秒，應該 ${b.gap}`); }
+        assert.ok(Math.abs(restY(g, c, c.x) - c.y) < 1, name + '：換完回到海床'); assert.ok(c.air > s.breath![0] - 60, name + '：重新計時');
+        counts.push(round.length); round = []; shown = 0;
+      }
+    }
+    const lo = Math.round(b.n[0]), hi = Math.round(b.n[1]), mean = counts.reduce((a, n) => a + n, 0) / counts.length;
+    assert.ok(counts.length >= 8, name + '：量到 ' + counts.length + ' 輪'); assert.ok(counts.every(n => n >= lo && n <= hi), `${name}：一輪 ${counts}，應該 ${lo}～${hi}`);
+    assert.ok(Math.abs(mean - (b.n[0] + b.n[1]) / 2) < 1, `${name}：平均 ${mean.toFixed(1)} 口`); assert.ok(rested / counts.length > s.breath![0] * 0.9, name + '：兩輪之間在海床休息');
+  }
 });
 
 /** 大型鯨噴一輪（還有 left 次）再潛下去，人一直在噴氣孔旁邊（往前差 dx），畫面每秒 60 格算鏡頭。每一格：鏡頭往上移多少、人在畫面的哪裡、這一輪結束了沒 */

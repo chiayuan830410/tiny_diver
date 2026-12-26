@@ -20,10 +20,11 @@ export function addCreature(g: Game, key: string, x: number, y: number, init: Pa
   const sp = SP[key], s = SPECIES[sp];
   const st: CState = s.move === 'school' ? 'school' : s.move === 'cruise' ? 'cruise' : 'idle';
   const look = init.look ?? pickLook(s, g.night), L = s.looks[look];   // 生成的函式已經先抽好樣子的就照它（位置是照那個樣子的大小找的）
+  const midway = s.move === 'still' ? undefined : s.bout;   // 在水面附近出現的（大型鯨、虎鯨）遇到時正在一輪的中間；趴在海床上的（海龜）還沒上去
   const c: Creature = {
     id: g.cid++, rng: (rnd() * 4294967296) | 0, sp, look, hw: L.hw, hh: L.hh, vw: L.w / 2 + Math.abs(L.ox), vh: L.h / 2 + Math.abs(L.oy), x, y, vx: 0, vy: 0, st, t: 0, ph: rnd() * 6.28,
     urge: s.school ? s.school.urge : 0, panic: 0, pose: 0, puff: 0, up: 0, ux: 0, uy: 0,
-    target: 0, who: '', tx: 0, ty: 0, rs: 0, bit: false, pcd: -1, ccd: 0, air: s.bout ? rnd() * s.bout.gap[1] : s.breath ? rand(0.3, 1) * s.breath[1] : 0, left: s.bout && Math.floor(rnd() * blowsOf(s.bout)), feed: 0, tb: {}, cb: {}, shown: false, dead: false,
+    target: 0, who: '', tx: 0, ty: 0, rs: 0, bit: false, pcd: -1, ccd: 0, air: midway ? rnd() * midway.gap[1] : s.breath ? rand(0.3, 1) * s.breath[1] : 0, left: midway && Math.floor(rnd() * blowsOf(midway)), feed: 0, tb: {}, cb: {}, shown: false, dead: false,
   };
   if (s.move !== 'cruise' && s.move !== 'school') c.home = { x, y, r: 0 };
   Object.assign(c, init);

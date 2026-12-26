@@ -224,8 +224,9 @@ export const BREATH_TOP = o(7), BREATH_OUT = o(10);   // 浮在水面時身體�
 export const HOLE_OUT = { part: 0.1, min: 2 * ART_CELL };   // 換氣時呼吸孔高出水面多少：身體半高的幾成、最少幾像素
 export const HOLD_MIN = 0.4;                  // 換氣到頂之後，最少幾秒才往下
 export const BREATH_ROLL = { level: 0.4, arch: 0.1, part: 0.4 };   // 鯨和海豚在水面那幾秒：抬頭的角度放到剩幾成、背拱起來多少（弧度）；下去那一段的前幾成把這兩個收回去
-/** 連續噴氣時，兩次中間（規格 8.4「換氣的路線」）：under：身體的上緣沉到水面下多深（像素，0.3 公尺）；t：上去、下來各幾秒；arch：背只拱最後一次的幾成 */
-export const BETWEEN_BLOWS = { under: 0.3 * CREATURE_PXM, t: 2.5, arch: 0.4 };
+/** 一輪換好幾口氣的，兩口中間在水面附近做什麼（規格 8.4「換氣的路線」）：roll 大型鯨，整個身體沉到水面下往前游；head 海龜，身體留在水面，只把頭放回水裡。
+ *  under：身體的上緣在水面下多深（像素；roll 是 0.3 公尺）；t：上去、下來各幾秒；arch：背只拱最後一次的幾成 */
+export const BETWEEN_BREATHS = { roll: { under: 0.3 * CREATURE_PXM, t: 2.5, arch: 0.4 }, head: { under: ART_CELL, t: 1, arch: 0 } };
 export const TRIP_MIN_V = o(1), TRIP_MIN_T = 0.6;     // 算身體斜幾度時，往前的速度最少當成這麼多；上去、下來最少各幾秒
 export const BREATH_V = o(14), BREATH_V_FAST = o(30); // 換氣上下的平均速度（像素/秒）：平常、被摸到
 export const REST_DRIFT = o(5);                  // 本來停著的（海龜、海蛇）換氣時順便往旁邊漂，平均每秒幾像素
