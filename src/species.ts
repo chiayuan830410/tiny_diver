@@ -51,13 +51,15 @@ const WHALE_EXHALE = 1.9;
 /** 游的時候身體怎麼左右扭（規格 8.4「扭動身體」，來源在 research/undulation/）。長度都是身長的幾倍：wave 一個波多長；stride 扭一個波往前游多遠；
  *  amp 離中線擺多遠，從吻端到尾端等距的幾個點 */
 interface Wave { wave: number; amp: readonly number[] }
-/** straight：圖上的身體本來就是直的，不用先拉直（有背鰭、尾鰭的拉直會把鰭弄歪） */
-export interface Swimming extends Wave { stride: number; straight?: boolean }
+/** 掉頭時身體彎過來（規格 8.4「掉頭時身體彎過來」，sim/turn.ts）。r：彎的半徑；go：離開翻面的那一點多遠時整條剛好彎完。都是身長的幾倍 */
+export interface Rounding { r: number; go: number }
+/** straight：圖上的身體本來就是直的，不用先拉直（有背鰭、尾鰭的拉直會把鰭弄歪）；turn：掉頭時身體彎過來，沒寫的是一瞬間左右翻面 */
+export interface Swimming extends Wave { stride: number; straight?: boolean; turn?: Rounding }
 /** 身體插在沙裡、圖是直立的：跟著水流左右搖，尾端不動。every 搖一次幾秒 */
 export interface Planted extends Wave { every: number }
 export type Undulate = Swimming | Planted;
-/** 借同屬的聖吉氏扁尾海蛇（Laticauda saintgironsi，40 條）的實測，吻肛長換成全長 */
-const KRAIT: Swimming = { wave: 0.64, stride: 0.56, amp: [0.036, 0.082, 0.110] };
+/** 借同屬的聖吉氏扁尾海蛇（Laticauda saintgironsi，40 條）的實測，吻肛長換成全長；turn 借淡水的蛇（Nerodia rhombifer、Natrix maura）180 度掉頭的疊圖 */
+const KRAIT: Swimming = { wave: 0.64, stride: 0.56, amp: [0.036, 0.082, 0.110], turn: { r: 0.1, go: 0.65 } };
 /** 借同科的大西洋鶴鱵（Strongylura marina，4 條）每秒游 1 個身長時的實測：頭和嘴不動，越往尾巴擺得越大 */
 const NEEDLEFISH: Swimming = { wave: 0.6, stride: 0.26, amp: [0, 0.001, 0.0021, 0.0028, 0.0042, 0.0071, 0.0126, 0.0223, 0.039], straight: true };
 /** 鯙沒有人量過：借美洲鰻（Anguilla rostrata）的實測 */

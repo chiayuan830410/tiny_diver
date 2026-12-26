@@ -5,16 +5,18 @@ import { clamp, fmt } from '../util.js';
 import { Player, PH, GEvent } from '../sim/types.js';
 import { Splash, splashFrom, Ripple, waveFrom, Blast } from '../sim/impact.js';
 import { blastFrom } from '../sim/surfacing.js';
+import { Turn, followTurn } from '../sim/turn.js';
 import { SPECIES } from '../species.js';
 import { reconcile } from './predict.js';
 import { Leap, leapFrom, Lift } from './leapcam.js';
-import { Snap, CreatureSnap } from '../sim/snapshot.js';
+import { Snap, CreatureSnap, POSE_AT } from '../sim/snapshot.js';
 import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from './audio.js';
 
 /** i：第幾個人（從 0 開始，岸潛排隊的順序） */
 export interface ViewDiver { i: number; id: string; x: number; y: number; px: number; py: number; rx: number; ry: number; score: number; ch: number; state: number; face: number; ext: number; dpv: number }
-/** s：這一次更新的資料；ps：上一次的（畫面在兩次之間補位置和姿勢）；px、py：收到這次更新時畫面上的位置；t：那時候畫生物用的時鐘（fishClock）；dt：從 px、py 走到 s 的位置要多久（每隻各算各的）；ht：s 是房主哪一刻的位置（加入的人才有） */
-export interface ViewCreature { s: CreatureSnap; ps?: CreatureSnap; px: number; py: number; t: number; dt: number; ht?: number }
+/** s：這一次更新的資料；ps：上一次的（畫面在兩次之間補位置和姿勢）；px、py：收到這次更新時畫面上的位置；t：那時候畫生物用的時鐘（fishClock）；dt：從 px、py 走到 s 的位置要多久（每隻各算各的）；ht：s 是房主哪一刻的位置（加入的人才有）；
+ *  turn：正在掉頭、身體彎著（從兩次更新的朝向和位置看出來的，不另外傳） */
+export interface ViewCreature { s: CreatureSnap; ps?: CreatureSnap; px: number; py: number; t: number; dt: number; ht?: number; turn?: Turn }
 /** 這隻生物現在在兩次更新之間的進度（0～1.25；太久沒更新就停在最後的位置） */
 /** 畫生物用的時鐘。房主：現在。加入的人：房主的遊戲時間往回 NET_FISH_DELAY 毫秒，
  *  也就是畫「剛才」的生物；那個時間點前後的位置大多已經收到了，快照不等間隔到也能順順補（規格 1「生物晚一點播放」） */
@@ -100,8 +102,9 @@ export function applySnap(s: Snap): void {
     const p = old.get(row[0]);
     if (row.length === 3 && !p) continue;   // 只有位置的短資料，但前面那一份沒收到：等下一個完整的
     const a = (row.length === 3 ? [row[0], p!.s[1], row[1], row[2], ...p!.s.slice(4)] : row) as CreatureSnap;
-    const ia = p ? creatureIa(p, now) : 0;
+    const ia = p ? creatureIa(p, now) : 0, s1 = SPECIES[a[1]];
     const v: ViewCreature = { s: a, ps: p?.s, px: p ? p.px + (p.s[2] - p.px) * ia : a[2], py: p ? p.py + (p.s[3] - p.py) * ia : a[3], t: clock, ht: s.ht,
+      turn: p && followTurn(p.turn, s1, s1.looks[a[6]] ?? s1.looks[0], p.s[5], a[5], a[2], a[3], (p.s[POSE_AT] ?? 0) / 100),
       // 加入的人：這個位置是房主在 ht 那一刻的，就在時鐘走到 ht 的時候到；但不比這隻上次隔的時間短（畫面外的每 5 個快照才送一次，走太快會走走停停）
       dt: s.ht !== undefined ? Math.max(16, s.ht - clock, p?.ht !== undefined ? Math.min(s.ht - p.ht, 1000) : 0) : p ? clamp(now - p.t, 33, 400) : 66 };
     if (Math.abs(a[2] - v.px) + Math.abs(a[3] - v.py) > JUMP_SNAP.creature) { v.px = a[2]; v.py = a[3]; }

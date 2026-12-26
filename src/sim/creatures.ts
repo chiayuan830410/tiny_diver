@@ -14,6 +14,7 @@ import { Game, Creature, Diver, CState, PH, Box } from './types.js';
 import { stepSchools } from './boids.js';
 import { shove, sway, swirl } from './impact.js';
 import { lean, startPatrol, stepPatrol } from './patrol.js';
+import { followTurn } from './turn.js';
 import { beginBreath, blowsOf, countBreach, leapOnTimer, stepTrip } from './surfacing.js';
 
 /* ---------- 建立 ---------- */
@@ -262,7 +263,10 @@ function stepHunt(g: Game, c: Creature, s: Species, dt: number): void {
     if (m < EAT_R) { q.dead = true; done = true; g.ev.push(['e', 0, r1(q.x), r1(q.y)]); scare(g, q, c.x); }   // 吃到了，旁邊的同類嚇到
     else if (!denMove(g, c, s, c.x + c.vx * dt, c.y + c.vy * dt, dt)) done = true;
   }
-  if (done) { c.pcd = randIn(P.cd); calm(g, c); }
+  if (done) {
+    if (c.patrol) c.cruise!.vx = (c.vx < 0 ? -1 : 1) * Math.abs(c.cruise!.vx);   // 沿著礁石來回的：照追的方向繼續游，不會身體才彎過去又馬上掉頭
+    c.pcd = randIn(P.cd); calm(g, c);
+  }
 }
 /** 掠食者會被魚多的地方吸引：巡游時往魚群的方向偏 */
 function seekPrey(g: Game, c: Creature, s: Species): void {
@@ -461,7 +465,7 @@ export function stepCreatures(g: Game, dt: number): void {
   if (g.blasts.length) startle(g, active, dt);
   stepSchools(g, active, divers, dt);
   for (const c of active) {
-    const s = SPECIES[c.sp];
+    const s = SPECIES[c.sp], faced = facing(c);
     useRng(c);   // 牠的決定只用牠自己的亂數
     countBreach(c, s, dt);
     if (s.breath && (c.air -= dt) <= 0 && (c.st === 'idle' || c.st === 'cruise' || c.st === 'school')) {   // 憋不住了：上水面換氣
@@ -470,6 +474,7 @@ export function stepCreatures(g: Game, dt: number): void {
     if (c.st === 'school') { if (tick && s.prey && c.panic <= 0) tryHunt(g, c, s); }
     else stepOne(g, c, s, dt, divers, tick);
     if (g.blasts.length) drift(g, c, s, dt);
+    c.turn = followTurn(c.turn, s, s.looks[c.look], faced, facing(c), c.x, c.y);
   }
   useRng(null);
   g.inks = g.inks.filter(k => g.time - k.born < INK_KEEP);

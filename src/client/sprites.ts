@@ -1,11 +1,12 @@
 // 把用字串畫的圖轉成小畫布（左右各一張）。畫布是「一格一個像素」的大小，畫到畫面上時再放大（生物、潛水員是 ART_CELL 倍），不存放大後的圖：大翅鯨放大後一張要兩百萬個像素。
-import { SPECIES, Undulate } from '../species.js';
+import { SPECIES, Undulate, Swimming } from '../species.js';
 import { COLORS, WADE_ART, SEA_ART } from '../rules.js';
 import { SEA_COLORS } from './seascape.js';
 import { DIVER_ART as D } from './diverart.js';
 import { cocoonRows, cocoonPal } from './cocoon.js';
 import { trunkOf, rollArt, Trunk } from './roll.js';
-import { limpOf, padOf, bendArt, layDown, standUp, Limp } from './undulate.js';
+import { limpOf, padOf, bendArt, roundSize, roundArt, layDown, standUp, Limp } from './undulate.js';
+import { Bend } from '../sim/turn.js';
 
 /** w、h：幾格；r、l：朝右、朝左的圖 */
 export interface Sprite { w: number; h: number; r: HTMLCanvasElement; l: HTMLCanvasElement }
@@ -79,6 +80,24 @@ export function undulated(s: Sprite, U: Undulate, cycles: number, k: number): Sp
   for (let i = 0; i < px.length; i += w) px.subarray(i, i + w).reverse();   // 朝左的：每一橫排左右反過來
   B.out.l.getContext('2d')!.putImageData(B.img, 0, 0);
   return B.out;
+}
+
+/** 會彎過來掉頭的圖，和重複使用的畫布。bx：彎的地方在第幾直排（朝左的時候從右邊數） */
+interface Round { limp: Limp; bx: number; img: ImageData; canvas: HTMLCanvasElement }
+const rounds = new Map<Sprite, Round>();
+/** 掉頭時彎著的樣子。f：翻面之後朝哪邊。回傳的畫布下一次呼叫就會被改掉，要馬上畫；at：彎的地方（Bend 的 x、y）在畫布的第幾格 */
+export function rounded(s: Sprite, U: Swimming, cycles: number, k: number, b: Bend, f: number): { img: HTMLCanvasElement; at: [number, number] } {
+  let R = rounds.get(s);
+  if (!R) {
+    const { w, h, bx } = roundSize(s.w, s.h, U), canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    rounds.set(s, R = { limp: limpOf(artOf(s), s.w, s.h, !U.straight), bx, img: new ImageData(w, h), canvas });
+  }
+  const { width: w, height: h } = R.canvas, px = new Uint32Array(R.img.data.buffer);
+  roundArt(R.limp, s.w, s.h, U, cycles, k, b, px, w, R.bx);
+  if (f > 0) for (let i = 0; i < px.length; i += w) px.subarray(i, i + w).reverse();   // 原本朝左的
+  R.canvas.getContext('2d')!.putImageData(R.img, 0, 0);
+  return { img: R.canvas, at: [f > 0 ? w - 1 - R.bx : R.bx + 1, h / 2] };
 }
 
 /* ---------- 潛水員和教練 ---------- */

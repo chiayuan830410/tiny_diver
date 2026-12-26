@@ -9,17 +9,18 @@ import { clamp, r1, bonusMult } from '../util.js';
 import { Game, Diver, Creature, PH } from './types.js';
 import { coachSees, coachDist } from './coach.js';
 import { onTouched, hurt, facing } from './creatures.js';
+import { onBend } from './turn.js';
 import { airborne } from './surfacing.js';
 import { moveDiver, diverPush, diverSpeed, armStep, reachExt } from './move.js';
 export { reachExt };
 
 
 /** 手有沒有碰到這隻生物的圖：手是從 x0 到 x1、高度 y 的一條橫線，上下各 HAND_THICK 內圖上有畫東西的格子就算（一格一格看，空的地方不算）。
- *  用的是平常的那一格圖、沒有傾斜；面朝左的把圖左右反過來看（住在礁石洞裡的整張都算，牠只露出頭） */
+ *  用的是平常的那一格圖、沒有傾斜（正在掉頭、身體彎著的看彎著的身體，turn.ts）；面朝左的把圖左右反過來看（住在礁石洞裡的整張都算，牠只露出頭） */
 export function handOnBody(o: Creature, x0: number, x1: number, y: number): boolean {
-  const L = SPECIES[o.sp].looks[o.look], f = facing(o) < 0 ? -1 : 1;
+  const s = SPECIES[o.sp], L = s.looks[o.look], f = facing(o) < 0 ? -1 : 1;
   for (let py = y - HAND_THICK; py <= y + HAND_THICK; py += ART_CELL)
-    for (let px = Math.max(x0, o.x - L.w); px <= Math.min(x1, o.x + L.w); px += ART_CELL) if (lookSolid(L, (px - o.x) * f, py - o.y)) return true;
+    for (let px = Math.max(x0, o.x - L.w); px <= Math.min(x1, o.x + L.w); px += ART_CELL) if (o.turn ? onBend(o.turn, s, L, o.x, o.y, px, py) : lookSolid(L, (px - o.x) * f, py - o.y)) return true;
   return false;
 }
 /** 這次伸手現在摸得到哪些：手碰到牠的圖（重疊也算）、沒躲起來、不在水面上的空中、5 秒內沒摸過、中間沒有隔著地形。全部都算 */

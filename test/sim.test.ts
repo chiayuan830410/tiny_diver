@@ -1924,8 +1924,8 @@ test('黃唇青斑海蛇沿著礁石來回找吃的：永遠頭朝前、探洞�
 test('海蛇來回的時候照樣咬附近的花園鰻，咬完游回那一片礁石；教練照樣會停下來介紹牠（規格 8.4「沿著礁石來回」）', async () => {
   const { reefRange, cruiseY } = await import('../dist/js/sim/patrol.js' + V) as typeof import('../src/sim/patrol.js');
   const s = SPECIES[SP.snake], g = mk(1, 7), d = me(g); let x = 0; for (let i = 12; !x; i++) if (reefRange(g, s, i * R.CELL)) x = i * R.CELL;
-  const c = addCreature(g, 'snake', x, cruiseY(g, s, x)), eel = addCreature(g, 'geel', x + o(20), c.y); c.pcd = 0.5; c.air = 1e9; let hunted = false;
-  run(g, 60, () => { g.ph = PH.BOTTOM; d.x = g.coach.x = c.x - o(120); d.y = o(100); hunted ||= c.st === 'hunt'; });
+  const c = addCreature(g, 'snake', x, cruiseY(g, s, x)), eel = addCreature(g, 'geel', x + o(20), c.y); c.pcd = 0.5; c.air = 1e9; let hunted = false, face = 0;
+  run(g, 60, () => { g.ph = PH.BOTTOM; d.x = g.coach.x = c.x - o(120); d.y = o(100); if (face) { assert.equal(Math.sign(c.vx), face, '咬完照原本的方向繼續游，不會馬上又掉頭'); face = 0; } if (c.st === 'hunt') { hunted = true; if (eel.dead || Math.hypot(eel.x - c.x, eel.y - c.y) < s.prey!.speed * DT * 2) face = Math.sign(c.vx); } });
   assert.ok(hunted && eel.dead, '咬到花園鰻'); assert.equal(c.st, 'cruise'); assert.ok(c.x > c.patrol!.x0 - 1 && c.x < c.patrol!.x1 + 1, '回到那一片礁石');
   const g2 = mk(1, 7), k = addCreature(g2, 'snake', x, cruiseY(g2, s, x)); g2.coach.x = x - g2.coach.dir * o(30); g2.coach.y = k.y - o(10); g2.coach.stop = 0; g2.coach.gap = 0; me(g2).x = g2.coach.x; me(g2).y = g2.coach.y;
   run(g2, 6); assert.ok(k.shown, '教練介紹過海蛇');
@@ -1957,6 +1957,79 @@ test('游的時候身體扭動：波從頭往尾巴跑、頭擺得小尾巴擺�
     for (let i = 1; i <= 60; i++) swimOn(w, U, len, x, 0, 3000 + i * 1000 / 60);
     assert.equal(w.cycles, cycles, s.name + '：停著不會繼續扭'); assert.equal(w.k, 0, s.name + '：停下來回到原本的圖');
   }
+});
+/* ---------- 掉頭時身體彎過來（規格 8.4「掉頭時身體彎過來」） ---------- */
+test('海蛇掉頭時身體彎過來：頭先轉、尾巴最後轉；身體一格一格接著不會斷；頭尾兩端跟平常游的圖完全一樣；離開翻面的那一點多遠轉完照資料；目前只有牠（規格 8.4）', async () => {
+  const { followTurn, bendNow, pathAt } = await import('../dist/js/sim/turn.js' + V) as typeof import('../src/sim/turn.js');
+  const { limpOf, padOf, bendArt, roundSize, roundArt } = await import('../dist/js/client/undulate.js' + V) as typeof import('../src/client/undulate.js');
+  assert.deepEqual(SPECIES.filter(q => q.undulate && 'turn' in q.undulate).map(q => q.key), ['snake']);
+  const s = SPECIES[SP.snake], L = s.looks[0], U = s.undulate!; if (!('stride' in U) || !U.turn) throw new Error('海蛇會扭、掉頭會彎');
+  const w = L.rows[0].length, h = L.rows.length, art = new Uint32Array(w * h), go = U.turn.go * L.w;
+  L.rows.forEach((row, j) => [...row].forEach((k, i) => { art[j * w + i] = Object.keys(L.pal).indexOf(k) + 1; }));
+  const limp = limpOf(art, w, h, true), pad = padOf(U, w, h), { w: W, h: H, bx } = roundSize(w, h, U), out = new Uint32Array(W * H), flat = new Uint32Array(w * (h + 2 * pad));
+  /** 圖上有顏色的格子：相對於 (x0, y0)，左右反過來看（flip） */
+  const cells = (a: Uint32Array, aw: number, x0: number, y0: number, flip: boolean): string[] => [...a].flatMap((v, n) => v ? [`${flip ? x0 - n % aw : n % aw - x0},${Math.floor(n / aw) - y0},${v}`] : []).sort();
+  assert.equal(followTurn(undefined, s, L, 1, 1, 0, 0), undefined, '沒有換邊就不是掉頭'); assert.equal(followTurn(undefined, SPECIES[SP.moray], SPECIES[SP.moray].looks[0], 1, -1, 0, 0), undefined, '其他生物照舊一瞬間翻面');
+  for (const f of [-1, 1]) {
+    const T = followTurn(undefined, s, L, -f, f, 1000, 500)!;
+    assert.equal(followTurn(T, s, L, f, f, 1000 + f * (go - 1), 500), T, '還沒離開 0.65 個身長：還在轉'); assert.equal(followTurn(T, s, L, f, f, 1000 + f * (go + 0.01), 500), undefined, '離開 0.65 個身長：轉完了');
+    let slid = -1, wasHead = 0;
+    for (let n = 0; n <= 60; n++) {
+      const b = bendNow(T, s, L, 1000 + f * go * n / 60, 500, 0), cyc = 0.3 + n / 25, S0 = Math.round(b.s), name = `朝${f < 0 ? '左' : '右'} ${n}/60`;
+      assert.ok(b.slid >= slid, name + '：身體只往前滑'); slid = b.slid;
+      const spots = Array.from({ length: w }, (_, q) => pathAt(b, S0 - q));   // 從吻端排到尾端
+      for (let q = 1; q < w; q++) { assert.ok(Math.hypot(spots[q][0] - spots[q - 1][0], spots[q][1] - spots[q - 1][1]) <= 1 + 1e-9, name + '：相鄰兩段最多差一格'); assert.ok(spots[q][2] <= spots[q - 1][2], name + '：前面的先轉'); }
+      if (n && n < 60) assert.ok(spots[0][2] > 0, name + '：一開始就是頭先轉'); assert.ok(spots[0][2] >= wasHead); wasHead = spots[0][2];
+      roundArt(limp, w, h, U, cyc, 1, b, out, W, bx);
+      const full = [...out.keys()].filter(i => out[i]), seen = new Set([full[0]]), todo = [full[0]];   // 全部的格子連成一塊（上下左右和斜的算接著）
+      while (todo.length) { const i = todo.pop()!; for (const d of [1, -1, W, -W, W + 1, W - 1, -W + 1, -W - 1]) if (out[i + d] && !seen.has(i + d)) { seen.add(i + d); todo.push(i + d); } }
+      assert.equal(seen.size, full.length, name + '：身體沒有斷'); assert.ok(full.length > art.filter(v => v).length * 0.6, name + '：身體沒有少一大塊');
+      assert.ok(new Set(full.map(i => out[i])).size === Object.keys(L.pal).length, name + '：每一種顏色都還在');
+      if (n % 60 === 0) {   // 頭尾兩端：跟平常游的那張圖一格不差（翻面之後的波差半個）
+        bendArt(limp, w, h, U, cyc + (n ? 0 : 0.5), 1, flat);
+        const head = n ? bx - (S0 - b.arc) : bx, lane = n ? 0 : b.lanes;
+        assert.deepEqual(cells(out, W, head, (H - h) / 2 + lane, !!n), cells(flat, w, w - 1, pad, false), name + '：跟平常游的樣子一樣');
+        assert.ok(Math.abs(b.y + (n ? 0 : b.lanes * R.ART_CELL) - (500 + L.oy)) < 1e-6, name + '：高度跟平常一樣');
+        const tip = n ? b.x + f * (S0 - b.arc + 1) * R.ART_CELL : b.x, want = 1000 + f * go * n / 60 + (n ? f : -f) * (L.ox + L.w / 2); assert.ok(Math.abs(tip - want) <= 2, `${name}：吻端在 ${tip}，平常在 ${want}`);
+      }
+    }
+  }
+  for (const [was, now] of [[R.PATROL.nose, -R.PATROL.steep], [-0.3, 0.2]]) for (const n of [0, 1]) {   // 身體斜著掉頭：開始和轉完時，吻端跟平常斜著畫的在同一個地方（身體不會變長）
+    const T = followTurn(undefined, s, L, 1, -1, 1000, 500, was)!, x = 1000 - go * n, b = bendNow(T, s, L, x, 500, now), t = n ? now : was, f = n ? -1 : 1, [fx, fy] = pathAt(b, Math.round(b.s));
+    const tip = [b.x + (fx - (n ? 1 : 0)) * R.ART_CELL, b.y + fy * R.ART_CELL], want = [x + f * (L.ox + L.w / 2 * Math.cos(t)), 500 + L.oy + L.w / 2 * Math.sin(t)];
+    assert.ok(Math.hypot(tip[0] - want[0], tip[1] - want[1]) < 2 * R.ART_CELL, `斜 ${t}：吻端在 ${tip}，平常在 ${want}`);
+  }
+  const mid = bendNow(followTurn(undefined, s, L, 1, -1, 0, 0)!, s, L, -go / 2, 0, 0);
+  assert.ok(pathAt(mid, Math.round(mid.s))[2] === Math.PI && pathAt(mid, Math.round(mid.s) - w + 1)[2] === 0, '轉到一半：頭已經往回游，尾巴還沒轉');
+});
+test('海蛇掉頭：房主和加入的人從快照看出來的彎一樣；照平常的速度大約 3～4 秒轉完；手要碰到彎著的身體才算，已經游開的地方摸不到（規格 8.4「掉頭時身體彎過來」）', async () => {
+  const { reefRange, cruiseY } = await import('../dist/js/sim/patrol.js' + V) as typeof import('../src/sim/patrol.js');
+  const { followTurn, bendNow, pathAt } = await import('../dist/js/sim/turn.js' + V) as typeof import('../src/sim/turn.js');
+  const { handOnBody } = await import('../dist/js/sim/touch.js' + V) as typeof import('../src/sim/touch.js');
+  const { newMemo, snapDelta, POSE_AT } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
+  type Row = import('../src/sim/snapshot.js').CreatureSnap; type Turn = import('../src/sim/turn.js').Turn;
+  const s = SPECIES[SP.snake], L = s.looks[0], g = mk(1, 7), d = me(g), memo = newMemo(); let x = 0; for (let i = 12; !x; i++) if (reefRange(g, s, i * R.CELL)) x = i * R.CELL;
+  const c = addCreature(g, 'snake', x, cruiseY(g, s, x)); c.air = 1e9; c.pcd = 1e9;
+  /** 照 client/state.ts 收快照：一個看完整的（房主），一個看瘦身的（加入的人） */
+  const seat = () => ({ row: undefined as Row | undefined, turn: undefined as Turn | undefined });
+  const take = (v: ReturnType<typeof seat>, row: Row) => { const p = v.row; v.turn = p && followTurn(v.turn, s, L, p[5], row[5], row[2], row[3], (p[POSE_AT] ?? 0) / 100); v.row = row; };
+  const host = seat(), guest = seat(); let turning = 0, turns = 0, both = 0;
+  for (let i = 0; i < 400 * 30; i++) {
+    g.ph = PH.BOTTOM; d.x = g.coach.x = c.x - o(120); d.y = o(100); const was = c.turn; stepGame(g, DT); g.ev = [];
+    if (c.turn && !was) turns++; if (c.turn) turning += DT;
+    if (i % 2) continue;   // 每兩拍送一次
+    const base = makeSnap(g); take(host, snapFor(g, base, 'P0').cr.find(q => q[0] === c.id) as Row);
+    const slim = snapDelta(g, base, 'P0', memo).cr.find(q => q[0] === c.id);
+    if (slim) take(guest, slim.length === 3 ? [slim[0], guest.row![1], slim[1], slim[2], ...guest.row!.slice(4)] as unknown as Row : slim);
+    assert.deepEqual(guest, host, '兩邊看到的位置、掉頭完全一樣');
+    if (c.turn && host.turn) { both++; assert.ok(Math.abs(bendNow({ ...host.turn, tilt: 0 }, s, L, host.row![2], host.row![3], 0).s - bendNow(c.turn, s, L, c.x, c.y, 0).s) < 2.5, '畫面上的彎跟房主判定用的（不看斜度）差不到 2.5 格'); }
+  }
+  assert.ok(turns >= 4 && both > 50, `掉頭 ${turns} 次`); assert.ok(Math.abs(turning / turns - 3.5) < 0.8, `一次 ${(turning / turns).toFixed(1)} 秒`);
+  const f = -1, T = followTurn(undefined, s, L, 1, f, 1000, 500)!, go = 0.5 * 0.65 * L.w; Object.assign(c, { x: 1000 - go, y: 500, vx: -20, turn: T });
+  const b = bendNow(T, s, L, c.x, c.y, 0), at = (p: number) => { const [fx, fy] = pathAt(b, p); return [b.x + fx * R.ART_CELL, b.y + fy * R.ART_CELL]; };
+  for (const q of [0, 10, 20, 38]) { const [px, py] = at(Math.round(b.s) - q); assert.ok(handOnBody(c, px - 2, px + 2, py), `第 ${q} 段摸得到`); }
+  const [tx, ty] = at(Math.round(b.s) - 38), [hx] = at(Math.round(b.s)); assert.ok(!handOnBody(c, Math.min(tx, hx) - 40, Math.min(tx, hx) - 15, ty), '身體已經游開的地方摸不到');
+  c.turn = undefined; assert.ok(handOnBody(c, c.x - 30, c.x - 25, c.y), '轉完照平常的圖');
 });
 test('扭起來的圖：頭的樣子不變、每一段身體的顏色和粗細都還在、身體一格一格接在一起、沒有被切掉（規格 8.4「扭動身體」）', async () => {
   const { limpOf, padOf, bendArt } = await import('../dist/js/client/undulate.js' + V) as typeof import('../src/client/undulate.js');
