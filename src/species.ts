@@ -143,7 +143,7 @@ const DATA: SpeciesData[] = [
   { key: 'slug', name: '腫紋葉海牛', fine: 5, move: 'still', react: 'stay' },
   { key: 'clown', name: '眼斑雙鋸魚', fine: 10, move: 'hover', react: 'hide', hideT: 3 },
   { key: 'puffer', name: '紋腹叉鼻魨', fine: 20, move: 'hover', react: 'puff', fleeSpeed: 10 },
-  { key: 'turtle', bout: { n: [1.3, 5.3], gap: [6.3, 9.6], between: 'head' }, gasp: TURTLE, breath: [50, 80], name: '綠蠵龜', fine: 300, isProtected: true, move: 'still', react: 'surface',
+  { key: 'turtle', bout: { n: [3.4, 8.4], gap: [6.3, 9.6], between: 'head' }, gasp: TURTLE, breath: [50, 80], name: '綠蠵龜', fine: 300, isProtected: true, move: 'still', react: 'surface',
     prey: { keys: ['jelly'], reach: 37, speed: 34, cd: [12, 20] } },
   { key: 'sgt', name: '六線豆娘魚', fine: 10, move: 'school', react: 'flee',
     school: { n: [6, 9], sense: 24, sepR: 6, speed: 9, sep: 50, ali: 0.8, coh: 0.9, fear: 22, travel: 3, urge: 0.2, anchor: 0.25, stay: 0 } },
