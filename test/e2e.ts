@@ -391,8 +391,8 @@ try {
     const feet: [name: string, x: number, col: string][] = [['樹叢', -152, '#1f9d57'], ['椰子樹', -130, '#8a5a2b'], ['衝浪板', -116, '#ffa64d'], ['小屋', -69, '#c58b4e'], ['潛水旗', -64, '#8a5a2b'],
       ['氣瓶 1', -56, '#ffd400'], ['氣瓶 2', -52, '#c9ced6'], ['氣瓶 3', -48, '#ffd400'], ['海灘傘', -46, '#f5f5f5'], ['海邊的椰子樹', -22, '#8a5a2b'], ['海邊的樹叢', -6, '#1f9d57']];   // x：最右邊那一行（上一版的像素）
     for (const [seed, slope] of [[-95, '最陡'], [-703, '最緩']] as const) {   // 最深約 18 公尺和 8 公尺的兩局
-      await p.evaluate(seed => { const g = __dtg.HOST.g; g.seed = seed; for (const d of g.divers.values()) d.lock = 1e9; }, seed);   // 人一直站在沙灘上等
-      await p.waitForFunction(seed => __dtg.S.seed === seed && __dtg.S.divers.get(__dtg.S.myId)!.rx < 0, seed, { timeout: 5000 });
+      await p.evaluate(seed => { const g = __dtg.HOST.g; g.seed = seed; for (const d of g.divers.values()) d.lock = 1e9; g.pt = 1e3; }, seed);   // 人一直站在沙灘上等；教練已經下水了，不會剛好走過椰子樹前面
+      await p.waitForFunction(seed => __dtg.S.seed === seed && __dtg.S.divers.get(__dtg.S.myId)!.rx < 0 && __dtg.S.coach.rx > 300, seed, { timeout: 5000 });
       await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
       const pts = feet.map(([name, x, col]) => ({ name, col, x: o(x + 0.5), y: sandY(seed, o(x + 1)) - o(2) }));   // 沙面上面第二格（毛巾只有一格高，不會蓋到）
       const wrong = await p.evaluate(pts => {
@@ -410,13 +410,16 @@ try {
     await g.goto(url + '&room=' + (await h.textContent('#lobbyCode'))!.trim()); await g.fill('#inName', '岸客'); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
     await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
     for (const p of [h, g]) await p.evaluate(() => {
-      const log: Record<string, string[]> = window.__poses = {};
-      const look = () => { if (__dtg.S.on) for (const d of __dtg.S.divers.values()) { const w = __dtg.wading(d), a = log[d.i] ??= [], k = w ? w.pose + (w.pose === 'walk' ? w.frame : '') : '自己游'; if (a[a.length - 1] !== k) a.push(k); } requestAnimationFrame(look); };
+      const log: Record<string, string[]> = window.__poses = {}, coach: string[] = window.__coach = [];
+      const look = () => { if (__dtg.S.on && !__dtg.S.fresh) { const w = __dtg.coachWading(), a = coach, k = w?.pose ?? '游'; if (a[a.length - 1] !== k) a.push(k); }
+        if (__dtg.S.on) for (const d of __dtg.S.divers.values()) { const w = __dtg.wading(d), a = log[d.i] ??= [], k = w ? w.pose + (w.pose === 'walk' ? w.frame : '') : '自己游'; if (a[a.length - 1] !== k) a.push(k); } requestAnimationFrame(look); };
       look();
     });
     await h.click('#btnStart');
     for (const [who, p] of [['房主', h], ['客人', g]] as const) {
       const done = await p.waitForFunction(() => Object.values(window.__poses!).length === 2 && Object.values(window.__poses!).every(a => a[a.length - 1] === '自己游'), null, { timeout: 40000 }).then(() => true, () => false);
+      const coach = await p.evaluate(() => window.__coach!.join('→'));
+      check(`岸潛教練先走進水裡，${who}的畫面：走、穿蛙鞋、游`, coach.replace('wait→', '') === 'walk→don→游', coach);
       const poses = await p.evaluate(() => Object.values(window.__poses!)), short = poses.map(a => a.map(k => k.replace(/\d/, '')).filter((k, i, b) => k !== b[i - 1]).join('→'));
       check(`岸潛走進水裡，${who}的畫面：兩個人都是排隊、走、穿蛙鞋、游，走路四格都有`, done && short.every(s => s === 'wait→walk→don→swim→自己游') && poses.every(a => new Set(a.filter(k => k.startsWith('walk'))).size === 4), JSON.stringify(poses));
     }

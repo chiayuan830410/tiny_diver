@@ -19,7 +19,7 @@ import { blowSight, stepLift, stillLeaping } from './leapcam.js';
 import { ctx, view, label, place, fade, pruneLabels, beginFrame } from './view.js';
 import { swimOn, Wriggle } from './undulate.js';
 import { lookSprites, cocoonSprite, rolled, undulated, waded, Sprite, Person, DIVERS, COACH, BUBBLES, AT, CLAM_SHUT } from './sprites.js';
-import { K, openLow, blitLow, FLOOR, TALLEST, drawSky, drawGrowth, drawBeach, drawBoatAt, drawNight, standing, wading, pickupX } from './oldart.js';
+import { K, openLow, blitLow, FLOOR, TALLEST, drawSky, drawGrowth, drawBeach, drawBoatAt, drawNight, standing, wading, coachWading, pickupX } from './oldart.js';
 import { drawBackdrop } from './backdrop.js';
 import { Swell, stepSwell, swellRow, floatLift, bodyLift } from './swell.js';
 import { drawLandmark } from './landmarks.js';
@@ -31,7 +31,7 @@ const ARM_Y = 4 * C;   // 伸出去的手畫在身體中心下面幾像素（新
 let surface: Swell | null = null;   // 這一格畫面的水面被落水的波抬高、壓低多少（規格 8.4「水面的波」）
 /** 潛水員、教練畫的時候往上移幾像素：站在甲板上的跟著船，在水裡的看多靠近水面，站在沙灘上的不動 */
 const diverLift = (d: ViewDiver): number => !standing(d) ? bodyLift(d.rx, d.ry, DIVER_HW, 0) : S.seed < 0 ? 0 : floatLift(BOAT_X, BOAT_HW);
-const coachLift = (): number => bodyLift(S.coach.rx, S.coach.ry, COACH_HW, COACH_HH);
+const coachLift = (): number => coachWading() ? 0 : bodyLift(S.coach.rx, S.coach.ry, COACH_HW, COACH_HH);
 const BOAT_HW = 32 * K;   // 船的半寬（圖還是上一版的 64 像素）
 let popSeq = 0, nextBubble = 0;
 
@@ -240,6 +240,8 @@ function drawDpv(x: number, y: number, f: number, t: number): void {
 
 function drawCoach(cx: number, cy: number, t: number, fr: number): void {
   const c = S.coach, X = Math.round(c.rx) - cx, Y = Math.round(c.ry) - coachLift() - cy, calling = S.ga > 0 || S.gw > 0, f = (c.st === 2) !== (c.dir < 0) ? -1 : 1;
+  const W = coachWading();
+  if (W) { drawWader(COACH, W, X, Y, f, cy); return; }
   if (c.dpv > 0) drawDpv(X, Y, (c.st === 2 ? -1 : 1) * c.dir, t);
   const [, top] = drawSwimmer(COACH, c.st === 0 ? fr : 0, X, Y, f, t, 0.5);
   const R = old(X, top);   // 頭上的記號（還沒重畫）：原點在教練正上方
@@ -388,7 +390,7 @@ function drawEffects(cx: number, cy: number, dt: number, now: number): void {
 function drawLabels(dt: number): void {
   const c = S.coach, used = new Set<string>(), calling = S.ga > 0 || S.gw > 0, UP = o(5);   // 名字在身體中心上面多高
   for (const d of S.divers.values()) { const p = S.roster.find(q => q.id === d.id); if (p) { place(label('d' + d.id, p.name, COLORS[p.ci]), d.rx, d.ry - diverLift(d) - (standing(d) ? 3 : 1) * UP); used.add('d' + d.id); } }
-  place(label('coach', calling ? '教練：集合！' : '教練', '#ffd400'), c.rx, c.ry - coachLift() - (c.st === 2 || calling ? 2 : 1) * UP); used.add('coach');
+  place(label('coach', calling ? '教練：集合！' : '教練', '#ffd400'), c.rx, c.ry - coachLift() - (coachWading() ? 3 : c.st === 2 || calling ? 2 : 1) * UP); used.add('coach');
   for (const p of S.pops) {
     p.age += dt;
     if (p.age >= 1.6) continue;
@@ -431,7 +433,7 @@ export function drawGame(now: number, dt: number): void {
   for (const L of lms) drawLandmark(L, false, ocx, ocy, t);
   blitLow(0, rx, ry, shore ? 0 : Math.max(0, FLOOR - ocy - TALLEST));   // 船潛的東西都在海床上，上面是空的（岸潛還有岸上的風景）
 
-  drawVision(cx, cy);
+  if (!coachWading()) drawVision(cx, cy);   // 走進水裡的時候還沒開始看人
   drawCreatures(cx, cy, t, now);
   if (S.ph === PH.STOP) drawFood(cx, cy, t);
   if (S.ph >= PH.DEPLOY && !shore) drawSmb(cx, cy, t);   // 岸潛不打浮力袋

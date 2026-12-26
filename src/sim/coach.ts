@@ -5,6 +5,7 @@ import { coachTargetY, groundY, lineBlocked, solidAt, shoreExitX } from '../terr
 import { randIn, clamp, normCdf, rnd } from '../util.js';
 import { Game, Coach, Diver, PH } from './types.js';
 import { shove, afloat } from './impact.js';
+import { coachWalkIn } from './shorewalk.js';
 
 /** 潛水員中心到教練身體的距離（像素） */
 export function coachDist(c: { x: number; y: number }, d: { x: number; y: number }): number {
@@ -193,7 +194,10 @@ function stepCheck(g: Game, d: Diver | undefined, dt: number): void {
   } else if ((pathToDiver(g, d), chaseStep(g, d.x, d.y, dist, dt)) > CHECK_GIVEUP && (c.tow?.length || loose(g).length > 1)) { d.gave = g.time; reset(); }   // 追不到：先放棄他
 }
 
+/** 岸潛：教練還在走進水裡、游到大家前面的路上（位置由 dive.ts 算） */
+const walkingIn = (g: Game): boolean => g.seed < 0 && g.ph === PH.ENTRY && g.pt < coachWalkIn(g.seed).T;
 export function stepCoach(g: Game, dt: number): void {
+  if (walkingIn(g)) return;   // 這一段不回頭看、不計時
   const c: Coach = g.coach, waiting = g.gw > 0 || g.ga > 0;   // 搖鈴到集合結束，教練停著等
   // 水推：隊上每一個人自己的分數都到 500 萬的倍數（看分數最低的那個人），全隊和教練一起拿。不是加總
   let low = Infinity; for (const d of g.divers.values()) low = Math.min(low, d.score);
