@@ -5,6 +5,7 @@ import { initInput } from './client/input.js';
 import { unlockAudio, setSound, soundOn, dpvMusicOn } from './client/audio.js';
 import { resize, view } from './client/view.js';
 import { holeNow } from './client/body.js';
+import { wading } from './client/oldart.js';
 import { drawGame, perf } from './client/render.js';
 import { drawIdle, drawResult, RES } from './client/scenes.js';
 import { updateHud, updateNetHud } from './client/hud.js';
@@ -100,4 +101,4 @@ if (invited.length === 4) {
 }
 
 // 給自動測試用
-(window as any).__dtg = { dpvMusicOn, creaturePos, S, NET, HOST, RES, terrain, rules, SPECIES, SP, addCreature, schoolAt, perf, view, holeNow };
+(window as any).__dtg = { dpvMusicOn, creaturePos, S, NET, HOST, RES, terrain, rules, SPECIES, SP, addCreature, schoolAt, perf, view, holeNow, wading };

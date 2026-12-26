@@ -45,7 +45,11 @@ export const NIGHT_TILT = 15 * Math.PI / 180;                 // 夜潛：手電
 export const NIGHT_BEAM = o(78), NIGHT_HALF = 0.36;          // 夜潛：潛水員手電筒照多遠（像素）、扇形的半角（弧度）
 export const BOAT_DAY_P = 4 / 5;                          // 一局是白天船潛的機率；其餘三種（船潛夜潛、岸潛、岸潛夜潛）平分剩下的
 export const SHORE_MIN = o(20);                              // 水深不到這麼多像素（約 2 公尺）的地方沒有礁石和生物
-export const SHORE_ENTRY_T = 5, SHORE_OUT_T = 3;          // 走進水裡、走上岸的秒數
+/** 岸潛用走的那一段（規格 3b；sim/shorewalk.ts）。speed：走多快（像素/秒）；stride：走一輪（左右各一步）前進多遠，決定腳動多快；
+ *  chest：胸口深（像素），走到這裡停下來穿蛙鞋、之後用游的；waist：腰深，穿蛙鞋最淺在這裡；donT：穿兩隻蛙鞋幾秒；drift：穿的時候身體被水帶著往前漂多遠 */
+export const SHORE_WALK = { speed: o(48), stride: o(16), chest: 1.2 * PXM, waist: 1.0 * PXM, donT: 1, drift: o(2) };
+/** 站在水裡的人，水面以下的身體蓋上一層海水的顏色：多不透明；line：水面那一格的顏色（只影響畫面） */
+export const WADE_ART = { sea: 0.25, line: 'rgba(216,243,255,0.8)' };
 export const ASHORE_WALK = { wait: 0.4, gap: 0.7, walk: 1.6 };   // 岸潛的結算畫面：第一個人幾秒後開始走、下一個人晚幾秒、從水裡走到自己的位置要幾秒
 export const BEACH_Y = o(-10);                               // 沙灘（陸地）的高度                   // 浮在水面時的高度
 

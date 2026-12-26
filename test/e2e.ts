@@ -403,6 +403,25 @@ try {
     }
     await p.context().close();
   }
+  // ---- 岸潛走進水裡（規格 3b）：房主和客人的畫面上，兩個人都是排隊 → 走 → 穿蛙鞋 → 游，走路四格都有輪到 ----
+  {
+    const url = URL0.replace('dive=boat', 'dive=shore'), h = await open('shoreHost', { width: 800, height: 450 }), g = await open('shoreGuest', { width: 800, height: 450 });
+    await h.goto(url); await h.fill('#inName', '岸主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+    await g.goto(url + '&room=' + (await h.textContent('#lobbyCode'))!.trim()); await g.fill('#inName', '岸客'); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+    await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
+    for (const p of [h, g]) await p.evaluate(() => {
+      const log: Record<string, string[]> = window.__poses = {};
+      const look = () => { if (__dtg.S.on) for (const d of __dtg.S.divers.values()) { const w = __dtg.wading(d), a = log[d.i] ??= [], k = w ? w.pose + (w.pose === 'walk' ? w.frame : '') : '自己游'; if (a[a.length - 1] !== k) a.push(k); } requestAnimationFrame(look); };
+      look();
+    });
+    await h.click('#btnStart');
+    for (const [who, p] of [['房主', h], ['客人', g]] as const) {
+      const done = await p.waitForFunction(() => Object.values(window.__poses!).length === 2 && Object.values(window.__poses!).every(a => a[a.length - 1] === '自己游'), null, { timeout: 40000 }).then(() => true, () => false);
+      const poses = await p.evaluate(() => Object.values(window.__poses!)), short = poses.map(a => a.map(k => k.replace(/\d/, '')).filter((k, i, b) => k !== b[i - 1]).join('→'));
+      check(`岸潛走進水裡，${who}的畫面：兩個人都是排隊、走、穿蛙鞋、游，走路四格都有`, done && short.every(s => s === 'wait→walk→don→swim→自己游') && poses.every(a => new Set(a.filter(k => k.startsWith('walk'))).size === 4), JSON.stringify(poses));
+    }
+    await h.context().close(); await g.context().close();
+  }
   // ---- 電腦版的開始、房間、結算：左右兩欄（規格第 2 節） ----
   const w = await open('desktop', { width: 1440, height: 810 });
   await w.goto(URL0);

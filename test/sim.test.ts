@@ -2763,3 +2763,51 @@ test('自動播放的移動臉都朝移動的方向：岸潛走進水裡朝海�
   }
   assert.ok(steps > 200, '有量到走路 ' + steps);
 });
+
+test('岸潛走進水裡：拿著蛙鞋往前走 → 水深 1.0～1.2 公尺站著穿 → 才開始游 → 水深約 2 公尺可以操作；快照傳過去的位置換出來的姿勢一樣（規格 3b「走進水裡」）', async () => {
+  const { walkIn, walkInPose } = await import('../dist/js/sim/shorewalk.js' + V) as typeof import('../src/sim/shorewalk.js');
+  const ORDER = ['wait', 'walk', 'don', 'swim'], depth = (seed: number, x: number) => sandY(seed, x) / R.PXM, Ts: number[] = [];
+  for (const seed of [-703, -7, -95]) {   // 最深約 8、13、18 公尺
+    const g = newGame([0, 1, 2, 3, 4, 5].map(i => ({ id: 'P' + i, name: 'p', ci: i })), seed); g.noSpawn = true;
+    const ws = [...g.divers.values()].map((_, i) => walkIn(seed, i)), at = ws.map(() => 0), frames = ws.map(() => new Set<string>()); let end = 0;
+    Ts.push(ws[0].T);
+    for (const [i, w] of ws.entries()) {
+      const d = depth(seed, w.don); assert.ok(d >= 1 - 1e-9 && d <= 1.2 + 1e-9, `第 ${i + 1} 個人在水深 ${d.toFixed(2)} 公尺穿蛙鞋`);
+      if (i === 0) assert.ok(Math.abs(d - 1.2) < 1e-9, '第一個人走到胸口深'); else assert.ok(w.don <= ws[i - 1].don, '後面的人不走到前一個人前面');
+    }
+    while (g.ph === PH.ENTRY) {
+      const was = [...g.divers.values()].map(d => d.x);
+      stepGame(g, DT); end = g.time;
+      for (const [i, row] of makeSnap(g).d.entries()) {
+        const d = g.divers.get(row[0])!, w = ws[i];
+        assert.ok(d.x >= was[i] && d.face === 1, '一路往前、臉朝海');
+        assert.equal(d.y, sandY(seed, d.x) - R.SHORE_LINE.up, '走的時候腳踩在沙上');
+        if (d.lock <= 0) { assert.ok(Math.abs(d.x - w.end) < 1, '游到可以操作的地方'); continue; }
+        const p = walkInPose(w, row[1]), k = ORDER.indexOf(p.pose);   // 每個人的畫面：從傳過去的整數位置換
+        assert.ok(k === at[i] || k === at[i] + 1, `第 ${i + 1} 個人從 ${ORDER[at[i]]} 變成 ${p.pose}`); at[i] = k; frames[i].add(p.pose + p.frame);
+        if (p.pose === 'walk') assert.ok(depth(seed, d.x) <= 1.21, '胸口深以上就不走了');
+        if (p.pose === 'swim') assert.ok(depth(seed, d.x) >= 1, '腰以下不游');
+      }
+    }
+    for (const f of frames) assert.deepEqual([...f].sort(), ['don0', 'don1', 'swim0', 'wait0', 'walk0', 'walk1', 'walk2', 'walk3'], '四格走路輪流、兩隻蛙鞋都穿');
+    assert.ok(Math.abs(end - (R.ENTRY_WAIT + 5 * R.ENTRY_GAP + ws[5].T)) < 0.1, '最後一個人可以操作時才開始算海底時間');
+  }
+  assert.ok(Ts[0] > Ts[1] && Ts[1] > Ts[2] && Ts[0] < 8 && Ts[2] > 4, '坡度越緩走越久：' + Ts.map(t => t.toFixed(1)));
+  const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], -7); g.noSpawn = true; let n = 0;
+  while (g.ph === PH.ENTRY) { stepGame(g, DT); for (const e of evs(g, 's')) { n++; assert.ok(Math.abs(+e[2] - walkIn(-7, 0).swim) < 15 && e[3] === 0, '水花在開始游的地方、在水面上'); } g.ev.length = 0; }
+  assert.equal(n, 1, '一個人一次水花');
+});
+
+test('岸潛走路的圖：約 1.7 公尺高、每張最多 10 種顏色、每一張一樣大；防寒衣的顏色照玩家換（規格第 2 節）', async () => {
+  const { DIVER_ART: D } = await import('../dist/js/client/diverart.js' + V) as typeof import('../src/client/diverart.js');
+  const high = (rows: readonly string[]) => rows.length - rows.findIndex(r => /[^.]/.test(r)), pal: Record<string, string> = { ...D.pal }, coach: Record<string, string> = { ...pal, ...D.coachPal };
+  assert.deepEqual([D.walk.length, D.don.length], [4, 2]);
+  for (const [name, frames] of [['walk', D.walk], ['don', D.don], ['waveCarry', [D.waveCarry]]] as const) for (const f of frames) for (const [rows, p] of [[f.rows, pal], [f.coachRows, coach]] as [readonly string[], Record<string, string>][]) {
+    const used = new Set([...rows.join('')].filter(c => c !== '.').map(c => { assert.ok(p[c], `${name} 用了調色盤沒有的 ${c}`); return p[c]; }));
+    assert.ok(used.size <= 10, `${name} 有 ${used.size} 種顏色`); assert.ok(D.suit.every(c => rows.join('').includes(c)), '有防寒衣的兩個顏色');
+    assert.ok(/[^.]/.test(rows[rows.length - 1]) && rows.every(r => r.length === rows[0].length), '腳踩在圖的最下面一列');
+    if (name === 'waveCarry') continue;
+    assert.equal(rows.length, D.walk[0].rows.length); assert.equal(rows[0].length, D.walk[0].rows[0].length);
+    assert.ok(Math.abs(high(rows) * R.ART_CELL / R.PXM - R.DIVER_M) < 0.05, `${name} 高 ${(high(rows) * R.ART_CELL / R.PXM).toFixed(2)} 公尺`);
+  }
+});

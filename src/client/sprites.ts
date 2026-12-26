@@ -1,6 +1,7 @@
 // 把用字串畫的圖轉成小畫布（左右各一張）。畫布是「一格一個像素」的大小，畫到畫面上時再放大（生物、潛水員是 ART_CELL 倍），不存放大後的圖：大翅鯨放大後一張要兩百萬個像素。
 import { SPECIES, Undulate } from '../species.js';
-import { COLORS } from '../rules.js';
+import { COLORS, WADE_ART, SEA_ART } from '../rules.js';
+import { SEA_COLORS } from './seascape.js';
 import { DIVER_ART as D } from './diverart.js';
 import { cocoonRows, cocoonPal } from './cocoon.js';
 import { trunkOf, rollArt, Trunk } from './roll.js';
@@ -82,12 +83,22 @@ export function undulated(s: Sprite, U: Undulate, cycles: number, k: number): Sp
 
 /* ---------- 潛水員和教練 ---------- */
 const shade = (hex: string, f: number) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * f).toString(16).padStart(2, '0')).join('');
-/** 一個人的全部姿勢：swim 游泳兩格、wave 站著揮手（在岸上、船上等）、ready 準備下水 */
-export interface Person { swim: [Sprite, Sprite]; wave: Sprite; ready: Sprite }
+/** 一個人的全部姿勢：swim 游泳兩格、wave 站著揮手（在船上等）、ready 準備下水（從船上跨出去）；岸潛的（穿防滑鞋）：waveCarry 拿著蛙鞋揮手、walk 拿著蛙鞋走路四格、don 站著穿蛙鞋兩格 */
+export interface Person { swim: [Sprite, Sprite]; wave: Sprite; ready: Sprite; waveCarry: Sprite; walk: Sprite[]; don: Sprite[] }
 const person = (pal: Record<string, string>, coach: boolean): Person => {
-  const swim = coach ? D.coachSwim : D.swim;
-  return { swim: [sprite(swim[0], pal), sprite(swim[1], pal)], wave: sprite(coach ? D.wave.coachRows : D.wave.rows, pal), ready: sprite(coach ? D.ready.coachRows : D.ready.rows, pal) };
+  const swim = coach ? D.coachSwim : D.swim, of = (p: { rows: readonly string[]; coachRows: readonly string[] }): Sprite => sprite(coach ? p.coachRows : p.rows, pal);
+  return { swim: [sprite(swim[0], pal), sprite(swim[1], pal)], wave: of(D.wave), ready: of(D.ready), waveCarry: of(D.waveCarry), walk: D.walk.map(of), don: D.don.map(of) };
 };
+const wet = document.createElement('canvas');
+/** 站在水裡的人：第 line 列以下蓋上一層海水的顏色，水面那一格是亮的。回傳的畫布下一次呼叫就會被改掉，要馬上畫 */
+export function waded(img: HTMLCanvasElement, line: number, night: boolean): HTMLCanvasElement {
+  wet.width = img.width; wet.height = img.height;   // 設大小會順便清空
+  const x = wet.getContext('2d')!, sea = SEA_COLORS[0].map(v => Math.round(v * (night ? SEA_ART.night : 1)));
+  x.drawImage(img, 0, 0); x.globalCompositeOperation = 'source-atop';
+  x.fillStyle = `rgba(${sea.join()},${WADE_ART.sea})`; x.fillRect(0, line, wet.width, wet.height - line);
+  x.fillStyle = WADE_ART.line; x.fillRect(0, line, wet.width, 1);
+  return wet;
+}
 /** 防寒衣照玩家的顏色：亮面是那個顏色，陰影是它的六成亮 */
 export const DIVERS: Person[] = COLORS.map(c => person({ ...D.pal, [D.suit[0]]: c, [D.suit[1]]: shade(c, 0.6) }, false));
 export const COACH: Person = person({ ...D.pal, ...D.coachPal }, true);

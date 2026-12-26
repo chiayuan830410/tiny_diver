@@ -11,7 +11,8 @@ import { Leap, leapFrom, Lift } from './leapcam.js';
 import { Snap, CreatureSnap } from '../sim/snapshot.js';
 import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from './audio.js';
 
-export interface ViewDiver { id: string; x: number; y: number; px: number; py: number; rx: number; ry: number; score: number; ch: number; state: number; face: number; ext: number; dpv: number }
+/** i：第幾個人（從 0 開始，岸潛排隊的順序） */
+export interface ViewDiver { i: number; id: string; x: number; y: number; px: number; py: number; rx: number; ry: number; score: number; ch: number; state: number; face: number; ext: number; dpv: number }
 /** s：這一次更新的資料；ps：上一次的（畫面在兩次之間補位置和姿勢）；px、py：收到這次更新時畫面上的位置；t：那時候畫生物用的時鐘（fishClock）；dt：從 px、py 走到 s 的位置要多久（每隻各算各的）；ht：s 是房主哪一刻的位置（加入的人才有） */
 export interface ViewCreature { s: CreatureSnap; ps?: CreatureSnap; px: number; py: number; t: number; dt: number; ht?: number }
 /** 這隻生物現在在兩次更新之間的進度（0～1.25；太久沒更新就停在最後的位置） */
@@ -77,11 +78,11 @@ export function applySnap(s: Snap): void {
   c.x = s.c[0]; c.y = s.c[1]; c.st = s.c[2]; c.dpv = s.c[3] ?? 0; c.dir = s.c[4] ?? 1;
 
   const seen = new Set<string>();
-  for (const a of s.d) {
+  for (const [i, a] of s.d.entries()) {
     seen.add(a[0]);
     let d = S.divers.get(a[0]);
-    if (!d) { d = { id: a[0], x: a[1], y: a[2], px: a[1], py: a[2], rx: a[1], ry: a[2], score: 0, ch: 0, state: 0, face: 1, ext: 0, dpv: 0 }; S.divers.set(a[0], d); }
-    d.px = d.x; d.py = d.y;
+    if (!d) { d = { i, id: a[0], x: a[1], y: a[2], px: a[1], py: a[2], rx: a[1], ry: a[2], score: 0, ch: 0, state: 0, face: 1, ext: 0, dpv: 0 }; S.divers.set(a[0], d); }
+    d.i = i; d.px = d.x; d.py = d.y;
     if (Math.abs(a[1] - d.px) + Math.abs(a[2] - d.py) > JUMP_SNAP.diver) { d.px = a[1]; d.py = a[2]; }
     d.x = a[1]; d.y = a[2]; d.score = a[3]; d.ch = a[4]; d.state = a[5]; d.face = a[6]; d.ext = a[7]; d.dpv = a[8];
   }

@@ -29,7 +29,7 @@ export function sandY(seed: number, x: number): number {
   return Math.max(BEACH_Y, Math.min(1, x / SHORE_SLOPE) * floorY(seed));   // 只有一個岸邊
 }
 /** 岸潛：斜坡上水深這麼多（像素）的地方在哪裡。每一局的坡度不一樣，所以要照種子算 */
-const shoreX = (seed: number, depth: number): number => depth / floorY(seed) * SHORE_SLOPE;
+export const shoreX = (seed: number, depth: number): number => depth / floorY(seed) * SHORE_SLOPE;
 /** 岸潛：安全停留的位置（回程斜坡上水深 5 公尺的地方）、上岸的位置（水深約 1.5 公尺）、入水後開始可以操作的位置（水深約 2 公尺） */
 export const shoreStopX = (seed: number): number => shoreX(seed, STOP_DEPTH + 14 * T);
 export const shoreExitX = (seed: number): number => shoreX(seed, 14 * T);

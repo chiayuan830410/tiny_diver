@@ -3,6 +3,7 @@
 // 哪一樣重畫好了，就從這裡搬出去、改成直接畫在畫面上。
 import { OLD_PX, SAND_Y, CELL, VIS_R, VIS_ANG, SURF_T, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT, BOAT_X, COACH_HW, COACH_HH, DIVER_HW, CAM, LEAP_CAM } from '../rules.js';
 import { gh, GCOL, feature, sandY } from '../terrain.js';
+import { walkIn, walkInPose, WalkPose } from '../sim/shorewalk.js';
 import { hash } from '../util.js';
 import { PH } from '../sim/types.js';
 import { S, ViewDiver } from './state.js';
@@ -24,8 +25,10 @@ const STARS = { n: 54, high: (CAM.sky + LEAP_CAM.more) / OLD_PX - 6 };
 export const FLOOR = Math.round(SAND_Y / K);
 /** 海床上的東西（大地形、礁石上的珊瑚）最高長到沙地上面多高（上一版的像素）：最高的是岩拱加上面的珊瑚 */
 export const TALLEST = 90;
-/** 還站在甲板上或沙灘上（還沒下水） */
-export const standing = (d: ViewDiver): boolean => d.state === 2 && d.ry < 2 * K;
+/** 岸潛還沒可以操作的人這一刻的姿勢；不是的話回傳 null。畫面在兩次更新之間會往前猜一點，姿勢不跟著猜，才不會先換成下一個姿勢又退回來 */
+export const wading = (d: ViewDiver): WalkPose | null => (S.seed < 0 && d.state === 2 ? walkInPose(walkIn(S.seed, d.i), Math.min(d.rx, d.x)) : null);
+/** 還站著：在甲板上，或岸潛還沒開始游（在沙灘上、走進水裡、穿蛙鞋） */
+export const standing = (d: ViewDiver): boolean => S.seed < 0 ? (wading(d)?.pose ?? 'swim') !== 'swim' : d.state === 2 && d.ry < 2 * K;
 /** 來接人的船現在在哪（船的左邊） */
 export const pickupX = (): number => Math.round(S.coach.rx / K + 26 + S.sl / SURF_T * 230);
 
