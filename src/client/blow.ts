@@ -9,7 +9,8 @@ import { holeNow } from './body.js';
 /** 邊緣一團一團的起伏（0～1）：每隔 BLOW_ART.puff 像素一個亂數，中間連起來 */
 function puff(h: number, seed: number): number { const i = Math.floor(h / A.puff), f = h / A.puff - i; return hash(i * 7919 + seed) * (1 - f) + hash((i + 1) * 7919 + seed) * f; }
 export function drawBlows(cx: number, cy: number, now: number): void {
-  S.blows = S.blows.filter(k => (k.age = (fishClock(now) - k.at) / 1000) < SPECIES[k.sp].blow!.dur + A.fade);
+  // 加入的人重新估房主的時鐘時會往回撥：已經噴出來的停住等時鐘追上，不會縮回去
+  S.blows = S.blows.filter(k => (k.age = Math.max(k.age, (fishClock(now) - k.at) / 1000)) < SPECIES[k.sp].blow!.dur + A.fade);
   for (const k of S.blows) {
     if (k.age < 0) continue;   // 加入的人：畫面還沒播到噴的那一刻
     const s = SPECIES[k.sp], B = s.blow!, size = CREATURE_PXM * s.looks[k.form].cm / s.looks[0].cm, high = B.h * size;

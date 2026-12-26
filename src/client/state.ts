@@ -1,5 +1,5 @@
 // 畫面用的狀態：每個玩家（包含房主自己）都是收到快照後更新這裡，render.ts 只看這裡畫圖。
-import { AIR_START, DIVER_SPLASH, DPV_SCORE, DPV_T, SURF_T, FINE_TXT, NET_FISH_DELAY, NET_CLOCK_DECAY, JUMP_SNAP, WAVES_MAX } from '../rules.js';
+import { AIR_START, DIVER_SPLASH, DPV_SCORE, DPV_T, SURF_T, FINE_TXT, NET_FISH_DELAY, JUMP_SNAP, WAVES_MAX } from '../rules.js';
 import { coachY } from '../terrain.js';
 import { clamp, fmt } from '../util.js';
 import { Player, PH, GEvent } from '../sim/types.js';
@@ -8,6 +8,7 @@ import { blastFrom } from '../sim/surfacing.js';
 import { Turn, followTurn } from '../sim/turn.js';
 import { SPECIES } from '../species.js';
 import { reconcile } from './predict.js';
+import { Heard, hear, hostOffset } from './clock.js';
 import { Leap, leapFrom, Lift } from './leapcam.js';
 import { Snap, CreatureSnap, POSE_AT } from '../sim/snapshot.js';
 import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from './audio.js';
@@ -42,9 +43,10 @@ export const S = {
   leaps: [] as Leap[],       // 正在跳的：鏡頭往上移用（leapcam.ts）
   lift: { y: 0, v: 0, top: 0 } as Lift,   // 鏡頭現在往上移了多少
   spouts: new Set<number>(),   // 鏡頭正為了哪幾隻的噴氣往上移（leapcam.ts）
-  blows: [] as { id: number; x: number; y: number; sp: number; form: number; dir: number; at: number; age: number }[],   // 鯨豚換氣的噴氣（blow.ts）：誰噴的、底在哪、什麼時候開始噴（跟生物同一個時鐘 fishClock）、噴了幾秒（負的是還沒到）
+  blows: [] as { id: number; x: number; y: number; sp: number; form: number; dir: number; at: number; age: number }[],   // 鯨豚換氣的噴氣（blow.ts）：誰噴的、底在哪、什麼時候開始噴（跟生物同一個時鐘 fishClock）、噴了幾秒（負的是還沒到；只往前走）
   snapT: 0, snapDt: 66,
   hostOff: null as number | null,   // 房主的遊戲時間（毫秒）減掉這邊的時鐘；加入的人收到帶時間的快照才有，房主自己是 null
+  heard: [] as Heard,        // 估 hostOff 用的：最近收到的快照（clock.ts）
   snapN: -1,                 // 已經收到的最新快照編號（比它舊的丟掉）
   guest: false,              // 自己是加入的人（不是房主）：自己的潛水員本地先動
   lagMs: 120,                // 房主的畫面比自己的操作晚多久（毫秒；net.ts 量出來的）
@@ -56,7 +58,7 @@ export const S = {
 };
 
 export function resetState(): void {
-  S.divers.clear(); S.crMap = new Map(); S.cr = []; S.hostOff = null; S.pops = []; S.inks = []; S.bites = []; S.splashes = []; S.waves = []; S.blasts = []; S.leaps = []; S.lift = { y: 0, v: 0, top: 0 }; S.spouts.clear(); S.blows = [];
+  S.divers.clear(); S.crMap = new Map(); S.cr = []; S.hostOff = null; S.heard = []; S.pops = []; S.inks = []; S.bites = []; S.splashes = []; S.waves = []; S.blasts = []; S.leaps = []; S.lift = { y: 0, v: 0, top: 0 }; S.spouts.clear(); S.blows = [];
   S.air = AIR_START; S.ph = PH.ENTRY; S.sl = 0; S.dp = 0; S.ga = 0; S.gw = 0; S.cd = 0; S.snapT = 0; S.snapN = -1;
   S.caughtAt = S.hurtAt = -9e9; S.fresh = true;
 }
@@ -93,8 +95,12 @@ export function applySnap(s: Snap): void {
   if (riding && !dpvMusicOn()) startDpvMusic(); else if (!riding && dpvMusicOn()) stopDpvMusic();
 
   // 生物：完整的快照整批換掉；瘦身的只更新這次有送的，其他照舊。每隻記住自己上一次的位置和間隔，畫面在兩次更新之間補間
-  // 估房主的時鐘：取最快到的那個快照當基準（晚到的不算），再慢慢往回放，連線變慢才跟得上
-  if (s.ht !== undefined) S.hostOff = S.hostOff === null ? s.ht - now : Math.max(s.ht - now, S.hostOff - NET_CLOCK_DECAY);
+  if (s.ht !== undefined) {
+    S.heard = hear(S.heard, s.ht, now);
+    const off = hostOffset(S.heard), step = off - (S.hostOff ?? off);
+    S.hostOff = off;
+    for (const v of S.crMap.values()) v.t += step;   // 時鐘改了多少，走到一半的生物跟著改多少，從現在畫的位置接著走：時鐘往回撥的時候才不會倒退一截
+  }
   const clock = fishClock(now);
   const old = S.crMap;
   if (s.k !== 0) S.crMap = new Map();
@@ -136,7 +142,7 @@ export function applyEvents(ev: GEvent[]): void {
     }
     if (kind === 'w') { S.leaps.push(leapFrom(e, SPECIES)); if (S.guest) S.blasts.push(blastFrom(e, SPECIES)); continue; }   // 有生物起跳：鏡頭要不要往上移；落水的時候推自己
     if (kind === 'n') { S.pops.push({ x, y, txt: '130 bar，回頭！', col: '#ffe14d', age: 0 }); S.turnAt = now; sfx.bell(); continue; }   // 岸潛：折返的提示
-    if (kind === 'b') { S.blows.push({ id: +who, x, y, sp: +e[4], form: +e[6], dir: +e[5] || 1, at: Math.max(S.hostOff === null ? 0 : +e[7], fishClock(now)), age: 0 }); continue; }   // 鯨豚換氣噴出的水氣（沒有聲音）。房主太慢、估的時鐘跑到前面時，從收到那一刻開始噴
+    if (kind === 'b') { S.blows.push({ id: +who, x, y, sp: +e[4], form: +e[6], dir: +e[5] || 1, at: Math.max(S.hostOff === null ? 0 : +e[7], fishClock(now)), age: -Infinity }); continue; }   // 鯨豚換氣噴出的水氣（沒有聲音）。房主太慢、估的時鐘跑到前面時，從收到那一刻開始噴
     if (kind === 'v') { S.pops.push({ x, y, txt: `${e[5] ? '全隊' : ''}賺到 ${fmt(+e[4] * DPV_SCORE)}！水推 ${DPV_T} 秒`, col: '#7dff7d', age: 0 }); if (mine) sfx.dpv(); continue; }
     if (kind === 'f') {
       const why = FINE_TXT[+e[5]];
