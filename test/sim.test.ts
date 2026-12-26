@@ -1611,9 +1611,9 @@ test('沉下去的身體帶動的水：公式跟一條偶極直接加起來一�
   assert.deepEqual(blastFrom(JSON.parse(JSON.stringify(landing('orca', 500, 3))), SPECIES), blastFrom(landing('orca', 500, 3), SPECIES));
 });
 
-test('沉下去的身體帶動的水：被帶著走的那幾秒不罰；懸停的魚被帶走之後自己游回原位；趴著的不動（規格 8.4）', () => {
+test('沉下去的身體帶動的水：被帶著走的時候圈外照罰；懸停的魚被帶走之後自己游回原位；趴著的不動（規格 8.4）', () => {
   const g = mk(); g.ga = 99; const b = landAt(g, 'humpback', 0, 0.01), [bx, by] = b.sink.track[0], y = by + 164 + 125;
-  me(g).x = bx; me(g).y = y; g.coach.x = bx + 6 * R.PXM; g.coach.y = y; run(g, 2.5); assert.equal(me(g).score, 0, '被帶著走：不罰圈外'); assert.ok(me(g).y > y + 30); run(g, 8); assert.ok(me(g).score < 0, '水流過去之後照罰');
+  me(g).x = bx; me(g).y = y; g.coach.x = bx + 6 * R.PXM; g.coach.y = y; run(g, 2.5); assert.equal(me(g).score, -2 * R.RING_FINE, '被帶著走：圈外照樣每秒罰'); assert.ok(me(g).y > y + 30);
   const fish = (key: string, r = 4) => { const g = mk(); g.coach.x = me(g).x = bx + 15 * R.PXM; me(g).y = y; const k = landAt(g, 'humpback', 0, 0.01); k.k = { ...k.k, startle: 0 }; const c = addCreature(g, key, bx, y, { look: 0, home: { x: bx, y, r } }); let far = 0; run(g, 20, () => { far = Math.max(far, Math.hypot(c.x - bx, c.y - y)); }); return [far, Math.hypot(c.x - bx, c.y - y), c.st] as const; };
   const [far, end, st] = fish('bfly'); assert.ok(far > 15, '被帶開 ' + far); assert.ok(end < 6 && st === 'idle', `游回原位 ${end} ${st}`);
   assert.equal(fish('star', 0)[0], 0, '海星不動');
@@ -1657,27 +1657,38 @@ test('水流推人：不會被推進礁石、沙裡、水面外；僵住的也�
   assert.deepEqual(diverPush([], { x: 0, y: 0 }, 0, 1), [0, 0]);
 });
 
-test('被推的那幾秒不罰圈外和珊瑚；沒被推的、推完之後照罰；摸到生物照算（規格 8.4）', () => {
-  const ring = (whale: boolean, depth: number) => {   // 集合時停在圈外
-    const g = mk(); g.ga = 99; g.coach.x = o(-100); g.coach.y = depth * R.PXM; me(g).x = o(-100) - 6 * R.PXM; me(g).y = depth * R.PXM;
-    if (whale) landAt(g, 'humpback', me(g).x, 0.01);
-    run(g, 2.5); const early = me(g).score; run(g, 12); return [early, me(g).score];
+test('被落水的水流推出圈外、推去碰到珊瑚，跟自己游過去的一樣罰（規格 7、8.4）', () => {
+  // 本來就在圈外：有沒有落水，罰的一樣
+  const outside = (whale: boolean) => { const g = mk(); g.ga = 99; g.coach.x = o(-100); g.coach.y = me(g).y = 3 * R.PXM; me(g).x = o(-100) - 6 * R.PXM; if (whale) landAt(g, 'humpback', me(g).x, 0.01); run(g, 2.5); return me(g).score; };
+  assert.equal(outside(false), -2 * R.RING_FINE); assert.equal(outside(true), outside(false), '正被水推著也照樣每秒罰');
+  // 本來在圈內、停著不動，被大翅鯨肚子下面的水帶出去
+  const edge = (whale: boolean, tl = 99) => {
+    const g = mk(); g.tl = tl; const b = landAt(g, 'humpback', 0, 0.01), [bx, by] = b.sink.track[0]; if (!whale) g.blasts.length = 0;
+    me(g).x = bx; me(g).y = g.coach.y = by + 164 + R.CREATURE_PXM; g.coach.x = bx + 3.75 * R.PXM;
+    assert.ok(coachDist(g.coach, me(g)) < R.RING_M * R.PXM, '一開始在圈內'); return g;
   };
-  assert.equal(ring(false, 3)[0], -2 * R.RING_FINE, '沒有落水：每秒罰'); assert.equal(ring(true, 3)[0], 0, '被推的那幾秒不罰');
-  assert.ok(ring(true, 3)[1] < 0, '水流過去之後照罰'); assert.equal(ring(true, 28)[0], -2 * R.RING_FINE, '深到幾乎推不動的照罰');
-  // 100 bar 那一刻
-  const mid = (whale: boolean) => { const g = mk(); g.tl = 0.3; g.coach.x = o(-100); g.coach.y = me(g).y = 3 * R.PXM; me(g).x = o(-100) - 6 * R.PXM; if (whale) landAt(g, 'humpback', me(g).x, 0.01); run(g, 0.5); assert.equal(g.ph, PH.DEPLOY); return me(g).score; };
-  assert.equal(mid(false), -R.MID_FINE); assert.equal(mid(true), 0);
-  // 碰到珊瑚
+  const gather = (whale: boolean) => {
+    const g = edge(whale); g.ga = 99; let out = 0, fines = 0;   // 連續在圈外每滿 1 秒罰一次，回到圈內重新算
+    run(g, 8, () => { out = coachDist(g.coach, me(g)) > R.RING_M * R.PXM ? out + 1 : 0; if (out && out % 30 === 0) fines++; });
+    return [me(g).score, fines];
+  };
+  assert.deepEqual(gather(false), [0, 0], '沒有落水：一直在圈內'); const [score, fines] = gather(true);
+  assert.ok(fines >= 2, '被推出圈外好幾秒 ' + fines); assert.ok(Math.abs(score / -R.RING_FINE - fines) <= 1, `在圈外幾秒就罰幾次：${score}、${fines}`);
+  // 100 bar 那一刻正好被推在圈外
+  const mid = (whale: boolean) => { const g = edge(whale, 2); run(g, 2.1); assert.equal(g.ph, PH.DEPLOY); return me(g).score; };
+  assert.equal(mid(false), 0); assert.equal(mid(true), -R.MID_FINE, '100 bar 那一次照罰');
+  // 岸潛的淺水：停在珊瑚上方沒碰到，被推下去才碰到
+  const touching = (seed: number, x: number, y: number) => coralAt(seed, x - R.DIVER_HW + R.TOUCH_PAD, x + R.DIVER_HW - R.TOUCH_PAD, y - R.DIVER_HH + R.TOUCH_PAD, y + R.DIVER_HH - R.TOUCH_PAD);
   let hit = 0;
-  for (let seed = 1; seed < 40 && !hit; seed++) for (let x = o(60); x < o(600) && !hit; x += o(3)) {
-    const y = groundY(seed, x) - R.DIVER_HH - 2;
-    if (solidAt(seed, x, y, R.DIVER_HW, R.DIVER_HH) || !coralAt(seed, x - R.DIVER_HW + R.TOUCH_PAD, x + R.DIVER_HW - R.TOUCH_PAD, y - R.DIVER_HH + R.TOUCH_PAD, y + R.DIVER_HH - R.TOUCH_PAD)) continue;
-    const go = (swept: boolean) => { const g = mk(1, seed); g.coach.x = x; me(g).x = x; me(g).y = y; if (swept) me(g).swept = g.time; run(g, 0.5); const first = me(g).score; run(g, 1); return [first, me(g).score]; };
-    assert.deepEqual(go(false), [-R.CORAL_FINE, -R.CORAL_FINE]); assert.deepEqual(go(true), [0, -R.CORAL_FINE], '推完還留在珊瑚裡就照罰'); hit = 1;
+  for (let seed = -1; seed > -40 && !hit; seed--) for (let x = o(200); x < o(900) && !hit; x += o(2)) {
+    let y = groundY(seed, x) - R.DIVER_HH - 2;
+    if (y < 400 || y > 600 || solidAt(seed, x, y, R.DIVER_HW, R.DIVER_HH) || !touching(seed, x, y)) continue;
+    while (touching(seed, x, y)) y--;
+    y -= 8;
+    const still = (whale: boolean) => { const g = mk(1, seed); me(g).x = x; me(g).y = y; g.coach.x = x - o(300); if (whale) landAt(g, 'humpback', x, 0.01); run(g, 1.5); return me(g).score; };
+    assert.equal(still(false), 0, '沒有落水：沒碰到'); assert.equal(still(true), -R.CORAL_FINE, '被推去碰到珊瑚照罰'); hit = 1;
   }
-  assert.ok(hit, '找到一叢珊瑚來測');
-  const g = mk(); me(g).swept = 1e9; addCreature(g, 'star', me(g).x + R.DIVER_HW + sz('star').hw + o(8), me(g).y); g.coach.x = o(-300); reach(g); assert.ok(me(g).score > 0, '摸到照算');
+  assert.ok(hit, '找到一叢淺水的珊瑚來測');
 });
 
 test('落水的波推生物：在游的、懸停的會被帶開再回來；趴著的、住洞的、睡覺的、躲著的不動（規格 8.4）', () => {

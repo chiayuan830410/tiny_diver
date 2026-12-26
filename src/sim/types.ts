@@ -83,7 +83,6 @@ export interface Diver {
   lock: number;            // 入水動畫還剩幾秒（這段時間不能操作）
   freed?: number;          // 上一次被教練放開的時間（之後幾秒內不罰圈外）
   tow?: boolean;           // 正被教練拖回去（不能操作，位置跟著前一個人）
-  swept?: number;          // 上一次被落水的水流推著走的時間（之後幾秒內不罰圈外和碰珊瑚）
   far: number;             // 在圈外累計的秒數
   dpv: number; dpvN: number;  // 水推剩餘秒數、個人已經領過幾次
   dex: Set<string>;        // 這一局摸到過的物種

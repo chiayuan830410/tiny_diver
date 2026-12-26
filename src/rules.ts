@@ -195,7 +195,7 @@ export const FLOAT_FADE = CREATURE_PXM;       // 身體比浮在水面時深多�
 export const PUSH_SEEN = 0.5 / CREATURE_PXM;   // 水下被帶開不到幾公尺就當成沒有（半個像素；0.004 公尺）
 export const OFF_CENTRE = 0.25;               // 身體沉下去帶動的水：人離身體的正中間幾公尺（畫面看不到的那個方向；一個人肩寬的一半左右，假設）。剛好 0 的話會被一路頂著往下，真實不會這樣
 export const SINK_DT = 1 / 30;                // 沉下去的身體，每隔幾秒記一次在哪裡
-export const PUSH_FREE = 0.05, PUSH_GRACE = 1; // 被推的那幾秒不罰：身邊的水流超過每秒幾公尺算「被推」；水流過去之後再給幾秒游回來
+export const CARRY_MIN = 0.05;                // 懸停的魚：身邊的水流超過每秒幾公尺，算正被沉下去的身體帶走（還不能停回原位）
 export const STARTLE_ACC = 0.023;             // 小魚感覺到水的加速度到這麼多就逃（公尺/秒²；擬鯉的實驗 0.023±0.004，6.7 Hz）
 export const STARTLE_MIN_T = 0.05;            // 落水拍下去那一下最短當成幾秒（假設）
 export const RAY_CHORD = 0.45;                // 魟的體盤前後多長 ÷ 體盤寬（假設）：算平拍那一下多久用

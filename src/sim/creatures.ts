@@ -5,7 +5,7 @@ import {
   BODY_CAP, TOP_GAP, BODY_ROOM_PAD, FREE_STEP, FREE_TRIES, REST_SCAN, REST_GAP, SLEEP_SCAN, SLEEP_LIFT, SURFACE_FREE, SEA_FLOOR_GAP, DODGE_V, HIDE_REACH, HIDE_CELLS, HIDE_AT,
   FLEE_ROOF, FLEE_ROOF_VY, BUSY_R, SETTLE_TOP, SETTLE_FLOOR, SCARE_R, SCARE_V, SCARE_VY, REACT_V, PUFF_T, NEAR_FLOOR, EAT_R, HUNT_T, HUNT_EVERY, SEEK_MIN, SEEK_TURN, SEEK_DY,
   GUARD_CONE, GUARD_CD, FEED_DART, SHORE_TURN, CURIOUS, CLEAN_R, CLEAN_GAP, CLEAN_V, CLEAN_NEAR, CLEAN_T, CLEAN_CD, RIDE_R, RIDE_V, RIDE_NEAR, RIDE_AT, RIDE_GAP, ARRIVE_R, HIDE_V, HIDE_FLOOR,
-  BITE_PAD, CRUISE_DEFAULT, VX_STILL, INK_KEEP, STARTLE_MAX, PUSH_FREE, CREATURE_PXM,
+  BITE_PAD, CRUISE_DEFAULT, VX_STILL, INK_KEEP, STARTLE_MAX, CARRY_MIN, CREATURE_PXM,
 } from '../rules.js';
 import { pickLook } from './looks.js';
 import { solidAt, groundY, roofGap, sandY, feature, denFace, lineBlocked } from '../terrain.js';
@@ -289,9 +289,9 @@ function drift(g: Game, c: Creature, s: Species, dt: number): void {
   tryMove(g, c, c.x + dx, c.y + dy, dt);
   if (c.st === 'cruise') c.cruise!.by += c.y - y0;   // 巡游的深度每一拍從 by 重算
 }
-/** 懸停的這一拍正被沉下去的大型動物帶著走（水流超過 PUSH_FREE） */
+/** 懸停的這一拍正被沉下去的大型動物帶著走（水流超過 CARRY_MIN） */
 const carried = (g: Game, c: Creature, s: Species, dt: number): boolean =>
-  g.blasts.length > 0 && !restsHere(s) && Math.hypot(...swirl(g.blasts, c.x, c.y, g.time - dt, g.time, c.hw)) > PUSH_FREE * CREATURE_PXM * dt;
+  g.blasts.length > 0 && !restsHere(s) && Math.hypot(...swirl(g.blasts, c.x, c.y, g.time - dt, g.time, c.hw)) > CARRY_MIN * CREATURE_PXM * dt;
 /** 落水那一刻：附近的小魚用牠原本的逃法逃一次 */
 function startle(g: Game, active: Creature[], dt: number): void {
   for (const b of g.blasts) if (b.at > g.time - dt && b.at <= g.time) for (const c of active) {
