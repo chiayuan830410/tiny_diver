@@ -3,10 +3,10 @@
 // ---- 尺（規格 8.5「大小規則」）：整個世界的大小從這裡來，要換比例只改這一段
 export const DIVER_LEN = 100;                 // 潛水員身長幾像素（Ken 2026-12-25 訂的）
 export const DIVER_M = 1.7;                   // 潛水員身長幾公尺
-export const PXM = DIVER_LEN / DIVER_M;       // 海的尺：1 公尺 = 幾像素（深度、距離、路程都用這把）
+export const PXM = DIVER_LEN / DIVER_M;       // 海的尺：1 公尺 = 幾像素（深度、距離、路程都用這把；落水的衝擊不用）
 export const ART_CELL = 3;                    // 圖的 1 格 = 幾像素（潛水員、教練、所有生物都一樣，再大的也是）
 export const SIZE_PX_PER_CM = 1.25;           // 生物的尺：身長 1 公分 = 幾像素（大翅鯨 1,600 公分 = 2,000 像素；比海的尺大 2.1 倍，Ken 訂的）
-export const CREATURE_PXM = 100 * SIZE_PX_PER_CM;   // 生物的尺：1 公尺 = 幾像素（落水的水花也用這把，Ken 2026-12-25 選的：跟鯨魚的比例才對）
+export const CREATURE_PXM = 100 * SIZE_PX_PER_CM;   // 生物的尺：1 公尺 = 幾像素（落水的水花、波、水流離多遠也都用這把，Ken 2026-12-25、26 選的：跟鯨魚的比例才對）
 export const SIZE_MIN_CELLS = 8;              // 生物的長邊最少幾格（算出來不到的一律畫成這麼大）
 export const SIZE_MAX_DISCOUNT = 0.62;        // 只有最大體長的：乘這個比例當成一般看到的大小（同時有兩種數字的 75 種，常見 ÷ 最大的中位數）
 /** 這個身長（公分）的生物，長邊該畫幾格：身長 × SIZE_PX_PER_CM ÷ ART_CELL，四捨五入，最少 SIZE_MIN_CELLS */
@@ -191,7 +191,7 @@ export const WAVE_STEEP = 0.142;             // 波高（谷到峰）最多是�
 export const WAVE_SHOAL = 0.78;               // 波高最多是水深的幾倍（孤立波的碎波指標）：到水邊剛好是 0
 export const WAVE_SEEN = ART_CELL / 2 / CREATURE_PXM;   // 水面起伏低於幾公尺就當成沒有（半格，畫不出來；0.012 公尺）
 export const WAVES_MAX = 8;                   // 最多同時算幾次落水的波，超過就丟掉最早的
-export const FLOAT_FADE = PXM;                // 身體比浮在水面時深多少像素，就完全不跟著水面上下（1 公尺；中間慢慢變）
+export const FLOAT_FADE = CREATURE_PXM;       // 身體比浮在水面時深多少像素，就完全不跟著水面上下（1 公尺，生物的尺，跟落水的波同一把；中間慢慢變）
 export const PUSH_SEEN = 0.5 / CREATURE_PXM;   // 水下被帶開不到幾公尺就當成沒有（半個像素；0.004 公尺）
 export const OFF_CENTRE = 0.25;               // 身體沉下去帶動的水：人離身體的正中間幾公尺（畫面看不到的那個方向；一個人肩寬的一半左右，假設）。剛好 0 的話會被一路頂著往下，真實不會這樣
 export const SINK_DT = 1 / 30;                // 沉下去的身體，每隔幾秒記一次在哪裡

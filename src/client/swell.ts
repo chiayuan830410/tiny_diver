@@ -1,6 +1,5 @@
 // 落水的波在畫面上（規格 8.4「水面的波」）：水面每一行多高、浮在水面的東西跟著上下多少。只是畫面，不影響規則。
-// 波高用生物的尺（跟水花一樣），離落點多遠用海的尺（跟深度表一樣）。
-import { ART_CELL as C, PXM, CREATURE_PXM } from '../rules.js';
+import { ART_CELL as C } from '../rules.js';
 import { surfaceAt, afloat, SPOTS } from '../sim/impact.js';
 import { sandY } from '../terrain.js';
 import { S } from './state.js';
@@ -9,7 +8,7 @@ import { S } from './state.js';
 export function stepSwell(dt: number): void { S.waves = S.waves.filter(w => (w.age += dt) < w.k.life); }
 
 /** 世界的 x 這裡，水面比平常高幾像素（負的是低） */
-const liftAt = (x: number): number => surfaceAt(S.waves, x, S.seed < 0 ? sandY(S.seed, x) / PXM : Infinity) * CREATURE_PXM;   // 船潛的水都很深，不用算水深
+const liftAt = (x: number): number => surfaceAt(S.waves, x, S.seed < 0 ? sandY(S.seed, x) : Infinity);   // 船潛的水都很深，不用算水深
 /** 半寬 hw 的東西浮在水面 x 這裡，往上移幾像素：身體底下的水面取平均，所以長的比較穩 */
 export const floatLift = (x: number, hw: number): number => S.waves.length ? Math.round(SPOTS.reduce((sum, k) => sum + liftAt(x + k * hw), 0) / SPOTS.length) : 0;
 /** 在水裡的（中心 (x, y)、半寬 hw、半高 hh）往上移幾像素：浮在水面的跟著水面，比那深 FLOAT_FADE 以上的不動。rest：浮著時中心在多深（換氣的照牠自己的，surfacing.ts 的 breathDepth） */

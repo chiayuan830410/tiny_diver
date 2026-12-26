@@ -1241,12 +1241,13 @@ test('落水的波：高度、到的時間、隨距離變小、相加、岸邊�
   for (const w of [whale, wave('orca', 0), wave('manta'), wave('dolphin')]) for (let r = 0; r < 400; r += 0.5) assert.ok(Math.abs(waveHeight(w, r, w.life + 0.01)) <= R.WAVE_SEEN * 1.05, '拿掉的時候 ' + r);
   // 小的動物照真的大小：飛魚 1 公尺外不到 1 公釐，直接不畫
   assert.ok(peak(wave('flying'), 1)[0] < 0.001); assert.equal(wave('flying').life, 0); assert.equal(wave('needle').life, 0);
-  // 兩次落水：各算各的再相加；距離用海的尺
-  const a = { x: 0, age: 4, k: whale }, b = { x: 12 * R.PXM, age: 3, k: wave('orca', 0) }, x = 7 * R.PXM;
-  assert.ok(Math.abs(surfaceAt([a, b], x, 30) - waveHeight(whale, 7, 4) - waveHeight(b.k, 5, 3)) < 1e-9);
+  // 兩次落水：各算各的再相加；距離跟波高用同一把尺，生物的（1 公尺＝125 像素；規格「落水的尺」）
+  const M = R.CREATURE_PXM, a = { x: 0, age: 4, k: whale }, b = { x: 12 * M, age: 3, k: wave('orca', 0) }, x = 7 * M;
+  assert.ok(Math.abs(surfaceAt([a, b], x, 1e4) / M - waveHeight(whale, 7, 4) - waveHeight(b.k, 5, 3)) < 1e-9);
   // 越靠岸越小，水邊和沙灘上是 0
-  const c = { x: 0, age: peak(whale, 5)[1], k: whale }, at5 = (depth: number) => Math.abs(surfaceAt([c], 5 * R.PXM, depth));
+  const c = { x: 0, age: peak(whale, 5)[1], k: whale }, at5 = (depth: number) => Math.abs(surfaceAt([c], 5 * M, depth * M)) / M;
   near(at5(30), 0.418, 0.03, '水深的地方'); near(at5(0.5), 0.195, 0.001, '水深半公尺'); near(at5(0.1), 0.039, 0.001, '水深 10 公分'); assert.equal(at5(0), 0); assert.equal(at5(-1), 0);
+  assert.ok(Math.abs(Math.abs(surfaceAt([c], 5 * M, 60)) - 0.39 * 60) < 1e-6, '畫面上：水畫 60 像素深，波最多 23 像素高');
   // 每個人從事件算出同一個波；出水的、潛水員的沒有
   const ev = (leaving: boolean) => JSON.parse(JSON.stringify(splashEvent(0, SP.humpback, 0, 0, 1, leaving)));
   assert.deepEqual(waveFrom(ev(false), SPECIES), whale); assert.equal(waveFrom(ev(true), SPECIES), null); assert.equal(waveFrom(['s', 0, 0, 0], SPECIES), null);
@@ -1577,6 +1578,7 @@ test('小魚受驚的距離：大翅鯨約 20 公尺，小的動物用同一條�
   const m = (key: string, i = 0) => pushBy(key, i).startle;
   assert.ok(m('humpback') > 18 && m('humpback') < 22, '大翅鯨約 20 公尺 ' + m('humpback'));
   assert.ok(m('humpback') > m('sperm') && m('sperm') > m('orca') && m('orca') > m('orca', 1) && m('orca', 1) > m('dolphin') && m('dolphin') > m('mahi') && m('mahi') > m('flying'), '越小越近');
+  const k = blastFrom(landing('humpback', 0, 0), SPECIES).k; assert.ok(Math.abs(k.startle * R.CREATURE_PXM - 2490) < 25, '畫面上約 2,490 像素（生物的尺）');
 });
 
 test('沉下去的身體帶動的水：公式跟一條偶極直接加起來一樣；剛好在畫出來的鯨魚身體外面的人被帶開的，跟身體推開的水一致（規格 8.4）', () => {
@@ -1599,9 +1601,10 @@ test('沉下去的身體帶動的水：公式跟一條偶極直接加起來一�
     return { far, v, x: p.x - x, y: p.y - y };
   };
   const one = stay('humpback', 0, 1), three = stay('humpback', 0, 3);
-  assert.ok(one.far > 65 && one.far < 90 && one.v > 1.1 && one.v < 1.5, '肚子下面 1 公尺：約 0.6 公尺、每秒 1.3 公尺 ' + JSON.stringify(one)); assert.ok(three.far > 42 && three.far < 62, '3 公尺：約 0.4 公尺 ' + three.far);
-  assert.ok(stay('humpback', 0, 1, DT, true).far < 6, '只有波的話，在肚子正下方幾乎不動');
-  assert.ok(stay('humpback', 1125, -1.3).far > 15, '頭的前面 1 公尺也有感覺'); assert.ok(stay('humpback', 0, 12).far < 5, '遠的沒有');
+  assert.ok(one.far > 80 && one.far < 102 && one.v > 1.2 && one.v < 1.6, '肚子下面 1 公尺：約 0.7 公尺、每秒 1.4 公尺 ' + JSON.stringify(one)); assert.ok(three.far > 46 && three.far < 68, '3 公尺：約 0.45 公尺 ' + three.far);
+  assert.ok(stay('humpback', 0, 1, DT, true).far < one.far / 4, '在肚子正下方，波只是一小部分 ' + stay('humpback', 0, 1, DT, true).far);
+  // 畫面上在鯨魚旁邊的人：離畫出來的頭前面 1、3、10 公尺（125、375、1,250 像素），水面下約 100 像素（規格「落水的尺」；用海的尺的話 3 公尺那裡只有 9 像素）
+  const front = (m: number) => stay('humpback', 1000 + m * 125, -1.3).far; assert.ok(front(1) > 30 && front(3) > 18 && front(3) < 40 && front(10) > 8 && front(1) > front(3) && front(3) > front(10), `頭前面 ${[1, 3, 10].map(front)}`); assert.ok(stay('humpback', 0, 12).far < 5, '遠的沒有');
   assert.ok(one.far > stay('orca', 0, 1).far && stay('orca', 0, 1).far > stay('dolphin', 0, 1).far && stay('dolphin', 0, 1).far < 6, '越大推得越多；海豚不放大');
   for (const key of ['humpback', 'orca', 'n42_oceanicmanta']) for (const below of [0.3, 1, 2]) { const a = stay(key, 0, below), b = stay(key, 0, below, 0.016); assert.ok(Math.hypot(a.x - b.x, a.y - b.y) < 5, `${key} ${below}：一拍 33 毫秒和 16 毫秒差 ${Math.hypot(a.x - b.x, a.y - b.y)}`); }
   // 房主和加入的人：同一則事件
@@ -1617,7 +1620,7 @@ test('沉下去的身體帶動的水：被帶著走的那幾秒不罰；懸停�
 });
 
 test('落水的波推人：5 公尺深約 12 公分（用生物的尺換成像素），推完回到原位；一拍多長都一樣；房主和加入的人算出來一模一樣（規格 8.4）', () => {
-  const g = mk(); me(g).x = o(-100); me(g).y = 5 * R.PXM; g.coach.x = o(-300);
+  const g = mk(); me(g).x = o(-100); me(g).y = 5 * R.CREATURE_PXM; g.coach.x = o(-300);
   const b = waveAt(g, 'humpback', o(-100)), x0 = me(g).x, y0 = me(g).y, want = most(b.k, 0, 5)[1] * R.CREATURE_PXM;
   let far = 0; run(g, 12, () => { far = Math.max(far, me(g).y - y0); });
   assert.ok(Math.abs(far / want - 1) < 0.1 && far > 10 && far < 20, `被帶開 ${far} 像素，應該約 ${want}（12 公分 × 125）`);
@@ -1633,7 +1636,7 @@ test('落水的波推人：5 公尺深約 12 公分（用生物的尺換成像�
     while (ti < t + DT - 1e-9) { const n = Math.min(t + DT, ti + 0.016); moveDiver(h.seed, q, 0.3, 0, R.DIVER_SPEED * 0.1, n - ti, diverPush([guest], q, ti, n)); ti = n; }
     apart = Math.max(apart, Math.hypot(p.x - q.x, p.y - q.y));
   }
-  assert.ok(apart < 1, '兩邊的位置最多差不到 1 像素 ' + apart);
+  assert.ok(apart < 2, '兩邊的位置最多差不到 2 像素 ' + apart);
   // 一共被帶開多少只看時間的頭尾
   const whole = sway([host], 100, 300, 20, 24), parts = [0, 1, 2, 3].map(i => sway([host], 100, 300, 20 + i, 21 + i)).reduce((s, v) => [s[0] + v[0], s[1] + v[1]]);
   assert.ok(Math.hypot(whole[0] - parts[0], whole[1] - parts[1]) < 1e-9);
@@ -1688,15 +1691,16 @@ test('落水的波推生物：在游的、懸停的會被帶開再回來；趴�
     const a = go(false), b = go(true), gap = a.map((p, i) => Math.hypot(p[0] - b[i][0], p[1] - b[i][1]));
     return [Math.max(...gap), gap[gap.length - 1]];
   };
-  const y = 5 * R.PXM, hover = { home: { x: o(-100) + 40, y, r: 4 } };
-  for (const [key, init] of [['bfly', hover], ['lion', hover], ['bump', {}], ['i3_physalia', {}]] as [string, Partial<Creature>][]) { const [far, end] = twin(key, y, init); assert.ok(far > 4 && far < 25, `${sz(key).name} 被帶開 ${far}`); assert.ok(end < 3, `${sz(key).name} 回到原位 ${end}`); }
+  const y = 5 * R.CREATURE_PXM, hover = { home: { x: o(-100) + 40, y, r: 4 } };
+  for (const [key, init, at = y] of [['bfly', hover], ['lion', hover], ['bump', {}], ['i3_physalia', {}, 2 * R.CREATURE_PXM]] as [string, Partial<Creature>, number?][]) { const [far, end] = twin(key, at, init); assert.ok(far > 4 && far < 25, `${sz(key).name} 被帶開 ${far}`); assert.ok(end < 3, `${sz(key).name} 回到原位 ${end}`); }
   assert.ok(twin('sgt', y)[0] > 4, '成群的也被帶開');
   for (const [key, init] of [['star', {}], ['ray', {}], ['moray', {}], ['i1_flamboyant', hover], ['bfly', { ...hover, st: 'sleep', asleep: true }], ['bfly', { ...hover, st: 'hide', t: 99 }]] as [string, Partial<Creature>][]) assert.equal(twin(key, y, init)[0], 0, sz(key).name + ' 不動');
 });
 
 test('小魚驚逃：範圍內的用原本的逃法往外逃一次；範圍外的、大的、不會逃的、趴著的、睡著的、自己的同伴不會（規格 8.4）', () => {
   const land = (key: string, dist: number, init: Partial<Creature> = {}, by = 'humpback', depth = 6) => {
-    const g = mk(); g.coach.x = me(g).x = o(-300); me(g).y = S - o(20); const X = o(-250), b = landAt(g, by, X, 0.2), x = X + Math.sqrt(Math.max(0, (dist * b.k.startle) ** 2 - depth * depth)) * R.PXM, y = depth * R.PXM;
+    const g = mk(), X = o(-250), b = landAt(g, by, X, 0.2), x = X + Math.sqrt(Math.max(0, (dist * b.k.startle) ** 2 - depth * depth)) * R.CREATURE_PXM, y = depth * R.CREATURE_PXM;
+    g.coach.x = me(g).x = x; me(g).y = S - o(20);   // 人在魚的正下方很遠：離人太遠的生物不算（ACTIVE_R）
     const c = addCreature(g, key, x, y, { look: 0, home: { x, y, r: 3 }, ...init }); run(g, 0.3); return { c, x };
   };
   let q = land('bfly', 0.9); assert.equal(q.c.st, 'flee'); assert.ok(q.c.vx > 0 && q.c.vy >= 0, '往外、往下逃'); assert.equal(land('bfly', 1.1).c.st, 'idle', '太遠的沒感覺');
