@@ -1883,7 +1883,7 @@ test('生成：海蛇只放在夠寬的礁石上，礁石太小的不放（規�
 test('游的時候身體扭動：波從頭往尾巴跑、頭擺得小尾巴擺得大、游多遠扭多少、停下來就回到原本的圖（規格 8.4「扭動身體」）', async () => {
   const { swimOn, waveAt } = await import('../dist/js/client/undulate.js' + V) as typeof import('../src/client/undulate.js');
   const waves = SPECIES.flatMap(s => s.undulate && 'stride' in s.undulate ? [{ s, U: s.undulate }] : []);
-  assert.deepEqual(waves.map(q => q.s.key).sort(), ['f2_undulatedmoray', 'honeycomb', 'moray', 'snake', 'snowflake', 'whitemouth', 'yellowedge'], '會扭的就是規格寫的這些');
+  assert.deepEqual(waves.map(q => q.s.key).sort(), ['f2_undulatedmoray', 'honeycomb', 'moray', 'needle', 'snake', 'snowflake', 'whitemouth', 'yellowedge'], '會扭的就是規格寫的這些');
   for (const { s, U } of waves) {
     const len = s.looks[0].w, peak = (u: number) => Math.max(...Array.from({ length: 200 }, (_, i) => Math.abs(waveAt(U, u, i / 200))));
     assert.ok(peak(0) < peak(0.5) && peak(0.5) < peak(1), s.name + '：越往尾巴擺得越大');
@@ -1906,7 +1906,7 @@ test('扭起來的圖：頭的樣子不變、每一段身體的顏色和粗細�
   for (const s of SPECIES) if (s.undulate && 'stride' in s.undulate) for (const L of s.looks) {
     const U = s.undulate, name = `${s.name}（${L.name}）`, w = L.rows[0].length, h = L.rows.length, H = h + 2 * padOf(U, w, h), keys = Object.keys(L.pal), art = new Uint32Array(w * h);
     L.rows.forEach((row, j) => [...row].forEach((k, i) => { art[j * w + i] = keys.indexOf(k) + 1; }));
-    const limp = limpOf(art, w, h, true), out = new Uint32Array(w * H), head = w - Math.round(w * R.UNDULATE.head);
+    const limp = limpOf(art, w, h, !U.straight), out = new Uint32Array(w * H), head = w - Math.round(w * R.UNDULATE.head);
     /** 第 x 直排由上往下的顏色（不含上下空的），和從第幾格開始 */
     const column = (a: Uint32Array, x: number): [number[], number] => { const c = Array.from({ length: a.length / w }, (_, y) => a[y * w + x]), from = c.findIndex(v => v); return [c.slice(from, c.length - [...c].reverse().findIndex(v => v)), from]; };
     for (let c = 0; c < 1; c += 1 / 24) for (const k of [0.3, 0.7, 1]) {
@@ -1922,6 +1922,31 @@ test('扭起來的圖：頭的樣子不變、每一段身體的顏色和粗細�
       assert.ok(tops.size <= 1, name + '：頭整塊一起上下，沒有變形');
     }
   }
+});
+
+test('鱷形叉尾鶴鱵：頭和前半身不動、尾巴擺得最大；圖本來就是直的，鰭不會被拉歪；一群照平常的速度游，頻率在實測的範圍裡（規格 8.4「扭動身體」）', async () => {
+  const { limpOf, padOf, bendArt, waveAt } = await import('../dist/js/client/undulate.js' + V) as typeof import('../src/client/undulate.js');
+  const s = SPECIES[SP.needle], L = s.looks[0], U = s.undulate!, w = L.rows[0].length, h = L.rows.length;
+  if (!('stride' in U)) throw new Error('牠是游的時候扭，不是插在沙裡搖');
+  const tail = Math.max(...Array.from({ length: 200 }, (_, i) => Math.abs(waveAt(U, 1, i / 200))));
+  assert.ok(Math.abs(tail - 0.039) < 1e-4, '尾尖擺 3.9% 身長（實測，每秒 1 個身長）'); assert.equal(waveAt(U, 0, 0.3), 0, '嘴尖不動');
+  const H = h + 2 * padOf(U, w, h), pad = (H - h) / 2, art = new Uint32Array(w * h), out = new Uint32Array(w * H);
+  L.rows.forEach((row, j) => [...row].forEach((k, i) => { art[j * w + i] = Object.keys(L.pal).indexOf(k) + 1; }));
+  const limp = limpOf(art, w, h, !U.straight), moves = new Set<number>();
+  for (let c = 0; c < 1; c += 1 / 24) {
+    bendArt(limp, w, h, U, c, 1, out);
+    for (let x = 0; x < w; x++) {
+      const was = Array.from({ length: h }, (_, y) => art[y * w + x]), at = (d: number) => was.every((v, y) => !v || out[(y + pad + d) * w + x] === v), d = [0, -1, 1].find(at);
+      assert.ok(d !== undefined, `第 ${x} 排整排一起移，顏色都還在`);
+      if (x >= w / 2) assert.equal(d, 0, '前半身不動');
+      if (x < 3) moves.add(d!);
+    }
+  }
+  assert.deepEqual([...moves].sort(), [-1, 0, 1], '尾鰭上下都擺得到');
+  const g = mk(), d = me(g); school(g, 'needle', o(-120), o(16), 6); const was = new Map<number, [number, number]>(), sp: number[] = [];
+  run(g, 20, () => { d.x = g.coach.x = g.cr.reduce((sum, c) => sum + c.x, 0) / g.cr.length + o(90); d.y = o(100); for (const c of g.cr) { const p = was.get(c.id); if (p) sp.push(Math.hypot(c.x - p[0], c.y - p[1]) * 30 / L.w); was.set(c.id, [c.x, c.y]); } });
+  sp.sort((a, b) => a - b); const hz = sp[sp.length >> 1] / U.stride;
+  assert.ok(sp.length > 1000 && hz > 2.6 && hz < 5.1, `平常每秒扭 ${hz.toFixed(1)} 下（實測 2.6～5.1）`);
 });
 
 test('花園鰻、管鼻鯙插在沙裡左右搖：尾端不動、頭搖得最大、身體不會斷；直立的圖躺下再站回來不變（規格 8.4「扭動身體」）', async () => {

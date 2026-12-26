@@ -51,12 +51,15 @@ const WHALE_EXHALE = 1.9;
 /** 游的時候身體怎麼左右扭（規格 8.4「扭動身體」，來源在 research/undulation/）。長度都是身長的幾倍：wave 一個波多長；stride 扭一個波往前游多遠；
  *  amp 離中線擺多遠，從吻端到尾端等距的幾個點 */
 interface Wave { wave: number; amp: readonly number[] }
-export interface Swimming extends Wave { stride: number }
+/** straight：圖上的身體本來就是直的，不用先拉直（有背鰭、尾鰭的拉直會把鰭弄歪） */
+export interface Swimming extends Wave { stride: number; straight?: boolean }
 /** 身體插在沙裡、圖是直立的：跟著水流左右搖，尾端不動。every 搖一次幾秒 */
 export interface Planted extends Wave { every: number }
 export type Undulate = Swimming | Planted;
 /** 借同屬的聖吉氏扁尾海蛇（Laticauda saintgironsi，40 條）的實測，吻肛長換成全長 */
 const KRAIT: Swimming = { wave: 0.64, stride: 0.56, amp: [0.036, 0.082, 0.110] };
+/** 借同科的大西洋鶴鱵（Strongylura marina，4 條）每秒游 1 個身長時的實測：頭和嘴不動，越往尾巴擺得越大 */
+const NEEDLEFISH: Swimming = { wave: 0.6, stride: 0.26, amp: [0, 0.001, 0.0021, 0.0028, 0.0042, 0.0071, 0.0126, 0.0223, 0.039], straight: true };
 /** 鯙沒有人量過：借美洲鰻（Anguilla rostrata）的實測 */
 const EEL: Swimming = { wave: 0.604, stride: 0.44, amp: [0.0044, 0.0087, 0.0174, 0.0347, 0.0693] };
 /** 花園鰻、黑身管鼻鯙：來源只說會搖。every 借另一種花園鰻多久咬一次浮游生物（每分鐘 18.8 次）；wave、amp 是 Claude 訂的 */
@@ -253,7 +256,7 @@ const DATA: SpeciesData[] = [
   { key: 'sweetlips', name: '條斑胡椒鯛', fine: 20, move: 'hover', react: 'flee' },
   { key: 'cardinal', name: '絲鰭圓天竺鯛', fine: 5, move: 'school', react: 'flee',
     school: { alt: 3, n: [6, 10], sense: 16, sepR: 4, speed: 4, sep: 60, ali: 0.5, coh: 1.2, fear: 14, travel: 1, urge: 0.05, stay: 0, anchor: 0.7 } },
-  { key: 'needle', leap: 'jump', name: '鱷形叉尾鶴鱵', fine: 10, move: 'school', react: 'flee',
+  { key: 'needle', undulate: NEEDLEFISH, leap: 'jump', name: '鱷形叉尾鶴鱵', fine: 10, move: 'school', react: 'flee',
     school: { n: [4, 7], sense: 50, sepR: 10, speed: 14, sep: 40, ali: 1.4, coh: 0.6, fear: 30, travel: 6, urge: 0.6, stay: 0 } },
   { key: 'gt', rare: 'C', name: '浪人鰺', fine: 50, move: 'cruise', react: 'flee', fleeSpeed: 70, curious: true,
     prey: { keys: ['bait', 'fusilier', 'sgt'], reach: 72, speed: 150, cd: [9, 16] } },

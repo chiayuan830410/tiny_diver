@@ -69,7 +69,7 @@ export function undulated(s: Sprite, U: Undulate, cycles: number, k: number): Sp
   const upright = 'every' in U, long = upright ? s.h : s.w, thin = upright ? s.w : s.h; let B = bending.get(s);
   if (!B) {
     const pad = 2 * padOf(U, long, thin), w = upright ? s.w + pad : s.w, h = upright ? s.h : s.h + pad, art = artOf(s), canvas = (): HTMLCanvasElement => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-    bending.set(s, B = { limp: limpOf(upright ? layDown(art, s.w, s.h) : art, long, thin, !upright), buf: upright ? new Uint32Array(w * h) : undefined, img: new ImageData(w, h), out: { w, h, r: canvas(), l: canvas() } });
+    bending.set(s, B = { limp: limpOf(upright ? layDown(art, s.w, s.h) : art, long, thin, 'stride' in U && !U.straight), buf: upright ? new Uint32Array(w * h) : undefined, img: new ImageData(w, h), out: { w, h, r: canvas(), l: canvas() } });
   }
   const { w, h } = B.out, px = new Uint32Array(B.img.data.buffer);
   bendArt(B.limp, long, thin, U, cycles, k, B.buf ?? px);
