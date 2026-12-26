@@ -253,7 +253,7 @@ test('被摸的反應：躲起來、噴墨、鼓起來、上水面再回來', ()
   const g3 = mk(); const d3 = me(g3); d3.x = -o(300); g3.coach.x = -o(180); d3.y = S - o(6);
   const T = SPECIES[SP.turtle], tur = addCreature(g3, 'turtle', d3.x + o(22), restY(g3, sz('turtle'), d3.x + o(22)), { look: 0 });   // 趴在沙地上（高度跟著牠的大小算，寫死會陷進沙裡、上不了水面）
   reach(g3); assert.equal(tur.st, 'surface');
-  let top = 1e9; run(g3, 80, () => { top = Math.min(top, tur.y); d3.x = tur.x - o(60); });   // 人跟著（離太遠的生物不計算）
+  let top = 1e9; for (let i = 0; i < 200 * 30 && tur.st === 'surface'; i++) run(g3, DT, () => { top = Math.min(top, tur.y); d3.x = tur.x - o(60); });   // 人跟著（離太遠的生物不計算），等牠換完這一輪
   assert.ok(top <= topOf(tur) + o(0.5), '海龜游到水面'); assert.equal(tur.st, 'idle', '換完氣回到海床'); assert.ok(!solidAt(7, tur.x, tur.y, T.hw, T.hh) && groundY(7, tur.x) - tur.y < tur.hh + o(6), 'y=' + tur.y);
 });
 
@@ -1573,6 +1573,7 @@ test('海龜一輪換好幾口氣：幾口、隔幾秒照資料；每一口鼻�
       }
     }
     const lo = Math.round(b.n[0]), hi = Math.round(b.n[1]), mean = counts.reduce((a, n) => a + n, 0) / counts.length;
+    assert.deepEqual([lo, hi], key === 'turtle' ? [3, 8] : [5, 8], name + '：綠蠵龜照休息後的 5.9±2.5、玳瑁照 6.6±1.3');
     assert.ok(counts.length >= 8, name + '：量到 ' + counts.length + ' 輪'); assert.ok(counts.every(n => n >= lo && n <= hi), `${name}：一輪 ${counts}，應該 ${lo}～${hi}`);
     assert.ok(Math.abs(mean - (b.n[0] + b.n[1]) / 2) < 1, `${name}：平均 ${mean.toFixed(1)} 口`); assert.ok(rested / counts.length > s.breath![0] * 0.9, name + '：兩輪之間在海床休息');
   }
