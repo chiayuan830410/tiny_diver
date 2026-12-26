@@ -59,7 +59,8 @@ export interface Creature {
   feed: number;            // 吃飼料：幾秒後衝向下一口；0 = 不是來吃飼料的
   tb: Record<string, number>;   // 每個潛水員上次摸牠的時間
   cb: Record<string, number>;   // 每個潛水員上次身體碰到牠的時間
-  lcd?: number;            // 多久之後自己去跳一次（有 leapEvery 的）
+  lcd?: number;            // 多久之後自己去跳一次（有 leapEvery 的）。鯨魚的可以是負的：時間早就到了，還在等換氣結束
+  early?: number;          // 鯨魚：被同伴帶著提早跳的，原本還差幾秒才輪到
   trip?: Trip;             // 正在走的上水面路線（換氣或跳）
   asleep?: boolean;        // 夜潛：這一隻是在睡覺的（被摸醒之後會回去繼續睡）
   org?: { x: number; y: number };   // 牠原本待的地方（生成時的位置）：被趕開之後不會離這裡太遠

@@ -14,7 +14,7 @@ import { Game, Creature, Diver, CState, PH, Box } from './types.js';
 import { stepSchools } from './boids.js';
 import { shove, sway, swirl } from './impact.js';
 import { lean, startPatrol, stepPatrol } from './patrol.js';
-import { beginBreath, blowsOf, leapOnTimer, stepTrip } from './surfacing.js';
+import { beginBreath, blowsOf, countBreach, leapOnTimer, stepTrip } from './surfacing.js';
 
 /* ---------- 建立 ---------- */
 export function addCreature(g: Game, key: string, x: number, y: number, init: Partial<Creature> = {}): Creature {
@@ -353,7 +353,9 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
         if (ahead < here && ahead < need) cr.vx = -cr.vx;
         if (c.y < dl) cr.by += SHORE_TURN.sink * dt;   // 已經比常出現的深度淺：慢慢游回去
       }
-      if (s.leapEvery && (c.lcd = (c.lcd ?? rnd() * s.leapEvery[1]) - dt) <= 0 && leapOnTimer(g, c, dt)) break;   // 會自己跳的：時間到就去跳
+      if (s.breaches) {   // 大型鯨：時間到了、不在一輪換氣的中間、離上一次跳夠久才跳
+        if (c.t > 0) c.t -= dt; else if (c.lcd! <= 0 && c.left === undefined && leapOnTimer(g, c, dt)) break;
+      } else if (s.leapEvery && (c.lcd = (c.lcd ?? rnd() * s.leapEvery[1]) - dt) <= 0 && leapOnTimer(g, c, dt)) break;   // 會自己跳的：時間到就去跳
       if (tick && s.prey) { seekPrey(g, c, s); tryHunt(g, c, s); }
       if (tick && s.curious) {   // 好奇：附近有人就游過去繞
         const d = divers.find(q => Math.abs(q.x - c.x) < CURIOUS.dx && Math.abs(q.y - c.y) < CURIOUS.dy);
@@ -461,6 +463,7 @@ export function stepCreatures(g: Game, dt: number): void {
   for (const c of active) {
     const s = SPECIES[c.sp];
     useRng(c);   // 牠的決定只用牠自己的亂數
+    countBreach(c, s, dt);
     if (s.breath && (c.air -= dt) <= 0 && (c.st === 'idle' || c.st === 'cruise' || c.st === 'school')) {   // 憋不住了：上水面換氣
       c.air = beginBreath(g, c) ? s.breath[1] : LEAP_RETRY;   // 路線走不通就過一下再試
     }

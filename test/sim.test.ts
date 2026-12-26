@@ -17,7 +17,7 @@ const { coachSees, coachDist, chaseMult, coachGo } = await import('../dist/js/si
 const { results } = await import('../dist/js/sim/dive.js' + V) as typeof import('../src/sim/dive.js');
 const { makeSnap, snapFor, LOOK } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
 const { PH } = await import('../dist/js/sim/types.js' + V) as typeof import('../src/sim/types.js');
-const { SPECIES, SP, denOut } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
+const { SPECIES, SP, denOut, breachEvery } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
 const { solidAt, landmark, LM_SOLID, groundY, sandY, lineBlocked, gh, feature, coralAt, terrainLab, ZONE, floorY, floorGap, lmAt, denFace, denRock } = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
 const { breathDepth } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
 const R = await import('../dist/js/rules.js' + V) as typeof import('../src/rules.js');
@@ -1503,6 +1503,47 @@ test('一輪換幾口氣、隔幾秒、潛多久、潛多深、舉不舉尾，�
     if (seed > 0) assert.ok(dives.some(y => Math.abs(y - b.dive!) < 0.2) && dives.every(y => y < b.dive! + 0.2), `${name}：潛到 ${b.dive} 公尺 ${dives.map(y => y.toFixed(1))}`);
   }
 });
+/* ---------- 鯨魚一局跳幾次（規格 8.4「鯨魚一局跳幾次」） ---------- */
+/** n 局，每局遇到一次（虎鯨一群 4 隻），人一直在旁邊到一局結束。回傳每一隻跳了幾次、待了幾秒、大型鯨兩次跳隔幾秒，和所有起跳事件。被人嚇到跳的不算 */
+function breachesOf(key: string, n: number) {
+  const s = SPECIES[SP[key]], count: number[] = [], gaps: number[] = [], sent: Game['ev'] = []; let secs = 0, midBout = 0;
+  for (let k = 0; k < n; k++) {
+    const g = mk(1, 3 + k * 13), d = me(g), dir = k % 2 ? 1 : -1, vx = dir * (s.school?.speed ?? o(10)), pod: Creature[] = [];
+    for (let i = 0; i < (s.school ? 4 : 1); i++) pod.push(addCreature(g, key, o(800) + i * o(14), o(60) + i * o(4), { look: 0, vx, ...(s.school ? { st: 'school' as const } : { cruise: { vx, amp: 0, wf: 0.3, by: o(60) } }) }));
+    const jumps = pod.map(() => 0), last = pod.map(() => -1e9);
+    for (let i = 0; i < R.WHALE_LEAPS.dive * 30; i++) {
+      const live = pod.filter(c => !c.dead); if (!live.length) break;
+      g.ph = PH.BOTTOM; d.x = g.coach.x = live.reduce((a, c) => a + c.x, 0) / live.length; d.y = g.coach.y = o(170);
+      const was = pod.map(c => [c.st, c.panic, c.left] as const); stepGame(g, DT);
+      const up = evs(g, 'w'); sent.push(...up); g.ev = [];
+      assert.equal(up.length, pod.filter((c, j) => c.st === 'leap' && was[j][0] !== 'leap').length, key + '：每一次起跳都送一次給加入的人');
+      pod.forEach((c, j) => {
+        if (!c.dead) secs += DT;
+        if (c.st !== 'leap' || was[j][0] === 'leap' || was[j][1] > 0) return;
+        jumps[j]++; if (s.bout?.between && was[j][2] !== undefined) midBout++;
+        gaps.push(g.time - last[j]); last[j] = g.time;
+      });
+    }
+    count.push(...jumps);
+  }
+  return { count, gaps, sent, midBout, mean: count.reduce((a, b) => a + b, 0) / secs * R.WHALE_LEAPS.dive };
+}
+test('鯨魚一局跳幾次：真實不到 2 次的一局平均 2 次，真實比較多的照真實；換氣換到一半不跳；真實幾乎不跳的藍鯨不跳（規格 8.4）', () => {
+  assert.deepEqual(SPECIES.filter(s => s.breaches).map(s => s.key).sort(), ['humpback', 'orca', 'sperm']);
+  assert.ok(!SPECIES[SP.bluewhale].leap && !SPECIES[SP.bluewhale].breaches, '藍鯨不跳');
+  const mean = (r: [number, number]) => (r[0] + r[1]) / 2, dive = R.WHALE_LEAPS.dive;
+  assert.ok(Math.abs(mean(breachEvery(60)) - 60) < 1e-9, '真實每小時 60 次（一局 3.6 次）：照真實的'); assert.ok(Math.abs(mean(breachEvery(1)) - dive / 2) < 1e-9 && Math.abs(mean(breachEvery()) - dive / 2) < 1e-9, '真實太少、沒查到：一局 2 次');
+  for (const s of SPECIES) if (s.breaches) {
+    assert.ok((s.breaches.perHour ?? 0) * dive / 3600 < R.WHALE_LEAPS.min, s.name + '：查到的真實頻率不到一局 2 次');
+    const m = breachesOf(s.key, s.school ? 60 : 200), alone = s.bout!.between;
+    assert.ok(Math.abs(m.mean - dive / mean(s.leapEvery!)) < 0.2, `${s.name}：一局平均 ${m.mean.toFixed(2)} 次，應該 ${(dive / mean(s.leapEvery!)).toFixed(2)}`);
+    assert.equal(m.midBout, 0, s.name + '：一輪換氣中間不跳');
+    if (alone) assert.ok(Math.min(...m.count) >= 1 && Math.min(...m.gaps) > R.WHALE_LEAPS.rest, `${s.name}：整局都在的每一隻都跳過；兩次至少隔 ${R.WHALE_LEAPS.rest} 秒`);
+  }
+});
+test('鯨魚什麼時候跳只看牠自己的亂數：同樣的開頭，每次起跳的時間、地點都一樣（規格 8.4；加入的人收到的就是這份）', () => {
+  for (const key of ['humpback', 'sperm', 'orca']) { const [a, b] = [1, 2].map(() => withSeed(5, () => breachesOf(key, 3).sent)); assert.ok(a.length > 3, key); assert.deepEqual(a, b, key); }
+});
 test('遇到的時候大型鯨正在一輪的中間：第一次噴氣在一個間隔以內，剩下的次數不超過一輪（規格 8.4「換氣」）', () => {
   for (const s of SPECIES) if (s.bout && s.blow) { const g = mk(), lefts = new Set<number>(); for (let i = 0; i < 200; i++) { const c = addCreature(g, s.key, 0, o(60)); assert.ok(c.air >= 0 && c.air <= s.bout.gap[1]); assert.ok(c.left! >= 0 && c.left! < Math.round(s.bout.n[1] * (s.bout.shown ?? 1))); lefts.add(c.left!); } assert.ok(lefts.size >= 4, s.name + '：剩幾次是隨機的'); }
 });
@@ -1786,7 +1827,7 @@ test('教練也會被水帶開，然後回到原本的深度和路線；安全�
 
 test('起跳那一刻就送出落點和時間，跟真的落水同一刻、同一個地方，提早至少 1 秒（規格 8.4）', () => {
   for (const key of ['humpback', 'orca', 'flying', 'dolphin']) {
-    const g = mk(); g.seed = 0; g.cr.length = 0; const c = addCreature(g, key, o(300), o(30), { look: 0, vx: o(20) }); me(g).x = g.coach.x = c.x; me(g).y = o(200); c.lcd = 0.01;
+    const g = mk(); g.seed = 0; g.cr.length = 0; const c = addCreature(g, key, o(300), o(30), { look: 0, vx: o(20) }); me(g).x = g.coach.x = c.x; me(g).y = o(200); c.lcd = 0.01; c.left = undefined;
     let sent: (string | number)[] | undefined, sentAt = 0, landed: (string | number)[] | undefined, landedAt = 0;
     if (key === 'flying') { c.panic = 1; }
     run(g, 20, () => { for (const e of g.ev) { if (e[0] === 'w' && !sent) { sent = e; sentAt = g.time; } if (e[0] === 's' && !e[8] && !landed) { landed = e; landedAt = g.time; } } g.ev.length = 0; });

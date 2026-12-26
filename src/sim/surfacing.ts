@@ -4,7 +4,7 @@ import {
   HOLE_OUT, HOLD_MIN, BREATH_ROLL, BREATH_V, BREATH_V_FAST, BETWEEN_BREATHS, PXM, PATROL, REST_DRIFT, SKIM_T, LEAPS, LEAP_AGAIN, LEAP_ROOM, LEAP_RETRY, CLEAR_DT, LEAP_RUN_MIN,
   GRAVITY, CREATURE_PXM,
   POSE_DT, POSE_EDGE, BEND_MAX, BREATH_FOLLOW, FLUKE_TILT, FLUKE_PART, FLAP_DEPTH, BREACH_ARCH,
-  WATER_Y, SINK_DT, TRIP_MIN_V, TRIP_MIN_T, VX_STILL,
+  WATER_Y, SINK_DT, WHALE_LEAPS, TRIP_MIN_V, TRIP_MIN_T, VX_STILL,
 } from '../rules.js';
 import { SPECIES, Species, Bout, Look, midOf } from '../species.js';
 import { groundY, solidAt } from '../terrain.js';
@@ -266,9 +266,22 @@ export function blastFrom(e: GEvent, species: Species[]): Blast {
   return { x, at, until: at + Math.max(k.life, tr.ts), sp, k, sink };
 }
 
+/** 鯨魚的倒數：不管在做什麼都一直走，被換氣擋住的跳才不會少掉（規格 8.4「鯨魚一局跳幾次」） */
+export function countBreach(c: Creature, s: Species, dt: number): void {
+  if (!s.breaches) return;
+  if (c.lcd === undefined) {   // 剛遇到：下一次在一個平均間隔內的任何時候；正在一輪換氣中間的，這一輪已經過去的時間也算進去（那段時間裡該跳的還欠著）
+    const b = s.bout, gone = b?.between && c.left !== undefined ? Math.max(0, blowsOf(b) - 1 - c.left) * randIn(b.gap) : 0;
+    c.lcd = rnd() * (s.leapEvery![0] + s.leapEvery![1]) / 2 - gone;
+  }
+  c.lcd -= dt;
+}
 /** 時間到要去跳：成功就重新計時並走這一拍，走不通過一下再試 */
 export function leapOnTimer(g: Game, c: Creature, dt: number): boolean {
-  const ok = leapNow(g, c, dt), every = SPECIES[c.sp].leapEvery;
+  const ok = leapNow(g, c, dt), { leapEvery: every, breaches } = SPECIES[c.sp];
+  if (breaches) {   // 下一次從原本該跳的那一刻算起，不是從現在算起：晚跳、提早跳都不會改變平均幾次
+    if (ok) { c.lcd = c.lcd! + randIn(every!) + (c.early ?? 0); c.early = undefined; } else c.t = LEAP_RETRY;
+    return ok;
+  }
   c.lcd = ok && every ? randIn(every) : LEAP_RETRY;
   return ok;
 }
@@ -303,6 +316,7 @@ export function stepTrip(g: Game, c: Creature, dt: number): void {
   if (tr.kind === 'breath' && tr.left && s.bout?.between) return nextBreath(g, c, tr, over);
   if (c.cruise) {   // 單獨巡游的（海蛇也是）：從這個深度、這個方向繼續游
     const cr = c.cruise;
+    if (tr.kind === 'leap') c.t = WHALE_LEAPS.rest;   // 只有大型鯨會看：跳要隔一下
     cr.vx = tr.dir * Math.abs(cr.vx); cr.by = c.y - Math.sin(g.time * cr.wf + c.ph) * cr.amp; c.vx = cr.vx; c.st = 'cruise';
   } else if (s.school) {   // 成群的：回到群裡
     c.st = 'school'; c.vx = tr.dir * s.school.speed; c.vy = 0;

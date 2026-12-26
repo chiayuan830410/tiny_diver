@@ -4,7 +4,7 @@ import { PARKED } from './parked.js';
 import { SLEEP, COCOON } from './sleep.js';
 import { IMPACTS, Impact } from './impacts.js';
 import { ART, LookArt } from './art.js';
-import { DEN_OUT, ART_CELL, BODY_CORE, SWIM_STEP, SWIM_CYCLE, BETWEEN_BREATHS, o } from './rules.js';
+import { DEN_OUT, ART_CELL, BODY_CORE, SWIM_STEP, SWIM_CYCLE, WHALE_LEAPS, BETWEEN_BREATHS, o } from './rules.js';
 
 /** 怎麼跳出水面：張開胸鰭滑翔（飛魚）｜直接跳（鶴鱵）｜旋轉跳（飛旋海豚）｜直上直下肚子拍水（蝠鱝）｜躍身擊浪（大翅鯨） */
 export type LeapKind = 'glide' | 'jump' | 'spin' | 'flop' | 'breach' | 'arc';
@@ -108,7 +108,8 @@ export interface Species {
   fluke?: number;               // 換完氣（一輪的最後一次）下潛時舉尾的機率
   leapWith?: number;            // 成群的：去跳的時候帶幾隻附近的同伴一起跳
   pec?: number;                 // 躍身時甩出來的長胸鰭，長度佔身長的比例
-  leapEvery?: [number, number]; // 不換氣的魚：每隔幾秒自己游到水面跳一次
+  leapEvery?: [number, number]; // 每隔幾秒自己游到水面跳一次（有 breaches 的由它算出來，不另外寫）
+  breaches?: { perHour?: number };   // 會躍身的鯨魚：真實每小時跳幾次（取查到的平均裡最高的；沒寫＝沒查到），一局跳幾次由它和 rules.ts 的 WHALE_LEAPS 算
   blow?: Blow;                  // 換氣時噴水氣（鯨豚）
   skim?: boolean;               // 上水面是為了濾食（鯨鯊）：在水面往前游一段，不噴氣
   undulate?: Undulate;          // 身體細長、游的時候會扭；插在沙裡的左右搖（只是畫面，client/undulate.ts）
@@ -269,9 +270,9 @@ const DATA: SpeciesData[] = [
   { key: 'thresher', leap: 'breach', leapEvery: [400, 800], rare: 'A', name: '淺海狐鯊', fine: 150, move: 'cruise', react: 'flee', fleeSpeed: 100, client: 'fish',
     prey: { keys: ['bait', 'fusilier'], reach: 75, speed: 140, cd: [9, 16], seek: 130 } },
   { key: 'nurse', rare: 'B', name: '鏽鬚鯊', fine: 100, move: 'still', react: 'flee', bite: { p: 0.2, cost: 30, text: '被鏽鬚鯊咬' }, fleeSpeed: 28, bottom: true },
-  { key: 'humpback', bout: { n: [4.1, 6.8], gap: [14.6, 19.4], between: 'roll', dive: 9 }, fluke: 0.7, gasp: WHALE, blow: { h: 3, w: 2.4, foot: 0.2, dur: WHALE_EXHALE }, leap: 'breach', pec: 0.3, leapEvery: [25, 50], breath: [30, 45], rare: 'S', name: '大翅鯨', fine: 300, isProtected: true, move: 'cruise', react: 'stay' },
-  { key: 'sperm', bout: { n: [21.9, 46.8], shown: 0.25, gap: [13.4, 20.1], between: 'roll', dive: 15 }, fluke: 0.9, gasp: WHALE, leap: 'breach', leapEvery: [45, 90], blow: { h: 3.5, w: 1.6, foot: 0.25, lean: 1, dur: WHALE_EXHALE }, breath: [60, 90], rare: 'S', name: '抹香鯨', fine: 300, isProtected: true, move: 'cruise', react: 'stay' },
-  { key: 'orca', bout: { n: [6, 9], gap: [20, 30] }, gasp: DOLPHIN, blow: { h: 1.5, w: 1, foot: 0.25, dur: 0.36 }, leap: 'arc', leapWith: 1, leapEvery: [40, 80], breath: [90, 126], rare: 'S', name: '虎鯨', fine: 300, isProtected: true, move: 'school', react: 'flee',
+  { key: 'humpback', bout: { n: [4.1, 6.8], gap: [14.6, 19.4], between: 'roll', dive: 9 }, fluke: 0.7, gasp: WHALE, blow: { h: 3, w: 2.4, foot: 0.2, dur: WHALE_EXHALE }, leap: 'breach', pec: 0.3, breaches: { perHour: 3.6 }, breath: [30, 45], rare: 'S', name: '大翅鯨', fine: 300, isProtected: true, move: 'cruise', react: 'stay' },
+  { key: 'sperm', bout: { n: [21.9, 46.8], shown: 0.25, gap: [13.4, 20.1], between: 'roll', dive: 15 }, fluke: 0.9, gasp: WHALE, leap: 'breach', breaches: {}, blow: { h: 3.5, w: 1.6, foot: 0.25, lean: 1, dur: WHALE_EXHALE }, breath: [60, 90], rare: 'S', name: '抹香鯨', fine: 300, isProtected: true, move: 'cruise', react: 'stay' },
+  { key: 'orca', bout: { n: [6, 9], gap: [20, 30] }, gasp: DOLPHIN, blow: { h: 1.5, w: 1, foot: 0.25, dur: 0.36 }, leap: 'arc', leapWith: 1, breaches: { perHour: 2.4 }, breath: [90, 126], rare: 'S', name: '虎鯨', fine: 300, isProtected: true, move: 'school', react: 'flee',
     school: { n: [2, 4], sense: 110, sepR: 28, speed: 22, sep: 30, ali: 1.5, coh: 0.6, fear: 26, travel: 12, urge: 0.9, stay: 0 },
     prey: { keys: ['tuna', 'dolphin'], reach: 70, speed: 150, cd: [12, 20] } },
   { key: 'unicorn', name: '單角鼻魚', fine: 10, move: 'school', react: 'flee',
@@ -449,6 +450,11 @@ function toPx(s: SpeciesData): void {
   scale(s, 'fleeSpeed'); scale(s.attack, 'speed'); scale(s.shy, 'r'); scale(s.guard, 'r'); scale(s.prey, 'reach', 'speed', 'seek');
   scale(s.school, 'sense', 'sepR', 'speed', 'sep', 'fear', 'travel', 'alt');   // spawn 欄位不換：它是生成表的單位，由 sim/spawn.ts 換
 }
+/** 鯨魚隔幾秒跳一次：照真實的，但一局平均不少於 WHALE_LEAPS.min 次 */
+export function breachEvery(perHour = 0): [number, number] {
+  const mean = Math.min(WHALE_LEAPS.dive / WHALE_LEAPS.min, 3600 / perHour);
+  return [mean * (1 - WHALE_LEAPS.spread), mean * (1 + WHALE_LEAPS.spread)];
+}
 export const SP: Record<string, number> = {};
 export const SPECIES: Species[] = DATA.map((d, i) => {
   if (!ART[d.key]) throw new Error(`${d.key} 沒有圖（tools/art/creatures/）`);
@@ -462,6 +468,7 @@ export const SPECIES: Species[] = DATA.map((d, i) => {
   if (who === 'all') for (const L of looks) L.cocoon = true;
   else for (const id of who) { const L = looks.find(l => l.id === id); if (!L) throw new Error(`${s.key} 沒有 ${id} 這個樣子（sleep.json 的 cocoon.who）`); L.cocoon = true; }
   s.impact = IMPACTS[s.key];
+  if (s.breaches) s.leapEvery = breachEvery(s.breaches.perHour);
   if (s.gasp && looks.some(L => !L.blowhole)) throw new Error(`${s.key} 用肺呼吸，但有樣子沒標呼吸孔（圖檔的 blowhole）`);
   if (s.leap && !s.impact) throw new Error(`${s.key} 會跳，但 impacts.ts 沒有牠的落水資料`);
   if (DEPTHS[s.key]) { s.depth = DEPTHS[s.key]; if (s.spawn) { delete s.spawn.minY; delete s.spawn.maxY; } }   // 有深度資料的：以深度表為準，不再用各批自己寫的深度限制
