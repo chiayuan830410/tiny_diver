@@ -24,7 +24,7 @@ let inSchool = false, feeding = false;   // 魚群：整群的中心已經擲過
 /** 生成一隻生物（x、y：遊戲的像素）；位置不在牠常出現的深度（或會露出水面）就不放（回傳的那隻不會進到海裡） */
 function place(g: Game, P: Pick, x: number, y: number, init: Partial<Creature> = {}): Creature {
   const { s, L } = P;
-  const asleep = sleepsNow(g, s) && !feeding, spot = asleep ? sleepSpot(g, L, x) : null;
+  const asleep = sleepsNow(g, s) && !feeding, spot = !asleep ? null : s.burrow ? { x, y } : sleepSpot(g, L, x);   // 住在沙洞裡的睡在自己的洞裡
   if (asleep) {   // 夜潛：白天活動的魚睡在附近礁石的腳下，貼著底不動
     if (spot) { x = spot.x; y = spot.y; }
     init = { ...init, st: 'sleep', asleep: true, home: { x, y, r: 0 }, cruise: undefined, band: undefined, vx: 0, vy: 0 };

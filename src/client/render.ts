@@ -127,8 +127,8 @@ function drawBurrow(v: ViewCreature, L: Look, img: Sprite, x: number, y: number,
   const e = hideStep(D, hide, now);
   if (!hide && D.k === 0) return false;
   if (D.k < 1) {
-    const [left, top] = spriteAt(L, x, y, dir < 0 ? -1 : 1, cx, cy);
-    ctx.save(); ctx.beginPath(); ctx.rect(left, top, L.w, L.h); ctx.clip();
+    const [x0, top] = spriteAt(L, x, y, dir < 0 ? -1 : 1, cx, cy), left = x0 - (img.w * C - L.w) / 2;   // 左右搖的圖比原圖寬，中心一樣
+    ctx.save(); ctx.beginPath(); ctx.rect(left, top, img.w * C, L.h); ctx.clip();
     put(dir < 0 ? img.l : img.r, left, top + Math.round(e * L.h / C) * C);
     ctx.restore();
   }
@@ -157,7 +157,7 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
     if (x + vw < cx || x - vw > cx + W || y + vh < cy || y - vh > cy + H) continue;   // 整張圖都在畫面外才不畫（很長的鯨魚身體中心在畫面外，頭已經進來了）
     const body = wriggled(v, L, frames[0], now);
     if (S1.den && drawDen(v, L, body, x, y, cx, cy, now)) continue;
-    if (S1.burrow && drawBurrow(v, L, frames[0], x, y, cx, cy, now)) continue;
+    if (S1.burrow && drawBurrow(v, L, body, x, y, cx, cy, now)) continue;
     if (look === LOOK.HIDE) {
       if (sp === GEEL) { ctx.fillStyle = '#f3ecd2'; ctx.fillRect(Math.round(x) - cx, Math.round(y + L.hh) - C - cy, C, C); }   // 花園鰻縮進沙裡，只露一點頭
       else if (sp === CLAM) put(CLAM_SHUT.r, Math.round(x - CLAM_SHUT.w * C / 2) - cx, Math.round(y + L.hh - CLAM_SHUT.h * C) - cy);   // 硨磲貝闔起來
