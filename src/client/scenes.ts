@@ -101,39 +101,37 @@ function drawResultScene(now: number): void {
   pruneLabels(used);
 }
 
-/** 岸潛結算的沙灘（W：小畫布的寬，都是上一版的像素）：水邊、教練站哪裡；斜坡入水那一側每往右 1 格深 SLOPE 格 */
+/** 岸潛結算的沙灘（W：小畫布的寬，都是上一版的像素）：水邊、教練站哪裡（最裡面）；斜坡入水那一側每往右 1 格深 SLOPE 格 */
 const beachOf = (W: number): { edge: number; coach: number } => ({ edge: Math.round(W * 0.55), coach: Math.round(W * 0.07) });
 const SLOPE = 0.3;
-/** 第 i 個人上岸的路線（像素，身體中間的位置）：游到腰深的地方，再走到自己的位置 */
+/** 第 i 個人（0 是教練）上岸的路線（像素，身體中間的位置）：游到腰深的地方，再走到自己的位置 */
 function ashoreRoute(W: number, i: number): AshoreRoute {
   const { edge, coach } = beachOf(W);
-  return { off: edge * K + SHORE_WALK.waist / SLOPE, slot: (coach + 16 + i * 13) * K + DIVERS[0].waveCarry.w * C / 2 };
+  return { off: edge * K + SHORE_WALK.waist / SLOPE, slot: (coach + (i ? 3 + i * 13 : 0)) * K + DIVERS[0].waveCarry.w * C / 2 };
 }
 /** 上船、上岸的動畫演幾秒，之後才跳出結算 */
 export function sceneSecs(res: Result[]): number {
-  const n = res.filter(r => !r.out).length;
-  if (!n) return 1.2;
-  if (res[0].log.seed >= 0) return 0.4 + (n - 1) * 0.7 + 2.4;
-  return Math.max(...Array.from({ length: n }, (_, i) => ashoreSecs(i, ashoreRoute(lowSize().W, i)))) + ASHORE_WALK.stay;
+  const n = res.filter(r => !r.out).length, shore = (res[0]?.log.seed ?? 1) < 0;
+  if (!shore) return n ? 0.4 + (n - 1) * 0.7 + 2.4 : 1.2;
+  return Math.max(...Array.from({ length: n + 1 }, (_, i) => ashoreSecs(i, ashoreRoute(lowSize().W, i)))) + ASHORE_WALK.stay;
 }
-/** 岸潛的結算：有上岸的一個一個游到腰深、站起來脫蛙鞋、拿著走上沙灘站好；第一名戴皇冠；沒上岸的留在海裡漂 */
+/** 岸潛的結算：教練帶頭，有上岸的跟著一個一個游到腰深、站起來脫蛙鞋、拿著走上沙灘站好；第一名戴皇冠；沒上岸的留在海裡漂 */
 function drawShoreResult(W: number, H: number, t: number, ts: number, y0: number): void {
-  const { edge, coach: cxp } = beachOf(W), used = new Set<string>(), ashore = RES.res.filter(r => !r.out), left = RES.res.filter(r => r.out);
+  const { edge } = beachOf(W), used = new Set<string>(), ashore = RES.res.filter(r => !r.out), left = RES.res.filter(r => r.out);
   const landY = (x: number) => y0 - Math.min(14, Math.max(0, (edge - x) * 0.25)) + (x > edge ? Math.min(30, (x - edge) * SLOPE) : 0);   // 沙灘往左變高、往右沒入水裡
   for (let x = 0; x < W; x += 2) { const y = Math.round(landY(x)), dry = y0 + Math.round(dryLine(Math.round(x * K / C)) * C / K); ctx.fillStyle = '#c9b07a'; ctx.fillRect(x, y, 2, H - y); ctx.fillStyle = '#ecdcae'; ctx.fillRect(x, y, 2, Math.max(0, dry - y)); }   // 比水面高的那一層是乾的
   ctx.fillStyle = '#d8f3ff'; for (let x = edge; x < W; x += 4) ctx.fillRect(x, y0 + (Math.floor(x / 4 + t * 3) % 2), 4, 2);
   drawPalm(Math.round(W * 0.03), Math.round(landY(W * 0.03)), 44, 6, t); drawPalm(Math.round(W * 0.4), Math.round(landY(W * 0.4)), 36, -5, t); drawParasol(Math.round(W * 0.3), Math.round(landY(W * 0.3)));   // 熱帶沙灘
-  stand(COACH.waveCarry, cxp, Math.round(landY(cxp))); place(label('rc', '教練', '#ffd400'), cxp + 5, Math.round(landY(cxp)) - STAND_H - 7); used.add('rc');
-  ashore.forEach((r, i) => {
-    const p = walkAshore(i, ts, ashoreRoute(W, i)), P = DIVERS[r.ci], x = p.x / K, there = p.pose === 'there'; let y = landY(x), top = STAND_H;
-    used.add('r' + r.id);
+  [{ id: 'c', name: '教練', color: '#ffd400', P: COACH }, ...ashore.map(r => ({ id: r.id, name: r.name, color: COLORS[r.ci], P: DIVERS[r.ci] }))].forEach(({ id, name, color, P }, i) => {
+    const p = walkAshore(i, ts, ashoreRoute(W, i)), x = p.x / K, there = p.pose === 'there', first = i === 1; let y = landY(x), top = STAND_H;
+    used.add('r' + id);
     if (p.pose === 'swim') { y = y0 + 3; top = 0; swim(P.swim[Math.floor(t * 4) % 2], x, y, true); }
     else {
-      if (there && i === 0) y -= Math.round(Math.abs(Math.sin(t * 5)) * 3);   // 第一名開心地跳
+      if (there && first) y -= Math.round(Math.abs(Math.sin(t * 5)) * 3);   // 第一名開心地跳
       const s = p.pose === 'doff' ? P.don[p.frame] : p.pose === 'walk' ? P.walk[p.frame] : P.waveCarry;
-      stand(s, x - s.w * C / K / 2, y, there && i === 0, !there, y0);
+      stand(s, x - s.w * C / K / 2, y, there && first, !there, y0);
     }
-    place(label('r' + r.id, r.name, COLORS[r.ci]), x, y - top - (i === 0 ? 11 : 7));
+    place(label('r' + id, name, color), x, y - top - (first ? 11 : 7));
   });
   left.forEach((r, j) => {
     const x = edge + 60 + j * 20, y = y0 + 4 + ((Math.floor(t * 2) + j) % 2);
