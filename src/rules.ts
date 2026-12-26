@@ -101,6 +101,7 @@ export const COACH_BODY = {
   towY: o(3), towTop: o(4),  // 拖人：第一個人跟在教練下方多少；被拖的人最淺到水面下多少
   drop: [o(3), o(1), o(2)],  // 拖到岸邊放下：離教練左右多遠（第一個人）、每多一個人再遠多少、下方多少
   ashore: o(2),              // 離上岸的位置這麼近算到了
+  turn: 0.01,                // 教練和被他拖著的人，一拍往左右移動超過幾像素才把臉轉過去
 };
 export const DETOUR = { grid: o(4), back: o(200), ahead: o(240), v: 3, wait: 2, probe: o(1), top: o(2) };   // 找路繞過地形：格子大小、往後往前找多遠、照著路游的最高速（平常游速的幾倍）、找不到時隔幾秒再找、每格多看多大一塊、最淺到水面下多少
 export const SHOW = { up: o(40), ahead: [o(8), o(22)] as [number, number], behind: o(10), below: o(8), level: o(6), over: o(6), group: o(120), late: o(20), wait: o(40) };

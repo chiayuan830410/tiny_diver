@@ -1122,6 +1122,22 @@ test('教練：有一個人離太遠就開水推把全隊抓到一起，從最�
   g = lab(2); const [u, w] = [...g.divers.values()]; u.x = X0 - far + o(100); w.x = X0 + o(30); u.y = w.y = o(80); run(g, 1); assert.ok(!g.coach.round && !g.coach.chk, '沒人太遠就不抓');
 });
 
+test('被教練拖著的人臉朝實際移動的方向：教練掉頭、把整串往回推的時候也不倒退（規格第 2、6 節）', () => {
+  let moved = 0, turns = 0;
+  for (const [seed, night] of [[7, false], [33, false], [-21, true]] as const) {   // 船潛和岸潛：從海底帶隊到這一局結束，中間一直有人往兩邊游遠
+    const g = newGame([0, 1, 2].map(i => ({ id: 'P' + i, name: 'p', ci: i })), seed, night), ds = [...g.divers.values()]; g.noSpawn = true;
+    let dir = 0;
+    for (let t = 0; t < 450 && !g.over; t += DT) {
+      ds.forEach((d, i) => { if (!d.tow && d.lock <= 0) d.inp = { dx: g.time > 40 ? (i % 2 ? 1 : -1) : 0, dy: 0, k: 0 }; });
+      const was = ds.map(d => ({ x: d.x, tow: d.tow }));
+      stepGame(g, DT); g.ev.length = 0;
+      ds.forEach((d, i) => { const v = d.x - was[i].x; if (d.tow && Math.abs(v) > 0.05) { moved++; assert.equal(d.face, Math.sign(v), `種子 ${seed} 第 ${t.toFixed(1)} 秒，第 ${i + 1} 個人被帶著往${v > 0 ? '右' : '左'}`); } });
+      if (g.coach.tow?.length && g.coach.dir !== dir) { dir = g.coach.dir; turns++; }
+    }
+  }
+  assert.ok(moved > 500 && turns > 5, `有量到被拖著移動 ${moved} 拍、教練掉頭 ${turns} 次`);
+});
+
 test('上水面的路線是連續函式：換氣和每一種跳法，位置、速度、姿勢在每一拍之間都沒有突然的變化；走完回到原本的深度（大型鯨噴完一輪潛下去）和游動（規格 8.4）', async () => {
   const { beginBreath, beginLeap, tripPose, tripAt } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
   const { cruiseY } = await import('../dist/js/sim/patrol.js' + V) as typeof import('../src/sim/patrol.js');
