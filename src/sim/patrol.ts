@@ -70,8 +70,8 @@ export function lean(c: Creature, want: number, dt: number): void {
   const t = c.tilt ?? 0; c.tilt = t + clamp(clamp(want, -PATROL.steep, PATROL.steep) - t, -PATROL.turn * dt, PATROL.turn * dt);
 }
 
-/** 換氣要往哪邊、一共前進多遠，落下來才會還在這一片礁石上 [方向, 多遠]。far：照平常的速度這一趟會游多遠；至少要前進 PATROL.least 成，才不會倒退 */
-export function patrolLanding(c: Creature, far: number): [number, number][] {
-  const dir = c.cruise!.vx < 0 ? -1 : 1, least = PATROL.least * far;
+/** 換氣要往哪邊、一共前進多遠，落下來才會還在這一片礁石上 [方向, 多遠]。far：照平常的速度這一趟會游多遠；至少要前進 PATROL.least 成，才不會倒退；dir：現在朝哪邊 */
+export function patrolLanding(c: Creature, far: number, dir: number): [number, number][] {
+  const least = PATROL.least * far;
   return [dir, -dir].sort((a, b) => Number(roomTo(c, b) >= least) - Number(roomTo(c, a) >= least)).map(d => [d, clamp(roomTo(c, d), least, far)]);
 }

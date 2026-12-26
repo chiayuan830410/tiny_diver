@@ -42,7 +42,7 @@ export interface Blow { h: number; w: number; foot: number; lean?: number; dur: 
 /** 一輪換幾口氣（規格 8.4「一輪換幾口氣」，來源在 research/breathing/）。
  *  n：真實世界一輪幾次（平均抽，四捨五入）；shown：遊戲只做其中幾成（沒寫就是全部）；gap：兩次隔幾秒（從噴到噴，真實的秒數）；
  *  between：兩次之間不離開水面，在水面附近做什麼（rules.ts 的 BETWEEN_BREATHS）；沒寫的每一口都回到原本的深度再上來；
- *  dive：最後一次潛到這麼深（公尺，海的尺）；沒寫的回到原本待的地方（海龜是海床） */
+ *  dive：最後一次潛到這麼深（公尺，海的尺）；沒寫的回到原本待的地方（海龜是海床、海蛇是同一片礁石） */
 export interface Bout { n: [number, number]; shown?: number; gap: [number, number]; between?: keyof typeof BETWEEN_BREATHS; dive?: number }
 /** 換氣的秒數借近親的：大型鯨借大翅鯨、海豚科借瓶鼻海豚、海龜用綠蠵龜 */
 const WHALE = { air: 2.85, nose: 10, roll: true }, DOLPHIN = { air: 1, nose: 10, roll: true }, TURTLE = { air: 1.46, nose: 30 };
@@ -108,7 +108,7 @@ export interface Species {
   leap?: LeapKind;              // 會跳出水面，怎麼跳（身體怎麼動在 rules.ts 的 LEAPS；多高多遠照 impact 的出水資料算）
   impact?: Impact;              // 會跳的都有：體重、怎麼出水和落水（資料在 impacts.ts；路線由 sim/surfacing.ts 算、水花由 sim/impact.ts 算）
   gasp?: { air: number; nose: number; roll?: boolean };   // 用肺呼吸的都有，換一口氣的樣子：呼吸孔露出水面幾秒、抬頭幾度；roll：接著低頭拱背滑下去（鯨和海豚）
-  bout?: Bout;                  // 一輪換好幾口氣的（大型鯨、虎鯨、海龜）；沒有的每次只換一口
+  bout?: Bout;                  // 一輪換好幾口氣的（大型鯨、虎鯨、海龜、海蛇）；沒有的每次只換一口
   fluke?: number;               // 換完氣（一輪的最後一次）下潛時舉尾的機率
   leapWith?: number;            // 成群的：去跳的時候帶幾隻附近的同伴一起跳
   pec?: number;                 // 躍身時甩出來的長胸鰭，長度佔身長的比例
@@ -187,7 +187,7 @@ const DATA: SpeciesData[] = [
   { key: 'grouper', name: '棕點石斑魚', fine: 50, move: 'hover', react: 'flee',
     prey: { keys: ['domino', 'bait', 'glass', 'soldier', 'sgt', 'crab', 'lobster'], reach: 19.8, speed: 105, cd: [8, 14] } },
   { key: 'lobster', name: '雜色龍蝦', fine: 30, move: 'still', react: 'hide', hideT: 5 },
-  { key: 'snake', undulate: KRAIT, gasp: { air: 1.5, nose: 30 }, breath: [70, 110], name: '黃唇青斑海蛇', fine: 0, move: 'cruise', patrol: { v: 0.15, leg: [1.8, 4.3], probe: [3, 7] }, react: 'stay', bite: { p: 0.05, cost: 100, text: '被海蛇咬' },
+  { key: 'snake', undulate: KRAIT, bout: { n: [0.6, 3.4], gap: [3.5, 5], between: 'head' }, gasp: { air: 1.5, nose: 30 }, breath: [70, 110], name: '黃唇青斑海蛇', fine: 0, move: 'cruise', patrol: { v: 0.15, leg: [1.8, 4.3], probe: [3, 7] }, react: 'stay', bite: { p: 0.05, cost: 100, text: '被海蛇咬' },
     prey: { keys: ['geel'], reach: 33, speed: 60, cd: [12, 20] } },
   { key: 'whale', breath: [40, 70], skim: true, rare: 'A', name: '鯨鯊', fine: 300, isProtected: true, move: 'cruise', react: 'stay' },
   { key: 'bat', name: '尖翅燕魚', fine: 20, move: 'hover', react: 'flee' },

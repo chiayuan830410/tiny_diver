@@ -1488,7 +1488,7 @@ function boutsOf(key: string, seed: number, dir: number, secs: number) {
   return { rounds: rounds.slice(1, -1), dives, jumps };   // 第一輪可能是遇到時已經在中間的、最後一輪還沒噴完：都不算
 }
 test('一輪換幾口氣、隔幾秒、潛多久、潛多深、舉不舉尾，都照資料（規格 8.4「一輪換幾口氣」）', () => {
-  assert.deepEqual(SPECIES.filter(s => s.bout).map(s => s.key).sort(), ['bluewhale', 'hawksbill', 'humpback', 'orca', 'sperm', 'turtle']);
+  assert.deepEqual(SPECIES.filter(s => s.bout).map(s => s.key).sort(), ['bluewhale', 'hawksbill', 'humpback', 'orca', 'snake', 'sperm', 'turtle']);
   for (const s of SPECIES) if (s.bout && s.blow) for (const [seed, dir] of [[7, 1], [7, -1], [-7, 1]] as const) {   // 船潛往右、往左，岸潛
     const { rounds, dives, jumps } = boutsOf(s.key, seed, dir, 1500), b = s.bout, k = b.shown ?? 1, name = `${s.name} ${seed} ${dir}`, lo = Math.round(b.n[0] * k), hi = Math.round(b.n[1] * k);
     assert.ok(rounds.length >= 4, name + '：量到 ' + rounds.length + ' 輪');
@@ -1941,6 +1941,31 @@ test('黃唇青斑海蛇沿著礁石來回找吃的：永遠頭朝前、探洞�
     assert.ok(breaths >= 4, name + '：換氣 ' + breaths); assert.ok(probes >= 8 && turns >= 4, `${name}：探 ${probes} 個洞、掉頭 ${turns} 次`); assert.ok(off / n < 0.03, name + '：離開這一片礁石的時間 ' + off / n);
     assert.ok(farR - farL > (w.x1 - w.x0) * 0.8, name + '：整片礁石都游到'); assert.ok(swum / (n * DT) > v * 0.6, `${name}：平均每秒 ${(swum / (n * DT)).toFixed(1)} 像素，大部分時間在游`);
   }
+});
+test('黃唇青斑海蛇一次上來換 1～3 口：隔幾秒照資料，中間身體在水面下、不掉頭，換完落在同一片礁石上；加入的人看到一樣多口（規格 8.4「一輪換幾口氣」）', async () => {
+  const { reefRange, cruiseY } = await import('../dist/js/sim/patrol.js' + V) as typeof import('../src/sim/patrol.js'), { holeAt } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
+  const { blowholeOf } = await import('../dist/js/sim/pose.js' + V) as typeof import('../src/sim/pose.js');
+  const { facing } = await import('../dist/js/sim/creatures.js' + V) as typeof import('../src/sim/creatures.js');
+  const s = SPECIES[SP.snake], b = s.bout!, seen = [0, 0, 0, 0];
+  for (const seed of [7, 12, -7, -12]) {
+    const g = mk(1, seed), d = me(g); let x = 0; for (let i = 12; !x; i++) if (reefRange(g, s, i * R.CELL)) x = i * R.CELL;
+    const c = addCreature(g, 'snake', x, cruiseY(g, s, x)), w = c.patrol!, name = `海蛇 ${seed}`; assert.equal(c.left, undefined, '遇到的時候在礁石上，不在一輪中間');
+    let round: number[] = [], up = false, shown = 0, seenUp = false, turns = 0;
+    for (let i = 0; i < 1500 * 30; i++) {
+      g.ph = PH.BOTTOM; d.x = g.coach.x = c.x - o(120); d.y = o(100); const f = facing(c), was = c.st; stepGame(g, DT);
+      const out = c.trip?.kind === 'breath' && holeAt(c.trip, c.trip.t)[1] < 0; if (out && !up) round.push(g.time); up = out;
+      const row = snapFor(g, makeSnap(g), 'P0').cr.find(q => q[0] === c.id)!, drawn = c.st === 'surface' && (row[3] ?? 0) + blowholeOf(s.looks[0], [((row[7] as number | undefined) ?? 0) / 100, 1, 0])![1] < -1; if (drawn && !seenUp) shown++; seenUp = drawn; g.ev = [];
+      if (was === 'surface' && facing(c) !== f) turns++;
+      if (round.length && c.st === 'surface' && c.trip?.kind === 'breath' && c.trip.left) assert.ok(c.y < R.CREATURE_PXM * 0.5, name + '：兩口中間留在水面附近 ' + c.y);
+      if (c.st === 'surface' || !round.length) continue;
+      seen[round.length]++; assert.equal(shown, round.length, name + '：加入的人看到一樣多口');
+      for (let k = 1; k < round.length; k++) { const gap = round[k] - round[k - 1]; assert.ok(gap > b.gap[0] - 0.1 && gap < b.gap[1] + 0.1, `${name}：隔 ${gap.toFixed(2)} 秒，應該 ${b.gap}`); }
+      assert.ok(c.x > w.x0 - s.hw && c.x < w.x1 + s.hw, `${name}：落在同一片礁石上 ${[w.x0, c.x, w.x1].map(Math.round)}`); assert.ok(Math.abs(c.y - cruiseY(g, c, c.x)) < R.PATROL.over + o(8), name + '：落在平常游的高度');
+      round = []; shown = 0;
+    }
+    assert.equal(turns, 0, name + '：換氣換到一半不掉頭');
+  }
+  const n = seen[1] + seen[2] + seen[3]; assert.equal(seen.length, 4, '最多 3 口'); assert.ok(n >= 40 && Math.min(seen[1], seen[2], seen[3]) / n > 0.2, '1、2、3 口差不多一樣多：' + seen);
 });
 test('海蛇來回的時候照樣咬附近的花園鰻，咬完游回那一片礁石；教練照樣會停下來介紹牠（規格 8.4「沿著礁石來回」）', async () => {
   const { reefRange, cruiseY } = await import('../dist/js/sim/patrol.js' + V) as typeof import('../src/sim/patrol.js');
