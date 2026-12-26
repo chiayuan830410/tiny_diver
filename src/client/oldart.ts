@@ -32,6 +32,8 @@ export function coachWading(): WalkPose | null {
   const w = S.seed < 0 && S.ph === PH.ENTRY ? walkInPose(coachWalkIn(S.seed), Math.min(S.coach.rx, S.coach.x)) : null;
   return w?.pose === 'swim' ? null : w;
 }
+/** 教練還站著：岸潛還沒開始游，或船潛還在甲板上、跨出去還沒碰到水（跟潛水員同一個高度） */
+export const coachStanding = (): boolean => S.seed < 0 ? !!coachWading() : S.ph === PH.ENTRY && S.coach.ry < 2 * K;
 /** 還站著：在甲板上，或岸潛還沒開始游（在沙灘上、走進水裡、穿蛙鞋） */
 export const standing = (d: ViewDiver): boolean => S.seed < 0 ? (wading(d)?.pose ?? 'swim') !== 'swim' : d.state === 2 && d.ry < 2 * K;
 /** 來接人的船現在在哪（船的左邊） */
@@ -80,7 +82,7 @@ export function drawNight(cx: number, cy: number, t: number): void {
     n.fillStyle = g; n.beginPath(); n.moveTo(x, y - 2); n.lineTo(x + f * len, y + dn - len * Math.tan(half)); n.lineTo(x + f * len, y + dn + len * Math.tan(half)); n.lineTo(x, y + 2); n.closePath(); n.fill();
   };
   const cf = (c.st === 2 ? -1 : 1) * c.dir;
-  if (!coachWading()) beam(c.rx - cx + cf * 7, c.ry - cy, cf, VIS_R / K, VIS_ANG);
+  if (!coachStanding()) beam(c.rx - cx + cf * 7, c.ry - cy, cf, VIS_R / K, VIS_ANG);
   glow(c.rx - cx, c.ry - cy, 18);   // 教練的手電筒就是他看得到的範圍
   for (const d0 of S.divers.values()) { const d = { rx: d0.rx / K, ry: (d0.ry - bodyLift(d0.rx, d0.ry, DIVER_HW, 0)) / K, face: d0.face }; if (standing(d0)) { glow(d.rx - cx, d.ry - cy, 12, 0.8); continue; } beam(d.rx - cx + d.face * 6, d.ry - cy, d.face, NIGHT_BEAM / K, NIGHT_HALF); glow(d.rx - cx, d.ry - cy, 15); }
   const flick = 1 + Math.sin(t * 9) * 0.06 + Math.sin(t * 23) * 0.04;
