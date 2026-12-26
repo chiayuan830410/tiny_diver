@@ -10,7 +10,7 @@ import { randIn, r1, hash, clamp } from '../util.js';
 import { Game, Diver, PH, Player, Result } from './types.js';
 import { coachDist, coachGo, chasing, mustering } from './coach.js';
 import { feedArrivals } from './spawn.js';
-import { walkIn, walkInX } from './shorewalk.js';
+import { walkIn, walkInX, coachWalkIn, coachWalkInY } from './shorewalk.js';
 
 /** 船潛：第 i 個人站在甲板上的位置（岸潛在沙灘上排隊的位置在 shorewalk.ts） */
 export const deckX = (i: number): number => BOAT_X + DECK_LINE.x0 + i * DECK_LINE.gap;
@@ -42,11 +42,18 @@ export function stepEntry(g: Game, d: Diver, i: number, dt: number): void {
   if (d.lock <= 0) g.ev.push(['s', d.id, r1(d.x), r1(d.y)]);
 }
 
+/** 岸潛：教練帶頭走進水裡，跟潛水員同一套走法；開始游之後浮在水面下一點，游到大家前面等 */
+function stepCoachWalkIn(g: Game): void {
+  const c = g.coach, w = coachWalkIn(g.seed), was = c.x;
+  c.x = walkInX(w, g.pt); c.y = coachWalkInY(g.seed, c.x);
+  if (was < w.swim && c.x >= w.swim) g.ev.push(['s', 'coach', r1(c.x), WATER_Y]);
+}
+
 export function stepDive(g: Game, dt: number): void {
   const c = g.coach;
   if (g.ph === PH.ENTRY) {   // 教練先入水、下到海底；到了海底才開始算海底時間
     g.pt += dt;
-    if (g.seed < 0) { if ([...g.divers.values()].every(d => d.lock <= 0)) g.ph = PH.BOTTOM; }   // 岸潛：等大家都可以操作了
+    if (g.seed < 0) { stepCoachWalkIn(g); if ([...g.divers.values()].every(d => d.lock <= 0)) g.ph = PH.BOTTOM; }   // 岸潛：等大家都可以操作了（教練比第一個潛水員早到）
     else if (g.pt > ENTRY_T) { c.y = Math.min(coachY(g.seed, 0), c.y + COACH_DESCENT * dt); if (c.y >= coachY(g.seed, 0)) g.ph = PH.BOTTOM; }
   } else if (g.ph === PH.BOTTOM) {
     // 不定時集合：搖鈴 → 10 秒後開始 → 集合 3 秒

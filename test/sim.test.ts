@@ -860,7 +860,7 @@ test('岸潛：走進水裡 → 下潛 126 秒（200→130 bar）→ 回頭 → 
   let n = 0, sky: Record<string, number> = {}, out: Record<string, number> = {}, nOut = 0, nD = 0, rock: Record<string, number> = {}, pinned = 0, schoolN = 0, coachRock = 0;
   for (const seed of [-3, -21, -77]) {
     const g = newGame([{ id: 'P0', name: 'a', ci: 0 }, { id: 'P1', name: 'b', ci: 1 }], seed);
-    assert.ok(g.coach.x > 0 && groundY(seed, g.coach.x) > g.coach.y, '教練一開始在水裡');
+    assert.ok(g.coach.x > Math.max(...[...g.divers.values()].map(d => d.x)) && g.coach.x < 0, '教練一開始站在沙灘上，排在大家前面');
     let t = 0, turn = 0, maxY = 0, tB = -1, tTurn = -1, tBoat = -1, airTurn = 0, dirTurn = 0; const ph: number[] = [];
     while (!g.over && t < 400) {
       for (const d of g.divers.values()) if (d.lock <= 0) { d.x = g.coach.x - o(14); d.y = Math.min(g.coach.y + o(2), groundY(seed, d.x) - 4); }
@@ -2798,7 +2798,7 @@ test('岸潛走進水裡：拿著蛙鞋往前走 → 水深 1.0～1.2 公尺站�
   }
   assert.ok(Ts[0] > Ts[1] && Ts[1] > Ts[2] && Ts[0] < 8 && Ts[2] > 4, '坡度越緩走越久：' + Ts.map(t => t.toFixed(1)));
   const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], -7); g.noSpawn = true; let n = 0;
-  while (g.ph === PH.ENTRY) { stepGame(g, DT); for (const e of evs(g, 's')) { n++; assert.ok(Math.abs(+e[2] - walkIn(-7, 0).swim) < 15 && e[3] === 0, '水花在開始游的地方、在水面上'); } g.ev.length = 0; }
+  while (g.ph === PH.ENTRY) { stepGame(g, DT); for (const e of evs(g, 's').filter(e => e[1] === 'P0')) { n++; assert.ok(Math.abs(+e[2] - walkIn(-7, 0).swim) < 15 && e[3] === 0, '水花在開始游的地方、在水面上'); } g.ev.length = 0; }
   assert.equal(n, 1, '一個人一次水花');
 });
 
@@ -2813,5 +2813,27 @@ test('岸潛走路的圖：約 1.7 公尺高、每張最多 10 種顏色、每�
     if (name === 'waveCarry') continue;
     assert.equal(rows.length, D.walk[0].rows.length); assert.equal(rows[0].length, D.walk[0].rows[0].length);
     assert.ok(Math.abs(high(rows) * R.ART_CELL / R.PXM - R.DIVER_M) < 0.05, `${name} 高 ${(high(rows) * R.ART_CELL / R.PXM).toFixed(2)} 公尺`);
+  }
+});
+
+test('岸潛教練先走進水裡：排在最前面、第一個動身，跟潛水員一樣走到胸口深站著穿蛙鞋才游，一路在大家前面；這一段不回頭看，海底時間照樣從最後一個人可以操作開始算（規格 3b「走進水裡」）', async () => {
+  const { coachWalkIn, walkInPose } = await import('../dist/js/sim/shorewalk.js' + V) as typeof import('../src/sim/shorewalk.js');
+  for (const seed of [-703, -7, -95]) for (const n of [1, 6]) {
+    const g = newGame(Array.from({ length: n }, (_, i) => ({ id: 'P' + i, name: 'p', ci: i })), seed), c = g.coach, w = coachWalkIn(seed), seq: string[] = []; g.noSpawn = true;
+    const wet = new Map<string, number>(); let lockLast = 0;
+    assert.ok(Math.abs(sandY(seed, w.don) / R.PXM - 1.2) < 1e-9, '在胸口深穿蛙鞋');
+    while (g.ph === PH.ENTRY) {
+      const was = c.x; stepGame(g, DT);
+      const [x, y, st, , dir] = makeSnap(g).c.slice(), p = walkInPose(w, x).pose;
+      if (seq[seq.length - 1] !== p) seq.push(p);
+      assert.ok(c.x >= was && dir === 1, '一路往前、臉朝海'); assert.ok([...g.divers.values()].every(d => d.x < c.x), '一直在大家前面');
+      if (p === 'walk' || p === 'don') { assert.ok(Math.abs(y - (sandY(seed, c.x) - R.STAND_FEET)) < 1, '腳踩在沙上'); assert.equal(st, 0, '還沒開始看人'); }
+      if (p === 'swim') assert.ok(!solidAt(seed, c.x, c.y, R.COACH_HW, R.COACH_HH) || x < w.swim + 60, '游在水裡');
+      for (const [id, q] of [['coach', c], ...[...g.divers.values()].map(d => [d.id, d] as const)] as const) if (q.x > 0 && !wet.has(id)) wet.set(id, g.time);
+      lockLast = Math.max(...[...g.divers.values()].map(d => d.lock));
+    }
+    assert.deepEqual(seq, ['walk', 'don', 'swim'], '一開局就動身');
+    assert.equal([...wet.keys()][0], 'coach', '教練第一個碰到水'); assert.ok(wet.get('P0')! - wet.get('coach')! > 0.5, '比第一個潛水員早 ' + (wet.get('P0')! - wet.get('coach')!).toFixed(2) + ' 秒');
+    assert.ok(lockLast <= 0 && Math.abs(c.x - w.end) < 10, '開始算海底時間時，教練已經游到大家前面'); assert.ok(g.air === R.AIR_START, '還沒開始用氣');
   }
 });
