@@ -2743,16 +2743,20 @@ test('斜光只有白天有；遠方礁石的剪影：岸潛水淺的那幾局�
   assert.ok(night[12 * W * 4 + 2] < SEA_COLORS[0][2] * 0.7, '晚上的海比較暗');
 });
 
-test('自動播放的移動臉都朝移動的方向：岸潛走進水裡朝海（客人收到的也是）、結算走上岸朝岸上、選單的教練來回游（規格第 2、3b 節）', async () => {
-  const { walkAshore, menuSwim } = await import('../dist/js/client/scenepath.js' + V) as typeof import('../src/client/scenepath.js');
-  for (let i = 0; i < 6; i++) {
-    let last = walkAshore(i, 0, 1000, 100), walked = 0;
-    for (let ts = 0; ts < 8; ts += DT) {
-      const p = walkAshore(i, ts, 1000, 100);
-      if (p.x < last.x && !p.there) { walked++; assert.ok(p.left, `第 ${i + 1} 個人第 ${ts.toFixed(1)} 秒往岸上走，臉要朝左`); }
+test('自動播放的移動臉都朝移動的方向：岸潛走進水裡朝海（客人收到的也是）、結算游到腰深脫蛙鞋再走上岸、一路朝岸上、選單的教練來回游（規格第 2、3b 節）', async () => {
+  const { walkAshore, ashoreSecs, menuSwim } = await import('../dist/js/client/scenepath.js' + V) as typeof import('../src/client/scenepath.js');
+  for (let i = 0; i < 6; i++) {   // 站定之前畫面都畫朝左的（scenes.ts），所以站定之前不能往右
+    const r = { off: 1000, slot: 100 }, seq: string[] = [], frames = new Set<number>(); let last = walkAshore(i, 0, r);
+    for (let ts = 0; ts < 12; ts += DT) {
+      const p = walkAshore(i, ts, r);
+      assert.ok(p.x <= last.x + 1e-9 && last.x - p.x < R.ASHORE_WALK.speed * DT + 1, `第 ${i + 1} 個人第 ${ts.toFixed(1)} 秒從 ${last.x} 到 ${p.x}`);
+      if (p.pose === 'swim') assert.ok(p.x >= r.off, '腰深以外用游的'); if (p.pose === 'doff') assert.equal(p.x, r.off, '站在腰深的地方脫蛙鞋');
+      if (p.pose === 'walk') frames.add(p.frame);
+      if (seq[seq.length - 1] !== p.pose) seq.push(p.pose);
+      if (p.pose === 'there') assert.ok(ts > ashoreSecs(i, r) - DT); else assert.ok(ts < ashoreSecs(i, r) + DT, '算得出幾秒後站定');
       last = p;
     }
-    assert.ok(walked > 20 && last.there && last.x === 100 && !last.left, '走到自己的位置，站定後面向海');
+    assert.deepEqual(seq, ['swim', 'doff', 'walk', 'there']); assert.equal(last.x, r.slot, '走到自己的位置'); assert.equal(frames.size, 4, '走路四格都輪到');
   }
   for (let t = 0, n = 0; t < 13; t += DT) { const v = menuSwim(t + 0.001).dx - menuSwim(t).dx; if (Math.abs(v) > 1e-4) { n++; assert.equal(menuSwim(t).left, v < 0, `選單的教練第 ${t.toFixed(1)} 秒`); } if (t > 12.9) assert.ok(n > 300); }
   const g = newGame([{ id: 'P0', name: 'a', ci: 0 }, { id: 'P1', name: 'b', ci: 1 }], -7), at = new Map<string, number>(); let steps = 0;

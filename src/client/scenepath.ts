@@ -1,10 +1,20 @@
-// 選單和結算畫面裡的人這一刻在哪、臉朝哪邊。跟畫圖分開，才能在 Node 直接測「臉朝移動的方向」；房主和加入的人用同一份，所以看到的一樣。
-import { ASHORE_WALK as W } from '../rules.js';
+// 選單和結算畫面裡的人這一刻在哪、臉朝哪邊、什麼姿勢。跟畫圖分開，才能在 Node 直接測「臉朝移動的方向」；房主和加入的人用同一份，所以看到的一樣。
+import { ASHORE_WALK as W, DIVER_SPEED } from '../rules.js';
+import { stepFrame } from '../sim/shorewalk.js';
 
-/** 岸潛結算：第 i 個上岸的人在結算開始 ts 秒後，從水裡（from）往自己的位置（slot）走到哪。there：站定了 */
-export function walkAshore(i: number, ts: number, from: number, slot: number): { x: number; there: boolean; left: boolean } {
-  const w = Math.min(1, Math.max(0, ts - W.wait - i * W.gap) / W.walk), there = w >= 1;
-  return { x: from + (slot - from) * w, there, left: !there };   // 還沒走到都朝左：岸在左邊
+/** 一個人上岸的路線（像素，岸在左邊）。off：腰深，站起來脫蛙鞋的地方；slot：沙灘上自己的位置 */
+export interface AshoreRoute { off: number; slot: number }
+/** pose：swim 游、doff 站著脫蛙鞋、walk 拿著蛙鞋走、there 站定了；frame：那個姿勢的第幾格 */
+export interface Ashore { x: number; pose: 'swim' | 'doff' | 'walk' | 'there'; frame: number }
+/** 岸潛結算：第 i 個上岸的人在結算開始 ts 秒後走到哪。一開始就在往岸邊游，一個接一個到腰深的地方。站定之前都朝左（岸上） */
+export function walkAshore(i: number, ts: number, r: AshoreRoute): Ashore {
+  const t = ts - W.wait - i * W.gap;   // 到腰深之後幾秒
+  if (t < 0) return { x: r.off - t * DIVER_SPEED, pose: 'swim', frame: 0 };
+  if (t < W.doffT) return { x: r.off, pose: 'doff', frame: t < W.doffT / 2 ? 1 : 0 };   // 穿的那兩格倒過來放
+  const walked = (t - W.doffT) * W.speed, x = r.off - walked;
+  return x > r.slot ? { x, pose: 'walk', frame: stepFrame(walked) } : { x: r.slot, pose: 'there', frame: 0 };
 }
+/** 第 i 個人在結算開始幾秒後站定 */
+export const ashoreSecs = (i: number, r: AshoreRoute): number => W.wait + i * W.gap + W.doffT + (r.off - r.slot) / W.speed;
 /** 選單背景的教練左右來回游：t 秒時離中間多遠 */
 export const menuSwim = (t: number): { dx: number; left: boolean } => ({ dx: Math.sin(t) * 30, left: Math.cos(t) < 0 });

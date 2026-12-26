@@ -1,26 +1,27 @@
 // 不在潛水時的背景：選單（教練游來游去）和結算（大家爬上船）。
 // 背景（天空、海、船、沙灘）還沒照新的解析度重畫：這個檔裡的座標是上一版的像素，背景畫在 oldart.ts 的小畫布上再放大；人是新畫的圖，先記下位置，背景貼上去之後才畫。
-import { COLORS, ART_CELL as C } from '../rules.js';
+import { COLORS, ART_CELL as C, ASHORE_WALK, SHORE_WALK } from '../rules.js';
 import { Result } from '../sim/types.js';
 import { ctx as screen, view, label, place as placePx, pruneLabels, clearLabels, mix, beginFrame } from './view.js';
-import { COACH, DIVERS, CROWN, AT, Sprite } from './sprites.js';
+import { COACH, DIVERS, CROWN, AT, Sprite, waded } from './sprites.js';
 import { K, ctx, openLow, blitLow, drawPalm, drawParasol } from './oldart.js';
 import { dryLine } from './seascape.js';
-import { menuSwim, walkAshore } from './scenepath.js';
+import { menuSwim, walkAshore, ashoreSecs, AshoreRoute } from './scenepath.js';
 
 /** 上一版站著的人有多高（像素）：爬梯子、名字的位置還是照這個高度排的 */
 const STAND_H = 10;
-/** 這一格要畫的人：img 哪一張圖；(x, y) 上一版的像素；feet = 站著的（x 是左邊、y 是腳底），不然是游泳的（圖的中心）；crown 戴皇冠 */
-interface Who { img: HTMLCanvasElement; s: Sprite; x: number; y: number; feet: boolean; crown?: boolean }
+/** 這一格要畫的人：img 哪一張圖；(x, y) 上一版的像素；feet = 站著的（x 是左邊、y 是腳底），不然是游泳的（圖的中心）；crown 戴皇冠；sea：站在水裡的，水面在哪個高度 */
+interface Who { img: HTMLCanvasElement; s: Sprite; x: number; y: number; feet: boolean; crown?: boolean; sea?: number }
 const people: Who[] = [];
 /** 圖都是朝右的：往左走要傳 left，不然會倒退。皇冠只有站定（朝右）的時候戴 */
-const stand = (s: Sprite, x: number, y: number, crown = false, left = false): void => { people.push({ img: left ? s.l : s.r, s, x, y, feet: true, crown }); };
+const stand = (s: Sprite, x: number, y: number, crown = false, left = false, sea?: number): void => { people.push({ img: left ? s.l : s.r, s, x, y, feet: true, crown, sea }); };
 const swim = (s: Sprite, x: number, y: number, left = false): void => { people.push({ img: left ? s.l : s.r, s, x, y, feet: false }); };
 function drawPeople(): void {
   screen.imageSmoothingEnabled = false;
   for (const p of people) {
     const w = p.s.w * C, h = p.s.h * C, left = Math.round(p.feet ? p.x * K : p.x * K - w / 2), top = Math.round(p.feet ? p.y * K - h : p.y * K - h / 2);
-    screen.drawImage(p.img, left, top, w, h);
+    const line = p.sea === undefined ? p.s.h : Math.max(0, Math.round((p.sea * K - top) / C));   // 從圖的第幾列開始在水裡
+    screen.drawImage(line < p.s.h ? waded(p.img, line, !!RES.res[0]?.log.night) : p.img, left, top, w, h);
     if (p.crown) screen.drawImage(CROWN.r, left + AT.crownWave[0] * C, top + AT.crownWave[1] * C, CROWN.w * C, CROWN.h * C);
   }
   people.length = 0;
@@ -100,20 +101,39 @@ function drawResultScene(now: number): void {
   pruneLabels(used);
 }
 
-/** 岸潛的結算：有上岸的一個一個從水裡走上沙灘站好；第一名戴皇冠；沒上岸的留在海裡漂 */
+/** 岸潛結算的沙灘（W：小畫布的寬，都是上一版的像素）：水邊、教練站哪裡；斜坡入水那一側每往右 1 格深 SLOPE 格 */
+const beachOf = (W: number): { edge: number; coach: number } => ({ edge: Math.round(W * 0.55), coach: Math.round(W * 0.07) });
+const SLOPE = 0.3;
+/** 第 i 個人上岸的路線（像素，身體中間的位置）：游到腰深的地方，再走到自己的位置 */
+function ashoreRoute(W: number, i: number): AshoreRoute {
+  const { edge, coach } = beachOf(W);
+  return { off: edge * K + SHORE_WALK.waist / SLOPE, slot: (coach + 16 + i * 13) * K + DIVERS[0].waveCarry.w * C / 2 };
+}
+/** 上船、上岸的動畫演幾秒，之後才跳出結算 */
+export function sceneSecs(res: Result[]): number {
+  const n = res.filter(r => !r.out).length;
+  if (!n) return 1.2;
+  if (res[0].log.seed >= 0) return 0.4 + (n - 1) * 0.7 + 2.4;
+  return Math.max(...Array.from({ length: n }, (_, i) => ashoreSecs(i, ashoreRoute(lowSize().W, i)))) + ASHORE_WALK.stay;
+}
+/** 岸潛的結算：有上岸的一個一個游到腰深、站起來脫蛙鞋、拿著走上沙灘站好；第一名戴皇冠；沒上岸的留在海裡漂 */
 function drawShoreResult(W: number, H: number, t: number, ts: number, y0: number): void {
-  const edge = Math.round(W * 0.55), used = new Set<string>(), ashore = RES.res.filter(r => !r.out), left = RES.res.filter(r => r.out);
-  const landY = (x: number) => y0 - Math.min(14, Math.max(0, (edge - x) * 0.25)) + (x > edge ? Math.min(30, (x - edge) * 0.3) : 0);   // 沙灘往左變高、往右沒入水裡
+  const { edge, coach: cxp } = beachOf(W), used = new Set<string>(), ashore = RES.res.filter(r => !r.out), left = RES.res.filter(r => r.out);
+  const landY = (x: number) => y0 - Math.min(14, Math.max(0, (edge - x) * 0.25)) + (x > edge ? Math.min(30, (x - edge) * SLOPE) : 0);   // 沙灘往左變高、往右沒入水裡
   for (let x = 0; x < W; x += 2) { const y = Math.round(landY(x)), dry = y0 + Math.round(dryLine(Math.round(x * K / C)) * C / K); ctx.fillStyle = '#c9b07a'; ctx.fillRect(x, y, 2, H - y); ctx.fillStyle = '#ecdcae'; ctx.fillRect(x, y, 2, Math.max(0, dry - y)); }   // 比水面高的那一層是乾的
   ctx.fillStyle = '#d8f3ff'; for (let x = edge; x < W; x += 4) ctx.fillRect(x, y0 + (Math.floor(x / 4 + t * 3) % 2), 4, 2);
   drawPalm(Math.round(W * 0.03), Math.round(landY(W * 0.03)), 44, 6, t); drawPalm(Math.round(W * 0.4), Math.round(landY(W * 0.4)), 36, -5, t); drawParasol(Math.round(W * 0.3), Math.round(landY(W * 0.3)));   // 熱帶沙灘
-  const cxp = Math.round(W * 0.07);
-  stand(COACH.wave, cxp, Math.round(landY(cxp))); place(label('rc', '教練', '#ffd400'), cxp + 5, Math.round(landY(cxp)) - STAND_H - 7); used.add('rc');
+  stand(COACH.waveCarry, cxp, Math.round(landY(cxp))); place(label('rc', '教練', '#ffd400'), cxp + 5, Math.round(landY(cxp)) - STAND_H - 7); used.add('rc');
   ashore.forEach((r, i) => {
-    const st = { h: STAND_H }, p = walkAshore(i, ts, edge + 20, cxp + 16 + i * 13), x = Math.round(p.x); let y = Math.round(landY(x));
-    if (p.there && i === 0) y -= Math.round(Math.abs(Math.sin(t * 5)) * 3);   // 第一名開心地跳
-    stand(DIVERS[r.ci].wave, x, y, i === 0 && p.there, p.left);
-    place(label('r' + r.id, r.name, COLORS[r.ci]), x + 5, y - st.h - (i === 0 ? 11 : 7)); used.add('r' + r.id);
+    const p = walkAshore(i, ts, ashoreRoute(W, i)), P = DIVERS[r.ci], x = p.x / K, there = p.pose === 'there'; let y = landY(x), top = STAND_H;
+    used.add('r' + r.id);
+    if (p.pose === 'swim') { y = y0 + 3; top = 0; swim(P.swim[Math.floor(t * 4) % 2], x, y, true); }
+    else {
+      if (there && i === 0) y -= Math.round(Math.abs(Math.sin(t * 5)) * 3);   // 第一名開心地跳
+      const s = p.pose === 'doff' ? P.don[p.frame] : p.pose === 'walk' ? P.walk[p.frame] : P.waveCarry;
+      stand(s, x - s.w * C / K / 2, y, there && i === 0, !there, y0);
+    }
+    place(label('r' + r.id, r.name, COLORS[r.ci]), x, y - top - (i === 0 ? 11 : 7));
   });
   left.forEach((r, j) => {
     const x = edge + 60 + j * 20, y = y0 + 4 + ((Math.floor(t * 2) + j) % 2);

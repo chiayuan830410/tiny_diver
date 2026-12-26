@@ -10,7 +10,7 @@ import { sfx, stopBoat, stopDpvMusic } from './audio.js';
 import { clearLabels, resize } from './view.js';
 import { lookSprites } from './sprites.js';
 import { REPRESENTATIVE } from '../sim/looks.js';
-import { RES } from './scenes.js';
+import { RES, sceneSecs } from './scenes.js';
 
 type Screen = 'scrMenu' | 'scrLobby' | 'scrResult' | null;
 
@@ -279,10 +279,10 @@ export function showResults(res: Result[], isHost: boolean, code: string): void 
   if (S.on) sfx.horn();
   S.on = false; stopBoat(); stopDpvMusic(); clearLabels();
   RES.res = res; RES.t0 = performance.now(); RES.on = true;
-  // 先播上船動畫，大家都上船了才跳出結算
+  // 先播上船（上岸）動畫，大家都站好了才跳出結算
   $('panel').classList.add('hidden'); $('hud').classList.add('hidden'); $('btnSnd').classList.add('hidden'); updateTouchUI();
-  const aboard = res.filter(r => !r.out).length, wait = aboard ? 400 + (aboard - 1) * 700 + 2400 : 1200, t0 = RES.t0;
-  setTimeout(() => { if (RES.on && RES.t0 === t0) { showScreen('scrResult'); RES.on = true; } }, wait);
+  const t0 = RES.t0;
+  setTimeout(() => { if (RES.on && RES.t0 === t0) { showScreen('scrResult'); RES.on = true; } }, sceneSecs(res) * 1000);
   $('resList').innerHTML = res.map((r, i) =>
     `<li class="${r.out ? 'out' : ''}"><span>${r.out ? '✕' : i === 0 ? '👑' : i + 1 + '.'} <i style="background:${COLORS[r.ci]}"></i>${esc(r.name)}${r.id === S.myId ? '（你）' : ''}</span>` +
     `<span>${r.out ? `沒上${r.log.seed < 0 ? '岸' : '船'} 0（離教練 ${r.dist} m，原本 ${fmt(r.score)}）` : fmt(r.final)}</span></li>`).join('');
