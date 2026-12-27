@@ -264,14 +264,15 @@ try {
   // 大型鯨一輪連續噴幾次再潛下去（規格 8.4「一輪換幾口氣」、第 2 節「鯨豚噴氣的時候鏡頭往上移」）：大翅鯨還有 3 次，兩個人都在旁邊。
   // 客人看到噴氣的時候，剛好是房主那邊呼吸孔破水的時候；兩邊的鏡頭第一次噴之後一直停在上面，潛下去才移回來
   await host.evaluate(() => { const g = __dtg.HOST.g, { rules: R } = __dtg, o = R.o, x = o(-900), at: number[][] = window.__trace = []; g.cr.length = 0; g.blasts.length = 0;
-    const c = __dtg.addCreature(g, 'humpback', x, o(60), { look: 0, vx: o(10), cruise: { vx: o(10), amp: 0, wf: 0.3, by: o(60) }, left: 2 }); c.air = 1; let was = c.trip;
+    const c = __dtg.addCreature(g, 'humpback', x, o(60), { look: 0, vx: o(10), cruise: { vx: o(10), amp: 0, wf: 0.3, by: o(60) }, left: 2 }); c.air = 1;
+    // 噴的那一刻從模擬自己的事件記：每一拍算完、還沒送給客人之前就記好了。不用計時器去看：機器忙的時候計時器會晚好幾格畫面才響，客人都看到第 3 次了這邊還沒記
+    let ev = g.ev; Object.defineProperty(g, 'ev', { get: () => ev, set: (next: typeof ev) => { for (const e of ev) if (e[0] === 'b' && e[1] === c.id && c.trip?.kind === 'breath') at.push([(g.time - c.trip.t + c.trip.cut) * 1000]); ev = next; } });
     const t = setInterval(() => { g.ph = 1; g.tl = 150; c.lcd = 1e9; for (const d of g.divers.values()) { d.x = c.x + 100; d.y = R.PXM; }   // 人一直跟著牠
-      if (c.trip?.kind === 'breath' && c.trip !== was && c.trip.t >= c.trip.cut) { was = c.trip; at.push([(g.time - c.trip.t + c.trip.cut) * 1000]); }
       if (c.dead || (at.length === 3 && !c.trip)) clearInterval(t); }, 5); });
-  const watch = () => new Promise<{ at: number[]; low: number; high: number }>(done => {   // at：每一次看到噴氣時，手上的牠是房主哪一刻的（不用客人估的時鐘：機器忙、房主跑得慢的時候會差很多）；low、high：第一次噴之後 1 秒到最後一次噴，鏡頭往上移的最少和最多
+  const watch = () => new Promise<{ at: number[]; low: number; high: number }>(done => {   // at：每一次看到噴氣時，手上的牠是房主哪一刻的（不用客人估的時鐘：機器忙、房主跑得慢的時候會差很多）。看到＝畫面播到了（age 不是負的），不是剛收到：事件和快照走不同的通道，事件可能先到；low、high：第一次噴之後 1 秒到最後一次噴，鏡頭往上移的最少和最多
     const { S, view } = __dtg, seen: number[] = [], at: number[] = [], frames: [number, number][] = [], t0 = performance.now(); let last = 0;
     const look = (now: number): void => {
-      for (const k of S.blows) if (!seen.includes(k.at)) { seen.push(k.at); at.push(S.crMap.get(k.id)?.ht ?? 0); last = now; }
+      for (const k of S.blows) if (k.age >= 0 && !seen.includes(k.at)) { seen.push(k.at); at.push(S.crMap.get(k.id)?.ht ?? 0); last = now; }
       if (seen.length) frames.push([now, view.lift]);
       if (seen.length < 3 && now - t0 < 90000) { requestAnimationFrame(look); return; }
       const mid = frames.filter(f => f[0] > frames[0][0] + 1000 && f[0] <= last).map(f => f[1]); done({ at, low: Math.min(...mid), high: Math.max(...mid) });
