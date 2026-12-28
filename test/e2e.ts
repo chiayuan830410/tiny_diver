@@ -9,6 +9,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');   // build 出來的網站
 const MIME: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.map': 'application/json' };
 const peerServer = PeerServer({ port: 9100, host: '127.0.0.1', path: '/' });
+/** 配對伺服器上，每個人最近一次連上來的那條線（要測「跟配對伺服器斷線」就從這裡切斷）；n：連上來幾次了 */
+const onBroker = new Map<string, { n: number; cut: () => void }>();
+peerServer.on('connection', c => { const id = c.getId(); onBroker.set(id, { n: (onBroker.get(id)?.n ?? 0) + 1, cut: () => c.getSocket()?.terminate() }); });
 const web = http.createServer((q, r) => {
   let p = path.join(ROOT, decodeURIComponent(q.url!.split('?')[0]));
   if (p.endsWith('/')) p += 'index.html';
@@ -398,6 +401,37 @@ try {
   await guest.close();
   await host.waitForFunction(() => __dtg.HOST.g && __dtg.HOST.g.divers.size === 1, null, { timeout: 15000 }).catch(() => {});
   check('客人關掉分頁後被移出這一局', await host.evaluate(() => __dtg.HOST.g.divers.size) === 1);
+  // ---- 跟配對伺服器斷線（規格第 1 節）：切斷再自動連上，人都留在原本的畫面，連線不會變多 ----
+  {
+    const h = await open('brokerHost', { width: 800, height: 450 }), g = await open('brokerGuest', { width: 800, height: 450 });
+    await h.goto(URL0); await h.fill('#inName', '配對主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+    const room = (await h.textContent('#lobbyCode'))!.trim();
+    await g.goto(URL0 + '&room=' + room); await g.fill('#inName', '配對客'); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+    await h.waitForFunction(() => __dtg.NET.fasts.size === 1, null, { timeout: 10000 });   // 兩條通道都開好了
+    /** 切斷某個人跟配對伺服器的線，等他自己連回來 */
+    const cut = async (p: typeof h) => {
+      const id = await p.evaluate(() => __dtg.NET.peer.id as string), n = onBroker.get(id)!.n;
+      onBroker.get(id)!.cut();
+      for (let i = 0; i < 100 && onBroker.get(id)!.n === n; i++) await p.waitForTimeout(100);
+      await p.waitForFunction(() => __dtg.NET.peer?.open, null, { timeout: 5000 }); await p.waitForTimeout(500);   // 多開連線的話，這時候已經開了
+      return onBroker.get(id)!.n > n;
+    };
+    /** 這個網頁手上有幾條連線（房主對一個加入的人是 2 條） */
+    const lines = (p: typeof h) => p.evaluate(() => [...(__dtg.NET.peer._connections as Map<string, unknown[]>).values()].flat().length);
+    const back1 = await cut(h) && await cut(g);
+    check('房間裡跟配對伺服器斷線再連上：兩邊都還在房間，連線沒有變多', back1 && await h.isVisible('#btnStart') && await g.isVisible('#scrLobby') && (await h.$$('#lobbyList li')).length === 2 && await lines(h) === 2 && await lines(g) === 2, JSON.stringify([back1, await lines(h), await lines(g)]));
+    await h.click('#btnStart'); await g.waitForFunction(() => __dtg.S.on && __dtg.S.snapN > 0, null, { timeout: 9000 });
+    const t1 = await h.evaluate(() => __dtg.HOST.g.time), back2 = await cut(h);
+    check('潛水中房主跟配對伺服器斷線再連上：房主還在海裡，遊戲照走', back2 && await h.evaluate(t => __dtg.S.on && __dtg.HOST.g.time > t, t1) && !(await h.isVisible('#scrLobby')), JSON.stringify([back2, await h.evaluate(() => __dtg.S.on)]));
+    const n1 = await g.evaluate(() => __dtg.S.snapN), back3 = await cut(g);
+    check('潛水中加入的人跟配對伺服器斷線再連上：還在海裡、畫面照收，連線沒有變多', back3 && await g.evaluate(n => __dtg.S.on && __dtg.S.snapN > n, n1) && await lines(g) === 2 && await lines(h) === 2, JSON.stringify([back3, await lines(g), await lines(h)]));
+    await h.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.1; }, PH.BOAT); await h.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 });
+    const back4 = await cut(h);
+    check('看結算時房主跟配對伺服器斷線再連上：還在結算，新的人用同一個房間碼進得來', back4 && await h.isVisible('#scrResult') && !(await h.isVisible('#scrLobby')));
+    const n = await open('brokerNew', { width: 800, height: 450 }); await n.goto(URL0 + '&room=' + room); await n.fill('#inName', '後來的'); await n.click('#btnJoin');
+    check('　新的人進到房間', await n.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 }).then(() => true, () => false));
+    for (const p of [h, g, n]) await p.context().close();
+  }
   // ---- 岸上的東西站在沙面上（規格 3b「岸上的畫面」）：每一樣的腳邊、緊貼沙面的地方要是它自己的顏色，懸空的話會是天空 ----
   {
     const { sandY } = await import('../dist/js/terrain.js?v=' + JSON.parse(fs.readFileSync(path.join(ROOT, 'js/version.json'), 'utf8')).version) as typeof import('../src/terrain.js');
