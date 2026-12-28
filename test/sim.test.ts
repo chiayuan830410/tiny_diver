@@ -3103,6 +3103,28 @@ test('岸潛結算：教練走在最前面，第一個站定；跟第一個潛�
   }
 });
 
+test('船潛結算：一個接一個上船，全部站好才一起換氣瓶，換完才跳出結算（規格第 10 節）', async () => {
+  const { boardShip, boardSecs } = await import('../dist/js/client/scenepath.js' + V) as typeof import('../src/client/scenepath.js');
+  const { DIVER_ART: D } = await import('../dist/js/client/diverart.js' + V) as typeof import('../src/client/diverart.js');
+  const { steps, stay } = R.TANK_SWAP;
+  for (let n = 1; n <= R.MAX_PLAYERS; n++) {
+    const seq = Array.from({ length: n }, () => [] as string[]), shown = new Set<number>(); let done = 0;
+    for (let ts = 0; ts <= boardSecs(n); ts += 1 / 120) {
+      const all = Array.from({ length: n }, (_, i) => boardShip(i, n, ts));
+      all.forEach((p, i) => { if (seq[i].at(-1) !== p.pose) seq[i].push(p.pose); assert.ok(p.part <= 1 && (p.pose === 'swim' || p.part >= 0)); });
+      assert.ok(all.filter(p => p.pose === 'climb').length <= 1, `${n} 個人第 ${ts.toFixed(2)} 秒梯子上不只一個人`);
+      assert.equal(new Set(all.map(p => p.step)).size, 1, '大家同時換到同一步');
+      if (all[0].step >= 0) { assert.ok(all.every(p => p.pose === 'there'), '全部站好才開始換'); shown.add(all[0].step); }
+      if (all[0].step === steps.length && !done) done = ts;
+    }
+    for (const q of seq) assert.deepEqual(q, ['swim', 'climb', 'walk', 'there']);
+    assert.equal(shown.size, steps.length + 1, '每一步都演到'); assert.ok(Math.abs(boardSecs(n) - done - stay) < 0.02, '換完再站一下才跳出結算');
+  }
+  assert.ok(boardSecs(R.MAX_PLAYERS) < 7.1, '6 個人 ' + boardSecs(R.MAX_PLAYERS));
+  assert.deepEqual([steps[0].tank, steps.at(-1)!.tank], ['used', 'full']);
+  for (const q of steps.filter(q => q.pose === 'grip')) assert.deepEqual([...q.at], [...D.tank.onBack], '背著的位置跟揮手的圖一樣，換完不會跳一格');
+});
+
 test('岸潛結算：1～6 個人上岸，從游過來、脫蛙鞋、走上沙灘到站定，任何一刻兩個人的圖都不疊在一起；直放、橫放的手機和電腦都一樣（規格 3b 第 5 階段）', async () => {
   const { walkAshore, ashoreSecs } = await import('../dist/js/client/scenepath.js' + V) as typeof import('../src/client/scenepath.js');
   const { DIVER_ART: D } = await import('../dist/js/client/diverart.js' + V) as typeof import('../src/client/diverart.js');

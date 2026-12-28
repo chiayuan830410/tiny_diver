@@ -52,6 +52,17 @@ export const SHORE_WALK = { speed: o(48), stride: o(16), chest: 1.2 * PXM, waist
 export const WADE_ART = { sea: 0.25, line: 'rgba(216,243,255,0.8)' };
 /** 岸潛的結算畫面（client/scenepath.ts）：wait：走在最前面的教練幾秒後游到腰深、站起來；lead：第一個潛水員比教練晚幾秒，要夠教練脫完蛙鞋走開，不然兩個人疊在一起；gap：潛水員之間隔幾秒，也要夠前一個人脫完走開，比 doffT 大約多 0.3 秒才不會疊；doffT：站著脫兩隻蛙鞋幾秒；speed：走多快（像素/秒，比下水快一點，不讓人等太久）；stay：最後一個人站好之後幾秒才跳出結算 */
 export const ASHORE_WALK = { wait: 0.1, lead: 1, gap: 1, doffT: 0.7, speed: o(58), stay: 0.6 };
+// 船潛的結算：一個接一個上船（規格第 10 節）。秒：wait 第一個人幾秒後開始、gap 下一個隔多久、swim 游到船尾、climb 爬梯子、walk 走到位置
+export const BOARD_SHIP = { wait: 0.2, gap: 0.35, swim: 0.7, climb: 0.35, walk: 0.45 };
+// 全部站好之後一起換氣瓶。steps：姿勢、演幾秒、氣瓶是哪一支（null：在船舷後面，看不到）、氣瓶的左上角在人的圖的第幾格；stay：換完再站幾秒才跳出結算
+export const TANK_SWAP = {
+  steps: [
+    { pose: 'grip', sec: 0.3, tank: 'used', at: [0, 12] }, { pose: 'back', sec: 0.3, tank: 'used', at: [-2, 15] }, { pose: 'hold', sec: 0.35, tank: 'used', at: [15, 10] },
+    { pose: 'down', sec: 0.3, tank: 'used', at: [16, 23] }, { pose: 'down', sec: 0.3, tank: null, at: [0, 0] }, { pose: 'down', sec: 0.3, tank: 'full', at: [16, 23] },
+    { pose: 'hold', sec: 0.35, tank: 'full', at: [15, 10] }, { pose: 'back', sec: 0.3, tank: 'full', at: [-2, 15] }, { pose: 'grip', sec: 0.3, tank: 'full', at: [0, 12] },
+  ],
+  stay: 0.8,
+} as const;
 export const BEACH_Y = o(-10);                               // 沙灘（陸地）的高度                   // 浮在水面時的高度
 
 // ---- 潛水流程
