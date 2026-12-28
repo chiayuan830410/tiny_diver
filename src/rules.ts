@@ -345,6 +345,10 @@ export const NET_CLOCK_WINDOW = 500;            // 估房主的時鐘看最近�
 export const INPUT_MS = 33;                   // 加入的人每幾毫秒送一次操作
 export const HB_MS = 2000;                    // 加入的人每幾毫秒報到一次；房主也每隔這麼久看一次誰沒消息
 export const HB_MISS = 4;                     // 連續幾次看都沒消息，下一次還是沒有就移除（4 次 × 2 秒 = 8 秒）
+export const HOST_GONE_MS = 3000;             // 加入的人連續幾毫秒沒收到房主的任何消息，就當作房主不見了（規格 1「房主突然不見」）
+export const HOST_WAIT_MS = 2000;             // 房主不見之後，潛水中和倒數中再等他幾毫秒，還是沒有就回主選單
+export const HOST_CHECK_MS = 250;             // 每幾毫秒看一次房主有沒有消息
+export const AWAKE_MAX_MS = 1000;             // 算「多久沒消息」時，兩次看之間最多算幾毫秒：自己整台停住的那一段不算在別人頭上
 export const PRED_PULL = 0.15, PRED_SNAP = o(40), PRED_EXTRA_MS = 60;   // 自己先動：每個快照修正多少比例；差超過幾像素直接跳；延遲除了來回時間再加多少（送操作、房主算一拍、等快照的平均）
 export const PEER_PREFIX = 'dtg-sneak-touch-';
 export const COLORS = ['#ff5b5b', '#4fc3ff', '#7be36b', '#ffb347', '#d78bff', '#ffffff'];

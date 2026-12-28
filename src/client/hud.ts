@@ -6,6 +6,7 @@ import { PH } from '../sim/types.js';
 import { coachDist } from '../sim/coach.js';
 import { $, esc } from './dom.js';
 import { S } from './state.js';
+import { HOST_GONE_TXT } from './ui.js';
 import { view } from './view.js';
 
 let last = 0;
@@ -16,6 +17,7 @@ function pastCoach(): boolean { const me = S.divers.get(S.myId); return !!me && 
 
 function bannerText(now: number): [string, boolean] {
   const me = S.divers.get(S.myId), calling = S.gw > 0 || S.ga > 0, fine = `圈外每秒罰 ${fmt(RING_FINE)}`;
+  if (S.hostGone) return [HOST_GONE_TXT, true];
   if (now - S.caughtAt < 1500) return [`被教練抓到！罰 ${fmt(S.caughtAmt)}`, true];
   if (now - S.hurtAt < 1500) return [S.hurtMsg, true];
   if (me && me.state === 3) return ['教練用水推帶你回隊伍（這段不能操作）', false];
