@@ -155,7 +155,6 @@ export const CHASE_MAX = 10;                  // 教練追人、拖人回去時�
 export const CHASE_RAMP = [1.5, 0.5];         // 加速度是高斯分布：[最猛的時刻 μ（秒）, 寬度 σ（秒）]
 export const CHASE_BRAKE = [o(60), o(20)];          // 快到時用同一條曲線煞車，時間換成剩下的距離：[μ（像素）, σ（像素）]
 export const TOW_BACK = o(10), TOW_LINK = o(13);    // 被抓的一串人：第一個人在教練後面幾像素；後面每個人離前一個人幾像素（抓著腳）
-export const HAUL_MAX = 60;                   // 岸潛：過了 50 bar 之後最多再抓人、拖人幾秒，時間到就放開上岸
 export const FOLLOW = { near: o(1), far: 10 * PXM };   // 斷線的人跟著教練游。far：落後超過這麼多像素（10 公尺）就用水推的速度追；near：離要去的地方這麼近（像素），那個方向就不算被地形擋住
 export const TOW_PULL = o(600);                  // 被抓的人滑到隊伍位置的速度（像素/秒）
 export const FREE_GRACE = 5;                  // 被教練放開後幾秒內不罰圈外

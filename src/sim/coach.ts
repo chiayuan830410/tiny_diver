@@ -1,5 +1,5 @@
 // 教練：走走停停、不定時回頭、視線判定。
-import { ENTRY_T, SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, HAUL_MAX, TOW_PULL, SHORE_BACK_T as BACK_T, CHECK_FAR_M, COACH_HW, COACH_HH, COACH_VY, COACH_BODY as B, DETOUR, SHOW, BODY_CAP } from '../rules.js';
+import { ENTRY_T, SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, TOW_PULL, CHECK_FAR_M, COACH_HW, COACH_HH, COACH_VY, COACH_BODY as B, DETOUR, SHOW, BODY_CAP } from '../rules.js';
 import { SPECIES } from '../species.js';
 import { coachTargetY, groundY, lineBlocked, solidAt, shoreExitX } from '../terrain.js';
 import { randIn, clamp, normCdf, rnd } from '../util.js';
@@ -177,11 +177,12 @@ function dragChain(g: Game, dt: number): void {
 /** 有人離教練太遠，或教練正在抓人、拖人 */
 export const mustering = (g: Game): boolean => chasing(g.coach) || !!g.coach.round || [...g.divers.values()].some(d => !auto(d) && coachDist(g.coach, d) > CHECK_FAR_M * PXM);
 /** 岸潛回程、氣瓶快見底：這時候抓到的人不放，整團拖回岸上 */
-const shoreHaul = (g: Game): boolean => g.seed < 0 && g.ph === PH.DEPLOY && g.air <= SHORE_HAUL_AIR && g.et < BACK_T + HAUL_MAX;
+const shoreHaul = (g: Game): boolean => g.seed < 0 && g.ph === PH.DEPLOY && g.air <= SHORE_HAUL_AIR;
 /** 抓人的一拍：追到 CHECK_NEAR 公尺內就接到那一串的最後面、停下來看一下，再去追下一個；抓到最後一個人（或剩下的都追不到）就把整串放下 */
 function stepCheck(g: Game, d: Diver | undefined, dt: number): void {
   const c = g.coach, reset = (): void => { c.chk = undefined; c.ckt = 0; c.cbest = undefined; c.rt = 0; };
-  if (!d && c.haul) {   // 岸潛快沒氣：整串拖到岸邊才放
+  if (!d && shoreHaul(g)) {   // 沒有人要追了（全抓到，或剩下的斷線、追不到），岸潛快沒氣：整串拖到岸邊才放
+    c.haul = true;
     const dist = Math.abs(shoreExitX(g.seed) - c.x);
     if (dist < B.ashore) { endCheck(g); return; }
     coachGo(g, shoreExitX(g.seed), coachTargetY(g.seed, c.x, -1, c.y), COACH_BASE * chaseMult(c.rt = (c.rt ?? 0) + dt, dist) * dt, dt);
@@ -191,7 +192,7 @@ function stepCheck(g: Game, d: Diver | undefined, dt: number): void {
   const dist = coachDist(c, d);
   if (dist <= CHECK_NEAR * PXM) {   // 抓到了
     d.tow = true; d.ch = 0; d.rt = 0; d.pk = 0; (c.tow ??= []).push(d.id); c.stop = CHECK_T; reset();
-    if (!loose(g).length) { if (shoreHaul(g)) c.haul = true; else endCheck(g); }   // 最後一個：全部放下（岸潛快沒氣就不放，拖回岸上）
+    if (!loose(g).length && !shoreHaul(g)) endCheck(g);   // 最後一個：全部放下（岸潛快沒氣就不放，看完他就拖回岸上）
   } else if ((pathToDiver(g, d), chaseStep(g, d.x, d.y, dist, dt)) > CHECK_GIVEUP && (c.tow?.length || loose(g).length > 1)) { d.gave = g.time; reset(); }   // 追不到：先放棄他
 }
 
