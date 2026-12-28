@@ -3015,6 +3015,31 @@ test('五線笛鯛、博氏孔鯒、東方飛角魚：深度照文獻的整個�
   } finally { terrainLab.leftBare = true; }
 });
 
+test('200 種全部會出現：沒有暫時不出現的，圖鑑的總數是 200；條斑胡椒鯛照野外的 2～25 公尺，岸潛的大地形旁常遇得到（規格 8.3「暫時不出現的生物」）', () => {
+  assert.equal(SPECIES.filter(s => !s.parked).length, 200);
+  const spec = readFileSync(new URL('../SPEC.md', import.meta.url), 'utf8');
+  assert.ok(spec.includes('## 8. 生物（200 種，全部會出現）') && !spec.includes('（暫時不出現）'), '規格的物種清單要跟著更新（npm run table）');
+  assert.deepEqual(SPECIES[SP.sweetlips].depth, [2, 25]);   // 不能為了放得下去改深度
+  // 改之前：船潛、岸潛都是 0
+  const GAMES = 200, dives = (sg: number): { met: number; m: number[] } => {
+    let met = 0; const m: number[] = [];
+    for (let k = 0; k < GAMES; k++) {
+      const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], sg * (1 + k * 13), false);
+      for (let i = 1; i <= R.CELLS_PER_DIVE; i++) spawnCell(g, i);
+      const mine = g.cr.filter(c => c.sp === SP.sweetlips);
+      if (mine.length) met++;
+      m.push(...mine.map(c => c.y / R.PXM));
+    }
+    return { met, m };
+  };
+  withSeed(20261228, () => {
+    const shore = dives(-1), boat = dives(1);
+    assert.ok(shore.met / GAMES > 0.4, `岸潛只有 ${shore.met}／${GAMES} 局有`);
+    assert.ok(shore.m.every(m => m >= 2 && m <= 25), '岸潛的都在 2～25 公尺');
+    assert.ok(boat.met > 0 && boat.met / GAMES < 0.2, `船潛比牠的範圍深，只會偶爾出現，現在 ${boat.met}／${GAMES} 局`);
+  });
+});
+
 test('五線笛鯛一群幾隻照實際調查：平均約 19 隻，100 隻以上的大群少見但會有，不分深淺（規格 8.4）', () => {
   // 改之前：最少 15、平均約 68 隻、約兩成的群有 100 隻以上
   const sizes = (m: number): number[] => {

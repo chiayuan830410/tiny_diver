@@ -67,7 +67,7 @@ const table = [`| ${HEAD.join(' | ')} |`, '|' + '---|'.repeat(HEAD.length), ...r
 
 const parked = SP.filter(s => PARKED.has(s.key)).length;
 const spec = readFileSync('SPEC.md', 'utf8')
-  .replace(/## 8\. 生物（[^）]*）/, `## 8. 生物（${SP.length} 種，其中 ${parked} 種暫時不出現，圖鑑 ${SP.length - parked} 種）`);
+  .replace(/## 8\. 生物（[^）]*）/, `## 8. 生物（${SP.length} 種${parked ? `，其中 ${parked} 種暫時不出現，圖鑑 ${SP.length - parked} 種` : '，全部會出現'}）`);
 const START = '<!-- species:start -->', a = spec.indexOf(START), b = spec.indexOf('<!-- species:end -->');
 if (a < 0 || b < 0) throw new Error('SPEC.md 裡找不到 species 標記');
 writeFileSync('SPEC.md', spec.slice(0, a) + START + '\n' + table + '\n' + spec.slice(b));
