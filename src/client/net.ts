@@ -83,7 +83,11 @@ export function hostRoom(tries = 0): void {
   menuMsg('建立房間中…');
   if (typeof Peer === 'undefined') { menuMsg('連線元件載入失敗'); return; }
   const peer = NET.peer = new Peer(PEER_PREFIX + NET.code, peerOpts());
-  peer.on('open', () => { menuMsg(''); showLobby(NET.code, true); });
+  let opened = false;
+  peer.on('open', () => {   // 斷線自動重連也會再觸發一次：開房只做第一次，之後人在哪個畫面就留在那裡（規格 1「跟配對伺服器斷線」）
+    if (!opened) { opened = true; menuMsg(''); showLobby(NET.code, true); }
+    else if (!S.on && !RES.on) showLobby(NET.code, true);   // 本來就在房間：把「連線異常」換回平常的字
+  });
   peer.on('connection', (conn: Conn) => {
     const fast = conn.label === 'fast';
     if (fast) { NET.fasts.set(conn.peer, conn); conn.on('close', () => { if (NET.fasts.get(conn.peer) === conn) NET.fasts.delete(conn.peer); }); }
@@ -113,7 +117,7 @@ export function hostRoom(tries = 0): void {
   });
   peer.on('disconnected', () => { try { peer.reconnect(); } catch (e) { /* 重連失敗會再觸發 error */ } });
   peer.on('error', (err: any) => {
-    if (err.type === 'unavailable-id' && tries < 5) return hostRoom(tries + 1);
+    if (err.type === 'unavailable-id' && !opened && tries < 5) return hostRoom(tries + 1);   // 只有剛開房時才換一個房間碼；已經開了的房間不能丟下
     if (!NET.code || !S.roster.length) return;
     if (inMenu()) { menuMsg(`無法建立房間（${err.type}）`); closeNet(); }
     else lobbyMsg(`配對伺服器連線異常（${err.type}）`);
@@ -192,7 +196,7 @@ export function joinRoom(code: string): void {
   let ok = false;
   const fail = (txt: string) => { if (NET.peer !== peer) return; closeNet(); showScreen('scrMenu'); menuMsg(txt); };
   const timeout = setTimeout(() => { if (!ok) fail('連不上房間，請確認房間碼，或換個網路再試'); }, 15000);
-  peer.on('open', (id: string) => {
+  peer.once('open', (id: string) => {   // 只有第一次：斷線自動重連再來一次的話，會跟房主多開一組連線（規格 1「跟配對伺服器斷線」）
     S.myId = id; S.guest = true;
     const conn = NET.conn = peer.connect(PEER_PREFIX + code, { reliable: true, serialization: 'json' });
     conn.on('open', () => {
