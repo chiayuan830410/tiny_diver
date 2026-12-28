@@ -261,6 +261,7 @@ export const PATROL = { over: 0.5 * CREATURE_PXM, ramp: 1.2 * CREATURE_PXM, minW
 export const ROLL_TAIL = [0.05, 0.33] as const;   // 鯨的尾柄（最細的地方）在離尾端多遠的範圍裡找（身體長度的幾成）
 export const LEAP_AGAIN = 8;                  // 每隻跳完幾秒內不再跳
 export const DIVE_T = 215;                    // 一局幾秒（船潛全程，規格第 3 節）：照「一局幾次」訂的都用這個（鯨魚跳、海龜換氣）
+export const TURTLE_REST = DIVE_T / 2;        // 海龜換完氣離開水面之後，平均隔幾秒再上去換氣（規格 8.4「一輪換幾口氣」）：半局。真實比一整局還久，照做就看不到牠換氣
 /** 鯨魚一局跳幾次（規格 8.4「鯨魚一局跳幾次」）。dive：一局幾秒；min：真實頻率低於這個數字的，一局平均還是跳這麼多次（Ken 2026-12-26）；
  *  spread：每次隔多久在平均的上下幾成之間隨機；rest：大型鯨跳完至少幾秒內不再跳 */
 export const WHALE_LEAPS = { dive: DIVE_T, min: 2, spread: 1 / 3, rest: 20 };
