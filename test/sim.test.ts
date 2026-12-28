@@ -1579,22 +1579,26 @@ test('海龜一輪換好幾口氣：幾口、隔幾秒照資料；每一口鼻�
   }
 });
 
-test('海龜出現時都趴在海床上，大多時候也在海床上：在海床平均待一局那麼久；剛遇到的從頭到尾跟著，一局平均上去一次；真的被摸到還是馬上上去（規格 8.4「一輪換幾口氣」）', () => {
+test('海龜出現時都趴在海床上，大多時候也在海床上：在海床平均待半局；剛遇到的半局以內一定會上去，從頭到尾跟著一局至少看到一次；真的被摸到還是馬上上去（規格 8.4「一輪換幾口氣」）', () => {
   let n = 0; for (let k = 0; k < 20; k++) { const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], 1 + k * 13); for (let i = 1; i <= 20; i++) spawnCell(g, i); for (const c of g.cr) if (['turtle', 'hawksbill'].includes(SPECIES[c.sp].key)) { n++; assert.equal(c.st, 'idle', SPECIES[c.sp].name + '出現時趴著'); assert.ok(Math.abs(restY(g, c, c.x) - c.y) < o(12), SPECIES[c.sp].name + '在海床上 ' + (restY(g, c, c.x) - c.y)); } }
   assert.ok(n > 20, '量到 ' + n + ' 隻');
   for (const key of ['turtle', 'hawksbill']) {
-    const s = SPECIES[SP[key]], [lo, hi] = s.breath!, N = 40; let up = 0, off = 0; const first: number[] = [];
-    assert.ok(Math.abs((lo + hi) / 2 - R.DIVE_T) < 1e-9 && lo > R.DIVE_T * 0.6, s.name + '：平均一局');
+    const s = SPECIES[SP[key]], [lo, hi] = s.breath!, N = 40; let off = 0; const first: number[] = [], ups: number[] = [], rests: number[] = [];   // ups：每一隻一局上去幾次；rests：離開水面到下一次上去隔幾秒
+    assert.ok(Math.abs((lo + hi) / 2 - R.DIVE_T / 2) < 1e-9, s.name + '：平均半局'); assert.ok(Math.abs((hi - lo) / (hi + lo) - (key === 'turtle' ? 7.2 / 21.9 : 9.3 / 27.4)) < 1e-9, s.name + '：長短差幾成照真實潛水時間的標準差÷平均');
     for (let k = 0; k < N; k++) {
-      const g = mk(), d = me(g), c = addCreature(g, key, o(-300), restY(g, sz(key), o(-300)), { look: 0 }); let was = c.st;
-      first.push(c.air); assert.ok(c.air >= 0 && c.air <= R.DIVE_T, s.name + '：第一次在一局以內');
+      const g = mk(), d = me(g), c = addCreature(g, key, o(-300), restY(g, sz(key), o(-300)), { look: 0 }); let was = c.st, up = 0, left = -1;
+      first.push(c.air); assert.ok(c.air >= 0 && c.air <= R.TURTLE_REST, s.name + '：第一次在半局以內');
       for (let i = 0; i < R.DIVE_T * 30; i++) {
         g.ph = PH.BOTTOM; d.x = g.coach.x = c.x - o(60); d.y = o(100); stepGame(g, DT); g.ev = [];
-        if (c.st === 'surface') { off += DT; if (was !== 'surface') up++; } was = c.st;
+        if (c.st === 'surface') { off += DT; if (was !== 'surface') { up++; if (left >= 0) rests.push(g.time - left); } } was = c.st;
+        if (c.trip?.kind === 'breath' && c.trip.t < c.trip.tu + c.trip.hold) left = g.time;   // 還沒離開水面；最後留下的就是最後一口換完的那一刻
       }
+      ups.push(up);
     }
-    assert.ok(Math.abs(up / N - 1) < 0.15, `${s.name}：一局上去 ${up / N} 次`); assert.ok(off / N / R.DIVE_T < 0.45, `${s.name}：不在海床 ${(off / N / R.DIVE_T * 100).toFixed(0)}%`);
-    assert.ok(Math.min(...first) < R.DIVE_T * 0.2 && Math.max(...first) > R.DIVE_T * 0.8, s.name + '：遇到的時候已經趴了多久是隨機的');
+    const mean = ups.reduce((a, n) => a + n, 0) / N;   // 兩輪之間還要加上換一輪氣的時間，所以不到 2 次；玳瑁一輪比較久，次數比較少
+    assert.ok(Math.min(...ups) >= 1 && mean > 1 && mean < 2, `${s.name}：一局上去 ${mean} 次`); assert.ok(rests.length > 0 && rests.every(q => q > lo - 0.1 && q < hi + 0.1), `${s.name}：離開水面到下一次上去 ${rests.map(q => q.toFixed(0))}，應該 ${lo.toFixed(0)}～${hi.toFixed(0)}`);
+    assert.ok(off / N / R.DIVE_T < 0.6, `${s.name}：不在海床 ${(off / N / R.DIVE_T * 100).toFixed(0)}%`);
+    assert.ok(Math.min(...first) < R.TURTLE_REST * 0.2 && Math.max(...first) > R.TURTLE_REST * 0.8, s.name + '：遇到的時候已經趴了多久是隨機的');
     const g = mk(), d = me(g), c = addCreature(g, key, d.x + o(20), restY(g, sz(key), d.x + o(20)), { look: 0, air: 1e9 }); d.y = c.y; reach(g); assert.equal(c.st, 'surface', s.name + '：被摸到馬上上去');
   }
 });
