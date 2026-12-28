@@ -17,6 +17,7 @@ const { coachSees, coachDist, chaseMult, coachGo } = await import('../dist/js/si
 const { results } = await import('../dist/js/sim/dive.js' + V) as typeof import('../src/sim/dive.js');
 const { letGo } = await import('../dist/js/sim/touch.js' + V) as typeof import('../src/sim/touch.js');
 const { setOff } = await import('../dist/js/sim/follow.js' + V) as typeof import('../src/sim/follow.js');
+const { canJoin, joinLate } = await import('../dist/js/sim/late.js' + V) as typeof import('../src/sim/late.js');
 const { makeSnap, snapFor, LOOK } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
 const { PH } = await import('../dist/js/sim/types.js' + V) as typeof import('../src/sim/types.js');
 const { SPECIES, SP, denOut, breachEvery } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
@@ -1168,6 +1169,41 @@ test('斷線的人離教練再遠，也不會讓教練過去找、不會讓全�
   const g = mk(2), d = me(g); g.coach.stop = 0; g.divers.get('P1')!.x = g.coach.x; g.divers.get('P1')!.y = g.coach.y; d.x = g.coach.x - (R.CHECK_FAR_M + 60) * R.PXM; d.y = o(60);
   setOff(g, d, true); run(g, 0.5); assert.ok(!g.coach.round && !g.coach.chk); g.tl = 0.01; run(g, 0.1); assert.equal(g.ph, PH.DEPLOY);
   const h = mk(2); h.divers.get('P0')!.x = h.coach.x - (R.CHECK_FAR_M + 60) * R.PXM; run(h, 0.5); assert.ok(h.coach.round, '對照：沒斷線的會去找');
+});
+test('途中才來的人：船載到教練上方跨步入水（岸潛從沙灘走進去），自己游到教練 3 公尺內才能操作，從 0 分開始；教練、海底時間、氣瓶都不受影響（規格 3「途中才來的人」）', () => {
+  const START = 60;   // 開局幾秒後來
+  for (const seed of [7, 21, 33, -5, -12, -40]) {
+    const play = (join: boolean) => withSeed(5, () => {
+      const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed), a = me(g); g.noSpawn = true; const out = { took: 0, splash: 0, tow: 0, last: 0 };
+      const keep = () => { a.x = g.coach.x; if (a.lock <= 0) a.y = g.coach.y; };
+      while (g.time < START) { keep(); stepGame(g, DT); }
+      if (join) { assert.ok(canJoin(g)); joinLate(g, 'P1'); }
+      const d = g.divers.get('P1'), from = d && [d.x, d.y];
+      while (g.time < START + 40) {
+        keep(); if (d) d.inp = { dx: 0, dy: 0, k: d.late ? 1 : 0 }; stepGame(g, DT);
+        if (d && !out.took) { out.splash += g.ev.filter(e => e[0] === 's' && e[1] === 'P1').length; if (!d.late) { out.took = g.time - START; assert.ok(coachDist(g.coach, d) <= R.RING_M * R.PXM, '到教練 3 公尺內才換手'); } }
+        if (g.coach.round) out.tow++;
+        g.ev = [];
+      }
+      const end = [g.coach.x, g.coach.y, g.tl, g.air].map(v => Math.round(v * 100));
+      if (d) {
+        assert.ok(from![1] < 0, '從水面上開始'); assert.equal(out.splash, 1, '入水濺一次水花'); assert.equal(d.score, 0); assert.equal(out.tow, 0, '教練沒有去找他');
+        assert.ok(out.took > 0 && out.took < (seed > 0 ? 14 : 34), `種子 ${seed}：${out.took.toFixed(1)} 秒會合`); assert.equal(g.boat, undefined, '船開走了');
+        const y = d.y; d.inp = { dx: 0, dy: -1, k: 0 }; run(g, 0.3); assert.ok(d.y < y - 20, '會合後能操作');
+        const L = results(g, [])[1].log; assert.ok(Math.abs(L.time - 40) <= 1 && L.profile.length <= 42 && L.airIn < 200, JSON.stringify([L.time, L.profile.length, L.airIn]));
+      }
+      return end;
+    });
+    assert.deepEqual(play(true), play(false), '教練走到哪、海底時間、氣瓶，跟沒有人來的時候一樣');
+  }
+});
+test('途中才來的人：會合之前不能摸、不罰錢；剛開局從原本的船跳；兩個人一起來搭同一艘；快結束時不下水（規格 3「途中才來的人」）', () => {
+  const g = mk(); g.coach.x = 40 * R.PXM; joinLate(g, 'A'); const b = g.boat!; run(g, 0.5); joinLate(g, 'B'); assert.equal(g.boat, b, '同一艘');
+  const [A, B] = ['A', 'B'].map(id => g.divers.get(id)!); run(g, 1.2); assert.ok(Math.abs(A.x - B.x) > 20, '站的位置不一樣'); assert.ok(Math.abs(b.x - b.to) < 1, '船停好了');
+  A.inp = { dx: -1, dy: 0, k: 1 }; g.ga = 3; run(g, 3); assert.equal(A.score, 0); assert.equal(A.ch, 0); assert.equal(makeSnap(g).d[1][9], 2);
+  const h = mk(); h.coach.x = 5 * R.PXM; joinLate(h, 'A'); assert.equal(h.boat, undefined, '原本的船就在旁邊');
+  const e = mk(); assert.ok(canJoin(e)); e.ph = PH.STOP; assert.ok(canJoin(e)); e.ph = PH.ASCEND; assert.ok(!canJoin(e));
+  const s = mk(1, -5); s.ph = PH.DEPLOY; assert.ok(canJoin(s)); s.ph = PH.BOAT; assert.ok(!canJoin(s));
 });
 test('被教練拖著的人臉朝實際移動的方向：教練掉頭、把整串往回推的時候也不倒退（規格第 2、6 節）', () => {
   let moved = 0, turns = 0;

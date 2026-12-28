@@ -88,6 +88,9 @@ export interface Diver {
   ck: boolean;             // 這次伸手已經碰到珊瑚了
   lock: number;            // 入水動畫還剩幾秒（這段時間不能操作）
   freed?: number;          // 上一次被教練放開的時間（之後幾秒內不罰圈外）
+  boat?: boolean;          // 從途中開來的船（Game.boat）下水，不是原本那艘
+  came?: { t: number; air: number };   // 途中才來的：遊戲時間第幾秒、氣瓶剩多少的時候來的（日誌用）
+  late?: boolean;          // 途中才來的：正在入水、游去跟教練會合，還不能操作（late.ts、follow.ts）
   off?: boolean;           // 這個人斷線了：自己跟在教練後面（follow.ts）
   tow?: boolean;           // 正被教練拖回去（不能操作，位置跟著前一個人）
   far: number;             // 在圈外累計的秒數
@@ -158,6 +161,9 @@ export const PH = { ENTRY: 0, BOTTOM: 1, DEPLOY: 2, STOP: 3, ASCEND: 4, BOAT: 5 
 export type GEvent = (string | number)[];
 export interface Ink { x: number; y: number; born: number }
 
+/** x：比原本的船往右多少像素；x0、to：從哪裡開、停在哪裡；t：開過來幾秒了；idle：上面的人都下水幾秒了 */
+export interface LateBoat { x: number; x0: number; to: number; t: number; idle: number }
+
 export interface Game {
   night: boolean;          // 夜潛
   way: number;             // 教練這一局往哪邊帶：1 = 右、-1 = 左（船潛隨機；岸潛一定是 1，往外海）
@@ -174,6 +180,7 @@ export interface Game {
   dp: number;              // 打浮力袋的進度 0～1
   gt: number; gw: number; ga: number;   // 下次集合倒數、搖鈴後倒數、集合剩餘
   over: boolean;
+  boat?: LateBoat;         // 載途中才來的人過來的船
   coach: Coach;
   divers: Map<string, Diver>;
   cr: Creature[];

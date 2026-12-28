@@ -582,6 +582,21 @@ try {
     check('同一台電腦的兩個分頁都開著：當成兩個人，原本的不會被擠掉', other !== mine && await g2.evaluate(() => __dtg.S.on) && await people() === 'p1,p2,' + other, await people());
     await g.goto('about:blank'); await h.waitForFunction(() => __dtg.S.roster.length === 2 || !!__dtg.S.roster[2].off, null, { timeout: 5000 });
 
+    // 途中才來的新朋友（規格第 3 節「途中才來的人」）：直接下水，從 0 分開始
+    await h.evaluate(() => { __dtg.HOST.g.coach.x = 40 * __dtg.rules.PXM; });
+    const fresh = await open('freshFriend', { width: 800, height: 450 }); await join(fresh, '新朋友');
+    const fid = await id(fresh), dived = await inSea(fresh), start = await h.evaluate(who => { const g = __dtg.HOST.g, d = g.divers.get(who)!; return { score: d.score, late: !!d.late, boat: !!g.boat }; }, fid);
+    const told = await fresh.waitForFunction(() => document.getElementById('banner')!.textContent!.includes('跟教練會合'), null, { timeout: 5000 }).then(() => true, () => false);
+    check('潛水途中有新朋友加入：直接下水、從 0 分開始，船載他過來，提示寫去跟教練會合', dived && told && start.score === 0 && start.late && start.boat, JSON.stringify([dived, told, start]));
+    check('　房主也看得到那艘船；他自己游到教練旁邊之後可以操作', await h.evaluate(() => !!__dtg.S.boat) && await h.waitForFunction(who => !__dtg.HOST.g.divers.get(who)!.late, fid, { timeout: 40000 }).then(() => true, () => false));
+    const fx = await h.evaluate(who => __dtg.HOST.g.divers.get(who)!.x, fid); await fresh.keyboard.down('KeyA');
+    check('　按方向就會游', await h.waitForFunction(([who, x]) => __dtg.HOST.g.divers.get(who as string)!.x < (x as number) - 100, [fid, fx] as const, { timeout: 10000 }).then(() => true, () => false)); await fresh.keyboard.up('KeyA');
+    await fresh.context().close(); await away(fid, true);
+    await h.evaluate(PH => { __dtg.HOST.g.ph = PH; __dtg.HOST.g.pt = 1e3; __dtg.HOST.g.coach.y = 7; }, PH.BOAT);
+    const tardy = await open('tardy', { width: 800, height: 450 }); await join(tardy, '太晚來');
+    check('快結束時才加入：在房間等下一支', await tardy.waitForFunction(() => document.getElementById('lobbyMsg')!.textContent!.includes('快結束了'), null, { timeout: 15000 }).then(() => true, () => false) && !(await tardy.evaluate(() => __dtg.S.on)));
+    await tardy.context().close(); await calm();
+
     // 房間滿了：斷線的人還是回得來（用假的名單湊滿 6 個，不用真的開 6 個網頁）
     await h.evaluate(max => { const r = __dtg.S.roster; for (let i = 0; r.length < max; i++) r.push({ id: 'x' + i, name: '湊數' + i, ci: 5 }); }, RULES.MAX_PLAYERS);
     const stranger = await open('stranger', { width: 800, height: 450 }); await join(stranger, '陌生人');

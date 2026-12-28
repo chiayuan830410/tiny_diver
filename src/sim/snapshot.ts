@@ -11,7 +11,7 @@ import { reachExt } from './touch.js';
 /** 生物在畫面上的樣子 */
 export const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8, SLEEP: 9 } as const;
 
-export type DiverSnap = [id: string, x: number, y: number, score: number, charge: number, state: number /* 0 正常、1 僵住、2 入水中、3 被教練拖著 */, face: number, reach: number, dpv: number, off?: 1 /* 斷線了 */];
+export type DiverSnap = [id: string, x: number, y: number, score: number, charge: number, state: number /* 0 正常、1 僵住、2 入水中、3 被教練拖著 */, face: number, reach: number, dpv: number, auto?: 1 | 2 /* 不是玩家在操作：1 斷線了、2 途中才來正要去會合 */];
 /** look：現在的狀態（LOOK）；form：牠是這一種的哪個樣子（species.ts 的 looks 的索引，每個玩家看到的都一樣）。
  *  後面三個只有身體有姿勢時才有：斜幾度、翻面、彎多少（都 ×100；見 sim/surfacing.ts 的 tripPose） */
 export type CreatureSnap = [id: number, sp: number, x: number, y: number, look: number, dir: number, form: number, tilt?: number, squash?: number, bend?: number];
@@ -23,6 +23,7 @@ export interface Snap {
   t: 's'; sd: number; nt: number; a: number; ph: number; gw: number; ga: number; dp: number; sl: number;
   c: [number, number, number, number, number];   // 教練：x、y、狀態、有沒有水推、往哪邊游
   d: DiverSnap[]; ev: GEvent[]; cr: (CreatureSnap | MoveSnap)[];
+  b?: number;      // 載途中才來的人的船，比原本的船往右多少（有船的時候才有）
   n?: number;      // 編號（送給加入的人的才有）：比已經收到的舊就丟掉
   k?: number;      // 1 = 完整的（關鍵快照）；0 = 只有這次要更新的生物，其他的照舊
   rm?: number[];   // 這次離開範圍或消失的生物 id
@@ -58,9 +59,9 @@ export function makeSnap(g: Game): Snap {
     d: [...g.divers.values()].map(d => [
       d.id, px(d.x), px(d.y), d.score, Math.round(d.ch * 100) / 100,
       d.lock > 0 ? 2 : d.tow ? 3 : d.stun > 0 ? 1 : 0, d.face, d.rt > 0 ? r1(reachExt(d.rt) * d.rl) : 0, d.dpv > 0 && !d.tow && !d.off ? Math.ceil(d.dpv) : 0,   // 被教練拖著、斷線了：水推收起來
-      ...(d.off ? [1] : []),
+      ...(d.off ? [1] : d.late ? [2] : []),
     ] as DiverSnap),
-    ev: g.ev, cr: [],
+    ev: g.ev, cr: [], ...(g.boat && { b: px(g.boat.x) }),
   };
   g.ev = [];
   return s;

@@ -6,6 +6,7 @@ import { newGame, stepGame, randomWay } from '../sim/game.js';
 import { results } from '../sim/dive.js';
 import { letGo } from '../sim/touch.js';
 import { setOff } from '../sim/follow.js';
+import { canJoin, joinLate } from '../sim/late.js';
 import { makeSnap, snapFor, snapDelta, newMemo } from '../sim/snapshot.js';
 import { $, qs, myKey, lastRoom } from './dom.js';
 import { S, applySnap, applyEvents } from './state.js';
@@ -128,13 +129,14 @@ async function admit(conn: Conn, m: any): Promise<void> {
   if (old) unplug(old);   // 舊的那條還沒發現斷了
   conn._id = p.id; NET.conns.set(conn.peer, conn);
   if (back) { setAway(p.id, false); setName(p.id, m.name); }
+  if (!back && HOST.g && canJoin(HOST.g)) joinLate(HOST.g, p.id);   // 途中才來的新朋友：直接下水（規格 3「途中才來的人」）
   sendLobby();
-  if (back) catchUp(conn);
+  catchUp(conn);
 }
-/** 回來的人：接著看現在的畫面。倒數中不用另外送，下一個數字就會帶他過去 */
+/** 剛進來的人：斷線回來的接著看現在的畫面，途中才來的看自己下水。倒數中不用另外送，下一個數字就會帶他過去 */
 function catchUp(conn: Conn): void {
   const d = HOST.g?.divers.get(conn._id);
-  if (d) conn.send({ t: 'start', players: S.roster, back: { t: d.log.t, max: d.log.maxY / PXM } });
+  if (d) conn.send({ t: 'start', players: S.roster, ...(d.log.prof.length && { back: { t: d.log.t, max: d.log.maxY / PXM } }) });
   else if (HOST.res?.some(r => r.id === conn._id)) for (const p of split({ t: 'end', res: HOST.res, back: true })) conn.send(p);
 }
 /** 改名單上的名字。倒數中不改：那時的名單已經要拿去開局了；在海裡的人也不改，頭上的名字才會跟結算一樣 */
@@ -295,7 +297,7 @@ export function joinRoom(code: string): void {
       if (m.t === 'lobby') {
         ok = true; clearTimeout(timeout); lastRoom(m.code); S.roster = m.players; S.myId = m.you; NET.code = m.code;
         if (RES.on) showJoined();
-        else if (!S.on) { showLobby(NET.code, false); waitMsg(m.busy ? '遊戲進行中，下一局加入' : m.res ? '大家在看結算，等房主開下一局' : '等房主開始'); }
+        else if (!S.on) { showLobby(NET.code, false); waitMsg(m.busy ? '這一局快結束了，下一支一起潛' : m.res ? '大家在看結算，等房主開下一局' : '等房主開始'); }
       }
       else if (m.t === 'cd') { S.roster = m.players; showCount(m.n, NET.code, false); }
       else if (m.t === 'start') { S.roster = m.players; startRender(); if (m.back) resumeWatch(m.back.t, m.back.max); else sfx.go(); }   // back：斷線回來的，接回原本的潛水員

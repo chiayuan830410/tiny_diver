@@ -14,7 +14,7 @@ import { Snap, CreatureSnap, POSE_AT } from '../sim/snapshot.js';
 import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from './audio.js';
 
 /** i：第幾個人（從 0 開始，岸潛排隊的順序） */
-export interface ViewDiver { i: number; id: string; x: number; y: number; px: number; py: number; rx: number; ry: number; score: number; ch: number; state: number; face: number; ext: number; dpv: number; off: boolean }
+export interface ViewDiver { i: number; id: string; x: number; y: number; px: number; py: number; rx: number; ry: number; score: number; ch: number; state: number; face: number; ext: number; dpv: number; off: boolean; late: boolean }
 /** s：這一次更新的資料；ps：上一次的（畫面在兩次之間補位置和姿勢）；px、py：收到這次更新時畫面上的位置；t：那時候畫生物用的時鐘（fishClock）；dt：從 px、py 走到 s 的位置要多久（每隻各算各的）；ht：s 是房主哪一刻的位置（加入的人才有）；
  *  turn：正在掉頭、身體彎著（從兩次更新的朝向和位置看出來的，不另外傳） */
 export interface ViewCreature { s: CreatureSnap; ps?: CreatureSnap; px: number; py: number; t: number; dt: number; ht?: number; turn?: Turn }
@@ -44,6 +44,7 @@ export const S = {
   lift: { y: 0, v: 0, top: 0 } as Lift,   // 鏡頭現在往上移了多少
   spouts: new Set<number>(),   // 鏡頭正為了哪幾隻的噴氣往上移（leapcam.ts）
   blows: [] as { id: number; x: number; y: number; sp: number; form: number; dir: number; at: number; age: number }[],   // 鯨豚換氣的噴氣（blow.ts）：誰噴的、底在哪、什麼時候開始噴（跟生物同一個時鐘 fishClock）、噴了幾秒（負的是還沒到；只往前走）
+  boat: null as { x: number; px: number; rx: number } | null,   // 載途中才來的人的船，比原本的船往右多少；px 上一次的、rx 現在畫的
   snapT: 0, snapDt: 66,
   hostOff: null as number | null,   // 房主的遊戲時間（毫秒）減掉這邊的時鐘；加入的人收到帶時間的快照才有，房主自己是 null
   heard: [] as Heard,        // 估 hostOff 用的：最近收到的快照（clock.ts）
@@ -61,7 +62,7 @@ export const S = {
 export function resetState(): void {
   S.divers.clear(); S.crMap = new Map(); S.cr = []; S.hostOff = null; S.heard = []; S.pops = []; S.inks = []; S.bites = []; S.splashes = []; S.waves = []; S.blasts = []; S.leaps = []; S.lift = { y: 0, v: 0, top: 0 }; S.spouts.clear(); S.blows = [];
   S.air = AIR_START; S.ph = PH.ENTRY; S.sl = 0; S.dp = 0; S.ga = 0; S.gw = 0; S.cd = 0; S.snapT = 0; S.snapN = -1;
-  S.caughtAt = S.hurtAt = -9e9; S.fresh = true;
+  S.caughtAt = S.hurtAt = -9e9; S.fresh = true; S.boat = null;
 }
 
 /** 收到更新之後在不在掉頭。剛翻面的：畫面走到新的位置那一刻才開始轉；在轉的：照畫面現在走到哪看轉完了沒 */
@@ -87,14 +88,15 @@ export function applySnap(s: Snap): void {
   c.px = S.fresh ? s.c[0] : c.x; c.py = S.fresh ? s.c[1] : c.y;
   c.x = s.c[0]; c.y = s.c[1]; c.st = s.c[2]; c.dpv = s.c[3] ?? 0; c.dir = s.c[4] ?? 1;
 
+  S.boat = s.b === undefined ? null : { x: s.b, px: S.boat?.x ?? s.b, rx: S.boat?.rx ?? s.b };
   const seen = new Set<string>();
   for (const [i, a] of s.d.entries()) {
     seen.add(a[0]);
     let d = S.divers.get(a[0]);
-    if (!d) { d = { i, id: a[0], x: a[1], y: a[2], px: a[1], py: a[2], rx: a[1], ry: a[2], score: 0, ch: 0, state: 0, face: 1, ext: 0, dpv: 0, off: false }; S.divers.set(a[0], d); }
+    if (!d) { d = { i, id: a[0], x: a[1], y: a[2], px: a[1], py: a[2], rx: a[1], ry: a[2], score: 0, ch: 0, state: 0, face: 1, ext: 0, dpv: 0, off: false, late: false }; S.divers.set(a[0], d); }
     d.i = i; d.px = d.x; d.py = d.y;
     if (Math.abs(a[1] - d.px) + Math.abs(a[2] - d.py) > JUMP_SNAP.diver) { d.px = a[1]; d.py = a[2]; }
-    d.x = a[1]; d.y = a[2]; d.score = a[3]; d.ch = a[4]; d.state = a[5]; d.face = a[6]; d.ext = a[7]; d.dpv = a[8]; d.off = !!a[9];
+    d.x = a[1]; d.y = a[2]; d.score = a[3]; d.ch = a[4]; d.state = a[5]; d.face = a[6]; d.ext = a[7]; d.dpv = a[8]; d.off = a[9] === 1; d.late = a[9] === 2;
   }
   for (const id of [...S.divers.keys()]) if (!seen.has(id)) S.divers.delete(id);
   const riding = (S.divers.get(S.myId)?.dpv ?? 0) > 0;   // 自己在水推上：播音樂；結束就停

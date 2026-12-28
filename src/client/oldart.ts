@@ -92,6 +92,7 @@ export function drawNight(cx: number, cy: number, t: number): void {
   }   // 營火、火把、小屋的窗
   else {
     if (S.ph <= PH.BOTTOM) glow(BOAT_MID / K - cx, -cy - BOAT_LAMP.up / K, BOAT_LAMP.r / K);                                              // 出發的船上的燈
+    if (S.boat) glow((BOAT_MID + S.boat.rx) / K - cx, -cy - BOAT_LAMP.up / K, BOAT_LAMP.r / K);   // 載途中才來的人的船
     if (S.ph === PH.BOAT) glow((pickupX() + BOAT_HW) / K - cx, -cy - BOAT_LAMP.up / K, BOAT_LAMP.r / K);   // 來接人的船
   }
   n.globalCompositeOperation = 'source-over';

@@ -32,13 +32,18 @@ const RAY_STEP = o(4), MARK_GAP = o(8), CULL_PAD = o(10);   // 視線每隔多�
 const ARM_Y = 4 * C;   // 伸出去的手畫在身體中心下面幾像素（新的圖手在身體前下方）
 let surface: Swell | null = null;   // 這一格畫面的水面被落水的波抬高、壓低多少（規格 8.4「水面的波」）
 /** 潛水員、教練畫的時候往上移幾像素：站在甲板上的跟著船，在水裡的看多靠近水面，站在沙灘上的不動 */
-const diverLift = (d: ViewDiver): number => !standing(d) ? bodyLift(d.rx, d.ry, DIVER_HW, 0) : S.seed < 0 ? 0 : floatLift(BOAT_MID, BOAT_HW);
+const diverLift = (d: ViewDiver): number => !standing(d) ? bodyLift(d.rx, d.ry, DIVER_HW, 0) : S.seed < 0 ? 0 : floatLift(BOAT_MID + (d.late && S.boat ? S.boat.rx : 0), BOAT_HW);
 const coachLift = (): number => !coachStanding() ? bodyLift(S.coach.rx, S.coach.ry, COACH_HW, COACH_HH) : S.seed < 0 ? 0 : floatLift(BOAT_MID, BOAT_HW);
-/** 船潛的船：出發的停在 BOAT_X，來接人的從右邊開過來。front：畫在人前面的那一層（船身），不然是人後面的（船艙、棚頂） */
-function drawBoat(front: boolean, cx: number, cy: number, t: number): void {
-  const coming = S.ph === PH.BOAT;
-  if (S.seed < 0 || (S.ph > PH.BOTTOM && !coming)) return;
-  const [ax, water] = BOAT_ART.at, mid = coming ? pickupX() + BOAT_HW : BOAT_MID, x = mid - BOAT_MID + BOAT_X - cx;
+/** 船潛的船：出發的停在 BOAT_X，來接人的、載途中才來的人的從右邊開過來。front：畫在人前面的那一層（船身），不然是人後面的（船艙、棚頂） */
+function drawBoats(front: boolean, cx: number, cy: number, t: number): void {
+  if (S.seed < 0) return;
+  if (S.ph <= PH.BOTTOM) drawBoat(front, BOAT_MID, false, cx, cy, t);
+  if (S.ph === PH.BOAT) drawBoat(front, pickupX() + BOAT_HW, true, cx, cy, t);
+  if (S.boat) drawBoat(front, BOAT_MID + S.boat.rx, false, cx, cy, t);
+}
+/** mid：船身的中間在哪裡；coming：來接人的那一艘 */
+function drawBoat(front: boolean, mid: number, coming: boolean, cx: number, cy: number, t: number): void {
+  const [ax, water] = BOAT_ART.at, x = mid - BOAT_MID + BOAT_X - cx;
   const y = (coming ? (BOAT_ART.deck - water + Math.floor(t * 3) % 2) * C : DECK_Y + STAND_FEET) - floatLift(mid, BOAT_HW) - cy;   // 甲板的上緣：出發的對齊站著的人的腳；來接人的沒有人站，開的時候上下晃一格
   put((front ? BOAT.front : BOAT.back).r, Math.round(x) - ax * C, Math.round(y) - BOAT_ART.deck * C);
   if (!front || !coming || S.sl <= 0.2) return;
@@ -300,13 +305,13 @@ function drawStanding(P: Person, w: WalkPose | null, at: { x: number; y: number;
 function drawDivers(cx: number, cy: number, t: number, fr: number): void {
   for (const d of S.divers.values()) {
     const ci = S.roster.find(q => q.id === d.id)?.ci ?? 0, P = DIVERS[ci], X = Math.round(d.rx) - cx, Y = Math.round(d.ry) - diverLift(d) - cy;
-    if (standing(d)) { drawStanding(P, wading(d), d, X, Y, d.face, cy); continue; }
+    if (standing(d)) { drawStanding(P, wading(d), d.late && S.boat ? { ...d, px: d.px + S.boat.x - S.boat.px } : d, X, Y, d.face, cy); continue; }   // 船載著他開過來的時候是站著，跨出去才換姿勢
     const moving = Math.hypot(d.x - d.rx, d.y - d.ry) > 0.4 * K, f = d.face < 0 ? -1 : 1;
     if (d.state === 1 && Math.floor(t * 12) % 2) continue;   // 僵住時閃爍
     const [, top] = drawSwimmer(P, moving ? fr : 0, X, Y, f, t, hash(ci * 31 + 7));
     const hx = X + f * Math.round(DIVER_HW), hy = Y + ARM_Y;
     if (d.ext > 0) { const len = Math.max(C, Math.round(d.ext)); ctx.fillStyle = '#f4c090'; ctx.fillRect(f > 0 ? hx : hx - len, hy, len, C); ctx.fillStyle = '#fff'; ctx.fillRect(f > 0 ? hx + len - C : hx - len, hy - C, C, 3 * C); }   // 伸出去的手
-    if (d.dpv > 0) drawDpv(X, Y, f, t);
+    if (d.dpv > 0 || d.late) drawDpv(X, Y, f, t);
     if (d.ch > 0) {    // 蓄力條（還沒重畫）；自己的還會畫出手會伸到哪裡
       const full = d.ch >= 1, gl = REACH_MIN + (REACH_MAX - REACH_MIN) * d.ch, R = old(X, top);
       R(-7, -5, 14, 3, '#000'); R(-6, -4, 12 * d.ch, 1, full ? (Math.floor(t * 10) % 2 ? '#fff' : '#7dff7d') : '#ffe14d');
@@ -440,6 +445,7 @@ export function drawGame(now: number, dt: number): void {
   const ia = clamp((now - (S.snapT || now)) / (S.snapDt || 66), 0, 1.25);   // 目前在兩次更新之間的進度
   c.rx = c.px + (c.x - c.px) * ia; c.ry = c.py + (c.y - c.py) * ia;
   for (const d of S.divers.values()) { d.rx = d.px + (d.x - d.px) * ia; d.ry = d.py + (d.y - d.py) * ia; }
+  if (S.boat) S.boat.rx = S.boat.px + (S.boat.x - S.boat.px) * ia;
   predictMe(now, dt);   // 加入的人：自己的潛水員照本地算的位置畫
   const me: { rx: number; ry: number } = S.divers.get(S.myId) ?? c;
   [view.camX, view.camY] = camera({ x: me.rx, y: me.ry }, W, H);
@@ -469,14 +475,14 @@ export function drawGame(now: number, dt: number): void {
   if (S.ph >= PH.DEPLOY && !shore) drawSmb(cx, cy, t);   // 岸潛不打浮力袋
   if ((S.ph === PH.BOTTOM && (S.air <= WARN_AIR || S.gw > 0) && blink) || S.ga > 0 || (S.ph >= (shore ? PH.STOP : PH.DEPLOY) && S.ph <= PH.ASCEND)) drawRing(cx, cy, RING_M, S.ga > 0 ? '#ff6b6b' : '#ffe14d');
   if (S.ph === PH.BOAT && (S.sl > 4 || blink)) drawRing(cx, cy, BOARD_M, '#ff6b6b');
-  drawBoat(false, cx, cy, t);
+  drawBoats(false, cx, cy, t);
   drawCoach(cx, cy, t, fr);
   drawDivers(cx, cy, t, fr);
 
   openLow(1, W, H);   // 前面的：大地形的前層（人游到後面就像鑽進去）
   for (const L of lms) drawLandmark(L, true, ocx, ocy, t);
   blitLow(1, rx, ry);
-  drawBoat(true, cx, cy, t);
+  drawBoats(true, cx, cy, t);
   if (S.night) { openLow(2, W, H); drawNight(ocx, ocy, t); blitLow(2, rx, ry); }
   drawEffects(cx, cy, dt, now);
   if (S.ph < PH.BOAT && S.ph >= PH.BOTTOM && now > nextBubble) { nextBubble = now + 2200 + Math.random() * 1800; sfx.bubbles(); }   // 呼吸的泡泡聲
