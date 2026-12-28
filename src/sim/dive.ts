@@ -25,9 +25,9 @@ function fine(g: Game, d: Diver, amount: number, why: number): void {
 const justFreed = (g: Game, d: Diver): boolean => g.time - (d.freed ?? -99) < FREE_GRACE;
 /** 岸潛回程的氣瓶：130 bar 回頭，照計畫 SHORE_BACK_T 秒後剩 50；超過時間還沒上岸就照同樣的速度繼續掉 */
 const shoreAir = (et: number): number => Math.max(0, SHORE_TURN_AIR - (SHORE_TURN_AIR - AIR_END) * et / SHORE_BACK_T);
-/** 船潛：從甲板上第 i 個位置往前跨一步、落進水裡，落到 landY 這麼深；身體碰到水面的那一下濺起水花。t：跨出去幾秒了（負的是還在等） */
-function stride(g: Game, who: string, p: { x: number; y: number }, i: number, t: number, landY: number): void {
-  const x0 = deckX(i), u = Math.min(1, Math.max(0, t) / ENTRY_T), land = BOAT_X + ENTRY_LAND.x0 + i * ENTRY_LAND.gap, was = p.y;
+/** 船潛：從甲板上第 i 個位置往前跨一步、落進水裡，落到 landY 這麼深；身體碰到水面的那一下濺起水花。t：跨出去幾秒了（負的是還在等）；boat：不是原本那艘的話，船往右多少 */
+function stride(g: Game, who: string, p: { x: number; y: number }, i: number, t: number, landY: number, boat = 0): void {
+  const x0 = deckX(i) + boat, u = Math.min(1, Math.max(0, t) / ENTRY_T), land = BOAT_X + ENTRY_LAND.x0 + i * ENTRY_LAND.gap + boat, was = p.y;
   p.x = x0 + (land - x0) * u;
   p.y = DECK_Y + (landY - DECK_Y) * u * u - Math.sin(u * Math.PI) * ENTRY_LAND.hop;
   if (was < WATER_Y && p.y >= WATER_Y) g.ev.push(['s', who, r1(p.x), WATER_Y]);
@@ -50,7 +50,7 @@ export function stepEntry(g: Game, d: Diver, i: number, dt: number): void {
     if (was < w.swim && d.x >= w.swim) g.ev.push(['s', d.id, r1(d.x), WATER_Y]);   // 穿好蛙鞋、趴下去開始游的那一下
     return;
   }
-  stride(g, d.id, d, i, ENTRY_T - d.lock, SURFACE_Y + ENTRY_LAND.y);
+  stride(g, d.id, d, i, ENTRY_T - d.lock, SURFACE_Y + ENTRY_LAND.y, d.boat ? g.boat?.x : 0);
 }
 
 /** 岸潛：教練帶頭走進水裡，跟潛水員同一套走法；開始游之後浮在水面下一點，游到大家前面等 */
@@ -64,7 +64,7 @@ export function stepDive(g: Game, dt: number): void {
   const c = g.coach;
   if (g.ph === PH.ENTRY) {   // 教練先入水、下到海底；到了海底才開始算海底時間
     g.pt += dt;
-    if (g.seed < 0) { stepCoachWalkIn(g); if ([...g.divers.values()].every(d => d.lock <= 0)) g.ph = PH.BOTTOM; }   // 岸潛：等大家都可以操作了（教練比第一個潛水員早到）
+    if (g.seed < 0) { stepCoachWalkIn(g); if ([...g.divers.values()].every(d => d.lock <= 0 || d.late)) g.ph = PH.BOTTOM; }   // 岸潛：等大家都可以操作了，途中才來的不等（教練比第一個潛水員早到）
     else if (g.pt - dt < ENTRY_T) stepCoachStride(g);
     else { c.y = Math.min(coachY(g.seed, c.x), c.y + COACH_DESCENT * dt); if (c.y >= coachY(g.seed, c.x)) g.ph = PH.BOTTOM; }
   } else if (g.ph === PH.BOTTOM) {
@@ -120,12 +120,12 @@ export function results(g: Game, roster: Player[]): Result[] {
   const res: Result[] = [];
   for (const d of g.divers.values()) {
     const p = roster.find(q => q.id === d.id) ?? { name: '?', ci: 0 };
-    const dist = coachDist(g.coach, d) / PXM, off = !!d.off, out = !off && dist > BOARD_M;   // 船到的時候不在教練旁邊：沒上船，0 分。斷線的人一定算有上船（規格 10）
+    const dist = coachDist(g.coach, d) / PXM, off = !!d.off, out = !auto(d) && dist > BOARD_M;   // 船到的時候不在教練旁邊：沒上船，0 分。斷線的人一定算有上船（規格 10）
     const L = d.log, top = 27 + hash((g.seed * 101 + 7) | 0) * 2, m = (y: number) => r1(Math.max(0, y) / PXM);
     res.push({ id: d.id, name: p.name, ci: p.ci, score: d.score, final: out ? 0 : d.score, out, off, dist: r1(dist), dex: [...d.dex], log: {
-      seed: g.seed, night: g.night, time: Math.round(g.time), maxDepth: m(L.maxY), avgDepth: m(L.t > 0 ? L.sumY / L.t : 0),
-      tempTop: r1(top), tempBottom: r1(top - 2 - hash((g.seed * 211 + 3) | 0) * 2), airIn: AIR_START, airOut: Math.round(g.air),
-      touched: L.touched, seen: [...L.seen].filter(k => !L.touched[k]), profile: L.prof,
+      seed: g.seed, night: g.night, time: Math.round(g.time - (d.came?.t ?? 0)), maxDepth: m(L.maxY), avgDepth: m(L.t > 0 ? L.sumY / L.t : 0),
+      tempTop: r1(top), tempBottom: r1(top - 2 - hash((g.seed * 211 + 3) | 0) * 2), airIn: d.came?.air ?? AIR_START, airOut: Math.round(g.air),
+      touched: L.touched, seen: [...L.seen].filter(k => !L.touched[k]), profile: L.prof.slice(Math.floor(d.came?.t ?? 0)),
       nTouch: L.nTouch, earn: L.earn, nCaught: L.nCaught, caught: L.caught, nHurt: L.nHurt, hurt: L.hurt, follow: L.follow, nCoral: L.nCoral, coral: L.coral,
     } });
   }

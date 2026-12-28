@@ -1,11 +1,12 @@
-// 沒有人在操作的潛水員自己跟著教練游（規格 6「斷線的人」）。
-import { DIVER_SPEED, DPV_MULT, TOW_BACK, TOW_LINK, FOLLOW, COACH_BODY } from '../rules.js';
+// 沒有人在操作的潛水員自己跟著教練游：斷線的（規格 6「斷線的人」）、途中才來正要去會合的（規格 3「途中才來的人」）。
+import { DIVER_SPEED, DPV_MULT, TOW_BACK, TOW_LINK, FOLLOW, COACH_BODY, RING_M, PXM } from '../rules.js';
 import { Game, Diver } from './types.js';
+import { coachDist } from './coach.js';
 import { moveDiver } from './move.js';
 import { letGo } from './touch.js';
 
 /** 這個潛水員現在自己跟著教練，不是玩家在操作：不能摸、不罰錢、不會被咬、教練不用去找他 */
-export const auto = (d: Diver): boolean => !!d.off;
+export const auto = (d: Diver): boolean => !!d.off || !!d.late;
 
 /** 這個人斷線了（true）、回來了（false） */
 export function setOff(g: Game, d: Diver, off: boolean): void {
@@ -27,13 +28,24 @@ function swimTo(g: Game, d: Diver, x: number, y: number, step: number): void {
   d.x = x0 + dx * k; d.y = y0 + dy * k;
 }
 
+/** 往 at 游，離他 len 就停 */
+function pull(g: Game, d: Diver, at: { x: number; y: number }, len: number, dt: number): void {
+  const dx = at.x - d.x, dy = at.y - d.y, n = Math.hypot(dx, dy);
+  if (n > len) swimTo(g, d, d.x + dx * (n - len) / n, d.y + dy * (n - len) / n, DIVER_SPEED * (n - len > FOLLOW.far ? DPV_MULT : 1) * dt);   // 平常只比教練快一點，落後很多時不加速會整局追不上
+}
+
 /** 每一拍：第一個跟在教練後面，後面的跟著前一個，像一條鬆鬆的繩子；夠近就不動，所以教練停下來、轉身都不會擠到他 */
 export function stepFollow(g: Game, dt: number): void {
-  let at = { x: g.coach.x, y: g.coach.y + COACH_BODY.towY }, len = TOW_BACK;
+  const boss = { x: g.coach.x, y: g.coach.y + COACH_BODY.towY };
+  let at = boss, len = TOW_BACK;
   for (const d of g.divers.values()) {
     if (!auto(d) || d.lock > 0 || d.tow) continue;   // 還在入水的照樣入水；被教練抓著的跟著那一串
-    const dx = at.x - d.x, dy = at.y - d.y, n = Math.hypot(dx, dy);
-    if (n > len) swimTo(g, d, d.x + dx * (n - len) / n, d.y + dy * (n - len) / n, DIVER_SPEED * (n - len > FOLLOW.far ? DPV_MULT : 1) * dt);   // 平常只比教練快一點，落後很多時不加速會整局追不上
+    if (d.late && !d.off) {   // 直接去找教練，不排在斷線的人後面；到了就交給玩家
+      pull(g, d, boss, TOW_BACK, dt);
+      if (coachDist(g.coach, d) <= RING_M * PXM) { d.late = false; d.freed = g.time; }
+      continue;
+    }
+    pull(g, d, at, len, dt);
     at = d; len = TOW_LINK;
   }
 }

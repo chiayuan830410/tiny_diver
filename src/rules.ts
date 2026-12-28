@@ -82,6 +82,7 @@ export const DECK_LINE = { x0: o(-26), gap: o(9) };            // 甲板上排�
 export const ENTRY_LAND = { x0: o(34), gap: o(4), y: o(9), hop: o(7) };   // 跨步入水：落在船的哪裡、每個人隔多遠、落到水面下多深、跨出去時往上抬多高
 export const ENTRY_GAP = 0.45;                // 一個接一個跳，間隔幾秒
 export const ENTRY_WAIT = 0.8;                // 第一個人等幾秒才動
+export const LATE = { from: o(120), come: 1.5, stay: 1, go: 3, near: 15 * PXM };   // 途中才來的人（船潛）的船：從多遠開過來、開幾秒到、最後一個人入水後停幾秒、幾秒開走；教練離原本的船這麼近就從原本那艘跳
 export const COACH_DESCENT = o(34);           // 教練入水後下潛的速度
 export const COACH_START_Y = o(12);           // 船潛：教練跨步入水落到水面下多深（之後往下潛）
 export const SHORE_LINE = { x0: o(-34), gap: o(9), up: o(5), spread: o(8), lead: o(20), coachY: o(2) };   // 岸潛：沙灘上排隊的位置和間隔、身體中心離沙地多高、走進水裡後每個人隔多遠、教練在大家前面多遠、在水面下多深

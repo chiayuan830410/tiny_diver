@@ -12,10 +12,10 @@ const A: Arm & { pk: number } = { ch: 0, rt: 0, rl: 0, pk: 0 };
 
 /** 本地現在畫的自己，是房主遊戲時間第幾秒的自己：現在按的操作送到房主那邊的那一刻（跟 reconcile 用同一個延遲）。被水推的時間照這個算，兩邊才在同一刻被推 */
 export const hostTime = (now: number): number => (now + (S.hostOff ?? 0) + S.lagMs) / 1000;
-/** 每一幀：照現在的操作把自己往前算一步，畫面用這個位置。入水、僵住、被拖著、房主以為自己斷線的時候不算（照房主的） */
+/** 每一幀：照現在的操作把自己往前算一步，畫面用這個位置。入水、僵住、被拖著、房主以為自己斷線、游去會合的時候不算（照房主的） */
 export function predictMe(now: number, dt: number): void {
   const d = S.divers.get(S.myId);
-  if (!S.guest || !d || d.state !== 0 || d.off) { P.live = false; return; }
+  if (!S.guest || !d || d.state !== 0 || d.off || d.late) { P.live = false; return; }
   const t = hostTime(now);
   if (!P.live) { P.t = t; P.x = d.x; P.y = d.y; P.hist.length = 0; P.live = true; A.ch = d.ch; A.rt = 0; A.rl = 0; A.pk = 0; }
   const i = getInput();
