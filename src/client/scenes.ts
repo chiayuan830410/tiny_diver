@@ -1,29 +1,38 @@
 // 不在潛水時的背景：選單（教練游來游去）和結算（大家爬上船）。
 // 背景（天空、海、船、沙灘）還沒照新的解析度重畫：這個檔裡的座標是上一版的像素，背景畫在 oldart.ts 的小畫布上再放大；人是新畫的圖，先記下位置，背景貼上去之後才畫。
-import { COLORS, ART_CELL as C, ASHORE_WALK, SHORE_WALK } from '../rules.js';
+import { COLORS, ART_CELL as C, ASHORE_WALK, SHORE_WALK, TANK_SWAP } from '../rules.js';
 import { Result } from '../sim/types.js';
 import { ctx as screen, view, label, place as placePx, pruneLabels, clearLabels, mix, beginFrame } from './view.js';
-import { COACH, DIVERS, CROWN, AT, BOAT, Sprite, waded } from './sprites.js';
+import { COACH, DIVERS, CROWN, AT, BOAT, TANK, Person, Sprite, waded } from './sprites.js';
 import { BOAT_ART } from './boatart.js';
 import { K, ctx, openLow, blitLow, drawPalm, drawParasol } from './oldart.js';
 import { dryLine } from './seascape.js';
-import { menuSwim, walkAshore, ashoreSecs, AshoreRoute } from './scenepath.js';
+import { menuSwim, walkAshore, ashoreSecs, boardShip, boardSecs, AshoreRoute } from './scenepath.js';
 
 /** 上一版站著的人有多高（像素）：爬梯子、名字的位置還是照這個高度排的 */
 const STAND_H = 10;
-/** 這一格要畫的人：img 哪一張圖；(x, y) 上一版的像素；feet = 站著的（x 是左邊、y 是腳底），不然是游泳的（圖的中心）；crown 戴皇冠；sea：站在水裡的，水面在哪個高度 */
-interface Who { img: HTMLCanvasElement; s: Sprite; x: number; y: number; feet: boolean; crown?: boolean; sea?: number }
+/** 這一格要畫的人：img 哪一張圖；(x, y) 上一版的像素；feet = 站著的（x 是左邊、y 是腳底），不然是游泳的（圖的中心）；crown 戴皇冠（crownAt：在圖的第幾格，沒給就是揮手的位置）；sea：站在水裡的，水面在哪個高度；tank：換氣瓶時的氣瓶，左上角在圖的第幾格 */
+interface Who { img: HTMLCanvasElement; s: Sprite; x: number; y: number; feet: boolean; crown?: boolean; crownAt?: readonly number[]; sea?: number; tank?: { s: Sprite; at: readonly number[] } }
 const people: Who[] = [];
 /** 圖都是朝右的：往左走要傳 left，不然會倒退。皇冠只有站定（朝右）的時候戴 */
 const stand = (s: Sprite, x: number, y: number, crown = false, left = false, sea?: number): void => { people.push({ img: left ? s.l : s.r, s, x, y, feet: true, crown, sea }); };
 const swim = (s: Sprite, x: number, y: number, left = false): void => { people.push({ img: left ? s.l : s.r, s, x, y, feet: false }); };
+/** 船潛結算站在甲板上的人：換氣瓶換到第幾步（-1 還沒開始，先背著用完的好好站著）；換完的第一名揮手 */
+function standSwap(P: Person, step: number, x: number, y: number, first: boolean): void {
+  const { steps } = TANK_SWAP;
+  if (step >= steps.length && first) { stand(P.waveFull, x, y, true); return; }
+  const q = steps[Math.min(Math.max(0, step), steps.length - 1)], s = P.swap[q.pose];
+  people.push({ img: s.r, s, x, y, feet: true, crown: first, crownAt: AT.crownSwap[q.pose], tank: q.tank ? { s: TANK[q.tank], at: q.at } : undefined });
+}
 function drawPeople(): void {
   screen.imageSmoothingEnabled = false;
   for (const p of people) {
     const w = p.s.w * C, h = p.s.h * C, left = Math.round(p.feet ? p.x * K : p.x * K - w / 2), top = Math.round(p.feet ? p.y * K - h : p.y * K - h / 2);
     const line = p.sea === undefined ? p.s.h : Math.max(0, Math.round((p.sea * K - top) / C));   // 從圖的第幾列開始在水裡
+    if (p.tank) screen.drawImage(p.tank.s.r, left + p.tank.at[0] * C, top + p.tank.at[1] * C, p.tank.s.w * C, p.tank.s.h * C);   // 先畫氣瓶，手才蓋得住
     screen.drawImage(line < p.s.h ? waded(p.img, line, !!RES.res[0]?.log.night) : p.img, left, top, w, h);
-    if (p.crown) screen.drawImage(CROWN.r, left + AT.crownWave[0] * C, top + AT.crownWave[1] * C, CROWN.w * C, CROWN.h * C);
+    const [cx, cy] = p.crownAt ?? AT.crownWave;
+    if (p.crown) screen.drawImage(CROWN.r, left + cx * C, top + cy * C, CROWN.w * C, CROWN.h * C);
   }
   people.length = 0;
 }
@@ -54,7 +63,7 @@ export function drawIdle(now: number): void {
   clearLabels();
 }
 
-/** 有上船的潛水員一個一個游到船尾、爬梯子上船、站在甲板上；第一名戴皇冠；沒上船的留在海裡漂 */
+/** 有上船的潛水員一個一個游到船尾、爬梯子上船、站在甲板上，到齊了一起換氣瓶；第一名戴皇冠；沒上船的留在海裡漂 */
 /** 結算的背景。夜潛的結算也是晚上：畫完之後整個壓暗，再加一盞暖色的燈（船艙的燈或沙灘的營火） */
 export function drawResult(now: number): void {
   beginFrame(); openLow(0, view.W, view.H);
@@ -91,17 +100,16 @@ function drawResultScene(now: number): void {
   const { x: bx, deck: dk } = boatAt(W, y0, t);
   const used = new Set<string>(), aboard = RES.res.filter(r => !r.out), left = RES.res.filter(r => r.out);
   const gap = Math.min(13, 54 / Math.max(1, aboard.length)), cxp = bx + 1 + aboard.length * gap;   // 甲板站得下 7 個人（跟出發時一樣密）；人少就站開一點
-  stand(COACH.wave, cxp, dk); place(label('rc', '教練', '#ffd400'), cxp + 5, dk - STAND_H - 7); used.add('rc');
+  const nameUp = (i: number) => STAND_H + (i % 2 ? 7 : 12);   // 站得密，相鄰的名字一高一低才不會疊在一起
+  stand(COACH.wave, cxp, dk); place(label('rc', '教練', '#ffd400'), cxp + 5, dk - nameUp(aboard.length)); used.add('rc');
   aboard.forEach((r, i) => {
-    const a = ts - 0.4 - i * 0.7, slot = bx + 1 + i * gap, st = { h: STAND_H }, P = DIVERS[r.ci], sw = P.swim[Math.floor(t * 4) % 2];
-    let x: number, y: number, standing = true;
-    if (a < 1) { standing = false; x = bx - 34 + Math.max(0, a) * 22; y = y0 + 3; }                 // 游向船尾
-    else if (a < 1.6) { x = bx - 4; y = dk + 6 - (a - 1) / 0.6 * (6 + st.h) + st.h; }                // 爬梯子
-    else { const w = Math.min(1, (a - 1.6) / 0.6); x = bx - 4 + (slot - (bx - 4)) * w; y = dk; if (w >= 1 && i === 0) y -= Math.abs(Math.sin(t * 5)) * 3; }   // 走到位置；第一名開心地跳
-    x = Math.round(x); if (!standing) y = Math.round(y);
-    if (standing) { stand(P.wave, x, y, i === 0); place(label('r' + r.id, r.name, COLORS[r.ci]), x + 5, y - st.h - (i === 0 ? 11 : 7)); }
-    else { swim(sw, x, y + bob); place(label('r' + r.id, r.name, COLORS[r.ci]), x, y - 6); }
+    const { pose, part, step } = boardShip(i, aboard.length, ts), ladder = bx - 4, slot = bx + 1 + i * gap, P = DIVERS[r.ci], el = label('r' + r.id, r.name, COLORS[r.ci]);
     used.add('r' + r.id);
+    if (pose === 'swim') { const x = Math.round(bx - 34 + part * 22), y = y0 + 3; swim(P.swim[Math.floor(t * 4) % 2], x, y + bob); place(el, x, y - 6); return; }   // 游向船尾
+    const x = Math.round(pose === 'climb' ? ladder : ladder + (slot - ladder) * part);
+    let y = pose === 'climb' ? dk + 6 + STAND_H - part * (6 + STAND_H) : dk;
+    if (i === 0 && step >= TANK_SWAP.steps.length) y -= Math.abs(Math.sin(t * 5)) * 3;   // 換好了，第一名開心地跳
+    standSwap(P, step, x, y, i === 0); place(el, x + 5, y - (i ? nameUp(i) : STAND_H + 11));
   });
   left.forEach((r, j) => {
     const beside = bx + BOAT_LEN + 12 + left.length * 20 < W;   // 船頭前面放得下就漂在那裡；直放的手機放不下，漂在船下面
@@ -122,7 +130,7 @@ function ashoreRoute(W: number, i: number): AshoreRoute {
 /** 上船、上岸的動畫演幾秒，之後才跳出結算 */
 export function sceneSecs(res: Result[]): number {
   const n = res.filter(r => !r.out).length, shore = (res[0]?.log.seed ?? 1) < 0;
-  if (!shore) return n ? 0.4 + (n - 1) * 0.7 + 2.4 : 1.2;
+  if (!shore) return n ? boardSecs(n) : 1.2;
   return Math.max(...Array.from({ length: n + 1 }, (_, i) => ashoreSecs(i, ashoreRoute(lowSize().W, i)))) + ASHORE_WALK.stay;
 }
 /** 岸潛的結算：教練帶頭，有上岸的跟著一個一個游到腰深、站起來脫蛙鞋、拿著走上沙灘站好；第一名戴皇冠；沒上岸的留在海裡漂 */

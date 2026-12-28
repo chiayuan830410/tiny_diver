@@ -103,11 +103,14 @@ export function rounded(s: Sprite, U: Swimming, cycles: number, k: number, b: Be
 
 /* ---------- 潛水員和教練 ---------- */
 const shade = (hex: string, f: number) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * f).toString(16).padStart(2, '0')).join('');
-/** 一個人的全部姿勢：swim 游泳兩格、wave 站著揮手（在船上等）、ready 準備下水（從船上跨出去）；岸潛的（穿防滑鞋）：waveCarry 拿著蛙鞋揮手、walk 拿著蛙鞋走路四格、don 站著穿蛙鞋兩格 */
-export interface Person { swim: [Sprite, Sprite]; wave: Sprite; ready: Sprite; waveCarry: Sprite; walk: Sprite[]; don: Sprite[] }
+export type SwapPose = keyof typeof D.swap;
+/** 每一個換氣瓶的姿勢各做一份 */
+const perSwap = <T>(f: (k: SwapPose) => T): Record<SwapPose, T> => ({ grip: f('grip'), back: f('back'), hold: f('hold'), down: f('down') });
+/** 一個人的全部姿勢：swim 游泳兩格、wave 站著揮手（在船上等）、ready 準備下水（從船上跨出去）；岸潛的（穿防滑鞋）：waveCarry 拿著蛙鞋揮手、walk 拿著蛙鞋走路四格、don 站著穿蛙鞋兩格；船潛結算的：swap 換氣瓶（沒背氣瓶）、waveFull 背著滿的氣瓶揮手 */
+export interface Person { swim: [Sprite, Sprite]; wave: Sprite; ready: Sprite; waveCarry: Sprite; walk: Sprite[]; don: Sprite[]; swap: Record<SwapPose, Sprite>; waveFull: Sprite }
 const person = (pal: Record<string, string>, coach: boolean): Person => {
   const swim = coach ? D.coachSwim : D.swim, of = (p: { rows: readonly string[]; coachRows: readonly string[] }): Sprite => sprite(coach ? p.coachRows : p.rows, pal);
-  return { swim: [sprite(swim[0], pal), sprite(swim[1], pal)], wave: of(D.wave), ready: of(D.ready), waveCarry: of(D.waveCarry), walk: D.walk.map(of), don: D.don.map(of) };
+  return { swim: [sprite(swim[0], pal), sprite(swim[1], pal)], wave: of(D.wave), ready: of(D.ready), waveCarry: of(D.waveCarry), walk: D.walk.map(of), don: D.don.map(of), swap: perSwap(k => of(D.swap[k])), waveFull: of(D.waveFull) };
 };
 const wet = document.createElement('canvas');
 /** 站在水裡的人：第 line 列以下蓋上一層海水的顏色，水面那一格是亮的。回傳的畫布下一次呼叫就會被改掉，要馬上畫 */
@@ -122,10 +125,12 @@ export function waded(img: HTMLCanvasElement, line: number, night: boolean): HTM
 /** 防寒衣照玩家的顏色：亮面是那個顏色，陰影是它的六成亮 */
 export const DIVERS: Person[] = COLORS.map(c => person({ ...D.pal, [D.suit[0]]: c, [D.suit[1]]: shade(c, 0.6) }, false));
 export const COACH: Person = person({ ...D.pal, ...D.coachPal }, true);
+/** 換氣瓶時拿在手上、背在背上的氣瓶：用完的、滿的 */
+export const TANK = { used: sprite(D.tank.used, D.pal), full: sprite(D.tank.full, D.pal) };
 export const CROWN = sprite(D.crown.rows, D.crown.pal);
 export const BUBBLES = sprite(D.bubbles.rows, D.pal);
 /** 疊在游泳的圖上的東西放在哪（左上角相對身體左上角的格數）；站著時皇冠的位置跟著姿勢 */
-export const AT = { crown: D.crown.at, crownWave: D.wave.crownAt, crownReady: D.ready.crownAt, bubbles: D.bubbles.at, bubblesCrown: D.bubbles.atCrown };
+export const AT = { crown: D.crown.at, crownWave: D.wave.crownAt, crownReady: D.ready.crownAt, crownSwap: perSwap((k): readonly number[] => D.swap[k].crownAt), bubbles: D.bubbles.at, bubblesCrown: D.bubbles.atCrown };
 /** 硨磲貝闔起來的樣子（還沒照新的畫風重畫；一格的大小跟生物的圖一樣） */
 export const CLAM_SHUT = sprite(['..........', '..........', '.sssssss..', 'sssssssss.', '.sssssss..', '..sssss...'], { s: '#cfc8b8' });
 

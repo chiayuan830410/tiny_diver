@@ -1,6 +1,6 @@
 // 把畫好的圖整理成遊戲載入的資料。執行：npm run art（換了 tools/art/ 裡的圖，或改了 tools/looks/looks.json 之後要重跑）
 //   tools/art/creatures/<key>.json  每一種生物的圖（一種一個檔，可以有好幾個樣子；欄位說明在同一個資料夾的 README.md）
-//   tools/art/diver3.json、stand2.json、walk.json  潛水員和教練：游泳兩格、站姿兩個、岸潛走路和穿蛙鞋、皇冠、泡泡
+//   tools/art/diver3.json、stand2.json、walk.json、tankswap.json  潛水員和教練：游泳兩格、站姿兩個、岸潛走路和穿蛙鞋、船上換氣瓶、皇冠、泡泡
 //   tools/art/boat.json    船潛的潛水船（人後面、人前面兩層）
 //   research/looks-nature/looks-table.json  查證整理好的樣子表：每個樣子是哪一類、什麼時候出現、佔多少（規格 8.5）
 //   → tools/looks/looks.json  遊戲實際用的那一份（這個工具產生的，不要手改）
@@ -78,17 +78,23 @@ export const ART: Record<string, LookArt[]> = ${JSON.stringify(out)};
 `);
 
 // ---- 潛水員和教練
-const D = JSON.parse(readFileSync('tools/art/diver3.json', 'utf8')), ST = JSON.parse(readFileSync('tools/art/stand2.json', 'utf8')), WK = JSON.parse(readFileSync('tools/art/walk.json', 'utf8'));
+const D = JSON.parse(readFileSync('tools/art/diver3.json', 'utf8')), ST = JSON.parse(readFileSync('tools/art/stand2.json', 'utf8')), WK = JSON.parse(readFileSync('tools/art/walk.json', 'utf8')), SW = JSON.parse(readFileSync('tools/art/tankswap.json', 'utf8'));
 const pose = (id: string) => { const o = ST.options.find((q: { id: string }) => q.id === id); return { rows: o.rows, coachRows: o.coachRows, crownAt: o.crownOffset }; };
+/** 揮手的圖換成背著滿的氣瓶：滿的那一支蓋在原本那一支上面 */
+const withFull = (rows: string[]): string[] => rows.map((r, y) => [...r].map((c, x) => { const t = SW.full[y - SW.onBack[1]]?.[x - SW.onBack[0]] ?? '.'; return t === '.' ? c : t; }).join(''));
+const wave = pose('C');
 const diver = {
-  pal: { ...D.pal, ...ST.options[0].pal }, coachPal: { ...D.coach.pal, ...ST.options[0].coachPal }, suit: D.suitChars,
-  swim: D.swim, coachSwim: D.coach.swim, wave: pose('C'), ready: pose('D'),
+  pal: { ...D.pal, ...ST.options[0].pal, ...SW.fullPal }, coachPal: { ...D.coach.pal, ...ST.options[0].coachPal }, suit: D.suitChars,
+  swim: D.swim, coachSwim: D.coach.swim, wave, ready: pose('D'),
   walk: WK.walk, don: WK.don, waveCarry: { rows: WK.waveCarry.rows, coachRows: WK.waveCarry.coachRows, crownAt: WK.waveCarry.crownOffset },
+  swap: Object.fromEntries(Object.entries(SW.poses as Record<string, { rows: string[]; coachRows: string[]; crownOffset: number[] }>).map(([k, p]) => [k, { rows: p.rows, coachRows: p.coachRows, crownAt: p.crownOffset }])),
+  waveFull: { ...wave, rows: withFull(wave.rows), coachRows: withFull(wave.coachRows) }, tank: { used: SW.tank, full: SW.full, onBack: SW.onBack },
   crown: { rows: D.crown.rows, pal: D.crown.pal, at: D.crown.offsetSwim }, bubbles: { rows: D.bubbles, at: D.bubblesOffset, atCrown: D.bubblesOffsetWithCrown },
 };
 writeFileSync('src/client/diverart.ts', `// 由 tools/art.ts 產生（npm run art），不要手改。潛水員和教練的圖（一個字一格，都朝右）：
 // swim 游泳兩格；wave 站著揮手（在船上等）；ready 準備下水（從船上跨出去）；
-// 岸潛的（腳上是防滑鞋）：waveCarry 拿著蛙鞋揮手（在岸上等）；walk 拿著蛙鞋走路四格；don 站著穿蛙鞋兩格；crown、bubbles 疊在游泳的圖上（at：左上角相對身體左上角的格數）。
+// 岸潛的（腳上是防滑鞋）：waveCarry 拿著蛙鞋揮手（在岸上等）；walk 拿著蛙鞋走路四格；don 站著穿蛙鞋兩格；
+// 船潛結算的：swap 換氣瓶的四個姿勢（都沒背氣瓶）；waveFull 背著滿的氣瓶揮手；tank 用完的和滿的氣瓶（onBack：背著的時候左上角在第幾格）；crown、bubbles 疊在游泳的圖上（at：左上角相對身體左上角的格數）。
 // suit 是防寒衣的兩個字（亮面、陰影），照玩家的顏色換；教練用 coachPal 蓋過 pal。
 export const DIVER_ART = ${JSON.stringify(diver)} as const;
 `);
