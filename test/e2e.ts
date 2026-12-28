@@ -721,6 +721,7 @@ try {
   await m.click('#btnHost'); await m.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
   check('手機直放的房間：六個位子、放得進一個畫面', !(await roomFits(m)) && await m.evaluate(() => [...document.querySelectorAll<HTMLElement>('#roster li')].filter(e => e.offsetParent !== null).length) === 6 && await m.isVisible('#btnLeave'), await roomFits(m));
   await m.setViewportSize({ width: 780, height: 360 });
+  await m.waitForFunction(() => document.getElementById('scrLobby')!.dataset.lay === 'row', null, { timeout: 5000 });   // 瀏覽器轉向後下一格才通知網頁重排，馬上量會量到直放的版面
   check('手機橫放的房間：六個位子一排、放得進一個畫面', !(await roomFits(m)) && await m.evaluate(() => new Set([...document.querySelectorAll('#roster li')].map(e => Math.round(e.getBoundingClientRect().top))).size) === 1, await roomFits(m));
   await m.click('#btnStart'); await m.waitForSelector('#countN', { state: 'visible', timeout: 3000 });
   check('手機橫放的倒數：放得進一個畫面', !(await roomFits(m)), await roomFits(m));
