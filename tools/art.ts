@@ -82,9 +82,12 @@ export const ART: Record<string, LookArt[]> = ${JSON.stringify(out)};
 // ---- 潛水員和教練
 const D = JSON.parse(readFileSync('tools/art/diver3.json', 'utf8')), ST = JSON.parse(readFileSync('tools/art/stand2.json', 'utf8')), WK = JSON.parse(readFileSync('tools/art/walk.json', 'utf8')), SW = JSON.parse(readFileSync('tools/art/tankswap.json', 'utf8'));
 const pose = (id: string): Rows => ST.options.find((q: { id: string }) => q.id === id).coachRows;
-const { note: _look, tank, crownAt, looks } = JSON.parse(readFileSync('tools/art/looks.json', 'utf8'));
+const { note: _look, tank, crownAt, fin, looks } = JSON.parse(readFileSync('tools/art/looks.json', 'utf8'));
 /** 揮手的圖換成背著滿的氣瓶：滿的那一支蓋在原本那一支上面。被頭髮、手遮住的地方不蓋 */
 const withFull = (rows: Rows): Rows => rows.map((r, y) => [...r].map((c, x) => { const f = tank.full[y - tank.onBack[1]]?.[x - tank.onBack[0]] ?? '.', u = tank.used[y - tank.onBack[1]]?.[x - tank.onBack[0]]; return f !== '.' && c === u ? f : c; }).join(''));
+/** 游泳兩格裡，比較遠的那隻腳的蛙鞋在哪幾列（都在最左邊 FIN_W 格）：少一隻蛙鞋的圖就是拿掉這一塊，四個造型的腳都在同一個位置 */
+const FAR_FIN = [[8, 9, 10], [6, 7, 8]], FIN_W = 5;
+const withoutFin = (rows: Rows, frame: number): Rows => rows.map((r, y) => (FAR_FIN[frame].includes(y) ? '.'.repeat(FIN_W) + r.slice(FIN_W) : r));
 const POSES = ['swim', 'walk', 'don'] as const, ONE = ['wave', 'ready', 'waveCarry'] as const;
 const first = Object.values(looks as Record<string, any>)[0];
 for (const [id, L] of Object.entries(looks as Record<string, any>)) {   // 四個造型的同一張圖要一樣大：氣瓶、皇冠、泡泡疊上去的位置是共用的
@@ -98,6 +101,11 @@ for (const [id, L] of Object.entries(looks as Record<string, any>)) {   // 四�
   for (const k of Object.keys(first.swap)) same(k, L.swap[k], first.swap[k]);
   check(id, 'head', L.room.head, L.pal); same('stand', L.room.stand, first.room.stand); L.room.walk.forEach((r: Rows, i: number) => same('roomWalk' + i, r, first.room.walk[i]));
   L.waveFull = withFull(L.wave);
+  L.swimOne = L.swim.map(withoutFin);
+  const [light, dark] = [L.swim[0][6][0], L.swim[0][9][0]];   // 這個造型的蛙鞋：近的那隻是亮的顏色、遠的那隻是暗的
+  if (light === '.' || dark === '.') throw new Error(`${id}：游泳的圖腳的位置變了，找不到蛙鞋的顏色`);
+  L.fin = (fin as Rows).map(r => r.replace(/[bB]/g, c => (c === 'b' ? light : dark)));
+  check(id, 'fin', L.fin, L.pal);
 }
 const diver = {
   suit: D.suitChars, looks,
@@ -108,7 +116,7 @@ const diver = {
 writeFileSync('src/client/diverart.ts', `// 由 tools/art.ts 產生（npm run art），不要手改。潛水員（looks：四個造型）和教練（coach）的圖（一個字一格，都朝右），兩種人的姿勢一樣：
 // swim 游泳兩格；wave 站著揮手（在船上等）；ready 準備下水（從船上跨出去）；
 // 岸潛的（腳上是防滑鞋）：waveCarry 拿著蛙鞋揮手（在岸上等）；walk 拿著蛙鞋走路四格；don 站著穿蛙鞋兩格；
-// 船潛結算的（只有潛水員）：swap 換氣瓶的四個姿勢（都沒背氣瓶）；waveFull 背著滿的氣瓶揮手；room 房間畫面的頭、身體、走路，eyes 眼睛（眨眼用），sleeve、hand 袖子和手是哪個字；
+// 只有潛水員：swimOne 少一隻蛙鞋的游泳兩格、fin 掉了的蛙鞋；船潛結算的（也只有潛水員）：swap 換氣瓶的四個姿勢（都沒背氣瓶）；waveFull 背著滿的氣瓶揮手；room 房間畫面的頭、身體、走路，eyes 眼睛（眨眼用），sleeve、hand 袖子和手是哪個字；
 // tank 用完的和滿的氣瓶（onBack：背著的時候左上角在第幾格）；crown（at：站著、蹲著的時候左上角在第幾格）、bubbles 疊在圖上。
 // suit 是玩家顏色的兩個字（亮面、陰影）。
 export const DIVER_ART = ${JSON.stringify(diver)} as const;

@@ -7,6 +7,7 @@ import { Splash, splashFrom, Ripple, waveFrom, Blast } from '../sim/impact.js';
 import { blastFrom } from '../sim/surfacing.js';
 import { Turn, followTurn } from '../sim/turn.js';
 import { SPECIES } from '../species.js';
+import { BUDDY_FIN, dexNum } from '../items.js';
 import { reconcile } from './predict.js';
 import { Heard, hear, hostOffset } from './clock.js';
 import { Leap, leapFrom, Lift } from './leapcam.js';
@@ -45,6 +46,7 @@ export const S = {
   spouts: new Set<number>(),   // 鏡頭正為了哪幾隻的噴氣往上移（leapcam.ts）
   blows: [] as { id: number; x: number; y: number; sp: number; form: number; dir: number; at: number; age: number }[],   // 鯨豚換氣的噴氣（blow.ts）：誰噴的、底在哪、什麼時候開始噴（跟生物同一個時鐘 fishClock）、噴了幾秒（負的是還沒到；只往前走）
   boat: null as { x: number; px: number; rx: number } | null,   // 載途中才來的人的船，比原本的船往右多少；px 上一次的、rx 現在畫的
+  fin: null as { owner: string; by?: string; x: number; y: number; px: number; py: number; rx: number; ry: number } | null,   // 掉了的蛙鞋（誰的、誰拿著）；px、py 上一次的，rx、ry 現在畫的
   snapT: 0, snapDt: 66,
   hostOff: null as number | null,   // 房主的遊戲時間（毫秒）減掉這邊的時鐘；加入的人收到帶時間的快照才有，房主自己是 null
   heard: [] as Heard,        // 估 hostOff 用的：最近收到的快照（clock.ts）
@@ -62,7 +64,7 @@ export const S = {
 export function resetState(): void {
   S.divers.clear(); S.crMap = new Map(); S.cr = []; S.hostOff = null; S.heard = []; S.pops = []; S.inks = []; S.bites = []; S.splashes = []; S.waves = []; S.blasts = []; S.leaps = []; S.lift = { y: 0, v: 0, top: 0 }; S.spouts.clear(); S.blows = [];
   S.air = AIR_START; S.ph = PH.ENTRY; S.sl = 0; S.dp = 0; S.ga = 0; S.gw = 0; S.cd = 0; S.snapT = 0; S.snapN = -1;
-  S.caughtAt = S.hurtAt = -9e9; S.fresh = true; S.boat = null;
+  S.caughtAt = S.hurtAt = -9e9; S.fresh = true; S.boat = null; S.fin = null;
 }
 
 /** 收到更新之後在不在掉頭。剛翻面的：畫面走到新的位置那一刻才開始轉；在轉的：照畫面現在走到哪看轉完了沒 */
@@ -89,6 +91,8 @@ export function applySnap(s: Snap): void {
   c.x = s.c[0]; c.y = s.c[1]; c.st = s.c[2]; c.dpv = s.c[3] ?? 0; c.dir = s.c[4] ?? 1;
 
   S.boat = s.b === undefined ? null : { x: s.b, px: S.boat?.x ?? s.b, rx: S.boat?.rx ?? s.b };
+  if (!s.f) S.fin = null;
+  else { const [owner, x, y, by] = s.f, was = S.fin; S.fin = { owner, by, x, y, px: was?.x ?? x, py: was?.y ?? y, rx: was?.rx ?? x, ry: was?.ry ?? y }; }
   const seen = new Set<string>();
   for (const [i, a] of s.d.entries()) {
     seen.add(a[0]);
@@ -136,7 +140,7 @@ export function applySnap(s: Snap): void {
 /** 事件（摸到、罰款、水花…）。加入的人從可靠通道另外收，房主自己的跟著快照來 */
 export function applyEvents(ev: GEvent[]): void {
   const now = performance.now();
-  // 事件：['t' 摸到 | 'c' 被抓 | 'f' 罰錢 | 'h' 受傷 | 'v' 水推 | 'k' 墨汁 | 'e' 被吃 | 'w' 起跳（什麼時候、在哪落水） | 's' 水花（生物的後面還有怎麼落，見 sim/impact.ts）, 誰, x, y, ...]
+  // 事件：['t' 摸到 | 'c' 被抓 | 'f' 罰錢 | 'h' 受傷 | 'v' 水推 | 'k' 墨汁 | 'e' 被吃 | 'w' 起跳（什麼時候、在哪落水） | 'p' 蛙鞋穿回去了（誰拿到 000 號） | 's' 水花（生物的後面還有怎麼落，見 sim/impact.ts）, 誰, x, y, ...]
   for (const [i, e] of ev.entries()) {
     const kind = e[0], who = e[1], x = +e[2], y = +e[3], mine = who === S.myId;
     if (kind === 'k') { S.inks.push({ x, y, age: 0 }); continue; }
@@ -151,6 +155,7 @@ export function applyEvents(ev: GEvent[]): void {
     if (kind === 'w') { S.leaps.push(leapFrom(e, SPECIES)); if (S.guest) S.blasts.push(blastFrom(e, SPECIES)); continue; }   // 有生物起跳：鏡頭要不要往上移；落水的時候推自己
     if (kind === 'n') { S.pops.push({ x, y, txt: '130 bar，回頭！', col: '#ffe14d', age: 0 }); S.turnAt = now; sfx.bell(); continue; }   // 岸潛：折返的提示
     if (kind === 'b') { S.blows.push({ id: +who, x, y, sp: +e[4], form: +e[6], dir: +e[5] || 1, at: Math.max(S.hostOff === null ? 0 : +e[7], fishClock(now)), age: -Infinity }); continue; }   // 鯨豚換氣噴出的水氣（沒有聲音）。房主太慢、估的時鐘跑到前面時，從收到那一刻開始噴
+    if (kind === 'p') { S.pops.push({ x, y, txt: `No.${dexNum(BUDDY_FIN.no)} ${BUDDY_FIN.name} +${fmt(+e[4])}`, col: '#ffe14d', age: 0 }); if (mine) sfx.coin(true); continue; }   // 蛙鞋穿回去了
     if (kind === 'v') { S.pops.push({ x, y, txt: `${e[5] ? '全隊' : ''}賺到 ${fmt(+e[4] * DPV_SCORE)}！水推 ${DPV_T} 秒`, col: '#7dff7d', age: 0 }); if (mine) sfx.dpv(); continue; }
     if (kind === 'f') {
       const why = FINE_TXT[+e[5]];

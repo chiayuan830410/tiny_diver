@@ -27,6 +27,7 @@ function bannerText(now: number): [string, boolean] {
   const shore = S.seed < 0;
   const nt = S.night ? '夜潛・' : '';
   if (me?.late) return [me.state === 2 ? (shore ? '從沙灘走進水裡，去跟教練會合' : '跨步入水，去跟教練會合') : '游去跟教練會合（這段不能操作）', false];
+  if (S.ph === PH.ENTRY && finText()) return [finText(), false];
   if (S.ph === PH.ENTRY) return shore ? [`${nt}岸潛：從沙灘走進水裡`, false] : [me && me.state === 2 ? `${nt}船潛：跨步入水` : '跟著教練下潛到海底', false];
   if (me && me.dpv > 0 && S.ph === PH.BOTTOM && !calling) return [`水推中，還有 ${me.dpv} 秒`, false];
   if (S.gw > 0) return [`教練搖鈴了！${Math.ceil(S.gw)} 秒後集合，回到圈圈內`, false];
@@ -42,7 +43,16 @@ function bannerText(now: number): [string, boolean] {
   if (S.ph === PH.STOP) { const rs = Math.round(S.sl * 180 / STOP_T); return [`安全停留 ${Math.floor(rs / 60)}:${String(rs % 60).padStart(2, '0')}，教練在灑飼料，${fine}`, false]; }
   if (S.ph === PH.ASCEND) return [`上升到水面，${fine}`, false];
   if (S.ph === PH.BOAT) return [`船 ${Math.ceil(S.sl)} 秒後到，上船時要在教練 ${BOARD_M} 公尺內`, false];
-  return ['', false];
+  return [finText(), false];
+}
+
+/** 蛙鞋掉了的提示：掉的人、撿到的人、其他人各看到一句（規格 3a）。還在船上的不寫 */
+function finText(): string {
+  const f = S.fin, me = S.divers.get(S.myId), name = (id: string): string => S.roster.find(p => p.id === id)?.name ?? '潛伴';
+  if (!f || !me || me.state === 2) return '';
+  if (f.owner === S.myId) return f.by ? `${name(f.by)}撿到你的蛙鞋了，游過去會合` : '你的一隻蛙鞋掉了，游得很慢，往下游碰到它就能穿回來';
+  if (f.by === S.myId) return `拿著${name(f.owner)}的蛙鞋，游到他旁邊就會交給他`;
+  return f.by ? '' : `${name(f.owner)}的蛙鞋掉了，下去撿給他`;
 }
 
 export function updateHud(now: number): void {

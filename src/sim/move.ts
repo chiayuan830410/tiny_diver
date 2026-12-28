@@ -1,12 +1,12 @@
 // 潛水員怎麼游。房主的規則（sim/touch.ts）和加入的人「自己先動」（client/predict.ts）用同一份，兩邊才會算出一樣的位置。
-import { DIVER_SPEED, DIVER_HW, DIVER_HH, DPV_MULT, SAND_Y, CHARGE_T, REACH_T, REACH_MIN, REACH_MAX, DIVER_TOP, DIVER_FLOOR, DIVER_UNSTICK } from '../rules.js';
+import { DIVER_SPEED, DIVER_HW, DIVER_HH, DPV_MULT, SAND_Y, CHARGE_T, REACH_T, REACH_MIN, REACH_MAX, DIVER_TOP, DIVER_FLOOR, DIVER_UNSTICK, LOST_FIN } from '../rules.js';
 import { solidAt } from '../terrain.js';
 import { clamp } from '../util.js';
 import { Blast, shove, afloat } from './impact.js';
 
-/** 游速（像素/秒）：伸手時 ×0.2、蓄力時 ×0.6、有水推再乘上去 */
-export const diverSpeed = (reaching: boolean, charging: boolean, dpv: boolean): number =>
-  DIVER_SPEED * (reaching ? 0.2 : charging ? 0.6 : 1) * (dpv ? DPV_MULT : 1);
+/** 游速（像素/秒）：伸手時 ×0.2、蓄力時 ×0.6、有水推再乘上去；蛙鞋掉了一隻（finless）再乘 LOST_FIN.slow，但水推是馬達在拉，少一隻蛙鞋一樣快 */
+export const diverSpeed = (reaching: boolean, charging: boolean, dpv: boolean, finless: boolean): number =>
+  DIVER_SPEED * (reaching ? 0.2 : charging ? 0.6 : 1) * (dpv ? DPV_MULT : finless ? LOST_FIN.slow : 1);
 export const diverBlocked = (seed: number, x: number, y: number): boolean => solidAt(seed, x, y, DIVER_HW, DIVER_HH);
 /** 這一步被落水的水流帶開多少（像素）。t0、t1：這一步從遊戲時間第幾秒到第幾秒。浮在水面的只往旁邊，上下由水面的波畫 */
 export const diverPush = (blasts: Blast[], p: { x: number; y: number }, t0: number, t1: number): [number, number] =>

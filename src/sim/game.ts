@@ -11,6 +11,7 @@ import { stepCreatures } from './creatures.js';
 import { stepDiver } from './touch.js';
 import { stepLateBoat } from './late.js';
 import { stepFollow } from './follow.js';
+import { rollFin, stepFin } from './fin.js';
 
 export function newDiver(id: string, i: number, seed = 1): Diver {
   const walk = seed < 0 ? walkIn(seed, i) : undefined;   // 岸潛：排在沙灘上
@@ -46,6 +47,7 @@ export function newGame(players: Player[], seed0?: number, night0?: boolean, way
     coach: { x: coachX, y: shore ? coachWalkInY(seed, coachX) : DECK_Y, st: 0, dir: 1, timer: rand(3, 5), stop: 0, gap: 2, tgt: 0, tt: 0, dpv: 0 },
     divers: new Map(), cr: [], spawned: new Set([-1, 0]), lmDone: new Set(), cid: 1, ev: [], inks: [], blasts: [], huntAcc: 0, dpvN: 0, noSpawn: false,
   };
+  g.fin = rollFin(seed, night, players.map(p => p.id));
   players.forEach((p, i) => g.divers.set(p.id, newDiver(p.id, i, seed)));
   return g;
 }
@@ -63,4 +65,5 @@ export function stepGame(g: Game, dt: number): void {
   stepCreatures(g, dt);     // 生物行為
   let i = 0;
   for (const d of g.divers.values()) { stepEntry(g, d, i++, dt); stepDiver(g, d, dt); }
+  stepFin(g, dt);           // 掉的蛙鞋：往下沉、被撿起來、交給他
 }

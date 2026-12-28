@@ -10,6 +10,7 @@ import { randIn, r1, hash, clamp } from '../util.js';
 import { Game, Diver, PH, Player, Result } from './types.js';
 import { coachDist, coachGo, chasing, mustering } from './coach.js';
 import { auto } from './follow.js';
+import { dropFin } from './fin.js';
 import { feedArrivals } from './spawn.js';
 import { walkIn, walkInX, coachWalkIn, coachWalkInY } from './shorewalk.js';
 
@@ -50,7 +51,9 @@ export function stepEntry(g: Game, d: Diver, i: number, dt: number): void {
     if (was < w.swim && d.x >= w.swim) g.ev.push(['s', d.id, r1(d.x), WATER_Y]);   // 穿好蛙鞋、趴下去開始游的那一下
     return;
   }
+  const was = d.y;
   stride(g, d.id, d, i, ENTRY_T - d.lock, SURFACE_Y + ENTRY_LAND.y, d.boat ? g.boat?.x : 0);
+  if (was < WATER_Y && d.y >= WATER_Y) dropFin(g, d);
 }
 
 /** 岸潛：教練帶頭走進水裡，跟潛水員同一套走法；開始游之後浮在水面下一點，游到大家前面等 */

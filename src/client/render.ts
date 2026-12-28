@@ -2,7 +2,7 @@
 // 生物、潛水員、教練是新畫的圖（一格 ART_CELL 像素），直接畫在畫面上；海、礁石、沙地在 backdrop.ts；還沒重畫的大片背景在 oldart.ts 的小畫布上畫好再放大貼上來；
 // 還沒重畫的小東西（水推、蓄力條、驚嘆號、泡泡、墨汁、飼料、浮力袋）用 old() 照上一版的像素放大畫。
 import { VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, INK_T, INK_R, COLORS, DIVER_HW, SURFACE_Y, LEAPS, NIGHT_TILT, MOUTH_PERIOD,
-  ART_CELL as C, COACH_HW, COACH_HH, COACH_BODY, CAMO_R, STAND_FEET, BOAT_X, BOAT_MID, BOAT_HW, DECK_Y, SPLASH_ART as SA, COCOON_ART, UNDULATE, o } from '../rules.js';
+  ART_CELL as C, COACH_HW, COACH_HH, COACH_BODY, CAMO_R, STAND_FEET, LOST_FIN, BOAT_X, BOAT_MID, BOAT_HW, DECK_Y, SPLASH_ART as SA, COCOON_ART, UNDULATE, o } from '../rules.js';
 import { SPECIES, SP, denOut, Look, swimFrame } from '../species.js';
 import { landmark, ZONE, solidAt, Landmark, denFace } from '../terrain.js';
 import { clamp, hash } from '../util.js';
@@ -257,9 +257,9 @@ function drawRing(cx: number, cy: number, meters: number, col: string): void {
   ctx.lineTo(x0, y1 + rr); ctx.arc(x0, y1, rr, Math.PI / 2, Math.PI); ctx.lineTo(x0 - rr, y0); ctx.arc(x0, y0, rr, Math.PI, Math.PI * 1.5); ctx.stroke();
 }
 
-/** 游泳的人：圖的中心在 (x, y)（畫面座標），f 面朝哪邊。回傳圖的左上角 */
-function drawSwimmer(P: Person, fr: number, x: number, y: number, f: number, t: number, phase: number): [number, number] {
-  const s = P.swim[fr], left = Math.round(x - s.w * C / 2), top = Math.round(y - s.h * C / 2);
+/** 游泳的人（swim：游泳的兩格）：圖的中心在 (x, y)（畫面座標），f 面朝哪邊。回傳圖的左上角 */
+function drawSwimmer(swim: [Sprite, Sprite], fr: number, x: number, y: number, f: number, t: number, phase: number): [number, number] {
+  const s = swim[fr], left = Math.round(x - s.w * C / 2), top = Math.round(y - s.h * C / 2);
   put(f < 0 ? s.l : s.r, left, top);
   const b = (t * 0.4 + phase) % 1;   // 吐氣的泡泡：每 2.5 秒一次，冒出來往上飄一小段
   if (b < 0.3) put(BUBBLES.r, left + (f > 0 ? AT.bubbles[0] : s.w - AT.bubbles[0] - BUBBLES.w) * C, top + (AT.bubbles[1] - Math.floor(b * 10)) * C);
@@ -277,7 +277,7 @@ function drawCoach(cx: number, cy: number, t: number, fr: number): void {
   const c = S.coach, X = Math.round(c.rx) - cx, Y = Math.round(c.ry) - coachLift() - cy, calling = S.ga > 0 || S.gw > 0, f = (c.st === 2) !== (c.dir < 0) ? -1 : 1;
   if (coachStanding()) { drawStanding(COACH, coachWading(), c, X, Y, f, cy); return; }
   if (c.dpv > 0) drawDpv(X, Y, (c.st === 2 ? -1 : 1) * c.dir, t);
-  const [, top] = drawSwimmer(COACH, c.st === 0 ? fr : 0, X, Y, f, t, 0.5);
+  const [, top] = drawSwimmer(COACH.swim, c.st === 0 ? fr : 0, X, Y, f, t, 0.5);
   const R = old(X, top);   // 頭上的記號（還沒重畫）：原點在教練正上方
   if (c.st === 1) { ctx.fillStyle = '#fff'; for (let i = 0; i < 3; i++) R(-3 + i * 3, -5, 1, 1); }                     // 回頭前的「…」
   if (c.st === 2) { R(-1, -10, 2, 5, '#ff3b3b'); R(-1, -4, 2, 2); }                                                    // 回頭的「！」
@@ -302,13 +302,27 @@ function drawStanding(P: Person, w: WalkPose | null, at: { x: number; y: number;
   else drawStander(Math.hypot(at.x - at.px, at.y - at.py) > 0.01 ? P.ready : P.wave, x, y, f);
 }
 
+/** 掉了的那隻蛙鞋的圖：跟掉的人腳上那隻一樣的顏色 */
+const lostFin = (): Sprite => diverOf(S.roster.find(p => p.id === S.fin?.owner)).fin;
+const FIN_HAND = [9 * C, 9 * C];   // 拿在手上的蛙鞋：中心離身體中心多遠（往前、往下）
+/** 掉了、還沒有人撿的蛙鞋：往下沉的時候左右翻、慢慢晃，停在沙地上就不動 */
+function drawFin(cx: number, cy: number, t: number): void {
+  const f = S.fin;
+  if (!f || f.by) return;
+  const sinking = f.y > f.py, F = lostFin();
+  ctx.save(); ctx.translate(Math.round(f.rx + (sinking ? Math.sin(t * 2.5) * 3 * C : 0)) - cx, Math.round(f.ry) - cy);
+  if (sinking) ctx.rotate(Math.cos(t * 2.5) * 0.5);
+  put(F.r, -F.w * C / 2, -F.h * C / 2); ctx.restore();
+}
+
 function drawDivers(cx: number, cy: number, t: number, fr: number): void {
   for (const d of S.divers.values()) {
     const who = S.roster.find(q => q.id === d.id), ci = who?.ci ?? 0, P = diverOf(who), X = Math.round(d.rx) - cx, Y = Math.round(d.ry) - diverLift(d) - cy;
     if (standing(d)) { drawStanding(P, wading(d), d.late && S.boat ? { ...d, px: d.px + S.boat.x - S.boat.px } : d, X, Y, d.face, cy); continue; }   // 船載著他開過來的時候是站著，跨出去才換姿勢
     const moving = Math.hypot(d.x - d.rx, d.y - d.ry) > 0.4 * K, f = d.face < 0 ? -1 : 1;
     if (d.state === 1 && Math.floor(t * 12) % 2) continue;   // 僵住時閃爍
-    const [, top] = drawSwimmer(P, moving ? fr : 0, X, Y, f, t, hash(ci * 31 + 7));
+    const [, top] = drawSwimmer(S.fin?.owner === d.id ? P.one : P.swim, moving ? fr : 0, X, Y, f, t, hash(ci * 31 + 7));
+    if (S.fin?.by === d.id) { const F = lostFin(); put(f < 0 ? F.l : F.r, X + f * FIN_HAND[0] - F.w * C / 2, Y + FIN_HAND[1] - F.h * C / 2); }
     const hx = X + f * Math.round(DIVER_HW), hy = Y + ARM_Y;
     if (d.ext > 0) { const len = Math.max(C, Math.round(d.ext)); ctx.fillStyle = P.hand; ctx.fillRect(f > 0 ? hx : hx - len, hy, len, C); ctx.fillStyle = '#fff'; ctx.fillRect(f > 0 ? hx + len - C : hx - len, hy - C, C, 3 * C); }   // 伸出去的手
     if (d.dpv > 0 || d.late) drawDpv(X, Y, f, t);
@@ -426,6 +440,7 @@ function drawLabels(dt: number): void {
   const c = S.coach, used = new Set<string>(), calling = S.ga > 0 || S.gw > 0, UP = o(5);   // 名字在身體中心上面多高
   for (const d of S.divers.values()) { const p = S.roster.find(q => q.id === d.id); if (p) { place(label('d' + d.id, d.off ? p.name + '（斷線中）' : p.name, COLORS[p.ci]), d.rx, d.ry - diverLift(d) - (standing(d) ? 3 : 1) * UP); used.add('d' + d.id); } }
   place(label('coach', calling ? '教練：集合！' : '教練', '#ffd400'), c.rx, c.ry - coachLift() - (coachStanding() ? 3 : c.st === 2 || calling ? 2 : 1) * UP); used.add('coach');
+  if (S.fin && !S.fin.by) { place(label('fin', `${S.roster.find(p => p.id === S.fin!.owner)?.name ?? ''}的蛙鞋`, '#ffffff'), S.fin.rx, S.fin.ry - LOST_FIN.hh - C); used.add('fin'); }
   for (const p of S.pops) {
     p.age += dt;
     if (p.age >= 1.6) continue;
@@ -446,6 +461,7 @@ export function drawGame(now: number, dt: number): void {
   c.rx = c.px + (c.x - c.px) * ia; c.ry = c.py + (c.y - c.py) * ia;
   for (const d of S.divers.values()) { d.rx = d.px + (d.x - d.px) * ia; d.ry = d.py + (d.y - d.py) * ia; }
   if (S.boat) S.boat.rx = S.boat.px + (S.boat.x - S.boat.px) * ia;
+  if (S.fin) { S.fin.rx = S.fin.px + (S.fin.x - S.fin.px) * ia; S.fin.ry = S.fin.py + (S.fin.y - S.fin.py) * ia; }
   predictMe(now, dt);   // 加入的人：自己的潛水員照本地算的位置畫
   const me: { rx: number; ry: number } = S.divers.get(S.myId) ?? c;
   [view.camX, view.camY] = camera({ x: me.rx, y: me.ry }, W, H);
@@ -476,6 +492,7 @@ export function drawGame(now: number, dt: number): void {
   if ((S.ph === PH.BOTTOM && (S.air <= WARN_AIR || S.gw > 0) && blink) || S.ga > 0 || (S.ph >= (shore ? PH.STOP : PH.DEPLOY) && S.ph <= PH.ASCEND)) drawRing(cx, cy, RING_M, S.ga > 0 ? '#ff6b6b' : '#ffe14d');
   if (S.ph === PH.BOAT && (S.sl > 4 || blink)) drawRing(cx, cy, BOARD_M, '#ff6b6b');
   drawBoats(false, cx, cy, t);
+  drawFin(cx, cy, t);
   drawCoach(cx, cy, t, fr);
   drawDivers(cx, cy, t, fr);
 

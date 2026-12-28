@@ -24,6 +24,7 @@ export interface Snap {
   c: [number, number, number, number, number];   // 教練：x、y、狀態、有沒有水推、往哪邊游
   d: DiverSnap[]; ev: GEvent[]; cr: (CreatureSnap | MoveSnap)[];
   b?: number;      // 載途中才來的人的船，比原本的船往右多少（有船的時候才有）
+  f?: [owner: string, x: number, y: number, by?: string];   // 掉了的蛙鞋：誰的、在哪裡、誰拿著（掉了還沒穿回去才有）
   n?: number;      // 編號（送給加入的人的才有）：比已經收到的舊就丟掉
   k?: number;      // 1 = 完整的（關鍵快照）；0 = 只有這次要更新的生物，其他的照舊
   rm?: number[];   // 這次離開範圍或消失的生物 id
@@ -62,6 +63,7 @@ export function makeSnap(g: Game): Snap {
       ...(d.off ? [1] : d.late ? [2] : []),
     ] as DiverSnap),
     ev: g.ev, cr: [], ...(g.boat && { b: px(g.boat.x) }),
+    ...(g.fin?.at !== undefined && { f: [g.fin.owner, px(g.fin.x), px(g.fin.y), ...(g.fin.by ? [g.fin.by] : [])] as Snap['f'] }),
   };
   g.ev = [];
   return s;

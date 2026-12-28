@@ -1,6 +1,7 @@
 // 選單、房間、結算這幾個畫面。
 import { COLORS, LOOKS, Look, MAX_PLAYERS, NAME_MAX } from '../rules.js';
 import { SPECIES } from '../species.js';
+import { BUDDY_FIN, dexNum } from '../items.js';
 import { fmt } from '../util.js';
 import { Result, LogOut } from '../sim/types.js';
 import { $, esc, store, myLook } from './dom.js';
@@ -8,7 +9,7 @@ import { S, resetState } from './state.js';
 import { isTouch } from './input.js';
 import { sfx, stopBoat, stopDpvMusic } from './audio.js';
 import { clearLabels, resize } from './view.js';
-import { lookSprites, diverOf } from './sprites.js';
+import { lookSprites, diverOf, Sprite } from './sprites.js';
 import { DIVER_ART } from './diverart.js';
 import { REPRESENTATIVE } from '../sim/looks.js';
 import { RES, sceneSecs } from './scenes.js';
@@ -139,30 +140,33 @@ function renderDex(thisGame: string[]): void {
   const all = loadDex(), fresh = new Set(thisGame.filter(k => !all.has(k)));
   for (const k of thisGame) all.add(k);
   store('dtg-dex', JSON.stringify([...all]));
-  const live = SPECIES.filter(s => !s.parked), total = live.length, box = $('dex'), have = live.filter(s => all.has(s.key)).length;   // 暫時不出現的生物不算進圖鑑
+  const box = $('dex'), have = [...DEX.keys()].filter(k => all.has(k)).length;
   { const L0 = RES.res[0]?.log, tt = document.getElementById('resTitle'); if (tt && L0) tt.innerHTML = (L0.seed < 0 ? '上岸結算' : '上船結算') + (L0.night ? '<small>（夜潛）</small>' : ''); }
-  $('dexTitle').textContent = `圖鑑 ${have}／${total}` + (fresh.size ? `（這一局新解鎖 ${fresh.size} 種）` : '');
+  $('dexTitle').textContent = `圖鑑 ${have}／${DEX.size}` + (fresh.size ? `（這一局新解鎖 ${fresh.size} 種）` : '');
   closeDexMore(); box.textContent = '';
-  dexNo().forEach((no, key) => {
-    const got = all.has(key), cell = dexCell(key, no, got);
+  for (const key of DEX.keys()) {
+    const got = all.has(key), cell = dexCell(key, got);
     cell.className = fresh.has(key) ? 'new' : got ? 'ok' : 'no';
     if (got) { cell.dataset.key = key; cell.tabIndex = 0; cell.setAttribute('role', 'button'); cell.setAttribute('aria-expanded', 'false'); }
     box.appendChild(cell);
-  });
+  }
 }
-/** 圖鑑編號：照物種清單的順序，暫時不出現的不佔編號 */
-const dexNo = () => new Map(SPECIES.filter(s => !s.parked).map((s, i) => [s.key, i + 1]));
+/** 圖鑑的一筆。pic：用到才畫；rows：有寫的就用這個，不用下載詳細資料 */
+interface DexEntry { no: number; name: string; fine: number; isProtected?: boolean; pic: () => Sprite; rows?: [string, string][] }
+/** 整本圖鑑，照編號排：000 是潛伴的蛙鞋，後面照物種清單的順序，暫時不出現的不佔編號 */
+const DEX = new Map<string, DexEntry>([[BUDDY_FIN.key, { ...BUDDY_FIN, pic: () => diverOf().fin }]]);
+SPECIES.forEach((s, i) => { if (!s.parked) DEX.set(s.key, { no: DEX.size, name: s.name, fine: s.fine, isProtected: s.isProtected, pic: () => lookSprites(i, REPRESENTATIVE)[0] }); });   // 一張圖代表一種的地方都走這裡
 /** 圖鑑的一格：編號、圖、名字。圖最大放到 maxW × maxH */
-function dexCell(key: string, no: number, got: boolean, maxSc = 2, maxW = 50, maxH = 22): HTMLElement {
-  const i = SPECIES.findIndex(s => s.key === key), sp = lookSprites(i, REPRESENTATIVE)[0];   // 一張圖代表一種的地方都走這裡
+function dexCell(key: string, got: boolean, maxSc = 2, maxW = 50, maxH = 22): HTMLElement {
+  const { no, name, pic } = DEX.get(key)!, sp = pic();
   const cvs = document.createElement('canvas'), sc = Math.min(maxSc, maxH / sp.h, maxW / sp.w);
   cvs.width = sp.w; cvs.height = sp.h; cvs.style.width = Math.round(sp.w * sc) + 'px'; cvs.style.height = Math.round(sp.h * sc) + 'px';
   const x = cvs.getContext('2d')!;
   x.drawImage(sp.r, 0, 0);
   if (!got) { x.globalCompositeOperation = 'source-in'; x.fillStyle = '#000'; x.fillRect(0, 0, sp.w, sp.h); }   // 沒摸過的是黑色剪影
   const cell = document.createElement('div'), num = document.createElement('b');
-  num.textContent = 'No.' + String(no).padStart(3, '0');
-  cell.append(num, cvs, got ? SPECIES[i].name : '？？？');
+  num.textContent = 'No.' + dexNum(no);
+  cell.append(num, cvs, got ? name : '？？？');
   return cell;
 }
 
@@ -179,18 +183,18 @@ function closeDexMore(): void {
 }
 async function openDexMore(cell: HTMLElement): Promise<void> {
   closeDexMore();
-  const key = cell.dataset.key!, s = SPECIES.find(x => x.key === key)!, box = document.createElement('section');
+  const key = cell.dataset.key!, s = DEX.get(key)!, box = document.createElement('section');
   const el = (tag: string, text: string) => { const e = document.createElement(tag); e.textContent = text; return e; };
   box.id = 'dexMore'; box.classList.toggle('fresh', cell.classList.contains('new'));
-  const pic = dexCell(key, dexNo().get(key)!, true, 6, 180, 110), head = el('h4', s.name), list = document.createElement('dl'), close = el('button', '收起');
+  const pic = dexCell(key, true, 6, 180, 110), head = el('h4', s.name), list = document.createElement('dl'), close = el('button', '收起');
   const fill = (rows: [string, string][]) => list.replaceChildren(...rows.flatMap(([k, v]) => [el('dt', k), el('dd', v)]));
   pic.className = 'pic'; pic.lastChild!.remove();
   fill([['', '讀取中…']]);
   box.append(pic, head, list, close);
   cell.after(box); cell.classList.add('open'); cell.setAttribute('aria-expanded', 'true'); moreFor = cell;
-  const money: [string, string] = ['摸到', (s.fine ? '+' + fmt(s.fine) : '沒有分') + (s.isProtected ? '（保育類）' : '')];
+  const money: [string, string] = [s.rows ? '金額' : '摸到', (s.fine ? '+' + fmt(s.fine) : '沒有分') + (s.isProtected ? '（保育類）' : '')];
   try {
-    const d = (await loadDexInfo())[key];
+    const d = s.rows ? { sci: '', rows: s.rows } : (await loadDexInfo())[key];
     if (d?.sci) head.append(el('small', d.sci));
     fill([...(d?.rows ?? []), money]);
   } catch { fill([money, ['', '詳細資料讀不到，請檢查網路後再點一次']]); }
@@ -210,11 +214,11 @@ export function initDexMore(): void {
 let popFor: HTMLElement | null = null;
 export function hideDexCard(): void { popFor?.classList.remove('on'); popFor = null; $('dexCard').classList.add('hidden'); }
 function showDexCard(chip: HTMLElement): void {
-  const key = chip.dataset.key!, no = dexNo().get(key);
-  if (!no) return;
+  const key = chip.dataset.key!;
+  if (!DEX.has(key)) return;
   hideDexCard();
   const card = $('dexCard'), r = chip.getBoundingClientRect(), gap = 6;
-  card.replaceChildren(dexCell(key, no, true, 6, 180, 110));
+  card.replaceChildren(dexCell(key, true, 6, 180, 110));
   card.classList.remove('hidden'); chip.classList.add('on'); popFor = chip;
   const w = card.offsetWidth, h = card.offsetHeight;
   card.style.left = Math.max(gap, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - gap)) + 'px';
