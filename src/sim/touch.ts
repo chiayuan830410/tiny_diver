@@ -11,6 +11,7 @@ import { coachSees, coachDist } from './coach.js';
 import { onTouched, hurt, facing } from './creatures.js';
 import { onBend } from './turn.js';
 import { auto } from './follow.js';
+import { finless } from './fin.js';
 import { airborne } from './surfacing.js';
 import { moveDiver, diverPush, diverSpeed, armStep, reachExt } from './move.js';
 export { reachExt };
@@ -87,7 +88,7 @@ export function stepDiver(g: Game, d: Diver, dt: number): void {
   const earned = Math.floor(d.score / DPV_SCORE);   // 個人：自己每賺到 500 萬送一次水推（全隊的在 coach.ts）
   if (earned > d.dpvN) { d.dpvN = earned; d.dpv = DPV_T; g.ev.push(['v', d.id, r1(d.x), r1(d.y), earned, 0]); }
   if (d.dpv > 0) d.dpv -= dt;
-  moveDiver(g.seed, d, dx, dy, diverSpeed(d.rt > 0, d.ch > 0, d.dpv > 0), dt, push);
+  moveDiver(g.seed, d, dx, dy, diverSpeed(d.rt > 0, d.ch > 0, d.dpv > 0, finless(g, d)), dt, push);
   if (d.rt <= 0 && Math.abs(dx) > FACE_DEAD) d.face = dx > 0 ? 1 : -1;
   bump(g, d, dt);
   if (d.stun > 0) return;

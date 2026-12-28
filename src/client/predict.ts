@@ -22,7 +22,7 @@ export function predictMe(now: number, dt: number): void {
   armStep(A, i.k, A.pk, dt); A.pk = i.k;   // 蓄力條和伸手的動作：按了馬上有（有沒有摸到還是房主算）
   const reaching = A.rt > 0;
   d.ch = A.ch; d.ext = reaching ? reachExt(A.rt) * A.rl : 0;
-  moveDiver(S.seed, P, i.dx, i.dy, diverSpeed(reaching, A.ch > 0, d.dpv > 0), dt, diverPush(S.blasts, P, P.t, t));
+  moveDiver(S.seed, P, i.dx, i.dy, diverSpeed(reaching, A.ch > 0, d.dpv > 0, S.fin?.owner === S.myId), dt, diverPush(S.blasts, P, P.t, t));
   P.t = t; S.blasts = S.blasts.filter(b => t < b.until);
   P.hist.push({ t: now, x: P.x, y: P.y });
   while (P.hist.length && now - P.hist[0].t > HIST_MS) P.hist.shift();
