@@ -102,7 +102,7 @@ export function rounded(s: Sprite, U: Swimming, cycles: number, k: number, b: Be
 }
 
 /* ---------- 潛水員和教練 ---------- */
-const shade = (hex: string, f: number) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * f).toString(16).padStart(2, '0')).join('');
+export const shade = (hex: string, f: number) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * f).toString(16).padStart(2, '0')).join('');
 export type SwapPose = keyof typeof D.swap;
 /** 每一個換氣瓶的姿勢各做一份 */
 const perSwap = <T>(f: (k: SwapPose) => T): Record<SwapPose, T> => ({ grip: f('grip'), back: f('back'), hold: f('hold'), down: f('down') });
