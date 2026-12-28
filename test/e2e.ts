@@ -684,7 +684,7 @@ try {
   await w.click('#dexMore button'); seenMore.push(await more(w));
   await w.locator('#dex > .no').first().click(); seenMore.push(await more(w));
   check('圖鑑點開：在那一格下面展開，換一格跟著換，再點一次或按收起就關掉，沒摸過的點不開', seenMore.join('|') === ['', '綠蠵龜Chelonia mydas', '藍指海星Linckia laevigata', '1', '', '綠蠵龜Chelonia mydas', '', ''].join('|'), seenMore.join('|'));
-  check('圖鑑點開：有體型、吃什麼、摸到多少錢', ['105 公分', '海草、藻類', '+30萬（保育類）'].every(t => facts.includes(t)), facts);
+  check('圖鑑點開：有常見名稱、體型、吃什麼、摸到多少錢', ['常見名稱海龜、綠海龜', '105 公分', '海草、藻類', '+30萬（保育類）'].every(t => facts.includes(t)), facts);
   await w.click('#resTabs button:nth-child(3)');
   check('電腦版結算：換到日誌時名次和收支還在，收支只出現一份', (await beside('#scrResult', '#resList', '#diveLog')).ok && await w.isVisible('#resMoney') && !(await w.isVisible('#dex')) && !(await w.textContent('#diveLog'))!.includes('收支'));
   // ---- 日誌的生物名字打開圖鑑小卡（規格第 10 節） ----

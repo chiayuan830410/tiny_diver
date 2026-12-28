@@ -1,6 +1,7 @@
 {
  "slug": {
   "sci": "Phyllidia varicosa",
+  "common": "腫紋葉海蛞蝓",
   "size": "最大 7 公分",
   "depth": "3～30 公尺（SeaLifeBase 只寫 10～20 公尺）",
   "depth_usual": null,
@@ -14,6 +15,7 @@
  },
  "clown": {
   "sci": "Amphiprion ocellaris",
+  "common": "公子小丑",
   "size": "最大 11 公分",
   "depth": "1～15 公尺",
   "depth_usual": "3～15 公尺",
@@ -27,6 +29,7 @@
  },
  "puffer": {
   "sci": "Arothron hispidus",
+  "common": "白點河魨、烏規",
   "size": "最大 50 公分",
   "depth": "1～50 公尺",
   "depth_usual": "沿岸海灣的族群多在約 20 公尺以淺",
@@ -40,6 +43,7 @@
  },
  "turtle": {
   "sci": "Chelonia mydas",
+  "common": "海龜、綠海龜",
   "size": "成體全長約 108 公分（推算：背甲長加頭長）；背甲最大 105 公分，常見 90 公分",
   "depth": "0～200 公尺",
   "depth_usual": null,
@@ -53,6 +57,7 @@
  },
  "sgt": {
   "sci": "Abudefduf sexfasciatus",
+  "common": "厚殼仔、藍豆娘魚",
   "size": "最大 19 公分",
   "depth": "1～20 公尺",
   "depth_usual": null,
@@ -93,6 +98,7 @@
  },
  "octopus": {
   "sci": "Octopus cyanea",
+  "common": "土婆",
   "size": "常見 30 公分（坐在洞口、腕捲著，推算）；爬行約 40 公分；噴水游走約 65 公分；最大全長 120 公分；外套膜成體約 13 公分（來源：印尼漁獲；三種姿勢的長度是用外套膜乘上照片估的倍數，見 research/lengths/disputed.md）、最長 22 公分，最重 6 公斤",
   "depth": "0～150 公尺",
   "depth_usual": null,
@@ -106,6 +112,7 @@
  },
  "moray": {
   "sci": "Gymnothorax javanicus",
+  "common": "錢鰻、薯鰻",
   "size": "最大 300 公分，最重 30 公斤",
   "depth": "0～50 公尺",
   "depth_usual": null,
@@ -119,6 +126,7 @@
  },
  "geel": {
   "sci": "Heteroconger hassi",
+  "common": "花園鰻、沙鰻",
   "size": "最大 45 公分",
   "depth": "1～50 公尺",
   "depth_usual": "常在 15 公尺以下的沙坡",
@@ -132,6 +140,7 @@
  },
  "bfly": {
   "sci": "Chaetodon vagabundus",
+  "common": "假人字蝶",
   "size": "最大 23 公分，常見 15 公分",
   "depth": "0～30 公尺",
   "depth_usual": null,
@@ -145,6 +154,7 @@
  },
  "lion": {
   "sci": "Pterois volitans",
+  "common": "獅子魚、長獅",
   "size": "最大 45.7 公分",
   "depth": "2～55 公尺",
   "depth_usual": null,
@@ -158,6 +168,7 @@
  },
  "parrot": {
   "sci": "Scarus ghobban",
+  "common": "鸚哥、青衫（雄）",
   "size": "最大 75 公分，常見 30 公分",
   "depth": "1～90 公尺",
   "depth_usual": null,
@@ -171,6 +182,7 @@
  },
  "ray": {
   "sci": "Taeniura lymma",
+  "common": "藍斑魟",
   "size": "全長最大 70 公分；盤寬最大 35 公分",
   "depth": "0～20 公尺",
   "depth_usual": null,
@@ -184,6 +196,7 @@
  },
  "jelly": {
   "sci": "Aurelia aurita",
+  "common": "月亮水母",
   "size": "傘徑常見 25 公分，最大 50 公分",
   "depth": "0～1250 公尺",
   "depth_usual": null,
@@ -197,6 +210,7 @@
  },
  "manta": {
   "sci": "Mobula alfredi",
+  "common": "鬼蝠魟、飛魴仔",
   "size": "盤寬最大 450 公分（形態段寫約 550 公分）",
   "depth": "0～120 公尺",
   "depth_usual": null,
@@ -211,6 +225,7 @@
  },
  "shorse": {
   "sci": "Hippocampus bargibanti",
+  "common": "豆丁海馬",
   "size": "最大 2.4 公分",
   "depth": "0～40 公尺（FishBase）；16～60 公尺（澳洲魚類資料庫）",
   "depth_usual": null,
@@ -224,6 +239,7 @@
  },
  "bump": {
   "sci": "Bolbometopon muricatum",
+  "common": "鸚哥",
   "size": "常見全長 82.5 公分（由標準體長 70 換算）；最大 130 公分（全長），最重 46 公斤",
   "depth": "0～40 公尺",
   "depth_usual": "1～15 公尺（主要棲地；覓食 1～30 公尺）",
@@ -237,6 +253,7 @@
  },
  "napo": {
   "sci": "Cheilinus undulatus",
+  "common": "蘇眉、龍王鯛、拿破崙",
   "size": "最大 229 公分（標準長），常見 60 公分（全長）",
   "depth": "0～100 公尺",
   "depth_usual": "2～60 公尺",
@@ -250,6 +267,7 @@
  },
  "ctrig": {
   "sci": "Balistoides conspicillum",
+  "common": "小丑砲彈",
   "size": "最大 50 公分",
   "depth": "1～75 公尺",
   "depth_usual": null,
@@ -263,6 +281,7 @@
  },
  "rtooth": {
   "sci": "Odonus niger",
+  "common": "魔鬼砲彈",
   "size": "最大 50 公分，常見 30 公分",
   "depth": "5～110 公尺",
   "depth_usual": "5～40 公尺（澳洲魚類資料庫、RLS）；瓜加林通常約 20 公尺以深",
@@ -290,6 +309,7 @@
  },
  "btip": {
   "sci": "Carcharhinus melanopterus",
+  "common": "黑鰭礁鯊、烏翅真鯊",
   "size": "最大 200 公分",
   "depth": "0～75 公尺",
   "depth_usual": "10 公尺以淺（最活躍 4～10 公尺；帕邁拉環礁的標記研究）",
@@ -303,6 +323,7 @@
  },
  "wtip": {
   "sci": "Triaenodon obesus",
+  "common": "白鰭礁鯊",
   "size": "最大 213 公分，常見 160 公分",
   "depth": "0～330 公尺",
   "depth_usual": "8～40 公尺",
@@ -317,6 +338,7 @@
  },
  "grey": {
   "sci": "Carcharhinus amblyrhynchos",
+  "common": "灰礁鯊、黑尾真鯊",
   "size": "最大 255 公分",
   "depth": "0～1000 公尺",
   "depth_usual": "0～280 公尺",
@@ -330,6 +352,7 @@
  },
  "domino": {
   "sci": "Dascyllus trimaculatus",
+  "common": "三點白、厚殼仔",
   "size": "最大 14 公分",
   "depth": "0～55 公尺",
   "depth_usual": null,
@@ -356,6 +379,7 @@
  },
  "goat": {
   "sci": "Mulloidichthys vanicolensis",
+  "common": "秋姑、鬚哥",
   "size": "最大 39.8 公分（叉長），常見 25 公分",
   "depth": "1～113 公尺",
   "depth_usual": null,
@@ -369,6 +393,7 @@
  },
  "cuttle": {
   "sci": "Ascarosepion latimanus",
+  "common": "白斑烏賊",
   "size": "外套膜最長 50 公分",
   "depth": "8～55 公尺",
   "depth_usual": "10～30 公尺",
@@ -383,6 +408,7 @@
  },
  "cuda": {
   "sci": "Sphyraena qenie",
+  "common": "巴拉庫答、竹梭",
   "size": "最大 170 公分，常見 80 公分",
   "depth": "0～100 公尺",
   "depth_usual": null,
@@ -396,6 +422,7 @@
  },
  "jack": {
   "sci": "Caranx sexfasciatus",
+  "common": "傑克魚、紅目瓜仔",
   "size": "常見全長 69 公分（由叉長 60 換算）；最大 120 公分（全長）",
   "depth": "0～146 公尺",
   "depth_usual": "1～96 公尺",
@@ -409,6 +436,7 @@
  },
  "grouper": {
   "sci": "Epinephelus fuscoguttatus",
+  "common": "老虎斑、過魚",
   "size": "最大 120 公分，常見 50 公分",
   "depth": "1～60 公尺",
   "depth_usual": null,
@@ -449,6 +477,7 @@
  },
  "whale": {
   "sci": "Rhincodon typus",
+  "common": "豆腐鯊、大憨沙",
   "size": "雄性最大 17 公尺、雌性 20 公尺，常見 10 公尺",
   "depth": "0～1928 公尺",
   "depth_usual": "0～100 公尺",
@@ -462,6 +491,7 @@
  },
  "bat": {
   "sci": "Platax teira",
+  "common": "蝙蝠魚、燕魚",
   "size": "最大 70 公分",
   "depth": "3～25 公尺",
   "depth_usual": null,
@@ -475,6 +505,7 @@
  },
  "clam": {
   "sci": "Tridacna maxima",
+  "common": "五爪蚶",
   "size": "殼長最大 41.7 公分，常見 25 公分",
   "depth": "0～35 公尺",
   "depth_usual": null,
@@ -501,6 +532,7 @@
  },
  "bait": {
   "sci": "Spratelloides delicatulus",
+  "common": "無帶丁香",
   "size": "最大 17.8 公分（標準長）",
   "depth": "0～50 公尺",
   "depth_usual": null,
@@ -540,6 +572,7 @@
  },
  "sail": {
   "sci": "Istiophorus platypterus",
+  "common": "破雨傘",
   "size": "最大 348 公分（叉長），常見 270 公分（全長）",
   "depth": "0～200 公尺",
   "depth_usual": "88% 的時間在 50 公尺以淺，10 公尺以淺占 36～76%（台灣東部標識三隻）",
@@ -553,6 +586,7 @@
  },
  "tuna": {
   "sci": "Thunnus albacares",
+  "common": "串仔、黃奇串",
   "size": "最大 239 公分（叉長），常見 150 公分",
   "depth": "1～1602 公尺",
   "depth_usual": "1～250 公尺；夜裡多在 50 公尺以淺，白天較深（南大西洋標識）",
@@ -566,6 +600,7 @@
  },
  "glass": {
   "sci": "Parapriacanthus ransonneti",
+  "common": "大面側仔、玻璃魚",
   "size": "最大 12.1 公分",
   "depth": "3～30 公尺",
   "depth_usual": null,
@@ -579,6 +614,7 @@
  },
  "flying": {
   "sci": "Exocoetus volitans",
+  "common": "飛烏",
   "size": "最大 30 公分，常見 20 公分",
   "depth": "0～20 公尺",
   "depth_usual": null,
@@ -592,6 +628,7 @@
  },
  "cleaner": {
   "sci": "Labroides dimidiatus",
+  "common": "魚醫生、漂漂",
   "size": "最大 14 公分（全長）",
   "depth": "0～100 公尺",
   "depth_usual": "1～30 公尺",
@@ -605,6 +642,7 @@
  },
  "remora": {
   "sci": "Echeneis naucrates",
+  "common": "鮣",
   "size": "常見全長 76 公分（由標準體長 66 換算）；最大 110 公分（全長）",
   "depth": "1～85 公尺",
   "depth_usual": null,
@@ -618,6 +656,7 @@
  },
  "flounder": {
   "sci": "Bothus mancus",
+  "common": "比目魚、皇帝魚",
   "size": "最大 51 公分",
   "depth": "0～150 公尺（澳洲魚類資料庫）；3～150 公尺（FishBase）",
   "depth_usual": "一般在淺水（無數字）",
@@ -631,6 +670,7 @@
  },
  "scorp": {
   "sci": "Scorpaenopsis oxycephala",
+  "common": "石狗公、虎魚",
   "size": "常見 27 公分（全長）；最大 36 公分",
   "depth": "?～400 公尺（最淺不明）",
   "depth_usual": "棲地敘述為 1～至少 35 公尺",
@@ -644,6 +684,7 @@
  },
  "tubeworm": {
   "sci": "Spirobranchus corniculatus",
+  "common": "聖誕樹管蟲",
   "size": "最大 20 公分",
   "depth": "3～30 公尺",
   "depth_usual": null,
@@ -657,6 +698,7 @@
  },
  "catfish": {
   "sci": "Plotosus lineatus",
+  "common": "沙毛、海土虱",
   "size": "最大 35.2 公分，常見 25 公分（全長）",
   "depth": "1～60 公尺",
   "depth_usual": null,
@@ -670,6 +712,7 @@
  },
  "angelb": {
   "sci": "Pomacanthus annularis",
+  "common": "藍環神仙",
   "size": "最大 45 公分（全長）",
   "depth": "1～60 公尺",
   "depth_usual": "敘述為沿岸礁至少到 30 公尺",
@@ -683,6 +726,7 @@
  },
  "emperor": {
   "sci": "Pomacanthus imperator",
+  "common": "皇后神仙（成魚）、大花臉（幼魚）",
   "size": "常見 33 公分（全長）；最大 45 公分（由標準體長 40 換算）",
   "depth": "1～100 公尺",
   "depth_usual": null,
@@ -696,6 +740,7 @@
  },
  "idol": {
   "sci": "Zanclus cornutus",
+  "common": "角蝶",
   "size": "最大 23 公分（全長），常見 21 公分",
   "depth": "0～182 公尺",
   "depth_usual": "5～182 公尺",
@@ -722,6 +767,7 @@
  },
  "box": {
   "sci": "Ostracion cubicum",
+  "common": "木瓜、箱河魨",
   "size": "最大 45 公分（全長）",
   "depth": "1～280 公尺",
   "depth_usual": "1～50 公尺",
@@ -735,6 +781,7 @@
  },
  "porc": {
   "sci": "Diodon hystrix",
+  "common": "刺規、氣瓜仔",
   "size": "最大 91 公分，常見 40 公分（全長）",
   "depth": "2～50 公尺",
   "depth_usual": "3～20 公尺",
@@ -761,6 +808,7 @@
  },
  "soldier": {
   "sci": "Myripristis murdjan",
+  "common": "鐵甲兵、大目仔",
   "size": "最大 60 公分，常見 18 公分（全長）",
   "depth": "1～50 公尺",
   "depth_usual": null,
@@ -775,6 +823,7 @@
  },
  "bigeye": {
   "sci": "Priacanthus hamrur",
+  "common": "紅目鰱、嚴公仔",
   "size": "最大 45 公分，常見 40 公分（全長）",
   "depth": "0～250 公尺",
   "depth_usual": "棲地敘述為 8～至少 80 公尺",
@@ -788,6 +837,7 @@
  },
  "shrimp": {
   "sci": "Lysmata amboinensis",
+  "common": "清潔蝦",
   "size": null,
   "depth": "1～120 公尺",
   "depth_usual": null,
@@ -802,6 +852,7 @@
  },
  "zebra": {
   "sci": "Stegostoma tigrinum",
+  "common": "豹紋鯊",
   "size": "最大 354 公分（全長），出生 20～26 公分",
   "depth": "0～90 公尺",
   "depth_usual": "5～30 公尺",
@@ -816,6 +867,7 @@
  },
  "hammer": {
   "sci": "Sphyrna lewini",
+  "common": "紅肉雙髻、犛頭沙",
   "size": "常見 250 公分（全長，成體雌魚，推算）；最大 430 公分",
   "depth": "0～1043 公尺",
   "depth_usual": "0～25 公尺",
@@ -829,6 +881,7 @@
  },
  "mola": {
   "sci": "Mola mola",
+  "common": "翻車魚、曼波",
   "size": "成體上下鰭尖距約 250 公分，平均全長 180 公分；最大 333 公分（全長）",
   "depth": "30～1515 公尺",
   "depth_usual": "30～70 公尺",
@@ -868,6 +921,7 @@
  },
  "leaf": {
   "sci": "Taenianotus triacanthus",
+  "common": "葉魚",
   "size": "最大 10 公分（全長）",
   "depth": "5～135 公尺",
   "depth_usual": "5～20 公尺",
@@ -908,6 +962,7 @@
  },
  "titan": {
   "sci": "Balistoides viridescens",
+  "common": "黃褐砲彈、剝皮魚",
   "size": "最大 75 公分（全長）",
   "depth": "0～60 公尺（FishBase）；1～50 公尺（澳洲魚類資料庫）",
   "depth_usual": null,
@@ -921,6 +976,7 @@
  },
  "trumpet": {
   "sci": "Aulostomus chinensis",
+  "common": "海龍鬚、牛鞭",
   "size": "最大 80 公分，常見 60 公分（全長）",
   "depth": "0～122 公尺",
   "depth_usual": null,
@@ -934,6 +990,7 @@
  },
  "cornet": {
   "sci": "Fistularia commersonii",
+  "common": "馬戍、槍管",
   "size": "最大 160 公分，常見 100 公分（全長）",
   "depth": "0～132 公尺",
   "depth_usual": null,
@@ -973,6 +1030,7 @@
  },
  "squid": {
   "sci": "Sepioteuthis lessoniana",
+  "common": "軟絲、軟翅仔",
   "size": "常見 33 公分（含腕，推算）；外套膜最長 40.1 公分",
   "depth": "0～100 公尺",
   "depth_usual": null,
@@ -986,6 +1044,7 @@
  },
  "mantis": {
   "sci": "Odontodactylus scyllarus",
+  "common": "雀尾螳螂蝦",
   "size": "最大 17 公分（全長）",
   "depth": "0～100 公尺",
   "depth_usual": null,
@@ -999,6 +1058,7 @@
  },
  "farmer": {
   "sci": "Stegastes nigricans",
+  "common": "厚殼仔",
   "size": "最大 14 公分，常見 9 公分（全長）",
   "depth": "1～12 公尺",
   "depth_usual": null,
@@ -1012,6 +1072,7 @@
  },
  "bluering": {
   "sci": "Hapalochlaena lunulata",
+  "common": "藍環章魚",
   "size": "最大 12 公分（全長），胴長 5 公分",
   "depth": "0～20 公尺",
   "depth_usual": null,
@@ -1039,6 +1100,7 @@
  },
  "cots": {
   "sci": "Acanthaster cf. solaris",
+  "common": "魔鬼海星",
   "size": "最大直徑 80 公分，常見 31 公分（大堡礁的平均直徑）",
   "depth": "0～65 公尺",
   "depth_usual": null,
@@ -1053,6 +1115,7 @@
  },
  "anthias": {
   "sci": "Pseudanthias squamipinnis",
+  "common": "金花鱸、海金魚",
   "size": "雄魚最大 15 公分，雌魚 7 公分（全長）",
   "depth": "0～55 公尺",
   "depth_usual": "5～35 公尺",
@@ -1066,6 +1129,7 @@
  },
  "fusilier": {
   "sci": "Caesio cuning",
+  "common": "烏尾冬仔、赤腹烏尾鮗",
   "size": "最大 60 公分，通常 35 公分（全長）",
   "depth": "1～60 公尺",
   "depth_usual": "1～30 公尺",
@@ -1079,6 +1143,7 @@
  },
  "snapper": {
   "sci": "Lutjanus kasmira",
+  "common": "四線赤筆、赤筆仔",
   "size": "最大 40 公分，常見 25 公分（全長）",
   "depth": "3～265 公尺",
   "depth_usual": "30～150 公尺",
@@ -1092,6 +1157,7 @@
  },
  "sweetlips": {
   "sci": "Plectorhinchus vittatus",
+  "common": "六線妞妞、打鐵婆",
   "size": "最大 72 公分（標準體長）",
   "depth": "2～25 公尺",
   "depth_usual": null,
@@ -1105,6 +1171,7 @@
  },
  "cardinal": {
   "sci": "Sphaeramia nematoptera",
+  "common": "大面側仔、大目側仔",
   "size": "最大 8.5 公分（全長）",
   "depth": "1～14 公尺",
   "depth_usual": null,
@@ -1131,6 +1198,7 @@
  },
  "gt": {
   "sci": "Caranx ignobilis",
+  "common": "牛港鰺、牛港瓜仔",
   "size": "最大 170 公分，常見 100 公分（全長）",
   "depth": "10～188 公尺",
   "depth_usual": null,
@@ -1144,6 +1212,7 @@
  },
  "hawksbill": {
   "sci": "Eretmochelys imbricata",
+  "common": "鷹嘴海龜",
   "size": "成體全長約 102 公分（推算：背甲長加頭長）；最大背甲長 90 公分，常見 80 公分，最重 120 公斤",
   "depth": "0～300 公尺",
   "depth_usual": "最常見於淺水（無數字）",
@@ -1157,6 +1226,7 @@
  },
  "thresher": {
   "sci": "Alopias pelagicus",
+  "common": "長尾鯊",
   "size": "最大 428 公分，常見 276 公分（全長）",
   "depth": "0～300 公尺",
   "depth_usual": "0～150 公尺",
@@ -1170,6 +1240,7 @@
  },
  "nurse": {
   "sci": "Nebrius ferrugineus",
+  "common": "護士鯊、翅沙",
   "size": "最大 320 公分，常見 250 公分",
   "depth": "0～70 公尺",
   "depth_usual": "5～30 公尺",
@@ -1183,6 +1254,7 @@
  },
  "humpback": {
   "sci": "Megaptera novaeangliae",
+  "common": "座頭鯨",
   "size": "最大 1890 公分，成體約 1600 公分",
   "depth": "0～616 公尺",
   "depth_usual": null,
@@ -1209,6 +1281,7 @@
  },
  "orca": {
   "sci": "Orcinus orca",
+  "common": "殺人鯨",
   "size": "常見 700 公分（成年雄性；成年雌性 600 公分、當年幼鯨 260 公分）（來源：NOAA 等的東北太平洋空拍量測）；雄性最大 980 公分，雌性 850 公分",
   "depth": "0～2652 公尺",
   "depth_usual": null,
@@ -1222,6 +1295,7 @@
  },
  "unicorn": {
   "sci": "Naso unicornis",
+  "common": "獨角倒吊、剝皮仔",
   "size": "最大 70 公分，常見 50 公分",
   "depth": "0～180 公尺",
   "depth_usual": null,
@@ -1262,6 +1336,7 @@
  },
  "dancer": {
   "sci": "Hexabranchus sanguineus",
+  "common": "西班牙舞孃",
   "size": "最大 25 公分",
   "depth": "1～50 公尺",
   "depth_usual": "10～20 公尺",
@@ -1275,6 +1350,7 @@
  },
  "cowrie": {
   "sci": "Cypraea tigris",
+  "common": "虎斑寶螺",
   "size": "最大 16 公分，常見 9 公分（殼長）",
   "depth": "0～30 公尺",
   "depth_usual": null,
@@ -1288,6 +1364,7 @@
  },
  "seaapple": {
   "sci": "Pseudocolochirus violaceus",
+  "common": "海蘋果",
   "size": null,
   "depth": "0～13 公尺（澳洲名錄；同一頁另有 200 公尺的紀錄）",
   "depth_usual": null,
@@ -1314,6 +1391,7 @@
  },
  "banner": {
   "sci": "Heniochus acuminatus",
+  "common": "白關刀、馬夫魚",
   "size": "最大 25 公分，常見 15 公分",
   "depth": "2～178 公尺",
   "depth_usual": "15～75 公尺",
@@ -1327,6 +1405,7 @@
  },
  "regal": {
   "sci": "Pygoplites diacanthus",
+  "common": "帝王神仙",
   "size": "最大 25 公分（全長）",
   "depth": "0～110 公尺",
   "depth_usual": null,
@@ -1353,6 +1432,7 @@
  },
  "bcuda": {
   "sci": "Sphyraena barracuda",
+  "common": "巴拉庫答、竹梭",
   "size": "最大 200 公分，常見 140 公分（全長）",
   "depth": "0～100 公尺",
   "depth_usual": "3～30 公尺",
@@ -1405,6 +1485,7 @@
  },
  "bluefin": {
   "sci": "Caranx melampygus",
+  "common": "甘仔魚",
   "size": "常見 60 公分（全長），最大 117 公分（叉長）",
   "depth": null,
   "depth_usual": null,
@@ -1418,6 +1499,7 @@
  },
  "golden": {
   "sci": "Gnathanodon speciosus",
+  "common": "虎斑瓜",
   "size": "常見全長 87 公分（由叉長 75 換算）；最大 120 公分（全長）",
   "depth": "0～80 公尺",
   "depth_usual": null,
@@ -1444,6 +1526,7 @@
  },
  "silvertip": {
   "sci": "Carcharhinus albimarginatus",
+  "common": "尖頭沙、大沙",
   "size": "常見 200 公分（來源沒標量法），最大 300 公分（全長）",
   "depth": null,
   "depth_usual": "20 公尺以下",
@@ -1457,6 +1540,7 @@
  },
  "lemon": {
   "sci": "Negaprion acutidens",
+  "common": "檸檬鯊",
   "size": "最大 3.8 公尺",
   "depth": null,
   "depth_usual": null,
@@ -1470,6 +1554,7 @@
  },
  "tiger": {
   "sci": "Galeocerdo cuvier",
+  "common": "虎鯊、虎沙",
   "size": "常見 375 公分（全長，成體，推算）；最大 750 公分",
   "depth": null,
   "depth_usual": null,
@@ -1522,6 +1607,7 @@
  },
  "raccoon": {
   "sci": "Chaetodon lunula",
+  "common": "月眉蝶",
   "size": "最大 20 公分",
   "depth": "0～170 公尺",
   "depth_usual": null,
@@ -1535,6 +1621,7 @@
  },
  "threadfin": {
   "sci": "Chaetodon auriga",
+  "common": "人字蝶、白刺蝶",
   "size": "最大 25 公分",
   "depth": null,
   "depth_usual": null,
@@ -1548,6 +1635,7 @@
  },
  "longnose": {
   "sci": "Forcipiger flavissimus",
+  "common": "火箭蝶",
   "size": "最大 22 公分",
   "depth": "0～145 公尺",
   "depth_usual": null,
@@ -1561,6 +1649,7 @@
  },
  "koran": {
   "sci": "Pomacanthus semicirculatus",
+  "common": "藍紋神仙",
   "size": "最大 40 公分",
   "depth": "1～40 公尺",
   "depth_usual": null,
@@ -1574,6 +1663,7 @@
  },
  "coralbeauty": {
   "sci": "Centropyge bispinosa",
+  "common": "藍閃電、珊瑚美人",
   "size": "最大 11.5 公分",
   "depth": null,
   "depth_usual": null,
@@ -1587,6 +1677,7 @@
  },
  "mousegr": {
   "sci": "Cromileptes altivelis",
+  "common": "老鼠斑、觀音鱠",
   "size": "最大 70 公分",
   "depth": "2～40 公尺",
   "depth_usual": "5～25 公尺",
@@ -1600,6 +1691,7 @@
  },
  "coraltrout": {
   "sci": "Plectropomus leopardus",
+  "common": "東星斑、七星斑",
   "size": "常見全長 43 公分（由標準體長 35 換算）；最大標準長 120 公分",
   "depth": "3～100 公尺",
   "depth_usual": null,
@@ -1626,6 +1718,7 @@
  },
  "bohar": {
   "sci": "Lutjanus bohar",
+  "common": "海豚哥、紅魚曹",
   "size": "常見 76 公分",
   "depth": null,
   "depth_usual": null,
@@ -1678,6 +1771,7 @@
  },
  "moonwrasse": {
   "sci": "Thalassoma lunare",
+  "common": "青衣、花衣",
   "size": "最大 45 公分",
   "depth": "1～20 公尺",
   "depth_usual": null,
@@ -1717,6 +1811,7 @@
  },
  "fiveline": {
   "sci": "Lutjanus quinquelineatus",
+  "common": "赤筆仔",
   "size": "最大 38 公分，常見 30 公分（全長）",
   "depth": "2～40 公尺",
   "depth_usual": null,
@@ -1743,6 +1838,7 @@
  },
  "clarkii": {
   "sci": "Amphiprion clarkii",
+  "common": "小丑魚",
   "size": "最大 15 公分",
   "depth": "1～70 公尺",
   "depth_usual": null,
@@ -1756,6 +1852,7 @@
  },
  "tomato": {
   "sci": "Amphiprion frenatus",
+  "common": "紅小丑",
   "size": "最大 14 公分",
   "depth": "1～12 公尺",
   "depth_usual": null,
@@ -1769,6 +1866,7 @@
  },
  "pinkskunk": {
   "sci": "Amphiprion perideraion",
+  "common": "粉紅小丑、咖啡小丑",
   "size": "最大 10 公分",
   "depth": "1～38 公尺",
   "depth_usual": null,
@@ -1782,6 +1880,7 @@
  },
  "saddle": {
   "sci": "Amphiprion polymnus",
+  "common": "鞍背小丑",
   "size": "最大 13 公分",
   "depth": "2～30 公尺",
   "depth_usual": null,
@@ -1795,6 +1894,7 @@
  },
  "maroon": {
   "sci": "Amphiprion biaculeatus",
+  "common": "透紅小丑",
   "size": "最大 17 公分（全長），常見 13 公分（標準體長）",
   "depth": "1～16 公尺",
   "depth_usual": null,
@@ -1821,6 +1921,7 @@
  },
  "greenchromis": {
   "sci": "Chromis viridis",
+  "common": "水銀燈、厚殼仔",
   "size": "最大 10 公分",
   "depth": "1～20 公尺",
   "depth_usual": null,
@@ -1834,6 +1935,7 @@
  },
  "humbug": {
   "sci": "Dascyllus aruanus",
+  "common": "三間雀、厚殼仔",
   "size": "最大 10 公分，常見 6 公分（全長）",
   "depth": "0～20 公尺",
   "depth_usual": null,
@@ -1873,6 +1975,7 @@
  },
  "bluedevil": {
   "sci": "Chrysiptera cyanea",
+  "common": "藍魔鬼、厚殼仔",
   "size": "最大 8.5 公分",
   "depth": "0～10 公尺",
   "depth_usual": null,
@@ -1925,6 +2028,7 @@
  },
  "linedsurgeon": {
   "sci": "Acanthurus lineatus",
+  "common": "彩虹倒吊、紋倒吊",
   "size": "最大 38 公分，常見 25 公分（全長）",
   "depth": "0～15 公尺",
   "depth_usual": "1～3 公尺",
@@ -2003,6 +2107,7 @@
  },
  "bluetang": {
   "sci": "Paracanthurus hepatus",
+  "common": "藍倒吊",
   "size": "最大 31 公分",
   "depth": "2～40 公尺",
   "depth_usual": "10～40 公尺",
@@ -2016,6 +2121,7 @@
  },
  "orangespine": {
   "sci": "Naso lituratus",
+  "common": "剝皮仔、打鐵婆",
   "size": "最大 46 公分",
   "depth": "0～90 公尺",
   "depth_usual": "5～30 公尺",
@@ -2042,6 +2148,7 @@
  },
  "sailfin": {
   "sci": "Zebrasoma velifer",
+  "common": "粗皮魚",
   "size": "最大 40 公分",
   "depth": "0～45 公尺",
   "depth_usual": "2～30 公尺",
@@ -2081,6 +2188,7 @@
  },
  "picasso": {
   "sci": "Rhinecanthus aculeatus",
+  "common": "黑紋砲彈",
   "size": "最大 30 公分，常見 15 公分（全長）",
   "depth": "0～50 公尺",
   "depth_usual": null,
@@ -2198,6 +2306,7 @@
  },
  "starry": {
   "sci": "Arothron stellatus",
+  "common": "模樣河魨、規仔",
   "size": "最大 120 公分，常見 54 公分（全長）",
   "depth": "3～58 公尺",
   "depth_usual": null,
@@ -2212,6 +2321,7 @@
  },
  "mappuffer": {
   "sci": "Arothron mappa",
+  "common": "條紋規仔、規仔",
   "size": "最大 65 公分",
   "depth": "4～30 公尺",
   "depth_usual": null,
@@ -2225,6 +2335,7 @@
  },
  "valentini": {
   "sci": "Canthigaster valentini",
+  "common": "日本婆河魨、尖嘴規",
   "size": "最大 11 公分",
   "depth": null,
   "depth_usual": null,
@@ -2290,6 +2401,7 @@
  },
  "birdwrasse": {
   "sci": "Gomphosus varius",
+  "common": "尖嘴龍、出角鳥",
   "size": "最大 32 公分（全長）",
   "depth": "0～35 公尺",
   "depth_usual": "2～30 公尺",
@@ -2369,6 +2481,7 @@
  },
  "giantgr": {
   "sci": "Epinephelus lanceolatus",
+  "common": "龍膽石斑、鴛鴦鱠",
   "size": "最大 270 公分，常見 190 公分（全長）",
   "depth": "1～200 公尺",
   "depth_usual": "50 公尺以淺",
@@ -2383,6 +2496,7 @@
  },
  "lyretail": {
   "sci": "Variola louti",
+  "common": "朱鱠、過魚",
   "size": "最大 83 公分，常見 75 公分（全長）",
   "depth": "3～300 公尺",
   "depth_usual": "15 公尺以深",
@@ -2397,6 +2511,7 @@
  },
  "peacock": {
   "sci": "Cephalopholis argus",
+  "common": "油鱠、青貓",
   "size": "最大 60 公分，常見 40 公分（全長）",
   "depth": "0～40 公尺（偏好 1～10 公尺的礁區）",
   "depth_usual": "1～15 公尺",
@@ -2462,6 +2577,7 @@
  },
  "sergeant": {
   "sci": "Abudefduf vaigiensis",
+  "common": "厚殼仔、五線雀鯛",
   "size": "最大 20 公分",
   "depth": "0～15 公尺",
   "depth_usual": null,
@@ -2475,6 +2591,7 @@
  },
  "saddlebfly": {
   "sci": "Chaetodon ephippium",
+  "common": "月光蝶",
   "size": "最大 30 公分",
   "depth": "0～40 公尺（成魚到 30 公尺）",
   "depth_usual": null,
@@ -2488,6 +2605,7 @@
  },
  "ornate": {
   "sci": "Chaetodon ornatissimus",
+  "common": "斜紋蝶",
   "size": "最大 20 公分",
   "depth": "0～36 公尺",
   "depth_usual": null,
@@ -2566,6 +2684,7 @@
  },
  "pennant": {
   "sci": "Heniochus chrysostomus",
+  "common": "南洋關刀",
   "size": "最大 18 公分",
   "depth": "2～60 公尺",
   "depth_usual": null,
@@ -2592,6 +2711,7 @@
  },
  "bicolorangel": {
   "sci": "Centropyge bicolor",
+  "common": "雙色神仙、黃鸝神仙",
   "size": "最大 15 公分",
   "depth": "1～25 公尺",
   "depth_usual": "5～25 公尺",
@@ -2618,6 +2738,7 @@
  },
  "sixbar": {
   "sci": "Pomacanthus sexstriatus",
+  "common": "六帶神仙",
   "size": "最大 46 公分",
   "depth": "3～60 公尺",
   "depth_usual": null,
@@ -2722,6 +2843,7 @@
  },
  "falsecleaner": {
   "sci": "Aspidontus taeniatus",
+  "common": "狗鰷",
   "size": "最大 11.5 公分",
   "depth": "1～25 公尺",
   "depth_usual": null,
@@ -2852,6 +2974,7 @@
  },
  "longnosehawk": {
   "sci": "Oxycirrhites typus",
+  "common": "尖嘴格、格仔",
   "size": "最大 13 公分",
   "depth": "10～100 公尺",
   "depth_usual": "25 公尺以深",
@@ -2865,6 +2988,7 @@
  },
  "mandarin": {
   "sci": "Synchiropus splendidus",
+  "common": "七彩麒麟、青蛙",
   "size": "最大 7 公分",
   "depth": "1～18 公尺",
   "depth_usual": null,
@@ -2878,6 +3002,7 @@
  },
  "spotfinlion": {
   "sci": "Pteropterus antennatus",
+  "common": "獅子魚、長獅",
   "size": "最大 20 公分",
   "depth": "2～86 公尺",
   "depth_usual": null,
@@ -2891,6 +3016,7 @@
  },
  "zebralion": {
   "sci": "Dendrochirus zebra",
+  "common": "短獅、獅子魚",
   "size": "最大 25 公分",
   "depth": "0～115 公尺",
   "depth_usual": "3～60 公尺",
@@ -2943,6 +3069,7 @@
  },
  "honeycomb": {
   "sci": "Gymnothorax favagineus",
+  "common": "花鰻、錢鰻",
   "size": "最大 3 公尺",
   "depth": "1～50 公尺",
   "depth_usual": null,
@@ -2957,6 +3084,7 @@
  },
  "ribbon": {
   "sci": "Rhinomuraena quaesita",
+  "common": "五彩鰻、海龍",
   "size": "最大 130 公分",
   "depth": "1～67 公尺",
   "depth_usual": null,
@@ -2970,6 +3098,7 @@
  },
  "snowflake": {
   "sci": "Echidna nebulosa",
+  "common": "節仔鰻、錢鰻",
   "size": "最大 100 公分、常見 50 公分",
   "depth": "0～48 公尺",
   "depth_usual": "10 公尺以淺",
@@ -2996,6 +3125,7 @@
  },
  "kuda": {
   "sci": "Hippocampus kuda",
+  "common": "海馬",
   "size": "最大 30 公分",
   "depth": "0～68 公尺",
   "depth_usual": "0～8 公尺",
@@ -3022,6 +3152,7 @@
  },
  "ringedpipe": {
   "sci": "Dunckerocampus dactyliophorus",
+  "common": "黑環海龍、海龍",
   "size": "最大 19 公分",
   "depth": "5～56 公尺",
   "depth_usual": "10 公尺以淺（澳洲魚類資料庫）",
@@ -3035,6 +3166,7 @@
  },
  "stonefish": {
   "sci": "Synanceia verrucosa",
+  "common": "石頭魚、虎魚",
   "size": "最大 40 公分，常見 27 公分（全長）",
   "depth": "0～30 公尺",
   "depth_usual": null,
@@ -3048,6 +3180,7 @@
  },
  "weedy": {
   "sci": "Rhinopias frondosa",
+  "common": "石狗公、虎魚",
   "size": "最大 23 公分",
   "depth": "10～297 公尺",
   "depth_usual": null,
@@ -3074,6 +3207,7 @@
  },
  "pyramid": {
   "sci": "Hemitaurichthys polylepis",
+  "common": "霞蝶",
   "size": "最大 18 公分",
   "depth": "0～60 公尺",
   "depth_usual": "3～60 公尺",
@@ -3087,6 +3221,7 @@
  },
  "whitemouth": {
   "sci": "Gymnothorax meleagris",
+  "common": "米鰻、錢鰻",
   "size": "最大 120 公分、常見 80 公分",
   "depth": "0～51 公尺",
   "depth_usual": "1～36 公尺（偏好很淺的地方，幼魚常在潮間帶）",
@@ -3128,6 +3263,7 @@
  },
  "spanish": {
   "sci": "Scomberomorus commerson",
+  "common": "土魠、馬加",
   "size": "最大 240 公分（叉長）、常見 120 公分（全長）",
   "depth": "10～70 公尺",
   "depth_usual": null,
@@ -3141,6 +3277,7 @@
  },
  "dogtooth": {
   "sci": "Gymnosarda unicolor",
+  "common": "疏齒、大梳齒",
   "size": "最大 248 公分（叉長），常見 190 公分（來源沒標量法）",
   "depth": "0～250 公尺",
   "depth_usual": null,
@@ -3284,6 +3421,7 @@
  },
  "greathammer": {
   "sci": "Sphyrna mokarran",
+  "common": "犛頭沙、雙過仔",
   "size": "最大 610 公分，常見 370 公分（全長）",
   "depth": null,
   "depth_usual": "1～100 公尺",
@@ -3298,6 +3436,7 @@
  },
  "blotchedray": {
   "sci": "Taeniurops meyeni",
+  "common": "牛屎魴、烏魴",
   "size": "最大 330 公分（全長，含尾巴），盤寬最大 180 公分",
   "depth": "1～500 公尺",
   "depth_usual": "20～60 公尺",
@@ -3337,6 +3476,7 @@
  },
  "pinnatus": {
   "sci": "Platax pinnatus",
+  "common": "蝙蝠魚、圓海燕",
   "size": "最大 45 公分",
   "depth": "15～30 公尺",
   "depth_usual": null,
@@ -3376,6 +3516,7 @@
  },
  "mahi": {
   "sci": "Coryphaena hippurus",
+  "common": "飛烏虎、鱰魚",
   "size": "最大 210 公分、常見 100 公分",
   "depth": "0～85 公尺",
   "depth_usual": "5～10 公尺",
@@ -3389,6 +3530,7 @@
  },
  "cobia": {
   "sci": "Rachycentron canadum",
+  "common": "海麗仔、軍曹魚",
   "size": "最大 200 公分，常見 110 公分（全長）",
   "depth": "0～1200 公尺",
   "depth_usual": null,
@@ -3429,6 +3571,7 @@
  },
  "crocodile": {
   "sci": "Cymbacephalus beauforti",
+  "common": "牛尾、竹甲",
   "size": "最大 50 公分，常見 35 公分（全長）",
   "depth": "1～12 公尺（FishBase）；1 到至少 30 公尺（澳洲博物館）",
   "depth_usual": "2～3 公尺",
@@ -3442,6 +3585,7 @@
  },
  "cowfish": {
   "sci": "Lactoria cornuta",
+  "common": "牛角、長牛角",
   "size": "最大 46 公分，常見 40 公分（全長）",
   "depth": "1～100 公尺",
   "depth_usual": "1～50 公尺",
@@ -3468,6 +3612,7 @@
  },
  "foxface": {
   "sci": "Siganus vulpinus",
+  "common": "狐面籃子魚、臭肚",
   "size": "最大 25 公分（標準體長），常見 20 公分（全長）",
   "depth": "0～30 公尺",
   "depth_usual": "1～30 公尺",
@@ -3507,6 +3652,7 @@
  },
  "harlequinsweet": {
   "sci": "Plectorhinchus chaetodonoides",
+  "common": "燕子花旦、小丑石鱸",
   "size": "最大 72 公分",
   "depth": "1～30 公尺",
   "depth_usual": null,
@@ -3949,6 +4095,7 @@
  },
  "bull": {
   "sci": "Carcharhinus leucas",
+  "common": "公牛鯊、大沙",
   "size": "最大 360 公分（雌魚 400 公分），常見 260 公分（全長）",
   "depth": "1～164 公尺",
   "depth_usual": "1～30 公尺",
@@ -4212,6 +4359,7 @@
  },
  "yellowedge": {
   "sci": "Gymnothorax flavimarginatus",
+  "common": "青痣、錢鰻",
   "size": "最大 240 公分",
   "depth": "0～150 公尺",
   "depth_usual": null,
@@ -4291,6 +4439,7 @@
  },
  "paintedfrog": {
   "sci": "Antennarius pictus",
+  "common": "五腳虎",
   "size": "最大 30 公分",
   "depth": "0～75 公尺",
   "depth_usual": "16 公尺以淺",
@@ -4541,6 +4690,7 @@
  },
  "gurnard": {
   "sci": "Dactyloptena orientalis",
+  "common": "飛角魚、海胡蠅",
   "size": "最大 40 公分，常見 20 公分（全長）",
   "depth": "1～100 公尺",
   "depth_usual": "10 公尺以淺",
@@ -4867,6 +5017,7 @@
  },
  "i3_kubaryana": {
   "sci": "Nembrotha kubaryana",
+  "common": "庫柏利多角海蛞蝓",
   "size": "最大 6 公分",
   "depth": null,
   "depth_usual": null,
@@ -5036,6 +5187,7 @@
  },
  "i3_quadricolor": {
   "sci": "Entacmaea quadricolor",
+  "common": "拳頭海葵",
   "size": "最大 40 公分（深水的口盤直徑）",
   "depth": "0～200 公尺",
   "depth_usual": null,
@@ -5062,6 +5214,7 @@
  },
  "i3_mastigias": {
   "sci": "Mastigias papua",
+  "common": "珍珠水母",
   "size": "最大 8 公分寬",
   "depth": null,
   "depth_usual": null,
@@ -5075,6 +5228,7 @@
  },
  "i3_physalia": {
   "sci": "Physalia physalis",
+  "common": "葡萄牙戰艦",
   "size": null,
   "depth": null,
   "depth_usual": null,
@@ -5155,6 +5309,7 @@
  },
  "i1_coconutoctopus": {
   "sci": "Amphioctopus marginatus",
+  "common": "椰子章魚、條紋章魚",
   "size": "最大 30 公分",
   "depth": "0～190 公尺",
   "depth_usual": null,
@@ -5168,6 +5323,7 @@
  },
  "i1_flamboyant": {
   "sci": "Metasepia pfefferi",
+  "common": "火焰花枝",
   "size": "最大全長 13 公分；外套膜最長 8 公分",
   "depth": "3～86 公尺",
   "depth_usual": null,
@@ -5273,6 +5429,7 @@
  },
  "i1_emperorshrimp": {
   "sci": "Periclimenes imperator",
+  "common": "帝王蝦",
   "size": null,
   "depth": "1～45 公尺",
   "depth_usual": null,
@@ -5287,6 +5444,7 @@
  },
  "i1_harlequin": {
   "sci": "Hymenocera picta",
+  "common": "小丑蝦、貴賓蝦",
   "size": "最大 5 公分",
   "depth": "1～20 公尺",
   "depth_usual": null,
@@ -5341,6 +5499,7 @@
  },
  "i1_boxer": {
   "sci": "Lybia tessellata",
+  "common": "拳擊蟹",
   "size": null,
   "depth": "1～20 公尺",
   "depth_usual": null,
@@ -6374,6 +6533,7 @@
  },
  "f2_undulatedmoray": {
   "sci": "Gymnothorax undulatus",
+  "common": "青頭仔、錢鰻",
   "size": "最大 150 公分",
   "depth": "0～110 公尺",
   "depth_usual": "26 公尺以上（礁台和外礁）",
@@ -11844,6 +12004,7 @@
  },
  "n42_oceanicmanta": {
   "sci": "Mobula birostris",
+  "common": "鬼蝠魟、飛魴仔",
   "rules": "稀有度 A；1～2 隻在中層水慢慢飛過（數字是 Claude 訂的）；被摸會游開；背黑色、肩上兩塊界線分明的三角形白斑、嘴黑色、腹白色、翼邊灰色",
   "source": "https://www.fishbase.se/summary/Mobula-birostris.html ; https://api.taicol.tw/v2/taxon?scientific_name=Mobula%20birostris",
   "depth": "0～1000 公尺（FishBase）；最深紀錄 1246 公尺（紐西蘭）",

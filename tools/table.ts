@@ -1,7 +1,7 @@
 // 產生 SPEC.md 8.5 的物種清單表（<!-- species:start --> 到 <!-- species:end --> 之間）。執行：npm run table
 // 每一欄只有一個來源，要改就改來源再重跑，不要手改表：
 //   順序、中文名、金額、暫時不出現  ← src/species.ts、src/parked.ts
-//   學名、體型、深度、棲地、食物、群性、對人、其他習性、遊戲裡的規則  ← tools/info/info.json
+//   常見名稱、學名、體型、深度、棲地、食物、群性、對人、其他習性、遊戲裡的規則  ← tools/info/info.json
 //   日夜  ← tools/diel/diel.json      睡覺方式、黏液繭、睡覺時間  ← tools/sleep/sleep.json
 //   顏色變化  ← research/looks/colors-*.json（重畫時逐種查的）
 //   分組  ← tools/scope/keep.json（遊戲裡的 200 種和分組）
@@ -9,7 +9,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { lookup, num, readJson, keepGroups } from './format.ts';
 
 type Text = string | null | undefined;
-type Info = Partial<Record<'sci' | 'size' | 'depth' | 'depth_usual' | 'habitat' | 'diet' | 'social' | 'human' | 'other' | 'raw' | 'iucn' | 'rules', string | null>>;
+type Info = Partial<Record<'sci' | 'common' | 'size' | 'depth' | 'depth_usual' | 'habitat' | 'diet' | 'social' | 'human' | 'other' | 'raw' | 'iucn' | 'rules', string | null>>;
 type Diel = { key: string; act: string; conf?: string; day_visible?: boolean | null };
 type Sleep = { mode: string; time?: Text; where?: Text; level?: Text; cocoon?: { text: string; level: string } };
 type Look = { key: string; changes: string[]; note?: Text; drawn?: Text };
@@ -55,12 +55,12 @@ const cell = (v: Text) => (v || '—').replace(/\|/g, '／').replace(/\n/g, ' ')
 
 // 遊戲裡只有 200 種（2026-12-25 Ken）：名單和分組在 tools/scope/keep.json
 const KEEP = keepGroups();
-const HEAD = ['編號', '分組', '生物', '學名', '體型', '深度', '棲地', '食物', '群性', '對人', '日夜', '睡覺方式', '黏液繭', '睡覺時間', '其他習性', '顏色變化', '遊戲裡的規則', '金額（萬）'];
+const HEAD = ['編號', '分組', '生物', '常見名稱', '學名', '體型', '深度', '棲地', '食物', '群性', '對人', '日夜', '睡覺方式', '黏液繭', '睡覺時間', '其他習性', '顏色變化', '遊戲裡的規則', '金額（萬）'];
 const rows = SP.map(({ key, name, fine }, n) => {
   const i = INFO[key] ?? {};
   const depth = i.depth_usual ? (i.depth ? i.depth + '；' : '') + '通常 ' + i.depth_usual : cell(i.depth);
   const other = [i.other || i.raw, i.iucn && 'IUCN：' + i.iucn].filter(Boolean).join('；');
-  return [String(n + 1).padStart(3, '0'), KEEP.get(key) ?? '—', name + (PARKED.has(key) ? '（暫時不出現）' : ''), cell(i.sci), cell(i.size), depth, cell(i.habitat), cell(i.diet), cell(i.social), cell(i.human),
+  return [String(n + 1).padStart(3, '0'), KEEP.get(key) ?? '—', name + (PARKED.has(key) ? '（暫時不出現）' : ''), cell(i.common), cell(i.sci), cell(i.size), depth, cell(i.habitat), cell(i.diet), cell(i.social), cell(i.human),
     diel(key), ...sleep(key), cell(other), cell(looks(key)), cell(i.rules), num(fine / 10)];
 });
 const table = [`| ${HEAD.join(' | ')} |`, '|' + '---|'.repeat(HEAD.length), ...rows.map(r => `| ${r.join(' | ')} |`)].join('\n');

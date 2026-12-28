@@ -2,7 +2,7 @@
 import { readJson } from './format.ts';
 
 type Text = string | null | undefined;
-type Info = Partial<Record<'sci' | 'size' | 'depth' | 'depth_usual' | 'habitat' | 'diet' | 'social' | 'human' | 'other' | 'iucn', Text>>;
+type Info = Partial<Record<'sci' | 'common' | 'size' | 'depth' | 'depth_usual' | 'habitat' | 'diet' | 'social' | 'human' | 'other' | 'iucn', Text>>;
 type Diel = { key: string; act: string; conf?: string; day_visible?: boolean | null };
 type Sleep = { mode: string; where?: Text; cocoon?: { who: string | string[]; text: string } };
 
@@ -31,6 +31,7 @@ export function dexInfo(): Record<string, { sci: string; rows: [string, string][
     const usual = clean(i.depth_usual), sl = sleep[key], where = clean(sl?.where);
     const cocoon = sl?.cocoon && (sl.cocoon.who === 'all' || Array.isArray(sl.cocoon.who)) ? '黏液繭：' + clean(sl.cocoon.text) : '';
     const rows: [string, string][] = [
+      ['常見名稱', clean(i.common)],
       ['體型', clean(i.size)],
       ['深度', [clean(i.depth), usual && '通常 ' + usual].filter(Boolean).join('；')],
       ['住在', clean(i.habitat)],

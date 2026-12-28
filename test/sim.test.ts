@@ -3039,7 +3039,12 @@ test('圖鑑的詳細資料：每一種都有學名和內容，不會出現給�
     const d = dex[s.key];
     assert.ok(d?.sci && d.rows.length > 0, s.name + '沒有詳細資料');
     for (const [k, v] of d.rows) assert.ok(v && !/頁面|沒寫|沒查到|原文|遊戲|FishBase|SeaLifeBase/.test(v), `${s.name}的${k}：${v}`);
+    const common = d.rows.find(r => r[0] === '常見名稱')?.[1].split('、') ?? [];
+    assert.ok(common.length <= 3 && !common.includes(s.name), `${s.name}的常見名稱：${common}`);
   }
+  const btip = SPECIES.find(s => s.key === 'btip')!;
+  assert.deepEqual([btip.name, dex.btip.rows[0]], ['汙翅真鯊', ['常見名稱', '黑鰭礁鯊、烏翅真鯊']], '常見名稱排在第一行，正式名不變');
+  assert.ok(!dex.bluewhale.rows.some(r => r[0] === '常見名稱'), '沒有常見名稱的不列這一行');
 });
 
 test('海、礁石、沙地的圖：每一樣最多 10 個顏色；從哪裡開始算都一樣，塊和塊之間沒有接縫（規格第 2 節「海、礁石、沙地怎麼畫」）', async () => {
