@@ -2431,6 +2431,31 @@ test('岸潛 50 bar 以下還有人離太遠：教練把整團抓成一串拖回
   } finally { terrainLab.leftBare = true; }
 });
 
+test('岸潛 50 bar 以下被教練拖著的人，沒到岸邊不會被放開：離岸再遠、沒抓到的人中途斷線都一樣（規格 6）', async () => {
+  const { shoreExitX } = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
+  const seed = -11, exit = shoreExitX(seed), far = R.CHECK_FAR_M * R.PXM;
+  /** 50 bar 那一刻教練離岸 out 公尺；P0 在他身邊、P1 一直往外海游。cut：抓到 P0 之後 P1 就斷線 */
+  const play = (out: number, cut: boolean) => {
+    const g = mk(2, seed), c = g.coach, [a, b] = [...g.divers.values()];
+    g.ph = PH.DEPLOY; g.turned = true; g.dp = 1; g.et = R.SHORE_BACK_T; c.stop = 0; c.gap = 1e9; c.dir = -1;
+    c.x = exit + out * R.PXM; c.y = o(60); g.tx0 = c.x; a.x = c.x + o(30); a.y = o(60); b.x = c.x + far * 1.5; b.y = o(60);
+    const held = new Set<string>(); let longest = 0;
+    for (let i = 0; i < 400 * 30 && !g.over; i++) {
+      b.inp = { dx: g.ph === PH.DEPLOY && Math.abs(b.x - exit) > far / 2 ? 1 : 0, dy: 0, k: 0 };   // 被拖到岸邊之後就不再往外游
+      stepGame(g, DT); g.ev.length = 0;
+      if (cut && a.tow && !b.tow && !b.off) setOff(g, b, true);
+      for (const d of [a, b]) {
+        if (d.tow) { held.add(d.id); longest = g.et - R.SHORE_BACK_T; }
+        else if (held.delete(d.id)) assert.ok(Math.abs(d.x - exit) < 2 * R.PXM, `離岸 ${out} 公尺開始${cut ? '、有人斷線' : ''}：${d.id} 在離岸 ${(Math.abs(d.x - exit) / R.PXM).toFixed(0)} 公尺的地方被放開（氣瓶 ${g.air.toFixed(0)}）`);
+      }
+    }
+    assert.ok(g.over, '這一局會結束'); assert.equal(results(g, []).filter(r => r.out).length, 0, '兩個人都上岸');
+    return longest;
+  };
+  assert.ok(play(3000, false) > 60, '真的拖了超過 60 秒（以前的上限）');
+  play(1000, true);
+});
+
 test('教練抓人：躲在石頭洞裡的也抓得到（找路鑽進去，規格 6）', () => {
   terrainLab.leftBare = false;
   try {
@@ -2529,7 +2554,7 @@ test('大訊息分段：超過 PeerJS 一則訊息上限的結算，切開每段
   const small = { t: 'lobby', code: 'ABCD' }; assert.deepEqual(split(small), [small]); assert.equal(joiner()(small), small, '小訊息原樣送、原樣收');
 });
 
-test('教練抓人不會懸在人的正上方不動；岸潛拖人有時間上限，一局一定會結束（實測找到的位置，規格 6）', () => {
+test('教練抓人不會懸在人的正上方不動；岸潛 50 bar 以後抓得到人、一局會結束（實測找到的位置，規格 6）', () => {
   const run = (g: Game, s: number) => { for (let i = 0; i < s * 30; i++) { stepGame(g, 1 / 30); g.ev.length = 0; } };
   // 船潛：人在屋頂邊緣底下，教練的身體比人寬，原本卡在正上方
   for (const [seed, dx, dy] of [[4242, o(2714), o(260)], [101, o(350), o(260)]]) {
@@ -2539,7 +2564,7 @@ test('教練抓人不會懸在人的正上方不動；岸潛拖人有時間上�
     let t = 0, caught = false; for (; t < 45 && !caught; t += 0.1) { run(g, 0.1); caught = !c.round; }
     assert.ok(caught && coachDist(c, d) <= R.CHECK_NEAR * R.PXM + o(4), `seed ${seed}：${t.toFixed(1)} 秒，教練離他 ${(coachDist(c, d) / R.PXM).toFixed(1)} 公尺`);
   }
-  // 岸潛 50 bar 之後：就算真的抓不到，也會在時間上限後上岸結束
+  // 岸潛 50 bar 之後：這兩個位置以前教練會卡住，整局結束不了
   for (const [seed, dx, dy, cx, cy] of [[-14745, o(3566.6), o(256.3), o(1567), o(20)], [-41680, o(3245.3), o(255.2), o(5245), o(120)]]) {
     const g = mk(1, seed), c = g.coach, d = me(g); g.ph = PH.DEPLOY; g.turned = true; g.dp = 1; g.et = R.SHORE_BACK_T + 1; g.tx0 = cx; c.stop = 0; c.gap = 1e9; c.dir = -1;
     d.x = dx; d.y = dy; c.x = cx; c.y = cy;
