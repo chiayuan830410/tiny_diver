@@ -2985,7 +2985,7 @@ test('自動播放的移動臉都朝移動的方向：岸潛走進水裡朝海�
   assert.ok(steps > 200, '有量到走路 ' + steps);
 });
 
-test('岸潛結算：教練走在最前面，第一個站定；跟第一個潛水員從頭到尾不疊在一起；潛水員之間照舊隔 0.7 秒（規格 3b 第 5 階段）', async () => {
+test('岸潛結算：教練走在最前面，第一個站定；跟第一個潛水員從頭到尾不疊在一起（規格 3b 第 5 階段）', async () => {
   const { walkAshore, ashoreSecs } = await import('../dist/js/client/scenepath.js' + V) as typeof import('../src/client/scenepath.js');
   const { DIVER_ART: D } = await import('../dist/js/client/diverart.js' + V) as typeof import('../src/client/diverart.js');
   const width = { swim: D.swim[0][0].length, doff: D.don[0].rows[0].length, walk: D.walk[0].rows[0].length, there: D.waveCarry.rows[0].length };   // 圖有幾格寬
@@ -2999,8 +2999,24 @@ test('岸潛結算：教練走在最前面，第一個站定；跟第一個潛�
     const secs = slots.map((slot, i) => ashoreSecs(i, { off, slot }));
     assert.ok(secs[0] < secs[1] && secs[1] < secs[2], '教練第一個站定 ' + secs.join());
     assert.equal(at(0, 0).pose, 'swim', '結算一開始教練還在水裡'); assert.deepEqual(at(0, 8), { x: slots[0], pose: 'there', frame: 0 });
-    const same = { off, slot: slots[2] };
-    for (let i = 1; i < 6; i++) assert.ok(Math.abs(ashoreSecs(i + 1, same) - ashoreSecs(i, same) - R.ASHORE_WALK.gap) < 1e-9);
+  }
+});
+
+test('岸潛結算：1～6 個人上岸，從游過來、脫蛙鞋、走上沙灘到站定，任何一刻兩個人的圖都不疊在一起；直放、橫放的手機和電腦都一樣（規格 3b 第 5 階段）', async () => {
+  const { walkAshore, ashoreSecs } = await import('../dist/js/client/scenepath.js' + V) as typeof import('../src/client/scenepath.js');
+  const { DIVER_ART: D } = await import('../dist/js/client/diverart.js' + V) as typeof import('../src/client/diverart.js');
+  const wide = { swim: D.swim[0][0].length, doff: D.don[0].rows[0].length, walk: D.walk[0].rows[0].length, there: D.waveCarry.rows[0].length }, K = R.OLD_PX;
+  for (const view of [R.PHONE_VIEW_H, R.PHONE_VIEW_W, R.VIEW_W]) {   // 畫面越窄，走上沙灘的路越短。腰深的地方和每個人的位置跟 scenes.ts 的 ashoreRoute 一樣
+    const W = Math.round(view / K), off = Math.round(W * 0.55) * K + R.SHORE_WALK.waist / 0.3;
+    const routes = Array.from({ length: R.MAX_PLAYERS + 1 }, (_, i) => ({ off, slot: (Math.round(W * 0.07) + (i ? 3 + i * 13 : 0)) * K + wide.there * R.ART_CELL / 2 }));
+    for (let n = 1; n <= R.MAX_PLAYERS; n++) {
+      const going = routes.slice(0, n + 1), end = Math.max(...going.map((r, i) => ashoreSecs(i, r))) + R.ASHORE_WALK.stay, bad = new Map<string, number>();
+      for (let ts = 0; ts <= end; ts += 1 / 120) {
+        const box = going.map((r, i) => { const p = walkAshore(i, ts, r), w = wide[p.pose] * R.ART_CELL, x = Math.round(p.x - w / 2); return { x, right: x + w }; });   // 圖的左右兩邊，跟畫的時候一樣取整數
+        for (let i = 0; i < n; i++) for (let j = i + 1; j <= n; j++) if (box[j].x < box[i].right && box[i].x < box[j].right) { const k = `${i || '教練'}和${j}`; bad.set(k, (bad.get(k) ?? 0) + 1 / 120); }
+      }
+      assert.deepEqual([...bad].map(([k, s]) => `${k} 疊了 ${s.toFixed(2)} 秒`), [], `畫面寬 ${view}、${n} 個人上岸`);
+    }
   }
 });
 
