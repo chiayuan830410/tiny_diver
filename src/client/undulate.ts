@@ -10,12 +10,12 @@ const scaleOf = (U: Undulate): number => 'every' in U ? 1 : UNDULATE.view;
 /** 一隻現在扭到哪：上一格畫面的位置和時間、一共扭了幾個波、扭的樣子有多少（0 原本的圖～1 完全照波）；f：朝哪邊；slid：這一次掉頭，身體自己往前滑了多遠 */
 export interface Wriggle { x: number; y: number; at: number; cycles: number; k: number; f?: number; slid?: number }
 
-/** 走到 (x, y) 了：照走了多遠把波往後推，不照時間，所以停著就不扭、畫面更新得快或慢都一樣。len：身長（跟 x、y 同單位）；now：毫秒；slid：掉頭時身體自己多滑了多遠 */
-export function swimOn(w: Wriggle, U: Swimming, len: number, x: number, y: number, now: number, slid = 0): void {
+/** 走到 (x, y) 了：照走了多遠把波往後推，不照時間，所以停著就不扭、畫面更新得快或慢都一樣。len：身長（跟 x、y 同單位）；now：毫秒；slid：掉頭時身體自己多滑了多遠；back：倒著游，波反過來從尾巴往頭跑 */
+export function swimOn(w: Wriggle, U: Swimming, len: number, x: number, y: number, now: number, slid = 0, back = false): void {
   const dt = (now - w.at) / 1000, went = (Math.hypot(x - w.x, y - w.y) + Math.max(0, slid - (w.slid ?? 0))) / len;
   w.x = x; w.y = y; w.at = now; w.slid = slid;
   if (dt <= 0) return;
-  w.cycles += Math.min(went / U.stride, UNDULATE.maxHz * dt);
+  w.cycles += (back ? -1 : 1) * Math.min(went / U.stride, UNDULATE.maxHz * dt);
   w.k = Math.max(0, Math.min(1, w.k + (went / dt > UNDULATE.still ? dt : -dt) / UNDULATE.ease));
 }
 

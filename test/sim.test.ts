@@ -2012,14 +2012,14 @@ test('游的時候身體扭動：波從頭往尾巴跑、頭擺得小尾巴擺�
 test('海蛇掉頭時身體彎過來：頭先轉、尾巴最後轉；身體一格一格接著不會斷；頭尾兩端跟平常游的圖完全一樣；離開翻面的那一點多遠轉完照資料（規格 8.4）', async () => {
   const { followTurn, bendNow, pathAt } = await import('../dist/js/sim/turn.js' + V) as typeof import('../src/sim/turn.js');
   const { limpOf, padOf, bendArt, roundSize, roundArt } = await import('../dist/js/client/undulate.js' + V) as typeof import('../src/client/undulate.js');
-  assert.deepEqual(SPECIES.filter(q => q.undulate && 'turn' in q.undulate).map(q => q.key).sort(), ['needle', 'snake'], '掉頭會彎的就是規格寫的這些');
+  assert.deepEqual(SPECIES.filter(q => q.undulate && 'turn' in q.undulate).map(q => q.key).sort(), ['f2_undulatedmoray', 'honeycomb', 'moray', 'needle', 'snake', 'snowflake', 'whitemouth', 'yellowedge'], '掉頭會彎的就是規格寫的這些');
   const s = SPECIES[SP.snake], L = s.looks[0], U = s.undulate!; if (!('stride' in U) || !U.turn) throw new Error('海蛇會扭、掉頭會彎');
   const w = L.rows[0].length, h = L.rows.length, art = new Uint32Array(w * h), go = U.turn.go * L.w;
   L.rows.forEach((row, j) => [...row].forEach((k, i) => { art[j * w + i] = Object.keys(L.pal).indexOf(k) + 1; }));
   const limp = limpOf(art, w, h, true), pad = padOf(U, w, h), { w: W, h: H, bx } = roundSize(w, h, U), out = new Uint32Array(W * H), flat = new Uint32Array(w * (h + 2 * pad));
   /** 圖上有顏色的格子：相對於 (x0, y0)，左右反過來看（flip） */
   const cells = (a: Uint32Array, aw: number, x0: number, y0: number, flip: boolean): string[] => [...a].flatMap((v, n) => v ? [`${flip ? x0 - n % aw : n % aw - x0},${Math.floor(n / aw) - y0},${v}`] : []).sort();
-  assert.equal(followTurn(undefined, s, L, 1, 1, 0, 0), undefined, '沒有換邊就不是掉頭'); assert.equal(followTurn(undefined, SPECIES[SP.moray], SPECIES[SP.moray].looks[0], 1, -1, 0, 0), undefined, '其他生物照舊一瞬間翻面');
+  assert.equal(followTurn(undefined, s, L, 1, 1, 0, 0), undefined, '沒有換邊就不是掉頭'); assert.equal(followTurn(undefined, SPECIES[SP.sgt], SPECIES[SP.sgt].looks[0], 1, -1, 0, 0), undefined, '其他生物照舊一瞬間翻面');
   for (const f of [-1, 1]) {
     const T = followTurn(undefined, s, L, -f, f, 1000, 500)!;
     assert.ok(followTurn(T, s, L, f, f, 1000 + f * (go - 1), 500), '還沒離開 0.65 個身長：還在轉'); assert.equal(followTurn(T, s, L, f, f, 1000 + f * (go + 0.01), 500), undefined, '離開 0.65 個身長：轉完了');
@@ -2082,7 +2082,7 @@ test('海蛇掉頭：房主和加入的人從快照看出來的彎一樣；照�
   c.turn = undefined; assert.ok(handOnBody(c, c.x - 30, c.x - 25, c.y), '轉完照平常的圖');
 });
 /** 掉頭會彎、還多寫了 within 的（鶴鱵、鯙）：在原地轉、斜著離開、快快離開，每一格畫面都接得上，頭尾是平常游的樣子 */
-const BENDERS = ['needle'];
+const BENDERS = ['needle', 'moray', 'honeycomb', 'whitemouth', 'yellowedge', 'f2_undulatedmoray', 'snowflake'];
 test('掉頭時身體彎過來：不管往回離開多遠都在 within 秒內轉完；頭尾兩端跟平常游的圖一樣，中間每一格都接得上、身體沒有斷；鶴鱵的頭是硬的不會彎（規格 8.4）', async () => {
   const { followTurn, bendNow, bodyAt } = await import('../dist/js/sim/turn.js' + V) as typeof import('../src/sim/turn.js');
   const { limpOf, padOf, bendArt, roundSize, roundArt } = await import('../dist/js/client/undulate.js' + V) as typeof import('../src/client/undulate.js');
@@ -2146,6 +2146,26 @@ test('鶴鱵一群掉頭：轉完才會再換邊；跳到空中時身體不是�
   const g = mk(), c = addCreature(g, 'needle', 1000, 500, { look: 0 }), L = s.looks[0]; c.turn = followTurn(undefined, s, L, 1, -1, 1000, 500, 0, 0)!; c.turn.k = 0.5; c.way = -1; const b = bendNow(c.turn, s, L, c.x, c.y, 0);
   for (const q of [0, 8, 20, 37]) { const [fx, fy] = bodyAt(b, q), px = b.x + fx * R.ART_CELL, py = b.y + fy * R.ART_CELL; assert.ok(handOnBody(c, px - 2, px + 2, py), `第 ${q} 段摸得到`); }
   assert.ok(!handOnBody(c, c.x - L.w / 2 - 40, c.x - L.w / 2 - 20, c.y), '身體沒有到的地方摸不到'); assert.ok(within === (s.undulate as import('../src/species.js').Swimming).turn!.within);
+});
+test('鯙獵食完回家：近的倒著游、頭一直朝洞口外面，不會到家才翻面；離家兩個身長以上的先掉頭往回游、快到了再掉頭倒著進洞，到家時已經轉完；沒有洞的星帶蝮鯙停下來照最後的方向（規格 8.4「掉頭時身體彎過來」）', async () => {
+  const { facing } = await import('../dist/js/sim/creatures.js' + V) as typeof import('../src/sim/creatures.js');
+  const { swimOn } = await import('../dist/js/client/undulate.js' + V) as typeof import('../src/client/undulate.js');
+  const morays = SPECIES.filter(s => (s.undulate as import('../src/species.js').Swimming | undefined)?.turn?.backs);
+  assert.deepEqual(morays.map(s => s.key).sort(), ['f2_undulatedmoray', 'honeycomb', 'moray', 'snowflake', 'whitemouth', 'yellowedge']);
+  for (const s of morays) for (const trip of [0.4, 1, 1.8, 2.3, 4]) {
+    const g = mk(1, 7), d = me(g), len = s.looks[0].w, c = addCreature(g, s.key, -1500, S - Math.ceil(s.hh), { look: 0 }), flips: number[] = [], name = `${s.name} 離家 ${trip} 個身長`;
+    d.x = g.coach.x = -2200; d.y = o(60); run(g, 0.2); const out = facing(c) || 1, home = c.home!.x; c.pcd = 1e9;
+    c.x += out * trip * len; Object.assign(c, { st: 'return', rs: R.CALM_SPEED, tx: home, ty: c.home!.y }); let way = out, t = 0, slip = 0;
+    while (c.st === 'return' && t < 30) { stepGame(g, DT); t += DT; if (facing(c) !== way && (facing(c) || way !== out)) { way = facing(c); flips.push(Math.abs(c.x - home) / len); } if (c.turn) slip++; }
+    assert.equal(c.st, 'idle', name + '：有到家'); assert.equal(c.turn, undefined, name + '：到家時已經轉完');
+    if (s.den) assert.equal(facing(c), out, name + '：頭朝洞口外面');
+    if (trip <= R.BACK_IN.far) assert.deepEqual(flips, [], name + '：倒著游回去，沒有掉頭');
+    else { assert.equal(flips.length, s.den ? 2 : flips.length, name + '：掉頭兩次'); assert.ok(flips[0] > R.BACK_IN.near && (!s.den || Math.abs(flips[1] - R.BACK_IN.near) < 0.15) && slip > 5, `${name}：在 ${flips} 個身長的地方掉頭`); }
+  }
+  const s = SPECIES[SP.snowflake], g = mk(), d = me(g), c = addCreature(g, 'snowflake', -1500, S - Math.ceil(s.hh)); g.night = true; run(g, 0.1); c.pcd = 0; let bent = 0;
+  const q = addCreature(g, 'crab', c.x - c.hw - o(4), c.y); run(g, 6, () => { d.x = g.coach.x = -2200; d.y = o(60); if (c.turn) { bent++; assert.ok(!q.dead && c.x === -1500, '先在原地轉過去，還沒衝'); } });
+  assert.ok(q.dead && Math.abs(bent * DT - 1.35) < 0.1 && c.st === 'idle' && facing(c) === -1, `往左邊咬：掉頭時身體彎過來（${bent} 拍），回到原位還是朝左`);
+  const U = s.undulate!; if (!('stride' in U)) return; const w = { x: 0, y: 0, at: 0, cycles: 5, k: 1 }; swimOn(w, U, 60, -3, 0, 33, 0, true); assert.ok(w.cycles < 5, '倒著游：波從尾巴往頭跑');
 });
 test('扭起來的圖：頭的樣子不變、每一段身體的顏色和粗細都還在、身體一格一格接在一起、沒有被切掉（規格 8.4「扭動身體」）', async () => {
   const { limpOf, padOf, bendArt } = await import('../dist/js/client/undulate.js' + V) as typeof import('../src/client/undulate.js');

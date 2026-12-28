@@ -54,8 +54,9 @@ const turtleRest = (spread: number): [number, number] => [TURTLE_REST * (1 - spr
  *  amp 離中線擺多遠，從吻端到尾端等距的幾個點 */
 interface Wave { wave: number; amp: readonly number[] }
 /** 掉頭時身體彎過來（規格 8.4「掉頭時身體彎過來」，sim/turn.ts）。r：彎的半徑；go：離開翻面的那一點多遠時整條剛好彎完（有 within 的：從翻面起一共游了多遠）；stiff：吻端到鰓蓋是硬的，整段一起轉、不跟著彎。都是身長的幾倍。
- *  within：最慢幾秒彎完（會停下來的也要轉完；轉完才會再換邊）。沒寫的只看離開多遠 */
-export interface Rounding { r: number; go: number; stiff?: number; within?: number }
+ *  within：最慢幾秒彎完（會停下來的也要轉完；轉完才會再換邊）。
+ *  backs：回原本的地方是倒著游、尾巴先進去（rules.ts 的 BACK_IN） */
+export interface Rounding { r: number; go: number; stiff?: number; within?: number; backs?: boolean }
 /** straight：圖上的身體本來就是直的，不用先拉直（有背鰭、尾鰭的拉直會把鰭弄歪）；turn：掉頭時身體彎過來，沒寫的是一瞬間左右翻面 */
 export interface Swimming extends Wave { stride: number; straight?: boolean; turn?: Rounding }
 /** 身體插在沙裡、圖是直立的：跟著水流左右搖，尾端不動。every 搖一次幾秒 */
@@ -66,8 +67,8 @@ const KRAIT: Swimming = { wave: 0.64, stride: 0.56, amp: [0.036, 0.082, 0.110], 
 /** 借同科的大西洋鶴鱵（Strongylura marina，4 條）每秒游 1 個身長時的實測：頭和嘴不動，越往尾巴擺得越大。
  *  turn 沒有人量過鶴鱵：r 借大丹尼魚（Devario aequipinnatus，4.6 公分）平常轉彎最彎的程度，stiff 是牠自己的頭長，go、within 跟海蛇用同一次實測 */
 const NEEDLEFISH: Swimming = { wave: 0.6, stride: 0.26, amp: [0, 0.001, 0.0021, 0.0028, 0.0042, 0.0071, 0.0126, 0.0223, 0.039], straight: true, turn: { r: 0.17, go: 0.65, stiff: 0.3, within: 1.35 } };
-/** 鯙沒有人量過：借美洲鰻（Anguilla rostrata）的實測 */
-const EEL: Swimming = { wave: 0.604, stride: 0.44, amp: [0.0044, 0.0087, 0.0174, 0.0347, 0.0693] };
+/** 鯙沒有人量過：借美洲鰻（Anguilla rostrata）的實測；turn 跟海蛇借同一次淡水蛇的實測 */
+const EEL: Swimming = { wave: 0.604, stride: 0.44, amp: [0.0044, 0.0087, 0.0174, 0.0347, 0.0693], turn: { r: 0.1, go: 0.65, within: 1.35, backs: true } };
 /** 花園鰻（黑身管鼻鯙見 RIBBON）：來源只說會搖。every 借另一種花園鰻多久咬一次浮游生物（每分鐘 18.8 次）；wave、amp 是 Claude 訂的 */
 const SWAY: Planted = { wave: 2, every: 3.2, amp: [0.06, 0.015, 0] };
 

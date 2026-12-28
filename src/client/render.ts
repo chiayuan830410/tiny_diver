@@ -115,9 +115,9 @@ function hideStep(D: DenView, hide: boolean, now: number): number {
 }
 /** 畫在家的身體：只畫洞口（礁石的邊）外面的那一段。身體離開洞了（去捕食）回傳 false，照平常的畫 */
 function drawDen(v: ViewCreature, L: Look, img: Sprite, x: number, y: number, cx: number, cy: number, now: number): boolean {
-  const [id, sp, , , look, dir] = v.s, hide = look === LOOK.HIDE;
+  const [id, sp, , , look] = v.s, hide = look === LOOK.HIDE;
   let D = dens.get(id);
-  const rest = !dir && (!v.ps || (v.ps[2] === v.s[2] && v.ps[3] === v.s[3]));   // 停著不動：在家
+  const rest = (!v.ps || (v.ps[2] === v.s[2] && v.ps[3] === v.s[3]));   // 停著不動：在家
   if (!D || D.sp !== sp || (rest && Math.hypot(D.x - x, D.y - y) > C)) { D = { x, y, k: hide ? 1 : 0, at: now, sp }; dens.set(id, D); }
   const e = hideStep(D, hide, now);
   if (!hide && Math.hypot(D.x - x, D.y - y) > C) return false;
@@ -166,7 +166,7 @@ function wriggled(v: ViewCreature, L: Look, s: Sprite, now: number): Sprite {
   const f = headed(v, now);
   if (U.turn && w.f && w.f !== f) w.cycles += 0.5;   // 掉頭之後左右相反：差半個波，同一段身體才會停在原本的那一邊
   w.f = f;
-  swimOn(w, U, L.w, x, y, now, turning(v, now) ? bendNow(v.turn!, S1, L, x, y, 0, fishClock(now) / 1000).slid : undefined);
+  swimOn(w, U, L.w, x, y, now, turning(v, now) ? bendNow(v.turn!, S1, L, x, y, 0, fishClock(now) / 1000).slid : undefined, !!U.turn?.backs && (x - w.x) * f < 0);
   return w.k && !turning(v, now) ? undulated(s, U, w.cycles, w.k) : s;
 }
 /** 正在掉頭的（species 的 undulate.turn）：身體沿著 U 字彎過來（規格 8.4「掉頭時身體彎過來」）。(x, y)：身體中心（世界座標）；tilt：現在斜幾弧度。沒在掉頭的回傳 false，照平常的畫 */

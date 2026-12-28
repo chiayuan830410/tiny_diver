@@ -5,7 +5,7 @@ import {
   BODY_CAP, TOP_GAP, BODY_ROOM_PAD, FREE_STEP, FREE_TRIES, REST_SCAN, REST_GAP, SLEEP_SCAN, SLEEP_LIFT, SURFACE_FREE, SEA_FLOOR_GAP, DODGE_V, HIDE_REACH, HIDE_CELLS, HIDE_AT,
   FLEE_ROOF, FLEE_ROOF_VY, BUSY_R, SETTLE_TOP, SETTLE_FLOOR, SCARE_R, SCARE_V, SCARE_VY, REACT_V, PUFF_T, NEAR_FLOOR, EAT_R, HUNT_T, HUNT_EVERY, SEEK_MIN, SEEK_TURN, SEEK_DY,
   GUARD_CONE, GUARD_CD, FEED_DART, SHORE_TURN, CURIOUS, CLEAN_R, CLEAN_GAP, CLEAN_V, CLEAN_NEAR, CLEAN_T, CLEAN_CD, RIDE_R, RIDE_V, RIDE_NEAR, RIDE_AT, RIDE_GAP, ARRIVE_R, HIDE_V, HIDE_FLOOR,
-  BITE_PAD, CRUISE_DEFAULT, VX_STILL, TURN_AT, INK_KEEP, STARTLE_MAX, CARRY_MIN, CREATURE_PXM,
+  BITE_PAD, CRUISE_DEFAULT, VX_STILL, TURN_AT, BACK_IN, INK_KEEP, STARTLE_MAX, CARRY_MIN, CREATURE_PXM,
 } from '../rules.js';
 import { pickLook } from './looks.js';
 import { solidAt, groundY, roofGap, sandY, feature, denFace, lineBlocked } from '../terrain.js';
@@ -31,6 +31,7 @@ export function addCreature(g: Game, key: string, x: number, y: number, init: Pa
   if (s.move !== 'cruise' && s.move !== 'school') c.home = { x, y, r: 0 };
   Object.assign(c, init);
   if (s.patrol) startPatrol(g, c, s);
+  if (roundingOf(s)?.backs) c.way = s.den ? homeWay(g, c) : 1;
   if (st === 'cruise' && !c.cruise) c.cruise = { ...CRUISE_DEFAULT, by: y };
   g.cr.push(c);
   c.org = c.home ? { x: c.home.x, y: c.home.y } : { x: c.x, y: c.y };
@@ -131,13 +132,20 @@ export function facing(c: Creature): number {
   if (c.st === 'sleep' || c.st === 'idle' || c.st === 'hide' || c.st === 'warn' || c.st === 'dive' || (c.st === 'clean' && c.t > 0)) return 0;
   return Math.abs(c.vx) < VX_STILL ? 0 : Math.sign(c.vx);
 }
-/** 這一拍之後頭朝哪邊（只有 undulate.turn 寫了 within 的）：身體還彎著就先轉完；停著、差不多直直往上或往下游的時候不換邊，明顯往另一邊游才掉頭 */
-function wayOf(c: Creature, s: Species): number | undefined {
-  if (!roundingOf(s)?.within) return undefined;
+/** 住在礁石洞裡的在家時頭朝哪邊：洞口外面 */
+const homeWay = (g: Game, c: Creature): 1 | -1 => denFace(g.seed, c.home!.x, c.home!.y, c.hw, denOut(c.hw, g.night));
+/** 這一拍之後頭朝哪邊（只有 undulate.turn 寫了 within 的）：身體還彎著就先轉完；停著、差不多直直往上或往下游的時候不換邊，明顯往另一邊游才掉頭。
+ *  會倒著游回去的（backs）：離家近的一路倒著回去，頭朝洞口外面；離得遠的先掉頭往回游，快到了再掉頭、尾巴先進洞 */
+function wayOf(g: Game, c: Creature, s: Species): number | undefined {
+  const R = roundingOf(s);
+  if (!R?.within) return undefined;
   if (c.trip) return c.trip.dir;
-  const still = c.way && (c.turn || Math.abs(c.vx) < Math.max(VX_STILL, TURN_AT * Math.hypot(c.vx, c.vy)));
-  return still ? c.way : c.vx < 0 ? -1 : 1;
+  const rest = s.den ? homeWay(g, c) : c.way, len = s.looks[c.look].w, away = c.home ? Math.hypot(c.home.x - c.x, c.home.y - c.y) / len : 0;
+  if (R.backs && c.st !== 'hunt' && !c.turn && away <= (c.way === rest ? BACK_IN.far : BACK_IN.near)) return rest;
+  return c.turn ? c.way : headsTo(c);
 }
+/** 照現在的速度，頭該朝哪邊：停著、差不多直直往上或往下游的不換邊 */
+const headsTo = (c: Creature): number => (c.way && Math.abs(c.vx) < Math.max(VX_STILL, TURN_AT * Math.hypot(c.vx, c.vy)) ? c.way : c.vx < 0 ? -1 : 1);
 /** 躲起來：不會游的原地縮回去；會游的先游到最近的遮蔽物（海葵魚回海葵，其他的進珊瑚、礁石、礁台），到了才消失。附近沒有就直直往下 */
 function goHide(g: Game, c: Creature, s: Species, t: number): void {
   c.t = t;
@@ -268,6 +276,7 @@ function stepHunt(g: Game, c: Creature, s: Species, dt: number): void {
   if (q && !done) {
     const dx = q.x - c.x, dy = q.y - c.y, m = Math.hypot(dx, dy) || 1;
     c.vx = dx / m * P.speed; c.vy = dy / m * P.speed;
+    if (roundingOf(s)?.backs && (c.turn || headsTo(c) !== c.way)) { c.t += dt; return; }   // 鯙：獵物在另一邊的，先原地彎著身體轉過去再衝
     if (m < EAT_R) { q.dead = true; done = true; g.ev.push(['e', 0, r1(q.x), r1(q.y)]); scare(g, q, c.x); }   // 吃到了，旁邊的同類嚇到
     else if (!denMove(g, c, s, c.x + c.vx * dt, c.y + c.vy * dt, dt)) done = true;
   }
@@ -482,7 +491,7 @@ export function stepCreatures(g: Game, dt: number): void {
     if (c.st === 'school') { if (tick && s.prey && c.panic <= 0) tryHunt(g, c, s); }
     else stepOne(g, c, s, dt, divers, tick);
     if (g.blasts.length) drift(g, c, s, dt);
-    c.way = wayOf(c, s);
+    c.way = wayOf(g, c, s);
     c.turn = followTurn(c.turn, s, s.looks[c.look], faced, facing(c), c.x, c.y, 0, g.time);
   }
   useRng(null);
