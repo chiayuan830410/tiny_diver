@@ -343,6 +343,7 @@ export const NET_MARGIN = o(30);                 // 「畫面內」往外多算�
 export const NET_FISH_DELAY = 150;             // 加入的人畫生物用的時間比房主晚幾毫秒：先收著再畫，快照晚到或被跳過一個（間隔 133 毫秒）也有東西可以補（規格 1「生物晚一點播放」）
 export const NET_CLOCK_WINDOW = 500;            // 估房主的時鐘看最近幾毫秒收到的快照：房主卡住、連線變慢之後，過這麼久就重新對準（規格 1「估房主的時鐘」）
 export const INPUT_MS = 33;                   // 加入的人每幾毫秒送一次操作
+export const INPUT_STALE_S = 1;               // 房主幾秒沒收到某個人的操作，就當作他放開了所有按鍵（規格 1「加入的人沒消息時停下來」）
 export const HB_MS = 2000;                    // 加入的人每幾毫秒報到一次；房主也每隔這麼久看一次誰沒消息
 export const HB_MISS = 4;                     // 連續幾次看都沒消息，下一次還是沒有就移除（4 次 × 2 秒 = 8 秒）
 export const HOST_GONE_MS = 3000;             // 加入的人連續幾毫秒沒收到房主的任何消息，就當作房主不見了（規格 1「房主突然不見」）
