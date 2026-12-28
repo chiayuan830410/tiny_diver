@@ -419,7 +419,7 @@ function drawEffects(cx: number, cy: number, dt: number, now: number): void {
 
 function drawLabels(dt: number): void {
   const c = S.coach, used = new Set<string>(), calling = S.ga > 0 || S.gw > 0, UP = o(5);   // 名字在身體中心上面多高
-  for (const d of S.divers.values()) { const p = S.roster.find(q => q.id === d.id); if (p) { place(label('d' + d.id, p.name, COLORS[p.ci]), d.rx, d.ry - diverLift(d) - (standing(d) ? 3 : 1) * UP); used.add('d' + d.id); } }
+  for (const d of S.divers.values()) { const p = S.roster.find(q => q.id === d.id); if (p) { place(label('d' + d.id, d.off ? p.name + '（斷線中）' : p.name, COLORS[p.ci]), d.rx, d.ry - diverLift(d) - (standing(d) ? 3 : 1) * UP); used.add('d' + d.id); } }
   place(label('coach', calling ? '教練：集合！' : '教練', '#ffd400'), c.rx, c.ry - coachLift() - (coachStanding() ? 3 : c.st === 2 || calling ? 2 : 1) * UP); used.add('coach');
   for (const p of S.pops) {
     p.age += dt;

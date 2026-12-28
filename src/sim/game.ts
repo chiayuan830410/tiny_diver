@@ -9,6 +9,7 @@ import { stepCoach, pushCoach } from './coach.js';
 import { spawnAround } from './spawn.js';
 import { stepCreatures } from './creatures.js';
 import { stepDiver } from './touch.js';
+import { stepFollow } from './follow.js';
 
 export function newDiver(id: string, i: number, seed = 1): Diver {
   const walk = seed < 0 ? walkIn(seed, i) : undefined;   // 岸潛：排在沙灘上
@@ -55,6 +56,7 @@ export function stepGame(g: Game, dt: number): void {
   stepDive(g, dt);          // 潛水流程、集合、跟隨罰則
   stepCoach(g, dt);         // 教練移動和回頭
   pushCoach(g, dt);         // 教練被落水的水流帶著走
+  stepFollow(g, dt);        // 斷線的人跟著教練
   spawnAround(g);           // 生成生物
   stepCreatures(g, dt);     // 生物行為
   let i = 0;

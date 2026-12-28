@@ -11,11 +11,12 @@ import type { Landmark } from '../src/terrain.js';
 // 網址是執行時才組出來的，TypeScript 不知道是哪個檔案，所以標明型別來自同名的 src/
 const V = '?v=' + JSON.parse(readFileSync(new URL('../dist/js/version.json', import.meta.url), 'utf8')).version;
 const { newGame, stepGame, randomWay } = await import('../dist/js/sim/game.js' + V) as typeof import('../src/sim/game.js');
-const { addCreature, onTouched, depthFit, restY } = await import('../dist/js/sim/creatures.js' + V) as typeof import('../src/sim/creatures.js');
+const { addCreature, onTouched, hurt, depthFit, restY } = await import('../dist/js/sim/creatures.js' + V) as typeof import('../src/sim/creatures.js');
 const { schoolAt: school0, spawnCell, zoneSchools, screenSchools, feedArrivals } = await import('../dist/js/sim/spawn.js' + V) as typeof import('../src/sim/spawn.js');
 const { coachSees, coachDist, chaseMult, coachGo } = await import('../dist/js/sim/coach.js' + V) as typeof import('../src/sim/coach.js');
 const { results } = await import('../dist/js/sim/dive.js' + V) as typeof import('../src/sim/dive.js');
 const { letGo } = await import('../dist/js/sim/touch.js' + V) as typeof import('../src/sim/touch.js');
+const { setOff } = await import('../dist/js/sim/follow.js' + V) as typeof import('../src/sim/follow.js');
 const { makeSnap, snapFor, LOOK } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
 const { PH } = await import('../dist/js/sim/types.js' + V) as typeof import('../src/sim/types.js');
 const { SPECIES, SP, denOut, breachEvery } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
@@ -1132,6 +1133,41 @@ test('加入的人沒消息：當作放開所有按鍵，停在原地、蓄到�
   }
   const g = mk(), d = me(g); d.inp = { dx: -1, dy: -0.5, k: 0 }; run(g, 0.5); const at = [d.x, d.y];
   letGo(d); run(g, 2); assert.deepEqual([d.x, d.y], at);
+});
+test('斷線的人：不能摸、不罰錢（圈外、100 bar、珊瑚）、不會被咬被螫；水推的秒數停著；回來就能操作，5 秒內不罰圈外（規格 6「斷線的人」）', () => {
+  const g = mk(2), d = me(g), c = g.coach;
+  d.x = c.x; d.y = c.y; d.dpv = 5; d.inp = { dx: 1, dy: 0, k: 1 }; run(g, 0.2); const left = d.dpv;
+  setOff(g, d, true); d.inp = { dx: -1, dy: 0, k: 1 };   // 就算還有舊的操作進來也不理
+  addCreature(g, 'star', d.x, d.y); hurt(g, d, 50, '測試', 1); run(g, 1.5); d.inp = { dx: 0, dy: 0, k: 0 }; run(g, 0.5);
+  assert.deepEqual([d.score, d.log.nTouch, d.log.nHurt, d.ch, d.stun], [0, 0, 0, 0, 0]); assert.equal(d.dpv, left, '水推停著'); assert.equal(makeSnap(g).d[0][8], 0, '畫面上水推收起來'); assert.equal(makeSnap(g).d[0][9], 1);
+  d.x = c.x - 40 * R.PXM; g.ga = 3; run(g, 2.5); assert.equal(d.score, 0, '集合時在圈外不罰');
+  d.x = c.x - 40 * R.PXM; g.tl = 0.01; const other = g.divers.get('P1')!; other.x = c.x - 10 * R.PXM; run(g, 0.1); assert.equal(g.ph, PH.DEPLOY); assert.equal(d.score, 0, '100 bar 不罰'); assert.ok(other.score < 0, '對照：沒斷線的照罰');
+  d.x = c.x - 20 * R.PXM; setOff(g, d, false); assert.equal(makeSnap(g).d[0].length, 9); run(g, 4); assert.equal(d.score, 0, '剛回來先不罰'); run(g, 3); assert.ok(d.score < 0, '之後照罰');
+  const x = d.x; d.inp = { dx: -1, dy: 0, k: 0 }; run(g, 0.5); assert.ok(d.x < x - 100, '回來就能操作');
+});
+test('斷線的人自己跟在教練後面，一整局都不會落單、卡住；教練不用去找他；照常列入結算、算有上船（規格 6、10）', () => {
+  for (const seed of [7, 21, 33, -5, -12, -40]) withSeed(Math.abs(seed), () => {
+    const ids = ['P0', 'P1', 'P2'], g = newGame(ids.map((id, ci) => ({ id, name: id, ci })), seed), [d, e, me0] = ids.map(id => g.divers.get(id)!); g.noSpawn = true;
+    d.score = 123; let lone = 0, longest = 0, n = 0, rounds = 0, stepMax = 0;
+    for (let i = 0; !g.over && i < 400 * 30; i++) {
+      me0.x = g.coach.x; if (me0.lock <= 0) me0.y = g.coach.y;   // 留在線上的那個一直在教練旁邊
+      if (g.ph === PH.BOTTOM && !d.off) { setOff(g, d, true); setOff(g, e, true); }
+      const was = [d.x, d.y]; stepGame(g, DT);
+      if (!d.off) continue;
+      n++; stepMax = Math.max(stepMax, Math.hypot(d.x - was[0], d.y - was[1])); if (g.coach.round) rounds++;
+      if (coachDist(g.coach, d) > 5 * R.PXM) longest = Math.max(longest, ++lone); else lone = 0;
+    }
+    assert.ok(g.over); assert.ok(n > 3000); assert.equal(rounds, 0, '教練沒有去找人');
+    assert.ok(longest < 6 * 30, `種子 ${seed}：離教練 5 公尺以上最久 ${(longest / 30).toFixed(1)} 秒`);
+    assert.ok(stepMax < R.DIVER_SPEED * DT * R.DPV_MULT + 1, `種子 ${seed}：沒有瞬間跳過去 ${stepMax.toFixed(1)}`);
+    const r = results(g, ids.map((id, ci) => ({ id, name: id, ci }))).find(q => q.id === 'P0')!;
+    assert.deepEqual([r.score, r.final, r.out, r.off], [123, 123, false, true]);
+  });
+});
+test('斷線的人離教練再遠，也不會讓教練過去找、不會讓全隊等他打浮力袋（規格 6「斷線的人」）', () => {
+  const g = mk(2), d = me(g); g.coach.stop = 0; g.divers.get('P1')!.x = g.coach.x; g.divers.get('P1')!.y = g.coach.y; d.x = g.coach.x - (R.CHECK_FAR_M + 60) * R.PXM; d.y = o(60);
+  setOff(g, d, true); run(g, 0.5); assert.ok(!g.coach.round && !g.coach.chk); g.tl = 0.01; run(g, 0.1); assert.equal(g.ph, PH.DEPLOY);
+  const h = mk(2); h.divers.get('P0')!.x = h.coach.x - (R.CHECK_FAR_M + 60) * R.PXM; run(h, 0.5); assert.ok(h.coach.round, '對照：沒斷線的會去找');
 });
 test('被教練拖著的人臉朝實際移動的方向：教練掉頭、把整串往回推的時候也不倒退（規格第 2、6 節）', () => {
   let moved = 0, turns = 0;

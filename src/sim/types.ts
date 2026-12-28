@@ -88,6 +88,7 @@ export interface Diver {
   ck: boolean;             // 這次伸手已經碰到珊瑚了
   lock: number;            // 入水動畫還剩幾秒（這段時間不能操作）
   freed?: number;          // 上一次被教練放開的時間（之後幾秒內不罰圈外）
+  off?: boolean;           // 這個人斷線了：自己跟在教練後面（follow.ts）
   tow?: boolean;           // 正被教練拖回去（不能操作，位置跟著前一個人）
   far: number;             // 在圈外累計的秒數
   dpv: number; dpvN: number;  // 水推剩餘秒數、個人已經領過幾次
@@ -187,5 +188,6 @@ export interface Game {
   noSpawn: boolean;        // 測試用：不自動生成生物
 }
 
-export interface Player { id: string; name: string; ci: number }
-export interface Result { id: string; name: string; ci: number; score: number; final: number; out: boolean; dist: number; dex: string[]; log: LogOut }
+/** 房間名單上的一個人。host：開房的人；off：斷線了，位子還留著 */
+export interface Player { id: string; name: string; ci: number; host?: boolean; off?: boolean }
+export interface Result { id: string; name: string; ci: number; score: number; final: number; out: boolean; off: boolean; dist: number; dex: string[]; log: LogOut }

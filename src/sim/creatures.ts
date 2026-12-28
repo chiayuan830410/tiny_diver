@@ -1,4 +1,5 @@
 // 生物的行為：每隻同一時間只在一個狀態（見 types.ts 的 CState），所有移動都經過 tryMove，所以不會穿牆（住在礁石洞裡的進出自己的洞例外，見 denMove）。
+import { auto } from './follow.js';
 import { SPECIES, SP, Species, NIGHT_OF, denOut } from '../species.js';
 import {
   SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, LEAP_RETRY,
@@ -194,7 +195,7 @@ export function settle(g: Game, c: Creature, x: number, y: number): void {
 
 /* ---------- 被摸的反應 ---------- */
 export function hurt(g: Game, d: Diver, cost: number, text: string, stun: number): void {
-  if (d.tow) return;   // 被教練拖著：不會被咬、被螫
+  if (d.tow || auto(d)) return;   // 被教練拖著、斷線了：不會被咬、被螫
   d.score -= cost; d.stun = Math.max(d.stun, stun); d.ch = 0; d.log.nHurt++; d.log.hurt += cost;
   g.ev.push(['h', d.id, r1(d.x), r1(d.y), cost, text]);
 }
