@@ -304,6 +304,7 @@ export const HIDE_V = o(60), HIDE_FLOOR = o(4);   // 游向遮蔽物的速度；
 export const BITE_PAD = o(3);                 // 衝撞：身體外面這麼近算咬到
 export const CRUISE_DEFAULT = { vx: o(-10), amp: o(2), wf: 0.7 };   // 巡游的生物沒指定時：速度、上下擺多少、擺動的頻率
 export const VX_STILL = o(0.5);               // 水平速度比這個慢就當成沒在游（圖不轉向）
+export const TURN_AT = 0.3;                   // 掉頭要彎身體的群游魚：往另一邊的速度超過游速的幾成才掉頭（差不多直直往上、往下游的時候不換邊）
 export const INK_KEEP = 6;                    // 墨汁留幾秒
 // 群游（boids.ts）。力是加速度（像素/秒²）；沒寫單位的倍數是「每差 1 像素加多少加速度」，不跟著比例變
 export const FLOCK = {

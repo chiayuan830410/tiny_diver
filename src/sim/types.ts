@@ -41,6 +41,7 @@ export interface Creature {
   cruise?: { vx: number; amp: number; wf: number; by: number };  // 巡游的生物
   patrol?: { x0: number; x1: number; leg: number; gone: number; rest: number };   // 沿著礁石來回的：這一片礁石的左右、這一段多長、已經游多遠、還要探洞幾秒
   tilt?: number;           // 沒在走上水面路線時，身體斜幾弧度（正的＝頭朝下；沿著礁石來回的才有）
+  way?: number;            // 頭朝哪邊（1 右、-1 左）：掉頭要彎完才再換邊、停下來也不換的才有（species 的 undulate.turn 的 within）
   turn?: Turn;             // 正在掉頭、身體還彎著（species 的 undulate.turn 才有）：摸的判定用
   band?: [number, number]; // 群游的魚喜歡待的深度範圍
   urge: number;            // 群游：現在多想移動（0～1）
