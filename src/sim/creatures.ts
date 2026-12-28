@@ -5,7 +5,7 @@ import {
   BODY_CAP, TOP_GAP, BODY_ROOM_PAD, FREE_STEP, FREE_TRIES, REST_SCAN, REST_GAP, SLEEP_SCAN, SLEEP_LIFT, SURFACE_FREE, SEA_FLOOR_GAP, DODGE_V, HIDE_REACH, HIDE_CELLS, HIDE_AT,
   FLEE_ROOF, FLEE_ROOF_VY, BUSY_R, SETTLE_TOP, SETTLE_FLOOR, SCARE_R, SCARE_V, SCARE_VY, REACT_V, PUFF_T, NEAR_FLOOR, EAT_R, HUNT_T, HUNT_EVERY, SEEK_MIN, SEEK_TURN, SEEK_DY,
   GUARD_CONE, GUARD_CD, FEED_DART, SHORE_TURN, CURIOUS, CLEAN_R, CLEAN_GAP, CLEAN_V, CLEAN_NEAR, CLEAN_T, CLEAN_CD, RIDE_R, RIDE_V, RIDE_NEAR, RIDE_AT, RIDE_GAP, ARRIVE_R, HIDE_V, HIDE_FLOOR,
-  BITE_PAD, CRUISE_DEFAULT, VX_STILL, INK_KEEP, STARTLE_MAX, CARRY_MIN, CREATURE_PXM,
+  BITE_PAD, CRUISE_DEFAULT, VX_STILL, TURN_AT, INK_KEEP, STARTLE_MAX, CARRY_MIN, CREATURE_PXM,
 } from '../rules.js';
 import { pickLook } from './looks.js';
 import { solidAt, groundY, roofGap, sandY, feature, denFace, lineBlocked } from '../terrain.js';
@@ -14,7 +14,7 @@ import { Game, Creature, Diver, CState, PH, Box } from './types.js';
 import { stepSchools } from './boids.js';
 import { shove, sway, swirl } from './impact.js';
 import { lean, startPatrol, stepPatrol } from './patrol.js';
-import { followTurn } from './turn.js';
+import { followTurn, roundingOf } from './turn.js';
 import { beginBreath, blowsOf, countBreach, leapOnTimer, stepTrip } from './surfacing.js';
 
 /* ---------- 建立 ---------- */
@@ -127,8 +127,16 @@ export const terrainBox = (b: Box): [number, number] => [Math.min(b.hw, BODY_CAP
 /** 牠現在面朝哪邊（1 右、-1 左、0 沒在游：圖照預設朝右畫）。傳給玩家的畫面和「手有沒有碰到圖」都用這一個 */
 export function facing(c: Creature): number {
   if (c.trip) return c.trip.dir;
+  if (c.way) return c.way;
   if (c.st === 'sleep' || c.st === 'idle' || c.st === 'hide' || c.st === 'warn' || c.st === 'dive' || (c.st === 'clean' && c.t > 0)) return 0;
   return Math.abs(c.vx) < VX_STILL ? 0 : Math.sign(c.vx);
+}
+/** 這一拍之後頭朝哪邊（只有 undulate.turn 寫了 within 的）：身體還彎著就先轉完；停著、差不多直直往上或往下游的時候不換邊，明顯往另一邊游才掉頭 */
+function wayOf(c: Creature, s: Species): number | undefined {
+  if (!roundingOf(s)?.within) return undefined;
+  if (c.trip) return c.trip.dir;
+  const still = c.way && (c.turn || Math.abs(c.vx) < Math.max(VX_STILL, TURN_AT * Math.hypot(c.vx, c.vy)));
+  return still ? c.way : c.vx < 0 ? -1 : 1;
 }
 /** 躲起來：不會游的原地縮回去；會游的先游到最近的遮蔽物（海葵魚回海葵，其他的進珊瑚、礁石、礁台），到了才消失。附近沒有就直直往下 */
 function goHide(g: Game, c: Creature, s: Species, t: number): void {
@@ -474,7 +482,8 @@ export function stepCreatures(g: Game, dt: number): void {
     if (c.st === 'school') { if (tick && s.prey && c.panic <= 0) tryHunt(g, c, s); }
     else stepOne(g, c, s, dt, divers, tick);
     if (g.blasts.length) drift(g, c, s, dt);
-    c.turn = followTurn(c.turn, s, s.looks[c.look], faced, facing(c), c.x, c.y);
+    c.way = wayOf(c, s);
+    c.turn = followTurn(c.turn, s, s.looks[c.look], faced, facing(c), c.x, c.y, 0, g.time);
   }
   useRng(null);
   g.inks = g.inks.filter(k => g.time - k.born < INK_KEEP);

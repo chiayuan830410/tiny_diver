@@ -63,6 +63,11 @@ export function resetState(): void {
   S.caughtAt = S.hurtAt = -9e9; S.fresh = true;
 }
 
+/** 收到更新之後在不在掉頭。剛翻面的：畫面走到新的位置那一刻才開始轉；在轉的：照畫面現在走到哪看轉完了沒 */
+function turnOf(p: ViewCreature, v: ViewCreature): Turn | undefined {
+  const s = SPECIES[v.s[1]], L = s.looks[v.s[6]] ?? s.looks[0], flipped = (p.s[5] < 0) !== (v.s[5] < 0), [x, y, t] = flipped ? [v.s[2], v.s[3], v.t + v.dt] : [v.px, v.py, v.t];
+  return followTurn(p.turn, s, L, p.s[5], v.s[5], x, y, (p.s[POSE_AT] ?? 0) / 100, t / 1000);
+}
 export function applySnap(s: Snap): void {
   const now = performance.now(), c = S.coach;
   if (s.n !== undefined) {   // 快通道不照順序：比已經收到的舊就丟掉
@@ -108,12 +113,12 @@ export function applySnap(s: Snap): void {
     const p = old.get(row[0]);
     if (row.length === 3 && !p) continue;   // 只有位置的短資料，但前面那一份沒收到：等下一個完整的
     const a = (row.length === 3 ? [row[0], p!.s[1], row[1], row[2], ...p!.s.slice(4)] : row) as CreatureSnap;
-    const ia = p ? creatureIa(p, now) : 0, s1 = SPECIES[a[1]];
+    const ia = p ? creatureIa(p, now) : 0;
     const v: ViewCreature = { s: a, ps: p?.s, px: p ? p.px + (p.s[2] - p.px) * ia : a[2], py: p ? p.py + (p.s[3] - p.py) * ia : a[3], t: clock, ht: s.ht,
-      turn: p && followTurn(p.turn, s1, s1.looks[a[6]] ?? s1.looks[0], p.s[5], a[5], a[2], a[3], (p.s[POSE_AT] ?? 0) / 100),
       // 加入的人：這個位置是房主在 ht 那一刻的，就在時鐘走到 ht 的時候到；但不比這隻上次隔的時間短（畫面外的每 5 個快照才送一次，走太快會走走停停）
       dt: s.ht !== undefined ? Math.max(16, s.ht - clock, p?.ht !== undefined ? Math.min(s.ht - p.ht, 1000) : 0) : p ? clamp(now - p.t, 33, 400) : 66 };
     if (Math.abs(a[2] - v.px) + Math.abs(a[3] - v.py) > JUMP_SNAP.creature) { v.px = a[2]; v.py = a[3]; }
+    if (p) v.turn = turnOf(p, v);
     S.crMap.set(a[0], v);
   }
   for (const id of s.rm ?? []) S.crMap.delete(id);

@@ -2,7 +2,7 @@
 // 只算數字和顏色、不碰畫布，所以測試可以直接跑。圖一律頭朝右，一格一個 32 位元的顏色，0 是透明。
 import { UNDULATE } from '../rules.js';
 import type { Undulate, Swimming } from '../species.js';
-import { Bend, pathAt } from '../sim/turn.js';
+import { Bend, bodyAt } from '../sim/turn.js';
 
 /** 擺幅畫出來是幾倍：游的時候是左右擺，從斜上方看只看得到一部分；插在沙裡搖的 amp 本來就是畫面上看到的 */
 const scaleOf = (U: Undulate): number => 'every' in U ? 1 : UNDULATE.view;
@@ -73,7 +73,7 @@ export function bendArt({ art, top, bottom, mid }: Limp, w: number, h: number, U
 /** 掉頭的圖要多大（格），彎的地方在第幾直排：放得下還沒彎的整條身體、彎過去往回游的整條身體，和兩邊的斜度 */
 export function roundSize(w: number, h: number, U: Swimming): { w: number; h: number; bx: number } {
   const bx = Math.ceil(w * (1 + U.turn!.go)) + padOf(U, w, h);
-  return { w: bx + Math.ceil(U.turn!.r * w) + 2 * padOf(U, w, h), h: h + 2 * (w + padOf(U, w, h)), bx };
+  return { w: bx + Math.ceil((U.turn!.r + (U.turn!.stiff ?? 0)) * w) + 2 * padOf(U, w, h), h: h + 2 * (w + padOf(U, w, h)), bx };
 }
 const FINE = 0.25;   // 彎的地方每隔幾格放一次，才不會有洞
 /** 掉頭時的樣子寫進 out（照翻面之前的方向畫，頭原本朝右）：身體一排一排沿著 U 字的路放。兩邊直的那兩段放法跟 bendArt 一樣，所以頭尾接得上；
@@ -82,18 +82,20 @@ export function roundArt({ art, top, bottom, mid }: Limp, w: number, h: number, 
   const H = out.length / W, base = (H - h) / 2, s = Math.round(b.s), axis = mid[w - 1] || h / 2, view = scaleOf(U);   // axis：身體中線在圖的第幾格高
   out.fill(0);
   const waveOf = (i: number): number => waveAt(U, alongOf(i, w), cycles) * w;
+  /** 第 i 排在哪（i 可以不是整數） */
+  const spot = (i: number): [number, number, number] => bodyAt(b, w - 1 - i);
   /** 直的一段：第 from 排到第 to 排（不含） */
   const leg = (from: number, to: number, side: number): void => {
     let was: [number, number] | null = null;
     for (let i = Math.max(0, from); i < Math.min(w, to); i++) {
-      const [fx, y] = pathAt(b, s - (w - 1 - i)), x = Math.round(fx), down = base + Math.round(y + k * (mid[w - 1] - mid[i] + side * waveOf(i) * view));
+      const [fx, y] = spot(i), x = Math.round(fx), down = base + Math.round(y + k * (mid[w - 1] - mid[i] + side * waveOf(i) * view));
       if (bx + x >= 0 && down + top[i] >= 0 && down + bottom[i] <= H) was = column(art, w, i, top[i], bottom[i], down, out, W, bx + x, was, 0);
     }
   };
-  const start = w - s, end = start + b.arc - 1;   // 第 start 排剛進彎、第 end 排剛出彎
+  const neck = s - b.stiff, start = neck <= 0 ? w : w - s, end = neck > 0 && neck < b.arc ? w : start + b.arc - 1;   // 第 start 排剛進彎、第 end 排剛出彎；頭是硬的，鰓蓋（neck）進彎、出彎時整段一起
   leg(end, w, 1);   // 遠的那一邊先畫
-  for (let i = Math.min(w, end) - 1; i >= Math.max(0, start); i--) for (let p = s - (w - 1 - i) - 0.5; p <= s - (w - 1 - i) + 0.5; p += FINE) {
-    const [x, y, a] = pathAt(b, p), wave = k * waveOf(i), tx = Math.cos(a), ty = -Math.sin(a) * view, len = Math.hypot(tx, ty) || 1, up = tx < 0 ? -1 : 1;
+  for (let i = Math.min(w, end) - 1; i >= Math.max(0, start); i--) for (let e = -0.5; e <= 0.5; e += FINE) {
+    const [x, y, a] = spot(i + e), wave = k * waveOf(i), tx = Math.cos(a), ty = -Math.sin(a) * view, len = Math.hypot(tx, ty) || 1, up = tx < 0 ? -1 : 1;
     for (let v = top[i] + FINE; v < bottom[i]; v += 2 * FINE) {
       const j = v + k * (mid[w - 1] - mid[i]) - axis, px = bx + Math.round(x - Math.sin(a) * wave - up * j * ty / len), py = Math.floor(base + axis + y - tx * wave * view + up * j * tx / len);
       if (px >= 0 && px < W && py >= 0 && py < H && art[Math.floor(v) * w + i]) out[py * W + px] = art[Math.floor(v) * w + i];

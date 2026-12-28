@@ -43,8 +43,37 @@ Liao 2002，*J. Exp. Biol.* 205:2875「Swimming in needlefish (Belonidae): angui
 - FishBase：身體細長、截面是圓的；受驚或被夜裡的燈吸引會跳出水面（D，讀摘要）[2]。沒有寫游法。
 - 44 種魚的比較（Di Santo 等 2021）：正文沒有提到鶴鱵科，附檔的名單沒看 [3]。
 
+## 掉頭時身體怎麼彎（2026-12-28 查）
+
+**鶴鱵科怎麼掉頭（半徑、多久、身體怎麼彎）：沒查到。** 查過英文、德文（Hornhecht）；下面是拼起來的。等級照上面，另外 C−＝身體形狀不像的魚，只能當參考。
+
+| 問題 | 查到的 | 等級 |
+|---|---|---|
+| 頭多長、會不會彎 | 頭長是標準體長的 30～34%、吻長 18% [4]；頭骨是硬的，每秒游 2 個身長時頭只左右轉 0.3% 身長 [1] | A（頭長）、C（硬） |
+| 頭怎麼轉向 | 1926 年 Breder 的說法（Liao 轉述）：胸鰭幫忙把像船頭一樣的頭轉向 [1] | D |
+| 身體軟不軟 | 脊椎 80～84 節 [5]，靠身體的波前進 [1]；但在細長的魚裡被歸在「身體硬的」那一類，跟金梭魚、管口魚一起 [6] | A（節數）、D |
+| 平常轉彎，身體彎多少 | 大丹尼魚（*Devario aequipinnatus*，4.6 公分，8 條）：彎從身體中段開始往尾巴傳；最彎平均 3.1 ÷ 身長（1.65～7.87），平常轉彎大約到 6 ÷ 身長為止 [7] → 半徑 0.17 身長（自己換算） | C− |
+| 身體形狀像的（狗魚）逃跑時 | 同一批實測，兩篇轉述的不一樣：0.06 [7]、0.09 身長（`sea-snake.md` 的 T3）。這是**重心**繞的半徑，不是身體彎的半徑，不能直接用 | C |
+| 一般的魚 | 逃跑時重心的半徑 0.05～0.4 身長（體長 5～50 公分）[8]；機器狗魚 0.18 身長 [9] | C− |
+| 雀鱔（身體形狀也像，有硬鱗） | Webb 等 1992 有量，**沒讀到**（網站打不開）；別篇轉述起步比狗魚差 [10] | 沒讀到 |
+| 紅鰭鶴鱵攻擊獵物時怎麼彎 | Porter & Motta 2004 有拍，**沒讀到**（網站打不開） | 沒讀到 |
+
+**遊戲的數字**
+- 頭硬的那一段 0.3 身長：標準體長的 32% × 圖上標準體長佔的比例（35 ÷ 38 格）。
+- 彎的半徑 0.17 身長 ※：借大丹尼魚平常轉彎的上限。鶴鱵被歸在身體硬的，不該比牠更彎；真的多少沒查到，可能更大。
+- 游 0.65 身長、最慢 1.35 秒 ※：跟海蛇借同一次淡水蛇的實測（`sea-snake.md` 的 T2）。鶴鱵沒有數字；受驚時游得快，自然就轉得快（約 0.3 秒）。
+
+讀法：[1][5][6][7][8][9][10] 都是讀工具整理的摘要，[4] 是之前重畫圖時查的。
+
 ## 來源網址
 
 1. https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/6/58/files/2022/03/Liao2002.pdf
 2. https://www.fishbase.se/summary/977
 3. https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/6/58/files/2022/02/DiSanto.Goerig.etal_.megakinematics.ALL_.2021.pdf
+4. https://fishesoftexas.org/taxa/tylosurus-crocodilus
+5. https://repository.library.noaa.gov/view/noaa/8539/noaa_8539_DS1.pdf
+6. Ward & Mehta 2010：https://home.adelphi.edu/~aw17333/Ward_Lab/Publications_files/Ward&Mehta-2010.pdf
+7. Howe & Astley 2020：https://blogs.uakron.edu/astleylab/wp-content/uploads/sites/1471/2021/01/howe2020.pdf
+8. 魚類逃跑反應的實驗指南（表 S1）：https://ecoevorxiv.org/repository/object/5056/download/10001/
+9. https://pmc.ncbi.nlm.nih.gov/articles/PMC12758535/
+10. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4736038/

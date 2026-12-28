@@ -11,7 +11,7 @@ import { LOOK, POSE_AT, camera } from '../sim/snapshot.js';
 import { Splash } from '../sim/impact.js';
 import { posePoint } from '../sim/pose.js';
 import { WalkPose } from '../sim/shorewalk.js';
-import { S, ViewCreature, ViewDiver, creaturePos } from './state.js';
+import { S, fishClock, ViewCreature, ViewDiver, creaturePos } from './state.js';
 import { bodyAt } from './body.js';
 import { drawBlows } from './blow.js';
 import { predictMe } from './predict.js';
@@ -152,6 +152,10 @@ function drawBurrow(v: ViewCreature, L: Look, img: Sprite, x: number, y: number,
 
 /* ---------- 細長的身體游的時候扭動、插在沙裡的左右搖（species 的 undulate） ---------- */
 const wriggles = new Map<number, Wriggle>();
+/** 現在是不是彎著身體在掉頭。資料比畫面早到一點：畫面還沒走到翻面的那一刻就還沒開始 */
+const turning = (v: ViewCreature, now: number): boolean => !!v.turn && fishClock(now) / 1000 >= v.turn.at;
+/** 畫的時候朝哪邊（1 右、-1 左）：掉頭還沒開始的照原本的方向 */
+const headed = (v: ViewCreature, now: number): 1 | -1 => ((v.turn && !turning(v, now) ? -v.turn.f : v.s[5]) < 0 ? -1 : 1);
 /** 這一格畫面的身體：在游的、在搖的是扭起來的圖（四周多了幾格，中心不變），停著的是原圖；正在掉頭的另外畫（drawTurn），這裡只算扭到哪 */
 function wriggled(v: ViewCreature, L: Look, s: Sprite, now: number): Sprite {
   const S1 = SPECIES[v.s[1]], U = S1.undulate;
@@ -159,17 +163,17 @@ function wriggled(v: ViewCreature, L: Look, s: Sprite, now: number): Sprite {
   if ('every' in U) return undulated(s, U, now / 1000 / U.every + v.s[2] / UNDULATE.colony, 1);
   const id = v.s[0], [x, y] = creaturePos(v, now); let w = wriggles.get(id);
   if (!w) wriggles.set(id, w = { x, y, at: now, cycles: hash(id), k: 0 });   // 每隻從不同的地方開始扭，才不會整排同步
-  const f = v.s[5] < 0 ? -1 : 1;
+  const f = headed(v, now);
   if (U.turn && w.f && w.f !== f) w.cycles += 0.5;   // 掉頭之後左右相反：差半個波，同一段身體才會停在原本的那一邊
   w.f = f;
-  swimOn(w, U, L.w, x, y, now, v.turn && bendNow(v.turn, S1, L, x, y, 0).slid);
-  return w.k && !v.turn ? undulated(s, U, w.cycles, w.k) : s;
+  swimOn(w, U, L.w, x, y, now, turning(v, now) ? bendNow(v.turn!, S1, L, x, y, 0, fishClock(now) / 1000).slid : undefined);
+  return w.k && !turning(v, now) ? undulated(s, U, w.cycles, w.k) : s;
 }
 /** 正在掉頭的（species 的 undulate.turn）：身體沿著 U 字彎過來（規格 8.4「掉頭時身體彎過來」）。(x, y)：身體中心（世界座標）；tilt：現在斜幾弧度。沒在掉頭的回傳 false，照平常的畫 */
-function drawTurn(v: ViewCreature, L: Look, s: Sprite, x: number, y: number, tilt: number, cx: number, cy: number): boolean {
+function drawTurn(v: ViewCreature, L: Look, s: Sprite, x: number, y: number, tilt: number, cx: number, cy: number, now: number): boolean {
   const S1 = SPECIES[v.s[1]], U = S1.undulate, w = wriggles.get(v.s[0]);
-  if (!v.turn || !w || !U || !('stride' in U)) return false;
-  const b = bendNow(v.turn, S1, L, x, y, tilt), { img, at } = rounded(s, U, w.cycles, w.k, b, v.turn.f);
+  if (!v.turn || !turning(v, now) || !w || !U || !('stride' in U)) return false;
+  const b = bendNow(v.turn, S1, L, x, y, tilt, fishClock(now) / 1000), { img, at } = rounded(s, U, w.cycles, w.k, b, v.turn.f);
   put(img, b.x - at[0] * C - cx, Math.round(b.y - at[1] * C) - cy);
   return true;
 }
@@ -182,7 +186,7 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
     const vw = L.w / 2 + Math.abs(L.ox) + CULL_PAD, vh = q.length > POSE_AT ? vw : L.h / 2 + Math.abs(L.oy) + CULL_PAD;   // 有姿勢的（換氣、跳）身體會斜，直的方向也可能有一整個身長
     if (x + vw < cx || x - vw > cx + W || y + vh < cy || y - vh > cy + H) continue;   // 整張圖都在畫面外才不畫（很長的鯨魚身體中心在畫面外，頭已經進來了）
     const body = wriggled(v, L, frames[0], now);
-    if (drawTurn(v, L, frames[0], x, y, pose ? pose[0] : 0, cx, cy)) continue;
+    if (drawTurn(v, L, frames[0], x, y, pose ? pose[0] : 0, cx, cy, now)) continue;
     if (S1.den && drawDen(v, L, body, x, y, cx, cy, now)) continue;
     if (S1.burrow && drawBurrow(v, L, body, x, y, cx, cy, now)) continue;
     if (look === LOOK.HIDE) {
@@ -191,7 +195,7 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
       continue;
     }
     const camo = S1.camo && look === LOOK.NORMAL && Math.hypot(x - mine.rx, y - mine.ry) > CAMO_R;   // 偽裝：靠近才看得清楚
-    let f = dir < 0 ? -1 : 1, ox = 0, oy = 0;   // 朝游動的方向；沒在游的朝右
+    let f: number = headed(v, now), ox = 0, oy = 0;   // 朝游動的方向；沒在游的朝右
     if (!dir && (sp === CLOWN || sp === BFLY)) f = Math.cos(t * 1.3 + id) > 0 ? 1 : -1;
     if (look === LOOK.GRAZE || sp === JELLY) oy = (Math.floor(t * 2 + id) % 2) * C;   // 吃海草點頭、水母一縮一放
     if (look === LOOK.WARN) ox = Math.floor(t * 20) % 2 ? C : -C;               // 要反擊前發抖
