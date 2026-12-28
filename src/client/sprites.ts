@@ -3,6 +3,7 @@ import { SPECIES, Undulate, Swimming } from '../species.js';
 import { COLORS, WADE_ART, SEA_ART } from '../rules.js';
 import { SEA_COLORS } from './seascape.js';
 import { DIVER_ART as D } from './diverart.js';
+import { BOAT_ART } from './boatart.js';
 import { cocoonRows, cocoonPal } from './cocoon.js';
 import { trunkOf, rollArt, Trunk } from './roll.js';
 import { limpOf, padOf, bendArt, roundSize, roundArt, layDown, standUp, Limp } from './undulate.js';
@@ -127,3 +128,11 @@ export const BUBBLES = sprite(D.bubbles.rows, D.pal);
 export const AT = { crown: D.crown.at, crownWave: D.wave.crownAt, crownReady: D.ready.crownAt, bubbles: D.bubbles.at, bubblesCrown: D.bubbles.atCrown };
 /** 硨磲貝闔起來的樣子（還沒照新的畫風重畫；一格的大小跟生物的圖一樣） */
 export const CLAM_SHUT = sprite(['..........', '..........', '.sssssss..', 'sssssssss.', '.sssssss..', '..sssss...'], { s: '#cfc8b8' });
+
+/** 船潛的潛水船：back 畫在人後面、front 畫在人前面。原圖船頭朝左（r），l 是船頭朝右 */
+export const BOAT = { back: sprite(BOAT_ART.back, BOAT_ART.pal), front: sprite(BOAT_ART.front, BOAT_ART.pal) };
+{
+  const { at: [x, y], rows } = BOAT_ART.name, name = sprite(rows, BOAT_ART.pal);   // 船名另外寫上去：朝右的那張整張左右相反，字才不會反過來
+  BOAT.front.r.getContext('2d')!.drawImage(name.r, x, y);
+  BOAT.front.l.getContext('2d')!.drawImage(name.r, BOAT.front.w - x - name.w, y);
+}

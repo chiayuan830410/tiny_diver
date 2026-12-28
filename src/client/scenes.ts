@@ -3,7 +3,8 @@
 import { COLORS, ART_CELL as C, ASHORE_WALK, SHORE_WALK } from '../rules.js';
 import { Result } from '../sim/types.js';
 import { ctx as screen, view, label, place as placePx, pruneLabels, clearLabels, mix, beginFrame } from './view.js';
-import { COACH, DIVERS, CROWN, AT, Sprite, waded } from './sprites.js';
+import { COACH, DIVERS, CROWN, AT, BOAT, Sprite, waded } from './sprites.js';
+import { BOAT_ART } from './boatart.js';
 import { K, ctx, openLow, blitLow, drawPalm, drawParasol } from './oldart.js';
 import { dryLine } from './seascape.js';
 import { menuSwim, walkAshore, ashoreSecs, AshoreRoute } from './scenepath.js';
@@ -31,6 +32,16 @@ const place = (el: HTMLElement, x: number, y: number): void => placePx(el, x * K
 /** 小畫布看到的範圍（上一版的像素） */
 const lowSize = (): { W: number; H: number } => ({ W: Math.round(view.W / K), H: Math.round(view.H / K) });
 
+/** 結算的船：船頭朝右、船尾（梯子）在左邊，大家從那裡上船。x：船尾的邊在哪裡；deck：甲板多高（都是上一版的像素） */
+const STERN = 66;   // 船尾的邊在 BOAT_X 右邊幾格
+const boatAt = (W: number, y0: number, t: number): { x: number; deck: number } => ({ x: Math.round(W * 0.07), deck: y0 - (BOAT_ART.at[1] - BOAT_ART.deck) * C / K + Math.floor(t * 2) % 2 * C / K });
+const BOAT_LEFT = (BOAT.back.w - BOAT_ART.at[0] - STERN) * C / K;   // 圖的左邊（梯子）比船尾的邊多出多少
+const BOAT_LEN = (BOAT_ART.at[0] + STERN) * C / K;                  // 船尾到船頭
+function drawResultBoat(front: boolean, now: number): void {
+  const { W, H } = lowSize(), b = boatAt(W, Math.round(H * 0.62), now / 1000), s = front ? BOAT.front : BOAT.back;
+  screen.drawImage(s.l, Math.round((b.x - BOAT_LEFT) * K), Math.round(b.deck * K) - BOAT_ART.deck * C, s.w * C, s.h * C);
+}
+
 export const RES = { on: false, res: [] as Result[], t0: 0 };
 
 export function drawIdle(now: number): void {
@@ -48,12 +59,14 @@ export function drawIdle(now: number): void {
 export function drawResult(now: number): void {
   beginFrame(); openLow(0, view.W, view.H);
   drawResultScene(now);
-  blitLow(0); drawPeople();
-  const L0 = RES.res[0]?.log; if (!L0?.night) return;
+  const L0 = RES.res[0]?.log, byBoat = (L0?.seed ?? 1) > 0;
+  blitLow(0); if (byBoat) drawResultBoat(false, now);
+  drawPeople(); if (byBoat) drawResultBoat(true, now);
+  if (!L0?.night) return;
   openLow(1, view.W, view.H);
-  const W = view.W / K + 2, H = view.H / K + 2, t = now / 1000, y0 = Math.round(lowSize().H * 0.62), shore = L0.seed < 0;
+  const W = view.W / K + 2, H = view.H / K + 2, t = now / 1000, y0 = Math.round(lowSize().H * 0.62), shore = L0.seed < 0, boat = boatAt(lowSize().W, y0, t);
   ctx.fillStyle = 'rgba(3,7,22,0.5)'; ctx.fillRect(0, 0, W, H);
-  const lx = shore ? Math.round(lowSize().W * 0.22) : Math.round(lowSize().W * 0.07) + Math.min(150, Math.round(lowSize().W * 0.5)) - 25, ly = shore ? y0 - 12 : y0 - 22, r = (shore ? 90 : 70) * (1 + Math.sin(t * 9) * 0.04);
+  const lx = shore ? Math.round(lowSize().W * 0.22) : Math.round(boat.x - BOAT_LEFT + (BOAT.back.w - BOAT_ART.lamp[0]) * C / K), ly = shore ? y0 - 12 : Math.round(boat.deck - (BOAT_ART.deck - BOAT_ART.lamp[1]) * C / K), r = (shore ? 90 : 70) * (1 + Math.sin(t * 9) * 0.04);
   const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, r); g.addColorStop(0, 'rgba(255,214,130,0.5)'); g.addColorStop(0.5, 'rgba(255,190,100,0.22)'); g.addColorStop(1, 'rgba(255,180,90,0)');
   ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(lx - r, ly - r, r * 2, r * 2); ctx.globalCompositeOperation = 'source-over';
   if (shore) { const fl = Math.floor(t * 8) % 3; ctx.fillStyle = '#5b3a1a'; ctx.fillRect(lx - 6, ly + 8, 12, 2); ctx.fillStyle = '#ff9a2e'; ctx.fillRect(lx - 2 + fl, ly + 2 - fl, 4, 6 + fl); ctx.fillStyle = '#ffe14d'; ctx.fillRect(lx - 1, ly + 5, 3, 3); }   // 營火
@@ -75,27 +88,24 @@ function drawResultScene(now: number): void {
   for (let y = y0; y < H; y += 6) { const f = (y - y0) / (H - y0) * 0.5; ctx.fillStyle = `rgb(${mix(70, 8, f)},${mix(180, 44, f)},${mix(228, 98, f)})`; ctx.fillRect(0, y, W, 6); }
   ctx.fillStyle = '#d8f3ff'; for (let x = 0; x < W; x += 4) ctx.fillRect(x, y0 + (Math.floor(x / 4 + t * 3) % 2), 4, 2);
   if ((RES.res[0]?.log.seed ?? 1) < 0) { drawShoreResult(W, H, t, ts, y0); return; }   // 岸潛：大家走上沙灘
-  const L = Math.min(150, Math.round(W * 0.5)), bx = Math.round(W * 0.07), dk = y0 - 8 + bob;   // dk：甲板高度
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(bx + L - 40, dk - 16, 30, 16); ctx.fillStyle = '#7fd0ff'; ctx.fillRect(bx + L - 36, dk - 12, 8, 5); ctx.fillRect(bx + L - 24, dk - 12, 8, 5);
-  ctx.fillStyle = '#e23b3b'; ctx.fillRect(bx + L - 12, dk - 28, 1, 12); ctx.fillRect(bx + L - 11, dk - 28, 7, 4);
-  ctx.fillStyle = '#f5f5f5'; ctx.fillRect(bx, dk, L, 4); ctx.fillStyle = '#1f5c99'; ctx.fillRect(bx + 2, dk + 4, L - 4, 6); ctx.fillRect(bx + 5, dk + 10, L - 12, 3);
-  ctx.fillStyle = '#c9ced6'; ctx.fillRect(bx - 3, dk - 2, 1, 16); ctx.fillRect(bx, dk - 2, 1, 16); for (let j = 0; j < 4; j++) ctx.fillRect(bx - 3, dk + 1 + j * 4, 4, 1);   // 船尾的梯子
+  const { x: bx, deck: dk } = boatAt(W, y0, t);
   const used = new Set<string>(), aboard = RES.res.filter(r => !r.out), left = RES.res.filter(r => r.out);
-  const cxp = bx + 12 + aboard.length * 13 + 4;
+  const gap = Math.min(13, 54 / Math.max(1, aboard.length)), cxp = bx + 1 + aboard.length * gap;   // 甲板站得下 7 個人（跟出發時一樣密）；人少就站開一點
   stand(COACH.wave, cxp, dk); place(label('rc', '教練', '#ffd400'), cxp + 5, dk - STAND_H - 7); used.add('rc');
   aboard.forEach((r, i) => {
-    const a = ts - 0.4 - i * 0.7, slot = bx + 12 + i * 13, st = { h: STAND_H }, P = DIVERS[r.ci], sw = P.swim[Math.floor(t * 4) % 2];
+    const a = ts - 0.4 - i * 0.7, slot = bx + 1 + i * gap, st = { h: STAND_H }, P = DIVERS[r.ci], sw = P.swim[Math.floor(t * 4) % 2];
     let x: number, y: number, standing = true;
     if (a < 1) { standing = false; x = bx - 34 + Math.max(0, a) * 22; y = y0 + 3; }                 // 游向船尾
     else if (a < 1.6) { x = bx - 4; y = dk + 6 - (a - 1) / 0.6 * (6 + st.h) + st.h; }                // 爬梯子
     else { const w = Math.min(1, (a - 1.6) / 0.6); x = bx - 4 + (slot - (bx - 4)) * w; y = dk; if (w >= 1 && i === 0) y -= Math.abs(Math.sin(t * 5)) * 3; }   // 走到位置；第一名開心地跳
-    x = Math.round(x); y = Math.round(y);
+    x = Math.round(x); if (!standing) y = Math.round(y);
     if (standing) { stand(P.wave, x, y, i === 0); place(label('r' + r.id, r.name, COLORS[r.ci]), x + 5, y - st.h - (i === 0 ? 11 : 7)); }
     else { swim(sw, x, y + bob); place(label('r' + r.id, r.name, COLORS[r.ci]), x, y - 6); }
     used.add('r' + r.id);
   });
   left.forEach((r, j) => {
-    const x = bx + L + 18 + j * 20, y = y0 + 4 + ((Math.floor(t * 2) + j) % 2);
+    const beside = bx + BOAT_LEN + 12 + left.length * 20 < W;   // 船頭前面放得下就漂在那裡；直放的手機放不下，漂在船下面
+    const x = (beside ? bx + BOAT_LEN + 18 : bx + 14) + j * 20, y = y0 + (beside ? 4 : 16) + ((Math.floor(t * 2) + j) % 2);
     swim(DIVERS[r.ci].swim[0], x, y, true); place(label('r' + r.id, r.name + '（沒上船）', '#ff8a8a'), x, y - 6); used.add('r' + r.id);
   });
   pruneLabels(used);

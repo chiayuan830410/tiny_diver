@@ -3052,6 +3052,24 @@ test('岸潛走路的圖：約 1.7 公尺高、每張最多 10 種顏色、每�
   }
 });
 
+test('潛水船的圖：兩層一樣大、各自最多 10 種顏色；站在船上的每個人（教練也是）腳下都有甲板，頭上那一段船艙不會畫在人前面（規格第 2 節「潛水船的樣子」）', async () => {
+  const { BOAT_ART: B } = await import('../dist/js/client/boatart.js' + V) as typeof import('../src/client/boatart.js');
+  const { deckX, COACH_PLACE } = await import('../dist/js/sim/dive.js' + V) as typeof import('../src/sim/dive.js');
+  const pal: Record<string, string> = B.pal, front: readonly string[] = B.front;
+  assert.deepEqual([B.front.length, B.front[0].length], [B.back.length, B.back[0].length]);
+  for (const rows of [B.back, B.front] as (readonly string[])[]) {
+    assert.ok(rows.every(r => r.length === rows[0].length), '每一列一樣長');
+    const used = new Set([...rows.join('')].filter(c => c !== '.').map(c => { assert.ok(pal[c], `調色盤沒有 ${c}`); return pal[c]; }));
+    assert.ok(used.size <= 10, `有 ${used.size} 種顏色`);
+  }
+  for (let i = 0; i <= COACH_PLACE; i++) {
+    const col = B.at[0] + Math.round((deckX(i) - R.BOAT_X) / R.ART_CELL);
+    assert.notEqual(front[B.deck][col], '.', `第 ${i} 個位置腳下是甲板`);
+    for (let j = 0; j < B.deck; j++) assert.equal(front[j][col], '.', `第 ${i} 個位置前面沒有東西擋住`);
+  }
+  assert.ok(Math.abs((B.deck - B.at[1]) * R.ART_CELL - (R.DECK_Y + R.STAND_FEET)) < R.ART_CELL, '圖上甲板離水面的高度跟規則的甲板一樣');
+});
+
 test('岸潛教練先走進水裡：排在最前面、第一個動身，跟潛水員一樣走到胸口深站著穿蛙鞋才游，一路在大家前面；這一段不回頭看，海底時間照樣從最後一個人可以操作開始算（規格 3b「走進水裡」）', async () => {
   const { coachWalkIn, walkInPose } = await import('../dist/js/sim/shorewalk.js' + V) as typeof import('../src/sim/shorewalk.js');
   for (const seed of [-703, -7, -95]) for (const n of [1, 6]) {

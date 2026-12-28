@@ -2,7 +2,7 @@
 // 生物、潛水員、教練是新畫的圖（一格 ART_CELL 像素），直接畫在畫面上；海、礁石、沙地在 backdrop.ts；還沒重畫的大片背景在 oldart.ts 的小畫布上畫好再放大貼上來；
 // 還沒重畫的小東西（水推、蓄力條、驚嘆號、泡泡、墨汁、飼料、浮力袋）用 old() 照上一版的像素放大畫。
 import { VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, INK_T, INK_R, COLORS, DIVER_HW, SURFACE_Y, LEAPS, NIGHT_TILT, MOUTH_PERIOD,
-  ART_CELL as C, COACH_HW, COACH_HH, COACH_BODY, CAMO_R, STAND_FEET, BOAT_X, SPLASH_ART as SA, COCOON_ART, UNDULATE, o } from '../rules.js';
+  ART_CELL as C, COACH_HW, COACH_HH, COACH_BODY, CAMO_R, STAND_FEET, BOAT_X, BOAT_MID, BOAT_HW, DECK_Y, SPLASH_ART as SA, COCOON_ART, UNDULATE, o } from '../rules.js';
 import { SPECIES, SP, denOut, Look, swimFrame } from '../species.js';
 import { landmark, ZONE, solidAt, Landmark, denFace } from '../terrain.js';
 import { clamp, hash } from '../util.js';
@@ -19,8 +19,9 @@ import { blowSight, stepLift, stillLeaping } from './leapcam.js';
 import { ctx, view, label, place, fade, pruneLabels, beginFrame } from './view.js';
 import { swimOn, Wriggle } from './undulate.js';
 import { bendNow } from '../sim/turn.js';
-import { lookSprites, cocoonSprite, rolled, undulated, rounded, waded, Sprite, Person, DIVERS, COACH, BUBBLES, AT, CLAM_SHUT } from './sprites.js';
-import { K, openLow, blitLow, FLOOR, TALLEST, drawSky, drawGrowth, drawBeach, drawBoatAt, drawNight, standing, wading, coachWading, coachStanding, pickupX } from './oldart.js';
+import { lookSprites, cocoonSprite, rolled, undulated, rounded, waded, Sprite, Person, DIVERS, COACH, BUBBLES, AT, CLAM_SHUT, BOAT } from './sprites.js';
+import { K, openLow, blitLow, FLOOR, TALLEST, drawSky, drawGrowth, drawBeach, drawNight, standing, wading, coachWading, coachStanding, pickupX } from './oldart.js';
+import { BOAT_ART } from './boatart.js';
 import { drawBackdrop } from './backdrop.js';
 import { Swell, stepSwell, swellRow, floatLift, bodyLift } from './swell.js';
 import { drawLandmark } from './landmarks.js';
@@ -31,9 +32,21 @@ const RAY_STEP = o(4), MARK_GAP = o(8), CULL_PAD = o(10);   // 視線每隔多�
 const ARM_Y = 4 * C;   // 伸出去的手畫在身體中心下面幾像素（新的圖手在身體前下方）
 let surface: Swell | null = null;   // 這一格畫面的水面被落水的波抬高、壓低多少（規格 8.4「水面的波」）
 /** 潛水員、教練畫的時候往上移幾像素：站在甲板上的跟著船，在水裡的看多靠近水面，站在沙灘上的不動 */
-const diverLift = (d: ViewDiver): number => !standing(d) ? bodyLift(d.rx, d.ry, DIVER_HW, 0) : S.seed < 0 ? 0 : floatLift(BOAT_X, BOAT_HW);
-const coachLift = (): number => !coachStanding() ? bodyLift(S.coach.rx, S.coach.ry, COACH_HW, COACH_HH) : S.seed < 0 ? 0 : floatLift(BOAT_X, BOAT_HW);
-const BOAT_HW = 32 * K;   // 船的半寬（圖還是上一版的 64 像素）
+const diverLift = (d: ViewDiver): number => !standing(d) ? bodyLift(d.rx, d.ry, DIVER_HW, 0) : S.seed < 0 ? 0 : floatLift(BOAT_MID, BOAT_HW);
+const coachLift = (): number => !coachStanding() ? bodyLift(S.coach.rx, S.coach.ry, COACH_HW, COACH_HH) : S.seed < 0 ? 0 : floatLift(BOAT_MID, BOAT_HW);
+/** 船潛的船：出發的停在 BOAT_X，來接人的從右邊開過來。front：畫在人前面的那一層（船身），不然是人後面的（船艙、棚頂） */
+function drawBoat(front: boolean, cx: number, cy: number, t: number): void {
+  const coming = S.ph === PH.BOAT;
+  if (S.seed < 0 || (S.ph > PH.BOTTOM && !coming)) return;
+  const [ax, water] = BOAT_ART.at, mid = coming ? pickupX() + BOAT_HW : BOAT_MID, x = mid - BOAT_MID + BOAT_X - cx;
+  const y = (coming ? (BOAT_ART.deck - water + Math.floor(t * 3) % 2) * C : DECK_Y + STAND_FEET) - floatLift(mid, BOAT_HW) - cy;   // 甲板的上緣：出發的對齊站著的人的腳；來接人的沒有人站，開的時候上下晃一格
+  put((front ? BOAT.front : BOAT.back).r, Math.round(x) - ax * C, Math.round(y) - BOAT_ART.deck * C);
+  if (!front || !coming || S.sl <= 0.2) return;
+  for (let j = 0; j < 14; j++) {   // 船尾的水花：越後面越短越薄
+    ctx.fillStyle = j % 3 ? '#ffffff' : '#d8f3ff';
+    ctx.fillRect(Math.round(x) + (74 + j * 7) * C, -((Math.floor(t * 8) + j) % 3) * C - cy, Math.round(7 - j * 0.35) * C, (j < 5 ? 2 : 1) * C);
+  }
+}
 let popSeq = 0, nextBubble = 0;
 
 /** 還沒重畫的小圖：回傳一個畫方塊的函式，座標是上一版的像素、以畫面上的 (ax, ay) 為原點，放大 K 倍，邊緣對齊畫面的像素 */
@@ -452,15 +465,14 @@ export function drawGame(now: number, dt: number): void {
   if (S.ph >= PH.DEPLOY && !shore) drawSmb(cx, cy, t);   // 岸潛不打浮力袋
   if ((S.ph === PH.BOTTOM && (S.air <= WARN_AIR || S.gw > 0) && blink) || S.ga > 0 || (S.ph >= (shore ? PH.STOP : PH.DEPLOY) && S.ph <= PH.ASCEND)) drawRing(cx, cy, RING_M, S.ga > 0 ? '#ff6b6b' : '#ffe14d');
   if (S.ph === PH.BOAT && (S.sl > 4 || blink)) drawRing(cx, cy, BOARD_M, '#ff6b6b');
+  drawBoat(false, cx, cy, t);
   drawCoach(cx, cy, t, fr);
   drawDivers(cx, cy, t, fr);
 
-  openLow(1, W, H);   // 前面的：大地形的前層（人游到後面就像鑽進去）、船
+  openLow(1, W, H);   // 前面的：大地形的前層（人游到後面就像鑽進去）
   for (const L of lms) drawLandmark(L, true, ocx, ocy, t);
-  const bx = BOAT_X / K;
-  if (!shore && bx + 40 - ocx > -10 && bx - 40 - ocx < LW0 && S.ph <= PH.BOTTOM) drawBoatAt(bx - 34 - ocx, -ocy - Math.round(floatLift(BOAT_X, BOAT_HW) / K), Math.floor(t * 2) % 2, false, t);        // 出發的船
-  if (S.ph === PH.BOAT && !shore) drawBoatAt(pickupX() - ocx, -ocy - Math.round(floatLift((pickupX() + 32) * K, BOAT_HW) / K), Math.floor(t * 3) % 2, S.sl > 0.2, t);                      // 來接人的船
   blitLow(1, rx, ry);
+  drawBoat(true, cx, cy, t);
   if (S.night) { openLow(2, W, H); drawNight(ocx, ocy, t); blitLow(2, rx, ry); }
   drawEffects(cx, cy, dt, now);
   if (S.ph < PH.BOAT && S.ph >= PH.BOTTOM && now > nextBubble) { nextBubble = now + 2200 + Math.random() * 1800; sfx.bubbles(); }   // 呼吸的泡泡聲

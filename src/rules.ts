@@ -63,7 +63,10 @@ export const DEPLOY_T = 2.5;                  // 教練打浮力袋的動作秒�
 export const STOP_DEPTH = 5 * PXM;            // 安全停留深度（5 米）
 export const STOP_T = 15;                     // 安全停留秒數（代表真實 3 分鐘）
 export const SURF_T = 10;                     // 出水後等船的秒數
-export const BOAT_X = o(-30), DECK_Y = o(-9);  // 船的位置、站在甲板上時身體中心的高度（船的圖還沒重畫，位置照舊圖）
+export const BOAT_X = o(-30), DECK_Y = o(-9);  // 船的位置、站在甲板上時身體中心的高度
+export const BOAT_MID = BOAT_X - 42 * ART_CELL, BOAT_HW = 108 * ART_CELL;   // 船身的中間在哪裡、半寬：跟著水面的波上下多少照這一段算（船頭往左伸得比較長）
+export const BOAT_LAMP = { r: o(78), up: o(10) };   // 夜潛船上的燈：照多遠、離水面多高
+export const PICKUP = { ahead: o(26), from: o(230) };   // 來接人的船：到的時候船頭停在教練前方多遠、從那裡再多遠的地方開過來
 export const DECK_LINE = { x0: o(-26), gap: o(9) };            // 甲板上排隊：第一個人在船的哪裡、每個人隔多遠
 export const ENTRY_LAND = { x0: o(34), gap: o(4), y: o(9), hop: o(7) };   // 跨步入水：落在船的哪裡、每個人隔多遠、落到水面下多深、跨出去時往上抬多高
 export const ENTRY_GAP = 0.45;                // 一個接一個跳，間隔幾秒
