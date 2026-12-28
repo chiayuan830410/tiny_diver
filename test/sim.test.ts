@@ -165,6 +165,19 @@ test('伸手掃過的每一隻都算分；被看到時那一下摸到的每一�
   reach(g2); assert.equal(d2.score, -10, '被看到：同時摸到的兩隻都罰，後面那隻還沒摸到不算');
 });
 
+test('摸到 0 分的也跳出分數「+0」：12 種都是；在教練視線內也跳，不算被抓（規格 5「摸到 0 分的」）', () => {
+  const zero = SPECIES.filter(s => s.fine === 0).map(s => s.key); assert.equal(zero.length, 12); assert.ok(zero.includes('snake'));
+  for (const key of zero) for (const seen of [false, true]) {
+    const g = mk(), d = me(g), s = SPECIES[SP[key]], name = `${s.name}${seen ? '（教練看得到）' : ''}`; d.y = g.coach.y; d.x = seen ? o(40) : -o(40);
+    assert.equal(coachSees(g, d), seen, name);
+    const x = d.x + d.face * (R.DIVER_HW + s.hw + o(3)), c = addCreature(g, key, x, d.y), pin = () => { c.x = x; c.y = d.y; };   // 會自己游走的：按在手前面
+    withRandom(0.99, () => { d.inp = { dx: 0, dy: 0, k: 1 }; run(g, 0.3, pin); d.inp = { dx: 0, dy: 0, k: 0 }; run(g, 0.5, pin); });
+    assert.deepEqual(evs(g, 't').map(e => [e[1], e[4], e[5]]), [['P0', 0, 1]], name + '：跳一次 +0，不寫倍數'); assert.ok(d.dex.has(key), name);
+    assert.equal(evs(g, 'c').length, 0, name + '：不算被抓'); assert.equal(d.log.nCaught, 0); assert.equal(d.log.nTouch, 0, name + '：不算進「偷摸成功」');
+    assert.equal(d.score + d.log.hurt, 0, name + '：只扣醫藥費'); if (key === 'snake') { assert.equal(d.score, 0); assert.equal(d.stun, 0); }
+  }
+});
+
 test('教練視線：在視線內摸到才罰；空摸不罰；背後不罰', () => {
   let g = mk(); me(g).x = o(40); me(g).y = g.coach.y;   // 教練面朝右，潛水員在前方
   assert.equal(coachSees(g, me(g)), true);

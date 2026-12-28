@@ -430,7 +430,7 @@ function drawLabels(dt: number): void {
     p.age += dt;
     if (p.age >= 1.6) continue;
     p.k ??= 'p' + ++popSeq;
-    const el = label(p.k, p.txt, p.col, 'lb pop');
+    const el = label(p.k, p.txt, p.col, p.up ? 'lb pop up' : 'lb pop');
     place(el, p.x, p.y - o(6) - p.age * o(14)); fade(el, p.age > 1.2 ? ((1.6 - p.age) / 0.4).toFixed(2) : '1'); used.add(p.k);
   }
   S.pops = S.pops.filter(p => p.age < 1.6);

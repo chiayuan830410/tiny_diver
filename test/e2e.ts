@@ -228,6 +228,17 @@ try {
   check('客人畫面上的分數一樣', await guest.evaluate(id => __dtg.S.divers.get(id)!.score, gid) === sc);
   check('客人只收到附近的生物', await guest.evaluate(() => __dtg.S.cr.length) === 1);
 
+  // 摸 0 分又會螫人的：「+0」和受傷兩行字都看得清楚，不疊在一起（規格 2「名字與浮字」、5「摸到 0 分的」）
+  await host.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id)!, R = __dtg.rules; g.cr.length = 0; __dtg.addCreature(g, 'cone', d.x + R.DIVER_HW + __dtg.SPECIES[__dtg.SP.cone].hw + R.o(8), d.y); }, gid);
+  await guest.keyboard.down('Space'); await guest.waitForTimeout(1200); await guest.keyboard.up('Space');
+  const lines = await guest.waitForFunction(() => {
+    const at = [...document.querySelectorAll<HTMLElement>('.lb.pop')].map(e => { const r = document.createRange(); r.selectNodeContents(e); return { txt: e.textContent!, r: r.getBoundingClientRect() }; });
+    const zero = at.find(q => q.txt === '+0'), hurt = at.find(q => q.txt.startsWith('被芋螺螫到'));
+    return zero && hurt && { apart: hurt.r.bottom <= zero.r.top + 1, txt: `受傷 ${hurt.r.top}～${hurt.r.bottom}、+0 ${zero.r.top}～${zero.r.bottom}` };
+  }, null, { timeout: 3000 }).then(h => h.jsonValue(), () => null);
+  check('摸 0 分又會螫人的：跳出「+0」，受傷的字在它上面、不疊在一起', !!lines && lines.apart, lines ? lines.txt : '沒有跳出兩行字');
+  await host.evaluate(([id, score]) => { const d = __dtg.HOST.g.divers.get(id)!; d.score = score; d.stun = 0; d.dex.delete('cone'); delete d.log.touched.cone; }, [gid, sc] as [string, number]);   // 恢復成只摸過海星：後面的分數、圖鑑測試照海星算
+
   // 跳出水面：房主那邊跳一次，客人看到一樣的高度，水花落在起跳時就算好的地方（規格 8.4）
   const plan = await host.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id)!, o = __dtg.rules.o; g.cr.length = 0; d.y = o(60); d.x = o(-40);
     const c = __dtg.addCreature(g, 'mahi', d.x - o(40), o(30), { st: 'school', look: 0, vx: 100, lcd: 0.01 }); return new Promise<{ out: number; land: number; id: number }>(done => { const t = setInterval(() => { if (c.trip?.kind === 'leap') { clearInterval(t); done({ out: c.trip.out.x, land: c.trip.land.x, id: c.id }); } }, 5); }); }, gid);

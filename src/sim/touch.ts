@@ -50,7 +50,7 @@ function touch(g: Game, d: Diver, o: Creature, seen: boolean): void {
       d.score += got; d.log.nTouch++; d.log.earn += got;
       g.ev.push(['t', d.id, r1(o.x), r1(o.y), got, mult]);
     }
-  }
+  } else g.ev.push(['t', d.id, r1(o.x), r1(o.y), 0, 1]);   // 0 分也要跳出來，不然會以為沒摸到；沒有錢可罰，被看到也不算被抓
   onTouched(g, o, d);
 }
 

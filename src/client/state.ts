@@ -26,7 +26,7 @@ export const fishClock = (now: number): number => S.hostOff === null ? now : now
 export const creatureIa = (v: ViewCreature, now: number): number => { const r = (fishClock(now) - v.t) / v.dt; return S.hostOff !== null ? clamp(r, 0, 1) : r > 2 ? 1 : clamp(r, 0, 1.25); };
 /** 這隻生物現在畫在哪裡 */
 export const creaturePos = (v: ViewCreature, now: number): [number, number] => { const ia = creatureIa(v, now); return [v.px + (v.s[2] - v.px) * ia, v.py + (v.s[3] - v.py) * ia]; };
-export interface Pop { x: number; y: number; txt: string; col: string; age: number; k?: string }
+export interface Pop { x: number; y: number; txt: string; col: string; age: number; k?: string; up?: boolean }   // up：排高一行，下面那一行留給同時跳出來的金額
 
 export const S = {
   on: false,                 // 正在潛水（畫遊戲畫面）
@@ -137,7 +137,7 @@ export function applySnap(s: Snap): void {
 export function applyEvents(ev: GEvent[]): void {
   const now = performance.now();
   // 事件：['t' 摸到 | 'c' 被抓 | 'f' 罰錢 | 'h' 受傷 | 'v' 水推 | 'k' 墨汁 | 'e' 被吃 | 'w' 起跳（什麼時候、在哪落水） | 's' 水花（生物的後面還有怎麼落，見 sim/impact.ts）, 誰, x, y, ...]
-  for (const e of ev) {
+  for (const [i, e] of ev.entries()) {
     const kind = e[0], who = e[1], x = +e[2], y = +e[3], mine = who === S.myId;
     if (kind === 'k') { S.inks.push({ x, y, age: 0 }); continue; }
     if (kind === 'e') { S.bites.push({ x, y, age: 0 }); continue; }
@@ -157,7 +157,8 @@ export function applyEvents(ev: GEvent[]): void {
       S.pops.push({ x, y, txt: `${why} −${fmt(+e[4])}`, col: '#ff5b5b', age: 0 });
       if (mine) { sfx.fine(); S.hurtAt = now; S.hurtMsg = `${why}，罰 ${fmt(+e[4])}`; }
     } else if (kind === 'h') {
-      S.pops.push({ x, y, txt: `${e[5]} −${fmt(+e[4])}`, col: '#ff9a3c', age: 0 });
+      const t = ev[i - 1], up = t?.[0] === 't' && t[1] === who;   // 摸了就被咬、被刺：金額的事件緊接在前面
+      S.pops.push({ x, y: up ? Math.min(y, +t[3]) : y, txt: `${e[5]} −${fmt(+e[4])}`, col: '#ff9a3c', age: 0, up });
       if (mine) { sfx.hurt(); S.hurtAt = now; S.hurtMsg = `${e[5]}，醫藥費 ${fmt(+e[4])}`; }
     } else if (kind === 't') {
       const mult = +e[5];
