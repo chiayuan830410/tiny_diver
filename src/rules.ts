@@ -144,6 +144,7 @@ export const CHASE_RAMP = [1.5, 0.5];         // 加速度是高斯分布：[最
 export const CHASE_BRAKE = [o(60), o(20)];          // 快到時用同一條曲線煞車，時間換成剩下的距離：[μ（像素）, σ（像素）]
 export const TOW_BACK = o(10), TOW_LINK = o(13);    // 被抓的一串人：第一個人在教練後面幾像素；後面每個人離前一個人幾像素（抓著腳）
 export const HAUL_MAX = 60;                   // 岸潛：過了 50 bar 之後最多再抓人、拖人幾秒，時間到就放開上岸
+export const FOLLOW = { near: o(1), far: 10 * PXM };   // 斷線的人跟著教練游。far：落後超過這麼多像素（10 公尺）就用水推的速度追；near：離要去的地方這麼近（像素），那個方向就不算被地形擋住
 export const TOW_PULL = o(600);                  // 被抓的人滑到隊伍位置的速度（像素/秒）
 export const FREE_GRACE = 5;                  // 被教練放開後幾秒內不罰圈外
 export const MUSTER_MAX = 60;                 // 船潛：打浮力袋前等教練把人抓齊，最多等幾秒
@@ -347,6 +348,9 @@ export const INPUT_STALE_S = 1;               // 房主幾秒沒收到某個人�
 export const HB_MS = 2000;                    // 加入的人每幾毫秒報到一次；房主也每隔這麼久看一次誰沒消息
 export const HB_MISS = 4;                     // 連續幾次看都沒消息，下一次還是沒有就移除（4 次 × 2 秒 = 8 秒）
 export const HOST_GONE_MS = 3000;             // 加入的人連續幾毫秒沒收到房主的任何消息，就當作房主不見了（規格 1「房主突然不見」）
+export const GONE_S = 3;                      // 潛水中房主幾秒沒收到某個人的操作，就算他斷線（規格 1「斷線處理」）
+export const ASK_MS = 1000;                   // 有人用同一個編號進來、原本那個人看起來還在：問他一聲，等幾毫秒沒回就當作是他回來了
+export const NET_PROTO = 1;                   // 連線的版本：訊息改到新舊版不能在同一間玩的時候加 1（規格 1「新舊版本」）
 export const HOST_WAIT_MS = 2000;             // 房主不見之後，潛水中和倒數中再等他幾毫秒，還是沒有就回主選單
 export const HOST_CHECK_MS = 250;             // 每幾毫秒看一次房主有沒有消息
 export const AWAKE_MAX_MS = 1000;             // 算「多久沒消息」時，兩次看之間最多算幾毫秒：自己整台停住的那一段不算在別人頭上

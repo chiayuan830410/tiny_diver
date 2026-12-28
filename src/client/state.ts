@@ -14,7 +14,7 @@ import { Snap, CreatureSnap, POSE_AT } from '../sim/snapshot.js';
 import { sfx, startBoat, boatVolume, startDpvMusic, stopDpvMusic, dpvMusicOn } from './audio.js';
 
 /** i：第幾個人（從 0 開始，岸潛排隊的順序） */
-export interface ViewDiver { i: number; id: string; x: number; y: number; px: number; py: number; rx: number; ry: number; score: number; ch: number; state: number; face: number; ext: number; dpv: number }
+export interface ViewDiver { i: number; id: string; x: number; y: number; px: number; py: number; rx: number; ry: number; score: number; ch: number; state: number; face: number; ext: number; dpv: number; off: boolean }
 /** s：這一次更新的資料；ps：上一次的（畫面在兩次之間補位置和姿勢）；px、py：收到這次更新時畫面上的位置；t：那時候畫生物用的時鐘（fishClock）；dt：從 px、py 走到 s 的位置要多久（每隻各算各的）；ht：s 是房主哪一刻的位置（加入的人才有）；
  *  turn：正在掉頭、身體彎著（從兩次更新的朝向和位置看出來的，不另外傳） */
 export interface ViewCreature { s: CreatureSnap; ps?: CreatureSnap; px: number; py: number; t: number; dt: number; ht?: number; turn?: Turn }
@@ -91,10 +91,10 @@ export function applySnap(s: Snap): void {
   for (const [i, a] of s.d.entries()) {
     seen.add(a[0]);
     let d = S.divers.get(a[0]);
-    if (!d) { d = { i, id: a[0], x: a[1], y: a[2], px: a[1], py: a[2], rx: a[1], ry: a[2], score: 0, ch: 0, state: 0, face: 1, ext: 0, dpv: 0 }; S.divers.set(a[0], d); }
+    if (!d) { d = { i, id: a[0], x: a[1], y: a[2], px: a[1], py: a[2], rx: a[1], ry: a[2], score: 0, ch: 0, state: 0, face: 1, ext: 0, dpv: 0, off: false }; S.divers.set(a[0], d); }
     d.i = i; d.px = d.x; d.py = d.y;
     if (Math.abs(a[1] - d.px) + Math.abs(a[2] - d.py) > JUMP_SNAP.diver) { d.px = a[1]; d.py = a[2]; }
-    d.x = a[1]; d.y = a[2]; d.score = a[3]; d.ch = a[4]; d.state = a[5]; d.face = a[6]; d.ext = a[7]; d.dpv = a[8];
+    d.x = a[1]; d.y = a[2]; d.score = a[3]; d.ch = a[4]; d.state = a[5]; d.face = a[6]; d.ext = a[7]; d.dpv = a[8]; d.off = !!a[9];
   }
   for (const id of [...S.divers.keys()]) if (!seen.has(id)) S.divers.delete(id);
   const riding = (S.divers.get(S.myId)?.dpv ?? 0) > 0;   // 自己在水推上：播音樂；結束就停

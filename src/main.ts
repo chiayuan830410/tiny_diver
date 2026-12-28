@@ -1,5 +1,5 @@
 // 進入點：把按鈕接到功能上，啟動畫面迴圈。
-import { $, qs, store } from './client/dom.js';
+import { $, qs, store, lastRoom } from './client/dom.js';
 import { S, creaturePos } from './client/state.js';
 import { initInput } from './client/input.js';
 import { unlockAudio, setSound, soundOn, dpvMusicOn } from './client/audio.js';
@@ -10,7 +10,7 @@ import { drawGame, perf } from './client/render.js';
 import { drawIdle, drawResult, RES } from './client/scenes.js';
 import { updateHud, updateNetHud } from './client/hud.js';
 import { showScreen, menuMsg, updateTouchUI, showResultPage, initDexCard, initDexMore, showRules, editName, endEditName, inviteUrl, showInvite } from './client/ui.js';
-import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, closeNet, initNet, rename } from './client/net.js';
+import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, leaveRoom, initNet, rename } from './client/net.js';
 import * as terrain from './terrain.js';
 import * as rules from './rules.js';
 import { SPECIES, SP } from './species.js';
@@ -56,7 +56,7 @@ $('btnMenu').onclick = () => { showScreen('scrMenu'); menuMsg(''); };
 $('btnSolo').onclick = soloRoom;
 $('btnStart').onclick = hostStart;
 $('btnAgain').onclick = () => { if (NET.solo) soloRoom(); else hostStart(); };
-$('btnLeave').onclick = $('btnLeave2').onclick = () => { closeNet(); showScreen('scrMenu'); menuMsg(''); };
+$('btnLeave').onclick = $('btnLeave2').onclick = () => { leaveRoom(); showScreen('scrMenu'); menuMsg(''); };
 inName.value = store('dtg-name') || '';
 inName.onchange = () => store('dtg-name', inName.value);
 // 房間裡改名：名單會重畫，所以事件掛在外層
@@ -69,7 +69,7 @@ roster.onsubmit = e => {
   endEditName();
   if (name) { inName.value = name; store('dtg-name', name); rename(); }
 };
-if (qs.get('room')) inCode.value = qs.get('room')!.toUpperCase().slice(0, 4);
+inCode.value = (qs.get('room') ?? lastRoom()).toUpperCase().slice(0, 4);
 
 let lastT = performance.now();
 function frame(now: number): void {

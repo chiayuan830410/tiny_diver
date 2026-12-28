@@ -69,7 +69,7 @@ export const inviteUrl = (code: string): string => location.origin + location.pa
 function renderRoster(): void {
   const box = $('lobbyList'), at = S.roster.findIndex(p => p.id === S.myId), editing = S.cd > 0 ? null : box.querySelector('li.edit');
   const rows = S.roster.map((p, i) => {
-    const dot = `<i style="background:${COLORS[p.ci]}"></i>`, host = p.id === 'H' ? '房主' : '';
+    const dot = `<i style="background:${COLORS[p.ci]}"></i>`, host = p.off ? '斷線中' : p.host ? '房主' : '';
     return i === at ? `<li class="me">${dot}<b>${esc(p.name)}</b><em>（你）</em><span>${host}</span>${S.cd > 0 ? '' : '<button class="alt">改名</button>'}</li>`
       : `<li><span>${dot}${esc(p.name)}</span><span>${host}</span></li>`;
   });
@@ -279,16 +279,17 @@ export function showJoined(): void {
   const names = S.roster.filter(p => !RES.res.some(r => r.id === p.id)).map(p => p.name);   // 不在這一局成績裡的，就是下一支才一起的人
   $('resJoin').textContent = names.length ? `${names.join('、')} 加入了，下一支一起潛` : '';
 }
-export function showResults(res: Result[], isHost: boolean, code: string): void {
+/** late：結算到一半才回來的人，不重播上船（上岸）的動畫，直接看結算 */
+export function showResults(res: Result[], isHost: boolean, code: string, late = false): void {
   if (S.on) sfx.horn();
   S.on = false; stopBoat(); stopDpvMusic(); clearLabels();
-  RES.res = res; RES.t0 = performance.now(); RES.on = true;
+  RES.res = res; RES.t0 = performance.now() - (late ? sceneSecs(res) * 1000 : 0); RES.on = true;
   // 先播上船（上岸）動畫，大家都站好了才跳出結算
   $('panel').classList.add('hidden'); $('hud').classList.add('hidden'); $('btnSnd').classList.add('hidden'); updateTouchUI();
   const t0 = RES.t0;
-  setTimeout(() => { if (RES.on && RES.t0 === t0) { showScreen('scrResult'); RES.on = true; } }, sceneSecs(res) * 1000);
+  setTimeout(() => { if (RES.on && RES.t0 === t0) { showScreen('scrResult'); RES.on = true; } }, late ? 0 : sceneSecs(res) * 1000);
   $('resList').innerHTML = res.map((r, i) =>
-    `<li class="${r.out ? 'out' : ''}"><span>${r.out ? '✕' : i === 0 ? '👑' : i + 1 + '.'} <i style="background:${COLORS[r.ci]}"></i>${esc(r.name)}${r.id === S.myId ? '（你）' : ''}</span>` +
+    `<li class="${r.out ? 'out' : ''}"><span>${r.out ? '✕' : i === 0 ? '👑' : i + 1 + '.'} <i style="background:${COLORS[r.ci]}"></i>${esc(r.name)}${r.off ? '（斷線）' : ''}${r.id === S.myId ? '（你）' : ''}</span>` +
     `<span>${r.out ? `沒上${r.log.seed < 0 ? '岸' : '船'} 0（離教練 ${r.dist} m，原本 ${fmt(r.score)}）` : fmt(r.final)}</span></li>`).join('');
   const mine = res.find(r => r.id === S.myId);
   renderDex(mine?.dex ?? []); renderLog(mine, res); showResultPage(0);

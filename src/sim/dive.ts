@@ -9,6 +9,7 @@ import { coachY, coachTargetY, sandY, solidAt, shoreStopX, shoreExitX } from '..
 import { randIn, r1, hash, clamp } from '../util.js';
 import { Game, Diver, PH, Player, Result } from './types.js';
 import { coachDist, coachGo, chasing, mustering } from './coach.js';
+import { auto } from './follow.js';
 import { feedArrivals } from './spawn.js';
 import { walkIn, walkInX, coachWalkIn, coachWalkInY } from './shorewalk.js';
 
@@ -82,7 +83,7 @@ export function stepDive(g: Game, dt: number): void {
     } else if (g.tl <= 0) {   // 100 bar：不在圈內的罰一次，然後教練打浮力袋
       g.airD = g.air; g.tl = 0; g.ph = PH.DEPLOY; g.et = 0; g.dp = 0;
       g.t2 = DEPLOY_T + (c.y - STOP_DEPTH) / ASCENT_SPEED + STOP_T + (STOP_DEPTH - SURFACE_Y) / ASCENT_SPEED;
-      for (const d of g.divers.values()) if (coachDist(c, d) / PXM > RING_M && !justFreed(g, d)) fine(g, d, MID_FINE, 0);
+      for (const d of g.divers.values()) if (coachDist(c, d) / PXM > RING_M && !justFreed(g, d) && !auto(d)) fine(g, d, MID_FINE, 0);
     }
   } else {
     g.et += dt;
@@ -111,7 +112,7 @@ export function stepDive(g: Game, dt: number): void {
   const ringOn = g.ga > 0 || (g.seed >= 0 && g.ph >= PH.DEPLOY && g.ph <= PH.ASCEND);   // 岸潛：游向安全停留點的那一段不用待在圈內
   for (const d of g.divers.values()) {
     const m = coachDist(c, d) / PXM;
-    if (ringOn && m > RING_M && !justFreed(g, d)) { d.far += dt; if (d.far >= 1) { d.far -= 1; fine(g, d, RING_FINE, 1); } } else d.far = 0;
+    if (ringOn && m > RING_M && !justFreed(g, d) && !auto(d)) { d.far += dt; if (d.far >= 1) { d.far -= 1; fine(g, d, RING_FINE, 1); } } else d.far = 0;
   }
 }
 
@@ -119,9 +120,9 @@ export function results(g: Game, roster: Player[]): Result[] {
   const res: Result[] = [];
   for (const d of g.divers.values()) {
     const p = roster.find(q => q.id === d.id) ?? { name: '?', ci: 0 };
-    const dist = coachDist(g.coach, d) / PXM, out = dist > BOARD_M;   // 船到的時候不在教練旁邊：沒上船，0 分
+    const dist = coachDist(g.coach, d) / PXM, off = !!d.off, out = !off && dist > BOARD_M;   // 船到的時候不在教練旁邊：沒上船，0 分。斷線的人一定算有上船（規格 10）
     const L = d.log, top = 27 + hash((g.seed * 101 + 7) | 0) * 2, m = (y: number) => r1(Math.max(0, y) / PXM);
-    res.push({ id: d.id, name: p.name, ci: p.ci, score: d.score, final: out ? 0 : d.score, out, dist: r1(dist), dex: [...d.dex], log: {
+    res.push({ id: d.id, name: p.name, ci: p.ci, score: d.score, final: out ? 0 : d.score, out, off, dist: r1(dist), dex: [...d.dex], log: {
       seed: g.seed, night: g.night, time: Math.round(g.time), maxDepth: m(L.maxY), avgDepth: m(L.t > 0 ? L.sumY / L.t : 0),
       tempTop: r1(top), tempBottom: r1(top - 2 - hash((g.seed * 211 + 3) | 0) * 2), airIn: AIR_START, airOut: Math.round(g.air),
       touched: L.touched, seen: [...L.seen].filter(k => !L.touched[k]), profile: L.prof,

@@ -12,6 +12,9 @@ import { view } from './view.js';
 let last = 0;
 const DC = { ph: -99, t0: 0, max: 0, y: 0, at: 0, rate: 0 };   // 潛水儀表板自己記的：入水時間、最大深度、上一次的深度（算升降速度）
 
+/** 斷線回來的人：儀表板接著原本的潛水時間（秒）和最大深度（公尺），不從 0 算起 */
+export function resumeWatch(t: number, max: number): void { DC.ph = PH.ENTRY; DC.t0 = t ? performance.now() - t * 1000 : 0; DC.max = max; DC.rate = 0; }
+
 /** 岸潛回程：自己還在教練的外海那一側、超過 3 公尺 */
 function pastCoach(): boolean { const me = S.divers.get(S.myId); return !!me && S.seed < 0 && S.ph === PH.DEPLOY && me.rx - S.coach.rx > RING_M * PXM; }
 

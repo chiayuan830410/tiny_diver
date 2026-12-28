@@ -11,7 +11,7 @@ import { reachExt } from './touch.js';
 /** 生物在畫面上的樣子 */
 export const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8, SLEEP: 9 } as const;
 
-export type DiverSnap = [id: string, x: number, y: number, score: number, charge: number, state: number /* 0 正常、1 僵住、2 入水中、3 被教練拖著 */, face: number, reach: number, dpv: number];
+export type DiverSnap = [id: string, x: number, y: number, score: number, charge: number, state: number /* 0 正常、1 僵住、2 入水中、3 被教練拖著 */, face: number, reach: number, dpv: number, off?: 1 /* 斷線了 */];
 /** look：現在的狀態（LOOK）；form：牠是這一種的哪個樣子（species.ts 的 looks 的索引，每個玩家看到的都一樣）。
  *  後面三個只有身體有姿勢時才有：斜幾度、翻面、彎多少（都 ×100；見 sim/surfacing.ts 的 tripPose） */
 export type CreatureSnap = [id: number, sp: number, x: number, y: number, look: number, dir: number, form: number, tilt?: number, squash?: number, bend?: number];
@@ -57,7 +57,8 @@ export function makeSnap(g: Game): Snap {
     c: [px(c.x), px(c.y), c.st === 0 && c.stop > 0 && g.ph === PH.BOTTOM ? 3 : c.st, c.dpv > 0 || chasing(c) ? 1 : 0, c.dir],
     d: [...g.divers.values()].map(d => [
       d.id, px(d.x), px(d.y), d.score, Math.round(d.ch * 100) / 100,
-      d.lock > 0 ? 2 : d.tow ? 3 : d.stun > 0 ? 1 : 0, d.face, d.rt > 0 ? r1(reachExt(d.rt) * d.rl) : 0, d.dpv > 0 && !d.tow ? Math.ceil(d.dpv) : 0,   // 被教練拖著：水推收起來
+      d.lock > 0 ? 2 : d.tow ? 3 : d.stun > 0 ? 1 : 0, d.face, d.rt > 0 ? r1(reachExt(d.rt) * d.rl) : 0, d.dpv > 0 && !d.tow && !d.off ? Math.ceil(d.dpv) : 0,   // 被教練拖著、斷線了：水推收起來
+      ...(d.off ? [1] : []),
     ] as DiverSnap),
     ev: g.ev, cr: [],
   };

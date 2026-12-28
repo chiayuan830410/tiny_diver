@@ -6,6 +6,7 @@ import { randIn, clamp, normCdf, rnd } from '../util.js';
 import { Game, Coach, Diver, PH } from './types.js';
 import { shove, afloat } from './impact.js';
 import { coachWalkIn } from './shorewalk.js';
+import { auto } from './follow.js';
 
 /** 潛水員中心到教練身體的距離（像素） */
 export function coachDist(c: { x: number; y: number }, d: { x: number; y: number }): number {
@@ -110,10 +111,10 @@ export function coachSees(g: Game, d: Diver): boolean {
 /* ---------- 去看離太遠的潛水員（規格第 6 節） ---------- */
 /** 教練正在追人或拖著人 */
 export const chasing = (c: Coach): boolean => !!c.chk || !!c.tow?.length;
-/** 還沒被抓的潛水員，離教練最近的排前面 */
+/** 還沒被抓的潛水員，離教練最近的排前面。斷線的人自己會跟上來，不用去抓 */
 function loose(g: Game): Diver[] {
   const c = g.coach;
-  return [...g.divers.values()].filter(d => !d.tow).sort((a, b) => coachDist(c, a) - coachDist(c, b));
+  return [...g.divers.values()].filter(d => !d.tow && !auto(d)).sort((a, b) => coachDist(c, a) - coachDist(c, b));
 }
 /** 不再抓人：放開拖著的整串，回到路線的方向 */
 export function endCheck(g: Game): void {
@@ -129,7 +130,7 @@ export function endCheck(g: Game): void {
 /** 這一拍要追誰。只要有一個人離教練太遠就開始把全隊抓到一起：正在追的那個；沒有就挑離教練最近的。手上拖著人時，剛放棄過的不追 */
 function pickCheck(g: Game): Diver | undefined {
   const c = g.coach, cur = g.divers.get(c.chk ?? '');
-  if (cur && !cur.tow) return cur;
+  if (cur && !cur.tow && !auto(cur)) return cur;
   const all = loose(g);
   if (!c.round && !all.some(d => coachDist(c, d) > CHECK_FAR_M * PXM)) return undefined;
   const next = all.find(d => g.time - (d.gave ?? -99) > CHECK_REST) ?? (c.tow?.length ? undefined : all[0]);
@@ -174,7 +175,7 @@ function dragChain(g: Game, dt: number): void {
   }
 }
 /** 有人離教練太遠，或教練正在抓人、拖人 */
-export const mustering = (g: Game): boolean => chasing(g.coach) || !!g.coach.round || [...g.divers.values()].some(d => coachDist(g.coach, d) > CHECK_FAR_M * PXM);
+export const mustering = (g: Game): boolean => chasing(g.coach) || !!g.coach.round || [...g.divers.values()].some(d => !auto(d) && coachDist(g.coach, d) > CHECK_FAR_M * PXM);
 /** 岸潛回程、氣瓶快見底：這時候抓到的人不放，整團拖回岸上 */
 const shoreHaul = (g: Game): boolean => g.seed < 0 && g.ph === PH.DEPLOY && g.air <= SHORE_HAUL_AIR && g.et < BACK_T + HAUL_MAX;
 /** 抓人的一拍：追到 CHECK_NEAR 公尺內就接到那一串的最後面、停下來看一下，再去追下一個；抓到最後一個人（或剩下的都追不到）就把整串放下 */
