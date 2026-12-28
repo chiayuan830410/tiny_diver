@@ -647,12 +647,22 @@ try {
   }));
   check('電腦版的背景圖和像素字型都載得到', await w.evaluate(async () => { await document.fonts.load('48px "Cubic 11"', '偷'); const u = getComputedStyle(document.getElementById('panel')!).backgroundImage.match(/url\("(.+)"\)/)![1]; return document.fonts.check('48px "Cubic 11"', '偷') && (await fetch(u)).ok; }));
   await w.fill('#inName', 'KK'); await w.click('#btnHost'); await w.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
-  const dl = await beside('#scrLobby', '#btnCopy', '#btnStart');
-  check('電腦版房間：跟開始畫面的卡片同樣大小、同一個位置', dl.ok && dl.c.join() === dm.c.join(), JSON.stringify([dm, dl]));
+  /** 房間：按鈕、黑板、名牌都在畫面裡，互相沒有蓋到 */
+  const roomFits = (p: typeof w) => p.evaluate(() => {
+    const at = [...document.querySelectorAll<HTMLElement>('#roster li,#roomSign,#btnStart,#count,#btnLeave')].filter(e => e.offsetParent !== null).map(e => ({ n: e.id || e.textContent!, r: e.getBoundingClientRect() })), bad: string[] = [];
+    at.forEach(({ n, r }, i) => {
+      if (r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight) bad.push(n + ' 超出畫面');
+      for (const o of at.slice(i + 1)) if (r.left < o.r.right - 1 && o.r.left < r.right - 1 && r.top < o.r.bottom - 1 && o.r.top < r.bottom - 1) bad.push(n + ' 蓋到 ' + o.n);
+    });
+    return bad.join();
+  });
+  /** 房間的畫布真的有畫東西 */
+  const roomDrawn = (p: typeof w) => p.evaluate(() => { const c = document.getElementById('roomCv') as HTMLCanvasElement; return new Set(new Uint32Array(c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.buffer)).size > 20; });
+  await w.waitForTimeout(200);
+  check('電腦版房間：整個畫面是潛店，東西都放得下、不互相蓋住', await roomDrawn(w) && !(await roomFits(w)), await roomFits(w));
   check('電腦版房間：六個位子，空的寫等人加入', await w.evaluate(() => [document.querySelectorAll('#lobbyList li').length, document.querySelectorAll('#lobbyEmpty li').length].join()) === '1,5');
   await w.click('#btnStart'); await w.waitForSelector('#countN', { state: 'visible', timeout: 3000 });
-  const dc = await beside('#scrLobby', '#lobbyCode', '#countN');
-  check('電腦版倒數：數字在右欄，卡片沒有變大', dc.ok && dc.c.join() === dm.c.join(), JSON.stringify(dc));
+  check('電腦版倒數：房間碼還在，數字不蓋到別的東西', await w.isVisible('#lobbyCode') && !(await roomFits(w)), await roomFits(w));
   await w.waitForFunction(() => __dtg.S.on && [...__dtg.HOST.g.divers.values()][0].lock <= 0, null, { timeout: 15000 });
   await w.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.5; g.coach.y = 7; for (const d of g.divers.values()) { d.y = 7; d.x = g.coach.x - 5; d.log.touched = { star: 2, turtle: 1 }; d.dex = new Set(['star', 'turtle']); } }, PH.BOAT);
   await w.waitForSelector('#scrResult:not(.hidden)', { timeout: 12000 });
@@ -709,14 +719,11 @@ try {
   check('手機的規則：五類切換，一次一類，卡片高度不變', kinds.join() === 'rg0,rg1,rg2,rg3,rg4' && new Set(tall).size === 1 && await m.evaluate(() => document.querySelectorAll('.rules li:not(.sub)').length) === 26, kinds.join() + ' ' + tall.join());
   check('手機的規則：滑得到最後一條', await m.evaluate(() => { const u = document.getElementById('rg4')!; u.scrollTop = 1e5; return u.lastElementChild!.getBoundingClientRect().bottom <= u.getBoundingClientRect().bottom - 20; }));
   await m.click('#btnHost'); await m.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
-  const m3 = await inside('scrLobby');
-  check('手機直放的房間：六個位子、整張放得進一個畫面', m3.ok && await m.evaluate(() => [...document.querySelectorAll<HTMLElement>('#roster li')].filter(e => e.offsetParent !== null).length) === 6 && await m.isVisible('#btnLeave'), JSON.stringify(m3));
+  check('手機直放的房間：六個位子、放得進一個畫面', !(await roomFits(m)) && await m.evaluate(() => [...document.querySelectorAll<HTMLElement>('#roster li')].filter(e => e.offsetParent !== null).length) === 6 && await m.isVisible('#btnLeave'), await roomFits(m));
   await m.setViewportSize({ width: 780, height: 360 });
-  const m4 = await inside('scrLobby');
-  check('手機橫放的房間：左右兩欄、放得進一個畫面', m4.ok && await besideM('#btnCopy', '#btnStart'), JSON.stringify(m4));
+  check('手機橫放的房間：六個位子一排、放得進一個畫面', !(await roomFits(m)) && await m.evaluate(() => new Set([...document.querySelectorAll('#roster li')].map(e => Math.round(e.getBoundingClientRect().top))).size) === 1, await roomFits(m));
   await m.click('#btnStart'); await m.waitForSelector('#countN', { state: 'visible', timeout: 3000 });
-  const m5 = await inside('scrLobby');
-  check('手機橫放的倒數：放得進一個畫面', m5.ok, JSON.stringify(m5));
+  check('手機橫放的倒數：放得進一個畫面', !(await roomFits(m)), await roomFits(m));
   await m.waitForFunction(() => __dtg.S.on, null, { timeout: 9000 });
   await m.goto(URL0);
   check('主選單沒有操作方式的開關', await m.evaluate(() => !document.getElementById('ctlRow') && !document.getElementById('btnCtlMove')));

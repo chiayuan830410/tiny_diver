@@ -174,6 +174,10 @@ export const CORAL_CD = 2;                    // 幾秒內只罰一次
 export const CONTACT_CD = 3;                  // 身體碰到同一隻有毒生物，幾秒內只算一次
 
 // ---- 生物
+// 房間（潛店）裡組氣瓶（client/roompath.ts；規格第 2 節「房間畫面」）。walk：走進來每秒幾格；其他是站到位子之後第幾秒做完那一步：
+// bcd 把 BCD 套上氣瓶、strap 綁緊氣瓶帶、lift 拿起調節器、screw 鎖上閥頭、air 開氣瓶、gauge 看殘壓、ok 比 OK
+export const ROOM_GEAR = { walk: 62, bcd: 1.3, strap: 2.4, lift: 3.4, screw: 4.5, air: 5.5, gauge: 6.9, ok: 7.9 };
+export const ROOM_LOOK = { every: 7, sec: 1.8 };   // 組好的人每幾秒一起看一次殘壓、看幾秒
 export const START_COUNT = 3;                 // 房主按開始之後，房間畫面倒數幾秒才進遊戲
 export const CELL = o(40);                       // 海床每 40px 一格小地形
 export const SPAWN_R = o(270);                   // 每個潛水員和教練周圍多遠內生成生物

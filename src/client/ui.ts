@@ -11,15 +11,16 @@ import { clearLabels, resize } from './view.js';
 import { lookSprites } from './sprites.js';
 import { REPRESENTATIVE } from '../sim/looks.js';
 import { RES, sceneSecs } from './scenes.js';
+import { syncRoom, placeRoom, forgetRoom } from './room.js';
 
 type Screen = 'scrMenu' | 'scrLobby' | 'scrResult' | null;
 
 export function updateTouchUI(): void { $('touch').classList.toggle('hidden', !(isTouch && S.on)); }
 export function showScreen(id: Screen): void {
-  $('panel').classList.toggle('hidden', !id); $('panel').classList.toggle('res', id === 'scrResult');
+  $('panel').classList.toggle('hidden', !id); $('panel').classList.toggle('res', id === 'scrResult'); $('panel').classList.toggle('room', id === 'scrLobby');
   if (id !== 'scrResult') RES.on = false;
   hideDexCard();
-  if (id === 'scrMenu') { $('lobbyList').innerHTML = ''; $('scrMenu').classList.remove('invited'); }   // 改名改到一半就離開：不要留到下一個房間；加入失敗也回到一般的主選單，才能開房間或改房間碼
+  if (id === 'scrMenu') { $('lobbyList').innerHTML = ''; $('scrMenu').classList.remove('invited'); forgetRoom(); }   // 改名改到一半就離開：不要留到下一個房間；加入失敗也回到一般的主選單，才能開房間或改房間碼
   for (const s of ['scrMenu', 'scrLobby', 'scrResult']) $(s).classList.toggle('hidden', s !== id);
   $('hud').classList.toggle('hidden', !!id); $('btnSnd').classList.toggle('hidden', !!id);
   updateTouchUI(); resize();
@@ -55,7 +56,7 @@ function drawCount(n: number): void {
   cv.style.animation = 'none'; void cv.offsetWidth; cv.style.animation = '';   // 換數字就重播一次彈出的動畫
 }
 
-/** 房間裡的倒數：大家（包括還在看結算的）都切到房間卡片，下面換成數字 */
+/** 房間裡的倒數：大家（包括還在看結算的）都切到房間，開始按鈕的位置換成數字 */
 export function showCount(n: number, code: string, isHost: boolean): void {
   S.cd = n; showLobby(code, isHost); sfx.count();
 }
@@ -70,8 +71,8 @@ function renderRoster(): void {
   const box = $('lobbyList'), at = S.roster.findIndex(p => p.id === S.myId), editing = S.cd > 0 ? null : box.querySelector('li.edit');
   const rows = S.roster.map((p, i) => {
     const dot = `<i style="background:${COLORS[p.ci]}"></i>`, host = p.off ? '斷線中' : p.host ? '房主' : '';
-    return i === at ? `<li class="me">${dot}<b>${esc(p.name)}</b><em>（你）</em><span>${host}</span>${S.cd > 0 ? '' : '<button class="alt">改名</button>'}</li>`
-      : `<li><span>${dot}${esc(p.name)}</span><span>${host}</span></li>`;
+    return i === at ? `<li class="me" data-ci="${p.ci}">${dot}<b>${esc(p.name)}</b>${S.cd > 0 ? '<em>（你）</em>' : ''}<span>${host}</span>${S.cd > 0 ? '' : '<button class="alt">改名</button>'}</li>`
+      : `<li data-ci="${p.ci}"><span>${dot}${esc(p.name)}</span><span>${host}</span></li>`;
   });
   if (!editing || at < 0) { box.innerHTML = rows.join(''); return; }
   for (const li of [...box.children]) if (li !== editing) li.remove();
@@ -84,26 +85,27 @@ export function editName(): void {
   if (!li || !me) return;
   li.className = 'me edit';
   li.innerHTML = `<i style="background:${COLORS[me.ci]}"></i><form><input maxlength="${NAME_MAX}" value="${esc(me.name)}" aria-label="你的名字" autocomplete="off" enterkeyhint="done"><button>確定</button></form>`;
+  placeRoom();
   const box = li.querySelector('input')!; box.focus(); box.select();
 }
 /** 改完或取消：變回原本的樣子 */
-export function endEditName(): void { $('lobbyList').querySelector('li.edit')?.classList.remove('edit'); renderRoster(); }
+export function endEditName(): void { $('lobbyList').querySelector('li.edit')?.classList.remove('edit'); renderRoster(); placeRoom(); }
 
 export function showLobby(code: string, isHost: boolean): void {
   S.on = false; showScreen('scrLobby');
   $('net').textContent = '';   // 上一局留下的連線診斷
   $('lobbyCode').textContent = code; $('lobbyLink').textContent = inviteUrl(code);
-  $('btnCopy').textContent = '複製邀請連結';
+  $('btnCopy').textContent = '複製邀請連結'; $('lobbyLink').classList.add('hidden');
   renderRoster();
-  // 電腦版的名單把空位也畫出來；放在另一個清單，名單本身還是只有真的在房間裡的人
-  $('rosterHead').textContent = `潛水員 ${S.roster.length}／${MAX_PLAYERS}`;
+  // 空位也有名牌；放在另一個清單，名單本身還是只有真的在房間裡的人
   $('lobbyEmpty').innerHTML = '<li>等人加入</li>'.repeat(Math.max(0, MAX_PLAYERS - S.roster.length));
   const counting = S.cd > 0;   // 倒數中：按鈕和連結收起來，換成數字（這時有人加入，名單照樣更新）
-  for (const id of ['btnCopy', 'lobbyLink', 'btnLeave', 'lobbyMsg']) $(id).classList.toggle('hidden', counting);
+  for (const id of ['btnCopy', 'btnLeave', 'lobbyMsg']) $(id).classList.toggle('hidden', counting);
   $('count').classList.toggle('hidden', !counting);
   if (S.cd !== countShown) { countShown = S.cd; if (counting) drawCount(S.cd); }
   $('btnStart').classList.toggle('hidden', !isHost || counting);
   if (isHost) lobbyMsg(`${S.roster.length} 人，最多 ${MAX_PLAYERS} 人。一個人也可以開始。`); else waitMsg('等房主開始');
+  syncRoom(code);
 }
 
 /** 開始潛水：清掉上一局的畫面狀態，切到遊戲畫面 */

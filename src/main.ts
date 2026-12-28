@@ -8,6 +8,7 @@ import { holeNow } from './client/body.js';
 import { wading, coachWading, coachStanding } from './client/oldart.js';
 import { drawGame, perf } from './client/render.js';
 import { drawIdle, drawResult, RES } from './client/scenes.js';
+import { drawRoom, placeRoom } from './client/room.js';
 import { updateHud, updateNetHud } from './client/hud.js';
 import { showScreen, menuMsg, updateTouchUI, showResultPage, initDexCard, initDexMore, showRules, editName, endEditName, inviteUrl, showInvite } from './client/ui.js';
 import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, leaveRoom, initNet, rename } from './client/net.js';
@@ -19,7 +20,7 @@ import { schoolAt } from './sim/spawn.js';
 
 const inName = $<HTMLInputElement>('inName'), inCode = $<HTMLInputElement>('inCode');
 
-async function copyInvite(id: string, done: string, failed: string): Promise<void> {
+async function copyInvite(id: string, done: string, failed: string): Promise<boolean> {
   const b = $(id), url = inviteUrl(NET.code), label = b.dataset.label ??= b.textContent!;
   let ok = false;
   try { await navigator.clipboard.writeText(url); ok = true; }
@@ -28,8 +29,9 @@ async function copyInvite(id: string, done: string, failed: string): Promise<voi
   }
   b.textContent = ok ? done : failed;
   setTimeout(() => { b.textContent = label; }, 2000);
+  return ok;
 }
-$('btnCopy').onclick = () => copyInvite('btnCopy', '已複製，貼給朋友就能加入', '複製失敗，請長按下面的連結');
+$('btnCopy').onclick = async () => { const ok = await copyInvite('btnCopy', '已複製，貼給朋友就能加入', '複製失敗，請長按下面的連結'); $('lobbyLink').classList.toggle('hidden', ok); };   // 連結平常不顯示，複製不了才拿出來
 $('btnCopy2').onclick = () => copyInvite('btnCopy2', '已複製', '複製失敗');
 initDexCard();
 initDexMore();
@@ -79,14 +81,15 @@ function frame(now: number): void {
   S.net.frames++;
   if (S.on) { drawGame(now, dt); updateHud(now); updateNetHud(NET.solo, NET.isHost); }
   else if (RES.on) drawResult(now);
+  else if (!$('scrLobby').classList.contains('hidden')) drawRoom(now);
   else drawIdle(now);
 }
 
 setSound(soundOn());
 initInput(updateTouchUI);
 initNet();
-addEventListener('resize', () => { resize(); updateTouchUI(); });
-addEventListener('orientationchange', () => setTimeout(resize, 200));
+addEventListener('resize', () => { resize(); updateTouchUI(); placeRoom(); });
+addEventListener('orientationchange', () => setTimeout(() => { resize(); placeRoom(); }, 200));
 resize(); showScreen('scrMenu'); requestAnimationFrame(frame);
 
 // 從邀請連結進來（規格第 1 節）

@@ -3319,3 +3319,31 @@ test('船潛教練先跨步入水：跟潛水員同一個動作，站在最靠�
     assert.ok(g.time > 8.5 && g.time < 9.5, '整段約 9 秒：' + g.time.toFixed(1)); assert.equal(g.air, R.AIR_START);
   }
 });
+
+test('房間畫面：各種螢幕上六個位子都在畫面裡、不重疊，每一格都是整數個螢幕的點（規格第 2 節「房間畫面」）', async () => {
+  const { roomLayout, MAN, WALL } = await import('../dist/js/client/roompath.js' + V) as typeof import('../src/client/roompath.js');
+  for (const [w, h, dpr] of [[1440, 900, 2], [1280, 720, 1], [1000, 500, 1], [960, 540, 1], [820, 1180, 2], [390, 664, 3], [390, 844, 3], [375, 548, 2], [844, 340, 3], [568, 320, 2]]) {
+    const L = roomLayout(w, h, dpr), name = `${w}×${h}`;
+    assert.ok(Math.abs(L.cell * dpr - Math.round(L.cell * dpr)) < 1e-9, name + ' 一格是整數個點');
+    assert.equal(new Set(L.seats.map(s => s.y)).size, L.port ? 2 : 1, name + ' 幾排');
+    L.seats.forEach((s, i) => {
+      assert.ok(s.x >= 0 && (s.x + MAN.seat) * L.cell <= w && s.y - MAN.h >= 0 && s.y * L.cell < h, `${name} 第 ${i} 個位子在畫面裡`);
+      const n = L.seats[i + 1]; if (n && n.y === s.y) assert.ok(n.x - s.x >= MAN.seat, `${name} 第 ${i} 個位子跟下一個不重疊`);
+    });
+    if (!L.port) assert.ok(L.rows[0] >= WALL.up, name + ' 黑板、窗戶、防寒衣沒有被切掉');
+  }
+});
+
+test('房間畫面：從近的那一邊走進來，照順序組一次氣瓶就站好，之後大家一起看殘壓（規格第 2 節「房間畫面」）', async () => {
+  const { roomLayout, gearAt, lookNow } = await import('../dist/js/client/roompath.js' + V) as typeof import('../src/client/roompath.js');
+  const L = roomLayout(1440, 900, 1);
+  for (const s of L.seats) {
+    const seen: string[] = [], from = gearAt(s, L.W, 0).x;
+    assert.ok(s.right ? from >= L.W : from < 0, '從畫面外面走進來');
+    assert.ok(Math.abs(from - s.x) <= L.W * 0.65, '走比較近的那一邊');
+    for (let t = 0; t < 20; t += 0.05) { const { step, part } = gearAt(s, L.W, t); assert.ok(part >= 0 && part <= 1); if (seen.at(-1) !== step) seen.push(step); }
+    assert.deepEqual(seen, ['walk', 'bcd', 'strap', 'lift', 'screw', 'air', 'gauge', 'ok', 'done']);
+    assert.equal(gearAt(s, L.W, 1e6).step, 'done', '早就在房間裡的人已經組好了');
+  }
+  assert.ok(lookNow(0.5) && !lookNow(4));
+});

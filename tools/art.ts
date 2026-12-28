@@ -2,9 +2,10 @@
 //   tools/art/creatures/<key>.json  每一種生物的圖（一種一個檔，可以有好幾個樣子；欄位說明在同一個資料夾的 README.md）
 //   tools/art/diver3.json、stand2.json、walk.json、tankswap.json  潛水員和教練：游泳兩格、站姿兩個、岸潛走路和穿蛙鞋、船上換氣瓶、皇冠、泡泡
 //   tools/art/boat.json    船潛的潛水船（人後面、人前面兩層）
+//   tools/art/room.json    房間畫面（潛店）裡組氣瓶的人和裝備
 //   research/looks-nature/looks-table.json  查證整理好的樣子表：每個樣子是哪一類、什麼時候出現、佔多少（規格 8.5）
 //   → tools/looks/looks.json  遊戲實際用的那一份（這個工具產生的，不要手改）
-// 產生 src/art.ts（生物）、src/client/diverart.ts（潛水員）和 src/client/boatart.ts（船）。三個檔都不要手改。
+// 產生 src/art.ts（生物）、src/client/diverart.ts（潛水員）、src/client/boatart.ts（船）和 src/client/roomart.ts（房間）。四個檔都不要手改。
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 type Rows = string[];
@@ -108,6 +109,14 @@ writeFileSync('src/client/boatart.ts', `// 由 tools/art.ts 產生（npm run art
 // back 畫在人後面、front 畫在人前面；at：BOAT_X 和水面在圖的第幾格；deck：甲板的上緣在第幾列；lamp：船艙的燈在哪一格；
 // name：船頭的船名（at：左上角在第幾格），船頭朝右時圖左右相反、字照樣正著寫。
 export const BOAT_ART = ${JSON.stringify(boat)} as const;
+`);
+// ---- 房間（潛店）
+const { note: __, ...room } = JSON.parse(readFileSync('tools/art/room.json', 'utf8'));
+for (const k of ['head', 'stand', 'tank', 'bcd']) check('room', k, room[k], room.pal);
+room.walk.forEach((rows: Rows, i: number) => check('room', 'walk' + i, rows, room.pal));
+writeFileSync('src/client/roomart.ts', `// 由 tools/art.ts 產生（npm run art），不要手改。房間畫面（潛店）裡組氣瓶的人和裝備（一個字一格，都朝右）：
+// head 頭；stand 站著的身體；walk 走路兩格；tank 立在地上的氣瓶；bcd 套在氣瓶外面的 BCD。suit 是防寒衣的兩個字（亮面、陰影），照玩家的顏色換。
+export const ROOM_ART = ${JSON.stringify(room)} as const;
 `);
 console.log(`art：${species.length} 種、${species.reduce((n, s) => n + s.looks.length, 0)} 個樣子`);
 if (unmatched.length) console.log(`樣子表和圖對不上的 ${unmatched.length} 個（圖有、表上沒有的只在沒有比例時不出現）：${unmatched.join('、')}`);
