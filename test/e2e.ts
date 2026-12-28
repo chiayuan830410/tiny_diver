@@ -434,6 +434,22 @@ try {
     check('　新的人進到房間', await n.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 }).then(() => true, () => false));
     for (const p of [h, g, n]) await p.context().close();
   }
+  // ---- 加入的人按著方向時斷線（規格第 1 節）：潛水員停下來，不會照最後按的方向一直游 ----
+  {
+    const h = await open('driftHost', { width: 800, height: 450 }), g = await open('driftGuest', { width: 800, height: 450 });
+    await h.goto(URL0); await h.fill('#inName', '停主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+    await g.goto(URL0 + '&room=' + (await h.textContent('#lobbyCode'))!.trim()); await g.fill('#inName', '停客'); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+    await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
+    await h.click('#btnStart'); await g.waitForFunction(() => __dtg.S.on && __dtg.S.snapN > 0, null, { timeout: 9000 });
+    const gone = await g.evaluate(() => __dtg.S.myId);
+    await h.evaluate(([id, BOTTOM]) => { const g = __dtg.HOST.g, d = g.divers.get(id)!, o = __dtg.rules.o; g.ph = BOTTOM; g.noSpawn = true; g.cr.length = 0; g.gt = 1e9; g.coach.stop = g.coach.timer = 1e9; d.lock = 0; d.x = 0; d.y = o(30); }, [gone, PH.BOTTOM] as [string, number]);   // 水面下 3 公尺：一路往右都沒有東西擋
+    await g.waitForFunction(id => __dtg.S.divers.get(id)!.state === 0, gone, { timeout: 5000 });
+    await g.keyboard.down('KeyD'); await h.waitForFunction(([id, x]) => __dtg.HOST.g.divers.get(id)!.x > x, [gone, o(40)] as [string, number], { timeout: 10000 });
+    const wake = await stop(g);
+    const xs = await h.evaluate(id => new Promise<number[]>(done => { const g = __dtg.HOST.g, d = g.divers.get(id)!, t0 = g.time, xs: number[] = []; const look = (): void => { if (g.time - t0 >= xs.length / 2) xs.push(Math.round(d.x)); if (xs.length > 5) done(xs); else setTimeout(look, 5); }; look(); }), gone);   // 從停住起每半秒（遊戲時間）在哪
+    check('加入的人按著方向時斷線：最多再游 1 秒多就停下來', xs[3] - xs[0] < RULES.DIVER_SPEED * 1.6 && xs[5] === xs[3], JSON.stringify(xs));
+    await wake(); await h.context().close(); await g.context().close();
+  }
   // ---- 岸上的東西站在沙面上（規格 3b「岸上的畫面」）：每一樣的腳邊、緊貼沙面的地方要是它自己的顏色，懸空的話會是天空 ----
   {
     const { sandY } = await import('../dist/js/terrain.js?v=' + JSON.parse(fs.readFileSync(path.join(ROOT, 'js/version.json'), 'utf8')).version) as typeof import('../src/terrain.js');

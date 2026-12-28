@@ -69,6 +69,9 @@ function coralFine(g: Game, d: Diver, x: number, y: number): void {
   g.ev.push(['f', d.id, r1(x), r1(y), CORAL_FINE, 3]);
 }
 
+/** 放開所有按鍵：停下來、不再蓄力。跟真的放開按鍵不一樣，不會把手伸出去（人已經不在了，不能替他摸）。規格 1「加入的人沒消息時停下來」 */
+export function letGo(d: Diver): void { d.inp = { dx: 0, dy: 0, k: 0 }; d.ch = 0; d.pk = 0; }
+
 export function stepDiver(g: Game, d: Diver, dt: number): void {
   const k = d.inp.k ? 1 : 0, pk = d.pk;
   d.pk = k;

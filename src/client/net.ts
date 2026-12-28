@@ -1,9 +1,10 @@
 // 連線（PeerJS／WebRTC）。房主的瀏覽器負責跑遊戲規則，其他人只送自己的操作、收畫面快照。
-import { MAX_PLAYERS, NAME_MAX, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, HB_MS, HB_MISS, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT, HOST_GONE_MS, HOST_WAIT_MS, HOST_CHECK_MS, AWAKE_MAX_MS } from '../rules.js';
+import { MAX_PLAYERS, NAME_MAX, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, HB_MS, HB_MISS, INPUT_STALE_S, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT, HOST_GONE_MS, HOST_WAIT_MS, HOST_CHECK_MS, AWAKE_MAX_MS } from '../rules.js';
 import { clamp, r1 } from '../util.js';
 import { Game, GEvent } from '../sim/types.js';
 import { newGame, stepGame, randomWay } from '../sim/game.js';
 import { results } from '../sim/dive.js';
+import { letGo } from '../sim/touch.js';
 import { makeSnap, snapFor, snapDelta, newMemo } from '../sim/snapshot.js';
 import { $, qs } from './dom.js';
 import { S, applySnap, applyEvents } from './state.js';
@@ -127,7 +128,7 @@ export function hostRoom(tries = 0): void {
 function hostInput(id: string, m: any): void {
   const d = HOST.g?.divers.get(id), main = NET.conns.get(id);
   if (!d || !main || (m.q !== undefined && m.q <= (main._q ?? -1))) return;
-  main._q = m.q;
+  main._q = m.q; main._idle = 0;
   d.inp = { dx: clamp(+m.dx || 0, -1, 1), dy: clamp(+m.dy || 0, -1, 1), k: m.k ? 1 : 0 };
 }
 export function soloRoom(): void {
@@ -164,6 +165,10 @@ function hostTick(): void {
   HOST.last = now;
   const me = g.divers.get('H');
   if (me) me.inp = getInput();
+  for (const [id, cn] of NET.conns) {   // 好一陣子沒收到操作的人：當作放開了，不要照最後按的方向一直游
+    const d = g.divers.get(id);
+    if ((cn._idle = (cn._idle ?? 0) + dt) > INPUT_STALE_S && d) letGo(d);
+  }
   stepGame(g, dt);
   STAT.tick = Math.max(STAT.tick, performance.now() - now);
   const base = makeSnap(g);

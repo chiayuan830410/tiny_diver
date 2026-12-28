@@ -15,6 +15,7 @@ const { addCreature, onTouched, depthFit, restY } = await import('../dist/js/sim
 const { schoolAt: school0, spawnCell, zoneSchools, screenSchools, feedArrivals } = await import('../dist/js/sim/spawn.js' + V) as typeof import('../src/sim/spawn.js');
 const { coachSees, coachDist, chaseMult, coachGo } = await import('../dist/js/sim/coach.js' + V) as typeof import('../src/sim/coach.js');
 const { results } = await import('../dist/js/sim/dive.js' + V) as typeof import('../src/sim/dive.js');
+const { letGo } = await import('../dist/js/sim/touch.js' + V) as typeof import('../src/sim/touch.js');
 const { makeSnap, snapFor, LOOK } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
 const { PH } = await import('../dist/js/sim/types.js' + V) as typeof import('../src/sim/types.js');
 const { SPECIES, SP, denOut, breachEvery } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
@@ -1122,6 +1123,16 @@ test('教練：有一個人離太遠就開水推把全隊抓到一起，從最�
   g = lab(2); const [u, w] = [...g.divers.values()]; u.x = X0 - far + o(100); w.x = X0 + o(30); u.y = w.y = o(80); run(g, 1); assert.ok(!g.coach.round && !g.coach.chk, '沒人太遠就不抓');
 });
 
+test('加入的人沒消息：當作放開所有按鍵，停在原地、蓄到一半的力取消，不會自己伸手摸到東西（規格 1「加入的人沒消息時停下來」）', () => {
+  for (const gone of [false, true]) {   // 對照：真的放開按鍵會伸手、摸得到；沒消息的不會
+    const g = mk(), d = me(g); addCreature(g, 'star', d.x + R.DIVER_HW + sz('star').hw + o(8), d.y);
+    d.inp = { dx: 0, dy: 0, k: 1 }; run(g, 1.05); assert.equal(d.ch, 1);
+    if (gone) letGo(d); else d.inp = { dx: 0, dy: 0, k: 0 };
+    run(g, 0.5); assert.equal(d.log.nTouch, gone ? 0 : 1); assert.equal(d.ch, 0);
+  }
+  const g = mk(), d = me(g); d.inp = { dx: -1, dy: -0.5, k: 0 }; run(g, 0.5); const at = [d.x, d.y];
+  letGo(d); run(g, 2); assert.deepEqual([d.x, d.y], at);
+});
 test('被教練拖著的人臉朝實際移動的方向：教練掉頭、把整串往回推的時候也不倒退（規格第 2、6 節）', () => {
   let moved = 0, turns = 0;
   for (const [seed, night] of [[7, false], [33, false], [-21, true]] as const) {   // 船潛和岸潛：從海底帶隊到這一局結束，中間一直有人往兩邊游遠
