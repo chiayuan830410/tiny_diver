@@ -3,7 +3,7 @@
 import { COLORS, ART_CELL as C, ASHORE_WALK, SHORE_WALK, TANK_SWAP } from '../rules.js';
 import { Result } from '../sim/types.js';
 import { ctx as screen, view, label, place as placePx, pruneLabels, clearLabels, mix, beginFrame } from './view.js';
-import { COACH, DIVERS, CROWN, AT, BOAT, TANK, Person, Sprite, waded } from './sprites.js';
+import { COACH, diverOf, CROWN, AT, BOAT, TANK, Person, Diver, Sprite, waded } from './sprites.js';
 import { BOAT_ART } from './boatart.js';
 import { K, ctx, openLow, blitLow, drawPalm, drawParasol } from './oldart.js';
 import { dryLine } from './seascape.js';
@@ -18,11 +18,11 @@ const people: Who[] = [];
 const stand = (s: Sprite, x: number, y: number, crown = false, left = false, sea?: number): void => { people.push({ img: left ? s.l : s.r, s, x, y, feet: true, crown, sea }); };
 const swim = (s: Sprite, x: number, y: number, left = false): void => { people.push({ img: left ? s.l : s.r, s, x, y, feet: false }); };
 /** 船潛結算站在甲板上的人：換氣瓶換到第幾步（-1 還沒開始，先背著用完的好好站著）；換完的第一名揮手 */
-function standSwap(P: Person, step: number, x: number, y: number, first: boolean): void {
+function standSwap(P: Diver, step: number, x: number, y: number, first: boolean): void {
   const { steps } = TANK_SWAP;
   if (step >= steps.length && first) { stand(P.waveFull, x, y, true); return; }
   const q = steps[Math.min(Math.max(0, step), steps.length - 1)], s = P.swap[q.pose];
-  people.push({ img: s.r, s, x, y, feet: true, crown: first, crownAt: AT.crownSwap[q.pose], tank: q.tank ? { s: TANK[q.tank], at: q.at } : undefined });
+  people.push({ img: s.r, s, x, y, feet: true, crown: first, crownAt: q.pose === 'down' ? AT.crownDown : AT.crown, tank: q.tank ? { s: TANK[q.tank], at: q.at } : undefined });
 }
 function drawPeople(): void {
   screen.imageSmoothingEnabled = false;
@@ -31,7 +31,7 @@ function drawPeople(): void {
     const line = p.sea === undefined ? p.s.h : Math.max(0, Math.round((p.sea * K - top) / C));   // 從圖的第幾列開始在水裡
     if (p.tank) screen.drawImage(p.tank.s.r, left + p.tank.at[0] * C, top + p.tank.at[1] * C, p.tank.s.w * C, p.tank.s.h * C);   // 先畫氣瓶，手才蓋得住
     screen.drawImage(line < p.s.h ? waded(p.img, line, !!RES.res[0]?.log.night) : p.img, left, top, w, h);
-    const [cx, cy] = p.crownAt ?? AT.crownWave;
+    const [cx, cy] = p.crownAt ?? AT.crown;
     if (p.crown) screen.drawImage(CROWN.r, left + cx * C, top + cy * C, CROWN.w * C, CROWN.h * C);
   }
   people.length = 0;
@@ -103,7 +103,7 @@ function drawResultScene(now: number): void {
   const nameUp = (i: number) => STAND_H + (i % 2 ? 7 : 12);   // 站得密，相鄰的名字一高一低才不會疊在一起
   stand(COACH.wave, cxp, dk); place(label('rc', '教練', '#ffd400'), cxp + 5, dk - nameUp(aboard.length)); used.add('rc');
   aboard.forEach((r, i) => {
-    const { pose, part, step } = boardShip(i, aboard.length, ts), ladder = bx - 4, slot = bx + 1 + i * gap, P = DIVERS[r.ci], el = label('r' + r.id, r.name, COLORS[r.ci]);
+    const { pose, part, step } = boardShip(i, aboard.length, ts), ladder = bx - 4, slot = bx + 1 + i * gap, P = diverOf(r), el = label('r' + r.id, r.name, COLORS[r.ci]);
     used.add('r' + r.id);
     if (pose === 'swim') { const x = Math.round(bx - 34 + part * 22), y = y0 + 3; swim(P.swim[Math.floor(t * 4) % 2], x, y + bob); place(el, x, y - 6); return; }   // 游向船尾
     const x = Math.round(pose === 'climb' ? ladder : ladder + (slot - ladder) * part);
@@ -114,7 +114,7 @@ function drawResultScene(now: number): void {
   left.forEach((r, j) => {
     const beside = bx + BOAT_LEN + 12 + left.length * 20 < W;   // 船頭前面放得下就漂在那裡；直放的手機放不下，漂在船下面
     const x = (beside ? bx + BOAT_LEN + 18 : bx + 14) + j * 20, y = y0 + (beside ? 4 : 16) + ((Math.floor(t * 2) + j) % 2);
-    swim(DIVERS[r.ci].swim[0], x, y, true); place(label('r' + r.id, r.name + '（沒上船）', '#ff8a8a'), x, y - 6); used.add('r' + r.id);
+    swim(diverOf(r).swim[0], x, y, true); place(label('r' + r.id, r.name + '（沒上船）', '#ff8a8a'), x, y - 6); used.add('r' + r.id);
   });
   pruneLabels(used);
 }
@@ -125,7 +125,7 @@ const SLOPE = 0.3;
 /** 第 i 個人（0 是教練）上岸的路線（像素，身體中間的位置）：游到腰深的地方，再走到自己的位置 */
 function ashoreRoute(W: number, i: number): AshoreRoute {
   const { edge, coach } = beachOf(W);
-  return { off: edge * K + SHORE_WALK.waist / SLOPE, slot: (coach + (i ? 3 + i * 13 : 0)) * K + DIVERS[0].waveCarry.w * C / 2 };
+  return { off: edge * K + SHORE_WALK.waist / SLOPE, slot: (coach + (i ? 3 + i * 13 : 0)) * K + COACH.waveCarry.w * C / 2 };
 }
 /** 上船、上岸的動畫演幾秒，之後才跳出結算 */
 export function sceneSecs(res: Result[]): number {
@@ -140,7 +140,7 @@ function drawShoreResult(W: number, H: number, t: number, ts: number, y0: number
   for (let x = 0; x < W; x += 2) { const y = Math.round(landY(x)), dry = y0 + Math.round(dryLine(Math.round(x * K / C)) * C / K); ctx.fillStyle = '#c9b07a'; ctx.fillRect(x, y, 2, H - y); ctx.fillStyle = '#ecdcae'; ctx.fillRect(x, y, 2, Math.max(0, dry - y)); }   // 比水面高的那一層是乾的
   ctx.fillStyle = '#d8f3ff'; for (let x = edge; x < W; x += 4) ctx.fillRect(x, y0 + (Math.floor(x / 4 + t * 3) % 2), 4, 2);
   drawPalm(Math.round(W * 0.03), Math.round(landY(W * 0.03)), 44, 6, t); drawPalm(Math.round(W * 0.4), Math.round(landY(W * 0.4)), 36, -5, t); drawParasol(Math.round(W * 0.3), Math.round(landY(W * 0.3)));   // 熱帶沙灘
-  [{ id: 'c', name: '教練', color: '#ffd400', P: COACH }, ...ashore.map(r => ({ id: r.id, name: r.name, color: COLORS[r.ci], P: DIVERS[r.ci] }))].forEach(({ id, name, color, P }, i) => {
+  [{ id: 'c', name: '教練', color: '#ffd400', P: COACH }, ...ashore.map(r => ({ id: r.id, name: r.name, color: COLORS[r.ci], P: diverOf(r) }))].forEach(({ id, name, color, P }, i) => {
     const p = walkAshore(i, ts, ashoreRoute(W, i)), x = p.x / K, there = p.pose === 'there', first = i === 1; let y = landY(x), top = STAND_H;
     used.add('r' + id);
     if (p.pose === 'swim') { y = y0 + 3; top = 0; swim(P.swim[Math.floor(t * 4) % 2], x, y, true); }
@@ -153,7 +153,7 @@ function drawShoreResult(W: number, H: number, t: number, ts: number, y0: number
   });
   left.forEach((r, j) => {
     const x = edge + 60 + j * 20, y = y0 + 4 + ((Math.floor(t * 2) + j) % 2);
-    swim(DIVERS[r.ci].swim[0], x, y, true); place(label('r' + r.id, r.name + '（沒上岸）', '#ff8a8a'), x, y - 6); used.add('r' + r.id);
+    swim(diverOf(r).swim[0], x, y, true); place(label('r' + r.id, r.name + '（沒上岸）', '#ff8a8a'), x, y - 6); used.add('r' + r.id);
   });
   pruneLabels(used);
 }

@@ -3,7 +3,7 @@ import {
   BOTTOM_T, AIR_START, AIR_MID, AIR_END, DEPLOY_T, STOP_DEPTH, STOP_T, SURF_T, ASCENT_SPEED, SURFACE_Y, ENTRY_T,
   GATHER_GAP, GATHER_WARN, GATHER_T, RING_M, RING_FINE, MID_FINE, MUSTER_MAX, FREE_GRACE, BOARD_M, PXM,
   SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, COACH_SPEED,
-  COLORS, COACH_START_Y, BOAT_X, DECK_Y, DECK_LINE, ENTRY_LAND, ENTRY_GAP, ENTRY_WAIT, COACH_DESCENT, SHORE_LINE, GATHER_AIR, WATER_Y,
+  COLORS, LOOKS, COACH_START_Y, BOAT_X, DECK_Y, DECK_LINE, ENTRY_LAND, ENTRY_GAP, ENTRY_WAIT, COACH_DESCENT, SHORE_LINE, GATHER_AIR, WATER_Y,
 } from '../rules.js';
 import { coachY, coachTargetY, sandY, solidAt, shoreStopX, shoreExitX } from '../terrain.js';
 import { randIn, r1, hash, clamp } from '../util.js';
@@ -119,10 +119,10 @@ export function stepDive(g: Game, dt: number): void {
 export function results(g: Game, roster: Player[]): Result[] {
   const res: Result[] = [];
   for (const d of g.divers.values()) {
-    const p = roster.find(q => q.id === d.id) ?? { name: '?', ci: 0 };
+    const p = roster.find(q => q.id === d.id) ?? { name: '?', ci: 0, look: LOOKS[0] };
     const dist = coachDist(g.coach, d) / PXM, off = !!d.off, out = !auto(d) && dist > BOARD_M;   // 船到的時候不在教練旁邊：沒上船，0 分。斷線的人一定算有上船（規格 10）
     const L = d.log, top = 27 + hash((g.seed * 101 + 7) | 0) * 2, m = (y: number) => r1(Math.max(0, y) / PXM);
-    res.push({ id: d.id, name: p.name, ci: p.ci, score: d.score, final: out ? 0 : d.score, out, off, dist: r1(dist), dex: [...d.dex], log: {
+    res.push({ id: d.id, name: p.name, ci: p.ci, look: p.look ?? LOOKS[0], score: d.score, final: out ? 0 : d.score, out, off, dist: r1(dist), dex: [...d.dex], log: {
       seed: g.seed, night: g.night, time: Math.round(g.time - (d.came?.t ?? 0)), maxDepth: m(L.maxY), avgDepth: m(L.t > 0 ? L.sumY / L.t : 0),
       tempTop: r1(top), tempBottom: r1(top - 2 - hash((g.seed * 211 + 3) | 0) * 2), airIn: d.came?.air ?? AIR_START, airOut: Math.round(g.air),
       touched: L.touched, seen: [...L.seen].filter(k => !L.touched[k]), profile: L.prof.slice(Math.floor(d.came?.t ?? 0)),

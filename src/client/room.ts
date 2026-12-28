@@ -1,18 +1,21 @@
 // 房間畫面：潛店裡六個位子，加入的人走進來組氣瓶（規格第 2 節「房間畫面」）。畫布一個像素是圖的一格，由樣式放大。
-import { COLORS, MAX_PLAYERS } from '../rules.js';
+import { COLORS, LOOKS, Look, MAX_PLAYERS } from '../rules.js';
 import { $ } from './dom.js';
 import { S } from './state.js';
-import { sprite, shade, Sprite } from './sprites.js';
+import { sprite, shade, lookPal, Sprite } from './sprites.js';
+import { DIVER_ART } from './diverart.js';
 import { ROOM_ART as A } from './roomart.js';
 import { roomLayout, gearAt, lookNow, RoomLayout, Seat, MAN, WALL } from './roompath.js';
 
-const INK = '#14141c', SKIN = A.pal.s, STEEL = A.pal.t, LEAD = 1e6;   // LEAD：早就組好了（秒）
-interface Diver { head: Sprite; stand: Sprite; walk: Sprite[]; bcd: Sprite; dark: string }
+const INK = '#14141c', STEEL = A.pal.t, LEAD = 1e6;   // LEAD：早就組好了（秒）
+/** sleeve、hand、skin：袖子、手、臉的顏色；eyes：眼睛在頭的第幾格（眨眼用） */
+interface Diver { head: Sprite; stand: Sprite; walk: Sprite[]; bcd: Sprite; sleeve: string; hand: string; skin: string; eyes: readonly (readonly number[])[] }
 const TANK = sprite(A.tank, A.pal);
-const DIVERS: Diver[] = COLORS.map(c => {
-  const dark = shade(c, 0.7), pal = { ...A.pal, [A.suit[0]]: c, [A.suit[1]]: dark };
-  return { head: sprite(A.head, pal), stand: sprite(A.stand, pal), walk: A.walk.map(r => sprite(r, pal)), bcd: sprite(A.bcd, pal), dark };
-});
+const dressed = (look: Look, c: string): Diver => {
+  const a = DIVER_ART.looks[look].room, pal = lookPal(look, c), of = (rows: readonly string[]): Sprite => sprite(rows, pal);
+  return { head: of(a.head), stand: of(a.stand), walk: a.walk.map(of), bcd: sprite(A.bcd, { ...A.pal, [A.suit[0]]: c, [A.suit[1]]: shade(c, 0.7) }), sleeve: pal[a.sleeve], hand: pal[a.hand], skin: pal.s, eyes: a.eyes };
+};
+const DIVERS = Object.fromEntries(LOOKS.map(k => [k, COLORS.map(c => dressed(k, c))])) as Record<Look, Diver[]>;
 
 const size = { w: 0, h: 0 };   // 上次排版時房間多大（CSS 像素）
 let L: RoomLayout | null = null, g: CanvasRenderingContext2D;
@@ -68,17 +71,17 @@ function line(x0: number, y0: number, x1: number, y1: number, c: string, w = 1, 
 }
 const put = (s: Sprite, x: number, y: number): void => g.drawImage(s.r, Math.round(x), Math.round(y));
 /** 手臂：從肩膀到手，手肘往下垂一點 */
-function arm(sx: number, sy: number, hx: number, hy: number, c: string, bend: number): void {
+function arm(P: Diver, sx: number, sy: number, hx: number, hy: number, bend: number): void {
   const ex = (sx + hx) / 2 - 1, ey = (sy + hy) / 2 + bend;
-  line(sx, sy, ex, ey, c, 3); line(ex, ey, hx, hy, c, 3, 2); box(hx + 1, hy, 3, 3, SKIN);
+  line(sx, sy, ex, ey, P.sleeve, 3); line(ex, ey, hx, hy, P.sleeve, 3, 2); box(hx + 1, hy, 3, 3, P.hand);
 }
 type Pt = readonly [number, number];
 /** 近的手、遠的手：手的位置從人的左邊、腳底算起 */
-const near = (P: Diver, x: number, y: number, h: Pt, bend = 3): void => arm(x + 5, y - 16, x + h[0], y + h[1], P.dark, bend);
-const far = (P: Diver, x: number, y: number, h: Pt): void => arm(x + 11, y - 17, x + h[0], y + h[1], P.dark, 2);
+const near = (P: Diver, x: number, y: number, h: Pt, bend = 3): void => arm(P, x + 5, y - 16, x + h[0], y + h[1], bend);
+const far = (P: Diver, x: number, y: number, h: Pt): void => arm(P, x + 11, y - 17, x + h[0], y + h[1], 2);
 function body(P: Diver, img: Sprite, x: number, y: number, breath: boolean, blink: boolean): void {
   put(img, x, y - MAN.h); put(P.head, x, y - MAN.h + (breath ? 1 : 0));
-  if (blink) box(x + 10, y - MAN.h + 6 + (breath ? 1 : 0), 1, 1, SKIN);
+  if (blink) for (const [ex, ey] of P.eyes) box(x + ex, y - MAN.h + ey + (breath ? 1 : 0), 1, 1, P.skin);
 }
 const second = (x: number, y: number): void => { box(x, y, 4, 4, INK); box(x + 1, y + 1, 2, 2, STEEL); };           // 二級頭
 const octo = (x: number, y: number): void => { box(x, y, 4, 4, A.pal.y); box(x + 1, y + 1, 2, 2, '#a87800'); };      // 備用二級頭（黃色）
@@ -131,7 +134,7 @@ function walkIn(P: Diver, s: Seat, x: number, t: number): void {
   g.save();
   if (s.right) { g.translate(2 * Math.round(x) + MAN.w, 0); g.scale(-1, 1); }   // 圖都朝右：從右邊來的整個人左右相反
   far(P, x, y, [13, -15]); body(P, P.walk[f], x, y, false, false);
-  put(P.bcd, x + 11, y - 21 - f); loose(x + 14, y - 25 - f); arm(x + 5, y - 16, x + 13, y - 13 - f, P.dark, 2);
+  put(P.bcd, x + 11, y - 21 - f); loose(x + 14, y - 25 - f); arm(P, x + 5, y - 16, x + 13, y - 13 - f, 2);
   g.restore();
 }
 /** 站在位子上的人和他的裝備 */
@@ -157,7 +160,7 @@ function assemble(P: Diver, s: Seat, step: Exclude<ReturnType<typeof gearAt>['st
     case 'ok': {
       const j = Math.sin(b * 9) > 0 ? 1 : 0;
       reg(tx, y, false, true); man(); near(P, x, y, [15, -22 - j], 1);
-      box(x + 17, y - 25 - j, 1, 3, SKIN); box(x + 19, y - 26 - j, 1, 4, SKIN); return;
+      box(x + 17, y - 25 - j, 1, 3, P.hand); box(x + 19, y - 26 - j, 1, 4, P.hand); return;
     }
     default:
       if (step === 'gauge' || lookNow(t)) {   // 把殘壓表拿到眼前
@@ -175,7 +178,7 @@ export function drawRoom(nowMs: number): void {
     const s = R.seats[i], p = S.roster.find(q => q.ci === i), at = p && came.get(p.id);
     box(s.x + MAN.tank - 2, s.y, 13, 2, 'rgba(0,0,0,.18)'); put(TANK, s.x + MAN.tank, s.y - TANK.h);
     if (!p || at === undefined) continue;
-    const { step, part, x, b } = gearAt(s, R.W, t - at), P = DIVERS[i];
+    const { step, part, x, b } = gearAt(s, R.W, t - at), P = DIVERS[p.look ?? LOOKS[0]][i];
     if (step === 'walk') { coming.push(() => walkIn(P, s, x, t)); continue; }
     g.globalAlpha = p.off ? 0.45 : 1; assemble(P, s, step, part, b, t, i); g.globalAlpha = 1;   // 斷線的人變淡
   }

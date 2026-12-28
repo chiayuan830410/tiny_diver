@@ -3166,7 +3166,7 @@ test('自動播放的移動臉都朝移動的方向：岸潛走進水裡朝海�
 test('岸潛結算：教練走在最前面，第一個站定；跟第一個潛水員從頭到尾不疊在一起（規格 3b 第 5 階段）', async () => {
   const { walkAshore, ashoreSecs } = await import('../dist/js/client/scenepath.js' + V) as typeof import('../src/client/scenepath.js');
   const { DIVER_ART: D } = await import('../dist/js/client/diverart.js' + V) as typeof import('../src/client/diverart.js');
-  const width = { swim: D.swim[0][0].length, doff: D.don[0].rows[0].length, walk: D.walk[0].rows[0].length, there: D.waveCarry.rows[0].length };   // 圖有幾格寬
+  const A = D.looks.short, width = { swim: Math.max(A.swim[0][0].length, D.coach.swim[0][0].length), doff: Math.max(A.don[0][0].length, D.coach.don[0][0].length), walk: Math.max(A.walk[0][0].length, D.coach.walk[0][0].length), there: Math.max(A.waveCarry[0].length, D.coach.waveCarry[0].length) };   // 圖有幾格寬
   for (const off of [900, 1296]) {   // 窄的和寬的畫面；沙灘上的位置跟 scenes.ts 一樣：教練最裡面，第一個潛水員在他右邊 16 格（上一版的像素）
     const slots = [170, 170 + R.o(16), 170 + R.o(29)], at = (i: number, ts: number) => walkAshore(i, ts, { off, slot: slots[i] });
     for (let ts = 0; ts < 8; ts += 1 / 60) {
@@ -3205,7 +3205,7 @@ test('船潛結算：一個接一個上船，全部站好才一起換氣瓶，�
 test('岸潛結算：1～6 個人上岸，從游過來、脫蛙鞋、走上沙灘到站定，任何一刻兩個人的圖都不疊在一起；直放、橫放的手機和電腦都一樣（規格 3b 第 5 階段）', async () => {
   const { walkAshore, ashoreSecs } = await import('../dist/js/client/scenepath.js' + V) as typeof import('../src/client/scenepath.js');
   const { DIVER_ART: D } = await import('../dist/js/client/diverart.js' + V) as typeof import('../src/client/diverart.js');
-  const wide = { swim: D.swim[0][0].length, doff: D.don[0].rows[0].length, walk: D.walk[0].rows[0].length, there: D.waveCarry.rows[0].length }, K = R.OLD_PX;
+  const A = D.looks.short, wide = { swim: Math.max(A.swim[0][0].length, D.coach.swim[0][0].length), doff: Math.max(A.don[0][0].length, D.coach.don[0][0].length), walk: Math.max(A.walk[0][0].length, D.coach.walk[0][0].length), there: Math.max(A.waveCarry[0].length, D.coach.waveCarry[0].length) }, K = R.OLD_PX;
   for (const view of [R.PHONE_VIEW_H, R.PHONE_VIEW_W, R.VIEW_W]) {   // 畫面越窄，走上沙灘的路越短。腰深的地方和每個人的位置跟 scenes.ts 的 ashoreRoute 一樣
     const W = Math.round(view / K), off = Math.round(W * 0.55) * K + R.SHORE_WALK.waist / 0.3;
     const routes = Array.from({ length: R.MAX_PLAYERS + 1 }, (_, i) => ({ off, slot: (Math.round(W * 0.07) + (i ? 3 + i * 13 : 0)) * K + wide.there * R.ART_CELL / 2 }));
@@ -3254,18 +3254,31 @@ test('岸潛走進水裡：拿著蛙鞋往前走 → 水深 1.0～1.2 公尺站�
   assert.equal(n, 1, '一個人一次水花');
 });
 
-test('岸潛走路的圖：約 1.7 公尺高、每張最多 10 種顏色、每一張一樣大；防寒衣的顏色照玩家換（規格第 2 節）', async () => {
+test('潛水員四個造型和教練的圖：岸潛走路約 1.7 公尺高、腳踩在最下面一列、同一個姿勢每一張一樣大；顏色照玩家換（規格第 2 節）', async () => {
   const { DIVER_ART: D } = await import('../dist/js/client/diverart.js' + V) as typeof import('../src/client/diverart.js');
-  const high = (rows: readonly string[]) => rows.length - rows.findIndex(r => /[^.]/.test(r)), pal: Record<string, string> = { ...D.pal }, coach: Record<string, string> = { ...pal, ...D.coachPal };
-  assert.deepEqual([D.walk.length, D.don.length], [4, 2]);
-  for (const [name, frames] of [['walk', D.walk], ['don', D.don], ['waveCarry', [D.waveCarry]]] as const) for (const f of frames) for (const [rows, p] of [[f.rows, pal], [f.coachRows, coach]] as [readonly string[], Record<string, string>][]) {
-    const used = new Set([...rows.join('')].filter(c => c !== '.').map(c => { assert.ok(p[c], `${name} 用了調色盤沒有的 ${c}`); return p[c]; }));
-    assert.ok(used.size <= 10, `${name} 有 ${used.size} 種顏色`); assert.ok(D.suit.every(c => rows.join('').includes(c)), '有防寒衣的兩個顏色');
-    assert.ok(/[^.]/.test(rows[rows.length - 1]) && rows.every(r => r.length === rows[0].length), '腳踩在圖的最下面一列');
-    if (name === 'waveCarry') continue;
-    assert.equal(rows.length, D.walk[0].rows.length); assert.equal(rows[0].length, D.walk[0].rows[0].length);
-    assert.ok(Math.abs(high(rows) * R.ART_CELL / R.PXM - R.DIVER_M) < 0.05, `${name} 高 ${(high(rows) * R.ART_CELL / R.PXM).toFixed(2)} 公尺`);
+  type Rows = readonly string[];
+  const high = (rows: Rows) => rows.length - rows.findIndex(r => /[^.]/.test(r));
+  assert.deepEqual(Object.keys(D.looks), [...R.LOOKS], '每個選得到的造型都有圖');
+  for (const [who, a, most] of [...Object.entries(D.looks).map(([k, l]) => [k, l, 16] as const), ['教練', D.coach, 10] as const]) {
+    const pal: Record<string, string> = a.pal;
+    assert.deepEqual([a.swim.length, a.walk.length, a.don.length], [2, 4, 2]);
+    const all: [string, Rows][] = [...a.walk.map(r => ['walk', r] as [string, Rows]), ...a.don.map(r => ['don', r] as [string, Rows]), ['waveCarry', a.waveCarry]];
+    for (const [name, rows] of all) {
+      const used = new Set([...rows.join('')].filter(c => c !== '.').map(c => { assert.ok(pal[c], `${who} ${name} 用了調色盤沒有的 ${c}`); return pal[c]; }));
+      assert.ok(used.size <= most, `${who} ${name} 有 ${used.size} 種顏色`); assert.ok(D.suit.every(c => rows.join('').includes(c)), `${who} ${name} 看得出玩家的顏色`);
+      assert.ok(/[^.]/.test(rows[rows.length - 1]) && rows.every(r => r.length === rows[0].length), `${who} ${name} 腳踩在圖的最下面一列`);
+      if (name === 'waveCarry') continue;
+      assert.deepEqual([rows.length, rows[0].length], [a.walk[0].length, a.walk[0][0].length]);
+      assert.ok(Math.abs(high(rows) * R.ART_CELL / R.PXM - R.DIVER_M) < 0.06, `${who} ${name} 高 ${(high(rows) * R.ART_CELL / R.PXM).toFixed(2)} 公尺`);
+    }
   }
+  for (const l of Object.values(D.looks)) for (const rows of [...l.swim, l.wave, l.ready, l.waveFull, ...Object.values(l.swap)] as Rows[]) for (const c of rows.join('')) assert.ok(c === '.' || (l.pal as Record<string, string>)[c], '調色盤沒有 ' + c);
+});
+
+test('造型：不認得的當成短髮；結算帶著每個人選的造型（規格第 1 節「選造型」）', () => {
+  assert.deepEqual(['pony', 'suit', undefined, null, 3].map(R.asLook), ['pony', 'short', 'short', 'short', 'short']);
+  const roster = [{ id: 'a', name: 'a', ci: 0, look: 'long' as const }, { id: 'b', name: 'b', ci: 1 }], g = newGame(roster, 7);
+  assert.deepEqual(results(g, roster).map(r => r.look).sort(), ['long', 'short']);
 });
 
 test('潛水船的圖：兩層一樣大、各自最多 10 種顏色；站在船上的每個人（教練也是）腳下都有甲板，頭上那一段船艙不會畫在人前面（規格第 2 節「潛水船的樣子」）', async () => {

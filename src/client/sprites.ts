@@ -1,6 +1,6 @@
 // 把用字串畫的圖轉成小畫布（左右各一張）。畫布是「一格一個像素」的大小，畫到畫面上時再放大（生物、潛水員是 ART_CELL 倍），不存放大後的圖：大翅鯨放大後一張要兩百萬個像素。
 import { SPECIES, Undulate, Swimming } from '../species.js';
-import { COLORS, WADE_ART, SEA_ART } from '../rules.js';
+import { COLORS, LOOKS, Look, WADE_ART, SEA_ART } from '../rules.js';
 import { SEA_COLORS } from './seascape.js';
 import { DIVER_ART as D } from './diverart.js';
 import { BOAT_ART } from './boatart.js';
@@ -103,14 +103,16 @@ export function rounded(s: Sprite, U: Swimming, cycles: number, k: number, b: Be
 
 /* ---------- 潛水員和教練 ---------- */
 export const shade = (hex: string, f: number) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * f).toString(16).padStart(2, '0')).join('');
-export type SwapPose = keyof typeof D.swap;
-/** 每一個換氣瓶的姿勢各做一份 */
-const perSwap = <T>(f: (k: SwapPose) => T): Record<SwapPose, T> => ({ grip: f('grip'), back: f('back'), hold: f('hold'), down: f('down') });
-/** 一個人的全部姿勢：swim 游泳兩格、wave 站著揮手（在船上等）、ready 準備下水（從船上跨出去）；岸潛的（穿防滑鞋）：waveCarry 拿著蛙鞋揮手、walk 拿著蛙鞋走路四格、don 站著穿蛙鞋兩格；船潛結算的：swap 換氣瓶（沒背氣瓶）、waveFull 背著滿的氣瓶揮手 */
-export interface Person { swim: [Sprite, Sprite]; wave: Sprite; ready: Sprite; waveCarry: Sprite; walk: Sprite[]; don: Sprite[]; swap: Record<SwapPose, Sprite>; waveFull: Sprite }
-const person = (pal: Record<string, string>, coach: boolean): Person => {
-  const swim = coach ? D.coachSwim : D.swim, of = (p: { rows: readonly string[]; coachRows: readonly string[] }): Sprite => sprite(coach ? p.coachRows : p.rows, pal);
-  return { swim: [sprite(swim[0], pal), sprite(swim[1], pal)], wave: of(D.wave), ready: of(D.ready), waveCarry: of(D.waveCarry), walk: D.walk.map(of), don: D.don.map(of), swap: perSwap(k => of(D.swap[k])), waveFull: of(D.waveFull) };
+export type SwapPose = keyof typeof D.looks.short.swap;
+/** 潛水員和教練都有的姿勢：swim 游泳兩格、wave 站著揮手（在船上等）、ready 準備下水（從船上跨出去）；岸潛的（穿防滑鞋）：waveCarry 拿著蛙鞋揮手、walk 拿著蛙鞋走路四格、don 站著穿蛙鞋兩格 */
+export interface Person { swim: [Sprite, Sprite]; wave: Sprite; ready: Sprite; waveCarry: Sprite; walk: Sprite[]; don: Sprite[] }
+/** 潛水員另外有的：swap 換氣瓶（沒背氣瓶）、waveFull 背著滿的氣瓶揮手、hand 伸出去的手的顏色 */
+export interface Diver extends Person { swap: Record<SwapPose, Sprite>; waveFull: Sprite; hand: string }
+type Rows = readonly string[];
+interface PersonArt { swim: readonly [Rows, Rows]; wave: Rows; ready: Rows; waveCarry: Rows; walk: readonly Rows[]; don: readonly Rows[] }
+const person = (a: PersonArt, pal: Record<string, string>): Person => {
+  const of = (rows: Rows): Sprite => sprite(rows, pal);
+  return { swim: [of(a.swim[0]), of(a.swim[1])], wave: of(a.wave), ready: of(a.ready), waveCarry: of(a.waveCarry), walk: a.walk.map(of), don: a.don.map(of) };
 };
 const wet = document.createElement('canvas');
 /** 站在水裡的人：第 line 列以下蓋上一層海水的顏色，水面那一格是亮的。回傳的畫布下一次呼叫就會被改掉，要馬上畫 */
@@ -122,15 +124,29 @@ export function waded(img: HTMLCanvasElement, line: number, night: boolean): HTM
   x.fillStyle = WADE_ART.line; x.fillRect(0, line, wet.width, 1);
   return wet;
 }
-/** 防寒衣照玩家的顏色：亮面是那個顏色，陰影是它的六成亮 */
-export const DIVERS: Person[] = COLORS.map(c => person({ ...D.pal, [D.suit[0]]: c, [D.suit[1]]: shade(c, 0.6) }, false));
-export const COACH: Person = person({ ...D.pal, ...D.coachPal }, true);
+/** 身上穿的顏色：玩家的橘色跟皮膚太接近，泳裝遠看分不出有沒有穿，換深一點的橘 */
+export const worn = (c: string): string => (c === '#ffb347' ? '#ff8a1c' : c);
+/** 每個造型的調色盤：衣服和蛙鞋照玩家的顏色，陰影是它的 0.68 倍亮 */
+export const lookPal = (look: Look, c: string): Record<string, string> => ({ ...D.looks[look].pal, [D.suit[0]]: worn(c), [D.suit[1]]: shade(worn(c), 0.68) });
+const diver = (look: Look, c: string): Diver => {
+  const a = D.looks[look], pal = lookPal(look, c), of = (rows: Rows): Sprite => sprite(rows, pal);
+  return { ...person(a, pal), swap: { grip: of(a.swap.grip), back: of(a.swap.back), hold: of(a.swap.hold), down: of(a.swap.down) }, waveFull: of(a.waveFull), hand: pal[a.room.hand] };
+};
+/** 用到才做，做過的留著：四個造型乘六個顏色，大部分的組合一局裡不會出現 */
+const divers = new Map<string, Diver>();
+/** 這個人的圖：照他選的造型和顏色。沒寫造型的是舊網頁當房主，當成第一個 */
+export function diverOf(p?: { ci: number; look?: Look }): Diver {
+  const look = p?.look ?? LOOKS[0], ci = p?.ci ?? 0, key = look + ci;
+  let d = divers.get(key); if (!d) divers.set(key, d = diver(look, COLORS[ci]));
+  return d;
+}
+export const COACH: Person = person(D.coach, D.coach.pal);
 /** 換氣瓶時拿在手上、背在背上的氣瓶：用完的、滿的 */
-export const TANK = { used: sprite(D.tank.used, D.pal), full: sprite(D.tank.full, D.pal) };
+export const TANK = { used: sprite(D.tank.used, D.tank.pal), full: sprite(D.tank.full, D.tank.pal) };
 export const CROWN = sprite(D.crown.rows, D.crown.pal);
-export const BUBBLES = sprite(D.bubbles.rows, D.pal);
-/** 疊在游泳的圖上的東西放在哪（左上角相對身體左上角的格數）；站著時皇冠的位置跟著姿勢 */
-export const AT = { crown: D.crown.at, crownWave: D.wave.crownAt, crownReady: D.ready.crownAt, crownSwap: perSwap((k): readonly number[] => D.swap[k].crownAt), bubbles: D.bubbles.at, bubblesCrown: D.bubbles.atCrown };
+export const BUBBLES = sprite(D.bubbles.rows, D.bubbles.pal);
+/** 疊在圖上的東西放在哪（左上角相對身體左上角的格數）：皇冠站著和蹲著不一樣高 */
+export const AT = { crown: D.crown.at.stand, crownDown: D.crown.at.down, bubbles: D.bubbles.at };
 /** 硨磲貝闔起來的樣子（還沒照新的畫風重畫；一格的大小跟生物的圖一樣） */
 export const CLAM_SHUT = sprite(['..........', '..........', '.sssssss..', 'sssssssss.', '.sssssss..', '..sssss...'], { s: '#cfc8b8' });
 
