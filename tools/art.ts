@@ -1,9 +1,10 @@
 // 把畫好的圖整理成遊戲載入的資料。執行：npm run art（換了 tools/art/ 裡的圖，或改了 tools/looks/looks.json 之後要重跑）
 //   tools/art/creatures/<key>.json  每一種生物的圖（一種一個檔，可以有好幾個樣子；欄位說明在同一個資料夾的 README.md）
 //   tools/art/diver3.json、stand2.json、walk.json  潛水員和教練：游泳兩格、站姿兩個、岸潛走路和穿蛙鞋、皇冠、泡泡
+//   tools/art/boat.json    船潛的潛水船（人後面、人前面兩層）
 //   research/looks-nature/looks-table.json  查證整理好的樣子表：每個樣子是哪一類、什麼時候出現、佔多少（規格 8.5）
 //   → tools/looks/looks.json  遊戲實際用的那一份（這個工具產生的，不要手改）
-// 產生 src/art.ts（生物）和 src/client/diverart.ts（潛水員）。兩個檔都不要手改。
+// 產生 src/art.ts（生物）、src/client/diverart.ts（潛水員）和 src/client/boatart.ts（船）。三個檔都不要手改。
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 type Rows = string[];
@@ -90,6 +91,17 @@ writeFileSync('src/client/diverart.ts', `// 由 tools/art.ts 產生（npm run ar
 // 岸潛的（腳上是防滑鞋）：waveCarry 拿著蛙鞋揮手（在岸上等）；walk 拿著蛙鞋走路四格；don 站著穿蛙鞋兩格；crown、bubbles 疊在游泳的圖上（at：左上角相對身體左上角的格數）。
 // suit 是防寒衣的兩個字（亮面、陰影），照玩家的顏色換；教練用 coachPal 蓋過 pal。
 export const DIVER_ART = ${JSON.stringify(diver)} as const;
+`);
+
+// ---- 潛水船
+const { note: _, ...boat } = JSON.parse(readFileSync('tools/art/boat.json', 'utf8'));
+for (const k of ['back', 'front']) check('boat', k, boat[k], boat.pal);
+check('boat', 'name', boat.name.rows, boat.pal);
+if (boat.back.length !== boat.front.length || boat.back[0].length !== boat.front[0].length) throw new Error('boat：兩層要一樣大');
+writeFileSync('src/client/boatart.ts', `// 由 tools/art.ts 產生（npm run art），不要手改。船潛的潛水船（一個字一格，船頭朝左）：
+// back 畫在人後面、front 畫在人前面；at：BOAT_X 和水面在圖的第幾格；deck：甲板的上緣在第幾列；lamp：船艙的燈在哪一格；
+// name：船頭的船名（at：左上角在第幾格），船頭朝右時圖左右相反、字照樣正著寫。
+export const BOAT_ART = ${JSON.stringify(boat)} as const;
 `);
 console.log(`art：${species.length} 種、${species.reduce((n, s) => n + s.looks.length, 0)} 個樣子`);
 if (unmatched.length) console.log(`樣子表和圖對不上的 ${unmatched.length} 個（圖有、表上沒有的只在沒有比例時不出現）：${unmatched.join('、')}`);

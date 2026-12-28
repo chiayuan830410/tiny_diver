@@ -1,7 +1,7 @@
 // 還沒照新的解析度重畫的圖（規格第 2 節「還沒照新解析度重畫的」）：天空、小地形、大地形、船、岸上的風景、夜潛的光。
 // 這些還是上一版的畫法，在一張「上一版解析度」的小畫布上畫（這個檔和 landmarks.ts 裡的座標都是上一版的像素），再放大 OLD_PX 倍貼到畫面上，不做平滑。
 // 哪一樣重畫好了，就從這裡搬出去、改成直接畫在畫面上。
-import { OLD_PX, SAND_Y, CELL, VIS_R, VIS_ANG, SURF_T, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT, BOAT_X, COACH_HW, COACH_HH, DIVER_HW, CAM, LEAP_CAM } from '../rules.js';
+import { OLD_PX, SAND_Y, CELL, VIS_R, VIS_ANG, SURF_T, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT, BOAT_MID, BOAT_HW, BOAT_LAMP, PICKUP, COACH_HW, COACH_HH, DIVER_HW, CAM, LEAP_CAM } from '../rules.js';
 import { gh, GCOL, feature, sandY } from '../terrain.js';
 import { walkIn, coachWalkIn, walkInPose, WalkPose } from '../sim/shorewalk.js';
 import { hash } from '../util.js';
@@ -37,7 +37,7 @@ export const coachStanding = (): boolean => S.seed < 0 ? !!coachWading() : S.ph 
 /** 還站著：在甲板上，或岸潛還沒開始游（在沙灘上、走進水裡、穿蛙鞋） */
 export const standing = (d: ViewDiver): boolean => S.seed < 0 ? (wading(d)?.pose ?? 'swim') !== 'swim' : d.state === 2 && d.ry < 2 * K;
 /** 來接人的船現在在哪（船的左邊） */
-export const pickupX = (): number => Math.round(S.coach.rx / K + 26 + S.sl / SURF_T * 230);
+export const pickupX = (): number => Math.round(S.coach.rx + PICKUP.ahead + S.sl / SURF_T * PICKUP.from);
 
 /* ---------- 小畫布 ---------- */
 const layers: HTMLCanvasElement[] = [];
@@ -91,8 +91,8 @@ export function drawNight(cx: number, cy: number, t: number): void {
     glow(HUT.x + 26 - cx, standO(HUT.x, HUT.w) - 9 - cy, 18, 0.8);
   }   // 營火、火把、小屋的窗
   else {
-    if (S.ph <= PH.BOTTOM) glow(BOAT_X / K - cx, -cy - 4, 54);                                              // 出發的船上的燈
-    if (S.ph === PH.BOAT) glow(pickupX() + 34 - cx, -cy - 4, 54);   // 來接人的船
+    if (S.ph <= PH.BOTTOM) glow(BOAT_MID / K - cx, -cy - BOAT_LAMP.up / K, BOAT_LAMP.r / K);                                              // 出發的船上的燈
+    if (S.ph === PH.BOAT) glow((pickupX() + BOAT_HW) / K - cx, -cy - BOAT_LAMP.up / K, BOAT_LAMP.r / K);   // 來接人的船
   }
   n.globalCompositeOperation = 'source-over';
   if (cy < 0) {   // 夜空：月亮和星星（畫在黑的那一層上面）
@@ -151,13 +151,6 @@ export function drawGrowth(cx: number, cy: number, t: number): void {
     else if (F.k === 'eels') { ctx.fillStyle = '#b39a66'; for (let j = 0; j < 5; j++) ctx.fillRect(x - 2 + j * 6, y + 2 + (j % 2), 4, 1); }
     else if (F.k === 'coral') { const hh = F.hgt; ctx.fillStyle = F.v < 0.5 ? '#ff6f91' : '#ffa64d'; ctx.fillRect(x + 4, y - hh, 2, hh); ctx.fillRect(x + 1, y - hh + 3, 2, hh - 5); ctx.fillRect(x + 7, y - hh + 2, 2, hh - 4); ctx.fillRect(x + 1, y - 4, 8, 2); }
   }
-}
-
-export function drawBoatAt(bx: number, by: number, bob: number, wake: boolean, t: number): void {
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(bx + 34, by - 15 + bob, 18, 8); ctx.fillStyle = '#7fd0ff'; ctx.fillRect(bx + 36, by - 13 + bob, 5, 3); ctx.fillRect(bx + 43, by - 13 + bob, 5, 3);
-  ctx.fillStyle = '#e23b3b'; ctx.fillRect(bx + 53, by - 19 + bob, 1, 12); ctx.fillRect(bx + 54, by - 19 + bob, 5, 3);
-  ctx.fillStyle = '#f5f5f5'; ctx.fillRect(bx, by - 4 + bob, 64, 2); ctx.fillStyle = '#1f5c99'; ctx.fillRect(bx + 2, by - 2 + bob, 60, 4); ctx.fillRect(bx + 4, by + 2 + bob, 56, 2);
-  if (wake) { ctx.fillStyle = '#ffffffc0'; for (let j = 0; j < 5; j++) ctx.fillRect(bx + 64 + j * 5, by - 1 + ((Math.floor(t * 8) + j) % 2), 3, 1); }
 }
 
 /** 椰子樹：(sx, gy) 是樹根在畫面上的位置，h 高度，lean 樹頂往哪邊歪幾格。葉子隨風擺 */
