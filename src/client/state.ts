@@ -7,7 +7,7 @@ import { Splash, splashFrom, Ripple, waveFrom, Blast } from '../sim/impact.js';
 import { blastFrom } from '../sim/surfacing.js';
 import { Turn, followTurn } from '../sim/turn.js';
 import { SPECIES } from '../species.js';
-import { BUDDY_FIN, dexNum } from '../items.js';
+import { BUDDY_FIN } from '../items.js';
 import { reconcile } from './predict.js';
 import { Heard, hear, hostOffset } from './clock.js';
 import { Leap, leapFrom, Lift } from './leapcam.js';
@@ -155,7 +155,7 @@ export function applyEvents(ev: GEvent[]): void {
     if (kind === 'w') { S.leaps.push(leapFrom(e, SPECIES)); if (S.guest) S.blasts.push(blastFrom(e, SPECIES)); continue; }   // 有生物起跳：鏡頭要不要往上移；落水的時候推自己
     if (kind === 'n') { S.pops.push({ x, y, txt: '130 bar，回頭！', col: '#ffe14d', age: 0 }); S.turnAt = now; sfx.bell(); continue; }   // 岸潛：折返的提示
     if (kind === 'b') { S.blows.push({ id: +who, x, y, sp: +e[4], form: +e[6], dir: +e[5] || 1, at: Math.max(S.hostOff === null ? 0 : +e[7], fishClock(now)), age: -Infinity }); continue; }   // 鯨豚換氣噴出的水氣（沒有聲音）。房主太慢、估的時鐘跑到前面時，從收到那一刻開始噴
-    if (kind === 'p') { S.pops.push({ x, y, txt: `No.${dexNum(BUDDY_FIN.no)} ${BUDDY_FIN.name} +${fmt(+e[4])}`, col: '#ffe14d', age: 0 }); if (mine) sfx.coin(true); continue; }   // 蛙鞋穿回去了
+    if (kind === 'p') { S.pops.push({ x, y, txt: `${BUDDY_FIN.name} +${fmt(+e[4])}`, col: '#ffe14d', age: 0 }); if (mine) sfx.coin(true); continue; }   // 蛙鞋穿回去了
     if (kind === 'v') { S.pops.push({ x, y, txt: `${e[5] ? '全隊' : ''}賺到 ${fmt(+e[4] * DPV_SCORE)}！水推 ${DPV_T} 秒`, col: '#7dff7d', age: 0 }); if (mine) sfx.dpv(); continue; }
     if (kind === 'f') {
       const why = FINE_TXT[+e[5]];
