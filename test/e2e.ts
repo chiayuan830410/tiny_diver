@@ -33,6 +33,8 @@ async function open(name: string, viewport: ViewportSize) {
   pg.on('response', r => { if (r.status() >= 400 && !r.url().includes('favicon')) errors.push(name + ': ' + r.status() + ' ' + r.url()); });
   return pg;
 }
+/** 停住一個網頁（像瀏覽器當掉、手機切到別的 App）；回傳的函式讓它醒來 */
+const stop = async (p: Awaited<ReturnType<typeof open>>) => { const c = await p.context().newCDPSession(p); await c.send('Debugger.enable'); await c.send('Debugger.pause'); return async () => { await c.send('Debugger.disable'); await c.detach(); }; };
 try {
   const host = await open('host', { width: 960, height: 540 }), guest = await open('guest', { width: 740, height: 360 });
   await host.goto(URL0); await host.fill('#inName', '房主'); await host.click('#btnHost');
@@ -479,6 +481,41 @@ try {
     await Promise.all([freeze([g], 14), h.waitForFunction(() => __dtg.HOST.g.divers.size === 1, null, { timeout: 13000 }).catch(() => {})]);
     check('加入的人停住、8～10 秒沒有消息，房主把他移出這一局', await h.evaluate(() => __dtg.HOST.g.divers.size) === 1);
     await h.context().close(); await g.context().close();
+  }
+  // ---- 房主突然不見（規格第 1 節）：沒有斷線通知，加入的人要自己發現 ----
+  {
+    const start = async (h: typeof host, g: typeof host) => {
+      await h.goto(URL0); await h.fill('#inName', '不見主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+      await g.goto(URL0); await g.fill('#inName', '等人客'); await g.fill('#inCode', (await h.textContent('#lobbyCode'))!.trim()); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+    };
+    /** 等到加入的人看到某個字；回傳等了幾毫秒，沒看到回傳 Infinity */
+    const until = async (g: typeof host, id: string, want: string, ms: number) => { const t = Date.now(); return g.waitForFunction(([id, w]) => { const e = document.getElementById(id)!; return e.textContent!.includes(w) && !!e.offsetParent; }, [id, want], { timeout: ms }).then(() => Date.now() - t, () => Infinity); };
+    const GONE = '房主沒有回應', LOST = '與房主的連線中斷';
+    const h = await open('goneHost', { width: 800, height: 450 }), g = await open('goneGuest', { width: 800, height: 450 });
+    await start(h, g);
+    let wake = await stop(h);
+    const t1 = await until(g, 'lobbyMsg', GONE, 15000); await g.waitForTimeout(4000);
+    check('房主在房間停住：3 秒後寫出房主沒有回應，一直不趕人', t1 > 2500 && t1 < 15000 && await g.isVisible('#scrLobby') && await g.isVisible('#btnLeave'), String(t1));
+    await wake();
+    check('　房主回來：換回等房主開始', await until(g, 'lobbyMsg', '等房主開始', 10000) < 10000, (await g.textContent('#lobbyMsg'))!);
+    await h.click('#btnStart'); await g.waitForFunction(() => __dtg.S.on && __dtg.S.snapN > 0, null, { timeout: 9000 });
+    wake = await stop(h);
+    const t2 = await until(g, 'banner', GONE, 15000); await wake();
+    const n = await g.evaluate(() => __dtg.S.snapN), on = await g.waitForFunction(n => __dtg.S.snapN > n + 5 && !document.getElementById('banner')!.textContent!.includes('房主沒有回應'), n, { timeout: 10000 }).then(() => true, () => false);
+    check('潛水中房主停住 3 秒：上方寫出房主沒有回應；他回來就接著潛', t2 < 15000 && on && await g.evaluate(() => __dtg.S.on), JSON.stringify([t2, on]));
+    wake = await stop(h);
+    const t3 = await until(g, 'menuMsg', LOST, 20000);
+    check('潛水中房主一直沒回來：5 秒後回到主選單寫出原因，房間碼還填著', t3 > 4500 && t3 < 20000 && await g.isVisible('#btnJoin') && (await g.inputValue('#inCode')).length === 4, String(t3));
+    await wake(); await h.context().close();
+    // 房主的瀏覽器在倒數時被強制結束（另外開一個瀏覽器，才殺得掉）
+    const own = await chromium.launchServer({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-features=WebRtcHideLocalIpsWithMdns'] });
+    const dying = await (await (await chromium.connect(own.wsEndpoint())).newContext()).newPage();
+    await start(dying, g); await dying.click('#btnStart'); await g.waitForSelector('#countN', { state: 'visible', timeout: 5000 });
+    await own.kill();
+    const t4 = await until(g, 'menuMsg', LOST, 20000);
+    check('倒數中房主的瀏覽器被強制結束：加入的人回到主選單，不會停在倒數', t4 < 20000 && await g.isVisible('#btnJoin'), String(t4));
+    await g.context().close();
+    console.log(`     （房間 ${t1}、潛水 ${t2} 毫秒後看到提示；潛水 ${t3}、倒數 ${t4} 毫秒後回主選單）`);
   }
   // ---- 電腦版的開始、房間、結算：左右兩欄（規格第 2 節） ----
   const w = await open('desktop', { width: 1440, height: 810 });

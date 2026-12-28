@@ -48,6 +48,7 @@ export const S = {
   hostOff: null as number | null,   // 房主的遊戲時間（毫秒）減掉這邊的時鐘；加入的人收到帶時間的快照才有，房主自己是 null
   heard: [] as Heard,        // 估 hostOff 用的：最近收到的快照（clock.ts）
   snapN: -1,                 // 已經收到的最新快照編號（比它舊的丟掉）
+  hostGone: false,           // 加入的人：房主好幾秒沒消息了（規格 1「房主突然不見」）
   guest: false,              // 自己是加入的人（不是房主）：自己的潛水員本地先動
   lagMs: 120,                // 房主的畫面比自己的操作晚多久（毫秒；net.ts 量出來的）
   net: { rtt: 0, hz: 0, gap: 0, lost: 0, late: 0, kb: 0, fast: false, n: 0, buf: 0, tick: 0, fps: 0, frames: 0, route: '', wire: 0, skip: 0 },   // 連線診斷（hud.ts 顯示）

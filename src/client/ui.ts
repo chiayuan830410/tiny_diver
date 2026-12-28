@@ -27,6 +27,10 @@ export function showScreen(id: Screen): void {
 }
 export const menuMsg = (t: string) => { $('menuMsg').textContent = t; };
 export const lobbyMsg = (t: string) => { $('lobbyMsg').textContent = t; };
+export const HOST_GONE_TXT = '房主沒有回應，等他回來…';
+let waiting = '';
+/** 加入的人在房間、結算等房主的那一行字。房主沒回應的時候先寫原因，回來了（不帶字再叫一次）換回原本的 */
+export function waitMsg(text = waiting): void { waiting = text; $('lobbyMsg').textContent = $('resMsg').textContent = S.hostGone ? HOST_GONE_TXT : text; }
 export const inMenu = () => !$('scrMenu').classList.contains('hidden');
 
 /* ---------- 開局倒數的像素數字 ---------- */
@@ -99,7 +103,7 @@ export function showLobby(code: string, isHost: boolean): void {
   $('count').classList.toggle('hidden', !counting);
   if (S.cd !== countShown) { countShown = S.cd; if (counting) drawCount(S.cd); }
   $('btnStart').classList.toggle('hidden', !isHost || counting);
-  lobbyMsg(isHost ? `${S.roster.length} 人，最多 ${MAX_PLAYERS} 人。一個人也可以開始。` : '等房主開始');
+  if (isHost) lobbyMsg(`${S.roster.length} 人，最多 ${MAX_PLAYERS} 人。一個人也可以開始。`); else waitMsg('等房主開始');
 }
 
 /** 開始潛水：清掉上一局的畫面狀態，切到遊戲畫面 */
@@ -289,7 +293,7 @@ export function showResults(res: Result[], isHost: boolean, code: string): void 
   const mine = res.find(r => r.id === S.myId);
   renderDex(mine?.dex ?? []); renderLog(mine, res); showResultPage(0);
   $('btnAgain').classList.toggle('hidden', !isHost);
-  $('resMsg').textContent = isHost ? '' : '等房主開下一局';
+  if (isHost) $('resMsg').textContent = ''; else waitMsg('等房主開下一局');
   $('resRoom').classList.toggle('hidden', !code); $('resCode').textContent = code;   // 單機沒有房間
   showJoined();
 }

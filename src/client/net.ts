@@ -1,5 +1,5 @@
 // 連線（PeerJS／WebRTC）。房主的瀏覽器負責跑遊戲規則，其他人只送自己的操作、收畫面快照。
-import { MAX_PLAYERS, NAME_MAX, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, HB_MS, HB_MISS, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT } from '../rules.js';
+import { MAX_PLAYERS, NAME_MAX, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, HB_MS, HB_MISS, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT, HOST_GONE_MS, HOST_WAIT_MS, HOST_CHECK_MS, AWAKE_MAX_MS } from '../rules.js';
 import { clamp, r1 } from '../util.js';
 import { Game, GEvent } from '../sim/types.js';
 import { newGame, stepGame, randomWay } from '../sim/game.js';
@@ -12,7 +12,7 @@ import { split, joiner } from './chunks.js';
 import { getInput } from './input.js';
 import { sfx } from './audio.js';
 import { RES } from './scenes.js';
-import { showLobby, showCount, showResults, showJoined, showScreen, startRender, menuMsg, lobbyMsg, inMenu } from './ui.js';
+import { showLobby, showCount, showResults, showJoined, showScreen, startRender, menuMsg, lobbyMsg, waitMsg, inMenu } from './ui.js';
 
 declare const Peer: any;   // js/peerjs.min.js 用一般 <script> 載入
 type Conn = any;
@@ -54,7 +54,7 @@ export function closeNet(): void {
   clearInterval(HOST.timer); HOST.timer = 0; HOST.g = null; S.on = false;
   clearTimeout(HOST.cd); HOST.cd = 0; S.cd = 0;
   try { NET.peer?.destroy(); } catch (e) { /* 已經關了 */ }
-  NET.peer = null; NET.conn = null; NET.fast = null; NET.conns.clear(); NET.fasts.clear(); S.guest = false; NET.isHost = false; NET.solo = false; NET.code = '';
+  NET.peer = null; NET.conn = null; NET.fast = null; NET.conns.clear(); NET.fasts.clear(); S.guest = false; S.hostGone = false; NET.isHost = false; NET.solo = false; NET.code = '';
 }
 /** 從可靠通道送給所有人；太大的切成幾段（PeerJS 一則訊息有上限） */
 function broadcast(msg: unknown): void { const parts = split(msg); for (const c of NET.conns.values()) if (c.open) { try { for (const p of parts) c.send(p); } catch (e) { /* 斷線的下次心跳會清掉 */ } } }
@@ -193,9 +193,19 @@ export function joinRoom(code: string): void {
   menuMsg('連線中…');
   if (typeof Peer === 'undefined') { menuMsg('連線元件載入失敗'); return; }
   const peer = NET.peer = new Peer(peerOpts());
-  let ok = false;
+  let ok = false, quiet = 0, looked = performance.now();   // quiet：幾毫秒沒聽到房主
+  /** 房主不見了、回來了 */
+  const setGone = (gone: boolean): void => { if (S.hostGone !== gone) { S.hostGone = gone; waitMsg(); } };
   const fail = (txt: string) => { if (NET.peer !== peer) return; closeNet(); showScreen('scrMenu'); menuMsg(txt); };
   const timeout = setTimeout(() => { if (!ok) fail('連不上房間，請確認房間碼，或換個網路再試'); }, 15000);
+  const watch = setInterval(() => {   // 房主當掉、沒網路時不會有斷線通知，要自己看（規格 1「房主突然不見」）
+    if (NET.peer !== peer) return clearInterval(watch);
+    const now = performance.now();
+    quiet += Math.min(now - looked, AWAKE_MAX_MS); looked = now;
+    if (!ok || quiet < HOST_GONE_MS) return;
+    setGone(true);
+    if (quiet >= HOST_GONE_MS + HOST_WAIT_MS && (S.on || S.cd > 0)) fail('與房主的連線中斷');
+  }, HOST_CHECK_MS);
   peer.once('open', (id: string) => {   // 只有第一次：斷線自動重連再來一次的話，會跟房主多開一組連線（規格 1「跟配對伺服器斷線」）
     S.myId = id; S.guest = true;
     const conn = NET.conn = peer.connect(PEER_PREFIX + code, { reliable: true, serialization: 'json' });
@@ -206,12 +216,13 @@ export function joinRoom(code: string): void {
     });
     const whole = joiner();
     const onData = (m: any): void => {
+      quiet = 0; setGone(false);
       m = whole(m);   // 分段的訊息：收齊才處理
       if (!m || typeof m !== 'object') return;
       if (m.t === 'lobby') {
         ok = true; clearTimeout(timeout); S.roster = m.players; S.myId = m.you; NET.code = m.code;
         if (RES.on) showJoined();
-        else if (!S.on) { showLobby(NET.code, false); lobbyMsg(m.busy ? '遊戲進行中，下一局加入' : m.res ? '大家在看結算，等房主開下一局' : '等房主開始'); }
+        else if (!S.on) { showLobby(NET.code, false); waitMsg(m.busy ? '遊戲進行中，下一局加入' : m.res ? '大家在看結算，等房主開下一局' : '等房主開始'); }
       }
       else if (m.t === 'cd') { S.roster = m.players; showCount(m.n, NET.code, false); }
       else if (m.t === 'start') { S.roster = m.players; startRender(); sfx.go(); }
