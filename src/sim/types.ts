@@ -2,6 +2,7 @@
 
 import type { Blast } from './impact.js';
 import type { Turn } from './turn.js';
+import type { Look } from '../rules.js';
 
 /** 生物同一時間只會在一個狀態 */
 export type CState =
@@ -195,6 +196,6 @@ export interface Game {
   noSpawn: boolean;        // 測試用：不自動生成生物
 }
 
-/** 房間名單上的一個人。host：開房的人；off：斷線了，位子還留著 */
-export interface Player { id: string; name: string; ci: number; host?: boolean; off?: boolean }
-export interface Result { id: string; name: string; ci: number; score: number; final: number; out: boolean; off: boolean; dist: number; dex: string[]; log: LogOut }
+/** 房間名單上的一個人。look：造型，沒寫就當成第一個（舊網頁當房主時不會送）；host：開房的人；off：斷線了，位子還留著 */
+export interface Player { id: string; name: string; ci: number; look?: Look; host?: boolean; off?: boolean }
+export interface Result { id: string; name: string; ci: number; look?: Look; score: number; final: number; out: boolean; off: boolean; dist: number; dex: string[]; log: LogOut }

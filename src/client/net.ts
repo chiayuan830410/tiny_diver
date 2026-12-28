@@ -1,5 +1,5 @@
 // 連線（PeerJS／WebRTC）。房主的瀏覽器負責跑遊戲規則，其他人只送自己的操作、收畫面快照。
-import { MAX_PLAYERS, NAME_MAX, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, HB_MS, HB_MISS, INPUT_STALE_S, GONE_S, ASK_MS, NET_PROTO, PXM, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT, HOST_GONE_MS, HOST_WAIT_MS, HOST_CHECK_MS, AWAKE_MAX_MS } from '../rules.js';
+import { asLook, Look, MAX_PLAYERS, NAME_MAX, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, HB_MS, HB_MISS, INPUT_STALE_S, GONE_S, ASK_MS, NET_PROTO, PXM, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT, HOST_GONE_MS, HOST_WAIT_MS, HOST_CHECK_MS, AWAKE_MAX_MS } from '../rules.js';
 import { clamp, r1 } from '../util.js';
 import { Game, GEvent, Player, Result } from '../sim/types.js';
 import { newGame, stepGame, randomWay } from '../sim/game.js';
@@ -8,7 +8,7 @@ import { letGo } from '../sim/touch.js';
 import { setOff } from '../sim/follow.js';
 import { canJoin, joinLate } from '../sim/late.js';
 import { makeSnap, snapFor, snapDelta, newMemo } from '../sim/snapshot.js';
-import { $, qs, myKey, lastRoom } from './dom.js';
+import { $, qs, myKey, myLook, lastRoom } from './dom.js';
 import { S, applySnap, applyEvents } from './state.js';
 import { view } from './view.js';
 import { split, joiner } from './chunks.js';
@@ -78,8 +78,8 @@ function sendLobby(): void {
 
 /* ---------- 房主 ---------- */
 /** 房間裡多一個人 */
-function addPlayer(name: string, key: string, host = false): Player {
-  const p: Player = { id: 'p' + ++HOST.n, name, ci: freeColor(), ...(host && { host }) };
+function addPlayer(name: string, key: string, look: Look, host = false): Player {
+  const p: Player = { id: 'p' + ++HOST.n, name, ci: freeColor(), look, ...(host && { host }) };
   S.roster.push(p); NET.keys.set(p.id, key);
   return p;
 }
@@ -125,10 +125,10 @@ async function admit(conn: Conn, m: any): Promise<void> {
   const key = String(m.key ?? '').slice(0, 64), back = await whoCameBack(key);
   if (!conn.open) return;
   if (!back && S.roster.length >= MAX_PLAYERS) return no('full');
-  const p = back ?? addPlayer(cleanName(m.name), key), old = connOf(p.id);
+  const p = back ?? addPlayer(cleanName(m.name), key, asLook(m.look)), old = connOf(p.id);
   if (old) unplug(old);   // 舊的那條還沒發現斷了
   conn._id = p.id; NET.conns.set(conn.peer, conn);
-  if (back) { setAway(p.id, false); setName(p.id, m.name); }
+  if (back) { setAway(p.id, false); setName(p.id, m.name); setLook(p.id, m.look); }
   if (!back && HOST.g && canJoin(HOST.g)) joinLate(HOST.g, p.id);   // 途中才來的新朋友：直接下水（規格 3「途中才來的人」）
   sendLobby();
   catchUp(conn);
@@ -146,13 +146,25 @@ function setName(id: string, name: unknown): void {
   p.name = cleanName(name);
   sendLobby();
 }
+/** 換造型。跟改名一樣，倒數中和在海裡的時候不換 */
+function setLook(id: string, look: unknown): void {
+  const p = S.roster.find(q => q.id === id);
+  if (!p || HOST.cd || HOST.g?.divers.has(id)) return;
+  p.look = asLook(look);
+  sendLobby();
+}
+/** 在房間裡換自己的造型（這台裝置已經記住新的了） */
+export function relook(): void {
+  if (NET.isHost) setLook(S.myId, myLook());
+  else if (NET.conn?.open) NET.conn.send({ t: 'look', look: myLook() });
+}
 /** 在房間裡改自己的名字（主選單那一格已經換成新名字了） */
 export function rename(): void {
   if (NET.isHost) setName(S.myId, myName());
   else if (NET.conn?.open) NET.conn.send({ t: 'name', name: myName() });
 }
 /** 自己當房主，名單上先只有自己 */
-function openRoom(): void { NET.isHost = true; S.roster = []; S.myId = addPlayer(myName(), myKey(), true).id; }
+function openRoom(): void { NET.isHost = true; S.roster = []; S.myId = addPlayer(myName(), myKey(), myLook(), true).id; }
 export function hostRoom(tries = 0): void {
   closeNet(); openRoom();
   NET.code = genCode();
@@ -176,6 +188,7 @@ export function hostRoom(tries = 0): void {
       else if (fast) return;   // 快通道只有上面兩種
       else if (m.t === 'hello') void admit(conn, m);
       else if (m.t === 'name') setName(conn._id, m.name);
+      else if (m.t === 'look') setLook(conn._id, m.look);
       else if (m.t === 'bye') { conn._bye = true; dropConn(conn); }   // 自己按離開的：位子不用留
     }, fast));
     if (fast) return;
@@ -284,7 +297,7 @@ export function joinRoom(code: string): void {
     S.guest = true;
     const conn = NET.conn = peer.connect(PEER_PREFIX + code, { reliable: true, serialization: 'json' });
     conn.on('open', () => {
-      conn.send({ t: 'hello', v: NET_PROTO, key: myKey(), name: myName() });
+      conn.send({ t: 'hello', v: NET_PROTO, key: myKey(), name: myName(), look: myLook() });
       const fast = NET.fast = peer.connect(PEER_PREFIX + code, { label: 'fast', reliable: false, serialization: 'json' });   // 快通道：快照和操作
       fast.on('data', shaped(onData, true));
     });

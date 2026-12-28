@@ -88,6 +88,16 @@ html.zoomed,html.zoomed body{touch-action:pinch-zoom}html.zoomed #panel{touch-ac
 #resJoin:empty{display:none}
 /* 沒取過名字的人從邀請連結進來：只留名字和加入，免得按錯開了新房間（規格第 1 節） */
 #invite{display:none}
+/* 選造型：主選單名字下面、房間按「換造型」跳出來的小框，都是一排四格 */
+.looks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#looks{margin-top:8px}
+#panel .looks button{display:flex;flex-direction:column;align-items:center;gap:3px;width:auto;height:auto;margin:0;padding:6px 0 5px;border:2px solid #5f86b0;background:#1d5f8c;color:#fff;font-size:13px}
+#panel .looks button[aria-checked=true]{border-color:#ffd400;color:#ffd400;box-shadow:inset 0 0 0 1px #ffd400}
+.looks canvas{width:48px;height:68px;image-rendering:pixelated}
+#lookPick{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#03101f99}
+#lookPick.hidden{display:none}
+#lookPick>div{box-sizing:border-box;width:min(400px,calc(100% - 32px));padding:14px;border:3px solid #fff;background:#0d2b4d;color:#fff}
+#lookPick b{display:block;margin-bottom:10px;font-size:18px}
 #invite b{color:#ffd400;font-size:1.35em;letter-spacing:2px}
 #btnMenu{display:none}
 #scrMenu.invited :is(#btnHost,#inCode,label[for=inCode],#btnSolo){display:none}
@@ -221,7 +231,7 @@ html.zoomed,html.zoomed body{touch-action:pinch-zoom}html.zoomed #panel{touch-ac
 #ruleTabs{display:flex;gap:5px;margin:0 0 6px}
 #scrMenu #ruleTabs button{flex:1 1 auto;width:auto;height:40px;padding:0 4px;font-size:14px;border:2px solid #5f86b0;background:#0d2b4d;white-space:nowrap}
 #scrMenu #ruleTabs button[aria-selected=true]{background:#ffd400;border-color:#ffd400;color:#1c1500}
-.rules{display:none;margin:0;padding:0;list-style:none;height:clamp(200px,calc(100dvh - 460px),250px);overflow-y:auto;font-size:15px;line-height:1.5;color:#e6f1ff;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
+.rules{display:none;margin:0;padding:0;list-style:none;height:clamp(200px,calc(100dvh - 570px),250px);overflow-y:auto;font-size:15px;line-height:1.5;color:#e6f1ff;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
 .rules.on{display:block}
 .rules::after{content:"";display:block;height:22px}   /* 滑到底時最後一行不要被淡出蓋住 */
 .rules li{padding:8px 0;border-bottom:1px solid #17385e}.rules li:last-child{border:0}
@@ -270,6 +280,7 @@ html.zoomed,html.zoomed body{touch-action:pinch-zoom}html.zoomed #panel{touch-ac
 #scrMenu:not(.hidden){position:relative;width:min(820px,100%);display:grid;grid-template-columns:38% 62%}
 #scrMenu .colA,#scrMenu .colB{padding:10px 14px;min-width:0}
 #scrMenu h1{margin-bottom:6px;font-size:30px}
+#looks canvas{width:36px;height:51px}#panel #looks button{padding:3px 0;font-size:12px}#looks{margin-top:6px}
 #scrMenu input,#scrMenu .row button{height:42px}#scrMenu .row button{padding:0 4px;font-size:14px}
 .rules{height:min(262px,calc(100dvh - 100px));font-size:14px}.rules li{padding:6px 0}
 #scrResult:not(.hidden){display:grid;width:min(820px,100%);height:min(380px,100%);grid-template:"head tabs" auto "left page" minmax(0,1fr) "join page" auto "foot page" auto/minmax(0,42fr) minmax(0,58fr)}
@@ -316,6 +327,7 @@ html.zoomed,html.zoomed body{touch-action:pinch-zoom}html.zoomed #panel{touch-ac
 #roster li>:first-child:not(i),#roster li b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #roster i{flex:none;display:inline-block;width:.75em;height:.75em;margin:0 .35em 0 0}#roster .me i{margin:0}
 #roster li>span:last-child:not(:first-child),#roster .me>span{flex:none;color:#ffd400;font-size:13px}#roster li>span:empty{display:none}
+#roster .me>div{display:flex;justify-content:center;gap:6px;width:100%}
 #roster em{font-style:normal;font-weight:400;font-size:13px}
 #scrLobby #roster button{flex:none;width:auto;height:26px;padding:0 8px;border-width:1px;font-size:13px}
 #roster .edit{z-index:2;max-width:none;flex-wrap:nowrap;padding:5px 8px}#roster form{display:flex;gap:6px}
@@ -343,6 +355,9 @@ html.zoomed,html.zoomed body{touch-action:pinch-zoom}html.zoomed #panel{touch-ac
 #scrLobby.flat #btnStart{width:260px;height:38px;border-width:2px;font-size:17px}#scrLobby.flat #btnLeave{left:calc(12px + env(safe-area-inset-left));height:38px}
 .flat #btnStart.hidden~#lobbyMsg{padding:8px 18px;font-size:15px}
 .flat #roster li{padding:1px 5px;font-size:13px;line-height:17px}.flat #count{padding:3px 20px;border-width:2px}.flat #countN{height:48px!important}.flat #count b{font-size:16px}.flat #count small{font-size:13px}
+@media (orientation:portrait) and (max-height:700px),(orientation:landscape) and (max-height:640px){#panel #looks button{padding:3px 0 2px}}
+@media (orientation:portrait) and (max-height:650px),(orientation:landscape) and (max-height:640px){#looks canvas{width:36px;height:51px}}
+@media (orientation:landscape) and (max-height:380px){#looks canvas{width:24px;height:34px}#panel #looks button{padding:2px 0;gap:1px}#panel #looks{margin-top:4px}}   /* 最矮的手機橫放：再小一號，整張卡片才放得下 */
 </style>
 </head>
 <body>
@@ -373,6 +388,7 @@ html.zoomed,html.zoomed body{touch-action:pinch-zoom}html.zoomed #panel{touch-ac
     <p id="invite">朋友邀你加入房間 <b id="inviteCode"></b></p>
     <label class="desk" for="inName">你的名字</label>
     <input id="inName" maxlength="8" placeholder="你的名字" autocomplete="off">
+    <div id="looks" class="looks" role="radiogroup" aria-label="潛水員造型"></div>
     <button id="btnHost">開房間</button>
     <label class="desk" for="inCode">朋友的房間碼</label>
     <div class="row">
@@ -441,6 +457,7 @@ html.zoomed,html.zoomed body{touch-action:pinch-zoom}html.zoomed #panel{touch-ac
     <p class="msg" id="lobbyMsg"></p>
     <button id="btnLeave" class="alt">離開</button>
     </div>
+    <div id="lookPick" class="hidden"><div><b>換造型</b><div id="lookList" class="looks" role="radiogroup" aria-label="潛水員造型"></div></div></div>
   </div>
   <div class="card hidden" id="scrResult" data-pg="0">
     <div id="resHead"><h1 id="resTitle">上船結算</h1><div id="resRoom"><span>房間碼</span><b id="resCode"></b><button id="btnCopy2" class="alt">複製連結</button></div></div>

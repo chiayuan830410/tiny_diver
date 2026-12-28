@@ -1,8 +1,9 @@
 // 把畫好的圖整理成遊戲載入的資料。執行：npm run art（換了 tools/art/ 裡的圖，或改了 tools/looks/looks.json 之後要重跑）
 //   tools/art/creatures/<key>.json  每一種生物的圖（一種一個檔，可以有好幾個樣子；欄位說明在同一個資料夾的 README.md）
-//   tools/art/diver3.json、stand2.json、walk.json、tankswap.json  潛水員和教練：游泳兩格、站姿兩個、岸潛走路和穿蛙鞋、船上換氣瓶、皇冠、泡泡
+//   tools/art/looks.json  潛水員的四個造型，全部姿勢都在裡面（房間的也是）
+//   tools/art/diver3.json、stand2.json、walk.json、tankswap.json  教練的圖（coachRows）、皇冠、泡泡、氣瓶的顏色；裡面沒有寫 coach 的是上一版的潛水員，遊戲不用了
 //   tools/art/boat.json    船潛的潛水船（人後面、人前面兩層）
-//   tools/art/room.json    房間畫面（潛店）裡組氣瓶的人和裝備
+//   tools/art/room.json    房間畫面（潛店）裡的氣瓶和 BCD
 //   research/looks-nature/looks-table.json  查證整理好的樣子表：每個樣子是哪一類、什麼時候出現、佔多少（規格 8.5）
 //   → tools/looks/looks.json  遊戲實際用的那一份（這個工具產生的，不要手改）
 // 產生 src/art.ts（生物）、src/client/diverart.ts（潛水員）、src/client/boatart.ts（船）和 src/client/roomart.ts（房間）。四個檔都不要手改。
@@ -80,23 +81,36 @@ export const ART: Record<string, LookArt[]> = ${JSON.stringify(out)};
 
 // ---- 潛水員和教練
 const D = JSON.parse(readFileSync('tools/art/diver3.json', 'utf8')), ST = JSON.parse(readFileSync('tools/art/stand2.json', 'utf8')), WK = JSON.parse(readFileSync('tools/art/walk.json', 'utf8')), SW = JSON.parse(readFileSync('tools/art/tankswap.json', 'utf8'));
-const pose = (id: string) => { const o = ST.options.find((q: { id: string }) => q.id === id); return { rows: o.rows, coachRows: o.coachRows, crownAt: o.crownOffset }; };
-/** 揮手的圖換成背著滿的氣瓶：滿的那一支蓋在原本那一支上面 */
-const withFull = (rows: string[]): string[] => rows.map((r, y) => [...r].map((c, x) => { const t = SW.full[y - SW.onBack[1]]?.[x - SW.onBack[0]] ?? '.'; return t === '.' ? c : t; }).join(''));
-const wave = pose('C');
+const pose = (id: string): Rows => ST.options.find((q: { id: string }) => q.id === id).coachRows;
+const { note: _look, tank, crownAt, looks } = JSON.parse(readFileSync('tools/art/looks.json', 'utf8'));
+/** 揮手的圖換成背著滿的氣瓶：滿的那一支蓋在原本那一支上面。被頭髮、手遮住的地方不蓋 */
+const withFull = (rows: Rows): Rows => rows.map((r, y) => [...r].map((c, x) => { const f = tank.full[y - tank.onBack[1]]?.[x - tank.onBack[0]] ?? '.', u = tank.used[y - tank.onBack[1]]?.[x - tank.onBack[0]]; return f !== '.' && c === u ? f : c; }).join(''));
+const POSES = ['swim', 'walk', 'don'] as const, ONE = ['wave', 'ready', 'waveCarry'] as const;
+const first = Object.values(looks as Record<string, any>)[0];
+for (const [id, L] of Object.entries(looks as Record<string, any>)) {   // 四個造型的同一張圖要一樣大：氣瓶、皇冠、泡泡疊上去的位置是共用的
+  const same = (name: string, rows: Rows, base: Rows): void => {
+    check(id, name, rows, L.pal);
+    if (rows.length !== base.length || rows[0].length !== base[0].length) throw new Error(`${id}/${name}：四個造型的同一張圖要一樣大`);
+  };
+  L.pal = { b: '#e04040', B: '#a82c2c', ...SW.fullPal, ...L.pal };
+  for (const k of POSES) L[k].forEach((r: Rows, i: number) => same(k + i, r, first[k][i]));
+  for (const k of ONE) same(k, L[k], first[k]);
+  for (const k of Object.keys(first.swap)) same(k, L.swap[k], first.swap[k]);
+  check(id, 'head', L.room.head, L.pal); same('stand', L.room.stand, first.room.stand); L.room.walk.forEach((r: Rows, i: number) => same('roomWalk' + i, r, first.room.walk[i]));
+  L.waveFull = withFull(L.wave);
+}
 const diver = {
-  pal: { ...D.pal, ...ST.options[0].pal, ...SW.fullPal }, coachPal: { ...D.coach.pal, ...ST.options[0].coachPal }, suit: D.suitChars,
-  swim: D.swim, coachSwim: D.coach.swim, wave, ready: pose('D'),
-  walk: WK.walk, don: WK.don, waveCarry: { rows: WK.waveCarry.rows, coachRows: WK.waveCarry.coachRows, crownAt: WK.waveCarry.crownOffset },
-  swap: Object.fromEntries(Object.entries(SW.poses as Record<string, { rows: string[]; coachRows: string[]; crownOffset: number[] }>).map(([k, p]) => [k, { rows: p.rows, coachRows: p.coachRows, crownAt: p.crownOffset }])),
-  waveFull: { ...wave, rows: withFull(wave.rows), coachRows: withFull(wave.coachRows) }, tank: { used: SW.tank, full: SW.full, onBack: SW.onBack },
-  crown: { rows: D.crown.rows, pal: D.crown.pal, at: D.crown.offsetSwim }, bubbles: { rows: D.bubbles, at: D.bubblesOffset, atCrown: D.bubblesOffsetWithCrown },
+  suit: D.suitChars, looks,
+  coach: { pal: { ...D.pal, ...D.coach.pal, ...ST.options[0].pal, ...ST.options[0].coachPal }, swim: D.coach.swim, wave: pose('C'), ready: pose('D'), waveCarry: WK.waveCarry.coachRows,
+    walk: WK.walk.map((f: { coachRows: Rows }) => f.coachRows), don: WK.don.map((f: { coachRows: Rows }) => f.coachRows) },
+  tank: { ...tank, pal: SW.fullPal }, crown: { rows: D.crown.rows, pal: D.crown.pal, at: crownAt }, bubbles: { rows: D.bubbles, pal: D.pal, at: D.bubblesOffset },
 };
-writeFileSync('src/client/diverart.ts', `// 由 tools/art.ts 產生（npm run art），不要手改。潛水員和教練的圖（一個字一格，都朝右）：
+writeFileSync('src/client/diverart.ts', `// 由 tools/art.ts 產生（npm run art），不要手改。潛水員（looks：四個造型）和教練（coach）的圖（一個字一格，都朝右），兩種人的姿勢一樣：
 // swim 游泳兩格；wave 站著揮手（在船上等）；ready 準備下水（從船上跨出去）；
 // 岸潛的（腳上是防滑鞋）：waveCarry 拿著蛙鞋揮手（在岸上等）；walk 拿著蛙鞋走路四格；don 站著穿蛙鞋兩格；
-// 船潛結算的：swap 換氣瓶的四個姿勢（都沒背氣瓶）；waveFull 背著滿的氣瓶揮手；tank 用完的和滿的氣瓶（onBack：背著的時候左上角在第幾格）；crown、bubbles 疊在游泳的圖上（at：左上角相對身體左上角的格數）。
-// suit 是防寒衣的兩個字（亮面、陰影），照玩家的顏色換；教練用 coachPal 蓋過 pal。
+// 船潛結算的（只有潛水員）：swap 換氣瓶的四個姿勢（都沒背氣瓶）；waveFull 背著滿的氣瓶揮手；room 房間畫面的頭、身體、走路，eyes 眼睛（眨眼用），sleeve、hand 袖子和手是哪個字；
+// tank 用完的和滿的氣瓶（onBack：背著的時候左上角在第幾格）；crown（at：站著、蹲著的時候左上角在第幾格）、bubbles 疊在圖上。
+// suit 是玩家顏色的兩個字（亮面、陰影）。
 export const DIVER_ART = ${JSON.stringify(diver)} as const;
 `);
 
@@ -112,10 +126,9 @@ export const BOAT_ART = ${JSON.stringify(boat)} as const;
 `);
 // ---- 房間（潛店）
 const { note: __, ...room } = JSON.parse(readFileSync('tools/art/room.json', 'utf8'));
-for (const k of ['head', 'stand', 'tank', 'bcd']) check('room', k, room[k], room.pal);
-room.walk.forEach((rows: Rows, i: number) => check('room', 'walk' + i, rows, room.pal));
-writeFileSync('src/client/roomart.ts', `// 由 tools/art.ts 產生（npm run art），不要手改。房間畫面（潛店）裡組氣瓶的人和裝備（一個字一格，都朝右）：
-// head 頭；stand 站著的身體；walk 走路兩格；tank 立在地上的氣瓶；bcd 套在氣瓶外面的 BCD。suit 是防寒衣的兩個字（亮面、陰影），照玩家的顏色換。
+for (const k of ['tank', 'bcd']) check('room', k, room[k], room.pal);
+writeFileSync('src/client/roomart.ts', `// 由 tools/art.ts 產生（npm run art），不要手改。房間畫面（潛店）裡的裝備（一個字一格，都朝右）；人在 diverart.ts：
+// tank 立在地上的氣瓶；bcd 套在氣瓶外面的 BCD。suit 是玩家顏色的兩個字（亮面、陰影）。
 export const ROOM_ART = ${JSON.stringify(room)} as const;
 `);
 console.log(`art：${species.length} 種、${species.reduce((n, s) => n + s.looks.length, 0)} 個樣子`);

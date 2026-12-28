@@ -65,19 +65,31 @@ try {
   // ---- 在房間裡改名字（規格第 1 節） ----
   const names = (p: Awaited<ReturnType<typeof open>>) => p.evaluate(() => [...document.querySelectorAll('#lobbyList li')].map(li => li.querySelector('b, span')!.textContent!.trim()).join());
   const sees = (p: Awaited<ReturnType<typeof open>>, want: string) => p.waitForFunction((w: string) => [...document.querySelectorAll('#lobbyList li')].map(li => li.querySelector('b, span')!.textContent!.trim()).join() === w, want, { timeout: 5000 }).then(() => true, () => false);
-  check('改名：只有自己那一格有按鈕', await guest.evaluate(() => { const b = document.querySelectorAll('#lobbyList button'); return b.length === 1 && b[0].closest('li') === document.querySelectorAll('#lobbyList li')[1]; }));
-  await guest.click('#lobbyList button'); await guest.fill('#lobbyList input', '海膽殺手'); await guest.press('#lobbyList input', 'Enter');
+  check('改名、換造型：只有自己那一格有按鈕', await guest.evaluate(() => { const b = document.querySelectorAll('#lobbyList button'); return b.length === 2 && b[0].closest('li') === document.querySelectorAll('#lobbyList li')[1]; }));
+  await guest.click('#lobbyList [data-do=name]'); await guest.fill('#lobbyList input', '海膽殺手'); await guest.press('#lobbyList input', 'Enter');
   check('加入的人改名：兩邊的名單都更新', await sees(host, '房主,海膽殺手') && await sees(guest, '房主,海膽殺手'), await names(host) + ' / ' + await names(guest));
   check('改名：記住，下次打開直接帶入', await guest.evaluate(() => localStorage.getItem('dtg-name')) === '海膽殺手');
-  await host.click('#lobbyList button'); await host.fill('#lobbyList input', '打到一半');
-  await guest.click('#lobbyList button'); await guest.fill('#lobbyList input', 'yy'); await guest.click('#lobbyList form button');
+  await host.click('#lobbyList [data-do=name]'); await host.fill('#lobbyList input', '打到一半');
+  await guest.click('#lobbyList [data-do=name]'); await guest.fill('#lobbyList input', 'yy'); await guest.click('#lobbyList form button');
   check('改名：打到一半時名單更新，打的字還在', await host.waitForFunction(() => document.querySelectorAll('#lobbyList li')[1].textContent!.includes('yy'), null, { timeout: 5000 }).then(() => true, () => false) && await host.evaluate(() => { const i = document.querySelector<HTMLInputElement>('#lobbyList input'); return i?.value === '打到一半' && document.activeElement === i; }));
   await host.press('#lobbyList input', 'Escape');
   check('改名：按 Esc 取消，名字不變', await sees(host, '房主,yy'), await names(host));
-  await host.click('#lobbyList button'); await host.fill('#lobbyList input', '  '); await host.press('#lobbyList input', 'Enter');
+  await host.click('#lobbyList [data-do=name]'); await host.fill('#lobbyList input', '  '); await host.press('#lobbyList input', 'Enter');
   check('改名：清空再確定等於沒改', await sees(host, '房主,yy') && await sees(guest, '房主,yy'), await names(guest));
-  await host.click('#lobbyList button'); await host.fill('#lobbyList input', '房主A'); await host.click('#lobbyList form button');
+  await host.click('#lobbyList [data-do=name]'); await host.fill('#lobbyList input', '房主A'); await host.click('#lobbyList form button');
   check('房主改名：兩邊的名單都更新', await sees(host, '房主A,yy') && await sees(guest, '房主A,yy'), await names(guest));
+
+  // ---- 換造型（規格第 1 節「選造型」） ----
+  const looksOf = (p: Awaited<ReturnType<typeof open>>) => p.evaluate(() => __dtg.S.roster.map(q => q.look).join());
+  const wears = (p: Awaited<ReturnType<typeof open>>, want: string) => p.waitForFunction((w: string) => __dtg.S.roster.map(q => q.look).join() === w, want, { timeout: 5000 }).then(() => true, () => false);
+  check('造型：沒選過的是短髮', await looksOf(guest) === 'short,short', await looksOf(guest));
+  await guest.click('#lobbyList [data-do=look]'); await guest.click('#lookList [data-look=pony]');
+  check('換造型：兩邊都看到，選完小框就關掉', await wears(host, 'short,pony') && await wears(guest, 'short,pony') && !(await guest.isVisible('#lookPick')), await looksOf(host));
+  check('換造型：記在這台裝置', await guest.evaluate(() => localStorage.getItem('dtg-look')) === 'pony');
+  await host.click('#lobbyList [data-do=look]'); await host.keyboard.press('Escape');
+  check('換造型：按 Esc 關掉，不換', !(await host.isVisible('#lookPick')) && await looksOf(host) === 'short,pony');
+  await host.click('#lobbyList [data-do=look]'); await host.click('#lookList [data-look=long]');
+  check('房主換造型：兩邊都看到', await wears(host, 'long,pony') && await wears(guest, 'long,pony'), await looksOf(guest));
 
   const bad = await open('bad', { width: 800, height: 450 });
   await bad.goto(URL0 + '&room=ZZZ9'); await bad.fill('#inName', '迷路'); await bad.click('#btnJoin');
@@ -98,7 +110,7 @@ try {
   });
   await host.click('#btnStart');
   await guest.waitForSelector('#countN', { state: 'visible', timeout: 3000 });
-  check('倒數中不能改名', !(await host.$('#lobbyList button')) && !(await guest.$('#lobbyList button')));
+  check('倒數中不能改名、不能換造型', !(await host.$('#lobbyList button')) && !(await guest.$('#lobbyList button')));
   check('房間裡倒數：兩邊都看到數字，遊戲還沒開始', await host.isVisible('#countN') && await host.evaluate(() => !__dtg.HOST.g && !__dtg.S.on) && !(await host.isVisible('#btnStart')));
   await guest.waitForFunction(() => window.__dtg.S.on && window.__dtg.S.divers.size === 2, null, { timeout: 9000 });
   const phoneW = Math.round(RULES.PHONE_VIEW_H * 740 / 360);   // 手機：高度固定，寬度照螢幕比例
@@ -376,8 +388,9 @@ try {
     const seen = await p.evaluate(() => new Promise<{ x: number; pose: string; right: boolean; coach: boolean }[][]>(done => {
       const { RES } = __dtg, { res, t0 } = RES, P = CanvasRenderingContext2D.prototype, draw = P.drawImage, tracks: { x: number; pose: string; right: boolean; coach: boolean }[][] = []; let n = 0;
       RES.res = res.map(r => ({ ...r, out: false, log: { ...r.log, seed: -7 } })); RES.t0 = performance.now() + 500;   // 從結算開始前半秒看起：機器再慢也看得到教練還在游的那一段
-      P.drawImage = function (this: CanvasRenderingContext2D, ...a: unknown[]) {   // 游的圖 33×14 格、走路和脫蛙鞋 24×34、拿著蛙鞋揮手 22×31（尺寸各不相同）；站著的圖朝右的那一張左邊是氣瓶，朝左的左邊是空的
-        const c = a[0] as HTMLCanvasElement, pose = ({ '33,14': '游', '24,34': '走', '22,31': '揮手' } as Record<string, string>)[[c.width, c.height].join()];
+      P.drawImage = function (this: CanvasRenderingContext2D, ...a: unknown[]) {   // 游的圖 33×14 格、走路和脫蛙鞋 24×34、教練拿著蛙鞋揮手 22×31；潛水員揮手的圖跟走路一樣大，看右上角有沒有舉起來的手；站著的圖朝右的那一張左邊是氣瓶，朝左的左邊是空的
+        const c = a[0] as HTMLCanvasElement, size = ({ '33,14': '游', '24,34': '走', '22,31': '揮手' } as Record<string, string>)[[c.width, c.height].join()];
+        const pose = size === '走' && px(c, 1, 15, 1, 1)[3] > 0 && px(c, 18, 3, 4, 4).some(v => v > 0) ? '揮手' : size;
         if (pose && this.canvas.id === 'cv') (tracks[n++] ??= []).push({ x: a[1] as number, pose, right: px(c, 1, 15, 1, 1)[3] > 0, coach: yellow(c) });
         return (draw as (...b: unknown[]) => void).apply(this, a);
       } as typeof draw;

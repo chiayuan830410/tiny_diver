@@ -57,9 +57,9 @@ export const BOARD_SHIP = { wait: 0.2, gap: 0.35, swim: 0.7, climb: 0.35, walk: 
 // 全部站好之後一起換氣瓶。steps：姿勢、演幾秒、氣瓶是哪一支（null：在船舷後面，看不到）、氣瓶的左上角在人的圖的第幾格；stay：換完再站幾秒才跳出結算
 export const TANK_SWAP = {
   steps: [
-    { pose: 'grip', sec: 0.3, tank: 'used', at: [0, 12] }, { pose: 'back', sec: 0.3, tank: 'used', at: [-2, 15] }, { pose: 'hold', sec: 0.35, tank: 'used', at: [15, 10] },
+    { pose: 'grip', sec: 0.3, tank: 'used', at: [1, 12] }, { pose: 'back', sec: 0.3, tank: 'used', at: [-2, 15] }, { pose: 'hold', sec: 0.35, tank: 'used', at: [15, 10] },
     { pose: 'down', sec: 0.3, tank: 'used', at: [16, 23] }, { pose: 'down', sec: 0.3, tank: null, at: [0, 0] }, { pose: 'down', sec: 0.3, tank: 'full', at: [16, 23] },
-    { pose: 'hold', sec: 0.35, tank: 'full', at: [15, 10] }, { pose: 'back', sec: 0.3, tank: 'full', at: [-2, 15] }, { pose: 'grip', sec: 0.3, tank: 'full', at: [0, 12] },
+    { pose: 'hold', sec: 0.35, tank: 'full', at: [15, 10] }, { pose: 'back', sec: 0.3, tank: 'full', at: [-2, 15] }, { pose: 'grip', sec: 0.3, tank: 'full', at: [1, 12] },
   ],
   stay: 0.8,
 } as const;
@@ -366,6 +366,11 @@ export const HB_MISS = 4;                     // 連續幾次看都沒消息，�
 export const HOST_GONE_MS = 3000;             // 加入的人連續幾毫秒沒收到房主的任何消息，就當作房主不見了（規格 1「房主突然不見」）
 export const GONE_S = 3;                      // 潛水中房主幾秒沒收到某個人的操作，就算他斷線（規格 1「斷線處理」）
 export const ASK_MS = 1000;                   // 有人用同一個編號進來、原本那個人看起來還在：問他一聲，等幾毫秒沒回就當作是他回來了
+/** 潛水員的造型，第一個是沒選過的人用的。只有畫面不同，不影響玩法；圖在 tools/art/looks.json */
+export const LOOKS = ['short', 'hood', 'long', 'pony'] as const;
+export type Look = (typeof LOOKS)[number];
+/** 收到的、記在裝置裡的不一定是認得的造型 */
+export const asLook = (v: unknown): Look => LOOKS.find(k => k === v) ?? LOOKS[0];
 export const NET_PROTO = 1;                   // 連線的版本：訊息改到新舊版不能在同一間玩的時候加 1（規格 1「新舊版本」）
 export const HOST_WAIT_MS = 2000;             // 房主不見之後，潛水中和倒數中再等他幾毫秒，還是沒有就回主選單
 export const HOST_CHECK_MS = 250;             // 每幾毫秒看一次房主有沒有消息

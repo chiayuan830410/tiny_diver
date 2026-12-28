@@ -1,14 +1,15 @@
 // 選單、房間、結算這幾個畫面。
-import { COLORS, MAX_PLAYERS, NAME_MAX } from '../rules.js';
+import { COLORS, LOOKS, Look, MAX_PLAYERS, NAME_MAX } from '../rules.js';
 import { SPECIES } from '../species.js';
 import { fmt } from '../util.js';
 import { Result, LogOut } from '../sim/types.js';
-import { $, esc, store } from './dom.js';
+import { $, esc, store, myLook } from './dom.js';
 import { S, resetState } from './state.js';
 import { isTouch } from './input.js';
 import { sfx, stopBoat, stopDpvMusic } from './audio.js';
 import { clearLabels, resize } from './view.js';
-import { lookSprites } from './sprites.js';
+import { lookSprites, diverOf } from './sprites.js';
+import { DIVER_ART } from './diverart.js';
 import { REPRESENTATIVE } from '../sim/looks.js';
 import { RES, sceneSecs } from './scenes.js';
 import { syncRoom, placeRoom, forgetRoom } from './room.js';
@@ -19,7 +20,7 @@ export function updateTouchUI(): void { $('touch').classList.toggle('hidden', !(
 export function showScreen(id: Screen): void {
   $('panel').classList.toggle('hidden', !id); $('panel').classList.toggle('res', id === 'scrResult'); $('panel').classList.toggle('room', id === 'scrLobby');
   if (id !== 'scrResult') RES.on = false;
-  hideDexCard();
+  hideDexCard(); if (id !== 'scrLobby') openLooks(false);
   if (id === 'scrMenu') { $('lobbyList').innerHTML = ''; $('scrMenu').classList.remove('invited'); forgetRoom(); }   // 改名改到一半就離開：不要留到下一個房間；加入失敗也回到一般的主選單，才能開房間或改房間碼
   for (const s of ['scrMenu', 'scrLobby', 'scrResult']) $(s).classList.toggle('hidden', s !== id);
   $('hud').classList.toggle('hidden', !!id); $('btnSnd').classList.toggle('hidden', !!id);
@@ -33,6 +34,21 @@ let waiting = '';
 /** 加入的人在房間、結算等房主的那一行字。房主沒回應的時候先寫原因，回來了（不帶字再叫一次）換回原本的 */
 export function waitMsg(text = waiting): void { waiting = text; $('lobbyMsg').textContent = $('resMsg').textContent = S.hostGone ? HOST_GONE_TXT : text; }
 export const inMenu = () => !$('scrMenu').classList.contains('hidden');
+
+/** 把四個造型排進主選單和房間的小框，標出現在選的。房間裡用自己的顏色 */
+export function showLook(): void {
+  const mine = myLook(), ci = S.roster.find(p => p.id === S.myId)?.ci ?? 0;
+  for (const box of [$('looks'), $('lookList')]) {
+    if (!box.children.length) box.innerHTML = LOOKS.map(k => `<button type="button" role="radio" data-look="${k}"><canvas></canvas>${DIVER_ART.looks[k].name}</button>`).join('');
+    for (const b of box.querySelectorAll('button')) {
+      const look = b.dataset.look as Look, s = diverOf({ ci: box.id === 'looks' ? 0 : ci, look }).wave, cv = b.querySelector('canvas')!;
+      b.setAttribute('aria-checked', String(look === mine));
+      cv.width = s.w; cv.height = s.h; cv.getContext('2d')!.drawImage(s.r, 0, 0);
+    }
+  }
+}
+/** 房間裡「換造型」的小框 */
+export function openLooks(open: boolean): void { if (open) showLook(); $('lookPick').classList.toggle('hidden', !open); }
 
 /* ---------- 開局倒數的像素數字 ---------- */
 const DIGITS: Record<number, string[]> = {
@@ -71,7 +87,7 @@ function renderRoster(): void {
   const box = $('lobbyList'), at = S.roster.findIndex(p => p.id === S.myId), editing = S.cd > 0 ? null : box.querySelector('li.edit');
   const rows = S.roster.map((p, i) => {
     const dot = `<i style="background:${COLORS[p.ci]}"></i>`, host = p.off ? '斷線中' : p.host ? '房主' : '';
-    return i === at ? `<li class="me" data-ci="${p.ci}">${dot}<b>${esc(p.name)}</b>${S.cd > 0 ? '<em>（你）</em>' : ''}<span>${host}</span>${S.cd > 0 ? '' : '<button class="alt">改名</button>'}</li>`
+    return i === at ? `<li class="me" data-ci="${p.ci}">${dot}<b>${esc(p.name)}</b>${S.cd > 0 ? '<em>（你）</em>' : ''}<span>${host}</span>${S.cd > 0 ? '' : '<div><button class="alt" data-do="name">改名</button><button class="alt" data-do="look">換造型</button></div>'}</li>`
       : `<li data-ci="${p.ci}"><span>${dot}${esc(p.name)}</span><span>${host}</span></li>`;
   });
   if (!editing || at < 0) { box.innerHTML = rows.join(''); return; }
@@ -101,6 +117,7 @@ export function showLobby(code: string, isHost: boolean): void {
   $('lobbyEmpty').innerHTML = '<li>等人加入</li>'.repeat(Math.max(0, MAX_PLAYERS - S.roster.length));
   const counting = S.cd > 0;   // 倒數中：按鈕和連結收起來，換成數字（這時有人加入，名單照樣更新）
   for (const id of ['btnCopy', 'btnLeave', 'lobbyMsg']) $(id).classList.toggle('hidden', counting);
+  if (counting) openLooks(false);   // 倒數中不能換造型
   $('count').classList.toggle('hidden', !counting);
   if (S.cd !== countShown) { countShown = S.cd; if (counting) drawCount(S.cd); }
   $('btnStart').classList.toggle('hidden', !isHost || counting);

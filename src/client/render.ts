@@ -19,7 +19,7 @@ import { blowSight, stepLift, stillLeaping } from './leapcam.js';
 import { ctx, view, label, place, fade, pruneLabels, beginFrame } from './view.js';
 import { swimOn, Wriggle } from './undulate.js';
 import { bendNow } from '../sim/turn.js';
-import { lookSprites, cocoonSprite, rolled, undulated, rounded, waded, Sprite, Person, DIVERS, COACH, BUBBLES, AT, CLAM_SHUT, BOAT } from './sprites.js';
+import { lookSprites, cocoonSprite, rolled, undulated, rounded, waded, Sprite, Person, diverOf, COACH, BUBBLES, AT, CLAM_SHUT, BOAT } from './sprites.js';
 import { K, openLow, blitLow, FLOOR, TALLEST, drawSky, drawGrowth, drawBeach, drawNight, standing, wading, coachWading, coachStanding, pickupX } from './oldart.js';
 import { BOAT_ART } from './boatart.js';
 import { drawBackdrop } from './backdrop.js';
@@ -304,13 +304,13 @@ function drawStanding(P: Person, w: WalkPose | null, at: { x: number; y: number;
 
 function drawDivers(cx: number, cy: number, t: number, fr: number): void {
   for (const d of S.divers.values()) {
-    const ci = S.roster.find(q => q.id === d.id)?.ci ?? 0, P = DIVERS[ci], X = Math.round(d.rx) - cx, Y = Math.round(d.ry) - diverLift(d) - cy;
+    const who = S.roster.find(q => q.id === d.id), ci = who?.ci ?? 0, P = diverOf(who), X = Math.round(d.rx) - cx, Y = Math.round(d.ry) - diverLift(d) - cy;
     if (standing(d)) { drawStanding(P, wading(d), d.late && S.boat ? { ...d, px: d.px + S.boat.x - S.boat.px } : d, X, Y, d.face, cy); continue; }   // 船載著他開過來的時候是站著，跨出去才換姿勢
     const moving = Math.hypot(d.x - d.rx, d.y - d.ry) > 0.4 * K, f = d.face < 0 ? -1 : 1;
     if (d.state === 1 && Math.floor(t * 12) % 2) continue;   // 僵住時閃爍
     const [, top] = drawSwimmer(P, moving ? fr : 0, X, Y, f, t, hash(ci * 31 + 7));
     const hx = X + f * Math.round(DIVER_HW), hy = Y + ARM_Y;
-    if (d.ext > 0) { const len = Math.max(C, Math.round(d.ext)); ctx.fillStyle = '#f4c090'; ctx.fillRect(f > 0 ? hx : hx - len, hy, len, C); ctx.fillStyle = '#fff'; ctx.fillRect(f > 0 ? hx + len - C : hx - len, hy - C, C, 3 * C); }   // 伸出去的手
+    if (d.ext > 0) { const len = Math.max(C, Math.round(d.ext)); ctx.fillStyle = P.hand; ctx.fillRect(f > 0 ? hx : hx - len, hy, len, C); ctx.fillStyle = '#fff'; ctx.fillRect(f > 0 ? hx + len - C : hx - len, hy - C, C, 3 * C); }   // 伸出去的手
     if (d.dpv > 0 || d.late) drawDpv(X, Y, f, t);
     if (d.ch > 0) {    // 蓄力條（還沒重畫）；自己的還會畫出手會伸到哪裡
       const full = d.ch >= 1, gl = REACH_MIN + (REACH_MAX - REACH_MIN) * d.ch, R = old(X, top);

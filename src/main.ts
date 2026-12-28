@@ -1,5 +1,5 @@
 // 進入點：把按鈕接到功能上，啟動畫面迴圈。
-import { $, qs, store, lastRoom } from './client/dom.js';
+import { $, qs, store, lastRoom, myLook } from './client/dom.js';
 import { S, creaturePos } from './client/state.js';
 import { initInput } from './client/input.js';
 import { unlockAudio, setSound, soundOn, dpvMusicOn } from './client/audio.js';
@@ -10,10 +10,11 @@ import { drawGame, perf } from './client/render.js';
 import { drawIdle, drawResult, RES } from './client/scenes.js';
 import { drawRoom, placeRoom } from './client/room.js';
 import { updateHud, updateNetHud } from './client/hud.js';
-import { showScreen, menuMsg, updateTouchUI, showResultPage, initDexCard, initDexMore, showRules, editName, endEditName, inviteUrl, showInvite } from './client/ui.js';
-import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, leaveRoom, initNet, rename } from './client/net.js';
+import { showScreen, menuMsg, updateTouchUI, showResultPage, initDexCard, initDexMore, showRules, editName, endEditName, inviteUrl, showInvite, showLook, openLooks } from './client/ui.js';
+import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, leaveRoom, initNet, rename, relook } from './client/net.js';
 import * as terrain from './terrain.js';
 import * as rules from './rules.js';
+import { Look } from './rules.js';
 import { SPECIES, SP } from './species.js';
 import { addCreature } from './sim/creatures.js';
 import { schoolAt } from './sim/spawn.js';
@@ -59,11 +60,25 @@ $('btnSolo').onclick = soloRoom;
 $('btnStart').onclick = hostStart;
 $('btnAgain').onclick = () => { if (NET.solo) soloRoom(); else hostStart(); };
 $('btnLeave').onclick = $('btnLeave2').onclick = () => { leaveRoom(); showScreen('scrMenu'); menuMsg(''); };
+const pickLook = (look: Look): void => { myLook(look); showLook(); };
+const lookAt = (e: Event): Look | undefined => (e.target as HTMLElement).closest<HTMLElement>('[data-look]')?.dataset.look as Look | undefined;
+$('looks').onclick = e => { const k = lookAt(e); if (k) pickLook(k); };
+$('lookPick').onclick = e => {   // 選了一個就關；點小框外面也關，不換
+  const k = lookAt(e);
+  if (k) { pickLook(k); relook(); }
+  if (k || e.target === $('lookPick')) openLooks(false);
+};
+addEventListener('keydown', e => { if (e.key === 'Escape') openLooks(false); });
+showLook();
 inName.value = store('dtg-name') || '';
 inName.onchange = () => store('dtg-name', inName.value);
 // 房間裡改名：名單會重畫，所以事件掛在外層
 const roster = $('lobbyList');
-roster.onclick = e => { if ((e.target as HTMLElement).matches('.me:not(.edit) button')) editName(); };
+roster.onclick = e => {
+  const act = (e.target as HTMLElement).dataset.do;
+  if (act === 'name') editName();
+  else if (act === 'look') openLooks(true);
+};
 roster.onkeydown = e => { if (e.key === 'Escape' && !e.isComposing) endEditName(); };   // 選字時的 Esc 是關掉選字，不是取消改名
 roster.onsubmit = e => {
   e.preventDefault();
