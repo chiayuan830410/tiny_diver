@@ -143,6 +143,8 @@ export function diverOf(p?: { ci: number; look?: Look }): Diver {
 export const COACH: Person = person(D.coach, D.coach.pal);
 /** 換氣瓶時拿在手上、背在背上的氣瓶：用完的、滿的 */
 export const TANK = { used: sprite(D.tank.used, D.tank.pal), full: sprite(D.tank.full, D.tank.pal) };
+/** 配重帶：水裡掉的那條、圖鑑裡那張大的（每個人的都一樣，不跟玩家的顏色） */
+export const BELT = { rows: sprite(D.belt.rows, D.belt.pal), dex: sprite(D.belt.dex, D.belt.pal) };
 export const CROWN = sprite(D.crown.rows, D.crown.pal);
 export const BUBBLES = sprite(D.bubbles.rows, D.bubbles.pal);
 /** 疊在圖上的東西放在哪（左上角相對身體左上角的格數）：皇冠站著和蹲著不一樣高 */

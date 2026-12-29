@@ -109,6 +109,10 @@ export const DPV_T = 10, DPV_MULT = 2.2;
 /** 跨步入水時掉的蛙鞋（規格 3a「跨步入水時有人的蛙鞋掉了」；sim/fin.ts）。chance：白天船潛一局掉的機率（五局一次；2026-12-29 Ken 測過之後訂的）；slow：掉的人自己踢水時游速剩幾成（水推照常）；
  *  sink：每秒沉多少像素，真的蛙鞋每秒約 0.20 公尺（算的，research/fin-sinking.md）× 遊戲 1 秒代表真實幾秒；free：剛掉的幾秒內撿不到；give：拿著的人離掉的人多近（像素）就交給他；hw、hh：蛙鞋的半寬、半高（像素，跟圖一樣大） */
 export const LOST_FIN = { chance: 1 / 5, slow: 1 / 5, sink: 0.2 * TIME_SCALE * PXM, free: 1.5, give: DIVER_LEN, hw: 6.5 * ART_CELL, hh: 2.5 * ART_CELL };
+/** 跨步入水時掉的配重帶（規格 3a「跨步入水時有人的配重帶掉了」；sim/belt.ts）。chance：白天船潛一局掉的機率，跟蛙鞋各算各的（2026-12-29 Ken）；
+ *  rise：掉的人每秒往上浮多少像素，真的約 0.30 公尺（6 公斤的配重；算的，research/weight-belt.md）× 遊戲 1 秒代表真實幾秒，是平常游速的 74%，往下游還壓得住；
+ *  sink：每秒沉多少像素，真的約 1.0 公尺（算的，同一份）；free、give、hw、hh 跟蛙鞋一樣的意思 */
+export const LOST_BELT = { chance: 1 / 5, rise: 0.3 * TIME_SCALE * PXM, sink: 1.0 * TIME_SCALE * PXM, free: LOST_FIN.free, give: LOST_FIN.give, hw: 7.5 * ART_CELL, hh: 2.5 * ART_CELL };
 
 // ---- 教練
 export const COACH_SPEED = o(40);   // 教練往前游的速度（Ken：太慢，24 → 32 → 40）

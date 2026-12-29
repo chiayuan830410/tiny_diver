@@ -1,6 +1,6 @@
 // 自己先動（規格 1）：加入的人按了方向，自己的潛水員馬上在本地動，不等房主回傳；房主的位置回來再慢慢修正。
 import { PRED_PULL, PRED_SNAP, FACE_DEAD } from '../rules.js';
-import { moveDiver, diverPush, diverSpeed, armStep, reachExt, Arm } from '../sim/move.js';
+import { moveDiver, diverPush, diverSpeed, diverRise, armStep, reachExt, Arm } from '../sim/move.js';
 import { getInput } from './input.js';
 import { S } from './state.js';
 
@@ -22,7 +22,9 @@ export function predictMe(now: number, dt: number): void {
   armStep(A, i.k, A.pk, dt); A.pk = i.k;   // 蓄力條和伸手的動作：按了馬上有（有沒有摸到還是房主算）
   const reaching = A.rt > 0;
   d.ch = A.ch; d.ext = reaching ? reachExt(A.rt) * A.rl : 0;
-  moveDiver(S.seed, P, i.dx, i.dy, diverSpeed(reaching, A.ch > 0, d.dpv > 0, S.fin?.owner === S.myId), dt, diverPush(S.blasts, P, P.t, t));
+  const finless = S.fin?.owner === S.myId, push = diverPush(S.blasts, P, P.t, t);
+  push[1] -= diverRise(S.belt?.owner === S.myId, finless, d.dpv > 0) * dt;
+  moveDiver(S.seed, P, i.dx, i.dy, diverSpeed(reaching, A.ch > 0, d.dpv > 0, finless), dt, push);
   P.t = t; S.blasts = S.blasts.filter(b => t < b.until);
   P.hist.push({ t: now, x: P.x, y: P.y });
   while (P.hist.length && now - P.hist[0].t > HIST_MS) P.hist.shift();

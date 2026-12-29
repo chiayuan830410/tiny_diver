@@ -4,7 +4,7 @@ import { tripPose } from './surfacing.js';
 import { SPECIES } from '../species.js';
 import { r1, clamp } from '../util.js';
 import { chasing } from './coach.js';
-import { Game, Creature, Diver, GEvent, PH } from './types.js';
+import { Game, Creature, Diver, GEvent, LostGear, PH } from './types.js';
 import { facing } from './creatures.js';
 import { reachExt } from './touch.js';
 
@@ -19,12 +19,15 @@ export type CreatureSnap = [id: number, sp: number, x: number, y: number, look: 
 export const POSE_AT = 7;
 /** 瘦身快照裡「只有位置變了」的生物：只送 id 和位置，其他照上一次的 */
 export type MoveSnap = [id: number, x: number, y: number];
+/** 掉了的裝備：誰的、在哪裡、誰拿著 */
+export type GearSnap = [owner: string, x: number, y: number, by?: string];
 export interface Snap {
   t: 's'; sd: number; nt: number; a: number; ph: number; gw: number; ga: number; dp: number; sl: number;
   c: [number, number, number, number, number];   // 教練：x、y、狀態、有沒有水推、往哪邊游
   d: DiverSnap[]; ev: GEvent[]; cr: (CreatureSnap | MoveSnap)[];
   b?: number;      // 載途中才來的人的船，比原本的船往右多少（有船的時候才有）
-  f?: [owner: string, x: number, y: number, by?: string];   // 掉了的蛙鞋：誰的、在哪裡、誰拿著（掉了還沒穿回去才有）
+  f?: GearSnap;    // 掉了的蛙鞋（掉了還沒穿回去才有）
+  w?: GearSnap;    // 掉了的配重帶，同上
   n?: number;      // 編號（送給加入的人的才有）：比已經收到的舊就丟掉
   k?: number;      // 1 = 完整的（關鍵快照）；0 = 只有這次要更新的生物，其他的照舊
   rm?: number[];   // 這次離開範圍或消失的生物 id
@@ -50,6 +53,8 @@ function look(c: Creature): number {
 /** 位置四捨五入到整數像素（畫面 2000 像素寬，1 像素已經比上一版的 0.5 像素細） */
 const px = Math.round;
 
+const gearRow = (l: LostGear): GearSnap => (l.by ? [l.owner, px(l.x), px(l.y), l.by] : [l.owner, px(l.x), px(l.y)]);
+
 /** 所有人共用的部分（會把累積的事件清掉） */
 export function makeSnap(g: Game): Snap {
   const c = g.coach;
@@ -63,7 +68,7 @@ export function makeSnap(g: Game): Snap {
       ...(d.off ? [1] : d.late ? [2] : []),
     ] as DiverSnap),
     ev: g.ev, cr: [], ...(g.boat && { b: px(g.boat.x) }),
-    ...(g.fin?.at !== undefined && { f: [g.fin.owner, px(g.fin.x), px(g.fin.y), ...(g.fin.by ? [g.fin.by] : [])] as Snap['f'] }),
+    ...(g.fin?.at !== undefined && { f: gearRow(g.fin) }), ...(g.belt?.at !== undefined && { w: gearRow(g.belt) }),
   };
   g.ev = [];
   return s;

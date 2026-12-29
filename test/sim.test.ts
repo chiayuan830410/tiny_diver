@@ -15,11 +15,12 @@ const { addCreature, onTouched, hurt, depthFit, restY } = await import('../dist/
 const { schoolAt: school0, spawnCell, zoneSchools, screenSchools, feedArrivals } = await import('../dist/js/sim/spawn.js' + V) as typeof import('../src/sim/spawn.js');
 const { coachSees, coachDist, chaseMult, coachGo } = await import('../dist/js/sim/coach.js' + V) as typeof import('../src/sim/coach.js');
 const { results } = await import('../dist/js/sim/dive.js' + V) as typeof import('../src/sim/dive.js');
-const { letGo } = await import('../dist/js/sim/touch.js' + V) as typeof import('../src/sim/touch.js');
+const { letGo, stepDiver } = await import('../dist/js/sim/touch.js' + V) as typeof import('../src/sim/touch.js');
 const { setOff } = await import('../dist/js/sim/follow.js' + V) as typeof import('../src/sim/follow.js');
 const { rollFin, finless, stepFin } = await import('../dist/js/sim/fin.js' + V) as typeof import('../src/sim/fin.js');
-const { BUDDY_FIN } = await import('../dist/js/items.js' + V) as typeof import('../src/items.js');
-const { diverSpeed } = await import('../dist/js/sim/move.js' + V) as typeof import('../src/sim/move.js');
+const { rollBelt, beltless, stepBelt } = await import('../dist/js/sim/belt.js' + V) as typeof import('../src/sim/belt.js');
+const { BUDDY_FIN, WEIGHT_BELT, ITEMS, dexNum } = await import('../dist/js/items.js' + V) as typeof import('../src/items.js');
+const { diverSpeed, diverRise } = await import('../dist/js/sim/move.js' + V) as typeof import('../src/sim/move.js');
 const { canJoin, joinLate } = await import('../dist/js/sim/late.js' + V) as typeof import('../src/sim/late.js');
 const { makeSnap, snapFor, LOOK } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
 const { PH } = await import('../dist/js/sim/types.js' + V) as typeof import('../src/sim/types.js');
@@ -1222,8 +1223,12 @@ test('途中才來的人：會合之前不能摸、不罰錢；剛開局從原�
   const s = mk(1, -5); s.ph = PH.DEPLOY; assert.ok(canJoin(s)); s.ph = PH.BOAT; assert.ok(!canJoin(s));
 });
 /* ---------- 跨步入水時掉的蛙鞋（規格 3a「跨步入水時有人的蛙鞋掉了」） ---------- */
-/** 開一局一定會掉蛙鞋的（平常五局才掉一次；這些測試要看的是掉了之後的規則） */
-function newFinGame(...a: Parameters<typeof newGame>): Game { const was = R.LOST_FIN.chance; R.LOST_FIN.chance = 1; try { return newGame(...a); } finally { R.LOST_FIN.chance = was; } }
+/** 開一局，指定蛙鞋、配重帶掉不掉（平常各五局才掉一次；這些測試要看的是掉了之後的規則，一次看一樣） */
+function newGearGame(fin: boolean, belt: boolean, ...a: Parameters<typeof newGame>): Game {
+  const was = [R.LOST_FIN.chance, R.LOST_BELT.chance]; [R.LOST_FIN.chance, R.LOST_BELT.chance] = [+fin, +belt];
+  try { return newGame(...a); } finally { [R.LOST_FIN.chance, R.LOST_BELT.chance] = was; }
+}
+const newFinGame = (...a: Parameters<typeof newGame>): Game => newGearGame(true, false, ...a);
 /** 白天船潛 n 個人，大家都已經入水、蛙鞋剛掉；不會自動生成生物 */
 function lost(n = 1, seed = 7) {
   const g = newFinGame(Array.from({ length: n }, (_, i) => ({ id: 'P' + i, name: 'p' + i, ci: i })), seed, false); g.noSpawn = true;
@@ -1332,6 +1337,117 @@ test('000 號不是生物：不在物種清單裡，生成、摸、捕食都碰�
       assert.ok(gone.length >= 7 && gone.length <= 11 && gone.every(([c, x]) => c === '.' && +x < 5), `${id} 第 ${i} 格：${gone.length}`);
     });
   }
+});
+/* ---------- 跨步入水時掉的配重帶（規格 3a「跨步入水時有人的配重帶掉了」） ---------- */
+/** 白天船潛 n 個人，大家都已經入水、配重帶剛掉；fin：同一個人連蛙鞋也掉了 */
+function lostBelt(n = 1, fin = false, seed = 7) {
+  const g = newGearGame(fin, true, Array.from({ length: n }, (_, i) => ({ id: 'P' + i, name: 'p' + i, ci: i })), seed, false); g.noSpawn = true;
+  if (fin) g.fin!.owner = g.belt!.owner;
+  for (let i = 0; i < 300 && [...g.divers.values()].some(d => d.lock > 0); i++) stepGame(g, DT);
+  const owner = g.divers.get(g.belt!.owner)!, others = [...g.divers.values()].filter(d => d !== owner);
+  return { g, b: g.belt!, owner, others };
+}
+/** 照 (dx, dy) 游 secs 秒，每秒往下多少像素（負的是往上） */
+const sinkRate = (g: Game, d: Diver, dx: number, dy: number, secs = 1): number => { const y = d.y; d.inp = { dx, dy, k: 0 }; run(g, secs); d.inp = { dx: 0, dy: 0, k: 0 }; return (d.y - y) / secs; };
+test('配重帶掉了：會掉的那一局，白天船潛剛好一個開局就在的人掉；船潛夜潛、岸潛、岸潛夜潛都不會（規格 3a）', () => {
+  const who: Record<string, number> = {};
+  for (let k = 1; k <= 60; k++) for (const [sign, night] of [[1, false], [1, true], [-1, false], [-1, true]] as const) {
+    const g = newGearGame(false, true, ['A', 'B', 'C'].map((id, ci) => ({ id, name: id, ci })), sign * k * 977, night); g.noSpawn = true;
+    assert.equal(makeSnap(g).w, undefined, '還在船上：還繫著');
+    let most = 0; const down = [...g.divers.values()];
+    for (let i = 0; i < 900 && down.some(d => d.lock > 0); i++) { stepGame(g, DT); most = Math.max(most, down.filter(d => beltless(g, d)).length); }
+    assert.equal(most, sign > 0 && !night ? 1 : 0, `種子 ${sign * k * 977}${night ? ' 夜潛' : ''}`);
+    if (g.belt) who[g.belt.owner] = (who[g.belt.owner] ?? 0) + 1;
+  }
+  assert.ok(['A', 'B', 'C'].every(id => who[id] >= 10), '每個人都有機會：' + JSON.stringify(who));
+});
+test('配重帶和蛙鞋各是 1/5、互不影響：都沒掉 64%、只掉一樣各 16%、都掉 4%；都掉時誰掉也互不影響；不動共用的亂數（規格 3a）', () => {
+  assert.equal(R.LOST_BELT.chance, 1 / 5, 'Ken 2026-12-29：都是 1/5；要改的時候這條和規格 3a 一起改');
+  const N = 90000, ids = ['A', 'B', 'C'], n = [0, 0, 0, 0], pair: Record<string, number> = {};   // 遊戲的種子就是 1～90000，全部看過
+  for (let seed = 1; seed <= N; seed++) { const f = rollFin(seed, false, ids), b = rollBelt(seed, false, ids); n[(f ? 1 : 0) + (b ? 2 : 0)]++; if (f && b) pair[f.owner + b.owner] = (pair[f.owner + b.owner] ?? 0) + 1; }
+  [0.64, 0.16, 0.16, 0.04].forEach((p, i) => assert.ok(Math.abs(n[i] / N - p) < 0.006, `${['都沒掉', '只掉蛙鞋', '只掉配重帶', '都掉'][i]} ${(n[i] / N * 100).toFixed(2)}%`));
+  assert.equal(Object.keys(pair).length, 9); for (const [k, v] of Object.entries(pair)) assert.ok(Math.abs(v / n[3] - 1 / 9) < 0.02, `${k} ${(v / n[3] * 100).toFixed(1)}%`);
+  const next = (belt: boolean) => withSeed(3, () => { newGearGame(false, belt, [{ id: 'A', name: 'a', ci: 0 }], 7, false); return Math.random(); }); assert.equal(next(true), next(false));
+});
+test('掉了的配重帶：從碰到水面的地方直直往下沉，比教練下潛快，停在正下方的沙地上不動；不在石頭裡，潛水員碰得到（規格 3a）', () => {
+  for (let k = 1; k <= 40; k++) for (const way of [1, -1]) {
+    const seed = k * 1013, g = newGearGame(false, true, Array.from({ length: 6 }, (_, i) => ({ id: 'P' + i, name: 'p', ci: i })), seed, false, way); g.noSpawn = true;
+    const b = g.belt!, d = g.divers.get(b.owner)!; for (const e of g.divers.values()) if (e !== d) setOff(g, e, true);
+    while (b.at === undefined) stepGame(g, DT);
+    const x0 = b.x, y0 = b.y; assert.ok(y0 >= 0 && y0 < 40 && Math.abs(d.x - x0) < 40, '從自己身上掉下來'); d.x = o(-200); d.y = o(20); d.lock = 0;
+    run(g, 2); assert.ok(Math.abs((b.y - y0) / 2 / R.LOST_BELT.sink - 1) < 0.03, '每秒沉多少'); assert.ok(R.LOST_BELT.sink > R.COACH_DESCENT);
+    run(g, 20); assert.equal(g.belt, b); assert.equal(b.x, x0); assert.ok(Math.abs(b.y + R.LOST_BELT.hh - S) < 1, '停在 30 公尺的沙地上');
+    assert.ok(!solidAt(seed, b.x, b.y - 1, R.LOST_BELT.hw, R.LOST_BELT.hh), '不在石頭裡');
+    assert.ok(!solidAt(seed, b.x, S - R.DIVER_FLOOR, R.DIVER_HW, R.DIVER_HH) && Math.abs(S - R.DIVER_FLOOR - b.y) < R.DIVER_HH + R.LOST_BELT.hh, '潛水員貼著沙地游得到、碰得到');
+  }
+});
+test('沒有配重帶的人：不按就一直往上浮，用力往下游停得住也下得去，僵住時照樣浮；浮到水面就停住、左右照常游；別人照常（規格 3a）', () => {
+  const { g, b, owner, others: [other] } = lostBelt(2), at = (d: Diver, y: number) => { d.x = o(20); d.y = y; }, near = (a: number, e: number) => assert.ok(Math.abs(a - e) < 2, `${a.toFixed(1)} 應為 ${e.toFixed(1)}`), { rise } = R.LOST_BELT; b.x = o(900); g.coach.stop = 1e9;
+  assert.ok(rise < R.DIVER_SPEED * 0.8 && rise > R.DIVER_SPEED / 2, '壓得住，但要用力');
+  at(owner, o(200)); near(sinkRate(g, owner, 0, 0), -rise); at(other, o(200)); near(sinkRate(g, other, 0, 0), 0);
+  at(owner, o(200)); near(sinkRate(g, owner, 0, rise / R.DIVER_SPEED), 0); near(sinkRate(g, owner, 0, 1), R.DIVER_SPEED - rise);
+  at(owner, o(200)); owner.stun = 1.1; near(sinkRate(g, owner, 0, 1), -rise); owner.stun = 0;
+  at(owner, o(100)); owner.dpv = 9; near(sinkRate(g, owner, 0, 1, 0.5), R.DIVER_SPEED * R.DPV_MULT - rise); owner.dpv = 0;
+  at(owner, o(12)); run(g, 3); assert.equal(owner.y, R.DIVER_TOP, '停在水面'); const x = owner.x; near(sinkRate(g, owner, -1, 0), 0); near(x - owner.x, R.DIVER_SPEED);
+  at(owner, o(200)); g.belt = undefined; near(sinkRate(g, owner, 0, 0), 0);
+});
+test('沒有配重帶的人被教練拖著、斷線後自己跟著教練游的時候不會浮；同一個人連蛙鞋也掉了，全力往下還是下得去（規格 3a）', () => {
+  { const { g, b, owner } = lostBelt(1); b.x = o(900); owner.x = o(20); owner.y = o(200); owner.tow = true; const y = owner.y; stepDiver(g, owner, 1); assert.equal(owner.y, y, '被拖著'); owner.tow = false;
+    setOff(g, owner, true); g.coach.x = owner.x; g.coach.y = owner.y; g.coach.stop = 1e9; g.ph = PH.BOTTOM; g.coach.timer = g.gt = 1e9; run(g, 8); assert.ok(coachDist(g.coach, owner) < R.PXM * 2, '斷線的人待在教練旁邊'); setOff(g, owner, false); const y1 = owner.y; run(g, 1); assert.ok(y1 - owner.y > R.LOST_BELT.rise * 0.9, '接回來又往上浮'); }
+  const { g, b, owner } = lostBelt(1, true); b.x = g.fin!.x = o(900); assert.ok(finless(g, owner) && beltless(g, owner));
+  owner.x = o(20); owner.y = o(150); const down = sinkRate(g, owner, 0, 1); assert.ok(Math.abs(down - (R.DIVER_SPEED - R.LOST_BELT.rise) * R.LOST_FIN.slow) < 1, String(down)); assert.ok(sinkRate(g, owner, 0, 0) < 0, '不按還是往上浮');
+  assert.equal(diverRise(true, true, true), R.LOST_BELT.rise, '拿著水推不打折'); assert.equal(diverRise(false, true, false), 0);
+});
+test('自己下去把配重帶撿回來：碰到就繫上、不再往上浮，自己拿到 -001 號，分數不變（規格 3a）', () => {
+  for (const n of [1, 3]) {
+    const { g, b, owner, others } = lostBelt(n); for (const d of others) { d.x = o(-300); d.y = o(20); }
+    const t = swimUntil(g, owner, () => ({ x: owner.y > o(270) ? b.x : owner.x, y: S }), () => !g.belt, 60);
+    assert.ok(t > 15 && t < 40 && owner.y > o(260), `${t.toFixed(1)} 秒，在海底撿到`);
+    assert.deepEqual([...owner.dex], [WEIGHT_BELT.key]); assert.ok(others.every(d => d.dex.size === 0)); const y = owner.y; run(g, 1); assert.equal(owner.y, y, '不再往上浮');
+    assert.deepEqual(g.ev.filter(e => e[0] === 'i').map(e => [e[1], e[4], e[5]]), [[owner.id, 0, -1]]); assert.equal(makeSnap(g).w, undefined);
+    assert.deepEqual([owner.score, owner.log.nTouch, owner.log.nCaught], [0, 0, 0]);
+    assert.ok(results(g, []).find(r => r.id === owner.id)!.dex.includes(WEIGHT_BELT.key), '結算帶著');
+  }
+});
+test('潛伴撿到配重帶：拿在手上、自己不會變重，游到掉的人旁邊自動交給他；只有撿的人拿到 -001 號；教練在旁邊看也不罰（規格 3a）', () => {
+  const { g, b, owner, others: [buddy, third] } = lostBelt(3); g.coach.stop = 1e9; third.x = o(-60); third.y = o(60); run(g, 2);
+  swimUntil(g, buddy, () => ({ x: b.x, y: b.y }), () => !!b.by, 30); assert.equal(b.by, buddy.id); assert.ok(beltless(g, owner)); assert.equal(buddy.dex.size, 0, '只撿到還不算');
+  stepGame(g, DT); assert.deepEqual(makeSnap(g).w, [owner.id, Math.round(buddy.x), Math.round(buddy.y), buddy.id]); const y = buddy.y; run(g, 1); assert.equal(buddy.y, y, '拿著的人照常');
+  third.x = buddy.x; third.y = buddy.y; run(g, 0.5); assert.ok(g.belt && b.by === buddy.id, '別人靠近不會交');
+  g.ph = PH.BOTTOM; g.coach.st = 2; g.coach.timer = 1e9; g.coach.dir = 1; g.gt = 1e9; owner.x = g.coach.x - 3 * R.PXM; owner.y = g.coach.y; assert.ok(coachSees(g, owner));
+  buddy.x = owner.x - 3 * R.PXM; buddy.y = owner.y; stepGame(g, DT); assert.ok(g.belt, '還差 3 公尺'); buddy.x = owner.x - R.LOST_BELT.give + 5; buddy.y = owner.y; stepGame(g, DT); assert.equal(g.belt, undefined);
+  assert.deepEqual([[...buddy.dex], [...owner.dex], [...third.dex]], [[WEIGHT_BELT.key], [], []]);
+  for (const d of [owner, buddy]) assert.deepEqual([d.score, d.stun, d.log.nCaught, d.log.nTouch], [0, 0, 0, 0]);
+});
+test('配重帶：斷線的人、被教練拖著的人不會撿；途中才來的人不會掉，可以幫忙撿；撿到的人斷線了還是交得出去（規格 3a）', () => {
+  const { g, b, owner, others: [buddy] } = lostBelt(2); run(g, 5); owner.x = o(-300); const onIt = (d: Diver): void => { d.x = b.x; d.y = b.y - 10; };
+  setOff(g, buddy, true); onIt(buddy); stepBelt(g, DT); assert.equal(b.by, undefined, '斷線'); setOff(g, buddy, false);
+  buddy.tow = true; onIt(buddy); stepBelt(g, DT); assert.equal(b.by, undefined, '被拖著'); buddy.tow = false; buddy.x = o(-300);
+  joinLate(g, 'L'); const late = g.divers.get('L')!; for (let i = 0; i < 900 && late.lock > 0; i++) { stepGame(g, DT); assert.ok(!beltless(g, late)); }
+  late.late = false; onIt(late); stepBelt(g, DT); assert.equal(b.by, 'L'); setOff(g, late, true); owner.x = late.x; owner.y = late.y; stepBelt(g, DT); assert.equal(g.belt, undefined); assert.ok(late.dex.has(WEIGHT_BELT.key));
+});
+test('蛙鞋和配重帶都掉了：一個潛伴兩樣一起撿、一起交，兩筆圖鑑都是他的（規格 3a）', () => {
+  const { g, b, owner, others: [buddy] } = lostBelt(2, true); owner.x = o(-60); run(g, 15); const f = g.fin!; assert.ok(Math.abs(b.x - f.x) < 1, '停在同一個地方');
+  buddy.x = f.x; buddy.y = S - R.DIVER_FLOOR; stepGame(g, DT); assert.deepEqual([b.by, f.by], [buddy.id, buddy.id]);
+  g.ev = []; owner.x = buddy.x; owner.y = buddy.y; stepGame(g, DT); assert.deepEqual([g.fin, g.belt], [undefined, undefined]); assert.deepEqual([...buddy.dex].sort(), [BUDDY_FIN.key, WEIGHT_BELT.key].sort());
+  assert.deepEqual(g.ev.filter(e => e[0] === 'p' || e[0] === 'i').map(e => e[0]), ['p', 'i'], '事件緊接著，畫面才知道要錯開');
+});
+test('配重帶掉了：教練的路線、海底時間、氣瓶跟沒掉的時候一樣（規格 3a）', () => {
+  for (const seed of [7, 21, 33]) {
+    const play = (belt: boolean) => withSeed(5, () => {
+      const g = newGearGame(false, belt, [0, 1].map(i => ({ id: 'P' + i, name: 'p', ci: i })), seed, false), out: number[][] = []; g.noSpawn = true;
+      for (let i = 0; i < 40 * 30; i++) { stepGame(g, DT); g.ev = []; if (i % 30 === 0) out.push([g.coach.x, g.coach.y, g.coach.st, g.tl, g.air, g.pt, g.ph].map(v => Math.round(v * 100))); }
+      assert.equal(!!g.belt, belt, '沒有人去撿'); return out;
+    });
+    assert.deepEqual(play(true), play(false));
+  }
+});
+test('不是生物的東西照編號排、排在 001 前面：-001 配重帶、000 潛伴的蛙鞋；不在物種清單裡，金額 0；配重帶的圖跟碰撞的大小一樣（規格 10）', async () => {
+  assert.deepEqual(ITEMS.map(it => [dexNum(it.no), it.name, it.fine]), [['-001', '配重帶', 0], ['000', '潛伴的蛙鞋', 0]]); assert.deepEqual([dexNum(-10), dexNum(7)], ['-010', '007']);
+  assert.deepEqual(ITEMS.map(it => it.no), ITEMS.map(it => it.no).sort((a, b) => a - b)); assert.equal(new Set(ITEMS.map(it => it.key)).size, ITEMS.length);
+  for (const it of ITEMS) { assert.equal(SP[it.key], undefined); assert.ok(!SPECIES.some(s => s.name === it.name)); }
+  const { DIVER_ART: D } = await import('../dist/js/client/diverart.js' + V) as typeof import('../src/client/diverart.js');
+  assert.deepEqual([D.belt.rows[0].length, D.belt.rows.length].map(v => v * R.ART_CELL / 2), [R.LOST_BELT.hw, R.LOST_BELT.hh]);
 });
 test('被教練拖著的人臉朝實際移動的方向：教練掉頭、把整串往回推的時候也不倒退（規格第 2、6 節）', () => {
   let moved = 0, turns = 0;
