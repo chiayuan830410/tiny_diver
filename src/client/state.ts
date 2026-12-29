@@ -51,6 +51,7 @@ export const S = {
   boat: null as { x: number; px: number; rx: number } | null,   // 載途中才來的人的船，比原本的船往右多少；px 上一次的、rx 現在畫的
   fin: null as ViewGear | null, belt: null as ViewGear | null,   // 掉了的蛙鞋、配重帶
   fog: null as { clear: number; at: number } | null,   // 自己的面鏡進水了：排水排到幾成（0～1）、什麼時候進的
+  picked: null as Set<number> | null,   // 被撿走的海底垃圾；null：還沒收到（或房主是舊網頁，沒有垃圾），不畫
   current: 0,                // 這一局的海流每秒幾像素（正的往右），0 = 沒有
   snapT: 0, snapDt: 66,
   hostOff: null as number | null,   // 房主的遊戲時間（毫秒）減掉這邊的時鐘；加入的人收到帶時間的快照才有，房主自己是 null
@@ -69,7 +70,7 @@ export const S = {
 export function resetState(): void {
   S.divers.clear(); S.crMap = new Map(); S.cr = []; S.hostOff = null; S.heard = []; S.pops = []; S.inks = []; S.bites = []; S.splashes = []; S.waves = []; S.blasts = []; S.leaps = []; S.lift = { y: 0, v: 0, top: 0 }; S.spouts.clear(); S.blows = [];
   S.air = AIR_START; S.ph = PH.ENTRY; S.sl = 0; S.dp = 0; S.ga = 0; S.gw = 0; S.cd = 0; S.snapT = 0; S.snapN = -1;
-  S.caughtAt = S.hurtAt = -9e9; S.fresh = true; S.boat = null; S.fin = S.belt = null; S.fog = null; S.current = 0;
+  S.caughtAt = S.hurtAt = -9e9; S.fresh = true; S.boat = null; S.fin = S.belt = null; S.fog = null; S.current = 0; S.picked = null;
 }
 
 /** 收到更新之後在不在掉頭。剛翻面的：畫面走到新的位置那一刻才開始轉；在轉的：照畫面現在走到哪看轉完了沒 */
@@ -104,6 +105,7 @@ export function applySnap(s: Snap): void {
   S.fin = gearOf(s.f, S.fin); S.belt = gearOf(s.w, S.belt);
   S.fog = s.m === undefined ? null : { clear: s.m, at: S.fog?.at ?? now };
   S.current = s.u ?? 0;
+  if (s.l) { S.picked ??= new Set(); for (const id of s.l) S.picked.add(id); }   // 只加不減：剛撿走的事件可能比這份快照新
   const seen = new Set<string>();
   for (const [i, a] of s.d.entries()) {
     seen.add(a[0]);
@@ -151,7 +153,7 @@ export function applySnap(s: Snap): void {
 /** 事件（摸到、罰款、水花…）。加入的人從可靠通道另外收，房主自己的跟著快照來 */
 export function applyEvents(ev: GEvent[]): void {
   const now = performance.now();
-  // 事件：['t' 摸到 | 'c' 被抓 | 'f' 罰錢 | 'h' 受傷 | 'v' 水推 | 'k' 墨汁 | 'e' 被吃 | 'w' 起跳（什麼時候、在哪落水） | 'p' 蛙鞋穿回去了（誰拿到「潛伴的蛙鞋」） | 'i' 其他裝備穿回去了（誰拿到，最後面是 items.ts 的代號） | 's' 水花（生物的後面還有怎麼落，見 sim/impact.ts）, 誰, x, y, ...]
+  // 事件：['t' 摸到 | 'c' 被抓 | 'f' 罰錢 | 'h' 受傷 | 'v' 水推 | 'k' 墨汁 | 'e' 被吃 | 'w' 起跳（什麼時候、在哪落水） | 'p' 蛙鞋穿回去了（誰拿到「潛伴的蛙鞋」） | 'i' 其他裝備穿回去了、撿到海底垃圾（誰拿到，後面是 items.ts 的代號；垃圾再多一個 litter.ts 的 id） | 's' 水花（生物的後面還有怎麼落，見 sim/impact.ts）, 誰, x, y, ...]
   for (const [i, e] of ev.entries()) {
     const kind = e[0], who = e[1], x = +e[2], y = +e[3], mine = who === S.myId;
     if (kind === 'k') { S.inks.push({ x, y, age: 0 }); continue; }
@@ -166,7 +168,8 @@ export function applyEvents(ev: GEvent[]): void {
     if (kind === 'w') { S.leaps.push(leapFrom(e, SPECIES)); if (S.guest) S.blasts.push(blastFrom(e, SPECIES)); continue; }   // 有生物起跳：鏡頭要不要往上移；落水的時候推自己
     if (kind === 'n') { S.pops.push({ x, y, txt: '130 bar，回頭！', col: '#ffe14d', age: 0 }); S.turnAt = now; sfx.bell(); continue; }   // 岸潛：折返的提示
     if (kind === 'b') { S.blows.push({ id: +who, x, y, sp: +e[4], form: +e[6], dir: +e[5] || 1, at: Math.max(S.hostOff === null ? 0 : +e[7], fishClock(now)), age: -Infinity }); continue; }   // 鯨豚換氣噴出的水氣（沒有聲音）。房主太慢、估的時鐘跑到前面時，從收到那一刻開始噴
-    if (kind === 'p' || kind === 'i') {   // 蛙鞋、配重帶穿回去了
+    if (kind === 'p' || kind === 'i') {   // 蛙鞋、配重帶穿回去了，撿到海底垃圾
+      if (e[6] !== undefined) S.picked?.add(+e[6]);
       const item = kind === 'p' ? BUDDY_FIN : ITEMS.find(q => q.no === e[5]), both = ev[i - 1]?.[0] === 'p' && ev[i - 1][1] === who;   // both：兩樣同時交出去，第二個排高一行才不會疊在一起
       if (item) { S.pops.push({ x, y, txt: `${item.name} +${fmt(+e[4])}`, col: '#ffe14d', age: 0, up: both }); if (mine) sfx.coin(true); }
       continue;

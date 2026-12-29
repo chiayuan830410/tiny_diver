@@ -28,7 +28,7 @@ export function dropGear({ slot }: Gear, g: Game, d: Diver): void {
 }
 
 /** 有人在操作、碰得到東西的人才撿得起來 */
-const canPick = (d: Diver): boolean => d.lock <= 0 && !d.tow && !auto(d);
+export const canPick = (d: Diver): boolean => d.lock <= 0 && !d.tow && !auto(d);
 /** 穿回去了。who：誰的功勞（圖鑑記給他） */
 function putOn({ slot, item, ev }: Gear, g: Game, who: Diver): void {
   who.dex.add(item.key);

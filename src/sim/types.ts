@@ -195,6 +195,7 @@ export interface Game {
   boat?: LateBoat;         // 載途中才來的人過來的船
   fin?: LostGear;          // 這一局會掉的蛙鞋；沒有人掉、或已經穿回去了就沒有
   belt?: LostGear;         // 這一局會掉的配重帶，同上
+  picked: Set<number>;     // 被撿走的海底垃圾（litter.ts 的 id）；在哪裡由種子算，所以只記這個
   current?: number;        // 這一局的海流每秒幾像素（正的往右），整局不變；沒有海流就沒有（sim/current.ts）
   coach: Coach;
   divers: Map<string, Diver>;
