@@ -428,8 +428,13 @@ try {
   }
   // 再潛一支；客人直接關掉分頁，房主名單會把他移除
   await host.click('#btnAgain');
-  await guest.waitForSelector('#countN', { state: 'visible', timeout: 3000 });
-  check('再潛一支：回到房間倒數', await host.isVisible('#countN') && !(await guest.isVisible('#scrResult')));
+  await guest.waitForSelector('#scrLobby:not(.hidden)', { timeout: 3000 }); await host.waitForTimeout(1500);
+  check('再潛一支：大家先回到房間，沒有自己開始倒數', await host.isVisible('#btnStart') && !(await host.isVisible('#countN')) && !(await guest.isVisible('#scrResult')) && (await guest.textContent('#lobbyMsg')) === '等房主開始' && (await late2.textContent('#lobbyMsg')) === '等房主開始');
+  await guest.click('[data-do=name]'); await guest.fill('#lobbyList input', '換名'); await guest.click('#lobbyList form button');
+  await host.click('[data-do=look]'); await host.click('#lookList [data-look=pony]');
+  check('再潛一支回到房間：可以改名、換造型，大家都看得到', await late2.waitForFunction(() => __dtg.S.roster.some(p => p.name === '換名') && __dtg.S.roster.some(p => p.host && p.look === 'pony'), null, { timeout: 5000 }).then(() => true, () => false));
+  await host.click('#btnStart'); await guest.waitForSelector('#countN', { state: 'visible', timeout: 3000 });
+  check('　房主按開始下潛才倒數', await host.isVisible('#countN'));
   await guest.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
   check('再潛一支：兩邊都重新開始，結算時加入的人也一起', await host.evaluate(() => __dtg.HOST.g.divers.size) === 3);
   await late2.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
@@ -500,6 +505,9 @@ try {
       }, pts);
       check(`岸上的東西都站在沙面上（${slope}的沙灘）`, !wrong.length, wrong.join('、'));
     }
+    // 單機的再潛一支（規格第 10 節「再玩」）：不回房間，直接開下一局
+    await p.evaluate(() => { __dtg.HOST.g.over = true; }); await p.waitForSelector('#scrResult:not(.hidden)', { timeout: 20000 }); await p.click('#btnAgain');
+    check('單機的再潛一支：直接下水，不回房間', await p.evaluate(() => __dtg.S.on && !!__dtg.HOST.g && __dtg.S.cd === 0) && !(await p.isVisible('#scrLobby')));
     await p.context().close();
   }
   // ---- 岸潛走進水裡（規格 3b）：房主和客人的畫面上，兩個人都是排隊 → 走 → 穿蛙鞋 → 游，走路四格都有輪到 ----
@@ -651,13 +659,13 @@ try {
     check('結算：斷線沒回來的人照常列入，分數是斷線前的，名字旁寫「斷線」', (await rows())[0].includes('回來客（斷線）') && (await rows())[0].includes('45.6萬'), JSON.stringify(await rows()));
     await join(g2);
     check('結算時再按一次加入：直接看到這一局的結算，有自己的成績', await g2.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 }).then(() => true, () => false) && (await g2.textContent('#resList'))!.includes('回來客（斷線）（你）') && await id(g2) === mine, (await g2.textContent('#resList'))!);
-    await h.click('#btnAgain');
+    await h.click('#btnAgain'); await h.click('#btnStart');
     check('　下一支一起潛', await inSea(g2) && await h.evaluate(who => __dtg.HOST.g.divers.has(who), mine));
     await g2.goto('about:blank'); await away(mine, true); await finish();
-    const kept = (await people()).includes(mine); await h.click('#btnAgain'); await h.waitForSelector('#countN', { state: 'visible', timeout: 5000 });
+    const kept = (await people()).includes(mine); await h.click('#btnAgain'); await h.click('#btnStart'); await h.waitForSelector('#countN', { state: 'visible', timeout: 5000 });
     check('下一支開始前還沒回來：這時才空出位子', kept && !(await people()).includes(mine), await people());
     await h.waitForFunction(() => __dtg.S.on, null, { timeout: 9000 }); await finish(); await join(g2); await g2.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
-    await h.click('#btnAgain'); await inSea(g2); await finish(); await g2.waitForSelector('#scrResult:not(.hidden)', { timeout: 20000 }); await g2.click('#btnLeave2');
+    await h.click('#btnAgain'); await h.click('#btnStart'); await inSea(g2); await finish(); await g2.waitForSelector('#scrResult:not(.hidden)', { timeout: 20000 }); await g2.click('#btnLeave2');
     check('結算時自己按「離開」：位子馬上空出來，不寫斷線', await h.waitForFunction(() => __dtg.S.roster.length === 1, null, { timeout: 5000 }).then(() => true, () => false) && (await g2.textContent('#menuMsg')) === '', await people());
     for (const p of [h, g]) await p.context().close();
   }

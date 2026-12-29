@@ -11,7 +11,7 @@ import { drawIdle, drawResult, RES } from './client/scenes.js';
 import { drawRoom, placeRoom } from './client/room.js';
 import { updateHud, updateNetHud } from './client/hud.js';
 import { showScreen, menuMsg, updateTouchUI, showResultPage, initDexCard, initDexMore, showRules, editName, endEditName, inviteUrl, showInvite, showLook, openLooks } from './client/ui.js';
-import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, leaveRoom, initNet, rename, relook } from './client/net.js';
+import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, backToRoom, leaveRoom, initNet, rename, relook } from './client/net.js';
 import * as terrain from './terrain.js';
 import * as litter from './litter.js';
 import * as rules from './rules.js';
@@ -59,7 +59,7 @@ $('btnJoin').onclick = () => {
 $('btnMenu').onclick = () => { showScreen('scrMenu'); menuMsg(''); };
 $('btnSolo').onclick = soloRoom;
 $('btnStart').onclick = hostStart;
-$('btnAgain').onclick = () => { if (NET.solo) soloRoom(); else hostStart(); };
+$('btnAgain').onclick = () => { if (NET.solo) soloRoom(); else backToRoom(); };
 $('btnLeave').onclick = $('btnLeave2').onclick = () => { leaveRoom(); showScreen('scrMenu'); menuMsg(''); };
 const pickLook = (look: Look): void => { myLook(look); showLook(); };
 const lookAt = (e: Event): Look | undefined => (e.target as HTMLElement).closest<HTMLElement>('[data-look]')?.dataset.look as Look | undefined;
