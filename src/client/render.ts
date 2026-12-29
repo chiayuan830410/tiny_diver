@@ -2,7 +2,7 @@
 // 生物、潛水員、教練是新畫的圖（一格 ART_CELL 像素），直接畫在畫面上；海、礁石、沙地在 backdrop.ts；還沒重畫的大片背景在 oldart.ts 的小畫布上畫好再放大貼上來；
 // 還沒重畫的小東西（水推、蓄力條、驚嘆號、泡泡、墨汁、飼料、浮力袋）用 old() 照上一版的像素放大畫。
 import { VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, INK_T, INK_R, COLORS, DIVER_HW, SURFACE_Y, LEAPS, NIGHT_TILT, MOUTH_PERIOD,
-  ART_CELL as C, COACH_HW, COACH_HH, COACH_BODY, CAMO_R, STAND_FEET, LOST_FIN, LOST_BELT, DIVER_LEN, LABEL_PX, BOAT_X, BOAT_MID, BOAT_HW, DECK_Y, SPLASH_ART as SA, COCOON_ART, UNDULATE, o } from '../rules.js';
+  ART_CELL as C, COACH_HW, COACH_HH, COACH_BODY, CAMO_R, STAND_FEET, LOST_FIN, LOST_BELT, DIVER_LEN, LABEL_PX, BOAT_X, BOAT_MID, BOAT_HW, DECK_Y, SPLASH_ART as SA, MASK_LOOK as ML, COCOON_ART, UNDULATE, o } from '../rules.js';
 import { SPECIES, SP, denOut, Look, swimFrame } from '../species.js';
 import { landmark, ZONE, solidAt, Landmark, denFace } from '../terrain.js';
 import { clamp, hash } from '../util.js';
@@ -263,12 +263,17 @@ function drawRing(cx: number, cy: number, meters: number, col: string): void {
   ctx.lineTo(x0, y1 + rr); ctx.arc(x0, y1, rr, Math.PI / 2, Math.PI); ctx.lineTo(x0 - rr, y0); ctx.arc(x0, y0, rr, Math.PI, Math.PI * 1.5); ctx.stroke();
 }
 
-/** 游泳的人（swim：游泳的兩格）：圖的中心在 (x, y)（畫面座標），f 面朝哪邊。回傳圖的左上角 */
-function drawSwimmer(swim: [Sprite, Sprite], fr: number, x: number, y: number, f: number, t: number, phase: number): [number, number] {
+/** 正在排面鏡裡的水：從鼻子吐的氣由面鏡跑出來，一串接一串往上冒。(x, y)：身體中心（畫面座標） */
+function drawMaskBubbles(x: number, y: number, f: number, t: number): void {
+  const left = Math.round(x) + (f > 0 ? ML.at[0] : -ML.at[0] - BUBBLES.w) * C, bottom = Math.round(y) + ML.at[1] * C;
+  for (let j = 0; j < ML.trains; j++) put(f > 0 ? BUBBLES.r : BUBBLES.l, left, bottom - (BUBBLES.h - 1 + Math.floor((t / ML.every + j / ML.trains) % 1 * ML.rise)) * C);
+}
+/** 游泳的人（swim：游泳的兩格）：圖的中心在 (x, y)（畫面座標），f 面朝哪邊；breathes：嘴邊冒不冒平常吐氣的泡泡。回傳圖的左上角 */
+function drawSwimmer(swim: [Sprite, Sprite], fr: number, x: number, y: number, f: number, t: number, phase: number, breathes = true): [number, number] {
   const s = swim[fr], left = Math.round(x - s.w * C / 2), top = Math.round(y - s.h * C / 2);
   put(f < 0 ? s.l : s.r, left, top);
   const b = (t * 0.4 + phase) % 1;   // 吐氣的泡泡：每 2.5 秒一次，冒出來往上飄一小段
-  if (b < 0.3) put(BUBBLES.r, left + (f > 0 ? AT.bubbles[0] : s.w - AT.bubbles[0] - BUBBLES.w) * C, top + (AT.bubbles[1] - Math.floor(b * 10)) * C);
+  if (breathes && b < 0.3) put(BUBBLES.r, left + (f > 0 ? AT.bubbles[0] : s.w - AT.bubbles[0] - BUBBLES.w) * C, top + (AT.bubbles[1] - Math.floor(b * 10)) * C);
   return [left, top];
 }
 /** 水推和後面的水流（還沒重畫）：握在前面。(x, y)：身體中心 */
@@ -328,7 +333,8 @@ function drawDivers(cx: number, cy: number, t: number, fr: number): void {
     if (standing(d)) { drawStanding(P, wading(d), d.late && S.boat ? { ...d, px: d.px + S.boat.x - S.boat.px } : d, X, Y, d.face, cy); continue; }   // 船載著他開過來的時候是站著，跨出去才換姿勢
     const moving = Math.hypot(d.x - d.rx, d.y - d.ry) > 0.4 * K, f = d.face < 0 ? -1 : 1;
     if (d.state === 1 && Math.floor(t * 12) % 2) continue;   // 僵住時閃爍
-    const [, top] = drawSwimmer(S.fin?.owner === d.id ? P.one : P.swim, moving ? fr : 0, X, Y, f, t, hash(ci * 31 + 7));
+    const [, top] = drawSwimmer((d.mask ? P.foggy : P)[S.fin?.owner === d.id ? 'one' : 'swim'], moving ? fr : 0, X, Y, f, t, hash(ci * 31 + 7), d.mask !== 2);
+    if (d.mask === 2) drawMaskBubbles(X, Y, f, t);
     const hold = (F: Sprite, [ahead, down]: number[]): void => put(f < 0 ? F.l : F.r, X + f * ahead - F.w * C / 2, Y + down - F.h * C / 2);
     if (S.belt?.by === d.id) hold(BELT.rows, BELT_HAND);
     if (S.fin?.by === d.id) hold(lostFin(), FIN_HAND);

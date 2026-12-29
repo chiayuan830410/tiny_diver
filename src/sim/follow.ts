@@ -5,6 +5,7 @@ import { coachDist } from './coach.js';
 import { moveDiver } from './move.js';
 import { letGo } from './touch.js';
 import { currentAt } from './current.js';
+import { rollMask, bottomTime } from './mask.js';
 
 /** 這個潛水員現在自己跟著教練，不是玩家在操作：不能摸、不罰錢、不會被咬、教練不用去找他 */
 export const auto = (d: Diver): boolean => !!d.off || !!d.late;
@@ -41,11 +42,11 @@ function pull(g: Game, d: Diver, at: { x: number; y: number }, len: number, dt: 
 export function stepFollow(g: Game, dt: number): void {
   const boss = { x: g.coach.x, y: g.coach.y + COACH_BODY.towY };
   let at = boss, len = TOW_BACK;
-  for (const d of g.divers.values()) {
+  for (const [i, d] of [...g.divers.values()].entries()) {
     if (!auto(d) || d.lock > 0 || d.tow) continue;   // 還在入水的照樣入水；被教練抓著的跟著那一串
     if (d.late && !d.off) {   // 直接去找教練，不排在斷線的人後面；到了就交給玩家
       pull(g, d, boss, TOW_BACK, dt);
-      if (coachDist(g.coach, d) <= RING_M * PXM) { d.late = false; d.freed = g.time; }
+      if (coachDist(g.coach, d) <= RING_M * PXM) { d.late = false; d.freed = g.time; d.mask = rollMask(g.seed, g.night, i, bottomTime(g)); }   // 面鏡會不會進水到這時候才算：要知道他什麼時候開始自己操作
       continue;
     }
     pull(g, d, at, len, dt);

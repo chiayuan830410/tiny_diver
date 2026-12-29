@@ -1483,26 +1483,52 @@ test('面鏡進水：只有白天船潛；每個玩家各自 1/5，跟別人、�
   const g = newGame(['A', 'B', 'C'].map((id, ci) => ({ id, name: id, ci })), 4321, false); assert.deepEqual([...g.divers.values()].map(d => d.mask), [0, 1, 2].map(i => rollMask(4321, false, i)), '每個人照自己的順序算');
   const next = (chance: number) => withSeed(3, () => { const w = MF.chance; MF.chance = chance; try { newGame([{ id: 'A', name: 'a', ci: 0 }], 7, false); return Math.random(); } finally { MF.chance = w; } }); assert.equal(next(1), next(0));
 });
-test('面鏡進水：真的玩一局，抽到的人在那一秒進水、剛好一次，不排就一直霧到最後；沒抽到的人、途中才來的人不會；別人的快照裡沒有（規格 3a）', () => {
+test('面鏡進水：真的玩一局，抽到的人在那一秒進水、剛好一次，不排就一直霧到最後；沒抽到的人不會；途中才來的人換手之後才抽，一樣會進水；排到幾成只有自己的快照有，進水了沒大家都看得到（規格 3a）', () => {
   const was = MF.chance; MF.chance = 0.5;
   try {
-    let floods = 0;
-    for (const seed of [11, 22, 33, 44]) {
+    let floods = 0, joined = 0;
+    for (const seed of [11, 22, 33, 44, 55, 66]) {
       const ids = ['A', 'B', 'C'], g = newGame(ids.map((id, ci) => ({ id, name: id, ci })), seed, false), want = new Map([...g.divers.values()].map(d => [d.id, d.mask?.at])), got = new Map<string, number>(); g.noSpawn = true;
       for (let i = 0; i < 30 * 400 && !g.over; i++) {
-        if (i === 40 * 30) { joinLate(g, 'L'); want.set('L', undefined); }
+        if (i === 40 * 30) joinLate(g, 'L');
+        const L = g.divers.get('L'); if (L && !L.late && !want.has('L')) { want.set('L', L.mask?.at); if (L.mask) { joined++; assert.ok(L.mask.at >= R.BOTTOM_T - g.tl + MF.when[0] - DT * 2); } }
         for (const d of g.divers.values()) if (d.lock <= 0 && !d.late) { d.x = g.coach.x - o(14); d.y = Math.max(R.DIVER_TOP, g.coach.y); d.inp = { dx: 0.3 * (i % 2 ? 1 : -1), dy: 0, k: 0 }; }   // 跟著教練、一直在動
         stepGame(g, DT); const base = makeSnap(g);
         for (const d of g.divers.values()) {
-          const on = d.mask?.clear !== undefined; assert.equal(snapFor(g, base, d.id).m, on ? 0 : undefined);
+          const on = d.mask?.clear !== undefined; assert.equal(snapFor(g, base, d.id).m, on ? 0 : undefined); assert.equal(base.d.find(r => r[0] === d.id)![10], on ? 1 : undefined);
           if (on && !got.has(d.id)) { got.set(d.id, R.BOTTOM_T - g.tl); assert.equal(g.ph, PH.BOTTOM); floods++; }
           if (got.has(d.id)) assert.ok(on, '沒有排就不會好');
         }
       }
       assert.ok(g.over); for (const [id, at] of want) { assert.equal(got.has(id), at !== undefined, id); if (at !== undefined) assert.ok(got.get(id)! - at < DT * 1.5 && got.get(id)! >= at - 1e-6); }
     }
-    assert.ok(floods >= 3, String(floods));
+    assert.ok(floods >= 3 && joined >= 1, `${floods}、${joined}`);
   } finally { MF.chance = was; }
+});
+test('面鏡進水：途中才來的人也是各自 1/5，跟別人、跟蛙鞋和配重帶都互不影響；換手之後至少 15 秒、最晚第 150 秒，剩的時間不夠就不會；岸潛、夜潛不會；不動共用的亂數（規格 3a）', () => {
+  const N = 90000, since = 60, hit = Array.from({ length: 5 }, () => new Uint8Array(N)), when = Array.from({ length: 5 }, () => 0), from = since + MF.when[0];   // 0、1 途中才來的第 3、4 個人，2 開局就在的人，3 蛙鞋、4 配重帶
+  for (let s = 0; s < N; s++) {
+    for (const [k, i] of [2, 3].entries()) { const m = rollMask(s + 1, false, i, since); if (m) { hit[k][s] = 1; assert.ok(m.at >= from && m.at <= MF.when[1] && m.clear === undefined); when[Math.floor((m.at - from) / (MF.when[1] - from) * 5)]++; } }
+    hit[2][s] = +!!rollMask(s + 1, false, 0); hit[3][s] = +!!rollFin(s + 1, false, ['A']); hit[4][s] = +!!rollBelt(s + 1, false, ['A']);
+  }
+  const share = (ok: (s: number) => number) => { let n = 0; for (let s = 0; s < N; s++) n += ok(s); return n / N; };
+  for (let a = 0; a < 5; a++) { const p = share(s => hit[a][s]); assert.ok(Math.abs(p - 0.2) < 0.006, `第 ${a} 個 ${p}`); for (let b = 0; b < a; b++) { const q = share(s => hit[a][s] & hit[b][s]); assert.ok(Math.abs(q - 0.04) < 0.004, `${a} 和 ${b} 同時：${q}`); } }
+  const sum = when.reduce((x, y) => x + y); for (const w of when) assert.ok(Math.abs(w / sum - 1 / 5) < 0.015, '時間平均：' + when.join());
+  const last = MF.when[1] - MF.when[0]; for (let s = 1; s <= 500; s++) { assert.equal(rollMask(s, false, 1, last), undefined); assert.equal(rollMask(s, false, 1, 170), undefined); assert.equal(rollMask(-s, false, 1, since), undefined); assert.equal(rollMask(s, true, 1, since), undefined); }
+  const was = MF.chance, join = (chance: number, tl: number, seed = 7, night = false) => withSeed(3, () => {   // 教練停著，剩 tl 秒的時候來；玩到換手
+    MF.chance = chance; try { const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed, night); g.noSpawn = true; me(g).lock = 0; g.ph = PH.BOTTOM; g.tl = tl; g.gt = g.coach.stop = 1e9; joinLate(g, 'L'); const d = g.divers.get('L')!;
+      for (let i = 0; i < 60 * 30 && d.late; i++) { assert.equal(d.mask, undefined, '會合之前還沒抽'); stepGame(g, DT); } assert.ok(!d.late); return { g, d, t: R.BOTTOM_T - g.tl, next: Math.random() }; } finally { MF.chance = was; } });
+  const a = join(1, 120), b = join(0, 120); assert.deepEqual([a.next, b.d.mask], [b.next, undefined], '不動共用的亂數'); assert.ok(a.d.mask!.at >= a.t + MF.when[0] && a.d.mask!.at <= MF.when[1]); MF.chance = 1; try { assert.deepEqual(a.d.mask, rollMask(7, false, 1, a.t), '從換手那一刻算'); } finally { MF.chance = was; }
+  const { g, d } = a; for (const at = d.mask!.at; d.mask && g.tl > 0;) { stepGame(g, DT); if (d.mask?.clear === undefined && d.mask) assert.ok(R.BOTTOM_T - g.tl < at + DT * 1.5); } assert.equal(d.mask, undefined, '停著就排得掉'); assert.equal(g.ph, PH.BOTTOM, '排完還沒開始上升');
+  assert.equal(join(1, 40).d.mask, undefined, '換手的時候已經過了第 135 秒'); assert.equal(join(1, 120, 7, true).d.mask, undefined);
+});
+test('面鏡進水：大家的快照都看得到誰進水、是不是正在排，排好就沒有；排到幾成只送給他自己；斷線的人兩格都有（規格 1、3a）', () => {
+  const { g, d, start } = flood(2), sees = (id: string) => { const s = snapFor(g, makeSnap(g), id); return [s.d.find(r => r[0] === 'P0')!.slice(9), s.m === undefined]; };
+  const both = (row: number[]) => { assert.deepEqual(sees('P1'), [row, true]); assert.deepEqual(sees('P0'), [row, !row[1]]); };
+  assert.deepEqual([d.mask!.clear, ...sees('P1')], [undefined, [], true], '還沒進水：看不出來他等一下會'); start(); both([0, 1]);
+  d.inp = { dx: 0, dy: 0, k: 0 }; run(g, 1); both([0, 2]); d.inp = { dx: 0.5, dy: 0, k: 0 }; run(g, 0.1); both([0, 1]);
+  setOff(g, d, true); run(g, 0.1); both([1, 1]); setOff(g, d, false);
+  d.inp = { dx: 0, dy: 0, k: 0 }; run(g, MF.clear + 0.1); both([]); assert.deepEqual(makeSnap(g).d.find(r => r[0] === 'P1')!.slice(9), [], '別人的那一列沒有');
 });
 test('面鏡進水：停著不動滿 3 秒才排乾淨，一動就從頭算，排好之後不會再進水；游速、氣瓶、分數都不變（規格 3a）', () => {
   const { g, d, wet, start } = flood(); run(g, 19); assert.ok(!wet()); start(); assert.ok(wet());
