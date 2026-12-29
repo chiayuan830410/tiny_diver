@@ -149,7 +149,7 @@ export function applySnap(s: Snap): void {
 /** 事件（摸到、罰款、水花…）。加入的人從可靠通道另外收，房主自己的跟著快照來 */
 export function applyEvents(ev: GEvent[]): void {
   const now = performance.now();
-  // 事件：['t' 摸到 | 'c' 被抓 | 'f' 罰錢 | 'h' 受傷 | 'v' 水推 | 'k' 墨汁 | 'e' 被吃 | 'w' 起跳（什麼時候、在哪落水） | 'p' 蛙鞋穿回去了（誰拿到 000 號） | 'i' 其他裝備穿回去了（誰拿到，最後面是圖鑑編號） | 's' 水花（生物的後面還有怎麼落，見 sim/impact.ts）, 誰, x, y, ...]
+  // 事件：['t' 摸到 | 'c' 被抓 | 'f' 罰錢 | 'h' 受傷 | 'v' 水推 | 'k' 墨汁 | 'e' 被吃 | 'w' 起跳（什麼時候、在哪落水） | 'p' 蛙鞋穿回去了（誰拿到「潛伴的蛙鞋」） | 'i' 其他裝備穿回去了（誰拿到，最後面是 items.ts 的代號） | 's' 水花（生物的後面還有怎麼落，見 sim/impact.ts）, 誰, x, y, ...]
   for (const [i, e] of ev.entries()) {
     const kind = e[0], who = e[1], x = +e[2], y = +e[3], mine = who === S.myId;
     if (kind === 'k') { S.inks.push({ x, y, age: 0 }); continue; }

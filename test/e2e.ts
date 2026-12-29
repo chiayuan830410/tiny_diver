@@ -364,7 +364,7 @@ try {
   await guest.click('#resTabs button:nth-child(2)');
   check('結算標題是上船結算', (await guest.textContent('#scrResult h1'))! === '上船結算');
   const dex1 = (await guest.textContent('#dexTitle'))!;
-  check('圖鑑解鎖了海星，總數是 202（-001、000 號加 200 種）', dex1.startsWith('圖鑑 1／202'), dex1);
+  check('圖鑑解鎖了海星，總數是 200（隱藏版不列入計算）', dex1.startsWith('圖鑑 1／200'), dex1);
   check('圖鑑存在瀏覽器裡（跨局累積）', await guest.evaluate(() => JSON.parse(localStorage.getItem('dtg-dex')!).includes('star')));
   await guest.screenshot({ path: '/tmp/e2e_result.png' });
 
@@ -851,14 +851,14 @@ try {
     check('蛙鞋：房主碰到就撿起來，加入的人看到他拿著', held && await p.waitForFunction(() => document.getElementById('banner')!.textContent!.startsWith('撿鞋的撿到你的蛙鞋了'), null, { timeout: 3000 }).then(() => true, () => false), String(await p.textContent('#banner')));
     await h.evaluate(([a, b]) => { const g = __dtg.HOST.g, d = g.divers.get(a)!, w = g.divers.get(b)!; d.x = w.x + 60; d.y = w.y; }, [hid, pid]);
     const given = await p.waitForFunction(() => !__dtg.S.fin, null, { timeout: 5000 }).then(() => true, () => false), fast = await swim();
-    check('蛙鞋：交給他之後游速恢復，只有撿的人拿到 000 號', given && Math.abs(fast.speed - 1) < 0.12 && fast.back < 3 && await h.evaluate(([a, b]) => { const g = __dtg.HOST.g; return g.divers.get(a)!.dex.has('buddyfin') && !g.divers.get(b)!.dex.has('buddyfin'); }, [hid, pid]), JSON.stringify(fast));
+    check('蛙鞋：交給他之後游速恢復，圖鑑只有撿的人拿到', given && Math.abs(fast.speed - 1) < 0.12 && fast.back < 3 && await h.evaluate(([a, b]) => { const g = __dtg.HOST.g; return g.divers.get(a)!.dex.has('buddyfin') && !g.divers.get(b)!.dex.has('buddyfin'); }, [hid, pid]), JSON.stringify(fast));
     await h.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.5; for (const d of g.divers.values()) { d.x = g.coach.x; d.y = g.coach.y; } }, PH.BOAT);
     await Promise.all([h, p].map(q => q.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 })));
-    const first = (q: typeof h) => q.evaluate(() => { const c = document.querySelectorAll('#dex > *')[1]; return [c.textContent, c.className, document.getElementById('dexTitle')!.textContent!.split('（')[0]].join('|'); }), total = await h.evaluate(() => __dtg.SPECIES.filter(s => !s.parked).length + 2);
+    const first = (q: typeof h) => q.evaluate(() => { const c = document.querySelector('#dex > :last-child')!; return [c.textContent, c.className, c.querySelectorAll('canvas').length, document.getElementById('dexTitle')!.textContent].join('|'); }), total = await h.evaluate(() => __dtg.SPECIES.filter(s => !s.parked).length);
     const [d1, d2] = [await first(h), await first(p)];
-    check('蛙鞋：圖鑑第二格是 No.000（第一格是 -001 號）；撿的人解鎖了，掉的人還沒', d1 === `No.000潛伴的蛙鞋|new|圖鑑 1／${total}` && d2 === `No.000？？？|no|圖鑑 0／${total}`, d1 + ' / ' + d2);
+    check('蛙鞋：圖鑑最後一格是隱藏版；撿的人解鎖了，掉的人只看到問號、沒有剪影；總數、已解鎖、新解鎖都不算它', d1 === `隱藏版潛伴的蛙鞋|new secret|1|圖鑑 0／${total}` && d2 === `隱藏版？？？？|no secret|0|圖鑑 0／${total}`, d1 + ' / ' + d2);
     await h.click('#resTabs button:nth-child(2)'); await h.click('#dex > [data-key=buddyfin]'); await h.waitForSelector('#dexMore dd');
-    check('蛙鞋：圖鑑點開寫怎麼拿到，沒有分', /No\.000.*潛伴的蛙鞋.*怎麼拿到.*金額沒有分/s.test((await h.textContent('#dexMore'))!), String(await h.textContent('#dexMore')));
+    check('蛙鞋：圖鑑點開寫怎麼拿到，沒有分', /隱藏版.*潛伴的蛙鞋.*怎麼拿到.*金額沒有分/s.test((await h.textContent('#dexMore'))!), String(await h.textContent('#dexMore')));
     await h.context().close(); await p.context().close();
   }
   // ---- 跨步入水時掉的配重帶（規格 3a）：加入的人掉了，不按就往上浮，他自己先動算的跟房主一樣、不會被拉來拉去；房主撿來交給他 ----
@@ -896,14 +896,14 @@ try {
     await p.evaluate(() => { const seen: string[] = []; (window as unknown as { __seen: string[] }).__seen = seen; new MutationObserver(() => document.querySelectorAll('.lb.pop').forEach(e => seen.push(e.textContent!))).observe(document.body, { childList: true, subtree: true }); });
     await h.evaluate(([a, b]) => { const g = __dtg.HOST.g, d = g.divers.get(a)!, w = g.divers.get(b)!; d.x = w.x + 60; d.y = w.y; }, [hid, pid]);
     const given = await p.waitForFunction(() => !__dtg.S.belt, null, { timeout: 5000 }).then(() => true, () => false), still = await rise(undefined, 2000);
-    check('配重帶：交給他之後不再往上浮，跳出「配重帶 +0」，只有撿的人拿到 -001 號', given && Math.abs(still.up) < 3 && await p.evaluate(() => (window as unknown as { __seen: string[] }).__seen.includes('配重帶 +0')) && await h.evaluate(([a, b]) => { const g = __dtg.HOST.g; return g.divers.get(a)!.dex.has('weightbelt') && !g.divers.get(b)!.dex.has('weightbelt'); }, [hid, pid]), JSON.stringify(still));
+    check('配重帶：交給他之後不再往上浮，跳出「配重帶 +0」，圖鑑只有撿的人拿到', given && Math.abs(still.up) < 3 && await p.evaluate(() => (window as unknown as { __seen: string[] }).__seen.includes('配重帶 +0')) && await h.evaluate(([a, b]) => { const g = __dtg.HOST.g; return g.divers.get(a)!.dex.has('weightbelt') && !g.divers.get(b)!.dex.has('weightbelt'); }, [hid, pid]), JSON.stringify(still));
     await h.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.5; for (const d of g.divers.values()) { d.x = g.coach.x; d.y = g.coach.y; } }, PH.BOAT);
     await Promise.all([h, p].map(q => q.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 })));
-    const top = (q: typeof h) => q.evaluate(() => [...document.querySelectorAll('#dex > *')].slice(0, 3).map(c => c.querySelector('b')!.textContent + '/' + c.lastChild!.textContent + '/' + c.className).join('|'));
-    const [d1, d2] = [await top(h), await top(p)];
-    check('配重帶：圖鑑照 No.-001、No.000、No.001 排；撿的人解鎖了，掉的人還沒', d1 === 'No.-001/配重帶/new|No.000/？？？/no|No.001/？？？/no' && d2 === 'No.-001/？？？/no|No.000/？？？/no|No.001/？？？/no', d1 + ' ／ ' + d2);
+    const ends = (q: typeof h) => q.evaluate(() => [...document.querySelectorAll('#dex > *')].filter((_, i, a) => i === 0 || i > a.length - 4).map(c => c.querySelector('b')!.textContent + '/' + c.lastChild!.textContent + '/' + c.className).join('|'));
+    const [d1, d2] = [await ends(h), await ends(p)];
+    check('配重帶：圖鑑從 No.001 到 No.200，兩個隱藏版排在後面；撿的人解鎖了，掉的人還沒', d1 === 'No.001/？？？/no|No.200/？？？/no|隱藏版/配重帶/new secret|隱藏版/？？？/no secret' && d2 === 'No.001/？？？/no|No.200/？？？/no|隱藏版/？？？/no secret|隱藏版/？？？/no secret', d1 + ' ／ ' + d2);
     await h.click('#resTabs button:nth-child(2)'); await h.click('#dex > [data-key=weightbelt]'); await h.waitForSelector('#dexMore dd');
-    check('配重帶：圖鑑點開寫怎麼拿到，沒有分', /No\.-001.*配重帶.*怎麼拿到.*金額沒有分/s.test((await h.textContent('#dexMore'))!), String(await h.textContent('#dexMore')));
+    check('配重帶：圖鑑點開寫怎麼拿到，沒有分', /隱藏版.*配重帶.*怎麼拿到.*金額沒有分/s.test((await h.textContent('#dexMore'))!), String(await h.textContent('#dexMore')));
     await h.context().close(); await p.context().close();
   }
   // ---- 面鏡進水（規格 3a）：加入的人進水，只有他的畫面變霧；霧霧的可以蓄力，停下來排水時按「摸」沒有用，滿 3 秒就清楚 ----
