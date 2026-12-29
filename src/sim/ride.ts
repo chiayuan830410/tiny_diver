@@ -1,4 +1,4 @@
-// 放流的局教練怎麼動（規格 6「放流的時候」）：平常不踢水、水帶著走；停下來介紹生物、集合的時候，找一個流慢的地方躲進去停住。只有 Game.current 有值的局會用到。
+// 放流的局教練怎麼動（規格 6「放流的時候」）：平常不踢水、水帶著走；停下來介紹生物、集合的時候，找一個流慢的地方躲進去停住。除了 leaveRoof（船潛上升前先游出屋頂，有沒有海流都用），只有 Game.current 有值的局會用到。
 import { CURRENT, COACH_HH, COACH_SPEED, COACH_VY, COACH_BODY as B, DETOUR, SAND_Y } from '../rules.js';
 import { coachTargetY, coralAt, solidSpans, TERRAIN_TOP } from '../terrain.js';
 import { Game, Shelter } from './types.js';
@@ -15,9 +15,9 @@ export function carryCoach(g: Game, dt: number): boolean {
 }
 /** 照著 c.path 游一步（還沒有路就先往前游）；游完轉回帶隊的方向 */
 function swimOut(g: Game, dt: number): void {
-  const c = g.coach, way = Math.sign(g.current!);
-  coachGo(g, c.x + way * DETOUR.ahead, c.y, COACH_SPEED * dt, dt);
-  if (!c.path?.length) c.dir = way;
+  const c = g.coach;
+  coachGo(g, c.x + g.way * DETOUR.ahead, c.y, COACH_SPEED * dt, dt);
+  if (!c.path?.length) c.dir = g.way;
 }
 /** 被帶進往上也不通的死巷子（礁棚底下、船艙）：水一直把他往裡面推，等不到出去的時候，找路游出來。照著路游的這一拍回傳 true */
 export function leaveDeadEnd(g: Game, dt: number): boolean {
@@ -31,11 +31,16 @@ export function leaveDeadEnd(g: Game, dt: number): boolean {
 export function rideCurrent(g: Game, wantY: number, dt: number, vy = COACH_VY): void {
   if (!leaveDeadEnd(g, dt)) coachMoveY(g, wantY, !carryCoach(g, dt), dt * vy / COACH_VY);
 }
-/** 放流的局打完浮力袋要上升，頭上卻是屋頂（岩拱、沉船、礁棚）：先找路游出去，回傳 true；上面是空的回傳 false。up：這一拍要上升多少 */
+/** 從這裡直直往上都沒有東西擋 */
+function openAbove(g: Game, x: number, y: number): boolean {
+  for (; y >= OPEN; y -= COACH_HH) if (inRock(g, x, y)) return false;
+  return true;
+}
+/** 船潛打完浮力袋要上升，頭上卻是屋頂（岩拱、沉船、礁棚）：先找路游出去，回傳 true；上面是空的回傳 false。up：這一拍要上升多少 */
 export function leaveRoof(g: Game, up: number, dt: number): boolean {
-  const c = g.coach, way = Math.sign(g.current ?? 0);
-  if (!way || (!c.path?.length && (!inRock(g, c.x, c.y - up) || inRock(g, c.x, c.y)))) return false;
-  if (!c.path?.length && g.time >= (c.pwait ?? 0)) { c.path = findDetour(g, way, c.x, (_, y) => y < OPEN); c.pdir = way; if (!c.path) c.pwait = g.time + DETOUR.wait; }
+  const c = g.coach;
+  if (!c.path?.length && (!inRock(g, c.x, c.y - up) || inRock(g, c.x, c.y))) return false;
+  if (!c.path?.length && g.time >= (c.pwait ?? 0)) { c.path = findDetour(g, g.way, c.x, (x, y) => openAbove(g, x, y)); c.pdir = g.way; if (!c.path) c.pwait = g.time + DETOUR.wait; }
   swimOut(g, dt);
   return true;
 }
