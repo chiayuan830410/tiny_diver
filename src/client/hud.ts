@@ -5,7 +5,7 @@ import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_E
 import { PH } from '../sim/types.js';
 import { coachDist } from '../sim/coach.js';
 import { $, esc } from './dom.js';
-import { S, ViewGear } from './state.js';
+import { S, ViewDiver, ViewGear } from './state.js';
 import { HOST_GONE_TXT } from './ui.js';
 import { view } from './view.js';
 
@@ -27,8 +27,18 @@ function bannerText(now: number): [string, boolean] {
   const shore = S.seed < 0;
   const nt = S.night ? '夜潛・' : '';
   if (me?.late) return [me.state === 2 ? (shore ? '從沙灘走進水裡，去跟教練會合' : '跨步入水，去跟教練會合') : '游去跟教練會合（這段不能操作）', false];
-  if (S.ph === PH.ENTRY && gearText(now)) return [gearText(now), false];
+  if (S.ph === PH.ENTRY && gearLines().length) return [turns(gearLines(), now), false];
   if (S.ph === PH.ENTRY) return shore ? [`${nt}岸潛：從沙灘走進水裡`, false] : [me && me.state === 2 ? `${nt}船潛：跨步入水` : '跟著教練下潛到海底', false];
+  const say = situation(me, calling, fine, now);
+  if (!S.fog) return say ?? [turns(gearLines(), now), false];
+  const foggy = S.fog.clear > 0 ? '面鏡排水中，先不要動，也不能摸' : '面鏡進水了，停著不動幾秒把水排掉', txt = turns([foggy, ...(say ? [say[0]] : gearLines())], now - S.fog.at);   // 從進水那一刻開始輪：先看到這一句
+  return [txt, !!say && txt === say[0] && say[1]];
+}
+/** 輪流顯示的幾句，每一句 3 秒 */
+const turns = (lines: string[], t: number): string => lines[Math.floor(t / 3000) % lines.length] ?? '';
+/** 現在教練、潛水流程要說的話（第二個是要不要紅色）；沒有就是 null */
+function situation(me: ViewDiver | undefined, calling: boolean, fine: string, now: number): [string, boolean] | null {
+  const shore = S.seed < 0;
   if (me && me.dpv > 0 && S.ph === PH.BOTTOM && !calling) return [`水推中，還有 ${me.dpv} 秒`, false];
   if (S.gw > 0) return [`教練搖鈴了！${Math.ceil(S.gw)} 秒後集合，回到圈圈內`, false];
   if (S.ga > 0) return [`集合中，還有 ${Math.ceil(S.ga)} 秒，${fine}`, true];
@@ -43,13 +53,12 @@ function bannerText(now: number): [string, boolean] {
   if (S.ph === PH.STOP) { const rs = Math.round(S.sl * 180 / STOP_T); return [`安全停留 ${Math.floor(rs / 60)}:${String(rs % 60).padStart(2, '0')}，教練在灑飼料，${fine}`, false]; }
   if (S.ph === PH.ASCEND) return [`上升到水面，${fine}`, false];
   if (S.ph === PH.BOAT) return [`船 ${Math.ceil(S.sl)} 秒後到，上船時要在教練 ${BOARD_M} 公尺內`, false];
-  return [gearText(now), false];
+  return null;
 }
 
 /** 裝備掉了的提示：掉的人、撿到的人、其他人各看到一句（規格 3a）。還在船上的不寫。蛙鞋和配重帶都掉了就兩句輪流 */
-function gearText(now: number): string {
-  const lines = [gearLine(S.belt, '配重帶', '你的配重帶掉了，會一直往上浮，用力往下游碰到它就能繫回來'), gearLine(S.fin, '蛙鞋', '你的一隻蛙鞋掉了，游得很慢，往下游碰到它就能穿回來')].filter(Boolean);
-  return lines[Math.floor(now / 3000) % lines.length] ?? '';
+function gearLines(): string[] {
+  return [gearLine(S.belt, '配重帶', '你的配重帶掉了，會一直往上浮，用力往下游碰到它就能繫回來'), gearLine(S.fin, '蛙鞋', '你的一隻蛙鞋掉了，游得很慢，往下游碰到它就能穿回來')].filter(Boolean);
 }
 function gearLine(f: ViewGear | null, what: string, mine: string): string {
   const me = S.divers.get(S.myId), name = (id: string): string => S.roster.find(p => p.id === id)?.name ?? '潛伴';

@@ -1,5 +1,5 @@
 // 主機把遊戲狀態壓成精簡的陣列送給每個玩家。格式改這裡，client/state.ts 的 applySnap 要跟著改。
-import { VIEW_X, VIEW_Y, VIEW_W, WORLD_H, NET_KEY, NET_FAR, NET_MARGIN, CAM } from '../rules.js';
+import { VIEW_X, VIEW_Y, VIEW_W, WORLD_H, NET_KEY, NET_FAR, NET_MARGIN, CAM, MASK_FLOOD } from '../rules.js';
 import { tripPose } from './surfacing.js';
 import { SPECIES } from '../species.js';
 import { r1, clamp } from '../util.js';
@@ -28,6 +28,7 @@ export interface Snap {
   b?: number;      // 載途中才來的人的船，比原本的船往右多少（有船的時候才有）
   f?: GearSnap;    // 掉了的蛙鞋（掉了還沒穿回去才有）
   w?: GearSnap;    // 掉了的配重帶，同上
+  m?: number;      // 自己的面鏡進水了，排水排到幾成（0～1）；只送給他自己
   n?: number;      // 編號（送給加入的人的才有）：比已經收到的舊就丟掉
   k?: number;      // 1 = 完整的（關鍵快照）；0 = 只有這次要更新的生物，其他的照舊
   rm?: number[];   // 這次離開範圍或消失的生物 id
@@ -93,10 +94,12 @@ export function onScreen(d: { x: number; y: number }, o: Creature, v: ViewSize):
   const [camX, camY] = camera(d, v.w, v.h), vh = o.trip ? Math.max(o.vw, o.vh) : o.vh;   // 換氣、跳的時候身體會斜：直的方向也可能有一整個身長
   return o.x + o.vw > camX - NET_MARGIN && o.x - o.vw < camX + v.w + NET_MARGIN && o.y + vh > camY - NET_MARGIN && o.y - vh < camY + v.h + NET_MARGIN;
 }
+/** 自己才需要知道的：面鏡進水了沒 */
+const own = (d: Diver | undefined): Partial<Snap> => (d?.mask?.clear === undefined ? {} : { m: Math.round(d.mask.clear / MASK_FLOOD.clear * 100) / 100 });
 /** 每個玩家只收自己周圍的生物（完整的；房主自己的畫面用這個） */
 export function snapFor(g: Game, base: Snap, id: string): Snap {
   const d = g.divers.get(id);
-  return { ...base, cr: d ? around(g, d).map(rowOf) : [] };
+  return { ...base, ...own(d), cr: d ? around(g, d).map(rowOf) : [] };
 }
 /** 送給加入的人的瘦身版（規格 1「快照瘦身」）：每 NET_KEY 個送一次完整的；其他的只送有變的（只有位置變就只送位置），畫面外的每 NET_FAR 個才送。事件不放在這裡（走可靠通道） */
 export function snapDelta(g: Game, base: Snap, id: string, memo: SnapMemo, view: ViewSize = { w: VIEW_W, h: WORLD_H + CAM.sky }): Snap {
@@ -112,5 +115,5 @@ export function snapDelta(g: Game, base: Snap, id: string, memo: SnapMemo, view:
   }
   const rm: number[] = [];
   for (const k of memo.rows.keys()) if (!here.has(k)) { memo.rows.delete(k); rm.push(k); }
-  return { ...base, ev: [], cr, n, k: key ? 1 : 0, rm, ht: Math.round(g.time * 1000) };
+  return { ...base, ...own(d), ev: [], cr, n, k: key ? 1 : 0, rm, ht: Math.round(g.time * 1000) };
 }

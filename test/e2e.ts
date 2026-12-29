@@ -26,9 +26,9 @@ let pass = 0, fail = 0;
 const check = (name: string, ok: boolean, extra = '') => { if (ok) pass++; else fail++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (ok ? '' : '  ' + extra)); };
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-features=WebRtcHideLocalIpsWithMdns'] });
 const errors: string[] = [];
-// 白天船潛五局各有一局會有人掉一隻蛙鞋、掉配重帶（規格 3a），其他測試量游泳會被影響：網址沒有寫 fin=1、belt=1 的網頁設成不會掉，寫了的設成一定掉
+// 白天船潛五局各有一局會有人掉一隻蛙鞋、掉配重帶，每個人各有 1/5 會面鏡進水（規格 3a），其他測試量游泳、看畫面會被影響：網址沒有寫 fin=1、belt=1、mask=1 的網頁設成不會發生，寫了的設成一定發生
 const plainContext = browser.newContext.bind(browser);
-browser.newContext = async opts => { const c = await plainContext(opts); await c.addInitScript(() => { let dtg: any; Object.defineProperty(window, '__dtg', { get: () => dtg, set: v => { dtg = v; v.rules.LOST_FIN.chance = location.search.includes('fin=1') ? 1 : 0; v.rules.LOST_BELT.chance = location.search.includes('belt=1') ? 1 : 0; } }); }); return c; };
+browser.newContext = async opts => { const c = await plainContext(opts); await c.addInitScript(() => { let dtg: any; Object.defineProperty(window, '__dtg', { get: () => dtg, set: v => { dtg = v; v.rules.LOST_FIN.chance = location.search.includes('fin=1') ? 1 : 0; v.rules.LOST_BELT.chance = location.search.includes('belt=1') ? 1 : 0; v.rules.MASK_FLOOD.chance = location.search.includes('mask=1') ? 1 : 0; } }); }); return c; };
 async function open(name: string, viewport: ViewportSize) {
   const ctx = await browser.newContext({ viewport, permissions: ['clipboard-read', 'clipboard-write'] });
   const pg = await ctx.newPage();
@@ -904,6 +904,49 @@ try {
     check('配重帶：圖鑑照 No.-001、No.000、No.001 排；撿的人解鎖了，掉的人還沒', d1 === 'No.-001/配重帶/new|No.000/？？？/no|No.001/？？？/no' && d2 === 'No.-001/？？？/no|No.000/？？？/no|No.001/？？？/no', d1 + ' ／ ' + d2);
     await h.click('#resTabs button:nth-child(2)'); await h.click('#dex > [data-key=weightbelt]'); await h.waitForSelector('#dexMore dd');
     check('配重帶：圖鑑點開寫怎麼拿到，沒有分', /No\.-001.*配重帶.*怎麼拿到.*金額沒有分/s.test((await h.textContent('#dexMore'))!), String(await h.textContent('#dexMore')));
+    await h.context().close(); await p.context().close();
+  }
+  // ---- 面鏡進水（規格 3a）：加入的人進水，只有他的畫面變霧；霧霧的可以蓄力，停下來排水時按「摸」沒有用，滿 3 秒就清楚 ----
+  {
+    const h = await open('mask-host', { width: 960, height: 540 }), p = await open('mask-guest', { width: 960, height: 540 }), U = URL0 + '&mask=1';
+    await h.goto(U); await h.fill('#inName', '清楚的'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+    await p.goto(U); await p.fill('#inName', '進水的'); await p.fill('#inCode', (await h.textContent('#lobbyCode'))!.trim()); await p.click('#btnJoin'); await p.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+    await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
+    const [hid, pid] = await Promise.all([h, p].map(q => q.evaluate(() => __dtg.S.myId)));
+    await h.click('#btnStart');
+    const both = await h.waitForFunction(() => __dtg.HOST.g, null, { timeout: 9000 }).then(() => h.evaluate(id => { const g = __dtg.HOST.g, all = [...g.divers.values()].every(d => d.mask!.at >= 15 && d.mask!.at <= 150) && !g.fin && !g.belt; g.noSpawn = true; g.divers.get(id)!.mask = undefined; return all; }, hid));   // 第幾秒照種子抽的；這裡只要加入的人進水
+    check('面鏡進水：白天船潛開局就決定每個人什麼時候進水，跟蛙鞋、配重帶分開算', both);
+    await p.waitForFunction(() => __dtg.S.divers.size === 2 && [...__dtg.S.divers.values()].every(d => d.state === 0), null, { timeout: 15000 });
+    await h.evaluate(([BOTTOM, x, y, a, b]) => {   // 停在有礁石的海底，教練在旁邊；170 = 海底第 10 秒，還沒進水
+      const g = __dtg.HOST.g, [A, B] = [a, b].map(id => g.divers.get(id as string)!); g.ph = BOTTOM as number; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9; g.coach.st = 0;
+      g.coach.x = +x + 250; g.coach.y = +y - 60; A.x = +x - 200; A.y = B.y = +y; B.x = +x; B.mask!.at = 100;
+    }, [PH.BOTTOM, o(420), 22 * RULES.PXM, hid, pid] as const);
+    await p.waitForTimeout(1500);
+    /** 畫面有多清楚：每一格跟右邊 3 格的亮度平均差多少；一起回傳畫面的提示、看不看得到名字 */
+    const sight = (q: typeof h) => q.evaluate(() => new Promise<{ sharp: number; banner: string; names: number }>(done => requestAnimationFrame(() => {
+      const cv = document.getElementById('cv') as HTMLCanvasElement, w = cv.width, px = cv.getContext('2d')!.getImageData(0, 0, w, cv.height).data; let sum = 0, n = 0;
+      for (let y = 0; y < cv.height; y += 2) for (let x = 0; x < w - 3; x += 2) { const i = (y * w + x) * 4; sum += Math.abs(px[i + 1] - px[i + 13]); n++; }
+      done({ sharp: sum / n, banner: document.getElementById('banner')!.textContent!, names: [...document.querySelectorAll('.lb')].filter(e => getComputedStyle(e).visibility === 'visible').length });
+    })));
+    const clear0 = await sight(p), buddy0 = await sight(h);
+    await p.keyboard.down('KeyA'); await h.evaluate(id => { const g = __dtg.HOST.g; g.divers.get(id)!.mask!.at = 180 - g.tl; }, pid);
+    const floods = await p.waitForFunction(() => __dtg.S.fog, null, { timeout: 5000 }).then(() => true, () => false);
+    await p.waitForTimeout(300); const fog = await sight(p), buddy = await sight(h);
+    await p.screenshot({ path: '/tmp/e2e_mask.png' }); await h.screenshot({ path: '/tmp/e2e_mask_buddy.png' });
+    check('面鏡進水：進水的人畫面糊掉、看不到名字，提示怎麼排水；別人的畫面照常', floods && clear0.names >= 3 && fog.sharp < clear0.sharp * 0.25 && fog.names === 0 && fog.banner === '面鏡進水了，停著不動幾秒把水排掉' && Math.abs(buddy.sharp / buddy0.sharp - 1) < 0.35 && buddy.names >= 3 && !buddy.banner && await h.evaluate(() => __dtg.S.fog === null), JSON.stringify({ clear0, fog, buddy0, buddy }));
+    /** 按住「摸」0.6 秒，加入的人自己畫面上和房主那邊最多蓄到多少 */
+    const press = async () => {
+      const seen = p.evaluate(id => new Promise<number>(done => { let top = 0; const t0 = performance.now(), look = (): void => { top = Math.max(top, __dtg.S.divers.get(id)!.ch); if (performance.now() - t0 < 900) requestAnimationFrame(look); else done(top); }; look(); }), pid);
+      await p.keyboard.down('Space'); await p.waitForTimeout(600); const there = await h.evaluate(id => __dtg.HOST.g.divers.get(id)!.ch, pid); await p.keyboard.up('Space'); return { here: await seen, there };
+    };
+    const swimming = await press(); check('面鏡進水：霧霧的還是可以邊游邊蓄力', swimming.here > 0.3 && swimming.there > 0.3 && await p.evaluate(() => !!__dtg.S.fog), JSON.stringify(swimming));
+    const takes = (secs: number) => h.evaluate(s => { __dtg.rules.MASK_FLOOD.clear = s; }, secs);
+    await takes(60); await p.keyboard.up('KeyA'); await p.waitForFunction(() => __dtg.S.fog && __dtg.S.fog.clear > 0, null, { timeout: 5000 });   // 先改成要排 60 秒：機器再慢，看完「按摸沒有反應」之前都不會排完
+    const said = await p.waitForFunction(() => document.getElementById('banner')!.textContent === '面鏡排水中，先不要動，也不能摸', null, { timeout: 5000 }).then(() => true, () => false), clearing = await press();
+    check('面鏡進水：停下來就在排水，按「摸」兩邊都沒有反應，也不會打斷；提示換一句', said && clearing.here === 0 && clearing.there === 0 && await p.evaluate(() => __dtg.S.fog!.clear > 0), JSON.stringify({ said, clearing }));
+    await p.keyboard.down('KeyD'); const reset = await p.waitForFunction(() => __dtg.S.fog?.clear === 0, null, { timeout: 5000 }).then(() => true, () => false); await takes(RULES.MASK_FLOOD.clear);
+    await p.keyboard.up('KeyD'); const t0 = Date.now(), dry = await p.waitForFunction(() => !__dtg.S.fog, null, { timeout: 15000 }).then(() => true, () => false), took = (Date.now() - t0) / 1000; await p.waitForTimeout(300); const clear1 = await sight(p);
+    check('面鏡進水：一動就從頭算，停滿 3 秒才排乾淨，畫面、名字都回來，不會再進水', reset && dry && took > RULES.MASK_FLOOD.clear - 0.5 && clear1.sharp > clear0.sharp * 0.6 && clear1.names >= 3 && !clear1.banner && await h.evaluate(id => __dtg.HOST.g.divers.get(id)!.mask === undefined, pid), JSON.stringify({ reset, dry, took, clear0, clear1 }));
     await h.context().close(); await p.context().close();
   }
   // ---- 大地形畫的位置就是擋路的位置（規格第 9 節）：每一種在船潛、岸潛各找一個，實心的地方在畫面上都要有東西，不能還是海水 ----

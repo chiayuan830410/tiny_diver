@@ -113,6 +113,11 @@ export const LOST_FIN = { chance: 1 / 5, slow: 1 / 5, sink: 0.2 * TIME_SCALE * P
  *  rise：掉的人每秒往上浮多少像素，真的約 0.30 公尺（6 公斤的配重；算的，research/weight-belt.md）× 遊戲 1 秒代表真實幾秒，是平常游速的 74%，往下游還壓得住；
  *  sink：每秒沉多少像素，真的約 1.0 公尺（算的，同一份）；free、give、hw、hh 跟蛙鞋一樣的意思 */
 export const LOST_BELT = { chance: 1 / 5, rise: 0.3 * TIME_SCALE * PXM, sink: 1.0 * TIME_SCALE * PXM, free: LOST_FIN.free, give: LOST_FIN.give, hw: 7.5 * ART_CELL, hh: 2.5 * ART_CELL };
+/** 面鏡進水（規格 3a「面鏡進水」；sim/mask.ts）。chance：白天船潛每個人各自遇到的機率（2026-12-29 Ken：1/5，互不影響）；when：海底階段開始後第幾秒到第幾秒之間進水；
+ *  clear：停著不動幾秒排乾淨，真的一口氣吐 3～4 秒（research/mask-clearing.md；沒有照 TIME_SCALE 換，換了只剩 0.3 秒）；still：搖桿推不到這個比例算沒動，拇指放在上面會晃 */
+export const MASK_FLOOD = { chance: 1 / 5, when: [15, 150], clear: 3, still: FACE_DEAD };
+/** 面鏡進水的畫面（client/fog.ts）。cells：分幾次縮小，每次縮到一點等於幾個邏輯像素（潛水員長約 94）；一次只縮一半左右，每一點才會是周圍的平均；veil：蓋在上面的白霧 */
+export const FOG = { cells: [4, 8, 16, 32], veil: 'rgba(196,222,230,0.42)' };
 
 // ---- 教練
 export const COACH_SPEED = o(40);   // 教練往前游的速度（Ken：太慢，24 → 32 → 40）
