@@ -6,20 +6,20 @@ export interface Item { key: string; no: number; name: string; fine: number; row
 /** 跨步入水時掉的配重帶（規格 3a「跨步入水時有人的配重帶掉了」；規則在 sim/belt.ts） */
 export const WEIGHT_BELT: Item = {
   key: 'weightbelt', no: -1, name: '配重帶', fine: 0,
-  rows: [['在哪裡', '白天船潛，有人跨步入水時掉了，直直沉到船下面的沙地'], ['怎麼拿到', '撿起來交給掉的潛伴；自己掉的，自己撿回來也算']],
+  rows: [['在哪裡', '白天船潛，有人跨步入水時掉了，直直沉到船下面的沙地'], ['怎麼拿到', '用手摸就撿起來，交給掉的潛伴；自己掉的，自己撿回來也算']],
 };
 /** 跨步入水時掉的那一隻（規格 3a「跨步入水時有人的蛙鞋掉了」；規則在 sim/fin.ts） */
 export const BUDDY_FIN: Item = {
   key: 'buddyfin', no: 0, name: '潛伴的蛙鞋', fine: 0,
-  rows: [['在哪裡', '白天船潛，有人跨步入水時掉了一隻，沉到船下面的沙地'], ['怎麼拿到', '撿起來交給掉的潛伴；自己掉的，自己撿回來也算']],
+  rows: [['在哪裡', '白天船潛，有人跨步入水時掉了一隻，沉到船下面的沙地'], ['怎麼拿到', '用手摸就撿起來，交給掉的潛伴；自己掉的，自己撿回來也算']],
 };
 
 /** 海底垃圾放在哪：沙地、礁石、左右一大片都是礁石的地方 */
 export type LitterPlace = 'sand' | 'reef' | 'wide';
 /** 海底垃圾（規格 9「海底垃圾」；放在哪裡由 litter.ts 算）。size：海裡的圖幾格寬、幾格高（生物的尺）；share：十樣裡佔多少（34 份真實回報各自的比例平均，research/seabed-litter.md）；
- *  snags：旁邊有珊瑚、海扇就纏在上面；scenery：只是風景，碰到沒有作用、拿不到（廢棄漁網，纏人的規則做好之前） */
+ *  snags：旁邊有珊瑚、海扇就纏在上面；scenery：只是風景，摸了沒有作用、拿不到（廢棄漁網，纏人的規則做好之前） */
 export interface LitterItem extends Item { size: [number, number]; share: number; on: LitterPlace; snags?: boolean; scenery?: boolean }
-const PICK: [string, string] = ['怎麼拿到', '游過去碰到就撿起來；教練看到也不會罰'];
+const PICK: [string, string] = ['怎麼拿到', '用手摸就撿起來；教練看到也不會罰'];
 /** 一樣垃圾。seen：台灣 34 份潛水員清點海底垃圾的回報（Dive Against Debris，2016～2024 年）裡，有幾份撿到 */
 const litter = (no: number, key: string, name: string, where: string, seen: number, rest: Pick<LitterItem, 'size' | 'share' | 'on' | 'snags' | 'scenery'>, how = PICK): LitterItem =>
   ({ no, key, name, fine: 0, rows: [['在哪裡', where], how, ['台灣的海底', `潛水員清點海底垃圾的 34 份回報裡，有 ${seen} 份撿到這一類`]], ...rest });

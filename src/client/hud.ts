@@ -58,14 +58,14 @@ function situation(me: ViewDiver | undefined, calling: boolean, fine: string, no
 
 /** 裝備掉了的提示：掉的人、撿到的人、其他人各看到一句（規格 3a）。還在船上的不寫。蛙鞋和配重帶都掉了就兩句輪流 */
 function gearLines(): string[] {
-  return [gearLine(S.belt, '配重帶', '你的配重帶掉了，會一直往上浮，用力往下游碰到它就能繫回來'), gearLine(S.fin, '蛙鞋', '你的一隻蛙鞋掉了，游得很慢，往下游碰到它就能穿回來')].filter(Boolean);
+  return [gearLine(S.belt, '配重帶', '你的配重帶掉了，會一直往上浮，用力往下游，摸到它就能繫回來'), gearLine(S.fin, '蛙鞋', '你的一隻蛙鞋掉了，游得很慢，往下游，摸到它就能穿回來')].filter(Boolean);
 }
 function gearLine(f: ViewGear | null, what: string, mine: string): string {
   const me = S.divers.get(S.myId), name = (id: string): string => S.roster.find(p => p.id === id)?.name ?? '潛伴';
   if (!f || !me || me.state === 2) return '';
   if (f.owner === S.myId) return f.by ? `${name(f.by)}撿到你的${what}了，游過去會合` : mine;
   if (f.by === S.myId) return `拿著${name(f.owner)}的${what}，游到他旁邊就會交給他`;
-  return f.by ? '' : `${name(f.owner)}的${what}掉了，下去撿給他`;
+  return f.by ? '' : `${name(f.owner)}的${what}掉了，下去摸起來還給他`;
 }
 
 export function updateHud(now: number): void {

@@ -851,7 +851,7 @@ try {
     await h.evaluate(BOTTOM => { const g = __dtg.HOST.g; g.ph = BOTTOM; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9; g.coach.st = 0; }, PH.BOTTOM);
     const y0 = await p.evaluate(() => __dtg.S.fin!.ry), sinks = await p.waitForFunction(y => __dtg.S.fin!.ry > y + 100, y0, { timeout: 9000 }).then(() => true, () => false);
     check('蛙鞋：加入的人看到自己的蛙鞋往下沉，上面有名字，上方有提示', sinks && await p.evaluate(id => __dtg.S.fin!.owner === id && [...document.querySelectorAll('.lb')].some(e => e.textContent === '掉鞋的的蛙鞋') && document.getElementById('banner')!.textContent!.includes('你的一隻蛙鞋掉了'), pid), String(await p.textContent('#banner')));
-    check('蛙鞋：房主也看到，提示他去撿', await h.waitForFunction(() => document.getElementById('banner')!.textContent === '掉鞋的的蛙鞋掉了，下去撿給他', null, { timeout: 5000 }).then(() => true, () => false), String(await h.textContent('#banner')));
+    check('蛙鞋：房主也看到，提示他去撿', await h.waitForFunction(() => document.getElementById('banner')!.textContent === '掉鞋的的蛙鞋掉了，下去摸起來還給他', null, { timeout: 5000 }).then(() => true, () => false), String(await h.textContent('#banner')));
     await h.screenshot({ path: '/tmp/e2e_fin.png' });
     /** 加入的人往左游 1.2 秒：每一幀畫出來的位置算出的游速（幾倍的平常游速）、最多往回跳幾像素、這段時間跟房主差最多幾像素（房主的位置晚一點到，扣掉那段時間游的） */
     const swim = async () => {
@@ -862,19 +862,21 @@ try {
     };
     const slow = await swim();
     check('蛙鞋：加入的人本地先動也只有 1/5 的游速，不會先衝出去再被拉回來', Math.abs(slow.speed - 0.2) < 0.03 && slow.back < 3 && slow.gap < RULES.DIVER_SPEED * 0.2 * 0.4 + 5, JSON.stringify(slow));
-    await h.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id)!; d.x = g.fin!.x; d.y = g.fin!.y; }, hid);
+    // 還在沉的蛙鞋先放到沙地上：不然等的時候它會沉走，手就摸不到了
+    await h.evaluate(([id, y]) => { const g = __dtg.HOST.g, d = g.divers.get(id as string)!; g.fin!.y = y as number; d.x = g.fin!.x; d.y = (y as number) - 25; }, [hid, RULES.SAND_Y] as const);
+    await h.waitForTimeout(500); const bumped = await h.evaluate(() => __dtg.HOST.g!.fin!.by); await h.keyboard.press('Space', { delay: 150 });
     const held = await p.waitForFunction(id => __dtg.S.fin?.by === id, hid, { timeout: 5000 }).then(() => true, () => false);
-    check('蛙鞋：房主碰到就撿起來，加入的人看到他拿著', held && await p.waitForFunction(() => document.getElementById('banner')!.textContent!.startsWith('撿鞋的撿到你的蛙鞋了'), null, { timeout: 3000 }).then(() => true, () => false), String(await p.textContent('#banner')));
+    check('蛙鞋：房主只是碰到不算，按「摸」才撿起來，加入的人看到他拿著', bumped === undefined && held && await p.waitForFunction(() => document.getElementById('banner')!.textContent!.startsWith('撿鞋的撿到你的蛙鞋了'), null, { timeout: 3000 }).then(() => true, () => false), String(await p.textContent('#banner')));
     await h.evaluate(([a, b]) => { const g = __dtg.HOST.g, d = g.divers.get(a)!, w = g.divers.get(b)!; d.x = w.x + 60; d.y = w.y; }, [hid, pid]);
     const given = await p.waitForFunction(() => !__dtg.S.fin, null, { timeout: 5000 }).then(() => true, () => false), fast = await swim();
     check('蛙鞋：交給他之後游速恢復，圖鑑只有撿的人拿到', given && Math.abs(fast.speed - 1) < 0.12 && fast.back < 3 && await h.evaluate(([a, b]) => { const g = __dtg.HOST.g; return g.divers.get(a)!.dex.has('buddyfin') && !g.divers.get(b)!.dex.has('buddyfin'); }, [hid, pid]), JSON.stringify(fast));
     await h.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.5; for (const d of g.divers.values()) { d.x = g.coach.x; d.y = g.coach.y; } }, PH.BOAT);
     await Promise.all([h, p].map(q => q.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 })));
-    const first = (q: typeof h) => q.evaluate(() => { const c = document.querySelectorAll('#dex > .secret')[1]!; return [c.textContent, c.className, c.querySelectorAll('canvas').length, document.getElementById('dexTitle')!.textContent].join('|'); }), total = await h.evaluate(() => __dtg.SPECIES.filter(s => !s.parked).length);
+    const first = (q: typeof h) => q.evaluate(() => { const c = [...document.querySelectorAll('#dex > .secret')]; return [c.length, ...c.map(e => e.textContent + '/' + e.className), document.getElementById('dexTitle')!.textContent].join('|'); }), total = await h.evaluate(() => __dtg.SPECIES.filter(s => !s.parked).length);
     const [d1, d2] = [await first(h), await first(p)];
-    check('蛙鞋：圖鑑第二個隱藏版；撿的人解鎖了，掉的人只看到問號、沒有剪影；總數、已解鎖、新解鎖都不算它', d1 === `隱藏版潛伴的蛙鞋|new secret|1|圖鑑 0／${total}` && d2 === `隱藏版？？？？|no secret|0|圖鑑 0／${total}`, d1 + ' / ' + d2);
+    check('蛙鞋：撿的人圖鑑多一個隱藏版；掉的人沒有解鎖，圖鑑看不出有隱藏版；總數、已解鎖、新解鎖都不算它', d1 === `1|隱藏版潛伴的蛙鞋/new secret|圖鑑 0／${total}` && d2 === `0|圖鑑 0／${total}`, d1 + ' / ' + d2);
     await h.click('#resTabs button:nth-child(2)'); await h.click('#dex > [data-key=buddyfin]'); await h.waitForSelector('#dexMore dd');
-    check('蛙鞋：圖鑑點開寫怎麼拿到，沒有分', /隱藏版.*潛伴的蛙鞋.*怎麼拿到.*金額沒有分/s.test((await h.textContent('#dexMore'))!), String(await h.textContent('#dexMore')));
+    check('蛙鞋：圖鑑點開寫怎麼拿到，不寫金額', /隱藏版.*潛伴的蛙鞋.*怎麼拿到.*用手摸/s.test((await h.textContent('#dexMore'))!) && !(await h.textContent('#dexMore'))!.includes('金額'), String(await h.textContent('#dexMore')));
     await h.context().close(); await p.context().close();
   }
   // ---- 跨步入水時掉的配重帶（規格 3a）：加入的人掉了，不按就往上浮，他自己先動算的跟房主一樣、不會被拉來拉去；房主撿來交給他 ----
@@ -891,7 +893,7 @@ try {
     await h.evaluate(BOTTOM => { const g = __dtg.HOST.g; g.ph = BOTTOM; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9; g.coach.st = 0; }, PH.BOTTOM);
     const lands = await p.waitForFunction(y => __dtg.S.belt!.ry > y, RULES.SAND_Y - 20, { timeout: 9000 }).then(() => true, () => false);
     check('配重帶：加入的人看到自己的配重帶沉到海底，上面有名字，上方有提示', lands && await p.evaluate(id => __dtg.S.belt!.owner === id && [...document.querySelectorAll('.lb')].some(e => e.textContent === '掉帶的的配重帶') && document.getElementById('banner')!.textContent!.startsWith('你的配重帶掉了，會一直往上浮'), pid), String(await p.textContent('#banner')));
-    check('配重帶：房主也看到，提示他去撿', await h.waitForFunction(() => document.getElementById('banner')!.textContent === '掉帶的的配重帶掉了，下去撿給他', null, { timeout: 5000 }).then(() => true, () => false), String(await h.textContent('#banner')));
+    check('配重帶：房主也看到，提示他去撿', await h.waitForFunction(() => document.getElementById('banner')!.textContent === '掉帶的的配重帶掉了，下去摸起來還給他', null, { timeout: 5000 }).then(() => true, () => false), String(await h.textContent('#banner')));
     /** 把加入的人放到 20 公尺深，等他的畫面跟上，再看 1.2 秒：每秒往上幾像素、最多往回（往下）跳幾像素、跟房主最多差幾像素。key：一直按著的鍵；settle：放過去之後等幾毫秒才量（測試把人搬過去，畫面要一點時間才修正完，每個快照只修一部分） */
     const rise = async (key?: string, settle = 500) => {
       await h.evaluate(([id, y]) => { const d = __dtg.HOST.g.divers.get(id as string)!; d.x = -300; d.y = y as number; }, [pid, 20 * RULES.PXM]);
@@ -907,19 +909,20 @@ try {
     check('配重帶：加入的人不按就往上浮，畫面不會忽上忽下', Math.abs(idle.up / RISE - 1) < 0.12 && idle.back < 3 && idle.gap < RISE * 0.4 + 5, JSON.stringify(idle));
     check('配重帶：一直往下按就慢慢下去', Math.abs(-kick.up - (RULES.DIVER_SPEED - RISE)) < 20 && kick.back < 3, JSON.stringify(kick));
     await h.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id)!; d.x = g.belt!.x; d.y = g.belt!.y - 20; }, hid);
+    await h.waitForTimeout(500); const bumped = await h.evaluate(() => __dtg.HOST.g!.belt!.by); await h.keyboard.press('Space', { delay: 150 });
     const held = await p.waitForFunction(id => __dtg.S.belt?.by === id, hid, { timeout: 5000 }).then(() => true, () => false);
-    check('配重帶：房主碰到就撿起來，加入的人看到他拿著', held && await p.waitForFunction(() => document.getElementById('banner')!.textContent!.startsWith('撿帶的撿到你的配重帶了'), null, { timeout: 3000 }).then(() => true, () => false), String(await p.textContent('#banner')));
+    check('配重帶：房主只是碰到不算，按「摸」才撿起來，加入的人看到他拿著', bumped === undefined && held && await p.waitForFunction(() => document.getElementById('banner')!.textContent!.startsWith('撿帶的撿到你的配重帶了'), null, { timeout: 3000 }).then(() => true, () => false), String(await p.textContent('#banner')));
     await p.evaluate(() => { const seen: string[] = []; (window as unknown as { __seen: string[] }).__seen = seen; new MutationObserver(() => document.querySelectorAll('.lb.pop').forEach(e => seen.push(e.textContent!))).observe(document.body, { childList: true, subtree: true }); });
     await h.evaluate(([a, b]) => { const g = __dtg.HOST.g, d = g.divers.get(a)!, w = g.divers.get(b)!; d.x = w.x + 60; d.y = w.y; }, [hid, pid]);
     const given = await p.waitForFunction(() => !__dtg.S.belt, null, { timeout: 5000 }).then(() => true, () => false), still = await rise(undefined, 2000);
     check('配重帶：交給他之後不再往上浮，跳出「配重帶 +0」，圖鑑只有撿的人拿到', given && Math.abs(still.up) < 3 && await p.evaluate(() => (window as unknown as { __seen: string[] }).__seen.includes('配重帶 +0')) && await h.evaluate(([a, b]) => { const g = __dtg.HOST.g; return g.divers.get(a)!.dex.has('weightbelt') && !g.divers.get(b)!.dex.has('weightbelt'); }, [hid, pid]), JSON.stringify(still));
     await h.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.5; for (const d of g.divers.values()) { d.x = g.coach.x; d.y = g.coach.y; } }, PH.BOAT);
     await Promise.all([h, p].map(q => q.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 })));
-    const ends = (q: typeof h) => q.evaluate(() => [...document.querySelectorAll('#dex > *')].filter((_, i, a) => i === 0 || (i > a.length - 14 && i <= a.length - 11)).map(c => c.querySelector('b')!.textContent + '/' + c.lastChild!.textContent + '/' + c.className).join('|'));
+    const ends = (q: typeof h) => q.evaluate(() => [...document.querySelectorAll('#dex > *')].filter((_, i) => i === 0 || i >= 199).map(c => c.querySelector('b')!.textContent + '/' + c.lastChild!.textContent + '/' + c.className).join('|'));
     const [d1, d2] = [await ends(h), await ends(p)];
-    check('配重帶：圖鑑從 No.001 到 No.200，隱藏版排在後面，配重帶、蛙鞋最前面；撿的人解鎖了，掉的人還沒', d1 === 'No.001/？？？/no|No.200/？？？/no|隱藏版/配重帶/new secret|隱藏版/？？？/no secret' && d2 === 'No.001/？？？/no|No.200/？？？/no|隱藏版/？？？/no secret|隱藏版/？？？/no secret', d1 + ' ／ ' + d2);
+    check('配重帶：圖鑑從 No.001 到 No.200，拿到的隱藏版排在後面；掉的人沒拿到，最後一格就是 No.200', d1 === 'No.001/？？？/no|No.200/？？？/no|隱藏版/配重帶/new secret' && d2 === 'No.001/？？？/no|No.200/？？？/no', d1 + ' ／ ' + d2);
     await h.click('#resTabs button:nth-child(2)'); await h.click('#dex > [data-key=weightbelt]'); await h.waitForSelector('#dexMore dd');
-    check('配重帶：圖鑑點開寫怎麼拿到，沒有分', /隱藏版.*配重帶.*怎麼拿到.*金額沒有分/s.test((await h.textContent('#dexMore'))!), String(await h.textContent('#dexMore')));
+    check('配重帶：圖鑑點開寫怎麼拿到，不寫金額', /隱藏版.*配重帶.*怎麼拿到.*用手摸/s.test((await h.textContent('#dexMore'))!) && !(await h.textContent('#dexMore'))!.includes('金額'), String(await h.textContent('#dexMore')));
     await h.context().close(); await p.context().close();
   }
   // ---- 海底垃圾（規格 9）：兩邊看到一樣的垃圾；加入的人撿一個，兩邊都不見、只有他的圖鑑解鎖；中途重新整理回來也還是不見的 ----
@@ -934,8 +937,9 @@ try {
     await p.waitForFunction(() => __dtg.S.divers.size === 2 && [...__dtg.S.divers.values()].every(d => d.state === 0), null, { timeout: 25000 });
     /** 停在海底，兩個人在一個寶特瓶上面、旁邊沒有別的可以碰到；教練在旁邊正看著他們 */
     const pet = await h.evaluate(([BOTTOM, a, b]) => {
-      const g = __dtg.HOST.g; g.seed = 315;   // 固定地圖：隨機的地圖大約每四局有一局，房主站的地方、或加入的人重新整理時跟著教練游的路上還有別的垃圾，會多撿到一件；偶爾也找不到旁邊沒有東西的寶特瓶
-      const A = g.divers.get(a as string)!, B = g.divers.get(b as string)!, all = __dtg.litter.litterIn(g.seed, 600, 60000), l = all.find(l => l.item.key === 'litterpet' && !__dtg.terrain.lmAt(g.seed, l.x) && all.every(q => q === l || q.x < l.x - 450 || q.x > l.x + 200))!;
+      const g = __dtg.HOST.g; g.seed = 315;   // 固定地圖：隨機的地圖大約二十局有一局找不到旁邊沒有東西的寶特瓶
+      const A = g.divers.get(a as string)!, B = g.divers.get(b as string)!, all = __dtg.litter.litterIn(g.seed, 600, 60000), l = all.find(l => l.item.key === 'litterpet' && !__dtg.terrain.lmAt(g.seed, l.x) && (all.every(q => q === l || Math.abs(q.x - l.x) > 160)
+        && all.every(q => ![[l.x - 250, l.y - 200], [l.x - 300, l.y - 230]].some(([x, y]) => __dtg.litter.touches(x, y, q)))))!;   // 房主停的地方、教練那裡（結算前兩個人都搬過去）也不能碰到別的垃圾：掛在高處的釣魚線、塑膠袋、披著的網碰得到，房主會多解鎖一樣（2000 張地圖有 26 張）
       g.noSpawn = true; g.cr = []; g.ph = BOTTOM as number; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9;
       A.x = l.x - 250; A.y = B.y = l.y - 200; B.x = l.x; g.coach.x = l.x - 300; g.coach.y = l.y - 230; g.coach.st = 2; g.coach.dir = -1; return { id: l.id, x: l.x, y: l.y };
     }, [PH.BOTTOM, hid, pid] as const);
@@ -962,20 +966,21 @@ try {
     console.log(`     畫一格：沒有垃圾 ${cost[0].toFixed(2)} 毫秒、最髒的一局 ${cost[1].toFixed(2)} 毫秒`);
     check('海底垃圾：畫出來每一格多不到 1 毫秒', cost[1] - cost[0] < 1, cost.join());
     await p.evaluate(() => { const seen: string[] = []; (window as unknown as { __seen: string[] }).__seen = seen; new MutationObserver(() => document.querySelectorAll('.lb.pop').forEach(e => seen.push(e.textContent!))).observe(document.body, { childList: true, subtree: true }); });
-    await p.keyboard.down('KeyS');
+    await p.keyboard.down('KeyS'); await h.waitForFunction(([id, y]) => __dtg.HOST.g.divers.get(id as string)!.y > (y as number) - 30, [pid, pet.y] as const, { timeout: 8000 }); await p.waitForTimeout(400);
+    const bumped = await h.evaluate(id => __dtg.HOST.g.picked.has(id), pet.id); await p.keyboard.press('Space', { delay: 150 });
     const gone = await Promise.all([h, p].map(q => q.waitForFunction(id => !!__dtg.S.picked?.has(id), pet.id, { timeout: 8000 }).then(() => true, () => false))); await p.keyboard.up('KeyS');
     const left = [await blue(h), await blue(p)];
-    check('海底垃圾：加入的人游下去碰到就撿起來，兩邊的畫面上都不見了', gone.every(Boolean) && left[0] === 0 && left[1] === 0, gone.join() + ' ' + left.join());
+    check('海底垃圾：加入的人游下去，只是碰到不算，按「摸」才撿起來，兩邊的畫面上都不見了', !bumped && gone.every(Boolean) && left[0] === 0 && left[1] === 0, gone.join() + ' ' + left.join());
     check('海底垃圾：跳出「寶特瓶 +0」；教練看著也不罰、不僵住；圖鑑只有撿的人拿到', await p.evaluate(() => (window as unknown as { __seen: string[] }).__seen.includes('寶特瓶 +0')) && await h.evaluate(([a, b]) => { const g = __dtg.HOST.g, A = g.divers.get(a)!, B = g.divers.get(b)!; return B.dex.has('litterpet') && !A.dex.has('litterpet') && B.score === 0 && B.stun <= 0 && B.log.nCaught === 0; }, [hid, pid]));
     await p.reload(); await p.fill('#inName', '撿的'); await p.fill('#inCode', room); await p.click('#btnJoin');
     check('海底垃圾：重新整理回到同一局，撿走的還是不見', await p.waitForFunction(id => __dtg.S.on && !!__dtg.S.picked?.has(id), pet.id, { timeout: 15000 }).then(() => true, () => false));
     await h.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.5; for (const d of g.divers.values()) { d.x = g.coach.x; d.y = g.coach.y; } }, PH.BOAT);
     await Promise.all([h, p].map(q => q.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 })));
-    const secrets = (q: typeof h) => q.evaluate(() => document.getElementById('dexTitle')!.textContent + '|' + [...document.querySelectorAll('#dex > .secret')].map(c => c.querySelector('b')!.textContent + (c.querySelector('canvas') ? c.lastChild!.textContent : c.querySelector('.q')!.textContent)).join()), Q = '隱藏版？';
+    const secrets = (q: typeof h) => q.evaluate(() => document.getElementById('dexTitle')!.textContent + '|' + [...document.querySelectorAll('#dex > .secret')].map(c => c.querySelector('b')!.textContent + c.lastChild!.textContent).join());
     const [d1, d2] = [await secrets(h), await secrets(p)];
-    check('海底垃圾：圖鑑多十個隱藏版，撿到的那一樣解鎖、其他只有問號，總數還是 200', d1 === '圖鑑 0／200|' + Array(12).fill(Q).join() && d2 === '圖鑑 0／200|' + [...Array(12)].map((_, i) => (i === 3 ? '隱藏版寶特瓶' : Q)).join(), d1 + ' ／ ' + d2);
+    check('海底垃圾：圖鑑只多撿到的那一個隱藏版，沒撿到的什麼都不顯示，總數還是 200', d1 === '圖鑑 0／200|' && d2 === '圖鑑 0／200|隱藏版寶特瓶', d1 + ' ／ ' + d2);
     await p.click('#resTabs button:nth-child(2)'); await p.click('#dex > [data-key=litterpet]'); await p.waitForSelector('#dexMore dd');
-    check('海底垃圾：圖鑑點開寫在哪裡、怎麼拿到、多常見，沒有分', /隱藏版.*寶特瓶.*在哪裡.*怎麼拿到.*34 份回報.*金額沒有分/s.test((await p.textContent('#dexMore'))!), String(await p.textContent('#dexMore')));
+    check('海底垃圾：圖鑑點開寫在哪裡、怎麼拿到、多常見，不寫金額', /隱藏版.*寶特瓶.*在哪裡.*怎麼拿到.*用手摸.*34 份回報/s.test((await p.textContent('#dexMore'))!) && !(await p.textContent('#dexMore'))!.includes('金額'), String(await p.textContent('#dexMore')));
     await h.context().close(); await p.context().close();
   }
   // ---- 面鏡進水（規格 3a）：加入的人進水，只有他的畫面變霧；霧霧的可以蓄力，停下來排水時按「摸」沒有用，滿 3 秒就清楚 ----

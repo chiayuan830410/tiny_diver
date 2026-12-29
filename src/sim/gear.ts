@@ -1,10 +1,10 @@
 // 跨步入水時掉的裝備（規格 3a）共用的規則：掉不掉、誰掉、往下沉、撿起來、交給他。每一樣掉了會怎樣寫在自己的檔（fin.ts、belt.ts）。
-import { DIVER_HW, DIVER_HH } from '../rules.js';
+import { DIVER_HW, HAND_THICK, TOUCH_PAD } from '../rules.js';
 import { Item } from '../items.js';
-import { groundY } from '../terrain.js';
-import { seedRoll, r1 } from '../util.js';
+import { groundY, lineBlocked } from '../terrain.js';
+import { clamp, seedRoll, r1 } from '../util.js';
 import { Game, Diver, LostGear } from './types.js';
-import { auto } from './follow.js';
+import { handSpan } from './move.js';
 
 /** 一樣會掉的裝備。slot：記在 Game 的哪一格；item：圖鑑的哪一筆；rule：可調的數字（rules.ts）；
  *  dice：掉不掉、誰掉各用種子算一次，兩次各是 [乘多少, 加多少]，每一樣要不同，機率才不會互相影響；
@@ -27,14 +27,29 @@ export function dropGear({ slot }: Gear, g: Game, d: Diver): void {
   if (l?.owner === d.id && l.at === undefined) Object.assign(l, { at: g.time, x: d.x, y: d.y });
 }
 
-/** 有人在操作、碰得到東西的人才撿得起來 */
-export const canPick = (d: Diver): boolean => d.lock <= 0 && !d.tow && !auto(d);
+/** 手伸到 ext 時摸不摸得到這樣東西（中心、半寬、半高）。跟摸生物一樣用手的那一條；身體貼著的一定摸得到，伸出去的那一段不能隔著石頭 */
+export function handOnItem(seed: number, d: Diver, ext: number, o: { x: number; y: number; hw: number; hh: number }): boolean {
+  const [lo, hi] = handSpan(d, ext);
+  if (o.x + o.hw <= lo || o.x - o.hw >= hi || Math.abs(o.y - d.y) >= HAND_THICK + o.hh + TOUCH_PAD) return false;
+  return Math.abs(o.x - d.x) < DIVER_HW + o.hw + TOUCH_PAD || !lineBlocked(seed, d.x, d.y, clamp(d.x, o.x - o.hw, o.x + o.hw), clamp(d.y, o.y - o.hh, o.y + o.hh));
+}
 /** 穿回去了。who：誰的功勞（圖鑑記給他） */
 function putOn({ slot, item, ev }: Gear, g: Game, who: Diver): void {
   who.dex.add(item.key);
   g.ev.push([ev, who.id, r1(who.x), r1(who.y), item.fine, ...(ev === 'i' ? [item.no] : [])]);
   g[slot] = undefined;
 }
+/** 手伸出去時摸到掉的裝備就撿起來：自己的直接穿回去，別人的拿在手上。有摸到回傳 true */
+export function pickGear(G: Gear, g: Game, d: Diver, ext: number): boolean {
+  const l = g[G.slot], { free, give, hw, hh } = G.rule;
+  if (l?.at === undefined || l.by !== undefined || g.time - l.at < free) return false;
+  const own = d.id === l.owner;
+  // 掉的人放寬到 1 個身長：沒有配重帶的人一蓄力就往上浮，照手的範圍算的話，貼著海底按下去也常常摸不到
+  if (!(own && Math.hypot(l.x - d.x, l.y - d.y) <= give) && !handOnItem(g.seed, d, ext, { x: l.x, y: l.y, hw, hh })) return false;
+  if (own) putOn(G, g, d); else l.by = d.id;
+  return true;
+}
+/** 往下沉；有人拿著的跟著他走，靠近掉的人就交給他 */
 export function stepGear(G: Gear, g: Game, dt: number): void {
   const l = g[G.slot], R = G.rule;
   if (l?.at === undefined) return;
@@ -45,10 +60,4 @@ export function stepGear(G: Gear, g: Game, dt: number): void {
     return;
   }
   l.y = Math.min(l.y + R.sink * dt, groundY(g.seed, l.x) - R.hh);
-  if (g.time - l.at < R.free) return;   // 剛掉的時候還在自己身邊：不等一下的話一落水就穿回去了
-  for (const d of g.divers.values()) {
-    if (!canPick(d) || Math.abs(d.x - l.x) >= DIVER_HW + R.hw || Math.abs(d.y - l.y) >= DIVER_HH + R.hh) continue;
-    if (d === owner) putOn(G, g, d); else l.by = d.id;
-    return;
-  }
 }
