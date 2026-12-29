@@ -926,11 +926,12 @@ try {
     await p.waitForFunction(() => __dtg.S.divers.size === 2 && [...__dtg.S.divers.values()].every(d => d.state === 0), null, { timeout: 25000 });
     /** 停在海底，兩個人在一個寶特瓶上面、旁邊沒有別的可以碰到；教練在旁邊正看著他們 */
     const pet = await h.evaluate(([BOTTOM, a, b]) => {
-      const g = __dtg.HOST.g, A = g.divers.get(a as string)!, B = g.divers.get(b as string)!, all = __dtg.litter.litterIn(g.seed, 600, 60000), l = all.find(l => l.item.key === 'litterpet' && !__dtg.terrain.lmAt(g.seed, l.x) && all.every(q => q === l || Math.abs(q.x - l.x) > 160))!;
+      const g = __dtg.HOST.g; g.seed = 315;   // 固定地圖：隨機的地圖大約每四局有一局，房主站的地方、或加入的人重新整理時跟著教練游的路上還有別的垃圾，會多撿到一件；偶爾也找不到旁邊沒有東西的寶特瓶
+      const A = g.divers.get(a as string)!, B = g.divers.get(b as string)!, all = __dtg.litter.litterIn(g.seed, 600, 60000), l = all.find(l => l.item.key === 'litterpet' && !__dtg.terrain.lmAt(g.seed, l.x) && all.every(q => q === l || q.x < l.x - 450 || q.x > l.x + 200))!;
       g.noSpawn = true; g.cr = []; g.ph = BOTTOM as number; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9;
       A.x = l.x - 250; A.y = B.y = l.y - 200; B.x = l.x; g.coach.x = l.x - 300; g.coach.y = l.y - 230; g.coach.st = 2; g.coach.dir = -1; return { id: l.id, x: l.x, y: l.y };
     }, [PH.BOTTOM, hid, pid] as const);
-    await p.waitForFunction(([id, x]) => { const d = __dtg.S.divers.get(id as string)!; return Math.abs(d.rx - (x as number)) < 5; }, [pid, pet.x] as const, { timeout: 5000 });
+    await p.waitForFunction(([id, x]) => { const d = __dtg.S.divers.get(id as string)!; return __dtg.S.seed === 315 && Math.abs(d.rx - (x as number)) < 5; }, [pid, pet.x] as const, { timeout: 5000 });
     const list = (q: typeof h) => q.evaluate(x => JSON.stringify(__dtg.litter.litterIn(__dtg.S.seed, x - 3000, x + 3000).map(l => [l.id, l.item.key, l.x, l.y, l.flip])), pet.x), [la, lb] = [await list(h), await list(p)];
     check('海底垃圾：兩邊算出來的垃圾一模一樣', la === lb && JSON.parse(la).length > 5, la.slice(0, 200) + ' / ' + lb.slice(0, 200));
     /** 畫面上那個寶特瓶的標籤（藍色）有幾點 */
