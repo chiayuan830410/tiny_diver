@@ -1,5 +1,5 @@
 // 教練：走走停停、不定時回頭、視線判定。
-import { ENTRY_T, SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, TOW_PULL, CHECK_FAR_M, COACH_HW, COACH_HH, COACH_VY, COACH_BODY as B, DETOUR, SHOW, BODY_CAP } from '../rules.js';
+import { ENTRY_T, SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, TOW_PULL, CHECK_FAR_M, COACH_HW, COACH_HH, COACH_VY, COACH_BODY as B, DETOUR, SHOW, BODY_CAP, CURRENT } from '../rules.js';
 import { SPECIES } from '../species.js';
 import { coachTargetY, groundY, lineBlocked, solidAt, shoreExitX } from '../terrain.js';
 import { randIn, clamp, normCdf, rnd } from '../util.js';
@@ -7,6 +7,8 @@ import { Game, Coach, Diver, PH } from './types.js';
 import { shove, afloat } from './impact.js';
 import { coachWalkIn } from './shorewalk.js';
 import { auto } from './follow.js';
+import { carryCoach, findShelter, leaveDeadEnd, stepShelter } from './ride.js';
+import { currentAt } from './current.js';
 
 /** 潛水員中心到教練身體的距離（像素） */
 export function coachDist(c: { x: number; y: number }, d: { x: number; y: number }): number {
@@ -19,8 +21,8 @@ function segDist(px: number, py: number, x0: number, y0: number, x1: number, y1:
 }
 /** 教練看不看得到這個潛水員：要在面朝方向的扇形裡，而且中間沒有地形、沒有墨汁擋住 */
 
-/* ---------- 教練的移動：唯一會改教練位置的地方（coach.ts 和 dive.ts 共用） ---------- */
-const inRock = (g: Game, x: number, y: number): boolean => solidAt(g.seed, x, y, COACH_HW, COACH_HH) || solidAt(g.seed, x, y, B.inner[0], B.inner[1]);   // solidAt 只看方框的邊角，大小兩個框都要是空的
+/* ---------- 教練的移動：唯一會改教練位置的地方（coach.ts、dive.ts、ride.ts 共用） ---------- */
+export const inRock = (g: Game, x: number, y: number): boolean => solidAt(g.seed, x, y, COACH_HW, COACH_HH) || solidAt(g.seed, x, y, B.inner[0], B.inner[1]);   // solidAt 只看方框的邊角，大小兩個框都要是空的
 /** 往前游到 nx；前面是實心的就不動，回傳 false */
 export function coachMoveX(g: Game, nx: number): boolean {
   const c = g.coach;
@@ -51,7 +53,7 @@ export function pushCoach(g: Game, dt: number): void {
 const STEPS = [[1, 0], [0, -1], [0, 1], [-1, 0]];   // 找路時試的方向：往前、往上、往下、往後
 const { grid: GRID, back: DETOUR_BACK, ahead: DETOUR_AHEAD, v: DETOUR_V, wait: DETOUR_WAIT } = DETOUR;   // 找路的數字在 rules.ts
 /** 在教練周圍的格子裡找一條最短的路（廣度優先）。沒給 goal：繞過障礙，通到目標那一側、往前 need 像素以外的空格；有給 goal：通到第一個符合的空格。找不到回傳 undefined */
-function findDetour(g: Game, dir: number, tx: number, goal?: (x: number, y: number) => boolean): { x: number; y: number }[] | undefined {
+export function findDetour(g: Game, dir: number, tx: number, goal?: (x: number, y: number) => boolean): { x: number; y: number }[] | undefined {
   const c = g.coach, W = Math.ceil((DETOUR_BACK + DETOUR_AHEAD) / GRID), H = Math.ceil((SAND_Y - SURFACE_Y) / GRID);
   const i0 = DETOUR_BACK / GRID, j0 = Math.floor((c.y - SURFACE_Y) / GRID), need = Math.min(Math.abs(tx - c.x), DETOUR_AHEAD - GRID * 2);
   const X = (i: number): number => c.x + dir * (i - i0) * GRID, Y = (j: number): number => c.y + (j - j0) * GRID;
@@ -156,6 +158,7 @@ function pathToDiver(g: Game, d: Diver): void {
 function chaseStep(g: Game, x: number, y: number, dist: number, dt: number): number {
   const c = g.coach, step = COACH_BASE * chaseMult(c.rt = (c.rt ?? 0) + dt, dist) * dt;
   const x0 = c.x, y0 = c.y;
+  carryCoach(g, dt);   // 海流照樣帶著他：速度是對水算的，要抓的人也在同一片水裡漂，才追得上往下游漂走的人
   if (dist < (c.cbest ?? Infinity) - B.closer) { c.cbest = dist; c.ckt = 0; }   // 有在靠近：重新算時間
   c.tgt = 0; c.tt = 0; c.dir = x < c.x ? -1 : 1;
   coachGo(g, x, Math.max(y, SURFACE_Y + B.minY), step, dt);
@@ -196,6 +199,15 @@ function stepCheck(g: Game, d: Diver | undefined, dt: number): void {
   } else if ((pathToDiver(g, d), chaseStep(g, d.x, d.y, dist, dt)) > CHECK_GIVEUP && (c.tow?.length || loose(g).length > 1)) { d.gave = g.time; reset(); }   // 追不到：先放棄他
 }
 
+/** 要停下來介紹生物：平常隨時停得住；放流的局要附近有地方躲流，沒有就不停 */
+const canStop = (g: Game): boolean => !g.current || !!(g.coach.hide = findShelter(g, CURRENT.shelter.near, CURRENT.shelter.near));
+/** 放流的局什麼時候該躲：搖鈴了，就找漂到集合開始之前到得了的地方；不用停了就出來 */
+function seekShelter(g: Game, waiting: boolean): void {
+  const c = g.coach;
+  if (!waiting && c.stop <= 0) c.hide = undefined;
+  else if (g.gw > 0 && !c.hide) c.hide = findShelter(g, Math.abs(g.current!) * g.gw);
+}
+
 /** 教練自己還在入水：岸潛走進水裡、游到大家前面，船潛跨步（位置由 dive.ts 算） */
 const entering = (g: Game): boolean => g.ph === PH.ENTRY && g.pt < (g.seed < 0 ? coachWalkIn(g.seed).T : ENTRY_T);
 export function stepCoach(g: Game, dt: number): void {
@@ -206,7 +218,7 @@ export function stepCoach(g: Game, dt: number): void {
   const earned = g.divers.size ? Math.floor(low / DPV_SCORE) : 0;
   if (earned > g.dpvN) { g.dpvN = earned; c.dpv = DPV_T; for (const d of g.divers.values()) { d.dpv = DPV_T; if (g.divers.size > 1) g.ev.push(['v', d.id, Math.round(d.x * 10) / 10, Math.round(d.y * 10) / 10, earned, 1]); } }   // 單機時跟個人的是同一件事，提示只跳個人的
   if (c.dpv > 0) c.dpv -= dt;
-  const COACH_SPEED = COACH_BASE * (c.dpv > 0 ? DPV_MULT : 1);
+  const COACH_SPEED = g.current ? 0 : COACH_BASE * (c.dpv > 0 ? DPV_MULT : 1);   // 放流：平常不自己往前踢，水帶著走
   c.timer -= dt;
   // 岸潛的回程（130 → 50 bar）照進度表走：落後就不再停下來，超前太多就在原地等
   const back = g.seed < 0 && g.ph === PH.DEPLOY && g.et < SHORE_BACK_T, cruising = g.ph === PH.BOTTOM || back;
@@ -214,21 +226,24 @@ export function stepCoach(g: Game, dt: number): void {
   if (late) { c.stop = 0; c.tgt = 0; }
   const guard = cruising || shoreHaul(g);   // 岸潛回程快沒氣時，過了 50 bar 也繼續抓人、拖人
   const lost = guard ? pickCheck(g) : undefined, busy = guard && (!!lost || !!c.tow?.length);   // 安全排在最前面：追人、拖人的時候不集合、不回頭看、不停下來介紹生物
-  if (busy) { c.st = 0; c.timer = Math.max(c.timer, 1); }
+  if (busy) { c.st = 0; c.timer = Math.max(c.timer, 1); c.hide = undefined; }
   else if (c.round) endCheck(g);
-  if (c.stop > 0) c.stop -= dt; else c.gap -= dt;
+  if (g.current && cruising && !busy) seekShelter(g, waiting);
+  if (c.stop > 0) { if (!c.hide || c.hide.in) c.stop -= dt; } else c.gap -= dt;   // 躲進去了才開始算停幾秒
   // 走走停停：前方 1 公尺左右有海床生物時，停下來讓學生看
   if (cruising && !late && !busy && c.st === 0 && c.stop <= 0 && c.gap <= 0 && !waiting) {
     for (const o of g.cr) {
       if (o.shown || (o.cruise && !o.patrol) || SPECIES[o.sp].school || SPECIES[o.sp].camo || o.st === 'surface' || o.y < groundY(g.seed, o.x) - SHOW.up) continue;
       const ahead = (o.x - c.x) * c.dir;
-      if (ahead > SHOW.ahead[0] && ahead < SHOW.ahead[1]) { o.shown = true; if (rnd() < SHOW_P) { c.stop = randIn(SHOW_T); c.gap = SHOW_GAP; break; } }
+      if (ahead > SHOW.ahead[0] && ahead < SHOW.ahead[1] + Math.abs(g.current ?? 0) * CURRENT.shelter.notice) { o.shown = true; if (rnd() < SHOW_P && canStop(g)) { c.stop = randIn(SHOW_T); c.gap = SHOW_GAP; break; } }
     }
   }
   // 回頭：往前游 → 預警 → 回頭 → 往前游
+  const adrift = !!g.current && cruising;
+  if (adrift && c.st !== 0) stepShelter(g, dt);   // 回頭看的時候水照樣帶著走；躲著的照樣躲著
   if (c.st === 0) {
-    if (busy) { if (c.stop <= 0) stepCheck(g, lost, dt); dragChain(g, dt); }
-    else if (cruising && c.stop <= 0 && !waiting) {
+    if (busy) { if (c.stop <= 0) stepCheck(g, lost, dt); else carryCoach(g, dt); dragChain(g, dt); }
+    else if (cruising && c.stop <= 0 && !waiting && !(adrift && leaveDeadEnd(g, dt))) {
       // 帶去看稀有生物：前方有保育類或高價的、還沒介紹過的，就游向牠的深度，靠近了停下來指給學生看
       const RANK: Record<string, number> = { S: 4, A: 3, B: 2, C: 1 };
       const rank = (o: { sp: number }) => RANK[SPECIES[o.sp].rare ?? ''] ?? 0;
@@ -251,17 +266,17 @@ export function stepCoach(g: Game, dt: number): void {
         wantY = Math.min(path, Math.max(belly, SURFACE_Y + B.minY));   // 停在牠下方一點；不會比原本的路線更低（不撞礁石）
         const arrived = Math.max(Math.abs(dx) - rs.hw, 0) < RARE_NEAR && Math.abs(c.y - wantY) < SHOW.level;   // 水平靠近到 3 公尺內，而且游到牠下方那個深度了
         if (arrived || dx < -SHOW.behind - rs.hw || c.tt > RARE_GIVEUP) {
-          if (arrived) { c.stop = randIn(SHOW_T); c.gap = SHOW_GAP; }
+          if (arrived && canStop(g)) { c.stop = randIn(SHOW_T); c.gap = SHOW_GAP; }
           for (const o of g.cr) if (o.sp === rare.sp && Math.abs(o.x - rare.x) < SHOW.group) o.shown = true;   // 成群的看過一隻就算整群看過
           rare.shown = true; c.tgt = 0; c.tt = 0;
         }
       }
       let blocked = false;
-      const fwd = c.x + c.dir * COACH_SPEED * dt, nx = back ? Math.max(fwd, shoreExitX(g.seed), due - SHOW.wait) : fwd, drop = (): void => { if (rare) { rare.shown = true; c.tgt = 0; c.tt = 0; } wantY = path; };
-      if (rare && (rare.x - c.x) * c.dir - rare.hw < SHOW.over) { /* 牠在正上方或後面：原地等牠過來，不往前衝過頭 */ }
+      const fwd = c.x + (c.dir * COACH_SPEED + currentAt(g.seed, g.current, c.x, c.y)) * dt, nx = back ? Math.max(fwd, shoreExitX(g.seed), due - SHOW.wait) : fwd, drop = (): void => { if (rare) { rare.shown = true; c.tgt = 0; c.tt = 0; } wantY = path; };
+      if (!g.current && rare && (rare.x - c.x) * c.dir - rare.hw < SHOW.over) { /* 牠在正上方或後面：原地等牠過來，不往前衝過頭 */ }
       else if (!coachMoveX(g, nx)) { drop(); blocked = true; }   // 前面是實心的：不過去，放棄這一隻、回到路線
       if (!coachMoveY(g, wantY, blocked, dt) && wantY < c.y) drop();   // 往上是實心的：放棄這一隻
-    }
+    } else if (adrift && (c.stop > 0 || waiting)) stepShelter(g, dt);
     if (c.timer <= 0) { c.st = 1; c.timer = randIn(LOOK_WARN); }
   } else if (c.st === 1) {
     if (c.timer <= 0) { c.st = 2; c.timer = randIn(LOOK_HOLD); }

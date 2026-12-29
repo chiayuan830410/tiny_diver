@@ -134,6 +134,9 @@ export interface Topple { half: number; pitch: number; reach: number; w: number;
 export interface SplashAt { t: number; x: number }
 export type Trip = BreathTrip | LeapTrip;
 
+/** 教練躲海流的地方。in：已經躲進去了；until：遊戲時間到第幾秒還沒躲進去就不躲了 */
+export interface Shelter { x: number; y: number; in: boolean; until: number }
+
 export interface Coach {
   x: number; y: number;
   st: number;              // 0 往前游、1 回頭前的預警、2 回頭
@@ -155,6 +158,7 @@ export interface Coach {
   rt?: number;             // 這一段路（追一個人）已經開了幾秒水推：加速用
   tow?: string[];          // 正拖著的一串潛水員 id：第一個被教練拖著，後面每個抓著前一個的腳
   tt: number;              // 已經追了幾秒
+  hide?: Shelter;          // 放流的局停下來時躲的地方（sim/ride.ts）
 }
 
 /** 潛水流程的階段 */

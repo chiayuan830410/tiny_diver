@@ -10,6 +10,7 @@ import { randIn, r1, hash, clamp } from '../util.js';
 import { Game, Diver, PH, Player, Result } from './types.js';
 import { coachDist, coachGo, chasing, mustering } from './coach.js';
 import { auto } from './follow.js';
+import { carryCoach, rideCurrent, leaveRoof } from './ride.js';
 import { dropFin } from './fin.js';
 import { dropBelt } from './belt.js';
 import { feedArrivals } from './spawn.js';
@@ -70,7 +71,10 @@ export function stepDive(g: Game, dt: number): void {
     g.pt += dt;
     if (g.seed < 0) { stepCoachWalkIn(g); if ([...g.divers.values()].every(d => d.lock <= 0 || d.late)) g.ph = PH.BOTTOM; }   // 岸潛：等大家都可以操作了，途中才來的不等（教練比第一個潛水員早到）
     else if (g.pt - dt < ENTRY_T) stepCoachStride(g);
-    else { c.y = Math.min(coachY(g.seed, c.x), c.y + COACH_DESCENT * dt); if (c.y >= coachY(g.seed, c.x)) g.ph = PH.BOTTOM; }
+    else if (g.current) {   // 放流：一邊下潛一邊被帶著漂，會漂到有礁石的地方，停在礁石上面
+      rideCurrent(g, coachTargetY(g.seed, c.x, g.way, c.y), dt, COACH_DESCENT);
+      if (c.y >= coachTargetY(g.seed, c.x, g.way, c.y) - PXM / 10) g.ph = PH.BOTTOM;
+    } else { c.y = Math.min(coachY(g.seed, c.x), c.y + COACH_DESCENT * dt); if (c.y >= coachY(g.seed, c.x)) g.ph = PH.BOTTOM; }
   } else if (g.ph === PH.BOTTOM) {
     // 不定時集合：搖鈴 → 10 秒後開始 → 集合 3 秒
     if (chasing(g.coach)) { if (g.gw > 0 || g.ga > 0) { g.gw = 0; g.ga = 0; g.gt = randIn(GATHER_GAP); } }   // 教練在追人：不集合，正在搖的取消、重新計時
@@ -91,6 +95,7 @@ export function stepDive(g: Game, dt: number): void {
     }
   } else {
     g.et += dt;
+    if (g.current) carryCoach(g, dt);   // 放流：打浮力袋、上升、安全停留、等船，整隊一直往前漂；船開到教練浮上來的地方接人
     const used = (AIR_MID - AIR_END) * Math.min(g.et, g.t2) / g.t2;   // 船潛：打浮力袋到出水面用掉 50 bar，從打浮力袋那一刻的氣瓶接著扣
     g.air = Math.max(0, (g.airD ?? AIR_MID) - used);
     if (g.seed < 0) {   // 岸潛的回岸：游到 5 公尺處 → 安全停留 → 游到岸邊 → 走上岸
@@ -105,7 +110,7 @@ export function stepDive(g: Game, dt: number): void {
       } else { g.air = shoreAir(g.et); if ((g.pt -= dt) <= 0) { g.pt = 0; g.over = true; } }   // 10 秒到：在教練旁邊的一起上岸（結算畫面）
     } else if (g.ph === PH.DEPLOY) {
       if (g.dp < 1) g.dp = Math.min(1, g.dp + dt / DEPLOY_T);   // 先打浮力袋，袋子到水面後才上升
-      else { c.y -= ASCENT_SPEED * dt; if (c.y <= STOP_DEPTH) { c.y = STOP_DEPTH; g.ph = PH.STOP; g.pt = STOP_T; feedArrivals(g); } }
+      else if (!leaveRoof(g, ASCENT_SPEED * dt, dt)) { c.y -= ASCENT_SPEED * dt; if (c.y <= STOP_DEPTH) { c.y = STOP_DEPTH; g.ph = PH.STOP; g.pt = STOP_T; feedArrivals(g); } }
     } else if (g.ph === PH.STOP) { c.y += clamp(STOP_DEPTH - c.y, -ASCENT_SPEED * dt, ASCENT_SPEED * dt); if ((g.pt -= dt) <= 0) g.ph = PH.ASCEND; }
     else if (g.ph === PH.ASCEND) { c.y -= ASCENT_SPEED * dt; if (c.y <= SURFACE_Y) { c.y = SURFACE_Y; g.ph = PH.BOAT; g.pt = SURF_T; } }
     else if ((g.pt -= dt) <= 0) { g.pt = 0; g.over = true; }   // 船到了
