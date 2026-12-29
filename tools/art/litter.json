@@ -1,0 +1,299 @@
+{
+ "note": "海底垃圾（規格第 9 節「海底垃圾」、第 10 節）。1 格 = 生物的尺 2.4 公分。rows：海裡看到的，照真實大小；dex：圖鑑的大圖，不照比例。顏色可以帶透明度（最後兩碼）。litternet 的 rows 是攤平的，畫的時候照礁石的高低擺。",
+ "items": {
+  "litterbag": {
+   "pal": {"w": "#f4f7faE0", "W": "#c9d6e2E0", "r": "#e0484cE8", "R": "#a83038E8", "e": "#8fa3b5"},
+   "rows": [
+    "....ww......ww",
+    "...w.rw....w.w",
+    "...w..wrwwrw.w",
+    "..wrwwrwwrwwrw",
+    ".wwrwWrwwrwWrw",
+    "wwrwWWRwwrwwRw",
+    "wWrwwWRwWrWwRW",
+    ".WRWwWRWWRWWR.",
+    "..WWWWWWWWWW.."
+   ],
+   "dex": [
+    "..eeeee............eeeee..",
+    "..ewrwe............ewrwe..",
+    "..ewrwe............ewrwe..",
+    "..ewrwe............ewrwe..",
+    "..ewrwe............ewrwe..",
+    "..ewrwe............ewrwe..",
+    "..ewrwe............ewrwe..",
+    "..ewwwweeeeeeeeeeeewwrre..",
+    "..ewwwwrrwwwwwrrwwwwwrre..",
+    "..ewwwrrrwwwwrrrwwwWwrre..",
+    ".ewwWwrrwwwwwrrwwWwwrrrwe.",
+    ".eWwwrrrwwwwwrrWwwwwrrrwe.",
+    ".ewwwrrrwwwwwrrwwwwwrrrwe.",
+    ".ewwwwrrwwwWwrrrwwwwwrrwe.",
+    ".ewwwwrrrWwwwwrrwwwwwrrre.",
+    "ewwwwwRRRwwwwwRRRwwwWwRRRe",
+    "eWWWWWRRRWWWWWRRRWWWWWRRRe",
+    "eWWWWWRRRWWWWWRRRWWWWWRRRe",
+    ".eeeeeeeeeeeeeeeeeeeeeeee."
+   ]
+  },
+  "litterpet": {
+   "pal": {"o": "#5f93b8", "b": "#a9d8f0C8", "B": "#7db8dcC8", "w": "#ffffff", "l": "#2f7fd0", "L": "#1f5fa8", "n": "#d8f0fb"},
+   "rows": [
+    "oobbbwlllb",
+    "nbBbbblllb",
+    "oobBBBLLLB"
+   ],
+   "dex": [
+    ".......ooooollllllllllooooooooo.",
+    "......obbbbbllllllllllbbBbbBbbbo",
+    ".....obbbwwwllllllllllbwwwwwwwbo",
+    "ooooobbbbbbbllllllllllbbBbbBbbbo",
+    "nbobbbbbbbbbllwwwwwwllbbBbbBbbbo",
+    "nbobbbbbbbbbllllllllllbbBbbBbbbo",
+    "nbobbbbbbbbbllllllllllbbBbbBbbbo",
+    "oooooBBBBBBBLLLLLLLLLLBBBBBBBBBo",
+    ".....oBBBBBBLLLLLLLLLLBBBBBBBBBo",
+    "......oBBBBBLLLLLLLLLLBBBBBBBBBo",
+    ".......oooooLLLLLLLLLLooooooooo."
+   ]
+  },
+  "litterline": {
+   "pal": {"s": "#eaf6ffD8", "S": "#b8d2e4C0"},
+   "rows": [
+    "...ssSs....",
+    "..s...sS.ss",
+    ".sSss..sS.s",
+    "s.s..sSs..s",
+    "S.s.sS.s.s.",
+    ".s.Ss..sS..",
+    "..ssSsss...",
+    ".....s.....",
+    "......S....",
+    "......s...."
+   ],
+   "dex": [
+    "........sssssssssss........",
+    ".....ssSSSSSSS....ssss.....",
+    "...ssSSS....SSSS.sss.sss...",
+    "..sSS.....SS.ssSSS..sssss..",
+    ".sSS......S.ss..SSS....sss.",
+    ".sS......SSs....SSS......s.",
+    "sS.......Ss......S.S......s",
+    "sS.......Ss......S.S......s",
+    "sS.......Ss......S.S......s",
+    ".S.......S.s.....S.S.....s.",
+    ".sS......SS.ss..SSS....sss.",
+    "..SS......S..sssSSS.sssss..",
+    "..SSSs....SS...SSsss.sss...",
+    "..S..SSSs...SSSS..sssss....",
+    ".S.....SSSSSSSsssss....s...",
+    "..S...................ss...",
+    "..S...................s....",
+    "...S...................ss..",
+    ".........................s."
+   ]
+  },
+  "littersinker": {
+   "pal": {"g": "#8a929e", "G": "#5a616c", "k": "#3a3f48", "w": "#c8cfd8", "s": "#eaf6ffD8"},
+   "rows": [
+    "...s",
+    "..s.",
+    ".s..",
+    "wg..",
+    "GG.."
+   ],
+   "dex": [
+    "...........s",
+    "..........s.",
+    "......ssss..",
+    ".....ss.....",
+    "....ks......",
+    "...k..k.....",
+    "...kkkk.....",
+    "...kggk.....",
+    "..kggggk....",
+    "..kggggk....",
+    "..kggggk....",
+    ".kgwgggGk...",
+    ".kgwgggGk...",
+    ".kwggggGk...",
+    "kgwggggGGk..",
+    "kgwggggGGk..",
+    "kggggggGGk..",
+    "kggggggGGk..",
+    ".kgggggGk...",
+    ".kGGGGGGk...",
+    "..kkGGkk....",
+    "....kk......"
+   ]
+  },
+  "litterlure": {
+   "pal": {"p": "#ff6fa0", "P": "#c83c74", "o": "#ffa64d", "e": "#141820", "w": "#ffffff", "m": "#aab4c0", "f": "#ffd9e6", "k": "#4a5260"},
+   "rows": [
+    "mppe",
+    "m.oP"
+   ],
+   "dex": [
+    "..................PP.........",
+    "m.m..........PPPPPpPPPPPPP...",
+    "m..m......PPPpPppppPppppPpwe.",
+    ".m.m...PPPppppPppppPppppPpwe.",
+    ".kkkkkPppPppppPppppPppppPpppP",
+    ".kkkkkPPPooooooooooooooooooPP",
+    ".m.m.....PPPPPPPooPPPPPPPPP..",
+    "m..m............ffmmmm.......",
+    "m.m...........fff.mmmm.......",
+    "...........fff..f..mmm.......",
+    "..............ff.............",
+    "............ff..............."
+   ]
+  },
+  "litternet": {
+   "pal": {"n": "#8f9a5c", "N": "#5f6e3e", "a": "#4f8a4a", "A": "#356638", "f": "#d8894a", "F": "#9c5a2c", "r": "#6d6a45", "k": "#695d6f", "K": "#494661", "h": "#83757b"},
+   "rows": [
+    ".rrNrrNrrN..fff.......rrNrrNrrNfff.........rrNrrNrrNfffaa.......rr",
+    "NNNNNNNNNNrrfFFNrraaaaNNNNNNNNNfFFrrNrrNrrNNNNNNNNNNfFFaaNrrNraNNN",
+    "..Nn...Nn...Nn..aaaaaaan...Nn...Nn...Nn...Nn...Nn...AAAAANn.a.Na..",
+    "..nN...nN...nN..aaaaaaaN...nN...nN...nN...nNaaanN...nAA..nN.AAnAA.",
+    ".n..N.n..N.n..N.AAAAAaaaN.n..N.n..N.n..N.n.aaaaa.N.n..a.n..N.nAAN.",
+    "n....n....n....n.AAAA.AAAn....n....n....n.aaaaaaa.n.aaana...n....n",
+    ".N..n.N..n.N..n.N..A.AAAn.N..n.N..n.Naan.N.AA.AA.n.NAAAAA..n.Na.n.",
+    "..Nn...Nn...Nn...Nn...NA...Nn...Nn..AAA...NnAAANn...N.AA.Nn.aaaaa.",
+    "..nN...nN...nN...n....aaa..nN...nN...nN.a.nN...nN........nNaaaaaa.",
+    "....N.n..N.n..N.n.......A.n.......N.n..NAAA.N.n..N.........aAaaA..",
+    ".....n....n....n...................n....n.................AAAAA...",
+    ".........n.N..n...................n.N..n.....................A....",
+    "...........aaa.......................Nn...........................",
+    "...........AAA.......................nN...........................",
+    ".................................................................."
+   ],
+   "dex": [
+    ".............ffff...............",
+    "............rffff...............",
+    ".........rrr.FFFFrrr............",
+    "....ffffr.hnhnkhhnhnrr..........",
+    "....ffffhhkknKkkkknhh.r.........",
+    "...rFFFFkkknKnkkknknkhhffff.....",
+    "...hnhkknknkkaaankkknKnffff.....",
+    ".rrnkkkkKnkkAAAAAkkKKnkFFFF.....",
+    "..nknkKKnknkKAAAnkKknknhh.nrrrr.",
+    "hnkkknknkkKnknkkKnknkkanknhhhnhh",
+    "kkkKaaaaaKkknkKKkknkaaaaakKkkknK",
+    "knKkAAAAAkkkknkkknKnAAAAAnkkknKk",
+    "KknkAAAAAkkKkknknKkkAAAAAkaaakkk",
+    "kkknKkkkkKKkkkknkkkkkKAkkkAAAkkk",
+    "kknknkkkKkkkkKKkkkkKkkkkkKAAAkKK",
+    "KnKKKnKKKKKKKKKKKKKKKKKnKnKKKnKK",
+    "KKKKKKKKKKKKKKKKKKKKKKKKnKKKKKnK",
+    "KnKKKKKKKKKKKKKKKKKKKKKKKnKKKnKK"
+   ]
+  },
+  "littercap": {
+   "pal": {"b": "#2f86e0", "B": "#1c5aa8", "l": "#7fbcff", "w": "#ffffff", "k": "#143e74"},
+   "rows": [
+    "b"
+   ],
+   "dex": [
+    ".....bbbbbbbbbb.....",
+    "...bbbbllllllbbbb...",
+    ".bbblwwbbbbbblllbbb.",
+    ".bblwbbbbbbbbbbblbb.",
+    "bbblbbbbbbbbbbbblbbb",
+    ".bbbbbbbbbbbbbbbbbb.",
+    ".bbbbbbbbbbbbbbbbbb.",
+    ".kBbbbbbbbbbbbbbbkB.",
+    ".kBkBbbbbbbbbbbkBkB.",
+    ".kBkBkBkBkBkBkBkBkB.",
+    "..BkBkBkBkBkBkBkBk..",
+    "...kBkBkBkBkBkBkB...",
+    "......BkBkBkBk......"
+   ]
+  },
+  "littercan": {
+   "pal": {"r": "#c8564e", "R": "#8e3a38", "m": "#c3ccd6", "M": "#8b96a4", "w": "#eef2f6", "k": "#4d5663", "y": "#d8b25a"},
+   "rows": [
+    ".rrrm",
+    "mrRrm",
+    "mRRRM"
+   ],
+   "dex": [
+    ".....kkkkk..............kk.",
+    "..kkkrrrrrk..........kkkmmk",
+    ".kmrwwrrrrrk....kkkkkrrrmmk",
+    "kmmrrrrrrrrrkkkkrrrrwwrrmmk",
+    "kmmrrrrrrrrrRRRrrrrrrrrrmmk",
+    "kmmrrrrrrrrrRRRrrrrrrrwwmmk",
+    "kmmrrrrrrrrrwwwrrwwwwwwwmmk",
+    "kmmrrrrwwwwwwwwwwwwwwwyymmk",
+    "kmmrwwwwwwwwyyywwyyyyyrrmmk",
+    "kMMrwwwyyyyyRRRyyrrrrrrrMMk",
+    "kMMRyyyRRRRRRRRRRRRRRRRRMMk",
+    ".kMRRRRRRRRRRkkkkkkRRRRRMMk",
+    "..kkkRRRRkkkk......kkkkkMMk",
+    ".....kkkk...............kk."
+   ]
+  },
+  "litterrope": {
+   "pal": {"b": "#4f9fb8", "B": "#2f6f8c", "l": "#9fd6e4", "a": "#6f8a4a"},
+   "rows": [
+    "....bBbBbB......",
+    "..Bb......Bb....",
+    ".b..lBbBb...B...",
+    "bB.B......b..b..",
+    "Bb..BbBbB..bB...",
+    ".bB.......Bb.bB.",
+    "..aBbBbBbBa....B",
+    "....aB.Bb.....bB"
+   ],
+   "dex": [
+    "...........blbb................",
+    "......lbblbbBBbblbbl...........",
+    "....bbBbBBB....BBBBlbb.........",
+    "..blbBBlbbblbblbbblBBBlb.......",
+    ".bBB.bbBBbBBbBBBbBlbb.Bbb......",
+    "lbb.bBBB..lbbbbl..Bbll.Bbl.....",
+    "BB..BB..bbBBBBbBbb..Bb..Bb.....",
+    "B..bB..bBb......Bl...b...b.....",
+    "b..Bb..bBb......lB...b...b.....",
+    "Bb..Bb..BBblbbbbBB..bb..lb.....",
+    "Bbl.BBbb..bBBBBb..bblb.bbB.....",
+    ".BBa.bBBbblbbbbbblbbB.bbB......",
+    "..BBalbBbBBBbBBbBBBbbbBBbb.....",
+    "....bBBbabb....lbbbaaB..bBl....",
+    "......BbBBbblbbBBbBB......bb...",
+    "...........BBBB...........Bblbb",
+    "...........................BBBB"
+   ]
+  },
+  "litterbox": {
+   "pal": {"w": "#f6f8fa", "W": "#cfd8e0", "g": "#9aa6b2", "c": "#e8c98a", "C": "#b8955a", "k": "#6f7b88"},
+   "rows": [
+    "ww......",
+    "Wwww..c.",
+    "gggggcgg",
+    "wwwwwwww",
+    ".WWWWWW."
+   ],
+   "dex": [
+    ".kkkkkkkkkkkkkkkkk............",
+    "..kWWWWWWWWWWWWWWwk...........",
+    "..kWWWWWWWWWWWWWWwk.........c.",
+    "..kwWWWWWWWWWWWWWwk.......cc..",
+    "...kWWWWWWWWWWWWWWwk....cc..CC",
+    "...kwWWWWWWWWWWWWWwk..cc..CCC.",
+    "...kwWWWWWWWWWWWWWWkcc..CCC...",
+    "....kwwwwwwwwwwwwwcck.CCC.....",
+    "kkkkggggggggggggccggCCCkkk....",
+    "kggggggggggggggcggCCCggggk....",
+    "kwwwwwwwwwwwwwwwwCCwwwwwwk....",
+    "kwwwwwwWwwwwwWwwwwwWwwwwwk....",
+    ".kwwwwwWwwwwwWwwwwwWwwwwk.....",
+    ".kwwwwwWwwwwwWwwwwwWwwwwk.....",
+    ".kwwwwwWwwwwwWwwwwwWwwwwk.....",
+    "..kWWWWWWWWWWWWWWWWWWWWk......",
+    "..kWWWWWWWWWWWWWWWWWWWWk......",
+    "..kkkkkkkkkkkkkkkkkkkkkk......"
+   ]
+  }
+ }
+}

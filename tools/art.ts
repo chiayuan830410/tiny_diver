@@ -4,9 +4,10 @@
 //   tools/art/diver3.json、stand2.json、walk.json、tankswap.json  教練的圖（coachRows）、皇冠、泡泡、氣瓶的顏色；裡面沒有寫 coach 的是上一版的潛水員，遊戲不用了
 //   tools/art/boat.json    船潛的潛水船（人後面、人前面兩層）
 //   tools/art/room.json    房間畫面（潛店）裡的氣瓶和 BCD
+//   tools/art/litter.json  海底垃圾：海裡的和圖鑑的
 //   research/looks-nature/looks-table.json  查證整理好的樣子表：每個樣子是哪一類、什麼時候出現、佔多少（規格 8.5）
 //   → tools/looks/looks.json  遊戲實際用的那一份（這個工具產生的，不要手改）
-// 產生 src/art.ts（生物）、src/client/diverart.ts（潛水員）、src/client/boatart.ts（船）和 src/client/roomart.ts（房間）。四個檔都不要手改。
+// 產生 src/art.ts（生物）、src/client/diverart.ts（潛水員）、src/client/boatart.ts（船）、src/client/roomart.ts（房間）和 src/client/litterart.ts（海底垃圾）。五個檔都不要手改。
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 type Rows = string[];
@@ -138,6 +139,13 @@ for (const k of ['tank', 'bcd']) check('room', k, room[k], room.pal);
 writeFileSync('src/client/roomart.ts', `// 由 tools/art.ts 產生（npm run art），不要手改。房間畫面（潛店）裡的裝備（一個字一格，都朝右）；人在 diverart.ts：
 // tank 立在地上的氣瓶；bcd 套在氣瓶外面的 BCD。suit 是玩家顏色的兩個字（亮面、陰影）。
 export const ROOM_ART = ${JSON.stringify(room)} as const;
+`);
+// ---- 海底垃圾
+const { note: ___, items: litter } = JSON.parse(readFileSync('tools/art/litter.json', 'utf8')) as { note: string; items: Record<string, { pal: Record<string, string>; rows: Rows; dex: Rows }> };
+for (const [id, a] of Object.entries(litter)) { check(id, 'rows', a.rows, a.pal); check(id, 'dex', a.dex, a.pal); }
+writeFileSync('src/client/litterart.ts', `// 由 tools/art.ts 產生（npm run art），不要手改。海底垃圾的圖（一個字一格），用 items.ts 的 key 找：
+// rows 海裡看到的，照真實大小（廢棄漁網是攤平的，畫的時候照礁石的高低擺）；dex 圖鑑的大圖。
+export const LITTER_ART: Record<string, { pal: Record<string, string>; rows: string[]; dex: string[] }> = ${JSON.stringify(litter)};
 `);
 console.log(`art：${species.length} 種、${species.reduce((n, s) => n + s.looks.length, 0)} 個樣子`);
 if (unmatched.length) console.log(`樣子表和圖對不上的 ${unmatched.length} 個（圖有、表上沒有的只在沒有比例時不出現）：${unmatched.join('、')}`);

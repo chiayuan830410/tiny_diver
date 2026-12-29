@@ -26,6 +26,7 @@ import { BOAT_ART } from './boatart.js';
 import { drawBackdrop } from './backdrop.js';
 import { Swell, stepSwell, swellRow, floatLift, bodyLift } from './swell.js';
 import { drawLandmark } from './landmarks.js';
+import { drawLitter } from './litterdraw.js';
 import { sfx } from './audio.js';
 import { $ } from './dom.js';
 
@@ -503,6 +504,7 @@ export function drawGame(now: number, dt: number): void {
   for (let z = Math.floor((cx - o(200)) / ZONE); z <= Math.floor((cx + W + o(40)) / ZONE); z++) { const L = landmark(S.seed, z); if (L) { const x = L.x / K, y = L.y / K, w = L.w / K; if (x - ocx < LW0 + 20 && x + w - ocx > -20) lms.push({ ...L, x, y, w }); } }
   for (const L of lms) drawLandmark(L, false, ocx, ocy, t);
   blitLow(0, rx, ry, shore ? 0 : Math.max(0, FLOOR - ocy - TALLEST));   // 船潛的東西都在海床上，上面是空的（岸潛還有岸上的風景）
+  drawLitter(cx, cy);
 
   if (!coachStanding() && !S.fog) drawVision(cx, cy);   // 走進水裡、跨步入水的時候還沒開始看人；面鏡進水的人看不出他往哪邊看
   drawCreatures(cx, cy, t, now);

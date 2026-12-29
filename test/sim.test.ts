@@ -7,6 +7,7 @@ import { lab, tone } from '../tools/color.ts';
 import type { Creature, Diver, Game } from '../src/sim/types.js';
 import type { Species } from '../src/species.js';
 import type { Landmark } from '../src/terrain.js';
+import type { Litter } from '../src/litter.js';
 // 建置出來的 dist/js/ 彼此用 '?v=版本號' 互相 import；測試也要用同一個網址載入，才是同一份模組（改 SPECIES 之類的資料時，遊戲裡看到的才是同一份）。
 // 網址是執行時才組出來的，TypeScript 不知道是哪個檔案，所以標明型別來自同名的 src/
 const V = '?v=' + JSON.parse(readFileSync(new URL('../dist/js/version.json', import.meta.url), 'utf8')).version;
@@ -21,7 +22,9 @@ const { rollFin, finless, stepFin } = await import('../dist/js/sim/fin.js' + V) 
 const { rollBelt, beltless, stepBelt } = await import('../dist/js/sim/belt.js' + V) as typeof import('../src/sim/belt.js');
 const { rollMask } = await import('../dist/js/sim/mask.js' + V) as typeof import('../src/sim/mask.js');
 const { rollCurrent, currentAt, bedFactor, leeCut } = await import('../dist/js/sim/current.js' + V) as typeof import('../src/sim/current.js');
-const { BUDDY_FIN, WEIGHT_BELT, ITEMS, dexNum } = await import('../dist/js/items.js' + V) as typeof import('../src/items.js');
+const { litterIn, litterAt, touches, perSlot } = await import('../dist/js/litter.js' + V) as typeof import('../src/litter.js');
+const { stepLitter } = await import('../dist/js/sim/litter.js' + V) as typeof import('../src/sim/litter.js');
+const { BUDDY_FIN, WEIGHT_BELT, ITEMS, LITTER_ITEMS, dexNum } = await import('../dist/js/items.js' + V) as typeof import('../src/items.js');
 const { diverSpeed, diverRise } = await import('../dist/js/sim/move.js' + V) as typeof import('../src/sim/move.js');
 const { canJoin, joinLate } = await import('../dist/js/sim/late.js' + V) as typeof import('../src/sim/late.js');
 const { makeSnap, snapFor, LOOK } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
@@ -1496,7 +1499,7 @@ test('面鏡進水：停著不動滿 3 秒才排乾淨，一動就從頭算，�
   d.inp = { dx: 0, dy: 0, k: 0 }; run(g, MF.clear - 0.2); assert.ok(wet()); const m = snapFor(g, makeSnap(g), 'P0').m!; assert.ok(m > 0.9 && m < 1, String(m));
   d.inp = { dx: 0, dy: 1, k: 0 }; stepGame(g, DT); assert.equal(d.mask!.clear, 0, '一動就從頭算');
   d.inp = { dx: MF.still * 0.7, dy: MF.still * 0.7, k: 0 }; run(g, MF.clear - 0.1); assert.ok(wet(), '從頭算，還沒好'); run(g, 0.2); assert.ok(!wet(), '搖桿晃一點不算動');
-  assert.equal(snapFor(g, makeSnap(g), 'P0').m, undefined); run(g, 150); assert.equal(d.mask, undefined, '一局最多一次'); assert.deepEqual([d.log.nTouch, d.log.nCaught, d.dex.size], [0, 0, 0]);
+  assert.equal(snapFor(g, makeSnap(g), 'P0').m, undefined); run(g, 150); assert.equal(d.mask, undefined, '一局最多一次'); assert.deepEqual([d.log.nTouch, d.log.nCaught, [...d.dex].filter(k => k in SP).length], [0, 0, 0], '摸到的不算；教練拖著他的路上可能撿到海底垃圾');
 });
 test('面鏡進水：霧霧的時候摸得到，正在排水時按「摸」沒有用、也不會打斷；一直按著，排好之後才開始蓄力（規格 3a）', () => {
   const { g, d, wet, start } = flood(); start(); d.x = o(-30); d.face = 1; const c = addCreature(g, 'star', d.x + o(10), d.y, {})!; c.y = d.y;
@@ -1747,12 +1750,120 @@ test('有海流的時候，水裡的小點跟著那個位置的流走，平均�
   assert.equal(list.length, n); for (const p of list) assert.ok(p.x >= cx + 299 - 21 && p.x <= cx + 299 + w + 21 && p.age < p.life);
   const p = list[0]; Object.assign(p, { x: cx + 320, y: Math.floor(o(60) / C), age: 0, life: 4 }); const x = p.x; stepDrift(list, seed, 300, cx + 299, cy - 200, w, h, 0.1); assert.ok(Math.abs((p.x - x) * C - 30) < 0.01); assert.equal(p.v, 300);
 });
-test('不是生物的東西：配重帶、潛伴的蛙鞋，不在物種清單裡，金額 0，連線用的代號不能變；配重帶的圖跟碰撞的大小一樣（規格 10）', async () => {
-  assert.deepEqual(ITEMS.map(it => [it.no, it.name, it.fine]), [[-1, '配重帶', 0], [0, '潛伴的蛙鞋', 0]]); assert.deepEqual([dexNum(7), dexNum(200)], ['007', '200']);
+test('不是生物的東西：配重帶、潛伴的蛙鞋、海底垃圾，不在物種清單裡，金額 0，連線用的代號不能變；配重帶的圖跟碰撞的大小一樣（規格 10）', async () => {
+  assert.deepEqual(ITEMS.map(it => [it.no, it.name, it.fine]), [[-1, '配重帶', 0], [0, '潛伴的蛙鞋', 0], ...['塑膠袋', '寶特瓶', '釣魚線', '鉛錘', '假餌', '廢棄漁網', '瓶蓋', '鐵鋁罐', '繩索', '便當盒和免洗餐具'].map((name, i) => [-2 - i, name, 0])]); assert.deepEqual([dexNum(7), dexNum(200)], ['007', '200']);
   assert.equal(new Set(ITEMS.map(it => it.key)).size, ITEMS.length);
   for (const it of ITEMS) { assert.equal(SP[it.key], undefined); assert.ok(!SPECIES.some(s => s.name === it.name)); }
   const { DIVER_ART: D } = await import('../dist/js/client/diverart.js' + V) as typeof import('../src/client/diverart.js');
   assert.deepEqual([D.belt.rows[0].length, D.belt.rows.length].map(v => v * R.ART_CELL / 2), [R.LOST_BELT.hw, R.LOST_BELT.hh]);
+});
+/* ---------- 海底垃圾（規格 9「海底垃圾」） ---------- */
+/** 種子 seed 這一局，第一件符合 ok 的垃圾（在有地形的那一邊） */
+const findLitter = (ok: (l: Litter) => boolean, from = 1): { seed: number; l: Litter } => {
+  for (let seed = from; seed < from + 5000; seed++) { const l = litterIn(seed, o(200), o(2400)).find(ok); if (l) return { seed, l }; }
+  throw new Error('找不到');
+};
+/** 一局已經在海底、教練停著不動，第一個人停在 l 上面 5 公尺 */
+function atLitter(seed: number, l: Litter, n = 1): Game {
+  const g = mk(n, seed); g.fin = g.belt = undefined; let i = 0;
+  for (const d of g.divers.values()) { d.x = l.x - i * 300; d.y = l.y - 5 * R.PXM; i++; }
+  return g;
+}
+test('海底垃圾：同一個種子每次都一樣，跟先問哪一格、教練往哪邊帶、白天晚上無關；換種子就不一樣（規格 9）', () => {
+  const rows = (seed: number, back = false): string[] => { const out: string[] = []; for (let k = 0; k < 300; k++) { const id = back ? 299 - k : k, l = litterAt(seed, id); if (l) out.push([l.id, l.item.key, l.x, l.y, l.flip].join()); } return back ? out.reverse() : out; };
+  const seeds = [7, 8, 9, -7, -8, -9], first = seeds.map(s => rows(s));
+  assert.deepEqual(seeds.map(s => rows(s, true)), first); assert.equal(new Set(first.map(r => r.join('|'))).size, seeds.length);
+  const next = () => withSeed(3, () => { litterIn(4321, 0, 9000); return Math.random(); }); assert.equal(next(), withSeed(3, () => Math.random()), '不動共用的亂數');
+});
+test('海底垃圾：不在石頭裡、不露出水面、放在該放的地方；每一件都有地方可以碰得到，不會卡住也不會碰到珊瑚；下水點那一塊沒有（規格 9）', () => {
+  let n = 0; const snagged = { yes: 0, all: 0 };
+  for (let k = 1; k <= 400; k++) for (const sign of [1, -1]) {
+    const seed = sign * k * 977;
+    for (const l of litterIn(seed, 0, o(3000))) {
+      n++; const at = `種子 ${seed}：${l.item.name} ${Math.round(l.x)}`, reef = gh(seed, l.x) > 0;
+      assert.ok(reef === (l.item.on !== 'sand') || l.item.snags, at + '（纏在珊瑚上的可以是沙地上的珊瑚）'); assert.ok(l.y - l.hh > 0 && sandY(seed, l.x) > R.SHORE_MIN, at + ' 太淺'); assert.ok(sign < 0 || l.x >= R.CELL, at + ' 在下水點');
+      assert.ok(l.y + l.hh <= sandY(seed, l.x) + 1, at + ' 埋在沙裡'); if (l.item.scenery) continue;
+      assert.ok(!solidAt(seed, l.x, l.y - l.hh * 0.05, Math.max(l.hw * 0.6, 7), l.hh * 0.9), at + ' 在石頭裡');
+      if (l.item.snags) { snagged.all++; if (l.y + l.hh < groundY(seed, l.x) - 1) snagged.yes++; }
+      let ok = false;   // 一格一格找：潛水員停在哪裡碰得到
+      for (let dx = -60; dx <= 60 && !ok; dx += 5) for (let dy = -70; dy <= 40 && !ok; dy += 2) {
+        const x = l.x + dx, y = l.y + dy;
+        ok = touches(x, y, l) && y <= sandY(seed, x) - R.DIVER_FLOOR && !solidAt(seed, x, y, R.DIVER_HW, R.DIVER_HH) && !coralAt(seed, x - R.DIVER_HW + R.TOUCH_PAD, x + R.DIVER_HW - R.TOUCH_PAD, y - R.DIVER_HH + R.TOUCH_PAD, y + R.DIVER_HH - R.TOUCH_PAD);
+      }
+      assert.ok(ok, at + ' 碰不到');
+    }
+  }
+  assert.ok(n > 5000, String(n)); assert.ok(snagged.yes / snagged.all > 0.3, '釣魚線常常纏在珊瑚上：' + JSON.stringify(snagged));
+});
+test('海底垃圾：在岩拱、飛機、礁棚底下和旁邊的，都有路可以從上面游過去撿（規格 9）', () => {
+  const G = 6; let n = 0;
+  for (let k = 1; k <= 100; k++) for (const sign of [1, -1]) {
+    const seed = sign * k * 977, free = (x: number, y: number): boolean => y <= sandY(seed, x) - R.DIVER_FLOOR && !solidAt(seed, x, y, R.DIVER_HW, R.DIVER_HH);
+    for (const l of litterIn(seed, 0, o(3000))) {
+      const L = landmark(seed, Math.floor(l.x / ZONE)); if (l.item.on !== 'sand' || !L || l.x < L.x - 100 || l.x > L.x + L.w + 100) continue;
+      const seen = new Set<string>(), todo: [number, number][] = [], visit = (x: number, y: number): void => { const at = x + ',' + y; if (!seen.has(at) && free(x, y)) { seen.add(at); todo.push([x, y]); } }; let out = false; n++;
+      for (let dx = -60; dx <= 60; dx += G) for (let dy = -60; dy <= 30; dy += 2) if (touches(l.x + dx, l.y + dy, l)) visit(l.x + dx, l.y + dy);   // 從碰得到它的地方往外找，先往上
+      while (todo.length && !out) { const [x, y] = todo.pop()!; if (y < floorY(seed) - o(96)) out = true; else for (const [a, b] of [[0, G], [G, 0], [-G, 0], [0, -G]]) visit(x + a, y + b); }
+      assert.ok(out, `種子 ${seed}：${L.type} 的${l.item.name} ${Math.round(l.x - L.x)}`);
+    }
+  }
+  assert.ok(n > 300, String(n));
+});
+test('海底垃圾有多少：一局 44 格平均跟真實回報一樣（差一成以內），每一局差很多；十樣的比例照真實回報（規格 9）', () => {
+  assert.equal(R.LITTER.perMinute.length, 33); assert.ok(Math.abs(LITTER_ITEMS.reduce((a, it) => a + it.share, 0) - 1) < 0.002);
+  const real = R.LITTER.perMinute.reduce((a, b) => a + b) / 33 * 36; assert.ok(Math.abs(real - 5.67) < 0.01, `真實回報平均一個人一潛 ${real}`);
+  for (const sign of [1, -1]) {
+    const from = sign > 0 ? 2 * R.CELL : R.SHORE_SLOPE + R.CELL, many: number[] = [], kinds: Record<string, number> = {}; let want = 0;
+    for (let k = 1; k <= 6000; k++) { const seed = sign * k * 11; want += perSlot(seed) * R.LITTER.slots * R.CELLS_PER_DIVE; const got = litterIn(seed, from, from + R.CELLS_PER_DIVE * R.CELL); many.push(got.length); for (const l of got) kinds[l.item.key] = (kinds[l.item.key] ?? 0) + 1; }
+    const total = many.reduce((a, b) => a + b), mean = total / many.length; many.sort((a, b) => a - b);
+    assert.ok(Math.abs(want / many.length / real - 1) < 0.06, '抽到的平均'); assert.ok(Math.abs(mean / (want / many.length) - 1) < 0.1, `${sign > 0 ? '船潛' : '岸潛'}平均 ${mean.toFixed(2)} 件`);
+    assert.ok(many[1500] <= 2 && many[4500] >= 5 && many[5999] > 35, `有的乾淨、有的很髒：${many[1500]} ${many[4500]} ${many[5999]}`);
+    for (const it of LITTER_ITEMS) assert.ok(Math.abs(kinds[it.key] / total - it.share) < 0.05, `${it.name} ${(kinds[it.key] / total).toFixed(3)} 應為 ${it.share}`);
+  }
+});
+test('撿海底垃圾：身體碰到就撿起來，進自己的圖鑑，跳出 +0；教練正看著也不罰、不僵住，不影響游泳；每一樣都撿得到，廢棄漁網除外（規格 9）', () => {
+  for (const it of LITTER_ITEMS) {
+    const { seed, l } = findLitter(l => l.item === it), g = atLitter(seed, l, 2), d = me(g), buddy = g.divers.get('P1')!; g.ev = [];
+    g.coach.x = l.x - 5 * R.PXM; g.coach.y = l.y - 5 * R.PXM; g.coach.st = 2; g.coach.dir = -1; g.coach.timer = 1e9; stepLitter(g); assert.equal(g.picked.size, 0, '還沒碰到');
+    d.x = l.x; d.y = l.y - l.hh; const at = [d.x, d.y]; stepLitter(g);
+    if (it.scenery) { assert.equal(it.key, 'litternet'); assert.deepEqual([g.picked.has(l.id), d.dex.has(it.key), g.ev.some(e => e[5] === it.no)], [false, false, false], '漁網現在只是風景'); continue; }
+    assert.ok(g.picked.has(l.id) && d.dex.has(it.key), it.name); assert.ok(!buddy.dex.has(it.key), '別人的圖鑑沒有');
+    const e = g.ev.filter(e => e[6] === l.id); assert.equal(e.length, 1); assert.deepEqual([e[0][0], e[0][1], e[0][4], e[0][5]], ['i', 'P0', 0, it.no]);
+    assert.deepEqual([d.score, d.stun, d.log.nCaught, d.log.nTouch, d.log.follow, d.x, d.y], [0, 0, 0, 0, 0, ...at]); assert.deepEqual(d.log.touched, {});
+    assert.ok(results(g, []).find(r => r.id === 'P0')!.dex.includes(it.key), '結算帶著');
+  }
+  const { seed, l } = findLitter(l => l.item.key === 'litterpet'), g = atLitter(seed, l), d = me(g);   // 真的游下去撿，教練全程看著
+  g.coach.y = l.y - 4 * R.PXM; g.coach.st = 2; g.coach.dir = -1; g.coach.timer = 1e9; g.coach.x = l.x - 4 * R.PXM;
+  const t = swimUntil(g, d, () => l, () => g.picked.has(l.id), 10); assert.ok(t < 5, `${t} 秒`); assert.deepEqual([d.score, d.stun, d.log.nCaught], [0, 0, 0]);
+});
+test('撿走的海底垃圾不會再回來，第二個人撿不到同一件；斷線、被拖著、正在入水、正要會合的人不會撿；晚來的、斷線回來的人第一個快照就知道哪些不見了（規格 1、9）', async () => {
+  const { snapDelta, newMemo } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
+  const { seed, l } = findLitter(l => l.item.key === 'littercan'), g = atLitter(seed, l, 2), a = me(g), b = g.divers.get('P1')!;
+  a.x = b.x = l.x; a.y = b.y = l.y - 10;
+  for (const [set, undo] of [[() => setOff(g, a, true), () => setOff(g, a, false)], [() => { a.tow = true; }, () => { a.tow = false; }], [() => { a.lock = 1; }, () => { a.lock = 0; }], [() => { a.late = true; }, () => { a.late = false; }]]) { b.lock = 1; set(); stepLitter(g); assert.ok(!g.picked.has(l.id)); undo(); }
+  const base = makeSnap(g); assert.deepEqual(snapDelta(g, base, 'P1', newMemo()).l, [], '沒有人撿過也要送，客人才知道這個房主有垃圾');
+  b.lock = 0; stepLitter(g); assert.ok(a.dex.has('littercan') && !b.dex.has('littercan'), '一件只有一個人撿得到'); g.ev = []; run(g, 5); assert.ok(!g.ev.some(e => e[6] === l.id));
+  const memo = newMemo(), snaps = Array.from({ length: R.NET_KEY + 1 }, () => snapDelta(g, makeSnap(g), 'P1', memo)); assert.ok(snaps[0].l!.includes(l.id)); assert.ok(snaps.slice(1, R.NET_KEY).every(s => s.l === undefined), '不用每個快照都送'); assert.ok(snaps[R.NET_KEY].l!.includes(l.id));
+  joinLate(g, 'L'); assert.ok(snapDelta(g, makeSnap(g), 'L', newMemo()).l!.includes(l.id)); assert.ok(snapFor(g, makeSnap(g), 'P0').l!.includes(l.id));
+});
+test('有海底垃圾、沒有人去撿的時候：教練的路線、海底時間、氣瓶跟沒有垃圾一樣（規格 9）', () => {
+  for (const seed of [20, 33, -20]) {
+    const play = (clean: boolean) => withSeed(5, () => {
+      const was = R.LITTER.perMinute; litterAt(1, 0); if (clean) R.LITTER.perMinute = [0];   // 先問別的種子：算過的會記著
+      try {
+        const g = newGame([{ id: 'P0', name: 'p', ci: 0 }], seed, false), out: number[][] = []; g.noSpawn = true; g.fin = g.belt = undefined;
+        for (let i = 0; i < 90 * 30; i++) { stepGame(g, DT); if (i % 30 === 0) out.push([g.coach.x, g.coach.y, g.coach.st, g.tl, g.air, g.pt, g.ph, me(g).x, me(g).y, me(g).score].map(v => Math.round(v * 100))); }
+        return out;
+      } finally { R.LITTER.perMinute = was; litterAt(1, 0); }
+    });
+    assert.deepEqual(play(false), play(true));
+  }
+});
+test('海底垃圾的圖：海裡的大小跟資料一樣、最多 10 個顏色、都有圖鑑的大圖；只有漁網拿不到（規格 9、10）', async () => {
+  const { LITTER_ART } = await import('../dist/js/client/litterart.js' + V) as typeof import('../src/client/litterart.js');
+  assert.deepEqual(Object.keys(LITTER_ART), LITTER_ITEMS.map(it => it.key));
+  for (const it of LITTER_ITEMS) { const a = LITTER_ART[it.key]; assert.deepEqual([a.rows[0].length, a.rows.length], it.size, it.name); assert.ok(Object.keys(a.pal).length <= 10); assert.ok(a.dex[0].length <= 32 && a.dex.length <= 22 && a.dex.length > a.rows.length / 2); assert.ok(it.size[0] * R.ART_CELL / 2 <= R.LITTER.widest); }
+  assert.deepEqual(LITTER_ITEMS.filter(it => it.scenery).map(it => it.key), ['litternet'], '只有漁網還拿不到');
 });
 test('被教練拖著的人臉朝實際移動的方向：教練掉頭、把整串往回推的時候也不倒退（規格第 2、6 節）', () => {
   let moved = 0, turns = 0;
