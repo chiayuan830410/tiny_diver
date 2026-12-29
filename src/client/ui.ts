@@ -137,37 +137,43 @@ export function loadDex(): Set<string> {
   try { return new Set(JSON.parse(store('dtg-dex') || '[]') as string[]); } catch (e) { return new Set(); }
 }
 function renderDex(thisGame: string[]): void {
-  const all = loadDex(), fresh = new Set(thisGame.filter(k => !all.has(k)));
+  const all = loadDex(), fresh = new Set(thisGame.filter(k => !all.has(k))), counted = [...DEX.keys()].filter(k => !isSecret(k));   // 隱藏版不列入計算
   for (const k of thisGame) all.add(k);
   store('dtg-dex', JSON.stringify([...all]));
-  const box = $('dex'), have = [...DEX.keys()].filter(k => all.has(k)).length;
+  const box = $('dex'), have = counted.filter(k => all.has(k)).length, news = counted.filter(k => fresh.has(k)).length;
   { const L0 = RES.res[0]?.log, tt = document.getElementById('resTitle'); if (tt && L0) tt.innerHTML = (L0.seed < 0 ? '上岸結算' : '上船結算') + (L0.night ? '<small>（夜潛）</small>' : ''); }
-  $('dexTitle').textContent = `圖鑑 ${have}／${DEX.size}` + (fresh.size ? `（這一局新解鎖 ${fresh.size} 種）` : '');
+  $('dexTitle').textContent = `圖鑑 ${have}／${counted.length}` + (news ? `（這一局新解鎖 ${news} 種）` : '');
   closeDexMore(); box.textContent = '';
   for (const key of DEX.keys()) {
     const got = all.has(key), cell = dexCell(key, got);
-    cell.className = fresh.has(key) ? 'new' : got ? 'ok' : 'no';
+    cell.className = (fresh.has(key) ? 'new' : got ? 'ok' : 'no') + (isSecret(key) ? ' secret' : '');
     if (got) { cell.dataset.key = key; cell.tabIndex = 0; cell.setAttribute('role', 'button'); cell.setAttribute('aria-expanded', 'false'); }
     box.appendChild(cell);
   }
 }
-/** 圖鑑的一筆。pic：用到才畫；rows：有寫的就用這個，不用下載詳細資料 */
-interface DexEntry { no: number; name: string; fine: number; isProtected?: boolean; pic: () => Sprite; rows?: [string, string][] }
+/** 圖鑑的一筆。no：編號，隱藏版沒有；pic：用到才畫；rows：有寫的就用這個，不用下載詳細資料 */
+interface DexEntry { no?: number; name: string; fine: number; isProtected?: boolean; pic: () => Sprite; rows?: [string, string][] }
 /** 不是生物的東西在圖鑑裡的圖 */
 const ITEM_PIC: Record<string, () => Sprite> = { [WEIGHT_BELT.key]: () => BELT.dex, [BUDDY_FIN.key]: () => diverOf().finDex };
-/** 整本圖鑑，照編號排：不是生物的東西在前面（負的、000），後面照物種清單的順序從 001 開始，暫時不出現的不佔編號 */
-const DEX = new Map<string, DexEntry>(ITEMS.map(it => [it.key, { ...it, pic: ITEM_PIC[it.key] }]));
-SPECIES.forEach((s, i) => { if (!s.parked) DEX.set(s.key, { no: DEX.size - ITEMS.length + 1, name: s.name, fine: s.fine, isProtected: s.isProtected, pic: () => lookSprites(i, REPRESENTATIVE)[0] }); });   // 一張圖代表一種的地方都走這裡
+/** 整本圖鑑：生物照物種清單的順序從 001 開始，暫時不出現的不佔編號；不是生物的東西是隱藏版，排在最後面 */
+const DEX = new Map<string, DexEntry>();
+SPECIES.forEach((s, i) => { if (!s.parked) DEX.set(s.key, { no: DEX.size + 1, name: s.name, fine: s.fine, isProtected: s.isProtected, pic: () => lookSprites(i, REPRESENTATIVE)[0] }); });   // 一張圖代表一種的地方都走這裡
+for (const it of ITEMS) DEX.set(it.key, { ...it, no: undefined, pic: ITEM_PIC[it.key] });
+const isSecret = (key: string) => DEX.get(key)!.no === undefined;
 /** 圖鑑的一格：編號、圖、名字。圖最大放到 maxW × maxH */
 function dexCell(key: string, got: boolean, maxSc = 2, maxW = 50, maxH = 22): HTMLElement {
-  const { no, name, pic } = DEX.get(key)!, sp = pic();
+  const { no, name, pic } = DEX.get(key)!, cell = document.createElement('div'), num = document.createElement('b');
+  num.textContent = no === undefined ? '隱藏版' : 'No.' + dexNum(no);
+  if (no === undefined && !got) {   // 剪影會洩漏是什麼，所以只給問號
+    const q = document.createElement('span'); q.className = 'q'; q.textContent = '？';
+    cell.append(num, q, '？？？'); return cell;
+  }
+  const sp = pic();
   const cvs = document.createElement('canvas'), sc = Math.min(maxSc, maxH / sp.h, maxW / sp.w);
   cvs.width = sp.w; cvs.height = sp.h; cvs.style.width = Math.round(sp.w * sc) + 'px'; cvs.style.height = Math.round(sp.h * sc) + 'px';
   const x = cvs.getContext('2d')!;
   x.drawImage(sp.r, 0, 0);
   if (!got) { x.globalCompositeOperation = 'source-in'; x.fillStyle = '#000'; x.fillRect(0, 0, sp.w, sp.h); }   // 沒摸過的是黑色剪影
-  const cell = document.createElement('div'), num = document.createElement('b');
-  num.textContent = 'No.' + dexNum(no);
   cell.append(num, cvs, got ? name : '？？？');
   return cell;
 }

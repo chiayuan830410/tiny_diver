@@ -1285,7 +1285,7 @@ test('蛙鞋掉了的人只剩 1/5 的游速，蓄力、伸手再照比例慢；
   for (const [reaching, charging] of [[true, false], [false, true]] as const) { assert.ok(Math.abs(diverSpeed(reaching, charging, false, true) / diverSpeed(reaching, charging, false, false) - 0.2) < 1e-9); assert.equal(diverSpeed(reaching, charging, true, true), diverSpeed(reaching, charging, true, false)); }
   g.fin = undefined; assert.ok(Math.abs(speed(owner) - 1) < 0.01, '穿回來就恢復');
 });
-test('自己下去撿回來：不會一落水就穿回去；碰到就穿上，游速恢復，自己拿到 000 號，分數不變（規格 3a）', () => {
+test('自己下去撿回來：不會一落水就穿回去；碰到就穿上，游速恢復，圖鑑自己拿到，分數不變（規格 3a）', () => {
   for (const n of [1, 3]) {
     const { g, f, owner, others } = lost(n); for (const d of others) { d.x = o(-300); d.y = o(20); }
     const t = swimUntil(g, owner, () => ({ x: f.x, y: f.y }), () => !g.fin, 60);
@@ -1296,7 +1296,7 @@ test('自己下去撿回來：不會一落水就穿回去；碰到就穿上，�
     assert.ok(results(g, []).find(r => r.id === owner.id)!.dex.includes(BUDDY_FIN.key), '結算帶著');
   }
 });
-test('潛伴撿到：拿在手上，游到掉的人旁邊自動交給他；只有撿的人拿到 000 號；教練在旁邊看也不罰（規格 3a）', () => {
+test('潛伴撿到：拿在手上，游到掉的人旁邊自動交給他；圖鑑只有撿的人拿到；教練在旁邊看也不罰（規格 3a）', () => {
   const { g, f, owner, others: [buddy, third] } = lost(3); g.coach.stop = 1e9; owner.x = third.x = o(-60); owner.y = third.y = o(60);
   run(g, 14); swimUntil(g, buddy, () => ({ x: f.x, y: f.y }), () => !!f.by, 30);
   assert.equal(f.by, buddy.id); assert.ok(finless(g, owner), '還沒還給他'); assert.equal(buddy.dex.size, 0, '只撿到還不算'); assert.deepEqual(makeSnap(g).f!.slice(0, 1).concat(makeSnap(g).f!.slice(3)), [owner.id, buddy.id]);
@@ -1328,7 +1328,7 @@ test('蛙鞋掉了：教練的路線、海底時間、氣瓶跟沒掉的時候�
     assert.deepEqual(play(true), play(false));
   }
 });
-test('000 號不是生物：不在物種清單裡，生成、摸、捕食都碰不到它；圖的大小跟碰撞的大小一樣（規格 10）', async () => {
+test('潛伴的蛙鞋不是生物：不在物種清單裡，生成、摸、捕食都碰不到它；圖的大小跟碰撞的大小一樣（規格 10）', async () => {
   assert.equal(BUDDY_FIN.no, 0); assert.equal(BUDDY_FIN.fine, 0); assert.equal(SP[BUDDY_FIN.key], undefined); assert.ok(!SPECIES.some(s => s.name === BUDDY_FIN.name));
   const { DIVER_ART: D } = await import('../dist/js/client/diverart.js' + V) as typeof import('../src/client/diverart.js');
   for (const [id, L] of Object.entries(D.looks)) {
@@ -1399,7 +1399,7 @@ test('沒有配重帶的人被教練拖著、斷線後自己跟著教練游的�
   owner.x = o(20); owner.y = o(150); const down = sinkRate(g, owner, 0, 1); assert.ok(Math.abs(down - (R.DIVER_SPEED - R.LOST_BELT.rise) * R.LOST_FIN.slow) < 1, String(down)); assert.ok(sinkRate(g, owner, 0, 0) < 0, '不按還是往上浮');
   assert.equal(diverRise(true, true, true), R.LOST_BELT.rise, '拿著水推不打折'); assert.equal(diverRise(false, true, false), 0);
 });
-test('自己下去把配重帶撿回來：碰到就繫上、不再往上浮，自己拿到 -001 號，分數不變（規格 3a）', () => {
+test('自己下去把配重帶撿回來：碰到就繫上、不再往上浮，圖鑑自己拿到，分數不變（規格 3a）', () => {
   for (const n of [1, 3]) {
     const { g, b, owner, others } = lostBelt(n); for (const d of others) { d.x = o(-300); d.y = o(20); }
     const t = swimUntil(g, owner, () => ({ x: owner.y > o(270) ? b.x : owner.x, y: S }), () => !g.belt, 60);
@@ -1410,7 +1410,7 @@ test('自己下去把配重帶撿回來：碰到就繫上、不再往上浮，�
     assert.ok(results(g, []).find(r => r.id === owner.id)!.dex.includes(WEIGHT_BELT.key), '結算帶著');
   }
 });
-test('潛伴撿到配重帶：拿在手上、自己不會變重，游到掉的人旁邊自動交給他；只有撿的人拿到 -001 號；教練在旁邊看也不罰（規格 3a）', () => {
+test('潛伴撿到配重帶：拿在手上、自己不會變重，游到掉的人旁邊自動交給他；圖鑑只有撿的人拿到；教練在旁邊看也不罰（規格 3a）', () => {
   const { g, b, owner, others: [buddy, third] } = lostBelt(3); g.coach.stop = 1e9; third.x = o(-60); third.y = o(60); run(g, 2);
   swimUntil(g, buddy, () => ({ x: b.x, y: b.y }), () => !!b.by, 30); assert.equal(b.by, buddy.id); assert.ok(beltless(g, owner)); assert.equal(buddy.dex.size, 0, '只撿到還不算');
   stepGame(g, DT); assert.deepEqual(makeSnap(g).w, [owner.id, Math.round(buddy.x), Math.round(buddy.y), buddy.id]); const y = buddy.y; run(g, 1); assert.equal(buddy.y, y, '拿著的人照常');
@@ -1523,9 +1523,9 @@ test('面鏡進水：教練的路線、海底時間、氣瓶跟沒進水的時�
     const a = play(true), b = play(false); assert.deepEqual([a.foggy, b.foggy], [2, 0]); assert.deepEqual(a.out, b.out);
   }
 });
-test('不是生物的東西照編號排、排在 001 前面：-001 配重帶、000 潛伴的蛙鞋；不在物種清單裡，金額 0；配重帶的圖跟碰撞的大小一樣（規格 10）', async () => {
-  assert.deepEqual(ITEMS.map(it => [dexNum(it.no), it.name, it.fine]), [['-001', '配重帶', 0], ['000', '潛伴的蛙鞋', 0]]); assert.deepEqual([dexNum(-10), dexNum(7)], ['-010', '007']);
-  assert.deepEqual(ITEMS.map(it => it.no), ITEMS.map(it => it.no).sort((a, b) => a - b)); assert.equal(new Set(ITEMS.map(it => it.key)).size, ITEMS.length);
+test('不是生物的東西：配重帶、潛伴的蛙鞋，不在物種清單裡，金額 0，連線用的代號不能變；配重帶的圖跟碰撞的大小一樣（規格 10）', async () => {
+  assert.deepEqual(ITEMS.map(it => [it.no, it.name, it.fine]), [[-1, '配重帶', 0], [0, '潛伴的蛙鞋', 0]]); assert.deepEqual([dexNum(7), dexNum(200)], ['007', '200']);
+  assert.equal(new Set(ITEMS.map(it => it.key)).size, ITEMS.length);
   for (const it of ITEMS) { assert.equal(SP[it.key], undefined); assert.ok(!SPECIES.some(s => s.name === it.name)); }
   const { DIVER_ART: D } = await import('../dist/js/client/diverart.js' + V) as typeof import('../src/client/diverart.js');
   assert.deepEqual([D.belt.rows[0].length, D.belt.rows.length].map(v => v * R.ART_CELL / 2), [R.LOST_BELT.hw, R.LOST_BELT.hh]);

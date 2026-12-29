@@ -300,6 +300,7 @@ html.zoomed,html.zoomed body{touch-action:pinch-zoom}html.zoomed #panel{touch-ac
 }
 /* 圖鑑點開的詳細資料：佔滿一整排；dense 讓後面的格子補滿被點那一排剩下的空位 */
 #dex{grid-auto-flow:row dense}
+#dex>div.secret{background:#2a2350;box-shadow:inset 0 0 0 1px #b79bff}#dex>div.secret b{color:#cdb8ff}#dex .q{display:block;font-size:26px;line-height:38px;font-weight:700;color:#b79bff}
 #dex>[data-key]{cursor:pointer}#dex>div.open,#dex>div.open.new{background:#ffd400;color:#1c1500}#dex>div.open b{color:#1c1500}
 #dex #dexMore{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;padding:12px;background:#05182d;border:2px solid #ffd400;color:#fff;font-size:15px;line-height:1.55}
 #dex #dexMore.fresh{order:-1}
