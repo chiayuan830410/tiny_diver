@@ -106,9 +106,9 @@ export const STUN_T = 1.2;                    // 被抓、被咬後僵住幾秒
 export const DPV_SCORE = 5000;                // 每賺到 500 萬送一次水推
 export const DPV_T = 10, DPV_MULT = 2.2;
 
-/** 跨步入水時掉的蛙鞋（規格 3a「跨步入水時有人的蛙鞋掉了」；sim/fin.ts）。chance：白天船潛一局掉的機率，Ken 測過沒問題之後改成 0.1；slow：掉的人自己踢水時游速剩幾成（水推照常）；
+/** 跨步入水時掉的蛙鞋（規格 3a「跨步入水時有人的蛙鞋掉了」；sim/fin.ts）。chance：白天船潛一局掉的機率（五局一次；2026-12-29 Ken 測過之後訂的）；slow：掉的人自己踢水時游速剩幾成（水推照常）；
  *  sink：每秒沉多少像素，真的蛙鞋每秒約 0.20 公尺（算的，research/fin-sinking.md）× 遊戲 1 秒代表真實幾秒；free：剛掉的幾秒內撿不到；give：拿著的人離掉的人多近（像素）就交給他；hw、hh：蛙鞋的半寬、半高（像素，跟圖一樣大） */
-export const LOST_FIN = { chance: 1, slow: 1 / 5, sink: 0.2 * TIME_SCALE * PXM, free: 1.5, give: DIVER_LEN, hw: 6.5 * ART_CELL, hh: 2.5 * ART_CELL };
+export const LOST_FIN = { chance: 1 / 5, slow: 1 / 5, sink: 0.2 * TIME_SCALE * PXM, free: 1.5, give: DIVER_LEN, hw: 6.5 * ART_CELL, hh: 2.5 * ART_CELL };
 
 // ---- 教練
 export const COACH_SPEED = o(40);   // 教練往前游的速度（Ken：太慢，24 → 32 → 40）
