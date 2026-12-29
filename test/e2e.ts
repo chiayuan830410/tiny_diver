@@ -1008,6 +1008,7 @@ try {
     await h.click('#btnStart'); await h.waitForFunction(() => __dtg.HOST.g, null, { timeout: 9000 });
     await h.evaluate(([BOTTOM]) => {   // 海底只留 30 秒，一到底就搖鈴（氣瓶太低就不搖了）；兩個人都待在教練旁邊。教練在哪裡每一刻都記下來：現在的時間、x、y、階段、躲好了沒
       const g = __dtg.HOST.g, log: number[][] = window.__trace = []; g.noSpawn = true; let down = false;
+      g.seed = 25;   // 固定地圖：大約一百局有一局前面剛好沒有地方躲，教練照規格漂著集合，這裡就測不到「躲起來停住」。這張圖往左往右、0.5～1 節都躲得滿 8 秒
       const t = setInterval(() => {
         const c = g.coach; if (!down && g.ph === BOTTOM) { down = true; g.tl = 30; g.gt = 1; g.coach.timer = 1e9; }
         for (const d of g.divers.values()) if (d.lock <= 0) { d.x = c.x - g.way * 60; d.y = c.y; }
