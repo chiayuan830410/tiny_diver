@@ -35,6 +35,7 @@ export const ZOOMED_SCALE = 1.01;             // 網頁被放大超過這個倍�
 export const WORLD_H = o(298);                // 海水深度（沙地在 30 公尺）
 export const SAND_Y = WORLD_H - o(16);           // 沙地的高度
 export const SURFACE_Y = o(7);
+export const VIEW_MAX_H = WORLD_H + CAM.sky;      // 畫面最高看到多少（像素）：從最高的天空到海底，再高也沒有東西可以看
 // ---- 岸潛（種子是負數的那一局）：岸邊 → 斜坡下到 30 公尺 → 平底 → 斜坡回到另一處岸邊
 export const SHORE_SLOPE = o(900);                           // 岸潛：從岸邊下到這一局最深處的斜坡水平長度（像素）；之後是一直延伸的平底
 export const SHORE_DEPTH_M: [number, number] = [8, 18];   // 岸潛：每一局最深處的水深（公尺）在這個範圍裡抽一個（2026-12-24 Ken：淺一點，淺水的生物才有機會出現）

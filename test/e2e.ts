@@ -118,6 +118,14 @@ try {
   await guest.waitForFunction(() => window.__dtg.S.on && window.__dtg.S.divers.size === 2, null, { timeout: 9000 });
   const phoneW = Math.round(RULES.PHONE_VIEW_H * 740 / 360);   // 手機：高度固定，寬度照螢幕比例
   check(`手機大小的螢幕畫面放大並鋪滿（740×360 → ${phoneW}×${RULES.PHONE_VIEW_H}）`, await guest.evaluate(([w, h]) => { const c = document.querySelector<HTMLCanvasElement>('#cv')!, v = __dtg.view; return v.W === w && v.H === h && c.width === Math.round(w * v.res) && c.height === Math.round(h * v.res) && v.res <= 1; }, [phoneW, RULES.PHONE_VIEW_H]));
+  // 電腦、平板的視窗不是 16:9 也要鋪滿（規格第 2 節「邏輯解析度」）：左右固定，上下照比例；直放的平板看得到整個海之後才縮左右
+  for (const [w, h, W, H] of [[1911, 932, 2000, 975], [1440, 900, 2000, 1250], [2560, 1080, 2000, 844], [820, 1180, 1442, 2075], [1280, 720, 2000, 1125]] as const) {
+    await guest.setViewportSize({ width: w, height: h });
+    await guest.waitForFunction(([W, H]) => __dtg.view.W === W && __dtg.view.H === H, [W, H], { timeout: 3000 }).catch(() => {});   // 視窗變了之後，瀏覽器晚一點才通知網頁；等不到就讓下面的檢查報出來
+    const v = await guest.evaluate(() => { const r = document.getElementById('stage')!.getBoundingClientRect(); return { gapX: innerWidth - r.width, gapY: innerHeight - r.height, W: __dtg.view.W, H: __dtg.view.H }; });
+    check(`遊戲畫面鋪滿視窗，不留黑邊（${w}×${h} → ${W}×${H}）`, v.gapX === 0 && v.gapY === 0 && v.W === W && v.H === H, JSON.stringify(v));
+  }
+  await guest.setViewportSize({ width: 740, height: 360 });
   check('一開始在船上（入水階段）、白天船潛', await host.evaluate(PH => __dtg.HOST.g.ph === PH.ENTRY && __dtg.HOST.g.seed > 0 && !__dtg.HOST.g.night && [...__dtg.HOST.g.divers.values()].every(d => d.y < 0), PH));
   await host.waitForFunction(() => [...__dtg.HOST.g.divers.values()].every(d => d.lock <= 0), null, { timeout: 12000 });
   await host.screenshot({ path: '/tmp/e2e_entry.png' });
