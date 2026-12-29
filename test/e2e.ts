@@ -926,7 +926,8 @@ try {
     await p.waitForFunction(() => __dtg.S.divers.size === 2 && [...__dtg.S.divers.values()].every(d => d.state === 0), null, { timeout: 25000 });
     /** 停在海底，兩個人在一個寶特瓶上面、旁邊沒有別的可以碰到；教練在旁邊正看著他們 */
     const pet = await h.evaluate(([BOTTOM, a, b]) => {
-      const g = __dtg.HOST.g, A = g.divers.get(a as string)!, B = g.divers.get(b as string)!, all = __dtg.litter.litterIn(g.seed, 600, 60000), l = all.find(l => l.item.key === 'litterpet' && !__dtg.terrain.lmAt(g.seed, l.x) && all.every(q => q === l || Math.abs(q.x - l.x) > 160))!;
+      const g = __dtg.HOST.g, A = g.divers.get(a as string)!, B = g.divers.get(b as string)!, all = __dtg.litter.litterIn(g.seed, 600, 60000), l = all.find(l => l.item.key === 'litterpet' && !__dtg.terrain.lmAt(g.seed, l.x) && (all.every(q => q === l || Math.abs(q.x - l.x) > 160)
+        && all.every(q => ![[l.x - 250, l.y - 200], [l.x - 300, l.y - 230]].some(([x, y]) => __dtg.litter.touches(x, y, q)))))!;   // 房主停的地方、教練那裡（結算前兩個人都搬過去）也不能碰到別的垃圾：掛在高處的釣魚線、塑膠袋、披著的網碰得到，房主會多解鎖一樣（2000 張地圖有 26 張）
       g.noSpawn = true; g.cr = []; g.ph = BOTTOM as number; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9;
       A.x = l.x - 250; A.y = B.y = l.y - 200; B.x = l.x; g.coach.x = l.x - 300; g.coach.y = l.y - 230; g.coach.st = 2; g.coach.dir = -1; return { id: l.id, x: l.x, y: l.y };
     }, [PH.BOTTOM, hid, pid] as const);
