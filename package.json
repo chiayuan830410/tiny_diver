@@ -16,6 +16,7 @@
     "depths": "node build.ts && node tools/depths.ts",
     "diel": "node tools/diel.ts",
     "sleep": "node tools/sleep.ts",
+    "flow": "node tools/flow.ts",
     "table": "node tools/table.ts",
     "contrast": "node build.ts && node tools/contrast.ts"
   },

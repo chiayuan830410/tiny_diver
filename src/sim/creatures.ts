@@ -16,6 +16,7 @@ import { stepSchools } from './boids.js';
 import { shove, sway, swirl } from './impact.js';
 import { lean, startPatrol, stepPatrol } from './patrol.js';
 import { followTurn, roundingOf } from './turn.js';
+import { carry, joinFlow, upstream } from './station.js';
 import { beginBreath, blowsOf, countBreach, leapOnTimer, stepTrip } from './surfacing.js';
 
 /* ---------- 建立 ---------- */
@@ -34,6 +35,7 @@ export function addCreature(g: Game, key: string, x: number, y: number, init: Pa
   if (s.patrol) startPatrol(g, c, s);
   if (roundingOf(s)?.backs) c.way = s.den ? homeWay(g, c) : 1;
   if (st === 'cruise' && !c.cruise) c.cruise = { ...CRUISE_DEFAULT, by: y };
+  if (g.current && s.flow && !c.bait) joinFlow(g, c, s);
   g.cr.push(c);
   c.org = c.home ? { x: c.home.x, y: c.home.y } : { x: c.x, y: c.y };
   return c;
@@ -130,6 +132,7 @@ export const terrainBox = (b: Box): [number, number] => [Math.min(b.hw, BODY_CAP
 export function facing(c: Creature): number {
   if (c.trip) return c.trip.dir;
   if (c.way) return c.way;
+  if (c.head && (c.st === 'idle' || (c.st === 'school' && c.panic <= 0))) return c.head;   // 被水帶著往後退的時候，頭還是朝著流
   if (c.st === 'sleep' || c.st === 'idle' || c.st === 'hide' || c.st === 'warn' || c.st === 'dive' || (c.st === 'clean' && c.t > 0)) return 0;
   return Math.abs(c.vx) < VX_STILL ? 0 : Math.sign(c.vx);
 }
@@ -298,7 +301,7 @@ function seekPrey(g: Game, c: Creature, s: Species): void {
   }
   if (n < SEEK_MIN) return;
   const cx = sx / n, cy = sy / n, sp = Math.abs(c.cruise.vx);
-  if (Math.abs(cx - c.x) > SEEK_TURN) c.cruise.vx = Math.sign(cx - c.x) * sp;   // 在魚群周圍來回繞
+  if (Math.abs(cx - c.x) > SEEK_TURN && !upstream(g, c)) c.cruise.vx = Math.sign(cx - c.x) * sp;   // 在魚群周圍來回繞
   c.cruise.by += clamp(cy - c.cruise.by, -SEEK_DY, SEEK_DY);
 }
 
@@ -492,6 +495,7 @@ export function stepCreatures(g: Game, dt: number): void {
     if (c.st === 'school') { if (tick && s.prey && c.panic <= 0) tryHunt(g, c, s); }
     else stepOne(g, c, s, dt, divers, tick);
     if (g.blasts.length) drift(g, c, s, dt);
+    if (g.current) carry(g, c, dt);
     c.way = wayOf(g, c, s);
     c.turn = followTurn(c.turn, s, s.looks[c.look], faced, facing(c), c.x, c.y, 0, g.time);
   }

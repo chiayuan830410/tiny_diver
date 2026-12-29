@@ -1054,6 +1054,26 @@ try {
     console.log('     放流量到的：' + JSON.stringify({ u, idle, up, down }));
     check('放流：加入的人不按就被帶著走，畫面不會被拉來拉去', steady(idle, u), JSON.stringify(idle));
     check('放流：逆著游、順著游都是游速加上流速，畫面不會被拉來拉去', steady(up, u - way * V0) && steady(down, u + way * V0), JSON.stringify([up, down]));
+    // 生物（規格 8.4「有海流的時候」）：在兩個人旁邊放跟著水漂的、頂著流的、面向水流的、不受影響的；加入的人看到的位置、朝哪邊都要跟房主那邊的一樣（只差網路的延遲）
+    const KEYS = ['jelly', 'grey', 'firegoby', 'domino', 'anthias', 'grouper', 'cuda'];
+    await h.evaluate(([id, KEYS]) => {
+      const g = __dtg.HOST.g, d = g.divers.get(id)!, W = __dtg.rules.PXM; d.x = g.coach.x = 0; d.y = 12 * W; g.cr = [];
+      KEYS.forEach((key, k) => { const x = (k - 3) * 2 * W, y = 18 * W, mv = __dtg.SPECIES[__dtg.SP[key]].move; __dtg.addCreature(g, key, x, y, mv === 'cruise' ? { cruise: { vx: 125, amp: 0, wf: 1, by: y }, vx: 125 } : mv === 'school' ? { vx: 1, home: { x, y, r: 0 } } : { home: { x, y, r: 0 } }); });
+      const log: number[][] = window.__trace = [], t0 = Date.now(), t = setInterval(() => { for (const c of g.cr) log.push([Date.now(), c.sp, c.x, c.y]); if (Date.now() - t0 > 3500) clearInterval(t); }, 10);
+    }, [pid, KEYS] as const);
+    await p.waitForTimeout(600);
+    await p.evaluate(() => { const log: number[][] = window.__trace = []; const look = (now: number): void => { if (window.__trace !== log) return; for (const v of __dtg.S.cr) { const [x, y] = __dtg.creaturePos(v, now); log.push([Date.now(), v.s[1], x, y, v.s[5]]); } requestAnimationFrame(look); }; requestAnimationFrame(look); });
+    await p.waitForTimeout(2400); const [real, shown] = await Promise.all([h, p].map(q => q.evaluate(() => window.__trace!))); await p.evaluate(() => { window.__trace = undefined; }); await h.waitForTimeout(700);
+    const spOf = await p.evaluate(KEYS => KEYS.map(k => __dtg.SP[k]), KEYS), same = KEYS.map((key, k) => {
+      const A = real.filter(r => r[1] === spOf[k]), B = shown.filter(r => r[1] === spOf[k]);
+      const err = (lag: number): number => { const e = B.map(r => { const i = A.findIndex(q => q[0] >= r[0] - lag); return i < 0 ? NaN : Math.hypot(A[i][2] - r[2], A[i][3] - r[3]); }).filter(v => !Number.isNaN(v)).sort((a, b) => a - b); return e.length ? e[Math.floor(e.length * 0.9)] : 1e9; };
+      return { key, n: B.length, v: Math.round((B[B.length - 1]?.[2] - B[0]?.[2]) / (B[B.length - 1]?.[0] - B[0]?.[0]) * 1000), dir: B[B.length - 1]?.[4], err: Math.round(Math.min(...Array.from({ length: 30 }, (_, i) => err(i * 20)))) };
+    });
+    console.log('     放流的生物：' + JSON.stringify(same));
+    const by = (key: string) => same.find(s => s.key === key)!;
+    check('放流：加入的人看到的生物跟房主那邊的在同一個地方', same.every(s => s.n > 30 && s.err < 20), JSON.stringify(same));
+    check('放流：水母跟著海流漂，鯊魚、金梭魚、停著吃浮游生物的都朝迎流那邊，石斑魚不動', Math.abs(by('jelly').v - (u + 125)) < Math.abs(u) * 0.1 + 15 && ['grey', 'firegoby', 'domino', 'anthias', 'cuda'].every(k => by(k).dir === -way) && by('grouper').v === 0 && by('grouper').dir === 0, JSON.stringify({ u, way, same }));
+    await h.evaluate(() => { __dtg.HOST.g.cr = []; });
     const lee = await h.evaluate(V => {   // 換到有大石頭的地形，躲到正後面
       const g = __dtg.HOST.g, T = __dtg.terrain; let seed = 1; while (T.landmark(seed, 1)?.type !== 'rocks') seed++;
       const L = T.landmark(seed, 1)!; g.seed = seed; g.current = V; return { x: L.x + L.w + 200, y: L.y - 45 * __dtg.rules.OLD_PX };
