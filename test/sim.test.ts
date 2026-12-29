@@ -1393,12 +1393,15 @@ test('沒有配重帶的人：不按就一直往上浮，用力往下游停得�
   at(owner, o(12)); run(g, 3); assert.equal(owner.y, R.DIVER_TOP, '停在水面'); const x = owner.x; near(sinkRate(g, owner, -1, 0), 0); near(x - owner.x, R.DIVER_SPEED);
   at(owner, o(200)); g.belt = undefined; near(sinkRate(g, owner, 0, 0), 0);
 });
-test('沒有配重帶的人被教練拖著、斷線後自己跟著教練游的時候不會浮；同一個人連蛙鞋也掉了，全力往下還是下得去（規格 3a）', () => {
+test('沒有配重帶的人被教練拖著、斷線後自己跟著教練游的時候不會浮；同一個人連蛙鞋也掉了，浮的速度不打折，全力往下還是一直浮到水面，拿著水推才下得去（規格 3a）', () => {
   { const { g, b, owner } = lostBelt(1); b.x = o(900); owner.x = o(20); owner.y = o(200); owner.tow = true; const y = owner.y; stepDiver(g, owner, 1); assert.equal(owner.y, y, '被拖著'); owner.tow = false;
     setOff(g, owner, true); g.coach.x = owner.x; g.coach.y = owner.y; g.coach.stop = 1e9; g.ph = PH.BOTTOM; g.coach.timer = g.gt = 1e9; run(g, 8); assert.ok(coachDist(g.coach, owner) < R.PXM * 2, '斷線的人待在教練旁邊'); setOff(g, owner, false); const y1 = owner.y; run(g, 1); assert.ok(y1 - owner.y > R.LOST_BELT.rise * 0.9, '接回來又往上浮'); }
   const { g, b, owner } = lostBelt(1, true); b.x = g.fin!.x = o(900); assert.ok(finless(g, owner) && beltless(g, owner));
-  owner.x = o(20); owner.y = o(150); const down = sinkRate(g, owner, 0, 1); assert.ok(Math.abs(down - (R.DIVER_SPEED - R.LOST_BELT.rise) * R.LOST_FIN.slow) < 1, String(down)); assert.ok(sinkRate(g, owner, 0, 0) < 0, '不按還是往上浮');
-  assert.equal(diverRise(true, true, true), R.LOST_BELT.rise, '拿著水推不打折'); assert.equal(diverRise(false, true, false), 0);
+  const from = (y: number): void => { owner.x = o(20); owner.y = y; }, near = (a: number, e: number) => assert.ok(Math.abs(a - e) < 2, `${a.toFixed(1)} 應為 ${e.toFixed(1)}`), { rise } = R.LOST_BELT, kick = R.DIVER_SPEED * R.LOST_FIN.slow;
+  assert.equal(diverRise(true), rise); assert.equal(diverRise(false), 0);
+  from(o(200)); near(sinkRate(g, owner, 0, 0), -rise); from(o(200)); near(sinkRate(g, owner, 0, 1), kick - rise); assert.ok(kick < rise, '踢不贏');
+  sinkRate(g, owner, 0, 1, 15); assert.equal(owner.y, R.DIVER_TOP, '一直往下踢還是浮到水面');
+  from(o(100)); owner.dpv = 9; near(sinkRate(g, owner, 0, 1, 0.5), R.DIVER_SPEED * R.DPV_MULT - rise); owner.dpv = 0;
 });
 test('自己下去把配重帶撿回來：碰到就繫上、不再往上浮，圖鑑自己拿到，分數不變（規格 3a）', () => {
   for (const n of [1, 3]) {
