@@ -201,11 +201,9 @@ function stepCheck(g: Game, d: Diver | undefined, dt: number): void {
 
 /** 要停下來介紹生物：平常隨時停得住；放流的局要附近有地方躲流，沒有就不停 */
 const canStop = (g: Game): boolean => !g.current || !!(g.coach.hide = findShelter(g, CURRENT.shelter.near, CURRENT.shelter.near));
-/** 放流的局什麼時候該躲：搖鈴了，就找漂到集合開始之前到得了的地方；不用停了就出來 */
-function seekShelter(g: Game, waiting: boolean): void {
-  const c = g.coach;
-  if (!waiting && c.stop <= 0) c.hide = undefined;
-  else if (g.gw > 0 && !c.hide) c.hide = findShelter(g, Math.abs(g.current!) * g.gw);
+/** 放流的局什麼時候從躲的地方出來：介紹完了，或是搖鈴了——集合不躲、不頂流，邊漂邊集合（2026-12-30 Ken） */
+function leaveShelter(g: Game, waiting: boolean): void {
+  if (waiting || g.coach.stop <= 0) g.coach.hide = undefined;
 }
 
 /** 教練自己還在入水：岸潛走進水裡、游到大家前面，船潛跨步（位置由 dive.ts 算） */
@@ -228,7 +226,7 @@ export function stepCoach(g: Game, dt: number): void {
   const lost = guard ? pickCheck(g) : undefined, busy = guard && (!!lost || !!c.tow?.length);   // 安全排在最前面：追人、拖人的時候不集合、不回頭看、不停下來介紹生物
   if (busy) { c.st = 0; c.timer = Math.max(c.timer, 1); c.hide = undefined; }
   else if (c.round) endCheck(g);
-  if (g.current && cruising && !busy) seekShelter(g, waiting);
+  if (g.current && cruising && !busy) leaveShelter(g, waiting);
   if (c.stop > 0) { if (!c.hide || c.hide.in) c.stop -= dt; } else c.gap -= dt;   // 躲進去了才開始算停幾秒
   // 走走停停：前方 1 公尺左右有海床生物時，停下來讓學生看
   if (cruising && !late && !busy && c.st === 0 && c.stop <= 0 && c.gap <= 0 && !waiting) {
