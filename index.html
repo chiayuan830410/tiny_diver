@@ -36,13 +36,14 @@ body{display:flex;align-items:center;justify-content:center}
 #airbar.low b{background:#ff4b4b}
 #banner{position:absolute;left:50%;top:13%;transform:translateX(-50%);padding:.15em .7em;background:#000a;border:2px solid #fff;font-weight:700;white-space:nowrap}
 #banner.red{background:#c0182acc}
-#dc{position:absolute;left:max(1.2%,env(safe-area-inset-left));bottom:max(1.6%,env(safe-area-inset-bottom));width:max-content;min-width:13em;max-width:60vw;box-sizing:border-box;padding:.4em .7em;border-radius:.9em;background:#06131fd9;border:2px solid #9fb3c8;box-shadow:inset 0 0 0 2px #0a2233;color:#b9f5c9;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82em;line-height:1.3;text-shadow:none}
-#dc small{color:#7fa3b8;font-size:.72em;margin-right:.3em}#dc b{color:#e9fff0}
-#dc .r1,#dc .r2{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;white-space:nowrap}
-#dc .r1{gap:1em}#dc .r1 b{font-size:1.5em}#dc .r1 span{white-space:nowrap}#dc .r1 span:last-child{text-align:right}
-#dc u{flex:1;height:.55em;border:1px solid #9fb3c8;background:#0008;text-decoration:none;align-self:center}#dc u i{display:block;height:100%;background:#4fe08a}
-#dc.low u i{background:#ff4b4b}#dc.low #dcAirRow b{color:#ff8a8a}
-#dc .r3{margin-top:.15em;padding-top:.15em;border-top:1px solid #9fb3c855;color:#ffe14d;white-space:nowrap}#dc .warn{color:#ff6b6b;font-weight:700}
+#dc{position:absolute;left:max(1.2%,env(safe-area-inset-left));bottom:max(1.6%,env(safe-area-inset-bottom));width:200px;height:114px;color:#ffe14d;font:11px/1 "Cubic 11",ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;text-shadow:none}
+#dc canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#dcScr{position:absolute;left:14px;top:8px;width:172px;height:92px}#dcScr>*{position:absolute}#dcScr svg{display:block}
+#dc small{font-size:11px;color:#7f97a8}#dc b{color:#fff}#dc .l{left:2px}#dc .r{right:2px}
+#dcDepth{left:50%;top:8px;transform:translateX(-50%)}#dc.fast #dcDepth,#dc.fast #dcRate{color:#ff5b5b}
+#dc #dcAir{color:#4fe08a}#dc.low #dcAir{color:#ff5b5b}
+#dc u{left:0;top:57px;width:100%;height:4px;background:#1b2b37}#dc u i{display:block;height:100%;background:#4fe08a}#dc.low u i{background:#ff5b5b}
+#dcLeft,#dcRate{top:65px}#dcRate{color:#7fd4ff}#dcStat{left:0;right:0;top:79px;text-align:center}
 #net{position:absolute;left:max(3px,env(safe-area-inset-left));bottom:max(2px,env(safe-area-inset-bottom));z-index:50;pointer-events:none;font:9px/1 ui-monospace,Menlo,Consolas,monospace;color:#ffffffa0;text-shadow:0 0 2px #000}
 #ver{position:absolute;right:max(3px,env(safe-area-inset-right));bottom:max(2px,env(safe-area-inset-bottom));z-index:50;pointer-events:none;font:9px/1 ui-monospace,Menlo,Consolas,monospace;color:#fff;opacity:.45;text-shadow:0 0 2px #000}#ver.bad{color:#ff6b6b;opacity:.9}
 #bar{display:none}
@@ -373,7 +374,12 @@ html.zoomed,html.zoomed body{touch-action:pinch-zoom}html.zoomed #panel{touch-ac
     <div id="air"><div id="airbar"><b></b></div><div id="airtxt"></div><div id="dist"></div></div>
     <div id="bar"><span id="barScore"></span><span id="barAir"><u><b></b></u><span id="barAirN"></span></span><span id="barDepth"></span><span id="barTime"></span><span id="barDist"></span></div>
     <div id="banner" class="hidden"></div>
-    <div id="dc"><div class="r1"><span><small>深度</small><b id="dcDepth">0.0</b><small>m</small></span><span><small>潛水時間</small><b id="dcTime">0:00</b></span></div><div class="r2"><span>最深 <b id="dcMax">0.0</b> m</span><span>水溫 <b id="dcTemp">--</b>°C</span></div><div class="r2" id="dcAirRow"><u><i id="dcAirBar"></i></u><span><b id="dcAir">200</b> bar</span></div><div class="r2"><span id="dcLeft"></span><span id="dcRate"></span></div><div class="r3" id="dcStat"></div></div>
+    <div id="dc"><canvas id="dcCase"></canvas><div id="dcScr">
+      <small class="l" style="top:3px">時間</small><b id="dcTime" class="l" style="top:15px"></b><small class="l" style="top:30px">最深</small><b id="dcMax" class="l" style="top:42px"></b>
+      <b id="dcDepth"></b>
+      <small class="r" style="top:3px">水溫</small><b id="dcTemp" class="r" style="top:15px"></b><small class="r" style="top:30px">bar</small><b id="dcAir" class="r" style="top:42px"></b>
+      <u><i id="dcAirBar"></i></u><span id="dcLeft" class="l"></span><span id="dcRate" class="r"></span><div id="dcStat"></div>
+    </div></div>
   </div>
   <div id="net"></div>
   <div id="ver"></div>
