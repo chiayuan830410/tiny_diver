@@ -4,6 +4,7 @@ import { Game, Diver } from './types.js';
 import { coachDist } from './coach.js';
 import { moveDiver } from './move.js';
 import { letGo } from './touch.js';
+import { currentAt } from './current.js';
 
 /** 這個潛水員現在自己跟著教練，不是玩家在操作：不能摸、不罰錢、不會被咬、教練不用去找他 */
 export const auto = (d: Diver): boolean => !!d.off || !!d.late;
@@ -31,7 +32,9 @@ function swimTo(g: Game, d: Diver, x: number, y: number, step: number): void {
 /** 往 at 游，離他 len 就停 */
 function pull(g: Game, d: Diver, at: { x: number; y: number }, len: number, dt: number): void {
   const dx = at.x - d.x, dy = at.y - d.y, n = Math.hypot(dx, dy);
-  if (n > len) swimTo(g, d, d.x + dx * (n - len) / n, d.y + dy * (n - len) / n, DIVER_SPEED * (n - len > FOLLOW.far ? DPV_MULT : 1) * dt);   // 平常只比教練快一點，落後很多時不加速會整局追不上
+  if (n <= len) return;   // 夠近的時候不動，有海流也不會被沖走
+  const swim = DIVER_SPEED * (n - len > FOLLOW.far ? DPV_MULT : 1), step = (swim + currentAt(g.seed, g.current, d.x, d.y) * dx / n) * dt;   // 平常只比教練快一點，落後很多時不加速會整局追不上。海流順著的時候幫他，逆著的時候扣掉
+  if (step > 0) swimTo(g, d, d.x + dx * (n - len) / n, d.y + dy * (n - len) / n, step);   // 逆不過去的時候停在原地等
 }
 
 /** 每一拍：第一個跟在教練後面，後面的跟著前一個，像一條鬆鬆的繩子；夠近就不動，所以教練停下來、轉身都不會擠到他 */

@@ -999,6 +999,35 @@ try {
     await p.screenshot({ path: '/tmp/e2e_drift.png' });
     await h.context().close(); await p.context().close();
   }
+  // ---- 放流：兩個人從下水到上船玩完一局（規格 3a「放流」、第 6 節「放流的時候」）：教練一路漂、搖鈴就躲起來停住，加入的人看到的教練跟房主那邊的一樣，最後在很遠的地方上船 ----
+  {
+    const h = await open('ride-host', { width: 960, height: 540 }), p = await open('ride-guest', { width: 960, height: 540 });
+    await h.goto(URL0 + '&drift=1'); await h.fill('#inName', '帶隊的'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+    await p.goto(URL0); await p.fill('#inName', '一起漂'); await p.fill('#inCode', (await h.textContent('#lobbyCode'))!.trim()); await p.click('#btnJoin'); await p.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+    await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
+    await h.click('#btnStart'); await h.waitForFunction(() => __dtg.HOST.g, null, { timeout: 9000 });
+    await h.evaluate(([BOTTOM]) => {   // 海底只留 30 秒，一到底就搖鈴（氣瓶太低就不搖了）；兩個人都待在教練旁邊。教練在哪裡每一刻都記下來：現在的時間、x、y、階段、躲好了沒
+      const g = __dtg.HOST.g, log: number[][] = window.__trace = []; g.noSpawn = true; let down = false;
+      const t = setInterval(() => {
+        const c = g.coach; if (!down && g.ph === BOTTOM) { down = true; g.tl = 30; g.gt = 1; g.coach.timer = 1e9; }
+        for (const d of g.divers.values()) if (d.lock <= 0) { d.x = c.x - g.way * 60; d.y = c.y; }
+        log.push([Date.now(), c.x, c.y, g.ph, c.hide?.in ? 1 : 0]); if (g.over) clearInterval(t);
+      }, 10);
+    }, [PH.BOTTOM]);
+    await p.evaluate(() => { const log: number[][] = window.__trace = []; const look = (): void => { if (!__dtg.HOST.g && document.getElementById('scrResult')!.classList.contains('hidden')) { if (__dtg.S.on) log.push([Date.now(), __dtg.S.coach.rx, __dtg.S.coach.ry]); requestAnimationFrame(look); } }; look(); });
+    await p.waitForFunction(BOAT => __dtg.S.ph === BOAT, PH.BOAT, { timeout: 90000 }); await p.waitForTimeout(7000); await p.screenshot({ path: '/tmp/e2e_drift_boat.png' });
+    await Promise.all([h, p].map(q => q.waitForSelector('#scrResult:not(.hidden)', { timeout: 30000 })));
+    const [there, here] = await Promise.all([h, p].map(q => q.evaluate(() => window.__trace!)));
+    const held = there.filter(r => r[4]), secs = held.length ? (held[held.length - 1][0] - held[0][0]) / 1000 : 0, last = there[there.length - 1];
+    check('放流：搖鈴之後教練躲起來停住，直到集合結束', secs > 3 && Math.max(...held.map(r => Math.abs(r[1] - held[held.length - 1][1]))) < 8, `${secs} 秒`);
+    /** 加入的人那一刻看到的教練，跟房主 lag 毫秒前的差幾像素 */
+    const off = (r: number[], lag: number): number => { const k = there.findIndex(q => q[0] >= r[0] - lag); if (k < 1) return NaN; const a = there[k - 1], b = there[k], u = (r[0] - lag - a[0]) / (b[0] - a[0] || 1); return Math.hypot(a[1] + (b[1] - a[1]) * u - r[1], a[2] + (b[2] - a[2]) * u - r[2]); };
+    const fits = Array.from({ length: 60 }, (_, i) => { const e = here.map(r => off(r, i * 10)).filter(v => !Number.isNaN(v)).sort((a, b) => a - b); return { lag: i * 10, mid: e[e.length >> 1], p95: e[Math.floor(e.length * 0.95)], n: e.length }; }).sort((a, b) => a.mid - b.mid)[0];
+    console.log('     放流整局：' + JSON.stringify({ secs, fits, far: Math.round(Math.abs(last[1]) / RULES.PXM) }));
+    check('放流：加入的人看到的教練，從頭到尾跟房主那邊的在同一個地方（只差網路的延遲）', fits.n > 300 && fits.lag < 500 && fits.mid < 10 && fits.p95 < 60, JSON.stringify(fits));
+    check('放流：教練浮上來的地方離下水的地方 50 公尺以上，兩個人都上船', Math.abs(last[1]) > 50 * RULES.PXM && await h.evaluate(() => __dtg.HOST.res!.length === 2 && __dtg.HOST.res!.every(r => !r.out)), JSON.stringify(last));
+    await h.context().close(); await p.context().close();
+  }
   // ---- 大地形畫的位置就是擋路的位置（規格第 9 節）：每一種在船潛、岸潛各找一個，實心的地方在畫面上都要有東西，不能還是海水 ----
   {
     const { landmark, LM_SOLID, floorY } = await import('../dist/js/terrain.js?v=' + JSON.parse(fs.readFileSync(path.join(ROOT, 'js/version.json'), 'utf8')).version) as typeof import('../src/terrain.js');

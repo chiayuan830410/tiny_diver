@@ -63,7 +63,7 @@ export function makeSnap(g: Game): Snap {
   const s: Snap = {
     t: 's', sd: g.seed, nt: g.night ? 1 : 0, a: r1(g.air), ph: g.ph, gw: r1(g.gw), ga: r1(g.ga), dp: Math.round(g.dp * 100) / 100,
     sl: g.ph === PH.STOP ? Math.ceil(g.pt) : g.ph === PH.BOAT ? r1(g.pt) : 0,
-    c: [px(c.x), px(c.y), c.st === 0 && c.stop > 0 && g.ph === PH.BOTTOM ? 3 : c.st, c.dpv > 0 || chasing(c) ? 1 : 0, c.dir],
+    c: [px(c.x), px(c.y), c.st === 0 && c.stop > 0 && g.ph === PH.BOTTOM && c.hide?.in !== false ? 3 : c.st, c.dpv > 0 || chasing(c) ? 1 : 0, c.dir],
     d: [...g.divers.values()].map(d => [
       d.id, px(d.x), px(d.y), d.score, Math.round(d.ch * 100) / 100,
       d.lock > 0 ? 2 : d.tow ? 3 : d.stun > 0 ? 1 : 0, d.face, d.rt > 0 ? r1(reachExt(d.rt) * d.rl) : 0, d.dpv > 0 && !d.tow && !d.off ? Math.ceil(d.dpv) : 0,   // 被教練拖著、斷線了：水推收起來
