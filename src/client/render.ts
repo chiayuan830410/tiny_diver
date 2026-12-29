@@ -495,7 +495,7 @@ export function drawGame(now: number, dt: number): void {
   stepSwell(dt);
   surface = swellRow(Math.floor(cx / C), Math.ceil(W / C) + 1);
   drawSky(cx, cy, W, (surface?.low ?? 0) * C);
-  drawBackdrop(S.seed, S.night, cx, cy, W, H, t, surface);   // 海、礁石、沙地
+  drawBackdrop(S.seed, S.night, cx, cy, W, H, t, dt, surface, S.current);   // 海、礁石、沙地
   openLow(0, W, H);   // 還沒重畫的背景：海床上長的東西、岸上、大地形的後層
   drawGrowth(ocx, ocy, t);
   if (shore) drawBeach(ocx, ocy, t);

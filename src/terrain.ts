@@ -121,6 +121,20 @@ function rockAt(seed: number, x: number): number {
 /** 這個位置實心的表面在哪個高度（礁石加上上面的小石頭） */
 export const groundY = (seed: number, x: number) => sandY(seed, x) - gh(seed, x) - rockAt(seed, x);
 
+/** 地形最高比沙地高多少（像素）：礁石加石塊都比最高的大地形矮 */
+export const TERRAIN_TOP = Math.max(...Object.values(LM_TOP));
+/** 這一條直線上實心的部分，由上往下一段一段 [頂, 底]；碰在一起的併成一段，最下面那一段的底是沙地 */
+export function solidSpans(seed: number, x: number): [number, number][] {
+  const L = lmAt(seed, x), blocks: [number, number][] = [[groundY(seed, x), sandY(seed, x)]];
+  if (L) for (const b of LM_SOLID[L.type]) if (x >= L.x + b[0] && x <= L.x + b[2]) blocks.push([L.y + b[1], L.y + b[3]]);
+  const out: [number, number][] = [];
+  for (const b of blocks.sort((p, q) => p[0] - q[0])) {
+    const last = out[out.length - 1];
+    if (last && b[0] <= last[1]) last[1] = Math.max(last[1], b[1]); else out.push(b);
+  }
+  return out;
+}
+
 const EDGE = 1 * T;   // 舊圖的 1 像素：量東西有沒有卡進地形時最細看到這麼小
 /** 這個大小的東西在這個位置會不會卡進礁石或大地形 */
 export function solidAt(seed: number, x: number, y: number, hw: number, hh: number): boolean {

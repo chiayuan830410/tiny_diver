@@ -29,6 +29,7 @@ export interface Snap {
   f?: GearSnap;    // 掉了的蛙鞋（掉了還沒穿回去才有）
   w?: GearSnap;    // 掉了的配重帶，同上
   m?: number;      // 自己的面鏡進水了，排水排到幾成（0～1）；只送給他自己
+  u?: number;      // 這一局的海流每秒幾像素，正的往右（有海流的局才有）
   n?: number;      // 編號（送給加入的人的才有）：比已經收到的舊就丟掉
   k?: number;      // 1 = 完整的（關鍵快照）；0 = 只有這次要更新的生物，其他的照舊
   rm?: number[];   // 這次離開範圍或消失的生物 id
@@ -69,7 +70,7 @@ export function makeSnap(g: Game): Snap {
       ...(d.off ? [1] : d.late ? [2] : []),
     ] as DiverSnap),
     ev: g.ev, cr: [], ...(g.boat && { b: px(g.boat.x) }),
-    ...(g.fin?.at !== undefined && { f: gearRow(g.fin) }), ...(g.belt?.at !== undefined && { w: gearRow(g.belt) }),
+    ...(g.fin?.at !== undefined && { f: gearRow(g.fin) }), ...(g.belt?.at !== undefined && { w: gearRow(g.belt) }), ...(g.current && { u: g.current }),
   };
   g.ev = [];
   return s;

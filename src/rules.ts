@@ -118,6 +118,14 @@ export const LOST_BELT = { chance: 1 / 5, rise: 0.3 * TIME_SCALE * PXM, sink: 1.
 export const MASK_FLOOD = { chance: 1 / 5, when: [15, 150], clear: 3, still: FACE_DEAD };
 /** 面鏡進水的畫面（client/fog.ts）。cells：分幾次縮小，每次縮到一點等於幾個邏輯像素（潛水員長約 94）；一次只縮一半左右，每一點才會是周圍的平均；veil：蓋在上面的白霧 */
 export const FOG = { cells: [4, 8, 16, 32], veil: 'rgba(196,222,230,0.42)' };
+/** 海流（規格 3a「放流」；sim/current.ts）。chance：白天船潛一局有海流的機率，教練和生物還沒跟上，先是 0（Ken 要的是 1/5）；knots：最慢、最快幾節，每一局平均抽一個（Ken）；
+ *  knot：1 節是每秒幾像素（1,852 公尺/小時 × 遊戲 1 秒代表真實幾秒，跟蛙鞋沉多快同一個換算）；cell：水流的格子多大（像素，跟一根礁石一樣寬）。
+ *  bed 貼著海底變慢，照對數曲線：full 離底多少像素以上不再變慢（2 公尺，教練平常的高度）、rough 粗糙長度（像素，2.5 公分）。
+ *  lee 礁石後面變慢：cut 正後面慢幾成、near 在它高度的幾倍以內都是最慢、end 到幾倍恢復到只慢 1%。都是量到的，來源在 research/current-near-reef.md */
+export const CURRENT = {
+  chance: 0, knots: [0.5, 1] as [number, number], knot: 1852 / 3600 * TIME_SCALE * PXM, cell: o(6),
+  bed: { full: 2 * PXM, rough: 0.025 * PXM }, lee: { cut: 0.63, near: 0.94, end: 9.4 },
+};
 
 // ---- 教練
 export const COACH_SPEED = o(40);   // 教練往前游的速度（Ken：太慢，24 → 32 → 40）
@@ -425,6 +433,7 @@ export const SEA_ART = {
   night: 0.62,                                 // 夜潛：海水的顏色剩幾成（被燈照到的地方才不會像白天）
   waveSpeed: 6,                                // 水面的波浪每秒往旁邊移幾格
   specks: { gap: 23, small: 0.4, big: 0.12, sway: 4 },   // 浮游生物：每隔幾格一點、1 格大的和 2 格大的機率、上下飄幾格
+  drift: { life: [2, 4] as [number, number], fade: 0.5, streak: 0.06, pad: 20 },   // 有海流時的小點：幾秒換一次地方、淡入淡出幾秒、拖著幾秒走的距離、畫面外多留幾格
 };
 export const ROCK_ART = {
   block: [27, 15] as [number, number],         // 一塊石頭大約多寬、多高

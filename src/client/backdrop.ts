@@ -4,6 +4,7 @@ import { ART_CELL as C, SEA_ART, TILE_CELLS as T, TILE_KEEP } from '../rules.js'
 import { ctx as screen } from './view.js';
 import { cellHash, paintSea, paintGround, paintWaves, GROUND_COLORS, SEA_COLORS, WAVE } from './seascape.js';
 import { Swell } from './swell.js';
+import { DriftSpeck, stepDrift } from './drift.js';
 
 type Tile = HTMLCanvasElement | null;   // null：這一塊是空的
 /** 一層背景：算一塊的函式、已經算好的小塊、把看得到的小塊拼好的一整張（sheet；at：拼的是哪個範圍） */
@@ -80,15 +81,28 @@ function drawSpecks(cx: number, cy: number, t: number, low: number): void {
     }
   }
 }
-/** 畫海、礁石、沙地。(camX, camY)：鏡頭（像素）；W、H：畫面大小（像素）；swell：落水的波 */
-export function drawBackdrop(seed: number, night: boolean, camX: number, camY: number, W: number, H: number, t: number, swell: Swell | null): void {
+let adrift: DriftSpeck[] = [];
+/** 有海流的時候，小點跟著那個位置的水流走，流越快拖得越長（規格 2）。每一點原本多亮跟 drawSpecks 一樣 */
+function drawDrift(seed: number, u: number, cx: number, cy: number, t: number, dt: number, low: number): void {
+  adrift = stepDrift(adrift, seed, u, cx, cy, layer.width, layer.height, dt);
+  ctx.fillStyle = '#fff';
+  for (const p of adrift) {
+    const len = Math.max(p.size, Math.round(Math.abs(p.v) * SEA_ART.drift.streak / C)), y = Math.round(p.y + Math.sin(t + p.age0) * SEA_ART.specks.sway);
+    if (y <= 8 + low) continue;   // 水面那幾格是波浪
+    ctx.globalAlpha = (p.size > 1 ? 0.2 : 0.33) * Math.min(1, p.age / SEA_ART.drift.fade, (p.life - p.age) / SEA_ART.drift.fade);
+    ctx.fillRect(Math.round(p.x) - (u > 0 ? len : 0) - cx, y - cy, len, p.size);
+  }
+  ctx.globalAlpha = 1;
+}
+/** 畫海、礁石、沙地。(camX, camY)：鏡頭（像素）；W、H：畫面大小（像素）；swell：落水的波；u：這一局的海流 */
+export function drawBackdrop(seed: number, night: boolean, camX: number, camY: number, W: number, H: number, t: number, dt: number, swell: Swell | null, u: number): void {
   useDive(seed, night);
   const cx = Math.floor(camX / C), cy = Math.floor(camY / C), w = Math.ceil(W / C) + 1, h = Math.ceil(H / C) + 1;
   if (layer.width !== w || layer.height !== h) { layer.width = w; layer.height = h; }
   ctx.clearRect(0, 0, w, h);
   drawLayer(sea, seed, night, cx, cy);
   if (cy < WAVE.h + (swell?.low ?? 0)) drawSurface(cx, cy, night, t, swell);
-  drawSpecks(cx, cy, t, swell?.low ?? 0);
+  if (u) drawDrift(seed, u, cx, cy, t, dt, swell?.low ?? 0); else { adrift = []; drawSpecks(cx, cy, t, swell?.low ?? 0); }
   drawLayer(ground, seed, night, cx, cy);
   screen.imageSmoothingEnabled = false;
   screen.drawImage(layer, cx * C - camX, cy * C - camY, w * C, h * C);

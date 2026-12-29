@@ -20,6 +20,7 @@ const { setOff } = await import('../dist/js/sim/follow.js' + V) as typeof import
 const { rollFin, finless, stepFin } = await import('../dist/js/sim/fin.js' + V) as typeof import('../src/sim/fin.js');
 const { rollBelt, beltless, stepBelt } = await import('../dist/js/sim/belt.js' + V) as typeof import('../src/sim/belt.js');
 const { rollMask } = await import('../dist/js/sim/mask.js' + V) as typeof import('../src/sim/mask.js');
+const { rollCurrent, currentAt, bedFactor, leeCut } = await import('../dist/js/sim/current.js' + V) as typeof import('../src/sim/current.js');
 const { BUDDY_FIN, WEIGHT_BELT, ITEMS, dexNum } = await import('../dist/js/items.js' + V) as typeof import('../src/items.js');
 const { diverSpeed, diverRise } = await import('../dist/js/sim/move.js' + V) as typeof import('../src/sim/move.js');
 const { canJoin, joinLate } = await import('../dist/js/sim/late.js' + V) as typeof import('../src/sim/late.js');
@@ -1522,6 +1523,113 @@ test('面鏡進水：教練的路線、海底時間、氣瓶跟沒進水的時�
     });
     const a = play(true), b = play(false); assert.deepEqual([a.foggy, b.foggy], [2, 0]); assert.deepEqual(a.out, b.out);
   }
+});
+/* ---------- 放流：海流（規格 3a「放流」） ---------- */
+/** 指定這一局一定有海流（平常的機率現在是 0） */
+const withDrift = <T>(fn: () => T): T => { const was = R.CURRENT.chance; R.CURRENT.chance = 1; try { return fn(); } finally { R.CURRENT.chance = was; } };
+const KNOT = R.CURRENT.knot, HALF = Math.round(KNOT / 2), FULL = Math.round(KNOT);
+/** 在下水點左邊的空沙地、離底 10 公尺，水流 u，照 inp 游一秒往右多少像素 */
+function drifted(u: number, dx: number, set?: (d: Diver, g: Game) => void, k = 0): number {
+  const g = mk(); g.current = u; const d = me(g); d.x = o(-300); d.y = S - 10 * R.PXM; set?.(d, g); const x = d.x;
+  for (let i = 0; i < 30; i++) { d.inp = { dx, dy: 0, k }; stepDiver(g, d, DT); } return d.x - x;
+}
+test('海流的換算：1 節是真的每秒 0.51 公尺，跟蛙鞋沉多快同一把尺；機率先是 0，平常每一局都沒有海流（規格 3a「放流」）', () => {
+  assert.ok(Math.abs(KNOT - 0.5144 * 12 * 100 / 1.7) < 0.1); assert.ok(Math.abs(KNOT / 0.5144 - R.LOST_FIN.sink / 0.2) < 0.1);
+  assert.equal(R.CURRENT.chance, 0, '教練和生物還沒跟上：要打開的時候這條和規格 3a 一起改');
+  for (let seed = 1; seed <= 90000; seed++) assert.equal(rollCurrent(seed, false, 1), undefined);
+  const g = newGame([{ id: 'A', name: 'a', ci: 0 }], 7, false); assert.equal(g.current, undefined); assert.ok(!('u' in makeSnap(g)));
+});
+test('海流只有白天船潛有；機率設 1/5 時就是 1/5，跟蛙鞋、配重帶互不影響；流速在 0.5～1 節平均分布；方向永遠是教練帶隊的方向（規格 3a「放流」）', () => {
+  const was = R.CURRENT.chance, N = 90000, n = Array(8).fill(0), speed = Array(10).fill(0); R.CURRENT.chance = 1 / 5;
+  try {
+    for (let seed = 1; seed <= N; seed++) {
+      const u = rollCurrent(seed, false, 1), f = rollFin(seed, false, ['A']), b = rollBelt(seed, false, ['A']);
+      n[(u ? 1 : 0) + (f ? 2 : 0) + (b ? 4 : 0)]++;
+      if (!u) continue;
+      assert.equal(rollCurrent(seed, false, -1), -u); assert.ok(u >= HALF && u <= FULL, String(u));
+      speed[Math.min(9, Math.floor((u / KNOT - 0.5) * 20))]++;
+      assert.equal(rollCurrent(seed, true, 1), undefined); assert.equal(rollCurrent(-seed, false, 1), undefined); assert.equal(rollCurrent(-seed, true, 1), undefined);
+    }
+  } finally { R.CURRENT.chance = was; }
+  n.forEach((v, i) => { const on = [1, 2, 4].filter(k => i & k).length, want = 0.2 ** on * 0.8 ** (3 - on); assert.ok(Math.abs(v / N - want) < 0.006, `組合 ${i}：${(v / N * 100).toFixed(2)}%，應為 ${(want * 100).toFixed(2)}%`); });
+  const all = speed.reduce((a, b) => a + b); speed.forEach((v, i) => assert.ok(Math.abs(v / all - 0.1) < 0.012, `第 ${i} 段 ${(v / all * 100).toFixed(1)}%`));
+  for (const way of [1, -1]) assert.equal(Math.sign(withDrift(() => newGame([{ id: 'A', name: 'a', ci: 0 }], 7, false, way)).current!), way);
+  const next = (chance: number) => withSeed(3, () => { R.CURRENT.chance = chance; try { newGame([{ id: 'A', name: 'a', ci: 0 }], 7, false); } finally { R.CURRENT.chance = was; } return Math.random(); }); assert.equal(next(1), next(0), '不動共用的亂數');
+});
+test('海流貼著海底變慢、礁石正後面慢 63%、到 9.4 倍高度恢復：跟查到的數字一樣（規格 3a「放流」）', () => {
+  for (const [m, want] of [[0.1, 0.32], [0.25, 0.53], [0.5, 0.68], [1, 0.84], [2, 1], [9, 1]]) assert.ok(Math.abs(bedFactor(m * R.PXM) - want) < 0.01, `${m} 公尺 ${bedFactor(m * R.PXM)}`);
+  assert.equal(bedFactor(0), 0);
+  for (const [far, want] of [[0, 0.63], [0.94, 0.63], [2.82, 0.25], [3.76, 0.16], [9.4, 0.01]]) assert.ok(Math.abs(leeCut(far) - want) < 0.01, `${far} 倍 ${leeCut(far)}`);
+  // 空沙地：離底 2 公尺以上就是這一局的流速，左右一樣；沒有海流就是 0
+  for (const y of [o(10), S / 2, S - 3 * R.PXM]) { assert.equal(currentAt(7, 200, o(-900), y), 200); assert.equal(currentAt(7, -200, o(-900), y), -200); }
+  assert.equal(currentAt(7, 0, o(-900), S / 2), 0); assert.equal(currentAt(7, undefined, 0, 0), 0);
+  const low = currentAt(7, 200, o(-900), S - R.DIVER_FLOOR) / 200; assert.ok(low > 0.5 && low < 0.75, String(low));
+});
+test('躲在大石頭下游那一側流比較慢、上游那一側照樣流；石頭頂上面照樣流；往下游漸漸恢復；換個方向流就換一邊躲（規格 3a「放流」）', () => {
+  let seen = 0;
+  for (let seed = 1; seed <= 60; seed++) for (let z = 1; z <= 2; z++) {
+    const L = landmark(seed, z); if (L?.type !== 'rocks') continue;
+    const u = 300, y = L.y - o(45), mid = L.x + L.w / 2, lee = (dir: number, far: number) => Math.abs(currentAt(seed, u * dir, mid + dir * (L.w / 2 + far), y)) / u;
+    for (const dir of [1, -1]) {
+      const near = lee(dir, 1.5 * R.PXM), up = lee(dir, -L.w - 1.5 * R.PXM); seen++;
+      assert.ok(near > 0.3 && near < 0.5, `種子 ${seed} 往 ${dir}：正後面剩 ${near.toFixed(2)}`); assert.ok(up > near + 0.2, `上游那一側 ${up.toFixed(2)}`);
+      const later = lee(dir, 6 * R.PXM); assert.ok(later > near, `${near.toFixed(2)} → ${later.toFixed(2)}`);   // 只看到 6 公尺：再遠可能碰到下一片礁石
+      assert.equal(Math.abs(currentAt(seed, u * dir, mid, L.y - o(90))), u, '石頭上面');
+    }
+  }
+  assert.ok(seen >= 10, String(seen));
+});
+test('水流在每個位置都是連續的：差 1 像素不會突然變很多（硬切的話從最慢到最快差 200 以上），加入的人算的位置差一點點也不會越差越多（規格 1「海流」）', () => {
+  let most = 0;
+  for (const seed of [3, 7, 21]) for (let x = o(100); x < o(1500); x += 7) for (let y = S - o(90); y < S; y += 9) {
+    if (solidAt(seed, x, y, 2, 2) || solidAt(seed, x + 1, y, 2, 2)) continue;
+    const f = currentAt(seed, 363, x, y); assert.ok(f >= 0 && f <= 363.001, `種子 ${seed} (${x}, ${y})：${f}`); most = Math.max(most, Math.abs(currentAt(seed, 363, x + 1, y) - f));
+  }
+  assert.ok(most < 60, `差 1 像素最多差每秒 ${most.toFixed(1)} 像素`);
+});
+test('潛水員在海流裡：0.5 節逆得過去、1 節拚命逆也後退；停著、僵住、蓄力、水推、少一隻蛙鞋、少配重帶都被帶著走（規格 3a「放流」）', () => {
+  const near = (a: number, e: number, why: string) => assert.ok(Math.abs(a - e) < 1.5, `${why} ${a.toFixed(1)}，應為 ${e.toFixed(1)}`), V0 = R.DIVER_SPEED;
+  for (const u of [HALF, FULL, -HALF, -FULL]) {
+    const w = Math.sign(u); near(drifted(u, 0), u, '停著'); near(drifted(u, -w), u - w * V0, '逆著'); near(drifted(u, w), u + w * V0, '順著');
+    near(drifted(u, 0, d => { d.stun = 9; }), u, '僵住'); near(drifted(u, -w, d => { d.dpv = 9; }), u - w * V0 * R.DPV_MULT, '水推');
+    near(drifted(u, -w, d => { d.ch = 0.01; }, 1), u - w * V0 * 0.6, '蓄力'); near(drifted(u, -w, (d, g) => { g.fin = { owner: d.id, at: 0, x: 0, y: S }; }), u - w * V0 * R.LOST_FIN.slow, '少一隻蛙鞋');
+    near(drifted(u, 0, (d, g) => { g.belt = { owner: d.id, at: 0, x: 0, y: S }; }), u, '少配重帶'); near(drifted(u, 0, d => { d.y = R.DIVER_TOP; }), u, '浮在水面');
+    near(drifted(u, 0, d => { d.tow = true; }), 0, '被教練拖著'); near(drifted(u, 0, d => { d.lock = 1; }), 0, '還在入水');
+    near(drifted(u, 0, d => { d.off = true; }), 0, '斷線'); near(drifted(u, 0, d => { d.late = true; }), 0, '正要會合');
+  }
+  [[HALF, -1, -106], [HALF, 1, 469], [FULL, -1, 76]].forEach(([u, dx, want]) => near(drifted(u, dx), want, '規格寫的數字'));
+  const g = mk(); g.current = FULL; const d = me(g); d.x = o(-300); d.y = S / 2; const y = d.y; run(g, 1); assert.equal(d.y, y, '上下不受影響');
+});
+test('被海流帶去碰到珊瑚照罰；撞到石頭就停住，不會穿過去（規格 3a「放流」、第 5 節）', () => {
+  let fined = 0;
+  for (let seed = 1; seed <= 200 && fined < 5; seed++) for (let i = 4; i < 20; i++) {
+    const F = feature(seed, i); if (F.k !== 'coral') continue;
+    const g = mk(1, seed), d = me(g); d.x = F.x - o(20); d.y = F.gy - F.hgt / 2; if (solidAt(seed, d.x, d.y, R.DIVER_HW, R.DIVER_HH) || coralAt(seed, d.x - R.DIVER_HW, d.x + R.DIVER_HW, d.y - R.DIVER_HH, d.y + R.DIVER_HH)) continue;
+    g.current = FULL; for (let k = 0; k < 60 && !d.log.nCoral; k++) stepDiver(g, d, DT);
+    if (d.log.nCoral) { fined++; assert.equal(d.score, -R.CORAL_FINE); }
+  }
+  assert.ok(fined >= 5, String(fined));
+  for (let seed = 1; seed <= 40; seed++) { const g = mk(1, seed), d = me(g); g.current = FULL; d.x = o(75); d.y = S - o(12); for (let k = 0; k < 900; k++) { const x = d.x; stepDiver(g, d, 1 / 10); if (!solidAt(seed, x, d.y, R.DIVER_HW, R.DIVER_HH)) assert.ok(!solidAt(seed, d.x, d.y, R.DIVER_HW, R.DIVER_HH), `種子 ${seed}`); } }
+});
+test('有海流的局，教練的路線、海底時間、氣瓶現在還是跟沒有的時候一樣；快照帶著海流，斷線的人不會被沖走（規格 3a「放流」）', () => {
+  for (const seed of [7, 21, 33]) {
+    const play = (on: boolean) => withSeed(5, () => {
+      const g = newGearGame(false, false, [0, 1].map(i => ({ id: 'P' + i, name: 'p', ci: i })), seed, false), out: number[][] = []; g.noSpawn = true; if (on) g.current = FULL;
+      for (let i = 0; i < 40 * 30; i++) { stepGame(g, DT); g.ev = []; if (i % 30 === 0) out.push([g.coach.x, g.coach.y, g.coach.st, g.tl, g.air, g.pt, g.ph].map(v => Math.round(v * 100))); }
+      return out;
+    });
+    assert.deepEqual(play(true), play(false));
+  }
+  const g = withDrift(() => newGame([0, 1].map(i => ({ id: 'P' + i, name: 'p', ci: i })), 7, false)); g.noSpawn = true; assert.equal(makeSnap(g).u, g.current); assert.ok(Number.isInteger(g.current));
+  run(g, 12); const [a, b] = [...g.divers.values()]; setOff(g, b, true); run(g, 20); assert.ok(coachDist(g.coach, b) < 5 * R.PXM, '斷線的人還在教練旁邊'); assert.ok(coachDist(g.coach, a) > 20 * R.PXM, '不動的人被沖走了');
+});
+test('有海流的時候，水裡的小點跟著那個位置的流走，平均多密跟平常差不多，不會積在流慢的地方（規格 2）', async () => {
+  const { stepDrift } = await import('../dist/js/client/drift.js' + V) as typeof import('../src/client/drift.js');
+  const C = R.ART_CELL, w = 667, h = 375, seed = 7, L = [1, 2, 3, 4, 5, 6].map(z => landmark(seed, z)).find(L => L?.type === 'rocks' || L?.type === 'wreck')!, cx = Math.floor(L.x / C), cy = Math.floor(S / C) - h + 20;
+  let list = stepDrift([], seed, 300, cx, cy, w, h, 0); const n = list.length; assert.ok(n > 200 && n < 400, String(n));
+  for (let i = 0; i < 300; i++) list = stepDrift(list, seed, 300, cx + i, cy, w, h, 1 / 60);
+  assert.equal(list.length, n); for (const p of list) assert.ok(p.x >= cx + 299 - 21 && p.x <= cx + 299 + w + 21 && p.age < p.life);
+  const p = list[0]; Object.assign(p, { x: cx + 320, y: Math.floor(o(60) / C), age: 0, life: 4 }); const x = p.x; stepDrift(list, seed, 300, cx + 299, cy - 200, w, h, 0.1); assert.ok(Math.abs((p.x - x) * C - 30) < 0.01); assert.equal(p.v, 300);
 });
 test('不是生物的東西：配重帶、潛伴的蛙鞋，不在物種清單裡，金額 0，連線用的代號不能變；配重帶的圖跟碰撞的大小一樣（規格 10）', async () => {
   assert.deepEqual(ITEMS.map(it => [it.no, it.name, it.fine]), [[-1, '配重帶', 0], [0, '潛伴的蛙鞋', 0]]); assert.deepEqual([dexNum(7), dexNum(200)], ['007', '200']);
