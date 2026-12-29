@@ -11,12 +11,13 @@ import { coachSees, coachDist } from './coach.js';
 import { onTouched, hurt, facing } from './creatures.js';
 import { onBend } from './turn.js';
 import { auto } from './follow.js';
-import { finless } from './fin.js';
-import { beltless } from './belt.js';
+import { finless, pickFin } from './fin.js';
+import { beltless, pickBelt } from './belt.js';
+import { pickLitter } from './litter.js';
 import { stepMask, stopClearing } from './mask.js';
 import { currentAt } from './current.js';
 import { airborne } from './surfacing.js';
-import { moveDiver, diverPush, diverSpeed, diverRise, armStep, reachExt } from './move.js';
+import { moveDiver, diverPush, diverSpeed, diverRise, armStep, reachExt, handSpan } from './move.js';
 export { reachExt };
 
 
@@ -30,7 +31,7 @@ export function handOnBody(o: Creature, x0: number, x1: number, y: number): bool
 }
 /** 這次伸手現在摸得到哪些：手碰到牠的圖（重疊也算）、沒躲起來、不在水面上的空中、5 秒內沒摸過、中間沒有隔著地形。全部都算 */
 function findTargets(g: Game, d: Diver, ext: number): Creature[] {
-  const xa = d.x - d.face * DIVER_HW, xb = d.x + d.face * (DIVER_HW + d.rl * ext), lo = Math.min(xa, xb) - TOUCH_PAD, hi = Math.max(xa, xb) + TOUCH_PAD;
+  const [lo, hi] = handSpan(d, ext);
   const out: Creature[] = [];
   for (const o of g.cr) {
     if (o.st === 'hide' || o.st === 'dive' || o.st === 'charge' || airborne(o) || g.time - (o.tb[d.id] ?? -99) < RETOUCH_T) continue;
@@ -104,7 +105,8 @@ export function stepDiver(g: Game, d: Diver, dt: number): void {
   if (reaching) {            // 手正在伸出去
     const ext = reachExt(Math.max(d.rt, 0));
     if (ext > 0) { const seen = coachSees(g, d); for (const o of findTargets(g, d, ext)) touch(g, d, o, seen); }   // 手掃過的每一隻都算
-    if (!d.hit && !d.ck && ext > 0) {   // 手沒摸到生物、卻伸進珊瑚裡
+    if (ext > 0) for (const pick of [pickFin, pickBelt, pickLitter]) if (pick(g, d, ext)) d.hit = true;   // 隱藏版的東西也是摸到才算（規格 3a、9）；不看教練，沒有錢可罰
+    if (!d.hit && !d.ck && ext > 0) {   // 手什麼都沒摸到、卻伸進珊瑚裡
       const tip = d.x + d.face * (DIVER_HW + d.rl * ext);
       if (coralAt(g.seed, tip - TOUCH_PAD, tip + TOUCH_PAD, d.y - TOUCH_PAD, d.y + TOUCH_PAD)) { d.ck = true; if (d.cc <= 0) coralFine(g, d, tip, d.y); }
     }
