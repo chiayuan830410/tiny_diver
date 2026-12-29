@@ -49,7 +49,7 @@ function makeLitter(seed: number, id: number): Litter | null {
   for (const d of [-0.7, -0.35, 0, 0.35, 0.7]) top = Math.min(top, groundY(seed, x + d * hw));
   if (snagged) top = Math.min(top, F.gy - (F.k === 'coral' ? F.hgt : LITTER.snag.fan) + LITTER.snag.sink);   // 旁邊的礁石比珊瑚還高的，就搭在礁石上
   const l: Litter = { id, item, x, y: top - hh, hw, hh, flip: roll(3) < 0.5 };
-  return item.scenery || reachable(seed, l) ? l : null;
+  return reachable(seed, l) ? l : null;
 }
 const cache = new Map<number, Litter | null>(); let of = NaN;
 /** 這一局第 id 格的垃圾，沒有就是 null */
@@ -59,9 +59,10 @@ export function litterAt(seed: number, id: number): Litter | null {
   if (l === undefined) cache.set(id, l = makeLitter(seed, id));
   return l;
 }
-/** 中心在 x0～x1 之間的垃圾（纏在珊瑚上的會離開自己那一格，所以左右多看一格海床） */
-export function litterIn(seed: number, x0: number, x1: number): Litter[] {
+/** 中心在 x0～x1 之間的垃圾（纏在珊瑚上的會離開自己那一格，所以左右多看一格海床）。會纏人的（漁網）只有白天船潛有：岸潛（種子是負的）、夜潛不放 */
+export function litterIn(seed: number, x0: number, x1: number, night = false): Litter[] {
+  const nets = seed >= 0 && !night;
   const out: Litter[] = [];
-  for (let id = Math.floor((x0 - CELL) / SLOT); id <= Math.floor((x1 + CELL) / SLOT); id++) { const l = litterAt(seed, id); if (l && l.x >= x0 && l.x <= x1) out.push(l); }
+  for (let id = Math.floor((x0 - CELL) / SLOT); id <= Math.floor((x1 + CELL) / SLOT); id++) { const l = litterAt(seed, id); if (l && l.x >= x0 && l.x <= x1 && (nets || !l.item.tangles)) out.push(l); }
   return out;
 }
