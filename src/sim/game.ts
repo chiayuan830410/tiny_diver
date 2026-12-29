@@ -13,7 +13,6 @@ import { stepLateBoat } from './late.js';
 import { stepFollow } from './follow.js';
 import { rollFin, stepFin } from './fin.js';
 import { rollBelt, stepBelt } from './belt.js';
-import { stepLitter } from './litter.js';
 import { rollMask } from './mask.js';
 import { rollCurrent } from './current.js';
 
@@ -70,7 +69,6 @@ export function stepGame(g: Game, dt: number): void {
   stepCreatures(g, dt);     // 生物行為
   let i = 0;
   for (const d of g.divers.values()) { stepEntry(g, d, i++, dt); stepDiver(g, d, dt); }
-  stepFin(g, dt);           // 掉的蛙鞋：往下沉、被撿起來、交給他
+  stepFin(g, dt);           // 掉的蛙鞋：往下沉、交給他（撿起來在 touch.ts）
   stepBelt(g, dt);          // 掉的配重帶，同上
-  stepLitter(g);            // 撿海底垃圾
 }

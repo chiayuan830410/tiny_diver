@@ -146,7 +146,9 @@ function renderDex(thisGame: string[]): void {
   $('dexTitle').textContent = `圖鑑 ${have}／${counted.length}` + (news ? `（這一局新解鎖 ${news} 種）` : '');
   closeDexMore(); box.textContent = '';
   for (const key of DEX.keys()) {
-    const got = all.has(key), cell = dexCell(key, got);
+    const got = all.has(key);
+    if (!got && isSecret(key)) continue;   // 連有幾種都不讓人知道
+    const cell = dexCell(key, got);
     cell.className = (fresh.has(key) ? 'new' : got ? 'ok' : 'no') + (isSecret(key) ? ' secret' : '');
     if (got) { cell.dataset.key = key; cell.tabIndex = 0; cell.setAttribute('role', 'button'); cell.setAttribute('aria-expanded', 'false'); }
     box.appendChild(cell);
@@ -166,10 +168,6 @@ const isSecret = (key: string) => DEX.get(key)!.no === undefined;
 function dexCell(key: string, got: boolean, maxSc = 2, maxW = 50, maxH = 22): HTMLElement {
   const { no, name, pic } = DEX.get(key)!, cell = document.createElement('div'), num = document.createElement('b');
   num.textContent = no === undefined ? '隱藏版' : 'No.' + dexNum(no);
-  if (no === undefined && !got) {   // 剪影會洩漏是什麼，所以只給問號
-    const q = document.createElement('span'); q.className = 'q'; q.textContent = '？';
-    cell.append(num, q, '？？？'); return cell;
-  }
   const sp = pic();
   const cvs = document.createElement('canvas'), sc = Math.min(maxSc, maxH / sp.h, maxW / sp.w);
   cvs.width = sp.w; cvs.height = sp.h; cvs.style.width = Math.round(sp.w * sc) + 'px'; cvs.style.height = Math.round(sp.h * sc) + 'px';
@@ -202,11 +200,14 @@ async function openDexMore(cell: HTMLElement): Promise<void> {
   fill([['', '讀取中…']]);
   box.append(pic, head, list, close);
   cell.after(box); cell.classList.add('open'); cell.setAttribute('aria-expanded', 'true'); moreFor = cell;
-  const money: [string, string] = [s.rows ? '金額' : '摸到', (s.fine ? '+' + fmt(s.fine) : '沒有分') + (s.isProtected ? '（保育類）' : '')];
+  const money: [string, string] = ['摸到', (s.fine ? '+' + fmt(s.fine) : '沒有分') + (s.isProtected ? '（保育類）' : '')];
   try {
-    const d = s.rows ? { sci: '', rows: s.rows } : (await loadDexInfo())[key];
-    if (d?.sci) head.append(el('small', d.sci));
-    fill([...(d?.rows ?? []), money]);
+    if (s.rows) fill(s.rows);   // 隱藏版都沒有分，不寫金額
+    else {
+      const d = (await loadDexInfo())[key];
+      if (d?.sci) head.append(el('small', d.sci));
+      fill([...(d?.rows ?? []), money]);
+    }
   } catch { fill([money, ['', '詳細資料讀不到，請檢查網路後再點一次']]); }
   if (moreFor === cell) box.scrollIntoView({ block: 'nearest' });
 }

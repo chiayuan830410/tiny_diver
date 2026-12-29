@@ -1,19 +1,19 @@
-// 撿海底垃圾（規格 9「海底垃圾」）：身體碰到就撿起來，進他的圖鑑，從海裡消失。在哪裡、是哪一樣在 src/litter.ts。
-import { DIVER_HW, TOUCH_PAD, LITTER } from '../rules.js';
-import { litterIn, touches } from '../litter.js';
+// 撿海底垃圾（規格 9「海底垃圾」）：跟摸生物一樣伸手摸到才撿起來，進他的圖鑑，從海裡消失。在哪裡、是哪一樣在 src/litter.ts。
+import { LITTER } from '../rules.js';
+import { litterIn } from '../litter.js';
 import { r1 } from '../util.js';
-import { Game } from './types.js';
-import { canPick } from './gear.js';
+import { Game, Diver } from './types.js';
+import { handOnItem } from './gear.js';
+import { handSpan } from './move.js';
 
-/** 垃圾不會動，只看每個人身邊那幾格。跳出來的字寫在垃圾的位置，同時撿到兩件才不會疊在一起 */
-export function stepLitter(g: Game): void {
-  const far = DIVER_HW + TOUCH_PAD + LITTER.widest;
-  for (const d of g.divers.values()) {
-    if (!canPick(d)) continue;
-    for (const l of litterIn(g.seed, d.x - far, d.x + far)) {
-      if (l.item.scenery || g.picked.has(l.id) || !touches(d.x, d.y, l)) continue;
-      g.picked.add(l.id); d.dex.add(l.item.key);
-      g.ev.push(['i', d.id, r1(l.x), r1(l.y), l.item.fine, l.item.no, l.id]);
-    }
+/** 手伸到 ext 時摸到的都撿起來，有撿到回傳 true。跳出來的字寫在垃圾的位置，同時撿到兩件才不會疊在一起 */
+export function pickLitter(g: Game, d: Diver, ext: number): boolean {
+  const [lo, hi] = handSpan(d, ext);
+  let any = false;
+  for (const l of litterIn(g.seed, lo - LITTER.widest, hi + LITTER.widest)) {
+    if (l.item.scenery || g.picked.has(l.id) || !handOnItem(g.seed, d, ext, l)) continue;
+    g.picked.add(l.id); d.dex.add(l.item.key); any = true;
+    g.ev.push(['i', d.id, r1(l.x), r1(l.y), l.item.fine, l.item.no, l.id]);
   }
+  return any;
 }
