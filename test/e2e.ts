@@ -949,6 +949,48 @@ try {
     check('面鏡進水：一動就從頭算，停滿 3 秒才排乾淨，畫面、名字都回來，不會再進水', reset && dry && took > RULES.MASK_FLOOD.clear - 0.5 && clear1.sharp > clear0.sharp * 0.6 && clear1.names >= 3 && !clear1.banner && await h.evaluate(id => __dtg.HOST.g.divers.get(id)!.mask === undefined, pid), JSON.stringify({ reset, dry, took, clear0, clear1 }));
     await h.context().close(); await p.context().close();
   }
+  // ---- 放流（規格 3a）：網址加 drift=1 一定有海流；加入的人看到同一個海流、不按就被帶著走，他自己先動算的跟房主一樣，不會被拉來拉去；石頭後面兩邊一樣慢 ----
+  {
+    const h = await open('drift-host', { width: 960, height: 540 }), p = await open('drift-guest', { width: 960, height: 540 });
+    await h.goto(URL0 + '&drift=1'); await h.fill('#inName', '放流的'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+    await p.goto(URL0); await p.fill('#inName', '跟流的'); await p.fill('#inCode', (await h.textContent('#lobbyCode'))!.trim()); await p.click('#btnJoin'); await p.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+    await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
+    const pid = await p.evaluate(() => __dtg.S.myId);
+    await h.click('#btnStart'); await h.waitForFunction(() => __dtg.HOST.g, null, { timeout: 9000 });
+    const [u, way] = await h.evaluate(() => { const g = __dtg.HOST.g; g.noSpawn = true; return [g.current ?? 0, g.way]; }), { knot, knots } = RULES.CURRENT, V0 = RULES.DIVER_SPEED;
+    check('放流：網址加 drift=1 的房主，這一局有 0.5～1 節、往教練帶隊方向的海流', u * way >= Math.round(knots[0] * knot) && u * way <= Math.round(knots[1] * knot), `${u}，往 ${way}`);
+    await p.waitForFunction(() => __dtg.S.divers.size === 2 && [...__dtg.S.divers.values()].every(d => d.state === 0), null, { timeout: 15000 });
+    check('放流：加入的人收到同一個海流，沒有文字提示', await p.evaluate(u => __dtg.S.current === u && !/流/.test(document.getElementById('banner')!.textContent!), u), String(await p.textContent('#banner')));
+    /** 把加入的人放到 at，等畫面跟上，再看 1.2 秒。v：畫出來每秒往右幾像素；back：最多往回跳幾像素；err：每次收到房主的位置，跟自己那時候算的差幾像素（中位數、最多） */
+    const ride = async (at: { x: number; y: number }, key?: string) => {
+      await h.evaluate(([id, at]) => { const d = __dtg.HOST.g.divers.get(id)!; d.x = at.x; d.y = at.y; }, [pid, at] as const);
+      await p.waitForFunction(([id, y]) => Math.abs(__dtg.S.divers.get(id)!.ry - y) < 3, [pid, at.y] as const, { timeout: 5000 });
+      if (key) await p.keyboard.down(key);
+      await p.waitForTimeout(1000);   // 測試把人搬過去，畫面要一點時間才修正完（每個快照只修一部分）
+      await p.evaluate(id => { const log: number[][] = window.__trace = []; const look = (now: number): void => { if (window.__trace !== log) return; const d = __dtg.S.divers.get(id)!; log.push([now, d.rx, d.x, __dtg.S.snapT, __dtg.S.lagMs]); requestAnimationFrame(look); }; requestAnimationFrame(look); }, pid);
+      await p.waitForTimeout(1200); const log = (await p.evaluate(() => window.__trace))!; await p.evaluate(() => { window.__trace = undefined; }); if (key) await p.keyboard.up(key);
+      const a = log[0], b = log[log.length - 1], v = (b[1] - a[1]) / (b[0] - a[0]) * 1000, dir = Math.sign(v) || 1, errs: number[] = [];
+      log.forEach((r, i) => { const then = r[3] - r[4], k = log.findIndex(q => q[0] >= then); if (!i || r[3] === log[i - 1][3] || k < 1) return; const [q, w] = [log[k - 1], log[k]]; errs.push(Math.abs(r[2] - (q[1] + (w[1] - q[1]) * (then - q[0]) / (w[0] - q[0])))); });
+      errs.sort((x, y) => x - y);
+      return { v, back: Math.max(...log.slice(1).map((r, i) => (log[i][1] - r[1]) * dir)), err: [errs[errs.length >> 1], errs[errs.length - 1]], n: errs.length };
+    };
+    await h.evaluate(BOTTOM => { const g = __dtg.HOST.g; g.ph = BOTTOM; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9; g.coach.st = 0; }, PH.BOTTOM);
+    const open12 = { x: 0, y: 12 * RULES.PXM }, idle = await ride(open12), up = await ride(open12, way > 0 ? 'KeyA' : 'KeyD'), down = await ride(open12, way > 0 ? 'KeyD' : 'KeyA');
+    const steady = (r: typeof idle, want: number) => Math.abs(r.v - want) < Math.max(20, Math.abs(want) * 0.12) && r.back < 5 && r.n > 5 && r.err[0] < 30;
+    console.log('     放流量到的：' + JSON.stringify({ u, idle, up, down }));
+    check('放流：加入的人不按就被帶著走，畫面不會被拉來拉去', steady(idle, u), JSON.stringify(idle));
+    check('放流：逆著游、順著游都是游速加上流速，畫面不會被拉來拉去', steady(up, u - way * V0) && steady(down, u + way * V0), JSON.stringify([up, down]));
+    const lee = await h.evaluate(V => {   // 換到有大石頭的地形，躲到正後面
+      const g = __dtg.HOST.g, T = __dtg.terrain; let seed = 1; while (T.landmark(seed, 1)?.type !== 'rocks') seed++;
+      const L = T.landmark(seed, 1)!; g.seed = seed; g.current = V; return { x: L.x + L.w + 200, y: L.y - 45 * __dtg.rules.OLD_PX };
+    }, Math.round(knot));
+    await p.waitForFunction(V => __dtg.S.current === V, Math.round(knot), { timeout: 5000 });
+    const hide = await ride(lee, 'KeyA');
+    console.log('     石頭後面：' + JSON.stringify(hide));
+    check('放流：躲在大石頭後面，1 節的流也逆得過去（外面會被沖走），兩邊算的一樣', hide.v < -20 && hide.back < 5 && hide.err[0] < 15, JSON.stringify(hide));
+    await p.screenshot({ path: '/tmp/e2e_drift.png' });
+    await h.context().close(); await p.context().close();
+  }
   // ---- 大地形畫的位置就是擋路的位置（規格第 9 節）：每一種在船潛、岸潛各找一個，實心的地方在畫面上都要有東西，不能還是海水 ----
   {
     const { landmark, LM_SOLID, floorY } = await import('../dist/js/terrain.js?v=' + JSON.parse(fs.readFileSync(path.join(ROOT, 'js/version.json'), 'utf8')).version) as typeof import('../src/terrain.js');

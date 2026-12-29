@@ -28,6 +28,9 @@ export function hash(n: number): number {
   return (n >>> 0) / 4294967296;
 }
 
+/** 用這一局的種子擲一次骰（0～1），不動共用的亂數：其他東西的生成才不會因為多了這件事而變。[乘多少, 加多少] 每件事要不同，機率才不會互相影響 */
+export const seedRoll = (seed: number, [mul, add]: [number, number]): number => hash((seed * mul + add) | 0);
+
 /** 金額顯示：單位千元，300 → 30萬，5 → 5千 */
 export function fmt(v: number): string {
   const a = Math.abs(Math.round(v)), sign = v < 0 ? '−' : '';

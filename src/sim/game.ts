@@ -14,6 +14,7 @@ import { stepFollow } from './follow.js';
 import { rollFin, stepFin } from './fin.js';
 import { rollBelt, stepBelt } from './belt.js';
 import { rollMask } from './mask.js';
+import { rollCurrent } from './current.js';
 
 export function newDiver(id: string, i: number, seed = 1): Diver {
   const walk = seed < 0 ? walkIn(seed, i) : undefined;   // 岸潛：排在沙灘上
@@ -50,7 +51,7 @@ export function newGame(players: Player[], seed0?: number, night0?: boolean, way
     divers: new Map(), cr: [], spawned: new Set([-1, 0]), lmDone: new Set(), cid: 1, ev: [], inks: [], blasts: [], huntAcc: 0, dpvN: 0, noSpawn: false,
   };
   const ids = players.map(p => p.id);
-  g.fin = rollFin(seed, night, ids); g.belt = rollBelt(seed, night, ids);
+  g.fin = rollFin(seed, night, ids); g.belt = rollBelt(seed, night, ids); g.current = rollCurrent(seed, night, way);
   players.forEach((p, i) => g.divers.set(p.id, { ...newDiver(p.id, i, seed), mask: rollMask(seed, night, i) }));
   return g;
 }

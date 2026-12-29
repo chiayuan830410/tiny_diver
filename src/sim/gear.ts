@@ -2,7 +2,7 @@
 import { DIVER_HW, DIVER_HH } from '../rules.js';
 import { Item } from '../items.js';
 import { groundY } from '../terrain.js';
-import { hash, r1 } from '../util.js';
+import { seedRoll, r1 } from '../util.js';
 import { Game, Diver, LostGear } from './types.js';
 import { auto } from './follow.js';
 
@@ -14,11 +14,10 @@ export interface Gear {
   rule: { chance: number; sink: number; free: number; give: number; hw: number; hh: number };
 }
 
-/** 這一局誰的會掉；沒有人掉回傳 undefined。用種子算，不動共用的亂數：其他東西的生成才不會因為多了這件事而變 */
+/** 這一局誰的會掉；沒有人掉回傳 undefined。用種子算（seedRoll），不動共用的亂數 */
 export function rollGear({ rule, dice: [falls, whose] }: Gear, seed: number, night: boolean, ids: string[]): LostGear | undefined {
-  const roll = ([mul, add]: [number, number]): number => hash((seed * mul + add) | 0);
-  if (seed < 0 || night || !ids.length || roll(falls) >= rule.chance) return undefined;
-  return { owner: ids[Math.floor(roll(whose) * ids.length)], x: 0, y: 0 };
+  if (seed < 0 || night || !ids.length || seedRoll(seed, falls) >= rule.chance) return undefined;
+  return { owner: ids[Math.floor(seedRoll(seed, whose) * ids.length)], x: 0, y: 0 };
 }
 /** 這個人現在少了這一樣 */
 export const without = ({ slot }: Gear, g: Game, d: Diver): boolean => g[slot]?.at !== undefined && g[slot].owner === d.id;

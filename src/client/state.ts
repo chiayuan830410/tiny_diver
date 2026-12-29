@@ -51,6 +51,7 @@ export const S = {
   boat: null as { x: number; px: number; rx: number } | null,   // 載途中才來的人的船，比原本的船往右多少；px 上一次的、rx 現在畫的
   fin: null as ViewGear | null, belt: null as ViewGear | null,   // 掉了的蛙鞋、配重帶
   fog: null as { clear: number; at: number } | null,   // 自己的面鏡進水了：排水排到幾成（0～1）、什麼時候進的
+  current: 0,                // 這一局的海流每秒幾像素（正的往右），0 = 沒有
   snapT: 0, snapDt: 66,
   hostOff: null as number | null,   // 房主的遊戲時間（毫秒）減掉這邊的時鐘；加入的人收到帶時間的快照才有，房主自己是 null
   heard: [] as Heard,        // 估 hostOff 用的：最近收到的快照（clock.ts）
@@ -68,7 +69,7 @@ export const S = {
 export function resetState(): void {
   S.divers.clear(); S.crMap = new Map(); S.cr = []; S.hostOff = null; S.heard = []; S.pops = []; S.inks = []; S.bites = []; S.splashes = []; S.waves = []; S.blasts = []; S.leaps = []; S.lift = { y: 0, v: 0, top: 0 }; S.spouts.clear(); S.blows = [];
   S.air = AIR_START; S.ph = PH.ENTRY; S.sl = 0; S.dp = 0; S.ga = 0; S.gw = 0; S.cd = 0; S.snapT = 0; S.snapN = -1;
-  S.caughtAt = S.hurtAt = -9e9; S.fresh = true; S.boat = null; S.fin = S.belt = null; S.fog = null;
+  S.caughtAt = S.hurtAt = -9e9; S.fresh = true; S.boat = null; S.fin = S.belt = null; S.fog = null; S.current = 0;
 }
 
 /** 收到更新之後在不在掉頭。剛翻面的：畫面走到新的位置那一刻才開始轉；在轉的：照畫面現在走到哪看轉完了沒 */
@@ -102,6 +103,7 @@ export function applySnap(s: Snap): void {
   S.boat = s.b === undefined ? null : { x: s.b, px: S.boat?.x ?? s.b, rx: S.boat?.rx ?? s.b };
   S.fin = gearOf(s.f, S.fin); S.belt = gearOf(s.w, S.belt);
   S.fog = s.m === undefined ? null : { clear: s.m, at: S.fog?.at ?? now };
+  S.current = s.u ?? 0;
   const seen = new Set<string>();
   for (const [i, a] of s.d.entries()) {
     seen.add(a[0]);
