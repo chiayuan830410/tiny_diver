@@ -165,8 +165,8 @@ export interface Ink { x: number; y: number; born: number }
 /** x：比原本的船往右多少像素；x0、to：從哪裡開、停在哪裡；t：開過來幾秒了；idle：上面的人都下水幾秒了 */
 export interface LateBoat { x: number; x0: number; to: number; t: number; idle: number }
 
-/** 這一局會掉的那隻蛙鞋（sim/fin.ts）。owner：誰的；at：遊戲時間第幾秒掉的（沒有就是還穿著）；x、y：在哪裡；by：撿起來拿著的人 */
-export interface LostFin { owner: string; at?: number; x: number; y: number; by?: string }
+/** 這一局會掉的裝備：一隻蛙鞋、一條配重帶（sim/gear.ts）。owner：誰的；at：遊戲時間第幾秒掉的（沒有就是還穿在身上）；x、y：在哪裡；by：撿起來拿著的人 */
+export interface LostGear { owner: string; at?: number; x: number; y: number; by?: string }
 
 export interface Game {
   night: boolean;          // 夜潛
@@ -185,7 +185,8 @@ export interface Game {
   gt: number; gw: number; ga: number;   // 下次集合倒數、搖鈴後倒數、集合剩餘
   over: boolean;
   boat?: LateBoat;         // 載途中才來的人過來的船
-  fin?: LostFin;           // 這一局會掉的蛙鞋；沒有人掉、或已經穿回去了就沒有
+  fin?: LostGear;          // 這一局會掉的蛙鞋；沒有人掉、或已經穿回去了就沒有
+  belt?: LostGear;         // 這一局會掉的配重帶，同上
   coach: Coach;
   divers: Map<string, Diver>;
   cr: Creature[];

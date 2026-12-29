@@ -82,7 +82,7 @@ export const ART: Record<string, LookArt[]> = ${JSON.stringify(out)};
 // ---- 潛水員和教練
 const D = JSON.parse(readFileSync('tools/art/diver3.json', 'utf8')), ST = JSON.parse(readFileSync('tools/art/stand2.json', 'utf8')), WK = JSON.parse(readFileSync('tools/art/walk.json', 'utf8')), SW = JSON.parse(readFileSync('tools/art/tankswap.json', 'utf8'));
 const pose = (id: string): Rows => ST.options.find((q: { id: string }) => q.id === id).coachRows;
-const { note: _look, tank, crownAt, fin, finDex, looks } = JSON.parse(readFileSync('tools/art/looks.json', 'utf8'));
+const { note: _look, tank, crownAt, fin, finDex, belt, looks } = JSON.parse(readFileSync('tools/art/looks.json', 'utf8'));
 /** 揮手的圖換成背著滿的氣瓶：滿的那一支蓋在原本那一支上面。被頭髮、手遮住的地方不蓋 */
 const withFull = (rows: Rows): Rows => rows.map((r, y) => [...r].map((c, x) => { const f = tank.full[y - tank.onBack[1]]?.[x - tank.onBack[0]] ?? '.', u = tank.used[y - tank.onBack[1]]?.[x - tank.onBack[0]]; return f !== '.' && c === u ? f : c; }).join(''));
 /** 游泳兩格裡，比較遠的那隻腳的蛙鞋在哪幾列（都在最左邊 FIN_W 格）：少一隻蛙鞋的圖就是拿掉這一塊，四個造型的腳都在同一個位置 */
@@ -106,17 +106,18 @@ for (const [id, L] of Object.entries(looks as Record<string, any>)) {   // 四�
   if (light === '.' || dark === '.') throw new Error(`${id}：游泳的圖腳的位置變了，找不到蛙鞋的顏色`);
   for (const [k, rows] of [['fin', fin], ['finDex', finDex]] as [string, Rows][]) { L[k] = rows.map(r => r.replace(/[bB]/g, c => (c === 'b' ? light : dark))); check(id, k, L[k], L.pal); }
 }
+for (const k of ['rows', 'dex']) check('belt', k, belt[k], belt.pal);
 const diver = {
   suit: D.suitChars, looks,
   coach: { pal: { ...D.pal, ...D.coach.pal, ...ST.options[0].pal, ...ST.options[0].coachPal }, swim: D.coach.swim, wave: pose('C'), ready: pose('D'), waveCarry: WK.waveCarry.coachRows,
     walk: WK.walk.map((f: { coachRows: Rows }) => f.coachRows), don: WK.don.map((f: { coachRows: Rows }) => f.coachRows) },
-  tank: { ...tank, pal: SW.fullPal }, crown: { rows: D.crown.rows, pal: D.crown.pal, at: crownAt }, bubbles: { rows: D.bubbles, pal: D.pal, at: D.bubblesOffset },
+  belt, tank: { ...tank, pal: SW.fullPal }, crown: { rows: D.crown.rows, pal: D.crown.pal, at: crownAt }, bubbles: { rows: D.bubbles, pal: D.pal, at: D.bubblesOffset },
 };
 writeFileSync('src/client/diverart.ts', `// 由 tools/art.ts 產生（npm run art），不要手改。潛水員（looks：四個造型）和教練（coach）的圖（一個字一格，都朝右），兩種人的姿勢一樣：
 // swim 游泳兩格；wave 站著揮手（在船上等）；ready 準備下水（從船上跨出去）；
 // 岸潛的（腳上是防滑鞋）：waveCarry 拿著蛙鞋揮手（在岸上等）；walk 拿著蛙鞋走路四格；don 站著穿蛙鞋兩格；
 // 只有潛水員：swimOne 少一隻蛙鞋的游泳兩格、fin 掉了的蛙鞋；船潛結算的（也只有潛水員）：swap 換氣瓶的四個姿勢（都沒背氣瓶）；waveFull 背著滿的氣瓶揮手；room 房間畫面的頭、身體、走路，eyes 眼睛（眨眼用），sleeve、hand 袖子和手是哪個字；
-// tank 用完的和滿的氣瓶（onBack：背著的時候左上角在第幾格）；crown（at：站著、蹲著的時候左上角在第幾格）、bubbles 疊在圖上。
+// belt 掉了的配重帶（rows 水裡的、dex 圖鑑的大圖）；tank 用完的和滿的氣瓶（onBack：背著的時候左上角在第幾格）；crown（at：站著、蹲著的時候左上角在第幾格）、bubbles 疊在圖上。
 // suit 是玩家顏色的兩個字（亮面、陰影）。
 export const DIVER_ART = ${JSON.stringify(diver)} as const;
 `);

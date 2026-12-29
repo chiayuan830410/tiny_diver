@@ -1,7 +1,7 @@
 // 選單、房間、結算這幾個畫面。
 import { COLORS, LOOKS, Look, MAX_PLAYERS, NAME_MAX } from '../rules.js';
 import { SPECIES } from '../species.js';
-import { BUDDY_FIN, dexNum } from '../items.js';
+import { BUDDY_FIN, WEIGHT_BELT, ITEMS, dexNum } from '../items.js';
 import { fmt } from '../util.js';
 import { Result, LogOut } from '../sim/types.js';
 import { $, esc, store, myLook } from './dom.js';
@@ -9,7 +9,7 @@ import { S, resetState } from './state.js';
 import { isTouch } from './input.js';
 import { sfx, stopBoat, stopDpvMusic } from './audio.js';
 import { clearLabels, resize } from './view.js';
-import { lookSprites, diverOf, Sprite } from './sprites.js';
+import { lookSprites, diverOf, BELT, Sprite } from './sprites.js';
 import { DIVER_ART } from './diverart.js';
 import { REPRESENTATIVE } from '../sim/looks.js';
 import { RES, sceneSecs } from './scenes.js';
@@ -153,9 +153,11 @@ function renderDex(thisGame: string[]): void {
 }
 /** 圖鑑的一筆。pic：用到才畫；rows：有寫的就用這個，不用下載詳細資料 */
 interface DexEntry { no: number; name: string; fine: number; isProtected?: boolean; pic: () => Sprite; rows?: [string, string][] }
-/** 整本圖鑑，照編號排：000 是潛伴的蛙鞋，後面照物種清單的順序，暫時不出現的不佔編號 */
-const DEX = new Map<string, DexEntry>([[BUDDY_FIN.key, { ...BUDDY_FIN, pic: () => diverOf().finDex }]]);
-SPECIES.forEach((s, i) => { if (!s.parked) DEX.set(s.key, { no: DEX.size, name: s.name, fine: s.fine, isProtected: s.isProtected, pic: () => lookSprites(i, REPRESENTATIVE)[0] }); });   // 一張圖代表一種的地方都走這裡
+/** 不是生物的東西在圖鑑裡的圖 */
+const ITEM_PIC: Record<string, () => Sprite> = { [WEIGHT_BELT.key]: () => BELT.dex, [BUDDY_FIN.key]: () => diverOf().finDex };
+/** 整本圖鑑，照編號排：不是生物的東西在前面（負的、000），後面照物種清單的順序從 001 開始，暫時不出現的不佔編號 */
+const DEX = new Map<string, DexEntry>(ITEMS.map(it => [it.key, { ...it, pic: ITEM_PIC[it.key] }]));
+SPECIES.forEach((s, i) => { if (!s.parked) DEX.set(s.key, { no: DEX.size - ITEMS.length + 1, name: s.name, fine: s.fine, isProtected: s.isProtected, pic: () => lookSprites(i, REPRESENTATIVE)[0] }); });   // 一張圖代表一種的地方都走這裡
 /** 圖鑑的一格：編號、圖、名字。圖最大放到 maxW × maxH */
 function dexCell(key: string, got: boolean, maxSc = 2, maxW = 50, maxH = 22): HTMLElement {
   const { no, name, pic } = DEX.get(key)!, sp = pic();

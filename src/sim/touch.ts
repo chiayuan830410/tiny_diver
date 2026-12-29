@@ -12,8 +12,9 @@ import { onTouched, hurt, facing } from './creatures.js';
 import { onBend } from './turn.js';
 import { auto } from './follow.js';
 import { finless } from './fin.js';
+import { beltless } from './belt.js';
 import { airborne } from './surfacing.js';
-import { moveDiver, diverPush, diverSpeed, armStep, reachExt } from './move.js';
+import { moveDiver, diverPush, diverSpeed, diverRise, armStep, reachExt } from './move.js';
 export { reachExt };
 
 
@@ -83,6 +84,7 @@ export function stepDiver(g: Game, d: Diver, dt: number): void {
   d.log.t += dt; d.log.sumY += d.y * dt; if (d.y > d.log.maxY) d.log.maxY = d.y;
   const push = diverPush(g.blasts, d, g.time - dt, g.time);
   if (auto(d)) { if (push[0] || push[1]) moveDiver(g.seed, d, 0, 0, 0, dt, push); d.stun = Math.max(0, d.stun - dt); return; }   // 斷線了：follow.ts 帶著游，不能摸；水推的時間停著等他回來
+  push[1] -= diverRise(beltless(g, d), finless(g, d), d.dpv > 0) * dt;   // 沒有配重帶：一直往上浮，僵住的時候也是
   if (d.stun > 0) { if (push[0] || push[1]) moveDiver(g.seed, d, 0, 0, 0, dt, push); d.stun -= dt; d.ch = 0; d.rt = 0; return; }   // 僵住的也會被水帶著走
   const dx = +d.inp.dx || 0, dy = +d.inp.dy || 0;
   const earned = Math.floor(d.score / DPV_SCORE);   // 個人：自己每賺到 500 萬送一次水推（全隊的在 coach.ts）
