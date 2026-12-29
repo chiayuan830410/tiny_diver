@@ -22,6 +22,7 @@ body{display:flex;align-items:center;justify-content:center}
 #labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .lb{position:absolute;left:0;top:0;white-space:nowrap;font-weight:700;line-height:1;will-change:transform;text-shadow:-1px 0 #000,1px 0 #000,0 -1px #000,0 1px #000,0 2px 2px #0008}
 .lb.pop{font-size:1.4em}
+#labels.fog .lb:not(.pop){visibility:hidden}
 .lb.pop.up{padding-bottom:1.25em}
 .hidden{display:none!important}
 #hud{position:absolute;inset:0;pointer-events:none;font-size:clamp(11px,2.2vw,16px);text-shadow:0 1px 2px #000}

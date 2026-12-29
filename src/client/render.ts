@@ -11,6 +11,7 @@ import { LOOK, POSE_AT, camera } from '../sim/snapshot.js';
 import { Splash } from '../sim/impact.js';
 import { posePoint } from '../sim/pose.js';
 import { WalkPose } from '../sim/shorewalk.js';
+import { drawFog } from './fog.js';
 import { S, fishClock, ViewGear, ViewCreature, ViewDiver, creaturePos } from './state.js';
 import { bodyAt } from './body.js';
 import { drawBlows } from './blow.js';
@@ -26,6 +27,7 @@ import { drawBackdrop } from './backdrop.js';
 import { Swell, stepSwell, swellRow, floatLift, bodyLift } from './swell.js';
 import { drawLandmark } from './landmarks.js';
 import { sfx } from './audio.js';
+import { $ } from './dom.js';
 
 const GEEL = SP.geel, CLAM = SP.clam, JELLY = SP.jelly, CLOWN = SP.clown, BFLY = SP.bfly;
 const RAY_STEP = o(4), MARK_GAP = o(8), CULL_PAD = o(10);   // 視線每隔多遠看一次有沒有被擋；驚嘆號離頭頂多高；畫面外多遠以內的還是畫（頭上的記號）
@@ -439,6 +441,17 @@ function drawEffects(cx: number, cy: number, dt: number, now: number): void {
   }
 }
 
+/** 面鏡進水：整個畫面變霧；正在排水時自己頭上一條進度，畫在霧上面才看得到 */
+function drawFlooded(cx: number, cy: number): void {
+  const d = S.divers.get(S.myId);
+  $('labels').classList.toggle('fog', !!S.fog);   // 名字是網頁文字，疊在畫布上面，不藏起來的話隔著霧還是看得到教練在哪
+  if (!S.fog) return;
+  drawFog();
+  if (!d || S.fog.clear <= 0) return;
+  const R = old(Math.round(d.rx) - cx, Math.round(d.ry) - diverLift(d) - cy - 5 * K);
+  R(-10, -5, 20, 4, '#000'); R(-9, -4, 18 * S.fog.clear, 2, '#6fd3ff');
+}
+
 function drawLabels(dt: number): void {
   const c = S.coach, used = new Set<string>(), calling = S.ga > 0 || S.gw > 0, UP = o(5);   // 名字在身體中心上面多高
   for (const d of S.divers.values()) { const p = S.roster.find(q => q.id === d.id); if (p) { place(label('d' + d.id, d.off ? p.name + '（斷線中）' : p.name, COLORS[p.ci]), d.rx, d.ry - diverLift(d) - (standing(d) ? 3 : 1) * UP); used.add('d' + d.id); } }
@@ -491,7 +504,7 @@ export function drawGame(now: number, dt: number): void {
   for (const L of lms) drawLandmark(L, false, ocx, ocy, t);
   blitLow(0, rx, ry, shore ? 0 : Math.max(0, FLOOR - ocy - TALLEST));   // 船潛的東西都在海床上，上面是空的（岸潛還有岸上的風景）
 
-  if (!coachStanding()) drawVision(cx, cy);   // 走進水裡、跨步入水的時候還沒開始看人
+  if (!coachStanding() && !S.fog) drawVision(cx, cy);   // 走進水裡、跨步入水的時候還沒開始看人；面鏡進水的人看不出他往哪邊看
   drawCreatures(cx, cy, t, now);
   if (S.ph === PH.STOP) drawFood(cx, cy, t);
   if (S.ph >= PH.DEPLOY && !shore) drawSmb(cx, cy, t);   // 岸潛不打浮力袋
@@ -509,6 +522,7 @@ export function drawGame(now: number, dt: number): void {
   if (S.night) { openLow(2, W, H); drawNight(ocx, ocy, t); blitLow(2, rx, ry); }
   drawEffects(cx, cy, dt, now);
   if (S.ph < PH.BOAT && S.ph >= PH.BOTTOM && now > nextBubble) { nextBubble = now + 2200 + Math.random() * 1800; sfx.bubbles(); }   // 呼吸的泡泡聲
+  drawFlooded(cx, cy);
   drawLabels(dt);
   perf.ms = performance.now() - t0;
 }

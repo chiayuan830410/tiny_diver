@@ -19,6 +19,7 @@ const { letGo, stepDiver } = await import('../dist/js/sim/touch.js' + V) as type
 const { setOff } = await import('../dist/js/sim/follow.js' + V) as typeof import('../src/sim/follow.js');
 const { rollFin, finless, stepFin } = await import('../dist/js/sim/fin.js' + V) as typeof import('../src/sim/fin.js');
 const { rollBelt, beltless, stepBelt } = await import('../dist/js/sim/belt.js' + V) as typeof import('../src/sim/belt.js');
+const { rollMask } = await import('../dist/js/sim/mask.js' + V) as typeof import('../src/sim/mask.js');
 const { BUDDY_FIN, WEIGHT_BELT, ITEMS, dexNum } = await import('../dist/js/items.js' + V) as typeof import('../src/items.js');
 const { diverSpeed, diverRise } = await import('../dist/js/sim/move.js' + V) as typeof import('../src/sim/move.js');
 const { canJoin, joinLate } = await import('../dist/js/sim/late.js' + V) as typeof import('../src/sim/late.js');
@@ -43,7 +44,7 @@ function mk(n = 1, seed = 7) {
   const g = newGame(Array.from({ length: n }, (_, i) => ({ id: 'P' + i, name: 'p' + i, ci: i })), seed);
   g.noSpawn = true; g.ph = PH.BOTTOM; g.coach.x = 0; g.coach.y = S - o(20); g.coach.stop = 1e9; g.coach.timer = 1e9; g.gt = 1e9;
   let i = 0;
-  for (const d of g.divers.values()) { d.lock = 0; d.x = o(-30 - i * 14); d.y = S - o(20); i++; }
+  for (const d of g.divers.values()) { d.lock = 0; d.x = o(-30 - i * 14); d.y = S - o(20); d.mask = undefined; i++; }   // 面鏡不進水：不然排水時摸不到，有自己的測試
   return g;
 }
 const run = (g: Game, secs: number, each?: (i: number) => void) => { for (let i = 0; i < Math.round(secs * 30); i++) { each?.(i); stepGame(g, DT); } };
@@ -1223,10 +1224,10 @@ test('途中才來的人：會合之前不能摸、不罰錢；剛開局從原�
   const s = mk(1, -5); s.ph = PH.DEPLOY; assert.ok(canJoin(s)); s.ph = PH.BOAT; assert.ok(!canJoin(s));
 });
 /* ---------- 跨步入水時掉的蛙鞋（規格 3a「跨步入水時有人的蛙鞋掉了」） ---------- */
-/** 開一局，指定蛙鞋、配重帶掉不掉（平常各五局才掉一次；這些測試要看的是掉了之後的規則，一次看一樣） */
+/** 開一局，指定蛙鞋、配重帶掉不掉（平常各五局才掉一次；這些測試要看的是掉了之後的規則，一次看一樣），面鏡不會進水 */
 function newGearGame(fin: boolean, belt: boolean, ...a: Parameters<typeof newGame>): Game {
-  const was = [R.LOST_FIN.chance, R.LOST_BELT.chance]; [R.LOST_FIN.chance, R.LOST_BELT.chance] = [+fin, +belt];
-  try { return newGame(...a); } finally { [R.LOST_FIN.chance, R.LOST_BELT.chance] = was; }
+  const was = [R.LOST_FIN.chance, R.LOST_BELT.chance, R.MASK_FLOOD.chance]; [R.LOST_FIN.chance, R.LOST_BELT.chance, R.MASK_FLOOD.chance] = [+fin, +belt, 0];
+  try { return newGame(...a); } finally { [R.LOST_FIN.chance, R.LOST_BELT.chance, R.MASK_FLOOD.chance] = was; }
 }
 const newFinGame = (...a: Parameters<typeof newGame>): Game => newGearGame(true, false, ...a);
 /** 白天船潛 n 個人，大家都已經入水、蛙鞋剛掉；不會自動生成生物 */
@@ -1440,6 +1441,86 @@ test('配重帶掉了：教練的路線、海底時間、氣瓶跟沒掉的時�
       assert.equal(!!g.belt, belt, '沒有人去撿'); return out;
     });
     assert.deepEqual(play(true), play(false));
+  }
+});
+/* ---------- 面鏡進水（規格 3a「面鏡進水」） ---------- */
+/** 白天船潛 n 個人（蛙鞋、配重帶都不掉），已經在海底、教練停著；P0 的面鏡 at 秒進水，其他人不會。不會自動生成生物 */
+function flood(n = 1, at: number | undefined = 20) {
+  const g = mk(n); g.fin = g.belt = undefined; me(g).mask = { at };
+  return { g, d: me(g), wet: () => me(g).mask?.clear !== undefined, start: () => { const d = me(g), x = d.x; d.inp.dx = 0.2; while (d.mask?.clear === undefined) { d.x = x; stepGame(g, DT); assert.ok(g.tl > 0); } } };   // start：一直在原地慢慢游，到進水的那一拍（停著的話馬上就開始排）
+}
+const MF = R.MASK_FLOOD;
+test('面鏡進水：只有白天船潛；每個玩家各自 1/5，跟別人、跟蛙鞋和配重帶都互不影響；進水的時間在海底第 15～150 秒之間平均；不動共用的亂數（規格 3a）', () => {
+  assert.equal(MF.chance, 1 / 5, 'Ken 2026-12-29：都是 1/5；要改的時候這條和規格 3a 一起改');
+  for (let k = 1; k <= 300; k++) for (let i = 0; i < 6; i++) for (const [sign, night] of [[1, true], [-1, false], [-1, true]] as const) assert.equal(rollMask(sign * k * 97, night, i), undefined);
+  const N = 90000, M = 8, hit = Array.from({ length: M }, () => new Uint8Array(N)), when = Array.from({ length: 9 }, () => 0);   // 遊戲的種子就是 1～90000，全部看過；0～5 是六個人，6 蛙鞋、7 配重帶
+  for (let s = 0; s < N; s++) {
+    for (let i = 0; i < 6; i++) { const m = rollMask(s + 1, false, i); if (m) { hit[i][s] = 1; assert.ok(m.at >= MF.when[0] && m.at <= MF.when[1] && m.clear === undefined); when[Math.floor((m.at - MF.when[0]) / (MF.when[1] - MF.when[0]) * 9)]++; } }
+    hit[6][s] = +!!rollFin(s + 1, false, ['A']); hit[7][s] = +!!rollBelt(s + 1, false, ['A']);
+  }
+  const share = (ok: (s: number) => number) => { let n = 0; for (let s = 0; s < N; s++) n += ok(s); return n / N; };
+  for (let a = 0; a < M; a++) { const p = share(s => hit[a][s]); assert.ok(Math.abs(p - 0.2) < 0.006, `第 ${a} 個 ${p}`); for (let b = 0; b < a; b++) { const q = share(s => hit[a][s] & hit[b][s]); assert.ok(Math.abs(q - 0.04) < 0.004, `${a} 和 ${b} 同時：${q}`); } }
+  const all = share(s => hit[0][s] & hit[6][s] & hit[7][s]); assert.ok(Math.abs(all - 0.008) < 0.002, '一個人的局三樣都遇到：' + all);
+  const sum = when.reduce((x, y) => x + y); for (const w of when) assert.ok(Math.abs(w / sum - 1 / 9) < 0.01, '時間平均：' + when.join());
+  const g = newGame(['A', 'B', 'C'].map((id, ci) => ({ id, name: id, ci })), 4321, false); assert.deepEqual([...g.divers.values()].map(d => d.mask), [0, 1, 2].map(i => rollMask(4321, false, i)), '每個人照自己的順序算');
+  const next = (chance: number) => withSeed(3, () => { const w = MF.chance; MF.chance = chance; try { newGame([{ id: 'A', name: 'a', ci: 0 }], 7, false); return Math.random(); } finally { MF.chance = w; } }); assert.equal(next(1), next(0));
+});
+test('面鏡進水：真的玩一局，抽到的人在那一秒進水、剛好一次，不排就一直霧到最後；沒抽到的人、途中才來的人不會；別人的快照裡沒有（規格 3a）', () => {
+  const was = MF.chance; MF.chance = 0.5;
+  try {
+    let floods = 0;
+    for (const seed of [11, 22, 33, 44]) {
+      const ids = ['A', 'B', 'C'], g = newGame(ids.map((id, ci) => ({ id, name: id, ci })), seed, false), want = new Map([...g.divers.values()].map(d => [d.id, d.mask?.at])), got = new Map<string, number>(); g.noSpawn = true;
+      for (let i = 0; i < 30 * 400 && !g.over; i++) {
+        if (i === 40 * 30) { joinLate(g, 'L'); want.set('L', undefined); }
+        for (const d of g.divers.values()) if (d.lock <= 0 && !d.late) { d.x = g.coach.x - o(14); d.y = Math.max(R.DIVER_TOP, g.coach.y); d.inp = { dx: 0.3 * (i % 2 ? 1 : -1), dy: 0, k: 0 }; }   // 跟著教練、一直在動
+        stepGame(g, DT); const base = makeSnap(g);
+        for (const d of g.divers.values()) {
+          const on = d.mask?.clear !== undefined; assert.equal(snapFor(g, base, d.id).m, on ? 0 : undefined);
+          if (on && !got.has(d.id)) { got.set(d.id, R.BOTTOM_T - g.tl); assert.equal(g.ph, PH.BOTTOM); floods++; }
+          if (got.has(d.id)) assert.ok(on, '沒有排就不會好');
+        }
+      }
+      assert.ok(g.over); for (const [id, at] of want) { assert.equal(got.has(id), at !== undefined, id); if (at !== undefined) assert.ok(got.get(id)! - at < DT * 1.5 && got.get(id)! >= at - 1e-6); }
+    }
+    assert.ok(floods >= 3, String(floods));
+  } finally { MF.chance = was; }
+});
+test('面鏡進水：停著不動滿 3 秒才排乾淨，一動就從頭算，排好之後不會再進水；游速、氣瓶、分數都不變（規格 3a）', () => {
+  const { g, d, wet, start } = flood(); run(g, 19); assert.ok(!wet()); start(); assert.ok(wet());
+  const x = d.x; d.inp = { dx: -1, dy: 0, k: 0 }; run(g, 1); assert.ok(Math.abs((x - d.x) / R.DIVER_SPEED - 1) < 0.01, '游速不變'); assert.equal(d.mask!.clear, 0);
+  d.inp = { dx: 0, dy: 0, k: 0 }; run(g, MF.clear - 0.2); assert.ok(wet()); const m = snapFor(g, makeSnap(g), 'P0').m!; assert.ok(m > 0.9 && m < 1, String(m));
+  d.inp = { dx: 0, dy: 1, k: 0 }; stepGame(g, DT); assert.equal(d.mask!.clear, 0, '一動就從頭算');
+  d.inp = { dx: MF.still * 0.7, dy: MF.still * 0.7, k: 0 }; run(g, MF.clear - 0.1); assert.ok(wet(), '從頭算，還沒好'); run(g, 0.2); assert.ok(!wet(), '搖桿晃一點不算動');
+  assert.equal(snapFor(g, makeSnap(g), 'P0').m, undefined); run(g, 150); assert.equal(d.mask, undefined, '一局最多一次'); assert.deepEqual([d.log.nTouch, d.log.nCaught, d.dex.size], [0, 0, 0]);
+});
+test('面鏡進水：霧霧的時候摸得到，正在排水時按「摸」沒有用、也不會打斷；一直按著，排好之後才開始蓄力（規格 3a）', () => {
+  const { g, d, wet, start } = flood(); start(); d.x = o(-30); d.face = 1; const c = addCreature(g, 'star', d.x + o(10), d.y, {})!; c.y = d.y;
+  const still = () => { c.x = d.x + o(10); c.y = d.y; c.tb = {}; };
+  d.inp = { dx: 0.2, dy: 0, k: 1 }; run(g, 0.3, still); d.inp = { dx: 0, dy: 0, k: 1 }; run(g, 0.7, still); assert.ok(d.ch > 0.9, '停下來之前就按著：在蓄力'); assert.equal(d.mask!.clear, 0, '蓄力不算排水');
+  d.inp.k = 0; run(g, 0.3, still); assert.ok(d.log.nTouch >= 1, '霧霧的照樣摸得到'); assert.equal(d.mask!.clear, 0, '手還伸著也不算'); run(g, 0.5, still); const n = d.log.nTouch, t0 = d.mask!.clear!; assert.ok(t0 > 0);
+  for (let i = 0; i < 4; i++) { d.inp.k = 1; run(g, 0.3, still); assert.equal(d.ch, 0); d.inp.k = 0; run(g, 0.1, still); assert.ok(d.rt <= 0); }
+  assert.equal(d.log.nTouch, n, '排水時摸不到'); assert.ok(Math.abs(d.mask!.clear! - t0 - 1.6) < 0.05, '按了也不會打斷');
+  d.inp.k = 1; while (wet()) { assert.equal(d.ch, 0); stepGame(g, DT); still(); } run(g, 1.1, still); assert.equal(d.ch, 1); d.inp.k = 0; run(g, 0.3, still); assert.ok(d.log.nTouch > n, '排好就摸得到');
+  const b = flood(); b.start(); b.d.inp = { dx: 0, dy: 0, k: 0 }; run(b.g, 1); b.d.inp = { dx: 1, dy: 0, k: 1 }; run(b.g, 0.5); assert.ok(b.d.ch > 0.4 && b.d.mask!.clear === 0, '先動一下就又能摸');
+});
+test('面鏡進水：時候到了卻不能操作（斷線、被拖著、僵住）就等他能操作，過了第 150 秒就不會發生；排到一半斷線從頭算，回來還是霧的；沒有配重帶、被動漂著也排得掉（規格 3a）', () => {
+  for (const [block, free] of [[(g: Game, d: Diver) => setOff(g, d, true), (g: Game, d: Diver) => setOff(g, d, false)], [(_: Game, d: Diver) => { d.tow = true; }, (_: Game, d: Diver) => { d.tow = false; }], [(_: Game, d: Diver) => { d.stun = 1e3; }, (_: Game, d: Diver) => { d.stun = 0; }]]) {
+    const step = (g: Game, d: Diver, secs: number) => { for (let i = 0; i < secs * 30; i++) { g.tl -= DT; stepDiver(g, d, DT); } };   // 只算他自己：教練會把沒拖著的人放開
+    const { g, d, wet } = flood(); block(g, d); step(g, d, 40); assert.ok(!wet(), '先等著'); free(g, d); step(g, d, 1); assert.ok(wet() && d.mask!.clear! > 0.9);
+    block(g, d); step(g, d, 5); assert.equal(d.mask!.clear, 0, '不能操作的時候不排，從頭算'); free(g, d); step(g, d, MF.clear - 0.1); assert.ok(wet()); step(g, d, 0.2); assert.ok(!wet());
+    const late = flood(1, 140); block(late.g, late.d); step(late.g, late.d, 155); free(late.g, late.d); step(late.g, late.d, 5); assert.ok(!late.wet(), '過了第 150 秒');
+  }
+  const { g, d, wet, start } = flood(); start(); g.belt = { owner: 'P0', at: 0, x: o(900), y: 0 }; d.inp = { dx: 0, dy: 0, k: 0 }; const y = d.y; run(g, MF.clear + 0.1); assert.ok(!wet() && y - d.y > R.LOST_BELT.rise * 2, '一邊往上浮一邊排');
+});
+test('面鏡進水：教練的路線、海底時間、氣瓶跟沒進水的時候一樣（規格 3a）', () => {
+  for (const seed of [7, 21, 33]) {
+    const play = (on: boolean) => withSeed(5, () => {
+      const g = newGearGame(false, false, [0, 1].map(i => ({ id: 'P' + i, name: 'p', ci: i })), seed, false), out: number[][] = []; g.noSpawn = true; if (on) for (const d of g.divers.values()) d.mask = { at: 20 };
+      for (let i = 0; i < 90 * 30; i++) { for (const d of g.divers.values()) d.inp = { dx: i % 60 < 30 ? 0.5 : -0.5, dy: 0, k: 0 }; stepGame(g, DT); g.ev = []; if (i % 30 === 0) out.push([g.coach.x, g.coach.y, g.coach.st, g.tl, g.air, g.pt, g.ph].map(v => Math.round(v * 100))); }
+      return { out, foggy: [...g.divers.values()].filter(d => d.mask).length };
+    });
+    const a = play(true), b = play(false); assert.deepEqual([a.foggy, b.foggy], [2, 0]); assert.deepEqual(a.out, b.out);
   }
 });
 test('不是生物的東西照編號排、排在 001 前面：-001 配重帶、000 潛伴的蛙鞋；不在物種清單裡，金額 0；配重帶的圖跟碰撞的大小一樣（規格 10）', async () => {

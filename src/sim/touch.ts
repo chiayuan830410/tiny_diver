@@ -13,6 +13,7 @@ import { onBend } from './turn.js';
 import { auto } from './follow.js';
 import { finless } from './fin.js';
 import { beltless } from './belt.js';
+import { stepMask, stopClearing } from './mask.js';
 import { airborne } from './surfacing.js';
 import { moveDiver, diverPush, diverSpeed, diverRise, armStep, reachExt } from './move.js';
 export { reachExt };
@@ -76,17 +77,18 @@ function coralFine(g: Game, d: Diver, x: number, y: number): void {
 export function letGo(d: Diver): void { d.inp = { dx: 0, dy: 0, k: 0 }; d.ch = 0; d.pk = 0; }
 
 export function stepDiver(g: Game, d: Diver, dt: number): void {
-  const k = d.inp.k ? 1 : 0, pk = d.pk;
-  d.pk = k;
+  const held = d.inp.k ? 1 : 0, pk = d.pk;
+  d.pk = held;
   if (g.time >= d.log.prof.length) d.log.prof.push(r1(Math.max(0, d.y) / PXM));   // 每秒記一次深度
   if (d.lock > 0) return;   // 還在入水
+  if (d.tow || auto(d) || d.stun > 0) stopClearing(d);
   if (d.tow) return;        // 被教練拖著：不能操作
   d.log.t += dt; d.log.sumY += d.y * dt; if (d.y > d.log.maxY) d.log.maxY = d.y;
   const push = diverPush(g.blasts, d, g.time - dt, g.time);
   if (auto(d)) { if (push[0] || push[1]) moveDiver(g.seed, d, 0, 0, 0, dt, push); d.stun = Math.max(0, d.stun - dt); return; }   // 斷線了：follow.ts 帶著游，不能摸；水推的時間停著等他回來
   push[1] -= diverRise(beltless(g, d), finless(g, d), d.dpv > 0) * dt;   // 沒有配重帶：一直往上浮，僵住的時候也是
   if (d.stun > 0) { if (push[0] || push[1]) moveDiver(g.seed, d, 0, 0, 0, dt, push); d.stun -= dt; d.ch = 0; d.rt = 0; return; }   // 僵住的也會被水帶著走
-  const dx = +d.inp.dx || 0, dy = +d.inp.dy || 0;
+  const dx = +d.inp.dx || 0, dy = +d.inp.dy || 0, k = stepMask(g, d, dt) ? 0 : held;   // 正在排面鏡裡的水：按「摸」沒有用
   const earned = Math.floor(d.score / DPV_SCORE);   // 個人：自己每賺到 500 萬送一次水推（全隊的在 coach.ts）
   if (earned > d.dpvN) { d.dpvN = earned; d.dpv = DPV_T; g.ev.push(['v', d.id, r1(d.x), r1(d.y), earned, 0]); }
   if (d.dpv > 0) d.dpv -= dt;

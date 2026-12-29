@@ -91,6 +91,7 @@ export interface Diver {
   freed?: number;          // 上一次被教練放開的時間（之後幾秒內不罰圈外）
   boat?: boolean;          // 從途中開來的船（Game.boat）下水，不是原本那艘
   came?: { t: number; air: number };   // 途中才來的：遊戲時間第幾秒、氣瓶剩多少的時候來的（日誌用）
+  mask?: Mask;             // 這一局會進水的面鏡；不會的人、已經排乾淨的人沒有（mask.ts）
   late?: boolean;          // 途中才來的：正在入水、游去跟教練會合，還不能操作（late.ts、follow.ts）
   off?: boolean;           // 這個人斷線了：自己跟在教練後面（follow.ts）
   tow?: boolean;           // 正被教練拖回去（不能操作，位置跟著前一個人）
@@ -167,6 +168,9 @@ export interface LateBoat { x: number; x0: number; to: number; t: number; idle: 
 
 /** 這一局會掉的裝備：一隻蛙鞋、一條配重帶（sim/gear.ts）。owner：誰的；at：遊戲時間第幾秒掉的（沒有就是還穿在身上）；x、y：在哪裡；by：撿起來拿著的人 */
 export interface LostGear { owner: string; at?: number; x: number; y: number; by?: string }
+
+/** 會進水的面鏡（sim/mask.ts）。at：海底階段第幾秒進水；clear：已經停著排幾秒了（沒有就是還沒進水） */
+export interface Mask { at: number; clear?: number }
 
 export interface Game {
   night: boolean;          // 夜潛
