@@ -27,7 +27,7 @@ export function predictMe(now: number, dt: number): void {
   d.ch = A.ch; d.ext = reaching ? reachExt(A.rt) * A.rl : 0;
   const finless = S.fin?.owner === S.myId, push = diverPush(S.blasts, P, P.t, t);
   push[0] += currentAt(S.seed, S.current, P.x, P.y) * dt;
-  push[1] -= diverRise(S.belt?.owner === S.myId, finless, d.dpv > 0) * dt;
+  push[1] -= diverRise(S.belt?.owner === S.myId) * dt;
   moveDiver(S.seed, P, i.dx, i.dy, diverSpeed(reaching, A.ch > 0, d.dpv > 0, finless), dt, push);
   P.t = t; S.blasts = S.blasts.filter(b => t < b.until);
   P.hist.push({ t: now, x: P.x, y: P.y });

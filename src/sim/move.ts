@@ -7,9 +7,8 @@ import { Blast, shove, afloat } from './impact.js';
 /** 游速（像素/秒）：伸手時 ×0.2、蓄力時 ×0.6、有水推再乘上去；蛙鞋掉了一隻（finless）再乘 LOST_FIN.slow，但水推是馬達在拉，少一隻蛙鞋一樣快 */
 export const diverSpeed = (reaching: boolean, charging: boolean, dpv: boolean, finless: boolean): number =>
   DIVER_SPEED * (reaching ? 0.2 : charging ? 0.6 : 1) * (dpv ? DPV_MULT : finless ? LOST_FIN.slow : 1);
-/** 沒有配重帶的人每秒往上浮多少（像素）。同時少一隻蛙鞋、又沒有水推的，浮的速度跟游速一起打折：不然往下踢永遠壓不住，掉的又都在海底，一個人玩就沒救了 */
-export const diverRise = (beltless: boolean, finless: boolean, dpv: boolean): number =>
-  !beltless ? 0 : LOST_BELT.rise * (finless && !dpv ? LOST_FIN.slow : 1);
+/** 沒有配重帶的人每秒往上浮多少（像素）。只看有沒有配重帶：同時少一隻蛙鞋的人踢不贏它，會浮到水面等潛伴（規格 3a，Ken 訂的），不要為了讓他下得去而打折 */
+export const diverRise = (beltless: boolean): number => beltless ? LOST_BELT.rise : 0;
 export const diverBlocked = (seed: number, x: number, y: number): boolean => solidAt(seed, x, y, DIVER_HW, DIVER_HH);
 /** 這一步被落水的水流帶開多少（像素）。t0、t1：這一步從遊戲時間第幾秒到第幾秒。浮在水面的只往旁邊，上下由水面的波畫 */
 export const diverPush = (blasts: Blast[], p: { x: number; y: number }, t0: number, t1: number): [number, number] =>
