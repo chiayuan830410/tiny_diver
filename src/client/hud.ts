@@ -57,8 +57,12 @@ function situation(me: ViewDiver | undefined, calling: boolean, fine: string, no
   return null;
 }
 
-/** 裝備掉了的提示：掉的人、撿到的人、其他人各看到一句（規格 3a）。還在船上的不寫。蛙鞋和配重帶都掉了就兩句輪流 */
+/** 裝備掉了的提示：掉的人、撿到的人、其他人各看到一句（規格 3a）。還在船上的不寫。蛙鞋和配重帶都掉了就兩句輪流；
+ *  同一個人兩樣都掉、配重帶還沒人撿、也沒有水推：少一隻蛙鞋踢不贏浮力，叫他往下游是做不到的事，所以換成請他等潛伴 */
 function gearLines(): string[] {
+  const me = S.divers.get(S.myId);
+  if (me && me.state !== 2 && me.dpv <= 0 && S.belt?.owner === S.myId && !S.belt.by && S.fin?.owner === S.myId)
+    return ['蛙鞋和配重帶都掉了，游不下去，等潛伴把配重帶撿來', gearLine(S.fin.by ? S.fin : null, '蛙鞋', '')].filter(Boolean);
   return [gearLine(S.belt, '配重帶', '你的配重帶掉了，會一直往上浮，用力往下游，摸到它就能繫回來'), gearLine(S.fin, '蛙鞋', '你的一隻蛙鞋掉了，游得很慢，往下游，摸到它就能穿回來')].filter(Boolean);
 }
 function gearLine(f: ViewGear | null, what: string, mine: string): string {

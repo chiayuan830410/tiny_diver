@@ -917,6 +917,10 @@ try {
     await h.evaluate(BOTTOM => { const g = __dtg.HOST.g; g.ph = BOTTOM; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9; g.coach.st = 0; }, PH.BOTTOM);
     const lands = await p.waitForFunction(y => __dtg.S.belt!.ry > y, RULES.SAND_Y - 20, { timeout: 9000 }).then(() => true, () => false);
     check('配重帶：加入的人看到自己的配重帶沉到海底，上面有名字，上方有提示', lands && await p.evaluate(id => __dtg.S.belt!.owner === id && [...document.querySelectorAll('.lb')].some(e => e.textContent === '掉帶的的配重帶') && document.getElementById('banner')!.textContent!.startsWith('你的配重帶掉了，會一直往上浮'), pid), String(await p.textContent('#banner')));
+    await h.evaluate(() => { const g = __dtg.HOST.g; g.fin = { ...g.belt! }; });   // 同一個人連蛙鞋也掉了
+    check('配重帶：同一個人蛙鞋也掉了、沒有水推，提示改成等潛伴把配重帶撿來', await p.waitForFunction(() => document.getElementById('banner')!.textContent === '蛙鞋和配重帶都掉了，游不下去，等潛伴把配重帶撿來', null, { timeout: 5000 }).then(() => true, () => false), String(await p.textContent('#banner')));
+    await h.evaluate(() => { __dtg.HOST.g.fin = undefined; });
+    await p.waitForFunction(() => !__dtg.S.fin, null, { timeout: 5000 });
     check('配重帶：房主也看到，提示他去撿', await h.waitForFunction(() => document.getElementById('banner')!.textContent === '掉帶的的配重帶掉了，下去摸起來還給他', null, { timeout: 5000 }).then(() => true, () => false), String(await h.textContent('#banner')));
     /** 把加入的人放到 20 公尺深，等他的畫面跟上，再看 1.2 秒：每秒往上幾像素、最多往回（往下）跳幾像素、跟房主最多差幾像素。key：一直按著的鍵；settle：放過去之後等幾毫秒才量（測試把人搬過去，畫面要一點時間才修正完，每個快照只修一部分） */
     const rise = async (key?: string, settle = 500) => {
