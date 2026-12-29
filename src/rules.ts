@@ -455,7 +455,7 @@ export const SEA_ART = {
   night: 0.62,                                 // 夜潛：海水的顏色剩幾成（被燈照到的地方才不會像白天）
   waveSpeed: 6,                                // 水面的波浪每秒往旁邊移幾格
   specks: { gap: 23, small: 0.4, big: 0.12, sway: 4 },   // 浮游生物：每隔幾格一點、1 格大的和 2 格大的機率、上下飄幾格
-  drift: { life: [2, 4] as [number, number], fade: 0.5, streak: 0.06, pad: 20 },   // 有海流時的小點：幾秒換一次地方、淡入淡出幾秒、拖著幾秒走的距離、畫面外多留幾格
+  drift: { life: [2, 4] as [number, number], fade: 0.5, streak: 0.12, alpha: [0.5, 0.3] as [number, number], pad: 20 },   // 有海流時的小點：幾秒換一次地方、淡入淡出幾秒、拖著幾秒走的距離、1 格大的和 2 格大的不透明度（原本 0.33、0.2，0.5 節看不太出來，2026-12-29 Ken 同意加明顯）、畫面外多留幾格
 };
 export const ROCK_ART = {
   block: [27, 15] as [number, number],         // 一塊石頭大約多寬、多高

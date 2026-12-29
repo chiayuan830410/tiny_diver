@@ -89,7 +89,7 @@ function drawDrift(seed: number, u: number, cx: number, cy: number, t: number, d
   for (const p of adrift) {
     const len = Math.max(p.size, Math.round(Math.abs(p.v) * SEA_ART.drift.streak / C)), y = Math.round(p.y + Math.sin(t + p.age0) * SEA_ART.specks.sway);
     if (y <= 8 + low) continue;   // 水面那幾格是波浪
-    ctx.globalAlpha = (p.size > 1 ? 0.2 : 0.33) * Math.min(1, p.age / SEA_ART.drift.fade, (p.life - p.age) / SEA_ART.drift.fade);
+    ctx.globalAlpha = SEA_ART.drift.alpha[p.size > 1 ? 1 : 0] * Math.min(1, p.age / SEA_ART.drift.fade, (p.life - p.age) / SEA_ART.drift.fade);
     ctx.fillRect(Math.round(p.x) - (u > 0 ? len : 0) - cx, y - cy, len, p.size);
   }
   ctx.globalAlpha = 1;
