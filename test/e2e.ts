@@ -1142,11 +1142,11 @@ try {
     await h.click('#btnStart'); await h.waitForFunction(() => __dtg.HOST.g, null, { timeout: 9000 });
     await h.evaluate(([BOTTOM]) => {   // 海底只留 30 秒，一到底就搖鈴（氣瓶太低就不搖了）；兩個人都待在教練旁邊。教練在哪裡每一刻都記下來：現在的時間、x、y、階段、躲好了沒
       const g = __dtg.HOST.g, log: number[][] = window.__trace = []; g.noSpawn = true; let down = false;
-      g.seed = 25;   // 固定地圖：大約一百局有一局前面剛好沒有地方躲，教練照規格漂著集合，這裡就測不到「躲起來停住」。這張圖往左往右、0.5～1 節都躲得滿 8 秒
+      g.seed = 25;   // 固定地圖：每次量到的才比得起來
       const t = setInterval(() => {
         const c = g.coach; if (!down && g.ph === BOTTOM) { down = true; g.tl = 30; g.gt = 1; g.coach.timer = 1e9; }
         for (const d of g.divers.values()) if (d.lock <= 0) { d.x = c.x - g.way * 60; d.y = c.y; }
-        log.push([Date.now(), c.x, c.y, g.ph, c.hide?.in ? 1 : 0]); if (g.over) clearInterval(t);
+        log.push([Date.now(), c.x, c.y, g.ph, g.gw > 0 || g.ga > 0 ? 1 : 0, c.hide ? 1 : 0, g.current!]); if (g.over) clearInterval(t);
       }, 10);
     }, [PH.BOTTOM]);
     await p.evaluate(() => { const log: number[][] = window.__trace = []; const look = (): void => { if (!__dtg.HOST.g && document.getElementById('scrResult')!.classList.contains('hidden')) { if (__dtg.S.on) log.push([Date.now(), __dtg.S.coach.rx, __dtg.S.coach.ry]); requestAnimationFrame(look); } }; look(); });
@@ -1154,7 +1154,8 @@ try {
     await Promise.all([h, p].map(q => q.waitForSelector('#scrResult:not(.hidden)', { timeout: 30000 })));
     const [there, here] = await Promise.all([h, p].map(q => q.evaluate(() => window.__trace!)));
     const held = there.filter(r => r[4]), secs = held.length ? (held[held.length - 1][0] - held[0][0]) / 1000 : 0, last = there[there.length - 1];
-    check('放流：搖鈴之後教練躲起來停住，直到集合結束', secs > 3 && Math.max(...held.map(r => Math.abs(r[1] - held[held.length - 1][1]))) < 8, `${secs} 秒`);
+    const drifted = held.length ? (held[held.length - 1][1] - held[0][1]) * Math.sign(held[0][6]) : 0;   // held：搖鈴到集合結束的那一段
+    check('放流：搖鈴到集合結束教練不躲、不頂流，一直跟著水漂', secs > 3 && held.every(r => !r[5]) && drifted > Math.abs(held[0][6]) * secs * 0.3, `${secs} 秒漂了 ${Math.round(drifted)} 像素，流每秒 ${held[0]?.[6]}`);
     /** 加入的人那一刻看到的教練，跟房主 lag 毫秒前的差幾像素 */
     const off = (r: number[], lag: number): number => { const k = there.findIndex(q => q[0] >= r[0] - lag); if (k < 1) return NaN; const a = there[k - 1], b = there[k], u = (r[0] - lag - a[0]) / (b[0] - a[0] || 1); return Math.hypot(a[1] + (b[1] - a[1]) * u - r[1], a[2] + (b[2] - a[2]) * u - r[2]); };
     const fits = Array.from({ length: 60 }, (_, i) => { const e = here.map(r => off(r, i * 10)).filter(v => !Number.isNaN(v)).sort((a, b) => a - b); return { lag: i * 10, mid: e[e.length >> 1], p95: e[Math.floor(e.length * 0.95)], n: e.length }; }).sort((a, b) => a.mid - b.mid)[0];

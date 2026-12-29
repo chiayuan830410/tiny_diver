@@ -1662,22 +1662,19 @@ test('放流：教練平常不自己往前踢，每一拍前進多少就是他�
     assert.ok(n > 60 * 30 && looking > 100, `${n} ${looking}`);
   }
 }));
-test('放流：搖鈴之後教練躲到流剩五成以下的地方停住，直到集合結束；幾乎每次都躲得到，停著的時候不會被沖走，頭上是空的（規格 6「放流的時候」）', wild(() => {
-  let bells = 0, sheltered = 0;
+test('放流：集合的時候教練不躲、不頂流，從搖鈴到集合結束都照著流漂；介紹生物時躲著的，搖鈴就出來（規格 6「放流的時候」）', wild(() => {
+  let bells = 0, ticks = 0, slow = 0;
   for (const way of [1, -1]) for (const kn of [0.5, 1]) for (let seed = 501; seed <= 512; seed++) {
     const g = driftGame(kn, way, seed), c = g.coach; let on = false;
     while (g.ph !== PH.DEPLOY) {
-      const was = c.hide?.in;
+      const x = c.x, waiting = g.gw > 0 || g.ga > 0, flow = currentAt(seed, g.current, c.x, c.y);
       beside(g, me(g)); stepGame(g, DT); g.ev = [];
-      if (was && c.hide?.in) {
-        assert.ok(Math.hypot(c.x - c.hide.x, c.y - c.hide.y) < 7, '停住不動'); assert.ok(Math.abs(currentAt(seed, g.current, c.x, c.y)) <= Math.abs(g.current!) * (R.CURRENT.shelter.flow + 0.05), '流比較慢');
-        assert.ok(!solidAt(seed, c.x, c.y - 3 * R.PXM, R.COACH_HW, R.COACH_HH), '頭上是空的');
-      }
-      if (g.ga > 0 && !on) { bells++; if (c.hide?.in) sheltered++; }
+      if (waiting && (g.gw > 0 || g.ga > 0)) { assert.equal(c.hide, undefined, '集合的時候不躲'); ticks++; if ((c.x - x) * way < Math.abs(flow) * DT * 0.5) slow++; }   // 被礁石擋住、繞路的那幾拍會慢
+      if (g.ga > 0 && !on) bells++;
       on = g.ga > 0;
     }
   }
-  assert.ok(bells > 100 && sheltered / bells > 0.95, `${bells} 次集合，${sheltered} 次躲好了`);
+  assert.ok(bells > 100, String(bells)); assert.ok(slow / ticks < 0.05, `集合的 ${ticks} 拍裡有 ${slow} 拍沒有跟著流走`);
 }));
 test('放流：介紹生物要附近有地方躲才停，躲進去了才開始算秒數、才比姿勢；沒有地方躲就繼續漂（規格 6「放流的時候」）', () => withRandom(0.3, () => {   // 0.3 < SHOW_P：一定想停
   const show = (seed: number, x: number) => {
