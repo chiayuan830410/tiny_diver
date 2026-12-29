@@ -18,7 +18,7 @@
  "looks": [
   {
    "id": "main",
-   "name": "成魚（深藍色）",
+   "name": "成魚（藍灰背、銀灰側面）",
    "kind": "main",
    "lengthCm": 276.0,
    "rows": [
@@ -38,9 +38,9 @@
     "............................................ggggggggg..............gg....dddddddddddddddddddddddddddddddddddd......",
     ".............................................gggggggggg............ddddddddddddgggggggggggggggggggggggggddddddd....",
     "...............................................ggggggggggg...ddddddddddddgggggggggggggggggggggggggdgdgdgdggggkwwd..",
-    "................................................gggggddddddddddddddgggggggggggggggggggggggggggggggdgdgdgdggggkkwdd.",
-    ".................................................ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggkkkggg",
-    "..................................................gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwww",
+    "................................................gggggddddddddddddddssssssssssssssssssssssssggggsssdsdsdsdggggkkwdd.",
+    ".................................................gggggggsssssssssssssssssssssssssssssssssggggggggssssssssssggkkkggg",
+    "..................................................gggggggsssssssssssssssssssssssssssssssggggggggggssssssssssgwwwwww",
     "...................................................ggggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwggwwwwwwwwwwwwddd..",
     "...................................................ggggggg....gg..wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww....",
     "...................................................ggggg.......g........gwwwwwwwwwwwwwwwwwwwwwggggggwwwwwww........",
@@ -63,8 +63,9 @@
     "...................................................................................g..............................."
    ],
    "pal": {
-    "g": "#3c5a94",
-    "d": "#2a4070",
+    "g": "#5f7896",
+    "d": "#435468",
+    "s": "#aebac4",
     "w": "#f0f4f8",
     "k": "#0e1424"
    },
@@ -90,6 +91,6 @@
  "sources": [
   "https://fao.org/docrep/pdf/009/x9293e/x9293e05.pdf"
  ],
- "changed": "整隻重畫。尾鰭上葉約一半長、大眼、短吻、長直胸鰭；胸鰭上方沒有白色。",
+ "changed": "整隻重畫。2026-12-30 使用者看過對照圖改配色：藍灰背、銀灰側面（原本是深藍色，跟海太接近）。尾鰭上葉約一半長、大眼、短吻、長直胸鰭；胸鰭上方沒有白色。",
  "unsure": "體高是估計。"
 }

@@ -1158,7 +1158,7 @@ try {
       let got = 0; for (let i = 0; i < px.length; i += 4) if (px[i] === r && px[i + 1] === gr && px[i + 2] === b) got++;
       return { got, want: [...L.rows.join('')].filter(k => k === 'g').length * (__dtg.rules.ART_CELL * __dtg.view.res) ** 2 };
     }, PH.BOTTOM);
-    check('躍身肚子朝上落水：淺海狐鯊只有一條尾巴（尾巴和身體的藍色只有一隻的份）', got > want * 0.8 && got < want * 1.2, `畫面上 ${got} 個像素，一隻是 ${want}`);
+    check('躍身肚子朝上落水：淺海狐鯊只有一條尾巴（尾巴和身體的藍灰色只有一隻的份）', got > want * 0.8 && got < want * 1.2, `畫面上 ${got} 個像素，一隻是 ${want}`);
     await p.screenshot({ path: '/tmp/e2e_roll.png' }); await p.context().close();
   }
   const ictx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
