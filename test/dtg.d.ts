@@ -17,7 +17,7 @@ declare global {
   var __trace: number[][] | undefined;   // e2e 記每一刻位置用的
   var __dtg: {
     holeNow: typeof import('../src/client/body.js').holeNow; wading: typeof import('../src/client/oldart.js').wading; coachWading: typeof import('../src/client/oldart.js').coachWading; coachStanding: typeof import('../src/client/oldart.js').coachStanding; dpvMusicOn: typeof dpvMusicOn; creaturePos: typeof creaturePos; S: typeof S; NET: typeof NET; SP: typeof SP; addCreature: typeof addCreature; schoolAt: typeof schoolAt; rules: typeof import('../src/rules.js'); perf: typeof import('../src/client/render.js').perf; view: typeof import('../src/client/view.js').view; SPECIES: typeof import('../src/species.js').SPECIES; RES: typeof import('../src/client/scenes.js').RES;
-    terrain: typeof import('../src/terrain.js');
+    terrain: typeof import('../src/terrain.js'); litter: typeof import('../src/litter.js');
     HOST: Omit<typeof HOST, 'g'> & { g: Game };   // 沒開局時其實是 null；測試幾乎都在開局後才讀，寫成一定有，不用每一處都加 !
   };
 }

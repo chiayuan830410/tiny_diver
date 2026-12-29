@@ -201,6 +201,10 @@ export function feature(seed: number, i: number): Feature {
   fcache.set(key, F);
   return F;
 }
+/** 這一格長不長東西：船潛下水點那兩格、岸潛太淺的地方是空的。sand：這一格沙地的高度 */
+const grows = (seed: number, i: number, sand: number): boolean => (seed < 0 ? sand >= SHORE_MIN + 14 * T : i >= 1 || (i <= -2 && !bare(seed, i)));
+/** 這一格可以放海底垃圾：跟小地形一樣的範圍，另外大地形底下的沙地也可以 */
+export const openCell = (seed: number, i: number): boolean => { const F = feature(seed, i); return grows(seed, i, F.gy + F.g0); };
 function makeFeature(seed: number, i: number): Feature {
   const h = hash((seed * 7919 + i * 104729) | 0), h2 = hash((seed * 31 + i * 7907) | 0), h3 = hash((seed * 17 + i * 6133) | 0);
   const x = i * CELL + (6 + Math.floor(h2 * 14)) * T;
@@ -208,7 +212,7 @@ function makeFeature(seed: number, i: number): Feature {
   const sand = Math.min(sandY(seed, x), sandY(seed, x + 12 * T));   // 斜坡上用比較高的那一邊，小地形才不會懸空
   const g0 = Math.min(gh(seed, x), gh(seed, x + 6 * T), gh(seed, x + 12 * T)), gy = sand - g0;
   let k: FeatureKind = 'sand';
-  if (seed < 0 ? sand >= SHORE_MIN + 14 * T : i >= 1 || (i <= -2 && !bare(seed, i))) {   // 船潛：下水點那兩格是空的沙地
+  if (grows(seed, i, sand)) {
     if (h < 0.16) k = 'rock'; else if (h < 0.27) k = 'anem'; else if (h < 0.37) k = 'grass'; else if (h < 0.47) k = 'flat';
     else if (h < 0.62) k = 'coral'; else if (h < 0.70) k = 'fan'; else if (h < 0.78) k = 'eels';
   }

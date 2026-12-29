@@ -1,7 +1,7 @@
 // 選單、房間、結算這幾個畫面。
 import { COLORS, LOOKS, Look, MAX_PLAYERS, NAME_MAX } from '../rules.js';
 import { SPECIES } from '../species.js';
-import { BUDDY_FIN, WEIGHT_BELT, ITEMS, dexNum } from '../items.js';
+import { BUDDY_FIN, WEIGHT_BELT, ITEMS, LITTER_ITEMS, dexNum } from '../items.js';
 import { fmt } from '../util.js';
 import { Result, LogOut } from '../sim/types.js';
 import { $, esc, store, myLook } from './dom.js';
@@ -10,6 +10,7 @@ import { isTouch } from './input.js';
 import { sfx, stopBoat, stopDpvMusic } from './audio.js';
 import { clearLabels, resize } from './view.js';
 import { lookSprites, diverOf, BELT, Sprite } from './sprites.js';
+import { litterDex } from './litterdraw.js';
 import { DIVER_ART } from './diverart.js';
 import { REPRESENTATIVE } from '../sim/looks.js';
 import { RES, sceneSecs } from './scenes.js';
@@ -155,6 +156,7 @@ function renderDex(thisGame: string[]): void {
 interface DexEntry { no?: number; name: string; fine: number; isProtected?: boolean; pic: () => Sprite; rows?: [string, string][] }
 /** 不是生物的東西在圖鑑裡的圖 */
 const ITEM_PIC: Record<string, () => Sprite> = { [WEIGHT_BELT.key]: () => BELT.dex, [BUDDY_FIN.key]: () => diverOf().finDex };
+for (const it of LITTER_ITEMS) ITEM_PIC[it.key] = () => litterDex(it.key);
 /** 整本圖鑑：生物照物種清單的順序從 001 開始，暫時不出現的不佔編號；不是生物的東西是隱藏版，排在最後面 */
 const DEX = new Map<string, DexEntry>();
 SPECIES.forEach((s, i) => { if (!s.parked) DEX.set(s.key, { no: DEX.size + 1, name: s.name, fine: s.fine, isProtected: s.isProtected, pic: () => lookSprites(i, REPRESENTATIVE)[0] }); });   // 一張圖代表一種的地方都走這裡

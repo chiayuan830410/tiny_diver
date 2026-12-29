@@ -28,6 +28,7 @@ export interface Snap {
   b?: number;      // 載途中才來的人的船，比原本的船往右多少（有船的時候才有）
   f?: GearSnap;    // 掉了的蛙鞋（掉了還沒穿回去才有）
   w?: GearSnap;    // 掉了的配重帶，同上
+  l?: number[];    // 被撿走的海底垃圾（只有完整的快照才有；沒有人撿過是空的）：收得到這一格才畫垃圾，舊的房主不會讓人撿
   m?: number;      // 自己的面鏡進水了，排水排到幾成（0～1）；只送給他自己
   u?: number;      // 這一局的海流每秒幾像素，正的往右（有海流的局才有）
   n?: number;      // 編號（送給加入的人的才有）：比已經收到的舊就丟掉
@@ -100,7 +101,7 @@ const own = (d: Diver | undefined): Partial<Snap> => (d?.mask?.clear === undefin
 /** 每個玩家只收自己周圍的生物（完整的；房主自己的畫面用這個） */
 export function snapFor(g: Game, base: Snap, id: string): Snap {
   const d = g.divers.get(id);
-  return { ...base, ...own(d), cr: d ? around(g, d).map(rowOf) : [] };
+  return { ...base, ...own(d), l: [...g.picked], cr: d ? around(g, d).map(rowOf) : [] };
 }
 /** 送給加入的人的瘦身版（規格 1「快照瘦身」）：每 NET_KEY 個送一次完整的；其他的只送有變的（只有位置變就只送位置），畫面外的每 NET_FAR 個才送。事件不放在這裡（走可靠通道） */
 export function snapDelta(g: Game, base: Snap, id: string, memo: SnapMemo, view: ViewSize = { w: VIEW_W, h: WORLD_H + CAM.sky }): Snap {
@@ -116,5 +117,5 @@ export function snapDelta(g: Game, base: Snap, id: string, memo: SnapMemo, view:
   }
   const rm: number[] = [];
   for (const k of memo.rows.keys()) if (!here.has(k)) { memo.rows.delete(k); rm.push(k); }
-  return { ...base, ...own(d), ev: [], cr, n, k: key ? 1 : 0, rm, ht: Math.round(g.time * 1000) };
+  return { ...base, ...own(d), ...(key && { l: [...g.picked] }), ev: [], cr, n, k: key ? 1 : 0, rm, ht: Math.round(g.time * 1000) };
 }

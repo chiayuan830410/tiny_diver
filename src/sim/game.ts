@@ -13,6 +13,7 @@ import { stepLateBoat } from './late.js';
 import { stepFollow } from './follow.js';
 import { rollFin, stepFin } from './fin.js';
 import { rollBelt, stepBelt } from './belt.js';
+import { stepLitter } from './litter.js';
 import { rollMask } from './mask.js';
 import { rollCurrent } from './current.js';
 
@@ -48,7 +49,7 @@ export function newGame(players: Player[], seed0?: number, night0?: boolean, way
     seed, night, way, time: 0, ph: PH.ENTRY, tl: seed < 0 ? SHORE_GO_T : BOTTOM_T, air: AIR_START, pt: 0, et: 0, t2: 1, dp: 0,
     gt: randIn(GATHER_GAP), gw: 0, ga: 0, over: false,
     coach: { x: coachX, y: shore ? coachWalkInY(seed, coachX) : DECK_Y, st: 0, dir: 1, timer: rand(3, 5), stop: 0, gap: 2, tgt: 0, tt: 0, dpv: 0 },
-    divers: new Map(), cr: [], spawned: new Set([-1, 0]), lmDone: new Set(), cid: 1, ev: [], inks: [], blasts: [], huntAcc: 0, dpvN: 0, noSpawn: false,
+    divers: new Map(), cr: [], spawned: new Set([-1, 0]), lmDone: new Set(), cid: 1, ev: [], inks: [], blasts: [], huntAcc: 0, dpvN: 0, noSpawn: false, picked: new Set(),
   };
   const ids = players.map(p => p.id);
   g.fin = rollFin(seed, night, ids); g.belt = rollBelt(seed, night, ids); g.current = rollCurrent(seed, night, way);
@@ -71,4 +72,5 @@ export function stepGame(g: Game, dt: number): void {
   for (const d of g.divers.values()) { stepEntry(g, d, i++, dt); stepDiver(g, d, dt); }
   stepFin(g, dt);           // 掉的蛙鞋：往下沉、被撿起來、交給他
   stepBelt(g, dt);          // 掉的配重帶，同上
+  stepLitter(g);            // 撿海底垃圾
 }

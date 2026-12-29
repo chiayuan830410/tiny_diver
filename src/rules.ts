@@ -117,8 +117,9 @@ export const LOST_BELT = { chance: 1 / 5, rise: 0.3 * TIME_SCALE * PXM, sink: 1.
 /** 面鏡進水（規格 3a「面鏡進水」；sim/mask.ts）。chance：白天船潛每個人各自遇到的機率（2026-12-29 Ken：1/5，互不影響）；when：海底階段開始後第幾秒到第幾秒之間進水；
  *  clear：停著不動幾秒排乾淨，真的一口氣吐 3～4 秒（research/mask-clearing.md；沒有照 TIME_SCALE 換，換了只剩 0.3 秒）；still：搖桿推不到這個比例算沒動，拇指放在上面會晃 */
 export const MASK_FLOOD = { chance: 1 / 5, when: [15, 150], clear: 3, still: FACE_DEAD };
-/** 面鏡進水的畫面（client/fog.ts）。cells：分幾次縮小，每次縮到一點等於幾個邏輯像素（潛水員長約 94）；一次只縮一半左右，每一點才會是周圍的平均；veil：蓋在上面的白霧 */
-export const FOG = { cells: [4, 8, 16, 32], veil: 'rgba(196,222,230,0.42)' };
+/** 面鏡進水的畫面（client/fog.ts）。cells：分幾次縮小，每次縮到一點等於幾個邏輯像素（潛水員長約 94）；一次只縮一半左右，每一點才會是周圍的平均；
+ *  strips、sway：糊掉的畫面切成幾條、每條左右晃畫面寬的多少，像水在鏡片裡動；tint：染上的海水顏色，畫面最上面和最下面；surface：水面那條線；bubbles：排水時每秒冒幾顆泡泡 */
+export const FOG = { cells: [4, 8, 16, 32], strips: 30, sway: 1 / 90, tint: ['rgba(38,128,178,0.30)', 'rgba(8,62,110,0.42)'], surface: 'rgba(190,235,250,0.55)', bubbles: 34 };
 /** 海流（規格 3a「放流」；sim/current.ts）。chance：白天船潛一局有海流的機率，生物還沒跟上，先是 0（Ken 要的是 1/5）；knots：最慢、最快幾節，每一局平均抽一個（Ken）；
  *  knot：1 節是每秒幾像素（1,852 公尺/小時 × 遊戲 1 秒代表真實幾秒，跟蛙鞋沉多快同一個換算）；cell：水流的格子多大（像素，跟一根礁石一樣寬）。
  *  bed 貼著海底變慢，照對數曲線：full 離底多少像素以上不再變慢（2 公尺，教練平常的高度）、rough 粗糙長度（像素，2.5 公分）。
@@ -161,6 +162,13 @@ export const SHOW_P = 0.55;                   // 經過海床生物時停下來�
 export const SHOW_T: [number, number] = [2.5, 4.5];
 export const SHOW_GAP = 3;
 export const CELLS_PER_DIVE = 44;              // 一局大約會經過幾格海床（量出來的平均），用來把「一局遇到的機率」換算成每格的機率
+/** 海底垃圾（規格 9「海底垃圾」；src/litter.ts）。perMinute：每人每分鐘撿到幾件（圖鑑裡的十樣），台灣 33 份真實回報各一個數字，每一局照種子抽一個（來源和算法在 research/seabed-litter.md）；
+ *  slots：一格海床分成幾格，一格最多一件；widest：最寬的那一樣（漁網）的半寬（像素）；room：放得下沙地、礁石、寬的礁石上的東西的格子各佔全部的幾成（量出來的，種子各 300 個；地形改了要重量，測試會看平均對不對）；
+ *  flat：沙地上的東西左右幾像素內要是平的、漁網左右幾像素內要是礁石；snag：纏在珊瑚上的，中心在珊瑚左邊往右幾像素、海扇當成多高、往下陷幾像素；sag：漁網在兩個高處中間，每往旁邊一格最多垂幾格 */
+export const LITTER = {
+  perMinute: [0.0143, 0.02, 0.02, 0.0205, 0.0229, 0.0233, 0.028, 0.0301, 0.032, 0.0333, 0.0417, 0.0503, 0.0556, 0.0585, 0.06, 0.064, 0.07, 0.076, 0.0769, 0.0833, 0.098, 0.1167, 0.1178, 0.1917, 0.2127, 0.2214, 0.2236, 0.2667, 0.2872, 0.2886, 0.364, 0.505, 1.42],
+  slots: 3, widest: 33 * ART_CELL, room: { sand: 0.235, reef: 0.53, wide: 0.46 }, flat: { sand: 15, wide: 90 }, snag: { x: o(5), fan: o(16), sink: o(3) }, sag: 0.6,
+};
 export const RARITY: Record<string, number> = { S: 0.25, A: 0.6, B: 1.2, C: 3 };   // 各級稀有度：每一種在一局裡平均出現幾次（「帛琉、人品很好」的設定）
 export const RARE_FINE = 100;                 // 金額多少以上算稀有（教練會特地帶去看）；保育類一律算
 export const RARE_AHEAD = 14 * PXM, RARE_UP = 10 * PXM;   // 前方多遠、上下多遠內的稀有生物會去看

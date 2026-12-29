@@ -26,6 +26,7 @@ import { BOAT_ART } from './boatart.js';
 import { drawBackdrop } from './backdrop.js';
 import { Swell, stepSwell, swellRow, floatLift, bodyLift } from './swell.js';
 import { drawLandmark } from './landmarks.js';
+import { drawLitter } from './litterdraw.js';
 import { sfx } from './audio.js';
 import { $ } from './dom.js';
 
@@ -441,13 +442,12 @@ function drawEffects(cx: number, cy: number, dt: number, now: number): void {
   }
 }
 
-/** 面鏡進水：整個畫面變霧；正在排水時自己頭上一條進度，畫在霧上面才看得到 */
-function drawFlooded(cx: number, cy: number): void {
+/** 面鏡進水：從面鏡裡看出去、水面下是糊的；正在排水時自己頭上一條進度，畫在最上面才看得到 */
+function drawFlooded(cx: number, cy: number, now: number): void {
   const d = S.divers.get(S.myId);
   $('labels').classList.toggle('fog', !!S.fog);   // 名字是網頁文字，疊在畫布上面，不藏起來的話隔著霧還是看得到教練在哪
-  if (!S.fog) return;
-  drawFog();
-  if (!d || S.fog.clear <= 0) return;
+  drawFog(S.fog?.clear ?? null, now);
+  if (!S.fog || !d || S.fog.clear <= 0) return;
   const R = old(Math.round(d.rx) - cx, Math.round(d.ry) - diverLift(d) - cy - 5 * K);
   R(-10, -5, 20, 4, '#000'); R(-9, -4, 18 * S.fog.clear, 2, '#6fd3ff');
 }
@@ -503,6 +503,7 @@ export function drawGame(now: number, dt: number): void {
   for (let z = Math.floor((cx - o(200)) / ZONE); z <= Math.floor((cx + W + o(40)) / ZONE); z++) { const L = landmark(S.seed, z); if (L) { const x = L.x / K, y = L.y / K, w = L.w / K; if (x - ocx < LW0 + 20 && x + w - ocx > -20) lms.push({ ...L, x, y, w }); } }
   for (const L of lms) drawLandmark(L, false, ocx, ocy, t);
   blitLow(0, rx, ry, shore ? 0 : Math.max(0, FLOOR - ocy - TALLEST));   // 船潛的東西都在海床上，上面是空的（岸潛還有岸上的風景）
+  drawLitter(cx, cy);
 
   if (!coachStanding() && !S.fog) drawVision(cx, cy);   // 走進水裡、跨步入水的時候還沒開始看人；面鏡進水的人看不出他往哪邊看
   drawCreatures(cx, cy, t, now);
@@ -522,7 +523,7 @@ export function drawGame(now: number, dt: number): void {
   if (S.night) { openLow(2, W, H); drawNight(ocx, ocy, t); blitLow(2, rx, ry); }
   drawEffects(cx, cy, dt, now);
   if (S.ph < PH.BOAT && S.ph >= PH.BOTTOM && now > nextBubble) { nextBubble = now + 2200 + Math.random() * 1800; sfx.bubbles(); }   // 呼吸的泡泡聲
-  drawFlooded(cx, cy);
+  drawFlooded(cx, cy, now);
   drawLabels(dt);
   perf.ms = performance.now() - t0;
 }

@@ -13,6 +13,7 @@ import { updateHud, updateNetHud } from './client/hud.js';
 import { showScreen, menuMsg, updateTouchUI, showResultPage, initDexCard, initDexMore, showRules, editName, endEditName, inviteUrl, showInvite, showLook, openLooks } from './client/ui.js';
 import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, leaveRoom, initNet, rename, relook } from './client/net.js';
 import * as terrain from './terrain.js';
+import * as litter from './litter.js';
 import * as rules from './rules.js';
 import { Look } from './rules.js';
 import { SPECIES, SP } from './species.js';
@@ -119,4 +120,4 @@ if (invited.length === 4) {
 }
 
 // 給自動測試用
-(window as any).__dtg = { dpvMusicOn, creaturePos, S, NET, HOST, RES, terrain, rules, SPECIES, SP, addCreature, schoolAt, perf, view, holeNow, wading, coachWading, coachStanding };
+(window as any).__dtg = { dpvMusicOn, creaturePos, S, NET, HOST, RES, terrain, litter, rules, SPECIES, SP, addCreature, schoolAt, perf, view, holeNow, wading, coachWading, coachStanding };
