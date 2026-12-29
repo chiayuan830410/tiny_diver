@@ -1056,11 +1056,11 @@ try {
     check('放流：逆著游、順著游都是游速加上流速，畫面不會被拉來拉去', steady(up, u - way * V0) && steady(down, u + way * V0), JSON.stringify([up, down]));
     // 生物（規格 8.4「有海流的時候」）：在兩個人旁邊放跟著水漂的、頂著流的、面向水流的、不受影響的；加入的人看到的位置、朝哪邊都要跟房主那邊的一樣（只差網路的延遲）
     const KEYS = ['jelly', 'grey', 'firegoby', 'domino', 'anthias', 'grouper', 'cuda'];
-    await h.evaluate(([id, KEYS]) => {
+    await h.evaluate(([id, KEYS, way]) => {
       const g = __dtg.HOST.g, d = g.divers.get(id)!, W = __dtg.rules.PXM; d.x = g.coach.x = 0; d.y = 12 * W; g.cr = [];
-      KEYS.forEach((key, k) => { const x = (k - 3) * 2 * W, y = 18 * W, mv = __dtg.SPECIES[__dtg.SP[key]].move; __dtg.addCreature(g, key, x, y, mv === 'cruise' ? { cruise: { vx: 125, amp: 0, wf: 1, by: y }, vx: 125 } : mv === 'school' ? { vx: 1, home: { x, y, r: 0 } } : { home: { x, y, r: 0 } }); });
+      KEYS.forEach((key, k) => { const x = (k - 3) * 2 * W, y = 18 * W, mv = __dtg.SPECIES[__dtg.SP[key]].move; __dtg.addCreature(g, key, x, y, mv === 'cruise' ? { cruise: { vx: 125, amp: 0, wf: 1, by: y }, vx: 125 } : mv === 'school' ? { vx: -way, home: { x, y, r: 0 } } : { home: { x, y, r: 0 } }); });
       const log: number[][] = window.__trace = [], t0 = Date.now(), t = setInterval(() => { for (const c of g.cr) log.push([Date.now(), c.sp, c.x, c.y]); if (Date.now() - t0 > 3500) clearInterval(t); }, 10);
-    }, [pid, KEYS] as const);
+    }, [pid, KEYS, way] as const);   // 成群的一開始就朝迎流那邊：只放一隻，沒有同伴推，一開始朝哪邊就會一直往哪邊直直游。整群會不會轉過去，規則測試有測
     await p.waitForTimeout(600);
     await p.evaluate(() => { const log: number[][] = window.__trace = []; const look = (now: number): void => { if (window.__trace !== log) return; for (const v of __dtg.S.cr) { const [x, y] = __dtg.creaturePos(v, now); log.push([Date.now(), v.s[1], x, y, v.s[5]]); } requestAnimationFrame(look); }; requestAnimationFrame(look); });
     await p.waitForTimeout(2400); const [real, shown] = await Promise.all([h, p].map(q => q.evaluate(() => window.__trace!))); await p.evaluate(() => { window.__trace = undefined; }); await h.waitForTimeout(700);
