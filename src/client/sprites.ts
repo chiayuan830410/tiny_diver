@@ -106,8 +106,8 @@ export const shade = (hex: string, f: number) => '#' + [1, 3, 5].map(i => Math.r
 export type SwapPose = keyof typeof D.looks.short.swap;
 /** 潛水員和教練都有的姿勢：swim 游泳兩格、wave 站著揮手（在船上等）、ready 準備下水（從船上跨出去）；岸潛的（穿防滑鞋）：waveCarry 拿著蛙鞋揮手、walk 拿著蛙鞋走路四格、don 站著穿蛙鞋兩格 */
 export interface Person { swim: [Sprite, Sprite]; wave: Sprite; ready: Sprite; waveCarry: Sprite; walk: Sprite[]; don: Sprite[] }
-/** 潛水員另外有的：one 少一隻蛙鞋的游泳兩格、fin 掉了的蛙鞋、swap 換氣瓶（沒背氣瓶）、waveFull 背著滿的氣瓶揮手、hand 伸出去的手的顏色 */
-export interface Diver extends Person { one: [Sprite, Sprite]; fin: Sprite; swap: Record<SwapPose, Sprite>; waveFull: Sprite; hand: string }
+/** 潛水員另外有的：one 少一隻蛙鞋的游泳兩格、fin 掉了的蛙鞋（水裡的，跟腳上的一樣大）、finDex 圖鑑裡那張大的、swap 換氣瓶（沒背氣瓶）、waveFull 背著滿的氣瓶揮手、hand 伸出去的手的顏色 */
+export interface Diver extends Person { one: [Sprite, Sprite]; fin: Sprite; finDex: Sprite; swap: Record<SwapPose, Sprite>; waveFull: Sprite; hand: string }
 type Rows = readonly string[];
 interface PersonArt { swim: readonly [Rows, Rows]; wave: Rows; ready: Rows; waveCarry: Rows; walk: readonly Rows[]; don: readonly Rows[] }
 const person = (a: PersonArt, pal: Record<string, string>): Person => {
@@ -130,7 +130,7 @@ export const worn = (c: string): string => (c === '#ffb347' ? '#ff8a1c' : c);
 export const lookPal = (look: Look, c: string): Record<string, string> => ({ ...D.looks[look].pal, [D.suit[0]]: worn(c), [D.suit[1]]: shade(worn(c), 0.68) });
 const diver = (look: Look, c: string): Diver => {
   const a = D.looks[look], pal = lookPal(look, c), of = (rows: Rows): Sprite => sprite(rows, pal);
-  return { ...person(a, pal), one: [of(a.swimOne[0]), of(a.swimOne[1])], fin: of(a.fin), swap: { grip: of(a.swap.grip), back: of(a.swap.back), hold: of(a.swap.hold), down: of(a.swap.down) }, waveFull: of(a.waveFull), hand: pal[a.room.hand] };
+  return { ...person(a, pal), one: [of(a.swimOne[0]), of(a.swimOne[1])], fin: of(a.fin), finDex: of(a.finDex), swap: { grip: of(a.swap.grip), back: of(a.swap.back), hold: of(a.swap.hold), down: of(a.swap.down) }, waveFull: of(a.waveFull), hand: pal[a.room.hand] };
 };
 /** 用到才做，做過的留著：四個造型乘六個顏色，大部分的組合一局裡不會出現 */
 const divers = new Map<string, Diver>();

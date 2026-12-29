@@ -82,7 +82,7 @@ export const ART: Record<string, LookArt[]> = ${JSON.stringify(out)};
 // ---- 潛水員和教練
 const D = JSON.parse(readFileSync('tools/art/diver3.json', 'utf8')), ST = JSON.parse(readFileSync('tools/art/stand2.json', 'utf8')), WK = JSON.parse(readFileSync('tools/art/walk.json', 'utf8')), SW = JSON.parse(readFileSync('tools/art/tankswap.json', 'utf8'));
 const pose = (id: string): Rows => ST.options.find((q: { id: string }) => q.id === id).coachRows;
-const { note: _look, tank, crownAt, fin, looks } = JSON.parse(readFileSync('tools/art/looks.json', 'utf8'));
+const { note: _look, tank, crownAt, fin, finDex, looks } = JSON.parse(readFileSync('tools/art/looks.json', 'utf8'));
 /** 揮手的圖換成背著滿的氣瓶：滿的那一支蓋在原本那一支上面。被頭髮、手遮住的地方不蓋 */
 const withFull = (rows: Rows): Rows => rows.map((r, y) => [...r].map((c, x) => { const f = tank.full[y - tank.onBack[1]]?.[x - tank.onBack[0]] ?? '.', u = tank.used[y - tank.onBack[1]]?.[x - tank.onBack[0]]; return f !== '.' && c === u ? f : c; }).join(''));
 /** 游泳兩格裡，比較遠的那隻腳的蛙鞋在哪幾列（都在最左邊 FIN_W 格）：少一隻蛙鞋的圖就是拿掉這一塊，四個造型的腳都在同一個位置 */
@@ -104,8 +104,7 @@ for (const [id, L] of Object.entries(looks as Record<string, any>)) {   // 四�
   L.swimOne = L.swim.map(withoutFin);
   const [light, dark] = [L.swim[0][6][0], L.swim[0][9][0]];   // 這個造型的蛙鞋：近的那隻是亮的顏色、遠的那隻是暗的
   if (light === '.' || dark === '.') throw new Error(`${id}：游泳的圖腳的位置變了，找不到蛙鞋的顏色`);
-  L.fin = (fin as Rows).map(r => r.replace(/[bB]/g, c => (c === 'b' ? light : dark)));
-  check(id, 'fin', L.fin, L.pal);
+  for (const [k, rows] of [['fin', fin], ['finDex', finDex]] as [string, Rows][]) { L[k] = rows.map(r => r.replace(/[bB]/g, c => (c === 'b' ? light : dark))); check(id, k, L[k], L.pal); }
 }
 const diver = {
   suit: D.suitChars, looks,

@@ -154,7 +154,7 @@ function renderDex(thisGame: string[]): void {
 /** 圖鑑的一筆。pic：用到才畫；rows：有寫的就用這個，不用下載詳細資料 */
 interface DexEntry { no: number; name: string; fine: number; isProtected?: boolean; pic: () => Sprite; rows?: [string, string][] }
 /** 整本圖鑑，照編號排：000 是潛伴的蛙鞋，後面照物種清單的順序，暫時不出現的不佔編號 */
-const DEX = new Map<string, DexEntry>([[BUDDY_FIN.key, { ...BUDDY_FIN, pic: () => diverOf().fin }]]);
+const DEX = new Map<string, DexEntry>([[BUDDY_FIN.key, { ...BUDDY_FIN, pic: () => diverOf().finDex }]]);
 SPECIES.forEach((s, i) => { if (!s.parked) DEX.set(s.key, { no: DEX.size, name: s.name, fine: s.fine, isProtected: s.isProtected, pic: () => lookSprites(i, REPRESENTATIVE)[0] }); });   // 一張圖代表一種的地方都走這裡
 /** 圖鑑的一格：編號、圖、名字。圖最大放到 maxW × maxH */
 function dexCell(key: string, got: boolean, maxSc = 2, maxW = 50, maxH = 22): HTMLElement {
