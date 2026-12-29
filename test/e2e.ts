@@ -428,8 +428,13 @@ try {
   }
   // 再潛一支；客人直接關掉分頁，房主名單會把他移除
   await host.click('#btnAgain');
-  await guest.waitForSelector('#countN', { state: 'visible', timeout: 3000 });
-  check('再潛一支：回到房間倒數', await host.isVisible('#countN') && !(await guest.isVisible('#scrResult')));
+  await guest.waitForSelector('#scrLobby:not(.hidden)', { timeout: 3000 }); await host.waitForTimeout(1500);
+  check('再潛一支：大家先回到房間，沒有自己開始倒數', await host.isVisible('#btnStart') && !(await host.isVisible('#countN')) && !(await guest.isVisible('#scrResult')) && (await guest.textContent('#lobbyMsg')) === '等房主開始' && (await late2.textContent('#lobbyMsg')) === '等房主開始');
+  await guest.click('[data-do=name]'); await guest.fill('#lobbyList input', '換名'); await guest.click('#lobbyList form button');
+  await host.click('[data-do=look]'); await host.click('#lookList [data-look=pony]');
+  check('再潛一支回到房間：可以改名、換造型，大家都看得到', await late2.waitForFunction(() => __dtg.S.roster.some(p => p.name === '換名') && __dtg.S.roster.some(p => p.host && p.look === 'pony'), null, { timeout: 5000 }).then(() => true, () => false));
+  await host.click('#btnStart'); await guest.waitForSelector('#countN', { state: 'visible', timeout: 3000 });
+  check('　房主按開始下潛才倒數', await host.isVisible('#countN'));
   await guest.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
   check('再潛一支：兩邊都重新開始，結算時加入的人也一起', await host.evaluate(() => __dtg.HOST.g.divers.size) === 3);
   await late2.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
@@ -500,6 +505,9 @@ try {
       }, pts);
       check(`岸上的東西都站在沙面上（${slope}的沙灘）`, !wrong.length, wrong.join('、'));
     }
+    // 單機的再潛一支（規格第 10 節「再玩」）：不回房間，直接開下一局
+    await p.evaluate(() => { __dtg.HOST.g.over = true; }); await p.waitForSelector('#scrResult:not(.hidden)', { timeout: 20000 }); await p.click('#btnAgain');
+    check('單機的再潛一支：直接下水，不回房間', await p.evaluate(() => __dtg.S.on && !!__dtg.HOST.g && __dtg.S.cd === 0) && !(await p.isVisible('#scrLobby')));
     await p.context().close();
   }
   // ---- 岸潛走進水裡（規格 3b）：房主和客人的畫面上，兩個人都是排隊 → 走 → 穿蛙鞋 → 游，走路四格都有輪到 ----
@@ -651,13 +659,13 @@ try {
     check('結算：斷線沒回來的人照常列入，分數是斷線前的，名字旁寫「斷線」', (await rows())[0].includes('回來客（斷線）') && (await rows())[0].includes('45.6萬'), JSON.stringify(await rows()));
     await join(g2);
     check('結算時再按一次加入：直接看到這一局的結算，有自己的成績', await g2.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 }).then(() => true, () => false) && (await g2.textContent('#resList'))!.includes('回來客（斷線）（你）') && await id(g2) === mine, (await g2.textContent('#resList'))!);
-    await h.click('#btnAgain');
+    await h.click('#btnAgain'); await h.click('#btnStart');
     check('　下一支一起潛', await inSea(g2) && await h.evaluate(who => __dtg.HOST.g.divers.has(who), mine));
     await g2.goto('about:blank'); await away(mine, true); await finish();
-    const kept = (await people()).includes(mine); await h.click('#btnAgain'); await h.waitForSelector('#countN', { state: 'visible', timeout: 5000 });
+    const kept = (await people()).includes(mine); await h.click('#btnAgain'); await h.click('#btnStart'); await h.waitForSelector('#countN', { state: 'visible', timeout: 5000 });
     check('下一支開始前還沒回來：這時才空出位子', kept && !(await people()).includes(mine), await people());
     await h.waitForFunction(() => __dtg.S.on, null, { timeout: 9000 }); await finish(); await join(g2); await g2.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
-    await h.click('#btnAgain'); await inSea(g2); await finish(); await g2.waitForSelector('#scrResult:not(.hidden)', { timeout: 20000 }); await g2.click('#btnLeave2');
+    await h.click('#btnAgain'); await h.click('#btnStart'); await inSea(g2); await finish(); await g2.waitForSelector('#scrResult:not(.hidden)', { timeout: 20000 }); await g2.click('#btnLeave2');
     check('結算時自己按「離開」：位子馬上空出來，不寫斷線', await h.waitForFunction(() => __dtg.S.roster.length === 1, null, { timeout: 5000 }).then(() => true, () => false) && (await g2.textContent('#menuMsg')) === '', await people());
     for (const p of [h, g]) await p.context().close();
   }
@@ -929,12 +937,13 @@ try {
     await p.waitForFunction(() => __dtg.S.divers.size === 2 && [...__dtg.S.divers.values()].every(d => d.state === 0), null, { timeout: 25000 });
     /** 停在海底，兩個人在一個寶特瓶上面、旁邊沒有別的可以碰到；教練在旁邊正看著他們 */
     const pet = await h.evaluate(([BOTTOM, a, b]) => {
-      const g = __dtg.HOST.g, A = g.divers.get(a as string)!, B = g.divers.get(b as string)!, all = __dtg.litter.litterIn(g.seed, 600, 60000), l = all.find(l => l.item.key === 'litterpet' && !__dtg.terrain.lmAt(g.seed, l.x) && (all.every(q => q === l || Math.abs(q.x - l.x) > 160)
+      const g = __dtg.HOST.g; g.seed = 315;   // 固定地圖：隨機的地圖大約二十局有一局找不到旁邊沒有東西的寶特瓶
+      const A = g.divers.get(a as string)!, B = g.divers.get(b as string)!, all = __dtg.litter.litterIn(g.seed, 600, 60000), l = all.find(l => l.item.key === 'litterpet' && !__dtg.terrain.lmAt(g.seed, l.x) && (all.every(q => q === l || Math.abs(q.x - l.x) > 160)
         && all.every(q => ![[l.x - 250, l.y - 200], [l.x - 300, l.y - 230]].some(([x, y]) => __dtg.litter.touches(x, y, q)))))!;   // 房主停的地方、教練那裡（結算前兩個人都搬過去）也不能碰到別的垃圾：掛在高處的釣魚線、塑膠袋、披著的網碰得到，房主會多解鎖一樣（2000 張地圖有 26 張）
       g.noSpawn = true; g.cr = []; g.ph = BOTTOM as number; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9;
       A.x = l.x - 250; A.y = B.y = l.y - 200; B.x = l.x; g.coach.x = l.x - 300; g.coach.y = l.y - 230; g.coach.st = 2; g.coach.dir = -1; return { id: l.id, x: l.x, y: l.y };
     }, [PH.BOTTOM, hid, pid] as const);
-    await p.waitForFunction(([id, x]) => { const d = __dtg.S.divers.get(id as string)!; return Math.abs(d.rx - (x as number)) < 5; }, [pid, pet.x] as const, { timeout: 5000 });
+    await p.waitForFunction(([id, x]) => { const d = __dtg.S.divers.get(id as string)!; return __dtg.S.seed === 315 && Math.abs(d.rx - (x as number)) < 5; }, [pid, pet.x] as const, { timeout: 5000 });
     const list = (q: typeof h) => q.evaluate(x => JSON.stringify(__dtg.litter.litterIn(__dtg.S.seed, x - 3000, x + 3000).map(l => [l.id, l.item.key, l.x, l.y, l.flip])), pet.x), [la, lb] = [await list(h), await list(p)];
     check('海底垃圾：兩邊算出來的垃圾一模一樣', la === lb && JSON.parse(la).length > 5, la.slice(0, 200) + ' / ' + lb.slice(0, 200));
     /** 畫面上那個寶特瓶的標籤（藍色）有幾點 */
@@ -1060,11 +1069,11 @@ try {
     check('放流：逆著游、順著游都是游速加上流速，畫面不會被拉來拉去', steady(up, u - way * V0) && steady(down, u + way * V0), JSON.stringify([up, down]));
     // 生物（規格 8.4「有海流的時候」）：在兩個人旁邊放跟著水漂的、頂著流的、面向水流的、不受影響的；加入的人看到的位置、朝哪邊都要跟房主那邊的一樣（只差網路的延遲）
     const KEYS = ['jelly', 'grey', 'firegoby', 'domino', 'anthias', 'grouper', 'cuda'];
-    await h.evaluate(([id, KEYS]) => {
+    await h.evaluate(([id, KEYS, way]) => {
       const g = __dtg.HOST.g, d = g.divers.get(id)!, W = __dtg.rules.PXM; d.x = g.coach.x = 0; d.y = 12 * W; g.cr = [];
-      KEYS.forEach((key, k) => { const x = (k - 3) * 2 * W, y = 18 * W, mv = __dtg.SPECIES[__dtg.SP[key]].move; __dtg.addCreature(g, key, x, y, mv === 'cruise' ? { cruise: { vx: 125, amp: 0, wf: 1, by: y }, vx: 125 } : mv === 'school' ? { vx: 1, home: { x, y, r: 0 } } : { home: { x, y, r: 0 } }); });
+      KEYS.forEach((key, k) => { const x = (k - 3) * 2 * W, y = 18 * W, mv = __dtg.SPECIES[__dtg.SP[key]].move; __dtg.addCreature(g, key, x, y, mv === 'cruise' ? { cruise: { vx: 125, amp: 0, wf: 1, by: y }, vx: 125 } : mv === 'school' ? { vx: -way, home: { x, y, r: 0 } } : { home: { x, y, r: 0 } }); });
       const log: number[][] = window.__trace = [], t0 = Date.now(), t = setInterval(() => { for (const c of g.cr) log.push([Date.now(), c.sp, c.x, c.y]); if (Date.now() - t0 > 3500) clearInterval(t); }, 10);
-    }, [pid, KEYS] as const);
+    }, [pid, KEYS, way] as const);   // 成群的一開始就朝迎流那邊：只放一隻，沒有同伴推，一開始朝哪邊就會一直往哪邊直直游。整群會不會轉過去，規則測試有測
     await p.waitForTimeout(600);
     await p.evaluate(() => { const log: number[][] = window.__trace = []; const look = (now: number): void => { if (window.__trace !== log) return; for (const v of __dtg.S.cr) { const [x, y] = __dtg.creaturePos(v, now); log.push([Date.now(), v.s[1], x, y, v.s[5]]); } requestAnimationFrame(look); }; requestAnimationFrame(look); });
     await p.waitForTimeout(2400); const [real, shown] = await Promise.all([h, p].map(q => q.evaluate(() => window.__trace!))); await p.evaluate(() => { window.__trace = undefined; }); await h.waitForTimeout(700);

@@ -213,11 +213,16 @@ export function soloRoom(): void {
   closeNet(); openRoom(); NET.solo = true;
   startGame();   // 單機不倒數
 }
-/** 房主按開始（或再潛一支）：大家的房間畫面一起倒數，數完才開始 */
+/** 房主按「再潛一支」：大家從結算回到房間，可以改名、換造型，等房主按開始 */
+export function backToRoom(): void {
+  if (HOST.cd || HOST.g) return;
+  HOST.res = null; RES.on = false;   // 收起結算；名單送出去時，加入的人看到房主不在結算了，也跟著回房間
+  for (const p of S.roster.filter(q => q.off)) { const c = connOf(p.id); if (c) dropConn(c); else removePlayer(p.id); }   // 上一支斷線、到現在還沒回來的：空出位子
+  sendLobby();
+}
+/** 房主按開始：大家的房間畫面一起倒數，數完才開始 */
 export function hostStart(): void {
   if (HOST.cd || HOST.g) return;   // 已經在倒數或在玩了
-  HOST.res = null;
-  for (const p of S.roster.filter(q => q.off)) { const c = connOf(p.id); if (c) dropConn(c); else removePlayer(p.id); }   // 上一支斷線、到現在還沒回來的：空出位子
   const count = (n: number): void => {
     if (n <= 0) { HOST.cd = 0; startGame(); return; }
     broadcast({ t: 'cd', n, players: S.roster });
@@ -310,7 +315,7 @@ export function joinRoom(code: string): void {
       if (!m || typeof m !== 'object') return;
       if (m.t === 'lobby') {
         ok = true; clearTimeout(timeout); lastRoom(m.code); S.roster = m.players; S.myId = m.you; NET.code = m.code;
-        if (RES.on) showJoined();
+        if (RES.on && m.res) showJoined();
         else if (!S.on) { showLobby(NET.code, false); waitMsg(m.busy ? '這一局快結束了，下一支一起潛' : m.res ? '大家在看結算，等房主開下一局' : '等房主開始'); }
       }
       else if (m.t === 'cd') { S.roster = m.players; showCount(m.n, NET.code, false); }
