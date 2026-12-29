@@ -1715,6 +1715,17 @@ test('放流：頭上是礁棚、岩拱、沉船的時候打浮力袋，教練�
   }
   assert.ok(n >= 30, String(n));
 }));
+test('船潛（沒有海流）：頭上是礁棚、岩拱、沉船的時候打浮力袋，教練也先游出來再上升，不穿過屋頂（規格 3 階段 2）', wild(() => {
+  let n = 0;
+  for (const way of [1, -1]) for (let seed = 501; seed <= 560; seed++) for (let z = 1; z <= 2; z++) {
+    const L = landmark(seed, z * way); if (!L || !['cave', 'reef', 'wreck'].includes(L.type)) continue;
+    const g = driftGame(0, way, seed), c = g.coach; g.ph = PH.BOTTOM; g.tl = 0.01; me(g).lock = 0; c.x = L.x + (L.type === 'reef' ? o(90) : L.w / 2); c.y = L.y - o(L.type === 'wreck' ? 15 : 10);
+    if (coachInRock(g) || !solidAt(seed, c.x, c.y - o(20), R.COACH_HW, R.COACH_HH)) continue;
+    n++; const t0 = g.time; while (g.ph < PH.STOP && g.time < t0 + 60) { beside(g, me(g)); stepGame(g, DT); g.ev = []; assert.ok(!coachInRock(g), `種子 ${seed} 的 ${L.type} 往 ${way}`); }
+    assert.equal(g.ph, PH.STOP, `種子 ${seed} 的 ${L.type} 往 ${way}：${c.x - L.x} ${c.y}`);
+  }
+  assert.ok(n >= 30, String(n));
+}));
 test('放流：斷線的人一路跟在教練旁邊，教練停下來也不會被沖走；被拖著的整串跟著教練漂；途中才來的人跳在教練正上方，一樣快會合（規格 3、3a「放流」、6）', wild(() => {
   for (const way of [1, -1]) for (const kn of [0.5, 1]) for (const seed of [507, 521, 533]) {
     const g = driftGame(kn, way, seed, 3), [a, b, on] = [...g.divers.values()], why = `種子 ${seed}、${kn} 節`; let lone = 0, worst = 0;
