@@ -1,10 +1,11 @@
 // 跨步入水時掉的裝備（規格 3a）共用的規則：掉不掉、誰掉、往下沉、撿起來、交給他。每一樣掉了會怎樣寫在自己的檔（fin.ts、belt.ts）。
 import { DIVER_HW, HAND_THICK, TOUCH_PAD } from '../rules.js';
 import { Item } from '../items.js';
-import { groundY, lineBlocked } from '../terrain.js';
+import { groundY, lineBlocked, solidAt } from '../terrain.js';
 import { clamp, seedRoll, r1 } from '../util.js';
 import { Game, Diver, LostGear } from './types.js';
 import { handSpan } from './move.js';
+import { currentAt } from './current.js';
 
 /** 一樣會掉的裝備。slot：記在 Game 的哪一格；item：圖鑑的哪一筆；rule：可調的數字（rules.ts）；
  *  dice：掉不掉、誰掉各用種子算一次，兩次各是 [乘多少, 加多少]，每一樣要不同，機率才不會互相影響；
@@ -59,5 +60,11 @@ export function stepGear(G: Gear, g: Game, dt: number): void {
     if (owner && Math.hypot(by.x - owner.x, by.y - owner.y) <= R.give) putOn(G, g, by);
     return;
   }
-  l.y = Math.min(l.y + R.sink * dt, groundY(g.seed, l.x) - R.hh);
+  if (!g.current) { l.y = Math.min(l.y + R.sink * dt, groundY(g.seed, l.x) - R.hh); return; }
+  if (l.rest) return;
+  // 有海流：還在水裡往下沉的時候跟人一樣被帶著走，沉到底（沙地、礁石或大地形上面）就停住不再動（2026-12-30 Ken）；撞到礁石就貼著它往下
+  const nx = l.x + currentAt(g.seed, g.current, l.x, l.y) * dt;
+  if (!solidAt(g.seed, nx, l.y, R.hw, R.hh)) l.x = nx;
+  const ny = Math.min(l.y + R.sink * dt, groundY(g.seed, l.x) - R.hh);
+  if (ny <= l.y || solidAt(g.seed, l.x, ny, R.hw, R.hh)) l.rest = true; else l.y = ny;
 }

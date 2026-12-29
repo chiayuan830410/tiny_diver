@@ -1726,6 +1726,22 @@ test('船潛（沒有海流）：頭上是礁棚、岩拱、沉船的時候打�
   }
   assert.ok(n >= 30, String(n));
 }));
+test('放流：掉的蛙鞋、配重帶在水裡往下沉的時候被流帶著走，沉到海底就停住不再動；沒有海流的局直直沉（規格 3a「放流」）', wild(() => {
+  for (const [fin, belt] of [[true, false], [false, true]]) for (const kn of [0, 0.5, 1]) for (const way of [1, -1]) for (const seed of [507, 521, 533]) {
+    const g = newGearGame(fin, belt, [{ id: 'P0', name: 'p', ci: 0 }], seed, false, way); g.noSpawn = true; g.current = Math.round(kn * KNOT) * way || undefined;
+    const gear = () => (fin ? g.fin : g.belt)!, rule = fin ? R.LOST_FIN : R.LOST_BELT, why = `${fin ? '蛙鞋' : '配重帶'} ${kn} 節 往 ${way} 種子 ${seed}`;
+    while (gear().at === undefined && g.time < 20) { stepGame(g, DT); g.ev = []; }
+    const x0 = gear().x; let landed = -1, xl = 0;
+    while (g.time < gear().at! + 40) {
+      const { y } = gear(); beside(g, me(g)); me(g).y = 0; stepGame(g, DT); g.ev = [];   // 人留在水面，不去撿
+      assert.ok(!solidAt(seed, gear().x, gear().y, rule.hw, rule.hh - 1), why + '：不會進石頭');
+      if (landed < 0 && gear().y === y) { landed = g.time; xl = gear().x; }
+      if (landed >= 0) assert.deepEqual([gear().x, gear().y], [xl, y], why + '：沉到底就不動了');
+    }
+    assert.ok(landed > 0, why + '：沉到底了');
+    if (!kn) assert.equal(xl, x0, why + '：沒有海流直直沉'); else assert.ok((xl - x0) * way > 0.3 * kn * KNOT * (landed - gear().at!) * 0.5, why + `：被帶了 ${Math.round((xl - x0) * way)} 像素`);
+  }
+}));
 test('放流：斷線的人一路跟在教練旁邊，教練停下來也不會被沖走；被拖著的整串跟著教練漂；途中才來的人跳在教練正上方，一樣快會合（規格 3、3a「放流」、6）', wild(() => {
   for (const way of [1, -1]) for (const kn of [0.5, 1]) for (const seed of [507, 521, 533]) {
     const g = driftGame(kn, way, seed, 3), [a, b, on] = [...g.divers.values()], why = `種子 ${seed}、${kn} 節`; let lone = 0, worst = 0;

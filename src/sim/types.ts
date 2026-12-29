@@ -176,7 +176,7 @@ export interface Ink { x: number; y: number; born: number }
 export interface LateBoat { x: number; x0: number; to: number; t: number; idle: number }
 
 /** 這一局會掉的裝備：一隻蛙鞋、一條配重帶（sim/gear.ts）。owner：誰的；at：遊戲時間第幾秒掉的（沒有就是還穿在身上）；x、y：在哪裡；by：撿起來拿著的人 */
-export interface LostGear { owner: string; at?: number; x: number; y: number; by?: string }
+export interface LostGear { owner: string; at?: number; x: number; y: number; by?: string; rest?: boolean }   // rest：有海流的局沉到底、停住了（gear.ts）
 
 /** 會進水的面鏡（sim/mask.ts）。at：海底階段第幾秒進水；clear：已經停著排幾秒了（沒有就是還沒進水） */
 export interface Mask { at: number; clear?: number }
