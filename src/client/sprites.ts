@@ -1,6 +1,6 @@
 // 把用字串畫的圖轉成小畫布（左右各一張）。畫布是「一格一個像素」的大小，畫到畫面上時再放大（生物、潛水員是 ART_CELL 倍），不存放大後的圖：大翅鯨放大後一張要兩百萬個像素。
 import { SPECIES, Undulate, Swimming } from '../species.js';
-import { COLORS, LOOKS, Look, WADE_ART, SEA_ART } from '../rules.js';
+import { COLORS, LOOKS, Look, WADE_ART, SEA_ART, MASK_LOOK } from '../rules.js';
 import { SEA_COLORS } from './seascape.js';
 import { DIVER_ART as D } from './diverart.js';
 import { BOAT_ART } from './boatart.js';
@@ -106,8 +106,8 @@ export const shade = (hex: string, f: number) => '#' + [1, 3, 5].map(i => Math.r
 export type SwapPose = keyof typeof D.looks.short.swap;
 /** 潛水員和教練都有的姿勢：swim 游泳兩格、wave 站著揮手（在船上等）、ready 準備下水（從船上跨出去）；岸潛的（穿防滑鞋）：waveCarry 拿著蛙鞋揮手、walk 拿著蛙鞋走路四格、don 站著穿蛙鞋兩格 */
 export interface Person { swim: [Sprite, Sprite]; wave: Sprite; ready: Sprite; waveCarry: Sprite; walk: Sprite[]; don: Sprite[] }
-/** 潛水員另外有的：one 少一隻蛙鞋的游泳兩格、fin 掉了的蛙鞋（水裡的，跟腳上的一樣大）、finDex 圖鑑裡那張大的、swap 換氣瓶（沒背氣瓶）、waveFull 背著滿的氣瓶揮手、tank 換氣瓶時單獨畫的氣瓶（用完的、滿的；跟背在圖上的同一個調色盤，顏色才會一樣）、hand 伸出去的手的顏色 */
-export interface Diver extends Person { one: [Sprite, Sprite]; fin: Sprite; finDex: Sprite; swap: Record<SwapPose, Sprite>; waveFull: Sprite; tank: Record<'used' | 'full', Sprite>; hand: string }
+/** 潛水員另外有的：one 少一隻蛙鞋的游泳兩格、foggy 面鏡進水時的 swim 和 one、fin 掉了的蛙鞋（水裡的，跟腳上的一樣大）、finDex 圖鑑裡那張大的、swap 換氣瓶（沒背氣瓶）、waveFull 背著滿的氣瓶揮手、tank 換氣瓶時單獨畫的氣瓶（用完的、滿的；跟背在圖上的同一個調色盤，顏色才會一樣）、hand 伸出去的手的顏色 */
+export interface Diver extends Person { one: [Sprite, Sprite]; foggy: Record<'swim' | 'one', [Sprite, Sprite]>; fin: Sprite; finDex: Sprite; swap: Record<SwapPose, Sprite>; waveFull: Sprite; tank: Record<'used' | 'full', Sprite>; hand: string }
 type Rows = readonly string[];
 interface PersonArt { swim: readonly [Rows, Rows]; wave: Rows; ready: Rows; waveCarry: Rows; walk: readonly Rows[]; don: readonly Rows[] }
 const person = (a: PersonArt, pal: Record<string, string>): Person => {
@@ -130,7 +130,12 @@ export const worn = (c: string): string => (c === '#ffb347' ? '#ff8a1c' : c);
 export const lookPal = (look: Look, c: string): Record<string, string> => ({ ...D.looks[look].pal, [D.suit[0]]: worn(c), [D.suit[1]]: shade(worn(c), 0.68) });
 const diver = (look: Look, c: string): Diver => {
   const a = D.looks[look], pal = lookPal(look, c), of = (rows: Rows): Sprite => sprite(rows, pal);
-  return { ...person(a, pal), one: [of(a.swimOne[0]), of(a.swimOne[1])], fin: of(a.fin), finDex: of(a.finDex), swap: { grip: of(a.swap.grip), back: of(a.swap.back), hold: of(a.swap.hold), down: of(a.swap.down) }, waveFull: of(a.waveFull), tank: { used: of(D.tank.used), full: of(D.tank.full) }, hand: pal[a.room.hand] };
+  return { ...person(a, pal), one: [of(a.swimOne[0]), of(a.swimOne[1])], foggy: { swim: foggy(a.swim, pal), one: foggy(a.swimOne, pal) }, fin: of(a.fin), finDex: of(a.finDex), swap: { grip: of(a.swap.grip), back: of(a.swap.back), hold: of(a.swap.hold), down: of(a.swap.down) }, waveFull: of(a.waveFull), tank: { used: of(D.tank.used), full: of(D.tank.full) }, hand: pal[a.room.hand] };
+};
+/** 面鏡進水的樣子：鏡片（m）換成霧的顏色；夾在鏡片中間的 k 是眼睛，隔著霧看不到，也換成鏡片。只有游泳的圖要：在甲板上不會進水 */
+const foggy = ([a, b]: readonly [Rows, Rows], pal: Record<string, string>): [Sprite, Sprite] => {
+  const of = (rows: Rows): Sprite => sprite(rows.map(r => r.replace(/([mw])k(?=m)/g, '$1m')), { ...pal, m: MASK_LOOK.lens });
+  return [of(a), of(b)];
 };
 /** 用到才做，做過的留著：四個造型乘六個顏色，大部分的組合一局裡不會出現 */
 const divers = new Map<string, Diver>();

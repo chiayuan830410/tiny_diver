@@ -7,11 +7,12 @@ import { chasing } from './coach.js';
 import { Game, Creature, Diver, GEvent, LostGear, PH } from './types.js';
 import { facing } from './creatures.js';
 import { reachExt } from './touch.js';
+import { maskState } from './mask.js';
 
 /** 生物在畫面上的樣子 */
 export const LOOK = { NORMAL: 0, HIDE: 1, UP: 2, WARN: 3, CHARGE: 4, GRAZE: 5, PUFF: 6, LEAP: 7, CLEAN: 8, SLEEP: 9 } as const;
 
-export type DiverSnap = [id: string, x: number, y: number, score: number, charge: number, state: number /* 0 正常、1 僵住、2 入水中、3 被教練拖著 */, face: number, reach: number, dpv: number, auto?: 1 | 2 /* 不是玩家在操作：1 斷線了、2 途中才來正要去會合 */];
+export type DiverSnap = [id: string, x: number, y: number, score: number, charge: number, state: number /* 0 正常、1 僵住、2 入水中、3 被教練拖著 */, face: number, reach: number, dpv: number, auto?: 0 | 1 | 2 /* 不是玩家在操作：1 斷線了、2 途中才來正要去會合 */, mask?: 1 | 2 /* 面鏡：1 進水了、2 正在排水 */];
 /** look：現在的狀態（LOOK）；form：牠是這一種的哪個樣子（species.ts 的 looks 的索引，每個玩家看到的都一樣）。
  *  後面三個只有身體有姿勢時才有：斜幾度、翻面、彎多少（都 ×100；見 sim/surfacing.ts 的 tripPose） */
 export type CreatureSnap = [id: number, sp: number, x: number, y: number, look: number, dir: number, form: number, tilt?: number, squash?: number, bend?: number];
@@ -64,6 +65,11 @@ function netRows(g: Game): Partial<Snap> {
   const n = [...g.divers.values()].filter(d => d.net).map(d => [d.id, Math.round(d.net!.done / LITTER.net.free * 100) / 100, d.net!.help] as [string, number, number]);
   return n.length ? { tg: n } : {};
 }
+/** 每個潛水員那一列最後面、平常不送的兩格（DiverSnap 的 auto、mask）。舊的網頁不讀後面那一格 */
+function tail(d: Diver): number[] {
+  const auto = d.off ? 1 : d.late ? 2 : 0, mask = maskState(d);
+  return mask ? [auto, mask] : auto ? [auto] : [];
+}
 /** 所有人共用的部分（會把累積的事件清掉） */
 export function makeSnap(g: Game): Snap {
   const c = g.coach;
@@ -74,7 +80,7 @@ export function makeSnap(g: Game): Snap {
     d: [...g.divers.values()].map(d => [
       d.id, px(d.x), px(d.y), d.score, Math.round(d.ch * 100) / 100,
       d.lock > 0 ? 2 : d.tow ? 3 : d.net ? 4 : d.stun > 0 ? 1 : 0, d.face, d.rt > 0 ? r1(reachExt(d.rt) * d.rl) : 0, d.dpv > 0 && !d.tow && !d.off ? Math.ceil(d.dpv) : 0,   // 被教練拖著、斷線了：水推收起來
-      ...(d.off ? [1] : d.late ? [2] : []),
+      ...tail(d),
     ] as DiverSnap),
     ev: g.ev, cr: [], ...(g.boat && { b: px(g.boat.x) }),
     ...(g.fin?.at !== undefined && { f: gearRow(g.fin) }), ...(g.belt?.at !== undefined && { w: gearRow(g.belt) }), ...(g.current && { u: g.current }), ...netRows(g),
@@ -102,7 +108,7 @@ export function onScreen(d: { x: number; y: number }, o: Creature, v: ViewSize):
   const [camX, camY] = camera(d, v.w, v.h), vh = o.trip ? Math.max(o.vw, o.vh) : o.vh;   // 換氣、跳的時候身體會斜：直的方向也可能有一整個身長
   return o.x + o.vw > camX - NET_MARGIN && o.x - o.vw < camX + v.w + NET_MARGIN && o.y + vh > camY - NET_MARGIN && o.y - vh < camY + v.h + NET_MARGIN;
 }
-/** 自己才需要知道的：面鏡進水了沒 */
+/** 自己才需要知道的：面鏡排水排到幾成 */
 const own = (d: Diver | undefined): Partial<Snap> => (d?.mask?.clear === undefined ? {} : { m: Math.round(d.mask.clear / MASK_FLOOD.clear * 100) / 100 });
 /** 每個玩家只收自己周圍的生物（完整的；房主自己的畫面用這個） */
 export function snapFor(g: Game, base: Snap, id: string): Snap {

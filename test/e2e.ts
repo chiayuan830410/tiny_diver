@@ -1052,9 +1052,11 @@ try {
       await p.keyboard.down('Space'); await p.waitForTimeout(600); const there = await h.evaluate(id => __dtg.HOST.g.divers.get(id)!.ch, pid); await p.keyboard.up('Space'); return { here: await seen, there };
     };
     const swimming = await press(); check('面鏡進水：霧霧的還是可以邊游邊蓄力', swimming.here > 0.3 && swimming.there > 0.3 && await p.evaluate(() => !!__dtg.S.fog), JSON.stringify(swimming));
+    check('面鏡進水：潛伴看得出他的面鏡進水了（鏡片起霧）', await h.evaluate(id => __dtg.S.divers.get(id)!.mask === 1, pid));
     const takes = (secs: number) => h.evaluate(s => { __dtg.rules.MASK_FLOOD.clear = s; }, secs);
     await takes(60); await p.keyboard.up('KeyA'); await p.waitForFunction(() => __dtg.S.fog && __dtg.S.fog.clear > 0, null, { timeout: 5000 });   // 先改成要排 60 秒：機器再慢，看完「按摸沒有反應」之前都不會排完
     const said = await p.waitForFunction(() => document.getElementById('banner')!.textContent === '面鏡排水中，先不要動，也不能摸', null, { timeout: 5000 }).then(() => true, () => false), clearing = await press();
+    check('面鏡進水：他排水的時候，潛伴看得到他的面鏡在冒泡泡', await h.waitForFunction(id => __dtg.S.divers.get(id)!.mask === 2, pid, { timeout: 5000 }).then(() => true, () => false)); await h.screenshot({ path: '/tmp/e2e_mask_buddy.png' });
     check('面鏡進水：停下來就在排水，按「摸」兩邊都沒有反應，也不會打斷；提示換一句', said && clearing.here === 0 && clearing.there === 0 && await p.evaluate(() => __dtg.S.fog!.clear > 0), JSON.stringify({ said, clearing }));
     /** 左邊中間、下面中間（鼻子）多亮：看有沒有面鏡框 */
     const lens = () => p.evaluate(() => new Promise<{ left: number; nose: number }>(done => requestAnimationFrame(() => {
