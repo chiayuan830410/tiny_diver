@@ -16,6 +16,7 @@ import { ROOF_GAP, SCHOOL_HOME_R, SURFACE_Y, LEAP_Y, LEAP_WITH_R, SCARE_T, ESCOR
 import { clamp, randIn, rnd, useRng } from '../util.js';
 import { Game, Creature, Diver, PH } from './types.js';
 import { tryMove, tooShallow, depthBand, bodyRoom } from './creatures.js';
+import { upstream } from './station.js';
 import { leapNow, leapOnTimer } from './surfacing.js';
 
 const FLOW_X = F.flowX;
@@ -76,9 +77,9 @@ export function stepSchools(g: Game, active: Creature[], divers: Diver[], dt: nu
     }
     // 4. 想移動的程度：受同伴影響、慢慢回到這種魚平常的程度、再加一點隨機
     //    「平常的程度」會跟著海流變：流強的時候頂流往前游，流弱的時候留在原地繞
-    const want = clamp(P.urge + (flow(g, c.x) - 0.5) * 0.8, 0, 1);
+    const up = upstream(g, c), want = clamp(P.urge + ((up ? 1 : flow(g, c.x)) - 0.5) * 0.8, 0, 1);   // 有海流的局，會面向水流的魚看真的海流，不看假的
     du[i] = ((cnt ? sumU / cnt - c.urge : 0) * 1.5 + (want - c.urge) * 0.5 + (rnd() - 0.5) * 0.7) * dt * turns;
-    fx += TRAVEL_DIR * P.travel * c.urge;
+    fx += (up || TRAVEL_DIR) * P.travel * c.urge;
     // 8. 水裡有飼料（安全停留時教練灑的）：聞到的魚會游過去搶，這時候比較不怕人
     let fear = P.fear;
     if (P.escort) {   // 貼著最近的大型生物游；escort 是 true 的也跟潛水員，跟著時不怕人

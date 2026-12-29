@@ -12,7 +12,7 @@ import type { Litter } from '../src/litter.js';
 // 網址是執行時才組出來的，TypeScript 不知道是哪個檔案，所以標明型別來自同名的 src/
 const V = '?v=' + JSON.parse(readFileSync(new URL('../dist/js/version.json', import.meta.url), 'utf8')).version;
 const { newGame, stepGame, randomWay } = await import('../dist/js/sim/game.js' + V) as typeof import('../src/sim/game.js');
-const { addCreature, onTouched, hurt, depthFit, restY } = await import('../dist/js/sim/creatures.js' + V) as typeof import('../src/sim/creatures.js');
+const { addCreature, onTouched, hurt, depthFit, restY, facing, startFlee } = await import('../dist/js/sim/creatures.js' + V) as typeof import('../src/sim/creatures.js');
 const { schoolAt: school0, spawnCell, zoneSchools, screenSchools, feedArrivals } = await import('../dist/js/sim/spawn.js' + V) as typeof import('../src/sim/spawn.js');
 const { coachSees, coachDist, chaseMult, coachGo } = await import('../dist/js/sim/coach.js' + V) as typeof import('../src/sim/coach.js');
 const { results } = await import('../dist/js/sim/dive.js' + V) as typeof import('../src/sim/dive.js');
@@ -23,6 +23,7 @@ const { rollBelt, beltless, stepBelt } = await import('../dist/js/sim/belt.js' +
 const { rollMask } = await import('../dist/js/sim/mask.js' + V) as typeof import('../src/sim/mask.js');
 const { rollCurrent, currentAt, bedFactor, leeCut } = await import('../dist/js/sim/current.js' + V) as typeof import('../src/sim/current.js');
 const { litterIn, litterAt, touches, perSlot } = await import('../dist/js/litter.js' + V) as typeof import('../src/litter.js');
+const { eelLow } = await import('../dist/js/sim/station.js' + V) as typeof import('../src/sim/station.js');
 const { stepLitter } = await import('../dist/js/sim/litter.js' + V) as typeof import('../src/sim/litter.js');
 const { BUDDY_FIN, WEIGHT_BELT, ITEMS, LITTER_ITEMS, dexNum } = await import('../dist/js/items.js' + V) as typeof import('../src/items.js');
 const { diverSpeed, diverRise } = await import('../dist/js/sim/move.js' + V) as typeof import('../src/sim/move.js');
@@ -1742,6 +1743,150 @@ test('放流：有人離太遠，教練照樣追得到、不會一直追下去�
   }
   assert.ok(pockets >= 4, String(pockets));
 }));
+/* ---------- 放流：生物（規格 8.4「有海流的時候」） ---------- */
+/** 一局停在海底、沒有自動生成的船潛。mps：真的每秒幾公尺（0 就是沒有海流）、往 way；人和教練都在 at，不擋到生物的在上面 */
+function reefGame(mps: number, way: number, seed: number, at: number): Game {
+  const g = mk(1, seed); g.current = mps ? Math.round(mps * R.TIME_SCALE * R.PXM) * way : undefined; g.way = way; g.time = 45;
+  g.coach.x = me(g).x = at; g.coach.y = me(g).y = o(12);
+  g.coach.hide = { x: at, y: o(12), in: true, until: 1e9 };
+  return g;
+}
+const HALF_KN = 0.257, FULL_KN = 0.514;
+/** 第 i 格是一叢珊瑚，左右 8 公尺都不是大地形的 [種子, 格]，找 n 個 */
+function corals(n: number): [number, number][] {
+  const out: [number, number][] = [];
+  for (let seed = 1; out.length < n; seed++) for (let i = 8; i < 60; i++) if (feature(seed, i).k === 'coral' && [-2, -1, 0, 1, 2].every(k => feature(seed, i + k).k !== 'lm')) { out.push([seed, i]); break; }
+  return out;
+}
+const FLOW = JSON.parse(readFileSync(new URL('../tools/flow/flow.json', import.meta.url), 'utf8')) as { key: string; act: string; share?: number; level: string | null; of?: string; basis: string; source: string[] }[];
+
+test('有海流的時候會怎樣：200 種每一種都有一筆；會改變的都有來源，借來的都寫了借哪一種；程式用的跟資料一樣（規格 8.4「有海流的時候」、8.5）', () => {
+  assert.deepEqual(FLOW.map(x => x.key).sort(), SPECIES.map(s => s.key).sort());
+  for (const x of FLOW) {
+    const s = SPECIES[SP[x.key]]; assert.equal(s.flow?.act ?? 'none', x.act, x.key); assert.equal(s.flow?.share, x.share, x.key); assert.ok(x.basis, x.key);
+    if (x.act !== 'none') { assert.ok(x.source.length && x.level, `${x.key} 沒有來源`); assert.equal(x.level === 'species', !x.of, `${x.key} 要寫借哪一種`); }
+  }
+  const n = (act: string) => FLOW.filter(x => x.act === act).length;
+  assert.deepEqual(['feed', 'face', 'against', 'lee', 'drift', 'none'].map(n), [10, 5, 6, 3, 4, 172], '規格寫的種數');
+});
+
+test('沒有寫 flow 的生物，有沒有海流都一模一樣：生成在哪、之後怎麼動、朝哪邊（規格 8.4「有海流的時候」）', () => {
+  const trace = (mps: number) => withSeed(11, () => {
+    const seed = 3, g = reefGame(mps, 1, seed, 30 * R.CELL); g.coach.y = me(g).y = o(12);
+    for (let i = 20; i < 40; i++) spawnCell(g, i);
+    g.cr = g.cr.filter(c => !SPECIES[c.sp].flow && !SPECIES[c.sp].prey && !SPECIES[c.sp].client && !SPECIES[c.sp].ride);   // 會去找別的生物的（獵食、清潔站）看的是那些生物在哪，不算
+    for (const key of ['jack', 'btip', 'grouper', 'turtle']) addCreature(g, key, 30 * R.CELL + o(60), o(150));
+    const out: unknown[] = [];
+    run(g, 8, () => { me(g).x = g.coach.x = 30 * R.CELL; me(g).y = o(12); });
+    for (const c of g.cr) out.push([SPECIES[c.sp].key, c.x, c.y, c.st, facing(c)]);
+    return out;
+  });
+  const still = trace(0); assert.ok(still.length > 40, `只有 ${still.length} 隻`);
+  assert.deepEqual(trace(FULL_KN), still);
+});
+
+test('吃浮游生物的（feed）：0.5 節時整群的中心在自己那叢珊瑚的迎流邊緣外面、1 公尺內，全部面向水流；流換邊牠們就換邊；流到每秒 1 公尺才躲到流慢的地方（規格 8.4「有海流的時候」）', () => {
+  for (const key of ['purpleanthias', 'anthias', 'pyramid']) for (const way of [1, -1]) for (const [seed, i] of corals(4)) {
+    const F = feature(seed, i), x0 = F.x + 4.5 * R.OLD_PX, y0 = F.gy - F.hgt - o(12), why = `${key}、種子 ${seed}、往 ${way}`;
+    const live = (mps: number) => { const g = reefGame(mps, way, seed, x0); g.noSpawn = true; for (let k = 0; !g.cr.length && k < 999; k++) school0(g, key, x0, y0); let sum = 0, n = 0, up = 0; run(g, 10, j => { me(g).x = x0; if (j < 90) return; for (const c of g.cr) { sum += c.x; n++; if (facing(c) === -way) up++; } }); return { g, x: sum / n, up: up / n }; };
+    const calm = live(0), flows = live(HALF_KN), h = flows.g.cr[0].home!;
+    assert.ok(Math.abs(calm.g.cr[0].home!.x - x0) < 1, why);
+    const edge = h.x + way * R.FISH_FLOW.edge;   // 邊緣最多在家的下游 1 公尺
+    assert.ok(coralAt(seed, Math.min(h.x, edge), Math.max(h.x, edge), F.gy - F.hgt, F.gy) || groundY(seed, edge) < groundY(seed, h.x), `${why}：家要緊貼在邊緣外面`);
+    assert.ok(!coralAt(seed, h.x, h.x, y0, S), `${why}：家在珊瑚外面`);
+    assert.ok((flows.x - calm.x) * -way > 0.4 * R.PXM, `${why}：中心要往上游移，移了 ${(calm.x - flows.x) * way}`);
+    assert.ok(flows.up > 0.99, `${why}：面向水流 ${flows.up}`); assert.ok(calm.up < 0.8, why);
+    const strong = live(1.6), at = strong.g.cr[0].home!, left = (x: number, y: number) => Math.abs(currentAt(seed, strong.g.current, x, y) / strong.g.current!);
+    if (left(x0, y0) * 1.6 > 1.05) assert.ok(left(at.x, at.y) < 0.75 && left(at.x, at.y) < left(x0, y0), `${why}：躲的地方剩 ${left(at.x, at.y)}`);
+  }
+});
+
+test('定點的吃浮游生物的（圓雀鯛、紅牙鱗魨、擬刺尾鯛）也搬到迎流側，每一隻散開；被嚇到照逃的方向，平靜後再面向水流（規格 8.4「有海流的時候」）', () => {
+  for (const key of ['domino', 'humbug', 'rtooth', 'bluetang', 'sergeant']) for (const [seed, i] of corals(3)) {
+    const F = feature(seed, i), x0 = F.x + 4.5 * R.OLD_PX, g = reefGame(HALF_KN, 1, seed, x0);
+    const all = Array.from({ length: 6 }, () => addCreature(g, key, x0, F.gy - F.hgt - o(8), { home: { x: x0, y: F.gy - F.hgt - o(8), r: 0 } }));
+    assert.ok(all.every(c => c.x < x0 - 1 && c.head === -1 && facing(c) === -1 && !solidAt(seed, c.x, c.y, Math.min(c.hw, R.BODY_CAP.hw), Math.min(c.hh, R.BODY_CAP.hh))), `${key} ${seed}`);
+    assert.ok(new Set(all.map(c => Math.round(c.x))).size >= 4, `${key} 疊在一起`);
+    startFlee(g, all[0], 1, o(40)); assert.equal(facing(all[0]), 1); run(g, 12); assert.equal(facing(all[0]), -1, key);
+  }
+});
+
+test('待在原地、面向水流的（face）：位置跟沒有海流時一樣，頭朝上游；花園鰻流越強露越短，每秒 32.5 公分以上縮回洞裡（規格 8.4「有海流的時候」）', () => {
+  const x = -o(200);
+  for (const key of ['firegoby', 'zebra', 'nurse', 'flounder']) for (const way of [1, -1]) {
+    const put = (mps: number) => { const g = reefGame(mps, way, 7, x), c = addCreature(g, key, x, S - o(6)); me(g).x = g.coach.x = x + o(100); run(g, 3); return c; };
+    const a = put(0), b = put(FULL_KN); assert.deepEqual([b.x, b.y], [a.x, a.y], key); assert.equal(facing(a), 0); assert.equal(facing(b), -way, key);
+  }
+  const eel = (mps: number) => { const g = reefGame(mps, 1, 7, x), c = addCreature(g, 'geel', x, S - o(4)); me(g).x = g.coach.x = x + o(150); run(g, 1); return c; };
+  const y = eel(0).y, half = eel(HALF_KN), full = eel(FULL_KN);
+  assert.equal(half.y - y, R.ART_CELL); assert.equal(full.y - y, 3 * R.ART_CELL); assert.equal(facing(half), -1); assert.equal(half.st, 'idle');
+  assert.equal(eel(0.8).st, 'hide'); assert.equal(eelLow(7, 0.8 * R.TIME_SCALE * R.PXM, x, full.hh), -1);
+});
+
+test('頂著流游的（against）：鯊魚、蝠鱝往上游，金梭魚、梅鯛整群朝上游前進；往哪邊流都一樣（規格 8.4「有海流的時候」）', () => {
+  for (const way of [1, -1]) {
+    for (const key of ['grey', 'manta', 'n42_oceanicmanta']) for (const vx of [o(-20), o(20)]) {
+      const x = -o(400), g = reefGame(HALF_KN, way, 7, x), c = addCreature(g, key, x, o(150), { cruise: { vx, amp: 0, wf: 1, by: o(150) }, vx, pcd: 1e9 }); run(g, 2);
+      assert.equal(facing(c), -way, key); assert.ok(Math.abs((c.x - x) / 2 + way * o(20)) < o(1), `${key}：對海床的速度不加海流，走了 ${c.x - x}`);
+    }
+    for (const key of ['cuda', 'fusilier', 'mobula']) {
+      const x = -o(400), g = reefGame(HALF_KN, way, 7, x); g.time = 0; for (let k = 0; !g.cr.length && k < 999; k++) school0(g, key, x, o(200), 20);
+      const mean = () => g.cr.reduce((s, c) => s + c.x, 0) / g.cr.length, x0 = mean(); let up = 0, n = 0;
+      run(g, 12, j => { if (j > 150) for (const c of g.cr) { n++; if (facing(c) === -way) up++; } });
+      assert.ok(up / n > 0.95, `${key} 往 ${way}：${up / n}`); assert.ok((mean() - x0) * -way > o(20), key);
+    }
+  }
+});
+
+test('躲流的（lee）：照量到的比例，抽中的貼著底、待在流慢的地方，其他的不變（規格 8.4「有海流的時候」）', () => {
+  for (const [key, share] of [['bluedevil', 0.324], ['farmer', 0.462], ['cleaner', 0.28]] as const) {
+    let hid = 0, all = 0, sum = 0;
+    for (const [seed, i] of corals(40)) {
+      const F = feature(seed, i), x = F.x + o(8), y = F.gy - F.hgt - o(4), g = reefGame(HALF_KN, 1, seed, x);
+      for (let k = 0; k < 25; k++) {
+        g.cr = []; const c = addCreature(g, key, x, y, { home: { x, y, r: 0 } }); all++;
+        if (c.x === x && c.y === y) continue;
+        const left = currentAt(seed, g.current, c.x, c.y) / g.current!; hid++; sum += left;
+        assert.ok(Math.abs(c.x - x) <= R.HOME_R && left < currentAt(seed, g.current, x, y) / g.current! + 1e-9 && !solidAt(seed, c.x, c.y, c.hw, c.hh), `${key} ${seed} 剩 ${left}`);
+      }
+    }
+    const [seed, i] = corals(1)[0], g = reefGame(HALF_KN, 1, seed, feature(seed, i).x), x = feature(seed, i).x + o(8), y = feature(seed, i).gy - o(20), pack = Array.from({ length: 12 }, () => addCreature(g, key, x, y, { home: { x, y, r: 0 } })).filter(c => c.x !== x);
+    assert.equal(new Set(pack.map(c => c.x)).size, pack.length, `${key} 疊在同一個地方`);
+    assert.ok(Math.abs(hid / all - share) < 0.05, `${key}：${hid / all}`); assert.ok(sum / hid < 0.5, `${key} 躲的地方平均剩 ${sum / hid}`);
+  }
+});
+
+test('跟著水漂的（drift）：水母的速度就是自己的動作加上那個位置的流，貼著海底比較慢；沒有海流就只有自己的動作（規格 8.4「有海流的時候」）', () => {
+  const x = -o(400);
+  for (const key of ['jelly', 'i3_chironex', 'i3_physalia', 'i3_mastigias']) for (const way of [1, -1]) for (const y of [o(60), S - o(8)]) {
+    const go = (mps: number) => withSeed(3, () => { const g = reefGame(mps, way, 7, x), home = { x, y, r: 0 }, c = addCreature(g, key, x, y, SPECIES[SP[key]].move === 'cruise' ? { cruise: { vx: o(-2), amp: 0, wf: 1, by: y } } : { home }); run(g, 2); return [c.x, currentAt(7, g.current, x, y)]; });
+    const [still] = go(0), [moved, v] = go(HALF_KN);
+    assert.ok(Math.sign(v) === way && Math.abs((moved - still) / 2 - v) < Math.abs(v) * 0.03 + 0.5, `${key} 往 ${way}、深 ${y}：多漂 ${(moved - still) / 2}，流 ${v}`);
+  }
+});
+
+test('有海流的局，水母照水生成：第一眼的數量跟平常一樣，一路漂下去也不會越積越多（規格 8.3「有海流的局，水母照水生成」）', () => {
+  const drifter = (c: Creature) => SPECIES[c.sp].flow?.act === 'drift', count = (mps: number, secs: number) => {
+    let n = 0; for (let k = 0; k < 40; k++) withSeed(k + 1, () => { const g = reefGame(mps, 1, 100 + k, o(400)); g.time = 0; g.noSpawn = false; me(g).lock = 0;
+      const each = () => { me(g).x = g.coach.x; me(g).y = g.coach.y; g.cr = g.cr.filter(drifter); };
+      each(); run(g, 1 / 30, each); if (secs) { g.coach.hide = undefined; for (let j = 0; j < secs * 30; j++) { g.coach.x += (g.current ?? 0) / 30; g.time += 0; each(); stepGame(g, DT); } } n += g.cr.filter(drifter).length; });
+    return n / 40;
+  };
+  const calm = count(0, 0), start = count(FULL_KN, 0), later = count(FULL_KN, 15);
+  assert.ok(calm > 1 && Math.abs(start - calm) < 0.6, `平常 ${calm}、有海流 ${start}`); assert.ok(later < start + 1, `漂了 15 秒變 ${later}（一開始 ${start}）`);
+});
+
+test('放流的局安全停留：被飼料引來的跟著教練那裡的水漂，照樣圍在教練身邊；停留結束就留在那裡（規格 3a「放流」）', () => {
+  const near = (mps: number) => withSeed(5, () => {
+    const seed = 7, g = reefGame(mps, 1, seed, 0); g.ph = PH.STOP; g.pt = 1e9; g.coach.hide = undefined; g.coach.y = me(g).y = R.STOP_DEPTH; feedArrivals(g); const all = g.cr.slice(); assert.ok(all.every(c => c.bait));
+    const x0 = g.coach.x, out: number[] = []; run(g, 15, j => { me(g).x = g.coach.x; if (j > 300) for (const c of all) if (!SPECIES[c.sp].prey) out.push(Math.abs(c.x - g.coach.x)); });
+    const far = Math.abs(g.coach.x - x0); g.ph = PH.BOAT; g.pt = 1e9; const was = all.map(c => c.home?.x); run(g, 1); assert.deepEqual(all.map(c => c.home?.x).slice(0, 10).map((x, k) => Math.abs(x! - was[k]!) < o(30)), Array(10).fill(true));
+    return { mid: out.sort((a, b) => a - b)[out.length >> 1], far };
+  });
+  const calm = near(0), flows = near(FULL_KN);
+  assert.ok(flows.far > 14 * 300, `教練漂了 ${flows.far}`); assert.ok(flows.mid < calm.mid + o(15), `平常離教練 ${calm.mid}、放流 ${flows.mid}`);
+});
+
 test('有海流的時候，水裡的小點跟著那個位置的流走，平均多密跟平常差不多，不會積在流慢的地方（規格 2）', async () => {
   const { stepDrift } = await import('../dist/js/client/drift.js' + V) as typeof import('../src/client/drift.js');
   const C = R.ART_CELL, w = 667, h = 375, seed = 7, L = [1, 2, 3, 4, 5, 6].map(z => landmark(seed, z)).find(L => L?.type === 'rocks' || L?.type === 'wreck')!, cx = Math.floor(L.x / C), cy = Math.floor(S / C) - h + 20;
