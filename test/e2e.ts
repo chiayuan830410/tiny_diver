@@ -26,9 +26,9 @@ let pass = 0, fail = 0;
 const check = (name: string, ok: boolean, extra = '') => { if (ok) pass++; else fail++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (ok ? '' : '  ' + extra)); };
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-features=WebRtcHideLocalIpsWithMdns'] });
 const errors: string[] = [];
-// 白天船潛每一局都有人掉一隻蛙鞋、游得很慢（規格 3a），其他測試量游泳會被影響：網址沒有寫 fin=1 的網頁都設成不會掉
+// 白天船潛五局有一局會有人掉一隻蛙鞋、游得很慢（規格 3a），其他測試量游泳會被影響：網址沒有寫 fin=1 的網頁設成不會掉，寫了的設成一定掉
 const plainContext = browser.newContext.bind(browser);
-browser.newContext = async opts => { const c = await plainContext(opts); await c.addInitScript(() => { let dtg: any; Object.defineProperty(window, '__dtg', { get: () => dtg, set: v => { dtg = v; if (!location.search.includes('fin=1')) v.rules.LOST_FIN.chance = 0; } }); }); return c; };
+browser.newContext = async opts => { const c = await plainContext(opts); await c.addInitScript(() => { let dtg: any; Object.defineProperty(window, '__dtg', { get: () => dtg, set: v => { dtg = v; v.rules.LOST_FIN.chance = location.search.includes('fin=1') ? 1 : 0; } }); }); return c; };
 async function open(name: string, viewport: ViewportSize) {
   const ctx = await browser.newContext({ viewport, permissions: ['clipboard-read', 'clipboard-write'] });
   const pg = await ctx.newPage();

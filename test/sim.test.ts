@@ -1222,9 +1222,11 @@ test('途中才來的人：會合之前不能摸、不罰錢；剛開局從原�
   const s = mk(1, -5); s.ph = PH.DEPLOY; assert.ok(canJoin(s)); s.ph = PH.BOAT; assert.ok(!canJoin(s));
 });
 /* ---------- 跨步入水時掉的蛙鞋（規格 3a「跨步入水時有人的蛙鞋掉了」） ---------- */
+/** 開一局一定會掉蛙鞋的（平常五局才掉一次；這些測試要看的是掉了之後的規則） */
+function newFinGame(...a: Parameters<typeof newGame>): Game { const was = R.LOST_FIN.chance; R.LOST_FIN.chance = 1; try { return newGame(...a); } finally { R.LOST_FIN.chance = was; } }
 /** 白天船潛 n 個人，大家都已經入水、蛙鞋剛掉；不會自動生成生物 */
 function lost(n = 1, seed = 7) {
-  const g = newGame(Array.from({ length: n }, (_, i) => ({ id: 'P' + i, name: 'p' + i, ci: i })), seed, false); g.noSpawn = true;
+  const g = newFinGame(Array.from({ length: n }, (_, i) => ({ id: 'P' + i, name: 'p' + i, ci: i })), seed, false); g.noSpawn = true;
   for (let i = 0; i < 300 && [...g.divers.values()].some(d => d.lock > 0); i++) stepGame(g, DT);
   const owner = g.divers.get(g.fin!.owner)!, others = [...g.divers.values()].filter(d => d !== owner);
   return { g, f: g.fin!, owner, others };
@@ -1236,11 +1238,11 @@ function swimUntil(g: Game, d: Diver, at: () => { x: number; y: number }, until:
   d.inp = { dx: 0, dy: 0, k: 0 };
   return t;
 }
-test('蛙鞋掉了：白天船潛每一局剛好一個人掉一隻；船潛夜潛、岸潛、岸潛夜潛都不會（規格 3a）', () => {
-  assert.equal(R.LOST_FIN.chance, 1, '第一版每一局都掉；改成 1/10 的時候這條和規格 3a 一起改');
+test('蛙鞋掉了：會掉的那一局，白天船潛剛好一個人掉一隻；船潛夜潛、岸潛、岸潛夜潛都不會（規格 3a）', () => {
+  assert.equal(R.LOST_FIN.chance, 1 / 5, '白天船潛五局掉一次（2026-12-29 Ken）；要改的時候這條和規格 3a 一起改');
   const who: Record<string, number> = {};
   for (let k = 1; k <= 60; k++) for (const [sign, night] of [[1, false], [1, true], [-1, false], [-1, true]] as const) {
-    const g = newGame(['A', 'B', 'C'].map((id, ci) => ({ id, name: id, ci })), sign * k * 977, night); g.noSpawn = true;
+    const g = newFinGame(['A', 'B', 'C'].map((id, ci) => ({ id, name: id, ci })), sign * k * 977, night); g.noSpawn = true;
     assert.equal(makeSnap(g).f, undefined, '還在船上：還穿著');
     let most = 0; const down = [...g.divers.values()];
     for (let i = 0; i < 900 && down.some(d => d.lock > 0); i++) { stepGame(g, DT); most = Math.max(most, down.filter(d => finless(g, d)).length); }
@@ -1249,16 +1251,15 @@ test('蛙鞋掉了：白天船潛每一局剛好一個人掉一隻；船潛夜�
   }
   assert.ok(['A', 'B', 'C'].every(id => who[id] >= 10), '每個人都有機會：' + JSON.stringify(who));
 });
-test('蛙鞋掉了：機率是 LOST_FIN.chance，改成 1/10 就是十局掉一次；掉不掉只看種子，不動共用的亂數（規格 3a）', () => {
-  const was = R.LOST_FIN.chance; R.LOST_FIN.chance = 0.1;
-  try { let n = 0; for (let seed = 1; seed <= 20000; seed++) if (rollFin(seed, false, ['A'])) n++; assert.ok(n > 1800 && n < 2200, String(n)); } finally { R.LOST_FIN.chance = was; }
+test('蛙鞋掉了：機率是 LOST_FIN.chance，白天船潛五局掉一次；掉不掉只看種子，不動共用的亂數（規格 3a）', () => {
+  { let n = 0; for (let seed = 1; seed <= 20000; seed++) if (rollFin(seed, false, ['A'])) n++; assert.ok(n > 3700 && n < 4300, String(n)); }
   assert.deepEqual(rollFin(1234, false, ['A', 'B', 'C']), rollFin(1234, false, ['A', 'B', 'C']));
   const next = (chance: number) => withSeed(3, () => { const w = R.LOST_FIN.chance; R.LOST_FIN.chance = chance; try { newGame([{ id: 'A', name: 'a', ci: 0 }], 7, false); return Math.random(); } finally { R.LOST_FIN.chance = w; } });
   assert.equal(next(1), next(0));
 });
 test('掉了的蛙鞋：從碰到水面的地方慢慢沉到正下方的沙地，停在那裡；不在石頭裡，潛水員碰得到（規格 3a）', () => {
   for (let k = 1; k <= 80; k++) for (const way of [1, -1]) {
-    const seed = k * 1013, g = newGame(Array.from({ length: 6 }, (_, i) => ({ id: 'P' + i, name: 'p', ci: i })), seed, false, way); g.noSpawn = true;
+    const seed = k * 1013, g = newFinGame(Array.from({ length: 6 }, (_, i) => ({ id: 'P' + i, name: 'p', ci: i })), seed, false, way); g.noSpawn = true;
     const f = g.fin!, d = g.divers.get(f.owner)!; let y0 = NaN, x0 = NaN;
     for (const e of g.divers.values()) if (e !== d) setOff(g, e, true);   // 沒有人去撿
     while (f.at === undefined) stepGame(g, DT);
@@ -1314,7 +1315,7 @@ test('斷線的人、被教練拖著的人不會撿；途中才來的人不會�
 test('蛙鞋掉了：教練的路線、海底時間、氣瓶跟沒掉的時候一樣（規格 3a）', () => {
   for (const seed of [7, 21, 33]) {
     const play = (fin: boolean) => withSeed(5, () => {
-      const g = newGame([0, 1].map(i => ({ id: 'P' + i, name: 'p', ci: i })), seed, false), out: number[][] = []; g.noSpawn = true; if (!fin) g.fin = undefined;
+      const g = newFinGame([0, 1].map(i => ({ id: 'P' + i, name: 'p', ci: i })), seed, false), out: number[][] = []; g.noSpawn = true; if (!fin) g.fin = undefined;
       for (let i = 0; i < 90 * 30; i++) { stepGame(g, DT); g.ev = []; if (i % 30 === 0) out.push([g.coach.x, g.coach.y, g.coach.st, g.tl, g.air, g.pt, g.ph].map(v => Math.round(v * 100))); }
       assert.equal(!!g.fin, fin, '沒有人去撿'); return out;
     });
