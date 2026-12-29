@@ -985,10 +985,10 @@ try {
       g.coach.x = +x + 250; g.coach.y = +y - 60; A.x = +x - 200; A.y = B.y = +y; B.x = +x; B.mask!.at = 100;
     }, [PH.BOTTOM, o(420), 22 * RULES.PXM, hid, pid] as const);
     await p.waitForTimeout(1500);
-    /** 畫面有多清楚：每一格跟右邊 3 格的亮度平均差多少；一起回傳畫面的提示、看不看得到名字 */
+    /** 畫面有多清楚：每一格跟右邊 3 格的亮度平均差多少（只量中間，四邊的面鏡框和鼻子本來就是清楚的；差 4 以內是顏色慢慢變，不算邊緣）；一起回傳畫面的提示、看不看得到名字 */
     const sight = (q: typeof h) => q.evaluate(() => new Promise<{ sharp: number; banner: string; names: number }>(done => requestAnimationFrame(() => {
       const cv = document.getElementById('cv') as HTMLCanvasElement, w = cv.width, px = cv.getContext('2d')!.getImageData(0, 0, w, cv.height).data; let sum = 0, n = 0;
-      for (let y = 0; y < cv.height; y += 2) for (let x = 0; x < w - 3; x += 2) { const i = (y * w + x) * 4; sum += Math.abs(px[i + 1] - px[i + 13]); n++; }
+      for (let y = Math.floor(cv.height * 0.1); y < cv.height * 0.8; y += 2) for (let x = Math.floor(w * 0.1); x < w * 0.9; x += 2) { const i = (y * w + x) * 4; sum += Math.max(0, Math.abs(px[i + 1] - px[i + 13]) - 4); n++; }
       done({ sharp: sum / n, banner: document.getElementById('banner')!.textContent!, names: [...document.querySelectorAll('.lb')].filter(e => getComputedStyle(e).visibility === 'visible').length });
     })));
     const clear0 = await sight(p), buddy0 = await sight(h);
@@ -1007,6 +1007,16 @@ try {
     await takes(60); await p.keyboard.up('KeyA'); await p.waitForFunction(() => __dtg.S.fog && __dtg.S.fog.clear > 0, null, { timeout: 5000 });   // 先改成要排 60 秒：機器再慢，看完「按摸沒有反應」之前都不會排完
     const said = await p.waitForFunction(() => document.getElementById('banner')!.textContent === '面鏡排水中，先不要動，也不能摸', null, { timeout: 5000 }).then(() => true, () => false), clearing = await press();
     check('面鏡進水：停下來就在排水，按「摸」兩邊都沒有反應，也不會打斷；提示換一句', said && clearing.here === 0 && clearing.there === 0 && await p.evaluate(() => __dtg.S.fog!.clear > 0), JSON.stringify({ said, clearing }));
+    /** 左邊中間、下面中間（鼻子）多亮：看有沒有面鏡框 */
+    const lens = () => p.evaluate(() => new Promise<{ left: number; nose: number }>(done => requestAnimationFrame(() => {
+      const cv = document.getElementById('cv') as HTMLCanvasElement, g = cv.getContext('2d')!;
+      const lit = (x: number, y: number) => { const [r, gr, b] = g.getImageData(Math.floor(x), Math.floor(y), 1, 1).data; return (r + gr + b) / 3; };
+      done({ left: lit(1, cv.height / 2), nose: lit(cv.width / 2, cv.height - 3) });
+    })));
+    await h.evaluate(id => { __dtg.HOST.g.divers.get(id)!.mask!.clear = 30; }, pid); await p.waitForFunction(() => __dtg.S.fog!.clear >= 0.5, null, { timeout: 5000 }); await p.waitForTimeout(1500);
+    const half = await lens(); await p.screenshot({ path: '/tmp/e2e_mask_half.png' });
+    await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(500); const tall = await lens(); await p.screenshot({ path: '/tmp/e2e_mask_tall.png' }); await p.setViewportSize({ width: 960, height: 540 });
+    check('面鏡進水：橫的四邊有面鏡框、下面是鼻子；直放左右沒有框，只露出鼻子', half.left < 30 && half.nose < 30 && tall.left > 45 && tall.nose < 30, JSON.stringify({ half, tall }));
     await p.keyboard.down('KeyD'); const reset = await p.waitForFunction(() => __dtg.S.fog?.clear === 0, null, { timeout: 5000 }).then(() => true, () => false); await takes(RULES.MASK_FLOOD.clear);
     await p.keyboard.up('KeyD'); const t0 = Date.now(), dry = await p.waitForFunction(() => !__dtg.S.fog, null, { timeout: 15000 }).then(() => true, () => false), took = (Date.now() - t0) / 1000; await p.waitForTimeout(300); const clear1 = await sight(p);
     check('面鏡進水：一動就從頭算，停滿 3 秒才排乾淨，畫面、名字都回來，不會再進水', reset && dry && took > RULES.MASK_FLOOD.clear - 0.5 && clear1.sharp > clear0.sharp * 0.6 && clear1.names >= 3 && !clear1.banner && await h.evaluate(id => __dtg.HOST.g.divers.get(id)!.mask === undefined, pid), JSON.stringify({ reset, dry, took, clear0, clear1 }));
