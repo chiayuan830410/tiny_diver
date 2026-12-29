@@ -1,5 +1,6 @@
 import { DEPTHS } from './depths.js';
 import { DIEL } from './diel.js';
+import { FLOWS, Flow } from './flow.js';
 import { PARKED } from './parked.js';
 import { SLEEP, COCOON } from './sleep.js';
 import { IMPACTS, Impact } from './impacts.js';
@@ -127,6 +128,7 @@ export interface Species {
   ride?: string[];              // 會吸附在這些宿主身上跟著走（䲟魚）
   sleep?: SleepMode;            // 怎麼睡（資料在 sleep.ts，由 tools/sleep.ts 產生）
   act?: 'day' | 'night' | 'both';   // 日夜活動：白天活動的夜潛不出現，夜行性的只在夜潛出現（資料在 diel.ts）
+  flow?: Flow;                  // 有海流的時候會怎樣（sim/station.ts；資料在 flow.ts），沒有就是照平常
   contact?: boolean;            // 身體碰到就受傷（有刺、不會躲的），不只是用手摸
   guard?: { r: number; cone?: boolean };   // 護地盤：人進到範圍內就衝過來；cone = 範圍是往上張開的圓錐
   curious?: boolean;            // 好奇：會游過來繞著人
@@ -470,6 +472,7 @@ export const SPECIES: Species[] = DATA.map((d, i) => {
   SP[s.key] = i;
   if (PARKED.has(s.key)) s.parked = true;
   s.act = DIEL[s.key] ?? 'both';
+  s.flow = FLOWS[s.key];
   s.sleep = SLEEP[s.key] ?? 'unknown';
   const who = COCOON[s.key] ?? [];
   if (who === 'all') for (const L of looks) L.cocoon = true;

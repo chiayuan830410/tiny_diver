@@ -10,6 +10,7 @@ import { PH } from '../sim/types.js';
 import { LOOK, POSE_AT, camera } from '../sim/snapshot.js';
 import { Splash } from '../sim/impact.js';
 import { posePoint } from '../sim/pose.js';
+import { eelLow } from '../sim/station.js';
 import { WalkPose } from '../sim/shorewalk.js';
 import { drawFog } from './fog.js';
 import { S, fishClock, ViewGear, ViewCreature, ViewDiver, creaturePos } from './state.js';
@@ -197,8 +198,9 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
     if (drawTurn(v, L, frames[0], x, y, pose ? pose[0] : 0, cx, cy, now)) continue;
     if (S1.den && drawDen(v, L, body, x, y, cx, cy, now)) continue;
     if (S1.burrow && drawBurrow(v, L, body, x, y, cx, cy, now)) continue;
+    const low = S1.flow?.sink && S.current ? Math.max(0, eelLow(S.seed, S.current, x, L.hh)) : 0;   // 有海流的局：花園鰻縮進沙裡幾像素
     if (look === LOOK.HIDE) {
-      if (sp === GEEL) { ctx.fillStyle = '#f3ecd2'; ctx.fillRect(Math.round(x) - cx, Math.round(y + L.hh) - C - cy, C, C); }   // 花園鰻縮進沙裡，只露一點頭
+      if (sp === GEEL) { ctx.fillStyle = '#f3ecd2'; ctx.fillRect(Math.round(x) - cx, Math.round(y + L.hh) - low - C - cy, C, C); }   // 花園鰻縮進沙裡，只露一點頭
       else if (sp === CLAM) put(CLAM_SHUT.r, Math.round(x - CLAM_SHUT.w * C / 2) - cx, Math.round(y + L.hh - CLAM_SHUT.h * C) - cy);   // 硨磲貝闔起來
       continue;
     }
@@ -210,7 +212,8 @@ function drawCreatures(cx: number, cy: number, t: number, now: number): void {
     const swim = swimFrame(L, dir !== 0 || look === LOOK.UP, t, id);   // 有游泳圖的（海龜）：在游才輪，停著用滑翔那一格
     const s = swim ? frames[swim] : body, img = f < 0 ? s.l : s.r, at = swim ? L.swim![swim - 1].at : [(frames[0].w - s.w) / 2, (frames[0].h - s.h) / 2];
     const [left, top] = spriteAt(L, x, y, f, cx, cy), px = left + ox + (f > 0 ? at[0] * C : L.w - (at[0] + s.w) * C), py = top + oy + at[1] * C, w = s.w * C, h = s.h * C;
-    if (look === LOOK.PUFF) ctx.drawImage(img, Math.round(px - w * 0.3), Math.round(py - h * 0.3), Math.round(w * 1.6), Math.round(h * 1.6));   // 河豚鼓起來
+    if (low) { ctx.save(); ctx.beginPath(); ctx.rect(px, top, w, L.h - low); ctx.clip(); put(img, px, py); ctx.restore(); }
+    else if (look === LOOK.PUFF) ctx.drawImage(img, Math.round(px - w * 0.3), Math.round(py - h * 0.3), Math.round(w * 1.6), Math.round(h * 1.6));   // 河豚鼓起來
     else if (pose) {   // pose[1]：魟是拍胸鰭的壓扁量；其他的是沿身體長軸翻了多少（cos φ）
       const flap = !!(S1.leap && LEAPS[S1.leap].flaps);
       const mx = f * (px + w / 2 - left - L.w / 2), my = py + h / 2 - top - L.h / 2, [dx, dy] = posePoint(L, L.ox + mx, L.oy + my, pose);   // 游泳的另外幾格大小不一樣：都繞著平常那一格的中心轉，頭才不會跟著划水跳來跳去
