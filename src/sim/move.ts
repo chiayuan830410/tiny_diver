@@ -1,5 +1,5 @@
 // 潛水員怎麼游。房主的規則（sim/touch.ts）和加入的人「自己先動」（client/predict.ts）用同一份，兩邊才會算出一樣的位置。
-import { DIVER_SPEED, DIVER_HW, DIVER_HH, DPV_MULT, SAND_Y, CHARGE_T, REACH_T, REACH_MIN, REACH_MAX, DIVER_TOP, DIVER_FLOOR, DIVER_UNSTICK, LOST_FIN, LOST_BELT } from '../rules.js';
+import { DIVER_SPEED, DIVER_HW, DIVER_HH, DPV_MULT, SAND_Y, CHARGE_T, REACH_T, REACH_MIN, REACH_MAX, DIVER_TOP, DIVER_FLOOR, DIVER_UNSTICK, LOST_FIN, LOST_BELT, TOUCH_PAD } from '../rules.js';
 import { solidAt } from '../terrain.js';
 import { clamp } from '../util.js';
 import { Blast, shove, afloat } from './impact.js';
@@ -30,6 +30,11 @@ export interface Arm { ch: number; rt: number; rl: number }
 export function reachExt(rt: number): number {
   const t = REACH_T - rt;
   return t < 0.18 ? t / 0.18 : t < 0.28 ? 1 : Math.max(0, 1 - (t - 0.28) / 0.12);
+}
+/** 手伸到 ext 時，從身體後緣到指尖，左右各到哪裡（邊緣多算 TOUCH_PAD）。整個身體也算：貼著的東西一伸手就摸得到 */
+export function handSpan(d: { x: number; face: number; rl: number }, ext: number): [number, number] {
+  const back = d.x - d.face * DIVER_HW, tip = d.x + d.face * (DIVER_HW + d.rl * ext);
+  return [Math.min(back, tip) - TOUCH_PAD, Math.max(back, tip) + TOUCH_PAD];
 }
 /** 蓄力和出手的一拍。k：現在有沒有按著；pk：上一拍有沒有按著。按住蓄力，蓄越久手伸越遠；放開就出手。這一拍剛出手回傳 true */
 export function armStep(a: Arm, k: number, pk: number, dt: number): boolean {
