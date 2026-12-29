@@ -8,6 +8,7 @@ import { $, esc } from './dom.js';
 import { S, ViewDiver, ViewGear } from './state.js';
 import { HOST_GONE_TXT } from './ui.js';
 import { view } from './view.js';
+import { digits, drawCase } from './watch.js';
 
 let last = 0;
 const DC = { ph: -99, t0: 0, max: 0, y: 0, at: 0, rate: 0 };   // 潛水儀表板自己記的：入水時間、最大深度、上一次的深度（算升降速度）
@@ -106,14 +107,14 @@ export function updateHud(now: number): void {
   DC.y = dep; DC.at = now;
   const el = DC.t0 ? Math.floor((now - DC.t0) / 1000) : 0, mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   const tTop = 27 + hash((S.seed * 101 + 7) | 0) * 2, tDrop = 2 + hash((S.seed * 211 + 3) | 0) * 2, shoreDive = S.seed < 0;
-  $('dcDepth').textContent = dep.toFixed(1); $('dcTime').textContent = mmss(el); $('dcMax').textContent = DC.max.toFixed(1);
-  $('dcTemp').textContent = (tTop - tDrop * Math.min(1, dep / 30)).toFixed(1);
-  $('dcAir').textContent = String(Math.ceil(S.air)); ($('dcAirBar') as HTMLElement).style.width = S.air / AIR_START * 100 + '%';
+  digits($('dcDepth'), dep.toFixed(1), 38); digits($('dcTime'), mmss(el), 11); digits($('dcMax'), DC.max.toFixed(1), 11);
+  digits($('dcTemp'), (tTop - tDrop * Math.min(1, dep / 30)).toFixed(1), 11);
+  digits($('dcAir'), String(Math.ceil(S.air)), 11); ($('dcAirBar') as HTMLElement).style.width = S.air / AIR_START * 100 + '%';
   $('dc').classList.toggle('low', S.air <= WARN_AIR);
   $('dcLeft').textContent = S.ph === PH.BOTTOM ? `${shoreDive ? '回頭' : '到100bar'} ${mmss(left)}` : shoreDive && S.ph === PH.DEPLOY ? `到岸 ${mmss(left)}` : '';
   const mpm = DC.rate * 60 / TIME_SCALE, fast = mpm > ASCENT_MAX, rt = $('dcRate');   // 公尺／分鐘（遊戲 1 秒 = 真實 12 秒，跟安全停留的換算一樣）
   rt.textContent = !inWater ? '' : fast ? `▲ ${Math.round(mpm)} m/分 太快` : mpm > 1 ? `▲ ${Math.round(mpm)} m/分` : mpm < -1 ? `▼ ${Math.round(-mpm)} m/分` : '— 持平';
-  rt.classList.toggle('warn', fast);
+  $('dc').classList.toggle('fast', inWater && fast);
   const rs = Math.round(S.sl * 180 / STOP_T);
   $('dcStat').textContent = (shoreDive ? '岸潛' : '船潛') + (S.night ? '・夜' : '') + '｜' + (S.ph === PH.ENTRY ? '入水' : S.ph === PH.BOTTOM ? (shoreDive ? '下潛' : '海底') : S.ph === PH.DEPLOY ? (shoreDive ? '回程' : '準備上升') : S.ph === PH.STOP ? `安全停留 5m ${mmss(rs)}` : S.ph === PH.ASCEND ? '上升' : shoreDive ? '岸邊集合' : '水面');
   const [msg, red] = bannerText(now), b = $('banner');
@@ -130,6 +131,7 @@ export function showVersion(): void {
   el.classList.toggle('bad', page !== mod);
 }
 showVersion();
+drawCase($('dcCase') as HTMLCanvasElement);
 
 /** 連線診斷（規格 1）：連線時左下角一行小字；單機不顯示 */
 export function updateNetHud(solo: boolean, host: boolean): void {

@@ -611,7 +611,7 @@ try {
     const back = await inSea(g), at = await g.evaluate(() => { const d = __dtg.S.divers.get(__dtg.S.myId)!; return { score: d.score, state: d.state, off: d.off }; });
     check('潛水中再按一次加入：直接回到海裡，同一個潛水員、分數還在，不重播入水', back && await id(g) === mine && at.score === 123 && at.state === 0 && await away(mine, false), JSON.stringify(at));
     await g.waitForTimeout(500);
-    const watch = await g.evaluate(() => [document.getElementById('dcTime')!.textContent, document.getElementById('dcMax')!.textContent]);
+    const watch = await g.evaluate(() => [document.getElementById('dcTime')!.dataset.v, document.getElementById('dcMax')!.dataset.v]);
     check('　潛水電腦表接著算：潛水時間、最大深度', /^(1:[4-5]|2:)/.test(watch[0]!) && +watch[1]! >= 20, JSON.stringify(watch));
     const x0 = await h.evaluate(who => __dtg.HOST.g.divers.get(who)!.x, mine); await g.keyboard.down('KeyA');
     check('　回來就能操作', await h.waitForFunction(([who, x]) => __dtg.HOST.g.divers.get(who as string)!.x < (x as number) - 100, [mine, x0] as const, { timeout: 10000 }).then(() => true, () => false)); await g.keyboard.up('KeyA');
@@ -688,6 +688,30 @@ try {
     const u = document.getElementById('rg2')!, li = [...u.children], at = li.findIndex(e => e.textContent === '岸潛');
     return li[0].textContent === '船潛' && at === 5 && li.length === 8 && u.scrollHeight <= u.clientHeight;
   }));
+  // 電腦錶（規格 2「潛水儀表板」）：尺寸固定，字一變長就會超出螢幕或疊在一起，所以拿最長的字量
+  const dive = await open('電腦錶', { width: 1280, height: 720 });
+  await dive.goto(URL0.replace('dive=boat', 'dive=boatnight')); await dive.fill('#inName', '錶'); await dive.click('#btnSolo');
+  await dive.waitForFunction(() => +(document.getElementById('dcDepth')?.dataset.v ?? 0) > 1, null, { timeout: 30000 });
+  check('電腦錶：深度、時間、最深、水溫、殘壓都有數字', await dive.evaluate(() => ['dcDepth', 'dcTime', 'dcMax', 'dcTemp', 'dcAir'].every(i => /^[\d.:]+$/.test(document.getElementById(i)!.dataset.v ?? '') && !!document.querySelector(`#${i} rect`))));
+  await dive.evaluate(() => document.fonts.load('11px "Cubic 11"', '深'));
+  const watchBad = await dive.evaluate(() => {
+    const $ = (i: string) => document.getElementById(i)!, scr = $('dcScr').getBoundingClientRect(), bad: string[] = [];
+    const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!; c.canvas.width = c.canvas.height = 24;
+    const ink = (ch: string, font: string) => { c.clearRect(0, 0, 24, 24); c.font = `11px ${font}`; c.fillText(ch, 4, 16); return c.getImageData(0, 0, 24, 24).data.join(); };
+    for (const [left, rate, stat] of [['到100bar 2:59', '▲ 24 m/分 太快', '船潛・夜｜安全停留 5m 3:00'], ['回頭 2:59', '▼ 24 m/分', '岸潛・夜｜岸邊集合'], ['到岸 2:59', '— 持平', '岸潛・夜｜回程'], ['', '', '船潛・夜｜準備上升'], ['', '', '岸潛・夜｜入水下潛'], ['', '', '船潛・夜｜海底水面']]) {
+      $('dcLeft').textContent = left; $('dcRate').textContent = rate; $('dcStat').textContent = stat;
+      const at = [...document.querySelectorAll('#dcScr small,#dcScr b,#dcScr span,#dcScr div')].map(e => { const r = document.createRange(); r.selectNodeContents(e); return { n: e.id || e.textContent!, r: r.getBoundingClientRect() }; }).filter(e => e.r.width);
+      at.forEach(({ n, r }, i) => {
+        if (r.left < scr.left || r.right > scr.right || r.top < scr.top || r.bottom > scr.bottom + 1) bad.push(n + ' 超出螢幕');
+        for (const o of at.slice(i + 1)) if (r.left < o.r.right - 1 && o.r.left < r.right - 1 && r.top < o.r.bottom - 1 && o.r.top < r.bottom - 1) bad.push(n + ' 蓋到 ' + o.n);
+      });
+      // 字型檔只收用到的字：缺字時兩種備用字型畫出來不一樣
+      for (const ch of new Set($('dcScr').textContent!.replace(/\s/g, ''))) if (ink(ch, '"Cubic 11", serif') !== ink(ch, '"Cubic 11", monospace') || ink(ch, '"Cubic 11", serif') === ink(ch, 'serif')) bad.push('像素字型缺「' + ch + '」');
+    }
+    return bad;
+  });
+  check('電腦錶：最長的字也不會超出螢幕、不會疊在一起，像素字型沒有缺字', watchBad.length === 0, watchBad.join('、'));
+  await dive.context().close();
   check('電腦版的背景圖和像素字型都載得到', await w.evaluate(async () => { await document.fonts.load('48px "Cubic 11"', '偷'); const u = getComputedStyle(document.getElementById('panel')!).backgroundImage.match(/url\("(.+)"\)/)![1]; return document.fonts.check('48px "Cubic 11"', '偷') && (await fetch(u)).ok; }));
   await w.fill('#inName', 'KK'); await w.click('#btnHost'); await w.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
   /** 房間：按鈕、黑板、名牌都在畫面裡，互相沒有蓋到 */
