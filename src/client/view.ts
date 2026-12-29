@@ -1,5 +1,5 @@
 // 畫布、鏡頭、跟著世界座標移動的文字標籤。
-import { VIEW_W, VIEW_H, PHONE_VIEW_W, PHONE_VIEW_H, PHONE_MIN_H, PHONE_MAX, LABEL_PX, LABEL_MIN } from '../rules.js';
+import { VIEW_W, VIEW_H, VIEW_MAX_H, PHONE_VIEW_W, PHONE_VIEW_H, PHONE_MIN_H, PHONE_MAX, LABEL_PX, LABEL_MIN } from '../rules.js';
 import { $ } from './dom.js';
 import { isTouch } from './input.js';
 import { S } from './state.js';
@@ -25,6 +25,9 @@ export function resize(): void {
     nh = PHONE_VIEW_H; nw = Math.max(PHONE_VIEW_W, Math.round(nh * vw / vh));
     if (vh > vw) { nw = PHONE_VIEW_H; nh = Math.min(VIEW_W, Math.max(PHONE_VIEW_W, Math.round(nw * vh / vw))); }   // 直放：把橫放的畫面轉 90 度，看深度
     else if (nw > VIEW_W) { nw = VIEW_W; nh = Math.max(PHONE_MIN_H, Math.round(VIEW_W * vh / vw)); }
+  } else {   // 電腦、平板：跟主選單和房間一樣鋪滿視窗。左右最寬還是 VIEW_W（寬螢幕的人不會看得比較遠），上下照視窗比例；整個海都看得到還有剩，才改成縮左右
+    nh = Math.min(VIEW_MAX_H, Math.max(PHONE_MIN_H, Math.round(VIEW_W * vh / vw)));
+    if (nh === VIEW_MAX_H) nw = Math.min(VIEW_W, Math.round(nh * vw / vh));
   }
   document.body.classList.toggle('phone', small);
   view.W = nw; view.H = nh;
@@ -33,8 +36,9 @@ export function resize(): void {
   const cw = Math.round(nw * view.res), ch = Math.round(nh * view.res);
   if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
   ctx.imageSmoothingEnabled = false;
-  $('stage').style.width = Math.round(view.W * view.scale) + 'px';
-  $('stage').style.height = Math.round(view.H * view.scale) + 'px';
+  const edge = (n: number, full: number): string => (full - n < 2 ? full : Math.round(n)) + 'px';   // 邏輯大小取整數，換算回來可能差 1 點：貼齊視窗，邊上才不會留一條細線
+  $('stage').style.width = edge(view.W * view.scale, vw);
+  $('stage').style.height = edge(view.H * view.scale, vh);
   labelsEl.style.fontSize = Math.max(LABEL_MIN, Math.round(LABEL_PX * view.scale)) + 'px';
   document.body.classList.toggle('portrait', small && vh > vw);   // 直放：很長的螢幕鋪不滿時，畫面貼在上方
 }
