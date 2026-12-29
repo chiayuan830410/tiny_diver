@@ -3912,6 +3912,28 @@ test('船潛結算：一個接一個上船，全部站好才一起換氣瓶，�
   for (const q of steps.filter(q => q.pose === 'grip')) assert.deepEqual([...q.at], [...D.tank.onBack], '背著的位置跟揮手的圖一樣，換完不會跳一格');
 });
 
+test('船潛結算：換氣瓶時單獨畫的氣瓶整支都有顏色，跟揮手的圖背的那支一樣（規格第 10 節）', async () => {
+  interface Px { width: number; height: number; data: Uint8ClampedArray }
+  const had = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  const createElement = () => { const c = { width: 0, height: 0, px: null as Px | null, getContext: () => ({ createImageData: (w: number, h: number): Px => ({ width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }), putImageData: (p: Px) => { c.px = p; }, drawImage() {} }) }; return c; };
+  Object.defineProperty(globalThis, 'document', { value: { createElement }, configurable: true, writable: true });
+  try {
+    const { diverOf } = await import('../dist/js/client/sprites.js' + V + '&tank') as typeof import('../src/client/sprites.js');
+    const { DIVER_ART: D } = await import('../dist/js/client/diverart.js' + V) as typeof import('../src/client/diverart.js');
+    const at = (img: unknown, x: number, y: number): string => { const p = (img as { px: Px }).px, i = (y * p.width + x) * 4; return [...p.data.slice(i, i + 4)].join(); };
+    const [ox, oy] = D.tank.onBack;
+    for (const look of R.LOOKS) for (let ci = 0; ci < R.COLORS.length; ci++) for (const [k, pose] of [['used', 'wave'], ['full', 'waveFull']] as const) {
+      const P = diverOf({ ci, look }), worn: readonly string[] = D.looks[look][pose];
+      D.tank[k].forEach((row, y) => [...row].forEach((c, x) => {
+        if (c === '.') return;
+        const got = at(P.tank[k].r, x, y);
+        assert.ok(got.endsWith(',255'), `${look} 的氣瓶（${k}）第 ${y} 列第 ${x} 格沒有顏色`);
+        if (worn[oy + y][ox + x] === c) assert.equal(got, at(P[pose].r, ox + x, oy + y), `${look} 的氣瓶（${k}）跟揮手的圖顏色不一樣`);   // 被頭髮、手遮住的格子不比
+      }));
+    }
+  } finally { if (had) Object.defineProperty(globalThis, 'document', had); else delete (globalThis as any).document; }
+});
+
 test('岸潛結算：1～6 個人上岸，從游過來、脫蛙鞋、走上沙灘到站定，任何一刻兩個人的圖都不疊在一起；直放、橫放的手機和電腦都一樣（規格 3b 第 5 階段）', async () => {
   const { walkAshore, ashoreSecs } = await import('../dist/js/client/scenepath.js' + V) as typeof import('../src/client/scenepath.js');
   const { DIVER_ART: D } = await import('../dist/js/client/diverart.js' + V) as typeof import('../src/client/diverart.js');

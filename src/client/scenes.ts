@@ -3,7 +3,7 @@
 import { COLORS, ART_CELL as C, ASHORE_WALK, SHORE_WALK, TANK_SWAP } from '../rules.js';
 import { Result } from '../sim/types.js';
 import { ctx as screen, view, label, place as placePx, pruneLabels, clearLabels, mix, beginFrame } from './view.js';
-import { COACH, diverOf, CROWN, AT, BOAT, TANK, Person, Diver, Sprite, waded } from './sprites.js';
+import { COACH, diverOf, CROWN, AT, BOAT, Person, Diver, Sprite, waded } from './sprites.js';
 import { BOAT_ART } from './boatart.js';
 import { K, ctx, openLow, blitLow, drawPalm, drawParasol } from './oldart.js';
 import { dryLine } from './seascape.js';
@@ -22,7 +22,7 @@ function standSwap(P: Diver, step: number, x: number, y: number, first: boolean)
   const { steps } = TANK_SWAP;
   if (step >= steps.length && first) { stand(P.waveFull, x, y, true); return; }
   const q = steps[Math.min(Math.max(0, step), steps.length - 1)], s = P.swap[q.pose];
-  people.push({ img: s.r, s, x, y, feet: true, crown: first, crownAt: q.pose === 'down' ? AT.crownDown : AT.crown, tank: q.tank ? { s: TANK[q.tank], at: q.at } : undefined });
+  people.push({ img: s.r, s, x, y, feet: true, crown: first, crownAt: q.pose === 'down' ? AT.crownDown : AT.crown, tank: q.tank ? { s: P.tank[q.tank], at: q.at } : undefined });
 }
 function drawPeople(): void {
   screen.imageSmoothingEnabled = false;
