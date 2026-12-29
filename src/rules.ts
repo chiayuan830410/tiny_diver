@@ -117,8 +117,9 @@ export const LOST_BELT = { chance: 1 / 5, rise: 0.3 * TIME_SCALE * PXM, sink: 1.
 /** 面鏡進水（規格 3a「面鏡進水」；sim/mask.ts）。chance：白天船潛每個人各自遇到的機率（2026-12-29 Ken：1/5，互不影響）；when：海底階段開始後第幾秒到第幾秒之間進水；
  *  clear：停著不動幾秒排乾淨，真的一口氣吐 3～4 秒（research/mask-clearing.md；沒有照 TIME_SCALE 換，換了只剩 0.3 秒）；still：搖桿推不到這個比例算沒動，拇指放在上面會晃 */
 export const MASK_FLOOD = { chance: 1 / 5, when: [15, 150], clear: 3, still: FACE_DEAD };
-/** 面鏡進水的畫面（client/fog.ts）。cells：分幾次縮小，每次縮到一點等於幾個邏輯像素（潛水員長約 94）；一次只縮一半左右，每一點才會是周圍的平均；veil：蓋在上面的白霧 */
-export const FOG = { cells: [4, 8, 16, 32], veil: 'rgba(196,222,230,0.42)' };
+/** 面鏡進水的畫面（client/fog.ts）。cells：分幾次縮小，每次縮到一點等於幾個邏輯像素（潛水員長約 94）；一次只縮一半左右，每一點才會是周圍的平均；
+ *  strips、sway：糊掉的畫面切成幾條、每條左右晃畫面寬的多少，像水在鏡片裡動；tint：染上的海水顏色，畫面最上面和最下面；surface：水面那條線；bubbles：排水時每秒冒幾顆泡泡 */
+export const FOG = { cells: [4, 8, 16, 32], strips: 30, sway: 1 / 90, tint: ['rgba(38,128,178,0.30)', 'rgba(8,62,110,0.42)'], surface: 'rgba(190,235,250,0.55)', bubbles: 34 };
 /** 海流（規格 3a「放流」；sim/current.ts）。chance：白天船潛一局有海流的機率，生物還沒跟上，先是 0（Ken 要的是 1/5）；knots：最慢、最快幾節，每一局平均抽一個（Ken）；
  *  knot：1 節是每秒幾像素（1,852 公尺/小時 × 遊戲 1 秒代表真實幾秒，跟蛙鞋沉多快同一個換算）；cell：水流的格子多大（像素，跟一根礁石一樣寬）。
  *  bed 貼著海底變慢，照對數曲線：full 離底多少像素以上不再變慢（2 公尺，教練平常的高度）、rough 粗糙長度（像素，2.5 公分）。
