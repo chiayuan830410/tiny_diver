@@ -680,7 +680,7 @@ try {
   check('電腦版開始畫面：卡片上下左右置中', middle(dm.c), JSON.stringify(dm.c));
   const shown = () => w.evaluate(() => [...document.querySelectorAll<HTMLElement>('.rules')].filter(e => e.offsetParent !== null).map(e => e.id).join());
   const t0 = await shown(); await w.click('#ruleTabs button:nth-child(4)'); const t3 = await shown();
-  check('電腦版規則：一次一類，按分類按鈕會換', t0 === 'rg0' && t3 === 'rg3' && await w.evaluate(() => document.querySelectorAll('.rules li:not(.sub)').length) === 26, t0 + ' ' + t3);
+  check('電腦版規則：一次一類，按分類按鈕會換', t0 === 'rg0' && t3 === 'rg3' && await w.evaluate(() => document.querySelectorAll('.rules li:not(.sub)').length) === 31, t0 + ' ' + t3);
   await w.click('#ruleTabs button:nth-child(3)');
   check('電腦版規則：每一類都放得下，不用捲動', await w.evaluate(() => [0, 1, 2, 3, 4].every(i => { (document.querySelectorAll('#ruleTabs button')[i] as HTMLElement).click(); const u = document.getElementById('rg' + i)!; return u.scrollHeight <= u.clientHeight; })));
   await w.click('#ruleTabs button:nth-child(3)');
@@ -783,7 +783,7 @@ try {
   check('手機直放的開始畫面：一張卡片、置中、有直放的海底背景', m2.ok && !(await besideM('#btnHost', '#ruleTabs')) && await sea() === 'menu-sea-phone.png', JSON.stringify(m2) + await sea());
   const kinds: string[] = [], tall: number[] = [];
   for (let i = 1; i <= 5; i++) { await m.click(`#ruleTabs button:nth-child(${i})`); kinds.push(await m.evaluate(() => [...document.querySelectorAll<HTMLElement>('.rules')].filter(e => e.offsetParent !== null).map(e => e.id).join())); tall.push((await inside('scrMenu')).c[3]); }
-  check('手機的規則：五類切換，一次一類，卡片高度不變', kinds.join() === 'rg0,rg1,rg2,rg3,rg4' && new Set(tall).size === 1 && await m.evaluate(() => document.querySelectorAll('.rules li:not(.sub)').length) === 26, kinds.join() + ' ' + tall.join());
+  check('手機的規則：五類切換，一次一類，卡片高度不變', kinds.join() === 'rg0,rg1,rg2,rg3,rg4' && new Set(tall).size === 1 && await m.evaluate(() => document.querySelectorAll('.rules li:not(.sub)').length) === 31, kinds.join() + ' ' + tall.join());
   check('手機的規則：滑得到最後一條', await m.evaluate(() => { const u = document.getElementById('rg4')!; u.scrollTop = 1e5; return u.lastElementChild!.getBoundingClientRect().bottom <= u.getBoundingClientRect().bottom - 20; }));
   await m.click('#btnHost'); await m.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
   check('手機直放的房間：六個位子、放得進一個畫面', !(await roomFits(m)) && await m.evaluate(() => [...document.querySelectorAll<HTMLElement>('#roster li')].filter(e => e.offsetParent !== null).length) === 6 && await m.isVisible('#btnLeave'), await roomFits(m));
