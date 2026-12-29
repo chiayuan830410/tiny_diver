@@ -60,6 +60,8 @@ export interface Creature {
   ccd: number;             // 還要幾秒才會再去清潔站／再找宿主
   air: number;             // 還能憋幾秒（用肺呼吸的才用得到）
   left?: number;           // 這一輪還要換幾口氣（正在一輪中間的才有；species.ts 的 bout）
+  head?: number;           // 有海流的局：停著的時候面朝哪邊（迎流的那一側；station.ts）
+  bait?: boolean;          // 安全停留時被飼料引來的
   feed: number;            // 吃飼料：幾秒後衝向下一口；0 = 不是來吃飼料的
   tb: Record<string, number>;   // 每個潛水員上次摸牠的時間
   cb: Record<string, number>;   // 每個潛水員上次身體碰到牠的時間
@@ -197,6 +199,7 @@ export interface Game {
   belt?: LostGear;         // 這一局會掉的配重帶，同上
   picked: Set<number>;     // 被撿走的海底垃圾（litter.ts 的 id）；在哪裡由種子算，所以只記這個
   current?: number;        // 這一局的海流每秒幾像素（正的往右），整局不變；沒有海流就沒有（sim/current.ts）
+  water?: Set<number>;     // 有海流的局：已經生成過水母的水（跟著流走的格子，spawn.ts）
   coach: Coach;
   divers: Map<string, Diver>;
   cr: Creature[];

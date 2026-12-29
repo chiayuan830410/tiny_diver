@@ -319,6 +319,15 @@ export const SKIM_T = 8;                       // 鯨鯊在水面濾食幾秒
 export const SLEEP_REACH = o(120);               // 夜潛：睡覺的魚在左右幾像素內找礁石腳下的位置
 export const SCARE_T = 3;                      // 魚群：最後一次被嚇之後，整群還算「被趕」幾秒（活動中心不動）
 export const HOME_R = o(75), SCHOOL_HOME_R = o(150);   // 被趕開後最遠離原本的地方多遠（像素）：定點的生物約 8 公尺、魚群約 16 公尺
+const MPS = TIME_SCALE * PXM;                 // 真的每秒 1 公尺是遊戲裡每秒幾像素
+/** 有海流的時候生物怎麼反應（規格 8.4「有海流的時候」；sim/station.ts）。流速是像素/秒，跟 CURRENT 同一個換算（真的公尺/秒 × TIME_SCALE × PXM）；來源在 research/fish-in-current.md。
+ *  edge：吃浮游生物的停在礁石、珊瑚的迎流邊緣外面多遠以內（1 公尺）；step：腳下的東西矮下去這麼多就算到了邊緣（像素）；shelter：流到這麼快就不吃了，躲起來（約每秒 1 公尺）；
+ *  lee：躲流的地方，流最多剩幾成（珊瑚後面慢 60～66%）；reach：往旁邊最多找多遠（像素，定點的生物平常離家最遠也是這麼多）。
+ *  eel 花園鰻：hide 流到這麼快就縮回洞裡（每秒 0.30～0.35 公尺的中間）；from、short：流超過 from 之後，每快 1 像素/秒，露出來的身體短幾成（54.2 公分在每秒 3 公分、41.3 公分在每秒 30 公分） */
+export const FISH_FLOW = {
+  edge: PXM, step: 0.5 * PXM, shelter: 1 * MPS, lee: 0.4, reach: HOME_R,
+  eel: { hide: 0.325 * MPS, from: 0.03 * MPS, short: (1 - 41.3 / 54.2) / (0.27 * MPS) },
+};
 // 生物的身體和地形（creatures.ts）
 export const BODY_CAP = { hw: o(5), hh: o(8), wide: o(13), belly: o(5), ride: o(9), coach: o(12) };   // 量「會不會卡進地形」時身體最多當成這麼大（半寬、半高；大型生物只用中間這一塊去量，才游得過礁石）；wide：找不卡石頭的位置時用的半寬；belly、ride、coach：停在清潔站、䲟魚貼上去、教練停在牠下方時，牠的半高最多算這麼多
 export const TOP_GAP = o(2);                  // 身體頂端離水面至少多遠
