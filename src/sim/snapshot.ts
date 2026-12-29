@@ -1,5 +1,5 @@
 // 主機把遊戲狀態壓成精簡的陣列送給每個玩家。格式改這裡，client/state.ts 的 applySnap 要跟著改。
-import { VIEW_X, VIEW_Y, VIEW_W, WORLD_H, NET_KEY, NET_FAR, NET_MARGIN, CAM, MASK_FLOOD } from '../rules.js';
+import { VIEW_X, VIEW_Y, VIEW_W, WORLD_H, NET_KEY, NET_FAR, NET_MARGIN, CAM, MASK_FLOOD, LITTER } from '../rules.js';
 import { tripPose } from './surfacing.js';
 import { SPECIES } from '../species.js';
 import { r1, clamp } from '../util.js';
@@ -29,6 +29,7 @@ export interface Snap {
   f?: GearSnap;    // 掉了的蛙鞋（掉了還沒穿回去才有）
   w?: GearSnap;    // 掉了的配重帶，同上
   l?: number[];    // 被撿走的海底垃圾（只有完整的快照才有；沒有人撿過是空的）：收得到這一格才畫垃圾，舊的房主不會讓人撿
+  tg?: [id: string, done: number, help: number][];   // 被漁網纏住的人：誰、掙脫到幾成（0～1）、幾個潛伴在幫；沒有人被纏就沒有
   m?: number;      // 自己的面鏡進水了，排水排到幾成（0～1）；只送給他自己
   u?: number;      // 這一局的海流每秒幾像素，正的往右（有海流的局才有）
   n?: number;      // 編號（送給加入的人的才有）：比已經收到的舊就丟掉
@@ -58,6 +59,11 @@ const px = Math.round;
 
 const gearRow = (l: LostGear): GearSnap => (l.by ? [l.owner, px(l.x), px(l.y), l.by] : [l.owner, px(l.x), px(l.y)]);
 
+/** 被漁網纏住的人：誰、掙脫到幾成、幾個潛伴在幫。沒有人被纏就沒有這一格 */
+function netRows(g: Game): Partial<Snap> {
+  const n = [...g.divers.values()].filter(d => d.net).map(d => [d.id, Math.round(d.net!.done / LITTER.net.free * 100) / 100, d.net!.help] as [string, number, number]);
+  return n.length ? { tg: n } : {};
+}
 /** 所有人共用的部分（會把累積的事件清掉） */
 export function makeSnap(g: Game): Snap {
   const c = g.coach;
@@ -67,11 +73,11 @@ export function makeSnap(g: Game): Snap {
     c: [px(c.x), px(c.y), c.st === 0 && c.stop > 0 && g.ph === PH.BOTTOM && c.hide?.in !== false ? 3 : c.st, c.dpv > 0 || chasing(c) ? 1 : 0, c.dir],
     d: [...g.divers.values()].map(d => [
       d.id, px(d.x), px(d.y), d.score, Math.round(d.ch * 100) / 100,
-      d.lock > 0 ? 2 : d.tow ? 3 : d.stun > 0 ? 1 : 0, d.face, d.rt > 0 ? r1(reachExt(d.rt) * d.rl) : 0, d.dpv > 0 && !d.tow && !d.off ? Math.ceil(d.dpv) : 0,   // 被教練拖著、斷線了：水推收起來
+      d.lock > 0 ? 2 : d.tow ? 3 : d.net ? 4 : d.stun > 0 ? 1 : 0, d.face, d.rt > 0 ? r1(reachExt(d.rt) * d.rl) : 0, d.dpv > 0 && !d.tow && !d.off ? Math.ceil(d.dpv) : 0,   // 被教練拖著、斷線了：水推收起來
       ...(d.off ? [1] : d.late ? [2] : []),
     ] as DiverSnap),
     ev: g.ev, cr: [], ...(g.boat && { b: px(g.boat.x) }),
-    ...(g.fin?.at !== undefined && { f: gearRow(g.fin) }), ...(g.belt?.at !== undefined && { w: gearRow(g.belt) }), ...(g.current && { u: g.current }),
+    ...(g.fin?.at !== undefined && { f: gearRow(g.fin) }), ...(g.belt?.at !== undefined && { w: gearRow(g.belt) }), ...(g.current && { u: g.current }), ...netRows(g),
   };
   g.ev = [];
   return s;

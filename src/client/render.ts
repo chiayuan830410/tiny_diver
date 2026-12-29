@@ -335,6 +335,8 @@ function drawDivers(cx: number, cy: number, t: number, fr: number): void {
     const hx = X + f * Math.round(DIVER_HW), hy = Y + ARM_Y;
     if (d.ext > 0) { const len = Math.max(C, Math.round(d.ext)); ctx.fillStyle = P.hand; ctx.fillRect(f > 0 ? hx : hx - len, hy, len, C); ctx.fillStyle = '#fff'; ctx.fillRect(f > 0 ? hx + len - C : hx - len, hy - C, C, 3 * C); }   // 伸出去的手
     if (d.dpv > 0 || d.late) drawDpv(X, Y, f, t);
+    const net = S.nets.get(d.id);
+    if (net) { const R = old(X, top); R(-7, -5, 14, 3, '#000'); R(-6, -4, 12 * net.done, 1, net.help ? '#7dff7d' : '#ffe14d'); }   // 被漁網纏住：掙脫的進度（有人幫的時候是綠的）
     if (d.ch > 0) {    // 蓄力條（還沒重畫）；自己的還會畫出手會伸到哪裡
       const full = d.ch >= 1, gl = REACH_MIN + (REACH_MAX - REACH_MIN) * d.ch, R = old(X, top);
       R(-7, -5, 14, 3, '#000'); R(-6, -4, 12 * d.ch, 1, full ? (Math.floor(t * 10) % 2 ? '#fff' : '#7dff7d') : '#ffe14d');

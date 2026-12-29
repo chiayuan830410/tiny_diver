@@ -1000,6 +1000,13 @@ try {
     const left = [await blue(h), await blue(p)];
     check('海底垃圾：加入的人游下去，只是碰到不算，按「摸」才撿起來，兩邊的畫面上都不見了', !bumped && gone.every(Boolean) && left[0] === 0 && left[1] === 0, gone.join() + ' ' + left.join());
     check('海底垃圾：跳出「寶特瓶 +0」；教練看著也不罰、不僵住；圖鑑只有撿的人拿到', await p.evaluate(() => (window as unknown as { __seen: string[] }).__seen.includes('寶特瓶 +0')) && await h.evaluate(([a, b]) => { const g = __dtg.HOST.g, A = g.divers.get(a)!, B = g.divers.get(b)!; return B.dex.has('litterpet') && !A.dex.has('litterpet') && B.score === 0 && B.stun <= 0 && B.log.nCaught === 0; }, [hid, pid]));
+    // 被漁網纏住（規格 9「廢棄漁網」）：兩邊都看得到是誰、掙脫到哪裡；被纏的人看到提示，本地不先動
+    await h.evaluate(id => { __dtg.HOST.g.divers.get(id)!.net = { id: -1, done: 5, help: 0, by: new Set() }; }, pid);
+    const tangled = await Promise.all([h, p].map(q => q.waitForFunction(id => __dtg.S.nets.has(id) && __dtg.S.divers.get(id)!.state === 4, pid, { timeout: 5000 }).then(() => true, () => false)));
+    const heldAt = await p.evaluate(id => __dtg.S.divers.get(id)!.x, pid); await p.keyboard.down('KeyD'); await p.waitForTimeout(500); await p.keyboard.up('KeyD');
+    check('漁網：被纏住的人兩邊都看得到，他自己看到提示、按了也不會動', tangled.every(Boolean) && (await p.textContent('#banner'))!.startsWith('被漁網纏住了！還要') && await p.evaluate(([id, x]) => Math.abs(__dtg.S.divers.get(id as string)!.rx - (x as number)) < 2, [pid, heldAt] as const), tangled.join() + ' ' + await p.textContent('#banner'));
+    await h.evaluate(id => { __dtg.HOST.g.divers.get(id)!.net = undefined; }, pid);
+    await p.waitForFunction(() => __dtg.S.nets.size === 0, null, { timeout: 5000 });
     await p.reload(); await p.fill('#inName', '撿的'); await p.fill('#inCode', room); await p.click('#btnJoin');
     check('海底垃圾：重新整理回到同一局，撿走的還是不見', await p.waitForFunction(id => __dtg.S.on && !!__dtg.S.picked?.has(id), pet.id, { timeout: 15000 }).then(() => true, () => false));
     await h.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.5; for (const d of g.divers.values()) { d.x = g.coach.x; d.y = g.coach.y; } }, PH.BOAT);

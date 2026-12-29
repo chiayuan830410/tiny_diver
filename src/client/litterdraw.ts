@@ -32,7 +32,7 @@ function hung(seed: number, l: Litter, left: number): Hung {
 /** 看得到的垃圾。(cx, cy)：鏡頭（像素） */
 export function drawLitter(cx: number, cy: number): void {
   if (!S.picked) return;
-  for (const l of litterIn(S.seed, cx - LITTER.widest, cx + view.W + LITTER.widest)) {
+  for (const l of litterIn(S.seed, cx - LITTER.widest, cx + view.W + LITTER.widest, S.night)) {
     if (S.picked.has(l.id)) continue;
     const left = Math.round((l.x - l.hw) / C), net = l.item.on === 'wide' ? hung(S.seed, l, left) : null, s = net?.s ?? pic(l.item.key, 'rows'), top = net?.top ?? Math.round((l.y - l.hh) / C);   // 對齊世界的格子，跟背景的沙地、礁石一樣
     if ((top + s.h) * C < cy || top * C > cy + view.H) continue;

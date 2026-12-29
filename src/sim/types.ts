@@ -75,6 +75,8 @@ export interface Creature {
   dead: boolean;
 }
 
+/** 被漁網纏住。id：哪一張網（litter.ts 的 id）；done：掙脫的進度（秒，到 LITTER.net.free 就掙脫）；help：現在幾個潛伴在旁邊幫；by：幫過忙的人 */
+export interface Tangle { id: number; done: number; help: number; by: Set<string> }
 export interface Diver {
   id: string;
   x: number; y: number;
@@ -93,6 +95,7 @@ export interface Diver {
   freed?: number;          // 上一次被教練放開的時間（之後幾秒內不罰圈外）
   boat?: boolean;          // 從途中開來的船（Game.boat）下水，不是原本那艘
   came?: { t: number; air: number };   // 途中才來的：遊戲時間第幾秒、氣瓶剩多少的時候來的（日誌用）
+  net?: Tangle;            // 正被哪一張漁網纏住（sim/litter.ts）
   mask?: Mask;             // 這一局會進水的面鏡；不會的人、已經排乾淨的人沒有（mask.ts）
   late?: boolean;          // 途中才來的：正在入水、游去跟教練會合，還不能操作（late.ts、follow.ts）
   off?: boolean;           // 這個人斷線了：自己跟在教練後面（follow.ts）

@@ -51,6 +51,7 @@ export const S = {
   boat: null as { x: number; px: number; rx: number } | null,   // 載途中才來的人的船，比原本的船往右多少；px 上一次的、rx 現在畫的
   fin: null as ViewGear | null, belt: null as ViewGear | null,   // 掉了的蛙鞋、配重帶
   fog: null as { clear: number; at: number } | null,   // 自己的面鏡進水了：排水排到幾成（0～1）、什麼時候進的
+  nets: new Map<string, { done: number; help: number }>(),   // 被漁網纏住的人：掙脫到幾成（0～1）、幾個潛伴在幫
   picked: null as Set<number> | null,   // 被撿走的海底垃圾；null：還沒收到（或房主是舊網頁，沒有垃圾），不畫
   current: 0,                // 這一局的海流每秒幾像素（正的往右），0 = 沒有
   snapT: 0, snapDt: 66,
@@ -103,6 +104,7 @@ export function applySnap(s: Snap): void {
 
   S.boat = s.b === undefined ? null : { x: s.b, px: S.boat?.x ?? s.b, rx: S.boat?.rx ?? s.b };
   S.fin = gearOf(s.f, S.fin); S.belt = gearOf(s.w, S.belt);
+  S.nets = new Map((s.tg ?? []).map(([id, done, help]) => [id, { done, help }]));
   S.fog = s.m === undefined ? null : { clear: s.m, at: S.fog?.at ?? now };
   S.current = s.u ?? 0;
   if (s.l) { S.picked ??= new Set(); for (const id of s.l) S.picked.add(id); }   // 只加不減：剛撿走的事件可能比這份快照新

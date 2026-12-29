@@ -1,7 +1,7 @@
 // 畫面上的資訊：分數、殘壓、離教練多遠、上方的提示橫幅。
 import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STOP_T, PXM, COLORS } from '../rules.js';
 import { fmt, hash } from '../util.js';
-import { ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from '../rules.js';
+import { LITTER, ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from '../rules.js';
 import { PH } from '../sim/types.js';
 import { coachDist } from '../sim/coach.js';
 import { $, esc } from './dom.js';
@@ -25,6 +25,8 @@ function bannerText(now: number): [string, boolean] {
   if (now - S.caughtAt < 1500) return [`被教練抓到！罰 ${fmt(S.caughtAmt)}`, true];
   if (now - S.hurtAt < 1500) return [S.hurtMsg, true];
   if (me && me.state === 3) return ['教練用水推帶你回隊伍（這段不能操作）', false];
+  const net = me && S.nets.get(me.id);
+  if (net) return [`被漁網纏住了！還要 ${Math.ceil((1 - net.done) * LITTER.net.free / (1 + net.help))} 秒，` + (net.help ? `${net.help} 個潛伴在幫忙` : '潛伴靠過來會更快'), true];
   const shore = S.seed < 0;
   const nt = S.night ? '夜潛・' : '';
   if (me?.late) return [me.state === 2 ? (shore ? '從沙灘走進水裡，去跟教練會合' : '跨步入水，去跟教練會合') : '游去跟教練會合（這段不能操作）', false];
@@ -60,6 +62,15 @@ function situation(me: ViewDiver | undefined, calling: boolean, fine: string, no
 /** 裝備掉了的提示：掉的人、撿到的人、其他人各看到一句（規格 3a）。還在船上的不寫。蛙鞋和配重帶都掉了就兩句輪流；
  *  同一個人兩樣都掉、配重帶還沒人撿、也沒有水推：少一隻蛙鞋踢不贏浮力，叫他往下游是做不到的事，所以換成請他等潛伴 */
 function gearLines(): string[] {
+  return [...netLines(), ...lostLines()];
+}
+/** 潛伴被漁網纏住：在旁邊的人看到自己正在幫，其他人看到去幫他（規格 9「廢棄漁網」） */
+function netLines(): string[] {
+  const me = S.divers.get(S.myId);
+  if (!me || me.state !== 0) return [];
+  return [...S.nets.keys()].map(id => S.divers.get(id)).filter(d => !!d).map(d => { const name = S.roster.find(p => p.id === d.id)?.name ?? '潛伴'; return Math.hypot(d.x - me.x, d.y - me.y) <= LITTER.net.near ? `正在幫${name}解開漁網` : `${name}被漁網纏住了，游到他旁邊幫他解開`; });
+}
+function lostLines(): string[] {
   const me = S.divers.get(S.myId);
   if (me && me.state !== 2 && me.dpv <= 0 && S.belt?.owner === S.myId && !S.belt.by && S.fin?.owner === S.myId)
     return ['蛙鞋和配重帶都掉了，游不下去，等潛伴把配重帶撿來', gearLine(S.fin.by ? S.fin : null, '蛙鞋', '')].filter(Boolean);
