@@ -123,14 +123,14 @@ export const FOG = { cells: [4, 8, 16, 32], strips: 30, sway: 1 / 90, tint: ['rg
 /** 面鏡進水的人在畫面上的樣子（規格 2「面鏡進水的畫面」），大家都看得到。lens：鏡片起霧的顏色；排水時從面鏡冒的泡泡：at 最下面那一顆離身體中心幾格（往前、往下；臉的前緣，才不會擋住鏡片）、
  *  trains 同時有幾串、every 一串從冒出來到消失幾秒、rise 往上飄幾格（一串高 7 格，三串接起來剛好不斷） */
 export const MASK_LOOK = { lens: '#f2f6f8', at: [15, 0], trains: 3, every: 1.2, rise: 21 };
-/** 海流（規格 3a「放流」；sim/current.ts）。chance：白天船潛一局有海流的機率，生物還沒跟上，先是 0（Ken 要的是 1/5）；knots：最慢、最快幾節，每一局平均抽一個（Ken）；
+/** 海流（規格 3a「放流」；sim/current.ts）。chance：白天船潛一局有海流的機率（Ken：1/5）；knots：最慢、最快幾節，每一局平均抽一個（Ken）；
  *  knot：1 節是每秒幾像素（1,852 公尺/小時 × 遊戲 1 秒代表真實幾秒，跟蛙鞋沉多快同一個換算）；cell：水流的格子多大（像素，跟一根礁石一樣寬）。
  *  bed 貼著海底變慢，照對數曲線：full 離底多少像素以上不再變慢（2 公尺，教練平常的高度）、rough 粗糙長度（像素，2.5 公分）。
  *  lee 礁石後面變慢：cut 正後面慢幾成、near 在它高度的幾倍以內都是最慢、end 到幾倍恢復到只慢 1%。都是量到的，來源在 research/current-near-reef.md。
  *  shelter 教練停下來時躲的地方（規格 6「放流的時候」；sim/ride.ts）：flow 流剩幾成以下才算躲得住（1 節也只剩每秒 182 像素，教練和潛水員都頂得住）、near 介紹生物時找多遠以內的（像素，上下也是）、
  *  high 最高躲在礁石上面多少（像素）、room 身邊這麼近有珊瑚的地方不躲（像素）、notice 提早幾秒會漂到的距離就決定要不要停（來得及往下躲）、late 和 tuck 躲進去最多花「漂過去的時間 × late + tuck 秒」，超過就不躲了 */
 export const CURRENT = {
-  chance: 0, knots: [0.5, 1] as [number, number], knot: 1852 / 3600 * TIME_SCALE * PXM, cell: o(6),
+  chance: 1 / 5, knots: [0.5, 1] as [number, number], knot: 1852 / 3600 * TIME_SCALE * PXM, cell: o(6),
   bed: { full: 2 * PXM, rough: 0.025 * PXM }, lee: { cut: 0.63, near: 0.94, end: 9.4 },
   shelter: { flow: 0.5, near: 5 * PXM, high: 2.5 * PXM, room: 2 * PXM, notice: 1, tuck: 4, late: 3 },
 };
@@ -416,7 +416,7 @@ export const LOOKS = ['short', 'hood', 'long', 'pony'] as const;
 export type Look = (typeof LOOKS)[number];
 /** 收到的、記在裝置裡的不一定是認得的造型 */
 export const asLook = (v: unknown): Look => LOOKS.find(k => k === v) ?? LOOKS[0];
-export const NET_PROTO = 1;                   // 連線的版本：訊息改到新舊版不能在同一間玩的時候加 1（規格 1「新舊版本」）
+export const NET_PROTO = 2;                   // 連線的版本：訊息改到新舊版不能在同一間玩的時候加 1（規格 1「新舊版本」）
 export const HOST_WAIT_MS = 2000;             // 房主不見之後，潛水中和倒數中再等他幾毫秒，還是沒有就回主選單
 export const HOST_CHECK_MS = 250;             // 每幾毫秒看一次房主有沒有消息
 export const AWAKE_MAX_MS = 1000;             // 算「多久沒消息」時，兩次看之間最多算幾毫秒：自己整台停住的那一段不算在別人頭上

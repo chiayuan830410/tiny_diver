@@ -33,6 +33,8 @@ const { SPECIES, SP, denOut, breachEvery } = await import('../dist/js/species.js
 const { solidAt, landmark, LM_SOLID, groundY, sandY, lineBlocked, gh, feature, coralAt, terrainLab, ZONE, floorY, floorGap, lmAt, denFace, denRock } = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
 const { breathDepth } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
 const R = await import('../dist/js/rules.js' + V) as typeof import('../src/rules.js');
+/** 白天船潛五局有一局有海流（規格 3a「放流」）。其他測試量游泳、看教練怎麼走會被影響：先關掉，要海流的測試自己打開（withDrift、driftGame） */
+const CURRENT_CHANCE = R.CURRENT.chance; R.CURRENT.chance = 0;
 const { bonusMult, fmt, rngLab, useRng, rnd } = await import('../dist/js/util.js' + V) as typeof import('../src/util.js');
 
 const DT = 1 / 30, S = R.SAND_Y;
@@ -1576,10 +1578,10 @@ function drifted(u: number, dx: number, set?: (d: Diver, g: Game) => void, k = 0
   const g = mk(); g.current = u; const d = me(g); d.x = o(-300); d.y = S - 10 * R.PXM; set?.(d, g); const x = d.x;
   for (let i = 0; i < 30; i++) { d.inp = { dx, dy: 0, k }; stepDiver(g, d, DT); } return d.x - x;
 }
-test('海流的換算：1 節是真的每秒 0.51 公尺，跟蛙鞋沉多快同一把尺；機率先是 0，平常每一局都沒有海流（規格 3a「放流」）', () => {
+test('海流的換算：1 節是真的每秒 0.51 公尺，跟蛙鞋沉多快同一把尺；白天船潛五局有一局有海流（規格 3a「放流」）', () => {
   assert.ok(Math.abs(KNOT - 0.5144 * 12 * 100 / 1.7) < 0.1); assert.ok(Math.abs(KNOT / 0.5144 - R.LOST_FIN.sink / 0.2) < 0.1);
-  assert.equal(R.CURRENT.chance, 0, '生物還沒跟上：要打開的時候這條和規格 3a 一起改');
-  for (let seed = 1; seed <= 90000; seed++) assert.equal(rollCurrent(seed, false, 1), undefined);
+  assert.equal(CURRENT_CHANCE, 1 / 5, 'Ken 訂的；要改的時候這條和規格 3a 一起改');
+  for (let seed = 1; seed <= 90000; seed++) assert.equal(rollCurrent(seed, false, 1), undefined);   // 測試裡先關掉了
   const g = newGame([{ id: 'A', name: 'a', ci: 0 }], 7, false); assert.equal(g.current, undefined); assert.ok(!('u' in makeSnap(g)));
 });
 test('海流只有白天船潛有；機率設 1/5 時就是 1/5，跟蛙鞋、配重帶互不影響；流速在 0.5～1 節平均分布；方向永遠是教練帶隊的方向（規格 3a「放流」）', () => {
