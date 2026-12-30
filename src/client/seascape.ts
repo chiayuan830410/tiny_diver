@@ -4,8 +4,8 @@ import { ART_CELL as C, CELL, OLD_PX, SHORE_MIN, WORLD_H, SEA_ART, ROCK_ART, SAN
 import { feature, floorY, gh, sandY } from '../terrain.js';
 
 type RGB = [number, number, number];
-const rgb = (h: string): RGB => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)) as RGB;
-const blend = (a: RGB, b: RGB, t: number): RGB => a.map((v, i) => Math.round(v + (b[i] - v) * t)) as RGB;
+export const rgb = (h: string): RGB => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)) as RGB;
+export const blend = (a: RGB, b: RGB, t: number): RGB => a.map((v, i) => Math.round(v + (b[i] - v) * t)) as RGB;
 const mod = (n: number, m: number): number => ((n % m) + m) % m;   // 位置和種子都可能是負的
 const toCell = (px: number): number => Math.floor(px / C + 0.5);   // 這個高度的表面，最上面是第幾列格子（格子的中心在表面下才算）
 
@@ -17,19 +17,20 @@ export function cellHash(x: number, y: number, s = 0): number {
   return ((n ^ (n >>> 15)) >>> 0) / 4294967296;
 }
 /** 平滑的起伏，0～1；size：一個起伏大約幾格 */
-function noise(x: number, y: number, size: number, s: number): number {
+export function noise(x: number, y: number, size: number, s: number): number {
   const u = x / size, v = y / size, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, f = a * a * (3 - 2 * a), g = b * b * (3 - 2 * b);
   return (cellHash(i, j, s) * (1 - f) + cellHash(i + 1, j, s) * f) * (1 - g) + (cellHash(i, j + 1, s) * (1 - f) + cellHash(i + 1, j + 1, s) * f) * g;
 }
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => v / 16);
 /** 網點：兩個顏色照比例混在一起時，這一格的門檻 */
-const dither = (x: number, y: number): number => BAYER[(y & 3) * 4 + (x & 3)];
+export const dither = (x: number, y: number): number => BAYER[(y & 3) * 4 + (x & 3)];
 
 /* ---------- 海水 ---------- */
 const SEA_N = 10;
 export const SEA_COLORS: RGB[] = Array.from({ length: SEA_N }, (_, i) => blend([70, 180, 228], [8, 44, 98], i / (SEA_N - 1)));
 export const SHAFT_COLOR: RGB = [190, 235, 255];
 export const FAR_COLORS: RGB[] = [rgb('#2f6ea6'), rgb('#123c70')];
+let farAlpha: readonly number[] = SEA_ART.far.map(f => f.alpha);
 /** 這一格是第幾階藍 */
 export function seaStep(x: number, y: number): number {
   const v = Math.min(1, Math.max(0, y * C / WORLD_H)) * SEA_N, i = Math.floor(v), over = (v - i - (1 - SEA_ART.dither)) / SEA_ART.dither;
@@ -59,7 +60,7 @@ export function paintSea(seed: number, night: boolean, ox: number, oy: number, w
       const y = oy + j, q = (j * w + i) * 4, c = SEA_COLORS[seaStep(x, y)];
       r = c[0]; g = c[1]; b = c[2];
       for (let k = 0; k < shafts; k++) { const a = shaftAt(k, x, y); if (a > 0) over(SHAFT_COLOR, a); }
-      for (let k = 0; k < tops.length; k++) if (y >= tops[k]) over(FAR_COLORS[k], SEA_ART.far[k].alpha);
+      for (let k = 0; k < tops.length; k++) if (y >= tops[k]) over(FAR_COLORS[k], farAlpha[k]);
       out[q] = r * dim; out[q + 1] = g * dim; out[q + 2] = b * dim; out[q + 3] = 255;
     }
   }
@@ -97,6 +98,17 @@ const SAND = ['#fff0c4', '#ecd39b', '#d8bb80', '#cdae75', '#c6a66e', '#c09f68', 
 export const GROUND_COLORS: RGB[] = [[0, 0, 0], ...[...ROCK, ...STONE, ...SAND].map(rgb)];
 /** 岩石、石塊、沙地各從第幾號開始、有幾個顏色 */
 export const GROUND_PART = { rock: [1, ROCK.length], stone: [1 + ROCK.length, STONE.length], sand: [1 + ROCK.length + STONE.length, SAND.length] } as const;
+const PLAIN = { sea: [...SEA_COLORS], sand: SAND.map(rgb), far: farAlpha };
+/** 石朗的顏色：很清的淺藍、珊瑚磨成的白沙、比較淡的遠方剪影（規格 3b「綠島石朗」） */
+const CLEAR = {
+  sea: PLAIN.sea.map((_, i) => { const s = ['#58cdea', '#2f9fd8', '#1c70b4', '#0f4685'].map(rgb), u = i / (SEA_N - 1) * 3, k = Math.min(2, Math.floor(u)); return blend(s[k], s[k + 1], u - k); }),
+  sand: ['#ffffff', '#f7efda', '#e9ddc0', '#dfd2b2', '#d6c8a6', '#cfc09c', '#b8a884', '#fbf3df', '#ece0c4'].map(rgb), far: [0.16, 0.12],
+};
+/** 換一局時叫一次：海和沙地換成那個潛點的顏色 */
+export function setPalette(clear: boolean): void {
+  const p = clear ? CLEAR : PLAIN;
+  p.sea.forEach((c, i) => { SEA_COLORS[i] = c; }); p.sand.forEach((c, i) => { GROUND_COLORS[GROUND_PART.sand[0] + i] = c; }); farAlpha = p.far;
+}
 const S0 = GROUND_PART.sand[0], [EDGE, LIGHT, BASE, MID, DEEP, RIPPLE, GRAIN, DRY, DRY_RIPPLE] = SAND.map((_, i) => S0 + i);
 
 const UNDER = 4;   // 岩石往沙地底下多畫幾格，沙蓋上去才不會露出縫
@@ -161,7 +173,7 @@ export function rockMask(m: Mass, seed: number, ox: number, oy: number, w: numbe
   return out;
 }
 /** 每一格離最近的「不是岩石」幾格（斜的也算 1）；範圍外當成岩石 */
-function depthIn(mask: Uint8Array, w: number, h: number): Uint8Array {
+export function depthIn(mask: Uint8Array, w: number, h: number): Uint8Array {
   const d = new Uint8Array(w * h), at = (i: number, j: number): number => i < 0 || j < 0 || i >= w || j >= h ? 254 : d[j * w + i];
   for (let q = 0; q < d.length; q++) d[q] = mask[q] ? 254 : 0;
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (d[j * w + i]) d[j * w + i] = 1 + Math.min(253, at(i - 1, j), at(i - 1, j - 1), at(i, j - 1), at(i + 1, j - 1));
@@ -179,7 +191,7 @@ function blockAt(x: number, y: number, s: number): [gap: number, light: number, 
   return [second - best, (-0.45 * dx - 0.9 * dy) / (bh * 0.5), cellHash(bi, bj, s + 2)];
 }
 /** 這一格岩石是第幾階（0 最亮～5 最暗）。e：離表面幾格；down：上面連著幾格岩石 */
-function rockTone(x: number, y: number, seed: number, e: number, down: number): number {
+export function rockTone(x: number, y: number, seed: number, e: number, down: number): number {
   if (down <= 2) return down - 1;
   const [gap, light, id] = blockAt(x + Math.round((noise(x, y, 13, 3) - 0.5) * 9), y + Math.round((noise(x, y, 11, 4) - 0.5) * 7), mod(seed, 50));
   const inside = e + Math.round((noise(x, y, 9, 12) - 0.5) * 2 * ROCK_ART.ragged);

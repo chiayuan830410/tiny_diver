@@ -2,7 +2,7 @@
 // 這些還是上一版的畫法，在一張「上一版解析度」的小畫布上畫（這個檔和 landmarks.ts 裡的座標都是上一版的像素），再放大 OLD_PX 倍貼到畫面上，不做平滑。
 // 哪一樣重畫好了，就從這裡搬出去、改成直接畫在畫面上。
 import { OLD_PX, SAND_Y, CELL, VIS_R, VIS_ANG, SURF_T, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT, BOAT_MID, BOAT_HW, BOAT_LAMP, PICKUP, COACH_HW, COACH_HH, DIVER_HW, CAM, LEAP_CAM } from '../rules.js';
-import { gh, GCOL, feature, sandY } from '../terrain.js';
+import { gh, GCOL, feature, sandY, isShilang } from '../terrain.js';
 import { walkIn, coachWalkIn, walkInPose, WalkPose } from '../sim/shorewalk.js';
 import { hash } from '../util.js';
 import { PH } from '../sim/types.js';
@@ -19,6 +19,7 @@ const featO = (i: number) => { const F = feature(S.seed, i); return { k: F.k, x:
 const standO = (x: number, w: number): number => Math.ceil(sandO(x + w));
 const HUT = { x: -102, w: 34 };   // 潛水小屋的左邊、寬度
 const NIGHT_FIRES: [number, number][] = [[-146, 70], [-30, 34], [-118, 34]];   // 夜潛岸上的光源：營火、兩支火把（位置、亮的半徑）
+const WALK_FIRES: [number, number][] = [[-20, 44], [-100, 44], [-180, 44]];   // 石朗沒有營火和小屋：木棧道旁三支火把
 /** 星星：幾顆、散在水面上多高以內（上一版的像素）。跟著天空一起移，鏡頭上下移動時不會被拉長 */
 const STARS = { n: 54, high: (CAM.sky + LEAP_CAM.more) / OLD_PX - 6 };
 /** 船潛的沙地在哪個高度（上一版的像素） */
@@ -87,8 +88,8 @@ export function drawNight(cx: number, cy: number, t: number): void {
   for (const d0 of S.divers.values()) { const d = { rx: d0.rx / K, ry: (d0.ry - bodyLift(d0.rx, d0.ry, DIVER_HW, 0)) / K, face: d0.face }; if (standing(d0)) { glow(d.rx - cx, d.ry - cy, 12, 0.8); continue; } beam(d.rx - cx + d.face * 6, d.ry - cy, d.face, NIGHT_BEAM / K, NIGHT_HALF); glow(d.rx - cx, d.ry - cy, 15); }
   const flick = 1 + Math.sin(t * 9) * 0.06 + Math.sin(t * 23) * 0.04;
   if (shore) {
-    for (const [x, r] of NIGHT_FIRES) glow(x - cx, standO(x, 1) - 6 - cy, r * flick);
-    glow(HUT.x + 26 - cx, standO(HUT.x, HUT.w) - 9 - cy, 18, 0.8);
+    for (const [x, r] of isShilang(S.seed) ? WALK_FIRES : NIGHT_FIRES) glow(x - cx, standO(x, 1) - 6 - cy, r * flick);
+    if (!isShilang(S.seed)) glow(HUT.x + 26 - cx, standO(HUT.x, HUT.w) - 9 - cy, 18, 0.8);
   }   // 營火、火把、小屋的窗
   else {
     if (S.ph <= PH.BOTTOM) glow(BOAT_MID / K - cx, -cy - BOAT_LAMP.up / K, BOAT_LAMP.r / K);                                              // 出發的船上的燈
@@ -109,6 +110,8 @@ export function drawBeach(cx: number, cy: number, t: number): void {
   const on = (left: number, w: number) => { const g = standO(left, w) - cy; return (x: number, y: number, rw: number, h: number, col: string): void => { ctx.fillStyle = col; ctx.fillRect(Math.round(left + x - cx), g + y, rw, h); }; };
   const palm = (x: number, h: number, lean: number): void => drawPalm(x - cx, standO(x, 3) - cy, h, lean, t);
   const parasol = (x: number): void => drawParasol(x - cx, standO(x, 1) - cy, standO(x - 12, 10) - cy);
+  const fl = Math.floor(t * 8) % 3, torch = (x: number): void => { const R = on(x, 1); R(0, -14, 1, 14, '#8a5a2b'); R(-1, -17 - (fl & 1), 3, 3, '#ff9a2e'); R(0, -16, 1, 1, '#ffe14d'); };
+  if (isShilang(S.seed)) { palm(-300, 44, -4); palm(-238, 40, 6); palm(-190, 46, -5); if (S.night) for (const [x] of WALK_FIRES) torch(x); return; }   // 石朗：礁石灘，沒有沙灘的東西
   palm(-290, 44, -4); palm(-205, 40, 6); palm(-132, 46, -5);
   for (const bx of [-250, -160, -14]) { const R = on(bx, 9); R(0, -4, 9, 4, '#1f9d57'); R(1, -6, 7, 2, '#2fbf71'); R(2, -5, 1, 1, '#ff6f91'); R(6, -4, 1, 1, '#ffd400'); R(4, -6, 1, 1, '#ff6f91'); }   // 開花的矮樹叢
   const hut = on(HUT.x, HUT.w);   // 潛水小屋
@@ -123,9 +126,9 @@ export function drawBeach(cx: number, cy: number, t: number): void {
   parasol(-178); parasol(-46);
   palm(-24, 38, 9);   // 最靠海的一棵，往海的方向歪
   if (S.night) {   // 夜潛：沙灘上的營火和火把
-    const fl = Math.floor(t * 8) % 3, fire = on(-152, 12);
+    const fire = on(-152, 12);
     fire(0, -2, 12, 2, '#5b3a1a'); fire(2, -3, 8, 1, '#3a2410'); fire(2 + fl, -8 - fl, 4, 5 + fl, '#ff9a2e'); fire(3, -6, 3, 3, '#ffe14d'); fire(5 + (fl & 1), -10, 2, 2, '#ff5d2e');
-    for (const x of [-30, -118]) { const R = on(x, 1); R(0, -14, 1, 14, '#8a5a2b'); R(-1, -17 - (fl & 1), 3, 3, '#ff9a2e'); R(0, -16, 1, 1, '#ffe14d'); }
+    torch(-30); torch(-118);
     hut(23, -11, 7, 5, '#ffe9a0');   // 小屋的窗亮著
   }
   const star = on(-10, 3); star(0, 1, 3, 1, '#ff8a5c'); star(1, 0, 1, 3, '#ff8a5c');   // 海星

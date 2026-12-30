@@ -3,7 +3,7 @@
 // spawnCell、spawnLandmark、feedArrivals 裡的數字，和 species.ts 的 spawn 欄位，都是這個單位，由 still／hover／cruise／school／denned 換成遊戲的像素。地形重畫時跟著新圖重擺。
 // 魚群不是一個東西：school() 只是在同一個地方放下很多隻單獨的魚，之後怎麼游由每隻自己決定（見 boids.ts）。
 import { SPECIES, SP, denOut, Species, Look } from '../species.js';
-import { RARITY, CELLS_PER_DIVE, FLOOR_SHIFT, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P, DEN_WALL, DEN_SEARCH, COTS_DAY_SHARE, OLD_PX, BODY_CAP, SEA_FLOOR_GAP } from '../rules.js';
+import { SHILANG, RARITY, CELLS_PER_DIVE, FLOOR_SHIFT, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P, DEN_WALL, DEN_SEARCH, COTS_DAY_SHARE, OLD_PX, BODY_CAP, SEA_FLOOR_GAP } from '../rules.js';
 import { FeatureKind, feature, lmAt, groundY, ZONE, roofGap, floorGap, solidAt, sandY, coralAt, floorY, denRock, denFace } from '../terrain.js';
 import { hash, rnd } from '../util.js';
 import { rand, clamp } from '../util.js';
@@ -186,6 +186,19 @@ export function screenSchools(seed: number, seg: number): number {
 
 function spawnLandmark(g: Game, type: string, X: number, r: number): void {
   const S = floorY(g.seed) / U;   // 大地形站在這一局的平底上（岸潛每一局深度不一樣）
+  if (type === 'mailbox') {   // 石朗：郵筒旁的海葵住小丑魚、愛心上面一群魚、沙地的花園鰻
+    hover(g, 'clown', X + 52, S - 9, 4); hover(g, 'clown', X + 58, S - 13, 4); hover(g, 'clown', X + 48, S - 14, 3);
+    school(g, 'sgt', X + 106, S - 52, 8); hover(g, 'bfly', X + 84, S - 30, 4); hover(g, 'bfly', X + 89, S - 27, 4); hover(g, 'idol', X + 34, S - 24, 4);
+    for (let k = 0; k < 5; k++) still(g, 'geel', X + 128 + k * 6, S - 4);
+    if (rnd() < SHILANG.bat) for (let k = 0; k < 3; k++) hover(g, 'bat', X + 120 + k * 12, S - 46 - k % 2 * 7, 3);
+    return;
+  }
+  if (type === 'pier') {   // 石朗：沉城的石塊縫
+    const at = (x: number, up: number): number => sandY(g.seed, (X + x) * U) / U - up;
+    hover(g, 'sgt', X + 30, at(30, 32), 5); hover(g, 'sgt', X + 38, at(38, 34), 5); hover(g, 'sgt', X + 46, at(46, 31), 5); hover(g, 'bfly', X + 62, at(62, 20), 4); hover(g, 'bfly', X + 68, at(68, 18), 4);
+    hover(g, 'parrot', X + 14, at(14, 20), 3); hover(g, 'lion', X + 84, at(84, 15), 2); still(g, 'lobster', X + 97, at(97, 3)); still(g, 'urchin', X - 5, at(-5, 3));
+    return;
+  }
   if (type === 'rocks') {
     still(g, 'octopus', X + 58, S - 61); still(g, 'slug', X + 34, S - 60); hover(g, 'puffer', X + 76, S - 23, 2);
     denned(g, 'moray', X + 124, S - 3);   // 右邊的石腳（下層石頭的側面，高 10 像素）：整堆石頭只有兩邊的石腳夠高、前面又有沙地托著；左邊的石腳是夜潛時章魚睡覺的地方

@@ -1,7 +1,7 @@
 // 地形：全部由種子決定，主機和每個玩家算出來都一樣，所以不用透過網路傳。
 // 地形的圖還沒照新的解析度重畫（規格第 2 節「還沒照新解析度重畫的」），形狀還是照舊圖的像素定的：這個檔裡寫成「數字 * T」的都是舊圖上的像素，
 // 高度也都落在舊圖的格線上（T 的整數倍），放大的舊圖才對得上。等地形重畫，這些數字跟著新圖改，T 就拿掉。
-import { SAND_Y, CELL, COACH_ALT, COACH_RISE, SURFACE_Y, PXM, STOP_DEPTH, SHORE_SLOPE, SHORE_MIN, BEACH_Y, SHORE_DEPTH_M, OLD_PX } from './rules.js';
+import { SAND_Y, CELL, COACH_ALT, COACH_RISE, SURFACE_Y, PXM, STOP_DEPTH, SHORE_SLOPE, SHORE_MIN, BEACH_Y, SHORE_DEPTH_M, OLD_PX, SHILANG } from './rules.js';
 import { hash } from './util.js';
 
 /** 地形圖上的 1 像素是遊戲裡幾像素 */
@@ -9,15 +9,19 @@ const T = OLD_PX;
 /** 舊圖的像素 → 遊戲的像素（陣列一起換） */
 const px = (a: number[]): number[] => a.map(v => v * T);
 
-export type LandmarkType = 'rocks' | 'reef' | 'cave' | 'wreck' | 'plane';
+export type LandmarkType = 'rocks' | 'reef' | 'cave' | 'wreck' | 'plane' | 'pier' | 'mailbox';
 export interface Landmark { type: LandmarkType; x: number; y: number; w: number; z: number; v: number }   // x 左邊、y 站的沙地高度：畫圖和實心判定都從這裡算，兩邊才不會不一樣
 export type FeatureKind = 'sand' | 'rock' | 'anem' | 'grass' | 'flat' | 'coral' | 'fan' | 'eels' | 'lm';
 export interface Feature { k: FeatureKind; x: number; hgt: number; v: number; gy: number; g0: number }   // g0 = 底下的礁石高度（0 = 沙地）
 
 /* ---------- 船潛和岸潛：種子是負數的那一局是岸潛 ---------- */
 export const isShore = (seed: number) => seed < 0;
+/** 岸潛裡是綠島石朗的那一種（規格 3b「綠島石朗」）：種子在 SHILANG.seed 以外的那一段，種子本來就會傳給每個人，不用多送東西 */
+export const isShilang = (seed: number): boolean => seed < -SHILANG.seed;
+const slopeOf = (seed: number): number => (isShilang(seed) ? SHILANG.slope : SHORE_SLOPE);
 /** 這一局沙地最深的地方（像素）。船潛固定 30 公尺；岸潛每一局不一樣，在 SHORE_DEPTH_M 的範圍裡照種子抽一個 */
 export function floorY(seed: number): number {
+  if (isShilang(seed)) return SHILANG.floor;
   if (seed >= 0) return SAND_Y;
   if (seed !== floorMemo[0]) floorMemo = [seed, Math.round((SHORE_DEPTH_M[0] + hash((seed * 2749 + 13) | 0) * (SHORE_DEPTH_M[1] - SHORE_DEPTH_M[0])) * PXM / T) * T];   // 每一拍會問很多次，同一局只算一次
   return floorMemo[1];
@@ -26,10 +30,19 @@ let floorMemo: [number, number] = [0, SAND_Y];
 /** 沙地（沒有礁石時的海床）在這個位置的高度。船潛是平的；岸潛從岸邊斜下去、到這一局最深的地方之後一直是平底。比水面高的是陸地（沙灘） */
 export function sandY(seed: number, x: number): number {
   if (seed >= 0) return SAND_Y;
-  return Math.max(BEACH_Y, Math.min(1, x / SHORE_SLOPE) * floorY(seed));   // 只有一個岸邊
+  if (x < 0 && isShilang(seed)) return Math.max(-SHILANG.landTop, x * SHILANG.landSlope);   // 石朗的岸上是很平的礁石灘
+  return Math.max(BEACH_Y, Math.min(1, x / slopeOf(seed)) * floorY(seed));   // 只有一個岸邊
+}
+/** 石朗的步道：貼著礁石灘、沒有扶手的低矮步道，走到底踩著石頭進水裡。from、to：步道的左右兩端；foot：石頭最下面；up：走的那一面比地面高多少 */
+export const BOARDWALK = { from: -330 * T, to: 24 * T, foot: 46 * T, up: 5 * T };
+/** 下水前腳踩的高度：石朗是木棧道和盡頭的石頭，其他是沙地 */
+export function walkY(seed: number, x: number): number {
+  const s = sandY(seed, x), W = BOARDWALK;
+  if (!isShilang(seed) || x < W.from || x > W.foot) return s;
+  return x <= W.to ? Math.min(0, s) - W.up : Math.min(s, -W.up + (sandY(seed, W.foot) + W.up) * (x - W.to) / (W.foot - W.to));
 }
 /** 岸潛：斜坡上水深這麼多（像素）的地方在哪裡。每一局的坡度不一樣，所以要照種子算 */
-export const shoreX = (seed: number, depth: number): number => depth / floorY(seed) * SHORE_SLOPE;
+export const shoreX = (seed: number, depth: number): number => depth / floorY(seed) * slopeOf(seed);
 /** 岸潛：安全停留的位置（回程斜坡上水深 5 公尺的地方）、上岸的位置（水深約 1.5 公尺）、入水後開始可以操作的位置（水深約 2 公尺） */
 export const shoreStopX = (seed: number): number => shoreX(seed, STOP_DEPTH + 14 * T);
 export const shoreExitX = (seed: number): number => shoreX(seed, 14 * T);
@@ -37,11 +50,11 @@ export const shoreStartX = (seed: number): number => shoreX(seed, 2 * PXM + 4 * 
 
 export const ZONE = 480 * T;   // 每隔這麼遠一處大地形
 const LM_TYPES: LandmarkType[] = ['rocks', 'reef', 'cave', 'wreck', 'plane'];
-export const LM_W: Record<LandmarkType, number> = { rocks: 126 * T, reef: 120 * T, cave: 130 * T, wreck: 150 * T, plane: 112 * T };
+export const LM_W: Record<LandmarkType, number> = { rocks: 126 * T, reef: 120 * T, cave: 130 * T, wreck: 150 * T, plane: 112 * T, pier: 92 * T, mailbox: 150 * T };
 /** 教練要從多高的地方越過去；0 代表從底下鑽過 */
-export const LM_H: Record<LandmarkType, number> = { rocks: 62 * T, reef: 40 * T, cave: 0, wreck: 58 * T, plane: 40 * T };
+export const LM_H: Record<LandmarkType, number> = { rocks: 62 * T, reef: 40 * T, cave: 0, wreck: 58 * T, plane: 40 * T, pier: 25 * T, mailbox: 26 * T };
 /** 大地形最高的地方比沙地高多少（岩拱算屋頂的頂面）：岸潛水淺的那幾局，放不下的就不放 */
-const LM_TOP: Record<LandmarkType, number> = { rocks: 62 * T, reef: 40 * T, cave: 78 * T, wreck: 58 * T, plane: 40 * T };
+const LM_TOP: Record<LandmarkType, number> = { rocks: 62 * T, reef: 40 * T, cave: 78 * T, wreck: 58 * T, plane: 40 * T, pier: 25 * T, mailbox: 26 * T };
 
 /** 實心的部分。每一塊是 [左, 上, 右, 下]，以地形左邊和沙地為原點（上方是負的）。沒被蓋住的地方就是洞 */
 export const LM_SOLID: Record<LandmarkType, number[][]> = {
@@ -49,14 +62,26 @@ export const LM_SOLID: Record<LandmarkType, number[][]> = {
   reef: [[6, -22, 52, 0], [2, -10, 52, 0], [36, -40, 114, -22], [30, -34, 40, -22]].map(px),                                      // 珊瑚礁：左邊是礁體，右邊伸出一大片礁棚，底下是可以鑽進去的凹洞
   cave: [[0, -72, 130, -36], [12, -78, 116, -72]].map(px),                                                        // 岩拱：頂是實心的，底下是通道
   wreck: [[0, -36, 66, -30], [84, -36, 150, -30], [4, -6, 146, 0], [0, -30, 6, -6], [-6, -40, 4, -34], [-2, -34, 4, -30]].map(px), // 沉船：甲板（中間有艙口）、船底、船頭（兩塊，下面那塊窄）；船尾破了
-  plane: [[12, -24, 94, -13], [4, -38, 13, -24], [2, -21, 12, -15]].map(px),                 // 飛機：機身架高，底下可以鑽
+  plane: [[12, -24, 94, -13], [4, -38, 13, -24], [2, -21, 12, -15]].map(px),
+  mailbox: [[16, -3, 26, 0], [20.5, -6, 23, -3], [18, -16, 21.4, -6], [19.3, -23, 23, -16]].map(px),   // 石朗的海馬郵筒：底座、尾巴、身體、頭。旁邊的海洋之心游得過去，不算實心
+  pier: [[0, -13, 26, 6], [24, -25, 50, 10], [50, -13, 74, 14], [73, -9, 92, 17]].map(px),   // 石朗的沉城：炸掉的舊碼頭石塊，站在斜坡上（下面多出來的埋在沙裡）                 // 飛機：機身架高，底下可以鑽
 };
 
 /** 測試用的開關：把船潛下水點左邊變回一整片空沙地（規則測試需要一塊沒有地形的地方擺生物）。遊戲裡永遠是 false */
 export const terrainLab = { leftBare: false };
 /** 這個位置（或這一格、這一段）在測試用的空沙地裡嗎 */
 const bare = (seed: number, v: number): boolean => terrainLab.leftBare && seed >= 0 && v < 0;
+const SHILANG_TYPES: LandmarkType[] = ['reef', 'cave', 'rocks'];
+function shilangLandmark(seed: number, z: number): Landmark | null {
+  if (z < 0) return null;
+  const v = hash((seed * 131 + z * 7127) | 0), at = (type: LandmarkType, x: number): Landmark => ({ type, w: LM_W[type], z, v, x, y: sandY(seed, x) });
+  if (z === 0) return at('pier', SHILANG.pier);
+  if (z === 2) return at('mailbox', SHILANG.mailbox);   // 離岸約 105 公尺：下水後中位數約 74 秒才遇到（yori：原本太早出現）
+  const type = SHILANG_TYPES[(z + Math.floor(hash((seed * 17 + 4421) | 0) * 3)) % 3];   // 再往外：三種礁石輪流，一直都有
+  return at(type, z * ZONE + ((z === 1 ? 190 : 150) + Math.floor(v * (ZONE / T - (z === 1 ? 250 : 190) - LM_W[type] / T))) * T);
+}
 export function landmark(seed: number, z: number): Landmark | null {
+  if (isShilang(seed)) return shilangLandmark(seed, z);
   if (z < 0 && (seed < 0 || bare(seed, z))) return null;   // 岸潛只有一邊（岸邊在左）；船潛往左、往右都有
   const h = hash((seed * 5381 + z * 9973) | 0), h2 = hash((seed * 131 + z * 7127) | 0);
   if (z !== 0 && h < 0.1) return null;
@@ -208,13 +233,14 @@ export const openCell = (seed: number, i: number): boolean => { const F = featur
 function makeFeature(seed: number, i: number): Feature {
   const h = hash((seed * 7919 + i * 104729) | 0), h2 = hash((seed * 31 + i * 7907) | 0), h3 = hash((seed * 17 + i * 6133) | 0);
   const x = i * CELL + (6 + Math.floor(h2 * 14)) * T;
-  if (lmAt(seed, i * CELL + 4 * T) || lmAt(seed, i * CELL + CELL - 4 * T)) return { k: 'lm', x, hgt: 0, v: h3, gy: floorY(seed), g0: 0 };
+  if (lmAt(seed, i * CELL + 4 * T) || lmAt(seed, i * CELL + CELL - 4 * T)) return { k: 'lm', x, hgt: 0, v: h3, gy: isShilang(seed) ? sandY(seed, x) : floorY(seed), g0: 0 };
   const sand = Math.min(sandY(seed, x), sandY(seed, x + 12 * T));   // 斜坡上用比較高的那一邊，小地形才不會懸空
   const g0 = Math.min(gh(seed, x), gh(seed, x + 6 * T), gh(seed, x + 12 * T)), gy = sand - g0;
   let k: FeatureKind = 'sand';
   if (grows(seed, i, sand)) {
     if (h < 0.16) k = 'rock'; else if (h < 0.27) k = 'anem'; else if (h < 0.37) k = 'grass'; else if (h < 0.47) k = 'flat';
     else if (h < 0.62) k = 'coral'; else if (h < 0.70) k = 'fan'; else if (h < 0.78) k = 'eels';
+    if (isShilang(seed)) k = h < 0.1 ? 'rock' : h < 0.3 ? 'anem' : h < 0.36 ? 'flat' : h < 0.6 ? 'coral' : h < 0.65 ? 'fan' : h < 0.8 ? 'eels' : 'sand';   // 石朗：小丑魚（海葵）和花園鰻多
   }
   if (g0 > 0) {   // 礁石上長的是珊瑚、海扇、海葵；海草和花園鰻只在沙地
     if (k === 'grass' || k === 'eels') k = h3 < 0.55 ? 'coral' : 'fan';
@@ -262,6 +288,13 @@ export function coachTargetY(seed: number, x: number, dir = 1, y = 1e9): number 
       return Math.max(F - 32 * T, Math.min(Math.max(base, F - 26 * T), F - near - 4 * T));
     }
     return Math.min(Math.max(base, F - 26 * T), sandY(seed, x) - reef - 6 * T);
+  }
+  const site = [a, b].find(L => L && (L.type === 'pier' || L.type === 'mailbox'));
+  if (site) {
+    const room = sandY(seed, x) - reef - 6 * T;
+    if (site.type === 'pier') return Math.max(SURFACE_Y, Math.min(base, room, sandY(seed, site.x) - LM_H.pier - 8 * T));
+    const m = site.x + 21 * T, near = Math.min(Math.abs(x - m), Math.abs(x + 34 * T * dir - m)) < 24 * T || (x < m) !== (x + 34 * T * dir < m);
+    return Math.min(room, near ? F - LM_H.mailbox - 14 * T : F - 21 * T);   // 從郵筒上面過，再從愛心中間穿過去
   }
   const h = Math.max(a ? LM_H[a.type] : 0, b ? LM_H[b.type] : 0);
   if (h > 0) return Math.min(base, F - h - 14 * T, sandY(seed, x) - reef - 6 * T);

@@ -38,6 +38,11 @@ export const SURFACE_Y = o(7);
 export const VIEW_MAX_H = WORLD_H + CAM.sky;      // 畫面最高看到多少（像素）：從最高的天空到海底，再高也沒有東西可以看
 // ---- 岸潛（種子是負數的那一局）：岸邊 → 斜坡下到 30 公尺 → 平底 → 斜坡回到另一處岸邊
 export const SHORE_SLOPE = o(900);                           // 岸潛：從岸邊下到這一局最深處的斜坡水平長度（像素）；之後是一直延伸的平底
+/** 岸潛的另一張地圖：綠島石朗（規格 3b「綠島石朗」）。chance：岸潛裡有幾成是它；seed：種子比 -seed 還小的就是石朗；floor：平底的水深；slope：斜坡的水平長度；
+ *  pier、mailbox：沉城和海馬郵筒的左邊離岸多遠；landSlope、landTop：岸上礁石灘的坡度、最高多高；queue：大家在木棧道上排隊的位置比沙灘的往岸上退多少（都是像素）；bat：幾成的局愛心旁有燕魚（牠平常只在沉船旁，石朗沒有沉船；跟沙灘那張遇到的機會差不多） */
+export const SHILANG = { chance: 1 / 3, seed: 1_000_000, floor: o(108), slope: o(560), pier: o(250), mailbox: o(970), landSlope: 0.05, landTop: o(14), queue: o(112), bat: 0.33 };
+/** 石朗走在木棧道上時鏡頭抬高，人才不會被上面的資訊列蓋住。from：身體比這個高度（像素，水面是 0）高就開始抬；over：再高多少抬到底；up：最多抬幾像素；part：也不超過畫面高度的幾成 */
+export const WALK_CAM = { from: 40, over: 146, up: 260, part: 0.2 };
 export const SHORE_DEPTH_M: [number, number] = [8, 18];   // 岸潛：每一局最深處的水深（公尺）在這個範圍裡抽一個（2026-12-24 Ken：淺一點，淺水的生物才有機會出現）
 export const SHORE_TURN_AIR = 130, SHORE_GO_T = 126, SHORE_BACK_T = 144;   // 岸潛：幾 bar 回頭、去程秒數（200→130）、回程秒數（130→50），耗氣速度跟船潛的海底一樣
 export const TIME_SCALE = 12;                              // 遊戲 1 秒代表真實幾秒（安全停留 15 秒 = 3 分鐘）
@@ -416,7 +421,7 @@ export const LOOKS = ['short', 'hood', 'long', 'pony'] as const;
 export type Look = (typeof LOOKS)[number];
 /** 收到的、記在裝置裡的不一定是認得的造型 */
 export const asLook = (v: unknown): Look => LOOKS.find(k => k === v) ?? LOOKS[0];
-export const NET_PROTO = 2;                   // 連線的版本：訊息改到新舊版不能在同一間玩的時候加 1（規格 1「新舊版本」）
+export const NET_PROTO = 3;                   // 連線的版本：訊息改到新舊版不能在同一間玩的時候加 1（規格 1「新舊版本」）
 export const HOST_WAIT_MS = 2000;             // 房主不見之後，潛水中和倒數中再等他幾毫秒，還是沒有就回主選單
 export const HOST_CHECK_MS = 250;             // 每幾毫秒看一次房主有沒有消息
 export const AWAKE_MAX_MS = 1000;             // 算「多久沒消息」時，兩次看之間最多算幾毫秒：自己整台停住的那一段不算在別人頭上
