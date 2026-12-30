@@ -510,6 +510,31 @@ try {
     check('單機的再潛一支：直接下水，不回房間', await p.evaluate(() => __dtg.S.on && !!__dtg.HOST.g && __dtg.S.cd === 0) && !(await p.isVisible('#scrLobby')));
     await p.context().close();
   }
+  // ---- 綠島石朗（規格 3b）：從木棧道下水、上岸也回到木棧道；房主和客人算出來的地形一樣；換回別的潛點顏色要換回來 ----
+  {
+    const url = URL0.replace('dive=boat', 'dive=shilang'), h = await open('shilangHost', { width: 1000, height: 563 }), g = await open('shilangGuest', { width: 390, height: 844 });
+    await h.goto(url); await h.fill('#inName', '石主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+    await g.goto(url + '&room=' + (await h.textContent('#lobbyCode'))!.trim()); await g.fill('#inName', '石客'); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+    await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 }); await h.click('#btnStart');
+    for (const [who, p] of [['房主', h], ['客人', g]] as const) {
+      await p.waitForFunction(() => window.__dtg.S.on && __dtg.S.divers.size === 2 && !__dtg.S.fresh, null, { timeout: 15000 });
+      const r = await p.evaluate(() => { const { S, terrain: T } = __dtg, d = S.divers.get(S.myId)!; return { site: T.isShilang(S.seed), lm: T.landmark(S.seed, 2)?.type, above: T.sandY(S.seed, d.x) - T.walkY(S.seed, d.x), txt: document.body.innerText.includes('綠島石朗：從木棧道走進水裡') }; });
+      check(`綠島石朗，${who}的畫面：站在木棧道上準備下水，提示寫出潛點`, r.site && r.lm === 'mailbox' && r.above > 0 && r.txt, JSON.stringify(r));
+      await p.screenshot({ path: `/tmp/e2e_shilang_${who === '房主' ? 'host' : 'guest'}.png` });
+    }
+    const sea = (p: typeof h) => p.evaluate(() => { const { view } = __dtg, c = document.getElementById('cv') as HTMLCanvasElement; return [...c.getContext('2d')!.getImageData(c.width - 4, Math.min(c.height - 1, Math.floor((60 - view.camY) * view.res)), 1, 1).data].slice(0, 3); });
+    await h.waitForFunction(() => __dtg.HOST.g.ph === 1, null, { timeout: 30000 }); await h.waitForTimeout(300);
+    const here = await sea(h);
+    await h.evaluate(() => { __dtg.HOST.g.over = true; });
+    for (const [who, p] of [['房主', h], ['客人', g]] as const) { await p.waitForFunction(() => __dtg.RES.on, null, { timeout: 8000 }); await p.waitForTimeout(400); await p.screenshot({ path: `/tmp/e2e_shilang_home_${who === '房主' ? 'host' : 'guest'}.png` }); await p.waitForSelector('#scrResult:not(.hidden)', { timeout: 20000 }); }
+    check('綠島石朗的潛水日誌寫出潛點', (await h.evaluate(() => document.getElementById('scrResult')!.textContent!)).includes('綠島石朗'));
+    await g.context().close(); await h.context().close();
+    const b = await open('beachAfter', { width: 1000, height: 563 }); await b.goto(url); await b.fill('#inName', '換'); await b.click('#btnSolo'); await b.waitForFunction(() => window.__dtg.S.on && !__dtg.S.fresh, null, { timeout: 9000 });
+    const put = async (seed: number) => { await b.evaluate(seed => { const g = __dtg.HOST.g, d = [...g.divers.values()][0]; g.seed = seed; g.noSpawn = true; g.ph = 1; d.lock = 0; d.x = 1500; d.y = 60; g.coach.x = 1500; g.coach.y = 60; }, seed); await b.waitForFunction(seed => __dtg.S.seed === seed, seed, { timeout: 5000 }); await b.waitForTimeout(400); return sea(b); };
+    const clear = await put(-1000095), plain = await put(-95), again = await put(-1000095), far = (x: number[], y: number[]) => Math.max(...x.map((v, i) => Math.abs(v - y[i])));
+    check('石朗的海水比較清，換到別的潛點顏色會換回來', far(clear, plain) > 8 && far(clear, again) < 12, JSON.stringify({ here, clear, plain, again }));
+    await b.context().close();
+  }
   // ---- 岸潛走進水裡（規格 3b）：房主和客人的畫面上，兩個人都是排隊 → 走 → 穿蛙鞋 → 游，走路四格都有輪到 ----
   {
     const url = URL0.replace('dive=boat', 'dive=shore'), h = await open('shoreHost', { width: 800, height: 450 }), g = await open('shoreGuest', { width: 800, height: 450 });
@@ -1168,13 +1193,14 @@ try {
   }
   // ---- 大地形畫的位置就是擋路的位置（規格第 9 節）：每一種在船潛、岸潛各找一個，實心的地方在畫面上都要有東西，不能還是海水 ----
   {
-    const { landmark, LM_SOLID, floorY } = await import('../dist/js/terrain.js?v=' + JSON.parse(fs.readFileSync(path.join(ROOT, 'js/version.json'), 'utf8')).version) as typeof import('../src/terrain.js');
+    const { landmark, LM_SOLID } = await import('../dist/js/terrain.js?v=' + JSON.parse(fs.readFileSync(path.join(ROOT, 'js/version.json'), 'utf8')).version) as typeof import('../src/terrain.js');
     const p = await open('landmarks', { width: 1000, height: 563 }); await p.goto(URL0); await p.fill('#inName', '地形'); await p.click('#btnSolo');
     await p.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
-    for (const way of [1, -1]) for (const type of Object.keys(LM_SOLID) as (keyof typeof LM_SOLID)[]) {
-      let seed = way, z = 1, L = landmark(seed, z);
-      while (L?.type !== type) { if (++z > 8) { z = 1; seed += way; } L = landmark(seed, z); }
-      const F = floorY(seed), at = { x: L.x - o(20), y: F - o(35) };   // 人停在地形左邊，不擋到要看的地方
+    const plain = ['rocks', 'reef', 'cave', 'wreck', 'plane'] as const, sites = [['船潛', 1, 1, plain], ['岸潛', -1, -1, plain], ['綠島石朗', -RULES.SHILANG.seed - 1, -1, ['pier', 'mailbox', 'rocks', 'reef', 'cave']]] as const;   // 哪些大地形會在哪裡出現（規格 3b、9）
+    for (const [where, first, step, types] of sites) for (const type of types) {
+      const near = type === 'pier' ? 0 : 1; let seed: number = first, z = near, L = landmark(seed, z);   // 沉城在最靠岸的那一段
+      while (L?.type !== type) { if (++z > 8) { z = near; seed += step; } L = landmark(seed, z); }
+      const F = L.y, at = { x: L.x - o(20), y: F - o(35) };   // 人停在地形左邊，不擋到要看的地方
       await p.evaluate(([seed, at, far, BOTTOM]) => {
         const g = __dtg.HOST.g, d = [...g.divers.values()][0]; g.noSpawn = true; g.cr = []; g.seed = seed; g.ph = BOTTOM; g.gt = 1e9;
         g.coach.x = at.x - far; g.coach.y = at.y; g.coach.stop = g.coach.timer = 1e9; d.lock = 0; d.x = at.x; d.y = at.y;
@@ -1182,11 +1208,11 @@ try {
       await p.waitForFunction(([seed, x]) => __dtg.S.seed === seed && !__dtg.S.cr.length && Math.abs(__dtg.S.divers.get(__dtg.S.myId)!.rx - x) < 2, [seed, at.x] as const, { timeout: 5000 });
       await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
       const pts = LM_SOLID[type].flatMap(b => [0.15, 0.5, 0.85].flatMap(u => [0.15, 0.5, 0.85].map(v => [L.x + b[0] + (b[2] - b[0]) * u, F + b[1] + (b[3] - b[1]) * v])));
-      const water = await p.evaluate(pts => {
+      const water = await p.evaluate(([pts, blue]) => {
         const { view } = __dtg, c = document.getElementById('cv') as HTMLCanvasElement, k = view.res;
-        return pts.filter(([x, y]) => { const [r, , b] = c.getContext('2d')!.getImageData(Math.floor((x - view.camX) * k), Math.floor((y - view.camY) * k), 1, 1).data; return b - r > 80; }).length;   // 海水的藍比紅多 90 以上，石頭、鐵殼都不到 30
-      }, pts);
-      check(`大地形畫的位置就是擋路的位置：${way > 0 ? '船潛' : '岸潛'}的 ${type}`, water === 0, `種子 ${seed}：${pts.length} 個實心的點有 ${water} 個還是海水`);
+        return pts.filter(([x, y]) => { const [r, , b] = c.getContext('2d')!.getImageData(Math.floor((x - view.camX) * k), Math.floor((y - view.camY) * k), 1, 1).data; return b - r > blue; }).length;   // 海水的藍比紅多 90 以上，石頭、鐵殼都不到 30
+      }, [pts, where === '綠島石朗' ? 130 : 80] as const);   // 石朗的海水比較清、比較藍，礁石上也長了藍色的珊瑚（藍比紅多約 110）
+      check(`大地形畫的位置就是擋路的位置：${where}的 ${type}`, water === 0, `種子 ${seed}：${pts.length} 個實心的點有 ${water} 個還是海水`);
     }
     await p.context().close();
   }

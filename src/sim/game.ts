@@ -1,6 +1,6 @@
 // 一局遊戲：建立、每一拍照順序跑各個部分。
-import { BOAT_DAY_P, BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP, SHORE_GO_T, DECK_Y, ENTRY_GAP, ENTRY_WAIT, SHORE_LINE } from '../rules.js';
-import { sandY } from '../terrain.js';
+import { BOAT_DAY_P, BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP, SHORE_GO_T, DECK_Y, ENTRY_GAP, ENTRY_WAIT, SHORE_LINE, SHILANG } from '../rules.js';
+import { walkY } from '../terrain.js';
 import { rand, randIn, rnd } from '../util.js';
 import { Game, Diver, Player, PH } from './types.js';
 import { stepDive, stepEntry, deckX, COACH_PLACE } from './dive.js';
@@ -19,7 +19,7 @@ import { rollCurrent } from './current.js';
 export function newDiver(id: string, i: number, seed = 1): Diver {
   const walk = seed < 0 ? walkIn(seed, i) : undefined;   // 岸潛：排在沙灘上
   return {
-    id, x: walk ? walk.x0 : deckX(i), y: walk ? sandY(seed, walk.x0) - SHORE_LINE.up : DECK_Y, face: 1, score: 0, ch: 0, rt: 0, rl: 0, hit: false, pk: 0, stun: 0, cc: 0, ck: false,
+    id, x: walk ? walk.x0 : deckX(i), y: walk ? walkY(seed, walk.x0) - SHORE_LINE.up : DECK_Y, face: 1, score: 0, ch: 0, rt: 0, rl: 0, hit: false, pk: 0, stun: 0, cc: 0, ck: false,
     lock: (walk ? walk.T : ENTRY_T) + ENTRY_WAIT + i * ENTRY_GAP, far: 0, dpv: 0, dpvN: 0, dex: new Set(),
     log: { maxY: 0, sumY: 0, t: 0, prof: [], seen: new Set(), touched: {}, nTouch: 0, earn: 0, nCaught: 0, caught: 0, nHurt: 0, hurt: 0, follow: 0, nCoral: 0, coral: 0 },
     inp: { dx: 0, dy: 0, k: 0 },
@@ -37,11 +37,16 @@ function rollDive(): { shore: boolean; night: boolean } {
 /** 船潛：教練往左還是往右帶，各一半 */
 export const randomWay = (): number => (rnd() < 0.5 ? -1 : 1);
 
-/** seed 是正數 = 船潛、負數 = 岸潛；沒指定種子就照 rollDive 隨機。指定了種子但沒指定日夜的當白天、沒指定方向的往右（測試用）。
+/** 沒指定時的種子。岸潛有 SHILANG.chance 的機會是綠島石朗（規格 3b） */
+function rollSeed(shore: boolean): number {
+  const n = 1 + Math.floor(rnd() * 90000);
+  return !shore ? n : rnd() < SHILANG.chance ? -SHILANG.seed - n : -n;
+}
+/** seed 是正數 = 船潛、負數 = 岸潛（-SHILANG.seed 以外的是綠島石朗）；沒指定種子就照 rollDive 隨機。指定了種子但沒指定日夜的當白天、沒指定方向的往右（測試用）。
     way0：教練往哪邊帶（1 = 右、-1 = 左），只有船潛有用；岸潛一定往外海（右） */
 export function newGame(players: Player[], seed0?: number, night0?: boolean, way0?: number): Game {
   const roll = rollDive();
-  const seed = seed0 ?? (1 + Math.floor(rnd() * 90000)) * (roll.shore ? -1 : 1), night = night0 ?? (seed0 === undefined && roll.night);
+  const seed = seed0 ?? rollSeed(roll.shore), night = night0 ?? (seed0 === undefined && roll.night);
   const shore = seed < 0, way = shore ? 1 : way0 ?? (seed0 === undefined ? randomWay() : 1);
   const coachX = shore ? coachWalkIn(seed).x0 : deckX(COACH_PLACE);   // 教練排在最前面：岸潛在沙灘上，船潛在甲板上
   const g: Game = {

@@ -1,10 +1,10 @@
 // 遊戲畫面：只看 state.ts 的 S 來畫，不改遊戲狀態。由後往前一層一層畫。
 // 生物、潛水員、教練是新畫的圖（一格 ART_CELL 像素），直接畫在畫面上；海、礁石、沙地在 backdrop.ts；還沒重畫的大片背景在 oldart.ts 的小畫布上畫好再放大貼上來；
 // 還沒重畫的小東西（水推、蓄力條、驚嘆號、泡泡、墨汁、飼料、浮力袋）用 old() 照上一版的像素放大畫。
-import { VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, INK_T, INK_R, COLORS, DIVER_HW, SURFACE_Y, LEAPS, NIGHT_TILT, MOUTH_PERIOD,
+import { WALK_CAM, VIS_R, VIS_ANG, PXM, RING_M, BOARD_M, WARN_AIR, REACH_MIN, REACH_MAX, INK_T, INK_R, COLORS, DIVER_HW, SURFACE_Y, LEAPS, NIGHT_TILT, MOUTH_PERIOD,
   ART_CELL as C, COACH_HW, COACH_HH, COACH_BODY, CAMO_R, STAND_FEET, LOST_FIN, LOST_BELT, DIVER_LEN, LABEL_PX, BOAT_X, BOAT_MID, BOAT_HW, DECK_Y, SPLASH_ART as SA, MASK_LOOK as ML, COCOON_ART, UNDULATE, o } from '../rules.js';
 import { SPECIES, SP, denOut, Look, swimFrame } from '../species.js';
-import { landmark, ZONE, solidAt, Landmark, denFace } from '../terrain.js';
+import { landmark, ZONE, solidAt, Landmark, denFace, isShilang } from '../terrain.js';
 import { clamp, hash } from '../util.js';
 import { PH } from '../sim/types.js';
 import { LOOK, POSE_AT, camera } from '../sim/snapshot.js';
@@ -24,6 +24,7 @@ import { bendNow } from '../sim/turn.js';
 import { lookSprites, cocoonSprite, rolled, undulated, rounded, waded, Sprite, Person, diverOf, BELT, COACH, BUBBLES, AT, CLAM_SHUT, BOAT } from './sprites.js';
 import { K, openLow, blitLow, FLOOR, TALLEST, drawSky, drawGrowth, drawBeach, drawNight, standing, wading, coachWading, coachStanding, pickupX } from './oldart.js';
 import { BOAT_ART } from './boatart.js';
+import { drawShilang } from './shilang.js';
 import { drawBackdrop } from './backdrop.js';
 import { Swell, stepSwell, swellRow, floatLift, bodyLift } from './swell.js';
 import { drawLandmark } from './landmarks.js';
@@ -495,6 +496,8 @@ export function drawGame(now: number, dt: number): void {
   predictMe(now, dt);   // 加入的人：自己的潛水員照本地算的位置畫
   const me: { rx: number; ry: number } = S.divers.get(S.myId) ?? c;
   [view.camX, view.camY] = camera({ x: me.rx, y: me.ry }, W, H);
+  const shilang = isShilang(S.seed);
+  if (shilang) view.camY -= clamp((WALK_CAM.from - me.ry) / WALK_CAM.over, 0, 1) * Math.min(WALK_CAM.up, H * WALK_CAM.part);   // 走在木棧道上：鏡頭抬高，人才不會被上面的資訊列蓋住
   S.leaps = stillLeaping(S.leaps, dt);
   const cam = { x: view.camX, y: view.camY, w: W, h: H };
   view.lift = stepLift(S.lift, S.leaps, S.cr, cam, me.ry, dt, blowSight(S.spouts, S.cr, SPECIES, cam));
@@ -508,12 +511,13 @@ export function drawGame(now: number, dt: number): void {
   drawSky(cx, cy, W, (surface?.low ?? 0) * C);
   drawBackdrop(S.seed, S.night, cx, cy, W, H, t, dt, surface, S.current);   // 海、礁石、沙地
   openLow(0, W, H);   // 還沒重畫的背景：海床上長的東西、岸上、大地形的後層
-  drawGrowth(ocx, ocy, t);
+  if (shilang) drawShilang(ctx, 0, cx, cy, W, t); else drawGrowth(ocx, ocy, t);
   if (shore) drawBeach(ocx, ocy, t);
   const lms: Landmark[] = [], LW0 = Math.ceil(W / K) + 2;
   for (let z = Math.floor((cx - o(200)) / ZONE); z <= Math.floor((cx + W + o(40)) / ZONE); z++) { const L = landmark(S.seed, z); if (L) { const x = L.x / K, y = L.y / K, w = L.w / K; if (x - ocx < LW0 + 20 && x + w - ocx > -20) lms.push({ ...L, x, y, w }); } }
-  for (const L of lms) drawLandmark(L, false, ocx, ocy, t);
+  if (!shilang) for (const L of lms) drawLandmark(L, false, ocx, ocy, t);
   blitLow(0, rx, ry, shore ? 0 : Math.max(0, FLOOR - ocy - TALLEST));   // 船潛的東西都在海床上，上面是空的（岸潛還有岸上的風景）
+  if (shilang) drawShilang(ctx, 2, cx, cy, W, t);   // 木棧道：在沙灘的東西前面、人的後面
   drawLitter(cx, cy);
 
   if (!coachStanding() && !S.fog) drawVision(cx, cy);   // 走進水裡、跨步入水的時候還沒開始看人；面鏡進水的人看不出他往哪邊看
@@ -528,7 +532,7 @@ export function drawGame(now: number, dt: number): void {
   drawDivers(cx, cy, t, fr);
 
   openLow(1, W, H);   // 前面的：大地形的前層（人游到後面就像鑽進去）
-  for (const L of lms) drawLandmark(L, true, ocx, ocy, t);
+  if (shilang) drawShilang(ctx, 1, cx, cy, W, t); else for (const L of lms) drawLandmark(L, true, ocx, ocy, t);
   blitLow(1, rx, ry);
   drawBoats(true, cx, cy, t);
   if (S.night) { openLow(2, W, H); drawNight(ocx, ocy, t); blitLow(2, rx, ry); }

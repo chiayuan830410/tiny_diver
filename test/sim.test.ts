@@ -30,6 +30,7 @@ const { canJoin, joinLate } = await import('../dist/js/sim/late.js' + V) as type
 const { makeSnap, snapFor, LOOK } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
 const { PH } = await import('../dist/js/sim/types.js' + V) as typeof import('../src/sim/types.js');
 const { SPECIES, SP, denOut, breachEvery } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
+const TERRAIN = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
 const { solidAt, landmark, LM_SOLID, groundY, sandY, lineBlocked, gh, feature, coralAt, terrainLab, ZONE, floorY, floorGap, lmAt, denFace, denRock } = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
 const { breathDepth } = await import('../dist/js/sim/surfacing.js' + V) as typeof import('../src/sim/surfacing.js');
 const R = await import('../dist/js/rules.js' + V) as typeof import('../src/rules.js');
@@ -4364,4 +4365,69 @@ test('房間畫面：從近的那一邊走進來，照順序組一次氣瓶就�
     assert.equal(gearAt(s, L.W, 1e6).step, 'done', '早就在房間裡的人已經組好了');
   }
   assert.ok(lookNow(0.5) && !lookNow(4));
+});
+
+/* ---------- 綠島石朗（規格 3b「綠島石朗」） ---------- */
+const reef = (n: number): number => -R.SHILANG.seed - n;
+
+test('綠島石朗：岸潛約三次出現一次，白天和夜潛都有，船潛的機率不變；指定的舊種子都還是原本的沙灘', () => {
+  const { isShilang } = TERRAIN, n = 30000; let shore = 0, sites = 0, night = 0, boat = 0;
+  withSeed(20261231, () => { for (let k = 0; k < n; k++) { const g = newGame([{ id: 'A', name: 'a', ci: 0 }]); if (g.seed > 0) { boat++; continue; } shore++; if (isShilang(g.seed)) { sites++; if (g.night) night++; } } });
+  assert.ok(Math.abs(sites / shore - 1 / 3) < 0.025, `岸潛裡有 ${(sites / shore * 100).toFixed(1)}%`); assert.ok(night / sites > 0.4 && night / sites < 0.6, '夜潛也有');
+  assert.ok(Math.abs(boat / n - (4 / 5 + 1 / 15)) < 0.01, '船潛 ' + boat / n);
+  for (let s = 1; s <= 90000; s += 7) assert.ok(!isShilang(-s) && !isShilang(s) && isShilang(reef(s)));
+});
+
+test('綠島石朗的地形：平底 11.5 公尺；先沉城、郵筒在離岸約 105 公尺，再往外每一處都有礁石；大地形站在沙面上、頂端在水面下 2 公尺以深', () => {
+  const kinds = new Set<string>();
+  for (let s = 1; s <= 200; s++) {
+    const seed = reef(s); assert.ok(Math.abs(floorY(seed) / R.PXM - 11.5) < 0.1);
+    assert.equal(landmark(seed, -1), null); assert.equal(landmark(seed, 0)!.type, 'pier');
+    const m = landmark(seed, 2)!; assert.equal(m.type, 'mailbox'); assert.ok(Math.abs((m.x + o(21)) / R.PXM - 105) < 2, '郵筒離岸 ' + (m.x + o(21)) / R.PXM);
+    for (let z = 0; z < 12; z++) {
+      const L = landmark(seed, z)!; assert.ok(L, `第 ${z} 處有大地形`); kinds.add(L.type); assert.ok(L.x >= z * ZONE && L.x + L.w <= (z + 1) * ZONE, '不超出自己那一段');
+      if (L.type !== 'pier') for (let x = L.x - o(6); x <= L.x + L.w + o(6); x += o(3)) assert.equal(groundY(seed, x), L.y, `種子 ${seed} 的 ${L.type} 底下是平的沙地`);
+      for (const [a, b, c] of LM_SOLID[L.type]) assert.ok(L.y + b >= R.SHORE_MIN - o(1), `${L.type} 的頂端`), assert.ok(solidAt(seed, L.x + (a + c) / 2, L.y + b + 2, 1, 1));
+    }
+  }
+  assert.deepEqual([...kinds].sort(), ['cave', 'mailbox', 'pier', 'reef', 'rocks']);
+});
+
+test('綠島石朗：在木棧道上排隊、腳踩在木棧道上走到底，再踩著石頭走進水裡；走路的高度沒有突然跳一下；教練在最前面', async () => {
+  const { walkIn } = await import('../dist/js/sim/shorewalk.js' + V) as typeof import('../src/sim/shorewalk.js'), { walkY, BOARDWALK } = TERRAIN;
+  for (const seed of [reef(3), reef(777)]) {
+    for (let x = BOARDWALK.from; x < o(200); x += 5) assert.ok(Math.abs(walkY(seed, x + 5) - walkY(seed, x)) < 5, `x ${x} 的地方跳了一下`);
+    for (let x = BOARDWALK.from; x < BOARDWALK.to; x += 5) assert.ok(sandY(seed, x) - walkY(seed, x) >= BOARDWALK.up - 1e-9, '木棧道在地面上面');
+    const g = newGame([0, 1, 2, 3, 4, 5].map(i => ({ id: 'P' + i, name: 'p', ci: i })), seed); g.noSpawn = true;
+    for (const [i, d] of [...g.divers.values()].entries()) { assert.ok(d.x > BOARDWALK.from && d.x < BOARDWALK.to && d.x < g.coach.x, '排在木棧道上'); assert.ok(sandY(seed, walkIn(seed, i).don) / R.PXM > 1 - 1e-9, '穿蛙鞋的水深跟沙灘一樣'); }
+    while (g.ph === PH.ENTRY) { stepGame(g, DT); for (const d of g.divers.values()) if (d.lock > 0) assert.equal(d.y, walkY(seed, d.x) - R.SHORE_LINE.up); }
+    assert.ok(g.time < 14, '六個人都下水 ' + g.time.toFixed(1) + ' 秒');
+  }
+});
+
+test('綠島石朗：整局走完，教練不卡住、不進石頭，一定帶到郵筒，照樣 50 bar 回到岸邊上岸', () => {
+  for (const [n, night] of [[11, false], [988, false], [1965, true], [2942, true]] as const) withSeed(n, () => {
+    const seed = reef(n), g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed, night), d = me(g); let t = 0, far = 0, at = 0, back = false;
+    while (!g.over && t < 400) {
+      if (d.lock <= 0) { d.x = g.coach.x - o(14); d.y = Math.min(g.coach.y + o(2), groundY(seed, d.x) - 4); }
+      stepGame(g, DT); t += DT; g.ev.length = 0; const c = g.coach;
+      if (g.ph !== PH.ENTRY) assert.ok(!solidAt(seed, c.x, c.y, 6, 2), `種子 ${n} 第 ${t.toFixed(0)} 秒教練在石頭裡`);
+      if (!at && c.x > landmark(seed, 2)!.x + o(21)) at = t; if (at && g.ph === PH.DEPLOY && c.x < landmark(seed, 2)!.x) back = true;
+      far = Math.max(far, c.x);
+    }
+    assert.ok(g.over, '有走完'); assert.ok(at > 40 && back, `第 ${at.toFixed(0)} 秒到郵筒，回程再經過一次`); assert.ok(g.air < 46 && g.air > 42, '上岸時的氣 ' + g.air);
+    assert.equal(results(g, [{ id: 'P0', name: 'a', ci: 0 }])[0].out, false);
+  });
+});
+
+test('綠島石朗的生物跟原本的岸潛一樣：沒有多出別的種類，沙灘那張三次有一次以上遇得到的這裡也都有', () => {
+  const kinds = (seedOf: (k: number) => number, n: number, night: boolean) => {
+    const seen = new Map<string, number>();
+    withSeed(31, () => { for (let k = 1; k <= n; k++) { const g = newGame([{ id: 'A', name: 'a', ci: 0 }], seedOf(k * 131), night); for (let i = 0; i < 44; i++) spawnCell(g, i); for (const sp of new Set(g.cr.map(c => c.sp))) seen.set(SPECIES[sp].name, (seen.get(SPECIES[sp].name) || 0) + 1); } });
+    return seen;
+  };
+  for (const night of [false, true]) {
+    const beach = kinds(s => -s, 200, night), here = kinds(reef, 60, night);
+    assert.deepEqual([...here.keys()].filter(k => !beach.has(k)), [], '多出來的種類'); assert.deepEqual([...beach].filter(([k, n]) => n > 66 && !here.has(k)).map(([k]) => k), [], '少掉的種類');
+  }
 });

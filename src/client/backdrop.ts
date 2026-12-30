@@ -2,7 +2,8 @@
 // 不會動的部分切成小塊，每一塊只算一次、存成一張小圖；看得到的拼成一整張，每一格畫面貼上去，再加上會動的波浪和小點。
 import { ART_CELL as C, SEA_ART, TILE_CELLS as T, TILE_KEEP } from '../rules.js';
 import { ctx as screen } from './view.js';
-import { cellHash, paintSea, paintGround, paintWaves, GROUND_COLORS, SEA_COLORS, WAVE } from './seascape.js';
+import { cellHash, paintSea, paintGround, paintWaves, GROUND_COLORS, SEA_COLORS, WAVE, setPalette } from './seascape.js';
+import { isShilang } from '../terrain.js';
 import { Swell } from './swell.js';
 import { DriftSpeck, stepDrift } from './drift.js';
 
@@ -32,7 +33,7 @@ let dive = '', waves: HTMLCanvasElement;   // 這些小塊是哪一局的
 function useDive(seed: number, night: boolean): void {
   const k = seed + (night ? 'n' : 'd');
   if (k === dive) return;
-  dive = k; for (const L of [sea, ground]) { L.tiles.clear(); L.at = ''; }
+  dive = k; setPalette(isShilang(seed)); for (const L of [sea, ground]) { L.tiles.clear(); L.at = ''; }
   waves = toCanvas(paintWaves(night), WAVE.w, WAVE.h);
 }
 function tile(L: Layer, seed: number, night: boolean, tx: number, ty: number): Tile {

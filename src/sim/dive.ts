@@ -5,7 +5,7 @@ import {
   SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, COACH_SPEED,
   COLORS, LOOKS, COACH_START_Y, BOAT_X, DECK_Y, DECK_LINE, ENTRY_LAND, ENTRY_GAP, ENTRY_WAIT, COACH_DESCENT, SHORE_LINE, GATHER_AIR, WATER_Y,
 } from '../rules.js';
-import { coachY, coachTargetY, sandY, solidAt, shoreStopX, shoreExitX } from '../terrain.js';
+import { walkY, coachY, coachTargetY, sandY, solidAt, shoreStopX, shoreExitX } from '../terrain.js';
 import { randIn, r1, hash, clamp } from '../util.js';
 import { Game, Diver, PH, Player, Result } from './types.js';
 import { coachDist, coachGo, chasing, mustering } from './coach.js';
@@ -49,7 +49,7 @@ export function stepEntry(g: Game, d: Diver, i: number, dt: number): void {
   d.lock -= dt;
   if (g.seed < 0) {
     const w = walkIn(g.seed, i), was = d.x;
-    d.x = walkInX(w, w.T - d.lock); d.y = sandY(g.seed, d.x) - SHORE_LINE.up; d.face = 1;   // 一路貼著沙地：走的時候腳踩在沙上，游的時候離沙地半公尺
+    d.x = walkInX(w, w.T - d.lock); d.y = walkY(g.seed, d.x) - SHORE_LINE.up; d.face = 1;   // 一路貼著沙地：走的時候腳踩在沙上，游的時候離沙地半公尺
     if (was < w.swim && d.x >= w.swim) g.ev.push(['s', d.id, r1(d.x), WATER_Y]);   // 穿好蛙鞋、趴下去開始游的那一下
     return;
   }

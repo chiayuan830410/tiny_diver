@@ -1,12 +1,14 @@
 // 不在潛水時的背景：選單（教練游來游去）和結算（大家爬上船）。
 // 背景（天空、海、船、沙灘）還沒照新的解析度重畫：這個檔裡的座標是上一版的像素，背景畫在 oldart.ts 的小畫布上再放大；人是新畫的圖，先記下位置，背景貼上去之後才畫。
-import { COLORS, ART_CELL as C, ASHORE_WALK, SHORE_WALK, TANK_SWAP } from '../rules.js';
+import { COLORS, ART_CELL as C, SHILANG, ASHORE_WALK, SHORE_WALK, TANK_SWAP } from '../rules.js';
 import { Result } from '../sim/types.js';
 import { ctx as screen, view, label, place as placePx, pruneLabels, clearLabels, mix, beginFrame } from './view.js';
 import { COACH, diverOf, CROWN, AT, BOAT, Person, Diver, Sprite, waded } from './sprites.js';
 import { BOAT_ART } from './boatart.js';
 import { K, ctx, openLow, blitLow, drawPalm, drawParasol } from './oldart.js';
 import { dryLine } from './seascape.js';
+import { isShilang } from '../terrain.js';
+import { drawHomeDeck, homeStep } from './shilang.js';
 import { menuSwim, walkAshore, ashoreSecs, boardShip, boardSecs, AshoreRoute } from './scenepath.js';
 
 /** 上一版站著的人有多高（像素）：爬梯子、名字的位置還是照這個高度排的 */
@@ -52,6 +54,7 @@ function drawResultBoat(front: boolean, now: number): void {
 }
 
 export const RES = { on: false, res: [] as Result[], t0: 0 };
+const atShilang = (): boolean => isShilang(RES.res[0]?.log.seed ?? 1);
 
 export function drawIdle(now: number): void {
   const { W, H } = lowSize(), t = now / 1000;
@@ -70,15 +73,17 @@ export function drawResult(now: number): void {
   drawResultScene(now);
   const L0 = RES.res[0]?.log, byBoat = (L0?.seed ?? 1) > 0;
   blitLow(0); if (byBoat) drawResultBoat(false, now);
+  if (atShilang()) { const { W, H } = lowSize(), y0 = Math.round(H * 0.62); drawHomeDeck(screen, y0 * K, ashoreRoute(W, 0).off, x => landAt(W, y0, x / K) * K); }   // 石朗：走回木棧道
   drawPeople(); if (byBoat) drawResultBoat(true, now);
   if (!L0?.night) return;
   openLow(1, view.W, view.H);
   const W = view.W / K + 2, H = view.H / K + 2, t = now / 1000, y0 = Math.round(lowSize().H * 0.62), shore = L0.seed < 0, boat = boatAt(lowSize().W, y0, t);
   ctx.fillStyle = 'rgba(3,7,22,0.5)'; ctx.fillRect(0, 0, W, H);
-  const lx = shore ? Math.round(lowSize().W * 0.22) : Math.round(boat.x - BOAT_LEFT + (BOAT.back.w - BOAT_ART.lamp[0]) * C / K), ly = shore ? y0 - 12 : Math.round(boat.deck - (BOAT_ART.deck - BOAT_ART.lamp[1]) * C / K), r = (shore ? 90 : 70) * (1 + Math.sin(t * 9) * 0.04);
+  const lx = shore ? Math.round(lowSize().W * 0.22) : Math.round(boat.x - BOAT_LEFT + (BOAT.back.w - BOAT_ART.lamp[0]) * C / K), ly = atShilang() ? y0 - 26 : shore ? y0 - 12 : Math.round(boat.deck - (BOAT_ART.deck - BOAT_ART.lamp[1]) * C / K), r = (shore ? 90 : 70) * (1 + Math.sin(t * 9) * 0.04);
   const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, r); g.addColorStop(0, 'rgba(255,214,130,0.5)'); g.addColorStop(0.5, 'rgba(255,190,100,0.22)'); g.addColorStop(1, 'rgba(255,180,90,0)');
   ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(lx - r, ly - r, r * 2, r * 2); ctx.globalCompositeOperation = 'source-over';
-  if (shore) { const fl = Math.floor(t * 8) % 3; ctx.fillStyle = '#5b3a1a'; ctx.fillRect(lx - 6, ly + 8, 12, 2); ctx.fillStyle = '#ff9a2e'; ctx.fillRect(lx - 2 + fl, ly + 2 - fl, 4, 6 + fl); ctx.fillStyle = '#ffe14d'; ctx.fillRect(lx - 1, ly + 5, 3, 3); }   // 營火
+  if (atShilang()) { const fl = Math.floor(t * 8) % 2; ctx.fillStyle = '#8a5a2b'; ctx.fillRect(lx, ly + 3, 1, 14); ctx.fillStyle = '#ff9a2e'; ctx.fillRect(lx - 1, ly - fl, 3, 3 + fl); ctx.fillStyle = '#ffe14d'; ctx.fillRect(lx, ly + 1, 1, 1); }   // 木棧道旁的火把
+  else if (shore) { const fl = Math.floor(t * 8) % 3; ctx.fillStyle = '#5b3a1a'; ctx.fillRect(lx - 6, ly + 8, 12, 2); ctx.fillStyle = '#ff9a2e'; ctx.fillRect(lx - 2 + fl, ly + 2 - fl, 4, 6 + fl); ctx.fillStyle = '#ffe14d'; ctx.fillRect(lx - 1, ly + 5, 3, 3); }   // 營火
   else { ctx.fillStyle = '#ffe9a0'; ctx.fillRect(lx - 1, ly, 3, 3); }   // 船艙上的燈
   blitLow(1);
 }
@@ -122,6 +127,8 @@ function drawResultScene(now: number): void {
 /** 岸潛結算的沙灘（W：小畫布的寬，都是上一版的像素）：水邊、教練站哪裡（最裡面）；斜坡入水那一側每往右 1 格深 SLOPE 格 */
 const beachOf = (W: number): { edge: number; coach: number } => ({ edge: Math.round(W * 0.55), coach: Math.round(W * 0.07) });
 const SLOPE = 0.3;
+/** 沙灘往左變高、往右沒入水裡。石朗是很平的礁石灘 */
+const landAt = (W: number, y0: number, x: number): number => { const { edge } = beachOf(W); return y0 - Math.min(14, Math.max(0, (edge - x) * (atShilang() ? SHILANG.landSlope : 0.25))) + (x > edge ? Math.min(30, (x - edge) * SLOPE) : 0); };
 /** 第 i 個人（0 是教練）上岸的路線（像素，身體中間的位置）：游到腰深的地方，再走到自己的位置 */
 function ashoreRoute(W: number, i: number): AshoreRoute {
   const { edge, coach } = beachOf(W);
@@ -136,12 +143,12 @@ export function sceneSecs(res: Result[]): number {
 /** 岸潛的結算：教練帶頭，有上岸的跟著一個一個游到腰深、站起來脫蛙鞋、拿著走上沙灘站好；第一名戴皇冠；沒上岸的留在海裡漂 */
 function drawShoreResult(W: number, H: number, t: number, ts: number, y0: number): void {
   const { edge } = beachOf(W), used = new Set<string>(), ashore = RES.res.filter(r => !r.out), left = RES.res.filter(r => r.out);
-  const landY = (x: number) => y0 - Math.min(14, Math.max(0, (edge - x) * 0.25)) + (x > edge ? Math.min(30, (x - edge) * SLOPE) : 0);   // 沙灘往左變高、往右沒入水裡
+  const landY = (x: number) => landAt(W, y0, x), off = ashoreRoute(W, 0).off, footY = (x: number) => atShilang() ? homeStep(x * K, y0 * K, off, q => landY(q / K) * K) / K : landY(x);
   for (let x = 0; x < W; x += 2) { const y = Math.round(landY(x)), dry = y0 + Math.round(dryLine(Math.round(x * K / C)) * C / K); ctx.fillStyle = '#c9b07a'; ctx.fillRect(x, y, 2, H - y); ctx.fillStyle = '#ecdcae'; ctx.fillRect(x, y, 2, Math.max(0, dry - y)); }   // 比水面高的那一層是乾的
   ctx.fillStyle = '#d8f3ff'; for (let x = edge; x < W; x += 4) ctx.fillRect(x, y0 + (Math.floor(x / 4 + t * 3) % 2), 4, 2);
-  drawPalm(Math.round(W * 0.03), Math.round(landY(W * 0.03)), 44, 6, t); drawPalm(Math.round(W * 0.4), Math.round(landY(W * 0.4)), 36, -5, t); drawParasol(Math.round(W * 0.3), Math.round(landY(W * 0.3)));   // 熱帶沙灘
+  drawPalm(Math.round(W * 0.03), Math.round(landY(W * 0.03)), 44, 6, t); if (!atShilang()) drawPalm(Math.round(W * 0.4), Math.round(landY(W * 0.4)), 36, -5, t); if (!atShilang()) drawParasol(Math.round(W * 0.3), Math.round(landY(W * 0.3)));   // 熱帶沙灘
   [{ id: 'c', name: '教練', color: '#ffd400', P: COACH }, ...ashore.map(r => ({ id: r.id, name: r.name, color: COLORS[r.ci], P: diverOf(r) }))].forEach(({ id, name, color, P }, i) => {
-    const p = walkAshore(i, ts, ashoreRoute(W, i)), x = p.x / K, there = p.pose === 'there', first = i === 1; let y = landY(x), top = STAND_H;
+    const p = walkAshore(i, ts, ashoreRoute(W, i)), x = p.x / K, there = p.pose === 'there', first = i === 1; let y = footY(x), top = STAND_H;
     used.add('r' + id);
     if (p.pose === 'swim') { y = y0 + 3; top = 0; swim(P.swim[Math.floor(t * 4) % 2], x, y, true); }
     else {
