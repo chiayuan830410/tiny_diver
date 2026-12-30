@@ -3,8 +3,8 @@
 // spawnCell、spawnLandmark、feedArrivals 裡的數字，和 species.ts 的 spawn 欄位，都是這個單位，由 still／hover／cruise／school／denned 換成遊戲的像素。地形重畫時跟著新圖重擺。
 // 魚群不是一個東西：school() 只是在同一個地方放下很多隻單獨的魚，之後怎麼游由每隻自己決定（見 boids.ts）。
 import { SPECIES, SP, denOut, Species, Look } from '../species.js';
-import { SHILANG, RARITY, CELLS_PER_DIVE, FLOOR_SHIFT, ROOF_GAP, SAND_Y, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P, DEN_WALL, DEN_SEARCH, COTS_DAY_SHARE, OLD_PX, BODY_CAP, SEA_FLOOR_GAP } from '../rules.js';
-import { FeatureKind, feature, lmAt, groundY, ZONE, roofGap, floorGap, solidAt, sandY, coralAt, floorY, denRock, denFace } from '../terrain.js';
+import { SHILANG, RARITY, CELLS_PER_DIVE, FLOOR_SHIFT, ROOF_GAP, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P, DEN_WALL, DEN_SEARCH, COTS_DAY_SHARE, OLD_PX, BODY_CAP, SEA_FLOOR_GAP } from '../rules.js';
+import { bottomY, FeatureKind, feature, lmAt, groundY, ZONE, roofGap, floorGap, solidAt, sandY, coralAt, floorY, denRock, denFace } from '../terrain.js';
 import { hash, rnd } from '../util.js';
 import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
@@ -31,7 +31,7 @@ function place(g: Game, P: Pick, x: number, y: number, init: Partial<Creature> =
     init = { ...init, st: 'sleep', asleep: true, home: { x, y, r: 0 }, cruise: undefined, band: undefined, vx: 0, vy: 0 };
   }
   const fit = (inSchool && !asleep) || rnd() < depthFit(s, y);   // 深度不是絕對：範圍外照常態分布的機率出現
-  const ok = !s.parked && (!g.current || s.flow?.act !== 'drift' || inWater) && activeNow(g, s) && (!asleep || spot) && fitsWater(g, L, x) && fit && y >= topY(L) && y <= SAND_Y;
+  const ok = !s.parked && (!g.current || s.flow?.act !== 'drift' || inWater) && activeNow(g, s) && (!asleep || spot) && fitsWater(g, L, x) && fit && y >= topY(L) && y <= bottomY(g.seed);
   const n = g.cr.length, c = addCreature(g, s.key, x, y, { ...init, look: P.look, ...(feeding && { bait: true }) });
   if (asleep) c.cruise = undefined;
   if (ok) { c.cell = curCell; c.lmz = curLm; } else { g.cr.length = n; c.dead = true; }   // 不放：回傳的那隻不在海裡
@@ -42,7 +42,7 @@ function onFloor(g: Game, s: Look, x: number, y: number): { x: number; y: number
   let best = { x, y }, low = Infinity;
   for (let d = 0; d <= FLOOR_SHIFT; d += 2 * U) for (const q of d ? [x + d, x - d] : [x]) {
     let v = freeY(g, s, q, y);
-    while (v < SAND_Y && !solidAt(g.seed, q, v + U / 2, s.hw, s.hh)) v += U / 2;
+    while (v < bottomY(g.seed) && !solidAt(g.seed, q, v + U / 2, s.hw, s.hh)) v += U / 2;
     let gap = coralAt(g.seed, q - s.hw, q + s.hw, v - s.hh, v + s.hh) ? 1.5 : 0;   // 珊瑚後面看不清楚：旁邊有一樣平的就換旁邊
     for (const k of [-s.hw + U, 0, s.hw - U]) { let h = 0; while (h < 12 && !solidAt(g.seed, q + k, v + s.hh + (h + 0.5) * U, U / 2, U / 2)) h++; gap += h; }   // 身體底下空的有多少（一格 U）
     if (g.cr.slice(-8).some(o => SPECIES[o.sp].floor && Math.abs(o.x - q) < o.hw + s.hw && Math.abs(o.y - v) < 6 * U)) gap += 4;   // 不跟剛放的同伴疊在一起
@@ -125,7 +125,7 @@ export function schoolAt(g: Game, key: string, x: number, y: number, n?: number,
   const S1 = SPECIES[SP[key]], P = S1.school!;
   // 一群幾隻：一般是範圍內平均抽；有 nLog 的（梭魚、傑克魚）是對數常態分布，最常出現的是中位數附近，很大的群機率很低
   n = n ?? (P.nLog ? Math.round(clamp(P.nLog[0] * Math.exp(P.nLog[1] * Math.sqrt(-2 * Math.log(Math.max(1e-9, rnd()))) * Math.cos(6.2832 * rnd())), P.n[0], P.n[1])) : Math.round(rand(P.n[0], P.n[1])));
-  const dlo = topY(S1), dhi = SAND_Y, shallow = (fx: number): boolean => groundY(g.seed, fx) - SURFACE_Y < 30 * U;   // 水深不到 3 公尺
+  const dlo = topY(S1), dhi = bottomY(g.seed), shallow = (fx: number): boolean => groundY(g.seed, fx) - SURFACE_Y < 30 * U;   // 水深不到 3 公尺
   if (g.seed < 0 && (y > groundY(g.seed, x) - 6 * U || shallow(x))) return;   // 岸潛：中心在海床裡，或水太淺：不放魚群
   if (!activeNow(g, S1)) return;   // 這個時段不出來
   if (sleepsNow(g, S1)) {   // 夜潛：成群的魚不成群，散開睡在底下，最多 16 隻
@@ -134,7 +134,7 @@ export function schoolAt(g: Game, key: string, x: number, y: number, n?: number,
     return;
   }
   if (S1.parked || y < dlo || y > dhi || rnd() >= depthFit(S1, y)) return;   // 暫時不出現的，或整群的中心不在牠常出現的深度：不放
-  const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band: [number, number] = [Math.max(8 * U, dlo, y - spread - 6 * U), Math.min(SAND_Y - 8 * U, dhi, y + spread + 6 * U)];
+  const spread = tight ?? Math.sqrt(n) * P.sepR * 0.7, band: [number, number] = [Math.max(8 * U, dlo, y - spread - 6 * U), Math.min(bottomY(g.seed) - 8 * U, dhi, y + spread + 6 * U)];
   inSchool = true;
   for (let k = 0; k < n; k++) {
     const fx = x + rand(-spread, spread) * 1.4, Pk = pick(g, key), [hw, hh] = terrainBox(Pk.L);
@@ -197,6 +197,32 @@ function spawnLandmark(g: Game, type: string, X: number, r: number): void {
     const at = (x: number, up: number): number => sandY(g.seed, (X + x) * U) / U - up;
     hover(g, 'sgt', X + 30, at(30, 32), 5); hover(g, 'sgt', X + 38, at(38, 34), 5); hover(g, 'sgt', X + 46, at(46, 31), 5); hover(g, 'bfly', X + 62, at(62, 20), 4); hover(g, 'bfly', X + 68, at(68, 18), 4);
     hover(g, 'parrot', X + 14, at(14, 20), 3); hover(g, 'lion', X + 84, at(84, 15), 2); still(g, 'lobster', X + 97, at(97, 3)); still(g, 'urchin', X - 5, at(-5, 3));
+    return;
+  }
+  // 八代灣沈船：種類都是現在的沉船上就有的，船比較長，數量跟著多
+  if (type.startsWith('ship')) {   // u：離下水點多遠、v：離沙地多高（ship.ts 的座標）
+    const m = type === 'shipA' || type === 'shipB' ? -1 : 1, H = (k: string, u: number, v: number, r = 3): void => { hover(g, k, m * u, S - v, r); }, Q = (k: string, u: number, v: number, n: number, tight?: number): void => school(g, k, m * u, S - v, n, tight), F = (k: string, u: number, v: number): void => { still(g, k, m * u, S - v); };
+    if (type === 'shipC') {
+      Q('glass', 220, 96, 24, 9); Q('soldier', 130, 88, 6, 6); H('sweetlips', 230, 34, 2); H('sweetlips', 240, 40, 2); H('grouper', 285, 20); H('lion', 140, 60, 2); H('bigeye', 350, 58, 2); H('porc', 440, 30); F('lobster', 210, 11); F('octopus', 160, 32); H('lion', 370, 90, 2);
+      Q('snapper', 130, 146, 14); H('bat', 330, 146, 4); H('bat', 345, 152, 4); H('bat', 358, 144, 4); H('cleaner', 280, 132, 4); H('emperor', 430, 136, 4); H('idol', 100, 134, 4); H('idol', 108, 131, 4); F('crinoid', 300, 127); F('scorp', 380, 127); H('cuttle', 58, 10, 2);
+    } else if (type === 'shipD') {
+      Q('glass', 560, 98, 26, 9); Q('soldier', 780, 94, 7, 7); H('grouper', 670, 24); H('lion', 540, 84, 2); H('bigeye', 710, 90, 2); H('sweetlips', 760, 26, 2); H('porc', 820, 30); F('lobster', 660, 11); F('octopus', 600, 47); H('lion', 740, 136, 2); H('bigeye', 760, 142, 2);
+      Q('snapper', 540, 146, 12); Q('bait', 620, 182, 14); H('bat', 590, 156, 4); H('bat', 604, 162, 4); H('cleaner', 660, 134, 4); H('emperor', 850, 138, 4); H('angelb', 750, 170, 4); F('slug', 500, 127); F('crinoid', 720, 165);
+    } else if (type === 'shipB') {
+      Q('glass', 210, 98, 24, 9); Q('soldier', 296, 96, 6, 6); H('sweetlips', 120, 34, 2); H('grouper', 300, 22); H('lion', 130, 62, 2); H('bigeye', 340, 92, 2); H('porc', 446, 30); F('lobster', 290, 11); F('octopus', 390, 44);
+      Q('snapper', 320, 146, 14); H('bat', 210, 144, 4); H('bat', 222, 150, 4); H('cleaner', 130, 134, 4); H('bfly', 360, 133, 4); H('bfly', 368, 130, 4); F('scorp', 280, 127); F('crinoid', 100, 127); H('emperor', 420, 138, 4); if (meet('napo')) cruise(g, 'napo', m * 250, S - 156, -5, 3, 0.5);
+    } else {
+      Q('glass', 610, 98, 22, 8); Q('soldier', 720, 100, 6, 6); H('grouper', 740, 22); H('lion', 540, 64, 2); H('bigeye', 820, 92, 2); H('sweetlips', 690, 30, 2); F('lobster', 820, 11); F('octopus', 600, 22); H('lion', 840, 122, 2);
+      Q('snapper', 820, 184, 12); H('bfly', 550, 133, 4); H('bfly', 558, 130, 4); H('cleaner', 700, 134, 4); F('scorp', 780, 163); F('crinoid', 850, 163); H('emperor', 890, 172, 4); H('cuttle', 495, 10, 2);
+    }
+    return;
+  }
+  if (type === 'frag') {
+    school(g, 'glass', X + 50, S - 14, 14, 6); hover(g, 'sweetlips', X + 62, S - 13, 1); hover(g, 'lion', X + 34, S - 22, 2); hover(g, 'cuttle', X + 98, S - 9, 2); hover(g, 'bfly', X + 132, S - 22, 4); hover(g, 'bfly', X + 139, S - 19, 4); still(g, 'octopus', X + 160, S - 13); still(g, 'ray', X + 198, S - 2);
+    return;
+  }
+  if (type === 'logs') {
+    hover(g, 'puffer', X + 74, S - 8, 2); still(g, 'octopus', X + 36, S - 25); still(g, 'lobster', X + 80, S - 3); hover(g, 'angelb', X + 116, S - 28, 4); hover(g, 'ctrig', X + 60, S - 28, 4); still(g, 'shrimp', X + 156, S - 3); school(g, 'sgt', X + 92, S - 36, 6); still(g, 'slug', X + 112, S - 23);
     return;
   }
   if (type === 'rocks') {
@@ -345,7 +371,7 @@ export function spawnCell(g: Game, i: number): void {
   // 物種資料裡寫了 spawn 的（第六批開始）：地點對、深度對、擲骰子過了就出現
   for (const s of DATA_SPAWN) spawnData(g, s, F, S0, top, SY);
   // 水層裡的：跟海床格子無關，照機率出現
-  if (g.seed < 0 && rnd() > SY * U / SAND_Y) return;   // 岸潛的斜坡：水有多深就照比例出現，淺處的水層才不會擠滿
+  if (g.seed < 0 && rnd() > SY * U / bottomY(g.seed)) return;   // 岸潛的斜坡：水有多深就照比例出現，淺處的水層才不會擠滿
     if (R() < 0.03) cruise(g, 'trumpet', cx + 10, clamp(S0 - rand(8, 20), 20, S0 - 6), -4, 1, 0.8);
   if (rnd() < 0.025) cruise(g, 'bcuda', cx + 60, rand(24, 56), -8, 2, 0.6, { pcd: rand(2, 6) });   // 巴拉金梭魚：單獨在上層水巡游
   // 第五批：水層裡的
@@ -412,7 +438,7 @@ function spawnWater(g: Game, x: number): void {
   for (let j = Math.floor((x - gone - SPAWN_R) / CELL), e = Math.floor((x - gone + SPAWN_R) / CELL); j <= e; j++) {
     if (seen.has(j)) continue;
     seen.add(j);
-    const i = j + Math.round(gone / CELL), F = feature(g.seed, i), S0 = F.gy / U, SY = SAND_Y / U, n = g.cr.length;
+    const i = j + Math.round(gone / CELL), F = feature(g.seed, i), S0 = F.gy / U, SY = bottomY(g.seed) / U, n = g.cr.length;
     curCell = i; curLm = undefined; inWater = true;
     for (const s of DATA_SPAWN) if (s.flow?.act === 'drift') spawnData(g, s, { k: F.k, x: F.x / U, g0: F.g0 / U }, S0, S0 - F.hgt / U, SY);
     spawnJelly(g, i * CELL / U, SY);
@@ -428,13 +454,13 @@ export function feedArrivals(g: Game): void {
   const N = g.night;   // 夜潛：來的是夜行性的天竺鯛、金鱗魚
   const put = (key: string, x: number, y: number, init: Partial<Creature>): void => { const P = pick(g, key); place(g, P, x * U, freeY(g, P.L, x * U, y * U), init); };
   for (let i = 0; i < FEED_FISH; i++) {
-    const side = i % 2 ? 1 : -1, x = cx + side * rand(130, 200), y = clamp(cy + rand(-30, 45), 8, Math.min(SAND_Y / U - 10, groundY(g.seed, x * U) / U - 6));
+    const side = i % 2 ? 1 : -1, x = cx + side * rand(130, 200), y = clamp(cy + rand(-30, 45), 8, Math.min(bottomY(g.seed) / U - 10, groundY(g.seed, x * U) / U - 6));
     if (i < 10) put(N ? (i < 6 ? 'cardinal' : 'soldier') : 'sgt', x, y, { vx: -side * 12 * U, home: { x: c.x, y: c.y + 10 * U, r: 0 } });
     else put(N ? 'bigeye' : 'bfly', x, y, { st: 'return', tx: c.x + rand(-30, 30) * U, ty: c.y + rand(-8, 26) * U, rs: 55 * U, feed: rand(0.6, 2), home: { x: x * U, y: y * U, r: 2 * U } });
   }
   if (rnd() < FEED_SHARK_P) {
     const side = rnd() < 0.5 ? 1 : -1;
-    cruise(g, rnd() < 0.5 ? 'btip' : 'grey', cx + side * rand(230, 290), clamp(cy + rand(10, 40), 14, Math.min(SAND_Y / U - 20, groundY(g.seed, c.x) / U - 10)), -side * 16, 2, 0.7, { pcd: rand(3, 6) });
+    cruise(g, rnd() < 0.5 ? 'btip' : 'grey', cx + side * rand(230, 290), clamp(cy + rand(10, 40), 14, Math.min(bottomY(g.seed) / U - 20, groundY(g.seed, c.x) / U - 10)), -side * 16, 2, 0.7, { pcd: rand(3, 6) });
   }
   inSchool = false; feeding = false;
 }

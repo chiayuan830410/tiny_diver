@@ -1,5 +1,5 @@
 // 一局遊戲：建立、每一拍照順序跑各個部分。
-import { BOAT_DAY_P, BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP, SHORE_GO_T, DECK_Y, ENTRY_GAP, ENTRY_WAIT, SHORE_LINE, SHILANG } from '../rules.js';
+import { BOAT_DAY_P, BOTTOM_T, AIR_START, ENTRY_T, GATHER_GAP, SHORE_GO_T, DECK_Y, ENTRY_GAP, ENTRY_WAIT, SHORE_LINE, SHILANG, BADAI } from '../rules.js';
 import { walkY } from '../terrain.js';
 import { rand, randIn, rnd } from '../util.js';
 import { Game, Diver, Player, PH } from './types.js';
@@ -37,12 +37,12 @@ function rollDive(): { shore: boolean; night: boolean } {
 /** 船潛：教練往左還是往右帶，各一半 */
 export const randomWay = (): number => (rnd() < 0.5 ? -1 : 1);
 
-/** 沒指定時的種子。岸潛有 SHILANG.chance 的機會是綠島石朗（規格 3b） */
+/** 沒指定時的種子。岸潛有 SHILANG.chance 的機會是綠島石朗（規格 3b），船潛有 BADAI.chance 的機會是蘭嶼八代灣沈船（規格 3a） */
 function rollSeed(shore: boolean): number {
   const n = 1 + Math.floor(rnd() * 90000);
-  return !shore ? n : rnd() < SHILANG.chance ? -SHILANG.seed - n : -n;
+  return shore ? -(rnd() < SHILANG.chance ? SHILANG.seed + n : n) : rnd() < BADAI.chance ? BADAI.seed + n : n;
 }
-/** seed 是正數 = 船潛、負數 = 岸潛（-SHILANG.seed 以外的是綠島石朗）；沒指定種子就照 rollDive 隨機。指定了種子但沒指定日夜的當白天、沒指定方向的往右（測試用）。
+/** seed 是正數 = 船潛、負數 = 岸潛（-SHILANG.seed 以外的是綠島石朗、BADAI.seed 以外的是八代灣沈船）；沒指定種子就照 rollDive 隨機。指定了種子但沒指定日夜的當白天、沒指定方向的往右（測試用）。
     way0：教練往哪邊帶（1 = 右、-1 = 左），只有船潛有用；岸潛一定往外海（右） */
 export function newGame(players: Player[], seed0?: number, night0?: boolean, way0?: number): Game {
   const roll = rollDive();

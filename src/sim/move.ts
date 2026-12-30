@@ -1,6 +1,6 @@
 // 潛水員怎麼游。房主的規則（sim/touch.ts）和加入的人「自己先動」（client/predict.ts）用同一份，兩邊才會算出一樣的位置。
-import { DIVER_SPEED, DIVER_HW, DIVER_HH, DPV_MULT, SAND_Y, CHARGE_T, REACH_T, REACH_MIN, REACH_MAX, DIVER_TOP, DIVER_FLOOR, DIVER_UNSTICK, LOST_FIN, LOST_BELT, TOUCH_PAD } from '../rules.js';
-import { solidAt } from '../terrain.js';
+import { DIVER_SPEED, DIVER_HW, DIVER_HH, DPV_MULT, CHARGE_T, REACH_T, REACH_MIN, REACH_MAX, DIVER_TOP, DIVER_FLOOR, DIVER_UNSTICK, LOST_FIN, LOST_BELT, TOUCH_PAD } from '../rules.js';
+import { bottomY, solidAt } from '../terrain.js';
 import { clamp } from '../util.js';
 import { Blast, shove, afloat } from './impact.js';
 
@@ -19,7 +19,7 @@ export function moveDiver(seed: number, p: { x: number; y: number }, dx: number,
   if (m > 1) { dx /= m; dy /= m; }
   const nx = p.x + dx * sp * dt + push[0];
   if (!diverBlocked(seed, nx, p.y)) p.x = nx;
-  const ny = clamp(p.y + dy * sp * dt + push[1], DIVER_TOP, SAND_Y - DIVER_FLOOR);
+  const ny = clamp(p.y + dy * sp * dt + push[1], DIVER_TOP, bottomY(seed) - DIVER_FLOOR);
   if (!diverBlocked(seed, p.x, ny)) p.y = ny;
   if (diverBlocked(seed, p.x, p.y)) p.y = Math.max(DIVER_TOP, p.y - DIVER_UNSTICK * dt);   // 萬一卡在裡面，往上擠出來
 }

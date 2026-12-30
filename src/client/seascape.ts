@@ -1,7 +1,7 @@
 // 海、礁石、沙地每一格是什麼顏色（規格第 2 節「海、礁石、沙地怎麼畫」）。只算顏色、不碰瀏覽器，測試和量對比的工具才能直接用。
 // 每一格的顏色只看種子和它在世界的位置：從哪裡開始算都一樣，背景切成小塊各畫各的才不會有接縫。座標和長度都是「格」（1 格 = ART_CELL 像素）。
-import { ART_CELL as C, CELL, OLD_PX, SHORE_MIN, WORLD_H, SEA_ART, ROCK_ART, SAND_ART } from '../rules.js';
-import { feature, floorY, gh, sandY } from '../terrain.js';
+import { ART_CELL as C, CELL, OLD_PX, SHORE_MIN, SEA_ART, ROCK_ART, SAND_ART } from '../rules.js';
+import { feature, floorY, gh, sandY, seaH } from '../terrain.js';
 
 type RGB = [number, number, number];
 export const rgb = (h: string): RGB => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)) as RGB;
@@ -31,9 +31,9 @@ export const SEA_COLORS: RGB[] = Array.from({ length: SEA_N }, (_, i) => blend([
 export const SHAFT_COLOR: RGB = [190, 235, 255];
 export const FAR_COLORS: RGB[] = [rgb('#2f6ea6'), rgb('#123c70')];
 let farAlpha: readonly number[] = SEA_ART.far.map(f => f.alpha);
-/** 這一格是第幾階藍 */
-export function seaStep(x: number, y: number): number {
-  const v = Math.min(1, Math.max(0, y * C / WORLD_H)) * SEA_N, i = Math.floor(v), over = (v - i - (1 - SEA_ART.dither)) / SEA_ART.dither;
+/** 這一格是第幾階藍。deep：這一局的海有多深（像素） */
+export function seaStep(x: number, y: number, deep: number): number {
+  const v = Math.min(1, Math.max(0, y * C / deep)) * SEA_N, i = Math.floor(v), over = (v - i - (1 - SEA_ART.dither)) / SEA_ART.dither;
   return Math.min(SEA_N - 1, over > dither(x, y) ? i + 1 : i);
 }
 /** 第 k 組斜光在這一格的不透明度（0 = 沒照到） */
@@ -51,13 +51,13 @@ export function farTop(seed: number, k: number, x: number): number {
 }
 /** 一塊海（海水、斜光、剪影），RGBA；水面以上是透明的 */
 export function paintSea(seed: number, night: boolean, ox: number, oy: number, w: number, h: number): Uint8ClampedArray {
-  const out = new Uint8ClampedArray(w * h * 4), dim = night ? SEA_ART.night : 1, shafts = night ? 0 : SEA_ART.shafts.length;
+  const out = new Uint8ClampedArray(w * h * 4), dim = night ? SEA_ART.night : 1, shafts = night ? 0 : SEA_ART.shafts.length, deep = seaH(seed);
   let r = 0, g = 0, b = 0;
   const over = (c: RGB, a: number): void => { r += (c[0] - r) * a; g += (c[1] - g) * a; b += (c[2] - b) * a; };   // 一格要疊好幾層，直接改數字，不每層生一個新陣列
   for (let i = 0; i < w; i++) {
     const x = ox + i, tops = SEA_ART.far.map((_, k) => farTop(seed, k, x));
     for (let j = Math.max(0, -oy); j < h; j++) {
-      const y = oy + j, q = (j * w + i) * 4, c = SEA_COLORS[seaStep(x, y)];
+      const y = oy + j, q = (j * w + i) * 4, c = SEA_COLORS[seaStep(x, y, deep)];
       r = c[0]; g = c[1]; b = c[2];
       for (let k = 0; k < shafts; k++) { const a = shaftAt(k, x, y); if (a > 0) over(SHAFT_COLOR, a); }
       for (let k = 0; k < tops.length; k++) if (y >= tops[k]) over(FAR_COLORS[k], farAlpha[k]);
@@ -99,14 +99,18 @@ export const GROUND_COLORS: RGB[] = [[0, 0, 0], ...[...ROCK, ...STONE, ...SAND].
 /** 岩石、石塊、沙地各從第幾號開始、有幾個顏色 */
 export const GROUND_PART = { rock: [1, ROCK.length], stone: [1 + ROCK.length, STONE.length], sand: [1 + ROCK.length + STONE.length, SAND.length] } as const;
 const PLAIN = { sea: [...SEA_COLORS], sand: SAND.map(rgb), far: farAlpha };
-/** 石朗的顏色：很清的淺藍、珊瑚磨成的白沙、比較淡的遠方剪影（規格 3b「綠島石朗」） */
-const CLEAR = {
-  sea: PLAIN.sea.map((_, i) => { const s = ['#58cdea', '#2f9fd8', '#1c70b4', '#0f4685'].map(rgb), u = i / (SEA_N - 1) * 3, k = Math.min(2, Math.floor(u)); return blend(s[k], s[k + 1], u - k); }),
-  sand: ['#ffffff', '#f7efda', '#e9ddc0', '#dfd2b2', '#d6c8a6', '#cfc09c', '#b8a884', '#fbf3df', '#ece0c4'].map(rgb), far: [0.16, 0.12],
+/** 由淺到深的幾個顏色平均分成 SEA_N 階 */
+const ramp = (...stops: string[]): RGB[] => { const s = stops.map(rgb); return PLAIN.sea.map((_, i) => { const u = i / (SEA_N - 1) * (s.length - 1), k = Math.min(s.length - 2, Math.floor(u)); return blend(s[k], s[k + 1], u - k); }); };
+const WHITE_SAND = ['#ffffff', '#f7efda', '#e9ddc0', '#dfd2b2', '#d6c8a6', '#cfc09c', '#b8a884', '#fbf3df', '#ece0c4'].map(rgb);   // 珊瑚磨成的白沙
+/** 每個潛點的海水、沙、遠方剪影的濃淡：石朗是很清的淺藍（規格 3b「綠島石朗」），八代灣比較藍、一樣清（規格 3a「蘭嶼八代灣沈船」） */
+const PALETTES = {
+  plain: PLAIN,
+  shilang: { sea: ramp('#58cdea', '#2f9fd8', '#1c70b4', '#0f4685'), sand: WHITE_SAND, far: [0.16, 0.12] },
+  badai: { sea: ramp('#4cb8ec', '#2787d2', '#175fac', '#0e4186', '#0a3068', '#08264f'), sand: WHITE_SAND, far: [0.16, 0.1] },
 };
 /** 換一局時叫一次：海和沙地換成那個潛點的顏色 */
-export function setPalette(clear: boolean): void {
-  const p = clear ? CLEAR : PLAIN;
+export function setPalette(site: keyof typeof PALETTES): void {
+  const p = PALETTES[site];
   p.sea.forEach((c, i) => { SEA_COLORS[i] = c; }); p.sand.forEach((c, i) => { GROUND_COLORS[GROUND_PART.sand[0] + i] = c; }); farAlpha = p.far;
 }
 const S0 = GROUND_PART.sand[0], [EDGE, LIGHT, BASE, MID, DEEP, RIPPLE, GRAIN, DRY, DRY_RIPPLE] = SAND.map((_, i) => S0 + i);

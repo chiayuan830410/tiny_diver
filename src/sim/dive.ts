@@ -72,8 +72,8 @@ export function stepDive(g: Game, dt: number): void {
     if (g.seed < 0) { stepCoachWalkIn(g); if ([...g.divers.values()].every(d => d.lock <= 0 || d.late)) g.ph = PH.BOTTOM; }   // 岸潛：等大家都可以操作了，途中才來的不等（教練比第一個潛水員早到）
     else if (g.pt - dt < ENTRY_T) stepCoachStride(g);
     else if (g.current) {   // 放流：一邊下潛一邊被帶著漂，會漂到有礁石的地方，停在礁石上面
-      rideCurrent(g, coachTargetY(g.seed, c.x, g.way, c.y), dt, COACH_DESCENT);
-      if (c.y >= coachTargetY(g.seed, c.x, g.way, c.y) - PXM / 10) g.ph = PH.BOTTOM;
+      rideCurrent(g, coachTargetY(g.seed, c.x, g.way, c.y, true), dt, COACH_DESCENT);
+      if (c.y >= coachTargetY(g.seed, c.x, g.way, c.y, true) - PXM / 10) g.ph = PH.BOTTOM;
     } else { c.y = Math.min(coachY(g.seed, c.x), c.y + COACH_DESCENT * dt); if (c.y >= coachY(g.seed, c.x)) g.ph = PH.BOTTOM; }
   } else if (g.ph === PH.BOTTOM) {
     // 不定時集合：搖鈴 → 10 秒後開始 → 集合 3 秒

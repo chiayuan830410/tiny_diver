@@ -1,8 +1,8 @@
 // 有海流的局，生物怎麼反應（規格 8.4「有海流的時候」）：誰會、怎麼做是物種資料的 flow（src/flow.ts），沒有這一欄的照平常。
 // 生物的位置是對海床算的，不是對水：牠們平常就在用力頂著流，所以不會被帶走；真的被水帶著走的只有 carry 裡的那幾種。
-import { ART_CELL, CREATURE_PXM, FISH_FLOW as F, PXM, REST_GAP, SAND_Y } from '../rules.js';
+import { ART_CELL, CREATURE_PXM, FISH_FLOW as F, PXM, REST_GAP } from '../rules.js';
 import { SPECIES, Species } from '../species.js';
-import { coralAt, GCOL, groundY, solidSpans } from '../terrain.js';
+import { bottomY, coralAt, GCOL, groundY, solidSpans } from '../terrain.js';
 import { Game, Creature, PH } from './types.js';
 import { freeY, restY, tryMove } from './creatures.js';
 import { currentAt } from './current.js';
@@ -18,8 +18,8 @@ const reefAt = (g: Game, x: number, y: number): boolean => solidSpans(g.seed, x)
 /** (x, y) 底下那一塊礁石或珊瑚，迎流那一側的邊緣在哪裡。底下是沙地、或太大了找不到邊緣，回傳 undefined */
 function upEdge(g: Game, x: number, y: number, up: number): number | undefined {
   let top = y;
-  while (top < SAND_Y && !reefAt(g, x, top)) top += ART_CELL;
-  if (top + F.step >= SAND_Y) return undefined;
+  while (top < bottomY(g.seed) && !reefAt(g, x, top)) top += ART_CELL;
+  if (top + F.step >= bottomY(g.seed)) return undefined;
   for (let far = 0; far <= F.reach; far += ART_CELL) if (!reefAt(g, x + up * far, top + F.step)) return x + up * far;
   return undefined;
 }

@@ -3,7 +3,7 @@ import { AIR_START, AIR_MID, BOTTOM_T, WARN_AIR, RING_M, RING_FINE, BOARD_M, STO
 import { fmt, hash } from '../util.js';
 import { LITTER, ASCENT_MAX, TIME_SCALE, SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, AIR_END } from '../rules.js';
 import { PH } from '../sim/types.js';
-import { isShilang } from '../terrain.js';
+import { isBadai, isShilang } from '../terrain.js';
 import { coachDist } from '../sim/coach.js';
 import { $, esc } from './dom.js';
 import { S, ViewDiver, ViewGear } from './state.js';
@@ -32,7 +32,7 @@ function bannerText(now: number): [string, boolean] {
   const nt = S.night ? '夜潛・' : '', from = isShilang(S.seed) ? '木棧道' : '沙灘';
   if (me?.late) return [me.state === 2 ? (shore ? `從${from}走進水裡，去跟教練會合` : '跨步入水，去跟教練會合') : '游去跟教練會合（這段不能操作）', false];
   if (S.ph === PH.ENTRY && gearLines().length) return [turns(gearLines(), now), false];
-  if (S.ph === PH.ENTRY) return shore ? [`${nt}岸潛${isShilang(S.seed) ? '・綠島石朗' : ''}：從${from}走進水裡`, false] : [me && me.state === 2 ? `${nt}船潛：跨步入水` : '跟著教練下潛到海底', false];
+  if (S.ph === PH.ENTRY) return shore ? [`${nt}岸潛${isShilang(S.seed) ? '・綠島石朗' : ''}：從${from}走進水裡`, false] : [me && me.state === 2 ? `${nt}船潛${isBadai(S.seed) ? '・蘭嶼八代灣沈船' : ''}：跨步入水` : '跟著教練下潛到海底', false];
   const say = situation(me, calling, fine, now);
   if (!S.fog) return say ?? [turns(gearLines(), now), false];
   const foggy = S.fog.clear > 0 ? '面鏡排水中，先不要動，也不能摸' : '面鏡進水了，停著不動幾秒把水排掉', txt = turns([foggy, ...(say ? [say[0]] : gearLines())], now - S.fog.at);   // 從進水那一刻開始輪：先看到這一句

@@ -1,7 +1,7 @@
 // 還沒照新的解析度重畫的圖（規格第 2 節「還沒照新解析度重畫的」）：天空、小地形、大地形、船、岸上的風景、夜潛的光。
 // 這些還是上一版的畫法，在一張「上一版解析度」的小畫布上畫（這個檔和 landmarks.ts 裡的座標都是上一版的像素），再放大 OLD_PX 倍貼到畫面上，不做平滑。
 // 哪一樣重畫好了，就從這裡搬出去、改成直接畫在畫面上。
-import { OLD_PX, SAND_Y, CELL, VIS_R, VIS_ANG, SURF_T, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT, BOAT_MID, BOAT_HW, BOAT_LAMP, PICKUP, COACH_HW, COACH_HH, DIVER_HW, CAM, LEAP_CAM } from '../rules.js';
+import { OLD_PX, CELL, VIS_R, VIS_ANG, SURF_T, NIGHT_BEAM, NIGHT_HALF, NIGHT_TILT, BOAT_MID, BOAT_HW, BOAT_LAMP, PICKUP, COACH_HW, COACH_HH, DIVER_HW, CAM, LEAP_CAM } from '../rules.js';
 import { gh, GCOL, feature, sandY, isShilang } from '../terrain.js';
 import { walkIn, coachWalkIn, walkInPose, WalkPose } from '../sim/shorewalk.js';
 import { hash } from '../util.js';
@@ -22,8 +22,6 @@ const NIGHT_FIRES: [number, number][] = [[-146, 70], [-30, 34], [-118, 34]];   /
 const WALK_FIRES: [number, number][] = [[-20, 44], [-100, 44], [-180, 44]];   // 石朗沒有營火和小屋：木棧道旁三支火把
 /** 星星：幾顆、散在水面上多高以內（上一版的像素）。跟著天空一起移，鏡頭上下移動時不會被拉長 */
 const STARS = { n: 54, high: (CAM.sky + LEAP_CAM.more) / OLD_PX - 6 };
-/** 船潛的沙地在哪個高度（上一版的像素） */
-export const FLOOR = Math.round(SAND_Y / K);
 /** 海床上的東西（大地形、礁石上的珊瑚）最高長到沙地上面多高（上一版的像素）：最高的是岩拱加上面的珊瑚 */
 export const TALLEST = 90;
 /** 岸潛還沒可以操作的人這一刻的姿勢；不是的話回傳 null。畫面在兩次更新之間會往前猜一點，姿勢不跟著猜，才不會先換成下一個姿勢又退回來 */

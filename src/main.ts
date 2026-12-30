@@ -7,6 +7,7 @@ import { resize, view } from './client/view.js';
 import { holeNow } from './client/body.js';
 import { wading, coachWading, coachStanding } from './client/oldart.js';
 import { drawGame, perf } from './client/render.js';
+import { prepareBadai } from './client/badai.js';
 import { drawIdle, drawResult, RES } from './client/scenes.js';
 import { drawRoom, placeRoom } from './client/room.js';
 import { updateHud, updateNetHud } from './client/hud.js';
@@ -107,6 +108,7 @@ initNet();
 addEventListener('resize', () => { resize(); updateTouchUI(); placeRoom(); });
 addEventListener('orientationchange', () => setTimeout(() => { resize(); placeRoom(); }, 200));
 resize(); showScreen('scrMenu'); requestAnimationFrame(frame);
+setTimeout(prepareBadai, 1500);   // 等選單先出來
 
 // 從邀請連結進來（規格第 1 節）
 const invited = qs.get('room') ? inCode.value.trim() : '';

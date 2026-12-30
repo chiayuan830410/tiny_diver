@@ -1,6 +1,6 @@
 // 海流（規格 3a「放流」）：這一局有沒有、多快、往哪邊，和某個位置的水流多快。房主的規則和加入的人「自己先動」用同一份，兩邊才會被帶到一樣的位置。
-import { CURRENT, SAND_Y } from '../rules.js';
-import { solidSpans, TERRAIN_TOP } from '../terrain.js';
+import { BADAI, CURRENT } from '../rules.js';
+import { bottomY, solidSpans, terrainTop } from '../terrain.js';
 import { clamp, seedRoll } from '../util.js';
 
 const { cell: CELL, bed: BED, lee: LEE } = CURRENT;
@@ -19,7 +19,7 @@ export const bedFactor = (z: number): number => clamp(Math.log(Math.max(z, BED.r
 export const leeCut = (far: number): number => LEE.cut * Math.exp(-Math.log(LEE.cut / 0.01) * Math.max(0, far - LEE.near) / (LEE.end - LEE.near));
 
 // 地形整局不變，算過的格子記著：往上游找一趟要看一百多行，每一拍、每一顆小點都重算太慢。
-const ROWS = Math.ceil(SAND_Y / CELL), LOOK = Math.ceil(LEE.end * TERRAIN_TOP / CELL), KEEP = 40000;
+const ROWS = Math.ceil(BADAI.floor / CELL), KEEP = 40000;
 let memoSeed = NaN;
 const columns = new Map<number, [number, number][]>(), cells = new Map<number, number>();
 function spansAt(seed: number, col: number): [number, number][] {
@@ -35,8 +35,9 @@ function cellFactor(seed: number, dir: number, col: number, row: number): number
   let f = -1;
   if (under && under[0] > y) {
     const floor = own[own.length - 1][0];
+    const high = terrainTop(seed), look = Math.ceil(LEE.end * high / CELL);   // 擋得到這裡的最遠在幾格外
     let cut = 0;
-    if (y > SAND_Y - TERRAIN_TOP) for (let k = 1; k <= LOOK; k++) for (const [top, bottom] of spansAt(seed, col - dir * k)) {
+    if (y > bottomY(seed) - high) for (let k = 1; k <= look; k++) for (const [top, bottom] of spansAt(seed, col - dir * k)) {
       if (top > y || bottom <= y) continue;
       const h = Math.min(bottom, floor) - top;   // 擋著的這一塊比這裡的海底高多少；懸空的算它自己多厚
       cut = Math.max(cut, leeCut((k - 0.5) * CELL / h));
@@ -51,7 +52,7 @@ function cellFactor(seed: number, dir: number, col: number, row: number): number
 export function currentAt(seed: number, u: number | undefined, x: number, y: number): number {
   if (!u) return 0;
   if (seed !== memoSeed || cells.size > KEEP) { memoSeed = seed; columns.clear(); cells.clear(); }
-  const gx = x / CELL - 0.5, gy = clamp(y / CELL - 0.5, 0, ROWS - 1), c = Math.floor(gx), r = Math.min(Math.floor(gy), ROWS - 2), fx = gx - c, fy = gy - r;
+  const gx = x / CELL - 0.5, rows = Math.ceil(bottomY(seed) / CELL), gy = clamp(y / CELL - 0.5, 0, rows - 1), c = Math.floor(gx), r = Math.min(Math.floor(gy), rows - 2), fx = gx - c, fy = gy - r;
   let sum = 0, weight = 0;
   for (const [i, j, w] of [[c, r, (1 - fx) * (1 - fy)], [c + 1, r, fx * (1 - fy)], [c, r + 1, (1 - fx) * fy], [c + 1, r + 1, fx * fy]]) {
     const f = w > 0 ? cellFactor(seed, Math.sign(u), i, j) : -1;

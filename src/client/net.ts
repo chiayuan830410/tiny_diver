@@ -1,5 +1,5 @@
 // 連線（PeerJS／WebRTC）。房主的瀏覽器負責跑遊戲規則，其他人只送自己的操作、收畫面快照。
-import { CURRENT, asLook, Look, MAX_PLAYERS, NAME_MAX, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, HB_MS, HB_MISS, INPUT_STALE_S, GONE_S, ASK_MS, NET_PROTO, PXM, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT, HOST_GONE_MS, HOST_WAIT_MS, HOST_CHECK_MS, AWAKE_MAX_MS, SHILANG } from '../rules.js';
+import { CURRENT, asLook, Look, MAX_PLAYERS, NAME_MAX, TICK_MS, NET_EVERY, PEER_PREFIX, COLORS, INPUT_MS, HB_MS, HB_MISS, INPUT_STALE_S, GONE_S, ASK_MS, NET_PROTO, PXM, PRED_EXTRA_MS, NET_BACKLOG, START_COUNT, HOST_GONE_MS, HOST_WAIT_MS, HOST_CHECK_MS, AWAKE_MAX_MS, SHILANG, BADAI } from '../rules.js';
 import { clamp, r1 } from '../util.js';
 import { Game, GEvent, Player, Result } from '../sim/types.js';
 import { newGame, stepGame, randomWay } from '../sim/game.js';
@@ -234,8 +234,8 @@ export function hostStart(): void {
 function startGame(): void {
   const want = new URLSearchParams(location.search).get('dive'), base = 1 + Math.floor(Math.random() * 90000);   // 網址加 ?dive=shore 或 ?dive=boat 可以指定（試玩用）；沒寫就照規格 3 的機率
   if (qs.get('drift') === '1') CURRENT.chance = 1;   // 網址加 drift=1：白天的船潛一定有海流（試玩用，規格 3）
-  // ?dive=boat／shore／shilang 指定哪一種，後面加 night 是夜潛；shore 是原本的沙灘，shilang 是綠島石朗
-  HOST.g = want && want.startsWith('shilang') ? newGame(S.roster, -SHILANG.seed - base, want.endsWith('night')) : want && want.startsWith('shore') ? newGame(S.roster, -base, want.endsWith('night')) : want && want.startsWith('boat') ? newGame(S.roster, base, want.endsWith('night'), randomWay()) : newGame(S.roster); HOST.last = performance.now(); HOST.tick = 0; HOST.evq = [];
+  // ?dive=boat／shore／shilang 指定哪一種，後面加 night 是夜潛；shore 是原本的沙灘，shilang 是綠島石朗；boat 是原本的沙地和礁石，badai 是蘭嶼八代灣沈船
+  HOST.g = want && want.startsWith('shilang') ? newGame(S.roster, -SHILANG.seed - base, want.endsWith('night')) : want && want.startsWith('shore') ? newGame(S.roster, -base, want.endsWith('night')) : want && (want.startsWith('boat') || want.startsWith('badai')) ? newGame(S.roster, want.startsWith('badai') ? BADAI.seed + base : base, want.endsWith('night'), randomWay()) : newGame(S.roster); HOST.last = performance.now(); HOST.tick = 0; HOST.evq = [];
   for (const cn of NET.conns.values()) { cn._memo = newMemo(); cn._idle = 0; }
   for (const p of S.roster) if (p.off) setOff(HOST.g, HOST.g.divers.get(p.id)!, true);   // 倒數時斷線的人
   broadcast({ t: 'start', players: S.roster });
