@@ -1,8 +1,8 @@
 // 教練：走走停停、不定時回頭、視線判定。
-import { ENTRY_T, BADAI, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, TOW_PULL, CHECK_FAR_M, COACH_HW, COACH_HH, COACH_VY, COACH_BODY as B, DETOUR, SHOW, BODY_CAP, CURRENT } from '../rules.js';
+import { ENTRY_T, BADAI, SHILANG, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, TOW_PULL, CHECK_FAR_M, COACH_HW, COACH_HH, COACH_VY, COACH_BODY as B, DETOUR, SHOW, BODY_CAP, CURRENT } from '../rules.js';
 import { SPECIES } from '../species.js';
 import { inHold } from '../ship.js';
-import { bottomY, isBadai, coachTargetY, groundY, lineBlocked, solidAt, shoreExitX } from '../terrain.js';
+import { bottomY, isBadai, isShilang, coachTargetY, groundY, lineBlocked, solidAt, shoreExitX } from '../terrain.js';
 import { randIn, clamp, normCdf, rnd } from '../util.js';
 import { Game, Coach, Diver, PH } from './types.js';
 import { shove, afloat } from './impact.js';
@@ -209,6 +209,12 @@ function leaveShelter(g: Game, waiting: boolean): void {
 
 /** 教練自己還在入水：岸潛走進水裡、游到大家前面，船潛跨步（位置由 dive.ts 算） */
 const entering = (g: Game): boolean => g.ph === PH.ENTRY && g.pt < (g.seed < 0 ? coachWalkIn(g.seed).T : ENTRY_T);
+/** 石朗的去程要不要趕路：再停 spare 秒就來不及在回頭前游到大香菇，而現在趕還來得及。已經來不及的那幾局不趕，照平常慢慢逛 */
+export const hurry = (g: Game, spare = 0): boolean => {
+  if (g.ph !== PH.BOTTOM || !isShilang(g.seed) || g.coach.x < SHILANG.rush) return false;
+  const left = SHILANG.mushroom - g.coach.x, t = g.tl - SHILANG.by;
+  return left > COACH_BASE * SHILANG.brisk * (t - spare) && left < COACH_BASE * SHILANG.dash * t;
+};
 export function stepCoach(g: Game, dt: number): void {
   if (entering(g)) return;   // 這一段不回頭看、不計時
   const c: Coach = g.coach, waiting = g.gw > 0 || g.ga > 0;   // 搖鈴到集合結束，教練停著等
@@ -222,7 +228,7 @@ export function stepCoach(g: Game, dt: number): void {
   c.timer -= dt;
   // 岸潛的回程（130 → 50 bar）照進度表走：落後就不再停下來，超前太多就在原地等
   const back = g.seed < 0 && g.ph === PH.DEPLOY && g.et < SHORE_BACK_T, cruising = g.ph === PH.BOTTOM || back;
-  const due = back ? shoreExitX(g.seed) + Math.max(0, (g.tx0 ?? c.x) - shoreExitX(g.seed)) * (1 - g.et / SHORE_BACK_T) : 0, late = back && c.x > due + SHOW.late;
+  const due = back ? shoreExitX(g.seed) + Math.max(0, (g.tx0 ?? c.x) - shoreExitX(g.seed)) * (1 - g.et / SHORE_BACK_T) : 0, late = back ? c.x > due + SHOW.late : hurry(g);
   if (late) { c.stop = 0; c.tgt = 0; }
   const guard = cruising || shoreHaul(g);   // 岸潛回程快沒氣時，過了 50 bar 也繼續抓人、拖人
   const lost = guard ? pickCheck(g) : undefined, busy = guard && (!!lost || !!c.tow?.length);   // 安全排在最前面：追人、拖人的時候不集合、不回頭看、不停下來介紹生物

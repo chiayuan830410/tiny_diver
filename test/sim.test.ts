@@ -4378,19 +4378,22 @@ test('綠島石朗：岸潛約三次出現一次，白天和夜潛都有，船�
   for (let s = 1; s <= 90000; s += 7) assert.ok(!isShilang(-s) && !isShilang(s) && isShilang(reef(s)));
 });
 
-test('綠島石朗的地形：平底 11.5 公尺；先沉城、郵筒在離岸約 105 公尺，再往外每一處都有礁石；大地形站在沙面上、頂端在水面下 2 公尺以深', () => {
+test('綠島石朗的地形：平底 11.5 公尺；先沉城、郵筒在離岸約 105 公尺，大香菇在離岸約 256 公尺、18 公尺深的平底；中間和再往外每一處都有礁石；大地形站在沙面上、頂端在水面下 2 公尺以深', () => {
   const kinds = new Set<string>();
   for (let s = 1; s <= 200; s++) {
     const seed = reef(s); assert.ok(Math.abs(floorY(seed) / R.PXM - 11.5) < 0.1);
     assert.equal(landmark(seed, -1), null); assert.equal(landmark(seed, 0)!.type, 'pier');
     const m = landmark(seed, 2)!; assert.equal(m.type, 'mailbox'); assert.ok(Math.abs((m.x + o(21)) / R.PXM - 105) < 2, '郵筒離岸 ' + (m.x + o(21)) / R.PXM);
+    const big = landmark(seed, 5)!; assert.equal(big.type, 'mushroom'); assert.ok(Math.abs(big.x / R.PXM - 256) < 2, '大香菇離岸 ' + big.x / R.PXM); assert.ok(Math.abs(big.y / R.PXM - 18) < 0.1, '大香菇的水深');
+    for (let x = o(600); x < o(3000); x += o(4)) { const up = sandY(seed, x + o(4)) - sandY(seed, x); assert.ok(up >= 0 && up < o(1.2), '海床只往深處緩緩斜下去'); }
+    assert.ok(!solidAt(seed, big.x + o(6), big.y - o(40), 4, 4) && solidAt(seed, big.x + o(6), big.y - o(66), 4, 4), '傘蓋底下游得進去，傘蓋是實心的');
     for (let z = 0; z < 12; z++) {
       const L = landmark(seed, z)!; assert.ok(L, `第 ${z} 處有大地形`); kinds.add(L.type); assert.ok(L.x >= z * ZONE && L.x + L.w <= (z + 1) * ZONE, '不超出自己那一段');
       if (L.type !== 'pier') for (let x = L.x - o(6); x <= L.x + L.w + o(6); x += o(3)) assert.equal(groundY(seed, x), L.y, `種子 ${seed} 的 ${L.type} 底下是平的沙地`);
       for (const [a, b, c] of LM_SOLID[L.type]) assert.ok(L.y + b >= R.SHORE_MIN - o(1), `${L.type} 的頂端`), assert.ok(solidAt(seed, L.x + (a + c) / 2, L.y + b + 2, 1, 1));
     }
   }
-  assert.deepEqual([...kinds].sort(), ['cave', 'mailbox', 'pier', 'reef', 'rocks']);
+  assert.deepEqual([...kinds].sort(), ['cave', 'mailbox', 'mushroom', 'pier', 'reef', 'rocks']);
 });
 
 test('綠島石朗：在木棧道上排隊、腳踩在木棧道上走到底，再踩著石頭走進水裡；走路的高度沒有突然跳一下；教練在最前面', async () => {
@@ -4420,6 +4423,21 @@ test('綠島石朗：整局走完，教練不卡住、不進石頭，一定帶�
   });
 });
 
+test('綠島石朗的大香菇：不一定每局都游得到；游得到的那幾局在回頭前到，教練從傘蓋上面越過、不進石頭，照樣回得了岸邊', () => {
+  let reached = 0; const n = 6;
+  for (let k = 0; k < n; k++) withSeed(500 + k, () => {
+    const seed = reef(20000 + k * 977), g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed, k % 2 === 0), d = me(g), big = landmark(seed, 5)!; let t = 0, over = false;
+    while (!g.over && t < 400) {
+      if (d.lock <= 0) { d.x = g.coach.x - o(14); d.y = Math.min(g.coach.y + o(2), groundY(seed, d.x) - 4); }
+      stepGame(g, DT); t += DT; g.ev.length = 0; const c = g.coach;
+      if (g.ph === PH.BOTTOM && c.x > big.x + o(50)) over = true;
+      if (c.x > big.x - o(20)) assert.ok(!solidAt(seed, c.x, c.y, 6, 2), `第 ${k} 局教練在大香菇裡`);
+    }
+    assert.ok(g.over && g.air > 42, `第 ${k} 局回到岸邊，剩 ${g.air.toFixed(0)} bar`); if (over) reached++;
+  });
+  assert.ok(reached > 0 && reached < n, `${n} 局有 ${reached} 局游到大香菇`);
+});
+
 test('綠島石朗的生物跟原本的岸潛一樣：沒有多出別的種類，沙灘那張三次有一次以上遇得到的這裡也都有', () => {
   const kinds = (seedOf: (k: number) => number, n: number, night: boolean) => {
     const seen = new Map<string, number>();
@@ -4427,8 +4445,8 @@ test('綠島石朗的生物跟原本的岸潛一樣：沒有多出別的種類�
     return seen;
   };
   for (const night of [false, true]) {
-    const beach = kinds(s => -s, 200, night), here = kinds(reef, 60, night);
-    assert.deepEqual([...here.keys()].filter(k => !beach.has(k)), [], '多出來的種類'); assert.deepEqual([...beach].filter(([k, n]) => n > 66 && !here.has(k)).map(([k]) => k), [], '少掉的種類');
+    const beach = kinds(s => -s, 400, night), here = kinds(reef, 60, night);
+    assert.deepEqual([...here.keys()].filter(k => !beach.has(k)), [], '多出來的種類'); assert.deepEqual([...beach].filter(([k, n]) => n > 133 && !here.has(k)).map(([k]) => k), [], '少掉的種類');
   }
 });
 

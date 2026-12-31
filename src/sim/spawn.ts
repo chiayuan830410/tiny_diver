@@ -4,7 +4,7 @@
 // 魚群不是一個東西：school() 只是在同一個地方放下很多隻單獨的魚，之後怎麼游由每隻自己決定（見 boids.ts）。
 import { SPECIES, SP, denOut, Species, Look } from '../species.js';
 import { SHILANG, RARITY, CELLS_PER_DIVE, FLOOR_SHIFT, ROOF_GAP, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P, DEN_WALL, DEN_SEARCH, COTS_DAY_SHARE, OLD_PX, BODY_CAP, SEA_FLOOR_GAP } from '../rules.js';
-import { bottomY, FeatureKind, feature, lmAt, groundY, ZONE, roofGap, floorGap, solidAt, sandY, coralAt, floorY, denRock, denFace } from '../terrain.js';
+import { bottomY, isShilang, FeatureKind, feature, lmAt, groundY, ZONE, roofGap, floorGap, solidAt, sandY, coralAt, floorY, denRock, denFace } from '../terrain.js';
 import { hash, rnd } from '../util.js';
 import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
@@ -185,7 +185,13 @@ export function screenSchools(seed: number, seg: number): number {
 }
 
 function spawnLandmark(g: Game, type: string, X: number, r: number): void {
-  const S = floorY(g.seed) / U;   // 大地形站在這一局的平底上（岸潛每一局深度不一樣）
+  const S = (isShilang(g.seed) ? sandY(g.seed, X * U) : floorY(g.seed)) / U;   // 大地形站在這一局的平底上（岸潛每一局深度不一樣，石朗有深淺兩片）
+  if (type === 'mushroom') {   // 綠島大香菇：傘蓋上面的魚群、傘蓋底下躲的、柄邊的縫（查到的：柄底的洞住石斑、笛鯛，偶爾有白鰭鯊；種類都是岸潛本來就有的）
+    school(g, 'sgt', X + 40, S - 108, 9); school(g, 'bait', X + 84, S - 112, 14); hover(g, 'cleaner', X + 60, S - 101, 4); hover(g, 'angelb', X + 104, S - 72, 4);
+    school(g, 'glass', X + 12, S - 50, 18, 6); hover(g, 'bfly', X + 6, S - 40, 4); hover(g, 'bfly', X - 2, S - 36, 4); hover(g, 'lion', X + 10, S - 52, 2); hover(g, 'idol', X + 106, S - 30, 4); hover(g, 'idol', X + 112, S - 27, 4);
+    hover(g, 'grouper', X + 98, S - 8, 1); hover(g, 'sweetlips', X - 6, S - 10, 2); hover(g, 'parrot', X + 128, S - 32, 3); still(g, 'lobster', X - 2, S - 3); if (meet('wtip')) still(g, 'wtip', X + 166, S - 4);
+    return;
+  }
   if (type === 'mailbox') {   // 石朗：郵筒旁的海葵住小丑魚、愛心上面一群魚、沙地的花園鰻
     hover(g, 'clown', X + 52, S - 9, 4); hover(g, 'clown', X + 58, S - 13, 4); hover(g, 'clown', X + 48, S - 14, 3);
     school(g, 'sgt', X + 106, S - 52, 8); hover(g, 'bfly', X + 84, S - 30, 4); hover(g, 'bfly', X + 89, S - 27, 4); hover(g, 'idol', X + 34, S - 24, 4);
