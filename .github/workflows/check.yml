@@ -14,12 +14,12 @@ concurrency:
   group: check-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# 規則測試和瀏覽器測試都要好幾分鐘，彼此不相依，分兩台機器同時跑才不用等兩份時間
 jobs:
-  checks:
-    # 分支保護是用這個名字認的，改名會讓所有 PR 卡住
-    name: checks
+  rules:
+    name: rules
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,6 +36,23 @@ jobs:
         run: npm run check
       - name: Rule tests
         run: npm test
+
+  browser:
+    name: browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # 版本號的最後一碼是 commit 數，要抓完整的歷史才算得對
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+
       - name: Browser test (e2e)
         id: e2e
         run: npm run e2e
@@ -52,3 +69,22 @@ jobs:
           path: /tmp/e2e_*.png
           if-no-files-found: ignore
           retention-days: 7
+
+  checks:
+    # 分支保護是用這個名字認的，改名會讓所有 PR 卡住
+    name: checks
+    needs: [rules, browser]
+    # 前面失敗時這個 job 預設會被跳過，而分支保護把「跳過」當成通過，所以一定要跑
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      # 只認 success：被取消或被跳過都代表沒測完，不能放行
+      - name: Require every job to succeed
+        run: |
+          echo "rules: $RULES"
+          echo "browser: $BROWSER"
+          test "$RULES" = success && test "$BROWSER" = success
+        env:
+          RULES: ${{ needs.rules.result }}
+          BROWSER: ${{ needs.browser.result }}
