@@ -78,12 +78,54 @@ const test = (name: string, fn: (t: TestContext) => void | Promise<void>) => nod
   Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   try { await fn(t); } finally { Math.random = o; }
 });
+/** 教練完全不看的群游小魚：不稀有、不罰大錢、不會跳（沒有落水的水流）、不噴墨、不獵食 */
+const plainFish = (s: Species) => !!s.school && !s.rare && !s.isProtected && s.fine < R.RARE_FINE && !s.leap && s.react !== 'ink' && !s.prey;
+/** 每一格海床的同一群小魚只留一隻。給「整局走完」、不看魚群的測試用：八成以上的時間都在算這些魚怎麼群游，教練和結算卻用不到。
+ *  每群留一隻，遇過哪些種類、那一格什麼時候重新生成都照舊；石朗的四局對過教練每一拍的位置，三局跟全部留著時一格不差，一局到回程（186 秒）才因為亂數用的次數不同而走得不一樣 */
+function thinSchools(g: Game) {
+  const kept = new Set<string>();
+  g.cr = g.cr.filter(c => { if (c.st !== 'school' || !plainFish(SPECIES[c.sp])) return true; const k = `${c.sp} ${c.cell} ${c.lmz}`; return !kept.has(k) && !!kept.add(k); });
+}
 const evs = (g: Game, kind: string) => g.ev.filter(e => e[0] === kind);
 /** 放一群魚。school() 現在照群中心那個深度的機率（depthFit）決定放不放，測試要的是「一定有這群」，所以放不下就重擲 */
 function school(g: Game, key: string, x: number, y: number, n?: number, tight?: number) {
   const n0 = g.cr.length;
   for (let k = 0; k < 500 && g.cr.length === n0; k++) school0(g, key, x, y, n, tight);
   assert.ok(g.cr.length > n0, key + ' 在 y=' + y + ' 放不下');
+}
+/** 一局會經過的海床上生成了什麼：成群的只記種類（一局幾百隻，全留著太佔記憶體），其他的每一隻都留著 */
+interface Spawned { seed: number; kinds: Set<number>; cr: Creature[] }
+const spawnedMemo = new Map<string, Spawned[]>();
+/** 前 n 局（種子 ±(1 + k × 13)）把一局會經過的每一格海床生成一次。好幾條測試要數同一批種子裡各自的那一種生物，一局的生成要十幾毫秒，所以同一種潛水只算一次、大家共用。
+ *  亂數照潛水的種類和第幾局固定，不管哪條測試先用到、要幾局，拿到的都一樣。只准讀，不要改裡面的生物 */
+function spawnedDives(side: 1 | -1, night: boolean, n: number): Spawned[] {
+  const key = `${side} ${night}`, list = spawnedMemo.get(key) ?? [], bare = terrainLab.leftBare; spawnedMemo.set(key, list);
+  terrainLab.leftBare = false;
+  try {
+    if (list.length < n) school(mk(), 'cuda', 0, 100, 4);   // 清掉前面的測試灑飼料留下的 feeding 旗標（見「夜潛：newGame 第三個參數」那條），結果才不會看測試的順序
+    for (let k = list.length; k < n; k++) withSeed(20261231 + k * 4 + (night ? 2 : 0) + (side < 0 ? 1 : 0), () => {
+      const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], side * (1 + k * 13), night); for (let i = 1; i <= R.CELLS_PER_DIVE; i++) spawnCell(g, i);
+      list.push({ seed: g.seed, kinds: new Set(g.cr.map(c => c.sp)), cr: g.cr.filter(c => !SPECIES[c.sp].school) });
+    });
+  } finally { terrainLab.leftBare = bare; }
+  return list.slice(0, n);
+}
+interface WideSpawned extends Spawned { k: number; night: boolean }
+let wideMemo: WideSpawned[] | undefined;
+/** 一局生成 200 格那麼長的海床，船潛、岸潛各 39 個種子，k 是偶數的是夜潛。貼著沙地和礁石的幾種（海膽、目斗仔、黑身管鼻鯙）都在這一批裡看位置。
+ *  目斗仔和黑身管鼻鯙要純沙地的格子，很少：這兩種每格都擲中，只看牠放在哪裡；每一種各擲各的骰子，不會影響別種出不出現。只准讀，不要改裡面的生物 */
+function spawnedWide(): WideSpawned[] {
+  if (wideMemo) return wideMemo;
+  const boosted = ['i1_bobtail', 'ribbon'].map(k => SPECIES[SP[k]].spawn!), was = boosted.map(w => w.p), bare = terrainLab.leftBare, out: WideSpawned[] = [];
+  terrainLab.leftBare = false; for (const w of boosted) w.p = 1;
+  try {
+    school(mk(), 'cuda', 0, 100, 4);   // 同 spawnedDives：清掉 feeding 旗標
+    withSeed(20261231, () => { for (let k = 1; k < 40; k++) for (const sg of [1, -1]) {
+      const night = k % 2 === 0, g = newGame([{ id: 'P0', name: 'a', ci: 0 }], sg * (400 + k * 17), night); for (let i = 2; i < 200; i++) spawnCell(g, i);
+      out.push({ k, night, seed: g.seed, kinds: new Set(g.cr.map(c => c.sp)), cr: g.cr.filter(c => !SPECIES[c.sp].school) });
+    } });
+  } finally { boosted.forEach((w, i) => { w.p = was[i]; }); terrainLab.leftBare = bare; }
+  return wideMemo = out;
 }
 /** 深度的抽樣：不成群的每一隻各算一筆；成群的同一種在同一個時間點只算一筆（用整群的中位數）。
  *  成群的只看群中心擲深度骰子（規格 8.3），幾百隻的大群本來就會散到範圍外，一隻一隻算會被一大群蓋過去 */
@@ -315,10 +357,7 @@ test('綠擬鱗魨不吃藍指海星（來源點名的海星只有棘冠海星�
 
 test('棘冠海星白天多半躲著：白天看得到的大約是夜潛的四分之一（規格 8.3）', () => {
   const N = 400, n = [0, 0];
-  for (let k = 0; k < N; k++) for (const night of [false, true]) {
-    const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], 1 + k * 13, night); for (let i = 1; i <= R.CELLS_PER_DIVE; i++) spawnCell(g, i);
-    n[+night] += g.cr.filter(c => c.sp === SP.cots).length;
-  }
+  for (const night of [false, true]) for (const g of spawnedDives(1, night, N)) n[+night] += g.cr.filter(c => c.sp === SP.cots).length;
   assert.ok(n[1] > 100, `夜潛 ${N} 局有 ${n[1]} 隻`);
   const ratio = n[0] / n[1];
   assert.ok(ratio > 0.15 && ratio < 0.4, `白天 ${n[0]} 隻、夜潛 ${n[1]} 隻，比例 ${ratio.toFixed(2)}（應該約 ${R.COTS_DAY_SHARE.toFixed(2)}）`);
@@ -978,8 +1017,8 @@ test('夜潛：newGame 第三個參數；夜行性的白天不出現、夜潛出
     assert.equal(schoolList(true, 'dolphin', 40).cr.length, 0, '水面的夜潛不出現');
     s2.spawn = p2;
     s1.act = s2.act = 'both';
-    const bs = [...cellList(false, 'star'), ...cellList(true, 'star')], bd = [...schoolList(false, 'dolphin').cr, ...schoolList(true, 'dolphin').cr];
-    assert.ok(cellList(false, 'star').length > 0 && cellList(true, 'star').length > 0, '日夜都活動的兩邊都有');
+    const both = [false, true].map(isNight => cellList(isNight, 'star')), bs = both.flat(), bd = [...schoolList(false, 'dolphin').cr, ...schoolList(true, 'dolphin').cr];
+    assert.ok(both.every(l => l.length > 0), '日夜都活動的兩邊都有');
     assert.ok(bs.every(c => c.st !== 'sleep') && bd.length > 0 && bd.every(c => c.st === 'school'), '日夜都活動的兩邊都醒著');
   } finally { s1.act = o1; s2.act = o2; s1.sleep = z1; s2.sleep = z2; s2.spawn = p2; }
   // 睡法是逐種的資料（不看名字）：每一種都是列舉裡的值
@@ -1720,7 +1759,7 @@ test('放流：下潛、帶隊、上升，教練從頭到尾不進礁石、不�
   for (const way of [1, -1]) for (const kn of [0.5, 0.75, 1]) for (let seed = 501; seed <= 540; seed++) {
     const g = driftGame(kn, way, seed), c = g.coach, why = `種子 ${seed}、${kn} 節、往 ${way}`; let down = 0, still = 0, worst = 0, x0 = 0;
     while (!g.over && g.time < 400) {
-      const x = c.x, y = c.y, ph = g.ph; beside(g, me(g)); stepGame(g, DT); g.ev = [];
+      const x = c.x, y = c.y, ph = g.ph; beside(g, me(g)); stepGame(g, DT); g.ev = []; g.cr = [];   // 安全停留時飼料引來的魚拿掉：這條只看教練，算牠們要多花一倍時間（對過 240 局，教練每一拍的位置都一樣）
       if (g.time > R.ENTRY_T + DT) assert.ok(!coachInRock(g), `${why}：第 ${g.time.toFixed(1)} 秒在石頭裡`);
       if (ph === PH.ENTRY && g.ph === PH.BOTTOM) { down = g.time; x0 = c.x; }
       if (ph === PH.BOTTOM && !c.hide) { still = Math.hypot(c.x - x, c.y - y) < 0.3 ? still + 1 : 0; worst = Math.max(worst, still); }
@@ -3102,7 +3141,7 @@ test('掉頭時身體彎過來：不管往回離開多遠都在 within 秒內轉
     const s = SPECIES[SP[key]], U = s.undulate!; if (!('stride' in U) || !U.turn?.within) throw new Error(key);
     const w = L.rows[0].length, h = L.rows.length, R0 = U.turn, art = new Uint32Array(w * h), T = followTurn(undefined, s, L, -f, f, 1000, 500, 0, 10)!, within = R0.within!, N = 80;
     L.rows.forEach((row, j) => [...row].forEach((k, i) => { art[j * w + i] = Object.keys(L.pal).indexOf(k) + 1; }));
-    const limp = limpOf(art, w, h, !U.straight), pad = padOf(U, w, h), { w: W, h: H, bx } = roundSize(w, h, U), out = new Uint32Array(W * H), flat = new Uint32Array(w * (h + 2 * pad)), stiff = Math.round((R0.stiff ?? 0) * w);
+    const limp = limpOf(art, w, h, !U.straight), pad = padOf(U, w, h), { w: W, h: H, bx } = roundSize(w, h, U), out = new Uint32Array(W * H), flat = new Uint32Array(w * (h + 2 * pad)), stiff = Math.round((R0.stiff ?? 0) * w), size = art.filter(v => v).length, seen = new Uint8Array(W * H);
     let last: number[][] = [];
     for (let n = 0; n <= N; n++) {
       const x = 1000 + f * far * R0.go * L.w * n / N, name = `${s.name}（${L.name}）朝${f < 0 ? '左' : '右'}、離開 ${far}、${n}/${N}`;
@@ -3111,10 +3150,11 @@ test('掉頭時身體彎過來：不管往回離開多遠都在 within 秒內轉
       for (let q = 0; q < stiff; q++) assert.equal(spots[q][2], spots[stiff][2], name + '：頭整塊一起轉');
       if (last.length) place.forEach((p, q) => assert.ok(Math.hypot(p[0] - last[q][0], p[1] - last[q][1]) < 0.1 * L.w + 2 * R.ART_CELL, `${name}：第 ${q} 段沒有突然跳走`)); last = place;
       roundArt(limp, w, h, U, 0.3 + n / 30, 1, b, out, W, bx);
-      const full = [...out.keys()].filter(i => out[i]), seen = new Set([full[0]]), todo = [full[0]];
-      while (todo.length) { const i = todo.pop()!; for (const d of [1, -1, W, -W, W + 1, W - 1, -W + 1, -W - 1]) if (out[i + d] && !seen.has(i + d)) { seen.add(i + d); todo.push(i + d); } }
-      assert.ok(full.length > art.filter(v => v).length * 0.55, `${name}：身體沒有少一大塊（${full.length}）`);
-      const loose = seen.size > full.length / 2 ? full.length - seen.size : seen.size; assert.ok(loose <= 0.12 * full.length, `${name}：身體沒有斷（分開 ${loose} 格）`);
+      let full = 0; for (const v of out) if (v) full++;   // 從第一格往外走，看連得到幾格。走過的記在陣列裡：幾千張圖，用 Set 記會佔掉這條大半的時間
+      const first = out.findIndex(v => v > 0), todo = [first]; let joined = 1; seen.fill(0); seen[first] = 1;
+      while (todo.length) { const i = todo.pop()!; for (const d of [1, -1, W, -W, W + 1, W - 1, -W + 1, -W - 1]) if (out[i + d] && !seen[i + d]) { seen[i + d] = 1; joined++; todo.push(i + d); } }
+      assert.ok(full > size * 0.55, `${name}：身體沒有少一大塊（${full}）`);
+      const loose = joined > full / 2 ? full - joined : joined; assert.ok(loose <= 0.12 * full, `${name}：身體沒有斷（分開 ${loose} 格）`);
       if (n % N === 0) {   // 開始和轉完：跟平常游的那張圖一格不差，吻端也在平常的地方
         bendArt(limp, w, h, U, 0.3 + n / 30 + (n ? 0 : 0.5), 1, flat);
         const shape = (a: Uint32Array, aw: number, flip: boolean) => { const on = [...a.keys()].filter(i => a[i]), xs = on.map(i => flip ? -(i % aw) : i % aw), ys = on.map(i => Math.floor(i / aw)), x0 = Math.min(...xs), y0 = Math.min(...ys); return on.map((i, k) => `${xs[k] - x0},${ys[k] - y0},${a[i]}`).sort(); };
@@ -3459,7 +3499,7 @@ test('估的時鐘往回撥的時候：畫面上的生物接著往前走，不�
 test('大訊息分段：超過 PeerJS 一則訊息上限的結算，切開每段都夠小，拼回來一模一樣（規格 1）', async () => {
   const { split, joiner } = await import('../dist/js/client/chunks.js' + V) as typeof import('../src/client/chunks.js');
   const roster = Array.from({ length: 6 }, (_, i) => ({ id: 'P' + i, name: '潛水員' + i, ci: i })), g = newGame(roster, 33);
-  for (let t = 0; t < 900 && !g.over; t += DT) { for (const d of g.divers.values()) if (d.lock <= 0) { d.x = g.coach.x - o(14); d.y = g.coach.y + o(2); } stepGame(g, DT); if (Math.round(t * 30) % 2 === 0) { const b = makeSnap(g); for (const r of roster) snapFor(g, b, r.id); } g.ev.length = 0; }
+  for (let t = 0; t < 900 && !g.over; t += DT) { for (const d of g.divers.values()) if (d.lock <= 0) { d.x = g.coach.x - o(14); d.y = g.coach.y + o(2); } stepGame(g, DT); thinSchools(g); if (Math.round(t * 30) % 2 === 0) { const b = makeSnap(g); for (const r of roster) snapFor(g, b, r.id); } g.ev.length = 0; }
   const res = results(g, roster), msg = { t: 'end', res: [...res, ...res] }, size   // 只剩 200 種之後 6 個人的結算大約 12 KB，剛好在上限以下；這裡把它排兩遍，才測得到切開再拼回來
     = Buffer.byteLength(JSON.stringify(msg));
   assert.ok(g.over && size > 16300, '整則 ' + size + ' bytes，超過上限 16300');
@@ -3767,9 +3807,8 @@ test('住在礁石洞裡的只出現在礁石的側面：尾巴那一端埋在�
   terrainLab.leftBare = false;
   try {
     const N = 200, where: Record<string, number> = {}, kinds = new Set<string>(); let dives = 0, right = 0, left = 0;
-    // 生成時每一隻還要擲深度的骰子：用固定種子的亂數，遇得到的比例才每次一樣（不固定時 200 局的比例上下會差 2～3 個百分點）
-    withSeed(20261224, () => { for (let k = 0; k < N; k++) for (const night of [false, true]) {
-      const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], 1 + k * 13, night); for (let i = 1; i <= R.CELLS_PER_DIVE; i++) spawnCell(g, i);
+    // 生成時每一隻還要擲深度的骰子：spawnedDives 用固定種子的亂數，遇得到的比例才每次一樣（不固定時 200 局的比例上下會差 2～3 個百分點）
+    for (const night of [false, true]) for (const g of spawnedDives(1, night, N)) {
       const ms = g.cr.filter(c => c.sp === SP.moray); if (!night && ms.length) dives++;
       for (const c of g.cr.filter(c => SPECIES[c.sp].den)) {   // 每一種住洞的都要符合同樣的條件；下面的統計只算爪哇裸胸鯙
         const s = c, show = denOut(s.hw, night); kinds.add(SPECIES[c.sp].key);   // 大小看這一隻（照牠抽到的樣子）
@@ -3781,7 +3820,7 @@ test('住在礁石洞裡的只出現在礁石的側面：尾巴那一端埋在�
         if (f > 0) right++; else left++;
         const L = lmAt(g.seed, c.x); where[L ? L.type : 'flat'] = (where[L ? L.type : 'flat'] || 0) + 1;
       }
-    } });
+    }
     assert.ok(right > 20 && left > 20, `頭朝右 ${right}、朝左 ${left}`);
     for (const k of ['honeycomb', 'whitemouth', 'yellowedge', 'f2_undulatedmoray']) assert.ok(kinds.has(k), `${SPECIES[SP[k]].name} 也住在礁石側面，${N} 局裡至少出現過`);
     for (const k of ['rocks', 'reef', 'cave', 'flat']) assert.ok(where[k] > 20, `${k} 旁有 ${where[k]} 隻`);
@@ -3833,8 +3872,7 @@ test('海膽都貼著海床或礁石，不飄在水裡、不卡進石頭（規�
   terrainLab.leftBare = false;
   try {
     let n = 0; const kinds = new Set(), URCHINS = ['urchin', 'i2_fireurchin', 'i2_slatepencil'];   // 留下的三種海膽
-    for (let k = 1; k < 40; k++) for (const sg of [1, -1]) {
-      const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], sg * (400 + k * 17), k % 2 === 0); for (let i = 2; i < 200; i++) spawnCell(g, i);
+    for (const g of spawnedWide()) {
       for (const c of g.cr) { const s = SPECIES[c.sp]; if (!URCHINS.includes(s.key)) continue;
         n++; kinds.add(s.key); assert.ok(!solidAt(g.seed, c.x, c.y, c.hw, c.hh), s.name + ' 卡進石頭');
         assert.ok(solidAt(g.seed, c.x, c.y + o(1), c.hw, c.hh), `${s.name} 飄在水裡 種子 ${g.seed} x=${c.x.toFixed(0)}`); }
@@ -3844,16 +3882,15 @@ test('海膽都貼著海床或礁石，不飄在水裡、不卡進石頭（規�
 });
 
 test('目斗仔：只在夜潛出現，單獨趴在純沙地上，不在中層水（規格 8.3、8.5）', () => {
-  const s = SPECIES[SP.i1_bobtail], was = s.spawn!.p;
+  const s = SPECIES[SP.i1_bobtail];
   assert.equal(s.act, 'night'); assert.equal(s.spawn!.at, 'sand'); assert.deepEqual(s.spawn!.n, [1, 1], '單獨');
-  terrainLab.leftBare = false; s.spawn!.p = 1;   // 純沙地的格子很少：每格都擲中，只看牠放在哪裡
+  terrainLab.leftBare = false;
   try {
     const n = { boat: 0, shore: 0 };
-    for (let k = 1; k < 20; k++) for (const sg of [1, -1]) for (const night of [false, true]) {
-      const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], sg * (400 + k * 17), night); for (let i = 2; i < 200; i++) spawnCell(g, i);
+    for (const g of spawnedWide().filter(g => g.k <= 38)) {   // 船潛、岸潛各 19 局白天、19 局夜潛
       const list = g.cr.filter(c => c.sp === SP.i1_bobtail);
-      if (!night) { assert.equal(list.length, 0, '白天埋在沙裡，不出現'); continue; }
-      n[sg > 0 ? 'boat' : 'shore'] += list.length;
+      if (!g.night) { assert.equal(list.length, 0, '白天埋在沙裡，不出現'); continue; }
+      n[g.seed > 0 ? 'boat' : 'shore'] += list.length;
       for (const c of list) {
         const F = feature(g.seed, c.cell!), at = `種子 ${g.seed} x=${c.x.toFixed(0)}`;
         assert.ok(F.k === 'sand' && F.g0 === 0, `在純沙地的格子 ${at}`); assert.ok(!c.asleep && c.st === 'idle', '夜裡醒著');
@@ -3863,7 +3900,7 @@ test('目斗仔：只在夜潛出現，單獨趴在純沙地上，不在中層�
       }
     }
     assert.ok(n.boat > 20 && n.shore > 20, `船潛 ${n.boat} 隻、岸潛 ${n.shore} 隻`);
-  } finally { s.spawn!.p = was; terrainLab.leftBare = true; }
+  } finally { terrainLab.leftBare = true; }
 });
 
 test('目斗仔：罰 1 萬；被摸直接在原地鑽進沙裡消失，不游開、不噴墨、不讓人受傷，時間到才出來（規格 8.4「躲起來」）', () => {
@@ -3880,14 +3917,14 @@ test('目斗仔：罰 1 萬；被摸直接在原地鑽進沙裡消失，不游�
 
 test('黑身管鼻鯙：只露出頭那一端四分之一的身體，露出來的貼著沙面、沙面以下什麼都沒有；夜潛睡在自己的洞裡（規格 8.4「躲起來」）', async () => {
   const { ART } = await import('../dist/js/art.js' + V) as typeof import('../src/art.js');
-  const s = SPECIES[SP.ribbon], was = s.spawn!.p; assert.equal(s.shows, 0.25); assert.ok(s.burrow);
+  const s = SPECIES[SP.ribbon]; assert.equal(s.shows, 0.25); assert.ok(s.burrow);
   s.looks.forEach((L, i) => { const full = ART.ribbon[i].rows; assert.deepEqual(L.rows, full.slice(0, Math.round(full.length * 0.25)), L.name + '：留下的是頭那一端'); assert.equal(L.h, L.rows.length * R.ART_CELL); assert.equal(L.hh * 2, L.h, L.name + '：身體的高度就是露出來的那一段'); assert.equal(L.oy, 0); });
   assert.deepEqual(s.looks.map(L => L.rows.length), [9, 9, 6], '成魚露 9 格、幼魚露 6 格');
-  terrainLab.leftBare = false; s.spawn!.p = 1;
+  terrainLab.leftBare = false;
   try {
     const n = { day: 0, night: 0 };
-    for (let k = 1; k < 12; k++) for (const sg of [1, -1]) for (const night of [false, true]) {
-      const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], sg * (400 + k * 17), night); for (let i = 2; i < 200; i++) spawnCell(g, i);
+    for (const g of spawnedWide().filter(g => g.k <= 22)) {   // 白天、夜潛各 22 局
+      const { night } = g;
       for (const c of g.cr.filter(c => c.sp === SP.ribbon)) {
         const L = s.looks[c.look], at = `種子 ${g.seed} x=${c.x.toFixed(0)}`, bottom = c.y + L.oy + L.h / 2, feet = [-c.hw, c.hw].map(k => sandY(g.seed, c.x + k)); n[night ? 'night' : 'day']++;
         assert.equal(c.st, night ? 'sleep' : 'idle');
@@ -3896,7 +3933,7 @@ test('黑身管鼻鯙：只露出頭那一端四分之一的身體，露出來�
       }
     }
     assert.ok(n.day > 40 && n.night > 40, `白天 ${n.day} 隻、夜潛 ${n.night} 隻`);
-  } finally { s.spawn!.p = was; terrainLab.leftBare = true; }
+  } finally { terrainLab.leftBare = true; }
 });
 
 test('黑身管鼻鯙：只有露出來的那一段摸得到；人靠近就在原地縮進洞裡、摸不到，走開才出來；加入的人看到的位置和露出多少跟房主一樣（規格 8.4「躲起來」）', async () => {
@@ -3942,7 +3979,7 @@ test('腫紋葉海牛：深度 3～30 公尺，船潛的礁石上也遇得到（
   try {
     // 深度寫成 10～20 公尺時，船潛一局平均不到 0.01 隻；改成 3～30 公尺之後約 1.2 隻
     const N = 200; let n = 0;
-    for (let k = 0; k < N; k++) { const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], 1 + k * 13, false); for (let i = 1; i <= R.CELLS_PER_DIVE; i++) spawnCell(g, i); n += g.cr.filter(c => c.sp === SP.slug).length; }
+    for (const g of spawnedDives(1, false, N)) n += g.cr.filter(c => c.sp === SP.slug).length;
     assert.ok(n / N > 0.7 && n / N < 2, `船潛白天一局平均 ${(n / N).toFixed(2)} 隻`);
   } finally { terrainLab.leftBare = true; }
 });
@@ -3958,15 +3995,9 @@ test('五線笛鯛、博氏孔鯒、東方飛角魚：深度照文獻的整個�
     assert.equal(fit(key, usual), 1);
     assert.ok(fit(key, 30) > 0.1 && fit(key, 30) < 0.5, `${key} 30 公尺有、但比淺的地方少，現在 ${fit(key, 30).toFixed(2)}`);
   }
-  terrainLab.leftBare = false;
-  try {
-    // 改之前：五線笛鯛岸潛 0%，另外兩種船潛 0%
-    withSeed(20261225, () => { for (const [side, sg, keys] of [['岸潛', -1, ['fiveline']], ['船潛', 1, ['crocodile', 'gurnard']]] as const) {
-      const n: Record<string, number> = {};
-      for (let k = 0; k < 400; k++) { const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], sg * (1 + k * 13), false); for (let i = 1; i <= R.CELLS_PER_DIVE; i++) spawnCell(g, i); for (const key of keys) if (g.cr.some(c => c.sp === SP[key])) n[key] = (n[key] || 0) + 1; }
-      for (const key of keys) assert.ok(n[key] > 0, `${side}白天 400 局都沒有${SPECIES[SP[key]].name}`);
-    } });
-  } finally { terrainLab.leftBare = true; }
+  // 改之前：五線笛鯛岸潛 0%，另外兩種船潛 0%
+  for (const [side, sg, keys] of [['岸潛', -1, ['fiveline']], ['船潛', 1, ['crocodile', 'gurnard']]] as const)
+    for (const key of keys) assert.ok(spawnedDives(sg, false, 400).some(g => g.kinds.has(SP[key])), `${side}白天 400 局都沒有${SPECIES[SP[key]].name}`);
 });
 
 test('200 種全部會出現：沒有暫時不出現的；條斑胡椒鯛照野外的 2～25 公尺，岸潛的大地形旁常遇得到（規格 8.3「暫時不出現的生物」）', () => {
@@ -3975,23 +4006,19 @@ test('200 種全部會出現：沒有暫時不出現的；條斑胡椒鯛照野�
   assert.ok(spec.includes('## 8. 生物（200 種，全部會出現）') && !spec.includes('（暫時不出現）'), '規格的物種清單要跟著更新（npm run table）');
   assert.deepEqual(SPECIES[SP.sweetlips].depth, [2, 25]);   // 不能為了放得下去改深度
   // 改之前：船潛、岸潛都是 0
-  const GAMES = 200, dives = (sg: number): { met: number; m: number[] } => {
+  const GAMES = 200, dives = (sg: 1 | -1): { met: number; m: number[] } => {
     let met = 0; const m: number[] = [];
-    for (let k = 0; k < GAMES; k++) {
-      const g = newGame([{ id: 'P0', name: 'a', ci: 0 }], sg * (1 + k * 13), false);
-      for (let i = 1; i <= R.CELLS_PER_DIVE; i++) spawnCell(g, i);
+    for (const g of spawnedDives(sg, false, GAMES)) {
       const mine = g.cr.filter(c => c.sp === SP.sweetlips);
       if (mine.length) met++;
       m.push(...mine.map(c => c.y / R.PXM));
     }
     return { met, m };
   };
-  withSeed(20261228, () => {
-    const shore = dives(-1), boat = dives(1);
-    assert.ok(shore.met / GAMES > 0.4, `岸潛只有 ${shore.met}／${GAMES} 局有`);
-    assert.ok(shore.m.every(m => m >= 2 && m <= 25), '岸潛的都在 2～25 公尺');
-    assert.ok(boat.met > 0 && boat.met / GAMES < 0.2, `船潛比牠的範圍深，只會偶爾出現，現在 ${boat.met}／${GAMES} 局`);
-  });
+  const shore = dives(-1), boat = dives(1);
+  assert.ok(shore.met / GAMES > 0.4, `岸潛只有 ${shore.met}／${GAMES} 局有`);
+  assert.ok(shore.m.every(m => m >= 2 && m <= 25), '岸潛的都在 2～25 公尺');
+  assert.ok(boat.met > 0 && boat.met / GAMES < 0.2, `船潛比牠的範圍深，只會偶爾出現，現在 ${boat.met}／${GAMES} 局`);
 });
 
 test('五線笛鯛一群幾隻照實際調查：平均約 19 隻，100 隻以上的大群少見但會有，不分深淺（規格 8.4）', () => {
@@ -4413,7 +4440,7 @@ test('綠島石朗：整局走完，教練不卡住、不進石頭，一定帶�
     const seed = reef(n), g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed, night), d = me(g); let t = 0, far = 0, at = 0, back = false;
     while (!g.over && t < 400) {
       if (d.lock <= 0) { d.x = g.coach.x - o(14); d.y = Math.min(g.coach.y + o(2), groundY(seed, d.x) - 4); }
-      stepGame(g, DT); t += DT; g.ev.length = 0; const c = g.coach;
+      stepGame(g, DT); thinSchools(g); t += DT; g.ev.length = 0; const c = g.coach;
       if (g.ph !== PH.ENTRY) assert.ok(!solidAt(seed, c.x, c.y, 6, 2), `種子 ${n} 第 ${t.toFixed(0)} 秒教練在石頭裡`);
       if (!at && c.x > landmark(seed, 2)!.x + o(21)) at = t; if (at && g.ph === PH.DEPLOY && c.x < landmark(seed, 2)!.x) back = true;
       far = Math.max(far, c.x);
@@ -4502,7 +4529,8 @@ test('八代灣沈船：鯊魚和魟不進船艙，放在船艙裡的會到甲�
 });
 
 test('八代灣沈船的生物都是船潛本來就有的；船裡和船上都有東西', () => {
-  const kinds = (seedOf: (k: number) => number, n: number) => { const seen = new Set<string>(); withSeed(37, () => { for (let k = 1; k <= n; k++) { const g = newGame([{ id: 'A', name: 'a', ci: 0 }], seedOf(k * 131), k % 2 > 0); for (let i = -44; i < 44; i++) spawnCell(g, i); for (const c of g.cr) seen.add(SPECIES[c.sp].name); } }); return seen; };
-  const boat = kinds(s => s, 90), here = kinds(wreck, 10); assert.deepEqual([...here].filter(k => !boat.has(k)), [], '多出來的種類');
+  const names = (dives: { kinds: Set<number> }[]) => new Set(dives.flatMap(g => [...g.kinds].map(sp => SPECIES[sp].name)));
+  const boat = names([false, true].flatMap(night => spawnedDives(1, night, 90)));   // 原本船潛是 90 局各 88 格：這裡 180 局各 44 格，一樣多格、一樣一半是夜潛
+  const here = names(withSeed(37, () => Array.from({ length: 10 }, (_, i) => { const k = i + 1, g = newGame([{ id: 'A', name: 'a', ci: 0 }], wreck(k * 131), k % 2 > 0); for (let i = -44; i < 44; i++) spawnCell(g, i); return { kinds: new Set(g.cr.map(c => c.sp)) }; }))); assert.deepEqual([...here].filter(k => !boat.has(k)), [], '多出來的種類');
   withSeed(5, () => { const g = newGame([{ id: 'A', name: 'a', ci: 0 }], wreck(9), false); for (let i = -30; i < 30; i++) spawnCell(g, i); const inn = g.cr.filter(c => SHIP.inHold(c.x, c.y)).length; assert.ok(inn > 40, `船艙裡 ${inn} 隻`); });
 });
