@@ -11,10 +11,12 @@ export interface Half {
   route: [number, number][];
 }
 export const DECK = 124, SKIN = 8, FORE = 160, FORE_U = 740, TEAR: [number, number] = [470, 520], EXIT: [number, number] = [38, 68];
+/** 船頭是圓弧的（照 yori 給的照片）：從 u 開始收，最外面在離沙地 v 的高度 */
+export const ROUND = { u: 780, v: 70, out: 125, up: 90, down: 40 };
 /** 船尾、船頭的外緣在離沙地 v 的地方是 u 多少 */
-export const endAt = (side: number, v: number): number => (side > 0 ? (v >= 60 ? 890 : 852 + (v - 8) * 0.73) : 850 + (v - 8) * 0.36);
+export const endAt = (side: number, v: number): number => (side > 0 ? (v >= 60 ? 890 : 852 + (v - 8) * 0.73) : v >= ROUND.v ? ROUND.u + ROUND.out * Math.sqrt(Math.max(0, 1 - ((v - ROUND.v) / ROUND.up) ** 2)) : 868 + 37 * Math.sqrt(1 - ((ROUND.v - v) / ROUND.v) ** 2));
 /** 外緣是斜的：一階一階排出來，中間留一個游得出去的破洞 */
-const slope = (side: number, top: number): Half['solid'] => { const out: Half['solid'] = []; for (let v = 8; v < top; v += 6) if (v + 6 <= EXIT[0] || v >= EXIT[1]) { const u = endAt(side, v); out.push([u - 10, v + 6, u, v]); } return out; };
+const slope = (side: number, top: number): Half['solid'] => { const out: Half['solid'] = []; for (let v = 8; v < top; v += 6) if (v + 6 <= EXIT[0] || v >= EXIT[1]) { const u = Math.min(endAt(side, v), endAt(side, v + 6)); out.push([Math.min(u, endAt(side, Math.min(v + 12, FORE))) - 10, v + 6, u, v]); } return out; };
 export const STERN: Half = {
   side: 1, hatch: [[180, 260], [400, 470], [600, 640]],
   solid: [
@@ -30,7 +32,7 @@ export const STERN: Half = {
 export const BOW: Half = {
   side: -1, hatch: [[170, 260], [380, 440], [570, 640]],
   solid: [
-    [76, SKIN, 470, 0], [520, SKIN, 852, 0], [72, DECK, 170, 116], [260, DECK, 380, 116], [440, DECK, 465, 116], [526, DECK, 570, 116], [640, DECK, 746, 116], [740, FORE, 906, 152], [740, 152, 746, 116],
+    [76, SKIN, 470, 0], [520, SKIN, 852, 0], [72, DECK, 170, 116], [260, DECK, 380, 116], [440, DECK, 465, 116], [526, DECK, 570, 116], [640, DECK, 746, 116], [740, FORE, 780, 152], [780, 157, 810, 150], [740, 152, 746, 116],
     [320, 116, 326, 58], [320, 28, 326, 0], [660, 116, 666, 60], [660, 30, 666, 0], [780, 152, 786, 64], [780, 33, 786, 0],
     [92, 76, 150, 70], [272, 76, 320, 70], [442, 76, 472, 70], [520, 76, 556, 70], [690, 80, 740, 74], [786, 106, 868, 100],
     [350, 19, 440, 8], [356, 30, 430, 19], [362, 41, 420, 30], [186, 19, 270, 8], [570, 19, 640, 8],
@@ -42,7 +44,8 @@ export const halfOf = (x: number): Half => (x < 0 ? BOW : STERN);
 /** 船身這裡最高到哪裡；不在船身裡是 0（斷開的地方也是 0） */
 export function hullTop(side: number, u: number): number {
   if (u < 72 || u > 906 || (side < 0 && u > TEAR[0] && u < TEAR[1])) return 0;
-  return side < 0 && u >= FORE_U ? FORE : DECK;
+  if (side > 0 || u < FORE_U) return DECK;
+  return u <= ROUND.u ? FORE : ROUND.v + ROUND.up * Math.sqrt(Math.max(0, 1 - ((u - ROUND.u) / ROUND.out) ** 2));
 }
 export const inHull = (side: number, u: number, v: number): boolean => v > 0 && v < hullTop(side, u) && u < endAt(side, v);
 /** 路線在 u 的高度 */
