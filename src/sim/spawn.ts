@@ -4,7 +4,7 @@
 // 魚群不是一個東西：school() 只是在同一個地方放下很多隻單獨的魚，之後怎麼游由每隻自己決定（見 boids.ts）。
 import { SPECIES, SP, denOut, Species, Look } from '../species.js';
 import { SHILANG, RARITY, CELLS_PER_DIVE, FLOOR_SHIFT, ROOF_GAP, CELL, SHORE_MIN, SURFACE_Y, SPAWN_R, ZONE_SCHOOLS_MEAN, ZONE_SCHOOLS_SD, ZONE_SCHOOLS_BASE, SCREEN_CELLS, SCREEN_SCHOOLS_MEAN, SCREEN_SCHOOLS_SD, FEED_FISH, FEED_SHARK_P, DEN_WALL, DEN_SEARCH, COTS_DAY_SHARE, OLD_PX, BODY_CAP, SEA_FLOOR_GAP } from '../rules.js';
-import { bottomY, isShilang, FeatureKind, feature, lmAt, groundY, ZONE, roofGap, floorGap, solidAt, sandY, coralAt, floorY, denRock, denFace } from '../terrain.js';
+import { bottomY, isShallow, isShilang, solidTop, FeatureKind, feature, lmAt, groundY, ZONE, roofGap, floorGap, solidAt, sandY, coralAt, floorY, denRock, denFace } from '../terrain.js';
 import { hash, rnd } from '../util.js';
 import { rand, clamp } from '../util.js';
 import { Game, Creature } from './types.js';
@@ -126,7 +126,7 @@ export function schoolAt(g: Game, key: string, x: number, y: number, n?: number,
   // 一群幾隻：一般是範圍內平均抽；有 nLog 的（梭魚、傑克魚）是對數常態分布，最常出現的是中位數附近，很大的群機率很低
   n = n ?? (P.nLog ? Math.round(clamp(P.nLog[0] * Math.exp(P.nLog[1] * Math.sqrt(-2 * Math.log(Math.max(1e-9, rnd()))) * Math.cos(6.2832 * rnd())), P.n[0], P.n[1])) : Math.round(rand(P.n[0], P.n[1])));
   const dlo = topY(S1), dhi = bottomY(g.seed), shallow = (fx: number): boolean => groundY(g.seed, fx) - SURFACE_Y < 30 * U;   // 水深不到 3 公尺
-  if (g.seed < 0 && (y > groundY(g.seed, x) - 6 * U || shallow(x))) return;   // 岸潛：中心在海床裡，或水太淺：不放魚群
+  if (isShallow(g.seed) && (y > groundY(g.seed, x) - 6 * U || shallow(x))) return;   // 岸潛：中心在海床裡，或水太淺：不放魚群
   if (!activeNow(g, S1)) return;   // 這個時段不出來
   if (sleepsNow(g, S1)) {   // 夜潛：成群的魚不成群，散開睡在底下，最多 16 隻
     const m = Math.min(n ?? Math.round(rand(P.n[0], P.n[1])), 16);
@@ -138,7 +138,7 @@ export function schoolAt(g: Game, key: string, x: number, y: number, n?: number,
   inSchool = true;
   for (let k = 0; k < n; k++) {
     const fx = x + rand(-spread, spread) * 1.4, Pk = pick(g, key), [hw, hh] = terrainBox(Pk.L);
-    if (g.seed < 0 && shallow(fx)) continue;   // 岸潛：這一隻的位置水太淺
+    if (isShallow(g.seed) && shallow(fx)) continue;   // 岸潛：這一隻的位置水太淺
     let fy = freeY(g, Pk.L, fx, clamp(y + rand(-spread, spread), Math.max(10 * U, dlo), Math.min(dhi, groundY(g.seed, fx) - 4 * U)));
     for (let k = 0; k < 5 && roofGap(g.seed, fx, fy - 2 * U, ROOF_GAP) < ROOF_GAP && !solidAt(g.seed, fx, fy + 2 * U, hw, hh); k++) fy += 2 * U;   // 離岩頂遠一點（底下有空間才往下）
     const a = rnd() * 6.28;
@@ -203,6 +203,41 @@ function spawnLandmark(g: Game, type: string, X: number, r: number): void {
     const at = (x: number, up: number): number => sandY(g.seed, (X + x) * U) / U - up;
     hover(g, 'sgt', X + 30, at(30, 32), 5); hover(g, 'sgt', X + 38, at(38, 34), 5); hover(g, 'sgt', X + 46, at(46, 31), 5); hover(g, 'bfly', X + 62, at(62, 20), 4); hover(g, 'bfly', X + 68, at(68, 18), 4);
     hover(g, 'parrot', X + 14, at(14, 20), 3); hover(g, 'lion', X + 84, at(84, 15), 2); still(g, 'lobster', X + 97, at(97, 3)); still(g, 'urchin', X - 5, at(-5, 3));
+    return;
+  }
+  // 東嶼坪的四種大地形：魚貼著珊瑚頂上一點點。種類都是原本就有的
+  const over = (x: number, up: number): number => solidTop(g.seed, (X + x) * U) / U - up;
+  if (type === 'meadow') {   // 薰衣草丘：枝間是雀鯛、上面是蝶魚和鸚哥魚，沙溝裡躲著石鱸和海膽
+    for (const [x, n] of [[34, 14], [84, 18], [160, 16]]) school(g, 'greenchromis', X + x, over(x, 8), n, 5);
+    for (const x of [22, 56, 78, 148, 172, 200]) { hover(g, 'domino', X + x, over(x, 4), 2); hover(g, 'domino', X + x + 7, over(x + 7, 6), 2); }
+    for (const x of [46, 92, 182]) { hover(g, 'bfly', X + x, over(x, 5), 3); hover(g, 'bfly', X + x + 7, over(x + 7, 8), 3); }
+    hover(g, 'raccoon', X + 140, over(140, 6), 3); hover(g, 'raccoon', X + 146, over(146, 8), 3); hover(g, 'threadfin', X + 66, over(66, 7), 3); hover(g, 'threadfin', X + 73, over(73, 9), 3);
+    hover(g, 'parrot', X + 26, over(26, 7), 3); hover(g, 'parrot', X + 208, over(208, 7), 3); school(g, 'sgt', X + 120, S - 66, 9);
+    hover(g, 'sweetlips', X + 119, S - 7, 1); still(g, 'urchin', X + 113, S - 3); still(g, 'urchin', X + 128, S - 3); still(g, 'clam', X - 8, S - 3); still(g, 'clam', X + 240, S - 3);
+    return;
+  }
+  if (type === 'roses') {   // 玫瑰花園：魚最多的一段。縫裡是海星和裸胸鯙，白沙空地上是海參和魟魚（reefins 潛點介紹）
+    for (const [x, n] of [[40, 14], [96, 12], [212, 18]]) school(g, 'greenchromis', X + x, over(x, 8), n, 5);
+    school(g, 'fiveline', X + 145, S - 24, 14); school(g, 'sgt', X + 180, S - 56, 9);
+    for (const x of [24, 58, 104, 190, 228, 268]) hover(g, 'bfly', X + x, over(x, 6), 3);
+    for (const x of [84, 90, 200, 206]) hover(g, 'raccoon', X + x, over(x, 8), 3);
+    for (const x of [30, 110, 220, 262]) hover(g, 'parrot', X + x, over(x, 7), 3);
+    hover(g, 'cleaner', X + 48, over(48, 5), 3); hover(g, 'cleaner', X + 215, over(215, 5), 3); hover(g, 'idol', X + 150, S - 34, 4); hover(g, 'idol', X + 157, S - 37, 4);
+    for (const x of [75, 245]) { still(g, 'star', X + x, S - 2); still(g, 'moray', X + x, S - 3); }
+    still(g, 'star', X + 128, S - 2); still(g, 'cuke', X + 131, S - 2); still(g, 'cuke', X + 158, S - 2); still(g, 'cuke', X - 14, S - 2); still(g, 'ray', X + 146, S - 2); still(g, 'clam', X + 166, S - 3);
+    return;
+  }
+  if (type === 'plates') {   // 桌形珊瑚：底下躲著的、上面的蝶魚
+    school(g, 'glass', X + 30, S - 7, 14, 5); hover(g, 'grouper', X + 74, S - 6, 1); hover(g, 'sweetlips', X + 100, S - 27, 1); hover(g, 'lion', X + 140, S - 27, 2); school(g, 'soldier', X + 104, S - 28, 5, 4);
+    school(g, 'fiveline', X + 50, S - 30, 12); hover(g, 'bfly', X + 24, S - 24, 4); hover(g, 'bfly', X + 31, S - 27, 4); hover(g, 'cleaner', X + 120, S - 45, 4); hover(g, 'parrot', X + 150, S - 46, 3); hover(g, 'idol', X + 98, S - 46, 4); hover(g, 'idol', X + 105, S - 49, 4);
+    still(g, 'clam', X + 160, S - 3); still(g, 'lobster', X + 66, S - 3); still(g, 'urchin', X + 4, S - 3);
+    return;
+  }
+  if (type === 'garden') {   // 柱狀和團塊珊瑚：柱子之間躲的多，上面是成群的小魚
+    school(g, 'sgt', X + 70, S - 44, 10); school(g, 'greenchromis', X + 104, over(104, 8), 14, 5); school(g, 'fiveline', X + 146, S - 30, 10);
+    for (const x of [30, 88, 118, 176]) { hover(g, 'bfly', X + x, over(x, 6), 3); hover(g, 'domino', X + x + 6, over(x + 6, 4), 2); }
+    hover(g, 'parrot', X + 40, over(40, 7), 3); hover(g, 'parrot', X + 170, over(170, 7), 3); hover(g, 'cleaner', X + 100, over(100, 5), 3); hover(g, 'grouper', X + 136, S - 5, 1); hover(g, 'sweetlips', X + 144, S - 7, 1);
+    still(g, 'star', X + 65, S - 2); still(g, 'urchin', X + 74, S - 3); still(g, 'clam', X + 154, S - 3); still(g, 'cuke', X - 10, S - 2);
     return;
   }
   // 八代灣沈船：種類都是現在的沉船上就有的，船比較長，數量跟著多
@@ -377,7 +412,7 @@ export function spawnCell(g: Game, i: number): void {
   // 物種資料裡寫了 spawn 的（第六批開始）：地點對、深度對、擲骰子過了就出現
   for (const s of DATA_SPAWN) spawnData(g, s, F, S0, top, SY);
   // 水層裡的：跟海床格子無關，照機率出現
-  if (g.seed < 0 && rnd() > SY * U / bottomY(g.seed)) return;   // 岸潛的斜坡：水有多深就照比例出現，淺處的水層才不會擠滿
+  if (isShallow(g.seed) && rnd() > SY * U / bottomY(g.seed)) return;   // 岸潛的斜坡和東嶼坪：水有多深就照比例出現，淺處的水層才不會擠滿
     if (R() < 0.03) cruise(g, 'trumpet', cx + 10, clamp(S0 - rand(8, 20), 20, S0 - 6), -4, 1, 0.8);
   if (rnd() < 0.025) cruise(g, 'bcuda', cx + 60, rand(24, 56), -8, 2, 0.6, { pcd: rand(2, 6) });   // 巴拉金梭魚：單獨在上層水巡游
   // 第五批：水層裡的

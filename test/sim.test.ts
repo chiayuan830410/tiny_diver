@@ -4534,3 +4534,46 @@ test('八代灣沈船的生物都是船潛本來就有的；船裡和船上都�
   const here = names(withSeed(37, () => Array.from({ length: 10 }, (_, i) => { const k = i + 1, g = newGame([{ id: 'A', name: 'a', ci: 0 }], wreck(k * 131), k % 2 > 0); for (let i = -44; i < 44; i++) spawnCell(g, i); return { kinds: new Set(g.cr.map(c => c.sp)) }; }))); assert.deepEqual([...here].filter(k => !boat.has(k)), [], '多出來的種類');
   withSeed(5, () => { const g = newGame([{ id: 'A', name: 'a', ci: 0 }], wreck(9), false); for (let i = -30; i < 30; i++) spawnCell(g, i); const inn = g.cr.filter(c => SHIP.inHold(c.x, c.y)).length; assert.ok(inn > 40, `船艙裡 ${inn} 隻`); });
 });
+
+/* ---------- 澎湖東嶼坪（規格 3a「澎湖東嶼坪」） ---------- */
+const lavender = (n: number): number => R.LAVENDER.seed + n;
+
+test('澎湖東嶼坪：船潛約五次出現一次，八代灣也還是五次一次；種子不會跟別的潛點混在一起', () => {
+  const { isBadai, isLavender } = TERRAIN, n = 30000; let boat = 0, here = 0, ship = 0, night = 0;
+  withSeed(20261233, () => { for (let k = 0; k < n; k++) { const g = newGame([{ id: 'A', name: 'a', ci: 0 }]); if (g.seed < 0) { assert.ok(!isLavender(g.seed)); continue; } boat++; if (isBadai(g.seed)) ship++; if (isLavender(g.seed)) { here++; if (g.night) night++; } } });
+  for (const [who, v] of [['東嶼坪', here], ['八代灣', ship]] as const) assert.ok(Math.abs(v / boat - 1 / 5) < 0.01, `船潛裡${who}有 ${(v / boat * 100).toFixed(1)}%`); assert.ok(night > 0, '夜潛也有');
+  for (let s = 1; s <= 90000; s += 7) assert.ok(isLavender(lavender(s)) && !isBadai(lavender(s)) && ![s, -s, reef(s), wreck(s)].some(isLavender));
+});
+
+test('澎湖東嶼坪的地形：沙地 10 公尺；左右都是薰衣草丘、玫瑰花園、桌形珊瑚、珊瑚花園輪流；珊瑚頂在水面下 4 公尺以深', wild(() => {
+  const order = ['meadow', 'roses', 'plates', 'garden'];
+  for (const seed of [lavender(1), lavender(777), lavender(90000)]) {
+    assert.ok(Math.abs(floorY(seed) / R.PXM - 10) < 0.1);
+    for (let z = -12; z < 12; z++) { const L = landmark(seed, z)!; assert.equal(L.type, order[(z < 0 ? -1 - z : z) % 4]); assert.ok(L.x >= z * ZONE && L.x + L.w <= (z + 1) * ZONE, `第 ${z} 處超出自己那一段`); assert.equal(L.y, floorY(seed)); }
+    for (let x = -3000; x < 3000; x += 3) { const y = TERRAIN.solidTop(seed, x * R.OLD_PX) / R.PXM; assert.ok(y > 4, `${x} 的珊瑚頂在 ${y.toFixed(1)} 公尺`); }
+    const P = landmark(seed, 2)!, o = (n: number): number => n * R.OLD_PX;
+    for (const [x, up] of [[30, 6], [102, 27]]) assert.ok(!solidAt(seed, P.x + o(x), P.y - o(up), R.DIVER_HW, R.DIVER_HH), '桌形珊瑚底下游得進去'); assert.ok(solidAt(seed, P.x + o(30), P.y - o(15), 4, 4), '桌面是實心的');
+  }
+}));
+
+test('澎湖東嶼坪：整局走完，教練不進珊瑚；安全停留在 5 公尺，或停在比較淺的珊瑚上面', wild(() => {
+  for (const [n, way, night, drift] of [[11, 1, false, 0], [988, -1, false, 0], [1965, 1, true, 0], [2942, 1, false, 1], [3919, -1, false, 1]] as const) withSeed(n, () => {
+    const chance = R.CURRENT.chance; R.CURRENT.chance = drift; const seed = lavender(n), g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed, night, way), d = me(g); R.CURRENT.chance = chance; g.noSpawn = true; let t = 0, far = 0; const stops: number[] = [];
+    while (!g.over && t < 400) {
+      if (d.lock <= 0 && !drift) { d.x = g.coach.x - way * 14 * R.OLD_PX; d.y = g.coach.y; }
+      stepGame(g, DT); t += DT; g.ev.length = 0; const c = g.coach; far = Math.max(far, c.x * way);
+      if (g.ph !== PH.ENTRY) assert.ok(!solidAt(seed, c.x, c.y, 6, 2), `種子 ${n} 第 ${t.toFixed(0)} 秒教練在珊瑚裡`);
+      if (g.ph === PH.STOP) stops.push(c.y / R.PXM);
+    }
+    assert.ok(g.over, '有走完'); const mid = stops.sort((a, b) => a - b)[stops.length >> 1]; assert.ok(mid > 2.9 && mid < 5.1, `停在 ${mid.toFixed(1)} 公尺`); assert.ok(far > 100 * R.PXM, `最遠 ${(far / R.PXM).toFixed(0)} 公尺，看得到玫瑰花園`);
+  });
+}));
+
+test('澎湖東嶼坪的生物都是船潛或岸潛本來就有的；四種大地形旁都有東西，沒有東西卡在珊瑚裡', wild(() => {
+  const names = (dives: { kinds: Set<number> }[]) => new Set(dives.flatMap(g => [...g.kinds].map(sp => SPECIES[sp].name)));
+  const known = names(([1, -1] as const).flatMap(side => [false, true].flatMap(night => spawnedDives(side, night, 90))));   // 水只有 10 公尺，會有岸潛淺處的種類
+  const games = withSeed(41, () => Array.from({ length: 10 }, (_, i) => { const k = i + 1, g = newGame([{ id: 'A', name: 'a', ci: 0 }], lavender(k * 131), k % 2 > 0); for (let i = -90; i < 90; i++) spawnCell(g, i); return g; }));
+  assert.deepEqual([...names(games.map(g => ({ kinds: new Set(g.cr.map(c => c.sp)) })))].filter(k => !known.has(k)), [], '多出來的種類');
+  for (const [type, z] of [['meadow', 0], ['roses', 1], ['plates', 2], ['garden', 3]] as const) { const n = games.map(g => { const L = landmark(g.seed, z)!; assert.equal(L.type, type); return g.cr.filter(c => c.x > L.x && c.x < L.x + L.w).length; }).reduce((a, b) => a + b) / games.length; assert.ok(n > 15, `${type} 旁平均 ${n} 隻`); }
+  const all = games.flatMap(g => g.cr.filter(c => !SPECIES[c.sp].den).map(c => solidAt(g.seed, c.x, c.y, 2, 2))); assert.ok(all.filter(Boolean).length / all.length < 0.005, `${all.filter(Boolean).length}／${all.length} 隻卡在珊瑚裡`);
+}));

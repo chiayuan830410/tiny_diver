@@ -3,9 +3,9 @@ import {
   BOTTOM_T, AIR_START, AIR_MID, AIR_END, DEPLOY_T, STOP_DEPTH, STOP_T, SURF_T, ASCENT_SPEED, SURFACE_Y, ENTRY_T,
   GATHER_GAP, GATHER_WARN, GATHER_T, RING_M, RING_FINE, MID_FINE, MUSTER_MAX, FREE_GRACE, BOARD_M, PXM,
   SHORE_TURN_AIR, SHORE_GO_T, SHORE_BACK_T, COACH_SPEED,
-  COLORS, LOOKS, COACH_START_Y, BOAT_X, DECK_Y, DECK_LINE, ENTRY_LAND, ENTRY_GAP, ENTRY_WAIT, COACH_DESCENT, SHORE_LINE, GATHER_AIR, WATER_Y,
+  COLORS, LOOKS, COACH_HW, LAVENDER, COACH_START_Y, BOAT_X, DECK_Y, DECK_LINE, ENTRY_LAND, ENTRY_GAP, ENTRY_WAIT, COACH_DESCENT, SHORE_LINE, GATHER_AIR, WATER_Y,
 } from '../rules.js';
-import { walkY, coachY, coachTargetY, sandY, solidAt, shoreStopX, shoreExitX } from '../terrain.js';
+import { walkY, coachY, coachTargetY, sandY, solidTop, isLavender, solidAt, shoreStopX, shoreExitX } from '../terrain.js';
 import { randIn, r1, hash, clamp } from '../util.js';
 import { Game, Diver, PH, Player, Result } from './types.js';
 import { coachDist, coachGo, chasing, mustering, hurry } from './coach.js';
@@ -65,6 +65,12 @@ function stepCoachWalkIn(g: Game): void {
   if (was < w.swim && c.x >= w.swim) g.ev.push(['s', 'coach', r1(c.x), WATER_Y]);
 }
 
+/** 安全停留停在多深：5 公尺。東嶼坪的珊瑚頂比 5 公尺還淺的地方，停在珊瑚上面一點 */
+function stopY(g: Game): number {
+  if (!isLavender(g.seed)) return STOP_DEPTH;
+  let top = Infinity; for (const k of [-1, -0.5, 0, 0.5, 1]) top = Math.min(top, solidTop(g.seed, g.coach.x + k * COACH_HW));
+  return Math.max(SURFACE_Y, Math.min(STOP_DEPTH, top - LAVENDER.head));
+}
 export function stepDive(g: Game, dt: number): void {
   const c = g.coach;
   if (g.ph === PH.ENTRY) {   // 教練先入水、下到海底；到了海底才開始算海底時間
@@ -90,7 +96,7 @@ export function stepDive(g: Game, dt: number): void {
     } else if (g.tl <= 0 && g.tl > -MUSTER_MAX && mustering(g)) {   // 100 bar 但有人離太遠：等教練把全隊抓到一起再打浮力袋（最多等 MUSTER_MAX 秒）
     } else if (g.tl <= 0) {   // 100 bar：不在圈內的罰一次，然後教練打浮力袋
       g.airD = g.air; g.tl = 0; g.ph = PH.DEPLOY; g.et = 0; g.dp = 0;
-      g.t2 = DEPLOY_T + (c.y - STOP_DEPTH) / ASCENT_SPEED + STOP_T + (STOP_DEPTH - SURFACE_Y) / ASCENT_SPEED;
+      g.t2 = DEPLOY_T + Math.max(0, c.y - STOP_DEPTH) / ASCENT_SPEED + STOP_T + (STOP_DEPTH - SURFACE_Y) / ASCENT_SPEED;
       for (const d of g.divers.values()) if (coachDist(c, d) / PXM > RING_M && !justFreed(g, d) && !auto(d)) fine(g, d, MID_FINE, 0);
     }
   } else {
@@ -110,8 +116,8 @@ export function stepDive(g: Game, dt: number): void {
       } else { g.air = shoreAir(g.et); if ((g.pt -= dt) <= 0) { g.pt = 0; g.over = true; } }   // 10 秒到：在教練旁邊的一起上岸（結算畫面）
     } else if (g.ph === PH.DEPLOY) {
       if (g.dp < 1) g.dp = Math.min(1, g.dp + dt / DEPLOY_T);   // 先打浮力袋，袋子到水面後才上升
-      else if (!leaveRoof(g, ASCENT_SPEED * dt, dt)) { c.y -= ASCENT_SPEED * dt; if (c.y <= STOP_DEPTH) { c.y = STOP_DEPTH; g.ph = PH.STOP; g.pt = STOP_T; feedArrivals(g); } }
-    } else if (g.ph === PH.STOP) { c.y += clamp(STOP_DEPTH - c.y, -ASCENT_SPEED * dt, ASCENT_SPEED * dt); if ((g.pt -= dt) <= 0) g.ph = PH.ASCEND; }
+      else if (!leaveRoof(g, ASCENT_SPEED * dt, dt)) { const stop = stopY(g); if (c.y > stop) c.y = Math.max(stop, c.y - ASCENT_SPEED * dt); if (c.y <= stop) { g.ph = PH.STOP; g.pt = STOP_T; feedArrivals(g); } }
+    } else if (g.ph === PH.STOP) { c.y += clamp(stopY(g) - c.y, -ASCENT_SPEED * dt, ASCENT_SPEED * dt); if ((g.pt -= dt) <= 0) g.ph = PH.ASCEND; }
     else if (g.ph === PH.ASCEND) { c.y -= ASCENT_SPEED * dt; if (c.y <= SURFACE_Y) { c.y = SURFACE_Y; g.ph = PH.BOAT; g.pt = SURF_T; } }
     else if ((g.pt -= dt) <= 0) { g.pt = 0; g.over = true; }   // 船到了
   }

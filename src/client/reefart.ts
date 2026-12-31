@@ -9,6 +9,7 @@ export let X0 = 0, Y0 = 0, BW = 1, BH = 1, Y1 = 1;
 interface Buf { d: Uint8ClampedArray }
 const mk = (): Buf => ({ d: new Uint8ClampedArray(BW * BH * 4) });
 export let B: Buf, haze: [RGB, number] | null = null;   // haze：遠一點的東西往海水的顏色靠
+export const setHaze = (h: [RGB, number] | null): void => { haze = h; };
 export function P(x: number, y: number, c: RGB, a = 1): void {
   x = Math.round(x) - X0; y = Math.round(y) - Y0;
   if (x < 0 || y < 0 || x >= BW || y >= BH) return;

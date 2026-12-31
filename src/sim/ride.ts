@@ -1,12 +1,12 @@
 // 放流的局教練怎麼動（規格 6「放流的時候」）：平常不踢水、水帶著走；停下來介紹生物、集合的時候，找一個流慢的地方躲進去停住。除了 leaveRoof（船潛上升前先游出屋頂，有沒有海流都用），只有 Game.current 有值的局會用到。
 import { CURRENT, COACH_HH, COACH_SPEED, COACH_VY, COACH_BODY as B, DETOUR } from '../rules.js';
-import { bottomY, coachTargetY, coralAt, solidSpans, terrainTop } from '../terrain.js';
+import { floorY, coachTargetY, coralAt, solidSpans, terrainTop } from '../terrain.js';
 import { Game, Shelter } from './types.js';
 import { coachGo, coachMoveX, coachMoveY, findDetour, inRock } from './coach.js';
 import { currentAt } from './current.js';
 
 /** 比最高的地形還高的深度：到這裡上面就沒有東西擋了（船潛的海床是平的） */
-const openY = (seed: number): number => bottomY(seed) - terrainTop(seed) - COACH_HH;
+const openY = (seed: number): number => floorY(seed) - terrainTop(seed) - COACH_HH;
 
 /** 水把教練帶著走一步：不會被帶進礁石。照著找到的路繞的時候不帶（路貼著地形，推開就撞上去了）。撞到石頭回傳 false */
 export function carryCoach(g: Game, dt: number): boolean {

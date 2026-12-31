@@ -10,7 +10,7 @@ import {
 } from '../rules.js';
 import { pickLook } from './looks.js';
 import { deckOver } from '../ship.js';
-import { bottomY, isBadai, solidAt, groundY, roofGap, sandY, feature, denFace, lineBlocked } from '../terrain.js';
+import { bottomY, isBadai, isShallow, solidAt, groundY, roofGap, sandY, feature, denFace, lineBlocked } from '../terrain.js';
 import { rand, randIn, clamp, r1, rnd, useRng } from '../util.js';
 import { Game, Creature, Diver, CState, PH, Box } from './types.js';
 import { stepSchools } from './boids.js';
@@ -86,7 +86,7 @@ export const sleepsNow = (g: Game, s: Species): boolean => presence(g, s) === 'a
 /** 身體需要的水深（像素）：身高的兩倍多、身長的 1.5 倍 */
 export const bodyRoom = (s: Box): number => Math.max(s.hh * 2 + BODY_ROOM_PAD, s.hw * 3);
 /** 這裡的水放不放得下牠的身體（只有岸潛的斜坡會放不下） */
-export const fitsWater = (g: Game, s: Box, x: number): boolean => g.seed >= 0 || groundY(g.seed, x) - SURFACE_Y >= bodyRoom(s);
+export const fitsWater = (g: Game, s: Box, x: number): boolean => !isShallow(g.seed) || groundY(g.seed, x) - SURFACE_Y >= bodyRoom(s);
 /** 身體不超出水面的最淺位置 */
 export const topY = (s: Box): number => SURFACE_Y + Math.min(s.hh, BODY_CAP.hh) + TOP_GAP;
 /** 生成位置如果在石頭裡，往上移到水裡 */
