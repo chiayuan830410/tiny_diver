@@ -1,7 +1,8 @@
 // 教練：走走停停、不定時回頭、視線判定。
-import { ENTRY_T, SAND_Y, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, TOW_PULL, CHECK_FAR_M, COACH_HW, COACH_HH, COACH_VY, COACH_BODY as B, DETOUR, SHOW, BODY_CAP, CURRENT } from '../rules.js';
+import { ENTRY_T, BADAI, RARE_AHEAD_S, RARE_FINE, RARE_AHEAD, RARE_UP, RARE_NEAR, RARE_GIVEUP, SURFACE_Y, COACH_SPEED as COACH_BASE, DPV_SCORE, DPV_T, DPV_MULT, VIS_R, VIS_ANG, LOOK_GAP, LOOK_WARN, LOOK_HOLD, SHOW_P, SHOW_T, SHOW_GAP, INK_T, INK_R, SHORE_BACK_T, NIGHT_TILT, PXM, CHECK_NEAR, CHECK_T, CHECK_GIVEUP, CHASE_MAX, CHASE_RAMP, CHASE_BRAKE, TOW_BACK, TOW_LINK, CHECK_REST, SHORE_HAUL_AIR, TOW_PULL, CHECK_FAR_M, COACH_HW, COACH_HH, COACH_VY, COACH_BODY as B, DETOUR, SHOW, BODY_CAP, CURRENT } from '../rules.js';
 import { SPECIES } from '../species.js';
-import { coachTargetY, groundY, lineBlocked, solidAt, shoreExitX } from '../terrain.js';
+import { inHold } from '../ship.js';
+import { bottomY, isBadai, coachTargetY, groundY, lineBlocked, solidAt, shoreExitX } from '../terrain.js';
 import { randIn, clamp, normCdf, rnd } from '../util.js';
 import { Game, Coach, Diver, PH } from './types.js';
 import { shove, afloat } from './impact.js';
@@ -54,7 +55,7 @@ const STEPS = [[1, 0], [0, -1], [0, 1], [-1, 0]];   // 找路時試的方向：�
 const { grid: GRID, back: DETOUR_BACK, ahead: DETOUR_AHEAD, v: DETOUR_V, wait: DETOUR_WAIT } = DETOUR;   // 找路的數字在 rules.ts
 /** 在教練周圍的格子裡找一條最短的路（廣度優先）。沒給 goal：繞過障礙，通到目標那一側、往前 need 像素以外的空格；有給 goal：通到第一個符合的空格。找不到回傳 undefined */
 export function findDetour(g: Game, dir: number, tx: number, goal?: (x: number, y: number) => boolean): { x: number; y: number }[] | undefined {
-  const c = g.coach, W = Math.ceil((DETOUR_BACK + DETOUR_AHEAD) / GRID), H = Math.ceil((SAND_Y - SURFACE_Y) / GRID);
+  const c = g.coach, W = Math.ceil((DETOUR_BACK + DETOUR_AHEAD) / GRID), H = Math.ceil((bottomY(g.seed) - SURFACE_Y) / GRID);
   const i0 = DETOUR_BACK / GRID, j0 = Math.floor((c.y - SURFACE_Y) / GRID), need = Math.min(Math.abs(tx - c.x), DETOUR_AHEAD - GRID * 2);
   const X = (i: number): number => c.x + dir * (i - i0) * GRID, Y = (j: number): number => c.y + (j - j0) * GRID;
   const state = new Int8Array(W * H), prev = new Int32Array(W * H).fill(-1);   // state：0 還沒看、1 空的、2 實心
@@ -216,7 +217,8 @@ export function stepCoach(g: Game, dt: number): void {
   const earned = g.divers.size ? Math.floor(low / DPV_SCORE) : 0;
   if (earned > g.dpvN) { g.dpvN = earned; c.dpv = DPV_T; for (const d of g.divers.values()) { d.dpv = DPV_T; if (g.divers.size > 1) g.ev.push(['v', d.id, Math.round(d.x * 10) / 10, Math.round(d.y * 10) / 10, earned, 1]); } }   // 單機時跟個人的是同一件事，提示只跳個人的
   if (c.dpv > 0) c.dpv -= dt;
-  const COACH_SPEED = g.current ? 0 : COACH_BASE * (c.dpv > 0 ? DPV_MULT : 1);   // 放流：平常不自己往前踢，水帶著走
+  const wreck = isBadai(g.seed) && !g.current;   // 這一局會鑽沈船的船艙
+  const COACH_SPEED = g.current ? 0 : COACH_BASE * (wreck && inHold(c.x, c.y) ? BADAI.slow : 1) * (c.dpv > 0 ? DPV_MULT : 1);   // 放流：平常不自己往前踢，水帶著走
   c.timer -= dt;
   // 岸潛的回程（130 → 50 bar）照進度表走：落後就不再停下來，超前太多就在原地等
   const back = g.seed < 0 && g.ph === PH.DEPLOY && g.et < SHORE_BACK_T, cruising = g.ph === PH.BOTTOM || back;
@@ -249,14 +251,14 @@ export function stepCoach(g: Game, dt: number): void {
       let best: typeof rare, bestRank = rare ? rank(rare) : -1, bestDx = 1e9;   // 找前方最值得看的：先比級別（S > A > B > C），同級挑最近的
       for (const o of g.cr) {
         const s = SPECIES[o.sp], dx = (o.x - c.x) * c.dir, r = rank(o);
-        if (late || o.shown || o.dead || o.st === 'hide' || r === 1 || !(r > 0 || s.isProtected || s.fine >= RARE_FINE)) continue;   // C 級（常客）不特地去看
+        if (late || (wreck && Math.abs(c.x) < BADAI.focus) || o.shown || o.dead || o.st === 'hide' || r === 1 || !(r > 0 || s.isProtected || s.fine >= RARE_FINE)) continue;   // C 級（常客）不特地去看
         const wide = r >= 2;   // S、A、B：看得遠、不管多淺都去；C（常客）和其他：只看附近的
         if (dx < -SHOW.behind || dx > (wide ? RARE_AHEAD_S : RARE_AHEAD) || (!wide && Math.abs(o.y - c.y) > RARE_UP)) continue;
         if (r > bestRank || (!rare && r === bestRank && Math.abs(dx) < bestDx)) { best = o; bestRank = r; bestDx = Math.abs(dx); }
       }
       if (best && best !== rare) { rare = best; c.tgt = best.id; c.tt = 0; }   // 出現更高一級的就改去看牠
       if (!rare) { c.tgt = 0; c.tt = 0; }
-      const path = coachTargetY(g.seed, c.x + c.dir * COACH_SPEED * dt, c.dir, c.y);
+      const path = coachTargetY(g.seed, c.x + c.dir * COACH_SPEED * dt, c.dir, c.y, !!g.current);
       let wantY = path;
       if (rare) {
         c.tt += dt;

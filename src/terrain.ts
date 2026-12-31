@@ -1,15 +1,18 @@
 // 地形：全部由種子決定，主機和每個玩家算出來都一樣，所以不用透過網路傳。
 // 地形的圖還沒照新的解析度重畫（規格第 2 節「還沒照新解析度重畫的」），形狀還是照舊圖的像素定的：這個檔裡寫成「數字 * T」的都是舊圖上的像素，
 // 高度也都落在舊圖的格線上（T 的整數倍），放大的舊圖才對得上。等地形重畫，這些數字跟著新圖改，T 就拿掉。
-import { SAND_Y, CELL, COACH_ALT, COACH_RISE, SURFACE_Y, PXM, STOP_DEPTH, SHORE_SLOPE, SHORE_MIN, BEACH_Y, SHORE_DEPTH_M, OLD_PX, SHILANG } from './rules.js';
+import { SAND_Y, WORLD_H, CELL, COACH_ALT, COACH_RISE, SURFACE_Y, PXM, STOP_DEPTH, SHORE_SLOPE, SHORE_MIN, BEACH_Y, SHORE_DEPTH_M, OLD_PX, SHILANG, BADAI } from './rules.js';
 import { hash } from './util.js';
+import { BOW, STERN, Half, halfOf, routeAt } from './ship.js';
 
 /** 地形圖上的 1 像素是遊戲裡幾像素 */
 const T = OLD_PX;
 /** 舊圖的像素 → 遊戲的像素（陣列一起換） */
 const px = (a: number[]): number[] => a.map(v => v * T);
 
-export type LandmarkType = 'rocks' | 'reef' | 'cave' | 'wreck' | 'plane' | 'pier' | 'mailbox';
+export type LandmarkType = 'rocks' | 'reef' | 'cave' | 'wreck' | 'plane' | 'pier' | 'mailbox' | WreckPart;
+/** 八代灣沈船：ship 船身由左到右切成四段（一段放得進一個 ZONE，形狀在 ship.ts）、frag 掉在沙地上的舵和螺旋槳、logs 船上載的原木 */
+export type WreckPart = 'shipA' | 'shipB' | 'shipC' | 'shipD' | 'frag' | 'logs';
 export interface Landmark { type: LandmarkType; x: number; y: number; w: number; z: number; v: number }   // x 左邊、y 站的沙地高度：畫圖和實心判定都從這裡算，兩邊才不會不一樣
 export type FeatureKind = 'sand' | 'rock' | 'anem' | 'grass' | 'flat' | 'coral' | 'fan' | 'eels' | 'lm';
 export interface Feature { k: FeatureKind; x: number; hgt: number; v: number; gy: number; g0: number }   // g0 = 底下的礁石高度（0 = 沙地）
@@ -18,18 +21,24 @@ export interface Feature { k: FeatureKind; x: number; hgt: number; v: number; gy
 export const isShore = (seed: number) => seed < 0;
 /** 岸潛裡是綠島石朗的那一種（規格 3b「綠島石朗」）：種子在 SHILANG.seed 以外的那一段，種子本來就會傳給每個人，不用多送東西 */
 export const isShilang = (seed: number): boolean => seed < -SHILANG.seed;
+/** 船潛裡是蘭嶼八代灣沈船的那一種（規格 3a「蘭嶼八代灣沈船」）：種子在 BADAI.seed 以外的那一段，跟石朗同一個做法 */
+export const isBadai = (seed: number): boolean => seed > BADAI.seed;
+/** 這一局的海最深到哪裡（像素）：生物、潛水員、海流都不會比它低。岸潛淺的那幾局也照 30 公尺算，海床另外看 sandY */
+export const bottomY = (seed: number): number => (isBadai(seed) ? BADAI.floor : SAND_Y);
+/** 這一局的海（連沙地）畫到多深（像素） */
+export const seaH = (seed: number): number => bottomY(seed) + WORLD_H - SAND_Y;
 const slopeOf = (seed: number): number => (isShilang(seed) ? SHILANG.slope : SHORE_SLOPE);
-/** 這一局沙地最深的地方（像素）。船潛固定 30 公尺；岸潛每一局不一樣，在 SHORE_DEPTH_M 的範圍裡照種子抽一個 */
+/** 這一局沙地最深的地方（像素）。船潛固定 30 公尺（八代灣 40）；岸潛每一局不一樣，在 SHORE_DEPTH_M 的範圍裡照種子抽一個 */
 export function floorY(seed: number): number {
   if (isShilang(seed)) return SHILANG.floor;
-  if (seed >= 0) return SAND_Y;
+  if (seed >= 0) return bottomY(seed);
   if (seed !== floorMemo[0]) floorMemo = [seed, Math.round((SHORE_DEPTH_M[0] + hash((seed * 2749 + 13) | 0) * (SHORE_DEPTH_M[1] - SHORE_DEPTH_M[0])) * PXM / T) * T];   // 每一拍會問很多次，同一局只算一次
   return floorMemo[1];
 }
 let floorMemo: [number, number] = [0, SAND_Y];
 /** 沙地（沒有礁石時的海床）在這個位置的高度。船潛是平的；岸潛從岸邊斜下去、到這一局最深的地方之後一直是平底。比水面高的是陸地（沙灘） */
 export function sandY(seed: number, x: number): number {
-  if (seed >= 0) return SAND_Y;
+  if (seed >= 0) return bottomY(seed);
   if (x < 0 && isShilang(seed)) return Math.max(-SHILANG.landTop, x * SHILANG.landSlope);   // 石朗的岸上是很平的礁石灘
   return Math.max(BEACH_Y, Math.min(1, x / slopeOf(seed)) * floorY(seed));   // 只有一個岸邊
 }
@@ -50,12 +59,17 @@ export const shoreStartX = (seed: number): number => shoreX(seed, 2 * PXM + 4 * 
 
 export const ZONE = 480 * T;   // 每隔這麼遠一處大地形
 const LM_TYPES: LandmarkType[] = ['rocks', 'reef', 'cave', 'wreck', 'plane'];
-export const LM_W: Record<LandmarkType, number> = { rocks: 126 * T, reef: 120 * T, cave: 130 * T, wreck: 150 * T, plane: 112 * T, pier: 92 * T, mailbox: 150 * T };
+export const LM_W: Record<LandmarkType, number> = { rocks: 126 * T, reef: 120 * T, cave: 130 * T, wreck: 150 * T, plane: 112 * T, pier: 92 * T, mailbox: 150 * T, shipA: 430 * T, shipB: 410 * T, shipC: 410 * T, shipD: 430 * T, frag: 190 * T, logs: 160 * T };
 /** 教練要從多高的地方越過去；0 代表從底下鑽過 */
-export const LM_H: Record<LandmarkType, number> = { rocks: 62 * T, reef: 40 * T, cave: 0, wreck: 58 * T, plane: 40 * T, pier: 25 * T, mailbox: 26 * T };
+export const LM_H: Record<LandmarkType, number> = { rocks: 62 * T, reef: 40 * T, cave: 0, wreck: 58 * T, plane: 40 * T, pier: 25 * T, mailbox: 26 * T, shipA: 160 * T, shipB: 124 * T, shipC: 124 * T, shipD: 162 * T, frag: 36 * T, logs: 22 * T };
 /** 大地形最高的地方比沙地高多少（岩拱算屋頂的頂面）：岸潛水淺的那幾局，放不下的就不放 */
-const LM_TOP: Record<LandmarkType, number> = { rocks: 62 * T, reef: 40 * T, cave: 78 * T, wreck: 58 * T, plane: 40 * T, pier: 25 * T, mailbox: 26 * T };
+const LM_TOP: Record<LandmarkType, number> = { rocks: 62 * T, reef: 40 * T, cave: 78 * T, wreck: 58 * T, plane: 40 * T, pier: 25 * T, mailbox: 26 * T, shipA: 160 * T, shipB: 124 * T, shipC: 124 * T, shipD: 162 * T, frag: 36 * T, logs: 22 * T };
 
+/** 八代灣沈船從 left 開始的那一段：跨到隔壁一段的邊多留一點，身體跨在交界上才不會漏掉 */
+function slice(h: Half, left: number): number[][] {
+  const right = left + (left === -910 || left === 480 ? 430 : 410);
+  return h.solid.map(([a, t, b, d]) => (h.side > 0 ? [a, -t, b, -d] : [-b, -t, -a, -d])).filter(q => q[2] > left - 20 && q[0] < right + 20).map(q => px([q[0] - left, q[1], q[2] - left, q[3]]));
+}
 /** 實心的部分。每一塊是 [左, 上, 右, 下]，以地形左邊和沙地為原點（上方是負的）。沒被蓋住的地方就是洞 */
 export const LM_SOLID: Record<LandmarkType, number[][]> = {
   rocks: [[6, -16, 120, 0], [2, -10, 124, 0], [22, -58, 104, -30], [28, -62, 94, -58], [18, -52, 108, -34]].map(px),                                   // 上下兩層石頭，中間夾一條橫向的洞
@@ -64,6 +78,9 @@ export const LM_SOLID: Record<LandmarkType, number[][]> = {
   wreck: [[0, -36, 66, -30], [84, -36, 150, -30], [4, -6, 146, 0], [0, -30, 6, -6], [-6, -40, 4, -34], [-2, -34, 4, -30]].map(px), // 沉船：甲板（中間有艙口）、船底、船頭（兩塊，下面那塊窄）；船尾破了
   plane: [[12, -24, 94, -13], [4, -38, 13, -24], [2, -21, 12, -15]].map(px),
   mailbox: [[16, -3, 26, 0], [20.5, -6, 23, -3], [18, -16, 21.4, -6], [19.3, -23, 23, -16]].map(px),   // 石朗的海馬郵筒：底座、尾巴、身體、頭。旁邊的海洋之心游得過去，不算實心
+  shipA: slice(BOW, -910), shipB: slice(BOW, -480), shipC: slice(STERN, 70), shipD: slice(STERN, 480),
+  frag: [[14, -36, 82, -30], [14, -30, 20, 0], [138, -10, 184, 0], [113, -13, 121, -5], [107, -19, 113, -13], [121, -19, 127, -13], [107, -5, 113, 0], [121, -5, 127, 0]].map(px),
+  logs: [[10, -11, 64, 0], [22, -22, 52, -11], [84, -11, 150, 0], [100, -20, 134, -11]].map(px),
   pier: [[0, -13, 26, 6], [24, -25, 50, 10], [50, -13, 74, 14], [73, -9, 92, 17]].map(px),   // 石朗的沉城：炸掉的舊碼頭石塊，站在斜坡上（下面多出來的埋在沙裡）                 // 飛機：機身架高，底下可以鑽
 };
 
@@ -71,17 +88,26 @@ export const LM_SOLID: Record<LandmarkType, number[][]> = {
 export const terrainLab = { leftBare: false };
 /** 這個位置（或這一格、這一段）在測試用的空沙地裡嗎 */
 const bare = (seed: number, v: number): boolean => terrainLab.leftBare && seed >= 0 && v < 0;
-const SHILANG_TYPES: LandmarkType[] = ['reef', 'cave', 'rocks'];
+/** 石朗和八代灣外面輪流的三種礁石 */
+const REEF_TYPES: LandmarkType[] = ['reef', 'cave', 'rocks'];
 function shilangLandmark(seed: number, z: number): Landmark | null {
   if (z < 0) return null;
   const v = hash((seed * 131 + z * 7127) | 0), at = (type: LandmarkType, x: number): Landmark => ({ type, w: LM_W[type], z, v, x, y: sandY(seed, x) });
   if (z === 0) return at('pier', SHILANG.pier);
   if (z === 2) return at('mailbox', SHILANG.mailbox);   // 離岸約 105 公尺：下水後中位數約 74 秒才遇到（yori：原本太早出現）
-  const type = SHILANG_TYPES[(z + Math.floor(hash((seed * 17 + 4421) | 0) * 3)) % 3];   // 再往外：三種礁石輪流，一直都有
+  const type = REEF_TYPES[(z + Math.floor(hash((seed * 17 + 4421) | 0) * 3)) % 3];   // 再往外：三種礁石輪流，一直都有
   return at(type, z * ZONE + ((z === 1 ? 190 : 150) + Math.floor(v * (ZONE / T - (z === 1 ? 250 : 190) - LM_W[type] / T))) * T);
+}
+/** 八代灣：下水點在斷成兩截的船中間，往左是中段和船頭、往右是船尾段和碎片，兩段中間散著原木；船的外面三種礁石輪流，沒有盡頭 */
+const WRECK_AT: Record<number, [WreckPart, number]> = { [-3]: ['logs', -1130 * T], [-2]: ['shipA', -910 * T], [-1]: ['shipB', -480 * T], 0: ['shipC', 70 * T], 1: ['shipD', 480 * T], 2: ['frag', 1010 * T], 3: ['logs', 1500 * T] };
+function badaiLandmark(seed: number, z: number): Landmark {
+  const v = hash((seed * 131 + z * 7127) | 0), at = WRECK_AT[z];
+  const type: LandmarkType = at ? at[0] : REEF_TYPES[(Math.abs(z) + Math.floor(hash((seed * 17 + 4421) | 0) * 3)) % 3];
+  return { type, w: LM_W[type], z, v, x: at ? at[1] : z * ZONE + (150 + Math.floor(v * (ZONE / T - 190 - LM_W[type] / T))) * T, y: floorY(seed) };
 }
 export function landmark(seed: number, z: number): Landmark | null {
   if (isShilang(seed)) return shilangLandmark(seed, z);
+  if (isBadai(seed)) return badaiLandmark(seed, z);
   if (z < 0 && (seed < 0 || bare(seed, z))) return null;   // 岸潛只有一邊（岸邊在左）；船潛往左、往右都有
   const h = hash((seed * 5381 + z * 9973) | 0), h2 = hash((seed * 131 + z * 7127) | 0);
   if (z !== 0 && h < 0.1) return null;
@@ -147,7 +173,7 @@ function rockAt(seed: number, x: number): number {
 export const groundY = (seed: number, x: number) => sandY(seed, x) - gh(seed, x) - rockAt(seed, x);
 
 /** 地形最高比沙地高多少（像素）：礁石加石塊都比最高的大地形矮 */
-export const TERRAIN_TOP = Math.max(...Object.values(LM_TOP));
+export const terrainTop = (seed: number): number => (isBadai(seed) ? LM_TOP.shipD : LM_TOP.cave);   // 八代灣的駕駛艙最高，其他是岩拱
 /** 這一條直線上實心的部分，由上往下一段一段 [頂, 底]；碰在一起的併成一段，最下面那一段的底是沙地 */
 export function solidSpans(seed: number, x: number): [number, number][] {
   const L = lmAt(seed, x), blocks: [number, number][] = [[groundY(seed, x), sandY(seed, x)]];
@@ -179,7 +205,7 @@ export function solidAt(seed: number, x: number, y: number, hw: number, hh: numb
  *  不直接改成實心：試過，岩拱底下的魚被擠到洞頂的比例會變高 */
 const LM_DEN: Partial<Record<LandmarkType, number[][]>> = { cave: [[0, -10, 18, 0], [112, -10, 130, 0]].map(px) };   // 岩拱兩個洞口腳邊的石頭（對應 landmarks.ts 畫的）。舊圖上高 10 像素
 /** 不是礁石的大地形（鐵殼）：住在礁石洞裡的不住這裡（沒有查到牠住沉船的資料，規格 8.3） */
-const LM_NOT_ROCK: LandmarkType[] = ['wreck', 'plane'];
+const WRECK_PARTS: LandmarkType[] = ['shipA', 'shipB', 'shipC', 'shipD', 'frag', 'logs'], LM_NOT_ROCK: LandmarkType[] = ['wreck', 'plane', ...WRECK_PARTS];
 /** 這一點對住洞的生物來說是不是礁石：實心的地形（沉船和飛機不算），加上 LM_DEN 的石頭 */
 export function denRock(seed: number, x: number, y: number): boolean {
   const L = lmAt(seed, x);
@@ -273,8 +299,8 @@ export function coachY(seed: number, x: number): number {
 const CAVE_ROOF = [72 * T, 78 * T];   // 岩拱的屋頂：底面、頂面比沙地高多少（對應 LM_SOLID 的 cave）
 /** 礁石加上面的石塊比沙地高多少 */
 const reefTop = (seed: number, x: number): number => sandY(seed, x) - groundY(seed, x);
-/** dir：教練往哪邊游（岸潛回程是 -1）；y：教練現在的深度（判斷是不是已經在岩拱的屋頂上方） */
-export function coachTargetY(seed: number, x: number, dir = 1, y = 1e9): number {
+/** dir：教練往哪邊游（岸潛回程是 -1）；y：教練現在的深度（判斷是不是已經在岩拱的屋頂、沈船的甲板上方）；drift：這一局有沒有海流（有的話不鑽沈船的船艙） */
+export function coachTargetY(seed: number, x: number, dir = 1, y = 1e9, drift = false): number {
   const F = floorY(seed);   // 大地形都站在這一局的平底上
   let reef = 0;   // 前後一小段礁石（含石塊）最高有多高
   for (let k = -18; k <= 54; k += 6) reef = Math.max(reef, reefTop(seed, x + k * T * dir));
@@ -288,6 +314,15 @@ export function coachTargetY(seed: number, x: number, dir = 1, y = 1e9): number 
       return Math.max(F - 32 * T, Math.min(Math.max(base, F - 26 * T), F - near - 4 * T));
     }
     return Math.min(Math.max(base, F - 26 * T), sandY(seed, x) - reef - 6 * T);
+  }
+  if (isBadai(seed)) {
+    const u = Math.abs(x) / T, room = sandY(seed, x) - reef - 6 * T;
+    if (!drift && u < 960 && !(u > 60 && u < 900 && y < F - 118 * T)) return Math.min(F - routeAt(halfOf(x), Math.max(0, u + 4 * dir * Math.sign(x))) * T, room);   // 穿過船艙；已經在甲板上面的就從上面過
+    if ([a, b].some(L => L && WRECK_PARTS.includes(L.type))) {   // 船很長：照前後這一段最高的地方越過去，不是整艘都用最高的駕駛艙
+      let top = 0;
+      for (let k = -18; k <= 70; k += 4) { const q = x + k * T * dir, L = lmAt(seed, q); if (L) for (const s of LM_SOLID[L.type]) if (q > L.x + s[0] - 8 * T && q < L.x + s[2] + 8 * T) top = Math.max(top, -s[1]); }
+      return Math.min(base, top ? F - top - 14 * T : base, room);
+    }
   }
   const site = [a, b].find(L => L && (L.type === 'pier' || L.type === 'mailbox'));
   if (site) {

@@ -1,7 +1,8 @@
 // 主機把遊戲狀態壓成精簡的陣列送給每個玩家。格式改這裡，client/state.ts 的 applySnap 要跟著改。
-import { VIEW_X, VIEW_Y, VIEW_W, WORLD_H, NET_KEY, NET_FAR, NET_MARGIN, CAM, MASK_FLOOD, LITTER } from '../rules.js';
+import { VIEW_X, VIEW_Y, VIEW_W, NET_KEY, NET_FAR, NET_MARGIN, CAM, MASK_FLOOD, LITTER } from '../rules.js';
 import { tripPose } from './surfacing.js';
 import { SPECIES } from '../species.js';
+import { seaH } from '../terrain.js';
 import { r1, clamp } from '../util.js';
 import { chasing } from './coach.js';
 import { Game, Creature, Diver, GEvent, LostGear, PH } from './types.js';
@@ -99,13 +100,14 @@ function around(g: Game, d: Diver): Creature[] {
   for (const o of out) d.log.seen.add(SPECIES[o.sp].key);
   return out;
 }
-/** 鏡頭左上角在哪（世界座標）。房主算「在不在畫面裡」和每個人畫畫面（client/render.ts）都用這一個；有動物跳的時候畫面再往上移一點，那只在自己的畫面上（client/leapcam.ts）。me：自己的潛水員；w、h：畫面大小 */
-export function camera(me: { x: number; y: number }, w: number, h: number): [number, number] {
-  return [me.x - w / 2 + CAM.lead, h >= WORLD_H + CAM.sky ? -CAM.sky : clamp(me.y - h * CAM.at, -CAM.sky, WORLD_H - h)];   // 直放的手機看得到整段水深：鏡頭固定，多的高度是沙地
+/** 鏡頭左上角在哪（世界座標）。房主算「在不在畫面裡」和每個人畫畫面（client/render.ts）都用這一個；有動物跳的時候畫面再往上移一點，那只在自己的畫面上（client/leapcam.ts）。me：自己的潛水員；w、h：畫面大小；seed：這一局的海多深看它 */
+export function camera(me: { x: number; y: number }, w: number, h: number, seed: number): [number, number] {
+  const deep = seaH(seed);
+  return [me.x - w / 2 + CAM.lead, h >= deep + CAM.sky ? -CAM.sky : clamp(me.y - h * CAM.at, -CAM.sky, deep - h)];   // 直放的手機看得到整段水深：鏡頭固定，多的高度是沙地
 }
 /** 生物的圖有沒有在這個玩家的畫面裡（外加 NET_MARGIN） */
-export function onScreen(d: { x: number; y: number }, o: Creature, v: ViewSize): boolean {
-  const [camX, camY] = camera(d, v.w, v.h), vh = o.trip ? Math.max(o.vw, o.vh) : o.vh;   // 換氣、跳的時候身體會斜：直的方向也可能有一整個身長
+export function onScreen(d: { x: number; y: number }, o: Creature, v: ViewSize, seed: number): boolean {
+  const [camX, camY] = camera(d, v.w, v.h, seed), vh = o.trip ? Math.max(o.vw, o.vh) : o.vh;   // 換氣、跳的時候身體會斜：直的方向也可能有一整個身長
   return o.x + o.vw > camX - NET_MARGIN && o.x - o.vw < camX + v.w + NET_MARGIN && o.y + vh > camY - NET_MARGIN && o.y - vh < camY + v.h + NET_MARGIN;
 }
 /** 自己才需要知道的：面鏡排水排到幾成 */
@@ -116,13 +118,13 @@ export function snapFor(g: Game, base: Snap, id: string): Snap {
   return { ...base, ...own(d), l: [...g.picked], cr: d ? around(g, d).map(rowOf) : [] };
 }
 /** 送給加入的人的瘦身版（規格 1「快照瘦身」）：每 NET_KEY 個送一次完整的；其他的只送有變的（只有位置變就只送位置），畫面外的每 NET_FAR 個才送。事件不放在這裡（走可靠通道） */
-export function snapDelta(g: Game, base: Snap, id: string, memo: SnapMemo, view: ViewSize = { w: VIEW_W, h: WORLD_H + CAM.sky }): Snap {
+export function snapDelta(g: Game, base: Snap, id: string, memo: SnapMemo, view: ViewSize = { w: VIEW_W, h: seaH(g.seed) + CAM.sky }): Snap {
   const d = g.divers.get(id), n = memo.n++, key = n % NET_KEY === 0, farTurn = n % NET_FAR === 0, cr: (CreatureSnap | MoveSnap)[] = [], here = new Set<number>();
   if (key) memo.rows.clear();
   for (const o of d ? around(g, d) : []) {
     const row = rowOf(o), text = row.join(), rest = row[1] + ',' + row.slice(4).join(), last = memo.rows.get(o.id);
     here.add(o.id);
-    if (last && !farTurn && !onScreen(d!, o, view)) continue;          // 畫面外：還沒輪到
+    if (last && !farTurn && !onScreen(d!, o, view, g.seed)) continue;          // 畫面外：還沒輪到
     if (last && text === last[0] && !last[1]) continue;               // 沒變（而且上次也沒變）：不送
     memo.rows.set(o.id, [text, !!last && text !== last[0], rest]);
     cr.push(last && rest === last[2] ? [row[0], row[2], row[3]] : row);   // 只有位置變：送短的

@@ -27,7 +27,7 @@ const { eelLow } = await import('../dist/js/sim/station.js' + V) as typeof impor
 const { BUDDY_FIN, WEIGHT_BELT, ITEMS, LITTER_ITEMS, dexNum } = await import('../dist/js/items.js' + V) as typeof import('../src/items.js');
 const { diverSpeed, diverRise } = await import('../dist/js/sim/move.js' + V) as typeof import('../src/sim/move.js');
 const { canJoin, joinLate } = await import('../dist/js/sim/late.js' + V) as typeof import('../src/sim/late.js');
-const { makeSnap, snapFor, LOOK } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
+const { makeSnap, snapFor, LOOK, camera: cameraAt } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
 const { PH } = await import('../dist/js/sim/types.js' + V) as typeof import('../src/sim/types.js');
 const { SPECIES, SP, denOut, breachEvery } = await import('../dist/js/species.js' + V) as typeof import('../src/species.js');
 const TERRAIN = await import('../dist/js/terrain.js' + V) as typeof import('../src/terrain.js');
@@ -2346,7 +2346,7 @@ test('躍身的鯨魚身體是斜的：頭超出畫面上緣、尾巴還在畫�
   const g = mk(); g.seed = 0; const c = addCreature(g, 'sperm', o(300), o(120), { look: 0, vx: 60 }); assert.ok(beginLeap(g, c));
   const tr = c.trip!; assert.ok(tr.kind === 'leap'); c.x = 0; c.y = -200; tr.t = tr.tw + tr.topple!.rise;   // 最高點：身體中心在水面上，尾巴在水面下 500 像素
   const d = { x: 0, y: 1000 }, v = { w: R.VIEW_W, h: R.VIEW_H };   // 畫面上緣在水面下約 300 像素
-  assert.ok(onScreen(d, c, v), '尾巴在畫面裡'); c.trip = undefined; assert.ok(!onScreen(d, c, v), '同一個位置、身體是平的就不在畫面裡');
+  assert.ok(onScreen(d, c, v, 1), '尾巴在畫面裡'); c.trip = undefined; assert.ok(!onScreen(d, c, v, 1), '同一個位置、身體是平的就不在畫面裡');
 });
 
 /* ---------- 換氣：噴氣從呼吸孔出來（規格 8.4「換氣」） ---------- */
@@ -2432,7 +2432,7 @@ async function leapShow(key: string, landing: number, depth: number, o2: { h?: n
       if (e[0] === 's' && !e[8]) { const q = leaps.find(q => q.x === +e[2] && q.left === null); if (q) q.left = splashFrom(e, SPECIES).dur / 2; }
     }
     g.ev = [];
-    const meY = o2.depthAt ? o2.depthAt(t) : depth, [camX, camY] = camera({ x: x0, y: meY }, R.VIEW_W, h), base = { x: camX, y: camY, w: R.VIEW_W, h };
+    const meY = o2.depthAt ? o2.depthAt(t) : depth, [camX, camY] = camera({ x: x0, y: meY }, R.VIEW_W, h, 1), base = { x: camX, y: camY, w: R.VIEW_W, h };
     leaps = LC.stillLeaping(leaps, 1 / 60);
     const cr = g.cr.map(c => ({ s: [c.id, c.sp, c.x, c.y, c.st === 'leap' ? LOOK.LEAP : LOOK.NORMAL, c.trip?.dir ?? 1, c.look] })) as unknown as Parameters<typeof LC.stepLift>[2];
     const up = LC.stepLift(lift, leaps, cr, base, meY, 1 / 60), c = all[0], L = s.looks[0], tr = c.trip, a = tr ? tripPose(s, tr)[0] : 0;
@@ -2625,7 +2625,7 @@ async function blowShow(key: string, left: number, m: number, o2: { h?: number; 
   for (let i = 0, over = 0; over < 60 * 6 && i < 60 * 200; i++) {
     let blow = false;
     if (i % 2 === 0) { me(g).x = g.coach.x = c.x; stepGame(g, DT); c.lcd = 1e9; blow = evs(g, 'b').length > 0; g.ev = []; }
-    const [camX, camY] = camera({ x: c.x + (o2.dx ?? 0), y: meY }, R.VIEW_W, h), cam = { x: camX, y: camY, w: R.VIEW_W, h };
+    const [camX, camY] = camera({ x: c.x + (o2.dx ?? 0), y: meY }, R.VIEW_W, h, 1), cam = { x: camX, y: camY, w: R.VIEW_W, h };
     const row = snapFor(g, { ...makeSnap(g) }, 'P0').cr.find(q => q[0] === c.id), cr = (row ? [{ s: row }] : []) as unknown as Parameters<typeof LC.stepLift>[2];   // 照真的送出去的資料
     const up = LC.stepLift(lift, [], cr, cam, meY, 1 / 60, LC.blowSight(seen, cr, SPECIES, cam));
     out.push({ t: i / 60, lift: up, at: (meY - (camY - up)) / h, blow, up: c.st === 'surface' }); if (c.st !== 'surface') over++;
@@ -2653,7 +2653,7 @@ test('鯨豚噴氣鏡頭往上移：矮的、畫面外的、看不到水面的�
 test('鏡頭往上移：畫面往上移之後看得到的，房主也當成在畫面裡，照常每次都送', async () => {
   const { camera } = await import('../dist/js/sim/snapshot.js' + V) as typeof import('../src/sim/snapshot.js');
   assert.ok(R.LEAP_CAM.more <= R.NET_MARGIN, '多看到的天空不超過房主多算的那一圈');
-  assert.equal(camera({ x: 0, y: 0 }, R.VIEW_W, R.VIEW_H)[1], -R.CAM.sky, '房主用的鏡頭不變');
+  assert.equal(camera({ x: 0, y: 0 }, R.VIEW_W, R.VIEW_H, 1)[1], -R.CAM.sky, '房主用的鏡頭不變');
 });
 
 /* ---------- 落水的水流和驚逃（規格 8.4「水下的推力」「小魚驚逃」） ---------- */
@@ -3301,7 +3301,7 @@ test('快照瘦身：照著收的人拼起來，畫面內的跟完整的一模�
     assert.deepEqual([...mine.keys()].sort((a, b) => a - b), all.cr.map(r => r[0]).sort((a, b) => a - b), '有哪些生物：跟完整的一樣');
     for (const row of all.cr) {
       const same = mine.get(row[0]) === row.join(), o = g.cr.find(c => c.id === row[0])!;
-      if (onScreen(d, o, view)) assert.ok(same, `畫面內的要是最新的（第 ${n} 個快照，${SPECIES[o.sp].name}）`);
+      if (onScreen(d, o, view, 1)) assert.ok(same, `畫面內的要是最新的（第 ${n} 個快照，${SPECIES[o.sp].name}）`);
       behind.set(row[0], same ? 0 : (behind.get(row[0]) ?? 0) + 1);
       assert.ok(behind.get(row[0])! < R.NET_FAR, '畫面外的最多晚 ' + (R.NET_FAR - 1) + ' 個快照');
     }
@@ -3665,20 +3665,20 @@ test('很大的生物不會在畫面裡突然出現或不動：離人多遠、�
   for (const k of ['humpback', 'bluewhale', 'sperm', 'whale', 'orca', 'n42_oceanicmanta']) assert.ok(GIANTS.includes(k), k + ' 算很大的');
   for (const k of GIANTS) {
     const g = mk(), d = me(g); d.x = 0; d.y = o(150); g.coach.x = 0;
-    const [camX] = camera(d, view.w, view.h), edge = camX + view.w;   // 畫面右邊
+    const [camX] = camera(d, view.w, view.h, 1), edge = camX + view.w;   // 畫面右邊
     const c = addCreature(g, k, 0, o(150), { look: 0, cruise: { vx: -o(10), amp: 0, wf: 0.3, by: o(150) }, vx: -o(10) });
     assert.ok(c.vw >= SPECIES[c.sp].looks[0].w / 2, k + ' 的圖有多寬記在牠身上');
     // 圖的左邊緣剛好在畫面右邊外面一點：還沒進畫面，但已經在傳送範圍和計算範圍裡
     c.x = edge + c.vw + o(5); assert.ok(c.x - c.vw > edge, '整張圖還在畫面右邊外面');
-    { const far = { ...c, x: edge + c.vw + R.NET_MARGIN + o(1) }; assert.equal(onScreen(d, far, view), false, '再遠一點就不算在畫面裡'); }
+    { const far = { ...c, x: edge + c.vw + R.NET_MARGIN + o(1) }; assert.equal(onScreen(d, far, view, 1), false, '再遠一點就不算在畫面裡'); }
     assert.ok(snapFor(g, makeSnap(g), 'P0').cr.some(q => q[0] === c.id), k + '：還沒進畫面就已經傳給玩家');
     const x0 = c.x; run(g, 0.5); assert.ok(c.x < x0 - o(1), k + '：還沒進畫面就已經在游（不是進了畫面才開始動）');
-    c.x = edge + c.vw - o(5); assert.equal(onScreen(d, c, view), true, k + '：頭一進畫面就算在畫面裡（身體中心還在外面）');
+    c.x = edge + c.vw - o(5); assert.equal(onScreen(d, c, view, 1), true, k + '：頭一進畫面就算在畫面裡（身體中心還在外面）');
     // 離開：整張圖離人超過 FREE_R 才釋放，露出一點也不會消失
     c.cruise!.vx = 0; c.x = d.x + R.FREE_R + c.vw - o(1); run(g, 0.1); assert.ok(g.cr.includes(c), k + '：圖還在範圍內不會被釋放');
     c.x = d.x + R.FREE_R + c.vw + o(20); run(g, 0.1); assert.ok(!g.cr.includes(c), k + '：整張圖都出了範圍才釋放');
   }
-  const me0 = { x: 0, y: o(150) }, right = camera(me0, view.w, view.h)[0] + view.w, left = -camera(me0, view.w, view.h)[0];
+  const me0 = { x: 0, y: o(150) }, right = camera(me0, view.w, view.h, 1)[0] + view.w, left = -camera(me0, view.w, view.h, 1)[0];
   assert.ok(R.VIEW_X > Math.max(right, left) && R.ACTIVE_R > Math.max(right, left) && R.SPAWN_R > Math.max(right, left), '傳送、計算、生成的範圍都比畫面邊緣遠');
 });
 
@@ -4430,4 +4430,61 @@ test('綠島石朗的生物跟原本的岸潛一樣：沒有多出別的種類�
     const beach = kinds(s => -s, 200, night), here = kinds(reef, 60, night);
     assert.deepEqual([...here.keys()].filter(k => !beach.has(k)), [], '多出來的種類'); assert.deepEqual([...beach].filter(([k, n]) => n > 66 && !here.has(k)).map(([k]) => k), [], '少掉的種類');
   }
+});
+
+/* ---------- 蘭嶼八代灣沈船（規格 3a「蘭嶼八代灣沈船」） ---------- */
+const SHIP = await import('../dist/js/ship.js' + V) as typeof import('../src/ship.js');
+const wreck = (n: number): number => R.BADAI.seed + n;
+
+test('八代灣沈船：船潛約五次出現一次，白天和夜潛都有；岸潛和指定的舊種子都不是', () => {
+  const { isBadai } = TERRAIN, n = 30000; let boat = 0, sites = 0, night = 0;
+  withSeed(20261232, () => { for (let k = 0; k < n; k++) { const g = newGame([{ id: 'A', name: 'a', ci: 0 }]); if (g.seed < 0) { assert.ok(!isBadai(g.seed)); continue; } boat++; if (isBadai(g.seed)) { sites++; if (g.night) night++; } } });
+  assert.ok(Math.abs(sites / boat - 1 / 5) < 0.01, `船潛裡有 ${(sites / boat * 100).toFixed(1)}%`); assert.ok(night > 0, '夜潛也有');
+  for (let s = 1; s <= 90000; s += 7) assert.ok(!isBadai(s) && !isBadai(-s) && !isBadai(reef(s)) && isBadai(wreck(s)));
+});
+
+test('八代灣沈船的地形：沙地 40 公尺；船從頭到尾約 190 公尺、甲板約 27 公尺深；外面一直有礁石；別的船潛還是 30 公尺', () => {
+  const o = (n: number): number => n * R.OLD_PX;
+  for (const seed of [wreck(1), wreck(777), wreck(90000)]) {
+    assert.ok(Math.abs(floorY(seed) / R.PXM - 40) < 0.1); assert.equal(floorY(777), S);
+    const parts = [-3, -2, -1, 0, 1, 2, 3].map(z => landmark(seed, z)!);
+    assert.deepEqual(parts.map(L => L.type), ['logs', 'shipA', 'shipB', 'shipC', 'shipD', 'frag', 'logs']);
+    const long = (parts[4].x + parts[4].w - parts[1].x) / R.PXM; assert.ok(long > 185 && long < 200, `船長 ${long.toFixed(0)} 公尺`);
+    const deck = (floorY(seed) - o(SHIP.DECK)) / R.PXM; assert.ok(deck > 26 && deck < 28, `甲板 ${deck.toFixed(1)} 公尺`);
+    for (let z = -12; z <= 12; z++) { const L = landmark(seed, z)!; assert.ok(L, `第 ${z} 處有大地形`); assert.ok(L.x >= z * ZONE && L.x + L.w <= (z + 1) * ZONE + 1, `${L.type} 不超出自己那一段`); assert.equal(L.y, floorY(seed)); if (Math.abs(z) > 3) assert.ok(['rocks', 'reef', 'cave'].includes(L.type)); }
+    for (const x of [o(-300), o(300)]) { assert.ok(solidAt(seed, x < 0 ? o(-200) + o(-80) : x, floorY(seed) - o(120), 4, 4), '甲板是實心的'); assert.ok(!solidAt(seed, x, floorY(seed) - o(50), 4, 4), '船艙是空的'); }
+  }
+});
+
+test('八代灣沈船：教練那條路整條游得過去，兩截都一樣；潛水員游得到 40 公尺的沙地，別的船潛停在 30 公尺；鏡頭看得到底', () => {
+  const seed = wreck(5), F = floorY(seed), o = (n: number): number => n * R.OLD_PX;
+  for (const h of [SHIP.STERN, SHIP.BOW]) for (let u = 0; u < 960; u += 2) assert.ok(!solidAt(seed, h.side * o(u), F - o(SHIP.routeAt(h, u)), 6, 6), `${h.side > 0 ? '船尾' : '船頭'}離下水點 ${u} 的地方擋住了`);
+  for (const [s, deep] of [[seed, F], [777, S]] as const) { const p = { x: 0, y: deep - o(40) }; for (let i = 0; i < 300; i++) moveDiver(s, p, 0, 1, R.DIVER_SPEED, DT); assert.ok(deep - p.y < o(8), `停在 ${(p.y / R.PXM).toFixed(1)} 公尺`); const [, y] = cameraAt(p, R.VIEW_W, R.VIEW_H, s); assert.ok(y + R.VIEW_H >= deep); }
+});
+
+test('八代灣沈船：整局走完，沒有海流的教練鑽過船艙再從另一頭出來，不卡住、不進牆；有海流的從上面漂過去', () => {
+  for (const [n, way, night, drift] of [[11, 1, false, 0], [988, -1, false, 0], [1965, 1, true, 0], [2942, 1, false, 1], [3919, -1, false, 1]] as const) withSeed(n, () => {
+    const chance = R.CURRENT.chance; R.CURRENT.chance = drift; const seed = wreck(n), g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed, night, way), d = me(g); R.CURRENT.chance = chance; g.noSpawn = true; let t = 0, inside = 0, far = 0;   // 只看路線，不放生物，才跑得快
+    while (!g.over && t < 400) {
+      if (d.lock <= 0 && !drift) { d.x = g.coach.x - way * 14 * R.OLD_PX; d.y = g.coach.y; }
+      stepGame(g, DT); t += DT; g.ev.length = 0; const c = g.coach; far = Math.max(far, c.x * way);
+      if (g.ph !== PH.ENTRY) assert.ok(!solidAt(seed, c.x, c.y, 6, 2), `種子 ${n} 第 ${t.toFixed(0)} 秒教練在牆裡`);
+      if (g.ph === PH.BOTTOM && SHIP.inHold(c.x, c.y)) inside += DT;
+    }
+    assert.ok(g.over, '有走完'); assert.equal(!!g.current, !!drift);
+    if (drift) assert.equal(inside, 0, '放流不進船艙'); else assert.ok(inside > 25 && far > 900 * R.OLD_PX, `種子 ${n} 在船裡 ${inside.toFixed(0)} 秒，最遠 ${(far / R.PXM).toFixed(0)} 公尺`);
+  });
+});
+
+test('八代灣沈船：鯊魚和魟不進船艙，放在船艙裡的會到甲板上面，往下游也進不去；小魚照樣住在裡面', () => {
+  const g = newGame([{ id: 'A', name: 'a', ci: 0 }], wreck(9), false, 1); g.noSpawn = true; g.ph = PH.BOTTOM; g.gt = g.tl = 1e9; g.coach.x = 330 * R.OLD_PX; g.coach.y = floorY(g.seed) - 50 * R.OLD_PX; g.coach.stop = g.coach.timer = 1e9;
+  const at = floorY(g.seed) - 60 * R.OLD_PX, big = ['btip', 'grey', 'eagle'].map((k, i) => addCreature(g, k, (280 + i * 60) * R.OLD_PX, at)), small = addCreature(g, 'sweetlips', 230 * R.OLD_PX, at); assert.ok(big.every(c => c.hw >= R.BADAI.big));
+  for (let i = 0; i < 20 * 30; i++) { stepGame(g, DT); g.ev.length = 0; for (const c of big) assert.ok(!SHIP.inHold(c.x, c.y), `${SPECIES[c.sp].name}在船艙裡`); }
+  assert.ok(SHIP.inHold(small.x, small.y));
+});
+
+test('八代灣沈船的生物都是船潛本來就有的；船裡和船上都有東西', () => {
+  const kinds = (seedOf: (k: number) => number, n: number) => { const seen = new Set<string>(); withSeed(37, () => { for (let k = 1; k <= n; k++) { const g = newGame([{ id: 'A', name: 'a', ci: 0 }], seedOf(k * 131), k % 2 > 0); for (let i = -44; i < 44; i++) spawnCell(g, i); for (const c of g.cr) seen.add(SPECIES[c.sp].name); } }); return seen; };
+  const boat = kinds(s => s, 90), here = kinds(wreck, 10); assert.deepEqual([...here].filter(k => !boat.has(k)), [], '多出來的種類');
+  withSeed(5, () => { const g = newGame([{ id: 'A', name: 'a', ci: 0 }], wreck(9), false); for (let i = -30; i < 30; i++) spawnCell(g, i); const inn = g.cr.filter(c => SHIP.inHold(c.x, c.y)).length; assert.ok(inn > 40, `船艙裡 ${inn} 隻`); });
 });

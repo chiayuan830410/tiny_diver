@@ -2,14 +2,15 @@
 import { auto } from './follow.js';
 import { SPECIES, SP, Species, NIGHT_OF, denOut } from '../species.js';
 import {
-  SAND_Y, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, LEAP_RETRY,
+  BADAI, SURFACE_Y, SHORE_MIN, PXM, FREE_R, ACTIVE_R, CALM_SPEED, FLEE_T, STUN_T, CELL, HOME_R, SLEEP_REACH, LEAP_RETRY,
   BODY_CAP, TOP_GAP, BODY_ROOM_PAD, FREE_STEP, FREE_TRIES, REST_SCAN, REST_GAP, SLEEP_SCAN, SLEEP_LIFT, SURFACE_FREE, SEA_FLOOR_GAP, DODGE_V, HIDE_REACH, HIDE_CELLS, HIDE_AT,
   FLEE_ROOF, FLEE_ROOF_VY, BUSY_R, SETTLE_TOP, SETTLE_FLOOR, SCARE_R, SCARE_V, SCARE_VY, REACT_V, PUFF_T, NEAR_FLOOR, EAT_R, HUNT_T, HUNT_EVERY, SEEK_MIN, SEEK_TURN, SEEK_DY,
   GUARD_CONE, GUARD_CD, FEED_DART, SHORE_TURN, CURIOUS, CLEAN_R, CLEAN_GAP, CLEAN_V, CLEAN_NEAR, CLEAN_T, CLEAN_CD, RIDE_R, RIDE_V, RIDE_NEAR, RIDE_AT, RIDE_GAP, ARRIVE_R, HIDE_V, HIDE_FLOOR,
   BITE_PAD, CRUISE_DEFAULT, VX_STILL, TURN_AT, BACK_IN, INK_KEEP, STARTLE_MAX, CARRY_MIN, CREATURE_PXM,
 } from '../rules.js';
 import { pickLook } from './looks.js';
-import { solidAt, groundY, roofGap, sandY, feature, denFace, lineBlocked } from '../terrain.js';
+import { deckOver } from '../ship.js';
+import { bottomY, isBadai, solidAt, groundY, roofGap, sandY, feature, denFace, lineBlocked } from '../terrain.js';
 import { rand, randIn, clamp, r1, rnd, useRng } from '../util.js';
 import { Game, Creature, Diver, CState, PH, Box } from './types.js';
 import { stepSchools } from './boids.js';
@@ -19,6 +20,13 @@ import { followTurn, roundingOf } from './turn.js';
 import { carry, joinFlow, upstream } from './station.js';
 import { beginBreath, blowsOf, countBreach, leapOnTimer, stepTrip } from './surfacing.js';
 
+/** 八代灣沈船：大型的（鯊魚、魟、鯨豚）不進船艙。回傳牠在這裡最低可以到哪裡；趴在底下的（灰三齒鯊）和成群的不管 */
+function hullFloor(g: Game, c: Creature, x: number): number {
+  const s = SPECIES[c.sp];
+  if (!isBadai(g.seed) || c.hw < BADAI.big || s.bottom || s.school || s.move === 'still') return Infinity;
+  const deck = deckOver(x, c.hw);
+  return deck === undefined ? Infinity : deck - BADAI.clear - c.hh;
+}
 /* ---------- 建立 ---------- */
 export function addCreature(g: Game, key: string, x: number, y: number, init: Partial<Creature> = {}): Creature {
   const sp = SP[key], s = SPECIES[sp];
@@ -36,6 +44,8 @@ export function addCreature(g: Game, key: string, x: number, y: number, init: Pa
   if (roundingOf(s)?.backs) c.way = s.den ? homeWay(g, c) : 1;
   if (st === 'cruise' && !c.cruise) c.cruise = { ...CRUISE_DEFAULT, by: y };
   if (g.current && s.flow && !c.bait) joinFlow(g, c, s);
+  const deck = hullFloor(g, c, c.x);
+  if (c.y > deck) { c.y = deck; if (c.cruise) c.cruise.by = Math.min(c.cruise.by, deck); if (c.home) c.home.y = deck; }
   g.cr.push(c);
   c.org = c.home ? { x: c.home.x, y: c.home.y } : { x: c.x, y: c.y };
   return c;
@@ -50,10 +60,10 @@ function depthNorm(s: Species): [number, number, number] | null {
   return [mu, Math.max(1.5, (mu - lo) / 2), Math.max(1.5, (hi - mu) / 2)];
 }
 /** 牠常出現的深度範圍（中心上下各 2 個標準差），像素 */
-export function depthBand(s: Species): [number, number] {
+export function depthBand(g: Game, s: Species): [number, number] {
   const top = topY(s), N = depthNorm(s);
-  if (!N) return [top, SAND_Y];
-  return [Math.max(top, (N[0] - 2 * N[1]) * PXM), Math.min(SAND_Y, (N[0] + 2 * N[2]) * PXM)];
+  if (!N) return [top, bottomY(g.seed)];
+  return [Math.max(top, (N[0] - 2 * N[1]) * PXM), Math.min(bottomY(g.seed), (N[0] + 2 * N[2]) * PXM)];
 }
 /** 牠在這個深度出現的機率（0～1）：最常出現的深度是 1（中心比 30 公尺深的，以 30 公尺當 1） */
 export function depthFit(s: Species, y: number): number {
@@ -115,9 +125,10 @@ function driftX(g: Game, c: Creature, dx: number): void {
 export function tryMove(g: Game, c: Creature, nx: number, ny: number, dt: number): boolean {
   const s = SPECIES[c.sp], [hw, hh] = terrainBox(c);
   if (tooShallow(g, c, c.x, nx)) return false;
-  const free = c.st === 'surface' || c.st === 'leap', [lo, hi] = free ? [SURFACE_FREE, SAND_Y - SEA_FLOOR_GAP] : [topY(c), SAND_Y - SEA_FLOOR_GAP];   // 換氣、跳出水面時才可以到水面
+  const free = c.st === 'surface' || c.st === 'leap', [lo, hi] = free ? [SURFACE_FREE, bottomY(g.seed) - SEA_FLOOR_GAP] : [topY(c), bottomY(g.seed) - SEA_FLOOR_GAP];   // 換氣、跳出水面時才可以到水面
   ny = clamp(ny, Math.min(lo, c.y), Math.max(hi, c.y));
   if (!free) { const f0 = moveFit(s, c.y), f1 = moveFit(s, ny); if (f1 < f0) ny = c.y + (ny - c.y) * f1; }   // 離常出現的深度越遠，再往外游越慢（沒有擋住的界線）
+  if (ny > hullFloor(g, c, nx)) { c.y = Math.max(lo, c.y - DODGE_V * dt); return true; }
   if (!solidAt(g.seed, nx, ny, hw, hh)) { c.x = nx; c.y = ny; return true; }
   const up = c.y - DODGE_V * dt;
   if (up >= lo && !solidAt(g.seed, c.x, up, hw, hh)) { c.y = up; return true; }
@@ -356,7 +367,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       if (c.home && carried(g, c, s, dt)) { c.tx = c.home.x; c.ty = c.home.y; c.st = 'return'; c.rs = CALM_SPEED; break; }   // 被沉下去的身體帶走：水不會把牠送回來，自己游回原位
       if (c.home && c.home.r > 0) {
         if (c.feed > 0 && g.ph === PH.STOP && (c.feed -= dt) <= 0) {   // 吃飼料：一下一下衝向新的碎屑
-          c.feed = randIn(FEED_DART.t); c.tx = g.coach.x + rand(-FEED_DART.dx, FEED_DART.dx); c.ty = clamp(g.coach.y + rand(-FEED_DART.up, FEED_DART.down), FEED_DART.edge, SAND_Y - FEED_DART.edge); c.st = 'return'; c.rs = FEED_DART.v;
+          c.feed = randIn(FEED_DART.t); c.tx = g.coach.x + rand(-FEED_DART.dx, FEED_DART.dx); c.ty = clamp(g.coach.y + rand(-FEED_DART.up, FEED_DART.down), FEED_DART.edge, bottomY(g.seed) - FEED_DART.edge); c.st = 'return'; c.rs = FEED_DART.v;
           break;
         }
         const [px, py] = restsHere(s) ? [0, 0] : sway(g.blasts, c.home.x, c.home.y, 0, g.time, c.hw);   // 位置每一拍從 home 重算：加上到現在一共被水帶開多少（水平靜就是 0）
@@ -373,7 +384,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       if (tryMove(g, c, c.x + cr.vx * dt, cr.by + wob, dt)) { if (Math.abs(c.y - (cr.by + wob)) > 0.01) cr.by += c.y - y0; }
       else cr.vx = -cr.vx;   // 繞不過去就掉頭
       if (g.seed < 0) {   // 岸潛的斜坡：前面的水容不下牠常出現的深度、或放不下牠的身體，就掉頭往深處游
-        const dl = depthBand(s)[0], need = Math.max(dl + terrainBox(c)[1] + SHORE_TURN.pad, SURFACE_Y + bodyRoom(c));
+        const dl = depthBand(g, s)[0], need = Math.max(dl + terrainBox(c)[1] + SHORE_TURN.pad, SURFACE_Y + bodyRoom(c));
         const here = sandY(g.seed, c.x), ahead = sandY(g.seed, c.x + Math.sign(cr.vx) * SHORE_TURN.ahead);
         if (ahead < here && ahead < need) cr.vx = -cr.vx;
         if (c.y < dl) cr.by += SHORE_TURN.sink * dt;   // 已經比常出現的深度淺：慢慢游回去
@@ -433,7 +444,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
       }
       break;
     case 'charge': {
-      const A = s.attack!, d = g.divers.get(c.who), nx = c.x + c.vx * dt, ny = clamp(c.y + c.vy * dt, topY(c), SAND_Y - BITE_PAD);
+      const A = s.attack!, d = g.divers.get(c.who), nx = c.x + c.vx * dt, ny = clamp(c.y + c.vy * dt, topY(c), bottomY(g.seed) - BITE_PAD);
       c.t -= dt;
       if (solidAt(g.seed, nx, ny, ...terrainBox(c))) c.t = 0; else { c.x = nx; c.y = ny; }   // 撞到地形就停
       if (d && !c.bit && Math.abs(d.x - c.x) < c.hw + BITE_PAD && Math.abs(d.y - c.y) < c.hh + BITE_PAD) { c.bit = true; d.rt = 0; hurt(g, d, A.cost, A.text, STUN_T); }
@@ -452,7 +463,7 @@ function stepOne(g: Game, c: Creature, s: Species, dt: number, divers: Diver[], 
     case 'ride': {    // 貼在宿主肚子下
       const h = g.cr.find(q => q.id === c.target);
       if (!h || h.dead || h.st === 'hide') { c.ccd = 2; calm(g, c); break; }
-      const tx = h.x + Math.sin(c.ph) * h.hw * RIDE_AT, ty = Math.max(Math.min(h.y + Math.min(h.hh, BODY_CAP.ride) + RIDE_GAP, SAND_Y - 2 * SEA_FLOOR_GAP), topY(c) - RIDE_GAP), m = Math.hypot(tx - c.x, ty - c.y);
+      const tx = h.x + Math.sin(c.ph) * h.hw * RIDE_AT, ty = Math.max(Math.min(h.y + Math.min(h.hh, BODY_CAP.ride) + RIDE_GAP, bottomY(g.seed) - 2 * SEA_FLOOR_GAP), topY(c) - RIDE_GAP), m = Math.hypot(tx - c.x, ty - c.y);
       c.vx = h.vx || (h.cruise ? h.cruise.vx : 0);
       if (m > RIDE_NEAR) { c.vx = (tx - c.x) / m * RIDE_V; if (!tryMove(g, c, c.x + c.vx * dt, c.y + (ty - c.y) / m * RIDE_V * dt, dt)) { c.ccd = 3; calm(g, c); } }   // 還沒貼上：快速游過去
       else if (!solidAt(g.seed, tx, ty, ...terrainBox(c))) { c.x = tx; c.y = ty; }   // 宿主貼著礁石時不跟進石頭裡
