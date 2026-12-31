@@ -31,7 +31,7 @@ function mushroom(x: number, y: number): void {
   // 傘蓋前緣：中間往上收、兩邊垂下來，邊緣是一瓣一瓣的
   const hem = (u: number): number => { const c = (u - 52) / 50; return 71 - 13 * Math.abs(c) ** 1.6 - 5 * Math.abs(Math.sin(u * 0.21 + 0.6)) - 3 * noise(Math.round(u * k), 0, 5, 83); };
   for (let j = -6; j <= top * k; j++) {
-    const h = Math.max(0, j / k), a = edgeAt(M.left, h) + (noise(j, 0, 5, 84) - 0.5) * 2.6, b = edgeAt(M.right, h) + (noise(j, 9, 5, 85) - 0.5) * 2.6;
+    const h = Math.max(0, j / k), a = edgeAt(M.left, h) - noise(j, 0, 5, 84) * 2, b = edgeAt(M.right, h) + noise(j, 9, 5, 85) * 2;
     for (let i = Math.round(a * k); i <= b * k; i++) {
       const u = i / k, px = x + i, py = y - j, H0 = hem(u), side = Math.min(u - a, b - u);
       if (j < 0 && noise(px, 0, 7, 86) * 7 < -j) continue;
@@ -51,7 +51,7 @@ function mushroom(x: number, y: number): void {
   }
   const dt = M.domeL[0][0];
   for (let j = -5; j <= dt * k; j++) {
-    const h = Math.max(0, j / k), a = edgeAt(M.domeL, h) + (noise(j, 0, 5, 91) - 0.5) * 2, b = edgeAt(M.domeR, h) + (noise(j, 5, 5, 92) - 0.5) * 2;
+    const h = Math.max(0, j / k), a = edgeAt(M.domeL, h) - noise(j, 0, 5, 91) * 1.6, b = edgeAt(M.domeR, h) + noise(j, 5, 5, 92) * 1.6;
     for (let i = Math.round(a * k); i <= b * k; i++) { const u = i / k, px = x + i, py = y - j, e = 7 + 3 * Math.abs(Math.sin(u * 0.3)) + (u < 118 ? (118 - u) * 0.5 : 0); if (j < 0 && noise(px, 0, 7, 86) * 6 < -j) continue; tone(px, py, h > e ? (h - e < 1 ? 0.6 : 2.6 - (h - e) / dt * 2 + lump(px, py)) : 5.2 + (e - h) * 0.12 + lump(px, py) * 0.5); }
   }
   for (const [u, h, s, n] of [[24, 84, 6, 0], [47, 94, 7, 1], [70, 91, 6, 2], [90, 76, 6, 3], [14, 74, 5, 4], [97, 62, 5, 5]]) if (n % 2) brain(x + u * k, y - h * k + 3, s, pick(n, [CO.teal, CO.purple, CO.green])); else soft(x + u * k, y - h * k + 3, s, pick(n + 2, SMALL));   // 上面和邊上零星長的

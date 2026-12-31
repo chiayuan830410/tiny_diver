@@ -83,7 +83,11 @@ export function edgeAt(e: number[][], h: number): number {
   for (let i = 0; i + 1 < e.length; i++) { const [a, p] = e[i], [b, q] = e[i + 1]; if (h <= a && h >= b) return p + (q - p) * (a - h) / (a - b || 1); }
   return h > e[0][0] ? e[0][1] : e[e.length - 1][1];
 }
-const bands = (l: number[][], r: number[][], step: number): number[][] => Array.from({ length: Math.ceil(l[0][0] / step) }, (_, i) => { const m = Math.min(l[0][0], (i + 0.5) * step); return [edgeAt(l, m), -Math.min(l[0][0], (i + 1) * step), edgeAt(r, m), -i * step]; });
+/** 把外形切成一層一層的方塊：每一層取比較窄的那一邊，方塊才不會超出畫的圖 */
+const bands = (l: number[][], r: number[][], step: number): number[][] => Array.from({ length: Math.ceil(l[0][0] / step) }, (_, i) => {
+  const lo = i * step, hi = Math.min(l[0][0], lo + step);
+  return [Math.max(edgeAt(l, lo), edgeAt(l, hi)), -hi, Math.min(edgeAt(r, lo), edgeAt(r, hi)), -lo];
+});
 /** 實心的部分。每一塊是 [左, 上, 右, 下]，以地形左邊和沙地為原點（上方是負的）。沒被蓋住的地方就是洞 */
 export const LM_SOLID: Record<LandmarkType, number[][]> = {
   rocks: [[6, -16, 120, 0], [2, -10, 124, 0], [22, -58, 104, -30], [28, -62, 94, -58], [18, -52, 108, -34]].map(px),                                   // 上下兩層石頭，中間夾一條橫向的洞
