@@ -38,9 +38,15 @@ jobs:
         run: npm test
 
   browser:
-    name: browser
+    # 瀏覽器測試最久（一台跑完約 10 分鐘），切成 3 份各用一台機器同時跑；怎麼切在 test/e2e.ts（--shard）
+    name: browser (${{ matrix.shard }}/3)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
+    strategy:
+      # 一份失敗，其他兩份照樣跑完：一次看得到全部壞在哪
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -55,7 +61,7 @@ jobs:
 
       - name: Browser test (e2e)
         id: e2e
-        run: npm run e2e
+        run: npm run e2e -- --shard=${{ matrix.shard }}/3
         env:
           # GitHub 的 ubuntu 映像檔內建 Chrome，裝在這裡
           CHROME: /usr/bin/google-chrome
@@ -65,7 +71,8 @@ jobs:
         if: failure() && steps.e2e.outcome == 'failure'
         uses: actions/upload-artifact@v7
         with:
-          name: e2e-screenshots
+          # 三份各傳各的，名字一樣會互相蓋掉
+          name: e2e-screenshots-${{ matrix.shard }}
           path: /tmp/e2e_*.png
           if-no-files-found: ignore
           retention-days: 7
