@@ -5,7 +5,7 @@ import { feature, floorY, gh, sandY, seaH } from '../terrain.js';
 
 type RGB = [number, number, number];
 export const rgb = (h: string): RGB => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)) as RGB;
-export const blend = (a: RGB, b: RGB, t: number): RGB => a.map((v, i) => Math.round(v + (b[i] - v) * t)) as RGB;
+export const blend = (a: RGB, b: RGB, t: number): RGB => [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)];   // 畫一張圖要叫幾十萬次，不用 map
 const mod = (n: number, m: number): number => ((n % m) + m) % m;   // 位置和種子都可能是負的
 const toCell = (px: number): number => Math.floor(px / C + 0.5);   // 這個高度的表面，最上面是第幾列格子（格子的中心在表面下才算）
 
@@ -106,6 +106,7 @@ const WHITE_SAND = ['#ffffff', '#f7efda', '#e9ddc0', '#dfd2b2', '#d6c8a6', '#cfc
 const PALETTES = {
   plain: PLAIN,
   shilang: { sea: ramp('#58cdea', '#2f9fd8', '#1c70b4', '#0f4685'), sand: WHITE_SAND, far: [0.16, 0.12] },
+  lavender: { sea: ramp('#7fe4ec', '#4cc6e0', '#2b93c6', '#1a65a0'), sand: WHITE_SAND, far: [0.14, 0] },   // 淺而清的藍綠色（遠處的珊瑚在 lavender.ts 畫）
   badai: { sea: ramp('#4cb8ec', '#2787d2', '#175fac', '#0e4186', '#0a3068', '#08264f'), sand: WHITE_SAND, far: [0.16, 0.1] },
 };
 /** 換一局時叫一次：海和沙地換成那個潛點的顏色 */

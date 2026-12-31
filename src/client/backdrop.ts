@@ -3,7 +3,8 @@
 import { ART_CELL as C, SEA_ART, TILE_CELLS as T, TILE_KEEP } from '../rules.js';
 import { ctx as screen } from './view.js';
 import { cellHash, paintSea, paintGround, paintWaves, GROUND_COLORS, SEA_COLORS, WAVE, setPalette } from './seascape.js';
-import { isBadai, isShilang } from '../terrain.js';
+import { isBadai, isLavender, isShilang } from '../terrain.js';
+import { drawFarField } from './lavender.js';
 import { Swell } from './swell.js';
 import { DriftSpeck, stepDrift } from './drift.js';
 
@@ -33,7 +34,7 @@ let dive = '', waves: HTMLCanvasElement;   // 這些小塊是哪一局的
 function useDive(seed: number, night: boolean): void {
   const k = seed + (night ? 'n' : 'd');
   if (k === dive) return;
-  dive = k; setPalette(isShilang(seed) ? 'shilang' : isBadai(seed) ? 'badai' : 'plain'); for (const L of [sea, ground]) { L.tiles.clear(); L.at = ''; }
+  dive = k; setPalette(isShilang(seed) ? 'shilang' : isLavender(seed) ? 'lavender' : isBadai(seed) ? 'badai' : 'plain'); for (const L of [sea, ground]) { L.tiles.clear(); L.at = ''; }
   waves = toCanvas(paintWaves(night), WAVE.w, WAVE.h);
 }
 function tile(L: Layer, seed: number, night: boolean, tx: number, ty: number): Tile {
@@ -104,6 +105,7 @@ export function drawBackdrop(seed: number, night: boolean, camX: number, camY: n
   drawLayer(sea, seed, night, cx, cy);
   if (cy < WAVE.h + (swell?.low ?? 0)) drawSurface(cx, cy, night, t, swell);
   if (u) drawDrift(seed, u, cx, cy, t, dt, swell?.low ?? 0); else { adrift = []; drawSpecks(cx, cy, t, swell?.low ?? 0); }
+  if (isLavender(seed)) drawFarField(ctx, cx, cy, w);   // 在礁石和石塊後面、海的前面
   drawLayer(ground, seed, night, cx, cy);
   screen.imageSmoothingEnabled = false;
   screen.drawImage(layer, cx * C - camX, cy * C - camY, w * C, h * C);

@@ -47,6 +47,8 @@ export const SHILANG = { chance: 1 / 3, seed: 1_000_000, floor: o(108), slope: o
 /** 船潛的另一張地圖：蘭嶼八代灣沈船（規格 3a「蘭嶼八代灣沈船」）。chance：船潛裡有幾成是它；seed：種子比它大的就是八代灣；floor：沙地的水深（像素，40 公尺）；
  *  slow：教練在船艙裡的游速是平常的幾倍；focus：離下水點這麼近（像素，整艘船加一點）的時候教練不離開路線去看生物；big：半個身長這麼多像素以上的不進船艙；clear：大型的從甲板上面多高的地方過（像素） */
 export const BADAI = { chance: 1 / 5, seed: 1_000_000, floor: o(376), slow: 0.7, focus: o(960), big: o(8), clear: o(8) };
+/** 澎湖東嶼坪（船潛，規格 3a「澎湖東嶼坪」）。chance：船潛裡有幾成是它；seed：種子比它大的就是這裡；floor：沙溝的深度（10 公尺）；head：安全停留時離腳下的珊瑚至少多高（珊瑚頂只有 4、5 公尺深，停在 5 公尺會卡進去） */
+export const LAVENDER = { chance: 1 / 5, seed: 2_000_000, floor: o(94), head: o(12) };
 /** 石朗走在木棧道上時鏡頭抬高，人才不會被上面的資訊列蓋住。from：身體比這個高度（像素，水面是 0）高就開始抬；over：再高多少抬到底；up：最多抬幾像素；part：也不超過畫面高度的幾成 */
 export const WALK_CAM = { from: 40, over: 146, up: 260, part: 0.2 };
 export const SHORE_DEPTH_M: [number, number] = [8, 18];   // 岸潛：每一局最深處的水深（公尺）在這個範圍裡抽一個（2026-12-24 Ken：淺一點，淺水的生物才有機會出現）
@@ -427,7 +429,7 @@ export const LOOKS = ['short', 'hood', 'long', 'pony'] as const;
 export type Look = (typeof LOOKS)[number];
 /** 收到的、記在裝置裡的不一定是認得的造型 */
 export const asLook = (v: unknown): Look => LOOKS.find(k => k === v) ?? LOOKS[0];
-export const NET_PROTO = 5;                   // 連線的版本：訊息改到新舊版不能在同一間玩的時候加 1（規格 1「新舊版本」）
+export const NET_PROTO = 6;                   // 連線的版本：訊息改到新舊版不能在同一間玩的時候加 1（規格 1「新舊版本」）
 export const HOST_WAIT_MS = 2000;             // 房主不見之後，潛水中和倒數中再等他幾毫秒，還是沒有就回主選單
 export const HOST_CHECK_MS = 250;             // 每幾毫秒看一次房主有沒有消息
 export const AWAKE_MAX_MS = 1000;             // 算「多久沒消息」時，兩次看之間最多算幾毫秒：自己整台停住的那一段不算在別人頭上
