@@ -89,6 +89,8 @@ export function pipe(pts: [number, number, number][], p: RGB[]): void {
 }
 
 export type Sprite = { c: HTMLCanvasElement; x: number; y: number };
+/** 把正在畫的這張圖裡，每一直行太高的部分擦掉。top(x)：這一行從第幾列開始留 */
+export function clearAbove(top: (x: number) => number): void { for (let i = 0; i < BW; i++) for (let j = Math.min(BH, Math.floor(top(i + X0)) - Y0) - 1; j >= 0; j--) B.d[(j * BW + i) * 4 + 3] = 0; }
 /** 開一張小畫布，照世界的格子座標畫；x、y：左上角在第幾格 */
 export function sprite(x: number, y: number, w: number, h: number, paint: () => void): Sprite {
   X0 = Math.floor(x); Y0 = Math.floor(y); BW = Math.ceil(w); BH = Math.ceil(h); Y1 = Y0 + BH; B = mk(); haze = null; paint();
