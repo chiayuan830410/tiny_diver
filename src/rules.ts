@@ -39,8 +39,11 @@ export const VIEW_MAX_H = WORLD_H + CAM.sky;      // 畫面最高看到多少（
 // ---- 岸潛（種子是負數的那一局）：岸邊 → 斜坡下到 30 公尺 → 平底 → 斜坡回到另一處岸邊
 export const SHORE_SLOPE = o(900);                           // 岸潛：從岸邊下到這一局最深處的斜坡水平長度（像素）；之後是一直延伸的平底
 /** 岸潛的另一張地圖：綠島石朗（規格 3b「綠島石朗」）。chance：岸潛裡有幾成是它；seed：種子比 -seed 還小的就是石朗；floor：平底的水深；slope：斜坡的水平長度；
- *  pier、mailbox：沉城和海馬郵筒的左邊離岸多遠；landSlope、landTop：岸上礁石灘的坡度、最高多高；queue：大家在木棧道上排隊的位置比沙灘的往岸上退多少（都是像素）；bat：幾成的局愛心旁有燕魚（牠平常只在沉船旁，石朗沒有沉船；跟沙灘那張遇到的機會差不多） */
-export const SHILANG = { chance: 1 / 3, seed: 1_000_000, floor: o(108), slope: o(560), pier: o(250), mailbox: o(970), landSlope: 0.05, landTop: o(14), queue: o(112), bat: 0.33 };
+ *  pier、mailbox：沉城和海馬郵筒的左邊離岸多遠；landSlope、landTop：岸上礁石灘的坡度、最高多高；queue：大家在木棧道上排隊的位置比沙灘的往岸上退多少（都是像素）；bat：幾成的局愛心旁有燕魚（牠平常只在沉船旁，石朗沒有沉船；跟沙灘那張遇到的機會差不多）。
+ *  大香菇：drop：斜坡從哪裡開始、到哪裡下到深的那片平底；deep：那片平底的水深；mushroom：大香菇的左邊離岸多遠（都是像素）。
+ *  rush：教練過了這裡（像素）才開始算趕不趕得到；by：回頭前幾秒要到；brisk、dash：趕路時平均游多快、最快可以多快（平常速度的幾倍，扣掉回頭看的時間） */
+export const SHILANG = { chance: 1 / 3, seed: 1_000_000, floor: o(108), slope: o(560), pier: o(250), mailbox: o(970), landSlope: 0.05, landTop: o(14), queue: o(112), bat: 0.33,
+  drop: [o(2100), o(2388)], deep: o(169), mushroom: o(2409), by: 6, rush: o(800), brisk: 0.62, dash: 0.8 };
 /** 船潛的另一張地圖：蘭嶼八代灣沈船（規格 3a「蘭嶼八代灣沈船」）。chance：船潛裡有幾成是它；seed：種子比它大的就是八代灣；floor：沙地的水深（像素，40 公尺）；
  *  slow：教練在船艙裡的游速是平常的幾倍；focus：離下水點這麼近（像素，整艘船加一點）的時候教練不離開路線去看生物；big：半個身長這麼多像素以上的不進船艙；clear：大型的從甲板上面多高的地方過（像素） */
 export const BADAI = { chance: 1 / 5, seed: 1_000_000, floor: o(376), slow: 0.7, focus: o(960), big: o(8), clear: o(8) };
@@ -424,7 +427,7 @@ export const LOOKS = ['short', 'hood', 'long', 'pony'] as const;
 export type Look = (typeof LOOKS)[number];
 /** 收到的、記在裝置裡的不一定是認得的造型 */
 export const asLook = (v: unknown): Look => LOOKS.find(k => k === v) ?? LOOKS[0];
-export const NET_PROTO = 4;                   // 連線的版本：訊息改到新舊版不能在同一間玩的時候加 1（規格 1「新舊版本」）
+export const NET_PROTO = 5;                   // 連線的版本：訊息改到新舊版不能在同一間玩的時候加 1（規格 1「新舊版本」）
 export const HOST_WAIT_MS = 2000;             // 房主不見之後，潛水中和倒數中再等他幾毫秒，還是沒有就回主選單
 export const HOST_CHECK_MS = 250;             // 每幾毫秒看一次房主有沒有消息
 export const AWAKE_MAX_MS = 1000;             // 算「多久沒消息」時，兩次看之間最多算幾毫秒：自己整台停住的那一段不算在別人頭上

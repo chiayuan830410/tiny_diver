@@ -1223,7 +1223,7 @@ try {
     const { landmark, LM_SOLID } = await import('../dist/js/terrain.js?v=' + JSON.parse(fs.readFileSync(path.join(ROOT, 'js/version.json'), 'utf8')).version) as typeof import('../src/terrain.js');
     const p = await open('landmarks', { width: 1000, height: 563 }); await p.goto(URL0); await p.fill('#inName', '地形'); await p.click('#btnSolo');
     await p.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
-    const plain = ['rocks', 'reef', 'cave', 'wreck', 'plane'] as const, sites = [['船潛', 1, 1, plain], ['岸潛', -1, -1, plain], ['綠島石朗', -RULES.SHILANG.seed - 1, -1, ['pier', 'mailbox', 'rocks', 'reef', 'cave']], ['八代灣沈船', RULES.BADAI.seed + 1, 1, ['shipA', 'shipB', 'shipC', 'shipD', 'frag', 'logs']]] as const;   // 哪些大地形會在哪裡出現（規格 3a、3b、9）。八代灣外面的礁石跟石朗是同一種圖，不重複看
+    const plain = ['rocks', 'reef', 'cave', 'wreck', 'plane'] as const, sites = [['船潛', 1, 1, plain], ['岸潛', -1, -1, plain], ['綠島石朗', -RULES.SHILANG.seed - 1, -1, ['pier', 'mailbox', 'mushroom', 'rocks', 'reef', 'cave']], ['八代灣沈船', RULES.BADAI.seed + 1, 1, ['shipA', 'shipB', 'shipC', 'shipD', 'frag', 'logs']]] as const;   // 哪些大地形會在哪裡出現（規格 3a、3b、9）。八代灣外面的礁石跟石朗是同一種圖，不重複看
     for (const [where, first, step, types] of sites) for (const type of types) {
       const near = where === '八代灣沈船' ? -3 : type === 'pier' ? 0 : 1; let seed: number = first, z = near, L = landmark(seed, z);   // 沉城在最靠岸的那一段
       while (L?.type !== type) { if (++z > 8) { z = near; seed += step; } L = landmark(seed, z); }

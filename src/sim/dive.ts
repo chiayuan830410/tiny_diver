@@ -8,7 +8,7 @@ import {
 import { walkY, coachY, coachTargetY, sandY, solidAt, shoreStopX, shoreExitX } from '../terrain.js';
 import { randIn, r1, hash, clamp } from '../util.js';
 import { Game, Diver, PH, Player, Result } from './types.js';
-import { coachDist, coachGo, chasing, mustering } from './coach.js';
+import { coachDist, coachGo, chasing, mustering, hurry } from './coach.js';
 import { auto } from './follow.js';
 import { carryCoach, rideCurrent, leaveRoof } from './ride.js';
 import { dropFin } from './fin.js';
@@ -80,7 +80,7 @@ export function stepDive(g: Game, dt: number): void {
     if (chasing(g.coach)) { if (g.gw > 0 || g.ga > 0) { g.gw = 0; g.ga = 0; g.gt = randIn(GATHER_GAP); } }   // 教練在追人：不集合，正在搖的取消、重新計時
     else if (g.gw > 0) { g.gw -= dt; if (g.gw <= 0) { g.gw = 0; g.ga = GATHER_T; } }
     else if (g.ga > 0) { g.ga -= dt; if (g.ga <= 0) { g.ga = 0; g.gt = randIn(GATHER_GAP); } }
-    else if (g.air > AIR_MID + GATHER_AIR) { g.gt -= dt; if (g.gt <= 0) g.gw = GATHER_WARN; }
+    else if (g.air > AIR_MID + GATHER_AIR && !hurry(g, GATHER_WARN + GATHER_T)) { g.gt -= dt; if (g.gt <= 0) g.gw = GATHER_WARN; }
     g.tl -= dt;
     g.air = Math.max(0, AIR_MID + (AIR_START - AIR_MID) * g.tl / BOTTOM_T);   // 等教練把人抓齊的時候（tl 小於 0）照樣繼續掉
     if (g.seed < 0) g.air = SHORE_TURN_AIR + (AIR_START - SHORE_TURN_AIR) * Math.max(g.tl, 0) / SHORE_GO_T;
