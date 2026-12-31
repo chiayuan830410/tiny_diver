@@ -8,7 +8,12 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');   // build 出來的網站
 const MIME: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.map': 'application/json' };
-const peerServer = PeerServer({ port: 9100, host: '127.0.0.1', path: '/' });
+// 分片（--shard=2/3：分成 3 份裡的第 2 份）：GitHub 上幾台機器各跑一份，整個檢查才不用等最慢的這一支從頭跑完。不帶就全部跑
+const args = process.argv.slice(2), asked = /^--shard=(\d+)\/(\d+)$/.exec(args[0] ?? '');
+const [shard, shards] = asked ? [+asked[1], +asked[2]] : [1, 1];
+if (args.length > (asked ? 1 : 0) || shard < 1 || shard > shards) throw new Error('只認得 --shard=第幾份/共幾份（例如 --shard=1/3）：' + args.join(' '));
+const PORT = 9100 + 10 * (shard - 1);   // 每一份用自己的兩個 port（配對伺服器、網站）：本機幾份同時跑才不會撞
+const peerServer = PeerServer({ port: PORT, host: '127.0.0.1', path: '/' });
 /** 配對伺服器上，每個人最近一次連上來的那條線（要測「跟配對伺服器斷線」就從這裡切斷）；n：連上來幾次了 */
 const onBroker = new Map<string, { n: number; cut: () => void }>();
 peerServer.on('connection', c => { const id = c.getId(); onBroker.set(id, { n: (onBroker.get(id)?.n ?? 0) + 1, cut: () => c.getSocket()?.terminate() }); });
@@ -16,8 +21,8 @@ const web = http.createServer((q, r) => {
   let p = path.join(ROOT, decodeURIComponent(q.url!.split('?')[0]));
   if (p.endsWith('/')) p += 'index.html';
   fs.readFile(p, (e, b) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'text/plain' }); r.end(b); } });
-}).listen(9101, '127.0.0.1');
-const URL0 = 'http://127.0.0.1:9101/?ps=127.0.0.1:9100&dive=boat';   // 固定白天船潛（沒指定時船潛／岸潛、白天／夜潛各一半）
+}).listen(PORT + 1, '127.0.0.1');
+const URL0 = `http://127.0.0.1:${PORT + 1}/?ps=127.0.0.1:${PORT}&dive=boat`;   // 固定白天船潛（沒指定時船潛／岸潛、白天／夜潛各一半）
 const PH = { ENTRY: 0, BOTTOM: 1, DEPLOY: 2, STOP: 3, ASCEND: 4, BOAT: 5 };
 // 畫面大小、距離都從 rules.ts 來（build 出來的那一份）；測試裡的距離還是照上一版的像素寫，用 o() 換成現在的像素
 const RULES = await import('../dist/js/rules.js?v=' + JSON.parse(fs.readFileSync(path.join(ROOT, 'js/version.json'), 'utf8')).version) as typeof import('../src/rules.js'), o = RULES.o;   // 跟 src/sim/types.ts 一樣，階段從 0 開始
@@ -36,9 +41,27 @@ async function open(name: string, viewport: ViewportSize) {
   pg.on('response', r => { if (r.status() >= 400 && !r.url().includes('favicon')) errors.push(name + ': ' + r.status() + ' ' + r.url()); });
   return pg;
 }
+type Page = Awaited<ReturnType<typeof open>>;
 /** 停住一個網頁（像瀏覽器當掉、手機切到別的 App）；回傳的函式讓它醒來 */
 const stop = async (p: Awaited<ReturnType<typeof open>>) => { const c = await p.context().newCDPSession(p); await c.send('Debugger.enable'); await c.send('Debugger.pause'); return async () => { await c.send('Debugger.disable'); await c.detach(); }; };
-try {
+// ---- 電腦版、手機版的房間和結算都要量的（規格第 2、10 節） ----
+/** 房間：按鈕、黑板、名牌都在畫面裡，互相沒有蓋到 */
+const roomFits = (p: Page) => p.evaluate(() => {
+  const at = [...document.querySelectorAll<HTMLElement>('#roster li,#roomSign,#btnStart,#count,#btnLeave')].filter(e => e.offsetParent !== null).map(e => ({ n: e.id || e.textContent!, r: e.getBoundingClientRect() })), bad: string[] = [];
+  at.forEach(({ n, r }, i) => {
+    if (r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight) bad.push(n + ' 超出畫面');
+    for (const o of at.slice(i + 1)) if (r.left < o.r.right - 1 && o.r.left < r.right - 1 && r.top < o.r.bottom - 1 && o.r.top < r.bottom - 1) bad.push(n + ' 蓋到 ' + o.n);
+  });
+  return bad.join();
+});
+const cellOf = (k: string) => `#dex > [data-key=${k}]`;
+const more = (p: Page) => p.evaluate(() => { const e = document.getElementById('dexMore'), o = document.querySelector('#dex > .open'); if (!e || !o) return ''; const r = e.getBoundingClientRect(), g = document.getElementById('dex')!.getBoundingClientRect(); return (r.top >= o.getBoundingClientRect().bottom && r.width > g.width - 8 && r.right <= innerWidth ? '' : '位置不對 ') + e.querySelector('h4')!.textContent; });
+const chips = '#diveLog [data-key]', dexNoOf = (p: Page, name: string) => p.evaluate(n => ((window as any).__dtg.SPECIES as { name: string; parked?: boolean }[]).filter(s => !s.parked).findIndex(s => s.name === n) + 1, name);
+const card = (p: Page) => p.evaluate(() => { const e = document.getElementById('dexCard')!, r = e.getBoundingClientRect(); return e.classList.contains('hidden') ? '' : (r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && e.querySelector('canvas')!.width > 0 ? '' : '超出畫面 ') + e.textContent; });
+const wantOf = async (p: Page, i: number) => { const n = (await p.locator(chips).nth(i).textContent())!.split(' ×')[0]; return 'No.' + String(await dexNoOf(p, n)).padStart(3, '0') + n; };
+
+// ---- 兩個人同一個房間從開房玩到結算、再潛一支（規格第 1、2、8.4、10 節）：後面的每一步都接著前面留下的房間、名字、分數，拆不開 ----
+async function lobbyToResult() {
   const host = await open('host', { width: 960, height: 540 }), guest = await open('guest', { width: 740, height: 360 });
   await host.goto(URL0); await host.fill('#inName', '房主'); await host.click('#btnHost');
   await host.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
@@ -440,261 +463,264 @@ try {
   await late2.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
   await late2.close(); await guest.close();
   check('客人關掉分頁：算斷線，潛水員和位子都留著', await host.waitForFunction(() => [...__dtg.HOST.g.divers.values()].filter(d => d.off).length === 2, null, { timeout: 15000 }).then(() => true, () => false) && await host.evaluate(() => __dtg.S.roster.length) === 3);
-  // ---- 跟配對伺服器斷線（規格第 1 節）：切斷再自動連上，人都留在原本的畫面，連線不會變多 ----
-  {
-    const h = await open('brokerHost', { width: 800, height: 450 }), g = await open('brokerGuest', { width: 800, height: 450 });
-    await h.goto(URL0); await h.fill('#inName', '配對主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
-    const room = (await h.textContent('#lobbyCode'))!.trim();
-    await g.goto(URL0 + '&room=' + room); await g.fill('#inName', '配對客'); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
-    await h.waitForFunction(() => __dtg.NET.fasts.size === 1, null, { timeout: 10000 });   // 兩條通道都開好了
-    /** 切斷某個人跟配對伺服器的線，等他自己連回來 */
-    const cut = async (p: typeof h) => {
-      const id = await p.evaluate(() => __dtg.NET.peer.id as string), n = onBroker.get(id)!.n;
-      onBroker.get(id)!.cut();
-      for (let i = 0; i < 100 && onBroker.get(id)!.n === n; i++) await p.waitForTimeout(100);
-      await p.waitForFunction(() => __dtg.NET.peer?.open, null, { timeout: 5000 }); await p.waitForTimeout(500);   // 多開連線的話，這時候已經開了
-      return onBroker.get(id)!.n > n;
-    };
-    /** 這個網頁手上有幾條連線（房主對一個加入的人是 2 條） */
-    const lines = (p: typeof h) => p.evaluate(() => [...(__dtg.NET.peer._connections as Map<string, unknown[]>).values()].flat().length);
-    const back1 = await cut(h) && await cut(g);
-    check('房間裡跟配對伺服器斷線再連上：兩邊都還在房間，連線沒有變多', back1 && await h.isVisible('#btnStart') && await g.isVisible('#scrLobby') && (await h.$$('#lobbyList li')).length === 2 && await lines(h) === 2 && await lines(g) === 2, JSON.stringify([back1, await lines(h), await lines(g)]));
-    await h.click('#btnStart'); await g.waitForFunction(() => __dtg.S.on && __dtg.S.snapN > 0, null, { timeout: 9000 });
-    const t1 = await h.evaluate(() => __dtg.HOST.g.time), back2 = await cut(h);
-    check('潛水中房主跟配對伺服器斷線再連上：房主還在海裡，遊戲照走', back2 && await h.evaluate(t => __dtg.S.on && __dtg.HOST.g.time > t, t1) && !(await h.isVisible('#scrLobby')), JSON.stringify([back2, await h.evaluate(() => __dtg.S.on)]));
-    const n1 = await g.evaluate(() => __dtg.S.snapN), back3 = await cut(g);
-    check('潛水中加入的人跟配對伺服器斷線再連上：還在海裡、畫面照收，連線沒有變多', back3 && await g.evaluate(n => __dtg.S.on && __dtg.S.snapN > n, n1) && await lines(g) === 2 && await lines(h) === 2, JSON.stringify([back3, await lines(g), await lines(h)]));
-    await h.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.1; }, PH.BOAT); await h.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 });
-    const back4 = await cut(h);
-    check('看結算時房主跟配對伺服器斷線再連上：還在結算，新的人用同一個房間碼進得來', back4 && await h.isVisible('#scrResult') && !(await h.isVisible('#scrLobby')));
-    const n = await open('brokerNew', { width: 800, height: 450 }); await n.goto(URL0 + '&room=' + room); await n.fill('#inName', '後來的'); await n.click('#btnJoin');
-    check('　新的人進到房間', await n.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 }).then(() => true, () => false));
-    for (const p of [h, g, n]) await p.context().close();
+  await host.context().close();   // 房主的那一局還在跑：不關掉，後面的段落會一直被它佔著 CPU
+}
+// ---- 跟配對伺服器斷線（規格第 1 節）：切斷再自動連上，人都留在原本的畫面，連線不會變多 ----
+async function brokerReconnect() {
+  const h = await open('brokerHost', { width: 800, height: 450 }), g = await open('brokerGuest', { width: 800, height: 450 });
+  await h.goto(URL0); await h.fill('#inName', '配對主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+  const room = (await h.textContent('#lobbyCode'))!.trim();
+  await g.goto(URL0 + '&room=' + room); await g.fill('#inName', '配對客'); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+  await h.waitForFunction(() => __dtg.NET.fasts.size === 1, null, { timeout: 10000 });   // 兩條通道都開好了
+  /** 切斷某個人跟配對伺服器的線，等他自己連回來 */
+  const cut = async (p: typeof h) => {
+    const id = await p.evaluate(() => __dtg.NET.peer.id as string), n = onBroker.get(id)!.n;
+    onBroker.get(id)!.cut();
+    for (let i = 0; i < 100 && onBroker.get(id)!.n === n; i++) await p.waitForTimeout(100);
+    await p.waitForFunction(() => __dtg.NET.peer?.open, null, { timeout: 5000 }); await p.waitForTimeout(500);   // 多開連線的話，這時候已經開了
+    return onBroker.get(id)!.n > n;
+  };
+  /** 這個網頁手上有幾條連線（房主對一個加入的人是 2 條） */
+  const lines = (p: typeof h) => p.evaluate(() => [...(__dtg.NET.peer._connections as Map<string, unknown[]>).values()].flat().length);
+  const back1 = await cut(h) && await cut(g);
+  check('房間裡跟配對伺服器斷線再連上：兩邊都還在房間，連線沒有變多', back1 && await h.isVisible('#btnStart') && await g.isVisible('#scrLobby') && (await h.$$('#lobbyList li')).length === 2 && await lines(h) === 2 && await lines(g) === 2, JSON.stringify([back1, await lines(h), await lines(g)]));
+  await h.click('#btnStart'); await g.waitForFunction(() => __dtg.S.on && __dtg.S.snapN > 0, null, { timeout: 9000 });
+  const t1 = await h.evaluate(() => __dtg.HOST.g.time), back2 = await cut(h);
+  check('潛水中房主跟配對伺服器斷線再連上：房主還在海裡，遊戲照走', back2 && await h.evaluate(t => __dtg.S.on && __dtg.HOST.g.time > t, t1) && !(await h.isVisible('#scrLobby')), JSON.stringify([back2, await h.evaluate(() => __dtg.S.on)]));
+  const n1 = await g.evaluate(() => __dtg.S.snapN), back3 = await cut(g);
+  check('潛水中加入的人跟配對伺服器斷線再連上：還在海裡、畫面照收，連線沒有變多', back3 && await g.evaluate(n => __dtg.S.on && __dtg.S.snapN > n, n1) && await lines(g) === 2 && await lines(h) === 2, JSON.stringify([back3, await lines(g), await lines(h)]));
+  await h.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.1; }, PH.BOAT); await h.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 });
+  const back4 = await cut(h);
+  check('看結算時房主跟配對伺服器斷線再連上：還在結算，新的人用同一個房間碼進得來', back4 && await h.isVisible('#scrResult') && !(await h.isVisible('#scrLobby')));
+  const n = await open('brokerNew', { width: 800, height: 450 }); await n.goto(URL0 + '&room=' + room); await n.fill('#inName', '後來的'); await n.click('#btnJoin');
+  check('　新的人進到房間', await n.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 }).then(() => true, () => false));
+  for (const p of [h, g, n]) await p.context().close();
+}
+// ---- 加入的人按著方向時斷線（規格第 1 節）：潛水員停下來，不會照最後按的方向一直游 ----
+async function guestGoneWhileSwimming() {
+  const h = await open('driftHost', { width: 800, height: 450 }), g = await open('driftGuest', { width: 800, height: 450 });
+  await h.goto(URL0); await h.fill('#inName', '停主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+  await g.goto(URL0 + '&room=' + (await h.textContent('#lobbyCode'))!.trim()); await g.fill('#inName', '停客'); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+  await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
+  await h.click('#btnStart'); await g.waitForFunction(() => __dtg.S.on && __dtg.S.snapN > 0, null, { timeout: 9000 });
+  const gone = await g.evaluate(() => __dtg.S.myId);
+  await h.evaluate(([id, BOTTOM]) => { const g = __dtg.HOST.g, d = g.divers.get(id)!, o = __dtg.rules.o; g.ph = BOTTOM; g.noSpawn = true; g.cr.length = 0; g.gt = 1e9; g.coach.stop = g.coach.timer = 1e9; d.lock = 0; d.x = 0; d.y = o(30); }, [gone, PH.BOTTOM] as [string, number]);   // 水面下 3 公尺：一路往右都沒有東西擋
+  await g.waitForFunction(id => __dtg.S.divers.get(id)!.state === 0, gone, { timeout: 5000 });
+  await g.keyboard.down('KeyD'); await h.waitForFunction(([id, x]) => __dtg.HOST.g.divers.get(id)!.x > x, [gone, o(40)] as [string, number], { timeout: 10000 });
+  const wake = await stop(g);
+  const xs = await h.evaluate(id => new Promise<number[]>(done => { const g = __dtg.HOST.g, d = g.divers.get(id)!, t0 = g.time, xs: number[] = []; const look = (): void => { if (g.time - t0 >= xs.length / 2) xs.push(Math.round(d.x)); if (xs.length > 5) done(xs); else setTimeout(look, 5); }; look(); }), gone);   // 從停住起每半秒（遊戲時間）在哪
+  check('加入的人按著方向時斷線：最多再游 1 秒多就停下來', xs[3] - xs[0] < RULES.DIVER_SPEED * 1.6 && xs[5] === xs[3], JSON.stringify(xs));
+  await wake(); await h.context().close(); await g.context().close();
+}
+// ---- 岸上的東西站在沙面上（規格 3b「岸上的畫面」）：每一樣的腳邊、緊貼沙面的地方要是它自己的顏色，懸空的話會是天空 ----
+async function beachProps() {
+  const { sandY } = await import('../dist/js/terrain.js?v=' + JSON.parse(fs.readFileSync(path.join(ROOT, 'js/version.json'), 'utf8')).version) as typeof import('../src/terrain.js');
+  const p = await open('beach', { width: 1000, height: 563 }); await p.goto(URL0.replace('dive=boat', 'dive=shore')); await p.fill('#inName', '沙灘'); await p.click('#btnSolo');
+  await p.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
+  const feet: [name: string, x: number, col: string][] = [['樹叢', -152, '#1f9d57'], ['椰子樹', -130, '#8a5a2b'], ['衝浪板', -116, '#ffa64d'], ['小屋', -69, '#c58b4e'], ['潛水旗', -64, '#8a5a2b'],
+    ['氣瓶 1', -56, '#ffd400'], ['氣瓶 2', -52, '#c9ced6'], ['氣瓶 3', -48, '#ffd400'], ['海灘傘', -46, '#f5f5f5'], ['海邊的椰子樹', -22, '#8a5a2b'], ['海邊的樹叢', -6, '#1f9d57']];   // x：最右邊那一行（上一版的像素）
+  for (const [seed, slope] of [[-95, '最陡'], [-703, '最緩']] as const) {   // 最深約 18 公尺和 8 公尺的兩局
+    await p.evaluate(seed => { const g = __dtg.HOST.g; g.seed = seed; for (const d of g.divers.values()) d.lock = 1e9; g.pt = 1e3; }, seed);   // 人一直站在沙灘上等；教練已經下水了，不會剛好走過椰子樹前面
+    await p.waitForFunction(seed => __dtg.S.seed === seed && __dtg.S.divers.get(__dtg.S.myId)!.rx < 0 && __dtg.S.coach.rx > 300, seed, { timeout: 5000 });
+    await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    const pts = feet.map(([name, x, col]) => ({ name, col, x: o(x + 0.5), y: sandY(seed, o(x + 1)) - o(2) }));   // 沙面上面第二格（毛巾只有一格高，不會蓋到）
+    const wrong = await p.evaluate(pts => {
+      const { view } = __dtg, c = document.getElementById('cv') as HTMLCanvasElement, k = view.res;
+      return pts.map(q => ({ ...q, got: '#' + [...c.getContext('2d')!.getImageData(Math.floor((q.x - view.camX) * k), Math.floor((q.y - view.camY) * k), 1, 1).data].slice(0, 3).map(v => v.toString(16).padStart(2, '0')).join('') })).filter(q => q.got !== q.col).map(q => q.name + ' ' + q.got);
+    }, pts);
+    check(`岸上的東西都站在沙面上（${slope}的沙灘）`, !wrong.length, wrong.join('、'));
   }
-  // ---- 加入的人按著方向時斷線（規格第 1 節）：潛水員停下來，不會照最後按的方向一直游 ----
-  {
-    const h = await open('driftHost', { width: 800, height: 450 }), g = await open('driftGuest', { width: 800, height: 450 });
-    await h.goto(URL0); await h.fill('#inName', '停主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
-    await g.goto(URL0 + '&room=' + (await h.textContent('#lobbyCode'))!.trim()); await g.fill('#inName', '停客'); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
-    await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
-    await h.click('#btnStart'); await g.waitForFunction(() => __dtg.S.on && __dtg.S.snapN > 0, null, { timeout: 9000 });
-    const gone = await g.evaluate(() => __dtg.S.myId);
-    await h.evaluate(([id, BOTTOM]) => { const g = __dtg.HOST.g, d = g.divers.get(id)!, o = __dtg.rules.o; g.ph = BOTTOM; g.noSpawn = true; g.cr.length = 0; g.gt = 1e9; g.coach.stop = g.coach.timer = 1e9; d.lock = 0; d.x = 0; d.y = o(30); }, [gone, PH.BOTTOM] as [string, number]);   // 水面下 3 公尺：一路往右都沒有東西擋
-    await g.waitForFunction(id => __dtg.S.divers.get(id)!.state === 0, gone, { timeout: 5000 });
-    await g.keyboard.down('KeyD'); await h.waitForFunction(([id, x]) => __dtg.HOST.g.divers.get(id)!.x > x, [gone, o(40)] as [string, number], { timeout: 10000 });
-    const wake = await stop(g);
-    const xs = await h.evaluate(id => new Promise<number[]>(done => { const g = __dtg.HOST.g, d = g.divers.get(id)!, t0 = g.time, xs: number[] = []; const look = (): void => { if (g.time - t0 >= xs.length / 2) xs.push(Math.round(d.x)); if (xs.length > 5) done(xs); else setTimeout(look, 5); }; look(); }), gone);   // 從停住起每半秒（遊戲時間）在哪
-    check('加入的人按著方向時斷線：最多再游 1 秒多就停下來', xs[3] - xs[0] < RULES.DIVER_SPEED * 1.6 && xs[5] === xs[3], JSON.stringify(xs));
-    await wake(); await h.context().close(); await g.context().close();
+  // 單機的再潛一支（規格第 10 節「再玩」）：不回房間，直接開下一局
+  await p.evaluate(() => { __dtg.HOST.g.over = true; }); await p.waitForSelector('#scrResult:not(.hidden)', { timeout: 20000 }); await p.click('#btnAgain');
+  check('單機的再潛一支：直接下水，不回房間', await p.evaluate(() => __dtg.S.on && !!__dtg.HOST.g && __dtg.S.cd === 0) && !(await p.isVisible('#scrLobby')));
+  await p.context().close();
+}
+// ---- 綠島石朗（規格 3b）：從木棧道下水、上岸也回到木棧道；房主和客人算出來的地形一樣；換回別的潛點顏色要換回來 ----
+async function shilang() {
+  const url = URL0.replace('dive=boat', 'dive=shilang'), h = await open('shilangHost', { width: 1000, height: 563 }), g = await open('shilangGuest', { width: 390, height: 844 });
+  await h.goto(url); await h.fill('#inName', '石主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+  await g.goto(url + '&room=' + (await h.textContent('#lobbyCode'))!.trim()); await g.fill('#inName', '石客'); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+  await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 }); await h.click('#btnStart');
+  for (const [who, p] of [['房主', h], ['客人', g]] as const) {
+    await p.waitForFunction(() => window.__dtg.S.on && __dtg.S.divers.size === 2 && !__dtg.S.fresh, null, { timeout: 15000 });
+    const r = await p.evaluate(() => { const { S, terrain: T } = __dtg, d = S.divers.get(S.myId)!; return { site: T.isShilang(S.seed), lm: T.landmark(S.seed, 2)?.type, above: T.sandY(S.seed, d.x) - T.walkY(S.seed, d.x), txt: document.body.innerText.includes('綠島石朗：從木棧道走進水裡') }; });
+    check(`綠島石朗，${who}的畫面：站在木棧道上準備下水，提示寫出潛點`, r.site && r.lm === 'mailbox' && r.above > 0 && r.txt, JSON.stringify(r));
+    await p.screenshot({ path: `/tmp/e2e_shilang_${who === '房主' ? 'host' : 'guest'}.png` });
   }
-  // ---- 岸上的東西站在沙面上（規格 3b「岸上的畫面」）：每一樣的腳邊、緊貼沙面的地方要是它自己的顏色，懸空的話會是天空 ----
-  {
-    const { sandY } = await import('../dist/js/terrain.js?v=' + JSON.parse(fs.readFileSync(path.join(ROOT, 'js/version.json'), 'utf8')).version) as typeof import('../src/terrain.js');
-    const p = await open('beach', { width: 1000, height: 563 }); await p.goto(URL0.replace('dive=boat', 'dive=shore')); await p.fill('#inName', '沙灘'); await p.click('#btnSolo');
-    await p.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
-    const feet: [name: string, x: number, col: string][] = [['樹叢', -152, '#1f9d57'], ['椰子樹', -130, '#8a5a2b'], ['衝浪板', -116, '#ffa64d'], ['小屋', -69, '#c58b4e'], ['潛水旗', -64, '#8a5a2b'],
-      ['氣瓶 1', -56, '#ffd400'], ['氣瓶 2', -52, '#c9ced6'], ['氣瓶 3', -48, '#ffd400'], ['海灘傘', -46, '#f5f5f5'], ['海邊的椰子樹', -22, '#8a5a2b'], ['海邊的樹叢', -6, '#1f9d57']];   // x：最右邊那一行（上一版的像素）
-    for (const [seed, slope] of [[-95, '最陡'], [-703, '最緩']] as const) {   // 最深約 18 公尺和 8 公尺的兩局
-      await p.evaluate(seed => { const g = __dtg.HOST.g; g.seed = seed; for (const d of g.divers.values()) d.lock = 1e9; g.pt = 1e3; }, seed);   // 人一直站在沙灘上等；教練已經下水了，不會剛好走過椰子樹前面
-      await p.waitForFunction(seed => __dtg.S.seed === seed && __dtg.S.divers.get(__dtg.S.myId)!.rx < 0 && __dtg.S.coach.rx > 300, seed, { timeout: 5000 });
-      await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
-      const pts = feet.map(([name, x, col]) => ({ name, col, x: o(x + 0.5), y: sandY(seed, o(x + 1)) - o(2) }));   // 沙面上面第二格（毛巾只有一格高，不會蓋到）
-      const wrong = await p.evaluate(pts => {
-        const { view } = __dtg, c = document.getElementById('cv') as HTMLCanvasElement, k = view.res;
-        return pts.map(q => ({ ...q, got: '#' + [...c.getContext('2d')!.getImageData(Math.floor((q.x - view.camX) * k), Math.floor((q.y - view.camY) * k), 1, 1).data].slice(0, 3).map(v => v.toString(16).padStart(2, '0')).join('') })).filter(q => q.got !== q.col).map(q => q.name + ' ' + q.got);
-      }, pts);
-      check(`岸上的東西都站在沙面上（${slope}的沙灘）`, !wrong.length, wrong.join('、'));
-    }
-    // 單機的再潛一支（規格第 10 節「再玩」）：不回房間，直接開下一局
-    await p.evaluate(() => { __dtg.HOST.g.over = true; }); await p.waitForSelector('#scrResult:not(.hidden)', { timeout: 20000 }); await p.click('#btnAgain');
-    check('單機的再潛一支：直接下水，不回房間', await p.evaluate(() => __dtg.S.on && !!__dtg.HOST.g && __dtg.S.cd === 0) && !(await p.isVisible('#scrLobby')));
-    await p.context().close();
+  const sea = (p: typeof h) => p.evaluate(() => { const { view } = __dtg, c = document.getElementById('cv') as HTMLCanvasElement; return [...c.getContext('2d')!.getImageData(c.width - 4, Math.min(c.height - 1, Math.floor((60 - view.camY) * view.res)), 1, 1).data].slice(0, 3); });
+  await h.waitForFunction(() => __dtg.HOST.g.ph === 1, null, { timeout: 30000 }); await h.waitForTimeout(300);
+  const here = await sea(h);
+  await h.evaluate(() => { __dtg.HOST.g.over = true; });
+  for (const [who, p] of [['房主', h], ['客人', g]] as const) { await p.waitForFunction(() => __dtg.RES.on, null, { timeout: 8000 }); await p.waitForTimeout(400); await p.screenshot({ path: `/tmp/e2e_shilang_home_${who === '房主' ? 'host' : 'guest'}.png` }); await p.waitForSelector('#scrResult:not(.hidden)', { timeout: 20000 }); }
+  check('綠島石朗的潛水日誌寫出潛點', (await h.evaluate(() => document.getElementById('scrResult')!.textContent!)).includes('綠島石朗'));
+  await g.context().close(); await h.context().close();
+  const b = await open('beachAfter', { width: 1000, height: 563 }); await b.goto(url); await b.fill('#inName', '換'); await b.click('#btnSolo'); await b.waitForFunction(() => window.__dtg.S.on && !__dtg.S.fresh, null, { timeout: 9000 });
+  const put = async (seed: number) => { await b.evaluate(seed => { const g = __dtg.HOST.g, d = [...g.divers.values()][0]; g.seed = seed; g.noSpawn = true; g.ph = 1; d.lock = 0; d.x = 1500; d.y = 60; g.coach.x = 1500; g.coach.y = 60; }, seed); await b.waitForFunction(seed => __dtg.S.seed === seed, seed, { timeout: 5000 }); await b.waitForTimeout(400); return sea(b); };
+  const clear = await put(-1000095), plain = await put(-95), again = await put(-1000095), far = (x: number[], y: number[]) => Math.max(...x.map((v, i) => Math.abs(v - y[i])));
+  check('石朗的海水比較清，換到別的潛點顏色會換回來', far(clear, plain) > 8 && far(clear, again) < 12, JSON.stringify({ here, clear, plain, again }));
+  await b.context().close();
+}
+// ---- 岸潛走進水裡（規格 3b）：房主和客人的畫面上，兩個人都是排隊 → 走 → 穿蛙鞋 → 游，走路四格都有輪到 ----
+async function shoreEntry() {
+  const url = URL0.replace('dive=boat', 'dive=shore'), h = await open('shoreHost', { width: 800, height: 450 }), g = await open('shoreGuest', { width: 800, height: 450 });
+  await h.goto(url); await h.fill('#inName', '岸主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+  await g.goto(url + '&room=' + (await h.textContent('#lobbyCode'))!.trim()); await g.fill('#inName', '岸客'); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+  await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
+  // 整台機器停住 11 秒再醒來（規格 1「斷線處理」）：房主那段時間收不到消息，不能把還連著的人移出房間
+  const freeze = async (ps: typeof h[], secs: number) => { const cs = await Promise.all(ps.map(p => p.context().newCDPSession(p))); for (const c of cs) { await c.send('Debugger.enable'); await c.send('Debugger.pause'); } await new Promise(r => setTimeout(r, secs * 1000)); for (const c of cs) { await c.send('Debugger.disable'); await c.detach(); } };
+  await freeze([h, g], 11); await h.waitForTimeout(2500);   // 醒來之後房主至少再看過一次誰沒消息
+  check('整台停住 11 秒再醒來，加入的人還在房間裡', (await h.$$('#lobbyList li')).length === 2 && await g.isVisible('#scrLobby'), (await g.textContent('#menuMsg'))!);
+  for (const p of [h, g]) await p.evaluate(() => {
+    const log: Record<string, string[]> = window.__poses = {}, coach: string[] = window.__coach = [];
+    const look = () => { if (__dtg.S.on && !__dtg.S.fresh) { const w = __dtg.coachWading(), a = coach, k = w?.pose ?? '游'; if (a[a.length - 1] !== k) a.push(k); }
+      if (__dtg.S.on) for (const d of __dtg.S.divers.values()) { const w = __dtg.wading(d), a = log[d.i] ??= [], k = w ? w.pose + (w.pose === 'walk' ? w.frame : '') : '自己游'; if (a[a.length - 1] !== k) a.push(k); } requestAnimationFrame(look); };
+    look();
+  });
+  await h.click('#btnStart');
+  for (const [who, p] of [['房主', h], ['客人', g]] as const) {
+    const done = await p.waitForFunction(() => Object.values(window.__poses!).length === 2 && Object.values(window.__poses!).every(a => a[a.length - 1] === '自己游'), null, { timeout: 40000 }).then(() => true, () => false);
+    const coach = await p.evaluate(() => window.__coach!.join('→'));
+    check(`岸潛教練先走進水裡，${who}的畫面：走、穿蛙鞋、游`, coach.replace('wait→', '') === 'walk→don→游', coach);
+    const poses = await p.evaluate(() => Object.values(window.__poses!)), short = poses.map(a => a.map(k => k.replace(/\d/, '')).filter((k, i, b) => k !== b[i - 1]).join('→'));
+    check(`岸潛走進水裡，${who}的畫面：兩個人都是排隊、走、穿蛙鞋、游，走路四格都有`, done && short.every(s => s === 'wait→walk→don→swim→自己游') && poses.every(a => new Set(a.filter(k => k.startsWith('walk'))).size === 4), JSON.stringify(poses) + ' ' + await g.textContent('#menuMsg'));   // 客人斷線的話，主選單寫著原因
   }
-  // ---- 綠島石朗（規格 3b）：從木棧道下水、上岸也回到木棧道；房主和客人算出來的地形一樣；換回別的潛點顏色要換回來 ----
-  {
-    const url = URL0.replace('dive=boat', 'dive=shilang'), h = await open('shilangHost', { width: 1000, height: 563 }), g = await open('shilangGuest', { width: 390, height: 844 });
-    await h.goto(url); await h.fill('#inName', '石主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
-    await g.goto(url + '&room=' + (await h.textContent('#lobbyCode'))!.trim()); await g.fill('#inName', '石客'); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
-    await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 }); await h.click('#btnStart');
-    for (const [who, p] of [['房主', h], ['客人', g]] as const) {
-      await p.waitForFunction(() => window.__dtg.S.on && __dtg.S.divers.size === 2 && !__dtg.S.fresh, null, { timeout: 15000 });
-      const r = await p.evaluate(() => { const { S, terrain: T } = __dtg, d = S.divers.get(S.myId)!; return { site: T.isShilang(S.seed), lm: T.landmark(S.seed, 2)?.type, above: T.sandY(S.seed, d.x) - T.walkY(S.seed, d.x), txt: document.body.innerText.includes('綠島石朗：從木棧道走進水裡') }; });
-      check(`綠島石朗，${who}的畫面：站在木棧道上準備下水，提示寫出潛點`, r.site && r.lm === 'mailbox' && r.above > 0 && r.txt, JSON.stringify(r));
-      await p.screenshot({ path: `/tmp/e2e_shilang_${who === '房主' ? 'host' : 'guest'}.png` });
-    }
-    const sea = (p: typeof h) => p.evaluate(() => { const { view } = __dtg, c = document.getElementById('cv') as HTMLCanvasElement; return [...c.getContext('2d')!.getImageData(c.width - 4, Math.min(c.height - 1, Math.floor((60 - view.camY) * view.res)), 1, 1).data].slice(0, 3); });
-    await h.waitForFunction(() => __dtg.HOST.g.ph === 1, null, { timeout: 30000 }); await h.waitForTimeout(300);
-    const here = await sea(h);
-    await h.evaluate(() => { __dtg.HOST.g.over = true; });
-    for (const [who, p] of [['房主', h], ['客人', g]] as const) { await p.waitForFunction(() => __dtg.RES.on, null, { timeout: 8000 }); await p.waitForTimeout(400); await p.screenshot({ path: `/tmp/e2e_shilang_home_${who === '房主' ? 'host' : 'guest'}.png` }); await p.waitForSelector('#scrResult:not(.hidden)', { timeout: 20000 }); }
-    check('綠島石朗的潛水日誌寫出潛點', (await h.evaluate(() => document.getElementById('scrResult')!.textContent!)).includes('綠島石朗'));
-    await g.context().close(); await h.context().close();
-    const b = await open('beachAfter', { width: 1000, height: 563 }); await b.goto(url); await b.fill('#inName', '換'); await b.click('#btnSolo'); await b.waitForFunction(() => window.__dtg.S.on && !__dtg.S.fresh, null, { timeout: 9000 });
-    const put = async (seed: number) => { await b.evaluate(seed => { const g = __dtg.HOST.g, d = [...g.divers.values()][0]; g.seed = seed; g.noSpawn = true; g.ph = 1; d.lock = 0; d.x = 1500; d.y = 60; g.coach.x = 1500; g.coach.y = 60; }, seed); await b.waitForFunction(seed => __dtg.S.seed === seed, seed, { timeout: 5000 }); await b.waitForTimeout(400); return sea(b); };
-    const clear = await put(-1000095), plain = await put(-95), again = await put(-1000095), far = (x: number[], y: number[]) => Math.max(...x.map((v, i) => Math.abs(v - y[i])));
-    check('石朗的海水比較清，換到別的潛點顏色會換回來', far(clear, plain) > 8 && far(clear, again) < 12, JSON.stringify({ here, clear, plain, again }));
-    await b.context().close();
-  }
-  // ---- 岸潛走進水裡（規格 3b）：房主和客人的畫面上，兩個人都是排隊 → 走 → 穿蛙鞋 → 游，走路四格都有輪到 ----
-  {
-    const url = URL0.replace('dive=boat', 'dive=shore'), h = await open('shoreHost', { width: 800, height: 450 }), g = await open('shoreGuest', { width: 800, height: 450 });
-    await h.goto(url); await h.fill('#inName', '岸主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
-    await g.goto(url + '&room=' + (await h.textContent('#lobbyCode'))!.trim()); await g.fill('#inName', '岸客'); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
-    await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
-    // 整台機器停住 11 秒再醒來（規格 1「斷線處理」）：房主那段時間收不到消息，不能把還連著的人移出房間
-    const freeze = async (ps: typeof h[], secs: number) => { const cs = await Promise.all(ps.map(p => p.context().newCDPSession(p))); for (const c of cs) { await c.send('Debugger.enable'); await c.send('Debugger.pause'); } await new Promise(r => setTimeout(r, secs * 1000)); for (const c of cs) { await c.send('Debugger.disable'); await c.detach(); } };
-    await freeze([h, g], 11); await h.waitForTimeout(2500);   // 醒來之後房主至少再看過一次誰沒消息
-    check('整台停住 11 秒再醒來，加入的人還在房間裡', (await h.$$('#lobbyList li')).length === 2 && await g.isVisible('#scrLobby'), (await g.textContent('#menuMsg'))!);
-    for (const p of [h, g]) await p.evaluate(() => {
-      const log: Record<string, string[]> = window.__poses = {}, coach: string[] = window.__coach = [];
-      const look = () => { if (__dtg.S.on && !__dtg.S.fresh) { const w = __dtg.coachWading(), a = coach, k = w?.pose ?? '游'; if (a[a.length - 1] !== k) a.push(k); }
-        if (__dtg.S.on) for (const d of __dtg.S.divers.values()) { const w = __dtg.wading(d), a = log[d.i] ??= [], k = w ? w.pose + (w.pose === 'walk' ? w.frame : '') : '自己游'; if (a[a.length - 1] !== k) a.push(k); } requestAnimationFrame(look); };
-      look();
-    });
-    await h.click('#btnStart');
-    for (const [who, p] of [['房主', h], ['客人', g]] as const) {
-      const done = await p.waitForFunction(() => Object.values(window.__poses!).length === 2 && Object.values(window.__poses!).every(a => a[a.length - 1] === '自己游'), null, { timeout: 40000 }).then(() => true, () => false);
-      const coach = await p.evaluate(() => window.__coach!.join('→'));
-      check(`岸潛教練先走進水裡，${who}的畫面：走、穿蛙鞋、游`, coach.replace('wait→', '') === 'walk→don→游', coach);
-      const poses = await p.evaluate(() => Object.values(window.__poses!)), short = poses.map(a => a.map(k => k.replace(/\d/, '')).filter((k, i, b) => k !== b[i - 1]).join('→'));
-      check(`岸潛走進水裡，${who}的畫面：兩個人都是排隊、走、穿蛙鞋、游，走路四格都有`, done && short.every(s => s === 'wait→walk→don→swim→自己游') && poses.every(a => new Set(a.filter(k => k.startsWith('walk'))).size === 4), JSON.stringify(poses) + ' ' + await g.textContent('#menuMsg'));   // 客人斷線的話，主選單寫著原因
-    }
-    await h.context().close(); await g.context().close();
-    const h2 = await open('quietHost', { width: 800, height: 450 }), g2 = await open('quietGuest', { width: 800, height: 450 });
-    await h2.goto(url); await h2.fill('#inName', '等主'); await h2.click('#btnHost'); await h2.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
-    await g2.goto(url + '&room=' + (await h2.textContent('#lobbyCode'))!.trim()); await g2.fill('#inName', '等客'); await g2.click('#btnJoin'); await g2.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
-    await h2.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
-    const [, left] = await Promise.all([freeze([g2], 14), h2.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 1, null, { timeout: 13000 }).then(() => true, () => false)]);
-    check('在房間裡停住、8～10 秒沒有消息的人，移出名單', left);
-    await h2.context().close(); await g2.context().close();
-  }
-  // ---- 房主突然不見（規格第 1 節）：沒有斷線通知，加入的人要自己發現 ----
-  {
-    const start = async (h: typeof host, g: typeof host) => {
-      await h.goto(URL0); await h.fill('#inName', '不見主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
-      await g.goto(URL0); await g.fill('#inName', '等人客'); await g.fill('#inCode', (await h.textContent('#lobbyCode'))!.trim()); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
-    };
-    /** 等到加入的人看到某個字；回傳等了幾毫秒，沒看到回傳 Infinity */
-    const until = async (g: typeof host, id: string, want: string, ms: number) => { const t = Date.now(); return g.waitForFunction(([id, w]) => { const e = document.getElementById(id)!; return e.textContent!.includes(w) && !!e.offsetParent; }, [id, want], { timeout: ms }).then(() => Date.now() - t, () => Infinity); };
-    const GONE = '房主沒有回應', LOST = '與房主的連線中斷';
-    const h = await open('goneHost', { width: 800, height: 450 }), g = await open('goneGuest', { width: 800, height: 450 });
-    await start(h, g);
-    let wake = await stop(h);
-    const t1 = await until(g, 'lobbyMsg', GONE, 15000); await g.waitForTimeout(4000);
-    check('房主在房間停住：3 秒後寫出房主沒有回應，一直不趕人', t1 > 2500 && t1 < 15000 && await g.isVisible('#scrLobby') && await g.isVisible('#btnLeave'), String(t1));
-    await wake();
-    check('　房主回來：換回等房主開始', await until(g, 'lobbyMsg', '等房主開始', 10000) < 10000, (await g.textContent('#lobbyMsg'))!);
-    await h.click('#btnStart'); await g.waitForFunction(() => __dtg.S.on && __dtg.S.snapN > 0, null, { timeout: 9000 });
-    wake = await stop(h);
-    const t2 = await until(g, 'banner', GONE, 15000); await wake();
-    const n = await g.evaluate(() => __dtg.S.snapN), on = await g.waitForFunction(n => __dtg.S.snapN > n + 5 && !document.getElementById('banner')!.textContent!.includes('房主沒有回應'), n, { timeout: 10000 }).then(() => true, () => false);
-    check('潛水中房主停住 3 秒：上方寫出房主沒有回應；他回來就接著潛', t2 < 15000 && on && await g.evaluate(() => __dtg.S.on), JSON.stringify([t2, on]));
-    wake = await stop(h);
-    const t3 = await until(g, 'menuMsg', LOST, 20000);
-    check('潛水中房主一直沒回來：5 秒後回到主選單寫出原因，房間碼還填著', t3 > 4500 && t3 < 20000 && await g.isVisible('#btnJoin') && (await g.inputValue('#inCode')).length === 4, String(t3));
-    await wake(); await h.context().close();
-    // 房主的瀏覽器在倒數時被強制結束（另外開一個瀏覽器，才殺得掉）
-    const own = await chromium.launchServer({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-features=WebRtcHideLocalIpsWithMdns'] });
-    const dying = await (await (await chromium.connect(own.wsEndpoint())).newContext()).newPage();
-    await start(dying, g); await dying.click('#btnStart'); await g.waitForSelector('#countN', { state: 'visible', timeout: 5000 });
-    await own.kill();
-    const t4 = await until(g, 'menuMsg', LOST, 20000);
-    check('倒數中房主的瀏覽器被強制結束：加入的人回到主選單，不會停在倒數', t4 < 20000 && await g.isVisible('#btnJoin'), String(t4));
-    await g.context().close();
-    console.log(`     （房間 ${t1}、潛水 ${t2} 毫秒後看到提示；潛水 ${t3}、倒數 ${t4} 毫秒後回主選單）`);
-  }
-  // ---- 斷線後再按一次「加入」回到同一局（規格第 1 節「斷線處理」「斷線後回到同一局」「認出是同一個人」「新舊版本」） ----
-  {
-    const h = await open('backHost', { width: 800, height: 450 }), g = await open('backGuest', { width: 800, height: 450 });
-    await h.goto(URL0); await h.fill('#inName', '留主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
-    const room = (await h.textContent('#lobbyCode'))!.trim();
-    /** 打開網頁、按一次加入。typed：自己打房間碼（第一次）；不然房間碼要已經填好 */
-    const join = async (p: typeof h, typed?: string) => { await p.goto(URL0); if (typed) { await p.fill('#inName', typed); await p.dispatchEvent('#inName', 'change'); await p.fill('#inCode', room); } await p.click('#btnJoin'); };
-    const id = async (p: typeof h) => { await p.waitForFunction(() => __dtg.S.myId !== '', null, { timeout: 15000 }); return p.evaluate(() => __dtg.S.myId); };
-    const inSea = (p: typeof h) => p.waitForFunction(() => __dtg.S.on && __dtg.S.snapN > 0, null, { timeout: 15000 }).then(() => true, () => false);
-    /** 房主那邊等到某個人斷線了／回來了 */
-    const away = (who: string, off: boolean) => h.waitForFunction(([who, off]) => !!__dtg.HOST.g.divers.get(who as string)!.off === off, [who, off] as const, { timeout: 15000 }).then(() => true, () => false);
-    const names = () => h.evaluate(() => [...document.querySelectorAll('#labels .lb')].map(e => e.textContent));
-    const people = () => h.evaluate(() => __dtg.S.roster.map(p => p.id).join());
-    /** 固定在海底、教練停著，不會有生物 */
-    const calm = () => h.evaluate(BOTTOM => { const g = __dtg.HOST.g, o = __dtg.rules.o; g.ph = BOTTOM; g.noSpawn = true; g.cr.length = 0; g.gt = 1e9; g.tl = 150; g.coach.stop = g.coach.timer = 1e9; g.coach.x = 0; g.coach.y = o(180); for (const d of g.divers.values()) { d.lock = 0; d.x = o(-40); d.y = o(180); } }, PH.BOTTOM);
-    const finish = async () => { await h.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.1; for (const d of g.divers.values()) { d.x = g.coach.x; d.y = g.coach.y; } }, PH.BOAT); await h.waitForSelector('#scrResult:not(.hidden)', { timeout: 20000 }); };
+  await h.context().close(); await g.context().close();
+  const h2 = await open('quietHost', { width: 800, height: 450 }), g2 = await open('quietGuest', { width: 800, height: 450 });
+  await h2.goto(url); await h2.fill('#inName', '等主'); await h2.click('#btnHost'); await h2.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+  await g2.goto(url + '&room=' + (await h2.textContent('#lobbyCode'))!.trim()); await g2.fill('#inName', '等客'); await g2.click('#btnJoin'); await g2.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+  await h2.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
+  const [, left] = await Promise.all([freeze([g2], 14), h2.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 1, null, { timeout: 13000 }).then(() => true, () => false)]);
+  check('在房間裡停住、8～10 秒沒有消息的人，移出名單', left);
+  await h2.context().close(); await g2.context().close();
+}
+// ---- 房主突然不見（規格第 1 節）：沒有斷線通知，加入的人要自己發現 ----
+async function hostGone() {
+  const start = async (h: Page, g: Page) => {
+    await h.goto(URL0); await h.fill('#inName', '不見主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+    await g.goto(URL0); await g.fill('#inName', '等人客'); await g.fill('#inCode', (await h.textContent('#lobbyCode'))!.trim()); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+  };
+  /** 等到加入的人看到某個字；回傳等了幾毫秒，沒看到回傳 Infinity */
+  const until = async (g: Page, id: string, want: string, ms: number) => { const t = Date.now(); return g.waitForFunction(([id, w]) => { const e = document.getElementById(id)!; return e.textContent!.includes(w) && !!e.offsetParent; }, [id, want], { timeout: ms }).then(() => Date.now() - t, () => Infinity); };
+  const GONE = '房主沒有回應', LOST = '與房主的連線中斷';
+  const h = await open('goneHost', { width: 800, height: 450 }), g = await open('goneGuest', { width: 800, height: 450 });
+  await start(h, g);
+  let wake = await stop(h);
+  const t1 = await until(g, 'lobbyMsg', GONE, 15000); await g.waitForTimeout(4000);
+  check('房主在房間停住：3 秒後寫出房主沒有回應，一直不趕人', t1 > 2500 && t1 < 15000 && await g.isVisible('#scrLobby') && await g.isVisible('#btnLeave'), String(t1));
+  await wake();
+  check('　房主回來：換回等房主開始', await until(g, 'lobbyMsg', '等房主開始', 10000) < 10000, (await g.textContent('#lobbyMsg'))!);
+  await h.click('#btnStart'); await g.waitForFunction(() => __dtg.S.on && __dtg.S.snapN > 0, null, { timeout: 9000 });
+  wake = await stop(h);
+  const t2 = await until(g, 'banner', GONE, 15000); await wake();
+  const n = await g.evaluate(() => __dtg.S.snapN), on = await g.waitForFunction(n => __dtg.S.snapN > n + 5 && !document.getElementById('banner')!.textContent!.includes('房主沒有回應'), n, { timeout: 10000 }).then(() => true, () => false);
+  check('潛水中房主停住 3 秒：上方寫出房主沒有回應；他回來就接著潛', t2 < 15000 && on && await g.evaluate(() => __dtg.S.on), JSON.stringify([t2, on]));
+  wake = await stop(h);
+  const t3 = await until(g, 'menuMsg', LOST, 20000);
+  check('潛水中房主一直沒回來：5 秒後回到主選單寫出原因，房間碼還填著', t3 > 4500 && t3 < 20000 && await g.isVisible('#btnJoin') && (await g.inputValue('#inCode')).length === 4, String(t3));
+  await wake(); await h.context().close();
+  // 房主的瀏覽器在倒數時被強制結束（另外開一個瀏覽器，才殺得掉）
+  const own = await chromium.launchServer({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-features=WebRtcHideLocalIpsWithMdns'] });
+  const dying = await (await (await chromium.connect(own.wsEndpoint())).newContext()).newPage();
+  await start(dying, g); await dying.click('#btnStart'); await g.waitForSelector('#countN', { state: 'visible', timeout: 5000 });
+  await own.kill();
+  const t4 = await until(g, 'menuMsg', LOST, 20000);
+  check('倒數中房主的瀏覽器被強制結束：加入的人回到主選單，不會停在倒數', t4 < 20000 && await g.isVisible('#btnJoin'), String(t4));
+  await g.context().close();
+  console.log(`     （房間 ${t1}、潛水 ${t2} 毫秒後看到提示；潛水 ${t3}、倒數 ${t4} 毫秒後回主選單）`);
+}
+// ---- 斷線後再按一次「加入」回到同一局（規格第 1 節「斷線處理」「斷線後回到同一局」「認出是同一個人」「新舊版本」） ----
+async function rejoin() {
+  const h = await open('backHost', { width: 800, height: 450 }), g = await open('backGuest', { width: 800, height: 450 });
+  await h.goto(URL0); await h.fill('#inName', '留主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+  const room = (await h.textContent('#lobbyCode'))!.trim();
+  /** 打開網頁、按一次加入。typed：自己打房間碼（第一次）；不然房間碼要已經填好 */
+  const join = async (p: typeof h, typed?: string) => { await p.goto(URL0); if (typed) { await p.fill('#inName', typed); await p.dispatchEvent('#inName', 'change'); await p.fill('#inCode', room); } await p.click('#btnJoin'); };
+  const id = async (p: typeof h) => { await p.waitForFunction(() => __dtg.S.myId !== '', null, { timeout: 15000 }); return p.evaluate(() => __dtg.S.myId); };
+  const inSea = (p: typeof h) => p.waitForFunction(() => __dtg.S.on && __dtg.S.snapN > 0, null, { timeout: 15000 }).then(() => true, () => false);
+  /** 房主那邊等到某個人斷線了／回來了 */
+  const away = (who: string, off: boolean) => h.waitForFunction(([who, off]) => !!__dtg.HOST.g.divers.get(who as string)!.off === off, [who, off] as const, { timeout: 15000 }).then(() => true, () => false);
+  const names = () => h.evaluate(() => [...document.querySelectorAll('#labels .lb')].map(e => e.textContent));
+  const people = () => h.evaluate(() => __dtg.S.roster.map(p => p.id).join());
+  /** 固定在海底、教練停著，不會有生物 */
+  const calm = () => h.evaluate(BOTTOM => { const g = __dtg.HOST.g, o = __dtg.rules.o; g.ph = BOTTOM; g.noSpawn = true; g.cr.length = 0; g.gt = 1e9; g.tl = 150; g.coach.stop = g.coach.timer = 1e9; g.coach.x = 0; g.coach.y = o(180); for (const d of g.divers.values()) { d.lock = 0; d.x = o(-40); d.y = o(180); } }, PH.BOTTOM);
+  const finish = async () => { await h.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.1; for (const d of g.divers.values()) { d.x = g.coach.x; d.y = g.coach.y; } }, PH.BOAT); await h.waitForSelector('#scrResult:not(.hidden)', { timeout: 20000 }); };
 
-    await join(g, '回來客'); const mine = await id(g);
-    await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
-    check('玩家編號跟連線的名字沒有關係；裝置的編號不會傳給別人', mine === 'p2' && await g.evaluate(() => !JSON.stringify(__dtg.S.roster).includes(localStorage.getItem('dtg-me')!)), mine);
-    await h.click('#btnStart'); await g.waitForSelector('#countN', { state: 'visible', timeout: 5000 });
-    await g.reload(); const prefilled = await g.inputValue('#inCode'); await g.click('#btnJoin');
-    check('倒數中重新整理：房間碼已經填好，按一次加入就回到這一局', prefilled === room && await inSea(g) && await id(g) === mine && await away(mine, false) && await h.evaluate(() => __dtg.HOST.g.divers.size) === 2, JSON.stringify([prefilled, await people()]));
+  await join(g, '回來客'); const mine = await id(g);
+  await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
+  check('玩家編號跟連線的名字沒有關係；裝置的編號不會傳給別人', mine === 'p2' && await g.evaluate(() => !JSON.stringify(__dtg.S.roster).includes(localStorage.getItem('dtg-me')!)), mine);
+  await h.click('#btnStart'); await g.waitForSelector('#countN', { state: 'visible', timeout: 5000 });
+  await g.reload(); const prefilled = await g.inputValue('#inCode'); await g.click('#btnJoin');
+  check('倒數中重新整理：房間碼已經填好，按一次加入就回到這一局', prefilled === room && await inSea(g) && await id(g) === mine && await away(mine, false) && await h.evaluate(() => __dtg.HOST.g.divers.size) === 2, JSON.stringify([prefilled, await people()]));
 
-    await calm(); await h.evaluate(who => { const d = __dtg.HOST.g.divers.get(who)!; d.score = 123; d.dpvN = 0; d.log.t = 100; d.log.maxY = 20 * __dtg.rules.PXM; }, mine);
-    await g.goto('about:blank');
-    check('潛水中關掉網頁：馬上算斷線，頭上寫「斷線中」，潛水員還在', await away(mine, true) && await h.waitForFunction(() => [...document.querySelectorAll('#labels .lb')].some(e => e.textContent === '回來客（斷線中）'), null, { timeout: 5000 }).then(() => true, () => false), JSON.stringify(await names()));
-    await h.evaluate(() => { __dtg.HOST.g.coach.x = __dtg.rules.o(400); });
-    check('　他自己跟到教練後面', await h.waitForFunction(who => { const g = __dtg.HOST.g, d = g.divers.get(who)!; return Math.abs(d.x - g.coach.x) < 2 * __dtg.rules.PXM; }, mine, { timeout: 30000 }).then(() => true, () => false));
-    await join(g);
-    const back = await inSea(g), at = await g.evaluate(() => { const d = __dtg.S.divers.get(__dtg.S.myId)!; return { score: d.score, state: d.state, off: d.off }; });
-    check('潛水中再按一次加入：直接回到海裡，同一個潛水員、分數還在，不重播入水', back && await id(g) === mine && at.score === 123 && at.state === 0 && await away(mine, false), JSON.stringify(at));
-    await g.waitForTimeout(500);
-    const watch = await g.evaluate(() => [document.getElementById('dcTime')!.dataset.v, document.getElementById('dcMax')!.dataset.v]);
-    check('　潛水電腦表接著算：潛水時間、最大深度', /^(1:[4-5]|2:)/.test(watch[0]!) && +watch[1]! >= 20, JSON.stringify(watch));
-    const x0 = await h.evaluate(who => __dtg.HOST.g.divers.get(who)!.x, mine); await g.keyboard.down('KeyA');
-    check('　回來就能操作', await h.waitForFunction(([who, x]) => __dtg.HOST.g.divers.get(who as string)!.x < (x as number) - 100, [mine, x0] as const, { timeout: 10000 }).then(() => true, () => false)); await g.keyboard.up('KeyA');
+  await calm(); await h.evaluate(who => { const d = __dtg.HOST.g.divers.get(who)!; d.score = 123; d.dpvN = 0; d.log.t = 100; d.log.maxY = 20 * __dtg.rules.PXM; }, mine);
+  await g.goto('about:blank');
+  check('潛水中關掉網頁：馬上算斷線，頭上寫「斷線中」，潛水員還在', await away(mine, true) && await h.waitForFunction(() => [...document.querySelectorAll('#labels .lb')].some(e => e.textContent === '回來客（斷線中）'), null, { timeout: 5000 }).then(() => true, () => false), JSON.stringify(await names()));
+  await h.evaluate(() => { __dtg.HOST.g.coach.x = __dtg.rules.o(400); });
+  check('　他自己跟到教練後面', await h.waitForFunction(who => { const g = __dtg.HOST.g, d = g.divers.get(who)!; return Math.abs(d.x - g.coach.x) < 2 * __dtg.rules.PXM; }, mine, { timeout: 30000 }).then(() => true, () => false));
+  await join(g);
+  const back = await inSea(g), at = await g.evaluate(() => { const d = __dtg.S.divers.get(__dtg.S.myId)!; return { score: d.score, state: d.state, off: d.off }; });
+  check('潛水中再按一次加入：直接回到海裡，同一個潛水員、分數還在，不重播入水', back && await id(g) === mine && at.score === 123 && at.state === 0 && await away(mine, false), JSON.stringify(at));
+  await g.waitForTimeout(500);
+  const watch = await g.evaluate(() => [document.getElementById('dcTime')!.dataset.v, document.getElementById('dcMax')!.dataset.v]);
+  check('　潛水電腦表接著算：潛水時間、最大深度', /^(1:[4-5]|2:)/.test(watch[0]!) && +watch[1]! >= 20, JSON.stringify(watch));
+  const x0 = await h.evaluate(who => __dtg.HOST.g.divers.get(who)!.x, mine); await g.keyboard.down('KeyA');
+  check('　回來就能操作', await h.waitForFunction(([who, x]) => __dtg.HOST.g.divers.get(who as string)!.x < (x as number) - 100, [mine, x0] as const, { timeout: 10000 }).then(() => true, () => false)); await g.keyboard.up('KeyA');
 
-    const wake = await stop(g), quiet = await away(mine, true); await wake();
-    check('潛水中停住 3 秒算斷線；醒來不用按加入就接回來', quiet && await away(mine, false) && await g.evaluate(() => __dtg.S.on));
-    const wake2 = await stop(g), g2 = await g.context().newPage(); await join(g2, '回來客');
-    check('舊的網頁卡住、從另一個分頁加入：接回同一個潛水員，名單沒有多一個人', await inSea(g2) && await id(g2) === mine && await people() === 'p1,p2', await people());
-    await wake2(); check('　舊的網頁醒來後回到主選單', await g.waitForFunction(() => !__dtg.S.on && document.getElementById('menuMsg')!.textContent!.includes('中斷'), null, { timeout: 15000 }).then(() => true, () => false));
-    await join(g); const other = await id(g);
-    check('同一台電腦的兩個分頁都開著：當成兩個人，原本的不會被擠掉', other !== mine && await g2.evaluate(() => __dtg.S.on) && await people() === 'p1,p2,' + other, await people());
-    await g.goto('about:blank'); await h.waitForFunction(() => __dtg.S.roster.length === 2 || !!__dtg.S.roster[2].off, null, { timeout: 5000 });
+  const wake = await stop(g), quiet = await away(mine, true); await wake();
+  check('潛水中停住 3 秒算斷線；醒來不用按加入就接回來', quiet && await away(mine, false) && await g.evaluate(() => __dtg.S.on));
+  const wake2 = await stop(g), g2 = await g.context().newPage(); await join(g2, '回來客');
+  check('舊的網頁卡住、從另一個分頁加入：接回同一個潛水員，名單沒有多一個人', await inSea(g2) && await id(g2) === mine && await people() === 'p1,p2', await people());
+  await wake2(); check('　舊的網頁醒來後回到主選單', await g.waitForFunction(() => !__dtg.S.on && document.getElementById('menuMsg')!.textContent!.includes('中斷'), null, { timeout: 15000 }).then(() => true, () => false));
+  await join(g); const other = await id(g);
+  check('同一台電腦的兩個分頁都開著：當成兩個人，原本的不會被擠掉', other !== mine && await g2.evaluate(() => __dtg.S.on) && await people() === 'p1,p2,' + other, await people());
+  await g.goto('about:blank'); await h.waitForFunction(() => __dtg.S.roster.length === 2 || !!__dtg.S.roster[2].off, null, { timeout: 5000 });
 
-    // 途中才來的新朋友（規格第 3 節「途中才來的人」）：直接下水，從 0 分開始
-    await h.evaluate(() => { __dtg.HOST.g.coach.x = 40 * __dtg.rules.PXM; });
-    const fresh = await open('freshFriend', { width: 800, height: 450 }); await join(fresh, '新朋友');
-    const fid = await id(fresh), dived = await inSea(fresh), start = await h.evaluate(who => { const g = __dtg.HOST.g, d = g.divers.get(who)!; return { score: d.score, late: !!d.late, boat: !!g.boat }; }, fid);
-    const told = await fresh.waitForFunction(() => document.getElementById('banner')!.textContent!.includes('跟教練會合'), null, { timeout: 5000 }).then(() => true, () => false);
-    check('潛水途中有新朋友加入：直接下水、從 0 分開始，船載他過來，提示寫去跟教練會合', dived && told && start.score === 0 && start.late && start.boat, JSON.stringify([dived, told, start]));
-    check('　房主也看得到那艘船；他自己游到教練旁邊之後可以操作', await h.evaluate(() => !!__dtg.S.boat) && await h.waitForFunction(who => !__dtg.HOST.g.divers.get(who)!.late, fid, { timeout: 40000 }).then(() => true, () => false));
-    const fx = await h.evaluate(who => __dtg.HOST.g.divers.get(who)!.x, fid); await fresh.keyboard.down('KeyA');
-    check('　按方向就會游', await h.waitForFunction(([who, x]) => __dtg.HOST.g.divers.get(who as string)!.x < (x as number) - 100, [fid, fx] as const, { timeout: 10000 }).then(() => true, () => false)); await fresh.keyboard.up('KeyA');
-    await fresh.context().close(); await away(fid, true);
-    await h.evaluate(PH => { __dtg.HOST.g.ph = PH; __dtg.HOST.g.pt = 1e3; __dtg.HOST.g.coach.y = 7; }, PH.BOAT);
-    const tardy = await open('tardy', { width: 800, height: 450 }); await join(tardy, '太晚來');
-    check('快結束時才加入：在房間等下一支', await tardy.waitForFunction(() => document.getElementById('lobbyMsg')!.textContent!.includes('快結束了'), null, { timeout: 15000 }).then(() => true, () => false) && !(await tardy.evaluate(() => __dtg.S.on)));
-    await tardy.context().close(); await calm();
+  // 途中才來的新朋友（規格第 3 節「途中才來的人」）：直接下水，從 0 分開始
+  await h.evaluate(() => { __dtg.HOST.g.coach.x = 40 * __dtg.rules.PXM; });
+  const fresh = await open('freshFriend', { width: 800, height: 450 }); await join(fresh, '新朋友');
+  const fid = await id(fresh), dived = await inSea(fresh), start = await h.evaluate(who => { const g = __dtg.HOST.g, d = g.divers.get(who)!; return { score: d.score, late: !!d.late, boat: !!g.boat }; }, fid);
+  const told = await fresh.waitForFunction(() => document.getElementById('banner')!.textContent!.includes('跟教練會合'), null, { timeout: 5000 }).then(() => true, () => false);
+  check('潛水途中有新朋友加入：直接下水、從 0 分開始，船載他過來，提示寫去跟教練會合', dived && told && start.score === 0 && start.late && start.boat, JSON.stringify([dived, told, start]));
+  check('　房主也看得到那艘船；他自己游到教練旁邊之後可以操作', await h.evaluate(() => !!__dtg.S.boat) && await h.waitForFunction(who => !__dtg.HOST.g.divers.get(who)!.late, fid, { timeout: 40000 }).then(() => true, () => false));
+  const fx = await h.evaluate(who => __dtg.HOST.g.divers.get(who)!.x, fid); await fresh.keyboard.down('KeyA');
+  check('　按方向就會游', await h.waitForFunction(([who, x]) => __dtg.HOST.g.divers.get(who as string)!.x < (x as number) - 100, [fid, fx] as const, { timeout: 10000 }).then(() => true, () => false)); await fresh.keyboard.up('KeyA');
+  await fresh.context().close(); await away(fid, true);
+  await h.evaluate(PH => { __dtg.HOST.g.ph = PH; __dtg.HOST.g.pt = 1e3; __dtg.HOST.g.coach.y = 7; }, PH.BOAT);
+  const tardy = await open('tardy', { width: 800, height: 450 }); await join(tardy, '太晚來');
+  check('快結束時才加入：在房間等下一支', await tardy.waitForFunction(() => document.getElementById('lobbyMsg')!.textContent!.includes('快結束了'), null, { timeout: 15000 }).then(() => true, () => false) && !(await tardy.evaluate(() => __dtg.S.on)));
+  await tardy.context().close(); await calm();
 
-    // 房間滿了：斷線的人還是回得來（用假的名單湊滿 6 個，不用真的開 6 個網頁）
-    await h.evaluate(max => { const r = __dtg.S.roster; for (let i = 0; r.length < max; i++) r.push({ id: 'x' + i, name: '湊數' + i, ci: 5 }); }, RULES.MAX_PLAYERS);
-    const stranger = await open('stranger', { width: 800, height: 450 }); await join(stranger, '陌生人');
-    check('滿 6 個人：新的人進不來', await stranger.waitForFunction(() => document.getElementById('menuMsg')!.textContent === '房間滿了', null, { timeout: 15000 }).then(() => true, () => false), (await stranger.textContent('#menuMsg'))!);
-    await g2.reload(); await g2.click('#btnJoin');
-    check('滿 6 個人：斷線的人回得來', await inSea(g2) && await id(g2) === mine, (await g2.textContent('#menuMsg'))!);
-    await h.evaluate(() => { __dtg.S.roster = __dtg.S.roster.filter(p => !p.id.startsWith('x')); });
-    // 版本不同：把陌生人的程式改成另一個連線版本
-    await stranger.route('**/js/rules.js*', async r => { const f = await r.fetch(); await r.fulfill({ response: f, body: (await f.text()).replace(/NET_PROTO = \d+/, 'NET_PROTO = 999') }); });
-    await join(stranger, '陌生人');
-    check('連線版本不同：進不去，寫出原因', await stranger.waitForFunction(() => document.getElementById('menuMsg')!.textContent!.includes('版本不同'), null, { timeout: 15000 }).then(() => true, () => false), (await stranger.textContent('#menuMsg'))!);
-    await stranger.context().close();
+  // 房間滿了：斷線的人還是回得來（用假的名單湊滿 6 個，不用真的開 6 個網頁）
+  await h.evaluate(max => { const r = __dtg.S.roster; for (let i = 0; r.length < max; i++) r.push({ id: 'x' + i, name: '湊數' + i, ci: 5 }); }, RULES.MAX_PLAYERS);
+  const stranger = await open('stranger', { width: 800, height: 450 }); await join(stranger, '陌生人');
+  check('滿 6 個人：新的人進不來', await stranger.waitForFunction(() => document.getElementById('menuMsg')!.textContent === '房間滿了', null, { timeout: 15000 }).then(() => true, () => false), (await stranger.textContent('#menuMsg'))!);
+  await g2.reload(); await g2.click('#btnJoin');
+  check('滿 6 個人：斷線的人回得來', await inSea(g2) && await id(g2) === mine, (await g2.textContent('#menuMsg'))!);
+  await h.evaluate(() => { __dtg.S.roster = __dtg.S.roster.filter(p => !p.id.startsWith('x')); });
+  // 版本不同：把陌生人的程式改成另一個連線版本
+  await stranger.route('**/js/rules.js*', async r => { const f = await r.fetch(); await r.fulfill({ response: f, body: (await f.text()).replace(/NET_PROTO = \d+/, 'NET_PROTO = 999') }); });
+  await join(stranger, '陌生人');
+  check('連線版本不同：進不去，寫出原因', await stranger.waitForFunction(() => document.getElementById('menuMsg')!.textContent!.includes('版本不同'), null, { timeout: 15000 }).then(() => true, () => false), (await stranger.textContent('#menuMsg'))!);
+  await stranger.context().close();
 
-    // 結算：沒回來的人照常列入；回來看得到結算；下一支開始前還沒回來才空出位子
-    await h.evaluate(who => { __dtg.HOST.g.divers.get(who)!.score = 456; }, mine); await g2.goto('about:blank'); await away(mine, true); await finish();
-    const rows = () => h.$$eval('#resList li', l => l.map(e => e.textContent!));
-    check('結算：斷線沒回來的人照常列入，分數是斷線前的，名字旁寫「斷線」', (await rows())[0].includes('回來客（斷線）') && (await rows())[0].includes('45.6萬'), JSON.stringify(await rows()));
-    await join(g2);
-    check('結算時再按一次加入：直接看到這一局的結算，有自己的成績', await g2.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 }).then(() => true, () => false) && (await g2.textContent('#resList'))!.includes('回來客（斷線）（你）') && await id(g2) === mine, (await g2.textContent('#resList'))!);
-    await h.click('#btnAgain'); await h.click('#btnStart');
-    check('　下一支一起潛', await inSea(g2) && await h.evaluate(who => __dtg.HOST.g.divers.has(who), mine));
-    await g2.goto('about:blank'); await away(mine, true); await finish();
-    const kept = (await people()).includes(mine); await h.click('#btnAgain'); await h.click('#btnStart'); await h.waitForSelector('#countN', { state: 'visible', timeout: 5000 });
-    check('下一支開始前還沒回來：這時才空出位子', kept && !(await people()).includes(mine), await people());
-    await h.waitForFunction(() => __dtg.S.on, null, { timeout: 9000 }); await finish(); await join(g2); await g2.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
-    await h.click('#btnAgain'); await h.click('#btnStart'); await inSea(g2); await finish(); await g2.waitForSelector('#scrResult:not(.hidden)', { timeout: 20000 }); await g2.click('#btnLeave2');
-    check('結算時自己按「離開」：位子馬上空出來，不寫斷線', await h.waitForFunction(() => __dtg.S.roster.length === 1, null, { timeout: 5000 }).then(() => true, () => false) && (await g2.textContent('#menuMsg')) === '', await people());
-    for (const p of [h, g]) await p.context().close();
-  }
-  // ---- 電腦版的開始、房間、結算：左右兩欄（規格第 2 節） ----
+  // 結算：沒回來的人照常列入；回來看得到結算；下一支開始前還沒回來才空出位子
+  await h.evaluate(who => { __dtg.HOST.g.divers.get(who)!.score = 456; }, mine); await g2.goto('about:blank'); await away(mine, true); await finish();
+  const rows = () => h.$$eval('#resList li', l => l.map(e => e.textContent!));
+  check('結算：斷線沒回來的人照常列入，分數是斷線前的，名字旁寫「斷線」', (await rows())[0].includes('回來客（斷線）') && (await rows())[0].includes('45.6萬'), JSON.stringify(await rows()));
+  await join(g2);
+  check('結算時再按一次加入：直接看到這一局的結算，有自己的成績', await g2.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 }).then(() => true, () => false) && (await g2.textContent('#resList'))!.includes('回來客（斷線）（你）') && await id(g2) === mine, (await g2.textContent('#resList'))!);
+  await h.click('#btnAgain'); await h.click('#btnStart');
+  check('　下一支一起潛', await inSea(g2) && await h.evaluate(who => __dtg.HOST.g.divers.has(who), mine));
+  await g2.goto('about:blank'); await away(mine, true); await finish();
+  const kept = (await people()).includes(mine); await h.click('#btnAgain'); await h.click('#btnStart'); await h.waitForSelector('#countN', { state: 'visible', timeout: 5000 });
+  check('下一支開始前還沒回來：這時才空出位子', kept && !(await people()).includes(mine), await people());
+  await h.waitForFunction(() => __dtg.S.on, null, { timeout: 9000 }); await finish(); await join(g2); await g2.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+  await h.click('#btnAgain'); await h.click('#btnStart'); await inSea(g2); await finish(); await g2.waitForSelector('#scrResult:not(.hidden)', { timeout: 20000 }); await g2.click('#btnLeave2');
+  check('結算時自己按「離開」：位子馬上空出來，不寫斷線', await h.waitForFunction(() => __dtg.S.roster.length === 1, null, { timeout: 5000 }).then(() => true, () => false) && (await g2.textContent('#menuMsg')) === '', await people());
+  for (const p of [h, g]) await p.context().close();
+}
+// ---- 電腦版的開始、房間、結算：左右兩欄（規格第 2 節） ----
+async function desktop() {
   const w = await open('desktop', { width: 1440, height: 810 });
   await w.goto(URL0);
   /** 兩個元件是不是一左一右；卡片有沒有整張在視窗裡 */
@@ -739,15 +765,6 @@ try {
   await dive.context().close();
   check('電腦版的背景圖和像素字型都載得到', await w.evaluate(async () => { await document.fonts.load('48px "Cubic 11"', '偷'); const u = getComputedStyle(document.getElementById('panel')!).backgroundImage.match(/url\("(.+)"\)/)![1]; return document.fonts.check('48px "Cubic 11"', '偷') && (await fetch(u)).ok; }));
   await w.fill('#inName', 'KK'); await w.click('#btnHost'); await w.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
-  /** 房間：按鈕、黑板、名牌都在畫面裡，互相沒有蓋到 */
-  const roomFits = (p: typeof w) => p.evaluate(() => {
-    const at = [...document.querySelectorAll<HTMLElement>('#roster li,#roomSign,#btnStart,#count,#btnLeave')].filter(e => e.offsetParent !== null).map(e => ({ n: e.id || e.textContent!, r: e.getBoundingClientRect() })), bad: string[] = [];
-    at.forEach(({ n, r }, i) => {
-      if (r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight) bad.push(n + ' 超出畫面');
-      for (const o of at.slice(i + 1)) if (r.left < o.r.right - 1 && o.r.left < r.right - 1 && r.top < o.r.bottom - 1 && o.r.top < r.bottom - 1) bad.push(n + ' 蓋到 ' + o.n);
-    });
-    return bad.join();
-  });
   /** 房間的畫布真的有畫東西 */
   const roomDrawn = (p: typeof w) => p.evaluate(() => { const c = document.getElementById('roomCv') as HTMLCanvasElement; return new Set(new Uint32Array(c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.buffer)).size > 20; });
   await w.waitForTimeout(200);
@@ -761,8 +778,6 @@ try {
   const dr = await beside('#scrResult', '#resList', '#dex');
   check('電腦版結算：左邊名次、右邊圖鑑', dr.ok && await w.isVisible('#resMoney'), JSON.stringify(dr));
   // ---- 圖鑑點開看詳細資料（規格第 10 節） ----
-  const cellOf = (k: string) => `#dex > [data-key=${k}]`;
-  const more = (p: typeof w) => p.evaluate(() => { const e = document.getElementById('dexMore'), o = document.querySelector('#dex > .open'); if (!e || !o) return ''; const r = e.getBoundingClientRect(), g = document.getElementById('dex')!.getBoundingClientRect(); return (r.top >= o.getBoundingClientRect().bottom && r.width > g.width - 8 && r.right <= innerWidth ? '' : '位置不對 ') + e.querySelector('h4')!.textContent; });
   await w.route('**/dex.json*', r => r.abort());
   await w.click(cellOf('turtle')); await w.waitForSelector('#dexMore dd:has-text("讀不到")');
   check('圖鑑點開：資料讀不到時還是看得到名字和金額', (await more(w)) === '綠蠵龜' && (await w.textContent('#dexMore'))!.includes('+30萬（保育類）'));
@@ -780,9 +795,6 @@ try {
   await w.click('#resTabs button:nth-child(3)');
   check('電腦版結算：換到日誌時名次和收支還在，收支只出現一份', (await beside('#scrResult', '#resList', '#diveLog')).ok && await w.isVisible('#resMoney') && !(await w.isVisible('#dex')) && !(await w.textContent('#diveLog'))!.includes('收支'));
   // ---- 日誌的生物名字打開圖鑑小卡（規格第 10 節） ----
-  const chips = '#diveLog [data-key]', dexNoOf = (p: typeof w, name: string) => p.evaluate(n => ((window as any).__dtg.SPECIES as { name: string; parked?: boolean }[]).filter(s => !s.parked).findIndex(s => s.name === n) + 1, name);
-  const card = (p: typeof w) => p.evaluate(() => { const e = document.getElementById('dexCard')!, r = e.getBoundingClientRect(); return e.classList.contains('hidden') ? '' : (r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && e.querySelector('canvas')!.width > 0 ? '' : '超出畫面 ') + e.textContent; });
-  const wantOf = async (p: typeof w, i: number) => { const n = (await p.locator(chips).nth(i).textContent())!.split(' ×')[0]; return 'No.' + String(await dexNoOf(p, n)).padStart(3, '0') + n; };
   await w.locator(chips).nth(0).scrollIntoViewIfNeeded(); await w.waitForTimeout(200);   // 先捲好：捲動會收起小卡
   const hov: string[] = [await card(w)];
   for (const i of [0, 1]) { await w.locator(chips).nth(i).hover(); hov.push(await card(w)); }
@@ -791,7 +803,9 @@ try {
   const h0 = await wantOf(w, 0), h1 = await wantOf(w, 1);
   check('電腦版日誌：滑鼠停在生物名字上就打開牠的圖鑑，換一個就跟著換，移開收起來', h0 !== h1 && hov.join('|') === ['', h0, h1, h1, ''].join('|'), hov.join('|') + ' 應為 ' + h0 + ' ' + h1);
   await w.close();
-  // ---- 手機介面（單機、觸控螢幕） ----
+}
+// ---- 手機介面（單機、觸控螢幕） ----
+async function phone() {
   const mctx = await browser.newContext({ viewport: { width: 780, height: 360 }, hasTouch: true, isMobile: true });
   const m = await mctx.newPage(); m.on('pageerror', e => errors.push('mobile: ' + e));
   await m.goto(URL0);
@@ -886,391 +900,431 @@ try {
   const c0 = await wantOf(m, 0), c1 = await wantOf(m, 1);
   check('手機日誌：點生物名字打開圖鑑，再點一次、點別的地方、捲動都會收起來', tapsSeen.join('|') === [c0, c1, '', c0, '', c0, ''].join('|'), tapsSeen.join('|') + ' 應為 ' + c0 + ' ' + c1);
   await mctx.close();
-  // ---- 跨步入水時掉的蛙鞋（規格 3a）：加入的人掉了，他自己先動也是用 1/5 的游速、不會被拉來拉去；房主撿來交給他，兩邊都恢復 ----
-  {
-    const h = await open('fin-host', { width: 960, height: 540 }), p = await open('fin-guest', { width: 960, height: 540 }), U = URL0 + '&fin=1';
-    await h.goto(U); await h.fill('#inName', '撿鞋的'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
-    await p.goto(U); await p.fill('#inName', '掉鞋的'); await p.fill('#inCode', (await h.textContent('#lobbyCode'))!.trim()); await p.click('#btnJoin'); await p.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
-    await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
-    const [hid, pid] = await Promise.all([h, p].map(q => q.evaluate(() => __dtg.S.myId)));
-    await h.click('#btnStart');
-    const drops = await h.waitForFunction(() => __dtg.HOST.g, null, { timeout: 9000 }).then(() => h.evaluate(id => { const g = __dtg.HOST.g, had = !!g.fin; g.noSpawn = true; g.fin!.owner = id; return had; }, pid));   // 誰掉照種子抽的；這裡要加入的人掉
-    check('蛙鞋：白天船潛開局就決定有人會掉', drops);
-    await p.waitForFunction(() => __dtg.S.fin && [...__dtg.S.divers.values()].every(d => d.state === 0), null, { timeout: 15000 });
-    await h.evaluate(BOTTOM => { const g = __dtg.HOST.g; g.ph = BOTTOM; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9; g.coach.st = 0; }, PH.BOTTOM);
-    const y0 = await p.evaluate(() => __dtg.S.fin!.ry), sinks = await p.waitForFunction(y => __dtg.S.fin!.ry > y + 100, y0, { timeout: 9000 }).then(() => true, () => false);
-    check('蛙鞋：加入的人看到自己的蛙鞋往下沉，上面有名字，上方有提示', sinks && await p.evaluate(id => __dtg.S.fin!.owner === id && [...document.querySelectorAll('.lb')].some(e => e.textContent === '掉鞋的的蛙鞋') && document.getElementById('banner')!.textContent!.includes('你的一隻蛙鞋掉了'), pid), String(await p.textContent('#banner')));
-    check('蛙鞋：房主也看到，提示他去撿', await h.waitForFunction(() => document.getElementById('banner')!.textContent === '掉鞋的的蛙鞋掉了，下去摸起來還給他', null, { timeout: 5000 }).then(() => true, () => false), String(await h.textContent('#banner')));
-    await h.screenshot({ path: '/tmp/e2e_fin.png' });
-    /** 加入的人往左游 1.2 秒：每一幀畫出來的位置算出的游速（幾倍的平常游速）、最多往回跳幾像素、這段時間跟房主差最多幾像素（房主的位置晚一點到，扣掉那段時間游的） */
-    const swim = async () => {
-      await p.evaluate(id => { const log: number[][] = window.__trace = []; const look = (now: number): void => { if (window.__trace !== log) return; const d = __dtg.S.divers.get(id)!; log.push([now, d.rx, d.x]); requestAnimationFrame(look); }; requestAnimationFrame(look); }, pid);
-      await p.keyboard.down('KeyA'); await p.waitForTimeout(1500); const log = (await p.evaluate(() => window.__trace))!; await p.keyboard.up('KeyA'); await p.evaluate(() => { window.__trace = undefined; });
-      const go = log.filter(r => r[1] < log[0][1] - 2), a = go[0], b = go[go.length - 1];
-      return { speed: (a[1] - b[1]) / (b[0] - a[0]) * 1000 / RULES.DIVER_SPEED, back: Math.max(...go.slice(1).map((r, i) => r[1] - go[i][1])), gap: Math.max(...go.map(r => Math.abs(r[1] - r[2]))) };
-    };
-    const slow = await swim();
-    check('蛙鞋：加入的人本地先動也只有 1/5 的游速，不會先衝出去再被拉回來', Math.abs(slow.speed - 0.2) < 0.03 && slow.back < 3 && slow.gap < RULES.DIVER_SPEED * 0.2 * 0.4 + 5, JSON.stringify(slow));
-    // 還在沉的蛙鞋先放到沙地上：不然等的時候它會沉走，手就摸不到了
-    await h.evaluate(([id, y]) => { const g = __dtg.HOST.g, d = g.divers.get(id as string)!; g.fin!.y = y as number; d.x = g.fin!.x; d.y = (y as number) - 25; }, [hid, RULES.SAND_Y] as const);
-    await h.waitForTimeout(500); const bumped = await h.evaluate(() => __dtg.HOST.g!.fin!.by); await h.keyboard.press('Space', { delay: 150 });
-    const held = await p.waitForFunction(id => __dtg.S.fin?.by === id, hid, { timeout: 5000 }).then(() => true, () => false);
-    check('蛙鞋：房主只是碰到不算，按「摸」才撿起來，加入的人看到他拿著', bumped === undefined && held && await p.waitForFunction(() => document.getElementById('banner')!.textContent!.startsWith('撿鞋的撿到你的蛙鞋了'), null, { timeout: 3000 }).then(() => true, () => false), String(await p.textContent('#banner')));
-    await h.evaluate(([a, b]) => { const g = __dtg.HOST.g, d = g.divers.get(a)!, w = g.divers.get(b)!; d.x = w.x + 60; d.y = w.y; }, [hid, pid]);
-    const given = await p.waitForFunction(() => !__dtg.S.fin, null, { timeout: 5000 }).then(() => true, () => false), fast = await swim();
-    check('蛙鞋：交給他之後游速恢復，圖鑑只有撿的人拿到', given && Math.abs(fast.speed - 1) < 0.12 && fast.back < 3 && await h.evaluate(([a, b]) => { const g = __dtg.HOST.g; return g.divers.get(a)!.dex.has('buddyfin') && !g.divers.get(b)!.dex.has('buddyfin'); }, [hid, pid]), JSON.stringify(fast));
-    await h.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.5; for (const d of g.divers.values()) { d.x = g.coach.x; d.y = g.coach.y; } }, PH.BOAT);
-    await Promise.all([h, p].map(q => q.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 })));
-    const first = (q: typeof h) => q.evaluate(() => { const c = [...document.querySelectorAll('#dex > .secret')]; return [c.length, ...c.map(e => e.textContent + '/' + e.className), document.getElementById('dexTitle')!.textContent].join('|'); }), total = await h.evaluate(() => __dtg.SPECIES.filter(s => !s.parked).length);
-    const [d1, d2] = [await first(h), await first(p)];
-    check('蛙鞋：撿的人圖鑑多一個隱藏版；掉的人沒有解鎖，圖鑑看不出有隱藏版；總數、已解鎖、新解鎖都不算它', d1 === `1|隱藏版潛伴的蛙鞋/new secret|圖鑑 0／${total}` && d2 === `0|圖鑑 0／${total}`, d1 + ' / ' + d2);
-    await h.click('#resTabs button:nth-child(2)'); await h.click('#dex > [data-key=buddyfin]'); await h.waitForSelector('#dexMore dd');
-    check('蛙鞋：圖鑑點開寫怎麼拿到，不寫金額', /隱藏版.*潛伴的蛙鞋.*怎麼拿到.*用手摸/s.test((await h.textContent('#dexMore'))!) && !(await h.textContent('#dexMore'))!.includes('金額'), String(await h.textContent('#dexMore')));
-    await h.context().close(); await p.context().close();
+}
+// ---- 跨步入水時掉的蛙鞋（規格 3a）：加入的人掉了，他自己先動也是用 1/5 的游速、不會被拉來拉去；房主撿來交給他，兩邊都恢復 ----
+async function lostFin() {
+  const h = await open('fin-host', { width: 960, height: 540 }), p = await open('fin-guest', { width: 960, height: 540 }), U = URL0 + '&fin=1';
+  await h.goto(U); await h.fill('#inName', '撿鞋的'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+  await p.goto(U); await p.fill('#inName', '掉鞋的'); await p.fill('#inCode', (await h.textContent('#lobbyCode'))!.trim()); await p.click('#btnJoin'); await p.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+  await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
+  const [hid, pid] = await Promise.all([h, p].map(q => q.evaluate(() => __dtg.S.myId)));
+  await h.click('#btnStart');
+  const drops = await h.waitForFunction(() => __dtg.HOST.g, null, { timeout: 9000 }).then(() => h.evaluate(id => { const g = __dtg.HOST.g, had = !!g.fin; g.noSpawn = true; g.fin!.owner = id; return had; }, pid));   // 誰掉照種子抽的；這裡要加入的人掉
+  check('蛙鞋：白天船潛開局就決定有人會掉', drops);
+  await p.waitForFunction(() => __dtg.S.fin && [...__dtg.S.divers.values()].every(d => d.state === 0), null, { timeout: 15000 });
+  await h.evaluate(BOTTOM => { const g = __dtg.HOST.g; g.ph = BOTTOM; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9; g.coach.st = 0; }, PH.BOTTOM);
+  const y0 = await p.evaluate(() => __dtg.S.fin!.ry), sinks = await p.waitForFunction(y => __dtg.S.fin!.ry > y + 100, y0, { timeout: 9000 }).then(() => true, () => false);
+  check('蛙鞋：加入的人看到自己的蛙鞋往下沉，上面有名字，上方有提示', sinks && await p.evaluate(id => __dtg.S.fin!.owner === id && [...document.querySelectorAll('.lb')].some(e => e.textContent === '掉鞋的的蛙鞋') && document.getElementById('banner')!.textContent!.includes('你的一隻蛙鞋掉了'), pid), String(await p.textContent('#banner')));
+  check('蛙鞋：房主也看到，提示他去撿', await h.waitForFunction(() => document.getElementById('banner')!.textContent === '掉鞋的的蛙鞋掉了，下去摸起來還給他', null, { timeout: 5000 }).then(() => true, () => false), String(await h.textContent('#banner')));
+  await h.screenshot({ path: '/tmp/e2e_fin.png' });
+  /** 加入的人往左游 1.2 秒：每一幀畫出來的位置算出的游速（幾倍的平常游速）、最多往回跳幾像素、這段時間跟房主差最多幾像素（房主的位置晚一點到，扣掉那段時間游的） */
+  const swim = async () => {
+    await p.evaluate(id => { const log: number[][] = window.__trace = []; const look = (now: number): void => { if (window.__trace !== log) return; const d = __dtg.S.divers.get(id)!; log.push([now, d.rx, d.x]); requestAnimationFrame(look); }; requestAnimationFrame(look); }, pid);
+    await p.keyboard.down('KeyA'); await p.waitForTimeout(1500); const log = (await p.evaluate(() => window.__trace))!; await p.keyboard.up('KeyA'); await p.evaluate(() => { window.__trace = undefined; });
+    const go = log.filter(r => r[1] < log[0][1] - 2), a = go[0], b = go[go.length - 1];
+    return { speed: (a[1] - b[1]) / (b[0] - a[0]) * 1000 / RULES.DIVER_SPEED, back: Math.max(...go.slice(1).map((r, i) => r[1] - go[i][1])), gap: Math.max(...go.map(r => Math.abs(r[1] - r[2]))) };
+  };
+  const slow = await swim();
+  check('蛙鞋：加入的人本地先動也只有 1/5 的游速，不會先衝出去再被拉回來', Math.abs(slow.speed - 0.2) < 0.03 && slow.back < 3 && slow.gap < RULES.DIVER_SPEED * 0.2 * 0.4 + 5, JSON.stringify(slow));
+  // 還在沉的蛙鞋先放到沙地上：不然等的時候它會沉走，手就摸不到了
+  await h.evaluate(([id, y]) => { const g = __dtg.HOST.g, d = g.divers.get(id as string)!; g.fin!.y = y as number; d.x = g.fin!.x; d.y = (y as number) - 25; }, [hid, RULES.SAND_Y] as const);
+  await h.waitForTimeout(500); const bumped = await h.evaluate(() => __dtg.HOST.g!.fin!.by); await h.keyboard.press('Space', { delay: 150 });
+  const held = await p.waitForFunction(id => __dtg.S.fin?.by === id, hid, { timeout: 5000 }).then(() => true, () => false);
+  check('蛙鞋：房主只是碰到不算，按「摸」才撿起來，加入的人看到他拿著', bumped === undefined && held && await p.waitForFunction(() => document.getElementById('banner')!.textContent!.startsWith('撿鞋的撿到你的蛙鞋了'), null, { timeout: 3000 }).then(() => true, () => false), String(await p.textContent('#banner')));
+  await h.evaluate(([a, b]) => { const g = __dtg.HOST.g, d = g.divers.get(a)!, w = g.divers.get(b)!; d.x = w.x + 60; d.y = w.y; }, [hid, pid]);
+  const given = await p.waitForFunction(() => !__dtg.S.fin, null, { timeout: 5000 }).then(() => true, () => false), fast = await swim();
+  check('蛙鞋：交給他之後游速恢復，圖鑑只有撿的人拿到', given && Math.abs(fast.speed - 1) < 0.12 && fast.back < 3 && await h.evaluate(([a, b]) => { const g = __dtg.HOST.g; return g.divers.get(a)!.dex.has('buddyfin') && !g.divers.get(b)!.dex.has('buddyfin'); }, [hid, pid]), JSON.stringify(fast));
+  await h.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.5; for (const d of g.divers.values()) { d.x = g.coach.x; d.y = g.coach.y; } }, PH.BOAT);
+  await Promise.all([h, p].map(q => q.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 })));
+  const first = (q: typeof h) => q.evaluate(() => { const c = [...document.querySelectorAll('#dex > .secret')]; return [c.length, ...c.map(e => e.textContent + '/' + e.className), document.getElementById('dexTitle')!.textContent].join('|'); }), total = await h.evaluate(() => __dtg.SPECIES.filter(s => !s.parked).length);
+  const [d1, d2] = [await first(h), await first(p)];
+  check('蛙鞋：撿的人圖鑑多一個隱藏版；掉的人沒有解鎖，圖鑑看不出有隱藏版；總數、已解鎖、新解鎖都不算它', d1 === `1|隱藏版潛伴的蛙鞋/new secret|圖鑑 0／${total}` && d2 === `0|圖鑑 0／${total}`, d1 + ' / ' + d2);
+  await h.click('#resTabs button:nth-child(2)'); await h.click('#dex > [data-key=buddyfin]'); await h.waitForSelector('#dexMore dd');
+  check('蛙鞋：圖鑑點開寫怎麼拿到，不寫金額', /隱藏版.*潛伴的蛙鞋.*怎麼拿到.*用手摸/s.test((await h.textContent('#dexMore'))!) && !(await h.textContent('#dexMore'))!.includes('金額'), String(await h.textContent('#dexMore')));
+  await h.context().close(); await p.context().close();
+}
+// ---- 跨步入水時掉的配重帶（規格 3a）：加入的人掉了，不按就往上浮，他自己先動算的跟房主一樣、不會被拉來拉去；房主撿來交給他 ----
+async function lostBelt() {
+  const h = await open('belt-host', { width: 960, height: 540 }), p = await open('belt-guest', { width: 960, height: 540 }), U = URL0 + '&belt=1';
+  await h.goto(U); await h.fill('#inName', '撿帶的'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+  await p.goto(U); await p.fill('#inName', '掉帶的'); await p.fill('#inCode', (await h.textContent('#lobbyCode'))!.trim()); await p.click('#btnJoin'); await p.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+  await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
+  const [hid, pid] = await Promise.all([h, p].map(q => q.evaluate(() => __dtg.S.myId)));
+  await h.click('#btnStart');
+  const drops = await h.waitForFunction(() => __dtg.HOST.g, null, { timeout: 9000 }).then(() => h.evaluate(id => { const g = __dtg.HOST.g, had = !!g.belt && !g.fin; g.noSpawn = true; g.belt!.owner = id; return had; }, pid));   // 誰掉照種子抽的；這裡要加入的人掉
+  check('配重帶：白天船潛開局就決定有人會掉，跟蛙鞋分開算', drops);
+  await p.waitForFunction(() => __dtg.S.belt && [...__dtg.S.divers.values()].every(d => d.state === 0), null, { timeout: 15000 });
+  await h.evaluate(BOTTOM => { const g = __dtg.HOST.g; g.ph = BOTTOM; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9; g.coach.st = 0; }, PH.BOTTOM);
+  const lands = await p.waitForFunction(y => __dtg.S.belt!.ry > y, RULES.SAND_Y - 20, { timeout: 9000 }).then(() => true, () => false);
+  check('配重帶：加入的人看到自己的配重帶沉到海底，上面有名字，上方有提示', lands && await p.evaluate(id => __dtg.S.belt!.owner === id && [...document.querySelectorAll('.lb')].some(e => e.textContent === '掉帶的的配重帶') && document.getElementById('banner')!.textContent!.startsWith('你的配重帶掉了，會一直往上浮'), pid), String(await p.textContent('#banner')));
+  await h.evaluate(() => { const g = __dtg.HOST.g; g.fin = { ...g.belt! }; });   // 同一個人連蛙鞋也掉了
+  check('配重帶：同一個人蛙鞋也掉了、沒有水推，提示改成等潛伴把配重帶撿來', await p.waitForFunction(() => document.getElementById('banner')!.textContent === '蛙鞋和配重帶都掉了，游不下去，等潛伴把配重帶撿來', null, { timeout: 5000 }).then(() => true, () => false), String(await p.textContent('#banner')));
+  await h.evaluate(() => { __dtg.HOST.g.fin = undefined; });
+  await p.waitForFunction(() => !__dtg.S.fin, null, { timeout: 5000 });
+  check('配重帶：房主也看到，提示他去撿', await h.waitForFunction(() => document.getElementById('banner')!.textContent === '掉帶的的配重帶掉了，下去摸起來還給他', null, { timeout: 5000 }).then(() => true, () => false), String(await h.textContent('#banner')));
+  /** 把加入的人放到 20 公尺深，等他的畫面跟上，再看 1.2 秒：每秒往上幾像素、最多往回（往下）跳幾像素、跟房主最多差幾像素。key：一直按著的鍵；settle：放過去之後等幾毫秒才量（測試把人搬過去，畫面要一點時間才修正完，每個快照只修一部分） */
+  const rise = async (key?: string, settle = 500) => {
+    await h.evaluate(([id, y]) => { const d = __dtg.HOST.g.divers.get(id as string)!; d.x = -300; d.y = y as number; }, [pid, 20 * RULES.PXM]);
+    await p.waitForFunction(([id, y]) => { const d = __dtg.S.divers.get(id as string)!; return Math.abs(d.ry - (y as number)) < 200 && Math.abs(d.ry - d.y) < 80; }, [pid, 20 * RULES.PXM], { timeout: 5000 });
+    if (key) await p.keyboard.down(key);
+    await p.waitForTimeout(settle);
+    await p.evaluate(id => { const log: number[][] = window.__trace = []; const look = (now: number): void => { if (window.__trace !== log) return; const d = __dtg.S.divers.get(id)!; log.push([now, d.ry, d.y]); requestAnimationFrame(look); }; requestAnimationFrame(look); }, pid);
+    await p.waitForTimeout(1200); const log = (await p.evaluate(() => window.__trace))!; await p.evaluate(() => { window.__trace = undefined; }); if (key) await p.keyboard.up(key);
+    const a = log[0], b = log[log.length - 1], up = (a[1] - b[1]) / (b[0] - a[0]) * 1000, dir = Math.sign(up) || 1;
+    return { up, back: Math.max(...log.slice(1).map((r, i) => (r[1] - log[i][1]) * dir)), gap: Math.max(...log.map(r => Math.abs(r[1] - r[2]))) };
+  };
+  const idle = await rise(), kick = await rise('KeyS'), { rise: RISE } = RULES.LOST_BELT;
+  check('配重帶：加入的人不按就往上浮，畫面不會忽上忽下', Math.abs(idle.up / RISE - 1) < 0.12 && idle.back < 3 && idle.gap < RISE * 0.4 + 5, JSON.stringify(idle));
+  check('配重帶：一直往下按就慢慢下去', Math.abs(-kick.up - (RULES.DIVER_SPEED - RISE)) < 20 && kick.back < 3, JSON.stringify(kick));
+  await h.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id)!; d.x = g.belt!.x; d.y = g.belt!.y - 20; }, hid);
+  await h.waitForTimeout(500); const bumped = await h.evaluate(() => __dtg.HOST.g!.belt!.by); await h.keyboard.press('Space', { delay: 150 });
+  const held = await p.waitForFunction(id => __dtg.S.belt?.by === id, hid, { timeout: 5000 }).then(() => true, () => false);
+  check('配重帶：房主只是碰到不算，按「摸」才撿起來，加入的人看到他拿著', bumped === undefined && held && await p.waitForFunction(() => document.getElementById('banner')!.textContent!.startsWith('撿帶的撿到你的配重帶了'), null, { timeout: 3000 }).then(() => true, () => false), String(await p.textContent('#banner')));
+  await p.evaluate(() => { const seen: string[] = []; (window as unknown as { __seen: string[] }).__seen = seen; new MutationObserver(() => document.querySelectorAll('.lb.pop').forEach(e => seen.push(e.textContent!))).observe(document.body, { childList: true, subtree: true }); });
+  await h.evaluate(([a, b]) => { const g = __dtg.HOST.g, d = g.divers.get(a)!, w = g.divers.get(b)!; d.x = w.x + 60; d.y = w.y; }, [hid, pid]);
+  const given = await p.waitForFunction(() => !__dtg.S.belt, null, { timeout: 5000 }).then(() => true, () => false), still = await rise(undefined, 2000);
+  check('配重帶：交給他之後不再往上浮，跳出「配重帶 +0」，圖鑑只有撿的人拿到', given && Math.abs(still.up) < 3 && await p.evaluate(() => (window as unknown as { __seen: string[] }).__seen.includes('配重帶 +0')) && await h.evaluate(([a, b]) => { const g = __dtg.HOST.g; return g.divers.get(a)!.dex.has('weightbelt') && !g.divers.get(b)!.dex.has('weightbelt'); }, [hid, pid]), JSON.stringify(still));
+  await h.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.5; for (const d of g.divers.values()) { d.x = g.coach.x; d.y = g.coach.y; } }, PH.BOAT);
+  await Promise.all([h, p].map(q => q.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 })));
+  const ends = (q: typeof h) => q.evaluate(() => [...document.querySelectorAll('#dex > *')].filter((_, i) => i === 0 || i >= 199).map(c => c.querySelector('b')!.textContent + '/' + c.lastChild!.textContent + '/' + c.className).join('|'));
+  const [d1, d2] = [await ends(h), await ends(p)];
+  check('配重帶：圖鑑從 No.001 到 No.200，拿到的隱藏版排在後面；掉的人沒拿到，最後一格就是 No.200', d1 === 'No.001/？？？/no|No.200/？？？/no|隱藏版/配重帶/new secret' && d2 === 'No.001/？？？/no|No.200/？？？/no', d1 + ' ／ ' + d2);
+  await h.click('#resTabs button:nth-child(2)'); await h.click('#dex > [data-key=weightbelt]'); await h.waitForSelector('#dexMore dd');
+  check('配重帶：圖鑑點開寫怎麼拿到，不寫金額', /隱藏版.*配重帶.*怎麼拿到.*用手摸/s.test((await h.textContent('#dexMore'))!) && !(await h.textContent('#dexMore'))!.includes('金額'), String(await h.textContent('#dexMore')));
+  await h.context().close(); await p.context().close();
+}
+// ---- 海底垃圾（規格 9）：兩邊看到一樣的垃圾；加入的人撿一個，兩邊都不見、只有他的圖鑑解鎖；中途重新整理回來也還是不見的 ----
+async function litter() {
+  const h = await open('litter-host', { width: 960, height: 540 }), p = await open('litter-guest', { width: 960, height: 540 }), U = URL0 + '&litter=1';
+  await h.goto(U); await h.fill('#inName', '看的'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+  const room = (await h.textContent('#lobbyCode'))!.trim();
+  await p.goto(U); await p.fill('#inName', '撿的'); await p.fill('#inCode', room); await p.click('#btnJoin'); await p.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+  await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
+  const [hid, pid] = await Promise.all([h, p].map(q => q.evaluate(() => __dtg.S.myId)));
+  await h.click('#btnStart');
+  await p.waitForFunction(() => __dtg.S.divers.size === 2 && [...__dtg.S.divers.values()].every(d => d.state === 0), null, { timeout: 25000 });
+  /** 停在海底，兩個人在一個寶特瓶上面、旁邊沒有別的可以碰到；教練在旁邊正看著他們 */
+  const pet = await h.evaluate(([BOTTOM, a, b]) => {
+    const g = __dtg.HOST.g; g.seed = 315;   // 固定地圖：隨機的地圖大約二十局有一局找不到旁邊沒有東西的寶特瓶
+    const A = g.divers.get(a as string)!, B = g.divers.get(b as string)!, all = __dtg.litter.litterIn(g.seed, 600, 60000), l = all.find(l => l.item.key === 'litterpet' && !__dtg.terrain.lmAt(g.seed, l.x) && (all.every(q => q === l || Math.abs(q.x - l.x) > 160)
+      && all.every(q => ![[l.x - 250, l.y - 200], [l.x - 300, l.y - 230]].some(([x, y]) => __dtg.litter.touches(x, y, q)))))!;   // 房主停的地方、教練那裡（結算前兩個人都搬過去）也不能碰到別的垃圾：掛在高處的釣魚線、塑膠袋、披著的網碰得到，房主會多解鎖一樣（2000 張地圖有 26 張）
+    g.noSpawn = true; g.cr = []; g.ph = BOTTOM as number; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9;
+    A.x = l.x - 250; A.y = B.y = l.y - 200; B.x = l.x; g.coach.x = l.x - 300; g.coach.y = l.y - 230; g.coach.st = 2; g.coach.dir = -1; return { id: l.id, x: l.x, y: l.y };
+  }, [PH.BOTTOM, hid, pid] as const);
+  await p.waitForFunction(([id, x]) => { const d = __dtg.S.divers.get(id as string)!; return __dtg.S.seed === 315 && Math.abs(d.rx - (x as number)) < 5; }, [pid, pet.x] as const, { timeout: 5000 });
+  const list = (q: typeof h) => q.evaluate(x => JSON.stringify(__dtg.litter.litterIn(__dtg.S.seed, x - 3000, x + 3000).map(l => [l.id, l.item.key, l.x, l.y, l.flip])), pet.x), [la, lb] = [await list(h), await list(p)];
+  check('海底垃圾：兩邊算出來的垃圾一模一樣', la === lb && JSON.parse(la).length > 5, la.slice(0, 200) + ' / ' + lb.slice(0, 200));
+  /** 畫面上那個寶特瓶的標籤（藍色）有幾點 */
+  const blue = (q: typeof h) => q.evaluate(l => new Promise<number>(done => requestAnimationFrame(() => {
+    const cv = document.getElementById('cv') as HTMLCanvasElement, V = __dtg.view, k = cv.width / V.W, px = cv.getContext('2d')!.getImageData(Math.round((l.x - 20 - V.camX) * k), Math.round((l.y - 10 - V.camY) * k), Math.round(40 * k), Math.round(20 * k)).data; let n = 0;
+    for (let i = 0; i < px.length; i += 4) if (px[i] === 47 && px[i + 1] === 127 && px[i + 2] === 208) n++;
+    done(n);
+  })), pet);
+  // 剛把人搬到海底，鏡頭還在慢慢跟下來：等寶特瓶整個進到兩邊的畫面裡再數（機器慢的時候鏡頭還沒到，它在畫面下緣外面，一點都數不到）
+  await Promise.all([h, p].map(q => q.waitForFunction(l => { const V = __dtg.view; return l.y + 15 < V.camY + V.H && l.y - 15 > V.camY && l.x - 25 > V.camX && l.x + 25 < V.camX + V.W; }, pet, { timeout: 8000 })));
+  const seen = [await blue(h), await blue(p)];
+  check('海底垃圾：兩邊的畫面上都看得到那個寶特瓶', seen[0] > 5 && seen[1] > 5, seen.join());
+  await p.screenshot({ path: '/tmp/e2e_litter.png' });
+  /** 畫一格花幾毫秒：同一個畫面，輪流畫、不畫垃圾。各取最快的那一成：機器忙的時候會被別的程式打斷，中間值會差到 1 毫秒，跟垃圾無關 */
+  const cost = await p.evaluate(async () => {
+    const S = __dtg.S, keep = S.picked, ms: [number[], number[]] = [[], []], frame = (): Promise<void> => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+    for (let i = 0; i < 240; i++) { S.picked = i % 2 ? keep : null; await frame(); ms[i % 2].push(__dtg.perf.ms); }
+    S.picked = keep ?? new Set(); return ms.map(a => a.sort((x, y) => x - y)[Math.floor(a.length / 10)]);
+  });
+  console.log(`     畫一格：沒有垃圾 ${cost[0].toFixed(2)} 毫秒、最髒的一局 ${cost[1].toFixed(2)} 毫秒`);
+  check('海底垃圾：畫出來每一格多不到 1 毫秒', cost[1] - cost[0] < 1, cost.join());
+  await p.evaluate(() => { const seen: string[] = []; (window as unknown as { __seen: string[] }).__seen = seen; new MutationObserver(() => document.querySelectorAll('.lb.pop').forEach(e => seen.push(e.textContent!))).observe(document.body, { childList: true, subtree: true }); });
+  await p.keyboard.down('KeyS'); await h.waitForFunction(([id, y]) => __dtg.HOST.g.divers.get(id as string)!.y > (y as number) - 30, [pid, pet.y] as const, { timeout: 8000 }); await p.waitForTimeout(400);
+  const bumped = await h.evaluate(id => __dtg.HOST.g.picked.has(id), pet.id); await p.keyboard.press('Space', { delay: 150 });
+  const gone = await Promise.all([h, p].map(q => q.waitForFunction(id => !!__dtg.S.picked?.has(id), pet.id, { timeout: 8000 }).then(() => true, () => false))); await p.keyboard.up('KeyS');
+  const left = [await blue(h), await blue(p)];
+  check('海底垃圾：加入的人游下去，只是碰到不算，按「摸」才撿起來，兩邊的畫面上都不見了', !bumped && gone.every(Boolean) && left[0] === 0 && left[1] === 0, gone.join() + ' ' + left.join());
+  check('海底垃圾：跳出「寶特瓶 +0」；教練看著也不罰、不僵住；圖鑑只有撿的人拿到', await p.evaluate(() => (window as unknown as { __seen: string[] }).__seen.includes('寶特瓶 +0')) && await h.evaluate(([a, b]) => { const g = __dtg.HOST.g, A = g.divers.get(a)!, B = g.divers.get(b)!; return B.dex.has('litterpet') && !A.dex.has('litterpet') && B.score === 0 && B.stun <= 0 && B.log.nCaught === 0; }, [hid, pid]));
+  // 被漁網纏住（規格 9「廢棄漁網」）：兩邊都看得到是誰、掙脫到哪裡；被纏的人看到提示，本地不先動
+  await h.evaluate(id => { __dtg.HOST.g.divers.get(id)!.net = { id: -1, done: 5, help: 0, by: new Set() }; }, pid);
+  const tangled = await Promise.all([h, p].map(q => q.waitForFunction(id => __dtg.S.nets.has(id) && __dtg.S.divers.get(id)!.state === 4, pid, { timeout: 5000 }).then(() => true, () => false)));
+  const heldAt = await p.evaluate(id => __dtg.S.divers.get(id)!.x, pid); await p.keyboard.down('KeyD'); await p.waitForTimeout(500); await p.keyboard.up('KeyD');
+  check('漁網：被纏住的人兩邊都看得到，他自己看到提示、按了也不會動', tangled.every(Boolean) && (await p.textContent('#banner'))!.startsWith('被漁網纏住了！還要') && await p.evaluate(([id, x]) => Math.abs(__dtg.S.divers.get(id as string)!.rx - (x as number)) < 2, [pid, heldAt] as const), tangled.join() + ' ' + await p.textContent('#banner'));
+  await h.evaluate(id => { __dtg.HOST.g.divers.get(id)!.net = undefined; }, pid);
+  await p.waitForFunction(() => __dtg.S.nets.size === 0, null, { timeout: 5000 });
+  await p.reload(); await p.fill('#inName', '撿的'); await p.fill('#inCode', room); await p.click('#btnJoin');
+  check('海底垃圾：重新整理回到同一局，撿走的還是不見', await p.waitForFunction(id => __dtg.S.on && !!__dtg.S.picked?.has(id), pet.id, { timeout: 15000 }).then(() => true, () => false));
+  await h.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.5; for (const d of g.divers.values()) { d.x = g.coach.x; d.y = g.coach.y; } }, PH.BOAT);
+  await Promise.all([h, p].map(q => q.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 })));
+  const secrets = (q: typeof h) => q.evaluate(() => document.getElementById('dexTitle')!.textContent + '|' + [...document.querySelectorAll('#dex > .secret')].map(c => c.querySelector('b')!.textContent + c.lastChild!.textContent).join());
+  const [d1, d2] = [await secrets(h), await secrets(p)];
+  check('海底垃圾：圖鑑只多撿到的那一個隱藏版，沒撿到的什麼都不顯示，總數還是 200', d1 === '圖鑑 0／200|' && d2 === '圖鑑 0／200|隱藏版寶特瓶', d1 + ' ／ ' + d2);
+  await p.click('#resTabs button:nth-child(2)'); await p.click('#dex > [data-key=litterpet]'); await p.waitForSelector('#dexMore dd');
+  check('海底垃圾：圖鑑點開寫在哪裡、怎麼拿到、多常見，不寫金額', /隱藏版.*寶特瓶.*在哪裡.*怎麼拿到.*用手摸.*34 份回報/s.test((await p.textContent('#dexMore'))!) && !(await p.textContent('#dexMore'))!.includes('金額'), String(await p.textContent('#dexMore')));
+  await h.context().close(); await p.context().close();
+}
+// ---- 面鏡進水（規格 3a）：加入的人進水，只有他的畫面變霧；霧霧的可以蓄力，停下來排水時按「摸」沒有用，滿 3 秒就清楚 ----
+async function maskFlood() {
+  const h = await open('mask-host', { width: 960, height: 540 }), p = await open('mask-guest', { width: 960, height: 540 }), U = URL0 + '&mask=1';
+  await h.goto(U); await h.fill('#inName', '清楚的'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+  await p.goto(U); await p.fill('#inName', '進水的'); await p.fill('#inCode', (await h.textContent('#lobbyCode'))!.trim()); await p.click('#btnJoin'); await p.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+  await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
+  const [hid, pid] = await Promise.all([h, p].map(q => q.evaluate(() => __dtg.S.myId)));
+  await h.click('#btnStart');
+  const both = await h.waitForFunction(() => __dtg.HOST.g, null, { timeout: 9000 }).then(() => h.evaluate(id => { const g = __dtg.HOST.g, all = [...g.divers.values()].every(d => d.mask!.at >= 15 && d.mask!.at <= 150) && !g.fin && !g.belt; g.noSpawn = true; g.divers.get(id)!.mask = undefined; return all; }, hid));   // 第幾秒照種子抽的；這裡只要加入的人進水
+  check('面鏡進水：白天船潛開局就決定每個人什麼時候進水，跟蛙鞋、配重帶分開算', both);
+  await p.waitForFunction(() => __dtg.S.divers.size === 2 && [...__dtg.S.divers.values()].every(d => d.state === 0), null, { timeout: 15000 });
+  await h.evaluate(([BOTTOM, x, y, a, b]) => {   // 停在有礁石的海底，教練在旁邊；170 = 海底第 10 秒，還沒進水
+    const g = __dtg.HOST.g, [A, B] = [a, b].map(id => g.divers.get(id as string)!); g.ph = BOTTOM as number; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9; g.coach.st = 0;
+    g.coach.x = +x + 250; g.coach.y = +y - 60; A.x = +x - 200; A.y = B.y = +y; B.x = +x; B.mask!.at = 100;
+  }, [PH.BOTTOM, o(420), 22 * RULES.PXM, hid, pid] as const);
+  await p.waitForTimeout(1500);
+  /** 畫面有多清楚：每一格跟右邊 3 格的亮度平均差多少（只量中間，四邊的面鏡框和鼻子本來就是清楚的；差 4 以內是顏色慢慢變，不算邊緣）；一起回傳畫面的提示、看不看得到名字 */
+  const sight = (q: typeof h) => q.evaluate(() => new Promise<{ sharp: number; banner: string; names: number }>(done => requestAnimationFrame(() => {
+    const cv = document.getElementById('cv') as HTMLCanvasElement, w = cv.width, px = cv.getContext('2d')!.getImageData(0, 0, w, cv.height).data; let sum = 0, n = 0;
+    for (let y = Math.floor(cv.height * 0.1); y < cv.height * 0.8; y += 2) for (let x = Math.floor(w * 0.1); x < w * 0.9; x += 2) { const i = (y * w + x) * 4; sum += Math.max(0, Math.abs(px[i + 1] - px[i + 13]) - 4); n++; }
+    done({ sharp: sum / n, banner: document.getElementById('banner')!.textContent!, names: [...document.querySelectorAll('.lb')].filter(e => getComputedStyle(e).visibility === 'visible').length });
+  })));
+  const clear0 = await sight(p), buddy0 = await sight(h);
+  await p.keyboard.down('KeyA'); await h.evaluate(id => { const g = __dtg.HOST.g; g.divers.get(id)!.mask!.at = 180 - g.tl; }, pid);
+  const floods = await p.waitForFunction(() => __dtg.S.fog, null, { timeout: 5000 }).then(() => true, () => false);
+  await p.waitForTimeout(300); const fog = await sight(p), buddy = await sight(h);
+  await p.screenshot({ path: '/tmp/e2e_mask.png' }); await h.screenshot({ path: '/tmp/e2e_mask_buddy.png' });
+  check('面鏡進水：進水的人畫面糊掉、看不到名字，提示怎麼排水；別人的畫面照常', floods && clear0.names >= 3 && fog.sharp < clear0.sharp * 0.25 && fog.names === 0 && fog.banner === '面鏡進水了，停著不動幾秒把水排掉' && Math.abs(buddy.sharp / buddy0.sharp - 1) < 0.35 && buddy.names >= 3 && !buddy.banner && await h.evaluate(() => __dtg.S.fog === null), JSON.stringify({ clear0, fog, buddy0, buddy }));
+  /** 按住「摸」0.6 秒，加入的人自己畫面上和房主那邊最多蓄到多少 */
+  const press = async () => {
+    const seen = p.evaluate(id => new Promise<number>(done => { let top = 0; const t0 = performance.now(), look = (): void => { top = Math.max(top, __dtg.S.divers.get(id)!.ch); if (performance.now() - t0 < 900) requestAnimationFrame(look); else done(top); }; look(); }), pid);
+    await p.keyboard.down('Space'); await p.waitForTimeout(600); const there = await h.evaluate(id => __dtg.HOST.g.divers.get(id)!.ch, pid); await p.keyboard.up('Space'); return { here: await seen, there };
+  };
+  const swimming = await press(); check('面鏡進水：霧霧的還是可以邊游邊蓄力', swimming.here > 0.3 && swimming.there > 0.3 && await p.evaluate(() => !!__dtg.S.fog), JSON.stringify(swimming));
+  check('面鏡進水：潛伴看得出他的面鏡進水了（鏡片起霧）', await h.evaluate(id => __dtg.S.divers.get(id)!.mask === 1, pid));
+  const takes = (secs: number) => h.evaluate(s => { __dtg.rules.MASK_FLOOD.clear = s; }, secs);
+  await takes(60); await p.keyboard.up('KeyA'); await p.waitForFunction(() => __dtg.S.fog && __dtg.S.fog.clear > 0, null, { timeout: 5000 });   // 先改成要排 60 秒：機器再慢，看完「按摸沒有反應」之前都不會排完
+  const said = await p.waitForFunction(() => document.getElementById('banner')!.textContent === '面鏡排水中，先不要動，也不能摸', null, { timeout: 5000 }).then(() => true, () => false), clearing = await press();
+  check('面鏡進水：他排水的時候，潛伴看得到他的面鏡在冒泡泡', await h.waitForFunction(id => __dtg.S.divers.get(id)!.mask === 2, pid, { timeout: 5000 }).then(() => true, () => false)); await h.screenshot({ path: '/tmp/e2e_mask_buddy.png' });
+  check('面鏡進水：停下來就在排水，按「摸」兩邊都沒有反應，也不會打斷；提示換一句', said && clearing.here === 0 && clearing.there === 0 && await p.evaluate(() => __dtg.S.fog!.clear > 0), JSON.stringify({ said, clearing }));
+  /** 左邊中間、下面中間（鼻子）多亮：看有沒有面鏡框 */
+  const lens = () => p.evaluate(() => new Promise<{ left: number; nose: number }>(done => requestAnimationFrame(() => {
+    const cv = document.getElementById('cv') as HTMLCanvasElement, g = cv.getContext('2d')!;
+    const lit = (x: number, y: number) => { const [r, gr, b] = g.getImageData(Math.floor(x), Math.floor(y), 1, 1).data; return (r + gr + b) / 3; };
+    done({ left: lit(1, cv.height / 2), nose: lit(cv.width / 2, cv.height - 3) });
+  })));
+  await h.evaluate(id => { __dtg.HOST.g.divers.get(id)!.mask!.clear = 30; }, pid); await p.waitForFunction(() => __dtg.S.fog!.clear >= 0.5, null, { timeout: 5000 }); await p.waitForTimeout(1500);
+  const half = await lens(); await p.screenshot({ path: '/tmp/e2e_mask_half.png' });
+  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(500); const tall = await lens(); await p.screenshot({ path: '/tmp/e2e_mask_tall.png' }); await p.setViewportSize({ width: 960, height: 540 });
+  check('面鏡進水：橫的四邊有面鏡框、下面是鼻子；直放左右沒有框，只露出鼻子', half.left < 30 && half.nose < 30 && tall.left > 45 && tall.nose < 30, JSON.stringify({ half, tall }));
+  await p.keyboard.down('KeyD'); const reset = await p.waitForFunction(() => __dtg.S.fog?.clear === 0, null, { timeout: 5000 }).then(() => true, () => false); await takes(RULES.MASK_FLOOD.clear);
+  await p.keyboard.up('KeyD'); const t0 = Date.now(), dry = await p.waitForFunction(() => !__dtg.S.fog, null, { timeout: 15000 }).then(() => true, () => false), took = (Date.now() - t0) / 1000; await p.waitForTimeout(300); const clear1 = await sight(p);
+  check('面鏡進水：一動就從頭算，停滿 3 秒才排乾淨，畫面、名字都回來，不會再進水', reset && dry && took > RULES.MASK_FLOOD.clear - 0.5 && clear1.sharp > clear0.sharp * 0.6 && clear1.names >= 3 && !clear1.banner && await h.evaluate(id => __dtg.HOST.g.divers.get(id)!.mask === undefined, pid), JSON.stringify({ reset, dry, took, clear0, clear1 }));
+  await h.context().close(); await p.context().close();
+}
+// ---- 放流（規格 3a）：網址加 drift=1 一定有海流；加入的人看到同一個海流、不按就被帶著走，他自己先動算的跟房主一樣，不會被拉來拉去；石頭後面兩邊一樣慢 ----
+async function drift() {
+  const h = await open('drift-host', { width: 960, height: 540 }), p = await open('drift-guest', { width: 960, height: 540 });
+  await h.goto(URL0 + '&drift=1'); await h.fill('#inName', '放流的'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+  await p.goto(URL0); await p.fill('#inName', '跟流的'); await p.fill('#inCode', (await h.textContent('#lobbyCode'))!.trim()); await p.click('#btnJoin'); await p.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+  await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
+  const pid = await p.evaluate(() => __dtg.S.myId);
+  await h.click('#btnStart'); await h.waitForFunction(() => __dtg.HOST.g, null, { timeout: 9000 });
+  const [u, way] = await h.evaluate(() => { const g = __dtg.HOST.g; g.noSpawn = true; return [g.current ?? 0, g.way]; }), { knot, knots } = RULES.CURRENT, V0 = RULES.DIVER_SPEED;
+  check('放流：網址加 drift=1 的房主，這一局有 0.5～1 節、往教練帶隊方向的海流', u * way >= Math.round(knots[0] * knot) && u * way <= Math.round(knots[1] * knot), `${u}，往 ${way}`);
+  await p.waitForFunction(() => __dtg.S.divers.size === 2 && [...__dtg.S.divers.values()].every(d => d.state === 0), null, { timeout: 15000 });
+  check('放流：加入的人收到同一個海流，沒有文字提示', await p.evaluate(u => __dtg.S.current === u && !/流/.test(document.getElementById('banner')!.textContent!), u), String(await p.textContent('#banner')));
+  /** 把加入的人放到 at，等畫面跟上，再看 1.2 秒。v：畫出來每秒往右幾像素；back：最多往回跳幾像素；err：每次收到房主的位置，跟自己那時候算的差幾像素（中位數、最多） */
+  const ride = async (at: { x: number; y: number }, key?: string) => {
+    await h.evaluate(([id, at]) => { const d = __dtg.HOST.g.divers.get(id)!; d.x = at.x; d.y = at.y; }, [pid, at] as const);
+    await p.waitForFunction(([id, y]) => Math.abs(__dtg.S.divers.get(id)!.ry - y) < 3, [pid, at.y] as const, { timeout: 5000 });
+    if (key) await p.keyboard.down(key);
+    await p.waitForTimeout(1000);   // 測試把人搬過去，畫面要一點時間才修正完（每個快照只修一部分）
+    await p.evaluate(id => { const log: number[][] = window.__trace = []; const look = (now: number): void => { if (window.__trace !== log) return; const d = __dtg.S.divers.get(id)!; log.push([now, d.rx, d.x, __dtg.S.snapT, __dtg.S.lagMs]); requestAnimationFrame(look); }; requestAnimationFrame(look); }, pid);
+    await p.waitForTimeout(1200); const log = (await p.evaluate(() => window.__trace))!; await p.evaluate(() => { window.__trace = undefined; }); if (key) await p.keyboard.up(key);
+    const a = log[0], b = log[log.length - 1], v = (b[1] - a[1]) / (b[0] - a[0]) * 1000, dir = Math.sign(v) || 1, errs: number[] = [];
+    log.forEach((r, i) => { const then = r[3] - r[4], k = log.findIndex(q => q[0] >= then); if (!i || r[3] === log[i - 1][3] || k < 1) return; const [q, w] = [log[k - 1], log[k]]; errs.push(Math.abs(r[2] - (q[1] + (w[1] - q[1]) * (then - q[0]) / (w[0] - q[0])))); });
+    errs.sort((x, y) => x - y);
+    return { v, back: Math.max(...log.slice(1).map((r, i) => (log[i][1] - r[1]) * dir)), err: [errs[errs.length >> 1], errs[errs.length - 1]], n: errs.length };
+  };
+  await h.evaluate(BOTTOM => { const g = __dtg.HOST.g; g.ph = BOTTOM; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9; g.coach.st = 0; }, PH.BOTTOM);
+  const open12 = { x: 0, y: 12 * RULES.PXM }, idle = await ride(open12), up = await ride(open12, way > 0 ? 'KeyA' : 'KeyD'), down = await ride(open12, way > 0 ? 'KeyD' : 'KeyA');
+  const steady = (r: typeof idle, want: number) => Math.abs(r.v - want) < Math.max(20, Math.abs(want) * 0.12) && r.back < 5 && r.n > 5 && r.err[0] < 30;
+  console.log('     放流量到的：' + JSON.stringify({ u, idle, up, down }));
+  check('放流：加入的人不按就被帶著走，畫面不會被拉來拉去', steady(idle, u), JSON.stringify(idle));
+  check('放流：逆著游、順著游都是游速加上流速，畫面不會被拉來拉去', steady(up, u - way * V0) && steady(down, u + way * V0), JSON.stringify([up, down]));
+  // 生物（規格 8.4「有海流的時候」）：在兩個人旁邊放跟著水漂的、頂著流的、面向水流的、不受影響的；加入的人看到的位置、朝哪邊都要跟房主那邊的一樣（只差網路的延遲）
+  const KEYS = ['jelly', 'grey', 'firegoby', 'domino', 'anthias', 'grouper', 'cuda'];
+  await h.evaluate(([id, KEYS, way]) => {
+    const g = __dtg.HOST.g, d = g.divers.get(id)!, W = __dtg.rules.PXM; d.x = g.coach.x = 0; d.y = 12 * W; g.cr = [];
+    KEYS.forEach((key, k) => { const x = (k - 3) * 2 * W, y = 18 * W, mv = __dtg.SPECIES[__dtg.SP[key]].move; __dtg.addCreature(g, key, x, y, mv === 'cruise' ? { cruise: { vx: 125, amp: 0, wf: 1, by: y }, vx: 125 } : mv === 'school' ? { vx: -way, home: { x, y, r: 0 } } : { home: { x, y, r: 0 } }); });
+    const log: number[][] = window.__trace = [], t0 = Date.now(), t = setInterval(() => { for (const c of g.cr) log.push([Date.now(), c.sp, c.x, c.y]); if (Date.now() - t0 > 3500) clearInterval(t); }, 10);
+  }, [pid, KEYS, way] as const);   // 成群的一開始就朝迎流那邊：只放一隻，沒有同伴推，一開始朝哪邊就會一直往哪邊直直游。整群會不會轉過去，規則測試有測
+  await p.waitForTimeout(600);
+  await p.evaluate(() => { const log: number[][] = window.__trace = []; const look = (now: number): void => { if (window.__trace !== log) return; for (const v of __dtg.S.cr) { const [x, y] = __dtg.creaturePos(v, now); log.push([Date.now(), v.s[1], x, y, v.s[5]]); } requestAnimationFrame(look); }; requestAnimationFrame(look); });
+  await p.waitForTimeout(2400); const [real, shown] = await Promise.all([h, p].map(q => q.evaluate(() => window.__trace!))); await p.evaluate(() => { window.__trace = undefined; }); await h.waitForTimeout(700);
+  const spOf = await p.evaluate(KEYS => KEYS.map(k => __dtg.SP[k]), KEYS), same = KEYS.map((key, k) => {
+    const A = real.filter(r => r[1] === spOf[k]), B = shown.filter(r => r[1] === spOf[k]);
+    const err = (lag: number): number => { const e = B.map(r => { const i = A.findIndex(q => q[0] >= r[0] - lag); return i < 0 ? NaN : Math.hypot(A[i][2] - r[2], A[i][3] - r[3]); }).filter(v => !Number.isNaN(v)).sort((a, b) => a - b); return e.length ? e[Math.floor(e.length * 0.9)] : 1e9; };
+    return { key, n: B.length, v: Math.round((B[B.length - 1]?.[2] - B[0]?.[2]) / (B[B.length - 1]?.[0] - B[0]?.[0]) * 1000), dir: B[B.length - 1]?.[4], err: Math.round(Math.min(...Array.from({ length: 30 }, (_, i) => err(i * 20)))) };
+  });
+  console.log('     放流的生物：' + JSON.stringify(same));
+  const by = (key: string) => same.find(s => s.key === key)!;
+  check('放流：加入的人看到的生物跟房主那邊的在同一個地方', same.every(s => s.n > 30 && s.err < 20), JSON.stringify(same));
+  check('放流：水母跟著海流漂，鯊魚、金梭魚、停著吃浮游生物的都朝迎流那邊，石斑魚不動', Math.abs(by('jelly').v - (u + 125)) < Math.abs(u) * 0.1 + 15 && ['grey', 'firegoby', 'domino', 'anthias', 'cuda'].every(k => by(k).dir === -way) && by('grouper').v === 0 && by('grouper').dir === 0, JSON.stringify({ u, way, same }));
+  await h.evaluate(() => { __dtg.HOST.g.cr = []; });
+  const lee = await h.evaluate(V => {   // 換到有大石頭的地形，躲到正後面
+    const g = __dtg.HOST.g, T = __dtg.terrain; let seed = 1; while (T.landmark(seed, 1)?.type !== 'rocks') seed++;
+    const L = T.landmark(seed, 1)!; g.seed = seed; g.current = V; return { x: L.x + L.w + 200, y: L.y - 45 * __dtg.rules.OLD_PX };
+  }, Math.round(knot));
+  await p.waitForFunction(V => __dtg.S.current === V, Math.round(knot), { timeout: 5000 });
+  const hide = await ride(lee, 'KeyA');
+  console.log('     石頭後面：' + JSON.stringify(hide));
+  check('放流：躲在大石頭後面，1 節的流也逆得過去（外面會被沖走），兩邊算的一樣', hide.v < -20 && hide.back < 5 && hide.err[0] < 15, JSON.stringify(hide));
+  await p.screenshot({ path: '/tmp/e2e_drift.png' });
+  await h.context().close(); await p.context().close();
+}
+// ---- 放流：兩個人從下水到上船玩完一局（規格 3a「放流」、第 6 節「放流的時候」）：教練一路漂、搖鈴就躲起來停住，加入的人看到的教練跟房主那邊的一樣，最後在很遠的地方上船 ----
+async function driftWholeDive() {
+  const h = await open('ride-host', { width: 960, height: 540 }), p = await open('ride-guest', { width: 960, height: 540 });
+  await h.goto(URL0 + '&drift=1'); await h.fill('#inName', '帶隊的'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+  await p.goto(URL0); await p.fill('#inName', '一起漂'); await p.fill('#inCode', (await h.textContent('#lobbyCode'))!.trim()); await p.click('#btnJoin'); await p.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+  await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
+  await h.click('#btnStart'); await h.waitForFunction(() => __dtg.HOST.g, null, { timeout: 9000 });
+  await h.evaluate(([BOTTOM]) => {   // 海底只留 30 秒，一到底就搖鈴（氣瓶太低就不搖了）；兩個人都待在教練旁邊。教練在哪裡每一刻都記下來：現在的時間、x、y、階段、躲好了沒
+    const g = __dtg.HOST.g, log: number[][] = window.__trace = []; g.noSpawn = true; let down = false;
+    g.seed = 25;   // 固定地圖：每次量到的才比得起來
+    const t = setInterval(() => {
+      const c = g.coach; if (!down && g.ph === BOTTOM) { down = true; g.tl = 30; g.gt = 1; g.coach.timer = 1e9; }
+      for (const d of g.divers.values()) if (d.lock <= 0) { d.x = c.x - g.way * 60; d.y = c.y; }
+      log.push([Date.now(), c.x, c.y, g.ph, g.gw > 0 || g.ga > 0 ? 1 : 0, c.hide ? 1 : 0, g.current!]); if (g.over) clearInterval(t);
+    }, 10);
+  }, [PH.BOTTOM]);
+  await p.evaluate(() => { const log: number[][] = window.__trace = []; const look = (): void => { if (!__dtg.HOST.g && document.getElementById('scrResult')!.classList.contains('hidden')) { if (__dtg.S.on) log.push([Date.now(), __dtg.S.coach.rx, __dtg.S.coach.ry]); requestAnimationFrame(look); } }; look(); });
+  await p.waitForFunction(BOAT => __dtg.S.ph === BOAT, PH.BOAT, { timeout: 90000 }); await p.waitForTimeout(7000); await p.screenshot({ path: '/tmp/e2e_drift_boat.png' });
+  await Promise.all([h, p].map(q => q.waitForSelector('#scrResult:not(.hidden)', { timeout: 30000 })));
+  const [there, here] = await Promise.all([h, p].map(q => q.evaluate(() => window.__trace!)));
+  const held = there.filter(r => r[4]), secs = held.length ? (held[held.length - 1][0] - held[0][0]) / 1000 : 0, last = there[there.length - 1];
+  const drifted = held.length ? (held[held.length - 1][1] - held[0][1]) * Math.sign(held[0][6]) : 0;   // held：搖鈴到集合結束的那一段
+  check('放流：搖鈴到集合結束教練不躲、不頂流，一直跟著水漂', secs > 3 && held.every(r => !r[5]) && drifted > Math.abs(held[0][6]) * secs * 0.3, `${secs} 秒漂了 ${Math.round(drifted)} 像素，流每秒 ${held[0]?.[6]}`);
+  /** 加入的人那一刻看到的教練，跟房主 lag 毫秒前的差幾像素 */
+  const off = (r: number[], lag: number): number => { const k = there.findIndex(q => q[0] >= r[0] - lag); if (k < 1) return NaN; const a = there[k - 1], b = there[k], u = (r[0] - lag - a[0]) / (b[0] - a[0] || 1); return Math.hypot(a[1] + (b[1] - a[1]) * u - r[1], a[2] + (b[2] - a[2]) * u - r[2]); };
+  const fits = Array.from({ length: 60 }, (_, i) => { const e = here.map(r => off(r, i * 10)).filter(v => !Number.isNaN(v)).sort((a, b) => a - b); return { lag: i * 10, mid: e[e.length >> 1], p95: e[Math.floor(e.length * 0.95)], n: e.length }; }).sort((a, b) => a.mid - b.mid)[0];
+  console.log('     放流整局：' + JSON.stringify({ secs, fits, far: Math.round(Math.abs(last[1]) / RULES.PXM) }));
+  check('放流：加入的人看到的教練，從頭到尾跟房主那邊的在同一個地方（只差網路的延遲）', fits.n > 300 && fits.lag < 500 && fits.mid < 10 && fits.p95 < 60, JSON.stringify(fits));
+  check('放流：教練浮上來的地方離下水的地方 50 公尺以上，兩個人都上船', Math.abs(last[1]) > 50 * RULES.PXM && await h.evaluate(() => __dtg.HOST.res!.length === 2 && __dtg.HOST.res!.every(r => !r.out)), JSON.stringify(last));
+  await h.context().close(); await p.context().close();
+}
+// ---- 蘭嶼八代灣沈船（規格 3a）：房主和客人算出來的是同一艘船、同樣 40 公尺深；游進船艙，近的那面船殼會淡掉 ----
+async function badaiWreck() {
+  const url = URL0.replace('dive=boat', 'dive=badai'), h = await open('badaiHost', { width: 1000, height: 563 }), g = await open('badaiGuest', { width: 390, height: 844 });
+  await h.goto(url); await h.fill('#inName', '八主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+  await g.goto(url + '&room=' + (await h.textContent('#lobbyCode'))!.trim()); await g.fill('#inName', '八客'); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+  await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 }); await h.click('#btnStart');
+  for (const [who, p] of [['房主', h], ['客人', g]] as const) {
+    await p.waitForFunction(() => window.__dtg.S.on && __dtg.S.divers.size === 2 && !__dtg.S.fresh, null, { timeout: 15000 });
+    const told = await p.waitForFunction(() => document.body.innerText.includes('蘭嶼八代灣沈船：跨步入水'), null, { timeout: 4000 }).then(() => true, () => false);
+    const r = await p.evaluate(() => { const { S, terrain: T } = __dtg; return { site: T.isBadai(S.seed), lm: [-2, -1, 0, 1].map(z => T.landmark(S.seed, z)?.type).join(), deep: T.floorY(S.seed) / __dtg.rules.PXM }; });
+    check(`八代灣沈船，${who}的畫面：同一艘船、40 公尺深，提示寫出潛點`, r.site && r.lm === 'shipA,shipB,shipC,shipD' && Math.abs(r.deep - 40) < 0.1 && told, JSON.stringify([r, told]));
   }
-  // ---- 跨步入水時掉的配重帶（規格 3a）：加入的人掉了，不按就往上浮，他自己先動算的跟房主一樣、不會被拉來拉去；房主撿來交給他 ----
-  {
-    const h = await open('belt-host', { width: 960, height: 540 }), p = await open('belt-guest', { width: 960, height: 540 }), U = URL0 + '&belt=1';
-    await h.goto(U); await h.fill('#inName', '撿帶的'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
-    await p.goto(U); await p.fill('#inName', '掉帶的'); await p.fill('#inCode', (await h.textContent('#lobbyCode'))!.trim()); await p.click('#btnJoin'); await p.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
-    await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
-    const [hid, pid] = await Promise.all([h, p].map(q => q.evaluate(() => __dtg.S.myId)));
-    await h.click('#btnStart');
-    const drops = await h.waitForFunction(() => __dtg.HOST.g, null, { timeout: 9000 }).then(() => h.evaluate(id => { const g = __dtg.HOST.g, had = !!g.belt && !g.fin; g.noSpawn = true; g.belt!.owner = id; return had; }, pid));   // 誰掉照種子抽的；這裡要加入的人掉
-    check('配重帶：白天船潛開局就決定有人會掉，跟蛙鞋分開算', drops);
-    await p.waitForFunction(() => __dtg.S.belt && [...__dtg.S.divers.values()].every(d => d.state === 0), null, { timeout: 15000 });
-    await h.evaluate(BOTTOM => { const g = __dtg.HOST.g; g.ph = BOTTOM; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9; g.coach.st = 0; }, PH.BOTTOM);
-    const lands = await p.waitForFunction(y => __dtg.S.belt!.ry > y, RULES.SAND_Y - 20, { timeout: 9000 }).then(() => true, () => false);
-    check('配重帶：加入的人看到自己的配重帶沉到海底，上面有名字，上方有提示', lands && await p.evaluate(id => __dtg.S.belt!.owner === id && [...document.querySelectorAll('.lb')].some(e => e.textContent === '掉帶的的配重帶') && document.getElementById('banner')!.textContent!.startsWith('你的配重帶掉了，會一直往上浮'), pid), String(await p.textContent('#banner')));
-    await h.evaluate(() => { const g = __dtg.HOST.g; g.fin = { ...g.belt! }; });   // 同一個人連蛙鞋也掉了
-    check('配重帶：同一個人蛙鞋也掉了、沒有水推，提示改成等潛伴把配重帶撿來', await p.waitForFunction(() => document.getElementById('banner')!.textContent === '蛙鞋和配重帶都掉了，游不下去，等潛伴把配重帶撿來', null, { timeout: 5000 }).then(() => true, () => false), String(await p.textContent('#banner')));
-    await h.evaluate(() => { __dtg.HOST.g.fin = undefined; });
-    await p.waitForFunction(() => !__dtg.S.fin, null, { timeout: 5000 });
-    check('配重帶：房主也看到，提示他去撿', await h.waitForFunction(() => document.getElementById('banner')!.textContent === '掉帶的的配重帶掉了，下去摸起來還給他', null, { timeout: 5000 }).then(() => true, () => false), String(await h.textContent('#banner')));
-    /** 把加入的人放到 20 公尺深，等他的畫面跟上，再看 1.2 秒：每秒往上幾像素、最多往回（往下）跳幾像素、跟房主最多差幾像素。key：一直按著的鍵；settle：放過去之後等幾毫秒才量（測試把人搬過去，畫面要一點時間才修正完，每個快照只修一部分） */
-    const rise = async (key?: string, settle = 500) => {
-      await h.evaluate(([id, y]) => { const d = __dtg.HOST.g.divers.get(id as string)!; d.x = -300; d.y = y as number; }, [pid, 20 * RULES.PXM]);
-      await p.waitForFunction(([id, y]) => { const d = __dtg.S.divers.get(id as string)!; return Math.abs(d.ry - (y as number)) < 200 && Math.abs(d.ry - d.y) < 80; }, [pid, 20 * RULES.PXM], { timeout: 5000 });
-      if (key) await p.keyboard.down(key);
-      await p.waitForTimeout(settle);
-      await p.evaluate(id => { const log: number[][] = window.__trace = []; const look = (now: number): void => { if (window.__trace !== log) return; const d = __dtg.S.divers.get(id)!; log.push([now, d.ry, d.y]); requestAnimationFrame(look); }; requestAnimationFrame(look); }, pid);
-      await p.waitForTimeout(1200); const log = (await p.evaluate(() => window.__trace))!; await p.evaluate(() => { window.__trace = undefined; }); if (key) await p.keyboard.up(key);
-      const a = log[0], b = log[log.length - 1], up = (a[1] - b[1]) / (b[0] - a[0]) * 1000, dir = Math.sign(up) || 1;
-      return { up, back: Math.max(...log.slice(1).map((r, i) => (r[1] - log[i][1]) * dir)), gap: Math.max(...log.map(r => Math.abs(r[1] - r[2]))) };
-    };
-    const idle = await rise(), kick = await rise('KeyS'), { rise: RISE } = RULES.LOST_BELT;
-    check('配重帶：加入的人不按就往上浮，畫面不會忽上忽下', Math.abs(idle.up / RISE - 1) < 0.12 && idle.back < 3 && idle.gap < RISE * 0.4 + 5, JSON.stringify(idle));
-    check('配重帶：一直往下按就慢慢下去', Math.abs(-kick.up - (RULES.DIVER_SPEED - RISE)) < 20 && kick.back < 3, JSON.stringify(kick));
-    await h.evaluate(id => { const g = __dtg.HOST.g, d = g.divers.get(id)!; d.x = g.belt!.x; d.y = g.belt!.y - 20; }, hid);
-    await h.waitForTimeout(500); const bumped = await h.evaluate(() => __dtg.HOST.g!.belt!.by); await h.keyboard.press('Space', { delay: 150 });
-    const held = await p.waitForFunction(id => __dtg.S.belt?.by === id, hid, { timeout: 5000 }).then(() => true, () => false);
-    check('配重帶：房主只是碰到不算，按「摸」才撿起來，加入的人看到他拿著', bumped === undefined && held && await p.waitForFunction(() => document.getElementById('banner')!.textContent!.startsWith('撿帶的撿到你的配重帶了'), null, { timeout: 3000 }).then(() => true, () => false), String(await p.textContent('#banner')));
-    await p.evaluate(() => { const seen: string[] = []; (window as unknown as { __seen: string[] }).__seen = seen; new MutationObserver(() => document.querySelectorAll('.lb.pop').forEach(e => seen.push(e.textContent!))).observe(document.body, { childList: true, subtree: true }); });
-    await h.evaluate(([a, b]) => { const g = __dtg.HOST.g, d = g.divers.get(a)!, w = g.divers.get(b)!; d.x = w.x + 60; d.y = w.y; }, [hid, pid]);
-    const given = await p.waitForFunction(() => !__dtg.S.belt, null, { timeout: 5000 }).then(() => true, () => false), still = await rise(undefined, 2000);
-    check('配重帶：交給他之後不再往上浮，跳出「配重帶 +0」，圖鑑只有撿的人拿到', given && Math.abs(still.up) < 3 && await p.evaluate(() => (window as unknown as { __seen: string[] }).__seen.includes('配重帶 +0')) && await h.evaluate(([a, b]) => { const g = __dtg.HOST.g; return g.divers.get(a)!.dex.has('weightbelt') && !g.divers.get(b)!.dex.has('weightbelt'); }, [hid, pid]), JSON.stringify(still));
-    await h.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.5; for (const d of g.divers.values()) { d.x = g.coach.x; d.y = g.coach.y; } }, PH.BOAT);
-    await Promise.all([h, p].map(q => q.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 })));
-    const ends = (q: typeof h) => q.evaluate(() => [...document.querySelectorAll('#dex > *')].filter((_, i) => i === 0 || i >= 199).map(c => c.querySelector('b')!.textContent + '/' + c.lastChild!.textContent + '/' + c.className).join('|'));
-    const [d1, d2] = [await ends(h), await ends(p)];
-    check('配重帶：圖鑑從 No.001 到 No.200，拿到的隱藏版排在後面；掉的人沒拿到，最後一格就是 No.200', d1 === 'No.001/？？？/no|No.200/？？？/no|隱藏版/配重帶/new secret' && d2 === 'No.001/？？？/no|No.200/？？？/no', d1 + ' ／ ' + d2);
-    await h.click('#resTabs button:nth-child(2)'); await h.click('#dex > [data-key=weightbelt]'); await h.waitForSelector('#dexMore dd');
-    check('配重帶：圖鑑點開寫怎麼拿到，不寫金額', /隱藏版.*配重帶.*怎麼拿到.*用手摸/s.test((await h.textContent('#dexMore'))!) && !(await h.textContent('#dexMore'))!.includes('金額'), String(await h.textContent('#dexMore')));
-    await h.context().close(); await p.context().close();
-  }
-  // ---- 海底垃圾（規格 9）：兩邊看到一樣的垃圾；加入的人撿一個，兩邊都不見、只有他的圖鑑解鎖；中途重新整理回來也還是不見的 ----
-  {
-    const h = await open('litter-host', { width: 960, height: 540 }), p = await open('litter-guest', { width: 960, height: 540 }), U = URL0 + '&litter=1';
-    await h.goto(U); await h.fill('#inName', '看的'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
-    const room = (await h.textContent('#lobbyCode'))!.trim();
-    await p.goto(U); await p.fill('#inName', '撿的'); await p.fill('#inCode', room); await p.click('#btnJoin'); await p.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
-    await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
-    const [hid, pid] = await Promise.all([h, p].map(q => q.evaluate(() => __dtg.S.myId)));
-    await h.click('#btnStart');
-    await p.waitForFunction(() => __dtg.S.divers.size === 2 && [...__dtg.S.divers.values()].every(d => d.state === 0), null, { timeout: 25000 });
-    /** 停在海底，兩個人在一個寶特瓶上面、旁邊沒有別的可以碰到；教練在旁邊正看著他們 */
-    const pet = await h.evaluate(([BOTTOM, a, b]) => {
-      const g = __dtg.HOST.g; g.seed = 315;   // 固定地圖：隨機的地圖大約二十局有一局找不到旁邊沒有東西的寶特瓶
-      const A = g.divers.get(a as string)!, B = g.divers.get(b as string)!, all = __dtg.litter.litterIn(g.seed, 600, 60000), l = all.find(l => l.item.key === 'litterpet' && !__dtg.terrain.lmAt(g.seed, l.x) && (all.every(q => q === l || Math.abs(q.x - l.x) > 160)
-        && all.every(q => ![[l.x - 250, l.y - 200], [l.x - 300, l.y - 230]].some(([x, y]) => __dtg.litter.touches(x, y, q)))))!;   // 房主停的地方、教練那裡（結算前兩個人都搬過去）也不能碰到別的垃圾：掛在高處的釣魚線、塑膠袋、披著的網碰得到，房主會多解鎖一樣（2000 張地圖有 26 張）
-      g.noSpawn = true; g.cr = []; g.ph = BOTTOM as number; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9;
-      A.x = l.x - 250; A.y = B.y = l.y - 200; B.x = l.x; g.coach.x = l.x - 300; g.coach.y = l.y - 230; g.coach.st = 2; g.coach.dir = -1; return { id: l.id, x: l.x, y: l.y };
-    }, [PH.BOTTOM, hid, pid] as const);
-    await p.waitForFunction(([id, x]) => { const d = __dtg.S.divers.get(id as string)!; return __dtg.S.seed === 315 && Math.abs(d.rx - (x as number)) < 5; }, [pid, pet.x] as const, { timeout: 5000 });
-    const list = (q: typeof h) => q.evaluate(x => JSON.stringify(__dtg.litter.litterIn(__dtg.S.seed, x - 3000, x + 3000).map(l => [l.id, l.item.key, l.x, l.y, l.flip])), pet.x), [la, lb] = [await list(h), await list(p)];
-    check('海底垃圾：兩邊算出來的垃圾一模一樣', la === lb && JSON.parse(la).length > 5, la.slice(0, 200) + ' / ' + lb.slice(0, 200));
-    /** 畫面上那個寶特瓶的標籤（藍色）有幾點 */
-    const blue = (q: typeof h) => q.evaluate(l => new Promise<number>(done => requestAnimationFrame(() => {
-      const cv = document.getElementById('cv') as HTMLCanvasElement, V = __dtg.view, k = cv.width / V.W, px = cv.getContext('2d')!.getImageData(Math.round((l.x - 20 - V.camX) * k), Math.round((l.y - 10 - V.camY) * k), Math.round(40 * k), Math.round(20 * k)).data; let n = 0;
-      for (let i = 0; i < px.length; i += 4) if (px[i] === 47 && px[i + 1] === 127 && px[i + 2] === 208) n++;
-      done(n);
-    })), pet);
-    // 剛把人搬到海底，鏡頭還在慢慢跟下來：等寶特瓶整個進到兩邊的畫面裡再數（機器慢的時候鏡頭還沒到，它在畫面下緣外面，一點都數不到）
-    await Promise.all([h, p].map(q => q.waitForFunction(l => { const V = __dtg.view; return l.y + 15 < V.camY + V.H && l.y - 15 > V.camY && l.x - 25 > V.camX && l.x + 25 < V.camX + V.W; }, pet, { timeout: 8000 })));
-    const seen = [await blue(h), await blue(p)];
-    check('海底垃圾：兩邊的畫面上都看得到那個寶特瓶', seen[0] > 5 && seen[1] > 5, seen.join());
-    await p.screenshot({ path: '/tmp/e2e_litter.png' });
-    /** 畫一格花幾毫秒：同一個畫面，輪流畫、不畫垃圾。各取最快的那一成：機器忙的時候會被別的程式打斷，中間值會差到 1 毫秒，跟垃圾無關 */
-    const cost = await p.evaluate(async () => {
-      const S = __dtg.S, keep = S.picked, ms: [number[], number[]] = [[], []], frame = (): Promise<void> => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r())));
-      for (let i = 0; i < 240; i++) { S.picked = i % 2 ? keep : null; await frame(); ms[i % 2].push(__dtg.perf.ms); }
-      S.picked = keep ?? new Set(); return ms.map(a => a.sort((x, y) => x - y)[Math.floor(a.length / 10)]);
-    });
-    console.log(`     畫一格：沒有垃圾 ${cost[0].toFixed(2)} 毫秒、最髒的一局 ${cost[1].toFixed(2)} 毫秒`);
-    check('海底垃圾：畫出來每一格多不到 1 毫秒', cost[1] - cost[0] < 1, cost.join());
-    await p.evaluate(() => { const seen: string[] = []; (window as unknown as { __seen: string[] }).__seen = seen; new MutationObserver(() => document.querySelectorAll('.lb.pop').forEach(e => seen.push(e.textContent!))).observe(document.body, { childList: true, subtree: true }); });
-    await p.keyboard.down('KeyS'); await h.waitForFunction(([id, y]) => __dtg.HOST.g.divers.get(id as string)!.y > (y as number) - 30, [pid, pet.y] as const, { timeout: 8000 }); await p.waitForTimeout(400);
-    const bumped = await h.evaluate(id => __dtg.HOST.g.picked.has(id), pet.id); await p.keyboard.press('Space', { delay: 150 });
-    const gone = await Promise.all([h, p].map(q => q.waitForFunction(id => !!__dtg.S.picked?.has(id), pet.id, { timeout: 8000 }).then(() => true, () => false))); await p.keyboard.up('KeyS');
-    const left = [await blue(h), await blue(p)];
-    check('海底垃圾：加入的人游下去，只是碰到不算，按「摸」才撿起來，兩邊的畫面上都不見了', !bumped && gone.every(Boolean) && left[0] === 0 && left[1] === 0, gone.join() + ' ' + left.join());
-    check('海底垃圾：跳出「寶特瓶 +0」；教練看著也不罰、不僵住；圖鑑只有撿的人拿到', await p.evaluate(() => (window as unknown as { __seen: string[] }).__seen.includes('寶特瓶 +0')) && await h.evaluate(([a, b]) => { const g = __dtg.HOST.g, A = g.divers.get(a)!, B = g.divers.get(b)!; return B.dex.has('litterpet') && !A.dex.has('litterpet') && B.score === 0 && B.stun <= 0 && B.log.nCaught === 0; }, [hid, pid]));
-    // 被漁網纏住（規格 9「廢棄漁網」）：兩邊都看得到是誰、掙脫到哪裡；被纏的人看到提示，本地不先動
-    await h.evaluate(id => { __dtg.HOST.g.divers.get(id)!.net = { id: -1, done: 5, help: 0, by: new Set() }; }, pid);
-    const tangled = await Promise.all([h, p].map(q => q.waitForFunction(id => __dtg.S.nets.has(id) && __dtg.S.divers.get(id)!.state === 4, pid, { timeout: 5000 }).then(() => true, () => false)));
-    const heldAt = await p.evaluate(id => __dtg.S.divers.get(id)!.x, pid); await p.keyboard.down('KeyD'); await p.waitForTimeout(500); await p.keyboard.up('KeyD');
-    check('漁網：被纏住的人兩邊都看得到，他自己看到提示、按了也不會動', tangled.every(Boolean) && (await p.textContent('#banner'))!.startsWith('被漁網纏住了！還要') && await p.evaluate(([id, x]) => Math.abs(__dtg.S.divers.get(id as string)!.rx - (x as number)) < 2, [pid, heldAt] as const), tangled.join() + ' ' + await p.textContent('#banner'));
-    await h.evaluate(id => { __dtg.HOST.g.divers.get(id)!.net = undefined; }, pid);
-    await p.waitForFunction(() => __dtg.S.nets.size === 0, null, { timeout: 5000 });
-    await p.reload(); await p.fill('#inName', '撿的'); await p.fill('#inCode', room); await p.click('#btnJoin');
-    check('海底垃圾：重新整理回到同一局，撿走的還是不見', await p.waitForFunction(id => __dtg.S.on && !!__dtg.S.picked?.has(id), pet.id, { timeout: 15000 }).then(() => true, () => false));
-    await h.evaluate(BOAT => { const g = __dtg.HOST.g; g.ph = BOAT; g.pt = 0.5; for (const d of g.divers.values()) { d.x = g.coach.x; d.y = g.coach.y; } }, PH.BOAT);
-    await Promise.all([h, p].map(q => q.waitForSelector('#scrResult:not(.hidden)', { timeout: 15000 })));
-    const secrets = (q: typeof h) => q.evaluate(() => document.getElementById('dexTitle')!.textContent + '|' + [...document.querySelectorAll('#dex > .secret')].map(c => c.querySelector('b')!.textContent + c.lastChild!.textContent).join());
-    const [d1, d2] = [await secrets(h), await secrets(p)];
-    check('海底垃圾：圖鑑只多撿到的那一個隱藏版，沒撿到的什麼都不顯示，總數還是 200', d1 === '圖鑑 0／200|' && d2 === '圖鑑 0／200|隱藏版寶特瓶', d1 + ' ／ ' + d2);
-    await p.click('#resTabs button:nth-child(2)'); await p.click('#dex > [data-key=litterpet]'); await p.waitForSelector('#dexMore dd');
-    check('海底垃圾：圖鑑點開寫在哪裡、怎麼拿到、多常見，不寫金額', /隱藏版.*寶特瓶.*在哪裡.*怎麼拿到.*用手摸.*34 份回報/s.test((await p.textContent('#dexMore'))!) && !(await p.textContent('#dexMore'))!.includes('金額'), String(await p.textContent('#dexMore')));
-    await h.context().close(); await p.context().close();
-  }
-  // ---- 面鏡進水（規格 3a）：加入的人進水，只有他的畫面變霧；霧霧的可以蓄力，停下來排水時按「摸」沒有用，滿 3 秒就清楚 ----
-  {
-    const h = await open('mask-host', { width: 960, height: 540 }), p = await open('mask-guest', { width: 960, height: 540 }), U = URL0 + '&mask=1';
-    await h.goto(U); await h.fill('#inName', '清楚的'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
-    await p.goto(U); await p.fill('#inName', '進水的'); await p.fill('#inCode', (await h.textContent('#lobbyCode'))!.trim()); await p.click('#btnJoin'); await p.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
-    await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
-    const [hid, pid] = await Promise.all([h, p].map(q => q.evaluate(() => __dtg.S.myId)));
-    await h.click('#btnStart');
-    const both = await h.waitForFunction(() => __dtg.HOST.g, null, { timeout: 9000 }).then(() => h.evaluate(id => { const g = __dtg.HOST.g, all = [...g.divers.values()].every(d => d.mask!.at >= 15 && d.mask!.at <= 150) && !g.fin && !g.belt; g.noSpawn = true; g.divers.get(id)!.mask = undefined; return all; }, hid));   // 第幾秒照種子抽的；這裡只要加入的人進水
-    check('面鏡進水：白天船潛開局就決定每個人什麼時候進水，跟蛙鞋、配重帶分開算', both);
-    await p.waitForFunction(() => __dtg.S.divers.size === 2 && [...__dtg.S.divers.values()].every(d => d.state === 0), null, { timeout: 15000 });
-    await h.evaluate(([BOTTOM, x, y, a, b]) => {   // 停在有礁石的海底，教練在旁邊；170 = 海底第 10 秒，還沒進水
-      const g = __dtg.HOST.g, [A, B] = [a, b].map(id => g.divers.get(id as string)!); g.ph = BOTTOM as number; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9; g.coach.st = 0;
-      g.coach.x = +x + 250; g.coach.y = +y - 60; A.x = +x - 200; A.y = B.y = +y; B.x = +x; B.mask!.at = 100;
-    }, [PH.BOTTOM, o(420), 22 * RULES.PXM, hid, pid] as const);
-    await p.waitForTimeout(1500);
-    /** 畫面有多清楚：每一格跟右邊 3 格的亮度平均差多少（只量中間，四邊的面鏡框和鼻子本來就是清楚的；差 4 以內是顏色慢慢變，不算邊緣）；一起回傳畫面的提示、看不看得到名字 */
-    const sight = (q: typeof h) => q.evaluate(() => new Promise<{ sharp: number; banner: string; names: number }>(done => requestAnimationFrame(() => {
-      const cv = document.getElementById('cv') as HTMLCanvasElement, w = cv.width, px = cv.getContext('2d')!.getImageData(0, 0, w, cv.height).data; let sum = 0, n = 0;
-      for (let y = Math.floor(cv.height * 0.1); y < cv.height * 0.8; y += 2) for (let x = Math.floor(w * 0.1); x < w * 0.9; x += 2) { const i = (y * w + x) * 4; sum += Math.max(0, Math.abs(px[i + 1] - px[i + 13]) - 4); n++; }
-      done({ sharp: sum / n, banner: document.getElementById('banner')!.textContent!, names: [...document.querySelectorAll('.lb')].filter(e => getComputedStyle(e).visibility === 'visible').length });
-    })));
-    const clear0 = await sight(p), buddy0 = await sight(h);
-    await p.keyboard.down('KeyA'); await h.evaluate(id => { const g = __dtg.HOST.g; g.divers.get(id)!.mask!.at = 180 - g.tl; }, pid);
-    const floods = await p.waitForFunction(() => __dtg.S.fog, null, { timeout: 5000 }).then(() => true, () => false);
-    await p.waitForTimeout(300); const fog = await sight(p), buddy = await sight(h);
-    await p.screenshot({ path: '/tmp/e2e_mask.png' }); await h.screenshot({ path: '/tmp/e2e_mask_buddy.png' });
-    check('面鏡進水：進水的人畫面糊掉、看不到名字，提示怎麼排水；別人的畫面照常', floods && clear0.names >= 3 && fog.sharp < clear0.sharp * 0.25 && fog.names === 0 && fog.banner === '面鏡進水了，停著不動幾秒把水排掉' && Math.abs(buddy.sharp / buddy0.sharp - 1) < 0.35 && buddy.names >= 3 && !buddy.banner && await h.evaluate(() => __dtg.S.fog === null), JSON.stringify({ clear0, fog, buddy0, buddy }));
-    /** 按住「摸」0.6 秒，加入的人自己畫面上和房主那邊最多蓄到多少 */
-    const press = async () => {
-      const seen = p.evaluate(id => new Promise<number>(done => { let top = 0; const t0 = performance.now(), look = (): void => { top = Math.max(top, __dtg.S.divers.get(id)!.ch); if (performance.now() - t0 < 900) requestAnimationFrame(look); else done(top); }; look(); }), pid);
-      await p.keyboard.down('Space'); await p.waitForTimeout(600); const there = await h.evaluate(id => __dtg.HOST.g.divers.get(id)!.ch, pid); await p.keyboard.up('Space'); return { here: await seen, there };
-    };
-    const swimming = await press(); check('面鏡進水：霧霧的還是可以邊游邊蓄力', swimming.here > 0.3 && swimming.there > 0.3 && await p.evaluate(() => !!__dtg.S.fog), JSON.stringify(swimming));
-    check('面鏡進水：潛伴看得出他的面鏡進水了（鏡片起霧）', await h.evaluate(id => __dtg.S.divers.get(id)!.mask === 1, pid));
-    const takes = (secs: number) => h.evaluate(s => { __dtg.rules.MASK_FLOOD.clear = s; }, secs);
-    await takes(60); await p.keyboard.up('KeyA'); await p.waitForFunction(() => __dtg.S.fog && __dtg.S.fog.clear > 0, null, { timeout: 5000 });   // 先改成要排 60 秒：機器再慢，看完「按摸沒有反應」之前都不會排完
-    const said = await p.waitForFunction(() => document.getElementById('banner')!.textContent === '面鏡排水中，先不要動，也不能摸', null, { timeout: 5000 }).then(() => true, () => false), clearing = await press();
-    check('面鏡進水：他排水的時候，潛伴看得到他的面鏡在冒泡泡', await h.waitForFunction(id => __dtg.S.divers.get(id)!.mask === 2, pid, { timeout: 5000 }).then(() => true, () => false)); await h.screenshot({ path: '/tmp/e2e_mask_buddy.png' });
-    check('面鏡進水：停下來就在排水，按「摸」兩邊都沒有反應，也不會打斷；提示換一句', said && clearing.here === 0 && clearing.there === 0 && await p.evaluate(() => __dtg.S.fog!.clear > 0), JSON.stringify({ said, clearing }));
-    /** 左邊中間、下面中間（鼻子）多亮：看有沒有面鏡框 */
-    const lens = () => p.evaluate(() => new Promise<{ left: number; nose: number }>(done => requestAnimationFrame(() => {
-      const cv = document.getElementById('cv') as HTMLCanvasElement, g = cv.getContext('2d')!;
-      const lit = (x: number, y: number) => { const [r, gr, b] = g.getImageData(Math.floor(x), Math.floor(y), 1, 1).data; return (r + gr + b) / 3; };
-      done({ left: lit(1, cv.height / 2), nose: lit(cv.width / 2, cv.height - 3) });
-    })));
-    await h.evaluate(id => { __dtg.HOST.g.divers.get(id)!.mask!.clear = 30; }, pid); await p.waitForFunction(() => __dtg.S.fog!.clear >= 0.5, null, { timeout: 5000 }); await p.waitForTimeout(1500);
-    const half = await lens(); await p.screenshot({ path: '/tmp/e2e_mask_half.png' });
-    await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(500); const tall = await lens(); await p.screenshot({ path: '/tmp/e2e_mask_tall.png' }); await p.setViewportSize({ width: 960, height: 540 });
-    check('面鏡進水：橫的四邊有面鏡框、下面是鼻子；直放左右沒有框，只露出鼻子', half.left < 30 && half.nose < 30 && tall.left > 45 && tall.nose < 30, JSON.stringify({ half, tall }));
-    await p.keyboard.down('KeyD'); const reset = await p.waitForFunction(() => __dtg.S.fog?.clear === 0, null, { timeout: 5000 }).then(() => true, () => false); await takes(RULES.MASK_FLOOD.clear);
-    await p.keyboard.up('KeyD'); const t0 = Date.now(), dry = await p.waitForFunction(() => !__dtg.S.fog, null, { timeout: 15000 }).then(() => true, () => false), took = (Date.now() - t0) / 1000; await p.waitForTimeout(300); const clear1 = await sight(p);
-    check('面鏡進水：一動就從頭算，停滿 3 秒才排乾淨，畫面、名字都回來，不會再進水', reset && dry && took > RULES.MASK_FLOOD.clear - 0.5 && clear1.sharp > clear0.sharp * 0.6 && clear1.names >= 3 && !clear1.banner && await h.evaluate(id => __dtg.HOST.g.divers.get(id)!.mask === undefined, pid), JSON.stringify({ reset, dry, took, clear0, clear1 }));
-    await h.context().close(); await p.context().close();
-  }
-  // ---- 放流（規格 3a）：網址加 drift=1 一定有海流；加入的人看到同一個海流、不按就被帶著走，他自己先動算的跟房主一樣，不會被拉來拉去；石頭後面兩邊一樣慢 ----
-  {
-    const h = await open('drift-host', { width: 960, height: 540 }), p = await open('drift-guest', { width: 960, height: 540 });
-    await h.goto(URL0 + '&drift=1'); await h.fill('#inName', '放流的'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
-    await p.goto(URL0); await p.fill('#inName', '跟流的'); await p.fill('#inCode', (await h.textContent('#lobbyCode'))!.trim()); await p.click('#btnJoin'); await p.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
-    await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
-    const pid = await p.evaluate(() => __dtg.S.myId);
-    await h.click('#btnStart'); await h.waitForFunction(() => __dtg.HOST.g, null, { timeout: 9000 });
-    const [u, way] = await h.evaluate(() => { const g = __dtg.HOST.g; g.noSpawn = true; return [g.current ?? 0, g.way]; }), { knot, knots } = RULES.CURRENT, V0 = RULES.DIVER_SPEED;
-    check('放流：網址加 drift=1 的房主，這一局有 0.5～1 節、往教練帶隊方向的海流', u * way >= Math.round(knots[0] * knot) && u * way <= Math.round(knots[1] * knot), `${u}，往 ${way}`);
-    await p.waitForFunction(() => __dtg.S.divers.size === 2 && [...__dtg.S.divers.values()].every(d => d.state === 0), null, { timeout: 15000 });
-    check('放流：加入的人收到同一個海流，沒有文字提示', await p.evaluate(u => __dtg.S.current === u && !/流/.test(document.getElementById('banner')!.textContent!), u), String(await p.textContent('#banner')));
-    /** 把加入的人放到 at，等畫面跟上，再看 1.2 秒。v：畫出來每秒往右幾像素；back：最多往回跳幾像素；err：每次收到房主的位置，跟自己那時候算的差幾像素（中位數、最多） */
-    const ride = async (at: { x: number; y: number }, key?: string) => {
-      await h.evaluate(([id, at]) => { const d = __dtg.HOST.g.divers.get(id)!; d.x = at.x; d.y = at.y; }, [pid, at] as const);
-      await p.waitForFunction(([id, y]) => Math.abs(__dtg.S.divers.get(id)!.ry - y) < 3, [pid, at.y] as const, { timeout: 5000 });
-      if (key) await p.keyboard.down(key);
-      await p.waitForTimeout(1000);   // 測試把人搬過去，畫面要一點時間才修正完（每個快照只修一部分）
-      await p.evaluate(id => { const log: number[][] = window.__trace = []; const look = (now: number): void => { if (window.__trace !== log) return; const d = __dtg.S.divers.get(id)!; log.push([now, d.rx, d.x, __dtg.S.snapT, __dtg.S.lagMs]); requestAnimationFrame(look); }; requestAnimationFrame(look); }, pid);
-      await p.waitForTimeout(1200); const log = (await p.evaluate(() => window.__trace))!; await p.evaluate(() => { window.__trace = undefined; }); if (key) await p.keyboard.up(key);
-      const a = log[0], b = log[log.length - 1], v = (b[1] - a[1]) / (b[0] - a[0]) * 1000, dir = Math.sign(v) || 1, errs: number[] = [];
-      log.forEach((r, i) => { const then = r[3] - r[4], k = log.findIndex(q => q[0] >= then); if (!i || r[3] === log[i - 1][3] || k < 1) return; const [q, w] = [log[k - 1], log[k]]; errs.push(Math.abs(r[2] - (q[1] + (w[1] - q[1]) * (then - q[0]) / (w[0] - q[0])))); });
-      errs.sort((x, y) => x - y);
-      return { v, back: Math.max(...log.slice(1).map((r, i) => (log[i][1] - r[1]) * dir)), err: [errs[errs.length >> 1], errs[errs.length - 1]], n: errs.length };
-    };
-    await h.evaluate(BOTTOM => { const g = __dtg.HOST.g; g.ph = BOTTOM; g.tl = 170; g.gt = g.coach.stop = g.coach.timer = 1e9; g.coach.st = 0; }, PH.BOTTOM);
-    const open12 = { x: 0, y: 12 * RULES.PXM }, idle = await ride(open12), up = await ride(open12, way > 0 ? 'KeyA' : 'KeyD'), down = await ride(open12, way > 0 ? 'KeyD' : 'KeyA');
-    const steady = (r: typeof idle, want: number) => Math.abs(r.v - want) < Math.max(20, Math.abs(want) * 0.12) && r.back < 5 && r.n > 5 && r.err[0] < 30;
-    console.log('     放流量到的：' + JSON.stringify({ u, idle, up, down }));
-    check('放流：加入的人不按就被帶著走，畫面不會被拉來拉去', steady(idle, u), JSON.stringify(idle));
-    check('放流：逆著游、順著游都是游速加上流速，畫面不會被拉來拉去', steady(up, u - way * V0) && steady(down, u + way * V0), JSON.stringify([up, down]));
-    // 生物（規格 8.4「有海流的時候」）：在兩個人旁邊放跟著水漂的、頂著流的、面向水流的、不受影響的；加入的人看到的位置、朝哪邊都要跟房主那邊的一樣（只差網路的延遲）
-    const KEYS = ['jelly', 'grey', 'firegoby', 'domino', 'anthias', 'grouper', 'cuda'];
-    await h.evaluate(([id, KEYS, way]) => {
-      const g = __dtg.HOST.g, d = g.divers.get(id)!, W = __dtg.rules.PXM; d.x = g.coach.x = 0; d.y = 12 * W; g.cr = [];
-      KEYS.forEach((key, k) => { const x = (k - 3) * 2 * W, y = 18 * W, mv = __dtg.SPECIES[__dtg.SP[key]].move; __dtg.addCreature(g, key, x, y, mv === 'cruise' ? { cruise: { vx: 125, amp: 0, wf: 1, by: y }, vx: 125 } : mv === 'school' ? { vx: -way, home: { x, y, r: 0 } } : { home: { x, y, r: 0 } }); });
-      const log: number[][] = window.__trace = [], t0 = Date.now(), t = setInterval(() => { for (const c of g.cr) log.push([Date.now(), c.sp, c.x, c.y]); if (Date.now() - t0 > 3500) clearInterval(t); }, 10);
-    }, [pid, KEYS, way] as const);   // 成群的一開始就朝迎流那邊：只放一隻，沒有同伴推，一開始朝哪邊就會一直往哪邊直直游。整群會不會轉過去，規則測試有測
-    await p.waitForTimeout(600);
-    await p.evaluate(() => { const log: number[][] = window.__trace = []; const look = (now: number): void => { if (window.__trace !== log) return; for (const v of __dtg.S.cr) { const [x, y] = __dtg.creaturePos(v, now); log.push([Date.now(), v.s[1], x, y, v.s[5]]); } requestAnimationFrame(look); }; requestAnimationFrame(look); });
-    await p.waitForTimeout(2400); const [real, shown] = await Promise.all([h, p].map(q => q.evaluate(() => window.__trace!))); await p.evaluate(() => { window.__trace = undefined; }); await h.waitForTimeout(700);
-    const spOf = await p.evaluate(KEYS => KEYS.map(k => __dtg.SP[k]), KEYS), same = KEYS.map((key, k) => {
-      const A = real.filter(r => r[1] === spOf[k]), B = shown.filter(r => r[1] === spOf[k]);
-      const err = (lag: number): number => { const e = B.map(r => { const i = A.findIndex(q => q[0] >= r[0] - lag); return i < 0 ? NaN : Math.hypot(A[i][2] - r[2], A[i][3] - r[3]); }).filter(v => !Number.isNaN(v)).sort((a, b) => a - b); return e.length ? e[Math.floor(e.length * 0.9)] : 1e9; };
-      return { key, n: B.length, v: Math.round((B[B.length - 1]?.[2] - B[0]?.[2]) / (B[B.length - 1]?.[0] - B[0]?.[0]) * 1000), dir: B[B.length - 1]?.[4], err: Math.round(Math.min(...Array.from({ length: 30 }, (_, i) => err(i * 20)))) };
-    });
-    console.log('     放流的生物：' + JSON.stringify(same));
-    const by = (key: string) => same.find(s => s.key === key)!;
-    check('放流：加入的人看到的生物跟房主那邊的在同一個地方', same.every(s => s.n > 30 && s.err < 20), JSON.stringify(same));
-    check('放流：水母跟著海流漂，鯊魚、金梭魚、停著吃浮游生物的都朝迎流那邊，石斑魚不動', Math.abs(by('jelly').v - (u + 125)) < Math.abs(u) * 0.1 + 15 && ['grey', 'firegoby', 'domino', 'anthias', 'cuda'].every(k => by(k).dir === -way) && by('grouper').v === 0 && by('grouper').dir === 0, JSON.stringify({ u, way, same }));
-    await h.evaluate(() => { __dtg.HOST.g.cr = []; });
-    const lee = await h.evaluate(V => {   // 換到有大石頭的地形，躲到正後面
-      const g = __dtg.HOST.g, T = __dtg.terrain; let seed = 1; while (T.landmark(seed, 1)?.type !== 'rocks') seed++;
-      const L = T.landmark(seed, 1)!; g.seed = seed; g.current = V; return { x: L.x + L.w + 200, y: L.y - 45 * __dtg.rules.OLD_PX };
-    }, Math.round(knot));
-    await p.waitForFunction(V => __dtg.S.current === V, Math.round(knot), { timeout: 5000 });
-    const hide = await ride(lee, 'KeyA');
-    console.log('     石頭後面：' + JSON.stringify(hide));
-    check('放流：躲在大石頭後面，1 節的流也逆得過去（外面會被沖走），兩邊算的一樣', hide.v < -20 && hide.back < 5 && hide.err[0] < 15, JSON.stringify(hide));
-    await p.screenshot({ path: '/tmp/e2e_drift.png' });
-    await h.context().close(); await p.context().close();
-  }
-  // ---- 放流：兩個人從下水到上船玩完一局（規格 3a「放流」、第 6 節「放流的時候」）：教練一路漂、搖鈴就躲起來停住，加入的人看到的教練跟房主那邊的一樣，最後在很遠的地方上船 ----
-  {
-    const h = await open('ride-host', { width: 960, height: 540 }), p = await open('ride-guest', { width: 960, height: 540 });
-    await h.goto(URL0 + '&drift=1'); await h.fill('#inName', '帶隊的'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
-    await p.goto(URL0); await p.fill('#inName', '一起漂'); await p.fill('#inCode', (await h.textContent('#lobbyCode'))!.trim()); await p.click('#btnJoin'); await p.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
-    await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 });
-    await h.click('#btnStart'); await h.waitForFunction(() => __dtg.HOST.g, null, { timeout: 9000 });
-    await h.evaluate(([BOTTOM]) => {   // 海底只留 30 秒，一到底就搖鈴（氣瓶太低就不搖了）；兩個人都待在教練旁邊。教練在哪裡每一刻都記下來：現在的時間、x、y、階段、躲好了沒
-      const g = __dtg.HOST.g, log: number[][] = window.__trace = []; g.noSpawn = true; let down = false;
-      g.seed = 25;   // 固定地圖：每次量到的才比得起來
-      const t = setInterval(() => {
-        const c = g.coach; if (!down && g.ph === BOTTOM) { down = true; g.tl = 30; g.gt = 1; g.coach.timer = 1e9; }
-        for (const d of g.divers.values()) if (d.lock <= 0) { d.x = c.x - g.way * 60; d.y = c.y; }
-        log.push([Date.now(), c.x, c.y, g.ph, g.gw > 0 || g.ga > 0 ? 1 : 0, c.hide ? 1 : 0, g.current!]); if (g.over) clearInterval(t);
-      }, 10);
-    }, [PH.BOTTOM]);
-    await p.evaluate(() => { const log: number[][] = window.__trace = []; const look = (): void => { if (!__dtg.HOST.g && document.getElementById('scrResult')!.classList.contains('hidden')) { if (__dtg.S.on) log.push([Date.now(), __dtg.S.coach.rx, __dtg.S.coach.ry]); requestAnimationFrame(look); } }; look(); });
-    await p.waitForFunction(BOAT => __dtg.S.ph === BOAT, PH.BOAT, { timeout: 90000 }); await p.waitForTimeout(7000); await p.screenshot({ path: '/tmp/e2e_drift_boat.png' });
-    await Promise.all([h, p].map(q => q.waitForSelector('#scrResult:not(.hidden)', { timeout: 30000 })));
-    const [there, here] = await Promise.all([h, p].map(q => q.evaluate(() => window.__trace!)));
-    const held = there.filter(r => r[4]), secs = held.length ? (held[held.length - 1][0] - held[0][0]) / 1000 : 0, last = there[there.length - 1];
-    const drifted = held.length ? (held[held.length - 1][1] - held[0][1]) * Math.sign(held[0][6]) : 0;   // held：搖鈴到集合結束的那一段
-    check('放流：搖鈴到集合結束教練不躲、不頂流，一直跟著水漂', secs > 3 && held.every(r => !r[5]) && drifted > Math.abs(held[0][6]) * secs * 0.3, `${secs} 秒漂了 ${Math.round(drifted)} 像素，流每秒 ${held[0]?.[6]}`);
-    /** 加入的人那一刻看到的教練，跟房主 lag 毫秒前的差幾像素 */
-    const off = (r: number[], lag: number): number => { const k = there.findIndex(q => q[0] >= r[0] - lag); if (k < 1) return NaN; const a = there[k - 1], b = there[k], u = (r[0] - lag - a[0]) / (b[0] - a[0] || 1); return Math.hypot(a[1] + (b[1] - a[1]) * u - r[1], a[2] + (b[2] - a[2]) * u - r[2]); };
-    const fits = Array.from({ length: 60 }, (_, i) => { const e = here.map(r => off(r, i * 10)).filter(v => !Number.isNaN(v)).sort((a, b) => a - b); return { lag: i * 10, mid: e[e.length >> 1], p95: e[Math.floor(e.length * 0.95)], n: e.length }; }).sort((a, b) => a.mid - b.mid)[0];
-    console.log('     放流整局：' + JSON.stringify({ secs, fits, far: Math.round(Math.abs(last[1]) / RULES.PXM) }));
-    check('放流：加入的人看到的教練，從頭到尾跟房主那邊的在同一個地方（只差網路的延遲）', fits.n > 300 && fits.lag < 500 && fits.mid < 10 && fits.p95 < 60, JSON.stringify(fits));
-    check('放流：教練浮上來的地方離下水的地方 50 公尺以上，兩個人都上船', Math.abs(last[1]) > 50 * RULES.PXM && await h.evaluate(() => __dtg.HOST.res!.length === 2 && __dtg.HOST.res!.every(r => !r.out)), JSON.stringify(last));
-    await h.context().close(); await p.context().close();
-  }
-  // ---- 蘭嶼八代灣沈船（規格 3a）：房主和客人算出來的是同一艘船、同樣 40 公尺深；游進船艙，近的那面船殼會淡掉 ----
-  {
-    const url = URL0.replace('dive=boat', 'dive=badai'), h = await open('badaiHost', { width: 1000, height: 563 }), g = await open('badaiGuest', { width: 390, height: 844 });
-    await h.goto(url); await h.fill('#inName', '八主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
-    await g.goto(url + '&room=' + (await h.textContent('#lobbyCode'))!.trim()); await g.fill('#inName', '八客'); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
-    await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 }); await h.click('#btnStart');
-    for (const [who, p] of [['房主', h], ['客人', g]] as const) {
-      await p.waitForFunction(() => window.__dtg.S.on && __dtg.S.divers.size === 2 && !__dtg.S.fresh, null, { timeout: 15000 });
-      const told = await p.waitForFunction(() => document.body.innerText.includes('蘭嶼八代灣沈船：跨步入水'), null, { timeout: 4000 }).then(() => true, () => false);
-      const r = await p.evaluate(() => { const { S, terrain: T } = __dtg; return { site: T.isBadai(S.seed), lm: [-2, -1, 0, 1].map(z => T.landmark(S.seed, z)?.type).join(), deep: T.floorY(S.seed) / __dtg.rules.PXM }; });
-      check(`八代灣沈船，${who}的畫面：同一艘船、40 公尺深，提示寫出潛點`, r.site && r.lm === 'shipA,shipB,shipC,shipD' && Math.abs(r.deep - 40) < 0.1 && told, JSON.stringify([r, told]));
+  const where = await h.evaluate(BOTTOM => {   // 兩個人放進船尾那截的貨艙，教練停在旁邊
+    const g = __dtg.HOST.g, T = __dtg.rules.OLD_PX, F = __dtg.rules.BADAI.floor; g.noSpawn = true; g.cr = []; g.current = undefined; g.ph = BOTTOM; g.gt = 1e9; g.belt = g.fin = undefined;
+    for (const d of g.divers.values()) { d.lock = 0; d.mask = undefined; d.x = 230 * T; d.y = F - 50 * T; } g.coach.x = 250 * T; g.coach.y = F - 50 * T; g.coach.stop = g.coach.timer = 1e9;
+    return { x: 230 * T, floor: F };
+  }, PH.BOTTOM);
+  for (const p of [h, g]) await p.waitForFunction(x => Math.abs(__dtg.S.divers.get(__dtg.S.myId)!.rx - x) < 5, where.x, { timeout: 8000 });
+  await g.keyboard.down('ArrowDown');   // 客人自己往下游：先在自己這邊算的和房主算的都要停在 40 公尺的船底上，不是 30 公尺
+  await g.waitForFunction(f => __dtg.S.divers.get(__dtg.S.myId)!.ry > f - 20 * __dtg.rules.OLD_PX, where.floor, { timeout: 8000 }).catch(() => {}); await g.waitForTimeout(600); await g.keyboard.up('ArrowDown'); await g.waitForTimeout(600);
+  const low = await g.evaluate(f => { const d = __dtg.S.divers.get(__dtg.S.myId)!; return [(f - d.ry) / __dtg.rules.OLD_PX, (f - d.y) / __dtg.rules.OLD_PX]; }, where.floor);
+  check('八代灣沈船：客人在船艙裡游得到船底，自己算的跟房主算的一樣', low.every(v => v > 8 && v < 20) && Math.abs(low[0] - low[1]) < 1, JSON.stringify(low));
+  for (const [who, p] of [['host', h], ['guest', g]] as const) await p.screenshot({ path: `/tmp/e2e_badai_${who}.png` });
+  await h.evaluate(() => { __dtg.HOST.g.over = true; }); await h.waitForSelector('#scrResult:not(.hidden)', { timeout: 25000 });
+  check('八代灣沈船的潛水日誌寫出潛點', (await h.evaluate(() => document.getElementById('scrResult')!.textContent!)).includes('蘭嶼八代灣沈船'));
+  await g.context().close(); await h.context().close();
+}
+// ---- 大地形畫的位置就是擋路的位置（規格第 9 節）：每一種在船潛、岸潛各找一個，實心的地方在畫面上都要有東西，不能還是海水 ----
+async function landmarks() {
+  const { landmark, LM_SOLID } = await import('../dist/js/terrain.js?v=' + JSON.parse(fs.readFileSync(path.join(ROOT, 'js/version.json'), 'utf8')).version) as typeof import('../src/terrain.js');
+  const p = await open('landmarks', { width: 1000, height: 563 }); await p.goto(URL0); await p.fill('#inName', '地形'); await p.click('#btnSolo');
+  await p.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
+  const plain = ['rocks', 'reef', 'cave', 'wreck', 'plane'] as const, sites = [['船潛', 1, 1, plain], ['岸潛', -1, -1, plain], ['綠島石朗', -RULES.SHILANG.seed - 1, -1, ['pier', 'mailbox', 'mushroom', 'rocks', 'reef', 'cave']], ['八代灣沈船', RULES.BADAI.seed + 1, 1, ['shipA', 'shipB', 'shipC', 'shipD', 'frag', 'logs']]] as const;   // 哪些大地形會在哪裡出現（規格 3a、3b、9）。八代灣外面的礁石跟石朗是同一種圖，不重複看
+  for (const [where, first, step, types] of sites) for (const type of types) {
+    const near = where === '八代灣沈船' ? -3 : type === 'pier' ? 0 : 1; let seed: number = first, z = near, L = landmark(seed, z);   // 沉城在最靠岸的那一段
+    while (L?.type !== type) { if (++z > 8) { z = near; seed += step; } L = landmark(seed, z); }
+    const F = L.y, blue = where === '綠島石朗' ? 130 : where === '八代灣沈船' ? 60 : 80;   // 石朗的海水比較清、比較藍，礁石上也長了藍色的珊瑚（藍比紅多約 110）；八代灣深，底下的海水藍比紅多約 70
+    const stops = L.w < o(160) ? [{ x: L.x - o(20), y: F - o(35) }] : [90, 380].flatMap(q => [60, 150].map(v => ({ x: L!.x + o(q), y: F - o(v) })));   // 人停在地形左邊，不擋到要看的地方；沈船比畫面還大，分幾個地方看（船底那一塊跨到隔壁一段，那邊的由隔壁看）
+    const pts = LM_SOLID[type].flatMap(b => [0.15, 0.5, 0.85].flatMap(u => [0.15, 0.5, 0.85].map(v => [L.x + b[0] + (b[2] - b[0]) * u, F + b[1] + (b[3] - b[1]) * v]))).filter(([x]) => x > L!.x - o(8) && x < L!.x + L!.w + o(8)), seen = new Set<number>(), sea = new Set<number>();
+    for (const at of stops) {
+      await p.evaluate(([seed, at, far, BOTTOM]) => {
+        const g = __dtg.HOST.g, d = [...g.divers.values()][0]; g.noSpawn = true; g.cr = []; g.seed = seed; g.ph = BOTTOM; g.gt = 1e9;
+        g.coach.x = at.x - far; g.coach.y = at.y; g.coach.stop = g.coach.timer = 1e9; d.lock = 0; d.x = at.x; d.y = at.y;
+      }, [seed, at, o(400), PH.BOTTOM] as const);
+      await p.waitForFunction(([seed, x]) => __dtg.S.seed === seed && !__dtg.S.cr.length && Math.abs(__dtg.S.divers.get(__dtg.S.myId)!.rx - x) < 2, [seed, at.x] as const, { timeout: 5000 });
+      await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+      const got = await p.evaluate(([pts, blue]) => {
+        const { view } = __dtg, c = document.getElementById('cv') as HTMLCanvasElement, k = view.res;
+        return pts.map(([x, y]) => { const a = Math.floor((x - view.camX) * k), q = Math.floor((y - view.camY) * k); if (a < 0 || q < 0 || a >= c.width || q >= c.height) return -1; const [r, , b] = c.getContext('2d')!.getImageData(a, q, 1, 1).data; return b - r > blue ? 1 : 0; });   // 海水的藍比紅多 90 以上，石頭、鐵殼都不到 30
+      }, [pts, blue] as const);
+      got.forEach((v, n) => { if (v >= 0) seen.add(n); if (v > 0) sea.add(n); });
     }
-    const where = await h.evaluate(BOTTOM => {   // 兩個人放進船尾那截的貨艙，教練停在旁邊
-      const g = __dtg.HOST.g, T = __dtg.rules.OLD_PX, F = __dtg.rules.BADAI.floor; g.noSpawn = true; g.cr = []; g.current = undefined; g.ph = BOTTOM; g.gt = 1e9; g.belt = g.fin = undefined;
-      for (const d of g.divers.values()) { d.lock = 0; d.mask = undefined; d.x = 230 * T; d.y = F - 50 * T; } g.coach.x = 250 * T; g.coach.y = F - 50 * T; g.coach.stop = g.coach.timer = 1e9;
-      return { x: 230 * T, floor: F };
-    }, PH.BOTTOM);
-    for (const p of [h, g]) await p.waitForFunction(x => Math.abs(__dtg.S.divers.get(__dtg.S.myId)!.rx - x) < 5, where.x, { timeout: 8000 });
-    await g.keyboard.down('ArrowDown');   // 客人自己往下游：先在自己這邊算的和房主算的都要停在 40 公尺的船底上，不是 30 公尺
-    await g.waitForFunction(f => __dtg.S.divers.get(__dtg.S.myId)!.ry > f - 20 * __dtg.rules.OLD_PX, where.floor, { timeout: 8000 }).catch(() => {}); await g.waitForTimeout(600); await g.keyboard.up('ArrowDown'); await g.waitForTimeout(600);
-    const low = await g.evaluate(f => { const d = __dtg.S.divers.get(__dtg.S.myId)!; return [(f - d.ry) / __dtg.rules.OLD_PX, (f - d.y) / __dtg.rules.OLD_PX]; }, where.floor);
-    check('八代灣沈船：客人在船艙裡游得到船底，自己算的跟房主算的一樣', low.every(v => v > 8 && v < 20) && Math.abs(low[0] - low[1]) < 1, JSON.stringify(low));
-    for (const [who, p] of [['host', h], ['guest', g]] as const) await p.screenshot({ path: `/tmp/e2e_badai_${who}.png` });
-    await h.evaluate(() => { __dtg.HOST.g.over = true; }); await h.waitForSelector('#scrResult:not(.hidden)', { timeout: 25000 });
-    check('八代灣沈船的潛水日誌寫出潛點', (await h.evaluate(() => document.getElementById('scrResult')!.textContent!)).includes('蘭嶼八代灣沈船'));
-    await g.context().close(); await h.context().close();
+    const water = sea.size, miss = pts.length - seen.size;
+    check(`大地形畫的位置就是擋路的位置：${where}的 ${type}`, water === 0 && miss === 0, `種子 ${seed}：${pts.length} 個實心的點有 ${water} 個還是海水、${miss} 個沒看到`);
   }
-  // ---- 大地形畫的位置就是擋路的位置（規格第 9 節）：每一種在船潛、岸潛各找一個，實心的地方在畫面上都要有東西，不能還是海水 ----
-  {
-    const { landmark, LM_SOLID } = await import('../dist/js/terrain.js?v=' + JSON.parse(fs.readFileSync(path.join(ROOT, 'js/version.json'), 'utf8')).version) as typeof import('../src/terrain.js');
-    const p = await open('landmarks', { width: 1000, height: 563 }); await p.goto(URL0); await p.fill('#inName', '地形'); await p.click('#btnSolo');
-    await p.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
-    const plain = ['rocks', 'reef', 'cave', 'wreck', 'plane'] as const, sites = [['船潛', 1, 1, plain], ['岸潛', -1, -1, plain], ['綠島石朗', -RULES.SHILANG.seed - 1, -1, ['pier', 'mailbox', 'mushroom', 'rocks', 'reef', 'cave']], ['八代灣沈船', RULES.BADAI.seed + 1, 1, ['shipA', 'shipB', 'shipC', 'shipD', 'frag', 'logs']]] as const;   // 哪些大地形會在哪裡出現（規格 3a、3b、9）。八代灣外面的礁石跟石朗是同一種圖，不重複看
-    for (const [where, first, step, types] of sites) for (const type of types) {
-      const near = where === '八代灣沈船' ? -3 : type === 'pier' ? 0 : 1; let seed: number = first, z = near, L = landmark(seed, z);   // 沉城在最靠岸的那一段
-      while (L?.type !== type) { if (++z > 8) { z = near; seed += step; } L = landmark(seed, z); }
-      const F = L.y, blue = where === '綠島石朗' ? 130 : where === '八代灣沈船' ? 60 : 80;   // 石朗的海水比較清、比較藍，礁石上也長了藍色的珊瑚（藍比紅多約 110）；八代灣深，底下的海水藍比紅多約 70
-      const stops = L.w < o(160) ? [{ x: L.x - o(20), y: F - o(35) }] : [90, 380].flatMap(q => [60, 150].map(v => ({ x: L!.x + o(q), y: F - o(v) })));   // 人停在地形左邊，不擋到要看的地方；沈船比畫面還大，分幾個地方看（船底那一塊跨到隔壁一段，那邊的由隔壁看）
-      const pts = LM_SOLID[type].flatMap(b => [0.15, 0.5, 0.85].flatMap(u => [0.15, 0.5, 0.85].map(v => [L.x + b[0] + (b[2] - b[0]) * u, F + b[1] + (b[3] - b[1]) * v]))).filter(([x]) => x > L!.x - o(8) && x < L!.x + L!.w + o(8)), seen = new Set<number>(), sea = new Set<number>();
-      for (const at of stops) {
-        await p.evaluate(([seed, at, far, BOTTOM]) => {
-          const g = __dtg.HOST.g, d = [...g.divers.values()][0]; g.noSpawn = true; g.cr = []; g.seed = seed; g.ph = BOTTOM; g.gt = 1e9;
-          g.coach.x = at.x - far; g.coach.y = at.y; g.coach.stop = g.coach.timer = 1e9; d.lock = 0; d.x = at.x; d.y = at.y;
-        }, [seed, at, o(400), PH.BOTTOM] as const);
-        await p.waitForFunction(([seed, x]) => __dtg.S.seed === seed && !__dtg.S.cr.length && Math.abs(__dtg.S.divers.get(__dtg.S.myId)!.rx - x) < 2, [seed, at.x] as const, { timeout: 5000 });
-        await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
-        const got = await p.evaluate(([pts, blue]) => {
-          const { view } = __dtg, c = document.getElementById('cv') as HTMLCanvasElement, k = view.res;
-          return pts.map(([x, y]) => { const a = Math.floor((x - view.camX) * k), q = Math.floor((y - view.camY) * k); if (a < 0 || q < 0 || a >= c.width || q >= c.height) return -1; const [r, , b] = c.getContext('2d')!.getImageData(a, q, 1, 1).data; return b - r > blue ? 1 : 0; });   // 海水的藍比紅多 90 以上，石頭、鐵殼都不到 30
-        }, [pts, blue] as const);
-        got.forEach((v, n) => { if (v >= 0) seen.add(n); if (v > 0) sea.add(n); });
-      }
-      const water = sea.size, miss = pts.length - seen.size;
-      check(`大地形畫的位置就是擋路的位置：${where}的 ${type}`, water === 0 && miss === 0, `種子 ${seed}：${pts.length} 個實心的點有 ${water} 個還是海水、${miss} 個沒看到`);
-    }
-    await p.context().close();
-  }
-  // ---- 躍身肚子朝上落水的那一刻，畫面上只有一隻（規格 8.4「翻身和長胸鰭的畫法」）：以前正反兩張疊著畫，看起來有兩隻、兩條尾巴 ----
-  {
-    const p = await open('roll', { width: 2000, height: 1125 }); await p.goto(URL0); await p.fill('#inName', '翻身'); await p.click('#btnSolo');
-    await p.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
-    const { want, got } = await p.evaluate(async BOTTOM => {
-      const { HOST: { g }, SP, SPECIES, addCreature, rules: { o } } = __dtg, d = [...g.divers.values()][0], x = o(3000), y = o(60), L = SPECIES[SP.thresher].looks[0];
-      g.noSpawn = true; g.cr = []; g.ph = BOTTOM; g.gt = 1e9; g.coach.x = x + o(3000); g.coach.stop = g.coach.timer = 1e9; d.lock = 0; d.x = x - o(60); d.y = o(80);
-      const c = addCreature(g, 'thresher', x, y, { cruise: { vx: o(10), amp: 0, wf: 0.3, by: y }, vx: o(10) })!; c.look = 0; c.lcd = 0;
-      const hold = setInterval(() => { d.x = x - o(60); d.y = o(80); g.cr = [c]; if (c.trip?.kind === 'leap') c.trip.t = c.trip.tw + c.trip.T; }, 2);   // 一直停在落水的那一刻
-      await new Promise(r => setTimeout(r, 1500));
-      const [r, gr, b] = [1, 3, 5].map(i => parseInt(L.pal.g.slice(i, i + 2), 16)), cv = document.getElementById('cv') as HTMLCanvasElement;
-      const px = await new Promise<Uint8ClampedArray>(done => requestAnimationFrame(() => done(cv.getContext('2d')!.getImageData(0, 0, cv.width, cv.height).data))); clearInterval(hold);
-      let got = 0; for (let i = 0; i < px.length; i += 4) if (px[i] === r && px[i + 1] === gr && px[i + 2] === b) got++;
-      return { got, want: [...L.rows.join('')].filter(k => k === 'g').length * (__dtg.rules.ART_CELL * __dtg.view.res) ** 2 };
-    }, PH.BOTTOM);
-    check('躍身肚子朝上落水：淺海狐鯊只有一條尾巴（尾巴和身體的藍灰色只有一隻的份）', got > want * 0.8 && got < want * 1.2, `畫面上 ${got} 個像素，一隻是 ${want}`);
-    await p.screenshot({ path: '/tmp/e2e_roll.png' }); await p.context().close();
-  }
+  await p.context().close();
+}
+// ---- 躍身肚子朝上落水的那一刻，畫面上只有一隻（規格 8.4「翻身和長胸鰭的畫法」）：以前正反兩張疊著畫，看起來有兩隻、兩條尾巴 ----
+async function bellyUpLeap() {
+  const p = await open('roll', { width: 2000, height: 1125 }); await p.goto(URL0); await p.fill('#inName', '翻身'); await p.click('#btnSolo');
+  await p.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
+  const { want, got } = await p.evaluate(async BOTTOM => {
+    const { HOST: { g }, SP, SPECIES, addCreature, rules: { o } } = __dtg, d = [...g.divers.values()][0], x = o(3000), y = o(60), L = SPECIES[SP.thresher].looks[0];
+    g.noSpawn = true; g.cr = []; g.ph = BOTTOM; g.gt = 1e9; g.coach.x = x + o(3000); g.coach.stop = g.coach.timer = 1e9; d.lock = 0; d.x = x - o(60); d.y = o(80);
+    const c = addCreature(g, 'thresher', x, y, { cruise: { vx: o(10), amp: 0, wf: 0.3, by: y }, vx: o(10) })!; c.look = 0; c.lcd = 0;
+    const hold = setInterval(() => { d.x = x - o(60); d.y = o(80); g.cr = [c]; if (c.trip?.kind === 'leap') c.trip.t = c.trip.tw + c.trip.T; }, 2);   // 一直停在落水的那一刻
+    await new Promise(r => setTimeout(r, 1500));
+    const [r, gr, b] = [1, 3, 5].map(i => parseInt(L.pal.g.slice(i, i + 2), 16)), cv = document.getElementById('cv') as HTMLCanvasElement;
+    const px = await new Promise<Uint8ClampedArray>(done => requestAnimationFrame(() => done(cv.getContext('2d')!.getImageData(0, 0, cv.width, cv.height).data))); clearInterval(hold);
+    let got = 0; for (let i = 0; i < px.length; i += 4) if (px[i] === r && px[i + 1] === gr && px[i + 2] === b) got++;
+    return { got, want: [...L.rows.join('')].filter(k => k === 'g').length * (__dtg.rules.ART_CELL * __dtg.view.res) ** 2 };
+  }, PH.BOTTOM);
+  check('躍身肚子朝上落水：淺海狐鯊只有一條尾巴（尾巴和身體的藍灰色只有一隻的份）', got > want * 0.8 && got < want * 1.2, `畫面上 ${got} 個像素，一隻是 ${want}`);
+  await p.screenshot({ path: '/tmp/e2e_roll.png' }); await p.context().close();
+}
+// ---- iPhone 的瀏覽器（規格第 2 節「加入主畫面」） ----
+async function iphoneMenu() {
   const ictx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
   const ip = await ictx.newPage(); ip.on('pageerror', e => errors.push('iphone: ' + e)); await ip.goto(URL0);
   check('iPhone 的瀏覽器：主選單有「加入主畫面」的提示', await ip.isVisible('#a2hs'));
   await ip.screenshot({ path: '/tmp/e2e_iphone_menu.png' }); await ictx.close();
-  check('沒有網頁錯誤、沒有載入失敗的檔案', errors.length === 0, errors.join(' | '));
+}
+
+/** 段落：每一段自己開房間、自己收拾，可以單獨跑；順序就是全部跑的順序。
+ *  secs：這一段跑幾秒，分片照這個分。2026-12-31 在 2 核的開發機（Node 22、一次只跑這一支、全部跑共 604 秒）量的，還沒在 GitHub 上量過；每次跑完都會印出各段的秒數，段落加了、變慢了就照印出來的改 */
+const SECTIONS: { run: () => Promise<void>; secs: number }[] = [
+  { run: lobbyToResult, secs: 178 },
+  { run: brokerReconnect, secs: 10 },
+  { run: guestGoneWhileSwimming, secs: 8 },
+  { run: beachProps, secs: 6 },
+  { run: shilang, secs: 21 },
+  { run: shoreEntry, secs: 40 },
+  { run: hostGone, secs: 27 },
+  { run: rejoin, secs: 56 },
+  { run: desktop, secs: 17 },
+  { run: phone, secs: 23 },
+  { run: lostFin, secs: 19 },
+  { run: lostBelt, secs: 24 },
+  { run: litter, secs: 26 },
+  { run: maskFlood, secs: 18 },
+  { run: drift, secs: 20 },
+  { run: driftWholeDive, secs: 91 },
+  { run: badaiWreck, secs: 9 },
+  { run: landmarks, secs: 6 },
+  { run: bellyUpLeap, secs: 3 },
+  { run: iphoneMenu, secs: 1 },
+];
+/** 分成 n 份，每份加起來的秒數差不多：從最久的段落開始，每次放進目前最短的那一份 */
+function split(n: number) {
+  const parts = Array.from({ length: n }, () => ({ secs: 0, runs: new Set<() => Promise<void>>() }));
+  for (const s of [...SECTIONS].sort((a, b) => b.secs - a.secs)) { const least = parts.reduce((a, b) => (b.secs < a.secs ? b : a)); least.secs += s.secs; least.runs.add(s.run); }
+  return parts;
+}
+
+try {
+  const mine = split(shards)[shard - 1].runs;
+  for (const { run } of SECTIONS) if (mine.has(run)) { const t0 = Date.now(); await run(); console.log(`     （段落 ${run.name}：${Math.round((Date.now() - t0) / 1000)} 秒）`); }
+  // 網頁錯誤是整份累計的：名字只在最後一份報一次，各份的名單合起來才跟全部跑的一樣；別份有錯也一樣要報出來
+  if (shard === shards || errors.length) check('沒有網頁錯誤、沒有載入失敗的檔案', errors.length === 0, errors.join(' | '));
 } catch (e) { fail++; console.log('FAIL 測試中斷：' + (e as Error).message); }
 console.log(`\n${pass} pass, ${fail} fail`);
 await browser.close(); web.close(); (peerServer as { close?: () => void }).close?.();
