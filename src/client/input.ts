@@ -42,15 +42,17 @@ export function initInput(onTouchDevice: () => void): void {
     if (space || ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
   });
   addEventListener('keyup', e => { keys.delete(e.code); if (e.key === ' ' || e.key === 'Spacebar') keys.delete('Space'); });
-  addEventListener('blur', () => { keys.clear(); touchHeld = false; });
   addEventListener('touchstart', () => { if (!isTouch) { isTouch = true; onTouchDevice(); } }, { passive: true });
   addEventListener('contextmenu', e => e.preventDefault());
 
   blockPageZoom();
 
   const jz = $('joyzone'), jb = $('joybase'), jk = $('joyknob');
+  const joyReset = () => { joy.id = null; joy.dx = joy.dy = 0; jb.style.display = 'none'; };
   jz.addEventListener('pointerdown', e => {
-    if (joy.id !== null) return;
+    // 第二根手指不搶搖桿。但 isPrimary 代表螢幕上沒有別的手指，記著的那根其實早就離開了，換新的接手
+    if (joy.id !== null && !e.isPrimary) return;
+    joyReset();
     joy.id = e.pointerId; jz.setPointerCapture(e.pointerId);
     const r = jz.getBoundingClientRect();
     joy.ox = e.clientX; joy.oy = e.clientY;
@@ -63,11 +65,24 @@ export function initInput(onTouchDevice: () => void): void {
     if (m > 1) { dx /= m; dy /= m; }
     joy.dx = dx; joy.dy = dy; jk.style.transform = `translate(${dx * 30}px,${dy * 30}px)`;
   });
-  const joyEnd = (e: PointerEvent) => { if (e.pointerId !== joy.id) return; joy.id = null; joy.dx = joy.dy = 0; jb.style.display = 'none'; };
+  const joyEnd = (e: PointerEvent) => { if (e.pointerId === joy.id) joyReset(); };
   jz.addEventListener('pointerup', joyEnd); jz.addEventListener('pointercancel', joyEnd);
 
   const bt = $('btnTouch');
   bt.addEventListener('pointerdown', e => { touchHeld = true; bt.classList.add('on'); bt.setPointerCapture(e.pointerId); e.preventDefault(); });
   const btEnd = () => { touchHeld = false; bt.classList.remove('on'); };
   bt.addEventListener('pointerup', btEnd); bt.addEventListener('pointercancel', btEnd);
+
+  // iOS 27 的 WebKit 有時候手指離開了卻不送 pointerup／pointercancel（flutter/flutter#188781），只看它們搖桿會一直推著。
+  // 觸控事件的 touches 還是準的：上面已經沒有手指，就當作放開
+  const releaseGone = (e: TouchEvent) => {
+    const held = (el: HTMLElement) => [...e.touches].some(t => el.contains(t.target as Node));
+    if (!held(jz)) joyReset();
+    if (!held(bt)) btEnd();
+  };
+  addEventListener('touchend', releaseGone); addEventListener('touchcancel', releaseGone);
+  // 切到別的 App 時，放開的事件可能整個收不到
+  const releaseAll = () => { keys.clear(); joyReset(); btEnd(); };
+  addEventListener('blur', releaseAll);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAll(); });
 }
