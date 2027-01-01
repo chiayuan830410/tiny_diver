@@ -205,8 +205,31 @@ function spawnLandmark(g: Game, type: string, X: number, r: number): void {
     hover(g, 'parrot', X + 14, at(14, 20), 3); hover(g, 'lion', X + 84, at(84, 15), 2); still(g, 'lobster', X + 97, at(97, 3)); still(g, 'urchin', X - 5, at(-5, 3));
     return;
   }
-  // 東嶼坪的四種大地形：魚貼著珊瑚頂上一點點。種類都是原本就有的
+  // 小琉球箱網的四種大地形：種類都是原本就有的
+  if (type === 'cage' || type === 'tilt') {   // 箱網：框裡躲著成群的小魚，網邊是燕魚和獅子魚，外面的沙地是花園鰻、章魚、魟魚
+    const up = type === 'cage';
+    school(g, 'glass', X + 70, S - 26, 24, 9); school(g, 'snapper', X + 112, S - (up ? 44 : 30), 14); school(g, 'bait', X + 90, S - 92, 18);
+    for (let k = 0; k < 4; k++) hover(g, 'bat', X + 60 + k * 15, S - (up ? 74 : 62) - k % 2 * 7, 4);
+    hover(g, 'lion', X + 26, S - 14, 2); hover(g, 'lion', X + 150, S - 22, 2); hover(g, 'sweetlips', X + 134, S - 9, 2); hover(g, 'sweetlips', X + 142, S - 13, 2); hover(g, 'grouper', X + 46, S - 7, 1); hover(g, 'puffer', X + 90, S - 14, 3);
+    hover(g, 'bfly', X + 96, S - 50, 4); hover(g, 'bfly', X + 103, S - 47, 4); hover(g, 'cleaner', X + 84, S - 56, 4); hover(g, 'cuttle', X + 190, S - 12, 2); still(g, 'frog', X + 120, S - 3);
+    still(g, 'octopus', X + 18, S - 3); still(g, 'scorp', X + 60, S - 3); still(g, 'ray', X - 22, S - 2); still(g, 'slug', X + 76, S - 2); still(g, 'turtle', X + 100, S - 4);
+    for (const x of [-52, -46, -40, 196, 202, 208]) still(g, 'geel', X + x, S - 4);
+    return;
+  }
   const over = (x: number, up: number): number => solidTop(g.seed, (X + x) * U) / U - up;
+  if (type === 'scrap') {   // 拆散的箱網：管子和網堆裡躲的
+    school(g, 'glass', X + 78, S - 20, 14, 6); hover(g, 'lion', X + 58, S - 12, 2); hover(g, 'lion', X + 100, S - 16, 2); hover(g, 'puffer', X + 40, S - 10, 3); hover(g, 'cuttle', X + 116, S - 12, 2);
+    hover(g, 'bfly', X + 70, S - 22, 4); hover(g, 'bfly', X + 77, S - 25, 4); still(g, 'octopus', X + 26, S - 3); still(g, 'frog', X + 54, S - 3); still(g, 'lobster', X + 98, S - 3); still(g, 'shrimp', X + 122, S - 3); still(g, 'ray', X + 168, S - 2);
+    for (const x of [-34, -28, -22, 186, 192]) still(g, 'geel', X + x, S - 4);
+    return;
+  }
+  if (type === 'bommie') {   // 沙地上的獨立礁：魚都聚在這裡
+    school(g, 'anthias', X + 50, over(50, 12), 18); school(g, 'snapper', X + 84, S - 46, 12); hover(g, 'grouper', X + 104, S - 7, 1); hover(g, 'sweetlips', X - 2, S - 8, 2); hover(g, 'lion', X + 20, over(20, 6), 2); hover(g, 'angelb', X + 40, over(40, 9), 4);
+    hover(g, 'cleaner', X + 62, over(62, 6), 4); for (const x of [30, 37, 78]) hover(g, 'bfly', X + x, over(x, 8), 3); hover(g, 'idol', X + 70, over(70, 14), 4); hover(g, 'idol', X + 77, over(77, 12), 4);
+    denned(g, 'moray', X + 98, S - 4); still(g, 'crinoid', X + 54, over(54, 2)); still(g, 'scorp', X + 66, over(66, 2)); still(g, 'urchin', X + 112, S - 3); still(g, 'turtle', X + 48, over(48, 6));
+    return;
+  }
+  // 東嶼坪的四種大地形：魚貼著珊瑚頂上一點點。種類都是原本就有的
   if (type === 'meadow') {   // 薰衣草丘：枝間是雀鯛、上面是蝶魚和鸚哥魚，沙溝裡躲著石鱸和海膽
     for (const [x, n] of [[34, 14], [84, 18], [160, 16]]) school(g, 'greenchromis', X + x, over(x, 8), n, 5);
     for (const x of [22, 56, 78, 148, 172, 200]) { hover(g, 'domino', X + x, over(x, 4), 2); hover(g, 'domino', X + x + 7, over(x + 7, 6), 2); }
@@ -412,7 +435,7 @@ export function spawnCell(g: Game, i: number): void {
   // 物種資料裡寫了 spawn 的（第六批開始）：地點對、深度對、擲骰子過了就出現
   for (const s of DATA_SPAWN) spawnData(g, s, F, S0, top, SY);
   // 水層裡的：跟海床格子無關，照機率出現
-  if (isShallow(g.seed) && rnd() > SY * U / bottomY(g.seed)) return;   // 岸潛的斜坡和東嶼坪：水有多深就照比例出現，淺處的水層才不會擠滿
+  if (isShallow(g.seed) && rnd() > SY * U / bottomY(g.seed)) return;   // 岸潛的斜坡、東嶼坪、小琉球箱網：水有多深就照比例出現，淺處的水層才不會擠滿
     if (R() < 0.03) cruise(g, 'trumpet', cx + 10, clamp(S0 - rand(8, 20), 20, S0 - 6), -4, 1, 0.8);
   if (rnd() < 0.025) cruise(g, 'bcuda', cx + 60, rand(24, 56), -8, 2, 0.6, { pcd: rand(2, 6) });   // 巴拉金梭魚：單獨在上層水巡游
   // 第五批：水層裡的

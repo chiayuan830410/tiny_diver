@@ -1260,16 +1260,45 @@ async function dongyuping() {
   check('澎湖東嶼坪的潛水日誌寫出潛點', (await h.evaluate(() => document.getElementById('scrResult')!.textContent!)).includes('澎湖東嶼坪'));
   await g.context().close(); await h.context().close();
 }
+// ---- 小琉球箱網（規格 3a）：房主和客人算出來的是同一片箱網、同樣 25 公尺深，客人游得進框裡 ----
+async function netCage() {
+  const url = URL0.replace('dive=boat', 'dive=netcage'), h = await open('cageHost', { width: 1000, height: 563 }), g = await open('cageGuest', { width: 390, height: 844 });
+  await h.goto(url); await h.fill('#inName', '箱主'); await h.click('#btnHost'); await h.waitForSelector('#scrLobby:not(.hidden)', { timeout: 10000 });
+  await g.goto(url + '&room=' + (await h.textContent('#lobbyCode'))!.trim()); await g.fill('#inName', '箱客'); await g.click('#btnJoin'); await g.waitForSelector('#scrLobby:not(.hidden)', { timeout: 15000 });
+  await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 }); await h.click('#btnStart');
+  const seen: string[] = [];
+  for (const [who, p] of [['房主', h], ['客人', g]] as const) {
+    await p.waitForFunction(() => window.__dtg.S.on && __dtg.S.divers.size === 2 && !__dtg.S.fresh, null, { timeout: 15000 });
+    const told = await p.waitForFunction(() => document.body.innerText.includes('小琉球箱網：跨步入水'), null, { timeout: 4000 }).then(() => true, () => false);
+    const r = await p.evaluate(() => { const { S, terrain: T } = __dtg; return { site: T.isNetCage(S.seed), lm: JSON.stringify([-2, -1, 0, 1, 2, 3].map(z => T.landmark(S.seed, z))), deep: T.floorY(S.seed) / __dtg.rules.PXM }; }); seen.push(r.lm);
+    check(`小琉球箱網，${who}的畫面：同一片箱網、25 公尺深，提示寫出潛點`, r.site && r.lm === seen[0] && Math.abs(r.deep - 25) < 0.1 && told, JSON.stringify([r, told]));
+  }
+  const where = await h.evaluate(BOTTOM => {   // 兩個人放在箱網左邊外面，教練停在旁邊
+    const g = __dtg.HOST.g, T = __dtg.rules.OLD_PX, { landmark } = __dtg.terrain, z = [0, 1, 2].find(z => landmark(g.seed, z)!.type === 'cage')!, L = landmark(g.seed, z)!, x = L.x + 5 * T, y = L.y - 35 * T; g.noSpawn = true; g.cr = []; g.current = undefined; g.ph = BOTTOM; g.gt = 1e9; g.belt = g.fin = undefined;
+    for (const d of g.divers.values()) { d.lock = 0; d.mask = undefined; d.x = x; d.y = y; } g.coach.x = x + 20 * T; g.coach.y = y; g.coach.stop = g.coach.timer = 1e9;
+    return { x, mid: L.x + L.w / 2 };
+  }, PH.BOTTOM);
+  for (const p of [h, g]) await p.waitForFunction(x => Math.abs(__dtg.S.divers.get(__dtg.S.myId)!.rx - x) < 5, where.x, { timeout: 8000 });
+  await g.keyboard.down('ArrowRight');
+  await g.waitForFunction(x => __dtg.S.divers.get(__dtg.S.myId)!.rx > x, where.mid, { timeout: 12000 }).catch(() => {}); await g.keyboard.up('ArrowRight'); await g.waitForTimeout(800);
+  const at = await g.evaluate(x => { const d = __dtg.S.divers.get(__dtg.S.myId)!; return [d.rx - x, d.x - x]; }, where.mid);
+  check('小琉球箱網：客人游得進箱網的框裡，自己算的跟房主算的一樣', at.every(v => Math.abs(v) < 60 * RULES.OLD_PX) && Math.abs(at[0] - at[1]) < 10, JSON.stringify(at));
+  for (const [who, p] of [['host', h], ['guest', g]] as const) await p.screenshot({ path: `/tmp/e2e_netcage_${who}.png` });
+  await h.evaluate(() => { __dtg.HOST.g.over = true; });
+  for (const [who, p] of [['房主', h], ['客人', g]] as const) { await p.waitForSelector('#scrResult:not(.hidden)', { timeout: 25000 }); check(`小琉球箱網的潛水日誌寫出潛點（${who}）`, (await p.evaluate(() => document.getElementById('scrResult')!.textContent!)).includes('小琉球箱網（船潛')); }
+  await h.screenshot({ path: '/tmp/e2e_netcage_log.png', fullPage: true });
+  await g.context().close(); await h.context().close();
+}
 // ---- 大地形畫的位置就是擋路的位置（規格第 9 節）：每一種在船潛、岸潛各找一個，實心的地方在畫面上都要有東西，不能還是海水 ----
 async function landmarks() {
   const { landmark, LM_SOLID } = await import('../dist/js/terrain.js?v=' + JSON.parse(fs.readFileSync(path.join(ROOT, 'js/version.json'), 'utf8')).version) as typeof import('../src/terrain.js');
   const p = await open('landmarks', { width: 1000, height: 563 }); await p.goto(URL0); await p.fill('#inName', '地形'); await p.click('#btnSolo');
   await p.waitForFunction(() => window.__dtg.S.on, null, { timeout: 9000 });
-  const plain = ['rocks', 'reef', 'cave', 'wreck', 'plane'] as const, sites = [['船潛', 1, 1, plain], ['岸潛', -1, -1, plain], ['綠島石朗', -RULES.SHILANG.seed - 1, -1, ['pier', 'mailbox', 'mushroom', 'rocks', 'reef', 'cave']], ['八代灣沈船', RULES.BADAI.seed + 1, 1, ['shipA', 'shipB', 'shipC', 'shipD', 'frag', 'logs']], ['澎湖東嶼坪', RULES.LAVENDER.seed + 1, 1, ['meadow', 'roses', 'plates', 'garden']]] as const;   // 哪些大地形會在哪裡出現（規格 3a、3b、9）。八代灣外面的礁石跟石朗是同一種圖，不重複看
+  const plain = ['rocks', 'reef', 'cave', 'wreck', 'plane'] as const, sites = [['船潛', 1, 1, plain], ['岸潛', -1, -1, plain], ['綠島石朗', -RULES.SHILANG.seed - 1, -1, ['pier', 'mailbox', 'mushroom', 'rocks', 'reef', 'cave']], ['八代灣沈船', RULES.BADAI.seed + 1, 1, ['shipA', 'shipB', 'shipC', 'shipD', 'frag', 'logs']], ['澎湖東嶼坪', RULES.LAVENDER.seed + 1, 1, ['meadow', 'roses', 'plates', 'garden']], ['小琉球箱網', RULES.NETCAGE.seed + 1, 1, ['cage', 'bommie', 'tilt', 'scrap']]] as const;   // 哪些大地形會在哪裡出現（規格 3a、3b、9）。八代灣外面的礁石跟石朗是同一種圖，不重複看
   for (const [where, first, step, types] of sites) for (const type of types) {
     const near = where === '八代灣沈船' ? -3 : type === 'pier' ? 0 : 1; let seed: number = first, z = near, L = landmark(seed, z);   // 沉城在最靠岸的那一段
     while (L?.type !== type) { if (++z > 8) { z = near; seed += step; } L = landmark(seed, z); }
-    const F = L.y, blue = where === '綠島石朗' ? 130 : where === '澎湖東嶼坪' ? 110 : where === '八代灣沈船' ? 60 : 80;   // 石朗的海水比較清、比較藍，礁石上也長了藍色的珊瑚（藍比紅多約 110）；八代灣深，底下的海水藍比紅多約 70
+    const F = L.y, blue = where === '綠島石朗' ? 130 : where === '澎湖東嶼坪' ? 110 : where === '八代灣沈船' ? 60 : where === '小琉球箱網' ? 112 : 80;   // 石朗的海水比較清、比較藍，礁石上也長了藍色的珊瑚（藍比紅多約 110）；八代灣深，底下的海水藍比紅多約 70；箱網的海水多約 120，水泥塊和礁石上的藍色珊瑚多約 108
     const stops = where === '澎湖東嶼坪' ? [-20, L.w / o(2), L.w / o(1) + 20].map(q => ({ x: L!.x + o(q), y: F - o(72) })) : L.w < o(160) ? [{ x: L.x - o(20), y: F - o(35) }] : [90, 380].flatMap(q => [60, 150].map(v => ({ x: L!.x + o(q), y: F - o(v) })));   // 人停在地形左邊，不擋到要看的地方；沈船比畫面還大，分幾個地方看（船底那一塊跨到隔壁一段，那邊的由隔壁看）
     const pts = LM_SOLID[type].flatMap(b => [0.15, 0.5, 0.85].flatMap(u => [0.15, 0.5, 0.85].map(v => [L.x + b[0] + (b[2] - b[0]) * u, F + b[1] + (b[3] - b[1]) * v]))).filter(([x]) => x > L!.x - o(8) && x < L!.x + L!.w + o(8)), seen = new Set<number>(), sea = new Set<number>();
     for (const at of stops) {
@@ -1278,7 +1307,7 @@ async function landmarks() {
         g.coach.x = at.x - far; g.coach.y = at.y; g.coach.stop = g.coach.timer = 1e9; d.lock = 0; d.x = at.x; d.y = at.y;
       }, [seed, at, o(400), PH.BOTTOM] as const);
       await p.waitForFunction(([seed, x]) => __dtg.S.seed === seed && !__dtg.S.cr.length && Math.abs(__dtg.S.divers.get(__dtg.S.myId)!.rx - x) < 2, [seed, at.x] as const, { timeout: 5000 });
-      await p.evaluate(n => new Promise<void>(r => { const next = (k: number): void => { if (k) requestAnimationFrame(() => next(k - 1)); else r(); }; next(n); }), where === '澎湖東嶼坪' ? 20 : 2);   // 東嶼坪的珊瑚一格畫面只補幾張，等它補完
+      await p.evaluate(n => new Promise<void>(r => { const next = (k: number): void => { if (k) requestAnimationFrame(() => next(k - 1)); else r(); }; next(n); }), where === '澎湖東嶼坪' || where === '小琉球箱網' ? 20 : 2);   // 東嶼坪的珊瑚、箱網的大地形一格畫面只補幾張，等它補完
       const got = await p.evaluate(([pts, blue]) => {
         const { view } = __dtg, c = document.getElementById('cv') as HTMLCanvasElement, k = view.res;
         return pts.map(([x, y]) => { const a = Math.floor((x - view.camX) * k), q = Math.floor((y - view.camY) * k); if (a < 0 || q < 0 || a >= c.width || q >= c.height) return -1; const [r, , b] = c.getContext('2d')!.getImageData(a, q, 1, 1).data; return b - r > blue ? 1 : 0; });   // 海水的藍比紅多 90 以上，石頭、鐵殼都不到 30
@@ -1337,6 +1366,7 @@ const SECTIONS: { run: () => Promise<void>; secs: number }[] = [
   { run: driftWholeDive, secs: 91 },
   { run: badaiWreck, secs: 9 },
   { run: dongyuping, secs: 9 },
+  { run: netCage, secs: 11 },
   { run: landmarks, secs: 6 },
   { run: bellyUpLeap, secs: 3 },
   { run: iphoneMenu, secs: 1 },
