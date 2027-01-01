@@ -854,6 +854,27 @@ async function phone() {
   await touch('touchStart', 150, 200); await touch('touchMove', 200, 200); await m.waitForTimeout(700);
   check('手機：左邊拖曳搖桿，潛水員會游', await m.evaluate(() => __dtg.HOST.g.divers.get(__dtg.S.myId)!.x) - jx > o(15));
   await touch('touchEnd', 200, 200);
+  // ---- 手指離開就放開（規格第 2 節）：iOS 27 有時候不送 pointerup／pointercancel，測試裡把它們攔下來 ----
+  const held = async () => { await m.waitForTimeout(200); return m.evaluate(() => { const i = __dtg.HOST.g.divers.get(__dtg.S.myId)!.inp; return [i.dx, i.dy, i.k].join(); }); };
+  const fingers = (type: 'touchStart' | 'touchMove', ...pts: [number, number][]) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
+  const lose = (...types: string[]) => m.evaluate(types => { (window as any).__lose = types; }, types);
+  await m.evaluate(() => { for (const t of ['pointerup', 'pointercancel', 'touchend', 'touchcancel']) addEventListener(t, e => { if ((window as any).__lose?.includes(t)) e.stopImmediatePropagation(); }, true); });
+  await lose('pointerup', 'pointercancel');
+  await touch('touchStart', 150, 200); await touch('touchMove', 200, 200); const push = await held();
+  await touch('touchEnd', 200, 200); const gone = await held();
+  await touch('touchStart', bb[0], bb[1]); const press = await held();
+  await touch('touchEnd', bb[0], bb[1]); const unpress = await held();
+  check('手機：瀏覽器漏送放開的通知，手指離開還是會放開搖桿和「摸」鍵', push === '1,0,0' && gone === '0,0,0' && press === '0,0,1' && unpress === '0,0,0', JSON.stringify([push, gone, press, unpress]));
+  await lose('pointerup', 'pointercancel', 'touchend', 'touchcancel');
+  await touch('touchStart', 150, 200); await touch('touchMove', 200, 200); await touch('touchEnd', 200, 200);
+  await touch('touchStart', 200, 200); await touch('touchMove', 150, 200); const taken = await held();
+  check('手機：放開的通知全部漏掉，新的手指也接得回搖桿', taken === '-1,0,0', taken);
+  await m.evaluate(() => dispatchEvent(new Event('blur'))); const away = await held();
+  check('手機：切到別的 App，搖桿會放開', away === '0,0,0', away);
+  await lose(); await touch('touchEnd', 150, 200);
+  await fingers('touchStart', [150, 200]); await fingers('touchMove', [200, 200]); await fingers('touchStart', [200, 200], [100, 100]); await fingers('touchMove', [200, 200], [40, 100]); const two1 = await held();
+  check('手機：第一根手指還按著，第二根不會搶走搖桿', two1 === '1,0,0', two1);
+  await touch('touchEnd', 0, 0);
   // Chrome 不會像 iPhone 的 Safari 那樣連點放大，所以測「觸控有沒有被遊戲收下」：收下了，瀏覽器就不會拿去縮放
   await m.evaluate(() => { const w = window as any; w.__taps = []; for (const t of ['touchstart', 'touchend']) addEventListener(t, e => w.__taps.push(e.defaultPrevented)); });
   const tapped = async (x: number, y: number) => { await m.evaluate(() => { (window as any).__taps = []; }); for (let i = 0; i < 2; i++) { await touch('touchStart', x, y); await touch('touchEnd', x, y); } return m.evaluate(() => (window as any).__taps.join()); };
