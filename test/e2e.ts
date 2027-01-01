@@ -32,9 +32,9 @@ const check = (name: string, ok: boolean, extra = '') => { if (ok) pass++; else 
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-features=WebRtcHideLocalIpsWithMdns'] });
 const errors: string[] = [];
 // 白天船潛五局各有一局會有人掉一隻蛙鞋、掉配重帶，每個人各有 1/5 會面鏡進水（規格 3a），其他測試量游泳、看畫面會被影響：網址沒有寫 fin=1、belt=1、mask=1 的網頁設成不會發生，寫了的設成一定發生；海底垃圾也一樣，沒寫 litter=1 的沒有垃圾，寫了的是真實回報裡最髒的那一次
-// 第一次下水教學（規格第 2 節）會蓋在畫面上，網址沒有寫 teach=1 的都當成教過了
+// 第一次下水教學（規格第 2 節）會蓋在畫面上，網址沒有寫 teach=1 的都當成教過了；空白頁、連不上的錯誤頁不能存東西，略過
 const plainContext = browser.newContext.bind(browser);
-browser.newContext = async opts => { const c = await plainContext(opts); await c.addInitScript(() => { if (!location.search.includes('teach=1')) localStorage.setItem('dtg-taught', '1'); let dtg: any; Object.defineProperty(window, '__dtg', { get: () => dtg, set: v => { dtg = v; v.rules.LOST_FIN.chance = location.search.includes('fin=1') ? 1 : 0; v.rules.LOST_BELT.chance = location.search.includes('belt=1') ? 1 : 0; v.rules.MASK_FLOOD.chance = location.search.includes('mask=1') ? 1 : 0; v.rules.CURRENT.chance = location.search.includes('drift=1') ? 1 : 0; v.rules.LITTER.perMinute = [location.search.includes('litter=1') ? 1.42 : 0]; } }); }); return c; };
+browser.newContext = async opts => { const c = await plainContext(opts); await c.addInitScript(() => { if (!location.search.includes('teach=1') && location.protocol === 'http:') localStorage.setItem('dtg-taught', '1'); let dtg: any; Object.defineProperty(window, '__dtg', { get: () => dtg, set: v => { dtg = v; v.rules.LOST_FIN.chance = location.search.includes('fin=1') ? 1 : 0; v.rules.LOST_BELT.chance = location.search.includes('belt=1') ? 1 : 0; v.rules.MASK_FLOOD.chance = location.search.includes('mask=1') ? 1 : 0; v.rules.CURRENT.chance = location.search.includes('drift=1') ? 1 : 0; v.rules.LITTER.perMinute = [location.search.includes('litter=1') ? 1.42 : 0]; } }); }); return c; };
 async function open(name: string, viewport: ViewportSize) {
   const ctx = await browser.newContext({ viewport, permissions: ['clipboard-read', 'clipboard-write'] });
   const pg = await ctx.newPage();
