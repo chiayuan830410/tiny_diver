@@ -1358,6 +1358,31 @@ async function bellyUpLeap() {
   check('躍身肚子朝上落水：淺海狐鯊只有一條尾巴（尾巴和身體的藍灰色只有一隻的份）', got > want * 0.8 && got < want * 1.2, `畫面上 ${got} 個像素，一隻是 ${want}`);
   await p.screenshot({ path: '/tmp/e2e_roll.png' }); await p.context().close();
 }
+// ---- 安全停留時的教練方位指引（規格第 2 節「教練方位指引」）：只有安全停留、教練不在畫面裡才出現，在他那一側，不蓋到別的介面 ----
+async function coachGuide() {
+  for (const [name, opts, way] of [['電腦', { viewport: { width: 1280, height: 720 } }, 1], ['直放', { viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true }, 1], ['橫放', { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true }, -1]] as const) {
+    const c = await browser.newContext(opts), p = await c.newPage(); p.on('pageerror', e => errors.push('guide: ' + e));
+    await p.goto(URL0); await p.fill('#inName', '找教練'); await p.click('#btnSolo'); await p.waitForFunction(() => __dtg.S.on && __dtg.HOST.g, null, { timeout: 9000 });
+    /** 把教練停在離自己 away 公尺的地方、換到 ph 階段，看指引 */
+    const look = async (ph: number, away: number) => {
+      await p.evaluate(([ph, away, P]) => {
+        const w = window as any, { HOST: { g } } = __dtg, d = [...g.divers.values()][0], x = d.x; g.noSpawn = true; clearInterval(w.__hold);
+        w.__hold = setInterval(() => { g.cr = []; g.ph = ph; g.tl = 100; g.pt = 10; g.gt = 1e9; d.lock = 0; d.far = 0; d.x = x; d.y = 8 * P; g.coach.x = x + away * P; g.coach.y = 5 * P; g.coach.stop = g.coach.timer = 1e9; g.coach.tow = undefined; }, 5);
+      }, [ph, away, RULES.PXM]);
+      await p.waitForFunction(([ph, away, P]) => { const { S } = __dtg, d = S.divers.get(S.myId); return S.ph === ph && !!d && d.state === 0 && Math.abs(S.coach.rx - d.rx - away * P) < 10 && Math.abs(d.ry - 8 * P) < 10; }, [ph, away, RULES.PXM], { timeout: 8000 });
+      await p.waitForTimeout(700);
+      return p.evaluate(() => {
+        const box = (id: string) => document.getElementById(id)!.getBoundingClientRect(), a = box('guide'), v = __dtg.view, hit = ['bar', 'scores', 'air', 'banner', 'btnTouch', 'dc'].filter(id => { const b = box(id); return b.height > 0 && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; });
+        return { on: a.height > 0, mid: (a.left + a.right) / 2 / (v.W * v.scale), inside: a.left >= 0 && a.top >= 0 && a.right <= innerWidth && a.bottom <= innerHeight, hit, txt: document.getElementById('guideDist')!.textContent!, dist: document.getElementById('dist')!.textContent! };
+      });
+    };
+    const far = await look(PH.STOP, 25 * way); await p.screenshot({ path: `/tmp/e2e_guide_${name}.png` });
+    check(`教練方位指引（${name}）：安全停留時教練不在畫面裡，他那一側的邊上有指引和距離，不蓋到別的介面`, far.on && (way > 0 ? far.mid > 0.75 : far.mid < 0.25) && far.inside && far.hit.length === 0 && '離' + far.txt === far.dist, JSON.stringify(far));
+    check(`教練方位指引（${name}）：教練在畫面裡就不顯示`, !(await look(PH.STOP, 3)).on);
+    check(`教練方位指引（${name}）：海底階段不顯示`, !(await look(PH.BOTTOM, 25 * way)).on);
+    await c.close();
+  }
+}
 // ---- iPhone 的瀏覽器（規格第 2 節「加入主畫面」） ----
 async function iphoneMenu() {
   const ictx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
@@ -1390,6 +1415,7 @@ const SECTIONS: { run: () => Promise<void>; secs: number }[] = [
   { run: netCage, secs: 11 },
   { run: landmarks, secs: 6 },
   { run: bellyUpLeap, secs: 3 },
+  { run: coachGuide, secs: 9 },
   { run: iphoneMenu, secs: 1 },
 ];
 /** 分成 n 份，每份加起來的秒數差不多：從最久的段落開始，每次放進目前最短的那一份 */

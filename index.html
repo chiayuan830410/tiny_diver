@@ -36,6 +36,11 @@ body{display:flex;align-items:center;justify-content:center}
 #airbar.low b{background:#ff4b4b}
 #banner{position:absolute;left:50%;top:13%;transform:translateX(-50%);padding:.15em .7em;background:#000a;border:2px solid #fff;font-weight:700;white-space:nowrap}
 #banner.red{background:#c0182acc}
+/* 安全停留時的教練方位指引（規格第 2 節） */
+#guide{position:absolute;left:0;top:0;padding:0 14px;text-align:center;font-weight:700;color:#ffd400;white-space:nowrap;text-shadow:0 0 3px #000,0 0 3px #000}
+#guide div{position:relative;width:40px;height:40px;margin:14px auto 16px}
+#guideFace{box-sizing:border-box;display:block;width:100%;height:100%;border:2px solid #ffd400;border-radius:50%;background:#1b6ea8;image-rendering:pixelated}
+#guideArrow{position:absolute;left:-21px;top:-21px;width:82px;height:82px;fill:#ffd400;stroke:#000;stroke-width:2}
 #dc{position:absolute;left:max(1.2%,env(safe-area-inset-left));bottom:max(1.6%,env(safe-area-inset-bottom));width:200px;height:114px;color:#ffe14d;font:11px/1 "Cubic 11",ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;text-shadow:none}
 #dc canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 #dcScr{position:absolute;left:14px;top:8px;width:172px;height:92px}#dcScr>*{position:absolute}#dcScr svg{display:block}
@@ -374,6 +379,7 @@ html.zoomed,html.zoomed body{touch-action:pinch-zoom}html.zoomed #panel{touch-ac
     <div id="air"><div id="airbar"><b></b></div><div id="airtxt"></div><div id="dist"></div></div>
     <div id="bar"><span id="barScore"></span><span id="barAir"><u><b></b></u><span id="barAirN"></span></span><span id="barDepth"></span><span id="barTime"></span><span id="barDist"></span></div>
     <div id="banner" class="hidden"></div>
+    <div id="guide" class="hidden"><div><canvas id="guideFace"></canvas><svg id="guideArrow" viewBox="-41 -41 82 82" aria-hidden="true"><path d="M39 0L25-12V12Z"/></svg></div><span id="guideDist"></span></div>
     <div id="dc"><canvas id="dcCase"></canvas><div id="dcScr">
       <small class="l" style="top:3px">時間</small><b id="dcTime" class="l" style="top:15px"></b><small class="l" style="top:30px">最深</small><b id="dcMax" class="l" style="top:42px"></b>
       <b id="dcDepth"></b>
