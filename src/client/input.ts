@@ -27,8 +27,8 @@ function blockPageZoom(): void {
   const keep = (e: TouchEvent) => {
     if (zoomed() || !e.cancelable) return;
     e.preventDefault();
-    // 收下觸控後瀏覽器就不會送出 click，喇叭要自己補按
-    if (e.type === 'touchend') (e.target as Element).closest<HTMLElement>('#btnSnd')?.click();
+    // 收下觸控後瀏覽器就不會送出 click，喇叭和教學的「跳過」要自己補按
+    if (e.type === 'touchend') (e.target as Element).closest<HTMLElement>('#btnSnd,#lessonSkip')?.click();
   };
   for (const type of ['touchstart', 'touchend'] as const) $('stage').addEventListener(type, keep, { passive: false });
 }
