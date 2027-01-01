@@ -137,6 +137,8 @@ export const MASK_FLOOD = { chance: 1 / 5, when: [15, 150], clear: 3, still: FAC
 /** 面鏡進水的畫面（client/fog.ts）。cells：分幾次縮小，每次縮到一點等於幾個邏輯像素（潛水員長約 94）；一次只縮一半左右，每一點才會是周圍的平均；
  *  strips、sway：糊掉的畫面切成幾條、每條左右晃畫面寬的多少，像水在鏡片裡動；tint：染上的海水顏色，畫面最上面和最下面；surface：水面那條線；bubbles：排水時每秒冒幾顆泡泡 */
 export const FOG = { cells: [4, 8, 16, 32], strips: 30, sway: 1 / 90, tint: ['rgba(38,128,178,0.30)', 'rgba(8,62,110,0.42)'], surface: 'rgba(190,235,250,0.55)', bubbles: 34 };
+/** 安全停留時的教練方位指引（規格 2「教練方位指引」；client/guide.ts）。head：頭像從教練游泳的圖剪哪一塊（左上角和邊長，格）；gap：離畫面邊緣和其他介面多遠（CSS 像素） */
+export const COACH_GUIDE = { head: { x: 18, y: 0, size: 14 }, gap: 6 };
 /** 面鏡進水的人在畫面上的樣子（規格 2「面鏡進水的畫面」），大家都看得到。lens：鏡片起霧的顏色；排水時從面鏡冒的泡泡：at 最下面那一顆離身體中心幾格（往前、往下；臉的前緣，才不會擋住鏡片）、
  *  trains 同時有幾串、every 一串從冒出來到消失幾秒、rise 往上飄幾格（一串高 7 格，三串接起來剛好不斷） */
 export const MASK_LOOK = { lens: '#f2f6f8', at: [15, 0], trains: 3, every: 1.2, rise: 21 };
