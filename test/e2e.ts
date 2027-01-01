@@ -544,6 +544,7 @@ async function shilang() {
   await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 }); await h.click('#btnStart');
   for (const [who, p] of [['房主', h], ['客人', g]] as const) {
     await p.waitForFunction(() => window.__dtg.S.on && __dtg.S.divers.size === 2 && !__dtg.S.fresh, null, { timeout: 15000 });
+    await p.waitForFunction(() => !!document.getElementById('banner')!.textContent, null, { timeout: 5000 });   // 上方的提示每 0.12 秒才更新一次：剛開始潛水的那一瞬間還沒寫上去
     const r = await p.evaluate(() => { const { S, terrain: T } = __dtg, d = S.divers.get(S.myId)!; return { site: T.isShilang(S.seed), lm: T.landmark(S.seed, 2)?.type, above: T.sandY(S.seed, d.x) - T.walkY(S.seed, d.x), txt: document.body.innerText.includes('綠島石朗：從木棧道走進水裡') }; });
     check(`綠島石朗，${who}的畫面：站在木棧道上準備下水，提示寫出潛點`, r.site && r.lm === 'mailbox' && r.above > 0 && r.txt, JSON.stringify(r));
     await p.screenshot({ path: `/tmp/e2e_shilang_${who === '房主' ? 'host' : 'guest'}.png` });
