@@ -107,6 +107,7 @@ const PALETTES = {
   plain: PLAIN,
   shilang: { sea: ramp('#58cdea', '#2f9fd8', '#1c70b4', '#0f4685'), sand: WHITE_SAND, far: [0.16, 0.12] },
   lavender: { sea: ramp('#7fe4ec', '#4cc6e0', '#2b93c6', '#1a65a0'), sand: WHITE_SAND, far: [0.14, 0] },   // 淺而清的藍綠色（遠處的珊瑚在 lavender.ts 畫）
+  netcage: { sea: ramp('#5accec', '#2f9bd8', '#1b72b8', '#115093', '#0b3a74'), sand: WHITE_SAND, far: [0.17, 0.13] },
   badai: { sea: ramp('#4cb8ec', '#2787d2', '#175fac', '#0e4186', '#0a3068', '#08264f'), sand: WHITE_SAND, far: [0.16, 0.1] },
 };
 /** 換一局時叫一次：海和沙地換成那個潛點的顏色 */

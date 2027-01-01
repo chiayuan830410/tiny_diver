@@ -4538,11 +4538,13 @@ test('八代灣沈船的生物都是船潛本來就有的；船裡和船上都�
 /* ---------- 澎湖東嶼坪（規格 3a「澎湖東嶼坪」） ---------- */
 const lavender = (n: number): number => R.LAVENDER.seed + n;
 
-test('澎湖東嶼坪：船潛約五次出現一次，八代灣也還是五次一次；種子不會跟別的潛點混在一起', () => {
-  const { isBadai, isLavender } = TERRAIN, n = 30000; let boat = 0, here = 0, ship = 0, night = 0;
-  withSeed(20261233, () => { for (let k = 0; k < n; k++) { const g = newGame([{ id: 'A', name: 'a', ci: 0 }]); if (g.seed < 0) { assert.ok(!isLavender(g.seed)); continue; } boat++; if (isBadai(g.seed)) ship++; if (isLavender(g.seed)) { here++; if (g.night) night++; } } });
-  for (const [who, v] of [['東嶼坪', here], ['八代灣', ship]] as const) assert.ok(Math.abs(v / boat - 1 / 5) < 0.01, `船潛裡${who}有 ${(v / boat * 100).toFixed(1)}%`); assert.ok(night > 0, '夜潛也有');
-  for (let s = 1; s <= 90000; s += 7) assert.ok(isLavender(lavender(s)) && !isBadai(lavender(s)) && ![s, -s, reef(s), wreck(s)].some(isLavender));
+const netcage = (n: number): number => R.NETCAGE.seed + n;
+
+test('船潛的潛點：八代灣、東嶼坪、小琉球箱網各約五次一次，夜潛也有；種子不會混在一起', () => {
+  const n = 30000, sites = [['八代灣', TERRAIN.isBadai, wreck], ['東嶼坪', TERRAIN.isLavender, lavender], ['小琉球箱網', TERRAIN.isNetCage, netcage]] as const, seen = sites.map(() => ({ all: 0, night: 0 })); let boat = 0;
+  withSeed(20261233, () => { for (let k = 0; k < n; k++) { const g = newGame([{ id: 'A', name: 'a', ci: 0 }]), at = sites.findIndex(s => s[1](g.seed)); if (g.seed < 0) { assert.equal(at, -1); continue; } boat++; if (at >= 0) { seen[at].all++; if (g.night) seen[at].night++; } } });
+  sites.forEach(([who], k) => { assert.ok(Math.abs(seen[k].all / boat - 1 / 5) < 0.01, `船潛裡${who}有 ${(seen[k].all / boat * 100).toFixed(1)}%`); assert.ok(seen[k].night > 0, `${who}夜潛也有`); });
+  for (let s = 1; s <= 90000; s += 7) for (const [who, is, seedOf] of sites) for (const other of [(n: number) => n, (n: number) => -n, reef, wreck, lavender, netcage]) assert.equal(is(other(s)), other === seedOf, who);
 });
 
 test('澎湖東嶼坪的地形：沙地 10 公尺；左右都是薰衣草丘、玫瑰花園、桌形珊瑚、珊瑚花園輪流；珊瑚頂在水面下 4 公尺以深', wild(() => {
@@ -4576,4 +4578,42 @@ test('澎湖東嶼坪的生物都是船潛或岸潛本來就有的；四種大�
   assert.deepEqual([...names(games.map(g => ({ kinds: new Set(g.cr.map(c => c.sp)) })))].filter(k => !known.has(k)), [], '多出來的種類');
   for (const [type, z] of [['meadow', 0], ['roses', 1], ['plates', 2], ['garden', 3]] as const) { const n = games.map(g => { const L = landmark(g.seed, z)!; assert.equal(L.type, type); return g.cr.filter(c => c.x > L.x && c.x < L.x + L.w).length; }).reduce((a, b) => a + b) / games.length; assert.ok(n > 15, `${type} 旁平均 ${n} 隻`); }
   const all = games.flatMap(g => g.cr.filter(c => !SPECIES[c.sp].den).map(c => solidAt(g.seed, c.x, c.y, 2, 2))); assert.ok(all.filter(Boolean).length / all.length < 0.005, `${all.filter(Boolean).length}／${all.length} 隻卡在珊瑚裡`);
+}));
+
+/* ---------- 小琉球箱網（規格 3a「小琉球箱網」） ---------- */
+test('小琉球箱網的地形：沙地 25 公尺；左右都是立著的、獨立礁、歪倒的、拆散的輪流；框裡面游得過去', wild(() => {
+  const order = ['cage', 'bommie', 'tilt', 'scrap'], first = new Set<string>(), o = (n: number): number => n * R.OLD_PX;
+  for (const seed of [1, 2, 3, 4, 5, 6, 7, 777, 90000].map(netcage)) {
+    assert.ok(Math.abs(floorY(seed) / R.PXM - 25) < 0.1);
+    for (const side of [1, -1]) {
+      const at = (n: number) => landmark(seed, side > 0 ? n : -1 - n)!, from = order.indexOf(at(0).type); first.add(at(0).type);
+      for (let n = 0; n < 12; n++) {
+        const L = at(n); assert.equal(L.type, order[(from + n) % 4]); assert.ok(L.x >= L.z * ZONE && L.x + L.w <= (L.z + 1) * ZONE, `第 ${L.z} 處超出自己那一段`); assert.equal(L.y, floorY(seed));
+        if (L.type === 'cage') for (let x = 20; x <= 160; x += 5) for (let up = 15; up <= 60; up += 5) assert.ok(!solidAt(seed, L.x + o(x), L.y - o(up), R.DIVER_HW, R.DIVER_HH), '框裡面是空的');
+      }
+    }
+  }
+  assert.deepEqual([...first].sort(), ['cage', 'tilt'], '下水點旁邊一定是箱網');
+}));
+
+test('小琉球箱網：整局走完，教練從箱網中間穿過去，不撞水泥塊和礁石', wild(() => {
+  for (const [n, way, night, drift] of [[11, 1, false, 0], [988, -1, false, 0], [1965, 1, true, 0], [2942, 1, false, 1], [3919, -1, false, 1]] as const) withSeed(n, () => {
+    const chance = R.CURRENT.chance; R.CURRENT.chance = drift; const seed = netcage(n), g = newGame([{ id: 'P0', name: 'a', ci: 0 }], seed, night, way), d = me(g); R.CURRENT.chance = chance; g.noSpawn = true; let t = 0, through = 0;
+    while (!g.over && t < 400) {
+      if (d.lock <= 0 && !drift) { d.x = g.coach.x - way * 14 * R.OLD_PX; d.y = g.coach.y; }
+      stepGame(g, DT); t += DT; g.ev.length = 0; const c = g.coach, L = landmark(seed, Math.floor(c.x / ZONE));
+      if (g.ph !== PH.ENTRY) assert.ok(!solidAt(seed, c.x, c.y, 6, 2), `種子 ${n} 第 ${t.toFixed(0)} 秒教練在石頭裡`);
+      if (g.ph === PH.BOTTOM && L?.type === 'cage' && Math.abs(c.x - L.x - L.w / 2) < 20 * R.OLD_PX) { through++; assert.ok(L.y - c.y < 60 * R.OLD_PX, '在上面那圈浮框底下'); }
+    }
+    assert.ok(g.over, '有走完'); if (!drift && landmark(seed, way > 0 ? 0 : -1)!.type === 'cage') assert.ok(through > 0, '有穿過去');
+  });
+}));
+
+test('小琉球箱網的生物都是船潛或岸潛本來就有的；四種大地形旁都有東西，沒有東西卡在石頭裡', wild(() => {
+  const names = (dives: { kinds: Set<number> }[]) => new Set(dives.flatMap(g => [...g.kinds].map(sp => SPECIES[sp].name)));
+  const known = names(([1, -1] as const).flatMap(side => [false, true].flatMap(night => spawnedDives(side, night, 90))));
+  const games = withSeed(41, () => Array.from({ length: 10 }, (_, i) => { const k = i + 1, g = newGame([{ id: 'A', name: 'a', ci: 0 }], netcage(k * 131), k % 2 > 0); for (let i = -90; i < 90; i++) spawnCell(g, i); return g; }));
+  assert.deepEqual([...names(games.map(g => ({ kinds: new Set(g.cr.map(c => c.sp)) })))].filter(k => !known.has(k)), [], '多出來的種類');
+  for (const type of ['cage', 'bommie', 'tilt', 'scrap']) { const n = games.flatMap(g => Array.from({ length: 8 }, (_, z) => landmark(g.seed, z - 4)!).filter(L => L.type === type).map(L => g.cr.filter(c => c.x > L.x && c.x < L.x + L.w).length)); assert.ok(n.reduce((a, b) => a + b) / n.length > 15, `${type} 旁平均 ${n.reduce((a, b) => a + b) / n.length} 隻`); }
+  const all = games.flatMap(g => g.cr.filter(c => !SPECIES[c.sp].den).map(c => solidAt(g.seed, c.x, c.y, 2, 2))); assert.ok(all.filter(Boolean).length / all.length < 0.005, `${all.filter(Boolean).length}／${all.length} 隻卡在石頭裡`);
 }));

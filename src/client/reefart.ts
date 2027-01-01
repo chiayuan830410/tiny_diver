@@ -23,7 +23,7 @@ export const pal = (...h: string[]): RGB[] => h.map(rgb);
 /* ---------- 顏色 ---------- */
 export const ROCKS = { warm: pal('#b0a094', '#83757b', '#695d6f', '#574f66', '#494661', '#3a3b57'), wall: pal('#8f93b4', '#5f6690', '#4a5180', '#3b426f', '#2f365f', '#232a4f'), cave: pal('#6f93b8', '#41608a', '#2f4a73', '#233a60', '#1a2c4d', '#101d38'), lava: pal('#8c8a86', '#5c5a5e', '#48464d', '#39373f', '#2c2b34', '#1e1e27') };
 /* ---------- 任何形狀的岩石，用遊戲現在「岩塊層疊」的上色 ---------- */
-function rock(inside: (x: number, y: number) => boolean, p: RGB[], y0 = Y0, y1 = Y1, tint?: (x: number, y: number, c: RGB, down: number) => RGB): Uint8Array {
+export function rock(inside: (x: number, y: number) => boolean, p: RGB[], y0 = Y0, y1 = Y1, tint?: (x: number, y: number, c: RGB, down: number) => RGB): Uint8Array {
   const m = new Uint8Array(BW * BH);
   for (let y = y0; y < y1; y++) for (let x = 0; x < BW; x++) { const wx = x + X0; if (inside(wx + Math.round((noise(wx, y, 7, 31) - 0.5) * 6), y + Math.round((noise(wx, y, 6, 32) - 0.5) * 6))) m[(y - Y0) * BW + x] = 1; }
   const d = depthIn(m, BW, BH);
@@ -73,7 +73,7 @@ export function soft(x: number, y: number, r: number, p: RGB[], a = -Math.PI / 2
 }
 /** 腳邊的小東西：把珊瑚的底接到地上 */
 export function rubble(x: number, y: number, w: number, p: RGB[]): void { for (let i = -w; i <= w; i++) { const h = Math.round(noise(x + i, 0, 8, 61) * 6 * (1 - (i / w) ** 2) + 1); for (let j = -2; j < h; j++) P(x + i, y - j, p[j === h - 1 ? 1 : j > h - 4 ? 2 : 3]); } }
-function anyCoral(x: number, y: number, s: number, n: number, ks: RGB[][] = CK): void {
+export function anyCoral(x: number, y: number, s: number, n: number, ks: RGB[][] = CK): void {
   const p = pick(n, ks), t = H(n, 5, 92);
   if (t < 0.24) table(x, y, Math.round(20 * s + 6), Math.round(11 * s + 3), p); else if (t < 0.5) stag(x, y, 27 * s, p); else if (t < 0.7) brain(x, y + 1, Math.round(13 * s + 2), p); else if (t < 0.83) tubes(x, y, 24 * s, p); else soft(x, y, 17 * s, p);
 }
@@ -85,7 +85,7 @@ export function pipe(pts: [number, number, number][], p: RGB[]): void {
   for (let y = Math.max(Y0, Math.floor(Math.min(...ys) - R)); y <= Math.min(Y1 - 1, Math.max(...ys) + R); y++) {
     const row = s.filter(v => Math.abs(y - v[1]) <= v[2]); if (!row.length) continue;
     const x0 = Math.max(X0, Math.floor(Math.min(...row.map(v => v[0] - v[2])))), x1 = Math.min(X0 + BW - 1, Math.max(...row.map(v => v[0] + v[2])));
-    for (let x = x0; x <= x1; x++) { let m = 9, l = 0; for (const [a, b, r] of row) { const d = Math.hypot(x - a, y - b) / r; if (d < m) { m = d; l = -((x - a) * 0.6 + (y - b) * 0.8) / r; } } if (m <= 1) P(x, y, m > 0.86 && l < 0.1 ? p[3] : p[l > 0.42 ? 0 : l > -0.3 ? 1 : 2]); }
+    for (let x = x0; x <= x1; x++) { let m = 9, l = 0; for (const [a, b, r] of row) { if (Math.abs(x - a) > r) continue; const d = Math.hypot(x - a, y - b) / r; if (d < m) { m = d; l = -((x - a) * 0.6 + (y - b) * 0.8) / r; } } if (m <= 1) P(x, y, m > 0.86 && l < 0.1 ? p[3] : p[l > 0.42 ? 0 : l > -0.3 ? 1 : 2]); }
   }
 }
 
