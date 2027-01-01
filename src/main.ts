@@ -11,6 +11,7 @@ import { prepareBadai } from './client/badai.js';
 import { drawIdle, drawResult, RES } from './client/scenes.js';
 import { drawRoom, placeRoom } from './client/room.js';
 import { updateHud, updateNetHud } from './client/hud.js';
+import { updateGuide } from './client/guide.js';
 import { showScreen, menuMsg, updateTouchUI, showResultPage, initDexCard, initDexMore, showRules, editName, endEditName, inviteUrl, showInvite, showLook, openLooks } from './client/ui.js';
 import { NET, HOST, hostRoom, joinRoom, soloRoom, hostStart, backToRoom, leaveRoom, initNet, rename, relook } from './client/net.js';
 import * as terrain from './terrain.js';
@@ -96,7 +97,7 @@ function frame(now: number): void {
   const dt = Math.min((now - lastT) / 1000, 0.1);
   lastT = now;
   S.net.frames++;
-  if (S.on) { drawGame(now, dt); updateHud(now); updateNetHud(NET.solo, NET.isHost); }
+  if (S.on) { drawGame(now, dt); updateHud(now); updateGuide(); updateNetHud(NET.solo, NET.isHost); }
   else if (RES.on) drawResult(now);
   else if (!$('scrLobby').classList.contains('hidden')) drawRoom(now);
   else drawIdle(now);
