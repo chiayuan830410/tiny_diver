@@ -5,6 +5,7 @@ import { initInput } from './client/input.js';
 import { unlockAudio, setSound, soundOn, dpvMusicOn } from './client/audio.js';
 import { resize, view } from './client/view.js';
 import { holeNow } from './client/body.js';
+import { updateLesson } from './client/lesson.js';
 import { wading, coachWading, coachStanding } from './client/oldart.js';
 import { drawGame, perf } from './client/render.js';
 import { prepareBadai } from './client/badai.js';
@@ -101,6 +102,7 @@ function frame(now: number): void {
   else if (RES.on) drawResult(now);
   else if (!$('scrLobby').classList.contains('hidden')) drawRoom(now);
   else drawIdle(now);
+  if (S.on) updateLesson(dt);
 }
 
 setSound(soundOn());

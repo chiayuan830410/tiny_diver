@@ -15,6 +15,7 @@ import { litterDex } from './litterdraw.js';
 import { DIVER_ART } from './diverart.js';
 import { REPRESENTATIVE } from '../sim/looks.js';
 import { RES, sceneSecs } from './scenes.js';
+import { startLesson } from './lesson.js';
 import { syncRoom, placeRoom, forgetRoom } from './room.js';
 
 type Screen = 'scrMenu' | 'scrLobby' | 'scrResult' | null;
@@ -130,7 +131,7 @@ export function showLobby(code: string, isHost: boolean): void {
 
 /** 開始潛水：清掉上一局的畫面狀態，切到遊戲畫面 */
 export function startRender(): void {
-  clearLabels(); resetState(); S.on = true; showScreen(null);
+  clearLabels(); resetState(); S.on = true; showScreen(null); startLesson();
   (document.activeElement as HTMLElement | null)?.blur?.();
 }
 

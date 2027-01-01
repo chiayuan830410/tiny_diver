@@ -120,6 +120,8 @@ export const REACH_T = 0.4;                   // 伸手到收手的秒數
 export const RETOUCH_T = 5;                   // 同一隻生物隔幾秒可以再摸
 export const STUN_T = 1.2;                    // 被抓、被咬後僵住幾秒
 export const DPV_SCORE = 5000;                // 每賺到 500 萬送一次水推
+/** 第一次下水的三步教學（規格 2「第一次下水教學」；client/lesson.ts）。第一步：自己游滿 swim 秒、離教練 near 公尺內才算會了；第三步顯示 read 秒 */
+export const LESSON = { swim: 1.5, near: 10, read: 8 };
 export const DPV_T = 10, DPV_MULT = 2.2;
 
 /** 跨步入水時掉的蛙鞋（規格 3a「跨步入水時有人的蛙鞋掉了」；sim/fin.ts）。chance：白天船潛一局掉的機率（五局一次；2026-12-29 Ken 測過之後訂的）；slow：掉的人自己踢水時游速剩幾成（水推照常）；

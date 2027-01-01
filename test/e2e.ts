@@ -32,8 +32,9 @@ const check = (name: string, ok: boolean, extra = '') => { if (ok) pass++; else 
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-features=WebRtcHideLocalIpsWithMdns'] });
 const errors: string[] = [];
 // 白天船潛五局各有一局會有人掉一隻蛙鞋、掉配重帶，每個人各有 1/5 會面鏡進水（規格 3a），其他測試量游泳、看畫面會被影響：網址沒有寫 fin=1、belt=1、mask=1 的網頁設成不會發生，寫了的設成一定發生；海底垃圾也一樣，沒寫 litter=1 的沒有垃圾，寫了的是真實回報裡最髒的那一次
+// 第一次下水教學（規格第 2 節）會蓋在畫面上，網址沒有寫 teach=1 的都當成教過了；空白頁、連不上的錯誤頁不能存東西，略過
 const plainContext = browser.newContext.bind(browser);
-browser.newContext = async opts => { const c = await plainContext(opts); await c.addInitScript(() => { let dtg: any; Object.defineProperty(window, '__dtg', { get: () => dtg, set: v => { dtg = v; v.rules.LOST_FIN.chance = location.search.includes('fin=1') ? 1 : 0; v.rules.LOST_BELT.chance = location.search.includes('belt=1') ? 1 : 0; v.rules.MASK_FLOOD.chance = location.search.includes('mask=1') ? 1 : 0; v.rules.CURRENT.chance = location.search.includes('drift=1') ? 1 : 0; v.rules.LITTER.perMinute = [location.search.includes('litter=1') ? 1.42 : 0]; } }); }); return c; };
+browser.newContext = async opts => { const c = await plainContext(opts); await c.addInitScript(() => { if (!location.search.includes('teach=1') && location.protocol === 'http:') localStorage.setItem('dtg-taught', '1'); let dtg: any; Object.defineProperty(window, '__dtg', { get: () => dtg, set: v => { dtg = v; v.rules.LOST_FIN.chance = location.search.includes('fin=1') ? 1 : 0; v.rules.LOST_BELT.chance = location.search.includes('belt=1') ? 1 : 0; v.rules.MASK_FLOOD.chance = location.search.includes('mask=1') ? 1 : 0; v.rules.CURRENT.chance = location.search.includes('drift=1') ? 1 : 0; v.rules.LITTER.perMinute = [location.search.includes('litter=1') ? 1.42 : 0]; } }); }); return c; };
 async function open(name: string, viewport: ViewportSize) {
   const ctx = await browser.newContext({ viewport, permissions: ['clipboard-read', 'clipboard-write'] });
   const pg = await ctx.newPage();
@@ -543,6 +544,7 @@ async function shilang() {
   await h.waitForFunction(() => document.querySelectorAll('#lobbyList li').length === 2, null, { timeout: 5000 }); await h.click('#btnStart');
   for (const [who, p] of [['房主', h], ['客人', g]] as const) {
     await p.waitForFunction(() => window.__dtg.S.on && __dtg.S.divers.size === 2 && !__dtg.S.fresh, null, { timeout: 15000 });
+    await p.waitForFunction(() => !!document.getElementById('banner')!.textContent, null, { timeout: 5000 });   // 上方的提示每 0.12 秒才更新一次：剛開始潛水的那一瞬間還沒寫上去
     const r = await p.evaluate(() => { const { S, terrain: T } = __dtg, d = S.divers.get(S.myId)!; return { site: T.isShilang(S.seed), lm: T.landmark(S.seed, 2)?.type, above: T.sandY(S.seed, d.x) - T.walkY(S.seed, d.x), txt: document.body.innerText.includes('綠島石朗：從木棧道走進水裡') }; });
     check(`綠島石朗，${who}的畫面：站在木棧道上準備下水，提示寫出潛點`, r.site && r.lm === 'mailbox' && r.above > 0 && r.txt, JSON.stringify(r));
     await p.screenshot({ path: `/tmp/e2e_shilang_${who === '房主' ? 'host' : 'guest'}.png` });
@@ -1134,6 +1136,42 @@ async function maskFlood() {
   check('面鏡進水：一動就從頭算，停滿 3 秒才排乾淨，畫面、名字都回來，不會再進水', reset && dry && took > RULES.MASK_FLOOD.clear - 0.5 && clear1.sharp > clear0.sharp * 0.6 && clear1.names >= 3 && !clear1.banner && await h.evaluate(id => __dtg.HOST.g.divers.get(id)!.mask === undefined, pid), JSON.stringify({ reset, dry, took, clear0, clear1 }));
   await h.context().close(); await p.context().close();
 }
+// ---- 第一次下水教學（規格第 2 節）：三步照順序換、不蓋到別的介面；做完、跳過、圖鑑有東西的裝置都不再出現 ----
+async function firstLesson() {
+  for (const [name, opts] of [['電腦', { viewport: { width: 1280, height: 720 } }], ['直放', { viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true }], ['橫放', { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true }]] as const) {
+    const c = await browser.newContext(opts), p = await c.newPage(), phone = name !== '電腦'; p.on('pageerror', e => errors.push('lesson: ' + e));
+    const dive = async () => { await p.goto(URL0 + '&teach=1'); await p.fill('#inName', '新手'); await p.click('#btnSolo'); await p.waitForFunction(() => __dtg.S.on && __dtg.HOST.g, null, { timeout: 9000 }); };
+    /** 把自己和教練停在海底，教練離 away 公尺、不回頭 */
+    const hold = (away: number) => p.evaluate(([ph, away, P]) => {
+      const w = window as any, { HOST: { g } } = __dtg, d = [...g.divers.values()][0], x = d.x; g.noSpawn = true; clearInterval(w.__hold);
+      w.__hold = setInterval(() => { g.cr = []; g.ph = ph; g.tl = 100; g.gt = 1e9; d.lock = 0; d.far = 0; d.x = x; d.y = 8 * P; g.coach.x = x + away * P; g.coach.y = 8 * P; g.coach.st = 0; g.coach.stop = g.coach.timer = 1e9; g.coach.tow = undefined; }, 5);
+    }, [PH.BOTTOM, away, RULES.PXM]);
+    const title = (t: string) => p.waitForFunction(t => !document.getElementById('lesson')!.classList.contains('hidden') && document.getElementById('lessonTitle')!.textContent === t, t, { timeout: 8000 }).then(() => true, () => false);
+    const clash = () => p.evaluate(() => {
+      const el = document.getElementById('banner')!, was = el.classList.contains('hidden'); el.classList.remove('hidden');   // 提示橫幅隨時會出現，位子要留著
+      const box = (id: string) => document.getElementById(id)!.getBoundingClientRect(), a = box('lesson'), hit = ['bar', 'banner', 'btnTouch', 'dc', 'btnSnd', 'lessonJoy'].filter(id => { const b = box(id); return b.height > 0 && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; });
+      el.classList.toggle('hidden', was); return [...hit, ...(a.left < 0 || a.right > innerWidth || a.bottom > innerHeight ? ['超出畫面'] : [])];
+    });
+    const press = async (key: string, ms: number) => { await p.keyboard.down(key); await p.waitForTimeout(ms); await p.keyboard.up(key); };
+    await dive(); await hold(25);
+    const one = await title('跟著黃色的教練游'), c1 = await clash(), joy = await p.isVisible('#lessonJoy'); await p.screenshot({ path: `/tmp/e2e_lesson_${name}_1.png` });
+    check(`第一次下水教學（${name}）：先教怎麼游，只有手機畫搖桿，不蓋到別的介面`, one && joy === phone && !c1.length, JSON.stringify({ one, joy, c1 }));
+    await press('KeyS', (RULES.LESSON.swim + 0.5) * 1000); const stays = await title('跟著黃色的教練游'); await hold(6);
+    const two = await title('靠近魚，伸手摸'), c2 = await clash(), lit = await p.evaluate(() => document.getElementById('btnTouch')!.classList.contains('teach')); await p.screenshot({ path: `/tmp/e2e_lesson_${name}_2.png` });
+    check(`第一次下水教學（${name}）：游過、也到教練旁邊了才教怎麼摸`, stays && two && lit && !c2.length, JSON.stringify({ stays, two, lit, c2 }));
+    await p.evaluate(() => { [...__dtg.HOST.g.divers.values()][0].score += 10; });
+    const three = await title('別在教練的視線裡摸'), c3 = await clash(); await p.screenshot({ path: `/tmp/e2e_lesson_${name}_3.png` });
+    if (phone) await p.tap('#lessonSkip'); else await p.waitForFunction(() => document.getElementById('lesson')!.classList.contains('hidden'), null, { timeout: (RULES.LESSON.read + 5) * 1000 });
+    const kept = await p.waitForFunction(() => document.getElementById('lesson')!.classList.contains('hidden') && localStorage.getItem('dtg-taught') === '1', null, { timeout: 3000 }).then(() => true, () => false);
+    check(`第一次下水教學（${name}）：摸到了就教躲教練；${phone ? '按「跳過」' : '看完'}就收起來，記在這台裝置`, three && !c3.length && kept, JSON.stringify({ three, c3, kept }));
+    if (name === '電腦') for (const [who, k, v] of [['教過的', 'dtg-taught', '1'], ['圖鑑有東西的', 'dtg-dex', '["clown"]']]) {
+      await p.evaluate(([k, v]) => { localStorage.clear(); localStorage.setItem(k, v); }, [k, v]); await dive(); await hold(25);
+      await p.waitForFunction(() => { const { S } = __dtg; return S.ph === 1 && S.divers.get(S.myId)?.state === 0; }, null, { timeout: 8000 }); await p.waitForTimeout(500);
+      check(`第一次下水教學：${who}裝置不再出現`, !(await p.isVisible('#lesson')));
+    }
+    await c.close();
+  }
+}
 // ---- 放流（規格 3a）：網址加 drift=1 一定有海流；加入的人看到同一個海流、不按就被帶著走，他自己先動算的跟房主一樣，不會被拉來拉去；石頭後面兩邊一樣慢 ----
 async function drift() {
   const h = await open('drift-host', { width: 960, height: 540 }), p = await open('drift-guest', { width: 960, height: 540 });
@@ -1408,6 +1446,7 @@ const SECTIONS: { run: () => Promise<void>; secs: number }[] = [
   { run: lostBelt, secs: 24 },
   { run: litter, secs: 26 },
   { run: maskFlood, secs: 18 },
+  { run: firstLesson, secs: 19 },
   { run: drift, secs: 20 },
   { run: driftWholeDive, secs: 91 },
   { run: badaiWreck, secs: 9 },
