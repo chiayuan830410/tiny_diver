@@ -7,10 +7,10 @@ import { S } from './state.js';
 import { getInput, isTouch } from './input.js';
 import { loadDex } from './ui.js';
 
-const KEYS = '<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>';
+const caps = (keys: string): string => [...keys].map(k => `<kbd>${k}</kbd>`).join('');
 /** 每一步的標題、電腦怎麼做、手機怎麼做 */
 const STEPS: readonly (readonly [string, string, string])[] = [
-  ['跟著黃色的教練游', `按 ${KEYS} 或方向鍵游泳，先往下游`, '手指按住左邊，往想去的方向拖'],
+  ['跟著黃色的教練游', `按 ${caps('WASD')} 或 ${caps('↑↓←→')} 游泳，先往下游`, '手指按住左邊，往想去的方向拖'],
   ['靠近魚，伸手摸', '按住 <kbd>空白鍵</kbd> 再放開，按越久手伸越長', '按住右邊的手再放開，按越久手伸越長'],
   ['別在教練的視線裡摸', '變紅色是他回頭了，這時摸會被抓', '變紅色是他回頭了，這時摸會被抓'],
 ];

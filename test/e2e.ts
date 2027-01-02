@@ -1154,8 +1154,8 @@ async function firstLesson() {
     });
     const press = async (key: string, ms: number) => { await p.keyboard.down(key); await p.waitForTimeout(ms); await p.keyboard.up(key); };
     await dive(); await hold(25);
-    const one = await title('跟著黃色的教練游'), c1 = await clash(), joy = await p.isVisible('#lessonJoy'); await p.screenshot({ path: `/tmp/e2e_lesson_${name}_1.png` });
-    check(`第一次下水教學（${name}）：先教怎麼游，只有手機畫搖桿，不蓋到別的介面`, one && joy === phone && !c1.length, JSON.stringify({ one, joy, c1 }));
+    const one = await title('跟著黃色的教練游'), c1 = await clash(), joy = await p.isVisible('#lessonJoy'), keys = await p.evaluate(() => [...document.querySelectorAll('#lessonHow kbd')].map(k => k.textContent).join('')), lines = await p.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.getElementById('lessonHow')!); return Math.round(r.getBoundingClientRect().height); }); await p.screenshot({ path: `/tmp/e2e_lesson_${name}_1.png` });
+    check(`第一次下水教學（${name}）：先教怎麼游，只有手機畫搖桿，不蓋到別的介面`, one && joy === phone && !c1.length && keys === (phone ? '' : 'WASD↑↓←→') && lines < 40, JSON.stringify({ one, joy, c1, keys, lines }));
     await press('KeyS', (RULES.LESSON.swim + 0.5) * 1000); const stays = await title('跟著黃色的教練游'); await hold(6);
     const two = await title('靠近魚，伸手摸'), c2 = await clash(), lit = await p.evaluate(() => document.getElementById('btnTouch')!.classList.contains('teach')); await p.screenshot({ path: `/tmp/e2e_lesson_${name}_2.png` });
     check(`第一次下水教學（${name}）：游過、也到教練旁邊了才教怎麼摸`, stays && two && lit && !c2.length, JSON.stringify({ stays, two, lit, c2 }));
